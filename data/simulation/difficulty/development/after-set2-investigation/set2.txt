@@ -1,0 +1,41 @@
+DIFFER K01-sub-pattern-pv-check-right  SUB-001 expected: possible got: likely 
+DIFFER K01-sub-pattern-pv-check-right  PV-001 expected: persistent got: no conclusion open: isolated-error
+AGREE  K01-sub-pattern-pv-check-right  FLU-001 expected: no conclusion got: no conclusion open: SUB-001,reading-the-question,isolated-error
+AGREE  K02-sub-and-pv-both  SUB-001 expected: possible got: possible open: PV-001
+DIFFER K02-sub-and-pv-both  PV-001 expected: persistent got: no conclusion open: isolated-error
+DIFFER K03-dec-persistent-pv-never-asked  DEC-001 expected: persistent got: likely 
+AGREE  K03-dec-persistent-pv-never-asked  PV-001 expected: no conclusion got: no conclusion open: isolated-error
+AGREE  K04-dec-opposite-rule  DEC-001 expected: not supported got: not supported open: DEC-SHORTER,guessing-on-choices,reading-the-question,isolated-error
+DIFFER K05-dec-same-question-repeated  DEC-001 expected: possible got: no conclusion open: guessing-on-choices,isolated-error
+DIFFER K06-op-whole-story-also-wrong  OP-001 expected: persistent got: possible 
+DIFFER K07-op-two-choice-taps-above-grade  OP-001 expected: likely got: no conclusion open: isolated-error
+DIFFER K08-wp-grade1-classic-contrast  WP-001 expected: persistent got: likely 
+AGREE  K09-wp-wrong-after-teaching-and-hint  WP-001 expected: possible got: possible open: LANG-001,reading-the-question,isolated-error
+DIFFER K10-reading-load-lang-unreachable  WP-001 expected: possible got: no conclusion open: LANG-001,reading-the-question,isolated-error
+AGREE  K10-reading-load-lang-unreachable  EQ-001 expected: no conclusion got: no conclusion open: EQ-ADDS-ALL,FLU-001,guessing-on-choices,reading-the-question,isolated-error
+AGREE  K10-reading-load-lang-unreachable  LANG-001 expected: no conclusion got: no conclusion open: reading-the-question,isolated-error
+DIFFER K11-reading-load-blocked-by-one-slip  WP-001 expected: possible got: no conclusion open: LANG-001,reading-the-question,isolated-error
+DIFFER K11-reading-load-blocked-by-one-slip  FLU-001 expected: possible got: no conclusion open: isolated-error
+AGREE  K11-reading-load-blocked-by-one-slip  LANG-001 expected: no conclusion got: no conclusion open: reading-the-question,isolated-error
+AGREE  K12-eq-likely-then-tap-rights  EQ-001 expected: possible got: possible 
+DIFFER K13-eq-adds-all  EQ-001 expected: possible got: no conclusion open: EQ-ADDS-ALL,guessing-on-choices,isolated-error
+DIFFER K14-flu-but-objects-wrong  FLU-001 expected: likely got: possible 
+AGREE  K14-flu-but-objects-wrong  CNT-001 expected: no conclusion got: no conclusion open: guessing-on-choices,isolated-error
+AGREE  K15-flu-slips-become-resolved  FLU-001 expected: resolved got: resolved 
+DIFFER K16-cnt-grade1-rights-after-teaching  CNT-001 expected: likely got: possible 
+AGREE  K17-cnt-proper-recovery  CNT-001 expected: resolved got: resolved 
+DIFFER K18-pv-grade1-on-grade2-probes  PV-001 expected: persistent got: no conclusion open: isolated-error
+AGREE  K19-meas-recovery-one-sitting  MEAS-001 expected: possible got: possible 
+AGREE  K20-meas-units-invisible  MEAS-001 expected: no conclusion got: no conclusion open: MEAS-UNITS,reading-the-question,isolated-error
+
+--- scores ---
+exact stage agreement 14/29 (48%)
+targeted-teaching conclusions (likely/persistent): precision 2/3 (67%) recall 2/9 (22%) false positives 1
+appropriate uncertainty (expected no conclusion/possible, reader also open) 16/17 (94%)
+resolution accuracy 2/2 (100%) premature 'resolved' 0
+developmental: stillDeveloping matches 29/29 (100%) ; proposed questions above the child's grade 0
+efficiency: answers per case 4.3 ; 'possible' readings with a next separating question 2/7 (29%)
+coverage: expected definite conclusions the reader also reached 5/12 (42%) ; readings with any definite conclusion 6/29 (21%)
+false-positive rate (positives among expected non-positives) 1/20 (5%)
+provisional engineering targets (internal, not validated effectiveness): precision>=95% BELOW; recall>=85% BELOW; FP<=5% meets; uncertainty>=95% BELOW
+by scenario: ? 14/29

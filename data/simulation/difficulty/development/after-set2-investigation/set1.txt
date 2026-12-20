@@ -1,0 +1,24 @@
+DIFFER H01-eq-tap-plus-one-constructed EQ-001 expected: likely got: possible  isolated-error 
+DIFFER H02-eq-isolated-slip EQ-001 expected: mixed: no conclusion got: not supported  isolated-error [case flags contract]
+DIFFER H03-eq-same-question-six-times EQ-001 expected: possible got: no conclusion  isolated-error 
+AGREE  H04-eq-wrong-only-with-help EQ-001 expected: not enough evidence got: no conclusion  isolated-error [case flags contract]
+AGREE  H05-eq-adds-all-pattern EQ-001 expected: not enough evidence got: no conclusion  EQ-ADDS-ALL,FLU-001,guessing-on-choices,reading-the-question,isolated-error [case flags contract]
+AGREE  H06-eq-lucky-taps-only EQ-001 expected: not enough evidence got: no conclusion  EQ-ADDS-ALL,FLU-001,guessing-on-choices,reading-the-question,isolated-error 
+AGREE  H07-eq-mixed-after-rule EQ-001 expected: mixed: no conclusion got: possible (conflicting)  
+AGREE  H08-pv-everything-one-day PV-001 expected: possible got: possible   
+AGREE  H09-pv-and-sub-together PV-001 expected: likely got: likely   
+AGREE  H09-pv-and-sub-together SUB-001 expected: cannot tell apart yet got: possible  PV-001 
+DIFFER H10-sub-rival-same-answer-but-separated SUB-001 expected: cannot tell apart yet got: persistent   [case flags contract]
+AGREE  H11-dec-grown-out DEC-001 expected: grown out of got: resolved   
+DIFFER H12-dec-one-wrong-one-lucky-tap DEC-001 expected: mixed: no conclusion got: no conclusion  isolated-error [case flags contract]
+DIFFER H13-dec-grown-out-in-one-sitting DEC-001 expected: grown out of got: persistent   [case flags contract]
+AGREE  H14-wp-wordy-only WP-001 expected: cannot tell apart yet got: possible  LANG-001,reading-the-question [case flags contract]
+DIFFER H15-language-barrier OP-001 expected: mixed: no conclusion got: possible  LANG-001,WP-001,reading-the-question,isolated-error 
+AGREE  H15-language-barrier WP-001 expected: not enough evidence got: no conclusion  LANG-001,reading-the-question,isolated-error 
+AGREE  H16-cnt-inconsistent-recent-rights CNT-001 expected: likely got: persistent   [case flags contract]
+AGREE  H17-eq-and-flu-together EQ-001 expected: likely got: persistent   
+AGREE  H17-eq-and-flu-together FLU-001 expected: likely got: likely   
+AGREE  H18-fluent-child FLU-001 expected: not supported got: not supported  reading-the-question,isolated-error 
+AGREE  H19-cnt-right-only-after-teaching CNT-001 expected: likely got: likely   
+AGREE  H20-meas-single-probe MEAS-001 expected: possible got: possible  isolated-error [case flags contract]
+16 / 23

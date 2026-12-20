@@ -1,0 +1,1360 @@
+{
+  "taxonomyVersion": "MIF2-1",
+  "status": "draft",
+  "verification": "ai-drafted-not-teacher-reviewed",
+  "note": "MIF2 (founder, 20 December 2026): difficulties across Grades 1-7, each a REASON a learner may struggle, not a wrong-answer category. Read by no app code. Fractions difficulties stay in maths-difficulty-registry.json (FR-001 to FR-011, owned by the Master Teaching Library) and are referenced, not copied. Probe predictions are the author's design, to be tried with real learners. Sources were checked by AI agents at the access level stated for each (none by a person, none in full text except where marked).",
+  "kinds": {
+    "conceptual": "an idea understood in a different way",
+    "procedural": "a step done in a different way",
+    "missing-prerequisite": "an earlier idea not yet in place",
+    "fluency": "understood, but not yet quick and accurate",
+    "language": "the words, not the mathematics",
+    "isolated-error": "a one-off slip: never a difficulty on its own; handled by the evidence rule"
+  },
+  "difficulties": [
+    {
+      "id": "EQ-001",
+      "title": "The equals sign read as 'write the answer next'",
+      "kind": "conceptual",
+      "underlyingReason": "The learner treats = as a signal to give the result of the calculation on its left, not as a statement that both sides have the same value. Open number sentences with the blank on the right are read correctly by habit, so ordinary practice hides it.",
+      "grades": [1, 2, 3, 4, 5, 6, 7],
+      "objectives": ["G1-T1-08-02", "G4-T1-02-02", "G5-T1-02-02", "G6-T2-02-01"],
+      "manifestations": [
+        {
+          "example": "3 + 4 = __ + 5, writes 7",
+          "response": "EQ_ANSWER_BEFORE",
+          "basis": "stated in the source (McNeil & Alibali 2005 abstract names the 'operations = answer' structure)"
+        },
+        {
+          "example": "says 7 = 3 + 4 is false or 'backwards'",
+          "response": "EQ_SAYS_FALSE",
+          "basis": "derived by the author from the operational view"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "EQ-ADDS-ALL",
+          "kind": "conceptual",
+          "why": "adds every number shown (3 + 4 = __ + 5 gives 12): a related operational pattern named in McNeil & Alibali 2005 (abstract), with a different wrong answer, so it is kept as a rival rather than as a sign of this difficulty",
+          "separatedBy": ["eq-open-middle"]
+        },
+        {
+          "id": "FLU-001",
+          "kind": "fluency",
+          "why": "the sum itself is wrong because facts are counted out slowly",
+          "separatedBy": ["eq-true-false-easy"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "eq-open-middle",
+          "grade": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "3 + 4 = __ + 5",
+          "answer": "2",
+          "predicts": {
+            "EQ-001": "EQ_ANSWER_BEFORE",
+            "EQ-ADDS-ALL": "EQ_ADDS_ALL",
+            "FLU-001": "correct"
+          }
+        },
+        {
+          "id": "eq-true-false-easy",
+          "grade": 2,
+          "form": "tap",
+          "languageLoad": "low",
+          "question": "Is 7 = 3 + 4 true or false?",
+          "answer": "true",
+          "predicts": {
+            "EQ-001": "EQ_SAYS_FALSE",
+            "EQ-ADDS-ALL": "any",
+            "FLU-001": "correct"
+          }
+        },
+        {
+          "id": "eq-balance-story",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "high",
+          "question": "Thabo has 6 marbles and 2 more in his pocket. Lerato has 5. How many more does Lerato need to have the same as Thabo? Write it as 6 + 2 = 5 + __",
+          "answer": "3",
+          "predicts": {
+            "EQ-001": "EQ_ANSWER_BEFORE",
+            "EQ-ADDS-ALL": "EQ_ADDS_ALL",
+            "FLU-001": "correct"
+          }
+        },
+        {
+          "id": "eq-same-value",
+          "grade": 4,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "8 + 2 = __ + 6",
+          "answer": "4",
+          "predicts": {
+            "EQ-001": "EQ_ANSWER_BEFORE",
+            "EQ-ADDS-ALL": "EQ_ADDS_ALL",
+            "FLU-001": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G1-T1-08-02"],
+        "difficulties": []
+      },
+      "evidenceFor": [
+        "Wrong answers equal to the sum of the left side on open sentences with the blank in the middle, in different questions on different days, with no help."
+      ],
+      "evidenceAgainst": [
+        "Correct constructed answers on blank-in-the-middle sentences.",
+        "Correct sums on ordinary sentences say nothing either way: they fit both views."
+      ],
+      "strategies": [
+        {
+          "band": "foundation",
+          "approach": "A balance or two plates of counters: 'the same as'. Read = aloud as 'is the same as'. Vary where the blank is from the start.",
+          "basis": "derived from the sources; not tested here"
+        },
+        {
+          "band": "intermediate",
+          "approach": "True/false number sentences (7 = 3 + 4; 3 + 4 = 4 + 3; 3 + 4 = 8 - 1) and explaining why.",
+          "basis": "derived from Falkner, Levi & Carpenter 1999 (title and purpose only were read)"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "McNeil, N. M., & Alibali, M. W. (2005). Why won't you change your mind? Knowledge of operational patterns hinders learning and performance on equations. Child Development, 76(4), 883-899.",
+          "doi": "10.1111/j.1467-8624.2005.00884.x",
+          "access": "abstract",
+          "participants": "Experiment 1: children aged 7-11 (number not in abstract); Experiment 2: undergraduates",
+          "findingsRead": "Abstract: three operational patterns assessed - (a) performing all given operations on all given numbers, (b) the 'operations = answer' problem structure, (c) the concept that the equal sign means 'the total'. Negative relationship between adherence to these patterns and learning from an equations lesson. Undergraduates whose operational knowledge was activated performed worse on equations. Authors suggest early-learned patterns constrain later learning.",
+          "limitations": "Only abstract read; sample sizes, item wording and effect sizes not seen. Exp 1 is correlational. US arithmetic practice may differ from SA classrooms.",
+          "supports": "names the operational patterns and that they hinder learning (ages 7-11)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Matthews, P., Rittle-Johnson, B., McEldoon, K., & Taylor, R. (2012). Measure for measure: What combining diverse measures reveals about children's understanding of the equal sign as an indicator of mathematical equality. Journal for Research in Mathematics Education, 43(3), 316-350.",
+          "doi": "10.5951/jresematheduc.43.3.0316",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "Abstract: diverse equal-sign items can be integrated onto a single scale; wide variability in children's knowledge depending on item type; empirical link between equal-sign knowledge and success on some basic algebra items.",
+          "limitations": "Only abstract read; grades, N and country not verified. Added by agent as a substitute because Knuth et al. (2006) could not be reached.",
+          "supports": "different equal-sign items measure one scale; knowledge varies by item type",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Falkner, K. P., Levi, L., & Carpenter, T. P. (1999). Children's understanding of equality: A foundation for algebra. Teaching Children Mathematics, 6(4), 232-236.",
+          "doi": "10.5951/tcm.6.4.0232",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "The Crossref abstract only gives the motivation (recommendations to teach algebra in early childhood; adults find it hard to conceive early algebra). No findings are in the abstract. The widely cited classroom results (e.g. responses to 8 + 4 = __ + 5) were NOT read and are not claimed here.",
+          "limitations": "Findings not read. Practitioner piece, not a controlled study.",
+          "supports": "classroom use of true/false sentences (findings not read)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Kieran, C. (1981). Concepts associated with the equality symbol. Educational Studies in Mathematics, 12(3), 317-326.",
+          "doi": "10.1007/bf00311062",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Crossref has no abstract; Springer page returned a JavaScript bot challenge. Content not read.",
+          "supports": "the operational reading of = (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": null,
+        "note": "Not a normal stage at any grade in Wraggies' range once open number sentences are taught; the operational reading is learnt from habit, so it can appear at any grade.",
+        "basis": "derived from McNeil & Alibali 2005 (abstract: ages 7-11)"
+      }
+    },
+    {
+      "id": "PV-001",
+      "title": "Multi-digit numbers read as separate single digits",
+      "kind": "conceptual",
+      "underlyingReason": "The learner reads the digits of a number as separate ones-numbers rather than as tens, hundreds and so on. Counting, reading and writing numbers can still look right.",
+      "grades": [1, 2, 3, 4, 5, 6],
+      "objectives": ["G1-T4-07-05", "G2-T1-06-01", "G4-T1-01-04", "G5-T1-01-02", "G6-T1-01-03"],
+      "manifestations": [
+        {
+          "example": "'In 46, what is the 4 worth?' answers 4",
+          "response": "PV_DIGIT_FACE",
+          "basis": "derived by the author from Fuson et al. 1997 (unitary and separate conceptions)"
+        },
+        {
+          "example": "writes 'four hundred and six' as 4006 or 'forty-six' as 406",
+          "response": "PV_CONCATENATES",
+          "basis": "derived by the author (not stated in the abstracts read)"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "LANG-001",
+          "kind": "language",
+          "why": "the number words in the language of the question, not the place value",
+          "separatedBy": ["pv-blocks"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "pv-digit-worth",
+          "grade": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "In 46, how much is the 4 worth?",
+          "answer": "40",
+          "predicts": {
+            "PV-001": "PV_DIGIT_FACE",
+            "LANG-001": "correct"
+          }
+        },
+        {
+          "id": "pv-blocks",
+          "grade": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "Show 46 with tens rods and ones cubes. How many rods?",
+          "answer": "4 rods (and 6 cubes)",
+          "predicts": {
+            "PV-001": "PV_DIGIT_FACE",
+            "LANG-001": "correct"
+          }
+        },
+        {
+          "id": "pv-write-number-name",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "high",
+          "question": "Write the number: four hundred and six",
+          "answer": "406",
+          "predicts": {
+            "PV-001": "PV_CONCATENATES",
+            "LANG-001": "any"
+          }
+        },
+        {
+          "id": "pv-ten-more",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "What is 10 more than 386?",
+          "answer": "396",
+          "predicts": {
+            "PV-001": "PV_DIGIT_FACE",
+            "LANG-001": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G1-T4-07-05"],
+        "difficulties": ["CNT-001"]
+      },
+      "evidenceFor": [
+        "Digit-face answers on low-reading place-value questions, constructed, on different days."
+      ],
+      "evidenceAgainst": [
+        "Correct 'worth' answers with blocks or a place-value chart; correct '10 more' and '100 more' answers."
+      ],
+      "strategies": [
+        {
+          "band": "foundation",
+          "approach": "Bundle real objects into tens; say 4 tens 6 ones before forty-six; match rods to digits.",
+          "basis": "derived from Fuson et al. 1997 (abstract)"
+        },
+        {
+          "band": "intermediate",
+          "approach": "Place-value chart and expanded notation (406 = 400 + 0 + 6) with the zero discussed; 10 and 100 more or less.",
+          "basis": "derived; not tested here"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Fuson, K. C., Wearne, D., Hiebert, J. C., Murray, H. G., Human, P. G., Olivier, A. I., Carpenter, T. P., & Fennema, E. (1997). Children's conceptual structures for multidigit numbers and methods of multidigit addition and subtraction. Journal for Research in Mathematics Education, 28(2), 130-162.",
+          "doi": "10.5951/jresematheduc.28.2.0130",
+          "access": "abstract",
+          "participants": "Children in 4 research projects (grades/N not given in abstract)",
+          "findingsRead": "Abstract: proposes a common framework of children's conceptual structures for 2-digit numbers - unitary, decade-and-ones, sequence-tens-and-ones, separate-tens-and-ones, and integrated sequence-separate - each a different triad of relations among number words, written 2-digit marks and quantities. Links these to the addition/subtraction methods children invent and identifies typical errors that may arise with each method. Stresses sustained opportunities to build triads relating ten-structured quantities to number words and numerals.",
+          "limitations": "Abstract only; the specific typical errors per method were not read. Synthesis, not an experiment; no prevalence data seen.",
+          "supports": "framework of children's conceptions of 2-digit numbers",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Fuson, K. C. (1990). Issues in place-value and multidigit addition and subtraction learning and teaching. Journal for Research in Mathematics Education, 21(4), 273-280.",
+          "doi": "10.5951/jresematheduc.21.4.0273",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "Abstract: evidence indicates U.S. children do not learn place-value concepts or multidigit addition and subtraction adequately, and many who calculate correctly show little understanding of the procedures they use; questions textbook topic placement and methods.",
+          "limitations": "Commentary, not original data; US-specific.",
+          "supports": "many children calculate correctly with little understanding of place value (US)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Kamii, C. (1986). Place value: An explanation of its difficulty and educational implications for the primary grades. Journal of Research in Childhood Education, 1(2), 75-86.",
+          "doi": "10.1080/02568548609594909",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "No abstract in Crossref; tandfonline returned 403. Content not read.",
+          "supports": "place value difficulty in the primary grades (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": 1,
+        "note": "In Grade 1 children are still building tens and ones; a digit-face answer then is part of learning, not yet a difficulty.",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher"
+      }
+    },
+    {
+      "id": "SUB-001",
+      "title": "Column subtraction: the smaller digit taken from the larger in each column",
+      "kind": "procedural",
+      "underlyingReason": "When the top digit is smaller, the learner swaps the digits in that column instead of regrouping. Brown and VanLehn describe such bugs as repairs of an incompletely learnt procedure. It may rest on PV-001, which must be ruled out first.",
+      "grades": [4, 5, 6],
+      "objectives": ["G4-T1-03-01", "G5-T1-03-01", "G6-T1-02-01"],
+      "manifestations": [
+        {
+          "example": "352 - 128 = 236",
+          "response": "SUB_SMALLER_FROM_LARGER",
+          "basis": "derived by the author (the bug is named in the subtraction-bug literature; not stated in the abstracts read)"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "PV-001",
+          "kind": "missing-prerequisite",
+          "why": "does not see the digits as tens and hundreds, so regrouping makes no sense",
+          "separatedBy": ["sub-place-value-check"]
+        },
+        {
+          "id": "FLU-001",
+          "kind": "fluency",
+          "why": "column facts wrong, not the procedure",
+          "separatedBy": ["sub-no-regroup"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "sub-regroup-tens",
+          "grade": 4,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "352 - 128",
+          "answer": "224",
+          "predicts": {
+            "SUB-001": "SUB_SMALLER_FROM_LARGER",
+            "PV-001": "SUB_SMALLER_FROM_LARGER",
+            "FLU-001": "other-wrong"
+          }
+        },
+        {
+          "id": "sub-regroup-hundreds",
+          "grade": 4,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "614 - 251",
+          "answer": "363",
+          "predicts": {
+            "SUB-001": "SUB_SMALLER_FROM_LARGER",
+            "PV-001": "SUB_SMALLER_FROM_LARGER",
+            "FLU-001": "other-wrong"
+          }
+        },
+        {
+          "id": "sub-no-regroup",
+          "grade": 4,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "487 - 152",
+          "answer": "335",
+          "predicts": {
+            "SUB-001": "correct",
+            "PV-001": "correct",
+            "FLU-001": "other-wrong"
+          }
+        },
+        {
+          "id": "sub-place-value-check",
+          "grade": 4,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "In 352, how many tens are there altogether?",
+          "answer": "35",
+          "predicts": {
+            "SUB-001": "correct",
+            "PV-001": "PV_DIGIT_FACE",
+            "FLU-001": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G4-T1-01-04"],
+        "difficulties": ["PV-001"]
+      },
+      "evidenceFor": [
+        "The same column swap in different subtractions needing regrouping, on different days; correct when no regrouping is needed."
+      ],
+      "evidenceAgainst": [
+        "Correct regrouping answers; wrong answers on subtractions with no regrouping (points to facts instead)."
+      ],
+      "strategies": [
+        {
+          "band": "intermediate",
+          "approach": "Subtract with base-ten blocks first, exchanging one ten for ten ones, then record the exchange in the column.",
+          "basis": "derived; not tested here"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Brown, J. S., & Burton, R. R. (1978). Diagnostic models for procedural bugs in basic mathematical skills. Cognitive Science, 2(2), 155-192.",
+          "doi": "10.1207/s15516709cog0202_4",
+          "access": "abstract",
+          "participants": "1300 school students; database of 20,000 test items (ages/grades not in abstract)",
+          "findingsRead": "Abstract: a diagnostic modelling system synthesises a deep-structure model of a student's bugs, aiming to explain WHY a student makes a mistake rather than just identifying it; uses procedural networks; can automatically diagnose student behaviour, generate 'diagnostic' tests and judge an exam's diagnostic quality; reports use in diagnosing 1300 students from 20,000 items.",
+          "limitations": "Abstract only; specific bugs (e.g. smaller-from-larger) and their frequencies not read here. Diagnosis success figures not seen. A second Crossref record with DOI 10.1016/s0364-0213(78)80004-4 exists for the same title (duplicate registration).",
+          "supports": "diagnosing why, not just what: procedural bug models (1,300 students)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Brown, J. S., & VanLehn, K. (1980). Repair theory: A generative theory of bugs in procedural skills. Cognitive Science, 4(4), 379-426.",
+          "doi": "10.1207/s15516709cog0404_3",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "Abstract: claims bugs can be derived by constrained problem solving ('repair') acting on incomplete procedures (deletions modelling incomplete learning and forgetting); generates observed bugs but not implausible 'star-bugs'; with additional hypotheses predicts bug frequency and stability and certain processing latencies.",
+          "limitations": "Abstract only; does not itself report classroom sample details in the abstract. Bug 'stability' predictions imply bugs may not be stable over time - details not read.",
+          "supports": "bugs as repairs to incomplete procedures",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": null,
+        "note": "Only asked once column subtraction with regrouping is taught (Grade 4 in the objectives listed).",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher"
+      }
+    },
+    {
+      "id": "DEC-001",
+      "title": "Decimal size judged by the number of digits",
+      "kind": "conceptual",
+      "underlyingReason": "The learner reads the digits after the comma as a whole number ('longer is larger': 0,25 > 0,5) or as a fraction with a bigger bottom number ('shorter is larger': 0,3 > 0,45). Related to whole-number thinking about fractions (FR-003).",
+      "grades": [6, 7],
+      "objectives": ["G6-T2-06-02", "G6-T2-06-03", "G7-T1-04-02"],
+      "relatedRegistryIds": ["FR-003"],
+      "manifestations": [
+        {
+          "example": "says 0,25 is bigger than 0,5",
+          "response": "DEC_LONGER_LARGER",
+          "basis": "stated in the source as a family ('whole number errors', Resnick et al. 1989 abstract); the example is the author's"
+        },
+        {
+          "example": "says 0,3 is bigger than 0,45",
+          "response": "DEC_SHORTER_LARGER",
+          "basis": "stated in the source as a family ('fraction errors', Resnick et al. 1989 abstract); the example is the author's"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "DEC-SHORTER",
+          "kind": "conceptual",
+          "why": "the opposite rule; a single comparison can fit either",
+          "separatedBy": ["dec-pair-longer-smaller", "dec-pair-longer-larger"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "dec-pair-longer-smaller",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "question": "Which is bigger: 0,25 or 0,5?",
+          "answer": "0,5",
+          "predicts": {
+            "DEC-001": "DEC_LONGER_LARGER",
+            "DEC-SHORTER": "correct"
+          }
+        },
+        {
+          "id": "dec-pair-longer-larger",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "question": "Which is bigger: 0,3 or 0,45?",
+          "answer": "0,45",
+          "predicts": {
+            "DEC-001": "correct",
+            "DEC-SHORTER": "DEC_SHORTER_LARGER"
+          }
+        },
+        {
+          "id": "dec-order-built",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "Write from smallest to biggest: 0,4; 0,35; 0,375",
+          "answer": "0,35; 0,375; 0,4",
+          "predicts": {
+            "DEC-001": "DEC_LONGER_LARGER",
+            "DEC-SHORTER": "DEC_SHORTER_LARGER"
+          }
+        },
+        {
+          "id": "dec-number-line",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "Mark 0,25 and 0,5 on a number line from 0 to 1",
+          "answer": "0,25 at a quarter, 0,5 at the middle",
+          "predicts": {
+            "DEC-001": "DEC_LONGER_LARGER",
+            "DEC-SHORTER": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G6-T2-06-03"],
+        "difficulties": ["PV-001"]
+      },
+      "evidenceFor": [
+        "Choices that follow the same rule across pairs where length and size disagree, including a constructed ordering."
+      ],
+      "evidenceAgainst": [
+        "Correct answers on pairs where the longer decimal is smaller; a right choice where length and size agree fits every view."
+      ],
+      "strategies": [
+        {
+          "band": "intermediate",
+          "approach": "Decimals as parts of the same whole (tenths and hundredths grids), and on a number line; compare by place value, not length.",
+          "basis": "derived; not tested here"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Resnick, L. B., Nesher, P., Leonard, F., Magone, M., Omanson, S., & Peled, I. (1989). Conceptual bases of arithmetic errors: The case of decimal fractions. Journal for Research in Mathematics Education, 20(1), 8-27.",
+          "doi": "10.5951/jresematheduc.20.1.0008",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "Abstract: major categories of errors appear consistently as children learn decimal fractions. 'Whole number errors' come from applying rules for interpreting multidigit integers; 'fraction errors' come from trying to interpret decimals as fractions. Different curriculum sequences influence which class of errors appears. Errors are a natural concomitant of integrating new material with established knowledge and are useful diagnostic tools.",
+          "limitations": "Abstract only; grades, N, item sets and the exact rules not read. The 'longer is larger'/'shorter is larger' labels are the caller's/agent's mapping onto 'whole number' and 'fraction' errors, not quoted from the abstract.",
+          "supports": "two error families in decimals, consistent as children learn",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Durkin, K., & Rittle-Johnson, B. (2015). Diagnosing misconceptions: Revealing changing decimal fraction knowledge. Learning and Instruction, 37, 21-29.",
+          "doi": "10.1016/j.learninstruc.2014.08.003",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Crossref has no abstract; sciencedirect returned 403 and linkinghub.elsevier.com is blocked. Content not read.",
+          "supports": "diagnosing changing decimal misconceptions (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Pierce, R., Steinle, V., Stacey, K., & Widjaja, W. (2008). Understanding decimal numbers: A foundation for correct calculations. International Journal of Nursing Education Scholarship, 5.",
+          "doi": "10.2202/1548-923x.1439",
+          "access": "abstract",
+          "participants": "Nursing students (adults)",
+          "findingsRead": "Abstract: a significant minority of nursing students had inadequate understanding of decimal numbers; a 'well-researched, time-efficient diagnostic instrument' identified them; remedial intervention gave significant improvement on a delayed post-test.",
+          "limitations": "Adults, not children. Abstract only. Included because Steinle & Stacey's school studies (mostly MERGA conference papers / theses) were not found in Crossref.",
+          "supports": "a diagnostic decimal test; adults, not children (applicability limited)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": null,
+        "note": "Only asked once decimal comparison is taught (Grade 6 in the objectives listed).",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher"
+      },
+      "sameIdeaElsewhere": [
+        {
+          "id": "FR-003",
+          "why": "whole-number thinking about fractions (registry, MTL-owned): the same 'bigger digits, bigger number' reading in another topic"
+        },
+        {
+          "id": "PV-001",
+          "why": "place value to the right of the comma; listed as a prerequisite as well"
+        }
+      ]
+    },
+    {
+      "id": "OP-001",
+      "title": "'Multiplying makes bigger, dividing makes smaller' when choosing the operation",
+      "kind": "conceptual",
+      "underlyingReason": "The learner keeps the whole-number models of multiplication (repeated addition) and division (sharing), so with a fraction or decimal less than 1 they pick the operation whose result 'should' be bigger or smaller.",
+      "grades": [6, 7],
+      "objectives": ["G6-T2-05-04", "G7-T1-03-03", "G7-T1-04-06"],
+      "manifestations": [
+        {
+          "example": "1 kg costs R40. What does 0,5 kg cost? Divides 0,5 by 40, or 40 by 0,5",
+          "response": "OP_DIVIDES_FOR_SMALLER",
+          "basis": "derived from Fischbein et al. 1985 (abstract: decimal operators violate the model)"
+        },
+        {
+          "example": "asked for a number that makes 40 x [ ] smaller than 40, says it cannot be done or writes a whole number",
+          "response": "OP_NO_SMALLER_PRODUCT",
+          "basis": "derived by the author from the same belief; to be tried with learners"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "LANG-001",
+          "kind": "language",
+          "why": "the story is not understood, so any operation is tried (a learner who cannot read the story is expected to miss the whole-number version too: the author's design)",
+          "separatedBy": ["op-same-story-whole", "op-make-smaller"]
+        },
+        {
+          "id": "WP-001",
+          "kind": "language",
+          "why": "keyword choice ('of', 'each') rather than the size belief",
+          "separatedBy": ["op-make-smaller", "op-predict-size"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "op-price-half",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "high",
+          "question": "1 kg of apples costs R40. How much does 0,5 kg cost? Write the calculation.",
+          "answer": "40 x 0,5 = 20",
+          "predicts": {
+            "OP-001": "OP_DIVIDES_FOR_SMALLER",
+            "LANG-001": "any",
+            "WP-001": "any"
+          }
+        },
+        {
+          "id": "op-same-story-whole",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "high",
+          "question": "1 kg of apples costs R40. How much do 3 kg cost? Write the calculation.",
+          "answer": "40 x 3 = 120",
+          "predicts": {
+            "OP-001": "correct",
+            "LANG-001": "other-wrong",
+            "WP-001": "correct"
+          }
+        },
+        {
+          "id": "op-make-smaller",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "Write a number in the box so that the answer is smaller than 40: 40 x [ ]",
+          "answer": "any number between 0 and 1, e.g. 0,5",
+          "predicts": {
+            "OP-001": "OP_NO_SMALLER_PRODUCT",
+            "LANG-001": "correct",
+            "WP-001": "correct"
+          }
+        },
+        {
+          "id": "op-predict-size",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "low",
+          "question": "Without working it out: is 40 x 0,5 bigger or smaller than 40?",
+          "answer": "smaller",
+          "predicts": {
+            "OP-001": "OP_SAYS_BIGGER",
+            "LANG-001": "correct",
+            "WP-001": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G6-T2-05-04"],
+        "difficulties": ["DEC-001"]
+      },
+      "evidenceFor": [
+        "Correct operation with whole numbers in the same story, wrong only when the number is below 1."
+      ],
+      "evidenceAgainst": [
+        "Wrong operation even with whole numbers in the same story (points to reading the story instead)."
+      ],
+      "strategies": [
+        {
+          "band": "senior",
+          "approach": "Keep the story, change only the number (3 kg, 2 kg, 1 kg, 0,5 kg) and estimate first; a double number line for price and mass.",
+          "basis": "derived from Fischbein et al. 1985 and Bell, Swan & Taylor 1981 (record only)"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Fischbein, E., Deri, M., Nello, M. S., & Marino, M. S. (1985). The role of implicit models in solving verbal problems in multiplication and division. Journal for Research in Mathematics Education, 16(1), 3-17.",
+          "doi": "10.5951/jresematheduc.16.1.0003",
+          "access": "abstract",
+          "participants": "623 pupils, Grades 5, 7 and 9, 13 schools",
+          "findingsRead": "Abstract: operations assumed to stay attached to primitive tacit models even after formal training - repeated addition for multiplication; partitive and quotative for division. When numbers violated the model's constraints (e.g. a decimal operator) this was a particular source of difficulty at all three grades. Findings seemed to confirm the impact of the repeated-addition model (multiplication) and the partitive model (division); the quotative model influenced choices only in Grade 9.",
+          "limitations": "Abstract only; item-level data not read. Italian pupils, 1980s; operation choice only (no computation). The phrase 'multiplication makes bigger' is a common summary, not quoted from the abstract.",
+          "supports": "implicit models of operations persist after teaching (623 pupils, Grades 5, 7, 9, Italy)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Bell, A., Swan, M., & Taylor, G. (1981). Choice of operation in verbal problems with decimal numbers. Educational Studies in Mathematics, 12(4), 399-420.",
+          "doi": "10.1007/bf00308139",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "No abstract in Crossref; Springer page returned a bot challenge. Content not read.",
+          "supports": "operation choice with decimals (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": null,
+        "note": "Only asked once multiplying by decimals or fractions below 1 is taught.",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher"
+      },
+      "sameIdeaElsewhere": [
+        {
+          "id": "DEC-001",
+          "why": "the size of a decimal below 1 must be secure before 'multiplying makes bigger' can be challenged"
+        }
+      ]
+    },
+    {
+      "id": "WP-001",
+      "title": "Comparison language in word problems ('how many more', 'fewer than')",
+      "kind": "language",
+      "underlyingReason": "The learner understands the numbers but not the comparison sentence, so they give one of the numbers or add them. This is about the mathematical language of comparing, which differs from the everyday language of the question.",
+      "grades": [1, 2, 3, 4],
+      "objectives": ["G1-T1-02-02", "G1-T1-05-03", "G3-T1-07-01"],
+      "manifestations": [
+        {
+          "example": "'There are 5 birds and 3 worms. How many more birds than worms?' answers 5",
+          "response": "WP_GIVES_LARGER",
+          "basis": "stated in the source (Riley, Greeno & Heller 1983 report: the larger number, or both numbers)"
+        },
+        {
+          "example": "answers 8 (adds them)",
+          "response": "WP_ADDS_BOTH",
+          "basis": "stated in the source (as above)"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "LANG-001",
+          "kind": "language",
+          "why": "the language of the question in general (LoLT), not comparison language",
+          "separatedBy": ["wp-more-read-aloud"]
+        },
+        {
+          "id": "FLU-001",
+          "kind": "fluency",
+          "why": "the subtraction itself",
+          "separatedBy": ["wp-bare-subtraction"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "wp-how-many-more",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "high",
+          "question": "There are 5 birds and 3 worms. How many more birds than worms?",
+          "answer": "2",
+          "predicts": {
+            "WP-001": "WP_GIVES_LARGER",
+            "LANG-001": "any",
+            "FLU-001": "correct"
+          }
+        },
+        {
+          "id": "wp-wont-get",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "high",
+          "question": "There are 5 birds and 3 worms. Each bird wants a worm. How many birds won't get a worm?",
+          "answer": "2",
+          "predicts": {
+            "WP-001": "correct",
+            "LANG-001": "any",
+            "FLU-001": "correct"
+          }
+        },
+        {
+          "id": "wp-bare-subtraction",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "5 - 3",
+          "answer": "2",
+          "predicts": {
+            "WP-001": "correct",
+            "LANG-001": "correct",
+            "FLU-001": "other-wrong"
+          }
+        },
+        {
+          "id": "wp-more-read-aloud",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "(Pictures of 6 dogs and 4 bones; the question is read aloud.) How many more dogs than bones?",
+          "answer": "2",
+          "predicts": {
+            "WP-001": "WP_GIVES_LARGER",
+            "LANG-001": "correct",
+            "FLU-001": "correct"
+          }
+        },
+        {
+          "id": "wp-fewer-picture",
+          "grade": 2,
+          "form": "tap",
+          "languageLoad": "high",
+          "question": "Picture: 7 red cars, 4 blue cars. How many fewer blue cars than red cars?",
+          "answer": "3",
+          "predicts": {
+            "WP-001": "WP_GIVES_LARGER",
+            "LANG-001": "any",
+            "FLU-001": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G1-T1-05-03"],
+        "difficulties": []
+      },
+      "evidenceFor": [
+        "Wrong on 'how many more / fewer' wording but right on the 'won't get' wording of the same numbers (Riley et al. report this contrast)."
+      ],
+      "evidenceAgainst": [
+        "Right on comparison wording; wrong on both wordings (points to general language or the subtraction)."
+      ],
+      "strategies": [
+        {
+          "band": "foundation",
+          "approach": "Match the two rows one to one and point to the extra ones; then the comparison sentence; then a bar model.",
+          "basis": "derived from Riley, Greeno & Heller 1983 and the IES 2009 guide's problem-structure recommendation (rated Strong there)"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Riley, M. S., Greeno, J. G. & Heller, J. I. (1983). Development of children's problem-solving ability in arithmetic. In H. P. Ginsburg (Ed.), The Development of Mathematical Thinking (pp. 153-196). New York: Academic Press. Read as ERIC ED 252 410 (LRDC report 1984/37, 47 pp.), whose page headers carry the chapter pages (e.g. 163, 172, 184).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "Review chapter. Tables it reports: Riley (1981) K-Grade 3 children solving with objects (n per grade not stated in the passages read); Carpenter, Hiebert & Moser (1981) first-graders; Hudson (1980) 12 nursery-school, 24 kindergarten and 28 first-grade children.",
+          "findingsRead": "Problems needing the same operation differ greatly in difficulty by semantic structure; compare problems (and combine with unknown part) are harder than change problems. Table 4.5 (from Riley 1981): compare(1) correct with objects .17 K, .28 Gr1, .85 Gr2, 1.00 Gr3; compare(6) (referent unknown, the 'inconsistent' kind) .00, .06, .35, .75. Table 4.4 (Carpenter et al. 1981) first-graders: compare(1) .81 but compare(3) .28. Hudson (1980), reported here: 'How many more birds than worms?' answered consistently correctly by .17 nursery, .25 K, .64 Gr1, but 'How many birds won't get a worm?' by .83, .96, 1.00; most frequent wrong answer was the number in the larger set, or both set sizes. Authors conclude children do have a matching procedure; the difficulty is understanding the comparative question. Carpenter (1980) as reported: after instruction compare(1) became easy (.67/.74) but compare(3) stayed hard (.28/.46); errors were first 'one of the givens', later 'wrong operation'.",
+          "limitations": "US children, early 1980s, English only; small samples; much is secondary reporting of other studies; with-objects administration (read aloud).",
+          "supports": "compare problems are much harder than change problems; 'won't get' wording much easier (full text, ERIC ED252410)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Carpenter, T. P. & Moser, J. M. (1984). The acquisition of addition and subtraction concepts in grades one through three. Journal for Research in Mathematics Education, 15(3), 179-202.",
+          "doi": "10.5951/jresematheduc.15.3.0179",
+          "access": "abstract",
+          "participants": "88 children followed from Grade 1 to Grade 3 (abstract).",
+          "findingsRead": "Children solved the problems with a variety of modelling and counting strategies even before formal instruction; invented strategies persisted after years of instruction; four levels of problem-solving ability, the first relying on modelling with physical objects, gradually replaced by counting strategies; results at variance with aspects of the Briars & Larkin and Riley, Greeno & Heller models (abstract only).",
+          "limitations": "Only the abstract read; compare-problem specific results not read.",
+          "supports": "88 children followed Grades 1-3; strategies by problem type",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Gersten, R., Beckmann, S., Clarke, B., Foegen, A., Marsh, L., Star, J. R. & Witzel, B. (2009). Assisting students struggling with mathematics: Response to Intervention (RtI) for elementary and middle schools (NCEE 2009-4060). IES What Works Clearinghouse practice guide. [SECONDARY synthesis, not an original study]",
+          "doi": null,
+          "access": "full-text",
+          "participants": "Synthesis of intervention studies for students with mathematics difficulties.",
+          "findingsRead": "Recommendation 4 rated 'Level of evidence: Strong' (pp. 26-28): teach the structure of problem types (change problems with a time element; compare problems with no time element, unknown difference/compared amount/referent), how to categorise problems by structure, and to see past superficial changes (format, key vocabulary such as half/one-half/½, irrelevant information). Companion guide Woodward et al. (2012) NCEE 2012-4055 p. 7 (https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/MPS_PG_043012.pdf, read) describes problem solving as not 'the execution of memorized rules or shortcuts, such as using key words'.",
+          "limitations": "Secondary; US intervention studies, mostly students with difficulties; not original evidence about the keyword strategy itself.",
+          "supports": "teach problem structure (IES 2009 practice guide; Strong evidence rating; full text)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Lewis, A. B. & Mayer, R. E. (1987). Students' miscomprehension of relational statements in arithmetic word problems. Journal of Educational Psychology, 79(4), 363-371.",
+          "doi": "10.1037/0022-0663.79.4.363",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Not read; bibliographic data only (Crossref has no abstract).",
+          "supports": "miscomprehension of relational statements (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": 1,
+        "note": "Comparison sentences are among the harder problem types for young children; in Grade 1 an error is part of learning.",
+        "basis": "derived from Riley, Greeno & Heller 1983 (full text, Table 4.5 from Riley 1981: compare problems with objects .28 correct in Grade 1, .85 in Grade 2, a US sample)"
+      },
+      "sameIdeaElsewhere": [
+        {
+          "id": "EQ-001",
+          "why": "both read a relation ('more than', 'is the same as') as an instruction to calculate"
+        }
+      ]
+    },
+    {
+      "id": "CNT-001",
+      "title": "Counting without the last number telling 'how many'",
+      "kind": "missing-prerequisite",
+      "underlyingReason": "The learner can say the counting words and point, but does not yet treat the last number said as the size of the set, so after counting they count again or give another number when asked 'how many?'.",
+      "grades": [1, 2],
+      "objectives": ["G1-T1-03-01", "G1-T2-03-01", "G2-T1-03-01"],
+      "manifestations": [
+        {
+          "example": "counts 6 blocks correctly, then asked 'how many?' counts again or says another number",
+          "response": "CNT_RECOUNTS",
+          "basis": "derived by the author (Gelman & Gallistel 1978 and Sarnecka & Carey 2008 were reached as records only)"
+        },
+        {
+          "example": "'give me 5' grabs a handful",
+          "response": "CNT_GIVES_HANDFUL",
+          "basis": "derived by the author"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "CNT-ONE-TO-ONE",
+          "kind": "procedural",
+          "why": "skips or double-counts objects (the counting itself, not cardinality)",
+          "separatedBy": ["cnt-how-many-after"]
+        },
+        {
+          "id": "LANG-001",
+          "kind": "language",
+          "why": "the counting words in the language of the question",
+          "separatedBy": ["cnt-give-me"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "cnt-how-many-after",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "Count the 6 blocks. How many blocks are there?",
+          "answer": "6",
+          "predicts": {
+            "CNT-001": "CNT_RECOUNTS",
+            "CNT-ONE-TO-ONE": "other-wrong",
+            "LANG-001": "correct"
+          }
+        },
+        {
+          "id": "cnt-give-me",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "Drag 5 apples into the basket (or tap to place).",
+          "answer": "5",
+          "predicts": {
+            "CNT-001": "CNT_GIVES_HANDFUL",
+            "CNT-ONE-TO-ONE": "other-wrong",
+            "LANG-001": "correct"
+          }
+        },
+        {
+          "id": "cnt-moved-objects",
+          "grade": 1,
+          "form": "tap",
+          "languageLoad": "low",
+          "question": "The same 6 blocks are spread out. How many now?",
+          "answer": "6",
+          "predicts": {
+            "CNT-001": "CNT_RECOUNTS",
+            "CNT-ONE-TO-ONE": "any",
+            "LANG-001": "correct"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": [],
+        "difficulties": []
+      },
+      "evidenceFor": [
+        "Counts correctly but cannot say or give 'how many' afterwards, on different days, with objects the learner moves."
+      ],
+      "evidenceAgainst": ["Gives a counted set correctly; answers 'how many' without recounting."],
+      "strategies": [
+        {
+          "band": "foundation",
+          "approach": "Count, then stop and say 'so there are 6'; give-me tasks; small sets seen at a glance (subitising) before counting.",
+          "basis": "derived; not tested here"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Gelman, R. & Gallistel, C. R. (1978). The Child's Understanding of Number. Cambridge, MA: Harvard University Press. (Crossref lists a 1986 reissue, doi 10.4159/9780674037533; a 1980 Science review by R. Sternberg confirms 1978, Harvard, xvi + 260 pp.)",
+          "doi": "10.4159/9780674037533",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Not read.",
+          "supports": "counting principles, including cardinality (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Sarnecka, B. W. & Carey, S. (2008). How counting represents number: What children must learn and when they learn it. Cognition, 108(3), 662-674.",
+          "doi": "10.1016/j.cognition.2008.05.007",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Not read.",
+          "supports": "what children must learn for counting to represent number (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Fuson, K. C. (1988). Children's Counting and Concepts of Number. New York: Springer (Springer Series in Cognitive Development).",
+          "doi": "10.1007/978-1-4612-3754-9",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Not read.",
+          "supports": "children's counting and number concepts (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": 1,
+        "note": "Cardinality is still being learnt by many children at the start of school; in Grade 1 it is taught, not flagged.",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher (Sarnecka & Carey 2008 reached as a record only)"
+      }
+    },
+    {
+      "id": "FLU-001",
+      "title": "Basic facts worked out by counting, slowly and with off-by-one errors",
+      "kind": "fluency",
+      "underlyingReason": "The learner understands what addition and subtraction mean but still counts every fact out, so answers are slow and often one away from right. This is not a misunderstanding: the teaching response is practice with strategies, not re-teaching the concept.",
+      "grades": [1, 2, 3, 4],
+      "objectives": ["G1-T1-08-02", "G3-T1-02-03", "G3-T1-02-06"],
+      "manifestations": [
+        {
+          "example": "8 + 5 = 12 or 14",
+          "response": "FLU_OFF_BY_ONE",
+          "basis": "derived by the author (counting-on errors); not stated in the abstracts read"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "CNT-001",
+          "kind": "missing-prerequisite",
+          "why": "the counting itself is not secure",
+          "separatedBy": ["flu-count-on-objects"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "flu-near-double",
+          "grade": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "8 + 5",
+          "answer": "13",
+          "predicts": {
+            "FLU-001": "FLU_OFF_BY_ONE",
+            "CNT-001": "other-wrong"
+          }
+        },
+        {
+          "id": "flu-bond-ten",
+          "grade": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "7 + __ = 10",
+          "answer": "3",
+          "predicts": {
+            "FLU-001": "FLU_OFF_BY_ONE",
+            "CNT-001": "other-wrong"
+          }
+        },
+        {
+          "id": "flu-count-on-objects",
+          "grade": 1,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "There are 8 counters. Put 5 more. How many now?",
+          "answer": "13",
+          "predicts": {
+            "FLU-001": "correct",
+            "CNT-001": "other-wrong"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G1-T1-08-02"],
+        "difficulties": ["CNT-001"]
+      },
+      "evidenceFor": [
+        "Off-by-one answers on bare facts while object-supported versions are right."
+      ],
+      "evidenceAgainst": [
+        "Accurate bare facts. Time taken is NOT used: Wraggies does not read speed as evidence (framework 3.5)."
+      ],
+      "strategies": [
+        {
+          "band": "foundation",
+          "approach": "Derived-fact strategies (doubles, make ten) and short, varied practice spread over days.",
+          "basis": "derived from Baroody 2006 (abstract: what teachers can do; specifics not read)"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Baroody, A. J. (2006). Why children have difficulties mastering the basic number combinations and how to help them. Teaching Children Mathematics, 13(1), 22-31.",
+          "doi": "10.5951/tcm.13.1.0022",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "Abstract (one sentence): how children learn the basic addition and subtraction facts, why many have difficulty mastering them, and what teachers can do to prevent or overcome these difficulties. No specific findings are in the abstract.",
+          "limitations": "Only the one-sentence abstract read; arguments not seen. Not an empirical study.",
+          "supports": "why children struggle to master basic combinations and how to help (abstract only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Siegler, R. S. (1987). The perils of averaging data over strategies: An example from children's addition. Journal of Experimental Psychology: General, 116(3), 250-264.",
+          "doi": "10.1037/0096-3445.116.3.250",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Metadata only; psycnet returned 403. Added as a findable Siegler alternative; content not read.",
+          "supports": "children use several strategies for the same facts (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "doNotInfer": "Geary 2004 (reviewed by the research agent) discusses learning disabilities. Wraggies never infers any disability or condition from fact errors or speed.",
+      "development": {
+        "stillDevelopingUntilGrade": 2,
+        "note": "Counting out facts is a normal strategy in Grades 1 and 2; it becomes a concern only when it stays.",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher"
+      }
+    },
+    {
+      "id": "MEAS-001",
+      "title": "Reading a ruler by counting marks or starting at 1",
+      "kind": "procedural",
+      "underlyingReason": "The learner reads the number at the end of the object instead of the distance from the start, so an object not placed at 0 is misread. It can rest on not yet seeing length as repeated equal units (unit iteration).",
+      "grades": [3, 4, 5],
+      "objectives": ["G3-T1-12-05", "G4-T4-02-01", "G4-T4-02-02"],
+      "manifestations": [
+        {
+          "example": "a pencil from 2 cm to 7 cm is read as 7 cm",
+          "response": "MEAS_READS_END",
+          "basis": "derived by the author (Solomon et al. 2015, the broken-ruler study, was reached as a record only)"
+        },
+        {
+          "example": "counts the marks, not the spaces: 6 cm",
+          "response": "MEAS_COUNTS_MARKS",
+          "basis": "derived by the author"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "MEAS-UNITS",
+          "kind": "missing-prerequisite",
+          "why": "does not yet see length as equal units laid end to end",
+          "separatedBy": ["meas-paper-clips"]
+        }
+      ],
+      "probes": [
+        {
+          "id": "meas-from-zero",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "The pencil starts at 0 and ends at 5. How long is it?",
+          "answer": "5 cm",
+          "predicts": {
+            "MEAS-001": "correct",
+            "MEAS-UNITS": "correct"
+          }
+        },
+        {
+          "id": "meas-shifted",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "The pencil starts at 2 and ends at 7. How long is it?",
+          "answer": "5 cm",
+          "predicts": {
+            "MEAS-001": "MEAS_READS_END",
+            "MEAS-UNITS": "MEAS_COUNTS_MARKS"
+          }
+        },
+        {
+          "id": "meas-shifted-ribbon",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "The ribbon starts at 3 and ends at 9. How long is it?",
+          "answer": "6 cm",
+          "predicts": {
+            "MEAS-001": "MEAS_READS_END",
+            "MEAS-UNITS": "MEAS_COUNTS_MARKS"
+          }
+        },
+        {
+          "id": "meas-paper-clips",
+          "grade": 3,
+          "form": "constructed",
+          "languageLoad": "low",
+          "question": "How many paper clips long is the ribbon? (clips with gaps between them shown)",
+          "answer": "the gaps do not count",
+          "quarantined": "Incomplete: the question has no picture and no numbers, so the answer key cannot be a number. Kept out of use until the picture and lengths are written and validated.",
+          "predicts": {
+            "MEAS-001": "correct",
+            "MEAS-UNITS": "MEAS_COUNTS_GAPS"
+          }
+        }
+      ],
+      "prerequisites": {
+        "objectives": ["G2-T1-10-02"],
+        "difficulties": []
+      },
+      "evidenceFor": [
+        "Right from 0, wrong (reading the end) when the object starts elsewhere, on different objects and days."
+      ],
+      "evidenceAgainst": ["Right on shifted objects."],
+      "strategies": [
+        {
+          "band": "foundation",
+          "approach": "Measure with equal units laid end to end, then a ruler as numbered units; count spaces, not marks; a 'broken' ruler.",
+          "basis": "derived from Kamii & Clark 1997 (abstract: unit iteration mostly by Grade 4)"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Kamii, C. & Clark, F. B. (1997). Measurement of length: The need for a better approach to teaching. School Science and Mathematics, 97(3), 116-121.",
+          "doi": "10.1111/j.1949-8594.1997.tb17354.x",
+          "access": "abstract",
+          "participants": "383 children in Grades 1-5, individually interviewed.",
+          "findingsRead": "Most children (72%) construct transitive reasoning by Grade 2 and most (76%) construct unit iteration out of transitive reasoning by Grade 4; the article argues traditional instruction explains poor NAEP measurement results and suggests teaching through problems (abstract).",
+          "limitations": "Abstract only; does not mention rulers starting at 1 in the abstract.",
+          "supports": "unit iteration constructed by most children by Grade 4 (383 children, Grades 1-5, interviews)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Solomon, T. L., Vasilyeva, M., Huttenlocher, J. & Levine, S. C. (2015). Minding the gap: Children's difficulty conceptualizing spatial intervals as linear measurement units. Developmental Psychology, 51(11), 1564-1573.",
+          "doi": "10.1037/a0039707",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Not read.",
+          "supports": "children's difficulty with shifted objects on a ruler (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": 3,
+        "note": "Unit iteration is constructed by most children by Grade 4, so in Grade 3 a misread ruler is part of learning.",
+        "basis": "derived from Kamii & Clark 1997 (abstract: unit iteration mostly by Grade 4)"
+      }
+    },
+    {
+      "id": "LANG-001",
+      "title": "The language of the question, not the mathematics",
+      "kind": "language",
+      "underlyingReason": "The learner can do the mathematics but the question's wording, in the language of learning and teaching, stops them. In South Africa many children change their language of learning in Grade 4. This is a language difficulty, never a judgement of ability.",
+      "grades": [1, 2, 3, 4, 5, 6, 7],
+      "objectives": [],
+      "manifestations": [
+        {
+          "example": "wrong on a wordy question, right on the same maths shown with a picture or read aloud",
+          "response": "LANG_WORDY_ONLY",
+          "basis": "derived by the author from the SA sources (abstracts)"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "id": "WP-001",
+          "kind": "language",
+          "why": "only comparison language, not the language in general",
+          "separatedBy": ["wp-wont-get"]
+        }
+      ],
+      "probes": [],
+      "probeRule": "Every probe in the taxonomy carries a reading load. The reader adds this explanation to every difficulty: it predicts right answers on low-reading probes, so a wrong answer on a low-reading probe separates the maths from the language.",
+      "prerequisites": {
+        "objectives": [],
+        "difficulties": []
+      },
+      "evidenceFor": [
+        "Wrong on high-reading questions, right on low-reading questions of the same maths."
+      ],
+      "evidenceAgainst": ["Wrong on low-reading questions too."],
+      "strategies": [
+        {
+          "band": "all",
+          "approach": "Offer Read to me; picture-first instructions; the same maths with fewer words; key words in both languages (EN/AF).",
+          "basis": "derived from Setati, Molefe & Langa 2008 (abstract: home language as a resource); Wraggies offers English and Afrikaans only"
+        }
+      ],
+      "sources": [
+        {
+          "citation": "Robertson, S.-A. & Graven, M. (2020). Language as an including or excluding factor in mathematics teaching and learning. Mathematics Education Research Journal, 32(1), 77-101 (online 10 Dec 2019).",
+          "doi": "10.1007/s13394-019-00302-0",
+          "access": "abstract",
+          "participants": "Empirical data from two South African Grade 4 mathematics classrooms (numbers not in abstract).",
+          "findingsRead": "Abstract: by Grade 4 English is 'overwhelmingly the chosen language of learning and teaching'; the authors link this choice to poor performance on national and international assessments and argue for sustained bilingual and biliterate opportunities; Grade 4 classroom data illustrate sense-making challenges for students and teachers.",
+          "limitations": "Position paper, not a causal study; only abstract read.",
+          "supports": "Grade 4 English as LoLT and its link to performance (two SA Grade 4 classrooms)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Setati, M. (2008). Access to mathematics versus access to the language of power: the struggle in multilingual mathematics classrooms. South African Journal of Education, 28(1), 103-116.",
+          "doi": "10.15700/saje.v28n1a150",
+          "access": "abstract",
+          "participants": null,
+          "findingsRead": "Abstract: those who position themselves in relation to English focus on access to social goods and argue for English as LoLT; learners who position themselves in relation to mathematics (epistemological access) show more contradictory views, including support for home languages as LoLT.",
+          "limitations": "About attitudes and positioning, not learning outcomes; grades not stated in abstract.",
+          "supports": "access to mathematics versus access to English (SA)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Setati, M., Molefe, T. & Langa, M. (2008). Using language as a transparent resource in the teaching and learning of mathematics in a Grade 11 multilingual classroom. Pythagoras, 67 (page range not given by Crossref).",
+          "doi": "10.4102/pythagoras.v0i67.70",
+          "access": "abstract",
+          "participants": "One Grade 11 class (lesson observations and learner interviews).",
+          "findingsRead": "Abstract: argues for deliberate, proactive, strategic use of learners' home languages as a transparent resource so learners access maths without losing access to English.",
+          "limitations": "Grade 11, not primary; one class.",
+          "supports": "home language as a transparent resource (one Grade 11 class)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        },
+        {
+          "citation": "Setati, M. & Adler, J. (2000). Between languages and discourses: Language practices in primary multilingual mathematics classrooms in South Africa. Educational Studies in Mathematics, 43(3), 243-269.",
+          "doi": "10.1023/A:1011996002062",
+          "access": "publisher-record",
+          "participants": null,
+          "findingsRead": null,
+          "limitations": "Not read; Crossref has no abstract.",
+          "supports": "language practices in multilingual primary classrooms (record only)",
+          "checkedBy": "ai-agent",
+          "humanVerified": false
+        }
+      ],
+      "development": {
+        "stillDevelopingUntilGrade": null,
+        "note": "A language difficulty is never a developmental judgement; it depends on the language of the question.",
+        "basis": "author's judgement (internal teaching specialist); to be checked by a teacher"
+      }
+    }
+  ]
+}

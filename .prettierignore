@@ -24,3 +24,9 @@ data/simulation/hidden/teach-*.json
 src/teaching/scene-library.json
 # Built by scripts/curriculum/build-maths-skill-map.ts; a test checks it matches the builder (MIF1).
 data/curriculum/skill-map/maths-skill-map.json
+# MIF2 permanent held-out records: byte-exact, checksummed in records.sha256; never reformat.
+data/simulation/difficulty/heldout-cases-*.json
+data/simulation/difficulty/heldout-4-brief.md
+data/simulation/difficulty/results/
+data/simulation/difficulty/adjudication/
+data/simulation/difficulty/development/

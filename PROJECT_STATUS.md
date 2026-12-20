@@ -75,6 +75,22 @@ research basis: framework section 6.5; review findings and outcomes:
 `docs/review/mif12-review-passes.md`. AI review only: no teacher has reviewed it. Nothing new is
 switched on in production.
 
+**MIF2 difficulty reader (committed 20 December 2026; inactive, simulation only, waiting for founder review):**
+a draft taxonomy of 10 maths difficulties with 35 diagnostic questions (34 in use, 1 quarantined; an
+initial implementation, not Grades 1-7 coverage) in `data/curriculum/difficulties/maths-difficulty-taxonomy.json`; a reader
+(`src/teaching/difficulty/`) giving no conclusion, possible, likely, persistent, resolved or not supported,
+never a confirmed cause or a condition; an inactive language contrast module (`contrast.ts`, no validated
+contrast sets yet); the permanent diagnostic question validation standard
+(`docs/standards/diagnostic-question-validation.md`; no question has passed all five checks yet, so all
+are provisional). The reader is frozen (freeze r1) and was run once on a fresh, independently written
+set 4: 27/34 against the literal policy, 20/34 against the author's teacher judgement. **No provisional
+target (precision 95%, recall 85%, false positives 5%, uncertainty 95%) is met.** All held-out results and
+adjudications are permanent and checksummed (`data/simulation/difficulty/`); later scores are development
+results. An independent AI review found logic defects in the frozen reader, recorded with failing inputs
+and proposed as freeze r2 (`docs/review/mif2-review-passes.md`, open question 194). Framework section 10;
+open questions 191-194. AI-checked on synthetic cases only: no teacher review, no real learners, nothing
+read by the app.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

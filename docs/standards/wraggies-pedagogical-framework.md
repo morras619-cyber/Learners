@@ -807,3 +807,392 @@ Resolved by the founder on 20 December 2026 and no longer open: principle 2 (und
 procedure develop together); principles 11-14; Grade 1 reading and Grade 4 language (presentation
 profiles, section 3.5: defaults, not limits); importing the Grade 1-3 PREVIOUS KNOWLEDGE rows
 (section 4).
+
+## 10. Understanding where understanding breaks down (MIF2, inactive)
+
+Status: simulation only. The difficulty reader is not connected to any child screen, parent page
+or teaching decision. All results below are AI-checked on simulated, AI-written cases. None of it
+is teacher-reviewed or evidence from real learners.
+
+### 10.1 What the reader does
+
+For each difficulty in the draft taxonomy (`data/curriculum/difficulties/`), the reader looks at
+the child's first, independent answers to the taxonomy's diagnostic questions ("probes"). For
+each difficulty it says one of:
+
+- **no conclusion**;
+- **possible** (a working hypothesis);
+- **likely**;
+- **persistent**;
+- **resolved**;
+- **not supported**.
+
+It also says which rival explanations are not yet ruled out and which question would separate
+them next. It never confirms a cause (`confirmed: false` always). It never infers a medical or
+psychological condition.
+
+The 10 difficulties and 35 diagnostic questions (34 in use, 1 quarantined) are the **initial implementation**, not
+Grades 1-7 coverage (founder, 20 December 2026).
+
+### 10.2 Evidence policy (proposed Wraggies policy, for founder and teacher review)
+
+Proposed after the blinded adjudication (10.4). These are general rules, not fixes for individual
+cases. The numbers in them (2 answers, 2 days, 3 days, "at least half", 3 right answers, the tap
+weight 2/3) were chosen during development. They are proposals for the founder to approve or
+change, not established rules (open question 191).
+
+- Only a first, independent answer counts. A wrong fitting answer straight after teaching still
+  counts as evidence for the difficulty. A right one never counts against it and never resolves it
+  (MIF1.2).
+- One fitting answer is "no conclusion". Fitting answers that weigh 2 (taps count 2/3), on
+  different questions, make "possible", even in one sitting.
+- "Likely" also needs every rival explanation to be separated; while answers conflict between
+  rivals, the stage stays at "possible".
+- "Likely" needs fitting answers on 2 different days. One sitting never makes a pattern.
+- "Persistent" needs 3 different days.
+- A wrong answer that a dependent difficulty predicts equally well is evidence for neither. For
+  example, a subtraction swap is not place-value evidence.
+- A difficulty that rests on another is a consequence of it, not a rival.
+- One fitting answer that never became a working hypothesis is set aside ("not supported") only
+  by the bar a pattern needs: right answers to targeted questions on 2 different days, one
+  constructed, weighing more than what fitted. Right straight after teaching never counts
+  (adjudication 3).
+- With no fitting answer at all, 2 right answers to targeted questions, one constructed, give "not
+  supported" even in one sitting. This is a lower bar than the one above and is an open question
+  (191).
+- An established pattern is "resolved" only when the evidence since its last fitting answer is
+  good enough in four ways: independence (own first answers only, never straight after
+  teaching), quantity and quality (3 right answers to targeted questions, one constructed),
+  persistence (more than one day) and diversity (at least 2 different questions, not one
+  question with new numbers). Adjudicator 3 would accept 2 answers; we keep 3 because a premature
+  "resolved" is the worse error, and the threshold is never lowered to improve a score (founder,
+  MIF2 review). Open question for teacher review.
+- Contradictory evidence weakens without deleting. A wrong answer on one of the difficulty's own
+  questions where it predicts a right answer is something it does not explain (for example the
+  wording). While such answers weigh at least half as much as the fitting ones, the stage is
+  capped at "possible"; the fitting answers stay counted and visible. Another difficulty's
+  questions never contradict it, so two difficulties at once do not cancel each other.
+- Answers to questions above the child's grade are not difficulty evidence: they show what has
+  not been taught yet. They are counted separately and kept out of the stage.
+- A question with an incomplete key, picture or numbers is quarantined: never read, never
+  proposed.
+- Taps count for 2/3 of a constructed answer.
+- Questions above the child's grade are never proposed. Where the taxonomy marks a pattern as
+  normal development for the grade, teaching stays provisional.
+
+Open question: do two consecutive days count as "over time"?
+
+### 10.3 Held-out results, recorded permanently
+
+- **Held-out set 1** (23 expected outcomes, written by a separate agent against an earlier
+  contract). First and only clean run: **14/23 agree**. This result stands and is not replaced
+  by later numbers. After the post-run changes the same set gives 16/23. That is a development
+  number, because the set had then informed the design.
+- **Held-out set 2** (20 cases, 29 expected outcomes, written blind against the literal
+  contract). First and only clean run, before the 10.2 policy:
+  - stage 24/29;
+  - stillDeveloping 29/29;
+  - leads 15/20;
+  - whole cases 11/20.
+
+  The author flagged 15 of the 20 cases as places where the literal contract itself may be wrong.
+
+- **Held-out set 3**: see 10.5.
+- **Held-out set 4** (the frozen reader): see 10.9.
+
+### 10.4 Blinded adjudication of the disagreements
+
+The adjudicator was a separate maths subject-specialist agent. It saw two conclusions in random
+order, X and Y, and did not know which came from the reader. The key was held apart. Set 1 used
+the first-run outputs.
+
+|                         | Engine wrong                                    | Expected wrong    | Ambiguous    | Missing capability |
+| ----------------------- | ----------------------------------------------- | ----------------- | ------------ | ------------------ |
+| Set 1 (9 disagreements) | 4 (H08, H09, H12, H15)                          | 3 (H01, H02, H10) | 1 (H17)      | 1 (H13)            |
+| Set 2 (5 rows)          | 3 (K12, K14, K19)                               | 1 (K01 PV)        | 1 (K01 SUB)  | 0                  |
+| Set 3 (7 rows)          | 5 (S03 PV, S05 DEC, S06 WP, S07 LANG, S18 MEAS) | 1 (S11 SUB)       | 1 (S06 LANG) | see below          |
+
+Limits of the blinding:
+
+- Question ids differed between the sets ("h", "k").
+- The reader's conclusions sometimes listed open rivals.
+
+The adjudicator noticed both and said it did not use them.
+
+Set 3 was adjudicated by a second separate agent (a subject specialist, not the set's author),
+blinded the same way. Its five "reader wrong" rows come from three general weaknesses:
+
+1. A lone early fitting answer was never set aside by later targeted right answers (S03, S05).
+   Fixed as a general rule (10.2).
+2. Resolution needs 3 right answers, S18 had 2. Kept as policy, not tuned to the case (10.2).
+3. Language barriers: the taxonomy gives the language difficulty no specific wrong answer, so
+   the reader can never collect evidence for it (S06, S07); S06 WP-001 depends on the same
+   contrast. This is a **missing capability**: contrast reasoning (wrong on the wordy version,
+   right on the low-reading or read-aloud version of the same mathematics). The adjudicator
+   itself was unsure (S06 LANG: a read-aloud cannot separate decoding from understanding the
+   language of learning and teaching). It is not built yet: a careless rule could wrongly blame
+   language, and in South Africa that must never become a judgement of ability. It needs a
+   teacher-reviewed design.
+
+S11 also showed a missing capability: "consistent pattern, probably caused by an unresolved
+prerequisite" cannot be said in the current stages; the reader says "possible" with the
+prerequisite open.
+
+Set 1's adjudicator named five general weaknesses. Four became the 10.2 rules. The fifth, capping a
+conclusion where part of the definition was never measured (for example speed), is a missing
+capability.
+
+### 10.5 Measures
+
+Metrics follow the founder's list. Positive means "likely" or "persistent", a conclusion that
+starts targeted teaching.
+
+- precision and recall of positives;
+- false positives;
+- appropriate uncertainty: an expected "no conclusion" or "possible" read as open;
+- resolution accuracy, and premature "resolved";
+- developmental suitability: stillDeveloping, and no question above the grade;
+- diagnostic efficiency: answers per case, and open readings that come with a separating question.
+
+Efficiency in questions-to-conclusion needs an adaptive simulation; it is not measured yet.
+
+**Held-out set 3** (24 cases, 34 expected readings, written blind by a separate agent after the
+10.2 policy, covering all 10 difficulties, Grades 1-7 and the founder's scenario list). First and
+only run, 20 December 2026, recorded permanently:
+
+| Measure                                             | Result                                     |
+| --------------------------------------------------- | ------------------------------------------ |
+| Exact stage agreement                               | 27/34 (79%)                                |
+| Precision of positives                              | 11/12 (92%)                                |
+| Recall of positives                                 | 11/12 (92%)                                |
+| False positives                                     | 1 ("likely" where "resolved" was expected) |
+| Appropriate uncertainty                             | 14/14                                      |
+| Resolution accuracy                                 | 1/2, no premature "resolved"               |
+| stillDeveloping matches                             | 34/34; no question above the child's grade |
+| Answers per case                                    | 4.7                                        |
+| "Possible" readings with a separating next question | 1/7 (14%)                                  |
+
+By scenario: two difficulties at once 5/5; contradictory evidence 1/3; language barriers 1/4;
+isolated mistakes 4/4; prerequisite weakness 3/4; supported success 2/2; recurring after
+teaching 4/4; resolution 2/3; Foundation Phase suitability 5/5.
+
+Weak areas: the reader seldom reaches a conclusion on language barriers, it says "no conclusion"
+where clearly correct targeted answers should give "not supported", and it rarely proposes the
+question that would separate open rivals. Set 3 is now development data: any later reader
+change is scored on it only as a development number.
+
+Development numbers (not held-out results; every later score on a set already examined is a
+development result and is labelled so in `data/simulation/difficulty/development/`):
+
+- after the adjudication-3 rule: set 3 29/34; set 2 15/29 (the stored set 1 run there was scored
+  with the wrong scorer and is not a result);
+- after the set 2 investigation (10.6): set 1 16/23; set 2 14/29; set 3 29/34.
+
+### 10.6 Why set 2 stayed near 15/29 while set 3 rose (investigation)
+
+The gap is mostly not about the reader. Set 2's expected answers were written against the old
+literal contract. Its author flagged 15 of its 20 cases as places where that contract itself
+may be educationally wrong. Reading the author's own educational notes, the reader seemed to agree
+with them in most of those disagreements. That is our reading, not an adjudicated or stored result.
+Set 3 was written after the 10.2 policy, so its labels and the reader share the same rules.
+
+Four general weaknesses were real. They were handled as weaknesses, not by tuning to the cases:
+
+1. **Contradictory answers were ignored** (set 2 K06). A wrong answer on a difficulty's own
+   control question now weakens it without deleting anything (the contradiction cap, 10.2).
+2. **Above-grade answers were counted** (K18). They are now set aside (10.2).
+3. **Prerequisite versus dependent attribution** (K02, set 3 S11). This is a missing
+   capability (10.10).
+4. **Variant versus rival** (K13): `EQ_ADDS_ALL` is modelled as a rival explanation where a
+   teacher sees a variant of the same difficulty. This is a taxonomy structure question for
+   teacher review.
+
+Set 2 fell from 15 to 14 because `dec-order-built` is Grade 7. K05's Grade 6 child now gets
+"no conclusion". This is the correct consequence of the developmental rule, not a regression.
+
+### 10.7 Controlled language comparisons (built, inactive, not validated)
+
+`src/teaching/difficulty/contrast.ts` reads one comparison set: the same mathematics, with the
+same numbers and the same operation, shown in several representations:
+
+- numbers only;
+- a picture;
+- an everyday context;
+- written words;
+- written words read aloud.
+
+From the pattern of right and wrong first, own answers it suggests which explanation fits:
+
+| Explanation             | What the pattern looks like                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| reading comprehension   | numbers right, written words wrong, the same words read aloud right                                |
+| mathematical vocabulary | numbers right, written and read-aloud wrong, everyday words right                                  |
+| operation selection     | numbers right, a wrong-operation answer in the written form and in the everyday or read-aloud form |
+| the mathematics itself  | wrong in the numbers-only form                                                                     |
+| no language difference  | numbers and written words both right                                                               |
+
+The picture form is defined but **not yet read** by the code (review finding, 10.12).
+
+Safeguards:
+
+- One set gives at most "possible". "Likely" needs two sets on different days.
+- A read-aloud cannot separate decoding from understanding the language of learning and
+  teaching. Every reading explanation says so. No conclusion is ever confirmed.
+- It never judges ability.
+- The code does not check that a set's forms really share the mathematics, or that a picture
+  does not give away its answer. Those are requirements on whoever writes a set, under the
+  validation standard (10.8). Each set must pass it before use.
+
+It is **not wired into the reader**. No validated comparison sets exist yet, and LANG-001 still has
+no probes of its own. Its 8 unit tests check the rules only. They say nothing about accuracy.
+
+### 10.8 Diagnostic question validation standard
+
+`docs/standards/diagnostic-question-validation.md` is the permanent standard every diagnostic
+question must pass before it is used. It has five checks:
+
+1. mathematical accuracy;
+2. curriculum suitability;
+3. developmental appropriateness;
+4. bilingual equivalence;
+5. diagnostic discrimination.
+
+A question that fails any check, or lacks a required picture or number, is **quarantined**. The
+reader never reads it and never proposes it. Corrections this cycle:
+
+- `pv-blocks`: key corrected to "4 rods (and 6 cubes)". The review showed that it still cannot
+  show face value, so its right answers wrongly count against PV-001. Quarantining it changes the
+  frozen taxonomy, so it is proposed for freeze r2;
+- `meas-paper-clips`: quarantined, because the key is not an answer and the question has no
+  numbers or picture.
+
+The standard lists the remaining known defects. No question has yet passed all five checks (none
+has an Afrikaans version or a curriculum page reference), so the 34 in use are provisional and fit
+only for the inactive simulation.
+
+### 10.9 Held-out set 4: the frozen reader (permanent record)
+
+Before set 4 the reader, taxonomy and scoring script were frozen (freeze r1,
+`data/simulation/difficulty/freeze-r1.sha256`; checksums verified just before the run).
+
+Set 4 was written by a fresh agent that saw only a policy brief and the taxonomy. It never saw
+the reader code, earlier sets or results. It has 24 cases and 34 readings. It was run once, on
+20 December 2026, and the result is never replaced.
+
+| Measure                                         | vs literal policy   | vs the author's teacher judgement | Provisional target     |
+| ----------------------------------------------- | ------------------- | --------------------------------- | ---------------------- |
+| Exact stage                                     | 27/34 (79%)         | 20/34 (59%)                       |                        |
+| Precision (likely/persistent)                   | 15/16 (94%)         | 12/16 (75%)                       | at least 95%           |
+| Recall                                          | 15/18 (83%)         | 12/16 (75%)                       | at least 85%           |
+| False-positive rate                             | 1/16 (6%)           | 4/18 (22%)                        | at most 5%             |
+| Appropriate uncertainty                         | 11/14 (79%)         | 7/9 (78%)                         | at least 95%           |
+| Coverage: expected definite conclusions reached | 17/20 (85%)         | 18/25 (72%)                       | reported with accuracy |
+| Resolution                                      | 1/1, none premature | 1/3, none premature               |                        |
+| stillDeveloping; above-grade proposals          | 34/34; 0            | 34/34; 0                          |                        |
+
+**No provisional target is met.** The targets are aspirational internal engineering targets, not
+claims of scientifically validated effectiveness (founder, 20 December 2026). Coverage is
+reported beside accuracy so the reader cannot look precise by withholding every conclusion.
+
+The literal policy agrees with the author's teacher judgement on only 19 of 34 readings, so the
+policy wording is a major limiting factor. It is not the only one. The independent review (10.12)
+found that the policy brief the author worked from left out rules the frozen reader applies:
+
+- the tap weight inside "2 answers";
+- separating every rival before "likely";
+- the conflict cap;
+- the no-fitting-answer route to "not supported".
+
+At least 2 of the 7 literal disagreements (T03, T06) come from those unstated rules. The others fall
+on the "not supported" route and the subtraction/place-value dependence rule. None is adjudicated
+yet. The review also found logic defects in the frozen reader, so set 4 measured a reader with known
+bugs. The author's 15 policy ambiguities and 12 taxonomy problems are in
+the set file and in open questions 191 and 193.
+
+### 10.10 Implementation complete, diagnosis not validated
+
+**Implemented** (simulation only, inactive):
+
+- the reader and its stages;
+- the 10.2 rules;
+- the contrast module;
+- quarantine;
+- the validation standard;
+- scorer metrics including coverage and the provisional targets.
+
+**Not validated:**
+
+- no result here comes from a real child or a teacher;
+- every case is AI-written;
+- agreement with an AI case author is not diagnostic accuracy.
+
+Remaining limitations:
+
+- The evidence policy has unresolved ambiguities. The literal policy and teacher judgement
+  disagree on 15 of 34 set 4 readings. Teacher review must settle the policy before further
+  reader work can mean anything.
+- **Missing capabilities:**
+  - prerequisite-caused patterns ("consistent pattern, probably caused by an unresolved
+    prerequisite");
+  - capping a conclusion where part of a definition, such as speed, was never measured;
+  - a route from "possible" to "not supported" when targeted evidence goes against it.
+- Language difficulties cannot yet be read at all:
+  - there are no validated comparison sets;
+  - LANG-001 has no probes;
+  - there are no checked Afrikaans versions of the probes;
+  - no language field is recorded on an answer.
+- Taxonomy gaps:
+  - under the literal policy wording SUB-001 could never gather evidence (the reader itself does
+    gather it, by treating place value as a rival; the policy must say which is meant);
+  - EQ-001 and PV-001 have no Grade 1 questions;
+  - OP-001 has no Grade 6 targeted questions;
+  - probes are single items, not item families.
+- The reader rarely proposes the question that would separate open rivals (set 3: 1/7). Set 4
+  showed 5/6, but not on a comparable set.
+- The independent review found logic defects in the frozen reader and contrast module (10.12).
+  They are recorded, not fixed: fixing them changes the frozen reader, which needs founder
+  approval, a new freeze and a fresh set.
+- 10 difficulties and 35 questions are an initial implementation, not Grades 1-7 coverage.
+
+The cycle stops here: no further tuning against synthetic cases. The next useful steps, each
+needing founder approval: fix the review's logic defects (10.12) as freeze r2; teacher review of
+the 10.2 policy and the taxonomy (open questions 191 to 194); then a fresh, independently built
+set, written from a brief that states every rule the reader applies.
+
+### 10.12 Independent review of this cycle
+
+A separate assessment-specialist agent reviewed the reader, the contrast module, these documents
+and the results (read-only; no files changed). It re-ran set 4 and reproduced every number in
+10.9. Its findings and what happened to each are in `docs/review/mif2-review-passes.md`. The
+documentation findings were fixed here. The logic defects are recorded there with the exact inputs
+that show them, for a founder-approved freeze r2.
+
+### 10.11 Future requirement (MIF3 and MIF4): does the teaching work for this child?
+
+This is a requirement for later, **not implemented now** (founder, 20 December 2026).
+
+Learners shall evaluate teaching effectiveness per learner and per mathematical skill. For each
+intervention it shall record:
+
+- the explanation;
+- the representation;
+- the prerequisite step;
+- the outcome: immediate success, later independent understanding, retention and transfer.
+
+Where an intervention repeatedly produces immediate success but no later independent
+understanding, the teaching system shall investigate other causes, as competing explanations:
+
+- another explanation;
+- another representation;
+- a prerequisite intervention.
+
+It does not simply repeat the same intervention.
+
+It shall never classify children by fixed learning styles. It adapts to:
+
+- observed outcomes;
+- the mathematical context;
+- developmental suitability.
+
+The MIF1.2 evidence classification already supplies what this needs: immediate recall versus
+the child's own later work.
