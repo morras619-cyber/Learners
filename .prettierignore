@@ -22,3 +22,5 @@ data/simulation/hidden/teach-*.json
 # Doc 28 carries a zero-context recovery diff that must stay byte-exact to apply (WUI5c).
 /docs/mobile/integration/28-native-teaching-handover.md
 src/teaching/scene-library.json
+# Built by scripts/curriculum/build-maths-skill-map.ts; a test checks it matches the builder (MIF1).
+data/curriculum/skill-map/maths-skill-map.json

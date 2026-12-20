@@ -33,11 +33,20 @@ environment.** Record: `docs/specs/grade6-fractions-pilot-completion.md`. Not re
 content draft. Mandatory before release: human teacher review (Grade 6 and Afrikaans) and
 website teaching-scene parity. No further refinement cycle on the pilot.
 
-**Next major milestone (proposed by the founder, not started):** Mathematics Intelligence
-Framework across Grades 1 to 7, reusing the pilot's architecture. MIF1 consolidate skills and
-prerequisites; MIF2 common difficulties and diagnostic mappings; MIF3 reusable conceptual
-teaching methods; MIF4 learner guidance across all grades; MIF5 statistical knowledge tracing in
-shadow mode; MIF6 curriculum pacing and personalised recommendations.
+**Mathematics Intelligence Framework (founder, 20 December 2026).** Grades 1 to 7, reusing the
+pilot's architecture: MIF1 consolidate skills and prerequisites; MIF2 common difficulties and
+diagnostic mappings; MIF3 reusable conceptual teaching methods; MIF4 learner guidance across all
+grades; MIF5 statistical knowledge tracing in shadow mode; MIF6 curriculum pacing and
+personalised recommendations. **Only MIF1 is approved.**
+
+**MIF1 (built, waiting for founder review):** the permanent Wraggies Pedagogical Framework
+(`docs/standards/wraggies-pedagogical-framework.md`: ten principles, grade teaching profiles from
+CAPS with pages, evidence bases, validation rules, research register to verify); the maths skill
+and prerequisite map (`data/curriculum/skill-map/`, built from existing data, all 1,037 ATP
+objectives); the difficulty-ID registry seeded only with FR-001 to FR-011
+(`data/curriculum/difficulties/`); the intervention-record rules
+(`src/teaching/intervention-record.ts`). Data and tests only: nothing is read by the app, imported
+into a database or activated; every link and profile is AI-checked, not teacher-reviewed. Five adversarial AI review passes (maths, pedagogy, developmental, curriculum, EN/AF) and their outcomes: `docs/review/mif1-review-passes.md`; teacher review is still outstanding.
 
 ### Earlier (pilot history)
 
