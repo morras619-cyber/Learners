@@ -2,7 +2,7 @@
 
 **Read this first** at the start of any session, after `CLAUDE.md` and
 `docs/learners-philosophy.md`. It records what exists, what is authoritative, what is
-experimental, and what is waiting for the founder. Last updated: 10 December 2026.
+experimental, and what is waiting for the founder. Last updated: 20 December 2026.
 
 ## Standing rules (founder; do not break without explicit approval)
 
@@ -27,6 +27,19 @@ experimental, and what is waiting for the founder. Last updated: 10 December 202
   the shared preview database.
 
 ## Current milestone
+
+**20 December 2026 (founder): the Grade 6 fractions pilot is complete in the synthetic testing
+environment.** Record: `docs/specs/grade6-fractions-pilot-completion.md`. Not released; all
+content draft. Mandatory before release: human teacher review (Grade 6 and Afrikaans) and
+website teaching-scene parity. No further refinement cycle on the pilot.
+
+**Next major milestone (proposed by the founder, not started):** Mathematics Intelligence
+Framework across Grades 1 to 7, reusing the pilot's architecture. MIF1 consolidate skills and
+prerequisites; MIF2 common difficulties and diagnostic mappings; MIF3 reusable conceptual
+teaching methods; MIF4 learner guidance across all grades; MIF5 statistical knowledge tracing in
+shadow mode; MIF6 curriculum pacing and personalised recommendations.
+
+### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning
 experience behind one primary button on the approved Home screen (a personal tutor: discover,
