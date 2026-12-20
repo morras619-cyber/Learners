@@ -18,6 +18,7 @@
  * end real-child evidence.
  */
 import { z } from "zod";
+import { independence, type AnswerFacts } from "@/learning/independence";
 
 export const REVIEW_PASSES = [
   "mathematical-accuracy",
@@ -53,6 +54,59 @@ export const BANDS = { foundation: [1, 2, 3], intermediate: [4, 5, 6], senior: [
 const text = (min: number) => z.string().trim().min(min);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const ID = /^INT-[A-Z]{2,4}-\d{3}-[A-Z]$/;
+
+const CheckSchema = z.object({
+  what: text(10),
+  /** How it differs from what was taught; new numbers alone is not enough (standards 1.3). */
+  differsBy: z.array(z.enum(["numbers", "wording", "context", "picture", "form"])).min(1),
+  /** Mix-up codes a wrong answer would show are still there (each must be in rationale.mixUpCodes). */
+  revealsMixUps: z.array(z.string()).min(1),
+});
+
+/**
+ * The immediate check is asked inside the teaching session, never as a separate practice,
+ * check-up or retest session: the live Brain (src/learning/brain.ts) does not read "after
+ * teaching", so an answer in a separate session straight after a lesson would count as
+ * independent there (MIF1.1 assessment review, finding 1; open question for the founder).
+ */
+const ImmediateCheckSchema = CheckSchema.extend({
+  /** A numbers-only twin is allowed here: it is never counted as independent evidence. */
+  recordedIn: z.literal("teaching-session"),
+});
+
+/**
+ * The five kinds of evidence an intervention plans for, kept apart (founder, MIF1.1). Each
+ * says which answer facts it produces for src/learning/independence.ts (the frozen rule) and
+ * what it may count towards. Only the Brain (src/learning/brain.ts) turns answers into levels.
+ */
+export const CHECK_EVIDENCE = {
+  guided: {
+    facts: { attempt: "first", supportedActivity: true, afterTeaching: true },
+    countsTowards: "Getting it at most (help during the steps)",
+  },
+  immediate: {
+    facts: { attempt: "first", afterTeaching: true },
+    countsTowards: "Getting it at most: right now, alone, but straight after teaching",
+  },
+  laterIndependent: {
+    facts: { attempt: "first" },
+    countsTowards: "Can do it alone, if the Brain's rule is met over different questions and days",
+  },
+  retention: {
+    facts: { attempt: "first" },
+    countsTowards: "Remembers it, when the Brain's later-check rule (BRAIN_RULES.remembers) is met",
+  },
+  transfer: {
+    facts: { attempt: "first" },
+    countsTowards:
+      "Can use it: the idea in an unfamiliar context (standards 1.3); not yet given by the Brain (part 49f)",
+  },
+} as const satisfies Record<string, { facts: AnswerFacts; countsTowards: string }>;
+
+/** True when a check of this kind can be independent evidence under the frozen rule. */
+export function checkIsIndependent(kind: keyof typeof CHECK_EVIDENCE): boolean {
+  return independence(CHECK_EVIDENCE[kind].facts).independent;
+}
 
 const Citation = z.object({
   /** Author(s), year, title, and journal, publisher or DBE document. */
@@ -149,18 +203,17 @@ export const InterventionRecordSchema = z.object({
   /** Help withdrawn step by step within this one planned intervention. */
   fading: z.array(z.object({ step: text(5), support: z.enum(SUPPORT) })).min(2),
   /**
-   * Always in a later sitting: an answer in the same session as the teaching is supported
-   * (src/learning/independence.ts, afterTeaching), so it is never independent evidence.
+   * Optional: a check in the same sitting, right after fading, with no help. Allowed and useful
+   * (does the child manage alone right now?), but the answer is after_teaching, so it never
+   * counts towards "Can do it alone" or mastery (CHECK_EVIDENCE).
    */
-  independentCheck: z.object({
-    when: z.literal("later-sitting"),
-    what: text(10),
-    /** How it differs from what was taught; new numbers alone is not enough (standards 1.3). */
-    differsBy: z.array(z.enum(["numbers", "wording", "context", "picture", "form"])).min(1),
-    /** Mix-up codes a wrong answer would show are still there. */
-    revealsMixUps: z.array(z.string()).min(1),
-  }),
-  transfer: z.object({ what: text(10), unfamiliarBecause: text(15) }),
+  immediateCheck: ImmediateCheckSchema.nullable(),
+  /**
+   * Required: in a later sitting, so the answer can be independent evidence
+   * (src/learning/independence.ts). The Brain decides what it adds up to.
+   */
+  laterIndependentCheck: CheckSchema.extend({ when: z.literal("later-sitting") }),
+  transfer: CheckSchema.extend({ unfamiliarBecause: text(15) }),
   /** WHAT the later check asks. WHEN is the Brain's rule (BRAIN_RULES.remembers), never ours. */
   retention: z.object({ laterCheck: text(10) }),
   developmentalFit: z.object({
@@ -182,8 +235,13 @@ export type RegistryContext = {
   others: InterventionRecord[];
 };
 
-const same = (a: string, b: string) =>
-  a.trim().toLowerCase().replace(/\s+/g, " ") === b.trim().toLowerCase().replace(/\s+/g, " ");
+/** Same question text, ignoring case, spaces and punctuation (fraction slashes are kept). */
+const plain = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}/]+/gu, " ")
+    .trim();
+const same = (a: string, b: string) => plain(a) === plain(b);
 
 /** The latest review for each pass and reviewer kind, counting only the current recordVersion. */
 export function currentReviews(r: InterventionRecord): Review[] {
@@ -279,10 +337,26 @@ export function interventionProblems(r: InterventionRecord, ctx: RegistryContext
     if (SUPPORT.indexOf(f[i].support) < SUPPORT.indexOf(f[i - 1].support))
       p.push(`fading step ${i + 1} adds help back: withdraw it gradually`);
 
-  const check = r.independentCheck;
-  if (check.differsBy.every((d) => d === "numbers"))
-    p.push("the independent check must differ by more than new numbers");
-  if (same(r.transfer.what, check.what)) p.push("the transfer task repeats the independent check");
+  // Keep the checks apart (MIF1.1 assessment review, findings 2-5).
+  const later = r.laterIndependentCheck;
+  if (later.differsBy.every((d) => d === "numbers"))
+    p.push("the later independent check must differ by more than new numbers");
+  if (!r.transfer.differsBy.includes("context"))
+    p.push("the transfer task must put the idea in a new context (differsBy includes context)");
+  const checks: [string, string][] = [
+    ["the immediate check", r.immediateCheck?.what ?? ""],
+    ["the later independent check", later.what],
+    ["the transfer task", r.transfer.what],
+    ["the retention check", r.retention.laterCheck],
+  ];
+  for (let i = 0; i < checks.length; i++)
+    for (let j = i + 1; j < checks.length; j++)
+      if (checks[i][1] && same(checks[i][1], checks[j][1]))
+        p.push(`${checks[j][0]} repeats ${checks[i][0]}: use a new question`);
+  for (const c of [r.immediateCheck, later, r.transfer])
+    for (const code of c?.revealsMixUps ?? [])
+      if (!r.rationale.mixUpCodes.includes(code))
+        p.push(`check reveals ${code}, which is not in rationale.mixUpCodes`);
 
   // Developmental fit: one band, and the Foundation limits (CAPS FP pp.9, 23; standards 1.1).
   const band: readonly number[] = BANDS[r.developmentalFit.band];
@@ -292,7 +366,9 @@ export function interventionProblems(r: InterventionRecord, ctx: RegistryContext
     if (!approach.mode.includes("concrete") && !approach.mode.includes("picture"))
       p.push("Foundation teaching needs concrete or picture work");
     if (r.difficultyId.startsWith("FR-") && approach.mode.includes("symbol"))
-      p.push("no fraction symbols in Grades 1-3: fraction names in words (CAPS FP p.9)");
+      p.push(
+        "no fraction symbols for Grade 1-3 learners: fraction names in words with a picture (CAPS FP p.9; framework 9.3)",
+      );
   }
 
   // Reviews: nobody reviews their own work; human reviews are named with a role.

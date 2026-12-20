@@ -16,6 +16,8 @@ import {
   mapProblems,
   readDiagnostics,
   readDifficultyRegistry,
+  readFoundationPrior,
+  readInferred,
   registryProblems,
   type MathsSkillMap,
 } from "./maths-skill-map";
@@ -73,6 +75,7 @@ describe("maths skill map (MIF1)", () => {
     const bad: MathsSkillMap = JSON.parse(JSON.stringify(built));
     bad.links.push({
       kind: "atp-prior-knowledge",
+      basis: "explicit-curriculum",
       topicCode: "G4-T1-01",
       priorIndex: 0,
       requires: "G7-T1-01-01",
@@ -82,6 +85,7 @@ describe("maths skill map (MIF1)", () => {
     });
     bad.links.push({
       kind: "atp-prior-knowledge",
+      basis: "explicit-curriculum",
       topicCode: "G4-T1-01",
       priorIndex: 0,
       requires: "G3-T9-99-99",
@@ -91,6 +95,7 @@ describe("maths skill map (MIF1)", () => {
     });
     bad.links.push({
       kind: "diagnostic-earlier",
+      basis: "existing-diagnostic",
       skill: "FR5-COMPARE",
       requiresSkill: "FR6-COMPARE",
       verification: "existing-draft-not-teacher-reviewed",
@@ -99,6 +104,73 @@ describe("maths skill map (MIF1)", () => {
     expect(p).toContain("link G4-T1-01 -> G7-T1-01-01: required objective is not earlier");
     expect(p).toContain("link G4-T1-01: unknown objective G3-T9-99-99");
     expect(findCycles(bad).length).toBeGreaterThan(0);
+  });
+});
+
+describe("Grades 1-3 previous knowledge and inferred prerequisites (MIF1.1)", () => {
+  const foundation = readFoundationPrior();
+  const inferred = readInferred();
+
+  it("imports every Grade 1-3 PREVIOUS KNOWLEDGE statement and accounts for each", () => {
+    expect(foundation.statements).toHaveLength(276);
+    expect(built.summary.foundationStatements).toBe(276);
+    expect(built.summary.foundationMatched + built.summary.foundationUnmatched).toBe(276);
+    for (const u of built.unmatchedFoundationPrior) expect(u.reason.length).toBeGreaterThan(2);
+    for (const g of [1, 2, 3])
+      for (const t of [1, 2, 3, 4])
+        expect(
+          foundation.statements.some((s) => s.grade === g && s.term === t),
+          `G${g} T${t}`,
+        ).toBe(true);
+  });
+
+  it("keeps explicit curriculum prerequisites apart from inferred ones", () => {
+    const byKind = (k: string) => built.links.filter((l) => l.kind === k);
+    for (const l of byKind("atp-prior-knowledge")) expect(l.basis).toBe("explicit-curriculum");
+    for (const l of byKind("atp-previous-knowledge")) expect(l.basis).toBe("explicit-curriculum");
+    const inf = byKind("inferred-from-caps-guidance");
+    expect(inf).toHaveLength(inferred.links.length);
+    for (const l of inf) {
+      expect(l.basis).toBe("inferred-pedagogical");
+      if (l.kind === "inferred-from-caps-guidance") expect(l.capsQuote.length).toBeGreaterThan(10);
+    }
+    // No inferred link is also counted as an ATP statement.
+    expect(built.summary.foundationStatements + built.summary.priorKnowledgeStatements).toBe(
+      276 + built.summary.priorKnowledgeStatements,
+    );
+  });
+
+  it("refuses a Grade 1-3 link to a later term and an inferred link pointing forwards", () => {
+    const bad: MathsSkillMap = JSON.parse(JSON.stringify(built));
+    bad.links.push({
+      kind: "atp-previous-knowledge",
+      basis: "explicit-curriculum",
+      grade: 2,
+      term: 1,
+      weekColumn: "WEEK 1 AND 2",
+      priorIndex: 0,
+      requires: "G2-T3-01-01",
+      fit: "part",
+      why: "test only",
+      verification: "ai-proposed-not-teacher-reviewed",
+    });
+    bad.links.push({
+      kind: "inferred-from-caps-guidance",
+      basis: "inferred-pedagogical",
+      objectiveCode: "G1-T1-07-01",
+      requires: "G1-T2-08-01",
+      capsQuote: "test only, test only",
+      capsPage: "FP p.1",
+      why: "test only, test only",
+      verification: "ai-proposed-not-teacher-reviewed",
+    });
+    const p = mapProblems(bad);
+    expect(p).toContain(
+      "link G2 T1 -> G2-T3-01-01: required objective is not from an earlier grade or term",
+    );
+    expect(p).toContain(
+      "inferred link G1-T1-07-01 -> G1-T2-08-01: required objective is not earlier",
+    );
   });
 });
 

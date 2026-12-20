@@ -20,6 +20,8 @@ export const DOCS_READ_BY_TESTS = [
   "docs/specs/cra5e1/",
   "docs/specs/cra5c1-source-reconciliation.md",
   "docs/recovery/",
+  // MIF1.1: the research reference check (src/teaching/reference-check.test.ts).
+  "docs/research/",
 ];
 
 const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;

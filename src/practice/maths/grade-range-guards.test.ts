@@ -107,6 +107,8 @@ describe.each([1, 2, 3])("Grade %i maths follows the Foundation Phase decisions"
               ...choices,
               q.workedStep ?? "",
               JSON.stringify(q.facts),
+              // The Smart Teaching Board text the child sees (MIF1.1, framework section 9.3).
+              JSON.stringify("board" in q ? (q.board ?? null) : null),
             ];
             if (seen.some((t) => /\d\s*\/\s*\d/.test(t)) && problems.length < 10) {
               problems.push(

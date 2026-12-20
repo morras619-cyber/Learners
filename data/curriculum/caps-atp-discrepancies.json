@@ -1,0 +1,1028 @@
+{
+  "registerVersion": "MIF1.1-1",
+  "note": "CAPS 2011 and ATP differences, each resolved individually with its sources (MIF1.1 item 5, 20 December 2026). 'follows-DBE': the resolution rests on DBE wording quoted in 'governance'. 'wraggies-default': a conservative Wraggies choice, not a DBE ruling. Nothing here changes the curriculum in the database or any lesson; it says how Wraggies reads the documents. Checked by an AI curriculum-researcher agent only: not teacher-reviewed.",
+  "verification": "ai-checked-not-teacher-reviewed",
+  "pageConvention": "CAPS pages are printed page numbers with the PDF page in brackets (FP and IP: PDF = printed + 5; SP: PDF = printed + 4). ATP and circular pages are PDF pages.",
+  "governance": [
+    {
+      "quote": "The National Curriculum Statement Grades R-12 (January 2012) represents a policy statement for learning and teaching in South African schools and comprises the following: (i) Curriculum and Assessment Policy Statements for each approved school subject;",
+      "source": "CAPS_IP_Mathematics_Gr4-6_2011.pdf (same wording in FP p.3 (PDF 8) and SP p.3 (PDF 7))",
+      "page": "printed p.3 (PDF 8)",
+      "readsAs": "CAPS is the policy for content (what is taught)."
+    },
+    {
+      "quote": "Teachers may choose to sequence and pace the contents differently from the recommendations in this section. However, cognisance should be taken of the relative weighting and number of teaching hours of the content areas for this phase.",
+      "source": "CAPS_IP_Mathematics_Gr4-6_2011.pdf",
+      "page": "printed p.32 (PDF 37)",
+      "readsAs": "CAPS term placement is a recommendation, not a requirement."
+    },
+    {
+      "quote": "Teachers may choose to sequence and pace the contents differently from the recommendations in this section. However, cognisance should be taken of the relative weighting and notional hours of the Content Areas for this phase.",
+      "source": "CAPS_SP_Mathematics_Gr7-9_2011.pdf",
+      "page": "printed p.37 (PDF 41)",
+      "readsAs": "Same rule for Grade 7."
+    },
+    {
+      "quote": "Each content area has been broken down into topics. All content areas must be taught every term. ... It is not necessary to teach all the topics in Space and Shape, Measurement and Data Handling every term. However, all topics must be taught during the year. ... Teachers may choose to sequence (or order) and pace the content differently from the recommendations in this chapter.",
+      "source": "CAPS_FP_Mathematics_Gr1-3_2011.pdf",
+      "page": "printed p.36 (PDF 41)",
+      "readsAs": "Foundation Phase: pacing is flexible, but every topic must be taught in the year."
+    },
+    {
+      "quote": "The 2023 Annual Teaching Plans for grades R-12 provided guidance to the implementation of the recovery of learning. The plans were implemented from January 2023 until the date of revocation.",
+      "source": "2027/2025_Circular_S19_Retention_for_2026.pdf",
+      "page": "p.1, para 2",
+      "readsAs": "The ATPs are recovery plans that run until revoked."
+    },
+    {
+      "quote": "The Annual Teaching Plans were accompanied by revised School -Based Assessment and examination weightings, and other key assessment requirements for implementation.",
+      "source": "2027/2025_Circular_S19_Retention_for_2026.pdf",
+      "page": "p.1, para 3",
+      "readsAs": "For school-based assessment, the ATP (with Circular S33 of 2022) governs, not the 2011 CAPS tables."
+    },
+    {
+      "quote": "The Retention of the ATPs excludes CAT and IT, Natural Sciences & Mathematics for Intermediate and Senior Phases.",
+      "source": "2027/2025_Circular_S19_Retention_for_2026.pdf",
+      "page": "p.2, para 5",
+      "readsAs": "For 2026, the 2023/24 Mathematics ATPs for Grades 4-9 are NOT retained. That includes Grades 6 and 7, for which the project has only the 2023/24 plans."
+    },
+    {
+      "quote": "For Natural Sciences, Natural Sciences & Technology (Grades 4-9) and Mathematics (Grades 4-5 & 8-9), a new directive is necessary. This is to accommodate certain topics that were removed (content reduction) during Covid19, which are being brought back in preparation for the upcoming Trends in International Mathematics and Science Study happening in 2027.",
+      "source": "2027/2025_Circular_S19_Retention_for_2026.pdf",
+      "page": "p.2, para 5",
+      "readsAs": "ATP omissions of CAPS content are Covid content reduction being reversed. The new directive names Grades 4-5 only, not 6-7."
+    },
+    {
+      "quote": "Circular 33 of 2022 is attached for ease of reference.",
+      "source": "2027/2025_Circular_S19_Retention_for_2026.pdf",
+      "page": "p.2, para 6",
+      "readsAs": "MISSING DOCUMENT: the project copy is 2 pages, with no attachment. Circular S33 of 2022 (and S15 of 2024) are not in docs/sources/."
+    },
+    {
+      "quote": "The Recovery Annual Teaching plans were set to be implemented from January 2023 until the end of 2024, or until curriculum review processes are concluded.",
+      "source": "2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf (scanned; quotes are OCR text, check against the page image)",
+      "page": "p.1, para 3",
+      "readsAs": "ATPs remain in force until a curriculum review ends."
+    },
+    {
+      "quote": "The purpose of this Circular is to communicate changes in Annual Teaching Plans for the following subjects: Mathematics Grades (6,7& 8) ...",
+      "source": "2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf (scanned; quotes are OCR text, check against the page image)",
+      "page": "p.2, para 5",
+      "readsAs": "2027 changes for Mathematics apply to Grades 6, 7 and 8 only."
+    },
+    {
+      "quote": "For Grade 6, the proposed amendment involves the repositioning of Number Sense content from Term 2to Term 1, hence the movement of other topics within the terms. This is a sequencing adjustment rather than the introduction of new content.",
+      "source": "2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf (scanned; quotes are OCR text, check against the page image)",
+      "page": "p.2, para 6.1",
+      "readsAs": "2027 Grade 6 change is described as pacing only."
+    },
+    {
+      "quote": "For Grade 7, the proposed amendment seeks to reintroduce Algebraic Language, as agreed upon by the Subject Committee Members (SCM).",
+      "source": "2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf (scanned; quotes are OCR text, check against the page image)",
+      "page": "p.2, para 6.1",
+      "readsAs": "2027 Grade 7 adds algebraic language back."
+    },
+    {
+      "quote": "These changes do not constitute a curriculum review, rather, they seek to improve curriculum coherence, progression, and alignment with CAPS requirements.",
+      "source": "2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf (scanned; quotes are OCR text, check against the page image)",
+      "page": "p.3",
+      "readsAs": "The DBE presents ATP changes as moving towards CAPS. CAPS stays the reference."
+    },
+    {
+      "quote": "See pp. 45-46 in CAPS for problem types.",
+      "source": "2023-24_ATP_Mathematics_Grade_1.pdf (similar in Grade 2 p.2, Grade 3 p.2)",
+      "page": "p.5",
+      "readsAs": "The ATPs send teachers back to CAPS for detail, so CAPS clarification notes stay in use under the ATP."
+    },
+    {
+      "quote": "In view of the stringent time requirements ... possible errors may occur in the said documents placed on the official departmental websites.",
+      "source": "CAPS_IP_Mathematics_Gr4-6_2011.pdf (same in FP and SP)",
+      "page": "unnumbered disclaimer page (PDF 3; SP PDF 2)",
+      "readsAs": "The DBE admits there are errors (see D-23)."
+    },
+    {
+      "quote": "NO DOCUMENT FOUND",
+      "source": "all ATP and CAPS files and both circulars",
+      "page": "n/a",
+      "readsAs": "No DBE document in the project says in so many words that 'the ATP overrides CAPS on content'. Treating the ATP as governing pacing and assessment is an inference from the quotes above (CAPS allows re-pacing; the circulars tie assessment to the ATPs). Treating ATP omissions as 'do not teach yet' is a Wraggies default."
+    }
+  ],
+  "items": [
+    {
+      "id": "D-01",
+      "title": "Grade 7 common and decimal fractions: term placement",
+      "kind": "pacing",
+      "caps": {
+        "quote": "Time allocation per Topic: Grade 7 ... TERM 2: Common fractions 9 hours; Decimal fractions 9 hours",
+        "page": "SP printed p.38 (PDF 42)"
+      },
+      "atp": {
+        "quote": "2023/24 ... GRADE 7 (TERM 1) ... COMMON FRACTIONS: Ordering, comparing and simplifying common fractions ... DECIMAL FRACTIONS: Ordering and comparing decimal fractions",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.1"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP Term 1 placement to decide when the topic opens and what counts as 'on track'. Use CAPS clarification notes (SP printed pp.49-53) for how deep to go and how to teach.",
+      "ruleApplied": "CAPS SP printed p.37: 'Teachers may choose to sequence and pace the contents differently from the recommendations in this section.' Wraggies default: use the 2023/24 Grade 7 ATP as the best available plan. Circular S19 of 2025 p.1 para 2 retains the 2023 ATPs, but p.2 para 5 excludes Intermediate and Senior Phase Mathematics from that retention (see D-22).",
+      "label": "wraggies-default",
+      "confidence": "high that the difference is real; low for which plan governs in 2026 (D-22)",
+      "toRemoveDoubt": "Ask the DBE or a provincial office which Grade 7 Mathematics plan applies in 2026. Doubt also comes from D-22: Circular S19 of 2025 does not retain the 2023/24 Grade 7 Mathematics ATP for 2026, and no 2026 Grade 7 plan is in the project.",
+      "changesIn2027": "No. The 2027 Grade 7 ATP p.1 keeps both topics in Term 1.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-02",
+      "title": "Grade 7 integers: term placement",
+      "kind": "pacing",
+      "caps": {
+        "quote": "TERM 4: Integers 9 hours",
+        "page": "SP printed p.38 (PDF 42); clarification 'GRADE 7 – TERM 4 ... 1.3 Integers' printed p.67 (PDF 71)"
+      },
+      "atp": {
+        "quote": "GRADE 7 (TERM 2) ... INTEGERS: Counting, ordering and comparing integers",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.2"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP placement (Term 2), as in D-01.",
+      "ruleApplied": "Same as D-01.",
+      "label": "wraggies-default",
+      "confidence": "high that the difference is real; medium for which plan governs",
+      "toRemoveDoubt": "As D-01.",
+      "changesIn2027": "No. The 2027 Grade 7 ATP p.3 keeps Integers in Term 2.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-03",
+      "title": "Grade 7 exponents: term placement",
+      "kind": "pacing",
+      "caps": {
+        "quote": "TERM 1: ... Exponents 9 hours",
+        "page": "SP printed p.38 (PDF 42)"
+      },
+      "atp": {
+        "quote": "GRADE 7 (TERM 2) ... EXPONENTS:",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.2"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP placement (Term 2).",
+      "ruleApplied": "Same as D-01.",
+      "label": "wraggies-default",
+      "confidence": "high that the difference is real; medium for which plan governs",
+      "toRemoveDoubt": "As D-01.",
+      "changesIn2027": "No. 2027 Grade 7 ATP p.3: Term 2.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-04",
+      "title": "Grade 7 construction, 2-D geometry and straight lines: term placement",
+      "kind": "pacing",
+      "caps": {
+        "quote": "TERM 1: ... Construction of Geometric figures 10 hours; Geometry of 2D shapes 10 hours; Geometry of straight lines 2 hours",
+        "page": "SP printed p.38 (PDF 42)"
+      },
+      "atp": {
+        "quote": "GRADE 7 (TERM 3) ... CONSTRUCTION OF GEOMETRIC FIGURES ... GEOMETRY OF 2D SHAPES ... GEOMETRY OF STRAIGHT LINES ... TRANSFORMATION",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.3"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP placement (Term 3). Note: the framework lists construction and 2-D geometry; 'Geometry of straight lines' also moves (CAPS Term 1, ATP Term 3).",
+      "ruleApplied": "Same as D-01.",
+      "label": "wraggies-default",
+      "confidence": "high that the difference is real; medium for which plan governs",
+      "toRemoveDoubt": "As D-01.",
+      "changesIn2027": "No. 2027 Grade 7 ATP p.5: Term 3.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-05",
+      "title": "Grade 7 area, perimeter, surface area and volume: term placement",
+      "kind": "pacing",
+      "caps": {
+        "quote": "TERM 2: ... Area and perimeter of 2D shapes 7 hours; Surface area and Volume of 3D objects 8 hours",
+        "page": "SP printed p.38 (PDF 42)"
+      },
+      "atp": {
+        "quote": "GRADE 7 (TERM 4) ... AREA AND PERIMETER OF 2D SHAPES ... SURFACE AREA AND VOLUME OF 3D OBJECTS",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.4"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP placement (Term 4).",
+      "ruleApplied": "Same as D-01.",
+      "label": "wraggies-default",
+      "confidence": "high that the difference is real; medium for which plan governs",
+      "toRemoveDoubt": "As D-01.",
+      "changesIn2027": "No. 2027 Grade 7 ATP p.6: Term 4.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-06",
+      "title": "Grade 7 patterns and functions: term placement (not in framework section 9)",
+      "kind": "pacing",
+      "caps": {
+        "quote": "TERM 2: Functions and relationships 3 hours; TERM 3: Numeric and geometric patterns 6 hours, Functions and relationships 3 hours ...; TERM 4: Numeric and geometric patterns 3 hours, Functions and relationships 3 hours",
+        "page": "SP printed p.38 (PDF 42)"
+      },
+      "atp": {
+        "quote": "GRADE 7 (TERM 2) ... NUMERIC AND GEOMETRIC PATTERNS ... FUNCTIONS AND RELATIONSHIPS",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.2"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP placement (Term 2). Add to framework section 9 so the list is complete.",
+      "ruleApplied": "Same as D-01.",
+      "label": "wraggies-default",
+      "confidence": "high",
+      "toRemoveDoubt": "As D-01.",
+      "changesIn2027": "Placement unchanged (2027 p.3, Term 2). 2027 adds 'ALGEBRAIC EXPRESSIONS: Algebraic language' in Term 2 (p.3), where CAPS has algebraic expressions in Terms 3 and 4 (printed p.38). That is a new difference in term placement.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-07",
+      "title": "Grade 7 topics in CAPS but not in the 2023/24 ATP",
+      "kind": "content scope",
+      "caps": {
+        "quote": "TERM 3: ... Algebraic expressions 3 hours; Algebraic equations 3 hours; Graphs 6 hours; ... Geometry of 3D objects 9 hours. TERM 4: ... Algebraic expressions 3 hours; Algebraic equations 4 hours; ... Probability 4,5 hours",
+        "page": "SP printed p.38 (PDF 42); clarifications printed pp.58-74"
+      },
+      "atp": {
+        "quote": "No heading or objective for algebraic expressions, algebraic equations, graphs (CAPS topic 2.5 'Interpreting graphs'), geometry of 3-D objects or probability in any term (searched all 5 pages). Data-handling 'graphs' (bar graphs) are present in Term 4.",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "pp.1-5"
+      },
+      "isRealDifference": true,
+      "resolution": "2026: do not teach or test these as Grade 7 grade-level content. Leave them in the curriculum record as 'CAPS, not in current ATP', not as active objectives. 2027 (only if the founder adopts the 2027 ATP): add Algebraic expressions (algebraic language only) in Term 2 and Probability in Term 4. Keep algebraic equations, interpreting graphs and geometry of 3-D objects out until an ATP includes them. Any enrichment use needs a founder decision and a clear 'beyond your school plan' label.",
+      "ruleApplied": "Circular S19 of 2025 p.2: content 'removed (content reduction) during Covid19' is being brought back only by new directives. For Mathematics that directive names Grades 4-5 & 8-9, and the 2026 circular names Grade 7 algebraic language. Wraggies default, not a DBE ruling: never teach content that the learner's current ATP does not include.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "A Grade 7 teacher, to say whether schools teach these topics anyway. A DBE or provincial ruling on the 2026 status of the Grade 7 ATP (D-22).",
+      "changesIn2027": "Partly. 2027 Grade 7 ATP p.3 adds 'ALGEBRAIC EXPRESSIONS / Algebraic language: Recognize and interpret rules or relationships represented in symbolic form; Identify variables and constants in given formulae and/or equations'. Pp.6-7 add 'PROBABILITY: Perform simple experiments where possible outcomes are equally likely'. The 2026 circular mentions algebraic language but not probability. Algebraic equations, interpreting graphs and 3-D geometry are still absent."
+    },
+    {
+      "id": "D-08",
+      "title": "Grade 7 calculators",
+      "kind": "method/guidance",
+      "caps": {
+        "quote": "For big and unwieldy calculations, learners should be encouraged to use a calculator.",
+        "page": "SP printed p.41 (PDF 45)"
+      },
+      "atp": {
+        "quote": "N.B. Calculator is only used to check the correctness of the answer",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.1"
+      },
+      "isRealDifference": true,
+      "resolution": "Follow the stricter ATP note. Wraggies offers no calculator. Question numbers stay in ranges a child can work by hand. Never teach 'use a calculator' as the method. Checking with a calculator at home can be mentioned to parents only as a check.",
+      "ruleApplied": "Wraggies default, not a DBE ruling: where CAPS and the ATP differ on method, follow the more restrictive one, so that nothing Wraggies does contradicts either.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "A Grade 7 teacher, or a DBE ruling on whether ATP 'N.B.' notes override CAPS teaching guidance.",
+      "changesIn2027": "No. 2027 Grade 7 ATP p.1 has the same note: 'N.B. Calculator is only used to check the ...'."
+    },
+    {
+      "id": "D-09",
+      "title": "Grade 7 integer properties",
+      "kind": "content scope",
+      "caps": {
+        "quote": "Recognize and use commutative and associative properties of addition and multiplication for integers",
+        "page": "SP printed p.67 (PDF 71). The same page lists only 'Add and subtract with integers' under calculations."
+      },
+      "atp": {
+        "quote": "Recognise and use commutative and associative properties of addition for integers",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf",
+        "page": "p.2"
+      },
+      "isRealDifference": true,
+      "resolution": "Teach and test the properties of addition for integers only. No integer multiplication in Grade 7. This matches the CAPS Grade 7 calculation list, which has addition and subtraction only.",
+      "ruleApplied": "Wraggies default, not a DBE ruling: where the ATP is narrower, use the ATP. Here CAPS is also inconsistent with itself (a multiplication property with no integer multiplication).",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "A Senior Phase teacher.",
+      "changesIn2027": "No. 2027 Grade 7 ATP p.3: 'properties of addition for integers'."
+    },
+    {
+      "id": "D-10",
+      "title": "Foundation Phase number of formal assessment tasks per term",
+      "kind": "assessment",
+      "caps": {
+        "quote": "Grade 1: 2, 2, 2, 1 (total 7); Grade 2: 2, 2, 2, 2 (8); Grade 3: 2, 3, 3, 2 (10)",
+        "page": "FP printed p.486 (PDF 491), 4.4 Programme of formal assessment"
+      },
+      "atp": {
+        "quote": "ONE FAT PER TERM (Grade 1); '1 FAT PER TERM' (Grade 2 p.3, Grade 3 p.6)",
+        "doc": "2023-24_ATP_Mathematics_Grade_1.pdf",
+        "page": "p.3"
+      },
+      "isRealDifference": true,
+      "resolution": "The ATP count (one formal task per term) is the school requirement. Wraggies does not run or copy school formal assessment tasks, so there is no product change. Parent wording must never say a Wraggies check is a school FAT.",
+      "ruleApplied": "Circular S19 of 2025 p.1 para 3: the ATPs 'were accompanied by revised School-Based Assessment ... and other key assessment requirements for implementation'.",
+      "label": "follows-DBE",
+      "confidence": "medium (Circular S33 of 2022, which holds the revised requirements, is not in the project)",
+      "toRemoveDoubt": "Add Circular S33 of 2022 to docs/sources.",
+      "changesIn2027": "No 2027 Foundation Phase ATP in the project. Circular S19 of 2026 retains the 2023/24 ATPs for 2027."
+    },
+    {
+      "id": "D-11",
+      "title": "Foundation Phase daily lesson structure and first weeks of term",
+      "kind": "pacing",
+      "caps": {
+        "quote": "Allow a week for orientation and consolidation at the start of each term ... Allow a week at the end of each term for consolidation of concepts. (printed p.36) / Whole class activity ... for at least 20 minutes per day at the start of the Mathematics lesson. (printed p.11)",
+        "page": "FP printed p.36 (PDF 41) and p.11 (PDF 16)"
+      },
+      "atp": {
+        "quote": "Mathematics time allocation per day: 1 hr 24 mins × 5 = 7 hrs per week OR 1hr 30 mins x 4 days plus one 1-hr lesson per week = 7 hrs ... Whole class activity 5 mins + 10 mins ... WEEK 1 AND 2 READINESS ASSESSMENT (Grade 1; Grades 2 and 3: 'BASELINE ASSESSMENT')",
+        "doc": "2023-24_ATP_Mathematics_Grade_1.pdf (same header in Grades 2 and 3, p.1)",
+        "page": "p.1"
+      },
+      "isRealDifference": true,
+      "resolution": "Classroom organisation does not apply to an app. For term pacing, use the ATP week columns: weeks 1-2 hold the ATP's readiness/baseline objectives, and new term content opens as the ATP weeks place it. A short revision of the previous term at the start of each term is fine. It is not a DBE requirement for Wraggies.",
+      "ruleApplied": "CAPS FP printed p.36: teachers 'may choose to sequence (or order) and pace the content differently'.",
+      "label": "follows-DBE",
+      "confidence": "medium; low product impact",
+      "toRemoveDoubt": "A Foundation Phase teacher.",
+      "changesIn2027": "No 2027 Foundation Phase ATP in the project."
+    },
+    {
+      "id": "D-12",
+      "title": "Grade 6 calculators",
+      "kind": "method/guidance",
+      "caps": {
+        "quote": "Calculators are a useful way for learners to explore number patterns and when working with very large numbers. (printed p.224) / Learners can also check their manual division by dividing on a calculator. ... helpful when working with very large numbers e.g. multiplying and dividing numbers with more than 4 digits. (printed p.251)",
+        "page": "IP printed p.224 (PDF 229) and p.251 (PDF 256)"
+      },
+      "atp": {
+        "quote": "Calculator must only be used to check the correctness of the solution",
+        "doc": "2023-24_ATP_Mathematics_Grade_6.pdf",
+        "page": "p.1"
+      },
+      "isRealDifference": true,
+      "resolution": "As D-08. No calculator in Wraggies. Exploring patterns with a calculator can be suggested only as an at-home activity for parents, never as a taught method.",
+      "ruleApplied": "As D-08.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "An Intermediate Phase teacher.",
+      "changesIn2027": "No. 2027 Grade 6 ATP p.2: 'Calculator must only ...' (same note)."
+    },
+    {
+      "id": "D-13",
+      "title": "Grade 4 term placement: common fractions, Time, Length",
+      "kind": "pacing",
+      "caps": {
+        "quote": "Grade 4: Common fractions Term 2 (6 hours), Term 3 (5 hours), Term 4 (5 hours); Time Term 1 (6 hours); Length Term 2 (7 hours)",
+        "page": "IP printed p.34 (PDF 39), 'Time allocation per topic: Grade 4'"
+      },
+      "atp": {
+        "quote": "GRADE 4 (TERM 3) ... COMMON FRACTIONS (p.5); GRADE 4 (TERM 4) ... TIME, LENGTH, PERIMETER, AREA AND ... CAPACITY/VOLUME (p.7)",
+        "doc": "2026_ATP_Mathematics_Grade_4.pdf",
+        "page": "p.5 and p.7"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the 2026 ATP placement: fractions open in Term 3; Time and Length in Term 4. Do not show Grade 4 fraction-symbol work in Terms 1-2 (see fractionSymbols). Layout note: the table header on ATP p.5 reads 'TERM 1' although the page title says 'GRADE 4 (TERM 3)'. Trust the title.",
+      "ruleApplied": "CAPS IP printed p.32 re-pacing rule. Circular S19 of 2025 p.2 says 'a new directive is necessary' for Intermediate and Senior Phase Mathematics; treating the 2026 Grade 4 ATP as that directive is our inference from its title and date, not stated in the circular.",
+      "label": "follows-DBE",
+      "confidence": "medium",
+      "toRemoveDoubt": "None needed for placement. To confirm the p.5 'TERM 1' header is only a layout error, check the page image.",
+      "changesIn2027": "No 2027 Grade 4 Mathematics ATP in the project. Circular S19 of 2026 lists no Grade 4 Mathematics change."
+    },
+    {
+      "id": "D-14",
+      "title": "Grade 6 term placement: 4-digit by 3-digit multiplication and division; common fractions (plus Time and number sentences)",
+      "kind": "pacing",
+      "caps": {
+        "quote": "Term 4: Whole numbers: Multiplication (4-digit by 3-digit) 5 hours; Whole numbers: Division (4-digit by 3-digit) 7 hours. Common fractions: Term 1 (10 hours) and Term 4 (5 hours). Time: Term 1 (4 hours). Number sentences: Term 1 (3 hours) and Term 4 (3 hours).",
+        "page": "IP printed p.212 (PDF 217), 'Time Allocation per Topic: Grade 6'"
+      },
+      "atp": {
+        "quote": "GRADE 6 (TERM 1): 'Multiplication of at least whole 4-digit by 3-digit numbers'; 'Division of at least whole 4-digit by 3-digit numbers' (p.1). TERM 2: NUMBER SENTENCES ... COMMON FRACTIONS ... DECIMAL FRACTIONS (p.2). TERM 4: MASS, TIME, CAPACITY AND VOLUME (p.5).",
+        "doc": "2023-24_ATP_Mathematics_Grade_6.pdf",
+        "page": "pp.1, 2, 5"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP placement. Time and number sentences were not in framework section 9; add them.",
+      "ruleApplied": "As D-01.",
+      "label": "wraggies-default",
+      "confidence": "high that the difference is real; medium for which plan governs in 2026 (D-22)",
+      "toRemoveDoubt": "DBE or provincial confirmation of the Grade 6 plan for 2026.",
+      "changesIn2027": "Partly. 2027 Grade 6 ATP: number sentences move to Term 1 (p.1), as the circular says. Time moves to Term 2 (p.4). 4x3 multiplication and division stay in Term 1 (p.1). Common fractions stay in Term 2 (p.4). Probability is added in Term 4 (p.10), although the circular says 'rather than the introduction of new content'. Probability is in CAPS Grade 6 Term 4, so this restores CAPS content.",
+      "dependsOn": ["D-22"],
+      "note": "Relabelled from follows-DBE by the MIF1.1 curriculum review: Circular S19 of 2025 p.2 para 5 does not retain the Intermediate and Senior Phase Mathematics ATPs, so for Grades 6-7 the ATP is the best available plan, a Wraggies choice, until D-22 is answered. A teacher reviews it."
+    },
+    {
+      "id": "D-15",
+      "title": "Term of the investigation task (Grades 4-6)",
+      "kind": "assessment",
+      "caps": {
+        "quote": "Table 4.1 Minimum requirements for formal assessment: Intermediate Phase Mathematics ... Investigation: Term 4 (1 per year)",
+        "page": "IP printed p.294 (PDF 299)"
+      },
+      "atp": {
+        "quote": "FORMAL ASSESSMENT TASK INVESTIGATION. Note: Administer an investigation on any ONE of the term 2 topics",
+        "doc": "2026 Grade 4 p.3; 2026 Grade 5 p.3; 2023/24 Grade 6 p.2 (Grade 7 p.2 also has the investigation in Term 2; CAPS SP programme of assessment not checked)",
+        "page": "p.3 / p.3 / p.2"
+      },
+      "isRealDifference": true,
+      "resolution": "The ATP term (Term 2) is the school requirement. No Wraggies product change: Wraggies does not set school assessment tasks.",
+      "ruleApplied": "Circular S19 of 2025 p.1 para 3 says the 2023 ATPs came with revised assessment requirements. Grades 4-5 now use 2026 ATPs and the Grade 6 ATP is not retained (D-22), so the rule is applied by analogy. No product impact.",
+      "label": "follows-DBE",
+      "confidence": "medium",
+      "toRemoveDoubt": "None for Grades 4-6. For Grade 7, check the CAPS SP programme of assessment.",
+      "changesIn2027": "No. 2027 Grade 6 p.4 and 2027 Grade 7 p.3 keep the investigation in Term 2."
+    },
+    {
+      "id": "D-16",
+      "title": "'Any two techniques' (ATP) versus 'a range of techniques' (CAPS)",
+      "kind": "method/guidance",
+      "caps": {
+        "quote": "Use a range of techniques to perform and check written and mental calculations of whole numbers including:",
+        "page": "IP printed p.14 (PDF 19)"
+      },
+      "atp": {
+        "quote": "Use any two techniques to perform and check written and mental calculations of whole numbers (Grade 6 p.1: 'Use any two of the range of techniques ...')",
+        "doc": "2026_ATP_Mathematics_Grade_4.pdf (also 2026 Grade 5 p.1; 2023/24 Grade 6 p.1)",
+        "page": "p.1"
+      },
+      "isRealDifference": true,
+      "resolution": "Both can be met at once: 'any two' is a minimum taken from the CAPS range. Wraggies teaches at least two techniques per objective and never marks a valid technique from the CAPS list as wrong.",
+      "ruleApplied": "Wraggies default, not a DBE ruling: when the two can both be met, meet both.",
+      "label": "wraggies-default",
+      "confidence": "high",
+      "toRemoveDoubt": "None needed.",
+      "changesIn2027": "No. 2027 Grade 6 p.1: 'Use any two techniques'."
+    },
+    {
+      "id": "D-17",
+      "title": "10-minute daily mental maths (Grades 4-6)",
+      "kind": "method/guidance",
+      "caps": {
+        "quote": "Mental Mathematics (10 minutes daily) — 8 / 7 / 8 / 7 hours per term",
+        "page": "IP printed p.34 (PDF 39) for Grade 4; same row on printed p.212 (PDF 217) for Grade 6"
+      },
+      "atp": {
+        "quote": "No mental mathematics programme row in the Grade 4-6 ATPs. 'mental calculations' appears only inside 'perform and check written and mental calculations'.",
+        "doc": "2026 Grade 4, 2026 Grade 5, 2023/24 Grade 6",
+        "page": "all pages"
+      },
+      "isRealDifference": true,
+      "resolution": "Silence is not removal: CAPS still applies. Wraggies may offer short optional mental-maths warm-ups within the learner's current ATP number range. They are never treated as a term objective or used as diagnostic evidence on their own.",
+      "ruleApplied": "Researcher rule: do not assume a newer document replaces an older one unless it says so. The 2026 circular (p.3) says ATP changes seek 'alignment with CAPS requirements'.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "An Intermediate Phase teacher, to say whether schools still run the daily programme.",
+      "changesIn2027": "No. 2027 Grade 6 ATP has no mental maths row either."
+    },
+    {
+      "id": "D-18",
+      "title": "ATP prerequisite statements printed under the wrong topic column",
+      "kind": "misprint/layout",
+      "caps": {
+        "quote": "n/a (ATP layout issue)",
+        "page": "n/a"
+      },
+      "atp": {
+        "quote": "Grade 6 Term 3: the block '2D shapes; Symmetry; Similarities and differences between cubes and rectangular prisms; Describe, sort and compare 3-D objects ...' sits under the Symmetry column; the 3-D column is empty (2023/24 Grade 6 p.4). Grade 6 Term 4: 'Number sentences; All operations with whole numbers, common fractions and decimal fractions' sits under Capacity and volume (p.5). 2026 Grade 5 p.9: 'Estimate, measure, compare, order and record length ...' under Capacity/volume. 2026 Grade 5 p.4: 'Investigate and extend patterns; Describe patterns in own words' in the Geometric patterns column, with the Numeric patterns column empty.",
+        "doc": "2023/24 Grade 6; 2026 Grade 5",
+        "page": "Grade 6 p.4, p.5; Grade 5 p.9, p.4"
+      },
+      "isRealDifference": true,
+      "resolution": "Keep each statement word for word, with the page and column where it is printed. Add a separate link to the topic the content belongs to, marked 'layout-inferred, not printed', so the map never claims the ATP printed it there.",
+      "ruleApplied": "Imports never reword and keep ATP pages (CLAUDE.md). Wraggies default for the inferred link.",
+      "label": "wraggies-default",
+      "confidence": "medium (column positions read from text layout, not page images)",
+      "toRemoveDoubt": "Check the page images. A teacher can confirm the intended topics.",
+      "changesIn2027": "Not checked for the 2027 Grade 6 prerequisite rows (pp.5, 7-8)."
+    },
+    {
+      "id": "D-19",
+      "title": "Prerequisites taught only earlier in the same term",
+      "kind": "method/guidance",
+      "caps": {
+        "quote": "n/a (prerequisite rows exist only in the ATPs)",
+        "page": "n/a"
+      },
+      "atp": {
+        "quote": "PREREQUISITE SKILL OR PRE-KNOWLEDGE: 'Prime numbers' (Grade 6 Term 1, p.1), where the only teaching is 'Represent prime numbers to at least 100' in weeks 1-2 of the same term. 'Percentages' (Grade 6 Term 2, p.2), taught in the Term 2 common fractions topic. 'Addition and subtraction of integers' (Grade 7 Term 2, p.2), taught in the Term 2 integers topic.",
+        "doc": "2023/24 Grade 6 and Grade 7",
+        "page": "G6 p.1, p.2; G7 p.2"
+      },
+      "isRealDifference": false,
+      "resolution": "Not a CAPS-ATP disagreement; this is a map-design question. Proposal: when the ATP lists a prerequisite that is taught in earlier weeks of the same term, link it with a separate kind ('atp-prior-knowledge-same-term'). Do not drop it, and do not pretend it comes from an earlier term.",
+      "ruleApplied": "Wraggies default, not a DBE ruling. The ATP itself names these as prerequisites.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "Founder decision on the link kind. A teacher can confirm the week order.",
+      "changesIn2027": "Not checked."
+    },
+    {
+      "id": "D-20",
+      "title": "Grade 5 angles: in CAPS, missing from the 2026 Grade 5 ATP, assumed by the Grade 6 ATP",
+      "kind": "content scope",
+      "caps": {
+        "quote": "Grade 5: Describe, sort and compare 2-D shapes in terms of ... lengths of sides; angles in shapes, limited to right angles; angles smaller than right angles; angles greater than right angles. Also: similarities and differences between squares and rectangles.",
+        "page": "IP printed p.21 (PDF 26)"
+      },
+      "atp": {
+        "quote": "2026 Grade 5 ATP: no occurrence of 'angle' outside 'triangle'/'rectangle' on any of the 9 pages. 2023/24 Grade 6 ATP p.4 prerequisite: 'Recognise and describe angles in 2D shapes: Right angles; Angles smaller than right angles; Angles greater than right angles'.",
+        "doc": "2026_ATP_Mathematics_Grade_5.pdf; 2023-24_ATP_Mathematics_Grade_6.pdf",
+        "page": "all pages; G6 p.4"
+      },
+      "isRealDifference": true,
+      "resolution": "Do not assume Grade 6 learners know right, smaller and greater angles. Treat it as a prerequisite to check (diagnostic), and teach it briefly inside the Grade 6 2-D shapes topic. Do not add an angles objective to Grade 5.",
+      "ruleApplied": "Wraggies default, not a DBE ruling: never teach content earlier than the learner's current ATP places it, and never assume a prerequisite the learner's ATP did not teach.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "An Intermediate Phase teacher. The 2023/24 Grade 5 ATP, which is not in the project, would show whether angles were in the plan the Grade 6 rows were written for.",
+      "changesIn2027": "The 2027 Grade 6 ATP prerequisites (pp.7-8) still list 'Right angles ... right angles'. There is no 2027 Grade 5 ATP in the project, so the gap remains."
+    },
+    {
+      "id": "D-21",
+      "title": "CAPS content with no earlier ATP objective",
+      "kind": "content scope",
+      "caps": {
+        "quote": "Grade 4 mental mathematics: '-- units by multiples of 10; -- Units by multiples of 100' (IP printed p.13). Grade 5: 'similarities and differences between squares and rectangles ... lengths of sides; angles in shapes' (IP printed p.21). Grade 7: 'Revise the following done in Grade 6: ... rounding off decimal fractions to at least 1 decimal place' (SP printed p.19, PDF 23). But the CAPS IP Grade 6 decimal fractions overview (printed p.17, PDF 22) has no rounding of decimals, so CAPS contradicts itself.",
+        "page": "IP printed p.13 (PDF 18), p.21 (PDF 26); SP printed p.19 (PDF 23)"
+      },
+      "atp": {
+        "quote": "No earlier-grade ATP objective for these. 2023/24 Grade 7 p.1 has 'Rounding off decimal fractions to at least 2 decimal places' (first appearance). The 2023/24 Grade 6 ATP has rounding of whole numbers only ('Round off to the nearest 5, 10, 100 and 1 000', p.1).",
+        "doc": "2023-24_ATP_Mathematics_Grade_7.pdf; 2023-24_ATP_Mathematics_Grade_6.pdf",
+        "page": "G7 p.1; G6 p.1"
+      },
+      "isRealDifference": true,
+      "resolution": "Treat these as possible gaps. Check them diagnostically before relying on them, and teach them explicitly where they are first needed (rounding decimals: Grade 7 Term 1). Never show a child a 'you should know this from last year' message.",
+      "ruleApplied": "Wraggies default, not a DBE ruling.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "A teacher. Also fix the page reference: framework section 9 cites 'CAPS SP p.23' for rounding, but that is the PDF page. The printed page is 19 (every other SP page in section 9 uses printed numbers).",
+      "changesIn2027": "No change seen. 2027 Grade 7 p.1 keeps the rounding of decimals."
+    },
+    {
+      "id": "D-22",
+      "title": "Version mix: 2023/24 ATPs (Grades 1-3, 6, 7), 2026 ATPs (Grades 4, 5), 2027 ATPs (Grades 6, 7)",
+      "kind": "content scope",
+      "caps": {
+        "quote": "n/a",
+        "page": "n/a"
+      },
+      "atp": {
+        "quote": "Circular S19 of 2025: 'The Retention of the ATPs excludes ... Mathematics for Intermediate and Senior Phases' and 'Mathematics (Grades 4-5 & 8-9), a new directive is necessary' (p.2). No 2026 Grade 6 or Grade 7 Mathematics ATP is in the project. Circular S19 of 2026 lists 2027 changes for Mathematics Grades 6, 7 and 8 (p.2). The skill map header says curriculumVersion '2026 ATP', but it is built from the 2023/24 topic maps for Grades 1-3, 6 and 7. The Grade 6 (2023/24) prerequisite rows are matched to 2026 Grade 5 objectives, and there is no 2023/24 Grade 5 ATP in the project.",
+        "doc": "2027/2025_Circular_S19_Retention_for_2026.pdf; 2027/2026_Circular_S19_Retention_and_Revised_ATPs_2027.pdf (scanned; quotes are OCR text, check against the page image)",
+        "page": "C25 p.2; C26 p.2"
+      },
+      "isRealDifference": true,
+      "resolution": "Label every grade with the ATP version it actually uses. Mark Grade 6 and 7 '2023/24 ATP: best available for 2026, status unconfirmed (Circular S19 of 2025 excludes it from retention)'. Do not activate the 2027 Grade 6/7 ATPs without founder approval. Do not call the skill map '2026 ATP' as a whole. Grade 6 prerequisite matches to 2026 Grade 5 objectives stay 'INSUFFICIENT EVIDENCE' until a teacher checks them.",
+      "ruleApplied": "Researcher rule: do not assume a newer ATP replaces an older one unless the document says so. The 2025 circular says the old plan is not retained, but names no replacement for Grades 6-7.",
+      "label": "wraggies-default",
+      "confidence": "low",
+      "toRemoveDoubt": "A DBE or provincial curriculum office (which Grade 6-7 Mathematics plan applied in 2026). Circular S33 of 2022 and S15 of 2024. The 2023/24 Grade 5 ATP.",
+      "changesIn2027": "Yes. 2027 Grade 6 and 7 ATPs exist in docs/sources/2027. Whether the 2026 Grade 4-5 ATPs continue in 2027 is not stated in the 2026 circular as read (OCR)."
+    },
+    {
+      "id": "D-23",
+      "title": "CAPS arithmetic and notation misprints",
+      "kind": "misprint/layout",
+      "caps": {
+        "quote": "'(a + b) + c = a + (b + a' (SP printed p.40); 'f) If 20 x 5 = 110, then 110 ÷ 20 = 5 and 110 ÷ 5 = 20' (SP p.41); 'Learners should write this as: 50 x b = 20' (SP p.55; the same example on SP PDF 143 reads 50 x b = 200); 'if 1 cm = 10 cm then 1 cm3 = 1 000 mm3' and 'if 1 m = 10 cm then 1 m3 = 1 000 000 mm3' (SP p.57); '29 + 19 = 19 + 26' (IP p.41); '= 85 484' (IP p.182; IP pp.223-224 give 85 483)",
+        "page": "SP printed pp.40, 41, 55, 57 (PDF 44, 45, 59, 61); IP printed p.41 (PDF 46), p.182 (PDF 187)"
+      },
+      "atp": {
+        "quote": "n/a",
+        "doc": "n/a",
+        "page": "n/a"
+      },
+      "isRealDifference": true,
+      "resolution": "Never copy CAPS worked examples into content. Answers are computed by code. Add a test that none of these strings appears in content files.",
+      "ruleApplied": "The CAPS disclaimer (PDF 3): 'possible errors may occur in the said documents'. Wraggies default for the test.",
+      "label": "wraggies-default",
+      "confidence": "high (IP pp.157-158 were not rechecked)",
+      "toRemoveDoubt": "None needed.",
+      "changesIn2027": null
+    },
+    {
+      "id": "D-24",
+      "title": "Grade 1-3 fraction symbols: the Grade 3 ATP prints them, CAPS says learners do not read or write them",
+      "kind": "method/guidance",
+      "caps": {
+        "quote": "In this phase, learners are not expected to read or write fraction symbols.",
+        "page": "FP printed p.9 (PDF 14)"
+      },
+      "atp": {
+        "quote": "Use and name unitary fractions [stacked 1/2, 1/4, 1/3, 1/5 in the PDF], recognise fractions in diagrammatic form, write as 1 half, 1 third, 1 quarter (p.2). Use, name unitary fractions and non-unitary fractions [1/2 ... 2/4], etc. and note that [2/4 = 1/2] and [4/4] and [3/3] = 1 whole (p.8). Page images checked.",
+        "doc": "2023-24_ATP_Mathematics_Grade_3.pdf",
+        "page": "p.2, p.5, p.8, p.11"
+      },
+      "isRealDifference": false,
+      "resolution": "Probably not a real conflict: CAPS itself prints symbols in teacher-facing requirement columns (FP printed p.255, p.350), and on ATP Grade 3 pp.2 and 5 the same line tells learners to 'write as 1 half' (pp.8 and 11 print symbols with 'note that 2/4 = 1/2' and no 'write as' line). Keep learner-facing Grade 1-3 content in words and pictures. See fractionSymbols.",
+      "ruleApplied": "CAPS FP printed p.9 (learner expectation) read together with the ATP's own 'write as 1 half' wording.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "A Foundation Phase teacher: do Grade 3 learners read printed symbols such as 1/2 in DBE workbooks?",
+      "changesIn2027": "No 2027 Foundation Phase ATP in the project.",
+      "note": "Relabelled from follows-DBE by the MIF1.1 language review: the blanket rule is a conservative Wraggies default consistent with CAPS, not a DBE ruling."
+    },
+    {
+      "id": "D-25",
+      "title": "CAPS Grade 4 contradicts itself on when fractions start",
+      "kind": "misprint/layout",
+      "caps": {
+        "quote": "The fractions that learners will be assessed on in Grade 4 were stated in Term 1. (Grade 4 Term 3 notes, printed p.91) — but the Grade 4 time allocation has no common fractions in Term 1 (first in Term 2, printed p.34), and the fractions notes begin in the Term 2 section ('What is different to Grade 3? Sevenths are new.', printed p.71).",
+        "page": "IP printed p.91 (PDF 96), p.34 (PDF 39), p.71 (PDF 76)"
+      },
+      "atp": {
+        "quote": "2026 Grade 4 ATP: common fractions only in Term 3",
+        "doc": "2026_ATP_Mathematics_Grade_4.pdf",
+        "page": "p.5"
+      },
+      "isRealDifference": true,
+      "resolution": "Use the ATP (Term 3). Read the CAPS 'Term 1' as a slip for 'the first fractions term'.",
+      "ruleApplied": "As D-13 for the term. Reading CAPS 'Term 1' as a slip is a Wraggies interpretation: the same page (IP p.91) also says 'A focus of Term 2 can be on equivalence' and refers to 'notes Term 1'. A teacher reviews it.",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "An Intermediate Phase teacher.",
+      "changesIn2027": null
+    },
+    {
+      "id": "D-26",
+      "title": "Grade 2 fractions in Terms 3-4: in CAPS, only in workbook and previous-knowledge rows of the ATP",
+      "kind": "pacing",
+      "caps": {
+        "quote": "Grade 2 Term 3, 1.17 Fractions (and Term 4 fractions)",
+        "page": "FP printed p.294 (PDF 299), p.328 (PDF 333)"
+      },
+      "atp": {
+        "quote": "No Term 3 or 4 fractions objective. SUGGESTED DBE WORKBOOK rows: 'Fractions – halves, pp. 58-59', 'Fractions: Quarters, pp. 66-67' (p.8); 'Equal sharing leading to fractions pp. 116-117', 'A fraction of a collection of objects pp. 132-133' (p.11)",
+        "doc": "ATP Grade 2 (2023/24)",
+        "page": "pp.7-8, 10-11"
+      },
+      "isRealDifference": true,
+      "resolution": "Open. Wraggies does not treat Grade 2 Term 3-4 fractions as on-track grade work until a teacher says whether workbook-only content counts as taught. Affects the 'halves and quarters' previous-knowledge matches (G2 T4, G3 T1).",
+      "ruleApplied": "Wraggies default, not a DBE ruling: content only in workbook rows is not assumed to be taught (found by the MIF1.1 curriculum review).",
+      "label": "wraggies-default",
+      "confidence": "medium",
+      "toRemoveDoubt": "A Foundation Phase teacher, with DBE Workbook pp.56-67 and 116-133.",
+      "changesIn2027": null
+    }
+  ],
+  "fractionSymbols": {
+    "objectives": [
+      {
+        "code": "G1-T4-06-03",
+        "text": "Use ordinal numbers to show order, place, position:\n– position objects in a line from first, second, third… tenth, last",
+        "page": "ATP Grade 1 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Ordinal 'third' (position), not a fraction. No fraction notation involved."
+      },
+      {
+        "code": "G2-T1-09-02",
+        "text": "Tell 12-hour time in hours, half hours on analogue clock",
+        "page": "ATP Grade 2 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T1-09-03",
+        "text": "Use clocks to calculate the length of time in hours and half hours",
+        "page": "ATP Grade 2 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T1-11-02",
+        "text": "Tell 12-hour time in hours, half hours on analogue clock",
+        "page": "ATP Grade 2 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T1-11-03",
+        "text": "Use clocks to calculate the length of time in hours and half hours",
+        "page": "ATP Grade 2 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T2-09-01",
+        "text": "Thirds, fifths",
+        "page": "ATP Grade 2 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Fragment of the ATP Grade 2 Term 2 Fractions row (names only). No notation asked."
+      },
+      {
+        "code": "G2-T2-09-02",
+        "text": "Recognise fractions in diagrammatic form",
+        "page": "ATP Grade 2 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Recognise from pictures; no notation asked."
+      },
+      {
+        "code": "G2-T2-09-03",
+        "text": "Write fractions as 1 half, 2 thirds",
+        "page": "ATP Grade 2 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Learner writing is explicitly in words ('1 half', '2 thirds' / '1 third', '1 quarter')."
+      },
+      {
+        "code": "G2-T2-10-02",
+        "text": "Tell 12-hour time in hours, half hours on analogue clock",
+        "page": "ATP Grade 2 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T2-10-03",
+        "text": "Use clocks to calculate the length of time in hours and half hours (factor in problem solving)",
+        "page": "ATP Grade 2 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T3-09-02",
+        "text": "Tell 12-hour time in hours, half hours and quarter hours",
+        "page": "ATP Grade 2 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T3-09-03",
+        "text": "Use clocks to calculate length of time in hours and half hours",
+        "page": "ATP Grade 2 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T4-05-04",
+        "text": "Use ordinal numbers to show place / position\n– first, second, third, … tenth",
+        "page": "ATP Grade 2 (2023/24) p.10",
+        "asksForSymbols": false,
+        "note": "Ordinal 'third' (position), not a fraction. No fraction notation involved."
+      },
+      {
+        "code": "G2-T4-09-01",
+        "text": "Tell 12-hour time in hours, half hours and quarter hours on analogue clocks",
+        "page": "ATP Grade 2 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T4-09-03",
+        "text": "Tell 12-hour time in hours, half hours on analogue clock",
+        "page": "ATP Grade 2 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G2-T4-09-04",
+        "text": "Use clocks to calculate the length of time in hours and half hours",
+        "page": "ATP Grade 2 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G3-T1-07-04",
+        "text": "Solve problems in context and explain solutions\n– addition and subtraction\n– repeated addition leading to multiplication\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T1-07-05",
+        "text": "Solve problems in context and explain solutions\n– repeated addition leading to multiplication\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T1-09-01",
+        "text": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5, recognise fractions in diagrammatic form, write as 1 half, 1 third, 1 quarter",
+        "page": "ATP Grade 3 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Learner writing is explicitly in words ('1 half', '2 thirds' / '1 third', '1 quarter')."
+      },
+      {
+        "code": "G3-T1-10-02",
+        "text": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue and digital clocks",
+        "page": "ATP Grade 3 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G3-T1-14-02",
+        "text": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue and digital clocks",
+        "page": "ATP Grade 3 (2023/24) p.2",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G3-T2-07-03",
+        "text": "Solve problems in context and explain solutions\n– repeated addition leading to multiplication\n– equal grouping and sharing leading to division that may include remainders.\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T2-07-05",
+        "text": "Solve problems in context and explain solutions\n– repeated addition leading to multiplication\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T2-09-01",
+        "text": "Use and name unitary fractions 1/2, 1/4, 1/3, 1/5",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "ATP PDF prints stacked symbols (page image checked, p.2) in teacher text; the same line (Term 1) says learners 'write as 1 half, 1 third, 1 quarter'. Verbs 'use and name' do not ask for reading/writing symbols. Ambiguous for 'use': teacher-review."
+      },
+      {
+        "code": "G3-T2-09-02",
+        "text": "Recognise fractions in diagrammatic form",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Recognise from pictures; no notation asked."
+      },
+      {
+        "code": "G3-T2-09-03",
+        "text": "Write as 1 half, 1 third, 1 quarter",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Learner writing is explicitly in words ('1 half', '2 thirds' / '1 third', '1 quarter')."
+      },
+      {
+        "code": "G3-T2-12-01",
+        "text": "Read 12 hr time in hours and half hours. Use analogue clock to tell time.",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G3-T2-13-03",
+        "text": "Time: Hour, half hour analogue time",
+        "page": "ATP Grade 3 (2023/24) p.5",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G3-T3-07-01",
+        "text": "Solve problems in context and explain solutions\n– addition and subtraction\n– repeated addition leading to multiplication\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T3-07-04",
+        "text": "Sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T3-09-01",
+        "text": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole",
+        "page": "ATP Grade 3 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "ATP PDF prints stacked symbols (page image checked, p.8) as teacher shorthand. Verbs are 'use, name' and 'note'; no verb asks learners to read or write the symbols. CAPS Grade 3 states the same idea in words ('one half and two quarters are equivalent', CAPS FP printed p.23). Ambiguous whether 'use' includes reading the symbol: teacher-review."
+      },
+      {
+        "code": "G3-T3-09-02",
+        "text": "Recognise fractions in diagrammatic form",
+        "page": "ATP Grade 3 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "Recognise from pictures; no notation asked."
+      },
+      {
+        "code": "G3-T3-12-01",
+        "text": "Use clocks to calculate length and passing of time in hours or half hours",
+        "page": "ATP Grade 3 (2023/24) p.8",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      },
+      {
+        "code": "G3-T4-07-01",
+        "text": "Solve problems in context and explain solutions\n– repeated addition leading to multiplication\n– equal grouping and sharing leading to division that may include remainders.\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T4-07-04",
+        "text": "Solve problems in context and explain solutions\n– sharing leading to fractions",
+        "page": "ATP Grade 3 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Problem solving by sharing; CAPS FP (p.9, p.350) expects drawings and fraction names in words. No symbol asked."
+      },
+      {
+        "code": "G3-T4-09-01",
+        "text": "Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4, 2/5, 2/4, etc. and note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole",
+        "page": "ATP Grade 3 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "ATP PDF prints stacked symbols (page image checked, p.8) as teacher shorthand. Verbs are 'use, name' and 'note'; no verb asks learners to read or write the symbols. CAPS Grade 3 states the same idea in words ('one half and two quarters are equivalent', CAPS FP printed p.23). Ambiguous whether 'use' includes reading the symbol: teacher-review."
+      },
+      {
+        "code": "G3-T4-09-02",
+        "text": "Recognise fractions in diagrammatic form",
+        "page": "ATP Grade 3 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Recognise from pictures; no notation asked."
+      },
+      {
+        "code": "G3-T4-10-02",
+        "text": "Tell 12-hour time in hours, half hours and quarter hours, minutes on analogue clocks, length of time",
+        "page": "ATP Grade 3 (2023/24) p.11",
+        "asksForSymbols": false,
+        "note": "Time language ('half hours', 'quarter hours'): spoken/written in words; no fraction symbol asked."
+      }
+    ],
+    "objectivesSummary": "38 Grade 1-3 objectives match the search words. 0 ask learners to read or write fraction symbols. Grade 1 has no fraction objective (CAPS Grade 1: 'Learners are not required to name the fraction part as one third. They can describe the fractional part as simply \"a bit\"', FP printed p.191). Grade 2 fractions start in Term 2 (ATP Grade 2 p.5; CAPS Grade 2 Term 1 has no fractions, FP PDF 215-253). Only the Grade 3 ATP prints fraction symbols in objectives: beside 'write as 1 half' on pp.2 and 5, and with 'note that 2/4 = 1/2' on pp.8 and 11. Reading them as teacher shorthand is our interpretation. Its SUGGESTED DBE WORKBOOK rows print symbols in learner activity titles (p.9: 'Fractions [1/2, 1/4, 1/3, 1/6, 2/3, 3/6, 1/5]', pp.130-133; p.12). CAPS FP p.256 says '2 ½' 'can be formally written'. No objective explicitly asks learners to write symbols; whether Grade 3 learners read printed symbols is open.",
+    "capsStatements": [
+      {
+        "quote": "Learners develop fraction concept through solving problems involving the sharing of physical quantities and by using drawings. ... In this phase, learners are not expected to read or write fraction symbols.",
+        "page": "FP printed p.9 (PDF 14)"
+      },
+      {
+        "quote": "Grade 2: Use and name unitary fractions including halves, quarters, thirds and fifths; Recognise fractions in diagrammatic form; Write fractions as 1 half. Grade 3: ... Write fractions as 1 half and 2 thirds.",
+        "page": "FP printed p.23 (PDF 28), 1.17 Fractions"
+      },
+      {
+        "quote": "Grade 1, 1.10: (Learners are not required to name the fraction part as one third. They can describe the fractional part as simply \"a bit\" ...)",
+        "page": "FP printed p.191 (PDF 196)"
+      },
+      {
+        "quote": "Grade 2 Term 2, 1.10 requirement column: 'Solve and explain solutions to practical problems that involve equal sharing leading to solutions that include unitary fractions e.g. [1/2, 1/4, 1/3, 1/5] etc.' (small stacked symbols, page image checked; teacher-facing). Notes: 'Then one can write out fraction words, e.g. one-half, one-quarter, one third. When writing about many fractions parts. e.g. 3 halves, 3 quarters, write this as the figure and the word. The expression 3 over 2 or 3 over 4 is meaningless and it is best to leave this symbolism to the Intermediate Phase.'",
+        "page": "FP printed p.255 (PDF 260). Column header misprinted 'FOCUS FOR TERM 1'; the section is Grade 2 Term 2 (heading on PDF 254)."
+      },
+      {
+        "quote": "Moving from sharing problems ... learners are exposed to improper fractions and mixed numbers. Learners are not required to know and use this terminology. For example: 2 and a half piece can be formally written as 2 ½, which is a mixed number.",
+        "page": "FP printed p.256 (PDF 261), Grade 2 Term 2"
+      },
+      {
+        "quote": "Once they are confident and understand the concept of a 'whole and a bit', the fraction name can be introduced. Then one can write out fraction words, e.g. one-half, one quarter, one third. The fraction symbol is not introduced, as the expression 1 over 2 is meaningless and it is best to leave this symbolism to later grades.",
+        "page": "FP printed p.257 (PDF 262), Grade 2 Term 2"
+      },
+      {
+        "quote": "We do not introduce learners to writing the symbol of fractions. Learners learn how to label fraction parts by writing one half or one quarter.",
+        "page": "FP printed p.268 (PDF 273), Grade 2 Term 2, 1.17"
+      },
+      {
+        "quote": "We do not introduce learners to writing the symbol of fractions. Learners learn how to label fraction parts as 1 quarter, 1 fifth",
+        "page": "FP printed p.294 (PDF 299), Grade 2 Term 3, 1.17"
+      },
+      {
+        "quote": "Fraction parts identified are written as 1 half, 1 third, 1 quarter. ... 1 half of 8 counters.",
+        "page": "FP printed p.328 (PDF 333), Grade 2 Term 4, 1.17"
+      },
+      {
+        "quote": "Grade 3 Term 1, 1.10 requirement column: 'fractions e.g. 1/2,1/4,3/4,2/5. etc.' (teacher-facing). Notes: 'Writing fractions: Learners are not required to write the fraction symbol. Learners have learned how to label fraction parts as 1 fifth, 3 quarters or 3 sixths.' ... 'Learners must name the parts that have been shared by writing them as 2 thirds.'",
+        "page": "FP printed p.350 (PDF 355)"
+      },
+      {
+        "quote": "Learners are not required to write the fraction symbol. Learners continue to label fraction parts as 1 fifth, 3 quarters or 3 sixths.",
+        "page": "FP printed p.386 (PDF 391), Grade 3 Term 2"
+      },
+      {
+        "quote": "Which is bigger, 1 thirds or 1 half? (fraction-wall questions in words)",
+        "page": "FP printed p.398 (PDF 403), Grade 3 Term 2"
+      },
+      {
+        "quote": "Learners are not required to write the fraction symbol. Learners learn how to label fraction parts as 1 fifth, 3 quarters or 3 sixths.",
+        "page": "FP printed p.419 (PDF 424), Grade 3 Term 3; same sentence on printed p.453 (PDF 458), Grade 3 Term 4"
+      },
+      {
+        "quote": "Is 1 half bigger or smaller than 3 quarters? Are two quarters equal to 1 half?",
+        "page": "FP printed p.474 (PDF 479), Grade 3 Term 4"
+      },
+      {
+        "quote": "Exemplar assessment tasks: 'Writes fractions in form 1 half, 1 third etc' (Grade 2 Term 2, p.500; Grade 2 Term 3, p.502; Grade 3 Term 3, p.510 ('Writes fractions in form 1 half, 1 third etc')); 'Writes fractions in form 1 half, 2 thirds etc' (Grade 3 Term 2, p.508).",
+        "page": "FP printed pp.500, 502, 508, 510 (PDF 505, 507, 513, 515)"
+      },
+      {
+        "quote": "Problem Types for Grade 2: '... When the learners can read, she can give them a written version of the problem as well ...' and 'Grandmother gives Kiki 12 oranges. Kiki makes juice with 1/3 of the oranges. How many oranges did she use?'",
+        "page": "FP printed p.61 (PDF 66). The one place in CAPS FP where a symbol could reach a learner in writing. It conflicts with p.9 and p.257. The Grade 3 problem types (printed p.79, PDF 84) use words ('a third of the money', 'half an orange')."
+      }
+    ],
+    "templatesShowingSymbols": [],
+    "templatesCheck": "All 21 Grade 1-3 fraction template links (grade2: 3 name-fraction; grade3: 8 fraction-of, 8 name-fraction, 2 equivalent-fraction; grade1: none) set words:true. In src/practice/maths/fractions.ts, words:true sends prompts, choices, answers and worked steps through fractionName ('one half'), with no 'n/d'. The strip pictures carry no label. The 'activities' and 'later' sections contain no fraction symbols. src/practice/maths/grade-range-guards.test.ts (Foundation Phase decisions, EN and AF) was run and passed 18/18; no file changed. Two notes (report only): (1) The guard test scans the prompt, answer, choices, workedStep and facts, not the Smart Teaching Board model. The Grade 3 fraction-of board's spoken steps use the words 'denominator' and 'numerator' (src/i18n/board-words.ts lines 15-18: 'The denominator ${d} tells us to share ...'). These are not symbols, but CAPS FP does not use these terms. (2) Words mode writes 'one half' / 'two thirds'; the CAPS written form is '1 half' / '2 thirds'. Both are words.",
+    "grade4Term1": "Under the 2026 Grade 4 ATP, Term 1 (p.1) and Term 2 (p.3) have no common fractions. Fractions start in Term 3 (p.5). The Term 3 prerequisite row (p.6) still gives the Foundation Phase form in words: 'Write fractions as one half, two thirds'. CAPS starts Grade 4 fractions in Term 2 (IP printed p.34, p.71). CAPS warns (IP printed p.91, Grade 4 Term 3): 'Learners are not expected to be able to give equivalent fractions in symbolic (number) form without having diagrams which they can refer or without a problem context'. So the move from words to symbols should follow the first fractions term of the learner's ATP (Grade 4 Term 3 in 2026), not Grade 4 Term 1. The current Grade 4 templates show symbols only for Term 3 objectives (G4-T3-02-xx and the G4-T3-04-04 mass conversion), which agrees.",
+    "conclusion": "Keep the Grades 1-3 rule as a blanket rule for learner-facing content, worded precisely. Do NOT change it to 'symbols where an objective names them': the Grade 3 ATP objectives print symbols (read here as teacher shorthand, an interpretation), so that wording would allow symbols CAPS says learners are not expected to read or write. The DBE learner expectation in every grade and term is words plus pictures (CAPS FP p.9; Grade 2 pp.255, 257, 268, 294; Grade 3 pp.350, 386, 419, 453; exemplar tasks pp.500-510), and no Grade 1-3 objective explicitly asks learners to write symbols (whether they read printed ones is open). Proposed wording: 'Grades 1-3, learner-facing (questions, choices, answers, worked steps, pictures, board, audio): fraction names in words (CAPS form \"1 half\", \"2 thirds\"; \"one half\" also accepted) with a picture; no fraction symbols to read or write. Objective text quoted word for word from the ATP may keep its symbols on parent, teacher and admin screens. Symbols start with the first common-fractions term of the learner's Grade 4 ATP (2026: Term 3).' Uncertainties for teacher-review: (a) whether 'use' in the Grade 3 ATP lines means children also read printed symbols (DBE workbooks may show them); (b) the CAPS Grade 2 problem with '1/3 of the oranges' (p.61); (c) '1 half' versus 'one half'; (d) whether 'denominator'/'numerator' should be removed from the Grade 3 board wording. 'Not expected' is not a ban; the blanket rule is a conservative Wraggies default consistent with CAPS, not a DBE prohibition."
+  },
+  "missingDocuments": [
+    "Circular S33 of 2022 (referenced by Circular S19 of 2025 para 1 and 6; 'attached' but not in the project copy)",
+    "Circular S15 of 2024",
+    "Any 2026 Mathematics ATP for Grades 6 and 7 (if one exists)",
+    "2023/24 Mathematics ATP for Grades 4 and 5",
+    "Any 2027 Mathematics ATP for Grades 1-5 (the 2026 circular lists none)"
+  ],
+  "notChecked": [
+    "CAPS SP programme of assessment (Grade 7 investigation term)",
+    "IP printed pp.157-158 misprint",
+    "2027 Grade 6 prerequisite column layout",
+    "Page images for D-18 column positions",
+    "Afrikaans KABV versions"
+  ]
+}

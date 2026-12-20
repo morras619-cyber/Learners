@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { readDifficultyRegistry } from "@/curriculum/maths-skill-map";
 import {
   approvalProblems,
+  CHECK_EVIDENCE,
+  checkIsIndependent,
   InterventionRecordSchema,
   interventionProblems,
   REVIEW_PASSES,
@@ -63,7 +65,13 @@ const base = (): InterventionRecord => ({
     { step: "Re-cut it with a hint", support: "partial" },
     { step: "Answer with no picture", support: "unprompted-practice" },
   ],
-  independentCheck: {
+  immediateCheck: {
+    what: "Shade a bar to show a fraction equal to 1/3.",
+    differsBy: ["numbers", "form"],
+    revealsMixUps: ["EQUIV_ADDS_SAME_NUMBER"],
+    recordedIn: "teaching-session",
+  },
+  laterIndependentCheck: {
     when: "later-sitting",
     what: "Make an equivalent fraction for 2/3.",
     differsBy: ["numbers", "picture", "form"],
@@ -71,6 +79,8 @@ const base = (): InterventionRecord => ({
   },
   transfer: {
     what: "Two same-size pizzas: Thabo eats 3/6 of one, Lerato eats 1/2 of the other. Who eats more, or is it the same?",
+    differsBy: ["context", "wording"],
+    revealsMixUps: ["EQUIV_ADDS_SAME_NUMBER"],
     unfamiliarBecause: "A story about sharing food, and the answer is 'the same'.",
   },
   retention: { laterCheck: "Which fractions are equal to 3/4?" },
@@ -207,18 +217,86 @@ describe("intervention record (WPF section 7)", () => {
     expect(problems(r)).toEqual([]);
   });
 
-  it("the independent check is in a later sitting and differs by more than numbers", () => {
+  it("guided, immediate, later independent, retention and transfer are kept apart", () => {
+    // Only checks in a later sitting can be independent evidence under the frozen rule.
+    expect(checkIsIndependent("guided")).toBe(false);
+    expect(checkIsIndependent("immediate")).toBe(false);
+    expect(checkIsIndependent("laterIndependent")).toBe(true);
+    expect(checkIsIndependent("retention")).toBe(true);
+    expect(checkIsIndependent("transfer")).toBe(true);
+    expect(CHECK_EVIDENCE.immediate.countsTowards).toMatch(/Getting it at most/);
+  });
+
+  it("an immediate check is allowed, optional, and never replaces the later one", () => {
+    expect(problems({ ...base(), immediateCheck: null })).toEqual([]);
     const r = base();
-    r.independentCheck.differsBy = ["numbers"];
-    expect(problems(r)).toContain("the independent check must differ by more than new numbers");
-    const s = { ...base(), independentCheck: { ...base().independentCheck, when: "same-sitting" } };
+    r.immediateCheck!.what = r.laterIndependentCheck.what;
+    expect(problems(r)).toContain(
+      "the later independent check repeats the immediate check: use a new question",
+    );
+    // The immediate check is asked inside the teaching session, never as a separate session.
+    const t = { ...base(), immediateCheck: { ...base().immediateCheck!, recordedIn: "checkup" } };
+    expect(() => InterventionRecordSchema.parse(t)).toThrow();
+    const s = {
+      ...base(),
+      laterIndependentCheck: { ...base().laterIndependentCheck, when: "same-sitting" },
+    };
     expect(() => InterventionRecordSchema.parse(s)).toThrow();
   });
 
-  it("transfer is not the independent check again", () => {
+  it("the later check differs by more than numbers; a numbers-only immediate twin is allowed", () => {
     const r = base();
-    r.transfer.what = r.independentCheck.what;
-    expect(problems(r)).toContain("the transfer task repeats the independent check");
+    r.laterIndependentCheck.differsBy = ["numbers"];
+    r.immediateCheck!.differsBy = ["numbers"];
+    expect(problems(r)).toEqual([
+      "the later independent check must differ by more than new numbers",
+    ]);
+  });
+
+  it("no two checks are the same question, even with punctuation or case changed", () => {
+    const pairs: [string, (r: InterventionRecord, t: string) => void, string][] = [
+      [
+        "later",
+        (r, t) => (r.laterIndependentCheck.what = t),
+        "the later independent check repeats the immediate check: use a new question",
+      ],
+      [
+        "transfer",
+        (r, t) => (r.transfer.what = t),
+        "the transfer task repeats the immediate check: use a new question",
+      ],
+      [
+        "retention",
+        (r, t) => (r.retention.laterCheck = t),
+        "the retention check repeats the immediate check: use a new question",
+      ],
+    ];
+    for (const [, set, message] of pairs) {
+      const r = base();
+      set(r, r.immediateCheck!.what.replace(/\.$/, "").toUpperCase());
+      expect(problems(r)).toContain(message);
+    }
+    const r = base();
+    r.transfer.what = r.laterIndependentCheck.what + "!";
+    r.retention.laterCheck = r.laterIndependentCheck.what;
+    expect(problems(r)).toEqual(
+      expect.arrayContaining([
+        "the transfer task repeats the later independent check: use a new question",
+        "the retention check repeats the later independent check: use a new question",
+      ]),
+    );
+  });
+
+  it("transfer needs a new context, and checks reveal only the record's own mix-ups", () => {
+    const r = base();
+    r.transfer.differsBy = ["numbers"];
+    r.laterIndependentCheck.revealsMixUps = ["NOT_A_REAL_CODE"];
+    expect(problems(r)).toEqual(
+      expect.arrayContaining([
+        "the transfer task must put the idea in a new context (differsBy includes context)",
+        "check reveals NOT_A_REAL_CODE, which is not in rationale.mixUpCodes",
+      ]),
+    );
   });
 
   it("the record does not set retention timing: the Brain does", () => {
@@ -285,7 +363,7 @@ describe("intervention record (WPF section 7)", () => {
     expect(problems(f)).toEqual(
       expect.arrayContaining([
         "Foundation teaching needs concrete or picture work",
-        "no fraction symbols in Grades 1-3: fraction names in words (CAPS FP p.9)",
+        "no fraction symbols for Grade 1-3 learners: fraction names in words with a picture (CAPS FP p.9; framework 9.3)",
       ]),
     );
   });

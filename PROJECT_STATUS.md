@@ -37,16 +37,27 @@ website teaching-scene parity. No further refinement cycle on the pilot.
 pilot's architecture: MIF1 consolidate skills and prerequisites; MIF2 common difficulties and
 diagnostic mappings; MIF3 reusable conceptual teaching methods; MIF4 learner guidance across all
 grades; MIF5 statistical knowledge tracing in shadow mode; MIF6 curriculum pacing and
-personalised recommendations. **Only MIF1 is approved.**
+personalised recommendations. **MIF1 is accepted (20 December 2026); MIF1.1 and MIF2 are approved to build.**
 
-**MIF1 (built, waiting for founder review):** the permanent Wraggies Pedagogical Framework
-(`docs/standards/wraggies-pedagogical-framework.md`: ten principles, grade teaching profiles from
+**MIF1 (accepted by the founder, 20 December 2026):** the permanent Wraggies Pedagogical Framework
+(`docs/standards/wraggies-pedagogical-framework.md`: fourteen principles, grade teaching profiles from
 CAPS with pages, evidence bases, validation rules, research register to verify); the maths skill
 and prerequisite map (`data/curriculum/skill-map/`, built from existing data, all 1,037 ATP
 objectives); the difficulty-ID registry seeded only with FR-001 to FR-011
 (`data/curriculum/difficulties/`); the intervention-record rules
 (`src/teaching/intervention-record.ts`). Data and tests only: nothing is read by the app, imported
 into a database or activated; every link and profile is AI-checked, not teacher-reviewed. Five adversarial AI review passes (maths, pedagogy, developmental, curriculum, EN/AF) and their outcomes: `docs/review/mif1-review-passes.md`; teacher review is still outstanding.
+
+**MIF1.1 (built, waiting for founder review):** four new principles (11-14), and principle 2
+reworded so that understanding and procedure develop together; presentation profiles for Grades 1-7 (`src/teaching/presentation-profiles.ts`:
+reading lengths are defaults, not limits); the Grade 1-3 ATP PREVIOUS KNOWLEDGE rows imported word for
+word, with explicit curriculum links kept apart from prerequisites inferred from CAPS guidance; the
+CAPS/ATP differences given a proposed resolution one by one, for the founder to decide (`data/curriculum/caps-atp-discrepancies.json`, framework
+section 9); the Grade 1-3 fraction-symbol rule AI-checked against every objective and kept for
+learner-facing content; checks split into guided, immediate, later independent, retention and transfer
+(an immediate check never counts as mastery); the 20 research references checked by AI against publisher records, abstracts or full text where reachable (`docs/research/reference-check.md`;
+not verified by a person); the MTL terminology change request (`docs/review/mtl-change-requests/`),
+awaiting the founder as MTL decision-maker. Still data and tests only; nothing activated. Three separate AI reviewers (language, assessment, curriculum) checked it; every finding and its outcome is in `docs/review/mif11-review-passes.md`. AI review only: no teacher has reviewed it.
 
 ### Earlier (pilot history)
 

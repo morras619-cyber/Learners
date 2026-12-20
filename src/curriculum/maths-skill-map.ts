@@ -25,6 +25,10 @@ import { readTopicMap, type TopicMap } from "./topic-map";
 
 export const MAP_FILE = "data/curriculum/skill-map/maths-skill-map.json";
 export const PRIOR_LINKS_FILE = "data/curriculum/skill-map/maths-prior-knowledge-links.json";
+/** Grades 1-3: the ATP "PREVIOUS KNOWLEDGE" rows (explicit curriculum, MIF1.1). */
+export const FOUNDATION_PRIOR_FILE = "data/curriculum/skill-map/maths-previous-knowledge-g1-3.json";
+/** Prerequisites inferred from CAPS teaching guidelines: NOT curriculum prerequisites (MIF1.1). */
+export const INFERRED_FILE = "data/curriculum/skill-map/maths-inferred-prerequisites.json";
 export const DIFFICULTY_FILE = "data/curriculum/difficulties/maths-difficulty-registry.json";
 export const DIAGNOSTIC_FILE = "data/diagnostics/grade6_fractions.json";
 const DIR = "data/curriculum";
@@ -51,6 +55,59 @@ export const PriorLinksSchema = z.object({
   ),
 });
 export type PriorLinks = z.infer<typeof PriorLinksSchema>;
+
+const Match = z.object({ objectiveCode: z.string().min(1), fit: Fit, why: z.string().min(5) });
+/** Grade 1-3 rows attach to a two-week column of a term, not to a topic. */
+export const FoundationPriorSchema = z.object({
+  note: z.string().min(1),
+  basis: z.literal("explicit-curriculum"),
+  sources: z.array(z.string()).min(3),
+  proposedBy: z.string().min(1),
+  reviewedBy: z.string().min(1),
+  verification: z.literal("ai-proposed-not-teacher-reviewed"),
+  statements: z.array(
+    z.object({
+      grade: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+      term: z.number().int().min(1).max(4),
+      atpPage: z.number().int().min(1),
+      attachesTo: z.object({
+        kind: z.literal("term"),
+        topicCodes: z.array(z.string()).length(0),
+        weekColumn: z.string().min(4),
+        topicsTaughtInTheseWeeks: z.array(z.string()),
+        layoutNote: z.string().optional(),
+      }),
+      index: z.number().int().min(0),
+      column: z.number().int().min(0),
+      text: z.string().min(1),
+      transcriptionNote: z.string().optional(),
+      matches: z.array(Match),
+      noMatchReason: z.string().min(3).nullable(),
+    }),
+  ),
+});
+export type FoundationPrior = z.infer<typeof FoundationPriorSchema>;
+
+export const InferredSchema = z.object({
+  note: z.string().min(1),
+  basis: z.literal("inferred-pedagogical"),
+  source: z.string().min(1),
+  proposedBy: z.string().min(1),
+  verification: z.literal("ai-proposed-not-teacher-reviewed"),
+  links: z.array(
+    z.object({
+      objectiveCode: z.string().min(1),
+      requires: z.string().min(1),
+      capsQuote: z.string().min(10),
+      capsPage: z.string().regex(/^FP p\.\d+$/),
+      why: z.string().min(10),
+      /** How far the link goes beyond its quote (MIF1.1 curriculum review). */
+      interpretation: z.string().min(10),
+      confidence: z.enum(["low", "medium", "high"]),
+    }),
+  ),
+});
+export type Inferred = z.infer<typeof InferredSchema>;
 
 const DiagnosticSkill = z.object({
   code: z.string(),
@@ -105,6 +162,14 @@ export type DifficultyRegistry = z.infer<typeof DifficultyRegistrySchema>;
 export function readPriorLinks(path = PRIOR_LINKS_FILE): PriorLinks {
   return PriorLinksSchema.parse(JSON.parse(readFileSync(path, "utf8")));
 }
+
+export function readFoundationPrior(path = FOUNDATION_PRIOR_FILE): FoundationPrior {
+  return FoundationPriorSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+}
+
+export function readInferred(path = INFERRED_FILE): Inferred {
+  return InferredSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+}
 export function readDifficultyRegistry(path = DIFFICULTY_FILE): DifficultyRegistry {
   return DifficultyRegistrySchema.parse(JSON.parse(readFileSync(path, "utf8")));
 }
@@ -151,10 +216,15 @@ export type MapTopic = {
   priorKnowledge: { index: number; text: string; page: number }[];
 };
 
-/** Every link says where it came from and how far it has been checked. */
+/**
+ * Every link says where it came from and how far it has been checked. `basis` keeps explicit
+ * curriculum prerequisites (printed in an ATP) apart from inferred pedagogical ones (our reading
+ * of CAPS teaching guidance) and from the existing diagnostic file's links.
+ */
 export type MapLink =
   | {
       kind: "atp-prior-knowledge";
+      basis: "explicit-curriculum";
       topicCode: string;
       priorIndex: number;
       requires: string;
@@ -163,7 +233,31 @@ export type MapLink =
       verification: "ai-proposed-not-teacher-reviewed";
     }
   | {
+      /** Grades 1-3: a PREVIOUS KNOWLEDGE statement of a term's two-week column. */
+      kind: "atp-previous-knowledge";
+      basis: "explicit-curriculum";
+      grade: number;
+      term: number;
+      weekColumn: string;
+      priorIndex: number;
+      requires: string;
+      fit: z.infer<typeof Fit>;
+      why: string;
+      verification: "ai-proposed-not-teacher-reviewed";
+    }
+  | {
+      kind: "inferred-from-caps-guidance";
+      basis: "inferred-pedagogical";
+      objectiveCode: string;
+      requires: string;
+      capsQuote: string;
+      capsPage: string;
+      why: string;
+      verification: "ai-proposed-not-teacher-reviewed";
+    }
+  | {
       kind: "diagnostic-earlier" | "diagnostic-learn-after";
+      basis: "existing-diagnostic";
       skill: string;
       requiresSkill: string;
       verification: "existing-draft-not-teacher-reviewed";
@@ -195,17 +289,30 @@ export type MathsSkillMap = {
   }[];
   links: MapLink[];
   unmatchedPriorKnowledge: { topicCode: string; index: number; text: string; reason: string }[];
+  /** Grades 1-3 statements with no earlier objective (mostly Grade R knowledge). */
+  unmatchedFoundationPrior: {
+    grade: number;
+    term: number;
+    weekColumn: string;
+    index: number;
+    text: string;
+    reason: string;
+  }[];
   summary: {
     objectives: number;
     objectivesWithPrerequisite: number;
     priorKnowledgeStatements: number;
     priorKnowledgeMatched: number;
     priorKnowledgeUnmatched: number;
+    foundationStatements: number;
+    foundationMatched: number;
+    foundationUnmatched: number;
+    inferredLinks: number;
     foundationPhaseNote: string;
   };
 };
 
-export const MAP_VERSION = "MIF1-maths-skill-map-1";
+export const MAP_VERSION = "MIF1.1-maths-skill-map-2";
 
 export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
   const maps: TopicMap[] = [];
@@ -213,6 +320,8 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
   const diagnostics = readDiagnostics();
   const registry = readDifficultyRegistry();
   const prior = readPriorLinks();
+  const foundation = readFoundationPrior();
+  const inferred = readInferred();
 
   const versions = new Set(maps.map((m) => m.source.curriculum_version));
   if (versions.size !== 1) throw new Error(`Mixed curriculum versions: ${[...versions]}`);
@@ -289,6 +398,7 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
     for (const mt of st.matches) {
       links.push({
         kind: "atp-prior-knowledge",
+        basis: "explicit-curriculum",
         topicCode: st.topicCode,
         priorIndex: st.index,
         requires: mt.objectiveCode,
@@ -306,10 +416,43 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
       });
     }
   }
+  const unmatchedFoundationPrior: MathsSkillMap["unmatchedFoundationPrior"] = [];
+  for (const st of foundation.statements) {
+    for (const mt of st.matches)
+      links.push({
+        kind: "atp-previous-knowledge",
+        basis: "explicit-curriculum",
+        grade: st.grade,
+        term: st.term,
+        weekColumn: st.attachesTo.weekColumn,
+        priorIndex: st.index,
+        requires: mt.objectiveCode,
+        fit: mt.fit,
+        why: mt.why,
+        verification: foundation.verification,
+      });
+    if (st.matches.length === 0)
+      unmatchedFoundationPrior.push({
+        grade: st.grade,
+        term: st.term,
+        weekColumn: st.attachesTo.weekColumn,
+        index: st.index,
+        text: st.text,
+        reason: st.noMatchReason ?? "",
+      });
+  }
+  for (const l of inferred.links)
+    links.push({
+      kind: "inferred-from-caps-guidance",
+      basis: "inferred-pedagogical",
+      ...l,
+      verification: inferred.verification,
+    });
   for (const s of diagnostics.skills) {
     for (const e of s.earlier)
       links.push({
         kind: "diagnostic-earlier",
+        basis: "existing-diagnostic",
         skill: s.code,
         requiresSkill: e,
         verification: "existing-draft-not-teacher-reviewed",
@@ -317,6 +460,7 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
     for (const e of s.learnAfter)
       links.push({
         kind: "diagnostic-learn-after",
+        basis: "existing-diagnostic",
         skill: s.code,
         requiresSkill: e,
         verification: "existing-draft-not-teacher-reviewed",
@@ -329,6 +473,8 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
     links.filter((l) => l.kind === "atp-prior-knowledge").map((l) => l.topicCode),
   );
   for (const o of objectives) if (prTopics.has(topicOf.get(o.code)!)) withPrereq.add(o.code);
+  for (const l of links)
+    if (l.kind === "inferred-from-caps-guidance") withPrereq.add(l.objectiveCode);
   for (const s of diagnostics.skills)
     if (s.earlier.length || s.learnAfter.length) s.objectiveCodes.forEach((c) => withPrereq.add(c));
   const statements = topics.reduce((n, t) => n + t.priorKnowledge.length, 0);
@@ -336,7 +482,7 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
   return {
     mapVersion: MAP_VERSION,
     status: "draft",
-    note: "Built by scripts/curriculum/build-maths-skill-map.ts from existing data; do not edit by hand. Draft: no link here is teacher-approved. Each link carries its source and verification label. Not read by the app.",
+    note: "Built by scripts/curriculum/build-maths-skill-map.ts from existing data; do not edit by hand. Draft: no link here is teacher-approved. Each link carries its source and verification label. Not read by the app. curriculumVersion is the name of the app's curriculum version, not the documents: each grade's ATP is in grades[].documentVersion (2023/24 for Grades 1-3, 6 and 7; 2026 for Grades 4 and 5; see caps-atp-discrepancies.json D-22).",
     curriculumVersion,
     builtFrom: [
       ...GRADES.map(topicMapFile),
@@ -344,6 +490,8 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
       DIAGNOSTIC_FILE,
       DIFFICULTY_FILE,
       PRIOR_LINKS_FILE,
+      FOUNDATION_PRIOR_FILE,
+      INFERRED_FILE,
     ],
     grades: maps.map((m) => ({
       grade: m.source.grade,
@@ -352,21 +500,29 @@ export async function buildMathsSkillMap(): Promise<MathsSkillMap> {
       file: m.source.main_document_file ?? "",
       topics: m.topics.length,
       objectives: m.objectives.length,
-      priorKnowledgeStatements: m.priorKnowledge.length,
+      // Grades 4-7: the topic map's prerequisite rows; Grades 1-3: the imported PREVIOUS KNOWLEDGE rows.
+      priorKnowledgeStatements:
+        m.priorKnowledge.length +
+        foundation.statements.filter((s) => s.grade === m.source.grade).length,
     })),
     topics,
     objectives,
     skills,
     links,
     unmatchedPriorKnowledge,
+    unmatchedFoundationPrior,
     summary: {
       objectives: objectives.length,
       objectivesWithPrerequisite: withPrereq.size,
       priorKnowledgeStatements: statements,
       priorKnowledgeMatched: prior.statements.filter((s) => s.matches.length > 0).length,
       priorKnowledgeUnmatched: unmatchedPriorKnowledge.length,
+      foundationStatements: foundation.statements.length,
+      foundationMatched: foundation.statements.filter((s) => s.matches.length > 0).length,
+      foundationUnmatched: unmatchedFoundationPrior.length,
+      inferredLinks: inferred.links.length,
       foundationPhaseNote:
-        "The Grade 1-3 ATPs print a PREVIOUS KNOWLEDGE row per term (e.g. ATP G1 p.2, G3 p.11), but these rows are not imported yet (open question), so Grade 1-3 objectives have no prerequisite links. MIF1 does not guess them.",
+        "Grades 1-3: the ATP PREVIOUS KNOWLEDGE rows (one cell per two-week column of a term, ATP pp.2, 5, 8, 11) are imported word for word as explicit curriculum links (MIF1.1). They attach to a term's week column, not to a topic, so objectivesWithPrerequisite does not count them. Prerequisites inferred from CAPS teaching guidance are separate links with basis inferred-pedagogical. None is teacher-reviewed.",
     },
   };
 }
@@ -417,6 +573,34 @@ export function mapProblems(map: MathsSkillMap): string[] {
         (r.grade === t.grade && order.get(r.topicCode)! < order.get(t.code)! && r.term <= t.term);
       if (!earlier)
         problems.push(`link ${l.topicCode} -> ${l.requires}: required objective is not earlier`);
+    } else if (l.kind === "atp-previous-knowledge") {
+      const r = obj.get(l.requires);
+      if (!r) {
+        problems.push(`link G${l.grade} T${l.term}: unknown objective ${l.requires}`);
+        continue;
+      }
+      if (!(l.grade <= 3))
+        problems.push(`link ${l.requires}: previous-knowledge row outside Grades 1-3`);
+      if (!(r.grade < l.grade || (r.grade === l.grade && r.term < l.term)))
+        problems.push(
+          `link G${l.grade} T${l.term} -> ${l.requires}: required objective is not from an earlier grade or term`,
+        );
+    } else if (l.kind === "inferred-from-caps-guidance") {
+      const o = obj.get(l.objectiveCode);
+      const r = obj.get(l.requires);
+      if (!o || !r) {
+        problems.push(`inferred link ${l.objectiveCode} -> ${l.requires}: unknown objective`);
+        continue;
+      }
+      const earlier =
+        r.grade < o.grade ||
+        (r.grade === o.grade &&
+          (r.term < o.term ||
+            (r.term === o.term && order.get(r.topicCode)! < order.get(o.topicCode)!)));
+      if (!earlier)
+        problems.push(
+          `inferred link ${l.objectiveCode} -> ${l.requires}: required objective is not earlier`,
+        );
     } else {
       if (!skill.has(l.skill)) problems.push(`link: unknown skill ${l.skill}`);
       if (!skill.has(l.requiresSkill)) problems.push(`link: unknown skill ${l.requiresSkill}`);
@@ -445,6 +629,10 @@ export function findCycles(map: MathsSkillMap): string[][] {
   for (const l of map.links) {
     if (l.kind === "atp-prior-knowledge")
       for (const o of byTopic.get(l.topicCode) ?? []) add(`obj:${o}`, `obj:${l.requires}`);
+    else if (l.kind === "inferred-from-caps-guidance")
+      add(`obj:${l.objectiveCode}`, `obj:${l.requires}`);
+    else if (l.kind === "atp-previous-knowledge")
+      continue; // a term column; earlier-only is checked above
     else add(`skill:${l.skill}`, `skill:${l.requiresSkill}`);
   }
   const cycles: string[][] = [];
