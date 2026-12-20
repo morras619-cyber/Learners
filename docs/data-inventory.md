@@ -182,7 +182,11 @@ Notes:
   storage, key `learners.sounds`). It is not sent to us.
 - **Check-ups and their follow-ups (Stage 22).** `practice_sessions.kind` says what the session
   was: ordinary practice, a check-up, a lesson read, practice with hints, practice on their own,
-  or a retest. `practice_sessions.skillId` is the skill a lesson/practice/retest was for. Each
+  or a retest. `practice_sessions.skillId` is the skill a lesson/practice/retest was for.
+  MIF1.2 (20 December 2026): a lesson row is written when the child opens the lesson, with no
+  finish time until it is read to the end (opening the same explanation again that day, within the
+  6-hour teaching window, writes nothing new, and duplicates from retries are removed), so the
+  Brain knows which later answers that day came straight after teaching. No new field. Each
   check-up answer also stores `attempts.diagnosticItemId` and `attempts.skillId` (which
   question and skill), `attempts.category` (idea, calculation, word problem or mix-up check),
   `attempts.misconceptionCode` (which common mix-up a wrong answer matches, a fixed code such as

@@ -85,6 +85,12 @@ export type WhyInput = {
   /** First tries on this skill, oldest first, with the familiar flag for each. */
   answers: readonly HistoryAnswer[];
   familiar: readonly boolean[];
+  /**
+   * MIF1.2: for each answer, whether it came straight after teaching (afterTeachingFlags in
+   * brain.ts). Required, so no caller can silently count answers straight after teaching as
+   * the child's own (MIF1.2 review pass 3, F6).
+   */
+  afterTeaching: readonly boolean[];
   /** Idea checks given on this skill's questions. */
   checks: readonly IdeaCheck[];
   reasons: readonly ReasonRecord[];
@@ -183,7 +189,11 @@ const isMeaningMixUp = (code: string | null) =>
 
 export function whyHard(input: WhyInput): Why {
   const ind = recent(
-    input.answers.filter((a, i) => answerIndependence(a, input.familiar[i] ?? false).independent),
+    input.answers.filter(
+      (a, i) =>
+        answerIndependence(a, input.familiar[i] ?? false, input.afterTeaching[i] ?? false)
+          .independent,
+    ),
   );
   const indChecks = recent(
     input.checks.filter((c) => !c.reviewOnly && checkIndependence(c).independent),

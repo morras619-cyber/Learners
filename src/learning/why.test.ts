@@ -71,7 +71,13 @@ function child(
   checks: readonly IdeaCheck[] = [],
   reasons: readonly ReasonRecord[] = [],
 ): WhyInput {
-  return { answers, familiar: familiarFlags(answers, []), checks, reasons };
+  return {
+    answers,
+    familiar: familiarFlags(answers, []),
+    afterTeaching: answers.map(() => false),
+    checks,
+    reasons,
+  };
 }
 const ADDS = { misconception: "ADDS_TOPS_AND_BOTTOMS" };
 

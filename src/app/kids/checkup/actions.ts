@@ -8,6 +8,7 @@ import { getConfig } from "@/lib/config";
 import { awardSticker } from "@/learning/stickers";
 import {
   completeLesson,
+  openLesson,
   startCheckup,
   submitDx,
   submitDxHelp,
@@ -50,6 +51,27 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   if (!r.ok) redirect(`/kids/topics/${t}`);
   if (r.kind === "lesson") redirect(`/kids/lesson/${id}${r.explanation === 2 ? "?way=2" : ""}`);
   redirect(`/kids/checkup/${r.sessionId}`);
+}
+
+/**
+ * The child opened the topic's lesson (MIF1.2): recorded at once, so answers later that day
+ * count as straight after teaching even if the lesson is never finished.
+ */
+export async function openLessonAction(skillId: string, explanation: number) {
+  const { learner } = await requireChild();
+  if (!z.uuid().safeParse(skillId).success) return;
+  const db = getDb();
+  // A skill a teaching journey is teaching gets its lessons from the journey, which records them
+  // itself (as the phone refuses with "in_journey").
+  const skill = await db.diagnosticSkill.findUnique({
+    where: { id: skillId },
+    select: { topicId: true },
+  });
+  if (!skill || (await journeySkillIds(db, learner, skill.topicId)).has(skillId)) return;
+  await openLesson(db, learner, skillId, {
+    allowDraftContent: getConfig().allowDraftContent,
+    explanation: explanation === 2 ? 2 : 1,
+  });
 }
 
 /** The child read the lesson to the end. */

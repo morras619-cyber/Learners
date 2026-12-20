@@ -136,8 +136,9 @@ test("the demo parent sees Thabo's progress over time, and Thabo his next step",
   await expect(
     skills.getByText(/Improved after practice: before \d+ of \d+ right/).first(),
   ).toBeVisible();
+  // MIF1.2: only his own work counts, so no "Strong" from answers on the lesson's own day.
   await expect(page.getByTestId("over-time")).toContainText(
-    /Equivalent fractions: Needs help \(\d+ \w+\) → Strong \(\d+ \w+\) → Learnt \(\d+ \w+\)/,
+    /Equivalent fractions: Needs help \(\d+ \w+\) → Still developing \(\d+ \w+\) → Learnt \(\d+ \w+\)/,
   );
   const next = page.getByTestId("work-on-next");
   await expect(next).toContainText("Adding and taking away fractions");

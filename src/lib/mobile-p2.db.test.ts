@@ -319,8 +319,15 @@ describe("phone check-ups", () => {
     expect(lesson).toMatchObject({ skillId: plan.skillId, explanation: 1, english: false });
     expect(lesson.steps.length).toBeGreaterThan(0);
     for (const s of lesson.steps) expect("visualText" in s).toBe(true);
+    // MIF1.2: opening the lesson is recorded at once (not finished yet), so answers later that
+    // day count as straight after teaching even if the child never taps "I've read it".
+    const opened = await db.practiceSession.findMany({
+      where: { learnerProfileId: kid.childId, skillId: plan.skillId, kind: "lesson" },
+      select: { completedAt: true },
+    });
+    expect(opened).toEqual([{ completedAt: null }]);
 
-    // "I've read it" sent twice: one lesson recorded.
+    // "I've read it" sent twice: one lesson recorded (the opened one, now finished).
     const read = await lessonDone(post(kid.token, { explanation: 1 }), kp(plan.skillId));
     expect(await read.json()).toEqual({ version: 1, done: true, replayed: false });
     const twice = await lessonDone(post(kid.token, { explanation: 1 }), kp(plan.skillId));

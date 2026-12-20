@@ -539,7 +539,7 @@ The same session view and answer routes serve the check-up and the three practic
 }
 ```
 
-Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` with the same `explanation`. `english: true`: no lesson in the child's language yet, shown in English (mark the text `lang="en"`). A skill with no second explanation answers `way=2` with explanation 1.
+Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` with the same `explanation`. **MIF1.2: this GET records that the child opened the lesson** (finished or not), so answers later that day count as straight after teaching. Fetch it only when the child opens the lesson: never to prefetch, warm a cache or retry in the background. Fetching it again the same day records nothing new. `english: true`: no lesson in the child's language yet, shown in English (mark the text `lang="en"`). A skill with no second explanation answers `way=2` with explanation 1.
 
 ### The one "Start learning" button (built 18 December 2026; session token)
 

@@ -20,6 +20,12 @@
  *        12 December 2026, so it also holds later approved app changes inside the frozen files
  *        (buddy names, place-value wording keys, the image tool in package-lock.json); the list
  *        is in frozen.test.ts.
+ *   v2.2 "teaching and evidence integrity" (MIF1.2, founder approval 20 December 2026): the Brain
+ *        (src/learning/brain.ts) marks a first try after teaching of the skill that South African
+ *        day (help: that session) as "after teaching". Only brain.ts differs from v2.1. The recorded results
+ *        are unchanged (regenerated and identical): the simulated calendar never puts teaching and
+ *        the child's own work on the same day, so the new rule is tested by
+ *        src/learning/brain-after-teaching.test.ts, not by these results.
  *
  * Internal development and testing only. Reads files; changes nothing.
  */
@@ -76,9 +82,10 @@ export const DX_V2_RESULTS = [
 export const MANIFESTS = {
   v2: "data/simulation/frozen/dx-v2-manifest.json",
   "v2.1": "data/simulation/frozen/dx-v2.1-manifest.json",
+  "v2.2": "data/simulation/frozen/dx-v2.2-manifest.json",
 } as const;
 export type FrozenVersion = keyof typeof MANIFESTS;
-export const CURRENT: FrozenVersion = "v2.1";
+export const CURRENT: FrozenVersion = "v2.2";
 /** The current frozen version's manifest. */
 export const MANIFEST_PATH = MANIFESTS[CURRENT];
 
@@ -86,6 +93,9 @@ export const MANIFEST_PATH = MANIFESTS[CURRENT];
 export const V2_MANIFEST_SHA256 =
   "1a2d71ef7ffadaf34c55ef16a3188c4f7829ba40b838cc286c3a89e37760aeb7";
 export const V2_COMMIT = "14d4e11481a957e7b08257abb7e5248ff42f3c3d";
+/** The v2.1 manifest file's own fingerprint: kept as history from v2.2 on. */
+export const V2_1_MANIFEST_SHA256 =
+  "2e8e71b6e5ab2e0b9cf70c4bfff58f0d04d8ed190c2604b3c3710e2a98dc97e4";
 
 const IMPORT = /(?:import|export)\s[^;]*?from\s+"([^"]+)"|import\s+"([^"]+)"/g;
 
@@ -133,6 +143,20 @@ export function buildManifest(frozenOn: string, version: FrozenVersion = CURRENT
       label: "DX v2 (diagnostic accuracy investigation, proposed rules)",
       frozenOn,
       note: "Frozen before the first hidden test (Grade 6 fractions milestone, phase 1). Improvements are built in a separate folder; these files stay as they are.",
+      entries: DX_V2_ENTRIES,
+      files,
+      results,
+    };
+  if (version === "v2.2")
+    return {
+      label: "DX v2.2 (teaching and evidence integrity)",
+      version,
+      supersedes: "v2.1",
+      decision:
+        "Founder, 20 December 2026 (MIF1.2): the Brain marks a first try after teaching of the skill (a lesson, hints practice or a journey sitting earlier that South African day; help earlier in the same session) as after teaching, and the frozen version is re-recorded, keeping v2 and v2.1 as history.",
+      v2Commit: V2_COMMIT,
+      frozenOn,
+      note: "v2.1 with one change in src/learning/brain.ts (afterTeachingFlags; patterns and mix-ups also read answers whose only support is after teaching). The recorded results are unchanged: the simulated calendar never puts teaching and the child's own work on the same day. Hidden set 1 ran on v2, not on this version.",
       entries: DX_V2_ENTRIES,
       files,
       results,

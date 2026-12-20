@@ -50,22 +50,22 @@ teacher-approved, and nothing here activates teaching in the app.
 
 Each principle says what it means, where it lives in the system, and how it is checked.
 
-| #   | Principle                                                     | What it means for Wraggies                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Where it lives / how it is checked                                                                                                      |
-| --- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Developmentally appropriate teaching for every grade          | Every intervention names the grades it is for and why its reading load, representations and steps fit them. The grade profiles in section 3 are the reference.                                                                                                                                                                                                                                                                                                                                                             | Section 3; `developmentalFit` in the intervention record; the developmental review pass                                                 |
-| 2   | Understanding and procedure develop together                  | Conceptual understanding and procedural skill are built alongside one another, each supporting the other (founder decision, 20 December 2026). A method is never taught as a rule with no reason: the child sees why it works when it is taught, and uses the method to deepen the idea. CAPS guidance is consistent with this (IP pp.13, 71, 91, 176; SP p.40). No keyword tricks, no "just cross-multiply".                                                                                                              | `shows` requires the why and the relationship; the pedagogy review pass                                                                 |
-| 3   | Curriculum-aligned skills and prerequisites                   | Teaching belongs to ATP objectives. When a learner's independent answers show a pattern, we look back along the prerequisite links the ATP itself names before inventing a cause.                                                                                                                                                                                                                                                                                                                                          | `data/curriculum/skill-map/maths-skill-map.json` (section 4); `src/curriculum/maths-skill-map.test.ts`                                  |
-| 4   | Stable difficulty IDs                                         | Every underlying difficulty has one permanent ID (FR-004). Mix-up codes are evidence for a difficulty, never the difficulty itself.                                                                                                                                                                                                                                                                                                                                                                                        | `data/curriculum/difficulties/maths-difficulty-registry.json` (section 5)                                                               |
-| 5   | Evidence-based strategy for each difficulty                   | Each intervention states its basis: research-supported, curriculum-guided or experimental (section 2), with citations.                                                                                                                                                                                                                                                                                                                                                                                                     | `evidence` in the intervention record; citations stay "unverified" until a person checks them                                           |
-| 6   | Visual explanations that show why the operation works         | The picture is the argument, not decoration. Teaching shows **which numbers** to use, **which operation**, **why** that operation fits, and **which relationship** the learner must understand. An idea with no operation (what a denominator means) shows what to notice, the relationship and why it matters.                                                                                                                                                                                                            | `shows` (operation or concept form); the MTL TeachingScene                                                                              |
-| 7   | A genuinely different way when the first one did not work     | The teaching method itself must change, not only the picture (`learners-philosophy.md` section 4). An alternative says what it changes (model, mode, strategy, context, step size, or a step back to a prerequisite) and why the first way may not have reached the child. Adding words or symbols to the same picture is not a new way.                                                                                                                                                                                   | `interventionProblems` compares an alternative with every earlier one in its chain; the pedagogy pass judges whether the change is real |
-| 8   | Gradual withdrawal of help                                    | Help goes from full, to partial, to a prompt, to unprompted practice, with at least one partial or prompt step. Within one planned intervention it never goes back up (a design choice, section 6.3).                                                                                                                                                                                                                                                                                                                      | `fading` steps; `interventionProblems` checks the order                                                                                 |
-| 9   | Independent understanding, transfer and retention             | Five kinds of evidence are kept apart: guided practice (help during the steps), an immediate check (alone, straight after teaching), a later independent check (another sitting), retention (a later check, by the Brain's timing) and transfer (an unfamiliar context). An immediate check is allowed and useful, but it is "Getting it" at most: it never awards "Can do it alone" or mastery. It is asked inside the teaching session, because the live Brain does not read "straight after teaching" (see 6.2 step 4). | `CHECK_EVIDENCE`, `immediateCheck`, `laterIndependentCheck`, `transfer`, `retention`; the Brain decides, never the intervention         |
-| 10  | Adaptation from demonstrated learning, not age or assumptions | A grade profile is a starting point. What the child shows (independent answers over more than one sitting) decides the next step: a Grade 6 child may need Grade 4 ideas; a Grade 4 child may be ready for more challenge within the Grade 4 objectives (larger number ranges allowed for the term, unfamiliar contexts, transfer), never later-grade objectives (`educational-standards.md` 0.1).                                                                                                                         | The Brain's evidence rules; prerequisite links let teaching step back to the ATP's earlier objectives                                   |
-| 11  | Appropriate adult involvement                                 | Wraggies knows its limits. When the existing rules say teaching has not helped enough, it brings in a parent or teacher, says plainly what it has tried, and never presents itself as a substitute for the teacher.                                                                                                                                                                                                                                                                                                        | The existing rules only: `RULES.rounds`, the early-help parent note, the formal referral (section 6.2 step 6). No new threshold         |
-| 12  | Emotional sensitivity                                         | A wrong answer is information, never a judgement. No shaming, no streaks to lose, no "wrong!" in red; patience without time pressure; what the child tried (a step, a strategy chosen) is named. CAPS names mathematics anxiety (IP p.293; SP p.154) and fear of mathematics (SP p.8). Wraggies does not infer feelings, conditions or diagnoses from behaviour.                                                                                                                                                           | `feedbackTone` in the presentation profiles; the language review pass checks feedback wording                                           |
-| 13  | Language awareness                                            | A wrong answer may come from the words, not the maths: the language of learning, reading load, or a maths word in English or Afrikaans. Language is always a competing explanation to rule out before a maths difficulty is concluded, and teaching keeps both languages correct (KABV terms).                                                                                                                                                                                                                             | `rationale.notFor` (language); the presentation profiles; the MIF2 difficulty registry lists language as a competing explanation        |
-| 14  | Learner reasoning                                             | The child is asked how they worked it out, through choices or actions (never free text for children), and the reasoning is used to understand them. What a child says is a clue, never evidence of mastery (`said` in `src/learning/independence.ts`). CAPS asks for this ("do, talk and record", FP p.10; reasons, SP p.47).                                                                                                                                                                                              | The intervention record and MTL steps; `said` is never independent evidence                                                             |
+| #   | Principle                                                     | What it means for Wraggies                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Where it lives / how it is checked                                                                                                      |
+| --- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Developmentally appropriate teaching for every grade          | Every intervention names the grades it is for and why its reading load, representations and steps fit them. The grade profiles in section 3 are the reference.                                                                                                                                                                                                                                                                                                                                                                                           | Section 3; `developmentalFit` in the intervention record; the developmental review pass                                                 |
+| 2   | Understanding and procedure develop together                  | Conceptual understanding and procedural skill are built alongside one another, each supporting the other (founder decision, 20 December 2026). A method is never taught as a rule with no reason: the child sees why it works when it is taught, and uses the method to deepen the idea. CAPS guidance is consistent with this (IP pp.13, 71, 91, 176; SP p.40). No keyword tricks, no "just cross-multiply".                                                                                                                                            | `shows` requires the why and the relationship; the pedagogy review pass                                                                 |
+| 3   | Curriculum-aligned skills and prerequisites                   | Teaching belongs to ATP objectives. When a learner's independent answers show a pattern, we look back along the prerequisite links the ATP itself names before inventing a cause.                                                                                                                                                                                                                                                                                                                                                                        | `data/curriculum/skill-map/maths-skill-map.json` (section 4); `src/curriculum/maths-skill-map.test.ts`                                  |
+| 4   | Stable difficulty IDs                                         | Every underlying difficulty has one permanent ID (FR-004). Mix-up codes are evidence for a difficulty, never the difficulty itself.                                                                                                                                                                                                                                                                                                                                                                                                                      | `data/curriculum/difficulties/maths-difficulty-registry.json` (section 5)                                                               |
+| 5   | Evidence-based strategy for each difficulty                   | Each intervention states its basis: research-supported, curriculum-guided or experimental (section 2), with citations.                                                                                                                                                                                                                                                                                                                                                                                                                                   | `evidence` in the intervention record; citations stay "unverified" until a person checks them                                           |
+| 6   | Visual explanations that show why the operation works         | The picture is the argument, not decoration. Teaching shows **which numbers** to use, **which operation**, **why** that operation fits, and **which relationship** the learner must understand. An idea with no operation (what a denominator means) shows what to notice, the relationship and why it matters.                                                                                                                                                                                                                                          | `shows` (operation or concept form); the MTL TeachingScene                                                                              |
+| 7   | A genuinely different way when the first one did not work     | The teaching method itself must change, not only the picture (`learners-philosophy.md` section 4). An alternative says what it changes (model, mode, strategy, context, step size, or a step back to a prerequisite) and why the first way may not have reached the child. Adding words or symbols to the same picture is not a new way.                                                                                                                                                                                                                 | `interventionProblems` compares an alternative with every earlier one in its chain; the pedagogy pass judges whether the change is real |
+| 8   | Gradual withdrawal of help                                    | Help goes from full, to partial, to a prompt, to unprompted practice, with at least one partial or prompt step. Within one planned intervention it never goes back up (a design choice, section 6.3).                                                                                                                                                                                                                                                                                                                                                    | `fading` steps; `interventionProblems` checks the order                                                                                 |
+| 9   | Independent understanding, transfer and retention             | Five kinds of evidence are kept apart: guided practice (help during the steps), an immediate check (alone, straight after teaching), a later independent check (another sitting), retention (a later check, by the Brain's timing) and transfer (an unfamiliar context). An immediate check is allowed and useful, but it is "Getting it" at most: it never awards "Can do it alone" or mastery. The Brain marks first tries after teaching of the skill that day (help: that session) as "after teaching", in whatever session or device (section 6.5). | `CHECK_EVIDENCE`, `immediateCheck`, `laterIndependentCheck`, `transfer`, `retention`; the Brain decides, never the intervention         |
+| 10  | Adaptation from demonstrated learning, not age or assumptions | A grade profile is a starting point. What the child shows (independent answers over more than one sitting) decides the next step: a Grade 6 child may need Grade 4 ideas; a Grade 4 child may be ready for more challenge within the Grade 4 objectives (larger number ranges allowed for the term, unfamiliar contexts, transfer), never later-grade objectives (`educational-standards.md` 0.1).                                                                                                                                                       | The Brain's evidence rules; prerequisite links let teaching step back to the ATP's earlier objectives                                   |
+| 11  | Appropriate adult involvement                                 | Wraggies knows its limits. When the existing rules say teaching has not helped enough, it brings in a parent or teacher, says plainly what it has tried, and never presents itself as a substitute for the teacher.                                                                                                                                                                                                                                                                                                                                      | The existing rules only: `RULES.rounds`, the early-help parent note, the formal referral (section 6.2 step 6). No new threshold         |
+| 12  | Emotional sensitivity                                         | A wrong answer is information, never a judgement. No shaming, no streaks to lose, no "wrong!" in red; patience without time pressure; what the child tried (a step, a strategy chosen) is named. CAPS names mathematics anxiety (IP p.293; SP p.154) and fear of mathematics (SP p.8). Wraggies does not infer feelings, conditions or diagnoses from behaviour.                                                                                                                                                                                         | `feedbackTone` in the presentation profiles; the language review pass checks feedback wording                                           |
+| 13  | Language awareness                                            | A wrong answer may come from the words, not the maths: the language of learning, reading load, or a maths word in English or Afrikaans. Language is always a competing explanation to rule out before a maths difficulty is concluded, and teaching keeps both languages correct (KABV terms).                                                                                                                                                                                                                                                           | `rationale.notFor` (language); the presentation profiles; the MIF2 difficulty registry lists language as a competing explanation        |
+| 14  | Learner reasoning                                             | The child is asked how they worked it out, through choices or actions (never free text for children), and the reasoning is used to understand them. What a child says is a clue, never evidence of mastery (`said` in `src/learning/independence.ts`). CAPS asks for this ("do, talk and record", FP p.10; reasons, SP p.47).                                                                                                                                                                                                                            | The intervention record and MTL steps; `said` is never independent evidence                                                             |
 
 **Every intervention has a documented educational rationale.** No generic hints are written to
 fill the library. A hint like "Try again carefully" or "Read the question" has no rationale tied
@@ -420,11 +420,10 @@ principle 2: an idea is not turned into a procedure.
 3. **Worked example, then fading** (section 6.3).
 4. **Checks, kept apart.** An optional **immediate check** in the same sitting (alone, a new
    question; new numbers alone are allowed here) shows whether the child manages right now. It is
-   asked inside the teaching session (`recordedIn: "teaching-session"`), never as a separate
-   practice, check-up or retest session: independence.ts treats it as after teaching, but the
-   live Brain does not read that, so a separate session a minute after a lesson would count as
-   independent there (pinned by `src/teaching/brain-immediate-gap.test.ts`; open question for the
-   founder). Counted this way it is "Getting it" at most and never awards mastery. The **later independent check**, in another sitting, is the one that can count
+   asked inside the teaching session (`recordedIn: "teaching-session"`). Since MIF1.2 the Brain
+   also marks first tries after teaching of the skill that South African day as "after teaching",
+   even in a separate session or on another device (section 6.5). Counted this way it
+   is "Getting it" at most and never awards mastery. The **later independent check**, in another sitting, is the one that can count
    towards "Can do it alone" when the Brain's rule is met. Getting it right after help is not
    evidence of understanding.
 5. **If it did not work, a genuinely different way**: the teaching method changes, not only the
@@ -471,6 +470,108 @@ reset the persistent-difficulty counter as though understanding had been shown (
   teaching works. A rule tuned until synthetic learners pass is checked against a separate set of
   made-up learners it was not tuned on (a "hidden set"), and its real test is a consented pilot with teachers.
 - **"We don't know yet" is a valid answer**, to parents too.
+
+### 6.5 Teaching and evidence across sessions (MIF1.2, founder approval 20 December 2026)
+
+**The problem MIF1.1 found.** The Brain read each answer on its own. A child could read a lesson,
+close it, open a practice session a minute later and answer four new questions right; on three
+days that was "Can do it alone", although every answer came straight after teaching.
+
+**The rule now** (`afterTeachingFlags` in `src/learning/brain.ts`, BRAIN_RULES.changes
+2026-12-20). A first try is **after teaching** (immediate recall) when it falls inside the
+**teaching window** of earlier teaching of the same skill. The window is
+`BRAIN_RULES.afterTeaching`: the rest of that South African day, **and** anything within 6 hours
+(so a lesson at 23:50 still covers an answer at 00:05). Teaching is:
+
+- a lesson the child opened on the skill (finished or not: the app records the lesson when it is
+  opened, `openLesson` in `src/diagnosis/checkup.ts`), hints practice on it, or a guided
+  teaching sitting (journey) that taught it (a lesson, scene, worked example or help level; a
+  sitting that only checked, such as a memory check, is not teaching). The window runs from the
+  session's start, its finish, and each hints-practice answer, so a session resumed on a later
+  day teaches that day too. This holds in any session and on any device;
+- help after a wrong answer, in the **same session** and within the window (help is about one
+  question and follows a wrong answer; a session resumed days later is the child's own work
+  again). With no session ids, the window alone.
+
+A check-up, retest or "show what you learnt" session is not teaching. A hint or worked example
+before a first try makes that one answer supported, as before; it is not teaching for later
+questions (open question below). The shared independence rule (`src/learning/independence.ts`)
+already had the "after teaching" support; the Brain now passes it on, and so do the shadow
+comparison (`src/learning/next/shadow.ts`) and `whyHard` (`src/learning/why.ts`, when given the
+flags). `src/learning/next/outcomes.ts` is behaviour-locked and still reads the old rule; it has
+no app caller (open question). No new assessment engine, no new level, no change to the levels'
+thresholds. Teaching of one skill never touches another: each skill's history holds only its own
+sessions.
+
+**What each kind of answer can establish.**
+
+- A **supported** answer (hint, worked example, hints practice, after help) shows learning in
+  progress. It counts towards "Getting it" only.
+- An **immediately subsequent** answer (inside the teaching window) shows the child could follow
+  the teaching just now. It counts towards "Getting it" and is read for **patterns**: a right
+  answer argues against a general weakness, so help followed by right answers never invents one.
+  For **mix-ups** only its wrong answers count: a mix-up that survives teaching is still a
+  mix-up, but a right answer straight after teaching **never** counts towards growing out of a
+  mix-up. Supported success does not resolve an underlying difficulty.
+- An **independent** answer (the child's own first try at a new question, outside the window) is
+  the only evidence for "Can do it alone", for growing out of a mix-up and, 6+ days on with no
+  teaching in between, for "Remembers it".
+
+| Kind of evidence          | What it is                                                               | Counts towards                                                        |
+| ------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Guided performance        | Hints practice, a try after help, a hint or worked example first         | Getting it                                                            |
+| Immediate recall          | A first try whose only support is "after teaching" (rule above)          | Getting it; patterns (never clears one); mix-ups (wrong answers only) |
+| Independent understanding | The child's own first try at a new question, not straight after teaching | Can do it alone; growing out of a mix-up (BRAIN_RULES)                |
+| Retention                 | The later check, 6+ days on with no teaching in between                  | Remembers it (BRAIN_RULES.remembers, unchanged)                       |
+| Transfer                  | The idea in an unfamiliar context                                        | Can use it: not given yet (part 49f)                                  |
+
+`src/learning/evidence-kinds.ts` reads these five out of the Brain's own result. It decides
+nothing. Repeated questions stay "familiar" as before.
+
+**Recording teaching reliably.** Opening a lesson is recorded once per explanation within the
+teaching window: opening again the same day and within 6 hours, a retry or two requests at the
+same moment leave one record (duplicates are removed), while an opening late at night after a
+morning one is its own record, so practice just after midnight is still read as straight after
+teaching (review pass 3, F1), and "I've read it" finishes that same record. Reading "another way" is a separate
+record, so the first explanation's opening is kept. The phone records the opening when it fetches
+the lesson (`GET lessons/{skillId}`; the contract says never to prefetch it). A skill a teaching
+journey is teaching gets its lessons from the journey, on the phone and on the web.
+
+**One classification for every reader.** The parent check-up report (`src/diagnosis/report.ts`)
+reads each answer through the Brain's own classification (`classifyAnswers`, loaded by
+`answerUses` in `src/learning/fractions-brain.ts`): skill strength and before/after change read
+the child's own answers only; mix-ups also read wrong answers straight after teaching, never right
+ones. There is no second assessment authority (founder, 20 December 2026). So the loop's "on my
+own" step, which comes straight after its lesson, shows immediate recall; the child's own work
+comes from the next day's re-check and practice on a day without a lesson.
+
+**Why a window, and why this one.** Research separates performance during or straight after
+learning from lasting learning: Soderstrom & Bjork (2015) review studies across motor- and
+verbal-learning domains and conclude that performance during acquisition is an unreliable guide
+to long-term learning (abstract read via Crossref; full paper not read). Cepeda et al. (2008)
+show that the best gap between study sessions depends on how long after them the test comes
+(abstract read). Neither gives a cut-off for "straight after teaching" and neither studied
+primary-school mathematics: applying them to an answer given the same day is **our extension**.
+The window is therefore a **configurable Wraggies policy, not a scientifically established
+requirement** (`BRAIN_RULES.afterTeaching`; changed only with founder approval and a re-recorded
+freeze). Why these values: the Brain already counts evidence in days (2+ days for Getting it, 3+
+for Can do it alone), so "the rest of the day" adds no new waiting period; the 6 hours stop
+midnight from splitting one evening of work into two days, while a night's sleep and a new day
+make the next answers the child's own work. Elapsed time alone (without the day) was considered
+and not chosen: a lesson at 07:00 and practice at 18:00 the same day would then count as
+independent although they are one day's teaching and practice. The retention rule is unchanged.
+
+**What this does to the planned order.** Lesson, hints practice and practice on day 1, then
+practice on later days, can still reach "Can do it alone": day 1's practice is recall, the later
+days are the child's own work (tested). A child who opens a lesson every day before practising
+never shows "Can do it alone" from that practice; the Brain then asks for practice on its own.
+
+**Known limits** (tested in `src/learning/brain-after-teaching.test.ts` and
+`src/learning/fractions-brain-after-teaching.db.test.ts`): the window's values are a policy
+(teacher review); the guided journey (`src/learning/engine/sitting.ts`) applies "after teaching"
+within its own sitting, and its answers are not Brain evidence (I3). The frozen simulation (DX
+v2.2) gives the same results as v2.1, because its calendar never puts teaching and the child's
+own work on the same day: the unit and db tests, not the simulation, test this rule.
 
 ---
 
@@ -681,11 +782,20 @@ them).
   the Grade 2 Term 3 row (ATP G3 p.8); "Interpret bar graphs" is listed as previous knowledge
   for Grade 3 Term 1 though CAPS p.378 introduces bar graphs then; probable misprints on ATP G3
   p.11; "halves and quarters" as Grade 2 knowledge with no earlier quarters objective.
-- **Should the live Brain read "straight after teaching"?** Today `src/learning/brain.ts` counts
-  answers in a separate practice, check-up or retest session started a minute after a lesson as
-  independent (pinned by `src/teaching/brain-immediate-gap.test.ts`). Intervention records keep
-  their immediate check inside the teaching session meanwhile. Changing the Brain is a founder
-  decision; so is which evidence path (the Brain or the journey sitting) MIF2 interventions feed.
+- **Which evidence path MIF2 interventions feed** (the Brain or the journey sitting). The Brain
+  question itself was decided on 20 December 2026 (section 6.5).
+- **The teaching window** (section 6.5): the rest of the South African day and 6 hours. A teacher
+  reviews whether these values suit Grades 1-7 (for example a lesson at 21:30 and an answer at
+  06:30 the next morning count as the child's own work).
+- **`src/learning/next/outcomes.ts`** (behaviour-locked, no app caller) still reads answers
+  straight after teaching as the child's own work. Updating it changes its locked output, so it
+  needs a founder decision before it is used anywhere.
+- **Worked examples and hints.** A hint or worked example makes only the answer it came with
+  supported; later questions in the same session can still be independent. Founder question:
+  should a worked example count as teaching for the rest of the session, like help does?
+- **Daily lessons.** A child who opens a lesson every day before practising never shows "Can do
+  it alone" from that practice (section 6.5). A teacher reviews whether the app should then
+  suggest practising first and reading the lesson afterwards.
 - **Is new wording alone enough for the later independent check?** Standards 1.3 counts wording
   as a different form, so the record allows it. A teacher reviews: "Does the later independent
   check differ from the worked example in more than its numbers and wording?"

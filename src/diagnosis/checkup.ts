@@ -29,6 +29,7 @@ import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 import { RULES, saDay, type Category } from "./evidence";
+import { BRAIN_RULES } from "@/learning/brain";
 import {
   freshForms,
   recentForms,
@@ -386,6 +387,8 @@ export async function laterRecheckStatus(
   learnerId: string,
   skillIds: string[],
   now = new Date(),
+  /** When given, only these answers count (the report passes the child's own work). */
+  ownWork?: ReadonlySet<string>,
 ): Promise<LaterRecheck[]> {
   const passed = await db.practiceSession.findMany({
     where: {
@@ -403,7 +406,7 @@ export async function laterRecheckStatus(
     const last = passed.find((p) => p.skillId === id);
     if (!last) continue;
     const learntAt = last.completedAt!;
-    const later = await db.attempt.findMany({
+    const found = await db.attempt.findMany({
       where: {
         learnerProfileId: learnerId,
         skillId: id,
@@ -411,8 +414,9 @@ export async function laterRecheckStatus(
         answeredAt: { gt: learntAt },
       },
       orderBy: { answeredAt: "asc" },
-      select: { isCorrect: true, answeredAt: true },
+      select: { id: true, isCorrect: true, answeredAt: true },
     });
+    const later = ownWork ? found.filter((a) => ownWork.has(a.id)) : found;
     const right = later.filter((a) => a.isCorrect).length;
     const complete = later.length >= RULES.retention.questions;
     out.push({
@@ -578,7 +582,84 @@ export async function startSkillSession(
   return { ok: true, sessionId: session.id };
 }
 
-/** The child read a lesson to the end. */
+/** A lesson of this skill the child opened today and has not finished (MIF1.2). */
+async function openLessonsToday(
+  db: Db,
+  learnerId: string,
+  skillId: string,
+  explanation: number,
+  now: Date,
+) {
+  return db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      skillId,
+      kind: "lesson",
+      completedAt: null,
+      // Reuse an opening only from the same South African day AND within the teaching window,
+      // so a second opening late at night is its own record (MIF1.2 review pass 3, F1).
+      startedAt: {
+        gte: new Date(
+          Math.max(
+            new Date(`${saDay(now)}T00:00:00+02:00`).getTime(),
+            now.getTime() - BRAIN_RULES.afterTeaching.withinHours * 3600_000,
+          ),
+        ),
+        lte: now,
+      },
+      // The explanation is kept apart, so reading "another way" never relabels the first one.
+      plan: { path: ["explanation"], equals: explanation },
+    },
+    orderBy: [{ startedAt: "asc" }, { id: "asc" }],
+    select: { id: true },
+  });
+}
+
+/**
+ * Two "opened" calls at the same moment (a retry, a double effect) can each create a row:
+ * keep the earliest and remove the others, so one opening is one record.
+ */
+async function keepOneOpen(db: Db, rows: { id: string }[]) {
+  if (rows.length > 1)
+    await db.practiceSession.deleteMany({ where: { id: { in: rows.slice(1).map((r) => r.id) } } });
+  return rows[0] ?? null;
+}
+
+/**
+ * The child opened a lesson (MIF1.2). Recorded at once, finished or not, so the Brain knows the
+ * answers that follow it came straight after teaching (src/learning/brain.ts,
+ * afterTeachingFlags). Opening the same explanation again the same day records nothing new;
+ * duplicates from retries are removed. Not a lesson "read": that needs completeLesson.
+ */
+export async function openLesson(
+  db: Db,
+  learner: Learner,
+  skillId: string,
+  opts: Opts & { explanation?: 1 | 2 },
+) {
+  const lesson = await lessonFor(db, learner, skillId, opts.allowDraftContent, opts.explanation);
+  if (!lesson) return false;
+  const now = opts.now ?? new Date();
+  const open = await openLessonsToday(db, learner.id, skillId, lesson.explanation, now);
+  if (open.length) {
+    await keepOneOpen(db, open);
+    return true;
+  }
+  await db.practiceSession.create({
+    data: {
+      learnerProfileId: learner.id,
+      topicId: lesson.topicId,
+      skillId,
+      kind: "lesson",
+      startedAt: now,
+      plan: { explanation: lesson.explanation },
+    },
+  });
+  await keepOneOpen(db, await openLessonsToday(db, learner.id, skillId, lesson.explanation, now));
+  return true;
+}
+
+/** The child read a lesson to the end (finishing the one opened today, if there is one). */
 export async function completeLesson(
   db: Db,
   learner: Learner,
@@ -588,6 +669,14 @@ export async function completeLesson(
   const lesson = await lessonFor(db, learner, skillId, opts.allowDraftContent, opts.explanation);
   if (!lesson) return false;
   const now = opts.now ?? new Date();
+  const opened = await keepOneOpen(
+    db,
+    await openLessonsToday(db, learner.id, skillId, lesson.explanation, now),
+  );
+  if (opened) {
+    await db.practiceSession.update({ where: { id: opened.id }, data: { completedAt: now } });
+    return true;
+  }
   await db.practiceSession.create({
     data: {
       learnerProfileId: learner.id,
@@ -1241,4 +1330,23 @@ function scriptedFor(
     if (r.ok && !r.correct && !r.misconception) return t;
   }
   return "1/13";
+}
+
+/** Topics of the child's grade that have check-ups (visible content only). */
+export async function checkupTopicIds(db: Db, learner: Learner, allowDraftContent: boolean) {
+  const statuses = visibleStatuses(allowDraftContent);
+  const topics = await db.topic.findMany({
+    where: {
+      ...topicFilter({
+        gradeNumber: learner.gradeNumber,
+        allowDraftContent,
+        homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
+        artForms: learner.artForms,
+      }),
+      diagnosticSkills: { some: { kind: "target", status: { in: statuses } } },
+    },
+    orderBy: { sortOrder: "asc" },
+    select: { id: true },
+  });
+  return topics.map((t) => t.id);
 }

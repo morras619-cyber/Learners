@@ -6,7 +6,6 @@
  * evidence, and always see WHY (how many answers, over how many days).
  */
 import type { Db } from "@/db/client";
-import { topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { getChild } from "@/lib/learners";
 import { toLanguage } from "@/i18n/languages";
@@ -24,6 +23,7 @@ import {
 } from "./evidence";
 import {
   checkupStatus,
+  checkupTopicIds,
   EVIDENCE_KINDS,
   laterRecheckStatus,
   startSkillSession,
@@ -31,6 +31,8 @@ import {
   type Learner,
 } from "./checkup";
 import { GENERATORS, isGeneratorKey } from "./generators";
+import type { AnswerUse } from "@/learning/brain";
+import { answerUses } from "@/learning/fractions-brain";
 import {
   changeAfterPractice,
   chooseSkills,
@@ -66,30 +68,42 @@ export type SkillPlan = {
   stepBackFor: { childName: string; childNameAf: string } | null;
 };
 
+/**
+ * The check-up answers of one child and topic, each with how it may be used as evidence. The
+ * classification is the Learning Brain's own (classifyAnswers, through answerUses), so this
+ * report and the learning page read the same answers the same way (founder, 20 December 2026):
+ * skill strength reads the child's own answers only; mix-ups also read WRONG answers given
+ * straight after teaching, never right ones.
+ */
 async function evidenceAttempts(db: Db, learnerId: string, topicId: string, since?: Date) {
-  const rows = await db.attempt.findMany({
-    where: {
-      learnerProfileId: learnerId,
-      skill: { topicId },
-      ...(since ? { answeredAt: { gt: since } } : {}),
-      practiceSession: { kind: { in: [...EVIDENCE_KINDS] } },
-      // Answers owned by a teaching journey are that journey's evidence only (decision 2).
-      skillJourneyId: null,
-    },
-    orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
-    select: {
-      isCorrect: true,
-      notSure: true,
-      misconceptionCode: true,
-      category: true,
-      laterRecheck: true,
-      answeredAt: true,
-      diagnosticItemId: true,
-      skill: { select: { id: true, code: true } },
-      diagnosticItem: { select: { generatorKey: true } },
-      practiceSession: { select: { kind: true } },
-    },
-  });
+  const [rows, uses] = await Promise.all([
+    db.attempt.findMany({
+      where: {
+        learnerProfileId: learnerId,
+        skill: { topicId },
+        ...(since ? { answeredAt: { gt: since } } : {}),
+        practiceSession: { kind: { in: [...EVIDENCE_KINDS] } },
+        // Answers owned by a teaching journey are that journey's evidence only (decision 2).
+        skillJourneyId: null,
+      },
+      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+      select: {
+        isCorrect: true,
+        notSure: true,
+        misconceptionCode: true,
+        category: true,
+        laterRecheck: true,
+        answeredAt: true,
+        diagnosticItemId: true,
+        skill: { select: { id: true, code: true } },
+        diagnosticItem: { select: { generatorKey: true } },
+        practiceSession: { select: { kind: true } },
+        id: true,
+      },
+    }),
+    answerUses(db, learnerId, topicId),
+  ]);
+
   return rows.map((r) => {
     const key = r.diagnosticItem?.generatorKey ?? "";
     const g = isGeneratorKey(key) ? GENERATORS[key] : null;
@@ -97,6 +111,9 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
       skillId: r.skill!.id,
       kind: r.practiceSession.kind,
       laterRecheck: r.laterRecheck,
+      id: r.id,
+      // An answer the Brain did not classify (no category) is never counted as her own work.
+      use: uses.get(r.id) ?? ("supported" as AnswerUse),
       attempt: {
         skillCode: r.skill!.code,
         itemId: r.diagnosticItemId ?? "",
@@ -125,7 +142,12 @@ export async function checkupMixUps(
   since?: Date,
 ) {
   const rows = await evidenceAttempts(db, learnerId, topicId, since);
-  return misconceptionFindings(rows.map((r) => r.attempt));
+  return misconceptionFindings(rows.filter(forMixUps).map((r) => r.attempt));
+}
+
+/** Mix-up evidence: the child's own answers, and wrong answers straight after teaching. */
+function forMixUps(r: { use: AnswerUse; attempt: EvidenceAttempt }) {
+  return r.use === "independent" || (r.use === "after_teaching" && !r.attempt.correct);
 }
 
 /** Everything about one child and one topic's check-ups. */
@@ -187,8 +209,12 @@ export async function topicDiagnosis(
     select: { completedAt: true },
   });
 
-  const all = rows.map((r) => r.attempt);
-  const bySkill = (id: string) => rows.filter((r) => r.skillId === id).map((r) => r.attempt);
+  // Mix-ups read `rows` (own answers and wrong ones straight after teaching); everything else
+  // reads the child's own answers only.
+  const all = rows.filter(forMixUps).map((r) => r.attempt);
+  const own = rows.filter((r) => r.use === "independent");
+  const ownAttempts = own.map((r) => r.attempt);
+  const bySkill = (id: string) => own.filter((r) => r.skillId === id).map((r) => r.attempt);
   const language = toLanguage(learner.language);
 
   const skills = skillRows.map((s) => {
@@ -206,7 +232,7 @@ export async function topicDiagnosis(
     // hints", and after it. Numbers only with enough on both sides; otherwise words only.
     const firstGuided = sessions.find((x) => x.skillId === s.id && x.kind === "guided");
     let change: ReturnType<typeof changeAfterPractice> = null;
-    const mine = rows.filter((r) => r.skillId === s.id);
+    const mine = own.filter((r) => r.skillId === s.id);
     if (firstGuided) {
       const before = count(mine.filter((r) => r.attempt.at < firstGuided.startedAt));
       const afterRows = mine.filter((r) => r.attempt.at > firstGuided.startedAt);
@@ -266,6 +292,9 @@ export async function topicDiagnosis(
     learner.id,
     skills.filter((s) => s.kind === "target").map((s) => s.id),
     now,
+    // The re-check a week later counts only answers that were her own work (founder, 20
+    // December 2026): one given straight after teaching shows recall, not memory.
+    new Set(own.map((r) => r.id)),
   );
   const fellBack = new Map(
     later.filter((l) => l.outcome === "fell_back").map((l) => [l.skillId, l.lastAnsweredAt!]),
@@ -288,8 +317,9 @@ export async function topicDiagnosis(
   const nextSkill = nextPlan && withLoop.find((s) => s.id === nextPlan.skillId)!;
   const mixUp =
     nextSkill && findings.find((f) => f.status === "likely" && f.skills.includes(nextSkill.code));
-  const counted = all.length;
-  const countedDays = new Set(all.map((a) => saDay(a.at))).size;
+  // How sure, word problems and the counts read her own answers only, like the learning page.
+  const counted = ownAttempts.length;
+  const countedDays = new Set(ownAttempts.map((a) => saDay(a.at))).size;
   return {
     topic,
     showsDraft: content.showsDraft,
@@ -314,9 +344,9 @@ export async function topicDiagnosis(
     /** Skills resting after 3 rounds without progress: "a teacher could help". */
     resting: targets.filter((s) => s.loop.phase === "paused").map((s) => s.name),
     findings,
-    wordProblems: wordProblemFinding(all) satisfies WordProblemFinding,
-    notSure: all.filter((a) => a.notSure).length,
-    answers: all.length,
+    wordProblems: wordProblemFinding(ownAttempts) satisfies WordProblemFinding,
+    notSure: ownAttempts.filter((a) => a.notSure).length,
+    answers: ownAttempts.length,
     plans,
   };
 }
@@ -493,24 +523,7 @@ export function skillPlans(
   return { plans: out.slice(0, MAX_SKILLS_IN_PLAN), loops };
 }
 
-/** Topics of the child's grade that have check-ups (visible content only). */
-export async function checkupTopicIds(db: Db, learner: Learner, allowDraftContent: boolean) {
-  const statuses = visibleStatuses(allowDraftContent);
-  const topics = await db.topic.findMany({
-    where: {
-      ...topicFilter({
-        gradeNumber: learner.gradeNumber,
-        allowDraftContent,
-        homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
-        artForms: learner.artForms,
-      }),
-      diagnosticSkills: { some: { kind: "target", status: { in: statuses } } },
-    },
-    orderBy: { sortOrder: "asc" },
-    select: { id: true },
-  });
-  return topics.map((t) => t.id);
-}
+export { checkupTopicIds } from "./checkup";
 
 /** A parent's view: every check-up topic of THEIR child. Throws if it is not their child. */
 export async function parentDiagnosis(

@@ -59,6 +59,22 @@ learner-facing content; checks split into guided, immediate, later independent, 
 not verified by a person); the MTL terminology change request (`docs/review/mtl-change-requests/`),
 awaiting the founder as MTL decision-maker. Still data and tests only; nothing activated. Three separate AI reviewers (language, assessment, curriculum) checked it; every finding and its outcome is in `docs/review/mif11-review-passes.md`. AI review only: no teacher has reviewed it.
 
+**MIF1.2 Teaching and Evidence Integrity (committed 20 December 2026, direction approved by the founder):** the parent check-up report and the learning page use the same Brain classification of every answer. The Brain now
+relates teaching to later answers across sessions and devices (founder approval to change the
+frozen `src/learning/brain.ts`, 20 December 2026; re-frozen as DX v2.2 with identical simulation
+results). A first try inside the teaching window (the rest of that South African day and 6 hours, a
+configurable Wraggies policy) after a lesson (opened, finished or not), hints practice or a
+journey sitting that taught the same skill, or after help earlier in the same session, is
+immediate recall: "Getting it" at most, never "Can do it alone" or "Remembers it". Patterns read it
+but are never cleared by it; mix-ups read only its wrong answers, so supported success never
+resolves a mix-up or a pattern (three independent AI review passes; open points in
+`docs/open-questions.md` row 190). Lessons are recorded when opened (web and phone). Five kinds
+of evidence are read out of the Brain's result without a second engine
+(`src/learning/evidence-kinds.ts`). Retention rules, levels and thresholds unchanged. Rule and
+research basis: framework section 6.5; review findings and outcomes:
+`docs/review/mif12-review-passes.md`. AI review only: no teacher has reviewed it. Nothing new is
+switched on in production.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

@@ -64,10 +64,10 @@ const CheckSchema = z.object({
 });
 
 /**
- * The immediate check is asked inside the teaching session, never as a separate practice,
- * check-up or retest session: the live Brain (src/learning/brain.ts) does not read "after
- * teaching", so an answer in a separate session straight after a lesson would count as
- * independent there (MIF1.1 assessment review, finding 1; open question for the founder).
+ * The immediate check is asked inside the teaching session. Since MIF1.2 the Brain also marks
+ * first tries after teaching of the skill (a lesson, hints practice or a journey sitting that
+ * South African day; help earlier in the session) as "after teaching" (afterTeachingFlags in
+ * src/learning/brain.ts), so a separate session cannot turn it into independent evidence either.
  */
 const ImmediateCheckSchema = CheckSchema.extend({
   /** A numbers-only twin is allowed here: it is never counted as independent evidence. */

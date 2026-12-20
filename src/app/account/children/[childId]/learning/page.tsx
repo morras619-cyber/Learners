@@ -74,7 +74,7 @@ function missingText(m: Missing): string {
     case "mix_up_to_grow_out_of":
       return "A likely mix-up to grow out of first (see the check-up report).";
     case "later_check":
-      return `A short check from ${date(m.from)}, with no lesson or hints in between.`;
+      return `A short check from ${date(m.from)}, with no lesson, hints or help in between.`;
     case "later_check_again":
       return `The last later check did not go well: practise, then another check from ${date(m.from)}.`;
     case "transfer_questions":
@@ -91,7 +91,7 @@ function nextText(n: NextStep, nickname: string): string {
     case "teach":
       return "Learn it first: a short lesson.";
     case "practise_alone":
-      return `Practise on their own (no hints), on new questions, so we can see what ${nickname} can do alone.`;
+      return `Practise on their own (no hints), on new questions, on a day without a lesson on it, so we can see what ${nickname} can do alone.`;
     case "check_later":
       return n.due
         ? "A short check now that some time has passed, to see if it stuck."
@@ -151,8 +151,9 @@ function Skill({
         </p>
         {sup.answers > 0 && (
           <p>
-            <strong>With help:</strong> right on {sup.right} of {sup.answers}. These show {nickname}{" "}
-            is learning; they do not count towards &quot;can do it alone&quot;.
+            <strong>With help or straight after teaching:</strong> right on {sup.right} of{" "}
+            {sup.answers}. These show {nickname} is learning; they do not count towards &quot;can do
+            it alone&quot;.
           </p>
         )}
       </div>
@@ -287,8 +288,12 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
         <ul className="flex list-disc flex-col gap-1 pl-6">
           <li>
             <strong>On their own</strong> means a first try, with no hint, no example and no help,
-            on a question {child.nickname} had not seen before. Everything else is &quot;with
-            help&quot;: kept, because it shows learning, but never counted as doing it alone.
+            on a question {child.nickname} had not seen before, and not straight after teaching: a
+            lesson (opened, even if not finished), hints practice or a guided lesson earlier that
+            day (or in the last {BRAIN_RULES.afterTeaching.withinHours} hours), or help earlier in
+            the same practice. Everything else is &quot;with help&quot;: kept, because it shows
+            learning, but never counted as doing it alone, and a right answer straight after
+            teaching never shows that a mix-up has gone.
           </li>
           <li>
             <strong>Getting it:</strong> right on {BRAIN_RULES.gettingIt.differentRight} different
@@ -303,8 +308,8 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
           <li>
             <strong>Remembers it:</strong> {BRAIN_RULES.remembers.passRight} of the first{" "}
             {BRAIN_RULES.remembers.questions} answers right at least{" "}
-            {BRAIN_RULES.remembers.afterDays} days later, with no lesson or hints in between. A
-            level can go down again if a later check does not go well.
+            {BRAIN_RULES.remembers.afterDays} days later, with no lesson, hints or help in between.
+            A level can go down again if a later check does not go well.
           </li>
           <li>
             One wrong answer, or one bad day, is never called a weakness. A pattern needs under half

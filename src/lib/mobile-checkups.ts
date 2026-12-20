@@ -25,6 +25,7 @@ import { describe as describeVisual } from "@/components/kids/Visual";
 import {
   checkupStatus,
   completeLesson,
+  openLesson,
   dxView,
   lessonFor,
   mixUpText,
@@ -464,6 +465,12 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
   // engine decides when the second explanation comes ("B helped" must rest on B coming then).
   if ((await journeySkillIds(db, learner, lesson.topicId)).has(skillId))
     return refused("in_journey");
+  // MIF1.2: the phone fetches a lesson when the child opens it, so opening is recorded here
+  // (finished or not): answers later that day count as straight after teaching.
+  await openLesson(db, learner, skillId, {
+    allowDraftContent: getConfig().allowDraftContent,
+    explanation: way,
+  });
   return mobileJson({ version: VERSION, ...lessonForPhone(lesson, learner.language) });
 }
 

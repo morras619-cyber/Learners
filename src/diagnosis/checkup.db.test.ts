@@ -27,6 +27,7 @@ import {
   readDiagnosticFile,
 } from "./import";
 import { parentDiagnosis, topicDiagnosis } from "./report";
+import { questionKey } from "@/learning/fractions-brain";
 import type { Prisma } from "@/generated/prisma/client";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
 
@@ -779,18 +780,52 @@ describe("evidence and the parent report", () => {
     expect((last as { feedback: unknown }).feedback).toBeNull();
 
     d = (await topicDiagnosis(db, L, fractionsId, at(day(3, 30))))!;
-    const equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
+    let equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
+    // MIF1.2 (founder, 20 December 2026): the "on my own" step came straight after the lesson,
+    // so it shows immediate recall; this report reads answers the way the learning page does.
+    // One re-check day alone is too little to show a change, so: no numbers, not strong yet.
+    expect(equiv.change).toBeNull();
+    expect(equiv.word).toBe("needs_help");
+    // She practises on her own on a day without a lesson (as the learning page advises).
+    const own = await startSkillSession(db, L, skillIds["FR6-EQUIV"], "independent", at(day(4)));
+    await play(child.id, (own as { sessionId: string }).sessionId, () => "right", day(4));
+    d = (await topicDiagnosis(db, L, fractionsId, at(day(4, 30))))!;
+    equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
     expect(equiv.change).toMatchObject({ word: "improved", before: { right: 0 } });
     expect(equiv.change!.after.right).toBe(equiv.change!.after.answers);
-    // Strong after the retest, but not "learnt" until the re-check a week later.
+    // Strong after the retest and her own practice, but not "learnt" until the re-check a week later.
     expect(equiv.word).toBe("strong");
     expect(equiv.history.at(-1)).toMatchObject({ word: "strong" });
-    // "Practise with hints" never counts as evidence.
-    expect(equiv.evidence.answers).toBe(
-      await db.attempt.count({
-        where: { skillId: skillIds["FR6-EQUIV"], practiceSession: { kind: { not: "guided" } } },
-      }),
-    );
+    // "Practise with hints" never counts as evidence, nor does practice straight after the lesson,
+    // nor a question the child had already seen (questions are chosen at random, so a repeat can
+    // happen; the Brain counts a familiar question as not the child's own work).
+    const all = await db.attempt.findMany({
+      where: { learnerProfileId: child.id, diagnosticItemId: { not: null } },
+      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+      select: {
+        id: true,
+        skillId: true,
+        practiceSessionId: true,
+        shown: true,
+        answeredAt: true,
+        practiceSession: { select: { kind: true } },
+      },
+    });
+    const seenAt = new Map<string, number>();
+    let ownCount = 0;
+    for (const a of all) {
+      const key = questionKey(a.shown, a.id);
+      const familiar = (seenAt.get(key) ?? Infinity) < a.answeredAt.getTime();
+      if (!seenAt.has(key)) seenAt.set(key, a.answeredAt.getTime());
+      if (
+        a.skillId === skillIds["FR6-EQUIV"] &&
+        a.practiceSession?.kind !== "guided" &&
+        a.practiceSessionId !== iid &&
+        !familiar
+      )
+        ownCount++;
+    }
+    expect(equiv.evidence.answers).toBe(ownCount);
   });
 
   it("a parent sees only their own child's report", async () => {
@@ -1003,6 +1038,12 @@ describe("the whole loop: once more, another way, a step back, a break (Stage 24
 
     await round(child, L, 4, 5, "right");
     d = await planFor(L, day(5, 30));
+    // MIF1.2: the "on my own" step came straight after the lesson (immediate recall), so one
+    // re-check day does not yet make it strong; practice on her own on another day does.
+    expect(equivAt(d).word).toBe("needs_help");
+    const own = await startSkillSession(db, L, skillIds["FR6-EQUIV"], "independent", at(day(6)));
+    await play(child.id, (own as { sessionId: string }).sessionId, () => "right", day(6));
+    d = await planFor(L, day(6, 30));
     expect(equivAt(d).word).toBe("strong");
     // The re-check a week later, mixed into practice on another skill: 3 of 3 right.
     const ind = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(12)));

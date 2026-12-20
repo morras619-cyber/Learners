@@ -11,6 +11,8 @@
  *    the re-check about a week later: Learnt;
  *  - adding fractions: a first round ends "not yet" (2 of 5), a second round "learn it another
  *    way" ends "nearly" (3 of 5). Next: practise on his own once more.
+ * He practises on his own the day after each lesson (MIF1.2, 20 December 2026): answers on the
+ * lesson's own day show recall straight after teaching, not his own later work.
  */
 import type { Db } from "@/db/client";
 import {
@@ -22,6 +24,7 @@ import {
   submitDx,
   submitDxHelp,
 } from "@/diagnosis/checkup";
+import { saDay } from "@/diagnosis/evidence";
 import { seededRng } from "@/practice/numbers";
 
 const HOUR = 3600_000;
@@ -55,10 +58,11 @@ export async function seedDemoCheckups(
     _count: { _all: true },
   });
   const has = (kind: string) => had.some((h) => h.kind === kind);
-  if (has("retest")) return { created: 0 }; // already has this story: safe to run again
+  if (has("retest") && !(await practisedOnLessonDay(db, thabo.id))) return { created: 0 }; // already has this story: safe to run again
   if (has("checkup")) {
-    // The shorter made-up story from Stage 22 (check-ups only): replace it with this one.
-    // Demo child only, never in production; answers and XP of those sessions go with them.
+    // An older made-up story (Stage 22, check-ups only; or Stage 24, practising on his own on
+    // the lesson's day): replace it with this one. Demo child only, never in production;
+    // answers and XP of those sessions go with them.
     await db.practiceSession.deleteMany({
       where: { learnerProfileId: thabo.id, kind: { in: [...loopKinds] } },
     });
@@ -167,8 +171,8 @@ export async function seedDemoCheckups(
   // Equivalent fractions: one round, learnt.
   await step("FR6-EQUIV", "lesson", 22, 0);
   await step("FR6-EQUIV", "guided", 22, 10, everyOther);
-  await step("FR6-EQUIV", "independent", 22, 30, (_, i) => (i === 2 ? "wrong" : "right"));
-  await step("FR6-EQUIV", "retest", 21, 0);
+  await step("FR6-EQUIV", "independent", 21, 0, (_, i) => (i === 2 ? "wrong" : "right"));
+  await step("FR6-EQUIV", "retest", 20, 0);
 
   // Week 3: a check-up (with the re-check a week later on equivalent fractions, all right).
   const later: Answer = (it) =>
@@ -178,14 +182,28 @@ export async function seedDemoCheckups(
   // Adding fractions, round 1: not yet (2 of 5).
   await step("FR6-ADDSUB", "lesson", 12, 0);
   await step("FR6-ADDSUB", "guided", 12, 10, everyOther);
-  await step("FR6-ADDSUB", "independent", 12, 30, (it, i) => (i < 4 ? "right" : addingMixUp(it)));
-  await step("FR6-ADDSUB", "retest", 11, 0, firstOf(2));
+  await step("FR6-ADDSUB", "independent", 11, 0, (it, i) => (i < 4 ? "right" : addingMixUp(it)));
+  await step("FR6-ADDSUB", "retest", 10, 0, firstOf(2));
 
   // Round 2, the other explanation: nearly (3 of 5).
   await step("FR6-ADDSUB", "lesson", 6, 0, undefined, 2);
   await step("FR6-ADDSUB", "guided", 6, 10, (_, i) => (i === 1 ? "wrong" : "right"));
-  await step("FR6-ADDSUB", "independent", 6, 30, (_, i) => (i % 3 === 2 ? "wrong" : "right"));
+  await step("FR6-ADDSUB", "independent", 5, 0, (_, i) => (i % 3 === 2 ? "wrong" : "right"));
   await step("FR6-ADDSUB", "retest", 4, 0, firstOf(3));
 
   return { created };
+}
+
+/** The Stage 24 story: "practise on my own" on the same South African day as a lesson. */
+async function practisedOnLessonDay(db: Db, learnerId: string) {
+  const sessions = await db.practiceSession.findMany({
+    where: { learnerProfileId: learnerId, kind: { in: ["lesson", "independent"] } },
+    select: { kind: true, skillId: true, startedAt: true },
+  });
+  const lessonDays = new Set(
+    sessions.filter((s) => s.kind === "lesson").map((s) => `${s.skillId} ${saDay(s.startedAt)}`),
+  );
+  return sessions.some(
+    (s) => s.kind === "independent" && lessonDays.has(`${s.skillId} ${saDay(s.startedAt)}`),
+  );
 }

@@ -16,6 +16,7 @@ import {
   DX_V2_ENTRIES,
   MANIFESTS,
   MANIFEST_PATH,
+  V2_1_MANIFEST_SHA256,
   V2_COMMIT,
   V2_MANIFEST_SHA256,
   type Manifest,
@@ -24,6 +25,7 @@ import {
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8")) as Manifest;
 const manifest = read(MANIFEST_PATH);
 const v2 = read(MANIFESTS.v2);
+const v21 = read(MANIFESTS["v2.1"]);
 
 /**
  * v2.1 (curriculum corrections, founder approval 10 December 2026): the ONLY frozen files that
@@ -45,28 +47,41 @@ const V2_1_CHANGED = [
 ];
 
 describe("frozen diagnostic system", () => {
-  it("the current version is v2.1 and every frozen file matches its fingerprint", () => {
-    expect(CURRENT).toBe("v2.1");
-    expect(manifest.version).toBe("v2.1");
+  it("the current version is v2.2 and every frozen file matches its fingerprint", () => {
+    expect(CURRENT).toBe("v2.2");
+    expect(manifest.version).toBe("v2.2");
     expect(changedSince(manifest)).toEqual([]);
   });
 
-  it("keeps v2 as history: its manifest is never re-recorded", () => {
-    const sha = createHash("sha256").update(readFileSync(MANIFESTS.v2)).digest("hex");
-    expect(sha).toBe(V2_MANIFEST_SHA256);
-    expect(manifest).toMatchObject({ supersedes: "v2", v2Commit: V2_COMMIT });
-    expect(manifest.decision).toMatch(/Founder, 10 December 2026/);
+  it("keeps v2 and v2.1 as history: their manifests are never re-recorded", () => {
+    const sha = (p: string) => createHash("sha256").update(readFileSync(p)).digest("hex");
+    expect(sha(MANIFESTS.v2)).toBe(V2_MANIFEST_SHA256);
+    expect(sha(MANIFESTS["v2.1"])).toBe(V2_1_MANIFEST_SHA256);
+    expect(v21).toMatchObject({ supersedes: "v2", v2Commit: V2_COMMIT });
+    expect(v21.decision).toMatch(/Founder, 10 December 2026/);
+    expect(manifest).toMatchObject({ supersedes: "v2.1", v2Commit: V2_COMMIT });
+    expect(manifest.decision).toMatch(/Founder, 20 December 2026/);
   });
 
   it("v2.1 differs from v2 only in the listed files, with the same entries and results", () => {
-    expect(manifest.entries).toEqual(v2.entries);
-    expect(Object.keys(manifest.files).sort()).toEqual(Object.keys(v2.files).sort());
+    expect(v21.entries).toEqual(v2.entries);
+    expect(Object.keys(v21.files).sort()).toEqual(Object.keys(v2.files).sort());
     const differ = Object.keys(v2.files)
-      .filter((p) => manifest.files[p] !== v2.files[p])
+      .filter((p) => v21.files[p] !== v2.files[p])
       .sort();
     expect(differ).toEqual([...V2_1_CHANGED].sort());
     // Wording only: the recorded S1 and DX results are exactly v2's.
-    expect(manifest.results).toEqual(v2.results);
+    expect(v21.results).toEqual(v2.results);
+  });
+
+  it("v2.2 differs from v2.1 only in the Brain, with the same entries and results", () => {
+    expect(manifest.entries).toEqual(v21.entries);
+    const differ = [...new Set([...Object.keys(v21.files), ...Object.keys(manifest.files)])]
+      .filter((p) => manifest.files[p] !== v21.files[p])
+      .sort();
+    // MIF1.2: a first try after teaching on the same South African day is "after teaching".
+    expect(differ).toEqual(["src/learning/brain.ts"]);
+    expect(manifest.results).toEqual(v21.results);
   });
 
   it("freezes the rules, the questions, the learner model and the real app code they use", () => {
