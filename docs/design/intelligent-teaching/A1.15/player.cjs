@@ -1,0 +1,5 @@
+const fs=require('node:fs'),lib=require('./library.json')
+const read=n=>fs.readFileSync(n,'utf8')
+const urls=Object.fromEntries(Object.entries(lib.teachers).map(([id,row])=>[id,lib.poses.map(p=>'data:image/webp;base64,'+fs.readFileSync(row.poses[p]).toString('base64'))]))
+const code=[read('controller.js'),read('adapters.js'),read('narration.cjs').split('module.exports =')[0],read('review.js').match(/const words=.*\nconst plan=.*/)[0]].join('\n')
+fs.writeFileSync('Review.html',read('player.html').replace('/*CODE*/',()=>code).replace('/*IMAGES*/',()=>JSON.stringify(urls)))

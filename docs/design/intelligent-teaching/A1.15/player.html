@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wraggies · Motion review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#063c3b;color:#fff5dd;font:16px/1.45 system-ui,sans-serif}main{margin:auto;max-width:590px;text-align:center;padding:16px}h1{font-size:23px;margin:0 0 14px}section{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+select,button{font:inherit;font-weight:700;min-height:46px;border:0;border-radius:16px;color:#053b3d;background:#fff6e6;padding:7px 14px;max-width:45%}button{background:#ffcd58;min-width:90px}canvas{display:block;margin:16px auto;background:#0b5554;width:min(100%,52vh);border-radius:24px}output{display:block;margin-top:12px}input{width:20px;height:20px;vertical-align:middle}small{color:#bee1d8}
+</style>
+<main><h1>Wraggies · Motion review</h1>
+<section><select aria-label="Teacher" id="teacher"></select><select aria-label="Pose" id="pose"></select></section>
+<canvas width="704" height="672" aria-label="Selected teacher preview"></canvas>
+<section><button id="go" disabled>Replay</button><button id="stop">Stop</button><label><input type="checkbox" id="slow"> Half speed</label></section>
+<output aria-live="polite">Loading artwork…</output><small>Review only · Simulated speech timing · No audio</small></main>
+<script>
+/*CODE*/
+const urls=/*IMAGES*/
+const art={},ids=Object.keys(library.teachers)
+const teacher=document.querySelector('#teacher'),pose=document.querySelector('#pose'),screenArt=document.querySelector('canvas'),go=document.querySelector('#go'),note=document.querySelector('output')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+for(const [menu,list] of [[teacher,ids],[pose,names]])for(const key of list)menu.add(new Option(key[0].toUpperCase()+key.slice(1),key))
+const cache={}
+let raf,rev=0,showStill=()=>{}
+function halt(){
+ cancelAnimationFrame(raf);showStill();note.textContent=reduced.matches?'Reduced motion · Original painting':'Original painting'
+}
+function run(){
+ halt()
+ if(reduced.matches)return
+ const id=teacher.value,i=pose.selectedIndex,draw=cache[id],voice=createNarration()
+ if(!draw)return
+ const e=createMotion(()=>draw(null))
+ const ticket=e.begin({id:'review',teacher:id,pose:names[i],mode:'teaching',authorised:true,narration:true})
+ const line=plan[i],end=[1600,1990,1500,0,1810,0][i],limit=LivingTeacher.duration[names[i]]
+ let n=0,origin=null
+ const rate=document.querySelector('#slow').checked?.5:1
+ voice.start('review')
+ note.textContent=line.length?'Speaking gesture':'Silent gesture'
+ function step(now){
+  origin??=now
+  const ms=(now-origin)*rate
+  if(ms>=limit){e.cancel();halt();return}
+  while(n<line.length&&line[n][0]<=ms){const [t,w]=line[n++];voice.word('review',t,w)}
+  if(ms>=end)voice.end('review',end)
+  const audio=voice.audio('review',ms,ticket);audio.ending=ms>=end
+  draw(e.sample(ticket,ms,{muted:false,reducedMotion:false,systemReduced:false},audio))
+  if(mesh===null&&i!==1){note.textContent='Still fallback · WebGL 2 unavailable';return}
+  raf=requestAnimationFrame(step)
+ }
+ raf=requestAnimationFrame(step)
+}
+async function select(){
+ halt();go.disabled=true
+ const id=teacher.value,i=pose.selectedIndex,token=++rev
+ note.textContent='Loading artwork…'
+ if(!art[id])art[id]=Promise.all(urls[id].map(async src=>{const im=new Image();im.src=src;await im.decode();return im}))
+ const imgs=await art[id]
+ if(token!==rev)return
+ const draw=cache[id]??=adapters[id](screenArt,imgs)
+ showStill=()=>draw({ticket:{teacher:id,pose:names[i]},static:true})
+ go.disabled=false;run()
+}
+teacher.onchange=pose.onchange=select
+go.onclick=run;document.querySelector('#stop').onclick=halt
+document.querySelector('#slow').onchange=run
+reduced.onchange=halt
+document.onvisibilitychange=()=>{if(document.hidden)halt()}
+select()
+</script></html>
