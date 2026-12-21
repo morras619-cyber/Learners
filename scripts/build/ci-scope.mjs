@@ -22,6 +22,8 @@ export const DOCS_READ_BY_TESTS = [
   "docs/recovery/",
   // MIF1.1: the research reference check (src/teaching/reference-check.test.ts).
   "docs/research/",
+  // G4.1: scripts/review/g4-base-ten.test.ts reads the base-ten generator and masters.
+  "docs/design/intelligent-teaching/manipulatives/",
 ];
 
 const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;
