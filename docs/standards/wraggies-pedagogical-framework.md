@@ -1167,6 +1167,34 @@ and the results (read-only; no files changed). It re-ran set 4 and reproduced ev
 documentation findings were fixed here. The logic defects are recorded there with the exact inputs
 that show them, for a founder-approved freeze r2.
 
+### 10.13 Revision r2 and held-out set 5 (founder approval, 20 December 2026)
+
+r2 is a separate, frozen reader (`src/teaching/difficulty/r2/`); r1 and all its records are
+unchanged. Its rules are written in full in `docs/standards/difficulty-scoring-policy-r2.md`.
+
+- **Logic faults fixed** at their cause, each with a test (`docs/review/mif2-r2-review-passes.md`).
+- **Prerequisite reasoning.** Using the MIF1 skill map, the reader asks whether a difficulty
+  comes from the current concept, from a prerequisite, from both, or is undetermined. A
+  prerequisite counts as "in place" only after two right answers on two of its own questions
+  (one built), all after its last gap answer, and only if it is not itself likely. Two difficulties
+  appearing together is never read as one causing the other; "cause established" is always false.
+  When the origin is undetermined, the reader proposes the prerequisite question that best
+  separates the possibilities.
+- **Hierarchy.** Underlying difficulty, manifestation (topic and grade), error pattern (the code
+  in an answer), diagnostic question and teaching intervention are separate records. A difficulty
+  ID is not repeated per topic or grade. Several difficulties can be read at once.
+- **Question integrity.** Live use needs all five validation checks passed by a person; none has,
+  so live mode reads nothing. Quarantined, failed and above-grade questions are never read.
+  Language contrast sets are checked for mathematical equivalence by code
+  (`docs/standards/diagnostic-question-validation.md`).
+- **Evaluation.** The set 4 score discrepancy is reconciled (`results/set4-reconciliation.md`);
+  the false-positive rate and the false discovery proportion are reported separately. Freeze r2
+  came first. Then a fresh agent wrote set 5 from the policy alone, and it was run once:
+  47/47 readings matched the written policy. This shows the code follows the policy. It does
+  not show the policy is right for children. The efficiency test was invalid by design.
+- **Assessment and recommendation:** `docs/review/mif2-r2-architectural-assessment.md`. Synthetic
+  optimisation of MIF2 stops here.
+
 ### 10.11 Future requirement (MIF3 and MIF4): does the teaching work for this child?
 
 This is a requirement for later, **not implemented now** (founder, 20 December 2026).

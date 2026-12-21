@@ -91,6 +91,19 @@ and proposed as freeze r2 (`docs/review/mif2-review-passes.md`, open question 19
 open questions 191-194. AI-checked on synthetic cases only: no teacher review, no real learners, nothing
 read by the app.
 
+**MIF2 r2 (built 20-21 December 2026; inactive, simulation only, waiting for founder review):** a
+revised reader in `src/teaching/difficulty/r2/` (r1 kept unchanged) fixes the review's logic
+defects; it adds prerequisite reasoning using the MIF1 skill map (current concept, prerequisite gap,
+both present or undetermined, never a confirmed cause, with the most informative next question), a
+taxonomy hierarchy (underlying difficulty, manifestation, error pattern, question, intervention;
+`data/curriculum/difficulties/r2/`) and controlled, equivalence-checked language contrast sets. Live
+mode reads nothing, because no question has passed teacher review. Set 4 scores were reconciled
+(`results/set4-reconciliation.md`). Freeze r2 (`freeze-r2.sha256`) came before held-out set 5, which
+was run once: 47/47 readings match the written policy (precision, recall, false-positive rate,
+uncertainty, origin and language all met; the efficiency test was invalid by design). This shows the
+code follows the written policy, not that the policy diagnoses children well. Assessment and MIF3
+recommendation: `docs/review/mif2-r2-architectural-assessment.md`. Open questions 195-197.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

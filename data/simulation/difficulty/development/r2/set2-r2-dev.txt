@@ -1,0 +1,46 @@
+DIFFER K01-sub-pattern-pv-check-right  SUB-001 expected: possible got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+DIFFER K01-sub-pattern-pv-check-right  PV-001 expected: persistent got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  K01-sub-pattern-pv-check-right  FLU-001 expected: no conclusion got: no conclusion open: guessing-on-choices,LANG-001 
+DIFFER K02-sub-and-pv-both  SUB-001 expected: possible got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+DIFFER K02-sub-and-pv-both  PV-001 expected: persistent got: no conclusion open: isolated-error 
+DIFFER K03-dec-persistent-pv-never-asked  DEC-001 expected: persistent got: likely  
+AGREE  K03-dec-persistent-pv-never-asked  PV-001 expected: no conclusion got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  K04-dec-opposite-rule  DEC-001 expected: not supported got: not supported open: DEC-002,guessing-on-choices,LANG-001 
+DIFFER K05-dec-same-question-repeated  DEC-001 expected: possible got: no conclusion open: guessing-on-choices,isolated-error 
+DIFFER K06-op-whole-story-also-wrong  OP-001 expected: persistent got: possible  
+DIFFER K07-op-two-choice-taps-above-grade  OP-001 expected: likely got: no conclusion open: LANG-001,WP-001,guessing-on-choices 
+DIFFER K08-wp-grade1-classic-contrast  WP-001 expected: persistent got: likely  
+AGREE  K09-wp-wrong-after-teaching-and-hint  WP-001 expected: possible got: possible open: LANG-001,isolated-error 
+DIFFER K10-reading-load-lang-unreachable  WP-001 expected: possible got: no conclusion open: LANG-001,isolated-error 
+AGREE  K10-reading-load-lang-unreachable  EQ-001 expected: no conclusion got: no conclusion open: EQ-002,FLU-001,guessing-on-choices,LANG-001 
+AGREE  K10-reading-load-lang-unreachable  LANG-001 expected: no conclusion got: no conclusion open: WP-001,guessing-on-choices 
+DIFFER K11-reading-load-blocked-by-one-slip  WP-001 expected: possible got: no conclusion open: LANG-001,isolated-error 
+DIFFER K11-reading-load-blocked-by-one-slip  FLU-001 expected: possible got: no conclusion open: isolated-error 
+AGREE  K11-reading-load-blocked-by-one-slip  LANG-001 expected: no conclusion got: no conclusion open: WP-001,guessing-on-choices 
+AGREE  K12-eq-likely-then-tap-rights  EQ-001 expected: possible got: possible  
+DIFFER K13-eq-adds-all  EQ-001 expected: possible got: no conclusion open: EQ-002,guessing-on-choices,isolated-error 
+DIFFER K14-flu-but-objects-wrong  FLU-001 expected: likely got: possible  
+AGREE  K14-flu-but-objects-wrong  CNT-001 expected: no conclusion got: no conclusion open: CNT-ONE-TO-ONE,LANG-001,guessing-on-choices 
+DIFFER K15-flu-slips-become-resolved  FLU-001 expected: resolved got: not supported  
+DIFFER K16-cnt-grade1-rights-after-teaching  CNT-001 expected: likely got: no conclusion open: isolated-error 
+DIFFER K17-cnt-proper-recovery  CNT-001 expected: resolved got: not supported open: isolated-error 
+DIFFER K18-pv-grade1-on-grade2-probes  PV-001 expected: persistent got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  K19-meas-recovery-one-sitting  MEAS-001 expected: possible got: possible  
+AGREE  K20-meas-units-invisible  MEAS-001 expected: no conclusion got: no conclusion open: MEAS-UNITS,guessing-on-choices,LANG-001 
+
+--- scores (policy r2) ---
+readings scored 29 ; field stage
+exact stage agreement 11/29 (38%)
+precision (likely/persistent) 2/2 (100%) ; recall 2/9 (22%)
+false-positive RATE, FP / (FP + TN) 0/20 (0%)
+false DISCOVERY proportion, FP / (TP + FP) = 1 - precision 0/2 (0%)
+appropriate uncertainty (expected open, reader open) 17/17 (100%)
+coverage: expected definite conclusions reached 5/12 (42%) ; readings with any definite conclusion 5/29 (17%)
+resolution 0/2 (0%) ; premature 'resolved' 0
+stillDeveloping matches 29/29 (100%) ; proposed questions above the child's grade 0
+efficiency: answers per case 4.3 ; 'possible' readings with an informative next question 1/5 (20%)
+efficiency (profile cases): adaptive reached the target n/a with n/a questions per case; fixed order n/a with n/a
+prerequisite reasoning: origin agreement n/a ; coexistence read as a gap 0 ; causal claims 0
+language contrasts: explanation and stage agreement n/a
+provisional engineering targets (internal, not validated effectiveness): precision>=95% meets; recall>=85% BELOW; FP rate<=5% meets; uncertainty>=95% meets
+by scenario: ? 11/29

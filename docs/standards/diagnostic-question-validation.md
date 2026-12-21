@@ -86,6 +86,40 @@ or be quarantined.
   Each set is validated as a set: a change in mathematical complexity between versions makes
   the whole set fail.
 
+## r2 eligibility gate (founder, 20 December 2026)
+
+The r2 taxonomy (`data/curriculum/difficulties/r2/maths-difficulty-taxonomy-r2.json`) records
+the five checks on every question. The r2 reader enforces them:
+
+- **Live use needs all five checks passed by a person.** No question meets that today, so in
+  live mode the reader reads nothing and proposes nothing (tested). Simulation may use questions
+  that are not yet checked (never one that failed a check); that is the only place they are used.
+- **Quarantined questions are never read or proposed**, in any mode. r2 quarantines
+  `pv-blocks`, `pv-ten-more`, `cnt-how-many-after` and `meas-paper-clips`.
+- **Questions above the child's grade are never read or proposed.** The set 4 scorer counts any
+  proposal above grade as a failure.
+- **Tap questions must list their choices**, with exactly one right choice and every other choice
+  tied to a defined wrong-answer code or "other-wrong" (a test checks this).
+- Of 35 questions, 19 passed an AI check of mathematical accuracy; 16 were changed in r2 and are
+  marked "not checked" until checked again. None has passed curriculum suitability, developmental
+  appropriateness, bilingual equivalence or diagnostic discrimination by a person.
+
+### Language contrast sets
+
+A contrast set asks the same mathematics in several forms (written, everyday words, a picture,
+numbers only), in English and Afrikaans. It is valid only when the forms are mathematically
+equivalent. That is checked explicitly, not assumed:
+
+- the same numbers and the same answer in every form (checked by code);
+- the forms differ in wording only by a set maximum number of words (checked by code);
+- no form gives away the operation with words such as "take away", "minus", "are left",
+  "trek af" or "bly ... oor" (checked by code, whole words, split verbs included);
+- a set is read only in its mode and only up to the child's grade;
+- English and Afrikaans equivalence: "not checked". It needs a person who reads both.
+
+One contrast set can suggest at most "possible". "Likely" needs the same explanation in two sets
+on two days.
+
 ## Recording
 
 Each question records the result of each check, who checked it (agent or person) and when.
