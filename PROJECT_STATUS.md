@@ -104,6 +104,14 @@ uncertainty, origin and language all met; the efficiency test was invalid by des
 code follows the written policy, not that the policy diagnoses children well. Assessment and MIF3
 recommendation: `docs/review/mif2-r2-architectural-assessment.md`. Open questions 195-197.
 
+**MIF3.1 (proposed 21 December 2026; experimental, inactive, nothing read by the app):** the
+intelligent teaching architecture, a library of 25 proposed teaching strategies across Grades 1-7
+(`data/curriculum/teaching/mif3-strategy-library-1.json`, checked by `src/teaching/mif3/`) and a
+plan for three demonstrations (D1 Grade 2 place value, D2 Grade 6 decimals, D3 Grade 7 operations):
+`docs/standards/mif3-teaching-architecture.md`. The MTL stays the teaching authority and the Brain
+the assessment authority. No strategy is approved; all citations are unverified. MIF2 r2 stays
+frozen and inactive. Open questions 199-204.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

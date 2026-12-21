@@ -1,0 +1,1449 @@
+{
+  "version": "MIF3-strategies-1",
+  "status": "proposed",
+  "note": "Proposed MIF3.1 strategy library (founder approval 21 December 2026). Not read by the app. Each strategy becomes teaching only as an MTL lesson with an intervention record, AI and teacher reviews and founder approval. Citations are unverified until a person reads the source. Grade 6 fractions are taught by the existing MTL lessons FR-001 to FR-011 and are not repeated here.",
+  "strategies": [
+    {
+      "id": "ST-CNT-01",
+      "title": "Count, stop, say how many",
+      "targets": ["CNT-001"],
+      "confronts": ["CNT_RECOUNTS", "CNT_GIVES_HANDFUL"],
+      "developsStub": "CNT-001-T1",
+      "bands": ["foundation"],
+      "grades": [1, 2],
+      "understanding": "The last number said when counting tells how many there are, and moving the objects does not change it.",
+      "learnerThinking": "Counting is a chant that goes with touching things; 'how many' means 'count again'.",
+      "reasoning": "quantity",
+      "representation": {
+        "modes": ["concrete", "picture", "words"],
+        "model": "counters",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the last counter touched and its number",
+          "role": "focus",
+          "why": "The last number said is the answer to 'how many', so it is marked when the child says it."
+        },
+        {
+          "target": "the set of counters after it is spread out",
+          "role": "hold",
+          "why": "The same counters, moved apart: the amount is kept, so the number is kept."
+        }
+      ],
+      "confrontation": "After the count, the counters spread out and the child is asked how many now, before counting again; the count then shows the same number. Then a 'give me 5' task: the child moves counters onto a plate one by one and stops at five, instead of grabbing a handful.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "The counters are spread out. Without counting, how many are there now?",
+      "alternatives": [
+        {
+          "to": "ST-CNT-02",
+          "differsBy": "Seeing small sets at a glance in a ten frame instead of counting one by one: a structure, not a count."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Gelman, R. & Gallistel, C. R. (1978). The Child's Understanding of Number. Harvard University Press.",
+            "page": null,
+            "supports": "Names the cardinal principle: the last number word said in a count tells how many are in the set.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "A child may learn to repeat the last number without meaning it; the spread-out question and the 'give me 5' step are there to catch that.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Counting objects is Grade 1 work in CAPS FP; page to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-CNT-02",
+      "title": "See it at a glance in a ten frame",
+      "targets": ["CNT-001"],
+      "confronts": ["CNT_RECOUNTS", "CNT_GIVES_HANDFUL"],
+      "developsStub": "CNT-001-T1",
+      "bands": ["foundation"],
+      "grades": [1, 2],
+      "understanding": "A small amount has a number you can see without counting, and, filled row by row, the same amount always fills the frame the same way.",
+      "learnerThinking": "The number belongs to the act of counting, not to the set.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["picture", "concrete", "words"],
+        "model": "tenFrame",
+        "context": null
+      },
+      "participation": ["predict", "select", "movePiece"],
+      "highlighting": [
+        {
+          "target": "the filled row of five",
+          "role": "focus",
+          "why": "Five is seen as one full row, so 7 is a full row and 2 more without counting."
+        },
+        {
+          "target": "the empty cells",
+          "role": "hold",
+          "why": "The empty cells show how many more to make ten; they are kept visible."
+        }
+      ],
+      "confrontation": "The child is asked to put 6 in the frame ('give me 6') and the frame shows a full row and 1 more, the same shape as 6 always has.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "Look quickly: how many dots? How do you know without counting?",
+      "alternatives": [
+        {
+          "to": "ST-CNT-01",
+          "differsBy": "Back to counting one by one, but stopping to say the total: a count, not a pattern."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. Also check that 'give me' tasks improve, not only quick naming."
+      },
+      "risks": "Needs a new ten-frame model on the board, designed by Astra. Quick-look tasks can feel like a test of speed: no timer is shown.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Ten frame is a Wraggies default; not found in the CAPS text."
+      }
+    },
+    {
+      "id": "ST-PV-01",
+      "title": "Bundle into tens",
+      "targets": ["PV-001"],
+      "confronts": ["PV_DIGIT_FACE", "PV_CONCATENATES"],
+      "developsStub": "PV-001-T1",
+      "bands": ["foundation"],
+      "grades": [2, 3],
+      "understanding": "In 46 the 4 means four groups of ten, so it is worth forty, not four.",
+      "learnerThinking": "A two-digit number is two separate digits side by side.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "groups",
+        "context": null
+      },
+      "participation": ["predict", "regroup", "select", "choose"],
+      "highlighting": [
+        {
+          "target": "the 4 in 46",
+          "role": "focus",
+          "why": "This digit counts groups of ten, so it is marked with the tens bundles it stands for."
+        },
+        {
+          "target": "the 6 loose ones",
+          "role": "hold",
+          "why": "The ones are unchanged while the tens are bundled; they stay as they are."
+        }
+      ],
+      "confrontation": "The child first shows what the 4 in 46 means by picking counters (often 4). Then the 46 counters are bundled: after the child bundles one ten, the other tens appear already grouped, and the 4 bundles hold 40, with 42 counters left over from the first guess.",
+      "procedureFromMeaning": "Write the number as tens and ones (4 tens 6 ones), then as 46.",
+      "guidedCheck": "Point to what the 4 in 46 stands for. How many counters is that?",
+      "alternatives": [
+        {
+          "to": "ST-PV-03",
+          "differsBy": "Tens as jumps along a number line: length instead of bundles."
+        }
+      ],
+      "stepBack": {
+        "manifestation": "CNT-001",
+        "strategy": "ST-CNT-01"
+      },
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Fuson, K. C. et al. (1997). Children's conceptual structures for multidigit numbers and methods of multidigit addition and subtraction. Journal for Research in Mathematics Education, 28(2).",
+            "page": null,
+            "supports": "Grouping objects into tens and naming tens and ones supports multidigit number understanding.",
+            "verified": false
+          },
+          {
+            "reference": "CAPS Mathematics Foundation Phase Grades R-3 (DBE, 2011)",
+            "page": "p.108",
+            "supports": "Learners move from using concrete apparatus to working abstractly with number symbols and number sentences.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Bundling can become a ritual if the child never counts the bundle; the child counts one bundle to ten first.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS FP (DBE, 2011)",
+        "page": "p.163",
+        "note": "Groups of ten (AI-checked, page from review)."
+      }
+    },
+    {
+      "id": "ST-PV-02",
+      "title": "Place-value chart and the zero",
+      "targets": ["PV-001"],
+      "confronts": ["PV_DIGIT_FACE", "PV_CONCATENATES"],
+      "developsStub": "PV-001-T2",
+      "bands": ["intermediate"],
+      "grades": [4, 5, 6],
+      "understanding": "Each place is worth ten times the place to its right, and a zero holds a place that has nothing in it.",
+      "learnerThinking": "Numbers are written the way they are said: 'four hundred and six' is 400 then 6, so 4006.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["picture", "symbol", "words"],
+        "model": "baseTen",
+        "context": null
+      },
+      "participation": ["select", "exchange", "choose"],
+      "highlighting": [
+        {
+          "target": "the zero in 406",
+          "role": "focus",
+          "why": "The zero says there are no tens; without it the 4 would move to the tens place and be worth 40."
+        },
+        {
+          "target": "the hundreds digit 4",
+          "role": "hold",
+          "why": "The hundreds stay four hundreds whatever happens to the tens and ones."
+        }
+      ],
+      "confrontation": "The child builds 406 in the chart and is shown 4006 in the same chart: four thousands, a much bigger number.",
+      "procedureFromMeaning": "Expanded notation: 406 = 400 + 0 + 6.",
+      "guidedCheck": "Why does 406 need a zero? What would 46 mean?",
+      "alternatives": [
+        {
+          "to": "ST-PV-03",
+          "differsBy": "A number line by tens and hundreds: where the number sits, instead of a chart of places."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. Use place-value questions with a zero and number names written out."
+      },
+      "risks": "Needs a new base-ten chart model, designed by Astra. A chart can be filled by copying digits without meaning; the exchange step is there to stop that.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Place-value chart placement to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-PV-03",
+      "title": "Tens as jumps on a number line",
+      "targets": ["PV-001"],
+      "confronts": ["PV_DIGIT_FACE"],
+      "developsStub": null,
+      "bands": ["foundation", "intermediate"],
+      "grades": [2, 3, 4, 5, 6],
+      "understanding": "46 is four jumps of ten and six more from zero, so it sits between 40 and 50.",
+      "learnerThinking": "The 4 in 46 is just a 4, worth four things.",
+      "reasoning": "quantity",
+      "representation": {
+        "modes": ["picture", "symbol"],
+        "model": "numberLine",
+        "context": null
+      },
+      "participation": ["refineLine", "choose"],
+      "highlighting": [
+        {
+          "target": "the four jumps of ten",
+          "role": "focus",
+          "why": "The 4 in 46 is the number of ten-jumps, so the jumps are counted aloud."
+        },
+        {
+          "target": "0 and the end point 46",
+          "role": "hold",
+          "why": "The start and the number stay fixed while the jumps are made."
+        }
+      ],
+      "confrontation": "The child places 46 on a line marked in tens and finds it next to 40, not next to 4.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "Put 46 on the line. Which ten-mark is it next to, and how many jumps of ten did that take?",
+      "alternatives": [
+        {
+          "to": "ST-PV-01",
+          "differsBy": "Bundles of ten objects: amount you can hold instead of distance."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. "
+      },
+      "risks": "A number line is a length model; a child who does not yet see length as amount may not be helped by it.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Number line placement to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-SUB-01",
+      "title": "Exchange a ten, then write it",
+      "targets": ["SUB-001"],
+      "confronts": ["SUB_SMALLER_FROM_LARGER"],
+      "developsStub": "SUB-001-T1",
+      "bands": ["intermediate"],
+      "grades": [4, 5, 6],
+      "understanding": "When there are not enough ones to take away, one ten is exchanged for ten ones; the number stays the same, only its grouping changes.",
+      "learnerThinking": "In each column take the smaller digit from the bigger one, whichever is on top.",
+      "reasoning": "procedure-from-meaning",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "baseTen",
+        "context": null
+      },
+      "participation": ["exchange", "select", "choose"],
+      "highlighting": [
+        {
+          "target": "the ones column: 2 take away 8",
+          "role": "focus",
+          "why": "There are only 2 ones and 8 must be taken away; this is where the exchange is needed."
+        },
+        {
+          "target": "352 before and after the exchange",
+          "role": "hold",
+          "why": "3 hundreds, 4 tens and 12 ones is still 352: the exchange keeps the amount."
+        }
+      ],
+      "confrontation": "For 352 - 128 the child tries to take 8 ones from 2 ones with blocks and cannot; turning 8 - 2 around would take away the wrong amount.",
+      "procedureFromMeaning": "Record the exchange in the column: 352 - 128 = 224.",
+      "guidedCheck": "After the exchange, how much do the blocks show? Is it still 352?",
+      "alternatives": [
+        {
+          "to": "ST-SUB-02",
+          "differsBy": "Counting up on an empty number line: difference as distance, no columns."
+        }
+      ],
+      "stepBack": {
+        "manifestation": "PV-001",
+        "strategy": "ST-PV-02"
+      },
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. Use column subtractions with and without an exchange, so a child who always exchanges is also caught."
+      },
+      "risks": "Needs a new base-ten model. Some children learn to exchange every time; the checks include subtractions that need no exchange.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Column subtraction placement (Grade 4) to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-SUB-02",
+      "title": "Count up on an empty number line",
+      "targets": ["SUB-001"],
+      "confronts": ["SUB_SMALLER_FROM_LARGER"],
+      "developsStub": null,
+      "bands": ["intermediate"],
+      "grades": [4, 5, 6],
+      "understanding": "The difference between two numbers is the distance from one to the other, which you can count up in easy jumps.",
+      "learnerThinking": "Subtraction is a column rule about digits.",
+      "reasoning": "quantity",
+      "representation": {
+        "modes": ["picture", "symbol"],
+        "model": "numberLine",
+        "context": null
+      },
+      "participation": ["refineLine", "choose"],
+      "highlighting": [
+        {
+          "target": "the jumps 2, 70 and 152",
+          "role": "focus",
+          "why": "The jumps from 128 to 352 add up to the difference, so each is marked as it is made."
+        },
+        {
+          "target": "the two end points 128 and 352",
+          "role": "hold",
+          "why": "The two numbers do not change; only the path between them is built."
+        }
+      ],
+      "confrontation": "The child counts up from 128 to 352 (2 to 130, 70 to 200, 152 to 352) and gets 224; the column answer 236 does not match.",
+      "procedureFromMeaning": "Then record the same subtraction in columns with the exchange (ST-SUB-01's written method); counting up checks the column answer: 224 + 128 = 352.",
+      "guidedCheck": "Your jumps add up to 224. Which answer is right, 224 or 236? Why?",
+      "alternatives": [
+        {
+          "to": "ST-SUB-01",
+          "differsBy": "Base-ten blocks and exchange in columns: grouping, not distance."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Klein, A. S., Beishuizen, M. & Treffers, A. (1998). The empty number line in Dutch second grades: Realistic versus gradual program design. Journal for Research in Mathematics Education, 29(4).",
+            "page": null,
+            "supports": "Reports teaching two-digit addition and subtraction with the empty number line, including jumping in tens.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "The empty number line is a different method from the column method in the curriculum; it is used here to show meaning, not to replace the column method.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Empty number line is a Wraggies default; the curriculum's column method stays the written method."
+      }
+    },
+    {
+      "id": "ST-DEC-01",
+      "title": "Hundredths grid: same whole, compare the shaded parts",
+      "targets": ["DEC-001", "DEC-002"],
+      "confronts": ["DEC_LONGER_LARGER", "DEC_SHORTER_LARGER"],
+      "developsStub": "DEC-001-T1",
+      "bands": ["intermediate", "senior"],
+      "grades": [6, 7],
+      "understanding": "A decimal is a part of the same whole, so the bigger part is the bigger number, however many digits it has: 0,5 is 50 hundredths and 0,25 is 25 hundredths.",
+      "learnerThinking": "More digits means a bigger number (0,25 > 0,5), or the reverse (0,3 > 0,45 because hundredths are small).",
+      "reasoning": "quantity",
+      "representation": {
+        "modes": ["picture", "symbol", "words"],
+        "model": "grid",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the shaded part of each grid",
+          "role": "focus",
+          "why": "The amount shaded shows the size; the tenths digit is named only afterwards, in the written comparison."
+        },
+        {
+          "target": "the whole 10 by 10 grid",
+          "role": "hold",
+          "why": "Both numbers are parts of the same whole; the grid does not change size."
+        }
+      ],
+      "confrontation": "The child shades 0,25 and 0,5 on two identical grids and sees that 0,5 covers more, although 0,25 has more digits.",
+      "procedureFromMeaning": "Compare decimals place by place from the left: tenths first, then hundredths.",
+      "guidedCheck": "Which covers more of the grid, 0,3 or 0,45? How many hundredths is each?",
+      "alternatives": [
+        {
+          "to": "ST-DEC-02",
+          "differsBy": "A number line refined into tenths and hundredths: position instead of area."
+        },
+        {
+          "to": "ST-DEC-03",
+          "differsBy": "Money: rands and cents, a familiar quantity instead of a grid."
+        }
+      ],
+      "stepBack": {
+        "manifestation": "PV-001",
+        "strategy": "ST-PV-02"
+      },
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Resnick, L. B. et al. (1989). Conceptual bases of arithmetic errors: The case of decimal fractions. Journal for Research in Mathematics Education, 20(1).",
+            "page": null,
+            "supports": "Describes the 'longer is larger' and 'shorter is larger' decimal comparison errors and their whole-number and fraction roots.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "A child may learn to 'add zeros and compare as whole numbers' without seeing size; the checks ask which is bigger and by about how much.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS IP (DBE, 2011)",
+        "page": "p.252",
+        "note": "'Decimal fraction is a new topic for Grade 6 learners'; Grade 6 works to 2 decimal places (p.226)."
+      }
+    },
+    {
+      "id": "ST-DEC-02",
+      "title": "Zoom in on the number line",
+      "targets": ["DEC-001", "DEC-002"],
+      "confronts": ["DEC_LONGER_LARGER", "DEC_SHORTER_LARGER"],
+      "developsStub": null,
+      "bands": ["intermediate", "senior"],
+      "grades": [6, 7],
+      "understanding": "Each decimal has one place on the number line; 0,45 is between 0,4 and 0,5, so it is more than 0,3 and less than 0,5.",
+      "learnerThinking": "Decimals are whole numbers after a comma.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["picture", "symbol"],
+        "model": "numberLine",
+        "context": null
+      },
+      "participation": ["predict", "refineLine", "choose"],
+      "highlighting": [
+        {
+          "target": "the interval from 0,4 to 0,5",
+          "role": "focus",
+          "why": "0,45 lives inside this interval, so it is split into ten hundredths to find it."
+        },
+        {
+          "target": "0 and 1",
+          "role": "hold",
+          "why": "The line from 0 to 1 is the whole; it stays the same while the child zooms in."
+        }
+      ],
+      "confrontation": "The child first predicts which of 0,3 and 0,45 is further from 0, then places both on the line and sees 0,45 to the right of 0,3.",
+      "procedureFromMeaning": "Compare decimals place by place from the left.",
+      "guidedCheck": "Put 0,25 and 0,5 on the line. Which is further from 0?",
+      "alternatives": [
+        {
+          "to": "ST-DEC-01",
+          "differsBy": "A hundredths grid: area instead of position."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. Include comparisons where the longer and where the shorter decimal is bigger."
+      },
+      "risks": "Refining the line takes several taps; on a small phone the hundredths marks may be too close together.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS IP (DBE, 2011)",
+        "page": "p.252",
+        "note": "As ST-DEC-01."
+      }
+    },
+    {
+      "id": "ST-DEC-03",
+      "title": "Rands and cents",
+      "targets": ["DEC-001", "DEC-002"],
+      "confronts": ["DEC_LONGER_LARGER", "DEC_SHORTER_LARGER"],
+      "developsStub": null,
+      "bands": ["intermediate", "senior"],
+      "grades": [6, 7],
+      "understanding": "0,5 of a rand is 50 cents and 0,40 of a rand is 40 cents, so the place of a digit, not the number of digits, tells its size.",
+      "learnerThinking": "More digits, bigger number.",
+      "reasoning": "quantity",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "counters",
+        "context": "money"
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the cents each decimal is worth",
+          "role": "focus",
+          "why": "50c against 40c makes the size visible in a familiar amount."
+        },
+        {
+          "target": "one rand",
+          "role": "hold",
+          "why": "The rand is the whole for both amounts."
+        }
+      ],
+      "confrontation": "The child chooses which is more, 0,5 of a rand or 0,40 of a rand (R0,50 or R0,40), and counts out the coins: one 50c against two 20c.",
+      "procedureFromMeaning": "Write amounts with two decimal places to compare them.",
+      "guidedCheck": "Which is more, 0,3 of a rand or 0,40 of a rand? Show each with 10c coins.",
+      "alternatives": [
+        {
+          "to": "ST-DEC-01",
+          "differsBy": "A hundredths grid without money: the number as part of a whole."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. Check with decimals that are not money (lengths such as 0,4 m and 0,35 m), so money habits are not mistaken for understanding."
+      },
+      "risks": "Money always has two decimal places, so it can hide the difficulty instead of fixing it; it is an alternative, not the first way. Amounts are multiples of 10c, so real coins can show them.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS IP (DBE, 2011)",
+        "page": "p.252",
+        "note": "As ST-DEC-01; money context is a Wraggies choice."
+      }
+    },
+    {
+      "id": "ST-OP-01",
+      "title": "Same story, shrinking amount",
+      "targets": ["OP-001"],
+      "confronts": ["OP_DIVIDES_FOR_SMALLER", "OP_NO_SMALLER_PRODUCT", "OP_SAYS_BIGGER"],
+      "developsStub": "OP-001-T1",
+      "bands": ["senior"],
+      "grades": [7],
+      "understanding": "The operation comes from the situation, not from whether the answer gets bigger: price per kilogram times mass, even when the mass is less than 1 kg (40 x 0,8 = 32).",
+      "learnerThinking": "Multiplying makes bigger, so a smaller answer must need division.",
+      "reasoning": "relation",
+      "representation": {
+        "modes": ["picture", "symbol", "words"],
+        "model": "table",
+        "context": "food (a price per kilogram)"
+      },
+      "participation": ["predict", "select", "choose", "explain"],
+      "highlighting": [
+        {
+          "target": "the mass column: 3; 2; 1; 0,8",
+          "role": "focus",
+          "why": "Only the mass changes; the child sees the same operation used every time."
+        },
+        {
+          "target": "the price per kilogram R40",
+          "role": "hold",
+          "why": "R40 per kilogram stays the same in every row."
+        }
+      ],
+      "confrontation": "Before working anything out the child predicts whether 0,8 kg costs more or less than R40, then fills the rows 3 kg, 2 kg, 1 kg and 0,8 kg: the pattern says 40 x 0,8 = R32, less than R40, so multiplying made it smaller. Halving cannot give 0,8 kg, so the belief cannot hide.",
+      "procedureFromMeaning": "Price = price per kilogram x mass, for any mass.",
+      "guidedCheck": "Will 0,75 kg cost more or less than R40? Which calculation keeps the pattern, and why?",
+      "alternatives": [
+        {
+          "to": "ST-OP-02",
+          "differsBy": "A double number line: proportion seen as two scales, not a table of rows."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Fischbein, E., Deri, M., Nello, M. S. & Marino, M. S. (1985). The role of implicit models in solving verbal problems in multiplication and division. Journal for Research in Mathematics Education, 16(1).",
+            "page": null,
+            "supports": "Names the implicit belief that multiplication makes bigger and division makes smaller, and its effect on choosing the operation.",
+            "verified": false
+          },
+          {
+            "reference": "Bell, A., Swan, M. & Taylor, G. (1981). Choice of operation in verbal problems with decimal numbers. Educational Studies in Mathematics, 12(4).",
+            "page": null,
+            "supports": "Learners' choice of operation changes when a whole number in a problem is replaced by a decimal less than 1.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Needs a new table model. The child may copy the pattern without understanding; the transfer check uses a new context.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS SP (DBE, 2011)",
+        "page": "PDF p.56",
+        "note": "Estimate before multiplying by decimal fractions; Grade 7 ATP p.1 Term 1 rate."
+      }
+    },
+    {
+      "id": "ST-OP-02",
+      "title": "Double number line",
+      "targets": ["OP-001"],
+      "confronts": ["OP_DIVIDES_FOR_SMALLER", "OP_SAYS_BIGGER"],
+      "developsStub": null,
+      "bands": ["senior"],
+      "grades": [7],
+      "understanding": "Mass and price grow together on two matched scales, so the price for any mass, such as 0,8 kg, is read opposite it: 40 x 0,8 = 32.",
+      "learnerThinking": "A smaller answer means divide.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["picture", "symbol"],
+        "model": "numberLine",
+        "context": "food (a price per kilogram)"
+      },
+      "participation": ["predict", "refineLine", "choose"],
+      "highlighting": [
+        {
+          "target": "the 0,8 kg mark and the price above it",
+          "role": "focus",
+          "why": "The child finds the price that lines up with half a kilogram."
+        },
+        {
+          "target": "1 kg matched with R40",
+          "role": "hold",
+          "why": "This pair fixes the two scales and does not change."
+        }
+      ],
+      "confrontation": "The child first predicts where R40 ÷ 0,8 = R50 would sit, then refines the 0 to 1 kg interval into tenths and reads R32 opposite 0,8 kg: less than R40, so dividing was the wrong operation.",
+      "procedureFromMeaning": "40 x 0,8 = 32.",
+      "guidedCheck": "Before reading the line: is the price of 0,75 kg more or less than R40? Why?",
+      "alternatives": [
+        {
+          "to": "ST-OP-01",
+          "differsBy": "A table with the story kept and only the number changing: pattern, not scale."
+        }
+      ],
+      "stepBack": {
+        "manifestation": "DEC-001",
+        "strategy": "ST-DEC-01"
+      },
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. "
+      },
+      "risks": "Needs two matched lines on the board; today's number line shows one. Astra designs the double line.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS SP (DBE, 2011)",
+        "page": "PDF p.56",
+        "note": "As ST-OP-01; double number line is a Wraggies default."
+      }
+    },
+    {
+      "id": "ST-EQ-01",
+      "title": "Balance: both sides the same",
+      "targets": ["EQ-001", "EQ-002"],
+      "confronts": ["EQ_ANSWER_BEFORE", "EQ_ADDS_ALL"],
+      "developsStub": "EQ-001-T1",
+      "bands": ["foundation", "intermediate", "senior"],
+      "grades": [1, 2, 3, 4, 5, 6, 7],
+      "understanding": "The equals sign says both sides are worth the same, so 3 + 4 = ___ + 5 needs 2.",
+      "learnerThinking": "= means 'write the answer here'.",
+      "reasoning": "relation",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "balance",
+        "context": null
+      },
+      "participation": ["placeOnBalance", "choose"],
+      "highlighting": [
+        {
+          "target": "the equals sign",
+          "role": "focus",
+          "why": "It is read aloud as 'is the same as' while the balance is level."
+        },
+        {
+          "target": "the left side 3 + 4",
+          "role": "hold",
+          "why": "The left side stays 7 while the child fills the right side."
+        }
+      ],
+      "confrontation": "The child puts 7 on the right, as the answer habit says, and the balance tips: 7 + 5 is heavier than 3 + 4.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "What goes in the box so the balance is level: 3 + 4 = [ ] + 5?",
+      "alternatives": [
+        {
+          "to": "ST-EQ-03",
+          "differsBy": "Two plates of counters compared, not a balance: matching instead of weighing."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "McNeil, N. M. & Alibali, M. W. (2005). Why won't you change your mind? Knowledge of operational patterns hinders learning and performance on equations. Child Development, 76(4).",
+            "page": null,
+            "supports": "Names the 'operations = answer' pattern that the balance and true/false strategies set out to contradict.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Needs a new balance model. A tipping balance can feel like failure; the tip is shown as information, not as a wrong-answer signal.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Balance for equality is a Wraggies default: CAPS FP uses a balance for mass only (PDF p.36)."
+      }
+    },
+    {
+      "id": "ST-EQ-02",
+      "title": "True or false number sentences",
+      "targets": ["EQ-001", "EQ-002"],
+      "confronts": ["EQ_ANSWER_BEFORE", "EQ_SAYS_FALSE", "EQ_ADDS_ALL"],
+      "developsStub": "EQ-001-T2",
+      "bands": ["intermediate", "senior"],
+      "grades": [4, 5, 6, 7],
+      "understanding": "A number sentence is a claim that both sides have the same value, true or false, whichever side the calculation is on.",
+      "learnerThinking": "The answer always comes after the equals sign; 7 = 3 + 4 is backwards.",
+      "reasoning": "relation",
+      "representation": {
+        "modes": ["picture", "symbol", "words"],
+        "model": "bar",
+        "context": null
+      },
+      "participation": ["select", "choose", "explain"],
+      "highlighting": [
+        {
+          "target": "both sides of each sentence",
+          "role": "focus",
+          "why": "The child works out each side separately before deciding."
+        },
+        {
+          "target": "the equals sign",
+          "role": "hold",
+          "why": "It means the same in every sentence."
+        }
+      ],
+      "confrontation": "The child shows each side as a bar and judges 7 = 3 + 4, 3 + 4 = 4 + 3 and 3 + 4 = 8 - 1 (all true: the bars match) and 3 + 4 = 7 + 5 (false: the bars differ).",
+      "procedureFromMeaning": null,
+      "guidedCheck": "Which one is true: 8 + 4 = 12 + 5, 8 + 4 = 7 + 5, or 8 + 4 = 12 + 1?",
+      "alternatives": [
+        {
+          "to": "ST-EQ-01",
+          "differsBy": "A balance: weighing the two sides instead of reasoning about symbols."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Falkner, K. P., Levi, L. & Carpenter, T. P. (1999). Children's understanding of equality: A foundation for algebra. Teaching Children Mathematics, 6(4).",
+            "page": null,
+            "supports": "Discussing true/false number sentences helps children treat the equals sign as a relation.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Pure symbols are a lot of reading for a child who also struggles with language; Read to me is offered.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Number sentences are CAPS work in every grade; true/false format is a Wraggies default."
+      }
+    },
+    {
+      "id": "ST-EQ-03",
+      "title": "Same or not, without working it out",
+      "targets": ["EQ-001", "EQ-002"],
+      "confronts": ["EQ_ANSWER_BEFORE", "EQ_ADDS_ALL"],
+      "developsStub": null,
+      "bands": ["foundation"],
+      "grades": [1, 2, 3],
+      "understanding": "Both sides of = can be compared by how they are built, without calculating: 3 + 4 and 2 + 5 are the same because one counter moved from one part to the other.",
+      "learnerThinking": "= means the answer comes next.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "counters",
+        "context": null
+      },
+      "participation": ["predict", "movePiece", "choose"],
+      "highlighting": [
+        {
+          "target": "the counters on each plate",
+          "role": "focus",
+          "why": "The child matches the plates counter by counter to see they are equal."
+        },
+        {
+          "target": "the left plate 3 + 4",
+          "role": "hold",
+          "why": "The left plate does not change."
+        }
+      ],
+      "confrontation": "The child predicts whether 3 + 4 = 2 + 5 is true. With 3 + 4 shown as a group of 3 and a group of 4, the child moves one counter from the 3 to the 4: the groups become 2 and 5, so both sides are the same amount without counting.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "Is 5 + 4 = 6 + 3 true? How can you tell without adding?",
+      "alternatives": [
+        {
+          "to": "ST-EQ-01",
+          "differsBy": "A balance: weighing instead of matching counters."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. "
+      },
+      "risks": "Matching seven counters is slow on a small screen; groups of counters may be needed.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Relational thinking task is a Wraggies default."
+      }
+    },
+    {
+      "id": "ST-WP-01",
+      "title": "Match one to one, find the extra",
+      "targets": ["WP-001"],
+      "confronts": ["WP_GIVES_LARGER", "WP_ADDS_BOTH"],
+      "developsStub": "WP-001-T1",
+      "bands": ["foundation", "intermediate"],
+      "grades": [2, 3, 4],
+      "understanding": "'How many more' asks for the difference: the ones left over when the two groups are matched.",
+      "learnerThinking": "'More' means add, or give the bigger number.",
+      "reasoning": "language-to-structure",
+      "representation": {
+        "modes": ["concrete", "picture", "words"],
+        "model": "counters",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the unmatched birds",
+          "role": "focus",
+          "why": "These are the answer to 'how many more birds', so they are marked after the matching."
+        },
+        {
+          "target": "the matched pairs",
+          "role": "hold",
+          "why": "Each bird with a worm is a pair; the pairs are not the answer."
+        }
+      ],
+      "confrontation": "The child pairs each worm with a bird and sees 2 birds left over: not 5, not 8.",
+      "procedureFromMeaning": "Write the comparison sentence: 5 - 3 = 2.",
+      "guidedCheck": "How many birds do not get a worm? Is that 'how many more'?",
+      "alternatives": [
+        {
+          "to": "ST-WP-02",
+          "differsBy": "A bar model: two bars of different length, the difference as the gap."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Riley, M. S., Greeno, J. G. & Heller, J. I. (1983). Development of children's problem-solving ability in arithmetic. In H. P. Ginsburg (Ed.), The Development of Mathematical Thinking. Academic Press.",
+            "page": null,
+            "supports": "Classifies word problems and finds comparison problems harder for young children than change and combine problems.",
+            "verified": false
+          },
+          {
+            "reference": "Hudson, T. (1983). Correspondences and numerical differences between disjoint sets. Child Development, 54(1).",
+            "page": null,
+            "supports": "Young children answer 'how many birds won't get a worm?' far more often than 'how many more birds than worms?': matching makes the difference visible.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Children may learn 'more means subtract', which is wrong in other stories; the checks include 'more' in a joining story.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Comparison stories placement to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-WP-02",
+      "title": "Compare two trains of cubes, then two bars",
+      "targets": ["WP-001"],
+      "confronts": ["WP_GIVES_LARGER", "WP_ADDS_BOTH"],
+      "developsStub": null,
+      "bands": ["foundation", "intermediate"],
+      "grades": [2, 3, 4],
+      "understanding": "In a comparison the difference is the part of the longer bar that sticks out beyond the shorter one.",
+      "learnerThinking": "A word problem asks me to add the numbers I see.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "bar",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the gap between the two bars",
+          "role": "focus",
+          "why": "The question asks about this part, so it is marked."
+        },
+        {
+          "target": "the shorter bar's length",
+          "role": "hold",
+          "why": "It is the part both bars share."
+        }
+      ],
+      "confrontation": "The child marks the gap and sees its length is the difference, not the total length.",
+      "procedureFromMeaning": "Difference = bigger - smaller.",
+      "guidedCheck": "Which part of the picture answers 'how many more'?",
+      "alternatives": [
+        {
+          "to": "ST-WP-01",
+          "differsBy": "Matching real objects one to one: counting extras instead of measuring a gap."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Gersten, R. et al. (2009). Assisting Students Struggling with Mathematics: Response to Intervention for Elementary and Middle Schools (NCEE 2009-4060). Institute of Education Sciences.",
+            "page": "Recommendation 4",
+            "supports": "Recommends teaching the underlying structure of word-problem types, including with diagrams.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Needs a new bar model. Bars are abstract for young Grade 3 children; matching comes first.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Bar model is a Wraggies default; not found in the CAPS text."
+      }
+    },
+    {
+      "id": "ST-FLU-01",
+      "title": "Make ten",
+      "targets": ["FLU-001"],
+      "confronts": ["FLU_OFF_BY_ONE"],
+      "developsStub": "FLU-001-T1",
+      "bands": ["foundation"],
+      "grades": [1, 2, 3],
+      "understanding": "8 + 5 is the same as 10 + 3, because 2 of the 5 fill the ten.",
+      "learnerThinking": "Adding means counting on one at a time, and the count can slip.",
+      "reasoning": "transformation",
+      "representation": {
+        "modes": ["picture", "symbol"],
+        "model": "tenFrame",
+        "context": null
+      },
+      "participation": ["predict", "movePiece", "choose"],
+      "highlighting": [
+        {
+          "target": "the 2 moved into the ten frame",
+          "role": "focus",
+          "why": "These 2 turn 8 into 10; this is the step that makes the fact easy."
+        },
+        {
+          "target": "the total number of counters",
+          "role": "hold",
+          "why": "Moving counters does not change how many there are."
+        }
+      ],
+      "confrontation": "The child first counts on from 8 to add 5, then makes ten with the counters: the full ten and 3 more show 13, which the count can be checked against.",
+      "procedureFromMeaning": "8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.",
+      "guidedCheck": "How many do you need to move to make ten? What is left over?",
+      "alternatives": [
+        {
+          "to": "ST-FLU-02",
+          "differsBy": "Doubles and near doubles: a different fact family, not ten."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Baroody, A. J. (2006). Why children have difficulties mastering the basic number combinations and how to help them. Teaching Children Mathematics, 13(1).",
+            "page": null,
+            "supports": "Fluency grows from reasoning strategies (such as making ten and doubles) and purposeful practice, not drill alone.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Needs a new ten-frame model. Fluency is not shown by one lesson; practice spread over days is part of the plan and is not evidence. 13 needs two ten frames: the picture shows a full frame and a second frame with 3.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS FP (DBE, 2011)",
+        "page": "p.167",
+        "note": "Make ten (8 + 5 = 10 + 3) is in CAPS FP (AI-checked)."
+      }
+    },
+    {
+      "id": "ST-FLU-02",
+      "title": "Doubles and near doubles",
+      "targets": ["FLU-001"],
+      "confronts": ["FLU_OFF_BY_ONE"],
+      "developsStub": "FLU-001-T1",
+      "bands": ["foundation"],
+      "grades": [1, 2, 3],
+      "understanding": "6 + 7 is one more than 6 + 6, a fact already known.",
+      "learnerThinking": "Every fact has to be counted.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "counters",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the extra one counter",
+          "role": "focus",
+          "why": "It is the only difference between 6 + 7 and the double 6 + 6."
+        },
+        {
+          "target": "the double 6 + 6",
+          "role": "hold",
+          "why": "A known fact, kept as it is."
+        }
+      ],
+      "confrontation": "The child sees two rows of 6 and one extra counter: 12 and 1 more, 13.",
+      "procedureFromMeaning": "6 + 7 = 6 + 6 + 1 = 13.",
+      "guidedCheck": "7 + 8: which double helps? (7 + 7 then one more, or 8 + 8 then one less: both are right.)",
+      "alternatives": [
+        {
+          "to": "ST-FLU-01",
+          "differsBy": "Make ten: filling a ten frame instead of using doubles."
+        }
+      ],
+      "stepBack": {
+        "manifestation": "CNT-001",
+        "strategy": "ST-CNT-01"
+      },
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Baroody, A. J. (2006). Why children have difficulties mastering the basic number combinations and how to help them. Teaching Children Mathematics, 13(1).",
+            "page": null,
+            "supports": "Fluency grows from reasoning strategies (such as making ten and doubles) and purposeful practice, not drill alone.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "A child who does not know the doubles yet needs them first; the guided check asks for the double.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Doubles placement to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-MEAS-01",
+      "title": "Units end to end",
+      "targets": ["MEAS-001"],
+      "confronts": ["MEAS_READS_END"],
+      "developsStub": "MEAS-001-T1",
+      "bands": ["foundation", "intermediate"],
+      "grades": [3, 4, 5],
+      "understanding": "Length is how many equal units fit from one end to the other, with no gaps and no overlaps.",
+      "learnerThinking": "Measuring is reading the number at the end of the object.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["concrete", "picture", "symbol"],
+        "model": "ruler",
+        "context": null
+      },
+      "participation": ["movePiece", "measure"],
+      "highlighting": [
+        {
+          "target": "each unit laid down",
+          "role": "focus",
+          "why": "Each unit is counted as it is laid, so the length is a count of units."
+        },
+        {
+          "target": "the start of the pencil",
+          "role": "hold",
+          "why": "The pencil stays where it is; only the units move."
+        }
+      ],
+      "confrontation": "The child lays 5 units along a pencil that starts at the ruler's 2 cm and reads 7 at the end; 5 units, not 7.",
+      "procedureFromMeaning": "Length = end - start, on a ruler.",
+      "guidedCheck": "How many units long is the pencil? Is that the number at its end?",
+      "alternatives": [
+        {
+          "to": "ST-MEAS-02",
+          "differsBy": "A 'broken' ruler: count spaces on a scale instead of laying units."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Kamii, C. & Clark, F. B. (1997). Measurement of length: The need for a better approach to teaching. School Science and Mathematics, 97(3).",
+            "page": null,
+            "supports": "Many children read a ruler without understanding unit iteration; laying units end to end and a 'broken' ruler expose it.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Needs a new ruler model. Dragging units precisely is hard on a phone: the units snap into place.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS FP (DBE, 2011)",
+        "page": "p.407",
+        "note": "Ruler from Grade 3 Term 3 only; earlier Grade 3 terms use informal units."
+      }
+    },
+    {
+      "id": "ST-MEAS-02",
+      "title": "The broken ruler",
+      "targets": ["MEAS-001"],
+      "confronts": ["MEAS_READS_END"],
+      "developsStub": null,
+      "bands": ["foundation", "intermediate"],
+      "grades": [3, 4, 5],
+      "understanding": "On a ruler you count the spaces between the start and the end, wherever the start is.",
+      "learnerThinking": "The number at the end is the length.",
+      "reasoning": "quantity",
+      "representation": {
+        "modes": ["picture", "symbol"],
+        "model": "numberLine",
+        "context": null
+      },
+      "participation": ["refineLine", "choose"],
+      "highlighting": [
+        {
+          "target": "the spaces from 2 to 7",
+          "role": "focus",
+          "why": "Each space is one centimetre, so the spaces are counted."
+        },
+        {
+          "target": "the start mark 2",
+          "role": "hold",
+          "why": "The object starts at 2, not 0, and stays there."
+        }
+      ],
+      "confrontation": "The child reads a pencil from 2 to 7 on a ruler with the first part broken off and counts 5 spaces, not 7.",
+      "procedureFromMeaning": "Length = end - start: 7 - 2 = 5.",
+      "guidedCheck": "The pencil starts at 2 and ends at 7. Is it 7 cm long? Why not?",
+      "alternatives": [
+        {
+          "to": "ST-MEAS-01",
+          "differsBy": "Laying real units end to end instead of reading a scale."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Kamii, C. & Clark, F. B. (1997). Measurement of length: The need for a better approach to teaching. School Science and Mathematics, 97(3).",
+            "page": null,
+            "supports": "Reports that many children read a ruler without understanding units; the 'broken ruler' task is attributed to this line of work (to be confirmed against the source).",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "A number line drawn as a ruler may be read as a number line exercise; the picture shows an object on it.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "CAPS FP (DBE, 2011)",
+        "page": "p.407",
+        "note": "As ST-MEAS-01."
+      }
+    },
+    {
+      "id": "ST-OPS-01",
+      "title": "Act the story out",
+      "targets": ["OPS-001"],
+      "confronts": ["OPS_WRONG_OPERATION"],
+      "developsStub": null,
+      "bands": ["foundation", "intermediate"],
+      "grades": [2, 3, 4],
+      "understanding": "The story's action (giving, joining, matching, sharing) decides the operation, not the words or the size of the numbers.",
+      "learnerThinking": "Two numbers and 'how many' in a story mean add them.",
+      "reasoning": "language-to-structure",
+      "representation": {
+        "modes": ["concrete", "picture", "words"],
+        "model": "counters",
+        "context": null
+      },
+      "participation": ["predict", "movePiece", "choose"],
+      "highlighting": [
+        {
+          "target": "the birds still on the wire",
+          "role": "focus",
+          "why": "The question asks about these, so they are marked after acting the story out."
+        },
+        {
+          "target": "the 8 birds",
+          "role": "hold",
+          "why": "All the birds stay; nothing is added."
+        }
+      ],
+      "confrontation": "In a change story (8 birds on a wire, 3 fly away: how many are left?) the child first predicts the operation, then acts it out: the counters show 5 left, and adding to 11 would need birds that are not there.",
+      "procedureFromMeaning": "Write the number sentence that matches what was done: 8 - 3 = 5.",
+      "guidedCheck": "What did we do with the counters? Which number sentence shows it?",
+      "alternatives": [
+        {
+          "to": "ST-OPS-02",
+          "differsBy": "A part-whole diagram: the structure drawn, not acted out."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way choose the right operation in later independent stories of other kinds (joining, sharing, comparing) on another day, more often than before; it does not if they only manage the story type that was acted out."
+      },
+      "risks": "Acting out is slow; it is the first way for younger children, not a step every child must take.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Story types placement to be confirmed by curriculum-researcher."
+      }
+    },
+    {
+      "id": "ST-OPS-02",
+      "title": "Part and whole",
+      "targets": ["OPS-001"],
+      "confronts": ["OPS_WRONG_OPERATION"],
+      "developsStub": null,
+      "bands": ["foundation", "intermediate"],
+      "grades": [2, 3, 4],
+      "understanding": "If the whole is known and one part is known, the other part is the whole minus the known part.",
+      "learnerThinking": "Bigger numbers mean add or multiply.",
+      "reasoning": "structure",
+      "representation": {
+        "modes": ["picture", "symbol", "words"],
+        "model": "bar",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the unknown part of the bar",
+          "role": "focus",
+          "why": "The question asks for this part."
+        },
+        {
+          "target": "the whole bar",
+          "role": "hold",
+          "why": "The whole is given and does not change."
+        }
+      ],
+      "confrontation": "The child labels the whole (8 birds) and one part (3 with worms) and sees the unknown part must be smaller than 8.",
+      "procedureFromMeaning": "Missing part = whole - known part.",
+      "guidedCheck": "Is the answer bigger or smaller than 8? Why?",
+      "alternatives": [
+        {
+          "to": "ST-OPS-01",
+          "differsBy": "Acting the story out with counters instead of drawing its structure."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Gersten, R. et al. (2009). Assisting Students Struggling with Mathematics: Response to Intervention for Elementary and Middle Schools (NCEE 2009-4060). Institute of Education Sciences.",
+            "page": "Recommendation 4",
+            "supports": "Recommends teaching the underlying structure of word-problem types, including with diagrams.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "Needs a new bar model. A child may memorise 'part-whole means subtract' instead of seeing the structure.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Part-whole diagram is a Wraggies default."
+      }
+    },
+    {
+      "id": "ST-LANG-01",
+      "title": "Picture first, then fewer words",
+      "targets": ["LANG-001"],
+      "confronts": ["LANG_WORDY_ONLY"],
+      "developsStub": "LANG-001-T1",
+      "bands": ["foundation", "intermediate", "senior"],
+      "grades": [1, 2, 3, 4, 5, 6, 7],
+      "understanding": "The mathematics of a question can be found from a picture and a few key words; the long sentence carries the same maths.",
+      "learnerThinking": "If I cannot read the question, I cannot do the maths.",
+      "reasoning": "language-to-structure",
+      "representation": {
+        "modes": ["picture", "words"],
+        "model": "none",
+        "context": null
+      },
+      "participation": ["predict", "select", "choose"],
+      "highlighting": [
+        {
+          "target": "the quantity the question asks about",
+          "role": "focus",
+          "why": "These words point to the action in the story; the picture shows which action it is. Words alone never decide the operation."
+        },
+        {
+          "target": "the numbers in the question",
+          "role": "hold",
+          "why": "The numbers stay the same in the picture and in the words."
+        }
+      ],
+      "confrontation": "The child first says what the question asks for, then matches the picture to it; the same maths is then shown with a short sentence and with the original wording, and the child answers each.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "Which picture shows this question?",
+      "alternatives": [
+        {
+          "to": "ST-LANG-02",
+          "differsBy": "Acting the key words out with counters, in the child's own language: doing instead of reading."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Setati, M., Molefe, T. & Langa, M. (2008). Using language as a transparent resource in the teaching and learning of mathematics in a Grade 11 multilingual classroom. Pythagoras, 67.",
+            "page": null,
+            "supports": "Using learners' home languages deliberately can let the mathematics, not the language, be the challenge (South African, Grade 11).",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "risks": "The source is a Grade 11 classroom, not primary; Read to me must never replace the maths check; a child who is right only with a picture is shown as 'language', not 'maths', to the Brain.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Read to me and picture-first follow CAPS FP p.486 (assessment not reading dependent), applied by Wraggies to teaching."
+      }
+    },
+    {
+      "id": "ST-LANG-02",
+      "title": "Act the words out, in both languages",
+      "targets": ["LANG-001"],
+      "confronts": ["LANG_WORDY_ONLY"],
+      "developsStub": null,
+      "bands": ["foundation", "intermediate", "senior"],
+      "grades": [1, 2, 3, 4, 5, 6, 7],
+      "understanding": "Mathematical words like 'fewer', 'share' and 'difference' name actions you can do with objects.",
+      "learnerThinking": "The words are just hard words.",
+      "reasoning": "language-to-structure",
+      "representation": {
+        "modes": ["concrete", "words"],
+        "model": "counters",
+        "context": null
+      },
+      "participation": ["select", "choose"],
+      "highlighting": [
+        {
+          "target": "the key word in English and Afrikaans",
+          "role": "focus",
+          "why": "The word is shown next to the action it names, in the child's language; Afrikaans words come from the KABV list and a first-language reviewer."
+        },
+        {
+          "target": "the counters",
+          "role": "hold",
+          "why": "The same counters, whichever language the word is in."
+        }
+      ],
+      "confrontation": "The child does 'share 6 between 2' with counters and sees the word name the action.",
+      "procedureFromMeaning": null,
+      "guidedCheck": "Make a row with fewer counters than this row.",
+      "alternatives": [
+        {
+          "to": "ST-LANG-01",
+          "differsBy": "A picture of the whole question instead of acting out one word."
+        }
+      ],
+      "stepBack": null,
+      "evidence": {
+        "basis": "experimental",
+        "citations": [],
+        "experimentPlan": "Experimental until real-child evidence: it works if children taught this way answer a later independent question of a different form correctly on another day, more often than children taught the first way; it does not if later independent answers stay at the same level. Compare answers on the same maths with and without the key-word step."
+      },
+      "risks": "Only English and Afrikaans exist in Wraggies today; children with other home languages are not helped by the second language.",
+      "status": "proposed",
+      "curriculum": {
+        "source": "Wraggies default",
+        "page": null,
+        "note": "Afrikaans terms must come from the KABV word list."
+      }
+    }
+  ]
+}
