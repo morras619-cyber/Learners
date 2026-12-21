@@ -3,7 +3,8 @@
 // the mascot says one short sentence (read aloud where the device has a voice), one large
 // picture shows it, and the child either taps one arrow, taps the picture itself, or picks one
 // of two or three picture answers. Wraggies shows first, then does it with the child, then the
-// child tries. A wrong answer brings a simpler picture and one sentence, never a mark.
+// child tries. A wrong answer brings a simpler picture and one sentence, never a mark; a second
+// wrong answer brings an explanation of why, with "watch again". Help is offered, never forced.
 // Reads only review data built by d1-build.cjs; nothing is stored or sent anywhere.
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
@@ -11,6 +12,8 @@ import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import BuddyPortrait from "./BuddyPortrait";
 import { useLearningMotion } from "./LearningMotion";
+// MIF3.3 D2 (Grade 6 decimals): the same player, with decimal pictures, shading and a comma key.
+import { DEC_KINDS, DecMini, DecPicture, dec, decPlan, parseDec } from "./DecimalPictures";
 
 const C = {
   cream: "#FFF7E6",
@@ -26,7 +29,7 @@ const C = {
   card: "#FFFFFF",
   border: "#E7DABF",
 };
-const STEP_MS = { ones: 700, tens: 950, on: 700, jump: 900 };
+const STEP_MS = { ones: 700, tens: 950, on: 700, jump: 900, tenths: 800 };
 
 // ---- read aloud --------------------------------------------------------------------------
 // Uses the device's own voice (no outside service). Many devices have no Afrikaans voice:
@@ -64,6 +67,7 @@ function useVoice(locale) {
 // ---- pictures ----------------------------------------------------------------------------
 /** The items a demonstration counts, one at a time, and the number said for each. */
 function countPlan(m) {
+  if (DEC_KINDS.includes(m.kind)) return decPlan(m);
   const mode = m.count ?? (m.anim === "jump" ? "jump" : null);
   if (!mode) return null;
   if (m.kind === "blocks") {
@@ -244,43 +248,66 @@ function Blocks({ m, W, H, step, plan, motion, tapOrder, onTapCube, most, labels
 }
 
 /**
- * An empty number line (not to scale), as Grade 2 classes draw it: tick marks only where the
- * jumps land, big jumps wide, and the last ten opened up so the small jumps can be counted.
+ * A number line drawn TO SCALE: every one is the same width, every ten ten times as wide
+ * (founder, 21 December 2026: never stretch or squeeze part of a continuous scale). On a phone a
+ * small jump is only a few points wide, so when there are small jumps a second, MAGNIFIED line
+ * below shows just the last ten (for 46, from 40 to 50), joined to its place on the real line by
+ * dashed guides and marked with a magnifying glass. Both lines are mathematically exact.
  */
 function NumberLine({ m, W, H, step, plan, mini }) {
   const pad = mini ? 14 : 26;
-  const y = H * (mini ? 0.72 : 0.62);
   const bigShown = plan && plan.mode !== "on" ? Math.min(step, m.big) : m.big;
   const smallShown = plan?.mode === "on" ? Math.min(step, m.small) : plan && step < m.big ? 0 : m.small;
   const glowTens = m.light === "tens" || m.light === "both";
   const glowOnes = m.light === "ones" || m.light === "both";
   const at = bigShown * 10 + smallShown;
-  // Small jumps get their own wider space after the last big jump.
   const zoom = m.small > 0;
-  const SMALL = 0.36; // a small jump is this part of a big jump's width
-  const units = zoom ? m.big + 10 * SMALL : Math.max(m.end / 10, 1);
-  const unit = (W - 2 * pad) / units;
-  const x = (v) => (zoom && v > m.big * 10 ? pad + m.big * unit + (v - m.big * 10) * SMALL * unit : pad + (v / 10) * unit);
-  const lineEnd = zoom ? Math.min(m.end, m.big * 10 + 10) : m.end;
-  const arc = (a, b, h) => `M ${x(a)} ${y} Q ${(x(a) + x(b)) / 2} ${y - h} ${x(b)} ${y}`;
+  const y = H * (zoom ? (mini ? 0.3 : 0.34) : mini ? 0.72 : 0.62);
+  const yz = H * (mini ? 0.84 : 0.8);
+  const unit = (W - 2 * pad) / m.end; // one, to scale
+  const x = (v) => pad + v * unit;
+  const z0 = m.big * 10;
+  const zunit = (W - 2 * pad) / 10; // one, on the magnified line
+  const zx = (v) => pad + (v - z0) * zunit;
+  const arc = (X, a, b, yy, h) => `M ${X(a)} ${yy} Q ${(X(a) + X(b)) / 2} ${yy - h} ${X(b)} ${yy}`;
   const fs = mini ? 13 : 18;
-  const ticks = [];
-  for (let v = 0; v <= lineEnd; v++) if (v % 10 === 0 || (zoom && v > m.big * 10)) ticks.push(v);
+  const bigH = Math.min(H * (zoom ? 0.2 : mini ? 0.45 : 0.3), unit * 10 * 0.5);
+  const ticks = Array.from({ length: m.end + 1 }, (_, v) => v);
   return (
     <View style={{ width: W, height: H }}>
       <Svg width={W} height={H}>
-        <Line x1={x(0)} y1={y} x2={x(lineEnd)} y2={y} stroke={C.ink} strokeWidth={mini ? 2 : 3} />
+        {zoom && <Rect x={x(z0)} y={y - 8} width={unit * 10} height={16} rx={4} fill={C.lilacSoft} />}
+        <Line x1={x(0)} y1={y} x2={x(m.end)} y2={y} stroke={C.ink} strokeWidth={mini ? 2 : 3} />
         {ticks.map((v) => (
-          <Line key={v} x1={x(v)} y1={y - (v % 10 ? 5 : 10)} x2={x(v)} y2={y + (v % 10 ? 5 : 10)} stroke={v % 10 ? "#9AA6A4" : C.ink} strokeWidth={v % 10 ? 1.5 : 2} />
+          <Line key={v} x1={x(v)} y1={y - (v % 10 ? 3 : 9)} x2={x(v)} y2={y + (v % 10 ? 3 : 9)} stroke={v % 10 ? "#9AA6A4" : C.ink} strokeWidth={v % 10 ? 1 : 2} />
         ))}
         {Array.from({ length: bigShown }, (_, k) => (
-          <Path key={`b${k}`} d={arc(k * 10, (k + 1) * 10, Math.min(H * (mini ? 0.45 : 0.3), unit * 0.9))} stroke={C.teal} strokeWidth={glowTens ? 6 : 3.5} fill="none" />
+          <Path key={`b${k}`} d={arc(x, k * 10, (k + 1) * 10, y, bigH)} stroke={C.teal} strokeWidth={glowTens ? 6 : 3.5} fill="none" />
         ))}
         {Array.from({ length: smallShown }, (_, k) => (
-          <Path key={`s${k}`} d={arc(m.big * 10 + k, m.big * 10 + k + 1, mini ? H * 0.25 : Math.max(18, unit * SMALL * 0.9))} stroke={C.lilac} strokeWidth={glowOnes ? 4 : 3} fill="none" />
+          <Path key={`s${k}`} d={arc(x, z0 + k, z0 + k + 1, y, Math.max(3, unit * 0.7))} stroke={C.lilac} strokeWidth={2} fill="none" />
         ))}
-        {!mini && <Circle cx={x(at)} cy={y} r={9} fill={C.cube} stroke={C.cubeEdge} strokeWidth={2} />}
+        {!mini && <Circle cx={x(at)} cy={y} r={zoom ? 6 : 9} fill={C.cube} stroke={C.cubeEdge} strokeWidth={2} />}
+        {zoom && (
+          <>
+            <Line x1={x(z0)} y1={y + (mini ? 9 : 34)} x2={zx(z0)} y2={yz - 10} stroke={C.lilac} strokeWidth={1.5} strokeDasharray="5 4" />
+            <Line x1={x(z0 + 10)} y1={y + (mini ? 9 : 34)} x2={zx(z0 + 10)} y2={yz - 10} stroke={C.lilac} strokeWidth={1.5} strokeDasharray="5 4" />
+            <Line x1={zx(z0)} y1={yz} x2={zx(z0 + 10)} y2={yz} stroke={C.ink} strokeWidth={mini ? 2 : 3} />
+            {Array.from({ length: 11 }, (_, k) => (
+              <Line key={`z${k}`} x1={zx(z0 + k)} y1={yz - (k % 10 ? 6 : 10)} x2={zx(z0 + k)} y2={yz + (k % 10 ? 6 : 10)} stroke={k % 10 ? C.line : C.ink} strokeWidth={k % 10 ? 1.5 : 2} />
+            ))}
+            {Array.from({ length: smallShown }, (_, k) => (
+              <Path key={`zs${k}`} d={arc(zx, z0 + k, z0 + k + 1, yz, Math.min(zunit * 0.8, H * 0.14))} stroke={C.lilac} strokeWidth={glowOnes ? 4 : 3} fill="none" />
+            ))}
+            {!mini && <Circle cx={zx(at < z0 ? z0 : at)} cy={yz} r={9} fill={C.cube} stroke={C.cubeEdge} strokeWidth={2} />}
+          </>
+        )}
       </Svg>
+      {zoom && (
+        <View testID="magnified" style={{ position: "absolute", left: pad - 4, top: yz - (mini ? 30 : 44) }}>
+          <Ionicons name="search" size={mini ? 14 : 20} color={C.lilac} />
+        </View>
+      )}
       <Text style={[s.lineLabel, { left: x(0) - 20, top: y + 12, fontSize: fs }]}>0</Text>
       {!mini &&
         Array.from({ length: bigShown }, (_, k) => (
@@ -288,8 +315,17 @@ function NumberLine({ m, W, H, step, plan, mini }) {
             {(k + 1) * 10}
           </Text>
         ))}
-      {!mini && smallShown > 0 && (
-        <Text style={[s.lineLabel, { left: x(at) - 20, top: y + 12, fontSize: fs, color: C.lilac }]}>{at}</Text>
+      {!mini && !zoom && m.end % 10 === 0 && bigShown * 10 !== m.end && (
+        <Text style={[s.lineLabel, { left: x(m.end) - 20, top: y + 12, fontSize: fs, color: C.line }]}>{m.end}</Text>
+      )}
+      {!mini && zoom && (
+        <>
+          <Text style={[s.lineLabel, { left: zx(z0) - 20, top: yz + 12, fontSize: fs }]}>{z0}</Text>
+          <Text style={[s.lineLabel, { left: zx(z0 + 10) - 20, top: yz + 12, fontSize: fs }]}>{z0 + 10}</Text>
+          {smallShown > 0 && smallShown < 10 && (
+            <Text style={[s.lineLabel, { left: zx(at) - 20, top: yz + 12, fontSize: fs, color: C.lilac }]}>{at}</Text>
+          )}
+        </>
       )}
     </View>
   );
@@ -362,7 +398,7 @@ function Digits({ m, size = 76 }) {
 }
 
 /** The one picture on the board. Runs the demonstration's counting, one item at a time. */
-function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint }) {
+function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed }) {
   const [box, setBox] = useState(null);
   const plan = countPlan(model);
   const [step, setStep] = useState(0);
@@ -404,6 +440,9 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
       )}
       {shown.kind === "line" && <NumberLine m={shown} W={box.w} H={box.h} step={step} plan={plan} />}
       {(shown.kind === "sticks" || shown.kind === "beads") && <Bundles m={shown} W={box.w} H={box.h} />}
+      {DEC_KINDS.includes(shown.kind) && (
+        <DecPicture m={shown} W={box.w} H={box.h} step={step} plan={plan} motion={motion} onTapColumn={onTapColumn} shaded={shaded} locale={locale} labels={labels} onTapStep={onTapStep} placed={placed} />
+      )}
       {shown.kind === "digits" && (
         <View style={{ flex: 1, justifyContent: "center" }}>
           <Digits m={shown} size={Math.min(140, box.h * 0.6)} />
@@ -430,6 +469,7 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
 
 /** A small, still picture inside an answer card. Never shows a number that gives it away. */
 function Mini({ m, w, h, most }) {
+  if (DEC_KINDS.includes(m.kind)) return <DecMini m={m} w={w} h={h} />;
   if (m.kind === "number")
     return <Text style={{ fontFamily: "Fredoka_700Bold", fontSize: Math.min(56, h * 0.6), color: C.ink }}>{m.n}</Text>;
   if (m.kind === "blocks") return <Blocks m={{ ...m, light: undefined }} W={w} H={h} step={0} plan={null} motion={false} most={most} />;
@@ -438,10 +478,10 @@ function Mini({ m, w, h, most }) {
 }
 
 function Answers({ options, onPick, locale }) {
-  const wide = options.some((o) => o.kind === "line");
-  const tall = options.some((o) => o.kind === "blocks" && o.tens > 0);
+  const wide = options.some((o) => o.kind === "line" || o.kind === "dline");
+  const tall = options.some((o) => (o.kind === "blocks" && o.tens > 0) || o.kind === "grid");
   const w = wide ? 320 : options.length === 3 ? 86 : 150;
-  const h = wide ? 96 : tall ? 170 : 84;
+  const h = wide ? (options.some((o) => (o.kind === "line" && o.small > 0) || (o.kind === "dline" && o.zoom != null)) ? 150 : 96) : tall ? 150 : 84;
   // One block size for every card, so a ten always looks ten times as big as a one.
   const most = Math.min(...options.filter((o) => o.kind === "blocks").map((o) => blockLayout(o, w, h).s), 46);
   return (
@@ -468,6 +508,42 @@ function Answers({ options, onPick, locale }) {
   );
 }
 
+/** A number pad for typed answers (later questions): 48-point keys, one number, then OK. */
+function Pad({ onDone, decimal }) {
+  const [v, setV] = useState("");
+  // Whole numbers: at most two digits. Decimals (D2): "0,35" style. Three places may be typed so
+  // the CAPS-noted slip (12 hundredths written 0,012) can be seen; it is never right. OK gives the
+  // value in hundredths (null if it is not a two-place decimal) and the text as typed.
+  const add = (d) =>
+    setV((x) => {
+      if (!decimal) return x.length < 2 ? x + d : x;
+      if (d === ",") return x.includes(",") ? x : (x || "0") + ",";
+      const [, places = null] = x.split(",");
+      if (places == null) return x.length < 1 ? x + d : x;
+      return places.length < 3 ? x + d : x;
+    });
+  const key = (label, onPress, id, wide) => (
+    <Pressable key={id} testID={id} accessibilityRole="button" accessibilityLabel={String(label)} onPress={onPress} style={[s.key, wide && { width: 112 }, id === "key-ok" && { backgroundColor: C.teal }]}>
+      {typeof label === "string" && label.length < 3 ? <Text style={s.keyText}>{label}</Text> : label}
+    </Pressable>
+  );
+  return (
+    <View style={{ alignItems: "center", gap: 8 }}>
+      <View style={s.typed} testID="typed">
+        <Text style={s.typedText}>{v || " "}</Text>
+      </View>
+      <View style={s.pad}>
+        {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => key(d, () => add(d), `key-${d}`))}
+        {decimal && key(",", () => add(","), "key-comma")}
+        {!decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
+        {key("0", () => (decimal ? add("0") : setV((x) => (x && x.length < 2 ? x + "0" : x))), "key-0")}
+        {decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
+        {key(<Ionicons name="checkmark" size={30} color="#FFFFFF" />, () => v && onDone(decimal ? parseDec(v) : Number(v), v), "key-ok", decimal)}
+      </View>
+    </View>
+  );
+}
+
 function Arrow({ onPress, locale, visible }) {
   if (!visible) return <View style={{ height: 76 }} />;
   return (
@@ -486,14 +562,20 @@ const fresh = (scene) => ({
   ready: false,
   made: 0,
   tapOrder: [],
+  offered: false,
+  at: null,
 });
+/** After this long with no tap, Wraggies OFFERS help (a hand button). It never acts alone:
+ * a child may simply be thinking (founder, 21 December 2026). */
+const OFFER_AFTER_MS = 9000;
 
 /**
  * mode "lesson": scenes with teaching. mode "later": questions on your own, no help, a neutral
- * thank-you after each answer. onDone gets what happened, for the reviewer only.
+ * thank-you after each answer. onDone gets what happened, for the reviewer only. Anything
+ * Wraggies does for the child is logged as shown (shownByWraggies), never as the child's own.
  */
 export default function D1Child({ data, mode, buddy, locale, onDone }) {
-  const items = mode === "later" ? data.tasks.map((t) => ({ ...t, kind: "ask", show: t.show })) : data.scenes;
+  const items = mode === "later" ? data.tasks.map((t) => ({ ...t, kind: t.type ? "type" : "ask", show: t.show })) : data.scenes;
   const [i, setI] = useState(0);
   const [st, setSt] = useState(() => fresh(items[0]));
   const [replay, setReplay] = useState(0);
@@ -503,6 +585,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone }) {
   const [sound, setSound] = useState(true);
   const scene = items[i];
   const thanks = locale === "af" ? "Dankie!" : "Thank you!";
+  const note = (entry) => setLog((l) => [...l, entry]);
 
   useEffect(() => {
     if (sound) speak(st.say);
@@ -518,60 +601,135 @@ export default function D1Child({ data, mode, buddy, locale, onDone }) {
     if (scene.kind === "finish") return onDone?.(log);
     go(i + 1);
   };
+  // Back: the previous screen from its start. Never during the later questions (on your own).
+  const back = () => i > 0 && go(i - 1);
   const pick = (k) => {
     const right = k === scene.answer;
     if (mode === "later") {
-      const entry = { id: scene.id, choice: k, right, face: scene.face != null && k === scene.face };
-      setLog((l) => [...l, entry]);
+      note({
+        id: scene.id,
+        form: scene.form,
+        choice: k,
+        right,
+        face: scene.face != null && k === scene.face,
+        // D2: which shortcut the wrong choice fits ("pick the longer" or "pick the shorter").
+        longer: scene.longer != null && k === scene.longer,
+        shorter: scene.shorter != null && k === scene.shorter,
+      });
       setSt({ ...st, mode: "thanks", say: thanks, ready: true });
       return;
     }
-    if (st.tries === 0) setLog((l) => [...l, { id: scene.id, firstTry: right }]);
+    if (st.tries === 0) note({ id: scene.id, firstTry: right });
     if (right) setSt({ ...st, mode: "right", say: scene.right, model: scene.after ?? scene.show, ready: false });
     else if (st.tries === 0) setSt({ ...st, mode: "help", say: scene.help.say, model: scene.help.show, ready: false });
-    else setSt({ ...st, mode: "reveal", say: scene.reveal, model: scene.help.show, ready: true });
+    else {
+      // Second miss: explain WHY while the picture demonstrates it. The child can watch it
+      // again or go on. This is never taken as understanding.
+      note({ id: scene.id, explained: true });
+      setSt({ ...st, mode: "reveal", say: scene.reveal, model: scene.help.why ?? scene.help.show, ready: false });
+    }
   };
-  const tapPile = () => {
+  const typed = (n, text) => {
+    note({
+      id: scene.id,
+      form: scene.form,
+      typed: text ?? n,
+      right: n === scene.answer,
+      added: scene.added != null && n === scene.added,
+      // D2: the CAPS p252 slip, 12 hundredths typed as 0,012.
+      zeroSlip: scene.zeroSlip != null && text === scene.zeroSlip,
+    });
+    setSt({ ...st, mode: "thanks", say: thanks, ready: true });
+  };
+  const tapPile = (byWraggies = false) => {
     if (scene.kind !== "makeTens" || st.busy || st.ready) return;
     const loose = scene.show.loose - st.made * 10;
     if (loose < 10) return;
     const made = st.made + 1;
     const left = loose - 10;
-    setSt({ ...st, made, busy: true, say: scene.each[made - 1], model: { ...scene.show, tens: made, loose: left } });
+    if (byWraggies) note({ id: scene.id, shownByWraggies: `ten ${made}` });
+    setSt({ ...st, made, busy: true, offered: false, say: byWraggies ? scene.shown : scene.each[made - 1], model: { ...scene.show, tens: made, loose: left } });
     setTimeout(
       () =>
         setSt((cur) =>
-          left < 10 ? { ...cur, busy: false, say: scene.done, ready: true } : { ...cur, busy: false },
+          left < 10 ? { ...cur, busy: false, say: scene.done, ready: true } : { ...cur, busy: false, say: byWraggies ? scene.each[made - 1] : cur.say },
         ),
       motion ? 1300 : 300,
     );
   };
-  // A child who does not tap is never stuck: after a while Wraggies makes the ten.
-  const tapPileRef = useRef(tapPile);
-  tapPileRef.current = tapPile;
-  useEffect(() => {
-    if (scene.kind !== "makeTens" || st.ready || st.busy) return undefined;
-    const t = setTimeout(() => tapPileRef.current(), 6000);
-    return () => clearTimeout(t);
-  }, [scene.kind, st.made, st.ready, st.busy]);
-  const tapCube = (k) => {
+  const tapCube = (k, byWraggies = false) => {
     if (st.ready || st.tapOrder.includes(k)) return;
     const order = [...st.tapOrder, k];
     if (sound) speak(String(order.length), true);
     const done = order.length === scene.show.loose;
-    setSt({ ...st, tapOrder: order, ...(done ? { say: scene.done, ready: true } : {}) });
+    setSt((cur) => ({ ...cur, tapOrder: order, offered: false, ...(done ? { say: scene.done, ready: true } : byWraggies ? { say: scene.shown } : cur.offered ? { say: scene.say } : {}) }));
+  };
+  // D2 shading: the child taps columns (tenths). Tapping the last shaded column takes it away,
+  // so a child who shades too many can put it right. Wraggies shades only when asked (help).
+  const shade = (k, byWraggies = false) => {
+    if (scene.kind !== "shade" || st.ready) return;
+    const cols = st.made === k + 1 ? k : k + 1;
+    const done = cols * 10 === scene.target;
+    if (sound) speak(String(cols), true);
+    setSt((cur) => ({ ...cur, made: cols, offered: false, say: done ? scene.done : byWraggies ? scene.shown : cur.offered ? scene.say : cur.say, ready: done }));
+  };
+  // D2 placing: the child taps the magnified line and the dot moves there (to the nearest
+  // hundredth). Tapping again moves it, so a wrong place can be put right.
+  const place = (h, byWraggies = false) => {
+    if (scene.kind !== "place" || st.ready) return;
+    const done = h === scene.target;
+    if (sound) speak(dec(h), true);
+    setSt((cur) => ({ ...cur, at: h, offered: false, say: done ? scene.done : byWraggies ? scene.shown : cur.offered ? scene.say : cur.say, ready: done }));
+  };
+  // Help on offer: after a quiet spell the hand appears. Wraggies acts only when it is tapped.
+  const doing = scene.kind === "makeTens" || scene.kind === "tapEach" || scene.kind === "shade" || scene.kind === "place";
+  useEffect(() => {
+    if (!doing || st.ready || st.busy || st.offered) return undefined;
+    const t = setTimeout(() => setSt((cur) => ({ ...cur, offered: true, say: scene.offer })), OFFER_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [doing, scene, st.made, st.tapOrder.length, st.ready, st.busy, st.offered]);
+  const help = () => {
+    if (scene.kind === "makeTens") return tapPile(true);
+    if (scene.kind === "shade") {
+      // One column towards the target: shade the next, or take one away if there are too many.
+      const want = scene.target / 10;
+      if (st.made === want) return;
+      note({ id: scene.id, shownByWraggies: `column ${st.made < want ? st.made + 1 : st.made}` });
+      return shade(st.made < want ? st.made : st.made - 1, true);
+    }
+    if (scene.kind === "place") {
+      // One hundredth towards the target, starting from the start of the magnified tenth.
+      const from = st.at ?? scene.show.zoom * 10;
+      const to = from === scene.target ? from : from + (from < scene.target ? 1 : -1);
+      note({ id: scene.id, shownByWraggies: `step ${dec(to)}` });
+      return place(to, true);
+    }
+    // Touch-counting: Wraggies touches the next block and says its number.
+    const nextBlock = Array.from({ length: scene.show.loose }, (_, k) => k).find((k) => !st.tapOrder.includes(k));
+    if (nextBlock == null) return;
+    note({ id: scene.id, shownByWraggies: `block ${st.tapOrder.length + 1}` });
+    tapCube(nextBlock, true);
   };
 
   const onSettled = () => {
-    setSt((cur) => (cur.mode === "ask" || scene.kind === "makeTens" || scene.kind === "tapEach" ? cur : { ...cur, ready: true }));
+    setSt((cur) => (cur.mode === "ask" || doing ? cur : { ...cur, ready: true }));
   };
 
   const asking = st.mode === "ask";
   const progress = (i + 1) / items.length;
   return (
     <View style={s.screen}>
-      <View style={s.progress}>
-        <View style={[s.progressFill, { width: `${progress * 100}%` }]} />
+      <View style={s.top}>
+        {mode !== "later" && i > 0 ? (
+          <Pressable testID="back" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Terug" : "Back"} onPress={back} style={s.back}>
+            <Ionicons name="chevron-back" size={24} color={C.line} />
+          </Pressable>
+        ) : (
+          <View style={{ width: 48 }} />
+        )}
+        <View style={s.progress}>
+          <View style={[s.progressFill, { width: `${progress * 100}%` }]} />
+        </View>
       </View>
       <View style={s.talk}>
         <BuddyPortrait buddy={buddy} style={{ width: 72, height: 72 }} excited={st.mode === "right"} />
@@ -601,17 +759,36 @@ export default function D1Child({ data, mode, buddy, locale, onDone }) {
           onCount={(n) => sound && speak(String(n), true)}
           onSettled={onSettled}
           tapOrder={scene.kind === "tapEach" ? st.tapOrder : null}
-          onTapCube={scene.kind === "tapEach" ? tapCube : undefined}
-          onTapPile={scene.kind === "makeTens" ? tapPile : undefined}
+          onTapCube={scene.kind === "tapEach" ? (k) => tapCube(k) : undefined}
+          onTapPile={scene.kind === "makeTens" ? () => tapPile() : undefined}
           labels={mode !== "later"}
           hint={scene.kind === "makeTens" && !st.ready && !st.busy}
+          onTapColumn={scene.kind === "shade" ? (k) => shade(k) : undefined}
+          shaded={scene.kind === "shade" ? st.made * 10 : undefined}
+          onTapStep={scene.kind === "place" ? (h) => place(h) : undefined}
+          placed={scene.kind === "place" && st.at != null ? st.at : undefined}
+          locale={locale}
         />
       </View>
       <View style={s.foot}>
         {asking ? (
           <Answers options={scene.options} onPick={pick} locale={locale} />
+        ) : scene.kind === "type" && st.mode !== "thanks" ? (
+          <Pad onDone={typed} decimal={scene.pad === "decimal"} />
         ) : (
-          <Arrow onPress={next} locale={locale} visible={st.ready} />
+          <View style={s.footRow}>
+            {st.mode === "reveal" && (
+              <Pressable testID="watch" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Kyk weer" : "Watch again"} onPress={() => setReplay((n) => n + 1)} style={s.small}>
+                <Ionicons name="refresh" size={28} color={C.teal} />
+              </Pressable>
+            )}
+            {doing && st.offered && !st.ready && (
+              <Pressable testID="help" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Hulp" : "Help"} onPress={help} style={s.small}>
+                <Ionicons name="hand-left-outline" size={28} color={C.teal} />
+              </Pressable>
+            )}
+            <Arrow onPress={next} locale={locale} visible={st.ready} />
+          </View>
         )}
       </View>
     </View>
@@ -620,7 +797,9 @@ export default function D1Child({ data, mode, buddy, locale, onDone }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.cream, width: "100%", maxWidth: 620, alignSelf: "center", paddingHorizontal: 14, paddingBottom: 14 },
-  progress: { height: 6, borderRadius: 3, backgroundColor: "#F0E3C8", marginTop: 8, overflow: "hidden" },
+  top: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 4 },
+  back: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
+  progress: { flex: 1, height: 6, borderRadius: 3, backgroundColor: "#F0E3C8", overflow: "hidden", marginRight: 48 },
   progressFill: { height: 6, backgroundColor: C.cube },
   talk: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10 },
   bubble: {
@@ -647,6 +826,13 @@ const s = StyleSheet.create({
   },
   board: { flex: 1, minHeight: 220 },
   foot: { minHeight: 96, alignItems: "center", justifyContent: "center", gap: 10, paddingTop: 6 },
+  footRow: { flexDirection: "row", alignItems: "center", gap: 18 },
+  small: { width: 56, height: 56, borderRadius: 28, backgroundColor: C.card, borderWidth: 2, borderColor: C.border, alignItems: "center", justifyContent: "center" },
+  typed: { minWidth: 120, height: 60, borderRadius: 16, borderWidth: 2, borderColor: C.teal, backgroundColor: C.card, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  typedText: { fontFamily: "Fredoka_700Bold", fontSize: 38, color: C.ink },
+  pad: { flexDirection: "row", flexWrap: "wrap", width: 3 * 64 + 2 * 8, gap: 8, justifyContent: "center" },
+  key: { width: 64, height: 52, borderRadius: 14, backgroundColor: C.card, borderWidth: 2, borderColor: C.border, alignItems: "center", justifyContent: "center" },
+  keyText: { fontFamily: "Fredoka_700Bold", fontSize: 26, color: C.ink },
   answers: { flexDirection: "row", gap: 12, justifyContent: "center", flexWrap: "wrap" },
   answer: {
     backgroundColor: C.card,

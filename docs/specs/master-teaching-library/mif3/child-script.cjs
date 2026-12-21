@@ -2,16 +2,24 @@
 // always computed from the pictures (never typed by an author).
 //
 // Founder requirements (21 December 2026, docs/standards/child-centred-teaching.md): one idea
-// per screen; one short sentence from the mascot; one picture; then one arrow or two or three
-// picture answers; "I show you, we do it together, you try"; help is simpler, never longer.
+// per screen; one short, natural sentence from the mascot; one picture; then one arrow or two or
+// three picture answers; "I show you, we do it together, you try"; help is simpler, never
+// longer; after a second wrong answer, an explanation of why, never a bare answer.
 // Pure functions, no I/O: the review builder and the tests use them.
 
 const PHASES = ["show", "together", "try"];
 const PICTURES = ["blocks", "line", "digits", "sticks", "beads", "number"];
-/** Grades 1-3: at most this many words in what the mascot says (numbers do not count), the
- * speech-bubble limit in docs/standards/educational-standards.md section 6. */
+/** Grades 1-3 GUIDELINE (founder, 21 December 2026): aim for this many words in what the mascot
+ * says (numbers do not count). Flexible: natural language and clarity come first, so a longer
+ * line is listed for review (longLines), not refused. */
 const MAX_WORDS = 6;
+/** The hard ceiling: past this a line is no longer "one clear instruction". Explanations of why
+ * (after a second wrong answer) may use up to HARD_MAX_WORDS. */
+const HARD_MAX_WORDS = 14;
 const MAX_SENTENCES = 2;
+/** Each lesson's later questions must span at least this many forms, with typed answers among
+ * them: one right multiple-choice answer never shows understanding (founder). */
+const MIN_FORMS = 2;
 
 /** The number a picture or answer stands for. */
 function valueOf(m) {
@@ -100,7 +108,7 @@ function checkSay(say, where, problems) {
       problems.push(`${where}: no ${lang}`);
       continue;
     }
-    if (words(text).length > MAX_WORDS) problems.push(`${where} ${lang}: more than ${MAX_WORDS} words`);
+    if (words(text).length > HARD_MAX_WORDS) problems.push(`${where} ${lang}: more than ${HARD_MAX_WORDS} words`);
     if (sentences(text) > MAX_SENTENCES) problems.push(`${where} ${lang}: more than ${MAX_SENTENCES} sentences`);
   }
   // A translation slip shows up as a different number.
@@ -118,6 +126,37 @@ function checkQuestion(q, show, options, where, max, problems) {
   } catch (e) {
     problems.push(`${where}: ${e.message}`);
   }
+}
+
+/** Help is offered, never forced: the child taps for it, and Wraggies says what it shows. */
+function checkOffer(d, where, problems) {
+  checkSay(d.offer, `${where} offer`, problems);
+  checkSay(d.shown, `${where} shown`, problems);
+}
+
+/** The answer to a later question: the right option, or the number to type. */
+function taskAnswer(t) {
+  return t.type ? valueOf(t.show) : answerOf(t.ask, t.show, t.options);
+}
+
+/** A typed number that shows the tens-and-ones mix-up: the digits added (11 for 38). */
+function addedOf(t) {
+  if (!t.type || !(t.show.tens > 0 && t.show.loose > 0)) return null;
+  return t.show.tens + t.show.loose;
+}
+
+/** Lines longer than the guideline, for a reviewer to read (not an error). */
+function longLines(lesson, locale = "en") {
+  const out = [];
+  const look = (say, where) => say && words(say[locale]).length > MAX_WORDS && out.push(`${where}: ${say[locale]}`);
+  for (const s of lesson.scenes) {
+    look(s.say, s.id);
+    const d = s.do;
+    for (const k of ["right", "reveal", "done", "offer", "shown"]) look(d[k], `${s.id} ${k}`);
+    look(d.help?.say, `${s.id} help`);
+    (d.each ?? []).forEach((e, i) => look(e, `${s.id} ten ${i + 1}`));
+  }
+  return out;
 }
 
 /** Every rule a lesson breaks, as plain sentences. Empty means it passes. */
@@ -143,6 +182,11 @@ function validateLesson(lesson, { max = 50 } = {}) {
       checkSay(d.help?.say, `${where} help`, problems);
       if (d.help?.show) checkPicture(d.help.show, `${where} help`, max, problems);
       else problems.push(`${where}: help needs a picture`);
+      // After a second wrong answer Wraggies explains why, while a picture demonstrates it.
+      if (d.help?.why) {
+        checkPicture(d.help.why, `${where} why`, max, problems);
+        if (!d.help.why.count && !d.help.why.anim) problems.push(`${where}: the why picture must demonstrate (count or move)`);
+      } else problems.push(`${where}: no why picture`);
       if (d.after) checkPicture(d.after, `${where} after`, max, problems);
     } else if (d.kind === "makeTens") {
       if (s.show.kind !== "blocks" || s.show.tens !== 0 || s.show.loose < 10)
@@ -151,10 +195,12 @@ function validateLesson(lesson, { max = 50 } = {}) {
         problems.push(`${where}: one line for each ten made`);
       d.each.forEach((e, i) => checkSay(e, `${where} ten ${i + 1}`, problems));
       checkSay(d.done, `${where} done`, problems);
+      checkOffer(d, where, problems);
     } else if (d.kind === "tapEach") {
       if (s.show.kind !== "blocks" || s.show.tens !== 0 || s.show.loose > 10)
         problems.push(`${where}: touch-counting needs up to 10 loose blocks`);
       checkSay(d.done, `${where} done`, problems);
+      checkOffer(d, where, problems);
     } else if (d.kind === "finish") {
       if (n !== lesson.scenes.length - 1) problems.push(`${where}: finish must be last`);
     } else if (d.kind !== "next") problems.push(`${where}: unknown action ${d.kind}`);
@@ -163,11 +209,21 @@ function validateLesson(lesson, { max = 50 } = {}) {
   for (const ph of PHASES)
     if (!lesson.scenes.some((s) => s.phase === ph))
       problems.push(`${lesson.lessonId}: no "${ph}" part`);
-  for (const t of lesson.tasks ?? []) {
+  const tasks = lesson.tasks ?? [];
+  for (const t of tasks) {
     const where = `${lesson.lessonId} ${t.id}`;
     checkSay(t.say, where, problems);
     checkPicture(t.show, where, max, problems);
-    checkQuestion(t.ask, t.show, t.options, where, max, problems);
+    if (!t.form) problems.push(`${where}: no form`);
+    if (t.type) {
+      if (t.options) problems.push(`${where}: a typed answer has no options`);
+      if (t.ask.kind !== "howMany") problems.push(`${where}: only "how many" can be typed`);
+    } else checkQuestion(t.ask, t.show, t.options, where, max, problems);
+  }
+  if (tasks.length) {
+    const forms = new Set(tasks.map((t) => t.form));
+    if (forms.size < MIN_FORMS) problems.push(`${lesson.lessonId}: later questions need at least ${MIN_FORMS} forms`);
+    if (!tasks.some((t) => t.type)) problems.push(`${lesson.lessonId}: later questions need a typed answer`);
   }
   return problems;
 }
@@ -175,10 +231,18 @@ function validateLesson(lesson, { max = 50 } = {}) {
 module.exports = {
   PHASES,
   MAX_WORDS,
+  HARD_MAX_WORDS,
+  MIN_FORMS,
   valueOf,
+  taskAnswer,
+  addedOf,
+  longLines,
   targetOf,
   answerOf,
   faceValueOf,
   validateLesson,
   words,
+  // Shared with decimal-script.cjs (D2), so both demonstrations keep the same sentence rules.
+  checkSay,
+  checkOffer,
 };

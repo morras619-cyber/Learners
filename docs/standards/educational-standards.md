@@ -146,7 +146,9 @@ simulated.
 - Speech bubbles are short (the Grade 1-3 limit: six words).
 - Child-facing teaching follows `child-centred-teaching.md` (founder, 21 December 2026): one idea
   and one instruction per screen, "I show you, we do it together, you try", simplify when the
-  child struggles.
+  child struggles. For teaching screens six words is a flexible guideline, not a rigid rule
+  (founder, 21 December 2026); help is offered, never done for the child; a second wrong answer
+  explains why; anything Wraggies shows is never the child's evidence.
 - Every sequence has next, back and "Watch again", and a still version when reduced motion is on.
 - Reuse the existing scene and picture kinds (`src/practice/tutor.ts`,
   `src/learning/idea-pictures.ts`) before adding new ones. No paid or generated animation

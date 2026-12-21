@@ -76,14 +76,18 @@ describe("D1 draft records", () => {
 
 let n = 0;
 const key = () => `q${++n}`;
+/** Forms alternate, so two answers in a row are of two different forms. */
+const form = () => (n % 2 ? "meaning" : "count");
 const wrong = (): CheckAnswer => ({
   questionKey: key(),
+  form: form(),
   facts: { attempt: "first" },
   right: false,
   mixUpShown: true,
 });
 const ok = (): CheckAnswer => ({
   questionKey: key(),
+  form: form(),
   facts: { attempt: "first" },
   right: true,
   mixUpShown: false,
@@ -98,7 +102,7 @@ const round = (over: Partial<Round> = {}): Round => ({
 });
 const kind = (rounds: Round[]) => nextStep(D1_PLAN, rounds).kind;
 
-describe("re-teaching default v2 (founder, 21 December 2026)", () => {
+describe("re-teaching default v3 (founder, 21 December 2026)", () => {
   it("is labelled a Wraggies default, not a scientific rule", () => {
     expect(RETEACH_DEFAULT.basis).toMatch(/not a scientifically established rule/);
     expect(RETEACH_DEFAULT.investigateAfterFailedChecks).toBe(1);
@@ -121,8 +125,8 @@ describe("re-teaching default v2 (founder, 21 December 2026)", () => {
     for (const facts of supports) {
       const r = round({
         laterCheck: [
-          { questionKey: key(), facts, right: true, mixUpShown: false },
-          { questionKey: key(), facts, right: false, mixUpShown: true },
+          { questionKey: key(), form: "meaning", facts, right: true, mixUpShown: false },
+          { questionKey: key(), form: "count", facts, right: false, mixUpShown: true },
         ],
       });
       expect(outcome(r), JSON.stringify(facts)).toBe("no-evidence");
@@ -140,6 +144,16 @@ describe("re-teaching default v2 (founder, 21 December 2026)", () => {
     const slip = { ...wrong(), mixUpShown: false };
     expect(outcome(round({ laterCheck: [ok(), slip] }))).toBe("no-evidence");
     expect(outcome(round({ laterCheck: [ok(), wrong()] }))).toBe("unsuccessful");
+  });
+  it("one right answer, or right answers of one form only, never succeed (founder)", () => {
+    const same = (k: string): CheckAnswer => ({ ...ok(), form: "meaning", questionKey: k });
+    expect(RETEACH_DEFAULT.minForms).toBe(2);
+    expect(outcome(round({ laterCheck: [same("a1"), same("a2"), same("a3")] }))).toBe(
+      "no-evidence",
+    );
+    expect(kind([round({ laterCheck: [same("b1"), same("b2")] })])).toBe("recheck");
+    const typed = { ...ok(), form: "count", questionKey: "b3" };
+    expect(outcome(round({ laterCheck: [same("b4"), typed] }))).toBe("succeeded");
   });
   it("asks an adult in after three later checks in a row with no evidence", () => {
     const none = () => round({ laterCheck: [ok()] });

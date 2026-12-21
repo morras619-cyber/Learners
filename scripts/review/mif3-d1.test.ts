@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { d1FormOf } from "@/teaching/mif3/d1-journeys";
 
 /**
  * MIF3.2R demonstration D1 (Grade 2 place value), child-centred redesign. The lesson script is
@@ -11,12 +12,20 @@ const require = createRequire(import.meta.url);
 const script = require("../../docs/specs/master-teaching-library/mif3/child-script.cjs");
 const { lessons } = require("../../docs/specs/master-teaching-library/mif3/d1-place-value.cjs");
 const { build } = require("../../review/teaching/d1-build.cjs");
+const audio = require("../../review/teaching/audio-manifest.cjs");
 
 type Pic = { kind: string; [k: string]: unknown };
 type Say = { en: string; af: string };
-type Act = { kind: string; question?: unknown; options?: Pic[] };
+type Act = {
+  kind: string;
+  question?: unknown;
+  options?: Pic[];
+  offer?: Say;
+  shown?: Say;
+  help?: { say: Say; show: Pic; why?: Pic };
+};
 type Scene = { id: string; phase: string; say: Say; show: Pic; do: Act };
-type Task = { id: string; ask: unknown; show: Pic; options: Pic[] };
+type Task = { id: string; form: string; type?: boolean; ask: unknown; show: Pic; options?: Pic[] };
 type Lesson = { lessonId: string; scenes: Scene[]; tasks: Task[] };
 
 const all = lessons() as Lesson[];
@@ -55,7 +64,9 @@ describe("D1 child-centred script", () => {
     }
   });
 
-  it("keeps every line short in English and Afrikaans", () => {
+  it("keeps each screen's instruction within the six-word guideline in English and Afrikaans", () => {
+    // Six words is a flexible guideline (founder): explanations may be longer, up to the hard
+    // ceiling the checker enforces; the instruction on each screen stays short.
     for (const l of all)
       for (const s of l.scenes)
         for (const lang of ["en", "af"] as const) {
@@ -63,6 +74,53 @@ describe("D1 child-centred script", () => {
           const n = (script.words(text) as string[]).length;
           expect(n, `${s.id} ${lang}: ${text}`).toBeLessThanOrEqual(script.MAX_WORDS);
         }
+    expect(script.HARD_MAX_WORDS).toBeGreaterThan(script.MAX_WORDS);
+  });
+
+  it("explains why after a second miss, with a picture that demonstrates it", () => {
+    for (const l of all)
+      for (const s of l.scenes.filter((x) => x.do.kind === "ask")) {
+        const why = s.do.help!.why!;
+        expect(why, `${l.lessonId} ${s.id}`).toBeTruthy();
+        expect(Boolean(why.count || why.anim), `${s.id} why demonstrates`).toBe(true);
+      }
+  });
+
+  it("offers help on the doing screens instead of acting for the child", () => {
+    const doing = all.flatMap((l) =>
+      l.scenes.filter((s) => ["makeTens", "tapEach"].includes(s.do.kind)),
+    );
+    expect(doing.length).toBe(2);
+    for (const s of doing) {
+      expect(s.do.offer?.en, s.id).toMatch(/hand/);
+      expect(s.do.shown?.en, s.id).toMatch(/^Watch/);
+    }
+    const player = readFileSync("review/teaching/D1Child.js", "utf8");
+    // No timer may make a ten or touch a block by itself: the pause only offers the hand.
+    expect(player).not.toMatch(/tapPileRef|setTimeout\(\(\) => tapPile/);
+    expect(player).toMatch(/OFFER_AFTER_MS/);
+    expect(player).toMatch(/shownByWraggies/);
+  });
+
+  it("uses natural Foundation Phase Afrikaans: 'staan vir' and 'tel in tiene'", () => {
+    const af = JSON.stringify(all.map((l) => [l.scenes, l.tasks])).replace(/"en":"[^"]*"/g, "");
+    expect(af).not.toMatch(/beteken/);
+    expect(af).not.toMatch(/Spring saam met my in tiene/);
+    expect(af).toMatch(/staan vir 4 tiene/);
+    expect(af).toMatch(/Tel saam met my in tiene/);
+  });
+
+  it("mixes forms in the later questions, with typed answers, so one right choice proves nothing", () => {
+    for (const l of all) {
+      const forms = new Set(l.tasks.map((t) => t.form));
+      expect(forms.size, l.lessonId).toBeGreaterThanOrEqual(script.MIN_FORMS);
+      expect(
+        l.tasks.some((t) => t.type),
+        l.lessonId,
+      ).toBe(true);
+      // The journeys read the same forms from the question keys.
+      for (const t of l.tasks) expect(d1FormOf(t.id), t.id).toBe(t.form);
+    }
   });
 
   it("says the same numbers in English and Afrikaans", () => {
@@ -75,8 +133,12 @@ describe("D1 child-centred script", () => {
   it("computes each right answer from the pictures: exactly one option is right", () => {
     for (const l of all)
       for (const t of l.tasks) {
+        if (t.type) {
+          expect(script.taskAnswer(t), t.id).toBe(script.valueOf(t.show));
+          continue;
+        }
         const i = script.answerOf(t.ask, t.show, t.options);
-        expect(script.valueOf(t.options[i]), t.id).toBe(script.targetOf(t.ask, t.show));
+        expect(script.valueOf(t.options![i]), t.id).toBe(script.targetOf(t.ask, t.show));
       }
   });
 
@@ -99,7 +161,8 @@ describe("D1 child-centred script", () => {
     expect(problems(two)).not.toBe("");
 
     const long = clone(all[0]);
-    long.scenes[0].say.en = "Let us now count all of these lovely blocks very slowly together.";
+    long.scenes[0].say.en =
+      "Let us now count all of these lovely orange blocks very slowly and carefully together, one by one.";
     expect(problems(long)).not.toBe("");
 
     const big = clone(all[0]);
@@ -136,5 +199,59 @@ describe("D1 review data", () => {
       const text = readFileSync(`review/teaching/${name}`, "utf8");
       expect(text, name).not.toMatch(/tensOnes|jumpLine|MIF3/);
     }
+  });
+});
+
+describe("read-aloud manifest: every line tied to its exact text and version (founder)", () => {
+  type Entry = {
+    key: string;
+    locale: string;
+    text: string;
+    textHash: string;
+    revision: string;
+    clip: string;
+  };
+  const m = audio.build() as {
+    revision: string;
+    entries: Entry[];
+    summary: { lines: number; clips: number };
+  };
+
+  it("lists every scene and question line in English and Afrikaans", () => {
+    for (const l of all) {
+      for (const s of l.scenes)
+        for (const locale of ["en", "af"]) {
+          const e = m.entries.find(
+            (x) => x.key === `${l.lessonId}/scene:${s.id}/say` && x.locale === locale,
+          );
+          expect(e?.text, `${s.id} ${locale}`).toBe(s.say[locale as "en" | "af"]);
+        }
+    }
+    expect(
+      m.entries.every((e) => e.revision === m.revision && e.textHash === audio.sha(e.text)),
+    ).toBe(true);
+    expect(m.summary.clips).toBeLessThanOrEqual(m.summary.lines);
+  });
+
+  it("is stable, and reuses one clip for the same sentence", () => {
+    expect(audio.build()).toEqual(m);
+    const same = m.entries.filter(
+      (e) => e.text === "Well done! You worked hard." && e.locale === "en",
+    );
+    expect(same.length).toBe(2);
+    expect(new Set(same.map((e) => e.clip)).size).toBe(1);
+  });
+
+  it("never plays a clip for changed wording, or one not yet approved", () => {
+    const e = m.entries[0];
+    const ok = { [e.clip]: { textHash: e.textHash, approved: true } };
+    expect(audio.playableClip(e, ok)).toBeTruthy();
+    expect(
+      audio.playableClip(e, { [e.clip]: { textHash: e.textHash, approved: false } }),
+    ).toBeNull();
+    const changed = { ...e, text: e.text + " now", textHash: audio.sha(e.text + " now") };
+    expect(audio.clipId(changed.locale, changed.text)).not.toBe(e.clip);
+    expect(audio.playableClip({ ...changed, clip: e.clip }, ok)).toBeNull();
+    expect(audio.playableClip(e, {})).toBeNull();
   });
 });

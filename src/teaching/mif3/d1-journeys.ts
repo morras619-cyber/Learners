@@ -32,8 +32,23 @@ export const D1_PLAN: TeachingPlan = {
 };
 
 const ALONE: AnswerFacts = { attempt: "first" };
+/**
+ * The form of a D1 later question, from its key (the script, d1-place-value.cjs, gives each task
+ * the same form; scripts/review/mif3-d1.test.ts checks they agree): "pv2.later.38" asks what a
+ * digit stands for, "pv2.later.8o3t" asks the child to type how many blocks, "pv2.transfer.*"
+ * types sticks or beads, and the counting step back types loose blocks (ones) or tens.
+ */
+export function d1FormOf(questionKey: string): string {
+  if (questionKey.startsWith("pv2.transfer.")) return "transfer";
+  if (/^pv2\.later\.\d+$/.test(questionKey)) return "meaning";
+  if (questionKey.startsWith("pv2.later.")) return "count";
+  if (/^cnt\.later\.\d0$/.test(questionKey)) return "tens";
+  if (questionKey.startsWith("cnt.later.")) return "ones";
+  throw new Error(`not a D1 later question: ${questionKey}`);
+}
 const right = (questionKey: string): CheckAnswer => ({
   questionKey,
+  form: d1FormOf(questionKey),
   facts: ALONE,
   right: true,
   mixUpShown: false,
@@ -41,6 +56,7 @@ const right = (questionKey: string): CheckAnswer => ({
 /** Wrong, with the answer that shows the r2 error pattern (for example "3" for the 3 in 38). */
 const mixUp = (questionKey: string): CheckAnswer => ({
   questionKey,
+  form: d1FormOf(questionKey),
   facts: ALONE,
   right: false,
   mixUpShown: true,
@@ -55,7 +71,7 @@ type Probe = {
   probe: NonNullable<Round["prerequisiteProbe"]>;
   story: string;
 };
-type Scripted = Lesson | Probe;
+export type Scripted = Lesson | Probe;
 
 export type JourneyStep = Scripted & { decision: Decision };
 export type Journey = {
@@ -75,10 +91,20 @@ export function journeyQuestionKeys(journeys: Journey[]): string[] {
   );
 }
 
-function run(id: string, title: string, summary: string, script: Scripted[]): Journey {
+/**
+ * Plays a scripted journey against a teaching plan, refusing any script that does not follow
+ * Wraggies' own decisions (shared with D2, d2-journeys.ts).
+ */
+export function runScripted(
+  plan: TeachingPlan,
+  id: string,
+  title: string,
+  summary: string,
+  script: Scripted[],
+): Journey {
   const steps: JourneyStep[] = [];
   const rounds: Round[] = [];
-  let decision = nextStep(D1_PLAN, rounds);
+  let decision = nextStep(plan, rounds);
   let day = 0;
   for (const s of script) {
     // The script must follow Wraggies' own decision: a journey never forces a step.
@@ -101,11 +127,13 @@ function run(id: string, title: string, summary: string, script: Scripted[]): Jo
     }
     if (s.day <= day) throw new Error(`${id}: days must move forward`);
     day = s.kind === "lesson" ? s.checkDay : s.day;
-    decision = nextStep(D1_PLAN, rounds);
+    decision = nextStep(plan, rounds);
     steps.push({ ...s, decision });
   }
   return { id, title, summary, steps, end: decision };
 }
+const run = (id: string, title: string, summary: string, script: Scripted[]) =>
+  runScripted(D1_PLAN, id, title, summary, script);
 
 export function d1Journeys(): Journey[] {
   return [
@@ -122,7 +150,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 3 },
           laterCheck: [right("pv2.later.38"), right("pv2.later.8o3t")],
           story:
-            "Guessed '4 blocks', made four tens and pressed 'No more tens' with 6 left, counted 10, 20, 30, 40, 41 … 46 and changed the guess to '40 blocks'. Guided: 20, 34, 'it is 4 tens'. Day 4, alone: 30 for the 3 in 38; 'no, 8 ones are not more than 3 tens'.",
+            "Watched the ten blocks become one ten and the 4 light up with the four tens; made two tens from 23 without help. Guided: the 2 stands for 2 tens; picked 35 and 40. Day 4, alone: chose 3 tens for the 3 in 38; typed 38 for 3 tens and 8 loose blocks.",
         },
       ],
     ),
@@ -139,7 +167,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 2 },
           laterCheck: [mixUp("pv2.later.38"), right("pv2.later.8o3t")],
           story:
-            "Made the tens with the tray; guided: 20, then chose 43 for '4 ones and 3 tens' before help, then 'it is 4 tens'. Day 4, alone: '3' for the 3 in 38 (the mix-up).",
+            "Made the tens from 23; guided: right for the 2 in 23, picked 8 blocks for 35 before the simpler picture, then 40. Day 4, alone: chose 3 loose blocks for the 3 in 38 (the mix-up); typed 38.",
         },
         {
           kind: "probe",
@@ -150,7 +178,7 @@ export function d1Journeys(): Journey[] {
             questionKeys: ["cnt.later.8", "cnt.later.30"],
           },
           story:
-            "Probe of counting: 'no, Thabo need not count again'; 30 sticks for 10, 20, 30. Counting looks secure.",
+            "Probe of counting: typed 8 for 8 loose blocks and 30 for three tens. Counting looks secure.",
         },
         {
           kind: "lesson",
@@ -160,7 +188,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 3 },
           laterCheck: [mixUp("pv2.later.7o2t"), mixUp("pv2.later.29")],
           story:
-            "Builds again with new numbers and gets every guided check right. Day 9, alone: 9 for '7 ones and 2 tens'; 2 for the 2 in 29. Right with the blocks, not alone.",
+            "Builds again and gets every guided check right. Day 9, alone: typed 9 for 2 tens and 7 loose blocks (tens and ones added); chose 2 loose blocks for the 2 in 29. Right with the blocks, not alone.",
         },
         {
           kind: "lesson",
@@ -170,7 +198,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 3 },
           laterCheck: [right("pv2.later.47"), right("pv2.later.9o2t")],
           story:
-            "Guessed 46 is 'near 4', jumped in tens to 40, saw 4 small jumps stop at 4. Guided: 20, 24. Day 13, alone: 40 for the 4 in 47; 'no, 9 ones are not more than 2 tens'.",
+            "Counted the big jumps 10, 20, 30, 40 and the small jumps to 46 on the magnified line. Guided: 2 big and 8 small jumps to 28; picked the line to 24. Day 13, alone: chose 4 tens for the 4 in 47; typed 29 for 2 tens and 9 loose blocks.",
         },
       ],
     ),
@@ -187,7 +215,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 2 },
           laterCheck: [mixUp("pv2.later.38"), mixUp("pv2.later.8o3t")],
           story:
-            "Pressed 'No more tens' with 16 still loose and was asked again; started counting the blocks from 1 again. Day 4, alone: '3' for the 3 in 38; 'yes, 8 ones are more than 3 tens'.",
+            "Needed the hand twice to make the tens from 23, and counted the blocks from 1 again after each ten. Day 4, alone: chose 3 loose blocks for the 3 in 38; typed 11 for 3 tens and 8 loose blocks (tens and ones added).",
         },
         {
           kind: "probe",
@@ -198,7 +226,7 @@ export function d1Journeys(): Journey[] {
             questionKeys: ["cnt.later.8", "cnt.later.30"],
           },
           story:
-            "Probe of counting: 'yes, Thabo must count again' (CNT_RECOUNTS). Counting is not secure.",
+            "Probe of counting: typed 7 for 8 blocks after recounting, and 3 for three tens. Counting is not secure.",
         },
         {
           kind: "lesson",
@@ -208,7 +236,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 2, rightFirstTime: 1 },
           laterCheck: [right("cnt.later.6"), right("cnt.later.40")],
           story:
-            "Counted 7 blocks, chose 'I must count again' before help; counted out 10 and stopped; counted 10, 20, 30. Day 9, alone: 'no, Sipho need not count again'; 40 for 10, 20, 30, 40.",
+            "Watched Wraggies count 7 and say the last number; touched and counted 10 blocks alone; counted tens 10, 20, 30. Guided: 9 right; 2 for two tens before the help, then 20. Day 9, alone: typed 6 for 6 blocks and 40 for four tens.",
         },
         {
           kind: "lesson",
@@ -218,7 +246,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 3 },
           laterCheck: [right("pv2.later.7o2t"), right("pv2.later.29")],
           story:
-            "Builds the tens again and stops with 6 left. Guided: all right. Day 13, alone: 27 for '7 ones and 2 tens'; 20 for the 2 in 29.",
+            "Makes the tens from 23 without help. Guided: all right. Day 13, alone: typed 27 for 2 tens and 7 loose blocks; chose 2 tens for the 2 in 29.",
         },
       ],
     ),
@@ -235,7 +263,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 0 },
           laterCheck: [mixUp("pv2.later.38"), mixUp("pv2.later.3t9o")],
           story:
-            "Guided: 2 for the 2 in 23, 43 for '4 ones and 3 tens', 'the 4 is next to the 6'. Day 4, alone: '3' for the 3 in 38; 'no, 3 tens are not more than 9 ones'.",
+            "Guided: chose 2 loose blocks for the 2 in 23 twice (Wraggies explained why), 8 blocks for 35, 4 blocks for 40. Day 4, alone: chose 3 loose blocks for the 3 in 38; typed 12 for 3 tens and 9 loose blocks.",
         },
         {
           kind: "probe",
@@ -245,8 +273,7 @@ export function d1Journeys(): Journey[] {
             gapShown: false,
             questionKeys: ["cnt.later.8", "cnt.later.30"],
           },
-          story:
-            "Probe of counting: 'no, Thabo need not count again'; 30 sticks. Counting looks secure.",
+          story: "Probe of counting: typed 8 and 30. Counting looks secure.",
         },
         {
           kind: "lesson",
@@ -256,7 +283,7 @@ export function d1Journeys(): Journey[] {
           guided: { asked: 3, rightFirstTime: 2 },
           laterCheck: [right("pv2.later.47"), right("pv2.later.3o4t")],
           story:
-            "Jumped to 40 and said 'I'm there' at 40; guided: 20, then 42 for '4 ones and 2 tens' before help. Day 9, alone: 40 for the 4 in 47; 43 for '3 ones and 4 tens'.",
+            "Counted big jumps to 40, then the small jumps on the magnified line. Guided: 2 big jumps right; 2 for the small jumps to 28 before help, then 8. Day 9, alone: chose 4 tens for the 4 in 47; typed 43 for 4 tens and 3 loose blocks.",
         },
       ],
     ),

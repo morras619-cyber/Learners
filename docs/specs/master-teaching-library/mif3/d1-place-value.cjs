@@ -7,6 +7,12 @@
 // picture answers. "I show you, we do it together, you try." If the child struggles, Wraggies
 // shows the same idea more simply; it never adds instructions or questions.
 //
+// Revision d1-child-2 (founder refinements, 21 December 2026): help is offered, never forced
+// (no automatic action after a pause; anything Wraggies does for the child is marked as shown,
+// never as the child's own); after a second wrong answer Wraggies explains why and the child can
+// watch again; Afrikaans says "staan vir" and "tel in tiene"; the later questions mix forms and
+// include typed answers; six words is a guideline, not a rule.
+//
 // Three draft lessons:
 //   LESSON-PV-001-A  first teaching: 10 blocks become 1 ten; 4 tens make 40; 6 more; 46 (ST-PV-01)
 //   LESSON-PV-001-B  alternative: big jumps of ten and small jumps of one (ST-PV-03)
@@ -41,7 +47,9 @@ const number = (n) => ({ kind: "number", n });
 const next = { kind: "next" };
 const finish = { kind: "finish" };
 /** A question during the lesson. Wrong once: a simpler picture and one sentence, then try
- * again. Wrong twice: Wraggies kindly shows the answer and moves on. Never evidence. */
+ * again. Wrong twice: Wraggies explains WHY the right answer works while the "why" picture
+ * demonstrates it; the child can watch it again or go on. Never evidence, and a shown answer is
+ * never taken as understood: only the later questions, on another day, can show that. */
 const ask = (question, options, right, help, reveal, after) => ({
   kind: "ask",
   question,
@@ -66,11 +74,11 @@ const A = {
     { id: "forty", phase: "show", say: B("4 tens make 40.", "4 tiene maak 40."), show: blocks(4, 0, { digits: "40", light: "tens" }), do: next },
     { id: "six-more", phase: "show", say: B("Now 6 more blocks.", "Nou nog 6 blokkies."), show: blocks(4, 6, { count: "on" }), do: next },
     { id: "forty-six", phase: "show", say: B("That makes 46!", "Dit maak 46!"), show: blocks(4, 6, { digits: "46" }), do: next },
-    { id: "the-4", phase: "show", say: B("The 4 means 4 tens. That is 40.", "Die 4 beteken 4 tiene. Dit is 40."), show: blocks(4, 6, { digits: "46", light: "tens" }), do: next },
-    { id: "the-6", phase: "show", say: B("The 6 means 6 ones.", "Die 6 beteken 6 ene."), show: blocks(4, 6, { digits: "46", light: "ones" }), do: next },
+    { id: "the-4", phase: "show", say: B("The 4 stands for 4 tens: 40.", "Die 4 staan vir 4 tiene: 40."), show: blocks(4, 6, { digits: "46", light: "tens" }), do: next },
+    { id: "the-6", phase: "show", say: B("The 6 stands for 6 ones.", "Die 6 staan vir 6 ene."), show: blocks(4, 6, { digits: "46", light: "ones" }), do: next },
     { id: "together-46", phase: "show", say: B("40 and 6 make 46.", "40 en 6 maak 46."), show: blocks(4, 6, { digits: "46", light: "both", sum: true }), do: next },
     // We do it together
-    { id: "build-23", phase: "together", say: B("Let's make tens with 23.", "Kom ons maak tiene met 23."), show: blocks(0, 23, { digits: "23" }), do: next },
+    { id: "build-23", phase: "together", say: B("Let's make tens from 23 blocks.", "Kom ons maak tiene van 23 blokkies."), show: blocks(0, 23, { digits: "23" }), do: next },
     {
       id: "make-tens",
       phase: "together",
@@ -80,20 +88,22 @@ const A = {
         kind: "makeTens",
         each: [B("1 ten! Tap again.", "1 tien! Tik weer."), B("2 tens!", "2 tiene!")],
         done: B("3 left. Not enough for a ten.", "3 oor. Te min vir ’n tien."),
+        offer: B("Tap the blocks, or tap the hand.", "Tik die blokkies, of tik die hand."),
+        shown: B("Watch. I make one ten.", "Kyk. Ek maak een tien."),
       },
     },
     { id: "twenty-three", phase: "together", say: B("2 tens and 3 ones make 23.", "2 tiene en 3 ene maak 23."), show: blocks(2, 3, { digits: "23", light: "both" }), do: next },
     {
       id: "the-2",
       phase: "together",
-      say: B("What does the 2 mean?", "Wat beteken die 2?"),
+      say: B("What does the 2 stand for?", "Waarvoor staan die 2?"),
       show: digits(23, { light: "tens" }),
       do: ask(
         { kind: "digit", number: 23, place: "tens" },
         [blocks(2, 0), blocks(0, 2)],
         B("Yes! 2 tens make 20.", "Ja! 2 tiene maak 20."),
-        { say: B("Look. The 2 means 2 tens.", "Kyk. Die 2 beteken 2 tiene."), show: blocks(2, 3, { digits: "23", light: "tens" }) },
-        B("It means 2 tens. That is 20.", "Dit beteken 2 tiene. Dit is 20."),
+        { say: B("Look. The 2 stands for 2 tens.", "Kyk. Die 2 staan vir 2 tiene."), show: blocks(2, 3, { digits: "23", light: "tens" }), why: blocks(2, 3, { digits: "23", count: "tens" }) },
+        B("The 2 stands for 2 tens. 10, 20: that is 20.", "Die 2 staan vir 2 tiene. 10, 20: dit is 20."),
         blocks(2, 0, { digits: "20", light: "tens" }),
       ),
     },
@@ -107,8 +117,8 @@ const A = {
         { kind: "which", n: 35 },
         [blocks(3, 5), blocks(0, 8)],
         B("Yes! 3 tens and 5 ones.", "Ja! 3 tiene en 5 ene."),
-        { say: B("35 is 3 tens and 5 ones.", "35 is 3 tiene en 5 ene."), show: blocks(3, 5, { digits: "35", light: "both" }) },
-        B("This one: 3 tens and 5 ones.", "Hierdie een: 3 tiene en 5 ene."),
+        { say: B("35 is 3 tens and 5 ones.", "35 is 3 tiene en 5 ene."), show: blocks(3, 5, { digits: "35", light: "both" }), why: blocks(3, 5, { digits: "35", count: "on" }) },
+        B("This one. 3 tens are 30, and 5 ones more make 35.", "Hierdie een. 3 tiene is 30, en nog 5 ene maak 35."),
         blocks(3, 5, { digits: "35", light: "both" }),
       ),
     },
@@ -121,8 +131,8 @@ const A = {
         { kind: "which", n: 40 },
         [blocks(0, 4), blocks(4, 0)],
         B("Yes! 4 tens make 40.", "Ja! 4 tiene maak 40."),
-        { say: B("40 is 4 tens.", "40 is 4 tiene."), show: blocks(4, 0, { digits: "40", light: "tens" }) },
-        B("This one: 4 tens make 40.", "Hierdie een: 4 tiene maak 40."),
+        { say: B("40 is 4 tens.", "40 is 4 tiene."), show: blocks(4, 0, { digits: "40", light: "tens" }), why: blocks(4, 0, { digits: "40", count: "tens" }) },
+        B("This one. Count the tens: 10, 20, 30, 40.", "Hierdie een. Tel die tiene: 10, 20, 30, 40."),
         blocks(4, 0, { digits: "40", light: "tens" }),
       ),
     },
@@ -139,12 +149,12 @@ const Bl = {
   scenes: [
     { id: "line", phase: "show", say: B("A number line. We start at 0.", "’n Getallelyn. Ons begin by 0."), show: line(50, 0, 0), do: next },
     { id: "one-jump", phase: "show", say: B("One big jump is 10.", "Een groot sprong is 10."), show: line(50, 1, 0, { anim: "jump" }), do: next },
-    { id: "jumps", phase: "show", say: B("Jump with me in tens.", "Spring saam met my in tiene."), show: line(50, 4, 0, { count: "tens" }), do: next },
+    { id: "jumps", phase: "show", say: B("Count in tens with me.", "Tel saam met my in tiene."), show: line(50, 4, 0, { count: "tens" }), do: next },
     { id: "forty", phase: "show", say: B("4 big jumps make 40.", "4 groot spronge maak 40."), show: line(50, 4, 0, { digits: "40", light: "tens" }), do: next },
     { id: "small", phase: "show", say: B("Now 6 small jumps.", "Nou 6 klein spronge."), show: line(50, 4, 6, { count: "on" }), do: next },
     { id: "forty-six", phase: "show", say: B("We are on 46!", "Ons is by 46!"), show: line(50, 4, 6, { digits: "46" }), do: next },
-    { id: "the-4", phase: "show", say: B("The 4 means 4 tens. That is 40.", "Die 4 beteken 4 tiene. Dit is 40."), show: line(50, 4, 6, { digits: "46", light: "tens" }), do: next },
-    { id: "the-6", phase: "show", say: B("The 6 means 6 ones.", "Die 6 beteken 6 ene."), show: line(50, 4, 6, { digits: "46", light: "ones" }), do: next },
+    { id: "the-4", phase: "show", say: B("The 4 stands for 4 tens: 40.", "Die 4 staan vir 4 tiene: 40."), show: line(50, 4, 6, { digits: "46", light: "tens" }), do: next },
+    { id: "the-6", phase: "show", say: B("The 6 stands for 6 ones.", "Die 6 staan vir 6 ene."), show: line(50, 4, 6, { digits: "46", light: "ones" }), do: next },
     // We do it together
     { id: "to-28", phase: "together", say: B("Let's jump to 28 together.", "Kom ons spring saam na 28."), show: line(30, 2, 8, { digits: "28" }), do: next },
     {
@@ -156,8 +166,8 @@ const Bl = {
         { kind: "count", number: 28, place: "tens" },
         [number(2), number(8)],
         B("Yes! 2 big jumps: 10, 20.", "Ja! 2 groot spronge: 10, 20."),
-        { say: B("The 2 means 2 big jumps.", "Die 2 beteken 2 groot spronge."), show: line(30, 2, 8, { digits: "28", light: "tens" }) },
-        B("2 big jumps: 10, 20.", "2 groot spronge: 10, 20."),
+        { say: B("The 2 stands for 2 big jumps.", "Die 2 staan vir 2 groot spronge."), show: line(30, 2, 8, { digits: "28", light: "tens" }), why: line(30, 2, 8, { digits: "28", count: "tens" }) },
+        B("The 2 in 28 stands for 2 big jumps: 10, 20.", "Die 2 in 28 staan vir 2 groot spronge: 10, 20."),
         line(30, 2, 8, { digits: "28", light: "tens", count: "tens" }),
       ),
     },
@@ -170,8 +180,8 @@ const Bl = {
         { kind: "count", number: 28, place: "ones" },
         [number(2), number(8)],
         B("Yes! 8 small jumps to 28.", "Ja! 8 klein spronge tot by 28."),
-        { say: B("The 8 means 8 small jumps.", "Die 8 beteken 8 klein spronge."), show: line(30, 2, 8, { digits: "28", light: "ones" }) },
-        B("8 small jumps. We are on 28.", "8 klein spronge. Ons is by 28."),
+        { say: B("The 8 stands for 8 small jumps.", "Die 8 staan vir 8 klein spronge."), show: line(30, 2, 8, { digits: "28", light: "ones" }), why: line(30, 2, 8, { digits: "28", count: "on" }) },
+        B("From 20, we make 8 small jumps to 28.", "Van 20 af maak ons 8 klein spronge tot by 28."),
         line(30, 2, 8, { digits: "28", light: "both", count: "on" }),
       ),
     },
@@ -185,8 +195,8 @@ const Bl = {
         { kind: "which", n: 24 },
         [line(50, 4, 2), line(50, 2, 4)],
         B("Yes! 2 big jumps and 4 small jumps.", "Ja! 2 groot spronge en 4 klein spronge."),
-        { say: B("24 is 2 big jumps and 4 small jumps.", "24 is 2 groot en 4 klein spronge."), show: line(30, 2, 4, { digits: "24", light: "both" }) },
-        B("This one: 2 big and 4 small jumps.", "Hierdie een: 2 groot en 4 klein spronge."),
+        { say: B("24 is 2 big jumps and 4 small jumps.", "24 is 2 groot en 4 klein spronge."), show: line(30, 2, 4, { digits: "24", light: "both" }), why: line(30, 2, 4, { digits: "24", count: "on" }) },
+        B("This one. 2 big jumps to 20, then 4 small jumps to 24.", "Hierdie een. 2 groot spronge tot by 20, dan 4 klein spronge tot by 24."),
       ),
     },
     {
@@ -198,8 +208,8 @@ const Bl = {
         { kind: "which", n: 30 },
         [line(50, 3, 0), line(50, 0, 3)],
         B("Yes! 3 big jumps make 30.", "Ja! 3 groot spronge maak 30."),
-        { say: B("30 is 3 big jumps.", "30 is 3 groot spronge."), show: line(30, 3, 0, { digits: "30", light: "tens" }) },
-        B("This one: 3 big jumps make 30.", "Hierdie een: 3 groot spronge maak 30."),
+        { say: B("30 is 3 big jumps.", "30 is 3 groot spronge."), show: line(30, 3, 0, { digits: "30", light: "tens" }), why: line(30, 3, 0, { digits: "30", count: "tens" }) },
+        B("This one. 3 big jumps: 10, 20, 30.", "Hierdie een. 3 groot spronge: 10, 20, 30."),
       ),
     },
     { id: "finish", phase: "try", say: B("Well done! You worked hard.", "Mooi so! Jy het hard gewerk."), show: line(50, 4, 6, { digits: "46", light: "both" }), do: finish },
@@ -217,9 +227,9 @@ const C = {
     { id: "count-7", phase: "show", say: B("Watch me count the blocks.", "Kyk hoe ek die blokkies tel."), show: blocks(0, 7, { count: "ones" }), do: next },
     { id: "last", phase: "show", say: B("The last number says how many: 7.", "Die laaste getal sê hoeveel: 7."), show: blocks(0, 7, { digits: "7" }), do: next },
     // We do it together
-    { id: "touch-10", phase: "together", say: B("Touch each block.", "Raak elke blokkie."), show: blocks(0, 10), do: { kind: "tapEach", done: B("10 blocks!", "10 blokkies!") } },
+    { id: "touch-10", phase: "together", say: B("Touch each block.", "Raak elke blokkie."), show: blocks(0, 10), do: { kind: "tapEach", done: B("10 blocks!", "10 blokkies!"), offer: B("Touch each block, or tap the hand.", "Raak elke blokkie, of tik die hand."), shown: B("Watch. I touch and count.", "Kyk. Ek raak en tel.") } },
     { id: "one-ten", phase: "together", say: B("10 blocks make 1 ten.", "10 blokkies maak 1 tien."), show: blocks(1, 0, { anim: "bundle" }), do: next },
-    { id: "tens", phase: "together", say: B("Let's count tens.", "Kom ons tel tiene."), show: blocks(3, 0, { count: "tens" }), do: next },
+    { id: "tens", phase: "together", say: B("Let's count in tens.", "Kom ons tel in tiene."), show: blocks(3, 0, { count: "tens" }), do: next },
     // You try
     {
       id: "try-9",
@@ -230,8 +240,8 @@ const C = {
         { kind: "howMany" },
         [number(8), number(9), number(10)],
         B("Yes! 9 blocks.", "Ja! 9 blokkies."),
-        { say: B("The last number says how many.", "Die laaste getal sê hoeveel."), show: blocks(0, 9, { count: "ones" }) },
-        B("9 blocks. The last number was 9.", "9 blokkies. Die laaste getal was 9."),
+        { say: B("The last number says how many.", "Die laaste getal sê hoeveel."), show: blocks(0, 9, { count: "ones" }), why: blocks(0, 9, { count: "ones" }) },
+        B("Count them one by one. The last number is 9, so there are 9.", "Tel hulle een vir een. Die laaste getal is 9, so is daar 9."),
       ),
     },
     {
@@ -243,8 +253,8 @@ const C = {
         { kind: "howMany" },
         [number(2), number(20), number(12)],
         B("Yes! 2 tens make 20.", "Ja! 2 tiene maak 20."),
-        { say: B("Count the tens with me.", "Tel die tiene saam met my."), show: blocks(2, 0, { count: "tens" }) },
-        B("2 tens make 20.", "2 tiene maak 20."),
+        { say: B("Count the tens with me.", "Tel die tiene saam met my."), show: blocks(2, 0, { count: "tens" }), why: blocks(2, 0, { count: "tens" }) },
+        B("Each rod is a ten. 10, 20: there are 20 blocks.", "Elke staaf is ’n tien. 10, 20: daar is 20 blokkies."),
       ),
     },
     { id: "finish", phase: "try", say: B("Well done! Good counting!", "Mooi so! Jy het goed getel."), show: blocks(3, 0, { digits: "30" }), do: finish },
@@ -252,41 +262,50 @@ const C = {
 };
 
 // ---- Later, on your own (another sitting, no help) ----------------------------------------
-// The only answers that can be evidence. Question keys are unchanged from d1-review-2 so the
-// journeys and the reteach default keep working. "o" before "t" in a key means the loose blocks
-// are drawn first (onesFirst), so the child must find the tens wherever they are.
+// The only answers that can be evidence, and only the Brain reads them. Founder (21 December
+// 2026): one right multiple-choice answer never shows understanding. So each lesson's later
+// questions mix FORMS (what the child must do), and some answers are TYPED on a number pad, so
+// they cannot be guessed. The reteach default counts a later check as successful only when the
+// independent right answers span at least two forms (src/teaching/mif3/reteach.ts).
+// Question keys are unchanged from d1-review-2 so the journeys keep working. "o" before "t" in
+// a key means the loose blocks are drawn first (onesFirst), so the child must find the tens.
+//   meaning   which picture shows what the tens digit stands for (two picture answers)
+//   count     type how many blocks there are (number pad; adding tens and ones, 11 for 38,
+//             is recorded as the r2 mix-up)
+//   transfer  type how many sticks or beads (the same idea in a new setting)
+//   ones/tens count loose blocks / count rods of ten (the step back)
 const whichNumber = B("How many blocks are there?", "Hoeveel blokkies is daar?");
-const meaning = (d) => B(`What does the ${d} mean?`, `Wat beteken die ${d}?`);
+const meaning = (d) => B(`What does the ${d} stand for?`, `Waarvoor staan die ${d}?`);
 const howMany = B("How many blocks?", "Hoeveel blokkies?");
-const task = (id, say, show, question, options) => ({ id, say, show, ask: question, options });
+const choose = (id, form, say, show, question, options) => ({ id, form, say, show, ask: question, options });
+const type = (id, form, say, show) => ({ id, form, say, show, ask: { kind: "howMany" }, type: true });
 const digit = (n) => ({ kind: "digit", number: n, place: "tens" });
-const count = { kind: "howMany" };
 
 A.tasks = [
-  task("pv2.later.38", meaning(3), digits(38, { light: "tens" }), digit(38), [blocks(0, 3), blocks(3, 0)]),
-  task("pv2.later.8o3t", whichNumber, blocks(3, 8, { onesFirst: true }), count, [number(11), number(38), number(3)]),
-  task("pv2.later.7o2t", whichNumber, blocks(2, 7, { onesFirst: true }), count, [number(27), number(9), number(2)]),
-  task("pv2.later.29", meaning(2), digits(29, { light: "tens" }), digit(29), [blocks(2, 0), blocks(0, 2)]),
-  task("pv2.later.3t9o", whichNumber, blocks(3, 9), count, [number(3), number(12), number(39)]),
-  task("pv2.later.5o1t", whichNumber, blocks(1, 5, { onesFirst: true }), count, [number(6), number(15), number(1)]),
-  task("pv2.transfer.29s", B("How many sticks?", "Hoeveel stokkies?"), sticks(2, 9), count, [number(29), number(11), number(2)]),
+  choose("pv2.later.38", "meaning", meaning(3), digits(38, { light: "tens" }), digit(38), [blocks(0, 3), blocks(3, 0)]),
+  type("pv2.later.8o3t", "count", whichNumber, blocks(3, 8, { onesFirst: true })),
+  type("pv2.later.7o2t", "count", whichNumber, blocks(2, 7, { onesFirst: true })),
+  choose("pv2.later.29", "meaning", meaning(2), digits(29, { light: "tens" }), digit(29), [blocks(2, 0), blocks(0, 2)]),
+  type("pv2.later.3t9o", "count", whichNumber, blocks(3, 9)),
+  type("pv2.later.5o1t", "count", whichNumber, blocks(1, 5, { onesFirst: true })),
+  type("pv2.transfer.29s", "transfer", B("How many sticks?", "Hoeveel stokkies?"), sticks(2, 9)),
 ];
 Bl.tasks = [
-  task("pv2.later.47", meaning(4), digits(47, { light: "tens" }), digit(47), [blocks(0, 4), blocks(4, 0)]),
-  task("pv2.later.9o2t", whichNumber, blocks(2, 9, { onesFirst: true }), count, [number(11), number(2), number(29)]),
-  task("pv2.later.3o4t", whichNumber, blocks(4, 3, { onesFirst: true }), count, [number(43), number(7), number(4)]),
-  task("pv2.later.26", meaning(2), digits(26, { light: "tens" }), digit(26), [blocks(2, 0), blocks(0, 2)]),
-  task("pv2.transfer.34b", B("How many beads?", "Hoeveel krale?"), beads(3, 4), count, [number(7), number(34), number(3)]),
+  choose("pv2.later.47", "meaning", meaning(4), digits(47, { light: "tens" }), digit(47), [blocks(0, 4), blocks(4, 0)]),
+  type("pv2.later.9o2t", "count", whichNumber, blocks(2, 9, { onesFirst: true })),
+  type("pv2.later.3o4t", "count", whichNumber, blocks(4, 3, { onesFirst: true })),
+  choose("pv2.later.26", "meaning", meaning(2), digits(26, { light: "tens" }), digit(26), [blocks(2, 0), blocks(0, 2)]),
+  type("pv2.transfer.34b", "transfer", B("How many beads?", "Hoeveel krale?"), beads(3, 4)),
 ];
 C.tasks = [
-  task("cnt.later.8", howMany, blocks(0, 8), count, [number(7), number(8), number(9)]),
-  task("cnt.later.30", howMany, blocks(3, 0), count, [number(3), number(13), number(30)]),
-  task("cnt.later.6", howMany, blocks(0, 6), count, [number(6), number(5), number(7)]),
-  task("cnt.later.40", howMany, blocks(4, 0), count, [number(40), number(4), number(14)]),
-  task("cnt.later.5", howMany, blocks(0, 5), count, [number(4), number(6), number(5)]),
-  task("cnt.later.20", howMany, blocks(2, 0), count, [number(12), number(20), number(2)]),
+  type("cnt.later.8", "ones", howMany, blocks(0, 8)),
+  type("cnt.later.30", "tens", howMany, blocks(3, 0)),
+  type("cnt.later.6", "ones", howMany, blocks(0, 6)),
+  type("cnt.later.40", "tens", howMany, blocks(4, 0)),
+  type("cnt.later.5", "ones", howMany, blocks(0, 5)),
+  type("cnt.later.20", "tens", howMany, blocks(2, 0)),
 ];
 
-const REVISION = "d1-child-1";
+const REVISION = "d1-child-2";
 const lessons = () => [A, Bl, C];
 module.exports = { REVISION, lessons };

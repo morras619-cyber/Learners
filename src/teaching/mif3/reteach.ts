@@ -25,7 +25,7 @@
 import { independence, type AnswerFacts } from "@/learning/independence";
 
 export const RETEACH_DEFAULT = {
-  version: "mif3-reteach-default-2",
+  version: "mif3-reteach-default-3",
   basis:
     "Wraggies design default (founder, 21 December 2026): not a scientifically established rule",
   /** Investigate (probe the prerequisite) after this many unsuccessful independent checks. */
@@ -38,6 +38,10 @@ export const RETEACH_DEFAULT = {
   clearlyConfusedMinGuided: 3,
   /** A later check counts only with at least this many independent answers (proposal). */
   minIndependentAnswers: 2,
+  /** ...and succeeds only when the independent right answers span at least this many FORMS
+   *  (founder, 21 December 2026: one right multiple-choice answer, or right answers of one
+   *  kind only, never establish understanding or resolve a difficulty). */
+  minForms: 2,
   /** The step back is taught at most this many times before an adult is asked in. */
   stepBackRounds: 2,
   /** After this many later checks in a row with no independent evidence, ask an adult. */
@@ -48,6 +52,9 @@ export const RETEACH_DEFAULT = {
 export type CheckAnswer = {
   /** Which question this was: a question met before in the journey counts as familiar. */
   questionKey: string;
+  /** What the child had to do (for D1: "meaning", "count", "transfer", "ones", "tens"). Right
+   *  answers must span RETEACH_DEFAULT.minForms forms before a check can succeed. */
+  form: string;
   facts: AnswerFacts;
   right: boolean;
   mixUpShown: boolean;
@@ -87,9 +94,9 @@ export type Outcome = "succeeded" | "unsuccessful" | "no-evidence";
  * How a later check turned out, counting only independent answers. `seen` holds the questions
  * met earlier in the journey: those answers are familiar, so they never count.
  *   - unsuccessful: the mix-up showed, or at least two independent answers were wrong;
- *   - succeeded: every independent answer was right;
- *   - no-evidence: fewer than two independent answers, or a single slip with no mix-up
- *     (unclear: ask more questions rather than guess).
+ *   - succeeded: every independent answer was right, and the answers span at least two forms;
+ *   - no-evidence: fewer than two independent answers, a single slip with no mix-up, or right
+ *     answers of one form only (unclear: ask more, different questions rather than guess).
  */
 export function outcome(round: Round, seen: ReadonlySet<string> = new Set()): Outcome {
   const alone = round.laterCheck.filter(
@@ -100,7 +107,10 @@ export function outcome(round: Round, seen: ReadonlySet<string> = new Set()): Ou
   if (alone.length < RETEACH_DEFAULT.minIndependentAnswers) return "no-evidence";
   if (alone.some((a) => a.mixUpShown) || alone.filter((a) => !a.right).length >= 2)
     return "unsuccessful";
-  return alone.every((a) => a.right) ? "succeeded" : "no-evidence";
+  if (!alone.every((a) => a.right)) return "no-evidence";
+  return new Set(alone.map((a) => a.form)).size >= RETEACH_DEFAULT.minForms
+    ? "succeeded"
+    : "no-evidence";
 }
 
 /** The outcome of every round, each judged against the questions met before it. */

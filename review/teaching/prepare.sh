@@ -20,7 +20,10 @@ node "$here/walks.cjs" "$dest/walks.json"
 # MIF3.2 D1 review data: routes and expected answers for the reviewer, never a learner build.
 node "$here/d1-build.cjs" "$dest/d1.json"
 (cd "$root" && npx tsx scripts/teaching/mif3-d1-journeys.ts "$dest/journeys.json")
-cp "$here"/{index.js,D1Review.js,D1Child.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
+# MIF3.3 D2 (Grade 6 decimals): the same kind of review data.
+node "$here/d2-build.cjs" "$dest/d2.json"
+(cd "$root" && npx tsx scripts/teaching/mif3-d2-journeys.ts "$dest/d2-journeys.json")
+cp "$here"/{index.js,D1Review.js,D1Child.js,DecimalPictures.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
 cd "$dest"
 echo '{"expo":{"name":"Teaching review","slug":"teaching-review","plugins":["expo-font"]}}' >app.json
 if [[ "${1:-}" == "--install" || "${1:-}" == "--web" ]]; then

@@ -130,6 +130,25 @@ checkable rules and computes every answer. Brain, reteach default, journeys and 
 unchanged. The MIF3.2 draft renderer copies were deleted. D2 waits for founder approval of the
 redesigned D1. Open questions 214-218.
 
+**D1 refinements (d1-child-2, 21 December 2026; still inactive):** the founder approved the
+redesigned D1 as the provisional benchmark with refinements, now built: six words is a guideline,
+not a rule; Wraggies offers help after a pause and never acts by itself (shown actions are never
+evidence); a second miss explains why, with "watch again"; a back arrow; the number line to scale
+with a separate magnified view; Afrikaans "staan vir" and "Tel saam met my in tiene"; later
+questions mix forms and include typed answers, and reteach v3 needs right answers in at least 2
+forms. Read-aloud architecture: `docs/standards/read-aloud-audio.md` (cost still open, 214).
+Astra's G2 package (7781c54) is in the candidate; five other v3-mobile commits wait for an
+approved integration before G5 (220). Permanent benchmark approval follows G5 and device review.
+
+**D2 Grade 6 decimals (d2-child-2, 21 December 2026; draft, inactive):** "which is bigger, 0,25
+or 0,5?" built on the D1 principles in a voice for 11 to 12 year olds
+(`docs/standards/mif3-d2-decimals.md`). Three lessons: a hundredths grid (the child shades), a
+number line drawn to scale with a magnified tenth (the child places a dot), and a step back to
+tenths and hundredths filed under PV-001 (INT-PV-001-C). Later questions are built so neither
+"pick the longer" nor "pick the shorter" passes. Draft records in `d2-records.json`; four scripted
+journeys route as the default requires. Reviewed by the content auditor and the language agent;
+their fixes are in. Open questions 221-225.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

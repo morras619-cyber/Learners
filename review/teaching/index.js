@@ -26,6 +26,7 @@ const query = () => {
     locale: q.get("locale") === "af" ? "af" : "en",
     index: Number(q.get("i") ?? 0) || 0,
     d1: q.get("d1") === "1",
+    d2: q.get("d2") === "1",
   };
 };
 
@@ -36,7 +37,8 @@ export function Review() {
   const [index, setIndex] = useState(start.index ?? 0);
   const [animal, setAnimal] = useState("lion");
   // MIF3.2: the D1 place-value demonstration, tried as a child would (D1Review.js).
-  const [d1, setD1] = useState(start.d1 ?? false);
+  // MIF3.3: D2 (Grade 6 decimals) uses the same review screen; d1 holds "d1", "d2" or false.
+  const [d1, setD1] = useState(start.d2 ? "d2" : start.d1 ? "d1" : false);
   const [d1Run, setD1Run] = useState(0);
   const t = (en, af) => (locale === "en" ? en : af);
   const lesson = walks.lessons.find((l) => l.key === pick?.key);
@@ -68,7 +70,9 @@ export function Review() {
       <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
         <View style={s.bar}>
           <Text style={s.title} numberOfLines={1}>
-            {d1
+            {d1 === "d2"
+              ? t("D2 decimals · draft", "D2 desimale breuke · konsep")
+              : d1
               ? t("D1 place value · draft", "D1 plekwaarde · konsep")
               : current
               ? `${lesson.key} · ${pick.route === "coach" ? t("coaching", "leiding") : t("direct", "direk")} · ${index + 1}/${frames.length}`
@@ -92,7 +96,7 @@ export function Review() {
             )}
         </View>
         {d1 ? (
-          <D1Review key={d1Run} locale={locale} t={t} buddy={buddies[animal]} />
+          <D1Review key={`${d1}-${d1Run}`} demo={d1} locale={locale} t={t} buddy={buddies[animal]} />
         ) : !current ? (
           <ScrollView contentContainerStyle={s.menu}>
             <Pressable
@@ -101,7 +105,7 @@ export function Review() {
               style={s.d1}
               onPress={() => {
                 setD1Run((n) => n + 1);
-                setD1(true);
+                setD1("d1");
               }}
             >
               <Text style={s.lessonName}>{t("New: D1 · What does the 4 in 46 mean?", "Nuut: D1 · Wat beteken die 4 in 46?")}</Text>
@@ -109,6 +113,23 @@ export function Review() {
                 {t(
                   "Grade 2. Child-centred redesign: one idea at a time. Draft for founder review.",
                   "Graad 2. Herontwerp vir die kind: een idee op ’n slag. Konsep vir die stigter.",
+                )}
+              </Text>
+            </Pressable>
+            <Pressable
+              testID="open-d2"
+              accessibilityRole="button"
+              style={s.d1}
+              onPress={() => {
+                setD1Run((n) => n + 1);
+                setD1("d2");
+              }}
+            >
+              <Text style={s.lessonName}>{t("New: D2 · Which is bigger, 0,25 or 0,5?", "Nuut: D2 · Watter een is groter, 0,25 of 0,5?")}</Text>
+              <Text style={s.note}>
+                {t(
+                  "Grade 6 decimal fractions. Same child-centred principles, for an eleven- or twelve-year-old. Draft for founder review.",
+                  "Graad 6 desimale breuke. Dieselfde kindgesentreerde beginsels, vir ’n elf- of twaalfjarige. Konsep vir die stigter.",
                 )}
               </Text>
             </Pressable>

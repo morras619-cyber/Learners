@@ -5,7 +5,7 @@
   "records": [
     {
       "id": "INT-PV-001-A",
-      "recordVersion": 2,
+      "recordVersion": 3,
       "writtenBy": "Claude (MIF3 lead)",
       "difficultyId": "PV-001",
       "mtlLessonId": "LESSON-PV-001-A",
@@ -71,12 +71,12 @@
       "immediateCheck": null,
       "laterIndependentCheck": {
         "when": "later-sitting",
-        "what": "Questions from the pool, picture answers only: what the 3 in 38 means (3 tens or 3 ones); 8 ones and 3 tens; 7 ones and 2 tens; the 2 in 29; 3 tens and 9 ones; 5 ones and 1 ten.",
+        "what": "Questions from the pool, in three forms: what the 3 in 38 and the 2 in 29 stand for (picture answers); how many blocks for 8 ones and 3 tens, 7 ones and 2 tens, 3 tens and 9 ones, 5 ones and 1 ten (typed on a number pad); sticks in bundles of 10, 2 bundles and 9 sticks (typed). Success needs right answers in at least 2 forms.",
         "differsBy": ["numbers", "picture", "form"],
         "revealsMixUps": ["PV_DIGIT_FACE"]
       },
       "transfer": {
-        "what": "Sticks come in bundles of 10. Picture: 2 bundles and 9 loose sticks. How many sticks? (29, 11 or 2)",
+        "what": "Sticks come in bundles of 10. Picture: 2 bundles and 9 loose sticks. How many sticks? (typed on a number pad)",
         "differsBy": ["context", "wording", "picture"],
         "revealsMixUps": ["PV_DIGIT_FACE"],
         "unfamiliarBecause": "Bundles of sticks instead of blocks: the child must see a bundle as a ten."
@@ -137,7 +137,7 @@
       ],
       "guidedChecks": [
         {
-          "ask": "What does the 2 in 23 mean? (picture of 2 tens or 2 ones)",
+          "ask": "What does the 2 in 23 stand for? (picture of 2 tens or 2 ones)",
           "kind": "show",
           "revealsMixUps": ["PV_DIGIT_FACE"]
         },
@@ -155,7 +155,7 @@
     },
     {
       "id": "INT-PV-001-B",
-      "recordVersion": 2,
+      "recordVersion": 3,
       "writtenBy": "Claude (MIF3 lead)",
       "difficultyId": "PV-001",
       "mtlLessonId": "LESSON-PV-001-B",
@@ -211,12 +211,12 @@
       "immediateCheck": null,
       "laterIndependentCheck": {
         "when": "later-sitting",
-        "what": "Questions from the pool, picture answers only: what the 4 in 47 means; 9 ones and 2 tens; 3 ones and 4 tens; the 2 in 26.",
+        "what": "Questions from the pool, in three forms: what the 4 in 47 and the 2 in 26 stand for (picture answers); how many blocks for 9 ones and 2 tens, 3 ones and 4 tens (typed); 3 bundles and 4 beads (typed). Success needs right answers in at least 2 forms.",
         "differsBy": ["numbers", "picture", "form"],
         "revealsMixUps": ["PV_DIGIT_FACE"]
       },
       "transfer": {
-        "what": "Picture: 3 groups of 10 beads and 4 loose beads. How many beads? (7, 34 or 3)",
+        "what": "Picture: 3 groups of 10 beads and 4 loose beads. How many beads? (typed on a number pad)",
         "differsBy": ["context", "wording", "picture"],
         "revealsMixUps": ["PV_DIGIT_FACE"],
         "unfamiliarBecause": "Beads instead of jumps: the child must see a group of 10 beads as a ten."
@@ -295,7 +295,7 @@
     },
     {
       "id": "INT-CNT-001-A",
-      "recordVersion": 2,
+      "recordVersion": 3,
       "writtenBy": "Claude (MIF3 lead)",
       "difficultyId": "CNT-001",
       "mtlLessonId": "LESSON-CNT-001-A",
@@ -351,7 +351,7 @@
       "immediateCheck": null,
       "laterIndependentCheck": {
         "when": "later-sitting",
-        "what": "Questions from the pool, number answers only: how many blocks for 8, 30, 6, 40, 5 and 20 blocks.",
+        "what": "Questions from the pool, typed on a number pad, in two forms: loose blocks (8, 6 and 5) and tens (30, 40 and 20). Success needs right answers in both forms.",
         "differsBy": ["context", "picture", "form"],
         "revealsMixUps": ["CNT_RECOUNTS"]
       },

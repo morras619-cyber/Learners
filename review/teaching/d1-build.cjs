@@ -21,11 +21,12 @@ function scene(s, locale) {
       answer: script.answerOf(d.question, s.show, d.options),
       right: pick(d.right, locale),
       reveal: pick(d.reveal, locale),
-      help: { say: pick(d.help.say, locale), show: d.help.show },
+      help: { say: pick(d.help.say, locale), show: d.help.show, why: d.help.why },
       after: d.after ?? null,
     });
-  if (d.kind === "makeTens") Object.assign(out, { each: d.each.map((e) => pick(e, locale)), done: pick(d.done, locale) });
-  if (d.kind === "tapEach") out.done = pick(d.done, locale);
+  if (d.kind === "makeTens") out.each = d.each.map((e) => pick(e, locale));
+  if (d.kind === "makeTens" || d.kind === "tapEach")
+    Object.assign(out, { done: pick(d.done, locale), offer: pick(d.offer, locale), shown: pick(d.shown, locale) });
   return out;
 }
 
@@ -34,10 +35,15 @@ function task(t, locale) {
     id: t.id,
     say: pick(t.say, locale),
     show: t.show,
-    options: t.options,
-    answer: script.answerOf(t.ask, t.show, t.options),
-    // Which wrong answer shows the r2 face-value mix-up (null when the question cannot).
-    face: script.faceValueOf(t.ask, t.options),
+    form: t.form,
+    // Typed on a number pad (the answer is the number), or picked from options (its index).
+    type: Boolean(t.type),
+    options: t.type ? null : t.options,
+    answer: script.taskAnswer(t),
+    // Which wrong option shows the r2 face-value mix-up (null when the question cannot).
+    face: t.type ? null : script.faceValueOf(t.ask, t.options),
+    // A typed number that shows tens and ones added (11 for 38), or null.
+    added: script.addedOf(t),
   };
 }
 

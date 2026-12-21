@@ -6,8 +6,49 @@
 import React, { useState } from "react";
 import { View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
 import D1Child from "./D1Child";
-const d1 = require("./d1.json");
-const journeys = require("./journeys.json");
+// D1 and D2 (MIF3.3, Grade 6 decimals) share this screen; each has its own words.
+const DEMOS = {
+  d1: {
+    data: require("./d1.json"),
+    journeys: require("./journeys.json"),
+    heading: ["D1: what does the 4 in 46 mean?", "D1: wat beteken die 4 in 46?"],
+    intro: [
+      "Grade 2, Term 2 (numbers to 50). Redesigned for a child who has never understood place value: one idea at a time, Wraggies shows first, then you do it together, then the child tries. Draft for founder review: not teacher-reviewed, not active anywhere.",
+      "Graad 2, Kwartaal 2 (getalle tot 50). Herontwerp vir ’n kind wat plekwaarde nog nooit verstaan het nie: een idee op ’n slag, Wraggies wys eers, dan doen julle dit saam, dan probeer die kind. Konsep vir die stigter: nog nie deur onderwysers hersien nie, nêrens aktief nie.",
+    ],
+    ways: [
+      ["First way: 10 blocks make 1 ten", "Eerste manier: 10 blokkies maak 1 tien"],
+      ["Different way: big and small jumps on a number line", "Ander manier: groot en klein spronge op ’n getallelyn"],
+      ["Step back: counting how many", "Stap terug: tel hoeveel"],
+    ],
+    probe: ["short check of counting", "kort toets van tel"],
+    journeyList: [
+      "Scripted children: right after the first way · the other way after two rounds · a step back to counting · an early change",
+      "Geskrewe kinders: reg ná die eerste manier · die ander manier ná twee rondtes · ’n stap terug na tel · ’n vroeë verandering",
+    ],
+    back: ["Back to D1", "Terug na D1"],
+  },
+  d2: {
+    data: require("./d2.json"),
+    journeys: require("./d2-journeys.json"),
+    heading: ["D2: which is bigger, 0,25 or 0,5?", "D2: watter een is groter, 0,25 of 0,5?"],
+    intro: [
+      "Grade 6, Term 2 (decimal fractions, two decimal places). For a learner who thinks a longer decimal is bigger. Same principles as D1, in a voice for an eleven- or twelve-year-old. Draft for founder review: not teacher-reviewed, not active anywhere.",
+      "Graad 6, Kwartaal 2 (desimale breuke, twee desimale plekke). Vir ’n leerder wat dink ’n langer desimale breuk is groter. Dieselfde beginsels as D1, in ’n stem vir ’n elf- of twaalfjarige. Konsep vir die stigter: nog nie deur onderwysers hersien nie, nêrens aktief nie.",
+    ],
+    ways: [
+      ["First way: compare the parts on a hundredths grid", "Eerste manier: vergelyk die dele op ’n honderdsterooster"],
+      ["Different way: zoom in on the number line", "Ander manier: zoem in op die getallelyn"],
+      ["Step back: tenths and hundredths of one whole", "Stap terug: tiendes en honderdstes van een hele"],
+    ],
+    probe: ["short check of tenths and hundredths", "kort toets van tiendes en honderdstes"],
+    journeyList: [
+      "Scripted learners: right after the grid · the number line after two rounds · a step back to tenths and hundredths · an early change",
+      "Geskrewe leerders: reg ná die rooster · die getallelyn ná twee rondtes · ’n stap terug na tiendes en honderdstes · ’n vroeë verandering",
+    ],
+    back: ["Back to D2", "Terug na D2"],
+  },
+};
 
 const lessonFor = (intervention) => intervention.replace(/^INT-/, "LESSON-");
 const DECISION = {
@@ -22,7 +63,11 @@ const DECISION = {
   "call-adult": ["Call in a parent or teacher", "Roep ’n ouer of onderwyser in"],
 };
 
-export default function D1Review({ locale, t, buddy, start }) {
+export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
+  const D = DEMOS[demo];
+  const d1 = D.data;
+  const journeys = D.journeys;
+  const L = (pair) => pair[locale === "af" ? 1 : 0];
   const [view, setView] = useState(start ?? { screen: "menu" });
   const lesson = d1.lessons.find((l) => l.lessonId === view.lessonId);
   const data = lesson?.[locale];
@@ -53,14 +98,23 @@ export default function D1Review({ locale, t, buddy, start }) {
     );
 
   if (view.screen === "after" && data) {
-    const first = view.guided.filter((g) => g.firstTry).length;
+    const asked = view.guided.filter((g) => g.firstTry != null);
+    const first = asked.filter((g) => g.firstTry).length;
+    const shown = view.guided.filter((g) => g.shownByWraggies).length;
+    const explained = view.guided.filter((g) => g.explained).length;
     return (
       <ScrollView contentContainerStyle={s.page}>
         <Text style={s.heading}>{t("For the reviewer", "Vir die hersiener")}</Text>
         <Text style={s.note}>
           {t(
-            `Questions during the lesson, right the first time: ${first} of ${view.guided.length}. These are never evidence: the child had just been shown how.`,
-            `Vrae tydens die les, die eerste keer reg: ${first} van ${view.guided.length}. Dit is nooit bewys nie: die kind is pas gewys hoe.`,
+            `Questions during the lesson, right the first time: ${first} of ${asked.length}. These are never evidence: the child had just been shown how.`,
+            `Vrae tydens die les, die eerste keer reg: ${first} van ${asked.length}. Dit is nooit bewys nie: die kind is pas gewys hoe.`,
+          )}
+        </Text>
+        <Text style={s.note}>
+          {t(
+            `Actions Wraggies did when the child asked for help: ${shown}. Explanations of why after a second miss: ${explained}. Neither counts as the child's own work or as understanding.`,
+            `Aksies wat Wraggies gedoen het toe die kind hulp gevra het: ${shown}. Verduidelikings waarom ná ’n tweede fout: ${explained}. Nie een tel as die kind se eie werk of as begrip nie.`,
           )}
         </Text>
         <Text style={s.note}>
@@ -74,7 +128,7 @@ export default function D1Review({ locale, t, buddy, start }) {
           onPress={() => setView({ ...view, screen: "later", run: Date.now() })}
           id="d1-later"
         />
-        <Button label={t("Back to D1", "Terug na D1")} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
+        <Button label={L(D.back)} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
       </ScrollView>
     );
   }
@@ -85,17 +139,34 @@ export default function D1Review({ locale, t, buddy, start }) {
         <Text style={s.heading}>{t("For the reviewer: on your own", "Vir die hersiener: op jou eie")}</Text>
         {view.answers.map((a) => (
           <View key={a.id} style={s.card}>
-            <Text style={s.stepHead}>{a.id}</Text>
+            <Text style={s.stepHead}>
+              {a.id} · {a.form}
+              {a.typed != null ? ` · ${t("typed", "getik")} ${a.typed}` : ""}
+            </Text>
             <Text style={s.decision}>
               {a.right
                 ? t("Right without help: evidence for the Brain.", "Reg sonder hulp: bewys vir die Brein.")
-                : a.face
+                : a.longer
+                  ? t("Not right: chose the longer decimal (DEC-001, longer is larger).", "Nie reg nie: die langer desimale breuk gekies (DEC-001, langer is groter).")
+                  : a.shorter
+                    ? t("Not right: chose the shorter decimal (DEC-002, shorter is larger).", "Nie reg nie: die korter desimale breuk gekies (DEC-002, korter is groter).")
+                    : a.zeroSlip
+                      ? t("Not right: hundredths written as thousandths (the slip CAPS warns about).", "Nie reg nie: honderdstes as duisendstes geskryf (die fout waarteen KABV waarsku).")
+                      : a.face
                   ? t("Not right: shows the mix-up PV_DIGIT_FACE (the digit read as ones).", "Nie reg nie: wys die verwarring PV_DIGIT_FACE (die syfer as ene gelees).")
-                  : t("Not right; no known mix-up.", "Nie reg nie; geen bekende verwarring nie.")}
+                  : a.added
+                    ? t("Not right: tens and ones added (the digits read as ones).", "Nie reg nie: tiene en ene bymekaargetel (die syfers as ene gelees).")
+                    : t("Not right; no known mix-up.", "Nie reg nie; geen bekende verwarring nie.")}
             </Text>
           </View>
         ))}
-        <Button label={t("Back to D1", "Terug na D1")} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
+        <Text style={s.note}>
+          {t(
+            `Forms answered right on your own: ${[...new Set(view.answers.filter((a) => a.right).map((a) => a.form))].join(", ") || "none"}. One right answer, or right answers of one kind only, never show understanding: the reteach default needs at least two independent answers across at least two forms, and only the Brain decides what they mean.`,
+            `Vorme reg op jou eie: ${[...new Set(view.answers.filter((a) => a.right).map((a) => a.form))].join(", ") || "geen"}. Een regte antwoord, of net een soort regte antwoorde, wys nooit begrip nie: die herleer-verstek vra minstens twee onafhanklike antwoorde oor minstens twee vorme, en net die Brein besluit wat hulle beteken.`,
+          )}
+        </Text>
+        <Button label={L(D.back)} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
       </ScrollView>
     );
 
@@ -124,7 +195,7 @@ export default function D1Review({ locale, t, buddy, start }) {
                 return (
                   <View key={n} style={s.step}>
                     <Text style={s.stepHead}>
-                      {`${t("Day", "Dag")} ${step.day}: ${t("short check of counting", "kort toets van tel")} (${step.probe.difficulty})`}
+                      {`${t("Day", "Dag")} ${step.day}: ${L(D.probe)} (${step.probe.difficulty})`}
                     </Text>
                     <Text style={s.small}>{step.story}</Text>
                     <Text style={s.decision}>{`→ ${DECISION[step.decision.kind][locale === "af" ? 1 : 0]}`}</Text>
@@ -152,20 +223,15 @@ export default function D1Review({ locale, t, buddy, start }) {
             })}
           </View>
         ))}
-        <Button label={t("Back to D1", "Terug na D1")} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
+        <Button label={L(D.back)} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
       </ScrollView>
     );
   }
 
   return (
     <ScrollView contentContainerStyle={s.page}>
-      <Text style={s.heading}>{t("D1: what does the 4 in 46 mean?", "D1: wat beteken die 4 in 46?")}</Text>
-      <Text style={s.note}>
-        {t(
-          "Grade 2, Term 2 (numbers to 50). Redesigned for a child who has never understood place value: one idea at a time, Wraggies shows first, then you do it together, then the child tries. Draft for founder review: not teacher-reviewed, not active anywhere.",
-          "Graad 2, Kwartaal 2 (getalle tot 50). Herontwerp vir ’n kind wat plekwaarde nog nooit verstaan het nie: een idee op ’n slag, Wraggies wys eers, dan doen julle dit saam, dan probeer die kind. Konsep vir die stigter: nog nie deur onderwysers hersien nie, nêrens aktief nie.",
-        )}
-      </Text>
+      <Text style={s.heading}>{L(D.heading)}</Text>
+      <Text style={s.note}>{L(D.intro)}</Text>
       <Text style={s.small}>
         {t(
           "Read aloud uses this device's own voice, where it has one. Many devices have no Afrikaans voice; recorded narration is needed before release.",
@@ -176,23 +242,14 @@ export default function D1Review({ locale, t, buddy, start }) {
         <View key={l.lessonId} style={s.card}>
           <Text style={s.cardTitle}>{l.title[locale]}</Text>
           <Text style={s.small}>
-            {[
-              t("First way: 10 blocks make 1 ten", "Eerste manier: 10 blokkies maak 1 tien"),
-              t("Different way: big and small jumps on a number line", "Ander manier: groot en klein spronge op ’n getallelyn"),
-              t("Step back: counting how many", "Stap terug: tel hoeveel"),
-            ][n] ?? l.lessonId}
+            {D.ways[n] ? L(D.ways[n]) : l.lessonId}
           </Text>
           <Button label={t("Try it", "Probeer dit")} onPress={() => open(l.lessonId)} id={`d1-try-${l.lessonId}`} />
         </View>
       ))}
       <View style={s.card}>
         <Text style={s.cardTitle}>{t("Simulated journeys", "Gesimuleerde reise")}</Text>
-        <Text style={s.small}>
-          {t(
-            "Scripted children: right after the first way · the other way after two rounds · a step back to counting · an early change",
-            "Geskrewe kinders: reg ná die eerste manier · die ander manier ná twee rondtes · ’n stap terug na tel · ’n vroeë verandering",
-          )}
-        </Text>
+        <Text style={s.small}>{L(D.journeyList)}</Text>
         <Button label={t("See the journeys", "Sien die reise")} onPress={() => setView({ screen: "journeys" })} id="d1-journeys" />
       </View>
     </ScrollView>
