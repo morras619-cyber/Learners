@@ -66,6 +66,6 @@ For each graphics change, present all five formats together against this set and
 
 G3 remains a separate review of six poses across ten mascots. G4 remains a separate mathematical graphics library. Neither production task begins with this archive.
 
-## G3.1–G3.3 · Founder-approved teacher poses
+## G3.1–G3.4 · Founder-approved teacher poses
 
-Use the [approved Rhino, Elephant and Lion sets and character guidance](teachers/README.md) for the seven remaining teachers. The approval covers static artwork. Keep the learner’s own companion and use the placement checks before integration.
+Use the [approved Rhino, Elephant, Lion and Zebra sets and character guidance](teachers/README.md) for the six remaining teachers. The approval covers static artwork. Keep the learner’s own companion and use the placement checks before integration.

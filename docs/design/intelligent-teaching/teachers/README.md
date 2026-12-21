@@ -32,7 +32,7 @@ Start with each character’s own [approved neutral model](../../../../mobile/as
 
 For each teacher, align the neutral and pointing views at the desk first. Compare the other poses at equal scale. Check that a smile does not inflate the cheeks or widen the torso. Trace each arm through its shoulder and cuff. Match fabric, seam, knit and lighting across the sleeve. Adapt gestures to the species. Keep hands, wings, ears and hair inside the available space. Never bake scenery, desk, text, counters or effects into the character PNG.
 
-Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The seven additional sets, animation and production integration are still pending.
+Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The six additional sets, animation and production integration are still pending.
 
 ## G3.1 · Rhino placement for Claude
 
@@ -50,7 +50,7 @@ In a Chromium overlay check, the original portrait offsets put some opaque pixel
 
 The check sampled character pixels at alpha 128 or higher against the viewport and the rectangular bounds of the logo, bubble, audio control, exit and board. All 30 combinations passed with the proposed placements. Check the bubble tail, soft edges and moving gestures visually on physical devices before release. The test did not establish animation quality, bilingual fit or device acceptance.
 
-From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all three sets of masters, comparison sheets and archived layout previews.
+From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all four sets of masters, comparison sheets and archived layout previews.
 
 ## G3.2 · Founder-approved Elephant
 
@@ -67,3 +67,11 @@ Review [all poses at the phone desk](elephant/Phone.png) and the pointing previe
 The [six transparent masters](lion/) follow the Rhino pose keys. Preserve the [original Lion’s](../../../../mobile/assets/mascots/optimised/lion-neutral.webp) copper mane, navy frames, amber eyes, cream muzzle, freckles, blue hoodie and yellow straps. Keep the resting paw on the desk and the presenting paw clear of the read-aloud control. A smile should leave the mane and cheek width stable.
 
 Compare [all six phone poses](lion/Phone.png) and the pointing previews for [portrait phone](lion/phone-portrait.png), [landscape phone](lion/phone-landscape.png), [portrait tablet](lion/tablet-portrait.png), [landscape tablet](lion/tablet-landscape.png) and [desktop](lion/desktop.png). The [G2 CSS offsets](lion/layouts.json) are for visual review only. All 30 English Chromium combinations passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
+
+## G3.4 · Founder-approved Zebra
+
+[![Six approved Zebra gestures](zebra/Zebra.png)](zebra/Zebra.png)
+
+Use the [six transparent masters](zebra/) with the shared pose keys. Check the [original Zebra](../../../../mobile/assets/mascots/optimised/zebra-neutral.webp) when comparing the paired forehead stripes, cheek markings, swept mane and ear tips. Preserve the muzzle width through smiles and keep both cuffs continuous with the blue sleeves.
+
+Compare [all six phone poses](zebra/Phone.png) and the pointing previews for [portrait phone](zebra/phone-portrait.png), [landscape phone](zebra/phone-landscape.png), [portrait tablet](zebra/tablet-portrait.png), [landscape tablet](zebra/tablet-landscape.png) and [desktop](zebra/desktop.png). The [G2 CSS offsets](zebra/layouts.json) are for visual review only. All 30 English Chromium combinations passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
