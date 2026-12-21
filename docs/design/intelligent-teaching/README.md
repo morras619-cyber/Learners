@@ -87,3 +87,5 @@ Run these checks from this directory in a clean checkout. The generator rewrites
 sha256sum -c A1.1/SHA256SUMS
 sha256sum -c G4.1/SHA256SUMS
 ```
+
+[Approved A1.2 living mascot framework and review checks](A1.2/README.md)
