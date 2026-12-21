@@ -99,6 +99,55 @@ function checkPicture(m, where, max, problems) {
   if (m.kind === "line" && valueOf(m) > m.end) problems.push(`${where}: jumps go past the end of the line`);
   if (m.light && !m.digits && m.kind !== "digits") problems.push(`${where}: a glow needs its digit on screen`);
   if (m.count === "on" && !(m.loose > 0 || m.small > 0)) problems.push(`${where}: nothing to count on`);
+  if (m.count === "all" && !(m.kind === "line" && m.big + m.small > 0)) problems.push(`${where}: "all" counts the jumps on a line`);
+}
+
+/** G5.1A: the screens where the child acts (taps the picture, the blocks or the digits, or
+ * builds the number). Help is only offered on them, and the teacher points or encourages. */
+const DOING = ["makeTens", "tapEach", "tapCount", "tapDigits", "build"];
+
+/** How many things a counting picture counts, one per tap (0 when there is nothing to count). */
+function countTotal(m) {
+  if (m.kind === "blocks") return m.count === "ones" || m.count === "on" ? m.loose : m.count === "tens" ? m.tens : 0;
+  if (m.kind === "line") return m.count === "on" ? m.small : m.count === "tens" ? m.big : m.count === "all" ? m.big + m.small : 0;
+  return 0;
+}
+
+/** The rules for the three G5.1A doing screens. Every number they say is checked against the
+ * picture, so a slip cannot teach a wrong number. */
+function checkDoing(s, where, max, problems) {
+  const d = s.do;
+  const v = valueOf(s.show);
+  if (d.kind === "tapCount") {
+    if (!countTotal(s.show)) problems.push(`${where}: tap-counting needs something to count`);
+    checkSay(d.done, `${where} done`, problems);
+    if (d.done && !numbersIn(d.done.en).includes(v)) problems.push(`${where}: done must name ${v}`);
+    if (d.after) {
+      checkPicture(d.after, `${where} after`, max, problems);
+      if (valueOf(d.after) !== v) problems.push(`${where}: the picture after counting must still show ${v}`);
+      if (d.after.count || d.after.anim) problems.push(`${where}: the picture after counting stays still`);
+    }
+  } else if (d.kind === "tapDigits") {
+    const tens = Math.floor(v / 10);
+    const ones = v % 10;
+    if (!(s.show.digits === String(v) && tens > 0 && ones > 0)) problems.push(`${where}: tapping digits needs a two-digit number on the picture`);
+    checkSay(d.tens, `${where} tens`, problems);
+    checkSay(d.ones, `${where} ones`, problems);
+    checkSay(d.done, `${where} done`, problems);
+    const has = (say, ns) => say && ns.every((n) => numbersIn(say.en).includes(n));
+    if (!has(d.tens, [tens, tens * 10])) problems.push(`${where}: the tens line must name ${tens} and ${tens * 10}`);
+    if (!has(d.ones, [ones])) problems.push(`${where}: the ones line must name ${ones}`);
+    if (!has(d.done, [tens * 10, ones, v])) problems.push(`${where}: done must name ${tens * 10}, ${ones} and ${v}`);
+  } else if (d.kind === "build") {
+    const empty = (s.show.kind === "blocks" && s.show.tens === 0 && s.show.loose === 0) || (s.show.kind === "line" && s.show.big === 0 && s.show.small === 0);
+    if (!empty) problems.push(`${where}: building starts from an empty picture`);
+    if (!(Number.isInteger(d.target) && d.target > 0 && d.target <= max)) problems.push(`${where}: target ${d.target} is outside 1 to ${max}`);
+    if (s.show.digits !== String(d.target)) problems.push(`${where}: the number to build must be on the picture`);
+    if (s.show.kind === "line" && d.target > s.show.end) problems.push(`${where}: ${d.target} is past the end of the line`);
+    checkSay(d.done, `${where} done`, problems);
+    checkSay(d.over, `${where} over`, problems);
+  }
+  checkOffer(d, where, problems);
 }
 
 function checkSay(say, where, problems) {
@@ -152,7 +201,7 @@ function longLines(lesson, locale = "en") {
   for (const s of lesson.scenes) {
     look(s.say, s.id);
     const d = s.do;
-    for (const k of ["right", "reveal", "done", "offer", "shown"]) look(d[k], `${s.id} ${k}`);
+    for (const k of ["right", "reveal", "done", "offer", "shown", "tens", "ones", "over"]) look(d[k], `${s.id} ${k}`);
     look(d.help?.say, `${s.id} help`);
     (d.each ?? []).forEach((e, i) => look(e, `${s.id} ten ${i + 1}`));
   }
@@ -201,6 +250,8 @@ function validateLesson(lesson, { max = 50 } = {}) {
         problems.push(`${where}: touch-counting needs up to 10 loose blocks`);
       checkSay(d.done, `${where} done`, problems);
       checkOffer(d, where, problems);
+    } else if (["tapCount", "tapDigits", "build"].includes(d.kind)) {
+      checkDoing(s, where, max, problems);
     } else if (d.kind === "finish") {
       if (n !== lesson.scenes.length - 1) problems.push(`${where}: finish must be last`);
     } else if (d.kind !== "next") problems.push(`${where}: unknown action ${d.kind}`);
@@ -230,6 +281,8 @@ function validateLesson(lesson, { max = 50 } = {}) {
 
 module.exports = {
   PHASES,
+  DOING,
+  countTotal,
   MAX_WORDS,
   HARD_MAX_WORDS,
   MIN_FORMS,

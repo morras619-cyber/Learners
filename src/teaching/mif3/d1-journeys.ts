@@ -40,7 +40,8 @@ const ALONE: AnswerFacts = { attempt: "first" };
  */
 export function d1FormOf(questionKey: string): string {
   if (questionKey.startsWith("pv2.transfer.")) return "transfer";
-  if (/^pv2\.later\.\d+$/.test(questionKey)) return "meaning";
+  // "pv2.later.24.ones" (G5.1A) asks what the ones digit stands for.
+  if (/^pv2\.later\.\d+(\.ones)?$/.test(questionKey)) return "meaning";
   if (questionKey.startsWith("pv2.later.")) return "count";
   if (/^cnt\.later\.\d0$/.test(questionKey)) return "tens";
   if (questionKey.startsWith("cnt.later.")) return "ones";

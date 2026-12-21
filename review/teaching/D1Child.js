@@ -19,6 +19,8 @@ import { DEC_KINDS, DecMini, DecPicture, dec, decPlan, parseDec } from "./Decima
 import G2Scene from "./G2Scene";
 import { BlocksG4, ChalkDigits, LineG4 } from "./G4Pictures";
 const P = require("./g5-pictures.cjs");
+// G5.1A: the one door for Astra's approved teacher motion assets (none approved yet).
+const PE = require("./presentation-events.cjs");
 
 const C = {
   cream: "#FFF7E6",
@@ -82,6 +84,8 @@ function countPlan(m) {
   }
   if (m.kind === "line") {
     if (mode === "on") return { mode, total: m.small, say: (k) => m.big * 10 + k + 1 };
+    // G5.1A: every jump from 0, the big ones first, then the small ones (28: 10, 20, 21 ... 28).
+    if (mode === "all") return { mode, total: m.big + m.small, say: (k) => (k < m.big ? (k + 1) * 10 : m.big * 10 + (k - m.big) + 1) };
     return { mode, total: m.big, say: (k) => (k + 1) * 10 };
   }
   return null;
@@ -403,7 +407,7 @@ function Digits({ m, size = 76 }) {
 }
 
 /** The one picture on the board. Runs the demonstration's counting, one item at a time. */
-function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed, g2, states, digitSize }) {
+function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed, g2, states, digitSize, manualStep, tapHint, onTapDigit, tappedDigits }) {
   const [box, setBox] = useState(null);
   const plan = countPlan(model);
   const [step, setStep] = useState(0);
@@ -414,7 +418,11 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
   settled.current = onSettled;
   const counter = useRef(onCount);
   counter.current = onCount;
+  // G5.1A: on a tap-to-count screen the CHILD moves the counting on (manualStep), so nothing
+  // here counts by itself.
+  const manual = manualStep != null;
   useEffect(() => {
+    if (manual) return undefined;
     const timers = [];
     const wait = (fn, ms) => timers.push(setTimeout(fn, ms));
     const m = JSON.parse(key);
@@ -434,7 +442,8 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
       wait(() => settled.current?.(), 900 + p.total * ms);
     } else wait(() => settled.current?.(), motion ? 700 : 0);
     return () => timers.forEach(clearTimeout);
-  }, [key, replay, epoch, motion]);
+  }, [key, replay, epoch, motion, manual]);
+  const at = manual ? manualStep : step;
 
   const shown = pre ? { ...model, tens: model.tens - 1, loose: model.loose + 10 } : model;
   const digitsOnTop = model.digits && model.kind !== "digits";
@@ -442,12 +451,12 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
     <>
       {shown.kind === "blocks" &&
         (g2 ? (
-          <BlocksG4 m={shown} W={box.w} H={box.h} step={plan ? step : 0} plan={pre ? null : plan} motion={motion} tapOrder={tapOrder} onTapCube={onTapCube} labels={labels} hint={hint} states={states} />
+          <BlocksG4 m={shown} W={box.w} H={box.h} step={plan ? at : 0} plan={pre ? null : plan} motion={motion} tapOrder={tapOrder} onTapCube={onTapCube} labels={labels} hint={hint} states={states} ghost={manual} />
         ) : (
           <Blocks m={shown} W={box.w} H={box.h} step={plan ? step : 0} plan={pre ? null : plan} motion={motion} tapOrder={tapOrder} onTapCube={onTapCube} labels={labels} hint={hint} />
         ))}
       {shown.kind === "line" &&
-        (g2 ? <LineG4 m={shown} W={box.w} H={box.h} step={step} plan={plan} motion={motion} locale={locale} /> : <NumberLine m={shown} W={box.w} H={box.h} step={step} plan={plan} />)}
+        (g2 ? <LineG4 m={shown} W={box.w} H={box.h} step={at} plan={plan} motion={motion} locale={locale} /> : <NumberLine m={shown} W={box.w} H={box.h} step={at} plan={plan} />)}
       {(shown.kind === "sticks" || shown.kind === "beads") && <Bundles m={shown} W={box.w} H={box.h} />}
       {DEC_KINDS.includes(shown.kind) && (
         <DecPicture m={shown} W={box.w} H={box.h} step={step} plan={plan} motion={motion} onTapColumn={onTapColumn} shaded={shaded} locale={locale} labels={labels} onTapStep={onTapStep} placed={placed} />
@@ -460,13 +469,17 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
     </>
   );
   return (
-    <View style={{ flex: 1 }}>
-      {digitsOnTop && (g2 ? <ChalkDigits m={model} size={digitSize} /> : <Digits m={model} />)}
-      <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+    <View style={{ flex: 1, minHeight: 0 }}>
+      {digitsOnTop && (g2 ? <ChalkDigits m={model} size={digitSize} onTapDigit={onTapDigit} tapped={tappedDigits} locale={locale} /> : <Digits m={model} />)}
+      {/* minHeight 0 (G5.1A): when digits appear above the picture after the child has counted,
+          the picture's box shrinks and the blocks are fitted again, instead of running off the board. */}
+      <View style={{ flex: 1, minHeight: 0 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
         {/* The wrapper never changes while a scene is on screen, so the blocks are not rebuilt. */}
         {onTapPile ? (
-          <Pressable style={{ flex: 1 }} onPress={onTapPile} accessibilityRole="button" testID="pile">
+          <Pressable style={{ flex: 1 }} onPress={onTapPile} accessibilityRole="button" accessibilityLabel={locale === "af" ? "Tik die prent" : "Tap the picture"} testID="pile">
             {inner}
+            {/* G5.1A: a dashed chalk edge says "tap here" while the child is counting. */}
+            {tapHint && <View pointerEvents="none" testID="tap-here" style={s.tapHere} />}
           </Pressable>
         ) : (
           inner
@@ -547,7 +560,7 @@ function Answers({ options, onPick, locale }) {
 }
 
 /** A number pad for typed answers (later questions): 48-point keys, one number, then OK. */
-function Pad({ onDone, decimal, compact, size }) {
+function Pad({ onDone, decimal, compact, size, locale }) {
   const [v, setV] = useState("");
   // Whole numbers: at most two digits. Decimals (D2): "0,35" style. Three places may be typed so
   // the CAPS-noted slip (12 hundredths written 0,012) can be seen; it is never right. OK gives the
@@ -560,8 +573,11 @@ function Pad({ onDone, decimal, compact, size }) {
       if (places == null) return x.length < 1 ? x + d : x;
       return places.length < 3 ? x + d : x;
     });
+  // G5.1A: the keys with pictures have spoken names, and "done" is an arrow, never a tick: a
+  // tick could look like "right" while the child answers on their own (founder).
+  const names = { "key-del": locale === "af" ? "Vee uit" : "Delete", "key-ok": locale === "af" ? "Klaar" : "Done" };
   const key = (label, onPress, id, wide) => (
-    <Pressable key={id} testID={id} accessibilityRole="button" accessibilityLabel={String(label)} onPress={onPress} style={[s.key, compact && { height: 48 }, size && { width: size.keyW, height: size.keyH }, wide && { width: 112 }, id === "key-ok" && { backgroundColor: C.teal }]}>
+    <Pressable key={id} testID={id} accessibilityRole="button" accessibilityLabel={names[id] ?? String(label)} onPress={onPress} style={[s.key, compact && { height: 48 }, size && { width: size.keyW, height: size.keyH }, wide && { width: 112 }, id === "key-ok" && { backgroundColor: C.teal }]}>
       {typeof label === "string" && label.length < 3 ? <Text style={s.keyText}>{label}</Text> : label}
     </Pressable>
   );
@@ -577,7 +593,7 @@ function Pad({ onDone, decimal, compact, size }) {
             d === "del"
               ? key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")
               : d === "ok"
-                ? key(<Ionicons name="checkmark" size={30} color="#FFFFFF" />, () => v && onDone(Number(v), v), "key-ok")
+                ? key(<Ionicons name="arrow-forward" size={30} color="#FFFFFF" />, () => v && onDone(Number(v), v), "key-ok")
                 : d === "0"
                   ? key("0", () => setV((x) => (x && x.length < 2 ? x + "0" : x)), "key-0")
                   : key(d, () => add(d), `key-${d}`),
@@ -590,9 +606,36 @@ function Pad({ onDone, decimal, compact, size }) {
         {!decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
         {key("0", () => (decimal ? add("0") : setV((x) => (x && x.length < 2 ? x + "0" : x))), "key-0")}
         {decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
-        {key(<Ionicons name="checkmark" size={30} color="#FFFFFF" />, () => v && onDone(decimal ? parseDec(v) : Number(v), v), "key-ok", decimal)}
+        {key(<Ionicons name="arrow-forward" size={30} color="#FFFFFF" />, () => v && onDone(decimal ? parseDec(v) : Number(v), v), "key-ok", decimal)}
       </View>
       )}
+    </View>
+  );
+}
+
+/** G5.1A building keys: add a ten, add a one, take the last one away. Each is at least 56 px,
+ * and says its value in words and number, not by colour alone. */
+function BuildKeys({ locale, model, canUndo, onStep }) {
+  const af = locale === "af";
+  const key = (id, label, a11y, style, enabled) => (
+    <Pressable
+      key={id}
+      testID={`build-${id}`}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      accessibilityState={{ disabled: !enabled }}
+      disabled={!enabled}
+      onPress={() => onStep(id)}
+      style={({ pressed }) => [s.buildKey, style, !enabled && { opacity: 0.35 }, pressed && { transform: [{ scale: 0.96 }] }]}
+    >
+      {label}
+    </Pressable>
+  );
+  return (
+    <View style={s.footRow}>
+      {key("ten", <Text style={s.buildText}>+10</Text>, af ? "Sit ’n tien by" : "Add a ten", s.buildTen, Boolean(P.buildStep(model, "ten")))}
+      {key("one", <Text style={s.buildText}>+1</Text>, af ? "Sit ’n een by" : "Add a one", s.buildOne, Boolean(P.buildStep(model, "one")))}
+      {key("undo", <Ionicons name="arrow-undo" size={26} color="#093f3b" />, af ? "Haal die laaste weg" : "Take the last one away", null, canUndo)}
     </View>
   );
 }
@@ -618,6 +661,12 @@ const fresh = (scene) => ({
   tapOrder: [],
   offered: false,
   at: null,
+  // G5.1A: taps so far when the child counts; digits tapped; the pictures before each build step.
+  count: 0,
+  digits: [],
+  hist: [],
+  // G5.1A: Wraggies made at least one step of the number the child is building (help).
+  helped: false,
 });
 /** After this long with no tap, Wraggies OFFERS help (a hand button). It never acts alone:
  * a child may simply be thinking (founder, 21 December 2026). */
@@ -628,7 +677,7 @@ const OFFER_AFTER_MS = 9000;
  * thank-you after each answer. onDone gets what happened, for the reviewer only. Anything
  * Wraggies does for the child is logged as shown (shownByWraggies), never as the child's own.
  */
-export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher, responsePoses, onExit }) {
+export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher, responsePoses, onExit, seed }) {
   const items = mode === "later" ? data.tasks.map((t) => ({ ...t, kind: t.type ? "type" : "ask", show: t.show })) : data.scenes;
   const [i, setI] = useState(0);
   const [st, setSt] = useState(() => fresh(items[0]));
@@ -640,6 +689,11 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
   const scene = items[i];
   const thanks = locale === "af" ? "Dankie!" : "Thank you!";
   const note = (entry) => setLog((l) => [...l, entry]);
+  // G5.1A (founder-approved): answer cards in a shuffled order that stays the same for the
+  // whole attempt. D1 only (g2); D2 keeps its authored order while it is a draft.
+  const [attempt] = useState(() => seed ?? `${Date.now()}-${Math.random()}`);
+  const order = g2 && scene.options ? P.shuffleOrder(scene.options.length, `${attempt}:${scene.id}`) : scene.options?.map((_, k) => k);
+  const shownOptions = order?.map((k) => scene.options[k]);
 
   useEffect(() => {
     if (sound) speak(st.say);
@@ -657,13 +711,17 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
   };
   // Back: the previous screen from its start. Never during the later questions (on your own).
   const back = () => i > 0 && go(i - 1);
-  const pick = (k) => {
+  // `k` is the place tapped; the authored option there is order[k], so marking is unchanged.
+  const pick = (place) => {
+    const k = P.optionAt(order, place);
     const right = k === scene.answer;
     if (mode === "later") {
       note({
         id: scene.id,
         form: scene.form,
         choice: k,
+        // The order the cards were shown in (authored option in each place).
+        shown: order,
         right,
         face: scene.face != null && k === scene.face,
         // D2: which shortcut the wrong choice fits ("pick the longer" or "pick the shorter").
@@ -718,6 +776,71 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     const done = order.length === scene.show.loose;
     setSt((cur) => ({ ...cur, tapOrder: order, offered: false, ...(done ? { say: scene.done, ready: true } : byWraggies ? { say: scene.shown } : cur.offered ? { say: scene.say } : {}) }));
   };
+  // G5.1A tap to count: each tap counts the next ten, block or jump, at the child's pace.
+  const plan = scene.kind === "tapCount" ? countPlan(scene.show) : null;
+  const tapCount = (byWraggies = false) => {
+    if (!plan || st.ready) return;
+    const k = st.count + 1;
+    if (k > plan.total) return;
+    if (byWraggies) note({ id: scene.id, shownByWraggies: `count ${k}` });
+    if (sound) speak(String(plan.say(k - 1)), true);
+    const done = k === plan.total;
+    setSt((cur) => ({
+      ...cur,
+      count: k,
+      offered: false,
+      // Once all are counted the number appears (the picture after counting).
+      ...(done ? { say: scene.done, ready: true, model: scene.after ?? cur.model } : byWraggies ? { say: scene.shown } : cur.offered ? { say: scene.say } : {}),
+    }));
+  };
+  // G5.1A tap the digits: the place lights up in the picture and Wraggies says what it stands for.
+  const tapDigit = (place, byWraggies = false) => {
+    if (scene.kind !== "tapDigits" || st.ready) return;
+    const line = place === "tens" ? scene.tens : scene.ones;
+    if (byWraggies) note({ id: scene.id, shownByWraggies: `digit ${place}` });
+    if (st.digits.includes(place)) {
+      if (sound) speak(line);
+      return;
+    }
+    const digits = [...st.digits, place];
+    const both = digits.length === 2;
+    setSt((cur) => ({
+      ...cur,
+      digits,
+      offered: false,
+      say: both ? `${line} ${scene.done}` : line,
+      model: { ...scene.show, light: both ? "both" : place, ...(both ? { sum: true } : {}) },
+      ready: both,
+    }));
+  };
+  // G5.1A build the number: "+10", "+1", or take the last one away.
+  const worth = (m) => (m.kind === "line" ? m.big * 10 + m.small : m.tens * 10 + m.loose);
+  const buildDo = (step, byWraggies = false) => {
+    if (scene.kind !== "build" || st.ready) return;
+    const m = step === "undo" ? st.hist.at(-1) : P.buildStep(st.model, step);
+    if (!m) return;
+    const hist = step === "undo" ? st.hist.slice(0, -1) : [...st.hist, st.model];
+    const v = worth(m);
+    if (byWraggies) note({ id: scene.id, shownByWraggies: step });
+    if (sound) speak(String(v), true);
+    const done = v === scene.target;
+    const helped = st.helped || byWraggies;
+    // The record says when Wraggies helped build it, so a helped build is never read as the
+    // child's own (G5.1A review).
+    if (done) note({ id: scene.id, built: true, helped });
+    setSt((cur) => ({
+      ...cur,
+      helped,
+      // The child put the last piece in: the lesson's "right" frame (its fixed celebrating pose).
+      // Not when Wraggies made the last step. Lesson only; never evidence.
+      ...(done && !byWraggies ? { mode: "right" } : {}),
+      model: m,
+      hist,
+      offered: false,
+      say: done ? scene.done : v > scene.target ? scene.over : byWraggies ? scene.shown : cur.say === scene.over || cur.offered ? scene.say : cur.say,
+      ready: done,
+    }));
+  };
   // D2 shading: the child taps columns (tenths). Tapping the last shaded column takes it away,
   // so a child who shades too many can put it right. Wraggies shades only when asked (help).
   const shade = (k, byWraggies = false) => {
@@ -736,14 +859,20 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     setSt((cur) => ({ ...cur, at: h, offered: false, say: done ? scene.done : byWraggies ? scene.shown : cur.offered ? scene.say : cur.say, ready: done }));
   };
   // Help on offer: after a quiet spell the hand appears. Wraggies acts only when it is tapped.
-  const doing = scene.kind === "makeTens" || scene.kind === "tapEach" || scene.kind === "shade" || scene.kind === "place";
+  const doing = ["makeTens", "tapEach", "tapCount", "tapDigits", "build", "shade", "place"].includes(scene.kind);
   useEffect(() => {
     if (!doing || st.ready || st.busy || st.offered) return undefined;
     const t = setTimeout(() => setSt((cur) => ({ ...cur, offered: true, say: scene.offer })), OFFER_AFTER_MS);
     return () => clearTimeout(t);
-  }, [doing, scene, st.made, st.tapOrder.length, st.ready, st.busy, st.offered]);
+  }, [doing, scene, st.made, st.tapOrder.length, st.count, st.digits.length, st.model, st.ready, st.busy, st.offered]);
   const help = () => {
     if (scene.kind === "makeTens") return tapPile(true);
+    if (scene.kind === "tapCount") return tapCount(true);
+    if (scene.kind === "tapDigits") return tapDigit(st.digits.includes("tens") ? "ones" : "tens", true);
+    if (scene.kind === "build") {
+      const step = P.buildHelpStep(st.model, scene.target);
+      return step && buildDo(step, true);
+    }
     if (scene.kind === "shade") {
       // One column towards the target: shade the next, or take one away if there are too many.
       const want = scene.target / 10;
@@ -778,11 +907,18 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     // On your own: the picture exactly as authored for the question, with nothing lit, counted
     // or moving that could point at an answer.
     const model = mode === "later" ? P.still(st.model) : st.model;
-    const statesFor = model.kind === "blocks" ? P.blockStates(scene.kind === "makeTens" ? scene.show : model, scene.kind === "makeTens") : undefined;
+    const statesFor =
+      model.kind !== "blocks" ? undefined : scene.kind === "build" ? P.buildStates(scene.target) : P.blockStates(scene.kind === "makeTens" ? scene.show : model, scene.kind === "makeTens");
+    // G5.1A: an approved motion asset for this authored pose, if Astra's are approved; never on
+    // your own unless it is the same whatever the child does (presentation-events.cjs).
+    const shows = PE.resolve({ pose, mode, teacher, reducedMotion: !motion });
+    const sign = P.phaseSign(mode, scene.phase);
     return (
       <G2Scene
         teacher={teacher}
         pose={pose}
+        event={shows.event}
+        motionAsset={shows.asset}
         say={st.say}
         locale={locale}
         onExit={onExit}
@@ -794,6 +930,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
         {({ w, h }) => {
           const B = P.boardLayout({ w, h }, { kind: st.mode === "ask" ? "ask" : scene.kind === "type" && st.mode !== "thanks" ? "type" : "other", options: scene.options ?? [], model });
           const { row, compact, top, footW } = B;
+          const signBox = P.signSize(w);
           return (
             <View style={{ flex: 1 }}>
               <View style={[s.boardTop, { height: top }]}>
@@ -804,13 +941,20 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
                 ) : (
                   <View style={{ width: top }} />
                 )}
+                {/* G5.1A: which part of the learning this is (I show you, together, your turn, on your own). */}
+                {sign && (
+                  <View testID={`phase-${mode === "later" ? "alone" : scene.phase}`} accessible accessibilityLabel={sign[locale]} style={[s.sign, { width: signBox.w }]}>
+                    <Ionicons name={sign.icon} size={22} color="#fff9df" />
+                    {signBox.words && <Text style={s.signText} numberOfLines={1}>{sign[locale]}</Text>}
+                  </View>
+                )}
                 <View style={s.boardProgress}>
                   <View style={[s.boardProgressFill, { width: `${progress * 100}%` }]} />
                 </View>
                 <View style={{ width: Math.max(top, P.LEAF_W) }} />
               </View>
-              <View style={{ flex: 1, flexDirection: row ? "row" : "column", gap: 8 }}>
-                <View style={{ flex: 1 }}>
+              <View style={{ flex: 1, minHeight: 0, flexDirection: row ? "row" : "column", gap: 8 }}>
+                <View style={{ flex: 1, minHeight: 0 }}>
                   <Picture
                     key={`${i}-${st.mode}-${st.tries}`}
                     model={model}
@@ -821,9 +965,13 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
                     onSettled={onSettled}
                     tapOrder={scene.kind === "tapEach" ? st.tapOrder : null}
                     onTapCube={scene.kind === "tapEach" ? (k) => tapCube(k) : undefined}
-                    onTapPile={scene.kind === "makeTens" ? () => tapPile() : undefined}
+                    onTapPile={scene.kind === "makeTens" ? () => tapPile() : scene.kind === "tapCount" && !st.ready ? () => tapCount() : undefined}
                     labels={mode !== "later"}
                     hint={scene.kind === "makeTens" && !st.ready && !st.busy}
+                    manualStep={scene.kind === "tapCount" ? st.count : undefined}
+                    tapHint={scene.kind === "tapCount" && !st.ready}
+                    onTapDigit={scene.kind === "tapDigits" && !st.ready ? (place) => tapDigit(place) : undefined}
+                    tappedDigits={st.digits}
                     locale={locale}
                     g2
                     states={statesFor}
@@ -832,9 +980,9 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
                 </View>
                 <View style={[s.boardFoot, { width: footW }, !row && { height: B.footH }, row && { justifyContent: "center" }]}>
                   {asking ? (
-                    <BoardAnswers options={scene.options} onPick={pick} locale={locale} room={B.room} />
+                    <BoardAnswers options={shownOptions} onPick={pick} locale={locale} room={B.room} />
                   ) : scene.kind === "type" && st.mode !== "thanks" ? (
-                    <Pad onDone={typed} decimal={scene.pad === "decimal"} compact={B.padCompact} size={B.pad} />
+                    <Pad onDone={typed} decimal={scene.pad === "decimal"} compact={B.padCompact} size={B.pad} locale={locale} />
                   ) : (
                     <View style={s.footRow}>
                       {st.mode === "reveal" && (
@@ -842,12 +990,15 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
                           <Ionicons name="refresh" size={28} color="#093f3b" />
                         </Pressable>
                       )}
+                      {scene.kind === "build" && !st.ready && (
+                        <BuildKeys locale={locale} model={st.model} canUndo={st.hist.length > 0} onStep={(k) => buildDo(k)} />
+                      )}
                       {doing && st.offered && !st.ready && (
                         <Pressable testID="help" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Hulp" : "Help"} onPress={help} style={s.boardSmall}>
                           <Ionicons name="hand-left-outline" size={28} color="#093f3b" />
                         </Pressable>
                       )}
-                      <Arrow onPress={next} locale={locale} visible={st.ready} board />
+                      {!(scene.kind === "build" && !st.ready) && <Arrow onPress={next} locale={locale} visible={st.ready} board />}
                     </View>
                   )}
                 </View>
@@ -915,7 +1066,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
         {asking ? (
           <Answers options={scene.options} onPick={pick} locale={locale} />
         ) : scene.kind === "type" && st.mode !== "thanks" ? (
-          <Pad onDone={typed} decimal={scene.pad === "decimal"} />
+          <Pad onDone={typed} decimal={scene.pad === "decimal"} locale={locale} />
         ) : (
           <View style={s.footRow}>
             {st.mode === "reveal" && (
@@ -1002,4 +1153,12 @@ const s = StyleSheet.create({
   boardSmall: { width: 56, height: 56, borderRadius: 28, backgroundColor: "#fffbe9", borderBottomWidth: 3, borderBottomColor: "#d39d58", alignItems: "center", justifyContent: "center" },
   tile: { borderRadius: 18, borderWidth: 2, borderColor: "rgba(255,249,223,0.55)", backgroundColor: "rgba(255,249,223,0.07)", alignItems: "center", justifyContent: "center" },
   lineLabel: { position: "absolute", width: 40, textAlign: "center", fontFamily: "Fredoka_700Bold", color: C.ink },
+  // G5.1A.
+  tapHere: { position: "absolute", left: 2, top: 2, right: 2, bottom: 2, borderRadius: 16, borderWidth: 2, borderStyle: "dashed", borderColor: "rgba(255,249,223,0.6)" },
+  sign: { height: 40, borderRadius: 20, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 9, backgroundColor: "rgba(255,249,223,0.12)" },
+  signText: { fontFamily: "Fredoka_600SemiBold", fontSize: 15, color: "#fff9df" },
+  buildKey: { minWidth: 64, height: 60, borderRadius: 18, paddingHorizontal: 12, backgroundColor: "#fffbe9", borderBottomWidth: 3, borderBottomColor: "#d39d58", alignItems: "center", justifyContent: "center" },
+  buildTen: { backgroundColor: "#ffc339", borderBottomColor: "#b9861b" },
+  buildOne: { backgroundColor: "#3adad1", borderBottomColor: "#1f8f89" },
+  buildText: { fontFamily: "Fredoka_700Bold", fontSize: 26, color: "#06302c" },
 });

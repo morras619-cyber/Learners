@@ -48,13 +48,11 @@ describe("D1 child-centred script", () => {
     expect(at("one-ten")).toBeGreaterThan(-1);
     expect(at("one-ten")).toBeLessThan(at("forty"));
     expect(at("forty")).toBeLessThan(at("six-more"));
-    expect(at("six-more")).toBeLessThan(at("the-4"));
-    expect(all[0].scenes[at("one-ten")].show).toMatchObject({
-      kind: "blocks",
-      tens: 1,
-      loose: 0,
-      anim: "bundle",
-    });
+    expect(at("six-more")).toBeLessThan(at("digits-46"));
+    // G5.1A: the child makes the ten from ten loose blocks (it was a picture to watch).
+    const oneTen = all[0].scenes[at("one-ten")];
+    expect(oneTen.do.kind).toBe("makeTens");
+    expect(oneTen.show).toMatchObject({ kind: "blocks", tens: 0, loose: 10 });
   });
 
   it("goes show, then together, then try, in every lesson", () => {
@@ -88,16 +86,22 @@ describe("D1 child-centred script", () => {
 
   it("offers help on the doing screens instead of acting for the child", () => {
     const doing = all.flatMap((l) =>
-      l.scenes.filter((s) => ["makeTens", "tapEach"].includes(s.do.kind)),
+      l.scenes.filter((s) => (script.DOING as string[]).includes(s.do.kind)),
     );
-    expect(doing.length).toBe(2);
+    // G5.1A: the child acts on most screens now (16 doing screens, up from 2).
+    expect(doing.length).toBeGreaterThanOrEqual(12);
     for (const s of doing) {
-      expect(s.do.offer?.en, s.id).toMatch(/hand/);
+      // Founder-approved wording: one action ("Tap the blocks."); the hand is offered separately.
+      expect(s.do.offer?.en, s.id).not.toMatch(/hand|, or /);
+      expect(s.do.offer?.af, s.id).not.toMatch(/hand|, of /);
       expect(s.do.shown?.en, s.id).toMatch(/^Watch/);
+      expect(s.do.shown?.af, s.id).toMatch(/^Kyk/);
     }
     const player = readFileSync("review/teaching/D1Child.js", "utf8");
     // No timer may make a ten or touch a block by itself: the pause only offers the hand.
-    expect(player).not.toMatch(/tapPileRef|setTimeout\(\(\) => tapPile/);
+    expect(player).not.toMatch(
+      /tapPileRef|setTimeout\(\(\) => (tapPile|tapCount|tapDigit|buildDo|tapCube)/,
+    );
     expect(player).toMatch(/OFFER_AFTER_MS/);
     expect(player).toMatch(/shownByWraggies/);
   });

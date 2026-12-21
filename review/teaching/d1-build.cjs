@@ -27,8 +27,12 @@ function scene(s, locale) {
       after: d.after ?? null,
     });
   if (d.kind === "makeTens") out.each = d.each.map((e) => pick(e, locale));
-  if (d.kind === "makeTens" || d.kind === "tapEach")
+  if (script.DOING.includes(d.kind))
     Object.assign(out, { done: pick(d.done, locale), offer: pick(d.offer, locale), shown: pick(d.shown, locale) });
+  // G5.1A: tap to count (and the picture once counted), tap the digits, build the number.
+  if (d.kind === "tapCount") Object.assign(out, { total: script.countTotal(s.show), after: d.after ?? null });
+  if (d.kind === "tapDigits") Object.assign(out, { tens: pick(d.tens, locale), ones: pick(d.ones, locale) });
+  if (d.kind === "build") Object.assign(out, { target: d.target, over: pick(d.over, locale) });
   return out;
 }
 

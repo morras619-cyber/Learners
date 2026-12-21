@@ -26,7 +26,7 @@ node "$here/d2-build.cjs" "$dest/d2.json"
 cp "$here"/{index.js,D1Review.js,D1Child.js,DecimalPictures.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
 # G5.1 (D1): the G2 scene, G3 teacher poses, G4.1 blocks and G4.2 number line. The two G4 design
 # modules are copied beside the player and the picture module is pointed at the copies.
-cp "$here"/{G2Scene.js,G4Pictures.js,teacherAssets.js,g2-scene.json} "$dest/"
+cp "$here"/{G2Scene.js,G4Pictures.js,teacherAssets.js,g2-scene.json,presentation-events.cjs} "$dest/"
 cp "$root/docs/design/intelligent-teaching/manipulatives/base-ten.cjs" "$root/docs/design/intelligent-teaching/number-lines/number-line.cjs" "$dest/"
 sed -e 's#\.\./\.\./docs/design/intelligent-teaching/manipulatives/#./#' \
   -e 's#\.\./\.\./docs/design/intelligent-teaching/number-lines/#./#' "$here/g5-pictures.cjs" >"$dest/g5-pictures.cjs"

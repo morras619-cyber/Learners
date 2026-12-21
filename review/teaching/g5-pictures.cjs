@@ -41,7 +41,12 @@ function blockLayout(m, box, { states, labels = true, onesFirst = m.onesFirst, m
   const L = fit({ tens: m.tens, loose: m.loose }, scale);
   if (!L) return null;
   const s = L.scale;
-  const mirror = (it) => (onesFirst ? { ...it, x: 2 * box.x + box.w - it.x - it.w, hit: it.hit && { ...it.hit, x: 2 * box.x + box.w - it.hit.x - it.hit.w } } : it);
+  // G5.1A: G4.1's arrange() keeps the label row above each band, but the player writes "10 20 30"
+  // under the rods, so the drawing moves up into that row. Otherwise, in a short picture box (a
+  // phone held sideways, with digits above), the labels run off the bottom of the board.
+  const up = (it) => ({ ...it, y: it.y - labelH, ...(it.hit && { hit: { ...it.hit, y: it.hit.y - labelH } }), ...(it.labelY != null && { labelY: it.labelY - labelH }) });
+  const flip = (it) => (onesFirst ? { ...it, x: 2 * box.x + box.w - it.x - it.w, hit: it.hit && { ...it.hit, x: 2 * box.x + box.w - it.hit.x - it.hit.w } } : it);
+  const mirror = (it) => flip(up(it));
   const items = L.items.map(mirror);
   const rods = items.filter((it) => it.kind === "rod");
   const units = items.filter((it) => it.kind === "unit");
@@ -150,12 +155,14 @@ function answerSize(options, room) {
   if (lines.length) {
     const fits = (w, h, f) => lines.every((o) => lineScene(o, { x: 0, y: 0, w, h }, { fontPx: f }).problems.length === 0);
     let best = null;
-    for (const h of [160, 150, 140])
+    for (const h of [180, 160, 150, 140])
       for (const column of [true, false]) {
         const w = column ? Math.min(360, room.w - 16) : Math.min(360, (room.w - 12 * (n - 1)) / n - 16);
         const tall = column ? n * (h + 16) + 12 * (n - 1) : h + 16;
         if (tall > room.h || w < 120) continue;
-        for (const f of [14, 13, 12, 11])
+        // G5.1A (founder): numbers as large as the card allows, up to 18 px; the line itself
+        // stays to scale (G4.2 never stretches part of a line).
+        for (const f of [18, 17, 16, 15, 14, 13, 12, 11])
           if (fits(w, h, f)) {
             if (!best || f > best.fontPx || (f === best.fontPx && w * h > best.w * best.h)) best = { w, h, column, fontPx: f };
             break;
@@ -173,7 +180,9 @@ function answerSize(options, room) {
 
 /** Digits written above a picture (ChalkDigits): their size and the height they take. */
 const digitSizeFor = (innerH) => Math.round(Math.min(72, Math.max(44, innerH * 0.13)));
-const digitsHeight = (size, sum) => size * 1.05 + 5 + 4 + (sum ? size * 0.5 * 1.3 + 2 : 0);
+// G5.1A: +4 for the dashed outline when the digits can be tapped.
+// The sum ("= 40 + 6") sits beside the digits, so it adds no height.
+const digitsHeight = (size) => size * 1.05 + 5 + 4 + 4;
 
 /**
  * How the chalkboard is shared for one screen: a top row (back, progress), the picture, and the
@@ -204,7 +213,7 @@ function boardLayout(inner, { kind, options = [], model } = {}) {
   const avail = inner.h - top;
   const digitSize = digitSizeFor(inner.h);
   const onTop = model && model.digits && model.kind !== "digits";
-  const dh = onTop ? digitsHeight(digitSize, model.sum) : 0;
+  const dh = onTop ? digitsHeight(digitSize) : 0;
   // The least a picture needs: a number alone needs its digits; anything else a fair share.
   const pictureNeed = model && model.kind === "digits" ? digitsHeight(digitSize) + 8 : dh + avail * 0.4;
   let footH = 84;
@@ -220,7 +229,114 @@ function boardLayout(inner, { kind, options = [], model } = {}) {
   return { top, row, compact, padCompact, pad, footW, footH, room, digitSize, picture: { x: 0, y: 0, w: pic.w, h: pic.h - dh } };
 }
 
+// ---- G5.1A ---------------------------------------------------------------------------------
+
+/** A number from a text (FNV-1a), for a seed. */
+function hash(text) {
+  let h = 2166136261;
+  for (const ch of String(text)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+}
+
+/**
+ * The order to show n answer cards in (founder-approved G5.1A): shuffled by a seed made from the
+ * attempt and the question, so the right card is not always in the same place, yet the order
+ * never changes within one attempt (going back, replaying or a re-render show the same order).
+ * order[k] is the authored option shown in place k. The player records the order shown and maps
+ * a tap back to the authored option, so marking is unchanged.
+ */
+/** The authored option a tap on place `place` chooses, when the cards are shown in `order`
+ * (G5.1A). The player marks this option exactly as before, so shuffling never changes marking. */
+const optionAt = (order, place) => (order ? order[place] : place);
+
+function shuffleOrder(n, seed) {
+  let x = hash(seed) || 1;
+  const rand = () => {
+    // xorshift32
+    x ^= x << 13;
+    x >>>= 0;
+    x ^= x >>> 17;
+    x ^= x << 5;
+    x >>>= 0;
+    return x / 4294967296;
+  };
+  const order = Array.from({ length: n }, (_, k) => k);
+  for (let k = n - 1; k > 0; k--) {
+    const j = Math.floor(rand() * (k + 1));
+    [order[k], order[j]] = [order[j], order[k]];
+  }
+  return order;
+}
+
+/** Which part of the learning a screen belongs to, shown as a small sign on the board so the
+ * three feel different (G5.1A): Wraggies shows, we do it together, your turn, on your own. */
+const PHASE_SIGNS = {
+  show: { icon: "eye-outline", en: "I show you", af: "Ek wys jou" },
+  together: { icon: "people-outline", en: "Together", af: "Saam" },
+  try: { icon: "star-outline", en: "Your turn", af: "Jou beurt" },
+  alone: { icon: "person-outline", en: "On your own", af: "Op jou eie" },
+};
+const phaseSign = (mode, phase) => PHASE_SIGNS[mode === "later" ? "alone" : phase] ?? null;
+/** The sign's width on a board this wide (px): with its word where the progress bar still keeps
+ * 120 px, otherwise the icon alone (its words are still read out by a screen reader). */
+const SIGN_GAP = 6;
+function signSize(innerW, top = 48) {
+  const free = innerW - top - Math.max(top, LEAF_W) - 2 * SIGN_GAP;
+  return free - 140 >= 120 ? { w: 140, words: true } : { w: 40, words: false };
+}
+
+/** Building a number (G5.1A "build"): what the picture holds, as tens and ones. */
+const parts = (m) => (m.kind === "line" ? { tens: m.big, ones: m.small } : { tens: m.tens, ones: m.loose });
+const withParts = (m, tens, ones) => (m.kind === "line" ? { ...m, big: tens, small: ones } : { ...m, tens, loose: ones });
+/** The largest a built picture may show: 50 (D1 range) or the end of its line; at most 9 ones,
+ * so each place shows its own digit. */
+const buildMax = (m) => (m.kind === "line" ? m.end : 50);
+
+/** The picture after one building step: "ten" or "one" adds, "lessTen" or "lessOne" takes away.
+ * A step that would go past the limits leaves the picture as it is (returns null). */
+function buildStep(m, step) {
+  const { tens, ones } = parts(m);
+  const next = {
+    ten: [tens + 1, ones],
+    one: [tens, ones + 1],
+    lessTen: [tens - 1, ones],
+    lessOne: [tens, ones - 1],
+  }[step];
+  if (!next) return null;
+  const [t, o] = next;
+  if (t < 0 || o < 0 || o > 9 || t * 10 + o > buildMax(m)) return null;
+  return withParts(m, t, o);
+}
+
+/** The one step Wraggies takes when the child asks for help: towards the number, a ten first. */
+function buildHelpStep(m, target) {
+  const { tens, ones } = parts(m);
+  const T = Math.floor(target / 10);
+  const O = target % 10;
+  if (tens > T) return "lessTen";
+  if (tens < T) return "ten";
+  if (ones > O) return "lessOne";
+  if (ones < O) return "one";
+  return null;
+}
+
+/** The counts a built picture can pass through, so the cubes keep one size while it grows. */
+const buildStates = (target) => [{ tens: Math.min(5, Math.floor(target / 10) + 1), loose: 9 }];
+
 module.exports = {
+  shuffleOrder,
+  optionAt,
+  phaseSign,
+  PHASE_SIGNS,
+  signSize,
+  SIGN_GAP,
+  buildStep,
+  buildHelpStep,
+  buildStates,
+  parts,
   still,
   teacherPose,
   LEAF_W,

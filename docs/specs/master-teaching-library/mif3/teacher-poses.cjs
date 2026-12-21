@@ -12,7 +12,8 @@
 //   - "finish" celebrates, after the child has finished, never with an answer still to give;
 //   - a question scene ("ask") shows "thinking": the teacher waits, and points at nothing,
 //     because pointing could steer the child towards one picture;
-//   - a doing scene (make tens, touch and count) shows "pointing" or "encouraging";
+//   - a doing scene (make tens, touch and count, and since G5.1A tap to count, tap the digits,
+//     build the number) shows "pointing" or "encouraging"; the first scene still welcomes;
 //   - any other scene shows "explaining", or "pointing" when the picture is doing something to
 //     look at (it counts, moves or lights up part of the picture);
 //   - later questions have no pose.
@@ -21,6 +22,8 @@ const POSES = ["welcoming", "pointing", "thinking", "explaining", "encouraging",
 /** The lesson's own response frames and their fixed poses. "right" follows the child's right
  * answer during teaching (never in the later questions); "help" is the simpler picture after a
  * first wrong answer; "reveal" explains why after a second. */
+const DOING = ["makeTens", "tapEach", "tapCount", "tapDigits", "build"];
+
 const RESPONSE_POSES = { right: "celebrating", help: "encouraging", reveal: "explaining" };
 
 const active = (m) => Boolean(m && (m.count || m.anim || m.light));
@@ -38,7 +41,7 @@ function checkPoses(lesson) {
     if (kind !== "finish" && p === "celebrating") problems.push(`${where}: celebrating only at the finish or after a right answer`);
     if (kind === "ask" && p !== "thinking") problems.push(`${where}: a question shows thinking, never a gesture towards an answer`);
     if (kind !== "ask" && p === "thinking") problems.push(`${where}: thinking is for questions`);
-    if ((kind === "makeTens" || kind === "tapEach") && !["pointing", "encouraging"].includes(p))
+    if (n > 0 && DOING.includes(kind) && !["pointing", "encouraging"].includes(p))
       problems.push(`${where}: a doing scene points or encourages`);
     if (kind === "next" && n > 0 && !["explaining", "pointing"].includes(p))
       problems.push(`${where}: a teaching scene explains or points`);

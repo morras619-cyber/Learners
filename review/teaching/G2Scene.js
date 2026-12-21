@@ -10,6 +10,12 @@
 // authored lesson frame. `pose={null}` shows the neutral portrait: the player passes null for
 // the later questions, so no expression or gesture can hint at an answer. Pose changes are
 // immediate (no movement), so reduced motion needs nothing different.
+//
+// G5.1A: `event` is the authorised presentation event (presentation-events.cjs) and
+// `motionAsset` an approved motion asset for it, if Astra's assets have been approved. The asset
+// is drawn in the same slot over the still pose; without one (today, and always with reduced
+// motion) the still pose shows. This file draws no animation of its own. The neutral portrait
+// is now drawn at the same head size as the poses (founder decision), resting on the desk.
 import React, { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
@@ -23,6 +29,8 @@ const ART = {
   logo: require("./assets/brand/Wraggies-Wordmark.png"),
 };
 const FRAME_SIZE = { w: 760, h: 366 };
+/** Where the neutral portrait sits in the teacher's slot (fractions of the slot). */
+export const NEUTRAL = { left: 0.02, w: 0.96, h: 0.92 };
 const CREAM = "#fff6e2";
 const INK = "#093f3b";
 
@@ -72,7 +80,7 @@ function Frame({ w, h, b }) {
 
 /** Six poses stacked in one slot, only the current one visible, so changing pose never moves
  * the teacher or waits for a picture to load. */
-function Teacher({ teacher, pose, box }) {
+function Teacher({ teacher, pose, box, event, motionAsset }) {
   const art = teacherArt[teacher] ?? teacherArt.lion;
   const neutral = !POSES.includes(pose);
   return (
@@ -84,22 +92,27 @@ function Teacher({ teacher, pose, box }) {
       testID="teacher"
       style={{ position: "absolute", left: box.x, top: box.y, width: box.w, height: box.h }}
     >
+      {event && <View testID={`teacher-event-${event}`} />}
       {POSES.map((p) => (
         <Image key={p} source={art[p]} resizeMode="contain" testID={p === pose ? `pose-${p}` : undefined} style={{ position: "absolute", left: 0, top: 0, width: box.w, height: box.h, opacity: p === pose ? 1 : 0 }} />
       ))}
-      {/* The neutral model is a head-and-shoulders portrait: drawn a little smaller and resting
-          on the desk, so the face stays where the posed face is. */}
+      {/* The neutral model is a head-and-shoulders portrait. G5.1A (founder): drawn so the head
+          is the same size as in the poses (measured on the lion: 0.96 of the slot's width), and
+          resting on the desk like them. */}
       <Image
         source={art.neutral}
         resizeMode="contain"
         testID={neutral ? "pose-neutral" : undefined}
-        style={{ position: "absolute", left: box.w * 0.11, width: box.w * 0.78, bottom: 0, height: box.h * 0.74, opacity: neutral ? 1 : 0 }}
+        style={{ position: "absolute", left: box.w * NEUTRAL.left, width: box.w * NEUTRAL.w, bottom: 0, height: box.h * NEUTRAL.h, opacity: neutral ? 1 : 0 }}
       />
+      {motionAsset && (
+        <Image key={String(event)} source={motionAsset.source} resizeMode="contain" testID={`motion-${event}`} style={{ position: "absolute", left: 0, top: 0, width: box.w, height: box.h }} />
+      )}
     </View>
   );
 }
 
-export default function G2Scene({ teacher = "lion", pose, say, onSound, onExit, locale, children }) {
+export default function G2Scene({ teacher = "lion", pose, event, motionAsset, say, onSound, onExit, locale, children }) {
   const [screen, setScreen] = useState(null);
   const view = screen ? viewFor(screen.w, screen.h) : "phone-portrait";
   const g = geometry(view, teacher);
@@ -128,7 +141,7 @@ export default function G2Scene({ teacher = "lion", pose, say, onSound, onExit, 
           <View style={[s.abs, box(g.lip), s.lip]}>
             <Image source={ART.wood} resizeMode="cover" style={{ position: "absolute", left: 0, top: 0, width: g.lip.w, height: g.lip.h }} />
           </View>
-          <Teacher teacher={teacher} pose={pose} box={g.hero} />
+          <Teacher teacher={teacher} pose={pose} box={g.hero} event={event} motionAsset={motionAsset} />
           <Image source={ART.logo} resizeMode="contain" style={[s.abs, box(g.logo)]} accessibilityLabel="Wraggies" />
           {onExit && (
             <Pressable onPress={onExit} accessibilityRole="button" accessibilityLabel={af ? "Maak toe" : "Close"} testID="exit" style={[s.abs, box(g.exit), s.round, s.cream]}>

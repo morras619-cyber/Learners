@@ -27,6 +27,8 @@ const query = () => {
     index: Number(q.get("i") ?? 0) || 0,
     d1: q.get("d1") === "1",
     d2: q.get("d2") === "1",
+    // G5.1A: a fixed answer-card order for screenshots and walks (otherwise shuffled per attempt).
+    seed: q.get("seed") ?? undefined,
   };
 };
 
@@ -40,6 +42,8 @@ export function Review() {
   // MIF3.3: D2 (Grade 6 decimals) uses the same review screen; d1 holds "d1", "d2" or false.
   const [d1, setD1] = useState(start.d2 ? "d2" : start.d1 ? "d1" : false);
   const [d1Run, setD1Run] = useState(0);
+  // G5.1A: true while a child screen (a D1 lesson or the later questions) is showing.
+  const [childScreen, setChildScreen] = useState(false);
   const t = (en, af) => (locale === "en" ? en : af);
   const lesson = walks.lessons.find((l) => l.key === pick?.key);
   const frames = lesson?.[locale][pick.route];
@@ -68,6 +72,7 @@ export function Review() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
+        {!(d1 && childScreen) && (
         <View style={s.bar}>
           <Text style={s.title} numberOfLines={1}>
             {d1 === "d2"
@@ -95,8 +100,18 @@ export function Review() {
               "menu",
             )}
         </View>
+        )}
         {d1 ? (
-          <D1Review key={`${d1}-${d1Run}`} demo={d1} locale={locale} t={t} buddy={buddies[animal]} />
+          <D1Review
+            key={`${d1}-${d1Run}`}
+            demo={d1}
+            locale={locale}
+            t={t}
+            buddy={buddies[animal]}
+            seed={start.seed}
+            // D1 only: D2 keeps the earlier look, and its review bar, while it is a draft.
+            onChildScreen={d1 === "d1" ? setChildScreen : undefined}
+          />
         ) : !current ? (
           <ScrollView contentContainerStyle={s.menu}>
             <Pressable

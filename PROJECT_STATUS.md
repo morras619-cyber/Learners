@@ -173,6 +173,20 @@ content, MTL boundary and Brain. Two small additions to the design modules, each
 tens). `scripts/review/g5-d1.test.ts` checks poses, no cues in later questions, the 60 pose pictures
 and that every D1 picture, answer card and number pad fits in each format. Reviewed by the UX and assessment reviewers (no answer cue found in the later questions; their fixes made and tested: 48 px back button, cream Next button, room for the frame leaf, keypad 1-9 then 0, the teacher pose from one tested function, still pictures in both player paths, one-answer wording in the reviewer panel). Open questions 231-241.
 
+**G5.1A child interaction refinement (21 December 2026; review player only, D1 still draft, MIF2
+frozen and inactive):** audited D1 against the founder's nine requirements, then changed only what
+was missing. Lessons A and B are now child-led: the child taps to count (blocks or jumps light one
+by one, faint until counted), taps the tens and ones digits to see what each stands for, and builds
+35 or 24 with +10, +1 and undo keys. A has 10 screens (was 16), B 10 (was 15), C 8; no A or B screen
+is watch-only. Phase signs show "I show you", "Together", "Your turn" and, in the later questions,
+"On your own". Founder decisions made: ones-digit meaning questions added; answer cards shuffled per
+attempt with the shown order recorded (marking unchanged); "Tap the blocks." without the hand; no
+tick in independent questions (the pad's OK key is an arrow); neutral teacher drawn at pose size;
+review bar hidden on child screens. Astra's motion assets plug in through
+`review/teaching/presentation-events.cjs` (registry empty; never in independent questions unless
+marked assessment-safe; never with reduced motion). The frozen `TeachingScene.js` was not touched:
+the hook lives in the D1 G2 player. The Brain and marking stay the only assessment authorities.
+`scripts/review/g51a-d1.test.ts` checks the audit points. Open questions 231-247.
 **G4.2 number lines (21 December 2026; draft design standard, not yet used by the app):** one
 reusable number line for every grade (`docs/design/intelligent-teaching/number-lines/`): exact
 values on a fixed grid (equal differences always equal lengths, off-grid values refused), ticks and

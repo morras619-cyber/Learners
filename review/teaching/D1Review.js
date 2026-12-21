@@ -3,7 +3,7 @@
 // questions on your own, followed by a short note for the reviewer only. The data (d1.json,
 // journeys.json) holds the answers, so this screen is never part of a learner build. Nothing is
 // stored or sent.
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Image, View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
 import D1Child from "./D1Child";
 import { TEACHERS, teacherArt } from "./teacherAssets";
@@ -64,7 +64,7 @@ const DECISION = {
   "call-adult": ["Call in a parent or teacher", "Roep ’n ouer of onderwyser in"],
 };
 
-export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
+export default function D1Review({ locale, t, buddy, start, demo = "d1", onChildScreen, seed }) {
   // G5.1: the mascot the child chose becomes their teacher in every D1 lesson (review: chosen
   // here, standing in for the child's own earlier choice). D2 keeps the earlier look.
   const g2 = demo === "d1";
@@ -77,6 +77,12 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
   const lesson = d1.lessons.find((l) => l.lessonId === view.lessonId);
   const data = lesson?.[locale];
   const open = (lessonId) => setView({ screen: "lesson", lessonId, run: Date.now() });
+  // G5.1A (founder): the review tools are not part of the child's screen. While a lesson or the
+  // later questions are on screen the review bar is hidden; the close button returns here.
+  const child = (view.screen === "lesson" || view.screen === "later") && Boolean(data);
+  useEffect(() => {
+    onChildScreen?.(child);
+  }, [child, onChildScreen]);
 
   if (view.screen === "lesson" && data)
     return (
@@ -84,6 +90,7 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
         key={`${view.run}-${locale}`}
         data={data}
         mode="lesson"
+        seed={seed}
         buddy={buddy}
         locale={locale}
         g2={g2}
@@ -100,6 +107,7 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
         key={`${view.run}-${locale}-later`}
         data={data}
         mode="later"
+        seed={seed}
         buddy={buddy}
         locale={locale}
         g2={g2}

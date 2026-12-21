@@ -51,10 +51,10 @@ describe("G5.1 teacher poses", () => {
     expect(
       bad((l) => (l.scenes.find((s: Loose) => s.do.kind === "makeTens").pose = "explaining")),
     ).toMatch(/points or encourages/);
-    // "forty-six" shows only the number: nothing to point at.
-    expect(
-      bad((l) => (l.scenes.find((s: Loose) => s.id === "forty-six").pose = "pointing")),
-    ).toMatch(/something in the picture/);
+    // Lesson C "last" shows only the blocks and the number: nothing to point at.
+    const C = clone(lessons()[2]);
+    C.scenes.find((s: Loose) => s.id === "last").pose = "pointing";
+    expect(poses.checkPoses(C).join(" | ")).toMatch(/something in the picture/);
     expect(bad((l) => (l.scenes[2].pose = "waving"))).toMatch(/one of welcoming/);
     expect(bad((l) => (l.tasks[0].pose = "thinking"))).toMatch(/later questions have no pose/);
   });
@@ -113,7 +113,11 @@ describe("G5.1 teacher poses", () => {
         expect(s).not.toHaveProperty("anim");
         expect(s).not.toHaveProperty("sum");
         // Only a meaning question shows digits, and only the number it names.
-        if (t.form === "meaning") expect(t.q ?? t.say).toContain(t.show.digits.slice(0, 1));
+        // (G5.1A: a ".ones" question names the ones digit.)
+        if (t.form === "meaning")
+          expect(t.q ?? t.say).toContain(
+            t.id.endsWith(".ones") ? t.show.digits.slice(-1) : t.show.digits.slice(0, 1),
+          );
         else expect(t.show).not.toHaveProperty("digits");
       }
     // still() also drops a sum ("30 + 8") if a task ever has one.
@@ -190,6 +194,7 @@ describe("G5.1 pictures on the chalkboard", () => {
     makeTens?: boolean;
     tapEach?: boolean;
     later?: boolean;
+    states?: Loose[];
   }[] = [];
   for (const l of d.lessons) {
     for (const s of l.en.scenes) {
@@ -215,6 +220,29 @@ describe("G5.1 pictures on the chalkboard", () => {
           model: s.help.why,
         });
       }
+      // G5.1A: the fullest picture a child can build, at the cube size kept while building, and
+      // the digits once both have been tapped (with the "40 + 6" line).
+      if (s.kind === "build") {
+        const most = P.buildStates(s.target)[0];
+        const full =
+          s.show.kind === "line"
+            ? { ...s.show, big: Math.floor(s.show.end / 10), small: 0 }
+            : { ...s.show, ...most };
+        screens.push({
+          where: `${l.lessonId} ${s.id} built`,
+          kind: "other",
+          options: [],
+          model: full,
+          states: P.buildStates(s.target),
+        });
+      }
+      if (s.kind === "tapDigits")
+        screens.push({
+          where: `${l.lessonId} ${s.id} both`,
+          kind: "other",
+          options: [],
+          model: { ...s.show, light: "both", sum: true },
+        });
       if (s.after)
         screens.push({
           where: `${l.lessonId} ${s.id} after`,
@@ -243,14 +271,16 @@ describe("G5.1 pictures on the chalkboard", () => {
         // Back button 48 px (child minimum); the progress bar keeps clear of the frame's leaf
         // and still has room.
         if (B.top < 48) problems.push(`${sc.where}: top row ${B.top} px`);
-        if (I.w - B.top - Math.max(B.top, P.LEAF_W) < 120)
+        // G5.1A: the phase sign sits in the same row.
+        const sign = P.signSize(I.w, B.top);
+        if (I.w - B.top - Math.max(B.top, P.LEAF_W) - sign.w - 2 * P.SIGN_GAP < 120)
           problems.push(`${sc.where}: progress bar too short`);
         const box = B.picture;
         if (box.h < 60) problems.push(`${sc.where}: picture only ${Math.round(box.h)} px tall`);
         const m = sc.model;
         if (m.kind === "blocks") {
           const L = P.blockLayout(m, box, {
-            states: P.blockStates(m, sc.makeTens),
+            states: sc.states ?? P.blockStates(m, sc.makeTens),
             labels: !sc.later,
             interactive: sc.tapEach,
           });
@@ -262,6 +292,15 @@ describe("G5.1 pictures on the chalkboard", () => {
             for (const c of L.cubes)
               if (c.hit && (c.hit.w < 44 || c.hit.h < 44))
                 problems.push(`${sc.where}: tap area below 44 px`);
+            // G5.1A: everything stays inside the picture box, the "10 20 30" under the rods
+            // included (18 px text, 22 px tall), so nothing runs off the board.
+            for (const c of L.cubes)
+              if (c.y < box.y - 0.5 || c.y + L.box > box.y + box.h + 0.5)
+                problems.push(`${sc.where}: a cube outside the picture`);
+            if (!sc.later)
+              for (const r of L.rods)
+                if (r.labelY + 22 > box.y + box.h + 0.5)
+                  problems.push(`${sc.where}: rod label below the picture`);
           }
         }
         if (m.kind === "line") {

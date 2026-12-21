@@ -16,7 +16,7 @@ const GOLD = "#ffc339";
 const TURQ = "#3adad1";
 const SVG = { unit: P.cubeSvg(false), rod: P.cubeSvg(true) };
 
-function Cube({ x, y, size, inRod, motion, delay, label, labelBox }) {
+function Cube({ x, y, size, inRod, motion, delay, label, labelBox, faded }) {
   const [pos] = useState(() => new Animated.ValueXY({ x, y }));
   const [gold, setGold] = useState(inRod);
   useEffect(() => {
@@ -27,7 +27,7 @@ function Cube({ x, y, size, inRod, motion, delay, label, labelBox }) {
     return () => clearTimeout(t);
   }, [pos, x, y, inRod, motion, delay]);
   return (
-    <Animated.View pointerEvents="none" style={{ position: "absolute", left: pos.x, top: pos.y, width: size, height: size }}>
+    <Animated.View pointerEvents="none" style={{ position: "absolute", left: pos.x, top: pos.y, width: size, height: size, opacity: faded ? 0.28 : 1 }}>
       <SvgXml xml={gold ? SVG.rod : SVG.unit} width={size} height={size} />
       {label != null && (
         <Text
@@ -71,8 +71,10 @@ const ring = (b, pad, extra = {}) => ({
  * One blocks picture. `states` are the counts the scene passes through (one cube size for all).
  * plan/step: a demonstration counting ones, tens, or on from the tens. tapOrder/onTapCube:
  * touch-counting. hint: outline the next ten to make. labels: numbers under the rods.
+ * ghost (G5.1A, the child counts by tapping): the ones not yet counted are drawn faint instead
+ * of hidden, so the child sees what there is to count, and each tap brings the next one in.
  */
-export function BlocksG4({ m, W, H, step = 0, plan, motion, tapOrder, onTapCube, labels = true, hint, states }) {
+export function BlocksG4({ m, W, H, step = 0, plan, motion, tapOrder, onTapCube, labels = true, hint, states, ghost }) {
   const L = useMemo(() => P.blockLayout(m, { x: 0, y: 0, w: W, h: H }, { states, labels, interactive: !!onTapCube }), [m, W, H, states, labels, onTapCube]);
   if (!L) return null;
   const s = L.scale;
@@ -99,7 +101,7 @@ export function BlocksG4({ m, W, H, step = 0, plan, motion, tapOrder, onTapCube,
       {glowOnes && unitGroup && <View pointerEvents="none" style={ring(unitGroup, 2)} />}
       {L.order.map((i) => {
         const c = L.cubes[i];
-        if (!shown(c)) return null;
+        if (!shown(c) && !ghost) return null;
         return (
           <Cube
             key={i}
@@ -111,6 +113,7 @@ export function BlocksG4({ m, W, H, step = 0, plan, motion, tapOrder, onTapCube,
             delay={c.rod != null ? (9 - c.row) * 40 : 0}
             label={labelOf(c)}
             labelBox={face}
+            faded={!shown(c)}
           />
         );
       })}
@@ -182,24 +185,49 @@ export function LineG4({ m, W, H, step = 0, plan, motion, fontPx, locale }) {
 
 /** The number written large in chalk (G2 ".number"), with a gold bar under the tens digit and
  * a turquoise bar under the ones digit when that place is lit: position and bar, not colour
- * alone. */
-export function ChalkDigits({ m, size = 64 }) {
+ * alone. G5.1A: with onTapDigit each digit of a two-digit number is a button (at least 48 px),
+ * outlined in dashed chalk until it has been tapped. */
+export function ChalkDigits({ m, size = 64, onTapDigit, tapped = [], locale }) {
   const ds = m.digits.split("");
   const place = (i) => (ds.length === 2 ? (i === 0 ? "tens" : "ones") : "ones");
   const lit = (i) => ds.length === 2 && (m.light === "both" || m.light === place(i));
   const colour = (i) => (place(i) === "tens" ? GOLD : TURQ);
   return (
-    <View style={{ alignItems: "center", marginBottom: 4 }}>
+    // G5.1A: "46 = 40 + 6" on one line, so the picture below keeps its room.
+    <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10, marginBottom: 4 }}>
       <View style={{ flexDirection: "row", gap: 2 }} testID="digits">
-        {ds.map((d, i) => (
-          <View key={i} style={{ alignItems: "center" }}>
-            <Text style={{ fontFamily: "PatrickHand", fontSize: size, lineHeight: size * 1.05, color: lit(i) ? colour(i) : CHALK }}>{d}</Text>
-            <View style={{ height: 5, width: size * 0.42, borderRadius: 3, backgroundColor: lit(i) ? colour(i) : "transparent" }} />
-          </View>
-        ))}
+        {ds.map((d, i) => {
+          const body = (
+            <>
+              <Text style={{ fontFamily: "PatrickHand", fontSize: size, lineHeight: size * 1.05, color: lit(i) ? colour(i) : CHALK }}>{d}</Text>
+              <View style={{ height: 5, width: size * 0.42, borderRadius: 3, backgroundColor: lit(i) ? colour(i) : "transparent" }} />
+            </>
+          );
+          if (!(onTapDigit && ds.length === 2)) return (
+            <View key={i} style={{ alignItems: "center" }}>
+              {body}
+            </View>
+          );
+          const p = place(i);
+          const name = locale === "af" ? (p === "tens" ? `Tiene-syfer ${d}` : `Ene-syfer ${d}`) : p === "tens" ? `Tens digit ${d}` : `Ones digit ${d}`;
+          return (
+            <Pressable
+              key={i}
+              testID={`digit-${p}`}
+              accessibilityRole="button"
+              accessibilityLabel={name}
+              onPress={() => onTapDigit(p)}
+              hitSlop={6}
+              style={{ alignItems: "center", justifyContent: "center", minWidth: 48, minHeight: 48, paddingHorizontal: 4, borderRadius: 12, borderWidth: 2, borderStyle: "dashed", borderColor: tapped.includes(p) ? "transparent" : "rgba(255,249,223,0.6)" }}
+            >
+              {body}
+            </Pressable>
+          );
+        })}
       </View>
       {m.sum && (
-        <Text style={{ fontFamily: "PatrickHand", fontSize: size * 0.5, color: CHALK, marginTop: 2 }}>
+        <Text testID="sum" style={{ fontFamily: "PatrickHand", fontSize: size * 0.62, color: CHALK }}>
+          {"=  "}
           <Text style={{ color: GOLD }}>{Number(m.digits) - (Number(m.digits) % 10)}</Text>
           {"  +  "}
           <Text style={{ color: TURQ }}>{Number(m.digits) % 10}</Text>
