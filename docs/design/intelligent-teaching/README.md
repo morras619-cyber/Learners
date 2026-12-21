@@ -105,3 +105,5 @@ sha256sum -c G4.1/SHA256SUMS
 [Approved A1.9 Fox motion study](A1.9/README.md)
 
 [Approved A1.10 Rabbit motion study](A1.10/README.md)
+
+[Approved A1.11 Penguin](A1.11/README.md) · [Consolidated Living Mascot Library for Claude](A1.12/README.md)
