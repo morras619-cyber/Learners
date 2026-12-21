@@ -89,3 +89,5 @@ sha256sum -c G4.1/SHA256SUMS
 ```
 
 [Approved A1.2 living mascot framework and review checks](A1.2/README.md)
+
+[Approved A1.3 Elephant motion study](A1.3/README.md)
