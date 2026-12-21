@@ -65,3 +65,7 @@ The check compares every RGB pixel, verifies the instruction, labels, unique uni
 For each graphics change, present all five formats together against this set and the [cross-format device matrix](../home/README.md). Preserve the original captures in Git. Document intentional differences and seek founder approval for replacements. Recheck EN and AF, larger text, both rotation directions, split windows, reduced motion, contrast, keyboard, mouse, VoiceOver and TalkBack. Physical-device testing and teacher review remain open. The captures establish visual approval only.
 
 G3 remains a separate review of six poses across ten mascots. G4 remains a separate mathematical graphics library. Neither production task begins with this archive.
+
+## G3.1 · Founder-approved teacher poses
+
+Use the [six rhino poses and character guidance](teachers/README.md) for all nine remaining teachers. The approval covers static artwork. Keep the learner’s own companion and use the placement checks before integration.

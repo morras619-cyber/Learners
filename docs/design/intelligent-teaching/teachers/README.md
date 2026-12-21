@@ -1,0 +1,53 @@
+# G3.1 · Wraggies mascot teachers
+
+The founder approved all six static rhino poses as the gesture, expression and rendering reference for the nine remaining teachers. The [five G2 layouts](../README.md) remain the visual standard. Keep each teacher recognisable as the learner’s selected companion.
+
+[![Six approved rhino poses](rhino/Rhino.png)](rhino/Rhino.png)
+
+## Pose keys and visual intent
+
+Each link opens the original 1254 × 1254 transparent RGBA PNG. The existing G2 pointing file is the single source for both sets. The five other poses were generated using that illustration as the identity reference.
+
+| Pose key | What a child should see | Keep consistent across species |
+|---|---|---|
+| [welcoming](rhino/welcoming.png) | A friendly wave and eye contact | Open gesture beside the face, other limb at rest |
+| [pointing](../source/rhino-pointing.png) | Attention directed to the teaching surface | Gaze follows the gesture. Keep the target visible. |
+| [thinking](rhino/thinking.png) | A patient pause to think | Curious gaze, relaxed mouth and a quiet pose with no answer cue |
+| [explaining](rhino/explaining.png) | An invitation to look at an idea | Open presenting gesture and a gentle speaking expression |
+| [encouraging](rhino/encouraging.png) | Reassurance to keep trying | Small affirmative gesture, soft smile, no judgement |
+| [celebrating](rhino/celebrating.png) | A brief shared moment of delight | Lifted limbs and joyful expression within the usual silhouette |
+
+The pose keys describe visual intent. TeachingScene must take its cues from the authorised teaching frame. The mascot never decides correctness, mastery, rewards or progression. Avoid revealing an answer through gaze, expression, gesture, animation or read-aloud during predictions and independent assessments.
+
+## The remaining nine teachers
+
+Start with each character’s own [approved neutral model](../../../../mobile/assets/mascots/optimised) and its ID in [the mobile roster](../../../../mobile/previewProfile.cjs). Preserve its species, facial structure, proportions, colours, clothing, accessories and material finish. The rhino’s glasses, horn, hoodie, straps and fingers belong to this character. Match the lighting, depth and warmth across the cast.
+
+| Character IDs | Details to compare across all six poses |
+|---|---|
+| lion, fox, panda | Mane or ear outline, muzzle, eye markings, cheek width and paw placement |
+| elephant, giraffe, zebra | Trunk or muzzle shape, ear span, neck length and individual markings. Keep the desk contact and face clear. |
+| owl, penguin | Preserve body width and beak shape. Use wing or flipper gestures instead of adding fingers. |
+| rabbit | Preserve both ear tips, inner ear colour and head scale. Allow vertical clearance during celebration. |
+
+For each teacher, align the neutral and pointing views at the desk first. Compare the other poses at equal scale. Check that a smile does not inflate the cheeks or widen the torso. Trace each arm through its shoulder and cuff. Match fabric, seam, knit and lighting across the sleeve. Adapt gestures to the species. Keep hands, wings, ears and hair inside the available space. Never bake scenery, desk, text, counters or effects into the character PNG.
+
+Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The nine additional sets, animation and production integration are still pending.
+
+## Placement for Claude
+
+[![Approved phone review showing all six poses](rhino/Phone.png)](rhino/Phone.png)
+
+The phone sheet repeats one instruction to isolate pose differences. It is a visual comparison, not an authored sequence. Keep pose changes anchored to the desk. Use a stable slot and uniform scale so the character does not jump when its expression changes.
+
+In a Chromium overlay check, the original portrait offsets put some opaque pixels at the phone edge and the wave near the tablet bubble. The following **proposed integration offsets** cleared the checks without changing the approved captures. Coordinates are CSS pixels relative to the G2 artboard. Adapt them to safe bounds and actual text measurements.
+
+| G2 viewport | Placement tested with all six poses |
+|---|---|
+| 390 × 844 phone | Character left 0, top 63, square 213. Bubble left 204, top 76, width 176. Tail bottom 42. |
+| 768 × 1024 tablet | Character left 55, top 53, square 322. Retain G2 bubble. |
+| Both landscape layouts and desktop | Retain the respective G2 placements. |
+
+The check sampled character pixels at alpha 128 or higher against the viewport and the rectangular bounds of the logo, bubble, audio control, exit and board. All 30 combinations passed with the proposed placements. Check the bubble tail, soft edges and moving gestures visually on physical devices before release. The test did not establish animation quality, bilingual fit or device acceptance.
+
+From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify the six masters and both comparison sheets.
