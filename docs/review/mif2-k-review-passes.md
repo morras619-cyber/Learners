@@ -100,3 +100,30 @@ It checks that the material is internally consistent, mathematically right and f
 documents. It cannot show that any difficulty exists in South African classrooms, how common it is,
 or that any question or teaching approach works with children. Only teachers, and later a consented
 pilot, can.
+
+## Founder review findings (21 December 2026) and how each ended
+
+The founder approved K0 to K3 as draft research and preparation, not teacher-validated content,
+and found six more issues in the catalogues. Each one is now fixed and has a test.
+
+| Finding                                                            | Fix                                                                                                                                                                                                                                                    | Test (`scripts/review/catalogues.test.ts`)                     |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| PV-002 said 31 one-cent coins make R31                             | The pattern now reads "31 R1 coins, with no R10 notes used".                                                                                                                                                                                           | (data fix; the money transfer steps were replaced, see below)  |
+| PV-002 assumed a slow answer means weak place value                | The question that needed answer speed was removed. A smaller hidden-picture question (2 bundles and 1 stick) now separates forgetting from counting in ones. "A slow answer is not evidence" is in doNotInfer.                                         | answer speed is never evidence                                 |
+| PV-003 taught and checked numbers past the Grade 2 bound           | The 102 items are withheld from learner use (Grade 2 bound 99 in the curriculum authority). New in-range choice question with 73, 703 and 37. Teaching, independent and transfer checks now stay within two-digit numbers. PV-003 is now experimental. | range test (withheld, not just a note); curriculum holds       |
+| PV-004 proposed invented temporary number names                    | Removed. The alternative is now a hundred chart: find the row (tens), then the place along it (ones), then write.                                                                                                                                      | no invented temporary number names                             |
+| PV-001's 30-bean tapping task had heavy counting and motor demands | The learner now chooses one of three pictures (3, 30 or 5 beans circled) instead of tapping 30 beans.                                                                                                                                                  | (data fix; the question still separates the rivals, as tested) |
+| Retention checks repeated familiar questions                       | All 12 retention checks now use a fresh example (new numbers and a new picture or context) about three weeks later.                                                                                                                                    | retention checks use fresh examples                            |
+
+Founder decisions applied at the same time:
+
+- CAPS/ATP differences are resolved by the existing curriculum authority, and unresolved items
+  are withheld (`data/curriculum/difficulties/catalogues/curriculum-holds.json`: 2 catalogue
+  questions and 7 frozen r2 probes, with the r2 files unchanged). Grade 2 money, which is not yet
+  in the authority, was replaced in three teaching steps, and a percentage transfer step was
+  replaced in DEC-006. Decimal number lines were replaced in two teaching alternatives because
+  their placement is unresolved.
+- Decimal answers are accepted with a comma or a point when they can only be read one way. Every
+  accepted comma form now lists its point twin, and ambiguous forms such as 1,250 are refused.
+- No response-time data. Teacher recruitment deferred. The two frozen r2 shortcomings stay as
+  unresolved findings.

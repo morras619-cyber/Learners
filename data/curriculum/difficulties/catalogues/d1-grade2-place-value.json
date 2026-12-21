@@ -73,24 +73,24 @@
           "key": "answers-other-question",
           "kind": "task",
           "explanation": "knows the value but answers 'which digit is it?'",
-          "separatedBy": ["k1-pv-beans-ungrouped"]
+          "separatedBy": ["k1-pv-beans-choose"]
         },
         {
           "key": "rote-label",
           "kind": "conceptual",
-          "explanation": "can name 'the tens place' by rote: gives 40 for the digit question but still taps 3 beans, so a right answer can hide the difficulty (the beans question then shows it)",
+          "explanation": "can name 'the tens place' by rote: gives 40 for the digit question but still chooses the 3 circled beans, so a right answer can hide the difficulty (the beans question then shows it)",
           "separatedBy": ["k1-pv-digit-worth"]
         },
         {
           "key": "slip",
           "kind": "isolated-error",
           "explanation": "a one-off slip",
-          "separatedBy": ["k1-pv-beans-ungrouped", "k1-pv-tens-ones-sum"]
+          "separatedBy": ["k1-pv-beans-choose", "k1-pv-tens-ones-sum"]
         },
         {
           "key": "counting-load",
           "kind": "task",
-          "explanation": "understands the 3 means 30 but loses count while tapping 30 beans",
+          "explanation": "understands the 3 means 30 but loses track of a large set of objects",
           "separatedBy": ["k1-pv-digit-worth"]
         }
       ],
@@ -132,24 +132,24 @@
           "accept": ["40", "4 tens", "forty", "veertig", "4 tiene"]
         },
         {
-          "id": "k1-pv-beans-ungrouped",
+          "id": "k1-pv-beans-choose",
           "grade": 2,
           "fromTerm": 2,
           "form": "tap",
           "languageLoad": "low",
-          "en": "(Picture: 35 beans, scattered, not in groups.) Tap the beans for the 3 in 35.",
-          "af": "(Prent: 35 boontjies, verspreid, nie in groepe nie.) Tik die boontjies vir die 3 in 35.",
-          "answer": "any 30 beans",
+          "en": "(Picture: 35 beans, scattered. Three copies of it: in one, 3 beans are circled; in one, 30 beans; in one, 5 beans.) Which picture shows what the 3 in 35 stands for?",
+          "af": "(Prent: 35 boontjies, verspreid. Drie kopieë daarvan: in een is 3 boontjies omkring; in een 30 boontjies; in een 5 boontjies.) Watter prent wys waarvoor die 3 in 35 staan?",
+          "answer": "30 beans circled",
           "purpose": "distinguishing",
           "draft": true,
-          "basis": "Tapping 30 of 35 beans is a heavy counting and motor load for Grade 2: teacher review.",
+          "basis": "Replaces a task where the learner tapped 30 of 35 beans, which added heavy counting and motor demands (founder review, 21 December 2026). The learner now only chooses. Three choices: a guess is right a third of the time, so one tap never establishes anything.",
           "predicts": {
-            "PV-001": "3 beans",
+            "PV-001": "3 beans circled",
             "vocabulary": "any",
-            "answers-other-question": "30 beans",
-            "rote-label": "3 beans",
-            "slip": "30 beans",
-            "counting-load": "any (miscounts)"
+            "answers-other-question": "30 beans circled",
+            "rote-label": "3 beans circled",
+            "slip": "30 beans circled",
+            "counting-load": "30 beans circled"
           }
         },
         {
@@ -199,12 +199,12 @@
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
-          "approach": "The same kind of question about three weeks later.",
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
           "basis": "Ross & Sunflower 1995 used a delayed post-test after 3 months.",
           "validation": "proposed-not-tested"
         },
         "transferCheck": {
-          "approach": "Use the idea in a new task: 'What is 10 more than 46?' and a money version (4 R10 notes and 6 R1 coins).",
+          "approach": "Use the idea in a new task: 'What is 10 more than 46?', and 46 sticks packed into bundles of ten (how many bundles, how many loose?).",
           "validation": "proposed-not-tested"
         }
       },
@@ -268,7 +268,7 @@
       "responsePatterns": [
         {
           "question": "(4 bundles of ten and 8 loose sticks) How many sticks?",
-          "typicalAnswer": "48, but only after counting every stick one by one"
+          "typicalAnswer": "48, reached by counting every stick one by one (a teacher can see this; the app sees only the answer)"
         },
         {
           "question": "What is 10 more than 19?",
@@ -276,7 +276,7 @@
         },
         {
           "question": "Make R31 with R10 notes and R1 coins",
-          "typicalAnswer": "31 one-cent coins"
+          "typicalAnswer": "31 R1 coins, with no R10 notes used"
         }
       ],
       "competingExplanations": [
@@ -302,8 +302,7 @@
           "key": "working-memory",
           "kind": "task",
           "explanation": "forgets what was shown once it is covered",
-          "separatedBy": [],
-          "separatedHow": "by the same question with the picture in view: a learner who uses tens answers at once, one who counts in ones takes long (needs response time, open question 259)"
+          "separatedBy": ["k1-pv-hidden-small"]
         }
       ],
       "prerequisites": [
@@ -340,25 +339,25 @@
           "accept": ["43"]
         },
         {
-          "id": "k1-pv-one-more-bundle",
+          "id": "k1-pv-hidden-small",
           "grade": 2,
           "fromTerm": 2,
           "form": "constructed",
           "languageLoad": "low",
-          "en": "(Picture: 3 bundles of ten and 3 loose sticks; one more bundle is added. The picture stays in view.) How many sticks now?",
-          "af": "(Prent: 3 bondels van tien en 3 los stokkies; nog een bondel word bygesit. Die prent bly sigbaar.) Hoeveel stokkies is daar nou?",
-          "answer": "43",
+          "en": "(Picture: 2 bundles of ten and 1 loose stick, shown for 3 seconds, then covered.) How many sticks were there?",
+          "af": "(Prent: 2 bondels van tien en 1 los stokkie, 3 sekondes lank gewys, dan toegemaak.) Hoeveel stokkies was daar?",
+          "answer": "21",
           "purpose": "distinguishing",
           "draft": true,
+          "basis": "Three objects to remember instead of seven, so forgetting is much less likely; 21 sticks still cannot be counted one by one in 3 seconds. Replaces a question that only worked if answer speed was recorded (founder decision, 21 December 2026: no response-time data). Draft: teacher review.",
           "predicts": {
-            "PV-002": "43, slowly, counted in ones",
-            "FLU-001": "43",
-            "task-format": "43",
-            "caution": "43",
-            "working-memory": "43"
+            "PV-002": "wrong",
+            "FLU-001": "21",
+            "task-format": "21",
+            "caution": "21",
+            "working-memory": "21"
           },
-          "basis": "With the picture in view a learner can count in ones and be right: this question only separates explanations if response time is recorded (open question 259).",
-          "accept": ["43"]
+          "accept": ["21"]
         },
         {
           "id": "k1-pv-ten-more",
@@ -402,11 +401,11 @@
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
-          "approach": "The same kind of question about three weeks later.",
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
           "validation": "proposed-not-tested"
         },
         "transferCheck": {
-          "approach": "Money: make R34 with R10 notes and R1 coins only.",
+          "approach": "Packing: 34 eggs go into boxes of 10. How many full boxes, and how many eggs are left over?",
           "validation": "proposed-not-tested"
         }
       },
@@ -445,12 +444,14 @@
         }
       ],
       "limitations": [
-        "The app sees answers, not how they were reached. Without hidden or timed questions, this difficulty is mostly invisible to it.",
+        "The app sees answers, not how they were reached. Without the hidden-picture questions, this difficulty is mostly invisible to it.",
+        "Answer speed is not recorded and is never treated as evidence of understanding (founder decision, 21 December 2026). Whether an observable strategy (for example tapping each stick rather than each bundle in an interactive picture) could show counting in ones is being investigated; nothing is built.",
         "No retention or transfer data found."
       ],
       "doNotInfer": [
+        "One answer never establishes this difficulty.",
         "A right answer does not show that tens were used.",
-        "One slow answer is not evidence: young learners often check by counting."
+        "A slow answer is not evidence of weak place-value understanding: young learners often check by counting, and speed is not recorded."
       ]
     },
     {
@@ -462,7 +463,7 @@
       },
       "status": "draft",
       "teacherReview": "not-reviewed",
-      "evidenceTier": "research-supported",
+      "evidenceTier": "experimental-hypothesis",
       "curriculumNamed": true,
       "scope": "universal",
       "scopeNote": "Observed across languages. CAPS and KABV both name it for Grade 2.",
@@ -482,14 +483,14 @@
         {
           "key": "developmental-step",
           "kind": "development",
-          "explanation": "a normal, passing step in learning to write numbers above 100",
-          "separatedBy": ["k1-pv-choose-written"],
+          "explanation": "a normal, passing step in learning to write numbers",
+          "separatedBy": ["k1-pv-choose-73"],
           "separatedHow": "also over time: a step fades with teaching and practice; a difficulty lasts"
         },
         {
           "key": "not-yet-taught",
           "kind": "curriculum",
-          "explanation": "numbers above 100 not yet taught in writing (ATP writes names only to 100 in Grade 2)",
+          "explanation": "the number has not yet been taught in writing (numbers past 100 are above the Grade 2 bound and withheld)",
           "separatedBy": [],
           "separatedHow": "from the term and the teacher's record of what has been taught, not from the learner's answers"
         },
@@ -497,7 +498,7 @@
           "key": "slip",
           "kind": "isolated-error",
           "explanation": "a hearing or attention slip",
-          "separatedBy": ["k1-pv-choose-written"]
+          "separatedBy": ["k1-pv-choose-73"]
         },
         {
           "key": "PV-001",
@@ -559,7 +560,32 @@
             "PV-001": "any"
           },
           "rangeNote": "CAPS FP p.251 (Grade 2 Term 2, number symbols 0-150) names this exact error ('They might write 1002'), but the ATP writes number symbols and names only to 100: CAPS and ATP disagree (open question 260).",
-          "accept": ["102"]
+          "accept": ["102"],
+          "withheld": "Withheld from learner use: above the Grade 2 number bound of 99 in the existing curriculum authority (src/curriculum/numeric-registry.ts, CRA5C), and the CAPS/ATP difference on writing numbers past 100 is unresolved (open question 260). Kept for teacher review only."
+        },
+        {
+          "id": "k1-pv-choose-73",
+          "grade": 2,
+          "fromTerm": 3,
+          "form": "tap",
+          "languageLoad": "medium",
+          "en": "(Read aloud.) Which is seventy-three? 73 / 703 / 37",
+          "af": "(Hardop gelees.) Watter een is drie-en-sewentig? 73 / 703 / 37",
+          "answer": "73",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "In-range replacement for the withheld 102 choice question (Grade 2 bound 99). Three choices: one tap never establishes anything.",
+          "predicts": {
+            "PV-003": "703",
+            "developmental-step": "73",
+            "not-yet-taught": "any",
+            "slip": "73",
+            "PV-001": "any"
+          },
+          "optionNotes": {
+            "703": "written as said (PV-003)",
+            "37": "digits reversed (PV-004 in Afrikaans; a slip in English)"
+          }
         },
         {
           "id": "k1-pv-choose-written",
@@ -584,7 +610,8 @@
           "optionNotes": {
             "12": "drops the zero placeholder (not registered: see notRegistered)",
             "1002": "written as said (PV-003)"
-          }
+          },
+          "withheld": "Withheld from learner use: above the Grade 2 number bound of 99 in the existing curriculum authority (src/curriculum/numeric-registry.ts, CRA5C), and the CAPS/ATP difference on writing numbers past 100 is unresolved (open question 260). Kept for teacher review only."
         },
         {
           "id": "k1-pv-build-73",
@@ -616,8 +643,8 @@
       ],
       "teaching": {
         "targeted": {
-          "approach": "A place-value chart and expanded notation (102 = 100 + 0 + 2), with the zero discussed; arrow cards that overlap 100 and 2.",
-          "basis": "r2 PV-001-T2; CAPS FP p.251",
+          "approach": "A place-value chart and expanded notation (73 = 70 + 3), with arrow cards that overlap 70 and 3 so the 0 of 70 is hidden under the 3.",
+          "basis": "r2 PV-001-T2; CAPS FP p.251 describes the same idea for 102",
           "validation": "proposed-not-tested"
         },
         "alternative": {
@@ -625,15 +652,15 @@
           "validation": "proposed-not-tested"
         },
         "independentCheck": {
-          "approach": "Write a new number between 100 and 110 from its name, on a later day, with no help.",
+          "approach": "Write a new two-digit number from its name, within the term's range, on a later day, with no help.",
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
-          "approach": "The same kind of question about three weeks later.",
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
           "validation": "proposed-not-tested"
         },
         "transferCheck": {
-          "approach": "Write a number name containing a zero-sounding gap in another range taught by then (e.g. 'sixty-eight', 'agt-en-sestig') on another day.",
+          "approach": "Work the other way on another day: write the number for 6 tens and 8 ones, then say it.",
           "validation": "proposed-not-tested"
         }
       },
@@ -664,15 +691,15 @@
         }
       ],
       "limitations": [
-        "The ATP has Grade 2 learners write number symbols and names only to 100 (Term 4), while CAPS has symbols to 200 and names this very error in its Grade 2 notes (FP p.251): numbers from 100 to 110 may not yet have been taught in writing.",
-        "No tested intervention found.",
-        "No evidence found for two-digit numbers (e.g. 304 for 34)."
+        "The three-digit form (1002 for 102) that CAPS FP p.251 names is above the Grade 2 bound of 99 in the existing curriculum authority; those questions are withheld (open question 260).",
+        "No evidence found for the two-digit form (703 for 73).",
+        "No tested intervention found."
       ],
       "doNotInfer": [
         "Expanded writing before it has been taught is not a difficulty.",
         "One expanded number is not evidence."
       ],
-      "tierNote": "Research describes writing numbers as they are said as a common, often temporary step in learning to write numbers. It is registered because CAPS names it (FP p.251, Grade 2 Term 2) and because a pattern that lasts after teaching matters. A teacher may judge it a normal step, not a difficulty."
+      "tierNote": "The research describes the three-digit form (1002 for 102). Those questions are above the Grade 2 bound of 99 and withheld, so only the two-digit form (703 for 73) can be asked. No evidence was found that the two-digit form occurs, so this entry is experimental until a teacher or published learner work shows it."
     },
     {
       "id": "PV-004",
@@ -809,16 +836,16 @@
           "validation": "proposed-not-tested"
         },
         "alternative": {
-          "approach": "Temporarily regular number names ('ten-seven', 'vier-tien-ses') alongside the standard names.",
-          "basis": "proposed by Hewitt & Alajmi 2023 (abstract); untested",
-          "validation": "described-in-research-not-tested-here"
+          "approach": "Hundred chart: find the number by its row first (the tens), then its place along the row (the ones), then write it, tens digit first.",
+          "basis": "Wraggies proposal; no study found. Replaces invented temporary number names ('ten-seven'), which are not used without stronger educational justification (founder, 21 December 2026).",
+          "validation": "proposed-not-tested"
         },
         "independentCheck": {
           "approach": "Dictation of new numbers on a later day, with no help.",
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
-          "approach": "The same kind of question about three weeks later.",
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
           "validation": "proposed-not-tested"
         },
         "transferCheck": {
@@ -872,7 +899,8 @@
         "No Afrikaans study found.",
         "No tested intervention found.",
         "Teachers may want English teens and Afrikaans inversion split into two entries; kept together here because the mechanism is the same, with the two patterns reported separately.",
-        "The questions need read-aloud audio, which the app does not have yet; read silently they become reading tasks."
+        "The questions need read-aloud audio, which the app does not have yet; read silently they become reading tasks.",
+        "Invented temporary number names (proposed by Hewitt & Alajmi 2023, abstract only) are not used: the justification is too weak (founder, 21 December 2026)."
       ],
       "doNotInfer": [
         "One reversed number is not evidence.",
@@ -993,7 +1021,8 @@
           "validation": "proposed-not-tested"
         },
         "alternative": {
-          "approach": "Money exchange: R34 as 3 R10 notes and 4 R1 coins, then 2 R10 notes and 14 R1 coins.",
+          "approach": "Two number-line routes to the same place: 10 + 10 + 10 + 4 and 10 + 10 + 14 both land on 34.",
+          "basis": "Wraggies proposal. Replaces a money exchange: Grade 2 money is not yet in the curriculum authority (numeric registry: 'Grade 2 money rows not extracted'), so it is not used.",
           "validation": "proposed-not-tested"
         },
         "independentCheck": {
@@ -1001,7 +1030,7 @@
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
-          "approach": "The same kind of question about three weeks later.",
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
           "validation": "proposed-not-tested"
         },
         "transferCheck": {
@@ -1085,10 +1114,10 @@
     "Larkin et al. 2025"
   ],
   "termRanges": {
-    "note": "Largest number a Grade 2 question may use, by the term it is first asked (ATP Grade 2 place value and number writing: 25, 50, 75, 99/100). A question above its range must say why in rangeNote.",
+    "note": "Largest number a Grade 2 question may use, by the term it is first asked (ATP Grade 2 place value and number writing: 25, 50, 75; Term 4 capped at 99, the Grade 2 bound in the existing curriculum authority, src/curriculum/numeric-registry.ts). A question above its range must be withheld from learner use and say why.",
     "1": 25,
     "2": 50,
     "3": 75,
-    "4": 100
+    "4": 99
   }
 }

@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { readTaxonomyR2 } from "@/teaching/difficulty/r2/taxonomy";
+import { resolveNumeric } from "@/curriculum/numeric-registry";
 
 const FILES = [
   "data/curriculum/difficulties/catalogues/d1-grade2-place-value.json",
@@ -39,6 +40,9 @@ const Question = z.object({
   predicts: z.record(z.string(), z.string()),
   accept: z.array(z.string().min(1)).optional(),
   rangeNote: z.string().optional(),
+  /** Founder, 21 December 2026: withheld from learner use until the curriculum authority allows it. */
+  withheld: z.string().min(20).optional(),
+  assessesNotation: z.boolean().optional(),
 });
 const Difficulty = z.object({
   id: z.string().regex(/^[A-Z]{2,4}-\d{3}$/),
@@ -191,7 +195,7 @@ describe.each(catalogues)("$file", ({ raw, data }) => {
           expect(q, `${d.id} / ${c.key}: question ${qid}`).toBeDefined();
           const a = q?.predicts[d.id];
           const b = q?.predicts[c.key];
-          return a !== undefined && b !== undefined && disjoint(a, b);
+          return a !== undefined && b !== undefined && !q?.withheld && disjoint(a, b);
         });
         expect(
           separates,
@@ -200,14 +204,14 @@ describe.each(catalogues)("$file", ({ raw, data }) => {
       }
   });
 
-  it("every difficulty has at least one diagnostic and one distinguishing question", () => {
+  it("every difficulty has at least one usable (not withheld) diagnostic and distinguishing question", () => {
     for (const d of data.difficulties) {
       expect(
-        d.questions.some((q) => q.purpose === "diagnostic"),
+        d.questions.some((q) => q.purpose === "diagnostic" && !q.withheld),
         d.id,
       ).toBe(true);
       expect(
-        d.questions.some((q) => q.purpose === "distinguishing"),
+        d.questions.some((q) => q.purpose === "distinguishing" && !q.withheld),
         d.id,
       ).toBe(true);
     }
@@ -232,7 +236,7 @@ describe.each(catalogues)("$file", ({ raw, data }) => {
         if (q.form === "constructed") expect(q.accept?.length, q.id).toBeGreaterThan(0);
   });
 
-  it("questions stay within the number range of the term they are first asked, or say why", () => {
+  it("questions stay within the number range of the term they are first asked, or are withheld from learners", () => {
     const ranges = (data as { termRanges?: Record<string, number> }).termRanges;
     if (!ranges) return;
     for (const d of data.difficulties)
@@ -241,7 +245,7 @@ describe.each(catalogues)("$file", ({ raw, data }) => {
         const numbers = `${q.en} ${q.answer}`.match(/\d+/g)?.map(Number) ?? [];
         const max = Math.max(0, ...numbers);
         if (max > ranges[String(fromTerm)])
-          expect(q.rangeNote, `${q.id}: ${max} in Term ${fromTerm}`).toBeDefined();
+          expect(q.withheld, `${q.id}: ${max} in Term ${fromTerm}`).toBeDefined();
       }
   });
 
@@ -252,12 +256,100 @@ describe.each(catalogues)("$file", ({ raw, data }) => {
           expect(q.en, q.id).toMatch(/(thir|four|fif|six|seven|eigh|nine)teen/);
   });
 
+  it("retention checks use fresh examples, never a repeat of familiar questions", () => {
+    for (const d of data.difficulties) {
+      const r = d.teaching.retentionCheck.approach;
+      expect(r, d.id).toMatch(/fresh|not seen/i);
+      expect(r, d.id).not.toMatch(/\bsame (kind of )?(question|item|sum)s?\b/i);
+    }
+  });
+
+  it("answer speed is never evidence (founder, 21 December 2026: no response-time data)", () => {
+    for (const d of data.difficulties)
+      for (const q of d.questions) {
+        const text = JSON.stringify(q.predicts) + (q as { basis?: string }).basis;
+        expect(text, q.id).not.toMatch(/slowly|response time|how long the answer/i);
+      }
+  });
+
+  it("no invented temporary number names are proposed", () => {
+    for (const d of data.difficulties)
+      for (const step of Object.values(d.teaching))
+        expect(step.approach, d.id).not.toMatch(/ten-seven|vier-tien|temporarily regular/i);
+  });
+
   it("every difficulty says one answer never establishes it", () => {
     for (const d of data.difficulties)
       expect(
         d.doNotInfer.some((s) => /never establishes|is not evidence/i.test(s)),
         d.id,
       ).toBe(true);
+  });
+});
+
+const holds = z
+  .object({
+    holds: z.array(
+      z.object({
+        item: z.string(),
+        kind: z.enum(["catalogue-question", "r2-probe"]),
+        reason: z.string().min(20),
+        openQuestion: z.number().int(),
+      }),
+    ),
+  })
+  .passthrough()
+  .parse(
+    JSON.parse(
+      readFileSync("data/curriculum/difficulties/catalogues/curriculum-holds.json", "utf8"),
+    ),
+  );
+
+describe("curriculum holds (founder decision 1, 21 December 2026)", () => {
+  const questions = catalogues.flatMap((c) => c.data.difficulties.flatMap((d) => d.questions));
+
+  it("the Grade 2 number bound comes from the existing curriculum authority", () => {
+    const r = resolveNumeric({
+      academicYear: 2027,
+      grade: 2,
+      skill: "whole_numbers",
+      operation: "comparing_ordering",
+    });
+    expect(r.status).toBe("bounded");
+    if (r.status === "bounded") expect(r.strictest.value).toBe(99);
+    const d1 = JSON.parse(catalogues[0].raw) as { termRanges: Record<string, number | string> };
+    const values = Object.values(d1.termRanges).filter((v): v is number => typeof v === "number");
+    expect(Math.max(...values)).toBe(99);
+  });
+
+  it("every withheld catalogue question is in the holds register, and the register names real items", () => {
+    const withheld = questions.filter((q) => q.withheld).map((q) => q.id);
+    const listed = holds.holds.filter((h) => h.kind === "catalogue-question").map((h) => h.item);
+    expect(new Set(withheld)).toEqual(new Set(listed));
+    for (const h of holds.holds.filter((x) => x.kind === "r2-probe"))
+      expect(r2Probes.has(h.item), h.item).toBe(true);
+  });
+});
+
+describe("decimal answers (founder decision 3, 21 December 2026)", () => {
+  it("every accepted comma answer also accepts its point twin, unless the question assesses notation", () => {
+    for (const c of catalogues)
+      for (const d of c.data.difficulties)
+        for (const q of d.questions) {
+          if (q.assessesNotation) continue;
+          for (const a of q.accept ?? []) {
+            const twin = a.replace(/(\d),(\d)/g, "$1.$2");
+            if (twin !== a) expect(q.accept, `${q.id}: ${a}`).toContain(twin);
+          }
+        }
+  });
+
+  it("no accepted answer is ambiguous between a decimal and a thousands separator", () => {
+    for (const c of catalogues)
+      for (const d of c.data.difficulties)
+        for (const q of d.questions)
+          for (const a of q.accept ?? [])
+            expect(a, q.id).not.toMatch(/(^|[^\d,.])\d{1,3}[,.]\d{3}(?![\d])/);
   });
 });
 

@@ -117,7 +117,7 @@ D1 Grade 2 place value (5 difficulties) and D2 Grade 6 decimals (7, of which 3 a
 experimental, with competing explanations, separating questions, teaching and its checks, sources
 and limitations. Checked by `scripts/review/catalogues.test.ts` and `teacher-packs.test.ts`. AI
 review is preparation, not teacher validation; no teacher has seen anything. MIF2 r2 is unchanged
-and frozen. Open questions 254-263; review record `docs/review/mif2-k-review-passes.md`.
+and frozen. Open questions 254-263; review record `docs/review/mif2-k-review-passes.md`. Founder, 21 December 2026: K0-K3 approved as draft research, not teacher-validated; decisions on 259-263 applied (curriculum authority governs, unresolved items withheld in `catalogues/curriculum-holds.json`; no response-time data; comma or point accepted; teacher recruitment deferred; the two r2 shortcomings stay unresolved). PV-003 is now experimental (only its two-digit form is within the Grade 2 bound). **K4.1 external evidence feasibility:** `docs/review/k4-1-external-evidence-feasibility.md` and `data/review/external-evidence/k4-1-evidence-register.json` (83 sources). No published source meets r2's evidence requirements, so no external r2 score is possible; real-learner cases exist mainly for DEC-001 to DEC-003 and PV-002. Stopped for founder review before K4.2 and D3. Open questions 264-267.
 
 **MIF3.1 (proposed 21 December 2026; experimental, inactive, nothing read by the app):** the
 intelligent teaching architecture, a library of 25 proposed teaching strategies across Grades 1-7
