@@ -31,3 +31,5 @@ release gates and Definition of Done, and record any outstanding limitations.
 ## Cross-format graphics
 
 For every graphical update follow [the universal responsive standard](docs/design/home/README.md) across phones, tablets and web, including both orientations.
+
+For teaching graphics and TeachingScene work, follow the [founder-approved Intelligent Teaching visual standard](docs/design/intelligent-teaching/README.md). Check all five formats together. The visual references confer no lesson, assessment or release authority.

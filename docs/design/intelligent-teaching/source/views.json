@@ -1,0 +1,77 @@
+{
+  "phone-portrait": {
+    "width": 390,
+    "height": 844,
+    "scale": 2,
+    "positions": [
+      28,
+      46,
+      239,
+      55,
+      188,
+      228,
+      70
+    ],
+    "fixedSvg": true
+  },
+  "phone-landscape": {
+    "width": 845,
+    "height": 390,
+    "scale": 3,
+    "positions": [
+      45,
+      50,
+      275,
+      62,
+      122,
+      143,
+      61
+    ],
+    "fixedSvg": false
+  },
+  "tablet-portrait": {
+    "width": 768,
+    "height": 1024,
+    "scale": 3,
+    "positions": [
+      74,
+      84,
+      463,
+      106,
+      204,
+      237,
+      104
+    ],
+    "fixedSvg": false
+  },
+  "tablet-landscape": {
+    "width": 1024,
+    "height": 768,
+    "scale": 3,
+    "positions": [
+      56,
+      70,
+      386,
+      86,
+      226,
+      265,
+      117
+    ],
+    "fixedSvg": false
+  },
+  "desktop": {
+    "width": 1280,
+    "height": 720,
+    "scale": 3,
+    "positions": [
+      76,
+      87,
+      478,
+      109,
+      211,
+      241,
+      108
+    ],
+    "fixedSvg": false
+  }
+}

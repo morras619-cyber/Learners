@@ -1,0 +1,123 @@
+main {
+  width: 768px;
+  height: 1024px;
+}
+.sky {
+  inset: -4px;
+  height: 400px;
+  background-position: center 55%;
+  filter: blur(2px) saturate(0.82);
+}
+.desk {
+  inset: 354px 0 0;
+  background:
+    linear-gradient(#54220266, transparent 12%),
+    center 45% / auto 110% url("{{wood.webp}}");
+}
+.lip {
+  top: 343px;
+  height: 54px;
+  background-size: 108% auto;
+  background-position: 50% 30%;
+  box-shadow:
+    inset 0 3px 3px #ffe09d,
+    inset 0 -4px 5px #67270655,
+    0 4px 6px #43160055;
+}
+.hero {
+  width: 322px;
+  top: 53px;
+  left: 63px;
+  filter: drop-shadow(0 6px 4px #34180166);
+}
+.logo {
+  width: 171px;
+  top: 13px;
+  left: 323px;
+}
+.exit {
+  top: 33px;
+  left: 32px;
+  width: 54px;
+  height: 54px;
+}
+.bubble {
+  left: 384px;
+  top: 119px;
+  width: 308px;
+  padding: 27px 22px 44px;
+  font-size: 32px;
+  min-height: 143px;
+  line-height: 1.17;
+  border-radius: 37px;
+}
+.bubble:before {
+  bottom: 27px;
+  left: -22px;
+  width: 36px;
+  height: 38px;
+}
+.sound {
+  bottom: -29px;
+  right: 25px;
+  width: 64px;
+  height: 64px;
+}
+.sound svg {
+  width: 37px;
+  height: 37px;
+}
+.slate {
+  left: 24px;
+  top: 388px;
+  width: 720px;
+  height: 608px;
+}
+.frame {
+  border-width: 57px 55px 51px;
+  filter: drop-shadow(0 9px 7px #351500a0);
+}
+.number {
+  top: 56px;
+  font-size: 95px;
+}
+.label {
+  top: 157px;
+  font-size: 29px;
+  line-height: 35px;
+}
+.group {
+  left: 65px;
+  width: 340px;
+}
+.single {
+  right: 52px;
+  width: 234px;
+}
+.divider {
+  left: 418px;
+  top: 166px;
+  height: 369px;
+}
+.toy {
+  width: 70px;
+  height: 72px;
+  padding: 0;
+  border-radius: 18px;
+}
+.toy svg {
+  width: 41px;
+  height: auto;
+}
+.toy.rod {
+  height: 347px;
+}
+.toy.next {
+  box-shadow:
+    0 0 0 3px #fffbd7,
+    0 0 22px #ffcb4580;
+}
+.said {
+  top: 56px !important;
+  font-size: 82px;
+}
