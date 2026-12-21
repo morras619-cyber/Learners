@@ -189,7 +189,9 @@ export async function seedDemoCheckups(
   await step("FR6-ADDSUB", "lesson", 6, 0, undefined, 2);
   await step("FR6-ADDSUB", "guided", 6, 10, (_, i) => (i === 1 ? "wrong" : "right"));
   await step("FR6-ADDSUB", "independent", 5, 0, (_, i) => (i % 3 === 2 ? "wrong" : "right"));
-  await step("FR6-ADDSUB", "retest", 4, 0, firstOf(3));
+  // Every other question right (3 of 5), including the two that could show the adding mix-up:
+  // a right answer counts against a mix-up only if its own question could show it (FX1).
+  await step("FR6-ADDSUB", "retest", 4, 0, everyOther);
 
   return { created };
 }

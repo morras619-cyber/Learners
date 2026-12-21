@@ -31,6 +31,7 @@ import {
   type Learner,
 } from "./checkup";
 import { GENERATORS, isGeneratorKey } from "./generators";
+import { questionCouldShow } from "./could-show";
 import type { AnswerUse } from "@/learning/brain";
 import { answerUses } from "@/learning/fractions-brain";
 import {
@@ -99,10 +100,26 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
         diagnosticItem: { select: { generatorKey: true } },
         practiceSession: { select: { kind: true } },
         id: true,
+        practiceSessionId: true,
+        questionIndex: true,
+        shown: true,
       },
     }),
     answerUses(db, learnerId, topicId),
   ]);
+  // The questions exactly as made (each session's plan), so each answer counts only for the
+  // mix-ups its own question could show (could-show.ts).
+  const plans = new Map(
+    (
+      await db.practiceSession.findMany({
+        where: {
+          learnerProfileId: learnerId,
+          id: { in: [...new Set(rows.map((r) => r.practiceSessionId))] },
+        },
+        select: { id: true, plan: true },
+      })
+    ).map((s) => [s.id, s.plan]),
+  );
 
   return rows.map((r) => {
     const key = r.diagnosticItem?.generatorKey ?? "";
@@ -121,7 +138,12 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
         correct: r.isCorrect,
         notSure: r.notSure,
         misconception: r.misconceptionCode,
-        couldShow: g?.reveals ?? [],
+        couldShow: questionCouldShow(
+          plans.get(r.practiceSessionId),
+          r.questionIndex,
+          key,
+          (r.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
+        ),
         multipleChoice: g?.type === "multiple_choice",
         at: r.answeredAt,
       } satisfies EvidenceAttempt,

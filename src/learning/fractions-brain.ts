@@ -12,6 +12,7 @@ import type { Db } from "@/db/client";
 import { checkupTopicIds, topicContent, type Learner } from "@/diagnosis/checkup";
 import { getChild } from "@/lib/learners";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
+import { questionCouldShow } from "@/diagnosis/could-show";
 import {
   classifyAnswers,
   familiarFlags,
@@ -114,6 +115,7 @@ export async function loadTopicHistory(
         id: true,
         skillId: true,
         practiceSessionId: true,
+        questionIndex: true,
         shown: true,
         isCorrect: true,
         notSure: true,
@@ -150,6 +152,19 @@ export async function loadTopicHistory(
     }),
   ]);
 
+  // The questions exactly as made (each session's plan), so each answer counts only for the
+  // mix-ups its own question could show (src/diagnosis/could-show.ts).
+  const plans = new Map(
+    (
+      await db.practiceSession.findMany({
+        where: {
+          learnerProfileId: learnerId,
+          id: { in: [...new Set(attempts.map((a) => a.practiceSessionId))] },
+        },
+        select: { id: true, plan: true },
+      })
+    ).map((s) => [s.id, s.plan]),
+  );
   const answers: LoadedAnswer[] = [];
   const tries: TopicHistory["tries"] = [];
   for (const a of attempts) {
@@ -170,7 +185,12 @@ export async function loadTopicHistory(
       correct: a.isCorrect,
       notSure: a.notSure,
       misconception: a.misconceptionCode,
-      couldShow: g?.reveals ?? [],
+      couldShow: questionCouldShow(
+        plans.get(a.practiceSessionId),
+        a.questionIndex,
+        key,
+        (a.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
+      ),
       multipleChoice: g?.type === "multiple_choice",
       hintBefore: a.hintShown,
       exampleBefore: a.exampleShown,
