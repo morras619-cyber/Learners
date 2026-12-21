@@ -149,12 +149,21 @@ tenths and hundredths filed under PV-001 (INT-PV-001-C). Later questions are bui
 journeys route as the default requires. Reviewed by the content auditor and the language agent;
 their fixes are in. Open questions 221-225.
 
-**G4.1 base-ten manipulatives (21 December 2026; draft standard, not used by the app):** the unit
-cube, tens rod and hundreds flat, all built from the approved G2 cube on one 26-unit pitch
-(`docs/design/intelligent-teaching/manipulatives/`). The folder holds transparent masters in four
-states, four review previews (comparison, 10 ones to 1 ten, 10 tens to 1 hundred, inside the G2
-board) and the specification. `scripts/review/g4-base-ten.test.ts` checks the cube counts and the
-storyboards from the drawings. The flat colour is a founder decision. Open questions 226-228.
+**G4.1 base-ten manipulatives (21 December 2026; visual direction and colour standard approved by
+the founder, not yet used by the app):** the unit cube (turquoise), tens rod (golden yellow) and
+hundreds flat (lavender), all built from the approved G2 cube on one 26-unit pitch
+(`docs/design/intelligent-teaching/manipulatives/`): masters in four states, review previews and the
+specification. After a separate adversarial review (maths, screens and touch, Afrikaans words) the
+layout rules were tightened: 48 px tap areas wherever there is room (44 px floor), no overlaps and no
+holes between tap areas, rings inside tap areas, reading order kept, empty slots for zero places,
+one ten-frame rule for ones, and a 6 px smallest cube below which a phone shows one place at a time.
+`scripts/review/g4-base-ten.test.ts` checks all of it for every number 0-999 in the five G2 formats.
+Afrikaans formal terms still need a teacher. Open questions 227-228.
+
+**G3 Master Mascot Library integrated (21 December 2026):** Astra's complete approved library (10
+mascots, 60 poses, G3.11 manifest) is in `docs/design/intelligent-teaching/teachers/`, checksums and
+placement checks passing. Astra's app-code commits on her branch (responsive Home and mobile
+screens) were not brought in. Open question 220.
 
 ### Earlier (pilot history)
 

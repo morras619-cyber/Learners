@@ -24,12 +24,11 @@ const FONT = fs
 /** The G2 toy shadow, applied by the renderer (never baked into the SVG masters). */
 const SHADOW = "drop-shadow(1px 5px 3px #00242092)";
 
-/** Every master the standard defines: three objects x four states, plus the gold flat option. */
+/** Every master the standard defines: three objects x four states. */
 function masterList() {
   const list = [];
   for (const kind of Object.keys(B.KINDS))
     for (const state of B.STATES) list.push({ name: `${kind}-${state}`, svg: B.master(kind, state) });
-  list.push({ name: "flat-neutral-gold-option", svg: B.master("flat", "neutral", "ten") });
   return list;
 }
 
@@ -87,7 +86,6 @@ function comparison() {
   );
   mustShow(tenRods, 100, 100, "ten rods");
   const flat = B.scene([{ kind: "flat" }], B.sizeOf(10, 10).w, flatH);
-  const gold = B.scene([{ kind: "flat", palette: "ten" }], B.sizeOf(10, 10).w, flatH);
   const unit = B.scene([{ kind: "unit" }], B.sizeOf(1, 1).w, B.sizeOf(1, 1).h);
   const states = (kind) =>
     B.STATES.map((s) => {
@@ -95,7 +93,7 @@ function comparison() {
       return cell(B.scene([{ kind, state: s }], w, h), s);
     }).join("");
   const body =
-    `<h1>Wraggies base-ten blocks · G4.1 comparison (draft for review)</h1>` +
+    `<h1>Wraggies base-ten blocks · G4.1 comparison</h1>` +
     `<p class="sub">Same scale throughout: one cube edge U = 26 logical units, depth 7 × 6.6, corner radius 4.2 (approved G2 cube).</p>` +
     `<div class="row">` +
     cell(unit, "1 one", "1 cube · 33 × 33") +
@@ -107,11 +105,7 @@ function comparison() {
     `<div class="eq">=</div>` +
     cell(flat, "1 hundred", "10 × 10 cubes · 267 × 267") +
     `</div>` +
-    `<div class="row">` +
-    cell(flat, "Hundred · lavender (proposed)") +
-    cell(gold, "Hundred · gold (alternative)") +
-    `<div class="note" style="max-width:520px">Founder decision: the flat colour. Lavender is the Wraggies accent (#8B80E8) and keeps hundreds, tens and ones apart by colour <b>and</b> by shape. Gold matches the rods and says “a flat is made of tens”, but a gold flat beside gold rods is told apart by shape only. Coral is avoided: it means “try again”.</div>` +
-    `</div>` +
+    `<div class="note">Approved colour standard (founder, 21 December 2026): ones turquoise, tens golden yellow, hundreds lavender. Colour supports the maths and is never the only cue: size, shape and the visible cubes always show how many.</div><br>` +
     `<h1 style="font-size:22px">States: neutral · highlighted · selected · dimmed</h1>` +
     `<div class="row">${states("unit")}</div><div class="row">${states("rod")}</div><div class="row">${states("flat")}</div>`;
   return page(body, 1760);
@@ -144,7 +138,7 @@ function unitsToTen() {
     `<h1>10 ones = 1 ten</h1>` +
     `<p class="sub">Storyboard. Every frame is counted from the drawing itself: the value never changes. The colour turns gold only after the cubes touch.</p>` +
     `<div class="row">${frames.join("")}<div class="eq">→</div>${cell(rod, "1 ten", `counted: ${tr.faces} cubes = ${tr.value}`)}</div>` +
-    `<div class="note">Regrouping is the same film backwards: the gold rod turns turquoise first, then its 10 cubes slide apart. Reduced motion: show the first and last frames only, with the same words.</div>`;
+    `<div class="note">Regrouping is the same film backwards: the gold rod turns turquoise first, then its 10 cubes slide apart. Reduced motion: three still steps (loose, touching and still turquoise, one rod), with the same words.</div>`;
   return page(body, 1080);
 }
 
@@ -175,85 +169,95 @@ function tensToHundred() {
 }
 
 // ---- 4. inside the approved teaching board ------------------------------------------------------
-/** 1 hundred, 3 tens and 4 ones (134), laid out in logical units at scene scale 1. */
-function boardScene(gap) {
-  const { U } = B;
-  const flat = B.sizeOf(10, 10);
-  const rodW = B.sizeOf(1, 10).w;
-  const items = [{ kind: "flat", x: 0, y: 0, state: "dimmed", label: "1 hundred, counted" }];
-  const tensX = flat.w + gap;
-  for (let i = 0; i < 3; i++)
-    items.push({
-      kind: "rod",
-      x: tensX + i * (rodW + 13),
-      y: 0,
-      state: i === 0 ? "highlighted" : "neutral",
-      label: "1 ten",
-    });
-  const onesX = tensX + 3 * rodW + 2 * 13 + gap;
-  for (let i = 0; i < 4; i++)
-    items.push({ kind: "unit", x: onesX + (i % 2) * (U + 20), y: flat.h - B.sizeOf(1, 1).h - Math.floor(i / 2) * (U + 20), label: "1 one" });
-  const w = onesX + 2 * U + 20 + B.D.x;
-  return { items, w, h: flat.h, columns: [flat.w / 2, tensX + (3 * rodW + 26) / 2, onesX + (2 * U + 20 + B.D.x) / 2] };
+const VIEWS = ["phone-portrait", "phone-landscape", "tablet-portrait", "tablet-landscape", "desktop"];
+const digits = (v) => ({ hundreds: Math.floor(v / 100), tens: Math.floor(v / 10) % 10, ones: v % 10 });
+
+/** The workspace each G2 format leaves for blocks: inside the frame, below the group labels. */
+async function measureArea(tab) {
+  return tab.evaluate(() => {
+    const slate = document.querySelector(".slate");
+    const frame = getComputedStyle(document.querySelector(".frame"));
+    const box = slate.getBoundingClientRect();
+    const label = document.querySelector(".label").getBoundingClientRect();
+    const left = parseFloat(frame.borderLeftWidth) + 8;
+    const right = box.width - parseFloat(frame.borderRightWidth) - 8;
+    const bottom = box.height - parseFloat(frame.borderBottomWidth) - 8;
+    const top = label.top - box.top;
+    return { x: left, y: top, w: right - left, h: bottom - top, labelH: label.height + 10 };
+  });
 }
 
-async function board(browser, dir, view, file) {
+/** One board: the G2 composition with a number laid out by arrange(), drawn and measured. */
+async function board(browser, dir, view, value, file, { showTargets = false } = {}) {
   const views = JSON.parse(fs.readFileSync(path.join(HERE, "../source/views.json"), "utf8"));
   const v = views[view];
-  const tab = await browser.newPage({
-    viewport: { width: v.width, height: v.height },
-    deviceScaleFactor: 2,
-  });
+  const tab = await browser.newPage({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: 2 });
   await tab.route("**/*", (r) => (r.request().url().startsWith("file:") ? r.continue() : r.abort()));
   await tab.goto("file://" + path.join(dir, `${view}.html`));
   await tab.evaluate("document.fonts.ready");
-  const s = boardScene(26);
-  const svg = B.scene(s.items, s.w, s.h);
-  mustShow(svg, 100 + 30 + 4, 134, "board scene");
-  const result = await tab.evaluate(
-    ({ svg, w, h, columns, shadow }) => {
+  const area = await measureArea(tab);
+  const names = { flat: "Hundreds", rod: "Tens", unit: "Ones" };
+  // Each label's own width in this format, plus a little air, so labels never run together.
+  const labelW = await tab.evaluate((names) => {
+    const probe = document.querySelector(".label").cloneNode();
+    probe.style.cssText += ";width:auto;display:inline-block;position:absolute;visibility:hidden";
+    document.body.appendChild(probe);
+    const out = {};
+    for (const [k, t] of Object.entries(names)) {
+      probe.textContent = t;
+      out[k] = probe.getBoundingClientRect().width + 16;
+    }
+    probe.remove();
+    return out;
+  }, names);
+  const layout = B.arrange(digits(value), area, { labelH: area.labelH, labelW });
+  if (!layout) throw new Error(`${view}: ${value} does not fit`);
+  const problems = B.checkLayout(layout, area, value);
+  if (problems.length) throw new Error(`${view} ${value}: ${problems.join("; ")}`);
+  // Teaching state for the preview: hundreds already counted (dimmed), the first ten next.
+  let firstRod = true;
+  const drawn = layout.items.map((it) => {
+    const state = it.kind === "flat" ? "dimmed" : it.kind === "rod" && firstRod ? ((firstRod = false), "highlighted") : "neutral";
+    const k = B.KINDS[it.kind];
+    const b = B.sizeOf(k.cols, k.rows);
+    return { ...it, svg: B.scene([{ kind: it.kind, state }], b.w, b.h) };
+  });
+  await tab.evaluate(
+    ({ drawn, groups, names, value, shadow, showTargets }) => {
       const slate = document.querySelector(".slate");
-      const frame = getComputedStyle(document.querySelector(".frame"));
-      const box = slate.getBoundingClientRect();
-      const labels = [...document.querySelectorAll(".label")];
-      const top0 = labels[0].getBoundingClientRect().top - box.top;
-      const inner = {
-        left: parseFloat(frame.borderLeftWidth) + 10,
-        right: box.width - parseFloat(frame.borderRightWidth) - 10,
-        bottom: box.height - parseFloat(frame.borderBottomWidth) - 14,
-      };
-      // Hide the G2 counting model; keep the board, frame, teacher, bubble and chalk number.
       document.querySelector("#model").style.visibility = "hidden";
-      document.querySelector(".number").textContent = "134";
+      document.querySelector(".number").textContent = String(value);
       document.querySelector("#copy").textContent = "Now count the tens.";
-      const availW = inner.right - inner.left;
-      const availH = inner.bottom - (top0 + 34);
-      const k = Math.min(availW / w, availH / h, 1);
-      const host = document.createElement("div");
-      host.style.cssText = `position:absolute;left:${inner.left + (availW - w * k) / 2}px;top:${top0 + 40}px;width:${w * k}px;height:${h * k}px`;
-      host.innerHTML = svg.replace("<svg ", `<svg style="width:100%;height:100%;overflow:visible;filter:${shadow}" `);
-      slate.appendChild(host);
-      const names = ["Hundreds", "Tens", "Ones"];
-      columns.forEach((cx, i) => {
+      for (const it of drawn) {
+        const host = document.createElement("div");
+        host.style.cssText = `position:absolute;left:${it.x}px;top:${it.y}px;width:${it.w}px;height:${it.h}px`;
+        host.innerHTML = it.svg.replace("<svg ", `<svg style="width:100%;height:100%;overflow:visible;filter:${shadow}" `);
+        slate.appendChild(host);
+        if (showTargets) {
+          const t = document.createElement("div");
+          t.style.cssText = `position:absolute;left:${it.hit.x}px;top:${it.hit.y}px;width:${it.hit.w}px;height:${it.hit.h}px;outline:1.5px dashed #ffe36e;outline-offset:-1px`;
+          slate.appendChild(t);
+        }
+      }
+      for (const g of groups) {
+        if (g.empty) {
+          // A zero place: an empty, labelled slot with a dashed outline and nothing to tap.
+          const e = document.createElement("div");
+          e.style.cssText = `position:absolute;left:${g.slot.x}px;top:${g.y}px;width:${g.slot.w}px;height:${g.h}px;border:2px dashed #fff9df80;border-radius:10px`;
+          slate.appendChild(e);
+        }
         const l = document.createElement("div");
         l.className = "label";
-        l.textContent = names[i];
-        l.style.cssText = `top:${top0}px;left:${inner.left + (availW - w * k) / 2 + cx * k - 60}px;width:120px`;
+        l.textContent = names[g.kind];
+        l.style.cssText = `top:${g.labelY}px;left:${g.centre - 90}px;width:180px`;
         slate.appendChild(l);
-      });
-      // Measure what the child would see and tap.
-      const face = host.querySelector("[data-kind=unit] rect[y='6.6']").getBoundingClientRect();
-      const objects = [...host.querySelectorAll("[data-kind]")].map((g) => {
-        const r = g.getBoundingClientRect();
-        return { kind: g.dataset.kind, w: r.width, h: r.height };
-      });
-      return { scale: k, cubeEdge: face.width, objects };
+      }
     },
-    { svg, w: s.w, h: s.h, columns: s.columns, shadow: SHADOW },
+    { drawn, groups: layout.groups, names, value, shadow: SHADOW, showTargets },
   );
-  await tab.screenshot({ path: path.join(PREVIEWS, file) });
+  if (file) await tab.screenshot({ path: path.join(PREVIEWS, file) });
   await tab.close();
-  return { view, ...result };
+  return { view, value, area: { ...area, labelW }, scale: +layout.scale.toFixed(2), cubePx: +layout.cubePx.toFixed(1), target: layout.target };
 }
 
 async function main() {
@@ -292,13 +296,15 @@ async function main() {
       await sheet.locator("body").screenshot({ path: path.join(PREVIEWS, file) });
     }
     await sheet.close();
-    // Inside the approved board, at the two references with the least and the most room.
+    // Inside the approved board: 134 in all five formats, and 46 with its tap areas shown.
     const boards = [];
-    boards.push(await board(browser, g2, "phone-portrait", "board-phone-portrait.png"));
-    boards.push(await board(browser, g2, "tablet-landscape", "board-tablet-landscape.png"));
+    for (const view of VIEWS) boards.push(await board(browser, g2, view, 134, `board-${view}.png`));
+    boards.push(await board(browser, g2, "phone-portrait", 46, "targets-phone-portrait.png", { showTargets: true }));
+    // A zero place keeps its slot; and the smallest two-digit drawing the standard allows.
+    boards.push(await board(browser, g2, "tablet-portrait", 305, "zero-place-tablet-portrait.png"));
+    boards.push(await board(browser, g2, "phone-landscape", 98, "smallest-phone-landscape.png", { showTargets: true }));
     fs.writeFileSync(path.join(PREVIEWS, "board-measurements.json"), JSON.stringify(boards, null, 2) + "\n");
-    for (const b of boards)
-      console.log(`${b.view}: scene scale ${b.scale.toFixed(3)}, one cube edge ${b.cubeEdge.toFixed(1)} px`);
+    for (const b of boards) console.log(`${b.view} ${b.value}: scale ${b.scale}, cube ${b.cubePx} px, targets ${b.target} px`);
   } finally {
     await browser.close();
     fs.rmSync(g2, { recursive: true, force: true });
@@ -322,4 +328,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { masterList, comparison, unitsToTen, tensToHundred, boardScene, tally };
+module.exports = { masterList, comparison, unitsToTen, tensToHundred, digits, tally, VIEWS };
