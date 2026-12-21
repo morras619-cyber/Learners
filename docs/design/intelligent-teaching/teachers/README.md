@@ -1,6 +1,33 @@
-# G3 · Wraggies mascot teachers
+# G3.11 · Master Mascot Library
 
-The founder approved all six static rhino poses as the gesture, expression and rendering reference for the nine remaining teachers. The [five G2 layouts](../README.md) remain the visual standard. Keep each teacher recognisable as the learner’s selected companion.
+The founder approved **60 static poses across ten teachers**. Rhino established the gesture reference. The [five G2 layouts](../README.md) remain the classroom standard.
+
+[![All ten teachers pointing](Teachers.png)](Teachers.png)
+
+## Implementation handover for Claude
+
+1. Read [manifest.json](manifest.json) at build time. Resolve each path relative to this file. Select the current learner’s ID from [the existing roster](../../../../mobile/previewProfile.cjs), then the authorised pose key. For example, `teachers.penguin.poses.explaining` resolves to `penguin/explaining.png`. Preserve the Rhino pointing path outside this folder.
+2. Generate literal asset imports for Metro and equivalent web URLs from this mapping. Use optimised copies for the target pixel density. Retain alpha, aspect ratio and transparent padding. Load the selected teacher on demand. Keep the sheets, screenshots and source masters out of the production bundle.
+3. Keep the mascot in its own non-interactive layer. Anchor the square to the desk, use contain scaling and keep the same slot across gestures. Each layouts file contains CSS overrides for the [G2 artboards](../source/views.json). Empty values inherit the G2 rules. For intermediate sizes recompute the available bounds after safe areas, text wrapping and controls. On rotation maintain the current frame and learner input. Review every graphical change in both phone and tablet orientations and on desktop.
+4. TeachingScene displays only the gesture allowed by the current MTL frame. The Brain owns assessment. Never derive poses from answers, keywords, timers or local correctness. In an unrevealed prediction suppress gestures that could signal the answer. In a visually guided prediction show only authorised cues. During independent work omit teaching gestures and assistance, including spoken or accessibility hints. Preserve required neutral input controls. If a pose fails to load, use the same teacher’s neutral art when allowed or omit the layer. Never retain a previous cue across frames.
+5. Keep mascot art decorative for assistive technology. Provide the authorised bilingual instruction and accessible read-aloud control separately. Communicate any essential meaning through authorised content independently of the gesture.
+
+### Motion guidance for review
+
+These are flattened stills. Start with a direct pose swap after decode. Cancel pending swaps on frame, learner or mode changes. For later motion trials use a brief transition with fixed desk contact. Avoid double eyes, sliding paws, stretched torsos and continuous celebration loops. Blinking, breathing and articulated gestures need separately reviewed matching frames or rigs. Respect reduced motion with immediate static changes. Pause offscreen and never gate a learner action on animation completion.
+
+### Reproduce the checks
+
+From the repository root with Node, Python 3, Pillow, Playwright and Chromium available, run
+
+```sh
+sha256sum -c docs/design/intelligent-teaching/SHA256SUMS
+sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS
+python3 -B docs/design/intelligent-teaching/teachers/verify.py
+```
+
+The verifier checks roster IDs, six unique PNG paths per teacher, dimensions and transparency. It measures five English Chromium fixtures and checks scaled alpha at 128 or above against the rectangular control and board bounds. Review bubble tails, soft edges and desk contact visually. Before release test English and Afrikaans, enlarged text, screen readers, reduced motion, safe areas and rotation on real phones and tablets, plus touch and mouse on web. Check prediction and exam transitions for stale cues.
+
 
 [![Six approved rhino poses](rhino/Rhino.png)](rhino/Rhino.png)
 
@@ -32,7 +59,7 @@ Start with each character’s own [approved neutral model](../../../../mobile/as
 
 For each teacher, align the neutral and pointing views at the desk first. Compare the other poses at equal scale. Check that a smile does not inflate the cheeks or widen the torso. Trace each arm through its shoulder and cuff. Match fabric, seam, knit and lighting across the sleeve. Adapt gestures to the species. Keep hands, wings, ears and hair inside the available space. Never bake scenery, desk, text, counters or effects into the character PNG.
 
-Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The remaining Penguin set, animation and production integration are still pending.
+Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. All ten static sets are approved. Animation and production integration remain pending.
 
 ## G3.1 · Rhino placement for Claude
 
@@ -50,7 +77,7 @@ In a Chromium overlay check, the original portrait offsets put some opaque pixel
 
 The check sampled character pixels at alpha 128 or higher against the viewport and the rectangular bounds of the logo, bubble, audio control, exit and board. All 30 combinations passed with the proposed placements. Check the bubble tail, soft edges and moving gestures visually on physical devices before release. The test did not establish animation quality, bilingual fit or device acceptance.
 
-From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all nine sets of masters, comparison sheets and archived layout previews.
+From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all ten sets of masters, comparison sheets and archived layout previews.
 
 ## G3.2 · Founder-approved Elephant
 
@@ -115,3 +142,11 @@ Compare [all six phone poses](fox/Phone.png) and the pointing previews for [port
 Use the [six transparent masters](rabbit/) with the shared pose keys. Preserve the [original Rabbit’s](../../../../mobile/assets/mascots/optimised/rabbit-neutral.webp) folded pink-lined ears, blue frames, whiskers and two front teeth. See the [side-by-side comparison](rabbit/Comparison.png).
 
 Compare [all six phone poses](rabbit/Phone.png) and the pointing previews for [portrait phone](rabbit/phone-portrait.png), [landscape phone](rabbit/phone-landscape.png), [portrait tablet](rabbit/tablet-portrait.png), [landscape tablet](rabbit/tablet-landscape.png) and [desktop](rabbit/desktop.png). The [G2 CSS offsets](rabbit/layouts.json) are for visual review only. At 768 × 1024 use a 270 px square at left 65 and top 98 to clear the controls while retaining desk contact. All 30 English Chromium combinations then passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
+
+## G3.10 · Founder-approved Penguin
+
+[![Six approved Penguin poses](penguin/Penguin.png)](penguin/Penguin.png)
+
+Keep the [original Penguin’s](../../../../mobile/assets/mascots/optimised/penguin-neutral.webp) blue headphones, gold earcups, cheek shape and smooth flippers. Use the tapered tip to point, one flipper over the heart to encourage and two raised flippers to celebrate. See the [character comparison](penguin/Comparison.png) and [phone sheet](penguin/Phone.png).
+
+Review [portrait phone](penguin/phone-portrait.png), [landscape phone](penguin/phone-landscape.png), [portrait tablet](penguin/tablet-portrait.png), [landscape tablet](penguin/tablet-landscape.png) and [desktop](penguin/desktop.png) with the [tested offsets](penguin/layouts.json).
