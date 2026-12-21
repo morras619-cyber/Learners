@@ -40,6 +40,7 @@ describe("CI scope: only documentation and graphics nothing tests read are light
       "src/app/fonts/x.woff2",
       "mobile/App.js",
       "mobile/assets/mascots/inventory.json",
+      "mobile/assets/mascots/poses/lion/welcoming.webp",
       ".claude/agents/content-auditor.md",
       "docs/review/fractions-loop-content.md",
       "docs/sources/KABV_IF_Wiskunde_Gr4-6_2011.pdf",

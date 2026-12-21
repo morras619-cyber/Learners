@@ -195,10 +195,16 @@ function arrange({ hundreds = 0, tens = 0, ones = 0 }, area, opts = {}) {
   // narrower than its label, so labels never run into each other.
   const labelW = { flat: 0, rod: 0, unit: 0, ...opts.labelW };
   const counts = { flat: hundreds, rod: tens, unit: ones };
-  const passes = [
-    { T: Math.max(opts.target ?? CHILD_TARGET, MIN_TARGET), kMin: maxScale * 0.8 },
-    { T: MIN_TARGET, kMin: minCube / U },
-  ];
+  // G5.1: a picture the child only looks at (a demonstration, an answer card) has no tap areas,
+  // so its objects need only their ring and air between them, not 44 px each. Anything the child
+  // taps object by object keeps the default.
+  const passes =
+    opts.interactive === false
+      ? [{ T: 0, kMin: minCube / U }]
+      : [
+          { T: Math.max(opts.target ?? CHILD_TARGET, MIN_TARGET), kMin: maxScale * 0.8 },
+          { T: MIN_TARGET, kMin: minCube / U },
+        ];
   for (const { T, kMin } of passes) {
     const one = search(counts, area, T, kMin, maxScale, labelH, BANDINGS.slice(0, 1), labelW);
     const any = search(counts, area, T, kMin, maxScale, labelH, BANDINGS, labelW);
@@ -250,7 +256,7 @@ function tryBands(banding, n, area, k, T, groupGap, labelH, labelW = {}) {
   };
   const bands = banding.map((kinds) => kinds.filter((kind) => shown.includes(kind))).filter((kinds) => kinds.length);
   if (banding.length > 1 && bands.length < 2) return null;
-  const minH = (kinds) => labelH + Math.max(...kinds.map((kind) => (n[kind] ? cell(kind).th : T)));
+  const minH = (kinds) => labelH + Math.max(...kinds.map((kind) => (n[kind] ? cell(kind).th : Math.max(T, cell(kind).tw))));
   let y0 = area.y;
   let left = area.h;
   const groups = [];
@@ -263,8 +269,9 @@ function tryBands(banding, n, area, k, T, groupGap, labelH, labelW = {}) {
       const c = cell(kind);
       if (!n[kind]) {
         // An empty place: a labelled slot one tap area wide, with nothing to tap.
-        if (bandH < T) return null;
-        placed.push({ kind, n: 0, cols: 1, rows: 1, c, w: Math.max(T, labelW[kind] ?? 0), inner: T, h: T, empty: true });
+        const slot = Math.max(T, c.tw); // without tap areas, one object wide
+        if (bandH < slot) return null;
+        placed.push({ kind, n: 0, cols: 1, rows: 1, c, w: Math.max(slot, labelW[kind] ?? 0), inner: slot, h: slot, empty: true });
         continue;
       }
       const rowsFit = Math.min(maxRows[kind], Math.floor(bandH / c.th));

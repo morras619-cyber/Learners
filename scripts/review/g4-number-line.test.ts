@@ -192,6 +192,22 @@ describe("G4.2 number lines: ticks and labels", () => {
     ]);
   });
 
+  it("thins labels to labelEvery without changing the marks", () => {
+    const L = N.line({ min: 0, max: 30, w: 300 });
+    const plain = N.ticks(L, { fontPx: 18 });
+    const tens = N.ticks(L, { fontPx: 18, labelEvery: 10 });
+    expect(plain.labels.map((l: { text: string }) => l.text)).toContain("5");
+    expect(tens.labels.map((l: { text: string }) => l.text)).toEqual(["0", "10", "20", "30"]);
+    expect(tens.ticks).toEqual(plain.ticks);
+    const scene = N.compose(
+      { min: 0, max: 30, start: 0, jumps: [10, 10, 10], labelEvery: 10 },
+      { x: 0, y: 0, w: 300, h: 160 },
+      { fontPx: 18 },
+    );
+    expect(scene.problems).toEqual([]);
+    expect(scene.svg).not.toMatch(/>15</);
+  });
+
   it("makes tick heights follow the value, not the count of steps", () => {
     const level = (T: { ticks: { g: number; level: number }[] }, g: number) =>
       T.ticks.find((t) => t.g === g)?.level;

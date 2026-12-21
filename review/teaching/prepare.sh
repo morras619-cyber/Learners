@@ -24,6 +24,14 @@ node "$here/d1-build.cjs" "$dest/d1.json"
 node "$here/d2-build.cjs" "$dest/d2.json"
 (cd "$root" && npx tsx scripts/teaching/mif3-d2-journeys.ts "$dest/d2-journeys.json")
 cp "$here"/{index.js,D1Review.js,D1Child.js,DecimalPictures.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
+# G5.1 (D1): the G2 scene, G3 teacher poses, G4.1 blocks and G4.2 number line. The two G4 design
+# modules are copied beside the player and the picture module is pointed at the copies.
+cp "$here"/{G2Scene.js,G4Pictures.js,teacherAssets.js,g2-scene.json} "$dest/"
+cp "$root/docs/design/intelligent-teaching/manipulatives/base-ten.cjs" "$root/docs/design/intelligent-teaching/number-lines/number-line.cjs" "$dest/"
+sed -e 's#\.\./\.\./docs/design/intelligent-teaching/manipulatives/#./#' \
+  -e 's#\.\./\.\./docs/design/intelligent-teaching/number-lines/#./#' "$here/g5-pictures.cjs" >"$dest/g5-pictures.cjs"
+(cd "$root/mobile" && cp -r --parents assets/mascots/poses assets/adventure/wood.webp assets/premium/mission.png \
+  assets/brand/Wraggies-Wordmark.png assets/workshop/treehouse.webp "$dest/")
 cd "$dest"
 echo '{"expo":{"name":"Teaching review","slug":"teaching-review","plugins":["expo-font"]}}' >app.json
 if [[ "${1:-}" == "--install" || "${1:-}" == "--web" ]]; then

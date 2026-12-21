@@ -27,6 +27,9 @@
 // review required). Afrikaans uses the usual Grondslagfase words (tiene en ene, getallelyn,
 // spronge); the KABV Grondslagfase document is not in docs/sources (open question).
 //
+// G5.1 (21 December 2026): every scene names one of the six approved teacher poses, checked by
+// teacher-poses.cjs. The later questions have none: the teacher stays neutral there.
+//
 // Every answer is computed by child-script.cjs from the pictures, never typed here.
 // Draft, review only: not teacher-reviewed, never released. Private authoring material: it
 // holds the answers, so only the review build reads it.
@@ -68,20 +71,20 @@ const A = {
   title: B("Tens and ones", "Tiene en ene"),
   scenes: [
     // I show you
-    { id: "count", phase: "show", say: B("Let's count the blocks.", "Kom ons tel die blokkies."), show: blocks(0, 10, { count: "ones" }), do: next },
-    { id: "one-ten", phase: "show", say: B("10 blocks make 1 ten.", "10 blokkies maak 1 tien."), show: blocks(1, 0, { anim: "bundle" }), do: next },
-    { id: "more-tens", phase: "show", say: B("Count the tens with me.", "Tel die tiene saam met my."), show: blocks(4, 0, { count: "tens" }), do: next },
-    { id: "forty", phase: "show", say: B("4 tens make 40.", "4 tiene maak 40."), show: blocks(4, 0, { digits: "40", light: "tens" }), do: next },
-    { id: "six-more", phase: "show", say: B("Now 6 more blocks.", "Nou nog 6 blokkies."), show: blocks(4, 6, { count: "on" }), do: next },
-    { id: "forty-six", phase: "show", say: B("That makes 46!", "Dit maak 46!"), show: blocks(4, 6, { digits: "46" }), do: next },
-    { id: "the-4", phase: "show", say: B("The 4 stands for 4 tens: 40.", "Die 4 staan vir 4 tiene: 40."), show: blocks(4, 6, { digits: "46", light: "tens" }), do: next },
-    { id: "the-6", phase: "show", say: B("The 6 stands for 6 ones.", "Die 6 staan vir 6 ene."), show: blocks(4, 6, { digits: "46", light: "ones" }), do: next },
-    { id: "together-46", phase: "show", say: B("40 and 6 make 46.", "40 en 6 maak 46."), show: blocks(4, 6, { digits: "46", light: "both", sum: true }), do: next },
+    { id: "count", phase: "show", pose: "welcoming", say: B("Let's count the blocks.", "Kom ons tel die blokkies."), show: blocks(0, 10, { count: "ones" }), do: next },
+    { id: "one-ten", phase: "show", pose: "pointing", say: B("10 blocks make 1 ten.", "10 blokkies maak 1 tien."), show: blocks(1, 0, { anim: "bundle" }), do: next },
+    { id: "more-tens", phase: "show", pose: "pointing", say: B("Count the tens with me.", "Tel die tiene saam met my."), show: blocks(4, 0, { count: "tens" }), do: next },
+    { id: "forty", phase: "show", pose: "explaining", say: B("4 tens make 40.", "4 tiene maak 40."), show: blocks(4, 0, { digits: "40", light: "tens" }), do: next },
+    { id: "six-more", phase: "show", pose: "pointing", say: B("Now 6 more blocks.", "Nou nog 6 blokkies."), show: blocks(4, 6, { count: "on" }), do: next },
+    { id: "forty-six", phase: "show", pose: "explaining", say: B("That makes 46!", "Dit maak 46!"), show: blocks(4, 6, { digits: "46" }), do: next },
+    { id: "the-4", phase: "show", pose: "pointing", say: B("The 4 stands for 4 tens: 40.", "Die 4 staan vir 4 tiene: 40."), show: blocks(4, 6, { digits: "46", light: "tens" }), do: next },
+    { id: "the-6", phase: "show", pose: "pointing", say: B("The 6 stands for 6 ones.", "Die 6 staan vir 6 ene."), show: blocks(4, 6, { digits: "46", light: "ones" }), do: next },
+    { id: "together-46", phase: "show", pose: "explaining", say: B("40 and 6 make 46.", "40 en 6 maak 46."), show: blocks(4, 6, { digits: "46", light: "both", sum: true }), do: next },
     // We do it together
-    { id: "build-23", phase: "together", say: B("Let's make tens from 23 blocks.", "Kom ons maak tiene van 23 blokkies."), show: blocks(0, 23, { digits: "23" }), do: next },
+    { id: "build-23", phase: "together", pose: "explaining", say: B("Let's make tens from 23 blocks.", "Kom ons maak tiene van 23 blokkies."), show: blocks(0, 23, { digits: "23" }), do: next },
     {
       id: "make-tens",
-      phase: "together",
+      phase: "together", pose: "pointing",
       say: B("Tap the blocks. Make a ten.", "Tik die blokkies. Maak ’n tien."),
       show: blocks(0, 23, { digits: "23" }),
       do: {
@@ -92,10 +95,10 @@ const A = {
         shown: B("Watch. I make one ten.", "Kyk. Ek maak een tien."),
       },
     },
-    { id: "twenty-three", phase: "together", say: B("2 tens and 3 ones make 23.", "2 tiene en 3 ene maak 23."), show: blocks(2, 3, { digits: "23", light: "both" }), do: next },
+    { id: "twenty-three", phase: "together", pose: "explaining", say: B("2 tens and 3 ones make 23.", "2 tiene en 3 ene maak 23."), show: blocks(2, 3, { digits: "23", light: "both" }), do: next },
     {
       id: "the-2",
-      phase: "together",
+      phase: "together", pose: "thinking",
       say: B("What does the 2 stand for?", "Waarvoor staan die 2?"),
       show: digits(23, { light: "tens" }),
       do: ask(
@@ -110,7 +113,7 @@ const A = {
     // You try
     {
       id: "try-35",
-      phase: "try",
+      phase: "try", pose: "thinking",
       say: B("Your turn! Which one is 35?", "Jou beurt! Watter een is 35?"),
       show: digits(35),
       do: ask(
@@ -124,7 +127,7 @@ const A = {
     },
     {
       id: "try-40",
-      phase: "try",
+      phase: "try", pose: "thinking",
       say: B("Which one is 40?", "Watter een is 40?"),
       show: digits(40),
       do: ask(
@@ -136,7 +139,7 @@ const A = {
         blocks(4, 0, { digits: "40", light: "tens" }),
       ),
     },
-    { id: "finish", phase: "try", say: B("Well done! You worked hard.", "Mooi so! Jy het hard gewerk."), show: blocks(4, 6, { digits: "46", light: "both" }), do: finish },
+    { id: "finish", phase: "try", pose: "celebrating", say: B("Well done! You worked hard.", "Mooi so! Jy het hard gewerk."), show: blocks(4, 6, { digits: "46", light: "both" }), do: finish },
   ],
 };
 
@@ -147,19 +150,19 @@ const Bl = {
   strategy: "ST-PV-03",
   title: B("Big jumps and small jumps", "Groot spronge en klein spronge"),
   scenes: [
-    { id: "line", phase: "show", say: B("A number line. We start at 0.", "’n Getallelyn. Ons begin by 0."), show: line(50, 0, 0), do: next },
-    { id: "one-jump", phase: "show", say: B("One big jump is 10.", "Een groot sprong is 10."), show: line(50, 1, 0, { anim: "jump" }), do: next },
-    { id: "jumps", phase: "show", say: B("Count in tens with me.", "Tel saam met my in tiene."), show: line(50, 4, 0, { count: "tens" }), do: next },
-    { id: "forty", phase: "show", say: B("4 big jumps make 40.", "4 groot spronge maak 40."), show: line(50, 4, 0, { digits: "40", light: "tens" }), do: next },
-    { id: "small", phase: "show", say: B("Now 6 small jumps.", "Nou 6 klein spronge."), show: line(50, 4, 6, { count: "on" }), do: next },
-    { id: "forty-six", phase: "show", say: B("We are on 46!", "Ons is by 46!"), show: line(50, 4, 6, { digits: "46" }), do: next },
-    { id: "the-4", phase: "show", say: B("The 4 stands for 4 tens: 40.", "Die 4 staan vir 4 tiene: 40."), show: line(50, 4, 6, { digits: "46", light: "tens" }), do: next },
-    { id: "the-6", phase: "show", say: B("The 6 stands for 6 ones.", "Die 6 staan vir 6 ene."), show: line(50, 4, 6, { digits: "46", light: "ones" }), do: next },
+    { id: "line", phase: "show", pose: "welcoming", say: B("A number line. We start at 0.", "’n Getallelyn. Ons begin by 0."), show: line(50, 0, 0), do: next },
+    { id: "one-jump", phase: "show", pose: "pointing", say: B("One big jump is 10.", "Een groot sprong is 10."), show: line(50, 1, 0, { anim: "jump" }), do: next },
+    { id: "jumps", phase: "show", pose: "pointing", say: B("Count in tens with me.", "Tel saam met my in tiene."), show: line(50, 4, 0, { count: "tens" }), do: next },
+    { id: "forty", phase: "show", pose: "explaining", say: B("4 big jumps make 40.", "4 groot spronge maak 40."), show: line(50, 4, 0, { digits: "40", light: "tens" }), do: next },
+    { id: "small", phase: "show", pose: "pointing", say: B("Now 6 small jumps.", "Nou 6 klein spronge."), show: line(50, 4, 6, { count: "on" }), do: next },
+    { id: "forty-six", phase: "show", pose: "explaining", say: B("We are on 46!", "Ons is by 46!"), show: line(50, 4, 6, { digits: "46" }), do: next },
+    { id: "the-4", phase: "show", pose: "pointing", say: B("The 4 stands for 4 tens: 40.", "Die 4 staan vir 4 tiene: 40."), show: line(50, 4, 6, { digits: "46", light: "tens" }), do: next },
+    { id: "the-6", phase: "show", pose: "pointing", say: B("The 6 stands for 6 ones.", "Die 6 staan vir 6 ene."), show: line(50, 4, 6, { digits: "46", light: "ones" }), do: next },
     // We do it together
-    { id: "to-28", phase: "together", say: B("Let's jump to 28 together.", "Kom ons spring saam na 28."), show: line(30, 2, 8, { digits: "28" }), do: next },
+    { id: "to-28", phase: "together", pose: "explaining", say: B("Let's jump to 28 together.", "Kom ons spring saam na 28."), show: line(30, 2, 8, { digits: "28" }), do: next },
     {
       id: "how-many-big",
-      phase: "together",
+      phase: "together", pose: "thinking",
       say: B("How many big jumps to 28?", "Hoeveel groot spronge tot by 28?"),
       show: line(30, 2, 8, { digits: "28", light: "tens" }),
       do: ask(
@@ -173,7 +176,7 @@ const Bl = {
     },
     {
       id: "how-many-small",
-      phase: "together",
+      phase: "together", pose: "thinking",
       say: B("How many small jumps to 28?", "Hoeveel klein spronge tot by 28?"),
       show: line(30, 2, 8, { digits: "28", light: "ones" }),
       do: ask(
@@ -188,7 +191,7 @@ const Bl = {
     // You try
     {
       id: "try-24",
-      phase: "try",
+      phase: "try", pose: "thinking",
       say: B("Your turn! Which one ends on 24?", "Jou beurt! Watter een eindig by 24?"),
       show: digits(24),
       do: ask(
@@ -201,7 +204,7 @@ const Bl = {
     },
     {
       id: "try-30",
-      phase: "try",
+      phase: "try", pose: "thinking",
       say: B("Which one is 30?", "Watter een is 30?"),
       show: digits(30),
       do: ask(
@@ -212,7 +215,7 @@ const Bl = {
         B("This one. 3 big jumps: 10, 20, 30.", "Hierdie een. 3 groot spronge: 10, 20, 30."),
       ),
     },
-    { id: "finish", phase: "try", say: B("Well done! You worked hard.", "Mooi so! Jy het hard gewerk."), show: line(50, 4, 6, { digits: "46", light: "both" }), do: finish },
+    { id: "finish", phase: "try", pose: "celebrating", say: B("Well done! You worked hard.", "Mooi so! Jy het hard gewerk."), show: line(50, 4, 6, { digits: "46", light: "both" }), do: finish },
   ],
 };
 
@@ -224,16 +227,16 @@ const C = {
   title: B("Count and say how many", "Tel en sê hoeveel"),
   scenes: [
     // I show you
-    { id: "count-7", phase: "show", say: B("Watch me count the blocks.", "Kyk hoe ek die blokkies tel."), show: blocks(0, 7, { count: "ones" }), do: next },
-    { id: "last", phase: "show", say: B("The last number says how many: 7.", "Die laaste getal sê hoeveel: 7."), show: blocks(0, 7, { digits: "7" }), do: next },
+    { id: "count-7", phase: "show", pose: "welcoming", say: B("Watch me count the blocks.", "Kyk hoe ek die blokkies tel."), show: blocks(0, 7, { count: "ones" }), do: next },
+    { id: "last", phase: "show", pose: "explaining", say: B("The last number says how many: 7.", "Die laaste getal sê hoeveel: 7."), show: blocks(0, 7, { digits: "7" }), do: next },
     // We do it together
-    { id: "touch-10", phase: "together", say: B("Touch each block.", "Raak elke blokkie."), show: blocks(0, 10), do: { kind: "tapEach", done: B("10 blocks!", "10 blokkies!"), offer: B("Touch each block, or tap the hand.", "Raak elke blokkie, of tik die hand."), shown: B("Watch. I touch and count.", "Kyk. Ek raak en tel.") } },
-    { id: "one-ten", phase: "together", say: B("10 blocks make 1 ten.", "10 blokkies maak 1 tien."), show: blocks(1, 0, { anim: "bundle" }), do: next },
-    { id: "tens", phase: "together", say: B("Let's count in tens.", "Kom ons tel in tiene."), show: blocks(3, 0, { count: "tens" }), do: next },
+    { id: "touch-10", phase: "together", pose: "pointing", say: B("Touch each block.", "Raak elke blokkie."), show: blocks(0, 10), do: { kind: "tapEach", done: B("10 blocks!", "10 blokkies!"), offer: B("Touch each block, or tap the hand.", "Raak elke blokkie, of tik die hand."), shown: B("Watch. I touch and count.", "Kyk. Ek raak en tel.") } },
+    { id: "one-ten", phase: "together", pose: "pointing", say: B("10 blocks make 1 ten.", "10 blokkies maak 1 tien."), show: blocks(1, 0, { anim: "bundle" }), do: next },
+    { id: "tens", phase: "together", pose: "pointing", say: B("Let's count in tens.", "Kom ons tel in tiene."), show: blocks(3, 0, { count: "tens" }), do: next },
     // You try
     {
       id: "try-9",
-      phase: "try",
+      phase: "try", pose: "thinking",
       say: B("Your turn! How many blocks?", "Jou beurt! Hoeveel blokkies?"),
       show: blocks(0, 9),
       do: ask(
@@ -246,7 +249,7 @@ const C = {
     },
     {
       id: "try-20",
-      phase: "try",
+      phase: "try", pose: "thinking",
       say: B("How many blocks?", "Hoeveel blokkies?"),
       show: blocks(2, 0),
       do: ask(
@@ -257,7 +260,7 @@ const C = {
         B("Each rod is a ten. 10, 20: there are 20 blocks.", "Elke staaf is ’n tien. 10, 20: daar is 20 blokkies."),
       ),
     },
-    { id: "finish", phase: "try", say: B("Well done! Good counting!", "Mooi so! Jy het goed getel."), show: blocks(3, 0, { digits: "30" }), do: finish },
+    { id: "finish", phase: "try", pose: "celebrating", say: B("Well done! Good counting!", "Mooi so! Jy het goed getel."), show: blocks(3, 0, { digits: "30" }), do: finish },
   ],
 };
 

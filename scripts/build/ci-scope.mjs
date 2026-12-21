@@ -26,6 +26,9 @@ export const DOCS_READ_BY_TESTS = [
   "docs/design/intelligent-teaching/manipulatives/",
   // G4.2: scripts/review/g4-number-line.test.ts reads the number-line module and previews.
   "docs/design/intelligent-teaching/number-lines/",
+  // G5.1: scripts/review/g5-d1.test.ts reads the G2 views and the G3 mascot manifest.
+  "docs/design/intelligent-teaching/source/",
+  "docs/design/intelligent-teaching/teachers/manifest.json",
 ];
 
 const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;
@@ -36,6 +39,8 @@ export function isLightPath(file) {
   // The test-environment request file only starts a temporary environment; nothing reads it.
   if (file === ".github/test-environment-request") return true;
   if (file.startsWith("design/")) return true;
+  // G5.1: scripts/review/g5-d1.test.ts checks every teacher pose picture.
+  if (file.startsWith("mobile/assets/mascots/poses/")) return false;
   if (file.startsWith("mobile/assets/") && IMAGE.test(file)) return true;
   // Markdown outside code, content, agent instructions and the folders above.
   if (

@@ -8,13 +8,15 @@ const { writeFileSync } = require("node:fs");
 const path = require("node:path");
 const { lessons, REVISION } = require("../../docs/specs/master-teaching-library/mif3/d1-place-value.cjs");
 const script = require("../../docs/specs/master-teaching-library/mif3/child-script.cjs");
+// G5.1: the teacher's pose for each scene is authored in the lesson and checked here.
+const poses = require("../../docs/specs/master-teaching-library/mif3/teacher-poses.cjs");
 
 const LOCALES = ["en", "af"];
 const pick = (text, locale) => (text ? text[locale] : undefined);
 
 function scene(s, locale) {
   const d = s.do;
-  const out = { id: s.id, phase: s.phase, say: pick(s.say, locale), show: s.show, kind: d.kind };
+  const out = { id: s.id, phase: s.phase, pose: s.pose, say: pick(s.say, locale), show: s.show, kind: d.kind };
   if (d.kind === "ask")
     Object.assign(out, {
       options: d.options,
@@ -50,9 +52,12 @@ function task(t, locale) {
 function build() {
   return {
     revision: REVISION,
+    // The fixed poses of the lesson's response frames (right, help, reveal).
+    responsePoses: poses.RESPONSE_POSES,
     lessons: lessons().map((l) => {
       const problems = script.validateLesson(l);
       assert.deepEqual(problems, [], `${l.lessonId} breaks a child-centred rule`);
+      assert.deepEqual(poses.checkPoses(l), [], `${l.lessonId} breaks a teacher-pose rule`);
       const out = { lessonId: l.lessonId, intervention: l.intervention, strategyId: l.strategy, title: l.title };
       for (const locale of LOCALES)
         out[locale] = { scenes: l.scenes.map((s) => scene(s, locale)), tasks: l.tasks.map((t) => task(t, locale)) };

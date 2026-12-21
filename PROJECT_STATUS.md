@@ -160,6 +160,19 @@ one ten-frame rule for ones, and a 6 px smallest cube below which a phone shows 
 `scripts/review/g4-base-ten.test.ts` checks all of it for every number 0-999 in the five G2 formats.
 Afrikaans formal terms still need a teacher. Open questions 227-228.
 
+**G5.1 integrated D1 experience (21 December 2026; review player only, D1 still draft):** the D1
+review player (`review/teaching/`, `?d1=1`) now runs D1 in Astra's G2 scene with all five
+responsive formats measured from her CSS (`review/teaching/g2-scene.json`), the child's chosen G3
+mascot as the teacher, G4.1 blocks and G4.2 number lines on the chalkboard. Every D1 scene names a
+teacher pose (welcoming, pointing, thinking, explaining, encouraging, celebrating) and
+`mif3/teacher-poses.cjs` checks the rules; right, help and reveal answers have fixed poses. In the
+later independent questions the teacher stays neutral, pictures are still and every answer gets the
+same "Thank you", so nothing shows the answer. No new teaching engine or marking: the same D1
+content, MTL boundary and Brain. Two small additions to the design modules, each tested: G4.1
+`arrange` can drop tap spacing for look-only pictures, and G4.2 lines take `labelEvery` (D1 labels
+tens). `scripts/review/g5-d1.test.ts` checks poses, no cues in later questions, the 60 pose pictures
+and that every D1 picture, answer card and number pad fits in each format. Reviewed by the UX and assessment reviewers (no answer cue found in the later questions; their fixes made and tested: 48 px back button, cream Next button, room for the frame leaf, keypad 1-9 then 0, the teacher pose from one tested function, still pictures in both player paths, one-answer wording in the reviewer panel). Open questions 231-241.
+
 **G4.2 number lines (21 December 2026; draft design standard, not yet used by the app):** one
 reusable number line for every grade (`docs/design/intelligent-teaching/number-lines/`): exact
 values on a fixed grid (equal differences always equal lengths, off-grid values refused), ticks and

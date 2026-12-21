@@ -217,4 +217,39 @@ describe("G4.1 base-ten objects", () => {
     expect(rod.base.y).toBeCloseTo(266.6);
     expect(B.anchors("flat").cube(9, 9)).toEqual({ x: 247, y: 6.6 + 247 });
   });
+
+  it("a look-only picture (interactive: false) keeps its size, never overlaps, and the default is unchanged", () => {
+    for (const [view, area] of areas)
+      for (const v of [7, 23, 46, 99, 305]) {
+        const tap = lay(v, area);
+        const look = B.arrange(digits(v), area, {
+          labelH: area.labelH,
+          labelW: area.labelW,
+          interactive: false,
+        });
+        const again = B.arrange(digits(v), area, {
+          labelH: area.labelH,
+          labelW: area.labelW,
+          interactive: true,
+        });
+        expect(again, `${view} ${v} default`).toEqual(tap);
+        if (!tap) continue;
+        expect(look, `${view} ${v}`).not.toBeNull();
+        // G4.1 prefers one row when it is at least 80% as big, so a look-only picture may trade a
+        // little size for one row (99 on tablet landscape: 0.97 in one row instead of 1 in two).
+        expect(look.scale, `${view} ${v}`).toBeGreaterThanOrEqual(0.8 * tap.scale - 1e-9);
+        const boxes = look.items.map((i: Item) => i.hit);
+        for (let a = 0; a < boxes.length; a++)
+          for (let b = a + 1; b < boxes.length; b++) {
+            const p = boxes[a];
+            const q = boxes[b];
+            const apart =
+              p.x + p.w <= q.x + 1e-6 ||
+              q.x + q.w <= p.x + 1e-6 ||
+              p.y + p.h <= q.y + 1e-6 ||
+              q.y + q.h <= p.y + 1e-6;
+            expect(apart, `${view} ${v} objects ${a} and ${b} overlap`).toBe(true);
+          }
+      }
+  });
 });

@@ -14,6 +14,11 @@ import BuddyPortrait from "./BuddyPortrait";
 import { useLearningMotion } from "./LearningMotion";
 // MIF3.3 D2 (Grade 6 decimals): the same player, with decimal pictures, shading and a comma key.
 import { DEC_KINDS, DecMini, DecPicture, dec, decPlan, parseDec } from "./DecimalPictures";
+// G5.1 (D1 only): Astra's G2 scene, the child's chosen teacher in the six G3 poses, G4.1 blocks
+// and the G4.2 number line. D2 keeps the earlier look while it stays a draft.
+import G2Scene from "./G2Scene";
+import { BlocksG4, ChalkDigits, LineG4 } from "./G4Pictures";
+const P = require("./g5-pictures.cjs");
 
 const C = {
   cream: "#FFF7E6",
@@ -398,7 +403,7 @@ function Digits({ m, size = 76 }) {
 }
 
 /** The one picture on the board. Runs the demonstration's counting, one item at a time. */
-function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed }) {
+function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed, g2, states, digitSize }) {
   const [box, setBox] = useState(null);
   const plan = countPlan(model);
   const [step, setStep] = useState(0);
@@ -435,24 +440,28 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
   const digitsOnTop = model.digits && model.kind !== "digits";
   const inner = box && (
     <>
-      {shown.kind === "blocks" && (
-        <Blocks m={shown} W={box.w} H={box.h} step={plan ? step : 0} plan={pre ? null : plan} motion={motion} tapOrder={tapOrder} onTapCube={onTapCube} labels={labels} hint={hint} />
-      )}
-      {shown.kind === "line" && <NumberLine m={shown} W={box.w} H={box.h} step={step} plan={plan} />}
+      {shown.kind === "blocks" &&
+        (g2 ? (
+          <BlocksG4 m={shown} W={box.w} H={box.h} step={plan ? step : 0} plan={pre ? null : plan} motion={motion} tapOrder={tapOrder} onTapCube={onTapCube} labels={labels} hint={hint} states={states} />
+        ) : (
+          <Blocks m={shown} W={box.w} H={box.h} step={plan ? step : 0} plan={pre ? null : plan} motion={motion} tapOrder={tapOrder} onTapCube={onTapCube} labels={labels} hint={hint} />
+        ))}
+      {shown.kind === "line" &&
+        (g2 ? <LineG4 m={shown} W={box.w} H={box.h} step={step} plan={plan} motion={motion} locale={locale} /> : <NumberLine m={shown} W={box.w} H={box.h} step={step} plan={plan} />)}
       {(shown.kind === "sticks" || shown.kind === "beads") && <Bundles m={shown} W={box.w} H={box.h} />}
       {DEC_KINDS.includes(shown.kind) && (
         <DecPicture m={shown} W={box.w} H={box.h} step={step} plan={plan} motion={motion} onTapColumn={onTapColumn} shaded={shaded} locale={locale} labels={labels} onTapStep={onTapStep} placed={placed} />
       )}
       {shown.kind === "digits" && (
         <View style={{ flex: 1, justifyContent: "center" }}>
-          <Digits m={shown} size={Math.min(140, box.h * 0.6)} />
+          {g2 ? <ChalkDigits m={shown} size={Math.min(140, box.h * 0.6)} /> : <Digits m={shown} size={Math.min(140, box.h * 0.6)} />}
         </View>
       )}
     </>
   );
   return (
     <View style={{ flex: 1 }}>
-      {digitsOnTop && <Digits m={model} />}
+      {digitsOnTop && (g2 ? <ChalkDigits m={model} size={digitSize} /> : <Digits m={model} />)}
       <View style={{ flex: 1 }} onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
         {/* The wrapper never changes while a scene is on screen, so the blocks are not rebuilt. */}
         {onTapPile ? (
@@ -468,13 +477,42 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
 }
 
 /** A small, still picture inside an answer card. Never shows a number that gives it away. */
-function Mini({ m, w, h, most }) {
+function Mini({ m, w, h, most, g2, states, locale, fontPx }) {
+  if (g2 && m.kind === "number")
+    return <Text style={{ fontFamily: "PatrickHand", fontSize: Math.min(64, h * 0.7), color: "#fff9df" }}>{m.n}</Text>;
+  if (g2 && m.kind === "blocks") return <BlocksG4 m={{ ...m, light: undefined }} W={w} H={h} motion={false} labels={false} states={states} />;
+  if (g2 && m.kind === "line") return <LineG4 m={m} W={w} H={h} motion={false} fontPx={fontPx ?? 13} locale={locale} />;
   if (DEC_KINDS.includes(m.kind)) return <DecMini m={m} w={w} h={h} />;
   if (m.kind === "number")
     return <Text style={{ fontFamily: "Fredoka_700Bold", fontSize: Math.min(56, h * 0.6), color: C.ink }}>{m.n}</Text>;
   if (m.kind === "blocks") return <Blocks m={{ ...m, light: undefined }} W={w} H={h} step={0} plan={null} motion={false} most={most} />;
   if (m.kind === "line") return <NumberLine m={m} W={w} H={h} step={0} plan={null} mini />;
   return <Bundles m={m} W={w} H={h} />;
+}
+
+/** G5.1 answer cards on the chalkboard: the same size and look for every option, sized to the
+ * room there is (P.answerSize), one block size for every card. */
+function BoardAnswers({ options, onPick, locale, room }) {
+  const { w, h, column, fontPx } = P.answerSize(options, room);
+  const states = options.filter((o) => o.kind === "blocks").map((o) => ({ tens: o.tens, loose: o.loose }));
+  return (
+    <View style={[s.answers, column && { flexDirection: "column" }]}>
+      {options.map((o, i) => (
+        <Pressable
+          key={i}
+          testID={`answer-${i}`}
+          accessibilityRole="button"
+          accessibilityLabel={`${locale === "af" ? "Antwoord" : "Answer"} ${i + 1}`}
+          onPress={() => onPick(i)}
+          style={({ pressed }) => [s.tile, { width: w + 16, height: h + 16 }, pressed && { transform: [{ scale: 0.97 }] }]}
+        >
+          <View style={{ width: w, height: h, alignItems: "center", justifyContent: "center" }}>
+            <Mini m={o} w={w} h={h} g2 states={states} locale={locale} fontPx={fontPx} />
+          </View>
+        </Pressable>
+      ))}
+    </View>
+  );
 }
 
 function Answers({ options, onPick, locale }) {
@@ -509,7 +547,7 @@ function Answers({ options, onPick, locale }) {
 }
 
 /** A number pad for typed answers (later questions): 48-point keys, one number, then OK. */
-function Pad({ onDone, decimal }) {
+function Pad({ onDone, decimal, compact, size }) {
   const [v, setV] = useState("");
   // Whole numbers: at most two digits. Decimals (D2): "0,35" style. Three places may be typed so
   // the CAPS-noted slip (12 hundredths written 0,012) can be seen; it is never right. OK gives the
@@ -523,15 +561,29 @@ function Pad({ onDone, decimal }) {
       return places.length < 3 ? x + d : x;
     });
   const key = (label, onPress, id, wide) => (
-    <Pressable key={id} testID={id} accessibilityRole="button" accessibilityLabel={String(label)} onPress={onPress} style={[s.key, wide && { width: 112 }, id === "key-ok" && { backgroundColor: C.teal }]}>
+    <Pressable key={id} testID={id} accessibilityRole="button" accessibilityLabel={String(label)} onPress={onPress} style={[s.key, compact && { height: 48 }, size && { width: size.keyW, height: size.keyH }, wide && { width: 112 }, id === "key-ok" && { backgroundColor: C.teal }]}>
       {typeof label === "string" && label.length < 3 ? <Text style={s.keyText}>{label}</Text> : label}
     </Pressable>
   );
   return (
-    <View style={{ alignItems: "center", gap: 8 }}>
-      <View style={s.typed} testID="typed">
+    <View style={{ alignItems: "center", gap: compact ? 6 : 8 }}>
+      <View style={[s.typed, compact && { height: 50 }]} testID="typed">
         <Text style={s.typedText}>{v || " "}</Text>
       </View>
+      {compact && !decimal ? (
+        // Phone boards: four columns, three rows, so the picture keeps a row's worth of room.
+        <View style={[s.pad, { width: size ? size.w : 4 * 64 + 3 * 6, gap: 6 }]}>
+          {["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "del", "ok"].map((d) =>
+            d === "del"
+              ? key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")
+              : d === "ok"
+                ? key(<Ionicons name="checkmark" size={30} color="#FFFFFF" />, () => v && onDone(Number(v), v), "key-ok")
+                : d === "0"
+                  ? key("0", () => setV((x) => (x && x.length < 2 ? x + "0" : x)), "key-0")
+                  : key(d, () => add(d), `key-${d}`),
+          )}
+        </View>
+      ) : (
       <View style={s.pad}>
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => key(d, () => add(d), `key-${d}`))}
         {decimal && key(",", () => add(","), "key-comma")}
@@ -540,15 +592,17 @@ function Pad({ onDone, decimal }) {
         {decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
         {key(<Ionicons name="checkmark" size={30} color="#FFFFFF" />, () => v && onDone(decimal ? parseDec(v) : Number(v), v), "key-ok", decimal)}
       </View>
+      )}
     </View>
   );
 }
 
-function Arrow({ onPress, locale, visible }) {
-  if (!visible) return <View style={{ height: 76 }} />;
+function Arrow({ onPress, locale, visible, board }) {
+  if (!visible) return <View style={{ height: board ? 64 : 76 }} />;
+  // On the chalkboard: cream with a teal arrow, like the other board buttons, so it stands out.
   return (
-    <Pressable testID="next" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Volgende" : "Next"} onPress={onPress} style={s.arrow}>
-      <Ionicons name="arrow-forward" size={38} color="#FFFFFF" />
+    <Pressable testID="next" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Volgende" : "Next"} onPress={onPress} style={board ? s.boardArrow : s.arrow}>
+      <Ionicons name="arrow-forward" size={board ? 34 : 38} color={board ? "#093f3b" : "#FFFFFF"} />
     </Pressable>
   );
 }
@@ -574,7 +628,7 @@ const OFFER_AFTER_MS = 9000;
  * thank-you after each answer. onDone gets what happened, for the reviewer only. Anything
  * Wraggies does for the child is logged as shown (shownByWraggies), never as the child's own.
  */
-export default function D1Child({ data, mode, buddy, locale, onDone }) {
+export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher, responsePoses, onExit }) {
   const items = mode === "later" ? data.tasks.map((t) => ({ ...t, kind: t.type ? "type" : "ask", show: t.show })) : data.scenes;
   const [i, setI] = useState(0);
   const [st, setSt] = useState(() => fresh(items[0]));
@@ -717,6 +771,93 @@ export default function D1Child({ data, mode, buddy, locale, onDone }) {
 
   const asking = st.mode === "ask";
   const progress = (i + 1) / items.length;
+  if (g2) {
+    // The teacher's pose comes only from the authored frame: the scene's own pose, or the fixed
+    // pose of the lesson's response frame (right, help, reveal). The later questions have none.
+    const pose = P.teacherPose(mode, st.mode, scene.pose, responsePoses);
+    // On your own: the picture exactly as authored for the question, with nothing lit, counted
+    // or moving that could point at an answer.
+    const model = mode === "later" ? P.still(st.model) : st.model;
+    const statesFor = model.kind === "blocks" ? P.blockStates(scene.kind === "makeTens" ? scene.show : model, scene.kind === "makeTens") : undefined;
+    return (
+      <G2Scene
+        teacher={teacher}
+        pose={pose}
+        say={st.say}
+        locale={locale}
+        onExit={onExit}
+        onSound={() => {
+          if (!can) setSound(true);
+          setReplay((n) => n + 1);
+        }}
+      >
+        {({ w, h }) => {
+          const B = P.boardLayout({ w, h }, { kind: st.mode === "ask" ? "ask" : scene.kind === "type" && st.mode !== "thanks" ? "type" : "other", options: scene.options ?? [], model });
+          const { row, compact, top, footW } = B;
+          return (
+            <View style={{ flex: 1 }}>
+              <View style={[s.boardTop, { height: top }]}>
+                {mode !== "later" && i > 0 ? (
+                  <Pressable testID="back" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Terug" : "Back"} onPress={back} style={[s.boardBack, { width: top, height: top }]}>
+                    <Ionicons name="chevron-back" size={26} color="#fff9df" />
+                  </Pressable>
+                ) : (
+                  <View style={{ width: top }} />
+                )}
+                <View style={s.boardProgress}>
+                  <View style={[s.boardProgressFill, { width: `${progress * 100}%` }]} />
+                </View>
+                <View style={{ width: Math.max(top, P.LEAF_W) }} />
+              </View>
+              <View style={{ flex: 1, flexDirection: row ? "row" : "column", gap: 8 }}>
+                <View style={{ flex: 1 }}>
+                  <Picture
+                    key={`${i}-${st.mode}-${st.tries}`}
+                    model={model}
+                    replay={replay}
+                    epoch={`${i}-${st.mode}-${st.tries}`}
+                    motion={motion && mode !== "later"}
+                    onCount={(n) => sound && mode !== "later" && speak(String(n), true)}
+                    onSettled={onSettled}
+                    tapOrder={scene.kind === "tapEach" ? st.tapOrder : null}
+                    onTapCube={scene.kind === "tapEach" ? (k) => tapCube(k) : undefined}
+                    onTapPile={scene.kind === "makeTens" ? () => tapPile() : undefined}
+                    labels={mode !== "later"}
+                    hint={scene.kind === "makeTens" && !st.ready && !st.busy}
+                    locale={locale}
+                    g2
+                    states={statesFor}
+                    digitSize={B.digitSize}
+                  />
+                </View>
+                <View style={[s.boardFoot, { width: footW }, !row && { height: B.footH }, row && { justifyContent: "center" }]}>
+                  {asking ? (
+                    <BoardAnswers options={scene.options} onPick={pick} locale={locale} room={B.room} />
+                  ) : scene.kind === "type" && st.mode !== "thanks" ? (
+                    <Pad onDone={typed} decimal={scene.pad === "decimal"} compact={B.padCompact} size={B.pad} />
+                  ) : (
+                    <View style={s.footRow}>
+                      {st.mode === "reveal" && (
+                        <Pressable testID="watch" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Kyk weer" : "Watch again"} onPress={() => setReplay((n) => n + 1)} style={s.boardSmall}>
+                          <Ionicons name="refresh" size={28} color="#093f3b" />
+                        </Pressable>
+                      )}
+                      {doing && st.offered && !st.ready && (
+                        <Pressable testID="help" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Hulp" : "Help"} onPress={help} style={s.boardSmall}>
+                          <Ionicons name="hand-left-outline" size={28} color="#093f3b" />
+                        </Pressable>
+                      )}
+                      <Arrow onPress={next} locale={locale} visible={st.ready} board />
+                    </View>
+                  )}
+                </View>
+              </View>
+            </View>
+          );
+        }}
+      </G2Scene>
+    );
+  }
   return (
     <View style={s.screen}>
       <View style={s.top}>
@@ -752,11 +893,11 @@ export default function D1Child({ data, mode, buddy, locale, onDone }) {
       <View style={s.board}>
         <Picture
           key={`${i}-${st.mode}-${st.tries}`}
-          model={st.model}
+          model={mode === "later" ? P.still(st.model) : st.model}
           replay={replay}
           epoch={`${i}-${st.mode}-${st.tries}`}
-          motion={motion}
-          onCount={(n) => sound && speak(String(n), true)}
+          motion={motion && mode !== "later"}
+          onCount={(n) => sound && mode !== "later" && speak(String(n), true)}
           onSettled={onSettled}
           tapOrder={scene.kind === "tapEach" ? st.tapOrder : null}
           onTapCube={scene.kind === "tapEach" ? (k) => tapCube(k) : undefined}
@@ -851,5 +992,14 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   under: { position: "absolute", textAlign: "center", fontFamily: "Fredoka_700Bold", color: C.teal },
+  // G5.1 chalkboard controls.
+  boardTop: { flexDirection: "row", alignItems: "center", gap: 6 },
+  boardBack: { alignItems: "center", justifyContent: "center", borderRadius: 24 },
+  boardProgress: { flex: 1, height: 6, borderRadius: 3, backgroundColor: "rgba(255,249,223,0.18)", overflow: "hidden" },
+  boardProgressFill: { height: 6, backgroundColor: "#ffe36e" },
+  boardFoot: { alignItems: "center", justifyContent: "flex-end", gap: 8, paddingBottom: 4 },
+  boardArrow: { width: 64, height: 64, borderRadius: 32, backgroundColor: "#fffbe9", borderBottomWidth: 3, borderBottomColor: "#d39d58", alignItems: "center", justifyContent: "center" },
+  boardSmall: { width: 56, height: 56, borderRadius: 28, backgroundColor: "#fffbe9", borderBottomWidth: 3, borderBottomColor: "#d39d58", alignItems: "center", justifyContent: "center" },
+  tile: { borderRadius: 18, borderWidth: 2, borderColor: "rgba(255,249,223,0.55)", backgroundColor: "rgba(255,249,223,0.07)", alignItems: "center", justifyContent: "center" },
   lineLabel: { position: "absolute", width: 40, textAlign: "center", fontFamily: "Fredoka_700Bold", color: C.ink },
 });

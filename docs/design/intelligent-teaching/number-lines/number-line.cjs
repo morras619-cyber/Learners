@@ -165,9 +165,10 @@ function strides(L, s, fractions) {
  * Tick marks and labels. With `step` (number or fraction) the ticks are exactly that step;
  * otherwise the finest power-of-ten step whose marks stay at least MIN_TICK_GAP apart, with no
  * more than maxIntervals of them. Both ends of the line always have a mark. Labels go on the
- * finest stride whose text does not collide, and on both ends (a neighbour gives way to an end).
+ * finest stride whose text does not collide (never finer than `labelEvery`, when given), and on
+ * both ends (a neighbour gives way to an end).
  */
-function ticks(L, { step, fontPx = 16, labelGap = 10, fractions = false, minGap = MIN_TICK_GAP, maxIntervals = 50 } = {}) {
+function ticks(L, { step, fontPx = 16, labelGap = 10, fractions = false, minGap = MIN_TICK_GAP, maxIntervals = 50, labelEvery } = {}) {
   const pxPerG = L.w / (L.gMax - L.gMin);
   let s;
   if (step !== undefined) s = toGrid(step, L.den);
@@ -190,7 +191,10 @@ function ticks(L, { step, fontPx = 16, labelGap = 10, fractions = false, minGap 
   const fits = (gs) =>
     gs.every((g, i) => i === 0 || L.atG(g) - widthOf(g) / 2 >= L.atG(gs[i - 1]) + widthOf(gs[i - 1]) / 2 + labelGap);
   let labelled = [];
-  for (const stride of strides(L, s, fractions)) {
+  // labelEvery (optional) is the finest label stride a lesson allows, e.g. 10 for a lesson about
+  // tens: the marks stay as they are, only the labels thin out.
+  const minStride = labelEvery === undefined ? 0 : toGrid(labelEvery, L.den);
+  for (const stride of strides(L, s, fractions).filter((v) => v >= minStride && v % (minStride || 1) === 0)) {
     const gs = list.filter((t) => !t.end && t.g % stride === 0).map((t) => t.g);
     if (gs.length && fits(gs)) {
       labelled = gs;
@@ -581,7 +585,7 @@ function compose(spec, box, { fontPx = 16, zoomLabel = false } = {}) {
     y = box.y + Math.min(want, free);
   } else y = box.y + box.h * 0.66;
   const L = line({ min: spec.min, max: spec.max, x, y, w, den });
-  const T = ticks(L, { step: zoom ? undefined : spec.step, fontPx, fractions });
+  const T = ticks(L, { step: zoom ? undefined : spec.step, fontPx, fractions, labelEvery: spec.labelEvery });
   // Room above the line for the arcs and their label rows.
   const archRoom = y - box.y - 8 - Math.max(1, rowsOf(mainProbe)) * (jf + 4);
   const J = spec.jumps ? jumps(L, start, spec.jumps, { maxH: Math.max(10, Math.min(70, archRoom)), fractions, fontPx: jf }) : [];

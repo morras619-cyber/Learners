@@ -43,6 +43,9 @@ label widths are estimated from them.
 - With a `step` the ticks are exactly that step. Without one, the finest power of ten whose
   marks stay at least **6 px** apart, and never more than 50 intervals (0 to 10 shows ones, not
   tenths; a lesson that wants every one on 0 to 100 asks for step 1).
+- Labels go on the finest stride whose text fits. A lesson can set `labelEvery` (for example
+  10 in a lesson about tens): the marks stay, and labels are never finer than that. Ends are
+  always labelled.
 - **Tick heights follow the value**, never the count of steps from the start:
   - whole-number and decimal lines: the tallest marks are the smallest power of ten that is at
     least two steps (tens when counting in ones or fives, hundreds when counting in 25s, ones

@@ -4,8 +4,9 @@
 // journeys.json) holds the answers, so this screen is never part of a learner build. Nothing is
 // stored or sent.
 import React, { useState } from "react";
-import { View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
+import { Image, View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
 import D1Child from "./D1Child";
+import { TEACHERS, teacherArt } from "./teacherAssets";
 // D1 and D2 (MIF3.3, Grade 6 decimals) share this screen; each has its own words.
 const DEMOS = {
   d1: {
@@ -64,6 +65,10 @@ const DECISION = {
 };
 
 export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
+  // G5.1: the mascot the child chose becomes their teacher in every D1 lesson (review: chosen
+  // here, standing in for the child's own earlier choice). D2 keeps the earlier look.
+  const g2 = demo === "d1";
+  const [teacher, setTeacher] = useState(start?.teacher ?? "lion");
   const D = DEMOS[demo];
   const d1 = D.data;
   const journeys = D.journeys;
@@ -81,6 +86,10 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
         mode="lesson"
         buddy={buddy}
         locale={locale}
+        g2={g2}
+        teacher={teacher}
+        responsePoses={d1.responsePoses}
+        onExit={() => setView({ screen: "menu" })}
         onDone={(log) => setView({ ...view, screen: "after", guided: log })}
       />
     );
@@ -93,6 +102,10 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
         mode="later"
         buddy={buddy}
         locale={locale}
+        g2={g2}
+        teacher={teacher}
+        responsePoses={d1.responsePoses}
+        onExit={() => setView({ screen: "menu" })}
         onDone={(log) => setView({ ...view, screen: "after-later", answers: log })}
       />
     );
@@ -145,7 +158,7 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
             </Text>
             <Text style={s.decision}>
               {a.right
-                ? t("Right without help: evidence for the Brain.", "Reg sonder hulp: bewys vir die Brein.")
+                ? t("Right without help: one answer, for the Brain to weigh with others.", "Reg sonder hulp: een antwoord, wat die Brein saam met ander weeg.")
                 : a.longer
                   ? t("Not right: chose the longer decimal (DEC-001, longer is larger).", "Nie reg nie: die langer desimale breuk gekies (DEC-001, langer is groter).")
                   : a.shorter
@@ -153,9 +166,9 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
                     : a.zeroSlip
                       ? t("Not right: hundredths written as thousandths (the slip CAPS warns about).", "Nie reg nie: honderdstes as duisendstes geskryf (die fout waarteen KABV waarsku).")
                       : a.face
-                  ? t("Not right: shows the mix-up PV_DIGIT_FACE (the digit read as ones).", "Nie reg nie: wys die verwarring PV_DIGIT_FACE (die syfer as ene gelees).")
+                  ? t("Not right: fits the mix-up PV_DIGIT_FACE (the digit read as ones); one answer, could be a slip or a guess.", "Nie reg nie: pas by die verwarring PV_DIGIT_FACE (die syfer as ene gelees); een antwoord, kan 'n glips of raai wees.")
                   : a.added
-                    ? t("Not right: tens and ones added (the digits read as ones).", "Nie reg nie: tiene en ene bymekaargetel (die syfers as ene gelees).")
+                    ? t("Not right: fits tens and ones added (the digits read as ones); one answer, could be a slip or a guess.", "Nie reg nie: pas by tiene en ene bymekaargetel (die syfers as ene gelees); een antwoord, kan 'n glips of raai wees.")
                     : t("Not right; no known mix-up.", "Nie reg nie; geen bekende verwarring nie.")}
             </Text>
           </View>
@@ -238,6 +251,32 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1" }) {
           "Voorlees gebruik hierdie toestel se eie stem, waar daar een is. Baie toestelle het geen Afrikaanse stem nie; opgeneemde vertelling is nodig voor vrystelling.",
         )}
       </Text>
+      {g2 && (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>{t("Your teacher", "Jou onderwyser")}</Text>
+          <Text style={s.small}>
+            {t(
+              "The mascot a child chose becomes their teacher in every lesson. Pick one to try.",
+              "Die maatjie wat ’n kind gekies het, word sy of haar onderwyser in elke les. Kies een om te probeer.",
+            )}
+          </Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+            {TEACHERS.map((id) => (
+              <Pressable
+                key={id}
+                testID={`teacher-${id}`}
+                accessibilityRole="button"
+                accessibilityLabel={id}
+                accessibilityState={{ selected: id === teacher }}
+                onPress={() => setTeacher(id)}
+                style={[s.teacher, id === teacher && s.teacherOn]}
+              >
+                <Image source={teacherArt[id].neutral} style={{ width: 56, height: 56 }} resizeMode="contain" />
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      )}
       {d1.lessons.map((l, n) => (
         <View key={l.lessonId} style={s.card}>
           <Text style={s.cardTitle}>{l.title[locale]}</Text>
@@ -282,4 +321,6 @@ const s = StyleSheet.create({
     paddingHorizontal: 16,
   },
   buttonText: { fontFamily: "Fredoka_600SemiBold", fontSize: 17, color: "#062C29" },
+  teacher: { width: 64, height: 64, borderRadius: 16, borderWidth: 2, borderColor: "#E7DABF", alignItems: "center", justifyContent: "center", backgroundColor: "#FFF7E6" },
+  teacherOn: { borderWidth: 4, borderColor: "#105B56", backgroundColor: "#D5ECE8" },
 });
