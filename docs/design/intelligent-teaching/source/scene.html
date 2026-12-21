@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Wraggies · D1 design review</title>
+<style>{{styles}}</style>
+<main><div class="sky"></div><div class="desk"></div><div class="lip"></div>
+<img class="logo" src="{{Wraggies-Wordmark.png}}" alt="Wraggies"><button class="exit" aria-label="Close preview" onclick="if(window.opener)window.close();else history.back()"><svg width="24" height="24" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="3.5" d="M5 5l14 14M19 5L5 19"/></svg></button>
+<img class="hero" src="{{rhino-pointing.png}}" alt="">
+<div class="bubble"><span id="copy">Tap the tens, then the loose blocks.</span>
+<button class="sound" aria-label="Read aloud"><svg viewBox="0 0 28 28" width="28" height="28"><path fill="currentColor" d="M2 10h5l7-6v20l-7-6H2Z"/><path d="M18 9q5 5 0 10M21 5q9 9 0 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div class="slate"><div class="frame"></div><div class="number">46</div>
+<div id="model"><div class="group label">Groups of ten</div><div class="single label">Loose blocks</div><div class="divider"></div>
+<div id="objects"></div></div>
+<div class="said" aria-live="polite"></div></div></main>
+<script>
+const $ = (s) => document.querySelector(s),
+  motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const view = {{view}};
+function resize() {
+  $("main").style.transform =
+    "scale(" +
+    Math.min(innerWidth / view.width, innerHeight / view.height) +
+    ")";
+}
+onresize = resize;
+resize();
+$(".sound").onclick = () => {
+  speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance($("#copy").innerText);
+  u.lang = "en-ZA";
+  u.rate = 0.86;
+  speechSynthesis.speak(u);
+};
+function bounce() {
+  if (motion)
+    $(".hero").animate(
+      [
+        { transform: "translateY(0)" },
+        { transform: "translateY(-5px)" },
+        { transform: "translateY(0)" },
+      ],
+      { duration: 380 },
+    );
+}
+const palette = [
+  ["#ffed94", "#ffc339", "#ee8d0c", "#aa5003", "#fff3ae"],
+  ["#a4fff4", "#3adad1", "#0bb2ad", "#006d70", "#d6fff6"],
+];
+function toy(index, n) {
+  let b = document.createElement("button"),
+    ten = n === 10,
+    [hi, mid, low, dark, top] = palette[+!ten],
+    id = "a" + index;
+  b.className = ten ? "toy rod" : "toy unit";
+  const [rodX, rodGap, unitX, unitGap, rodY, unitY, rowGap] = view.positions;
+  b.style.left =
+    (ten ? rodX + rodGap * index : unitX + unitGap * (index % 2)) + "px";
+  b.style.top =
+    (ten ? rodY : unitY + Math.floor((index - 4) / 2) * rowGap) + "px";
+  b.ariaLabel = ten
+    ? "Count group " + (index + 1)
+    : "Count loose block " + (index - 3);
+  const dimensions = view.fixedSvg
+    ? 'width="33" height="' + (n * 26 + 7) + '"'
+    : 'viewBox="0 0 33 ' + (n * 26 + 7) + '"';
+  let s =
+    '<svg aria-hidden="true" ' +
+    dimensions +
+    '><defs><linearGradient id="' +
+    id +
+    '" x2=".28" y2="1"><stop stop-color="' +
+    hi +
+    '"/><stop offset=".5" stop-color="' +
+    mid +
+    '"/><stop offset="1" stop-color="' +
+    low +
+    '"/></linearGradient></defs>';
+  for (let k = n - 1; k >= 0; k--)
+    s +=
+      '<g data-unit="' +
+      (ten ? 10 * index + k : 40 + index - 4) +
+      '" transform="translate(0 ' +
+      26 * k +
+      ')"><path d="M2 7L8 1Q9 0 12 0H29Q33 0 33 4V24Q33 26 31 28L26 33H3Z" fill="' +
+      dark +
+      '"/><path d="M2 7L8 1Q9 0 12 0H29Q31 0 32 1L25 9Z" fill="' +
+      top +
+      '"/><path d="M25 9L32 2V24L25 31Z" fill="' +
+      low +
+      '"/><rect y="6.6" width="26" height="26" rx="4.2" fill="url(#' +
+      id +
+      ')" stroke="' +
+      dark +
+      '" stroke-width=".8"/><path d="M2 15V11Q2 8.5 6 8.5H21" fill="none" stroke="white" stroke-opacity=".72" stroke-width="1.6" stroke-linecap="round"/></g>';
+  b.innerHTML = s + "</svg>";
+  $("#objects").append(b);
+  return b;
+}
+let total = 0;
+function count() {
+  const controls = Array.from({ length: 10 }, (_, i) => toy(i, i < 4 ? 10 : 1));
+  function update() {
+    controls.forEach((b, i) => {
+      let next = controls.findIndex((x) => !x.dataset.done);
+      b.disabled = !!b.dataset.done || (i >= 4 && next >= 0 && next < 4);
+      b.classList.toggle("next", i === next);
+    });
+  }
+  controls.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        if (b.disabled) return;
+        b.dataset.done = "1";
+        b.classList.add("past");
+        total += i < 4 ? 10 : 1;
+        $(".number").hidden = true;
+        $(".said").textContent = total;
+        $(".said").style.top = "40px";
+        b.insertAdjacentHTML("beforeend", '<span class="tick">✓</span>');
+        if (motion)
+          b.animate(
+            [
+              { transform: "translateY(0)" },
+              { transform: "translateY(-8px)" },
+              { transform: "translateY(0)" },
+            ],
+            { duration: 350 },
+          );
+        update();
+        bounce();
+      }),
+  );
+  update();
+}
+count();
+</script></html>

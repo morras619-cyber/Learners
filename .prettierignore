@@ -33,3 +33,6 @@ data/simulation/difficulty/development/
 data/simulation/difficulty/heldout-5-brief.md
 data/simulation/difficulty/freeze-r2.sha256
 data/simulation/difficulty/records-r2.sha256
+
+# Astra G2 approved teaching compositions (7781c54): byte-exact, checksummed in SHA256SUMS; never reformat.
+/docs/design/intelligent-teaching/
