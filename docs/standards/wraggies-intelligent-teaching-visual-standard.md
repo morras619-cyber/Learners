@@ -24,13 +24,13 @@ The reference is a visual composition, not a screenshot of a functioning lesson 
 
 ## G2 responsive layouts (draft until individually approved)
 
-| Surface | Composition |
-| --- | --- |
-| Phone portrait | Mascot and speech bubble above board; reference composition. |
-| Phone landscape | Mascot and bubble on left, board on right; all content fits without overlap. |
-| Tablet portrait | Larger board and generous spacing; no stretched art. |
-| Tablet landscape | Spacious side-by-side teacher and teaching board. |
-| Website | Full-width immersive room, proportionally sized desk and board, bounded readable content on wide screens. |
+| Surface          | Composition                                                                                               |
+| ---------------- | --------------------------------------------------------------------------------------------------------- |
+| Phone portrait   | Mascot and speech bubble above board; reference composition.                                              |
+| Phone landscape  | Mascot and bubble on left, board on right; all content fits without overlap.                              |
+| Tablet portrait  | Larger board and generous spacing; no stretched art.                                                      |
+| Tablet landscape | Spacious side-by-side teacher and teaching board.                                                         |
+| Website          | Full-width immersive room, proportionally sized desk and board, bounded readable content on wide screens. |
 
 Layout must respond to available dimensions, not just a named device. Scene background may crop decoratively; functional content must not crop. Verify small phone viewports and both languages. G2 mockups are visual proposals, not functional implementation.
 
