@@ -32,7 +32,7 @@ Start with each character’s own [approved neutral model](../../../../mobile/as
 
 For each teacher, align the neutral and pointing views at the desk first. Compare the other poses at equal scale. Check that a smile does not inflate the cheeks or widen the torso. Trace each arm through its shoulder and cuff. Match fabric, seam, knit and lighting across the sleeve. Adapt gestures to the species. Keep hands, wings, ears and hair inside the available space. Never bake scenery, desk, text, counters or effects into the character PNG.
 
-Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The two additional sets, animation and production integration are still pending.
+Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The remaining Penguin set, animation and production integration are still pending.
 
 ## G3.1 · Rhino placement for Claude
 
@@ -50,7 +50,7 @@ In a Chromium overlay check, the original portrait offsets put some opaque pixel
 
 The check sampled character pixels at alpha 128 or higher against the viewport and the rectangular bounds of the logo, bubble, audio control, exit and board. All 30 combinations passed with the proposed placements. Check the bubble tail, soft edges and moving gestures visually on physical devices before release. The test did not establish animation quality, bilingual fit or device acceptance.
 
-From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all eight sets of masters, comparison sheets and archived layout previews.
+From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all nine sets of masters, comparison sheets and archived layout previews.
 
 ## G3.2 · Founder-approved Elephant
 
@@ -107,3 +107,11 @@ Compare [all six phone poses](giraffe/Phone.png) and the pointing previews for [
 Use the [six transparent masters](fox/) with the shared pose keys. Preserve the [original Fox’s](../../../../mobile/assets/mascots/optimised/fox-neutral.webp) dark ear tips, blue eyes, white cheeks, turquoise hoodie and orange straps. See the [side-by-side comparison](fox/Comparison.png).
 
 Compare [all six phone poses](fox/Phone.png) and the pointing previews for [portrait phone](fox/phone-portrait.png), [landscape phone](fox/phone-landscape.png), [portrait tablet](fox/tablet-portrait.png), [landscape tablet](fox/tablet-landscape.png) and [desktop](fox/desktop.png). The [G2 CSS offsets](fox/layouts.json) are for visual review only. At 768 × 1024 the Fox moved 12 CSS pixels right to clear the exit control while retaining desk contact. All 30 English Chromium combinations then passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
+
+## G3.9 · Founder-approved Rabbit
+
+[![Six approved Rabbit gestures](rabbit/Rabbit.png)](rabbit/Rabbit.png)
+
+Use the [six transparent masters](rabbit/) with the shared pose keys. Preserve the [original Rabbit’s](../../../../mobile/assets/mascots/optimised/rabbit-neutral.webp) folded pink-lined ears, blue frames, whiskers and two front teeth. See the [side-by-side comparison](rabbit/Comparison.png).
+
+Compare [all six phone poses](rabbit/Phone.png) and the pointing previews for [portrait phone](rabbit/phone-portrait.png), [landscape phone](rabbit/phone-landscape.png), [portrait tablet](rabbit/tablet-portrait.png), [landscape tablet](rabbit/tablet-landscape.png) and [desktop](rabbit/desktop.png). The [G2 CSS offsets](rabbit/layouts.json) are for visual review only. At 768 × 1024 use a 270 px square at left 65 and top 98 to clear the controls while retaining desk contact. All 30 English Chromium combinations then passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
