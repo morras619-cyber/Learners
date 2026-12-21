@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wraggies · Teacher motion review</title>
+<style>
+*{box-sizing:border-box}body{background:#043d39;color:#fff6de;margin:0;font:16px/1.5 system-ui}
+main{max-width:1050px;margin:auto;padding:12px}
+h1{font-size:clamp(18px,3vw,24px);margin:0 0 10px}
+canvas{width:100%;background:#084b47 url(../A1.1/stage.png) center/cover;display:block;border-radius:18px}
+canvas.hidden{background:#06322e}
+nav,section{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+button,select,label{border:0;border-radius:14px;padding:9px 13px;font:inherit;font-weight:650;color:#073737;background:#fff6dd;min-height:46px}
+button,select,input,label{cursor:pointer}input{accent-color:#00625d}
+button[aria-pressed=true]{background:#ffc447}
+button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #f1974a}
+button:disabled{opacity:.6}output{display:block;color:#b9eee3}
+</style>
+<main><h1>Wraggies · Teacher motion review</h1>
+<canvas class="hidden" width="1280" height="720" aria-hidden="true"></canvas>
+<nav aria-label="Choose a gesture"></nav>
+<section>
+<select id="teacher" aria-label="Teacher"></select>
+<select id="mode" aria-label="Frame type">
+<option value="teaching">Teaching</option>
+<option value="unrevealed">Unrevealed prediction</option>
+<option value="independent">Independent assessment</option>
+</select>
+<label><input type="checkbox" id="reduce"> Reduced motion</label>
+<label><input type="checkbox" id="mute" checked> Mute</label>
+<button id="speak">Read instruction</button>
+</section>
+<output aria-live="polite">Loading artwork…</output>
+</main>
+<script src="controller.js"></script><script src="panda.js"></script>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), ctx=canvas.getContext('2d')
+const system=matchMedia('(prefers-reduced-motion: reduce)')
+const statusLine=$('output'),teacher=$('#teacher'),mode=$('#mode'),mute=$('#mute')
+let raf, seq=0, currentPose='welcoming', rig, engine, roster
+const speech=window.speechSynthesis
+const hero=document.createElement('canvas')
+hero.width=880;hero.height=840
+function clear(){
+ cancelAnimationFrame(raf)
+ speech?.cancel()
+ ctx.clearRect(0,0,1280,720)
+ canvas.classList.add('hidden')
+}
+function resolveAsset(path){return '../teachers/'+path}
+async function decode(path){
+ const img=new Image()
+ img.src=resolveAsset(path)
+ await img.decode()
+ return img
+}
+function paint(image,rigged){
+ ctx.clearRect(0,0,1280,720)
+ ctx.save();ctx.shadowColor='#38180066';ctx.shadowOffsetY=5;ctx.shadowBlur=6
+ if(rigged)ctx.drawImage(image,72,234,371.8,354.9)
+ else ctx.drawImage(image,89,240,338,338)
+ ctx.restore()
+}
+async function show(pose,read=false){
+ currentPose=pose
+ const ticket=engine.begin({id:'demo-'+(++seq),teacher:teacher.value,mode:mode.value,
+  pose,authorised:true,narration:read})
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(!!ticket&&b.dataset.pose===pose)))
+ $('#speak').disabled=!ticket||mute.checked||!speech
+ if(!ticket){statusLine.textContent='Teaching layers cleared. No instructional gesture or narration.';return}
+ const prefs={reducedMotion:$('#reduce').checked,systemReduced:system.matches,muted:mute.checked}
+ const initial=engine.sample(ticket,0,prefs)
+ const panda=ticket.teacher==='panda'
+ let img, speaking=false, lastWord=-Infinity
+ if(read && !prefs.muted && speech){
+  const line=new SpeechSynthesisUtterance('Tap the tens, then the loose blocks.')
+  line.lang='en-ZA'
+  line.onstart=()=>{if(engine.current(ticket))speaking=true}
+  line.onboundary=e=>{if(engine.current(ticket)&&e.name==='word')lastWord=performance.now()}
+  line.onend=line.onerror=()=>{speaking=false}
+  speech.speak(line)
+ }
+ try{
+  if(panda&&!rig){
+   const batch=await Promise.all(names.map(n=>decode(roster.teachers.panda.poses[n])))
+   if(!engine.current(ticket))return
+   rig=makeRig(hero,batch)
+  }else if(!panda)img=await decode(ticket.path)
+ }catch{
+  if(engine.current(ticket)){engine.cancel();statusLine.textContent='Artwork unavailable. Cue cleared.'}
+  return
+ }
+ if(!engine.current(ticket))return
+ canvas.classList.remove('hidden')
+ statusLine.textContent=(!panda?'Static G3 artwork':initial.static?'Reduced motion':'Panda motion')+' · '+pose+
+ (read?' · Device voice requested. Mouth movement depends on word timing support.':'')
+ const start=performance.now()
+ function draw(now){
+  if(!engine.current(ticket))return
+  const age=now-lastWord
+  const audio={ticket,playing:speaking,openness:age>=0&&age<230?Math.sin(Math.PI*age/230):0}
+  const state=engine.sample(ticket,Math.max(0,now-start),prefs,audio)
+  if(!state){
+   // The review fixture explicitly requests the A1.1 follow-up cue.
+   show('encouraging')
+   statusLine.textContent='Celebration finished. Encouraging hold.'
+   return
+  }
+  if(panda)rig(state)
+  paint(panda?hero:img,panda)
+  if((!state.static&&(!state.settled||speaking||read&&now-start<5000))||pose==='celebrating')raf=requestAnimationFrame(draw)
+ }
+ draw(start)
+}
+async function setup(){
+ roster=await fetch('../teachers/manifest.json').then(r=>r.json())
+ engine=LivingTeacher.create(roster,clear)
+ for(const id of Object.keys(roster.teachers))teacher.add(new Option(id[0].toUpperCase()+id.slice(1),id))
+ teacher.value='panda'
+ for(const pose of names){
+  const button=document.createElement('button')
+  button.dataset.pose=pose;button.textContent=pose[0].toUpperCase()+pose.slice(1)
+  button.onclick=()=>show(pose);$('nav').append(button)
+ }
+ for(const control of [teacher,mode,mute,$('#reduce'),system])control.addEventListener('change',()=>show(currentPose))
+ $('#speak').onclick=()=>show('explaining',true)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){engine.cancel();statusLine.textContent='Paused. Choose a new gesture.'}})
+ window.addEventListener('pagehide',()=>engine.cancel())
+ await show(currentPose)
+}
+setup().catch(()=>{clear();statusLine.textContent='Open the standalone file or serve this review over localhost.'})
+</script></html>
