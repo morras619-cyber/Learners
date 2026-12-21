@@ -1,4 +1,4 @@
-# G3.1 · Wraggies mascot teachers
+# G3 · Wraggies mascot teachers
 
 The founder approved all six static rhino poses as the gesture, expression and rendering reference for the nine remaining teachers. The [five G2 layouts](../README.md) remain the visual standard. Keep each teacher recognisable as the learner’s selected companion.
 
@@ -19,7 +19,7 @@ Each link opens the original 1254 × 1254 transparent RGBA PNG. The existing G2 
 
 The pose keys describe visual intent. TeachingScene must take its cues from the authorised teaching frame. The mascot never decides correctness, mastery, rewards or progression. Avoid revealing an answer through gaze, expression, gesture, animation or read-aloud during predictions and independent assessments.
 
-## The remaining nine teachers
+## Character continuity
 
 Start with each character’s own [approved neutral model](../../../../mobile/assets/mascots/optimised) and its ID in [the mobile roster](../../../../mobile/previewProfile.cjs). Preserve its species, facial structure, proportions, colours, clothing, accessories and material finish. The rhino’s glasses, horn, hoodie, straps and fingers belong to this character. Match the lighting, depth and warmth across the cast.
 
@@ -32,9 +32,9 @@ Start with each character’s own [approved neutral model](../../../../mobile/as
 
 For each teacher, align the neutral and pointing views at the desk first. Compare the other poses at equal scale. Check that a smile does not inflate the cheeks or widen the torso. Trace each arm through its shoulder and cuff. Match fabric, seam, knit and lighting across the sleeve. Adapt gestures to the species. Keep hands, wings, ears and hair inside the available space. Never bake scenery, desk, text, counters or effects into the character PNG.
 
-Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The nine additional sets, animation and production integration are still pending.
+Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The eight additional sets, animation and production integration are still pending.
 
-## Placement for Claude
+## G3.1 · Rhino placement for Claude
 
 [![Approved phone review showing all six poses](rhino/Phone.png)](rhino/Phone.png)
 
@@ -50,4 +50,12 @@ In a Chromium overlay check, the original portrait offsets put some opaque pixel
 
 The check sampled character pixels at alpha 128 or higher against the viewport and the rectangular bounds of the logo, bubble, audio control, exit and board. All 30 combinations passed with the proposed placements. Check the bubble tail, soft edges and moving gestures visually on physical devices before release. The test did not establish animation quality, bilingual fit or device acceptance.
 
-From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify the six masters and both comparison sheets.
+From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify both sets of masters, comparison sheets and Elephant layouts.
+
+## G3.2 · Founder-approved Elephant
+
+[![Six approved Elephant gestures](elephant/Elephant.png)](elephant/Elephant.png)
+
+Use the [six transparent masters](elephant/) by the same pose keys as Rhino. The [neutral elephant](../../../../mobile/assets/mascots/optimised/elephant-neutral.webp) anchors the design. The pointing pose established the curled trunk, wide ears, blue glasses, blue cuffs and hand placement for the other five gestures. Keep the trunk clear of both hands.
+
+Review [all poses at the phone desk](elephant/Phone.png) and the pointing previews for [portrait phone](elephant/phone-portrait.png), [landscape phone](elephant/phone-landscape.png), [portrait tablet](elephant/tablet-portrait.png), [landscape tablet](elephant/tablet-landscape.png) and [desktop](elephant/desktop.png). The [CSS offsets](elephant/layouts.json) apply to the corresponding G2 review fixtures. Use them for visual comparison only. They allow room for the ears while keeping the hands at desk height. All 30 English Chromium combinations passed the same bounds check described above. Physical device, Afrikaans, accessibility and motion reviews remain pending.
