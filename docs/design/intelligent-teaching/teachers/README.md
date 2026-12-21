@@ -32,7 +32,7 @@ Start with each character’s own [approved neutral model](../../../../mobile/as
 
 For each teacher, align the neutral and pointing views at the desk first. Compare the other poses at equal scale. Check that a smile does not inflate the cheeks or widen the torso. Trace each arm through its shoulder and cuff. Match fabric, seam, knit and lighting across the sleeve. Adapt gestures to the species. Keep hands, wings, ears and hair inside the available space. Never bake scenery, desk, text, counters or effects into the character PNG.
 
-Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The four additional sets, animation and production integration are still pending.
+Supply six separate transparent masters, a labelled comparison sheet and classroom previews across the five G2 formats. Check both languages, hand and desk contact, high contrast edges, read-aloud clearance, motion sensitivity and small-screen readability. Present each set for review before treating it as approved. The three additional sets, animation and production integration are still pending.
 
 ## G3.1 · Rhino placement for Claude
 
@@ -50,7 +50,7 @@ In a Chromium overlay check, the original portrait offsets put some opaque pixel
 
 The check sampled character pixels at alpha 128 or higher against the viewport and the rectangular bounds of the logo, bubble, audio control, exit and board. All 30 combinations passed with the proposed placements. Check the bubble tail, soft edges and moving gestures visually on physical devices before release. The test did not establish animation quality, bilingual fit or device acceptance.
 
-From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all six sets of masters, comparison sheets and archived layout previews.
+From the repository root run `sha256sum -c docs/design/intelligent-teaching/teachers/SHA256SUMS` to verify all seven sets of masters, comparison sheets and archived layout previews.
 
 ## G3.2 · Founder-approved Elephant
 
@@ -91,3 +91,11 @@ Compare [all six phone poses](panda/Phone.png) and the pointing previews for [po
 Use the [six transparent masters](owl/) with the shared pose keys. Preserve the [original Owl’s](../../../../mobile/assets/mascots/optimised/owl-neutral.webp) ear tufts, cream facial markings, indigo frames and golden beak. The long primary feather points, a wing over the heart encourages and raised wings celebrate. Keep the torso width stable as the wings open. See the [side-by-side comparison](owl/Comparison.png).
 
 Compare [all six phone poses](owl/Phone.png) and the pointing previews for [portrait phone](owl/phone-portrait.png), [landscape phone](owl/phone-landscape.png), [portrait tablet](owl/tablet-portrait.png), [landscape tablet](owl/tablet-landscape.png) and [desktop](owl/desktop.png). The [G2 CSS offsets](owl/layouts.json) are for visual review only. All 30 English Chromium combinations passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
+
+## G3.7 · Founder-approved Giraffe
+
+[![Six approved Giraffe gestures](giraffe/Giraffe.png)](giraffe/Giraffe.png)
+
+Use the [six transparent masters](giraffe/) with the shared pose keys. Preserve the [original Giraffe’s](../../../../mobile/assets/mascots/optimised/giraffe-neutral.webp) slender spotted neck, brown-tipped ossicones, forehead spots, blue glasses and yellow straps. Keep the tips clear of the logo and controls while anchoring the resting hand to the desk. See the [side-by-side comparison](giraffe/Comparison.png).
+
+Compare [all six phone poses](giraffe/Phone.png) and the pointing previews for [portrait phone](giraffe/phone-portrait.png), [landscape phone](giraffe/phone-landscape.png), [portrait tablet](giraffe/tablet-portrait.png), [landscape tablet](giraffe/tablet-landscape.png) and [desktop](giraffe/desktop.png). The [G2 CSS offsets](giraffe/layouts.json) are for visual review only. All 30 English Chromium combinations passed the same bounds check as Rhino. Physical device, Afrikaans, accessibility and motion reviews remain pending.
