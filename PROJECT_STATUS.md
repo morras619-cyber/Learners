@@ -104,6 +104,21 @@ uncertainty, origin and language all met; the efficiency test was invalid by des
 code follows the written policy, not that the policy diagnoses children well. Assessment and MIF3
 recommendation: `docs/review/mif2-r2-architectural-assessment.md`. Open questions 195-197.
 
+**MIF2 continuation: diagnostic knowledge and validation (founder, 21 December 2026; drafts only,
+nothing read by the app).** The founder's principles are binding in framework section 10.14 (the
+evidence decides how many difficulties a concept has; thresholds such as "two fitting answers on two
+days" are provisional until shown to be reliable; following our own rules is not diagnostic
+accuracy; universal and South African, English and Afrikaans kept apart; teacher disagreement is
+evidence). Built: teacher review packs for the Foundation Phase and Grade 6 (`docs/review/teacher-packs/`,
+from `data/review/teacher-packs/` and `scripts/review/teacher-packs.ts`), in three parts so that
+teachers read anonymised learner answers before seeing anything of ours; difficulty catalogues
+D1 Grade 2 place value (5 difficulties) and D2 Grade 6 decimals (7, of which 3 are research-supported or curriculum-guided and 4 experimental) in
+`data/curriculum/difficulties/catalogues/`, each marked research-supported, curriculum-guided or
+experimental, with competing explanations, separating questions, teaching and its checks, sources
+and limitations. Checked by `scripts/review/catalogues.test.ts` and `teacher-packs.test.ts`. AI
+review is preparation, not teacher validation; no teacher has seen anything. MIF2 r2 is unchanged
+and frozen. Open questions 254-263; review record `docs/review/mif2-k-review-passes.md`.
+
 **MIF3.1 (proposed 21 December 2026; experimental, inactive, nothing read by the app):** the
 intelligent teaching architecture, a library of 25 proposed teaching strategies across Grades 1-7
 (`data/curriculum/teaching/mif3-strategy-library-1.json`, checked by `src/teaching/mif3/`) and a

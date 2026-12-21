@@ -1195,6 +1195,42 @@ unchanged. Its rules are written in full in `docs/standards/difficulty-scoring-p
 - **Assessment and recommendation:** `docs/review/mif2-r2-architectural-assessment.md`. Synthetic
   optimisation of MIF2 stops here.
 
+### 10.14 Diagnostic knowledge before diagnostic code (founder, 21 December 2026)
+
+MIF2 continues as educational content and validation, not engine work. r2 stays frozen and
+inactive; no r3 is built and the diagnostic decision logic is not changed. The founder's
+principles, binding on all MIF2 work:
+
+1. **The evidence decides the catalogue.** Each major concept in Grades 1-7 gets its own
+   researched and reviewed difficulty catalogue. There is no target number: a concept may have
+   three well-established difficulties or fifteen.
+2. **Thresholds are provisional safeguards.** "Two fitting answers over two days" is a sensible
+   starting rule, not a proven one. It needs evidence that it produces reliable conclusions.
+3. **Compliance is not accuracy.** A result such as r2's 47/47 shows the code follows its written
+   rules. It does not show the rules diagnose real children well. Reports always say which of the
+   two a result shows.
+4. **Universal or local.** Each difficulty says whether it is universal or comes from the South
+   African curriculum, language or educational context.
+5. **English and Afrikaans separately.** Where language may influence reasoning, the two are
+   investigated separately. A language difference is never assumed to cause a difficulty.
+6. **Complete teaching for every registered difficulty:** a targeted intervention, a genuinely
+   different alternative, an independent understanding check, a retention check and a transfer
+   check, each with its validation status.
+7. **Questions separate explanations.** A diagnostic question must distinguish competing
+   explanations, not only confirm the preferred one. One wrong answer never establishes a
+   difficulty, and no response is forced into an existing category.
+8. **Teachers can disagree.** Review packs let teachers interpret learner work before they see
+   our conclusions. A disagreement is evidence and is never resolved automatically in favour of
+   the existing rules.
+9. **Uncertainty is recorded.** Limitations are written down. AI-reviewed material is never
+   represented as teacher-validated.
+10. **Knowledge, not complexity.** The next breakthrough comes from knowing more about how children
+    learn, not from more complicated code. No new engine version or architectural framework.
+
+Work: teacher review packs (`docs/review/teacher-packs/`), the D1 and D2 catalogues
+(`data/curriculum/difficulties/catalogues/`), independent AI review, then D3 and a proposed
+consented pilot (inactive). All draft and inactive until validated.
+
 ### 10.11 Future requirement (MIF3 and MIF4): does the teaching work for this child?
 
 This is a requirement for later, **not implemented now** (founder, 20 December 2026).
