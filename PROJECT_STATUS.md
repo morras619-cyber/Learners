@@ -112,6 +112,14 @@ plan for three demonstrations (D1 Grade 2 place value, D2 Grade 6 decimals, D3 G
 the assessment authority. No strategy is approved; all citations are unverified. MIF2 r2 stays
 frozen and inactive. Open questions 199-204.
 
+**MIF3.2 (21 December 2026; experimental, inactive, review preview only):** demonstration D1,
+Grade 2 Term 2 place value ("what does the 4 in 46 stand for?"), curriculum placement checked
+first. Three draft lessons (build 46 with tens; jumps of ten as the genuinely different way; a
+counting step back), English and Afrikaans, where the child works the board; the proposed Wraggies
+reteach default; four scripted journeys. Draft renderer copies only: the approved renderer and the
+phone copy are unchanged. Not teacher-reviewed: `docs/standards/mif3-d1-place-value.md`. Open
+questions 205-213.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

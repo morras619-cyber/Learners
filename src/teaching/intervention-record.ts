@@ -158,7 +158,64 @@ const Shows = z.discriminatedUnion("kind", [
   }),
 ]);
 
+/** Who checked curriculum placement before a demonstration (founder, MIF3.2: mandatory). */
+const CurriculumCheck = z.object({
+  by: text(2),
+  date,
+  result: z.enum(["fits", "fits-with-note", "does-not-fit"]),
+  note: text(5),
+});
+
+/**
+ * MIF3.2 additions (founder approval, 21 December 2026; docs/standards/mif3-teaching-architecture.md
+ * section 2). They make the founder's eleven elements explicit. Every existing check stays.
+ */
+const Mif3Fields = {
+  /** The conceptual understanding the child should leave with, in one or two sentences. */
+  understanding: text(20),
+  /** The MIF3 strategy this teaching realises (data/curriculum/teaching), if any. */
+  strategyId: z
+    .string()
+    .regex(/^ST-[A-Z]{2,4}-\d{2}$/)
+    .nullable(),
+  /** Prerequisites from the difficulty taxonomy, and the intervention that steps back to each. */
+  prerequisites: z.array(
+    z.object({
+      id: z.string().regex(/^[A-Z]{2,4}-\d{3}$/),
+      skillMapPath: z.array(text(3)).min(1),
+      stepBack: z.string().regex(ID).nullable(),
+    }),
+  ),
+  /** Where the curriculum places it. A CAPS, ATP or DBE source needs a page. */
+  curriculum: z.object({
+    objectiveIds: z.array(text(3)).min(1),
+    source: text(5),
+    page: z.string().trim().min(1).nullable(),
+    /** Required before a demonstration is built (demonstrationProblems). */
+    checked: CurriculumCheck.nullable(),
+  }),
+  /** Which numbers, quantities or operations are highlighted, and why each matters. */
+  highlighting: z
+    .array(z.object({ target: text(1), role: z.enum(["focus", "hold"]), why: text(15) }))
+    .min(1),
+  /** What the child does. Watching and tapping Continue are not participation. */
+  participation: z
+    .array(z.object({ action: text(3), onModel: z.boolean(), purpose: text(10) }))
+    .min(1),
+  /** Prediction, "why" and "show me" questions inside teaching: guided evidence only. */
+  guidedChecks: z
+    .array(
+      z.object({
+        ask: text(10),
+        kind: z.enum(["predict", "why", "show"]),
+        revealsMixUps: z.array(z.string()),
+      }),
+    )
+    .min(1),
+};
+
 export const InterventionRecordSchema = z.object({
+  ...Mif3Fields,
   /** INT-<difficulty ID>-<letter>, e.g. INT-FR-004-B. Never renumbered. */
   id: z.string().regex(ID),
   /** Goes up by one with every change; reviews name the version they saw. */
@@ -231,6 +288,8 @@ export type InterventionRecord = z.infer<typeof InterventionRecordSchema>;
 export type RegistryContext = {
   /** Difficulty ID -> its mix-up codes, from the difficulty registry. */
   difficulties: Map<string, string[]>;
+  /** Difficulty ID -> its prerequisite difficulty IDs (e.g. from taxonomy r2), when known. */
+  prerequisites?: Map<string, string[]>;
   /** Other intervention records, to check alternatives against their whole chain. */
   others: InterventionRecord[];
 };
@@ -371,6 +430,28 @@ export function interventionProblems(r: InterventionRecord, ctx: RegistryContext
       );
   }
 
+  // MIF3.2: the elements the founder listed (architecture section 2).
+  if (!r.highlighting.some((h) => h.role === "focus"))
+    p.push("highlighting needs a focus: what the child must look at, and why");
+  if (approach.model !== "none" && !r.participation.some((x) => x.onModel))
+    p.push("the child must act on the model at least once, not only watch or tap Continue");
+  for (const g of r.guidedChecks)
+    for (const code of g.revealsMixUps)
+      if (!r.rationale.mixUpCodes.includes(code))
+        p.push(`guided check reveals ${code}, which is not in rationale.mixUpCodes`);
+  const cur = r.curriculum;
+  if (/CAPS|ATP|DBE|KABV/.test(cur.source) && !cur.page)
+    p.push("a CAPS, ATP or DBE curriculum source needs a page");
+  if (!/CAPS|ATP|DBE|KABV/.test(cur.source) && cur.source !== "Wraggies default")
+    p.push('a curriculum source is CAPS, ATP or DBE with a page, or "Wraggies default"');
+  const known = ctx.prerequisites?.get(r.difficultyId);
+  for (const q of r.prerequisites) {
+    if (known && !known.includes(q.id))
+      p.push(`prerequisite ${q.id} is not a prerequisite of ${r.difficultyId} in the taxonomy`);
+    if (q.stepBack && !q.stepBack.startsWith(`INT-${q.id}-`))
+      p.push(`step back ${q.stepBack} does not teach the prerequisite ${q.id}`);
+  }
+
   // Reviews: nobody reviews their own work; human reviews are named with a role.
   for (const v of r.reviews) {
     if (same(v.reviewer, r.writtenBy)) p.push(`${v.pass} was reviewed by its own writer`);
@@ -403,7 +484,20 @@ export function approvalProblems(r: InterventionRecord, ctx: RegistryContext): s
       p.push(`needs a human teacher pass for ${pass} on version ${r.recordVersion}`);
   }
   if (r.evidence.citations.some((c) => !c.verified)) p.push("has an unverified citation");
+  p.push(...demonstrationProblems(r).filter((x) => !p.includes(x)));
   if (r.evidence.basis === "experimental")
     p.push("an experimental intervention cannot be approved before real-child evidence");
   return p;
+}
+
+/**
+ * Before a demonstration (a preview of the teaching) is built, curriculum placement must have
+ * been checked (founder, MIF3.2: "Verify curriculum placement before creating each
+ * demonstration"). A demonstration is still a draft; this is not approval.
+ */
+export function demonstrationProblems(r: InterventionRecord): string[] {
+  const c = r.curriculum.checked;
+  if (!c) return ["curriculum placement has not been checked: required before a demonstration"];
+  if (c.result === "does-not-fit") return [`curriculum check by ${c.by} says it does not fit`];
+  return [];
 }

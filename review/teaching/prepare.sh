@@ -11,13 +11,16 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(git -C "$here" rev-parse --show-toplevel)
 dest=$(mktemp -d "${TMPDIR:-/tmp}/wraggies-teaching.XXXXXXXX")
 cd "$root/mobile"
-cp --parents package.json package-lock.json PracticeDesk.js practiceDesk.cjs mascotGrounding.cjs PageScene.js pageLayout.cjs chalkExpression.cjs \
+cp --parents package.json package-lock.json PracticeDesk.js practiceDesk.cjs mascotGrounding.cjs PageScene.js pageLayout.cjs chalkExpression.cjs teachingBoard.cjs \
   BuddyPortrait.js LearningMotion.js mascotAssets.js brandTheme.js "$dest/"
 cp -r --parents assets/practice-desk assets/mascots/optimised "$dest/"
 mkdir -p "$dest/assets/workshop"
 cp assets/workshop/*-blink.webp assets/workshop/*-smile.webp "$dest/assets/workshop/"
 node "$here/walks.cjs" "$dest/walks.json"
-cp "$here"/{index.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
+# MIF3.2 D1 review data: routes and expected answers for the reviewer, never a learner build.
+node "$here/d1-walks.cjs" "$dest/d1.json"
+(cd "$root" && npx tsx scripts/teaching/mif3-d1-journeys.ts "$dest/journeys.json")
+cp "$here"/{index.js,D1Review.js,D1TeachingScene.js,D1Models.js,d1Envelope.cjs,d1Transitions.cjs,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
 cd "$dest"
 echo '{"expo":{"name":"Teaching review","slug":"teaching-review","plugins":["expo-font"]}}' >app.json
 if [[ "${1:-}" == "--install" || "${1:-}" == "--web" ]]; then

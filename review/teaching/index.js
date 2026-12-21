@@ -14,6 +14,7 @@ import {
 import { Fredoka_600SemiBold, Fredoka_700Bold } from "@expo-google-fonts/fredoka";
 import { buddies } from "./mascotAssets";
 import TeachingScene from "./TeachingScene";
+import D1Review from "./D1Review";
 const walks = require("./walks.json");
 
 const query = () => {
@@ -24,6 +25,7 @@ const query = () => {
     route: q.get("route") === "coach" ? "coach" : "direct",
     locale: q.get("locale") === "af" ? "af" : "en",
     index: Number(q.get("i") ?? 0) || 0,
+    d1: q.get("d1") === "1",
   };
 };
 
@@ -33,6 +35,9 @@ export function Review() {
   const [pick, setPick] = useState(start.lesson ? { key: start.lesson, route: start.route } : null);
   const [index, setIndex] = useState(start.index ?? 0);
   const [animal, setAnimal] = useState("lion");
+  // MIF3.2: the D1 place-value demonstration, tried as a child would (D1Review.js).
+  const [d1, setD1] = useState(start.d1 ?? false);
+  const [d1Run, setD1Run] = useState(0);
   const t = (en, af) => (locale === "en" ? en : af);
   const lesson = walks.lessons.find((l) => l.key === pick?.key);
   const frames = lesson?.[locale][pick.route];
@@ -63,21 +68,50 @@ export function Review() {
       <SafeAreaView style={{ flex: 1, backgroundColor: "#FFF7E6" }}>
         <View style={s.bar}>
           <Text style={s.title} numberOfLines={1}>
-            {current
+            {d1
+              ? t("D1 place value · draft", "D1 plekwaarde · konsep")
+              : current
               ? `${lesson.key} · ${pick.route === "coach" ? t("coaching", "leiding") : t("direct", "direk")} · ${index + 1}/${frames.length}`
               : t("Teaching scene review", "Hersien die onderrigtoneel")}
           </Text>
           {current && tool("‹", () => setIndex(Math.max(0, index - 1)), "prev")}
           {current && tool("›", () => setIndex(Math.min(frames.length - 1, index + 1)), "next")}
-          {current &&
+          {(current || d1) &&
             tool(t("Mascot", "Maatjie"), () =>
               setAnimal(names[(names.indexOf(animal) + 1) % names.length]),
             )}
           {tool(locale === "en" ? "AF" : "EN", () => setLocale(locale === "en" ? "af" : "en"), "locale")}
-          {current && tool(t("Menu", "Kieslys"), () => setPick(null), "menu")}
+          {(current || d1) &&
+            tool(
+              t("Menu", "Kieslys"),
+              () => {
+                setPick(null);
+                setD1(false);
+              },
+              "menu",
+            )}
         </View>
-        {!current ? (
+        {d1 ? (
+          <D1Review key={d1Run} locale={locale} t={t} buddy={buddies[animal]} />
+        ) : !current ? (
           <ScrollView contentContainerStyle={s.menu}>
+            <Pressable
+              testID="open-d1"
+              accessibilityRole="button"
+              style={s.d1}
+              onPress={() => {
+                setD1Run((n) => n + 1);
+                setD1(true);
+              }}
+            >
+              <Text style={s.lessonName}>{t("New: D1 · What does the 4 in 46 stand for?", "Nuut: D1 · Waarvoor staan die 4 in 46?")}</Text>
+              <Text style={s.note}>
+                {t(
+                  "Grade 2. Build tens, jump on a number line, three simulated journeys. Draft for founder review.",
+                  "Graad 2. Bou tiene, spring op ’n getallelyn, drie gesimuleerde reise. Konsep vir die stigter.",
+                )}
+              </Text>
+            </Pressable>
             <Text style={s.heading}>{t("Eleven teaching solutions", "Elf onderrigoplossings")}</Text>
             <Text style={s.note}>
               {t(
@@ -158,6 +192,15 @@ const s = StyleSheet.create({
     backgroundColor: "#FFFDF7",
     borderWidth: 1,
     borderColor: "#E7DABF",
+  },
+  d1: {
+    padding: 16,
+    gap: 6,
+    borderRadius: 20,
+    backgroundColor: "#FFE7A8",
+    borderWidth: 2,
+    borderColor: "#FFCB57",
+    minHeight: 48,
   },
   lessonName: { fontFamily: "Fredoka_600SemiBold", fontSize: 20, color: "#062C29" },
   open: {

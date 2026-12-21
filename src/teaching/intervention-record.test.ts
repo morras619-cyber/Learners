@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { readDifficultyRegistry } from "@/curriculum/maths-skill-map";
 import {
   approvalProblems,
+  demonstrationProblems,
   CHECK_EVIDENCE,
   checkIsIndependent,
   InterventionRecordSchema,
@@ -18,6 +19,18 @@ import {
 const registry = new Map(readDifficultyRegistry().difficulties.map((d) => [d.id, d.mixUpCodes]));
 
 const base = (): InterventionRecord => ({
+  understanding: "Equal fractions name the same amount of the same whole with different pieces.",
+  strategyId: null,
+  prerequisites: [],
+  curriculum: {
+    objectiveIds: ["G5-T1-05-01"],
+    source: "Wraggies default",
+    page: null,
+    checked: { by: "curriculum-researcher", date: "2026-12-21", result: "fits", note: "fixture" },
+  },
+  highlighting: [{ target: "1/2", role: "focus", why: "the amount that stays the same" }],
+  participation: [{ action: "splitParts", onModel: true, purpose: "cut every piece in two" }],
+  guidedChecks: [{ ask: "Is 2/4 more, less or the same?", kind: "predict", revealsMixUps: [] }],
   id: "INT-FR-004-A",
   recordVersion: 1,
   writtenBy: "learning-designer",
@@ -431,5 +444,54 @@ describe("intervention record (WPF section 7)", () => {
     expect(problems({ ...base(), id: "INT-FR-005-A" })).toContain("id does not match difficultyId");
     const r = { ...base(), id: "INT-FR-099-A", difficultyId: "FR-099" };
     expect(problems(r)).toContain("difficulty FR-099 is not in the registry");
+  });
+});
+
+describe("MIF3.2 additions: the founder's eleven elements", () => {
+  it("needs a focus highlight and the child acting on the model", () => {
+    const r = base();
+    r.highlighting = [{ target: "2/4", role: "hold", why: "keep the bar in view" }];
+    r.participation = [{ action: "continue", onModel: false, purpose: "move to the next step" }];
+    const p = problems(r);
+    expect(p).toContain("highlighting needs a focus: what the child must look at, and why");
+    expect(p).toContain(
+      "the child must act on the model at least once, not only watch or tap Continue",
+    );
+  });
+  it("needs a page for a CAPS source, or the Wraggies default label", () => {
+    const r = base();
+    r.curriculum = { ...r.curriculum, source: "CAPS FP (DBE, 2011)", page: null };
+    expect(problems(r)).toContain("a CAPS, ATP or DBE curriculum source needs a page");
+    r.curriculum = { ...r.curriculum, source: "a textbook", page: null };
+    expect(problems(r)).toContain(
+      'a curriculum source is CAPS, ATP or DBE with a page, or "Wraggies default"',
+    );
+  });
+  it("keeps guided checks to the record's own mix-ups", () => {
+    const r = base();
+    r.guidedChecks = [{ ask: "Which is bigger, 1/3 or 1/4?", kind: "why", revealsMixUps: ["X_Y"] }];
+    expect(problems(r)).toContain("guided check reveals X_Y, which is not in rationale.mixUpCodes");
+  });
+  it("checks prerequisites against the taxonomy and the step back against its prerequisite", () => {
+    const r = base();
+    r.prerequisites = [{ id: "FR-001", skillMapPath: ["G4-T1-05-01"], stepBack: "INT-FR-002-A" }];
+    const p = interventionProblems(r, {
+      difficulties: registry,
+      others: [],
+      prerequisites: new Map([["FR-004", ["FR-002"]]]),
+    });
+    expect(p).toContain("prerequisite FR-001 is not a prerequisite of FR-004 in the taxonomy");
+    expect(p).toContain("step back INT-FR-002-A does not teach the prerequisite FR-001");
+  });
+  it("refuses a demonstration until curriculum placement is checked", () => {
+    const r = base();
+    expect(demonstrationProblems(r)).toEqual([]);
+    r.curriculum = { ...r.curriculum, checked: null };
+    expect(demonstrationProblems(r)).toEqual([
+      "curriculum placement has not been checked: required before a demonstration",
+    ]);
+    expect(approvalProblems(r, { difficulties: registry, others: [] })).toContain(
+      "curriculum placement has not been checked: required before a demonstration",
+    );
   });
 });

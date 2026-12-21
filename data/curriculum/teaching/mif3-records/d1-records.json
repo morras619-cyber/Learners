@@ -1,0 +1,440 @@
+{
+  "version": "MIF3-D1-records-1",
+  "status": "draft",
+  "note": "MIF3.2 demonstration D1. Draft records, not teacher-reviewed, not read by the app.",
+  "records": [
+    {
+      "id": "INT-PV-001-A",
+      "recordVersion": 1,
+      "writtenBy": "Claude (MIF3 lead)",
+      "difficultyId": "PV-001",
+      "mtlLessonId": "LESSON-PV-001-A",
+      "grades": [2],
+      "role": "first-teaching",
+      "alternativeTo": null,
+      "approach": {
+        "mode": ["concrete", "picture", "symbol"],
+        "model": "set",
+        "context": "none",
+        "strategy": "The child makes tens from 46 loose blocks (the first ten block by block), decides when no more ten can be made, counts 10, 20, 30, 40, 41 to 46, then says which digit tells the tens and looks back at their first guess.",
+        "changes": [],
+        "whyFirstMayHaveFailed": null
+      },
+      "shows": {
+        "kind": "concept",
+        "whatToNotice": "The 4 in 46 counts four groups of ten blocks, not four blocks.",
+        "relationship": "46 = 4 tens and 6 ones = 40 + 6",
+        "whyItMatters": "Without tens as units, every later step (comparing, adding, subtracting 2-digit numbers) treats digits as separate ones."
+      },
+      "rationale": {
+        "learnerThinking": "The child reads 46 as a 4 and a 6, two separate small numbers, so the 4 means 4 blocks.",
+        "whyThisConfrontsIt": "The child builds the tens themselves, then sees that 4 blocks and 6 blocks make only 10 blocks, far fewer than the 46 they bundled.",
+        "mixUpCodes": ["PV_DIGIT_FACE"],
+        "notFor": ["slip", "language", "not-yet-taught"]
+      },
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Fuson, K. C. et al. (1997). Children's conceptual structures for multidigit numbers and methods of multidigit addition and subtraction. Journal for Research in Mathematics Education, 28(2), 130-162.",
+            "page": null,
+            "supports": "Children move from reading digits as separate ones to seeing tens as units; grouping objects into tens supports the move (PV-001).",
+            "verified": false
+          },
+          {
+            "reference": "CAPS Foundation Phase Mathematics Grades 1-3 (DBE, 2011)",
+            "page": "PDF pp.220-222, 258",
+            "supports": "Grade 2 learners group loose objects into tens and record 48 = 4 groups of tens and 8 loose ones.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "fading": [
+        {
+          "step": "Build the first ten block by block with the tray",
+          "support": "full"
+        },
+        {
+          "step": "Make the other tens with one tap each and decide when to stop",
+          "support": "partial"
+        },
+        {
+          "step": "Say what 35 is from tens and ones in a picture",
+          "support": "prompt"
+        },
+        {
+          "step": "2 tens and 7 ones with no blocks",
+          "support": "unprompted-practice"
+        }
+      ],
+      "immediateCheck": null,
+      "laterIndependentCheck": {
+        "when": "later-sitting",
+        "what": "Two new questions from the pool: how many blocks does the 3 in 38 stand for; are 8 ones more than 3 tens; 7 ones and 2 tens; the 2 in 29; are 3 tens more than 9 ones; 5 ones and 1 ten.",
+        "differsBy": ["numbers", "picture", "form"],
+        "revealsMixUps": ["PV_DIGIT_FACE"]
+      },
+      "transfer": {
+        "what": "Sticks come in bundles of 10. Sipho has 9 loose sticks and 2 bundles. How many sticks does he have?",
+        "differsBy": ["context", "wording", "picture"],
+        "revealsMixUps": ["PV_DIGIT_FACE"],
+        "unfamiliarBecause": "Bundles of sticks instead of blocks, loose ones named first, and no picture: the child must think of a bundle as a ten."
+      },
+      "retention": {
+        "laterCheck": "In 49, what does the 4 stand for?"
+      },
+      "developmentalFit": {
+        "band": "foundation",
+        "readingLoad": "one short sentence per screen; Read to me in the app",
+        "why": "Grade 2 children read short sentences; the teaching is done with the blocks, not with words."
+      },
+      "reviews": [],
+      "status": "draft",
+      "understanding": "A 2-digit number counts tens and ones: in 46 the 4 stands for 4 tens (40) and the 6 for 6 ones.",
+      "strategyId": "ST-PV-01",
+      "prerequisites": [
+        {
+          "id": "CNT-001",
+          "skillMapPath": ["G1-T4-07-05", "G1-T2-03-01"],
+          "stepBack": "INT-CNT-001-A"
+        }
+      ],
+      "curriculum": {
+        "objectiveIds": ["G2-T2-06-04"],
+        "source": "CAPS FP Mathematics (DBE, 2011), Grade 2 Term 2; 2023/24 ATP Grade 2 G2-T2-06",
+        "page": "CAPS PDF p.62 and pp.220-222, 258; ATP p.4",
+        "checked": {
+          "by": "curriculum-researcher (AI agent)",
+          "date": "2026-12-21",
+          "result": "fits-with-note",
+          "note": "Grade 2 Term 2 (to 50); not Term 1 (to 25). Grouping into tens is CAPS (PDF pp.220-222). No 2026 Grade 2 ATP in the project: the 2023/24 ATP is the reference."
+        }
+      },
+      "highlighting": [
+        {
+          "target": "the 4 in 46 with the groups of ten",
+          "role": "focus",
+          "why": "the 4 counts the tens, so it stands for 40"
+        },
+        {
+          "target": "the 6 in 46 with the loose blocks",
+          "role": "hold",
+          "why": "the 6 counts only the loose ones"
+        }
+      ],
+      "participation": [
+        {
+          "action": "predict (what the 4 stands for)",
+          "onModel": false,
+          "purpose": "the child commits to an idea before building, and looks back at it later"
+        },
+        {
+          "action": "bundle (block by block into the tray for the first ten)",
+          "onModel": true,
+          "purpose": "the child counts in ones to make a ten, as CAPS expects"
+        },
+        {
+          "action": "makeTens (fill trays until no more ten can be made; 'No more tens')",
+          "onModel": true,
+          "purpose": "the child decides when fewer than ten are left; trying with too few shows it is not a ten"
+        },
+        {
+          "action": "countOn (10, 20, 30, 40, then 41 to 46)",
+          "onModel": true,
+          "purpose": "the child finds that the tens and loose ones make 46 before anything is named"
+        }
+      ],
+      "guidedChecks": [
+        {
+          "ask": "How many blocks does the 2 in 23 stand for? (after making the tens)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        },
+        {
+          "ask": "4 ones and 3 tens: what number is that? (34, 43 or 7)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        },
+        {
+          "ask": "Why does the 4 in 46 stand for 40?",
+          "kind": "why",
+          "revealsMixUps": []
+        }
+      ]
+    },
+    {
+      "id": "INT-PV-001-B",
+      "recordVersion": 1,
+      "writtenBy": "Claude (MIF3 lead)",
+      "difficultyId": "PV-001",
+      "mtlLessonId": "LESSON-PV-001-B",
+      "grades": [2],
+      "role": "alternative",
+      "alternativeTo": "INT-PV-001-A",
+      "approach": {
+        "mode": ["picture", "symbol"],
+        "model": "number-line",
+        "context": "none",
+        "strategy": "The child jumps along a number line in tens to 40 and in ones to 46, saying where they land and deciding when they have arrived, then links the four big jumps to the 4.",
+        "changes": ["model", "strategy"],
+        "whyFirstMayHaveFailed": "Some children see 46 loose blocks and 4 rods as just more objects to count; a position on a line shows the size of 46 as distance, and the 4 as four big steps."
+      },
+      "shows": {
+        "kind": "concept",
+        "whatToNotice": "Four big jumps of ten reach 40; six small jumps of one reach 46.",
+        "relationship": "46 = 4 jumps of ten and 6 jumps of one = 40 + 6",
+        "whyItMatters": "The same tens-and-ones idea seen as distance helps children who did not see it in the blocks, and prepares adding on a number line."
+      },
+      "rationale": {
+        "learnerThinking": "The child reads 46 as a 4 and a 6, two separate small numbers, so the 4 means 4 blocks.",
+        "whyThisConfrontsIt": "The child sees that 4 small jumps stop at 4, far from 46, while 4 big jumps of ten reach 40.",
+        "mixUpCodes": ["PV_DIGIT_FACE"],
+        "notFor": ["slip", "language", "not-yet-taught"]
+      },
+      "evidence": {
+        "basis": "experimental",
+        "citations": [
+          {
+            "reference": "CAPS Foundation Phase Mathematics Grades 1-3 (DBE, 2011)",
+            "page": "PDF pp.224, 231, 239",
+            "supports": "Number lines (structured and empty) and jumps of ten are Grade 2 techniques; using them to show place value is our own design.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": "With consented pilot children who did not succeed after INT-PV-001-A: compare the later independent check (38 and 3 tens vs 8 ones) after B with a second round of A. B is worth keeping only if more children answer alone a week later; a teacher reviews whether jumps help or confuse."
+      },
+      "fading": [
+        {
+          "step": "Jump in tens with the +10 button and count the jumps",
+          "support": "full"
+        },
+        {
+          "step": "Count the big jumps and add the small jumps",
+          "support": "partial"
+        },
+        {
+          "step": "Jump to 28 alone, then say what the 2 stands for",
+          "support": "prompt"
+        },
+        {
+          "step": "Say what the 2 in 28 stands for from the jumps",
+          "support": "unprompted-practice"
+        }
+      ],
+      "immediateCheck": null,
+      "laterIndependentCheck": {
+        "when": "later-sitting",
+        "what": "Two new questions from the pool: what is the 4 in 47 worth; are 9 ones more than 2 tens; 3 ones and 4 tens; what is the 2 in 26 worth.",
+        "differsBy": ["numbers", "picture", "form"],
+        "revealsMixUps": ["PV_DIGIT_FACE"]
+      },
+      "transfer": {
+        "what": "Ayanda has 4 loose beads and 3 groups of 10 beads. How many beads does she have?",
+        "differsBy": ["context", "wording", "picture"],
+        "revealsMixUps": ["PV_DIGIT_FACE"],
+        "unfamiliarBecause": "Beads instead of jumps, loose ones named first: the child must see a group of 10 beads as a ten."
+      },
+      "retention": {
+        "laterCheck": "In 45, what does the 4 stand for?"
+      },
+      "developmentalFit": {
+        "band": "foundation",
+        "readingLoad": "one short sentence per screen; Read to me in the app",
+        "why": "Grade 2 children read short sentences; the teaching is done with the blocks, not with words."
+      },
+      "reviews": [],
+      "status": "draft",
+      "understanding": "A 2-digit number counts tens and ones: in 46 the 4 stands for 4 tens (40) and the 6 for 6 ones.",
+      "strategyId": "ST-PV-03",
+      "prerequisites": [
+        {
+          "id": "CNT-001",
+          "skillMapPath": ["G1-T4-07-05", "G1-T2-03-01"],
+          "stepBack": "INT-CNT-001-A"
+        }
+      ],
+      "curriculum": {
+        "objectiveIds": ["G2-T2-06-04"],
+        "source": "CAPS FP Mathematics (DBE, 2011), Grade 2 Term 2; 2023/24 ATP Grade 2 G2-T2-06",
+        "page": "CAPS PDF p.62 and pp.220-222, 258; ATP p.4",
+        "checked": {
+          "by": "curriculum-researcher (AI agent)",
+          "date": "2026-12-21",
+          "result": "fits-with-note",
+          "note": "Grade 2 Term 2 (to 50); not Term 1 (to 25). Grouping into tens is CAPS (PDF pp.220-222). No 2026 Grade 2 ATP in the project: the 2023/24 ATP is the reference."
+        }
+      },
+      "highlighting": [
+        {
+          "target": "the 4 in 46 with the four big jumps",
+          "role": "focus",
+          "why": "the 4 counts jumps of ten, so it stands for 40"
+        },
+        {
+          "target": "the 6 in 46 with the six small jumps",
+          "role": "hold",
+          "why": "the 6 counts jumps of one"
+        }
+      ],
+      "participation": [
+        {
+          "action": "predict (where 46 is)",
+          "onModel": false,
+          "purpose": "the child commits to a size before jumping"
+        },
+        {
+          "action": "jumpTo (+10 or +1, Back, 'I'm there')",
+          "onModel": true,
+          "purpose": "the child chooses the jumps and decides when they have arrived"
+        }
+      ],
+      "guidedChecks": [
+        {
+          "ask": "How far do the 2 big jumps take you? (after jumping to 28)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        },
+        {
+          "ask": "4 ones and 2 tens: what number is that? (24, 42 or 6)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        },
+        {
+          "ask": "Which jumps does the 4 in 46 count?",
+          "kind": "why",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        }
+      ]
+    },
+    {
+      "id": "INT-CNT-001-A",
+      "recordVersion": 1,
+      "writtenBy": "Claude (MIF3 lead)",
+      "difficultyId": "CNT-001",
+      "mtlLessonId": "LESSON-CNT-001-A",
+      "grades": [2],
+      "role": "first-teaching",
+      "alternativeTo": null,
+      "approach": {
+        "mode": ["concrete", "picture"],
+        "model": "set",
+        "context": "none",
+        "strategy": "The child touches and counts each block, says how many from the last number, counts out exactly 10 and stops, then counts tens: 10, 20, 30.",
+        "changes": [],
+        "whyFirstMayHaveFailed": null
+      },
+      "shows": {
+        "kind": "concept",
+        "whatToNotice": "The last number said when counting tells how many there are.",
+        "relationship": "counting 1 to 10 and stopping gives a set of 10: one ten",
+        "whyItMatters": "A child who must recount cannot treat a ten as one unit, so bundling into tens has no meaning yet."
+      },
+      "rationale": {
+        "learnerThinking": "The child says the counting words but does not use the last one as the answer, so asked how many they count again.",
+        "whyThisConfrontsIt": "Each tap shows the number on the block; the child sees the last block carry the 7 and is asked how many straight away.",
+        "mixUpCodes": ["CNT_RECOUNTS"],
+        "notFor": ["slip", "language"]
+      },
+      "evidence": {
+        "basis": "curriculum-guided",
+        "citations": [
+          {
+            "reference": "CAPS Foundation Phase Mathematics Grades 1-3 (DBE, 2011), Grade 1 Term 1",
+            "page": "PDF p.99",
+            "supports": "Learners must understand that the last number named gives the amount in the set (cardinality).",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "fading": [
+        {
+          "step": "Count 7 blocks with a number on each tap",
+          "support": "full"
+        },
+        {
+          "step": "Say how many from the last number",
+          "support": "prompt"
+        },
+        {
+          "step": "Count out 10 from 13 and stop",
+          "support": "unprompted-practice"
+        }
+      ],
+      "immediateCheck": null,
+      "laterIndependentCheck": {
+        "when": "later-sitting",
+        "what": "Two new questions from the pool: must Thabo count his 8 marbles again to say how many; 10, 20, 30 sticks; must Sipho count his 6 beads again; 10, 20, 30, 40 blocks; Naledi's 5 shells; 10, 20 blocks.",
+        "differsBy": ["context", "picture", "form"],
+        "revealsMixUps": ["CNT_RECOUNTS"]
+      },
+      "transfer": {
+        "what": "Give me 6 spoons for the table (count out a set from a larger pile, in another sitting).",
+        "differsBy": ["context", "form"],
+        "revealsMixUps": ["CNT_RECOUNTS"],
+        "unfamiliarBecause": "Spoons for a table instead of blocks, and the child makes the set rather than counting one."
+      },
+      "retention": {
+        "laterCheck": "Count these 9 stars. How many?"
+      },
+      "developmentalFit": {
+        "band": "foundation",
+        "readingLoad": "one short sentence; Read to me in the app",
+        "why": "A step back for a Grade 2 child; the work is touching and counting."
+      },
+      "reviews": [],
+      "status": "draft",
+      "understanding": "When we count, the last number we say tells how many; counting out 10 and stopping makes one ten.",
+      "strategyId": "ST-CNT-01",
+      "prerequisites": [],
+      "curriculum": {
+        "objectiveIds": ["G2-T1-03-01"],
+        "source": "CAPS FP Mathematics (DBE, 2011), Grade 1 Term 1; 2023/24 ATP Grade 2 G2-T1-03-01",
+        "page": "CAPS PDF p.99; ATP p.1",
+        "checked": {
+          "by": "curriculum-researcher (AI agent)",
+          "date": "2026-12-21",
+          "result": "fits-with-note",
+          "note": "Cardinality is Grade 1 Term 1 (CAPS PDF p.99) and Grade 2 counts objects reliably (ATP p.1). Counting before tens is a teaching judgement, not a CAPS-stated prerequisite."
+        }
+      },
+      "highlighting": [
+        {
+          "target": "the last block counted (7)",
+          "role": "focus",
+          "why": "its number is the answer to how many"
+        }
+      ],
+      "participation": [
+        {
+          "action": "countOut (touch each block)",
+          "onModel": true,
+          "purpose": "the child counts and sees each number"
+        },
+        {
+          "action": "take (count out 10, then 'I have 10'; the board checks)",
+          "onModel": true,
+          "purpose": "the child decides when 10 are counted and stops"
+        },
+        {
+          "action": "countOn (10, 20, 30)",
+          "onModel": true,
+          "purpose": "the child counts in tens, which counting tens in 46 needs"
+        }
+      ],
+      "guidedChecks": [
+        {
+          "ask": "How many blocks are there? (after counting 7)",
+          "kind": "show",
+          "revealsMixUps": ["CNT_RECOUNTS"]
+        },
+        {
+          "ask": "How many blocks are there? (after counting 10, 20, 30)",
+          "kind": "show",
+          "revealsMixUps": ["CNT_RECOUNTS"]
+        }
+      ]
+    }
+  ]
+}
