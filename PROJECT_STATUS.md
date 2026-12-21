@@ -149,6 +149,13 @@ tenths and hundredths filed under PV-001 (INT-PV-001-C). Later questions are bui
 journeys route as the default requires. Reviewed by the content auditor and the language agent;
 their fixes are in. Open questions 221-225.
 
+**G4.1 base-ten manipulatives (21 December 2026; draft standard, not used by the app):** the unit
+cube, tens rod and hundreds flat, all built from the approved G2 cube on one 26-unit pitch
+(`docs/design/intelligent-teaching/manipulatives/`). The folder holds transparent masters in four
+states, four review previews (comparison, 10 ones to 1 ten, 10 tens to 1 hundred, inside the G2
+board) and the specification. `scripts/review/g4-base-ten.test.ts` checks the cube counts and the
+storyboards from the drawings. The flat colour is a founder decision. Open questions 226-228.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning
