@@ -97,3 +97,5 @@ sha256sum -c G4.1/SHA256SUMS
 [Approved A1.5 Zebra motion study](A1.5/README.md)
 
 [Approved A1.6 Panda motion study](A1.6/README.md)
+
+[Approved A1.7 Owl motion study](A1.7/README.md)
