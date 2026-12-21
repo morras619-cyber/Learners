@@ -104,11 +104,11 @@ export function Review() {
                 setD1(true);
               }}
             >
-              <Text style={s.lessonName}>{t("New: D1 · What does the 4 in 46 stand for?", "Nuut: D1 · Waarvoor staan die 4 in 46?")}</Text>
+              <Text style={s.lessonName}>{t("New: D1 · What does the 4 in 46 mean?", "Nuut: D1 · Wat beteken die 4 in 46?")}</Text>
               <Text style={s.note}>
                 {t(
-                  "Grade 2. Build tens, jump on a number line, three simulated journeys. Draft for founder review.",
-                  "Graad 2. Bou tiene, spring op ’n getallelyn, drie gesimuleerde reise. Konsep vir die stigter.",
+                  "Grade 2. Child-centred redesign: one idea at a time. Draft for founder review.",
+                  "Graad 2. Herontwerp vir die kind: een idee op ’n slag. Konsep vir die stigter.",
                 )}
               </Text>
             </Pressable>

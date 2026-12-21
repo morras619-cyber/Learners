@@ -1,11 +1,11 @@
-// MIF3.2 review screen for demonstration D1 (Grade 2 place value: 46). A reviewer tries each
-// draft lesson as a child would: the next screen follows the answer given, predictions are not
-// marked, and the later on-your-own questions come with a reviewer note of what each answer
-// would show. The data (d1.json, journeys.json) is review-only: it holds routes and expected
-// answers, so this screen is never part of a learner build. Nothing is stored or sent.
+// MIF3.2R review screen for demonstration D1 (Grade 2 place value: 46), child-centred. A
+// reviewer tries each draft lesson exactly as a child would (D1Child.js), then the later
+// questions on your own, followed by a short note for the reviewer only. The data (d1.json,
+// journeys.json) holds the answers, so this screen is never part of a learner build. Nothing is
+// stored or sent.
 import React, { useState } from "react";
 import { View, ScrollView, Text, Pressable, StyleSheet } from "react-native";
-import TeachingScene from "./D1TeachingScene";
+import D1Child from "./D1Child";
 const d1 = require("./d1.json");
 const journeys = require("./journeys.json");
 
@@ -22,88 +22,82 @@ const DECISION = {
   "call-adult": ["Call in a parent or teacher", "Roep ’n ouer of onderwyser in"],
 };
 
-function answerText(choiceId, values, envelope) {
-  if (choiceId) return envelope.action?.choices?.find((c) => c.id === choiceId)?.label ?? choiceId;
-  if (Array.isArray(values)) return values.join(" ");
-  if (values && typeof values === "object") return Object.values(values).join(" ");
-  return String(values ?? "");
-}
-
 export default function D1Review({ locale, t, buddy, start }) {
   const [view, setView] = useState(start ?? { screen: "menu" });
   const lesson = d1.lessons.find((l) => l.lessonId === view.lessonId);
   const data = lesson?.[locale];
+  const open = (lessonId) => setView({ screen: "lesson", lessonId, run: Date.now() });
 
-  if (view.screen === "lesson" && data) {
-    const i = view.index;
-    const frame = data.frames[i];
-    const g = data.go[i];
-    const choose = (key, optionId) => {
-      if (g.finish) return setView({ ...view, screen: "tasks", task: 0, answers: [] });
-      const nextIndex = g.next ?? g.options?.[optionId] ?? i;
-      const note = g.options
-        ? g.unmarked
-          ? t("Prediction: not marked. Every answer goes on to the next step.", "Voorspelling: nie gemerk nie. Elke antwoord gaan aan na die volgende stap.")
-          : optionId === g.expected
-            ? t("Guided check: as expected.", "Begeleide toets: soos verwag.")
-            : t("Guided check: help comes next.", "Begeleide toets: hulp volg.")
-        : null;
-      // The first guess is kept so the child can look back at it later in the lesson.
-      const guess = g.unmarked ? answerText(optionId, null, frame) : view.guess;
-      setView({ ...view, index: nextIndex, note, guess });
-    };
+  if (view.screen === "lesson" && data)
     return (
-      <View style={{ flex: 1 }}>
-        <Strip
-          text={`${lesson.title[locale]} · ${i + 1}/${data.frames.length}${view.note ? ` · ${view.note}` : ""}`}
-        />
-        {frame.frameId === "revisit" && view.guess && (
-          <Strip text={`${t("Your first guess", "Jou eerste raaiskoot")}: ${view.guess}`} />
-        )}
-        <TeachingScene key={`${lesson.lessonId}-${i}`} frame={frame} buddy={buddy} onAction={choose} />
-      </View>
+      <D1Child
+        key={`${view.run}-${locale}`}
+        data={data}
+        mode="lesson"
+        buddy={buddy}
+        locale={locale}
+        onDone={(log) => setView({ ...view, screen: "after", guided: log })}
+      />
     );
-  }
 
-  if (view.screen === "tasks" && data) {
-    const task = data.tasks[view.task];
-    const answered = view.answers.length > view.task;
-    if (!task || answered) {
-      return (
-        <ScrollView contentContainerStyle={s.page}>
-          <Text style={s.heading}>{t("Another day: on your own", "’n Ander dag: op jou eie")}</Text>
-          <Text style={s.note}>
-            {t(
-              "These come in a later sitting, without help. Only answers like these count as evidence, and only the Brain decides what they mean.",
-              "Hierdie kom in ’n latere sessie, sonder hulp. Net sulke antwoorde tel as bewys, en net die Brein besluit wat hulle beteken.",
-            )}
-          </Text>
-          {view.answers.map((a, n) => (
-            <ReviewerCard key={n} task={data.tasks[n]} answer={a} t={t} />
-          ))}
-          {task && (
-            <Button label={t("Next question", "Volgende vraag")} onPress={() => setView({ ...view, task: view.task + 1 })} id="next-task" />
+  if (view.screen === "later" && data)
+    return (
+      <D1Child
+        key={`${view.run}-${locale}-later`}
+        data={data}
+        mode="later"
+        buddy={buddy}
+        locale={locale}
+        onDone={(log) => setView({ ...view, screen: "after-later", answers: log })}
+      />
+    );
+
+  if (view.screen === "after" && data) {
+    const first = view.guided.filter((g) => g.firstTry).length;
+    return (
+      <ScrollView contentContainerStyle={s.page}>
+        <Text style={s.heading}>{t("For the reviewer", "Vir die hersiener")}</Text>
+        <Text style={s.note}>
+          {t(
+            `Questions during the lesson, right the first time: ${first} of ${view.guided.length}. These are never evidence: the child had just been shown how.`,
+            `Vrae tydens die les, die eerste keer reg: ${first} van ${view.guided.length}. Dit is nooit bewys nie: die kind is pas gewys hoe.`,
           )}
-          <Button label={t("Back to D1", "Terug na D1")} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
-        </ScrollView>
-      );
-    }
-    return (
-      <View style={{ flex: 1 }}>
-        <Strip
-          text={`${t("On your own", "Op jou eie")} · ${view.task + 1}/${data.tasks.length} · ${t("reviewer view", "hersienersaansig")}`}
+        </Text>
+        <Text style={s.note}>
+          {t(
+            "Next comes a later sitting with questions on your own, no help. Only those answers can be evidence, and only the Brain decides what they mean.",
+            "Daarna kom ’n latere sessie met vrae op jou eie, sonder hulp. Net daardie antwoorde kan bewys wees, en net die Brein besluit wat hulle beteken.",
+          )}
+        </Text>
+        <Button
+          label={t("Try the later questions (another day)", "Probeer die latere vrae (’n ander dag)")}
+          onPress={() => setView({ ...view, screen: "later", run: Date.now() })}
+          id="d1-later"
         />
-        <TeachingScene
-          key={task.envelope.taskId}
-          frame={task.envelope}
-          buddy={buddy}
-          onAction={(key, choiceId, values) =>
-            setView({ ...view, answers: [...view.answers, answerText(choiceId, values, task.envelope)] })
-          }
-        />
-      </View>
+        <Button label={t("Back to D1", "Terug na D1")} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
+      </ScrollView>
     );
   }
+
+  if (view.screen === "after-later" && data)
+    return (
+      <ScrollView contentContainerStyle={s.page}>
+        <Text style={s.heading}>{t("For the reviewer: on your own", "Vir die hersiener: op jou eie")}</Text>
+        {view.answers.map((a) => (
+          <View key={a.id} style={s.card}>
+            <Text style={s.stepHead}>{a.id}</Text>
+            <Text style={s.decision}>
+              {a.right
+                ? t("Right without help: evidence for the Brain.", "Reg sonder hulp: bewys vir die Brein.")
+                : a.face
+                  ? t("Not right: shows the mix-up PV_DIGIT_FACE (the digit read as ones).", "Nie reg nie: wys die verwarring PV_DIGIT_FACE (die syfer as ene gelees).")
+                  : t("Not right; no known mix-up.", "Nie reg nie; geen bekende verwarring nie.")}
+            </Text>
+          </View>
+        ))}
+        <Button label={t("Back to D1", "Terug na D1")} onPress={() => setView({ screen: "menu" })} id="d1-menu" />
+      </ScrollView>
+    );
 
   if (view.screen === "journeys") {
     return (
@@ -149,7 +143,7 @@ export default function D1Review({ locale, t, buddy, start }) {
                   {l && (
                     <Button
                       label={t("Open this lesson", "Maak hierdie les oop")}
-                      onPress={() => setView({ screen: "lesson", lessonId: l.lessonId, index: l[locale].entry })}
+                      onPress={() => open(l.lessonId)}
                       id={`journey-${j.id}-${n}`}
                     />
                   )}
@@ -165,11 +159,17 @@ export default function D1Review({ locale, t, buddy, start }) {
 
   return (
     <ScrollView contentContainerStyle={s.page}>
-      <Text style={s.heading}>{t("D1: what does the 4 in 46 stand for?", "D1: waarvoor staan die 4 in 46?")}</Text>
+      <Text style={s.heading}>{t("D1: what does the 4 in 46 mean?", "D1: wat beteken die 4 in 46?")}</Text>
       <Text style={s.note}>
         {t(
-          "Grade 2, Term 2 (numbers to 50). Draft lessons for founder review: not teacher-reviewed, not active anywhere. Try them as a child would.",
-          "Graad 2, Kwartaal 2 (getalle tot 50). Konseplesse vir die stigter: nog nie deur onderwysers hersien nie, nêrens aktief nie. Probeer hulle soos ’n kind.",
+          "Grade 2, Term 2 (numbers to 50). Redesigned for a child who has never understood place value: one idea at a time, Wraggies shows first, then you do it together, then the child tries. Draft for founder review: not teacher-reviewed, not active anywhere.",
+          "Graad 2, Kwartaal 2 (getalle tot 50). Herontwerp vir ’n kind wat plekwaarde nog nooit verstaan het nie: een idee op ’n slag, Wraggies wys eers, dan doen julle dit saam, dan probeer die kind. Konsep vir die stigter: nog nie deur onderwysers hersien nie, nêrens aktief nie.",
+        )}
+      </Text>
+      <Text style={s.small}>
+        {t(
+          "Read aloud uses this device's own voice, where it has one. Many devices have no Afrikaans voice; recorded narration is needed before release.",
+          "Voorlees gebruik hierdie toestel se eie stem, waar daar een is. Baie toestelle het geen Afrikaanse stem nie; opgeneemde vertelling is nodig voor vrystelling.",
         )}
       </Text>
       {d1.lessons.map((l, n) => (
@@ -177,16 +177,12 @@ export default function D1Review({ locale, t, buddy, start }) {
           <Text style={s.cardTitle}>{l.title[locale]}</Text>
           <Text style={s.small}>
             {[
-              t("First way: group blocks into tens", "Eerste manier: groepeer blokkies in tiene"),
-              t("Different way: jumps on a number line", "Ander manier: spronge op ’n getallelyn"),
+              t("First way: 10 blocks make 1 ten", "Eerste manier: 10 blokkies maak 1 tien"),
+              t("Different way: big and small jumps on a number line", "Ander manier: groot en klein spronge op ’n getallelyn"),
               t("Step back: counting how many", "Stap terug: tel hoeveel"),
             ][n] ?? l.lessonId}
           </Text>
-          <Button
-            label={t("Try it", "Probeer dit")}
-            onPress={() => setView({ screen: "lesson", lessonId: l.lessonId, index: l[locale].entry })}
-            id={`d1-try-${l.lessonId}`}
-          />
+          <Button label={t("Try it", "Probeer dit")} onPress={() => open(l.lessonId)} id={`d1-try-${l.lessonId}`} />
         </View>
       ))}
       <View style={s.card}>
@@ -203,34 +199,6 @@ export default function D1Review({ locale, t, buddy, start }) {
   );
 }
 
-function ReviewerCard({ task, answer, t }) {
-  const shows = Object.entries(task.shows ?? {}).find(([, v]) => String(v) === String(answer).trim());
-  return (
-    <View style={s.card}>
-      <Text style={s.stepHead}>{task.envelope.prompt}</Text>
-      <Text style={s.small}>{`${t("Answer given", "Antwoord gegee")}: ${answer || "—"}`}</Text>
-      <Text style={s.small}>{`${t("Expected", "Verwag")}: ${task.expected}`}</Text>
-      {Object.entries(task.shows ?? {}).map(([code, v]) => (
-        <Text key={code} style={s.small}>{`${t("Would show", "Sou wys")} ${code}: ${v}`}</Text>
-      ))}
-      <Text style={s.decision}>
-        {String(answer).trim() === String(task.expected)
-          ? t("Right without help: evidence for the Brain.", "Reg sonder hulp: bewys vir die Brein.")
-          : shows
-            ? t(`Shows the mix-up ${shows[0]}.`, `Wys die verwarring ${shows[0]}.`)
-            : t("Not right; no known mix-up.", "Nie reg nie; geen bekende verwarring nie.")}
-      </Text>
-    </View>
-  );
-}
-
-const Strip = ({ text }) => (
-  <View style={s.strip}>
-    <Text style={s.stripText} numberOfLines={2}>
-      {text}
-    </Text>
-  </View>
-);
 const Button = ({ label, onPress, id }) => (
   <Pressable testID={id} accessibilityRole="button" onPress={onPress} style={s.button}>
     <Text style={s.buttonText}>{label}</Text>
@@ -248,8 +216,6 @@ const s = StyleSheet.create({
   stepHead: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: "#062C29" },
   small: { fontFamily: "NunitoSans_400Regular", fontSize: 15, color: "#33403E" },
   decision: { fontFamily: "NunitoSans_700Bold", fontSize: 16, color: "#075353" },
-  strip: { backgroundColor: "#FFE7A8", paddingHorizontal: 12, paddingVertical: 6 },
-  stripText: { fontFamily: "NunitoSans_700Bold", fontSize: 14, color: "#062C29" },
   button: {
     minHeight: 48,
     borderRadius: 14,

@@ -120,6 +120,16 @@ reteach default; four scripted journeys. Draft renderer copies only: the approve
 phone copy are unchanged. Not teacher-reviewed: `docs/standards/mif3-d1-place-value.md`. Open
 questions 205-213.
 
+**MIF3.2R (21 December 2026; experimental, inactive, review preview only):** the founder did not
+approve the first D1 as the teaching benchmark (too complicated for a struggling Grade 2 child).
+New permanent requirements: `docs/standards/child-centred-teaching.md`. D1 redesigned from the
+child's point of view: one idea, one short sentence and one picture per screen; "I show you, we
+do it together, you try"; Wraggies shows ten blocks becoming one ten, four tens making 40, six
+more, then links the 4 and the 6 to the digits. A checker refuses lessons that break the
+checkable rules and computes every answer. Brain, reteach default, journeys and question keys are
+unchanged. The MIF3.2 draft renderer copies were deleted. D2 waits for founder approval of the
+redesigned D1. Open questions 214-218.
+
 ### Earlier (pilot history)
 
 **Priority from 18 December 2026 (founder):** one exceptional guided Grade 6 fractions learning

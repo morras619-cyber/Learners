@@ -1,11 +1,11 @@
 {
-  "version": "MIF3-D1-records-1",
+  "version": "MIF3-D1-records-2",
   "status": "draft",
-  "note": "MIF3.2 demonstration D1. Draft records, not teacher-reviewed, not read by the app.",
+  "note": "MIF3.2R child-centred redesign of demonstration D1 (founder, 21 December 2026). Draft records, not teacher-reviewed, not read by the app.",
   "records": [
     {
       "id": "INT-PV-001-A",
-      "recordVersion": 1,
+      "recordVersion": 2,
       "writtenBy": "Claude (MIF3 lead)",
       "difficultyId": "PV-001",
       "mtlLessonId": "LESSON-PV-001-A",
@@ -16,7 +16,7 @@
         "mode": ["concrete", "picture", "symbol"],
         "model": "set",
         "context": "none",
-        "strategy": "The child makes tens from 46 loose blocks (the first ten block by block), decides when no more ten can be made, counts 10, 20, 30, 40, 41 to 46, then says which digit tells the tens and looks back at their first guess.",
+        "strategy": "Wraggies shows ten loose blocks becoming one ten, counts four tens to 40, adds six more blocks to make 46, then links the 4 to the four tens and the 6 to the six ones. Together the child taps a pile of 23 blocks to make tens; then the child picks the picture for a number.",
         "changes": [],
         "whyFirstMayHaveFailed": null
       },
@@ -28,7 +28,7 @@
       },
       "rationale": {
         "learnerThinking": "The child reads 46 as a 4 and a 6, two separate small numbers, so the 4 means 4 blocks.",
-        "whyThisConfrontsIt": "The child builds the tens themselves, then sees that 4 blocks and 6 blocks make only 10 blocks, far fewer than the 46 they bundled.",
+        "whyThisConfrontsIt": "The child watches ten blocks become one ten and sees the 4 in 46 light up with the four tens, so 4 can no longer mean four blocks; four loose blocks are shown as far fewer.",
         "mixUpCodes": ["PV_DIGIT_FACE"],
         "notFor": ["slip", "language", "not-yet-taught"]
       },
@@ -52,41 +52,41 @@
       },
       "fading": [
         {
-          "step": "Build the first ten block by block with the tray",
+          "step": "Watch Wraggies make a ten and count four tens to 40, then six more to 46",
           "support": "full"
         },
         {
-          "step": "Make the other tens with one tap each and decide when to stop",
+          "step": "Tap the pile of 23 to make tens together; Wraggies says when too few are left",
           "support": "partial"
         },
         {
-          "step": "Say what 35 is from tens and ones in a picture",
+          "step": "Pick what the 2 in 23 means: 2 tens or 2 ones",
           "support": "prompt"
         },
         {
-          "step": "2 tens and 7 ones with no blocks",
+          "step": "Pick the picture for 35 and for 40 on your own",
           "support": "unprompted-practice"
         }
       ],
       "immediateCheck": null,
       "laterIndependentCheck": {
         "when": "later-sitting",
-        "what": "Two new questions from the pool: how many blocks does the 3 in 38 stand for; are 8 ones more than 3 tens; 7 ones and 2 tens; the 2 in 29; are 3 tens more than 9 ones; 5 ones and 1 ten.",
+        "what": "Questions from the pool, picture answers only: what the 3 in 38 means (3 tens or 3 ones); 8 ones and 3 tens; 7 ones and 2 tens; the 2 in 29; 3 tens and 9 ones; 5 ones and 1 ten.",
         "differsBy": ["numbers", "picture", "form"],
         "revealsMixUps": ["PV_DIGIT_FACE"]
       },
       "transfer": {
-        "what": "Sticks come in bundles of 10. Sipho has 9 loose sticks and 2 bundles. How many sticks does he have?",
+        "what": "Sticks come in bundles of 10. Picture: 2 bundles and 9 loose sticks. How many sticks? (29, 11 or 2)",
         "differsBy": ["context", "wording", "picture"],
         "revealsMixUps": ["PV_DIGIT_FACE"],
-        "unfamiliarBecause": "Bundles of sticks instead of blocks, loose ones named first, and no picture: the child must think of a bundle as a ten."
+        "unfamiliarBecause": "Bundles of sticks instead of blocks: the child must see a bundle as a ten."
       },
       "retention": {
         "laterCheck": "In 49, what does the 4 stand for?"
       },
       "developmentalFit": {
         "band": "foundation",
-        "readingLoad": "one short sentence per screen; Read to me in the app",
+        "readingLoad": "one short sentence (at most 8 words) per screen, said by Wraggies; read-aloud required before release",
         "why": "Grade 2 children read short sentences; the teaching is done with the blocks, not with words."
       },
       "reviews": [],
@@ -125,47 +125,37 @@
       ],
       "participation": [
         {
-          "action": "predict (what the 4 stands for)",
+          "action": "makeTens (tap the pile; each tap makes one ten until too few are left)",
+          "onModel": true,
+          "purpose": "the child makes the tens themselves and sees 3 left over are too few for a ten"
+        },
+        {
+          "action": "pick (choose the picture that shows a number or a digit)",
           "onModel": false,
-          "purpose": "the child commits to an idea before building, and looks back at it later"
-        },
-        {
-          "action": "bundle (block by block into the tray for the first ten)",
-          "onModel": true,
-          "purpose": "the child counts in ones to make a ten, as CAPS expects"
-        },
-        {
-          "action": "makeTens (fill trays until no more ten can be made; 'No more tens')",
-          "onModel": true,
-          "purpose": "the child decides when fewer than ten are left; trying with too few shows it is not a ten"
-        },
-        {
-          "action": "countOn (10, 20, 30, 40, then 41 to 46)",
-          "onModel": true,
-          "purpose": "the child finds that the tens and loose ones make 46 before anything is named"
+          "purpose": "the child shows which picture the number or digit stands for"
         }
       ],
       "guidedChecks": [
         {
-          "ask": "How many blocks does the 2 in 23 stand for? (after making the tens)",
+          "ask": "What does the 2 in 23 mean? (picture of 2 tens or 2 ones)",
           "kind": "show",
           "revealsMixUps": ["PV_DIGIT_FACE"]
         },
         {
-          "ask": "4 ones and 3 tens: what number is that? (34, 43 or 7)",
+          "ask": "Which one is 35? (3 tens and 5 ones, or 8 ones)",
           "kind": "show",
           "revealsMixUps": ["PV_DIGIT_FACE"]
         },
         {
-          "ask": "Why does the 4 in 46 stand for 40?",
-          "kind": "why",
-          "revealsMixUps": []
+          "ask": "Which one is 40? (4 ones or 4 tens)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
         }
       ]
     },
     {
       "id": "INT-PV-001-B",
-      "recordVersion": 1,
+      "recordVersion": 2,
       "writtenBy": "Claude (MIF3 lead)",
       "difficultyId": "PV-001",
       "mtlLessonId": "LESSON-PV-001-B",
@@ -176,7 +166,7 @@
         "mode": ["picture", "symbol"],
         "model": "number-line",
         "context": "none",
-        "strategy": "The child jumps along a number line in tens to 40 and in ones to 46, saying where they land and deciding when they have arrived, then links the four big jumps to the 4.",
+        "strategy": "Wraggies shows one big jump of 10 on a number line, jumps four big jumps to 40 and six small jumps to 46, then links the 4 to the big jumps and the 6 to the small jumps. Together the child says how many big and small jumps reach 28; then picks the line that goes to 24 and to 30.",
         "changes": ["model", "strategy"],
         "whyFirstMayHaveFailed": "Some children see 46 loose blocks and 4 rods as just more objects to count; a position on a line shows the size of 46 as distance, and the 4 as four big steps."
       },
@@ -188,7 +178,7 @@
       },
       "rationale": {
         "learnerThinking": "The child reads 46 as a 4 and a 6, two separate small numbers, so the 4 means 4 blocks.",
-        "whyThisConfrontsIt": "The child sees that 4 small jumps stop at 4, far from 46, while 4 big jumps of ten reach 40.",
+        "whyThisConfrontsIt": "The child sees four big jumps reach 40 while the 4 in 46 lights up, so the 4 counts big jumps of ten, not four steps of one.",
         "mixUpCodes": ["PV_DIGIT_FACE"],
         "notFor": ["slip", "language", "not-yet-taught"]
       },
@@ -206,41 +196,37 @@
       },
       "fading": [
         {
-          "step": "Jump in tens with the +10 button and count the jumps",
+          "step": "Watch Wraggies jump in tens to 40 and in ones to 46",
           "support": "full"
         },
         {
-          "step": "Count the big jumps and add the small jumps",
+          "step": "Say how many big jumps and small jumps reach 28, together",
           "support": "partial"
         },
         {
-          "step": "Jump to 28 alone, then say what the 2 stands for",
-          "support": "prompt"
-        },
-        {
-          "step": "Say what the 2 in 28 stands for from the jumps",
+          "step": "Pick the line that goes to 24 and the one that is 30 on your own",
           "support": "unprompted-practice"
         }
       ],
       "immediateCheck": null,
       "laterIndependentCheck": {
         "when": "later-sitting",
-        "what": "Two new questions from the pool: what is the 4 in 47 worth; are 9 ones more than 2 tens; 3 ones and 4 tens; what is the 2 in 26 worth.",
+        "what": "Questions from the pool, picture answers only: what the 4 in 47 means; 9 ones and 2 tens; 3 ones and 4 tens; the 2 in 26.",
         "differsBy": ["numbers", "picture", "form"],
         "revealsMixUps": ["PV_DIGIT_FACE"]
       },
       "transfer": {
-        "what": "Ayanda has 4 loose beads and 3 groups of 10 beads. How many beads does she have?",
+        "what": "Picture: 3 groups of 10 beads and 4 loose beads. How many beads? (7, 34 or 3)",
         "differsBy": ["context", "wording", "picture"],
         "revealsMixUps": ["PV_DIGIT_FACE"],
-        "unfamiliarBecause": "Beads instead of jumps, loose ones named first: the child must see a group of 10 beads as a ten."
+        "unfamiliarBecause": "Beads instead of jumps: the child must see a group of 10 beads as a ten."
       },
       "retention": {
         "laterCheck": "In 45, what does the 4 stand for?"
       },
       "developmentalFit": {
         "band": "foundation",
-        "readingLoad": "one short sentence per screen; Read to me in the app",
+        "readingLoad": "one short sentence (at most 8 words) per screen, said by Wraggies; read-aloud required before release",
         "why": "Grade 2 children read short sentences; the teaching is done with the blocks, not with words."
       },
       "reviews": [],
@@ -279,37 +265,37 @@
       ],
       "participation": [
         {
-          "action": "predict (where 46 is)",
-          "onModel": false,
-          "purpose": "the child commits to a size before jumping"
+          "action": "pick (how many big jumps, how many small jumps)",
+          "onModel": true,
+          "purpose": "the child links the tens digit to big jumps and the ones digit to small jumps"
         },
         {
-          "action": "jumpTo (+10 or +1, Back, 'I'm there')",
-          "onModel": true,
-          "purpose": "the child chooses the jumps and decides when they have arrived"
+          "action": "pick (choose the line that goes to a number)",
+          "onModel": false,
+          "purpose": "the child shows which jumps make the number"
         }
       ],
       "guidedChecks": [
         {
-          "ask": "How far do the 2 big jumps take you? (after jumping to 28)",
+          "ask": "How many big jumps to 28? (2 or 8)",
           "kind": "show",
           "revealsMixUps": ["PV_DIGIT_FACE"]
         },
         {
-          "ask": "4 ones and 2 tens: what number is that? (24, 42 or 6)",
+          "ask": "How many small jumps to 28? (2 or 8)",
           "kind": "show",
-          "revealsMixUps": ["PV_DIGIT_FACE"]
+          "revealsMixUps": []
         },
         {
-          "ask": "Which jumps does the 4 in 46 count?",
-          "kind": "why",
+          "ask": "Which line goes to 24? (2 big and 4 small, or 4 big and 2 small)",
+          "kind": "show",
           "revealsMixUps": ["PV_DIGIT_FACE"]
         }
       ]
     },
     {
       "id": "INT-CNT-001-A",
-      "recordVersion": 1,
+      "recordVersion": 2,
       "writtenBy": "Claude (MIF3 lead)",
       "difficultyId": "CNT-001",
       "mtlLessonId": "LESSON-CNT-001-A",
@@ -320,7 +306,7 @@
         "mode": ["concrete", "picture"],
         "model": "set",
         "context": "none",
-        "strategy": "The child touches and counts each block, says how many from the last number, counts out exactly 10 and stops, then counts tens: 10, 20, 30.",
+        "strategy": "Wraggies counts 7 blocks and shows the last number says how many. Together the child touches each of 10 blocks, sees them become one ten and counts tens: 10, 20, 30. Then the child says how many blocks.",
         "changes": [],
         "whyFirstMayHaveFailed": null
       },
@@ -332,7 +318,7 @@
       },
       "rationale": {
         "learnerThinking": "The child says the counting words but does not use the last one as the answer, so asked how many they count again.",
-        "whyThisConfrontsIt": "Each tap shows the number on the block; the child sees the last block carry the 7 and is asked how many straight away.",
+        "whyThisConfrontsIt": "Each block shows its number as it is counted; the last block carries the 7 and Wraggies says the answer is 7, before the child is asked.",
         "mixUpCodes": ["CNT_RECOUNTS"],
         "notFor": ["slip", "language"]
       },
@@ -350,27 +336,27 @@
       },
       "fading": [
         {
-          "step": "Count 7 blocks with a number on each tap",
+          "step": "Watch Wraggies count 7 blocks; the last number says how many",
           "support": "full"
         },
         {
-          "step": "Say how many from the last number",
-          "support": "prompt"
+          "step": "Touch each of 10 blocks together, then count tens with Wraggies",
+          "support": "partial"
         },
         {
-          "step": "Count out 10 from 13 and stop",
+          "step": "Say how many blocks: 9, then 20, on your own",
           "support": "unprompted-practice"
         }
       ],
       "immediateCheck": null,
       "laterIndependentCheck": {
         "when": "later-sitting",
-        "what": "Two new questions from the pool: must Thabo count his 8 marbles again to say how many; 10, 20, 30 sticks; must Sipho count his 6 beads again; 10, 20, 30, 40 blocks; Naledi's 5 shells; 10, 20 blocks.",
+        "what": "Questions from the pool, number answers only: how many blocks for 8, 30, 6, 40, 5 and 20 blocks.",
         "differsBy": ["context", "picture", "form"],
         "revealsMixUps": ["CNT_RECOUNTS"]
       },
       "transfer": {
-        "what": "Give me 6 spoons for the table (count out a set from a larger pile, in another sitting).",
+        "what": "Give me 6 spoons for the table (count out a set from a larger pile, in another sitting, with a parent or teacher).",
         "differsBy": ["context", "form"],
         "revealsMixUps": ["CNT_RECOUNTS"],
         "unfamiliarBecause": "Spoons for a table instead of blocks, and the child makes the set rather than counting one."
@@ -380,7 +366,7 @@
       },
       "developmentalFit": {
         "band": "foundation",
-        "readingLoad": "one short sentence; Read to me in the app",
+        "readingLoad": "one short sentence (at most 8 words) per screen, said by Wraggies; read-aloud required before release",
         "why": "A step back for a Grade 2 child; the work is touching and counting."
       },
       "reviews": [],
@@ -408,31 +394,26 @@
       ],
       "participation": [
         {
-          "action": "countOut (touch each block)",
+          "action": "tapEach (touch each block once; the number shows)",
           "onModel": true,
-          "purpose": "the child counts and sees each number"
+          "purpose": "the child counts and sees each number, ending on 10"
         },
         {
-          "action": "take (count out 10, then 'I have 10'; the board checks)",
-          "onModel": true,
-          "purpose": "the child decides when 10 are counted and stops"
-        },
-        {
-          "action": "countOn (10, 20, 30)",
-          "onModel": true,
-          "purpose": "the child counts in tens, which counting tens in 46 needs"
+          "action": "pick (how many blocks)",
+          "onModel": false,
+          "purpose": "the child says how many from the last number"
         }
       ],
       "guidedChecks": [
         {
-          "ask": "How many blocks are there? (after counting 7)",
+          "ask": "How many blocks? (9 blocks: 8, 9 or 10)",
           "kind": "show",
           "revealsMixUps": ["CNT_RECOUNTS"]
         },
         {
-          "ask": "How many blocks are there? (after counting 10, 20, 30)",
+          "ask": "How many blocks? (2 tens: 2, 20 or 12)",
           "kind": "show",
-          "revealsMixUps": ["CNT_RECOUNTS"]
+          "revealsMixUps": []
         }
       ]
     }

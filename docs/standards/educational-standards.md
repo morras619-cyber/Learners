@@ -144,6 +144,9 @@ simulated.
 - Code works out every number in a picture. A picture never invents mathematics or science.
 - Each step shows one idea and states what the child should notice.
 - Speech bubbles are short (the Grade 1-3 limit: six words).
+- Child-facing teaching follows `child-centred-teaching.md` (founder, 21 December 2026): one idea
+  and one instruction per screen, "I show you, we do it together, you try", simplify when the
+  child struggles.
 - Every sequence has next, back and "Watch again", and a still version when reduced motion is on.
 - Reuse the existing scene and picture kinds (`src/practice/tutor.ts`,
   `src/learning/idea-pictures.ts`) before adding new ones. No paid or generated animation

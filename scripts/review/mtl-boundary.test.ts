@@ -74,10 +74,8 @@ describe("Master Teaching Library stays outside the app", () => {
       const text = readFileSync(join("review", "teaching", name), "utf8");
       expect(text, name).not.toMatch(MTL);
       expect(text, name).not.toMatch(/walks\.cjs|sweep\.cjs|compile\(/);
-      // Only the validator (and its MIF3.2 D1 draft copy) names private keys, in the list of
-      // keys it refuses.
-      if (!["envelope.cjs", "d1Envelope.cjs"].includes(name))
-        expect(text, name).not.toMatch(/correctOptionId|onCorrect/);
+      // Only the validator names private keys, in the list of keys it refuses.
+      if (name !== "envelope.cjs") expect(text, name).not.toMatch(/correctOptionId|onCorrect/);
       expect(text, name).not.toMatch(/require\(["'][./]*(docs|scripts|src)\//);
     }
     // The learner apps never import the review harness. Its envelope names appear only in the

@@ -1,6 +1,8 @@
-# MIF3.2 demonstration D1: what does the 4 in 46 stand for?
+# MIF3.2R demonstration D1: what does the 4 in 46 mean?
 
-**Status:** draft for founder review (21 December 2026). Experimental, inactive, not
+**Status:** MIF3.2R child-centred redesign, draft for founder review (21 December 2026). The
+first D1 (MIF3.2, commit 392638a) was not approved as the benchmark: too complicated for a
+struggling Grade 2 child. Experimental, inactive, not
 teacher-reviewed. Nothing here reaches a child, the live app or the database.
 
 ## 1. Curriculum placement (checked before building, as the founder required)
@@ -20,26 +22,47 @@ Checked by the curriculum-researcher agent, 21 December 2026, result **fits, wit
   (PDF p.99), ATP G2-T1-03-01. Treating it as the prerequisite for tens is a teaching judgement.
 - Open: no 2026 Grade 2 ATP exists yet, so the 2023/24 ATP is the reference.
 
-## 2. The three lessons (revision d1-review-2)
+## 2. The three lessons (revision d1-child-1)
 
-The child discovers the idea by working the board, not by being told. CAPS itself warns against
-simply showing a ten and telling the child (printed p.163).
+Every lesson follows `child-centred-teaching.md`: one idea, one short sentence (at most six
+words) and one picture per screen; one arrow to go on, or two or three big picture answers;
+"I show you, we do it together, you try". The founder's order for D1 is kept exactly.
 
-| Lesson                                      | Strategy                                                   | What the child does                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LESSON-PV-001-A: Build 46 with tens         | ST-PV-01 (grouping into tens)                              | "Let's build 46!" Guesses what the 4 means (not marked); taps loose blocks one by one into a ten-tray; then taps the pile to fill more tens **and decides alone when to stop** (too few left: "Only 6: not enough for a ten"); counts the rods on (10, 20, 30, 40) and the cubes (41 to 46); says which digit tells the tens; looks again at the first guess; compares 4 single blocks with 4 tens made of the same cubes; guided 23, "4 ones and 3 tens", and "why". |
-| LESSON-PV-001-B: Jumps of ten               | ST-PV-03 (number line), the genuinely different second way | Guesses where 46 is; makes one jump of ten, then chooses big jumps to 40 and small jumps to 46 (going past shows "That is past 46. Tap Back."); counts the big jumps (4) and links them to the 4 in 46; compares landing on 4 with landing on 46; guided jumps to 28 and "4 ones and 2 tens".                                                                                                                                                                         |
-| LESSON-CNT-001-A: Count, stop, say how many | ST-CNT-01 (step back)                                      | Touches each of 7 blocks once, says how many without recounting, counts out exactly 10 and says "I have 10" (a wrong count is shown, never marked), sees that the 10 make one ten, then counts three tens: 10, 20, 30.                                                                                                                                                                                                                                                |
+**LESSON-PV-001-A: Tens and ones** (ST-PV-01, 16 screens)
 
-Each lesson moves from demonstration to guided participation (a wrong guided answer leads to a
-help screen, never a mark) and ends with **later on-your-own questions** for another sitting:
-7 for A, 5 for B, 6 for CNT, each with its own question key, including yes/no questions whose
-right answer is "no", reversed order ("7 ones and 2 tens") and a transfer to sticks or beads.
-Only those later answers can be evidence, and only the Brain decides what they mean.
+| Part     | Screens                                                                                                                                                                                                                                                                                                                             |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I show   | Wraggies counts 10 blocks (each shows its number). The 10 blocks slide into one ten. Four tens are counted 10, 20, 30, 40 and 40 appears. Six more blocks are counted on: 41 to 46. "That makes 46!" The 4 lights up with the four tens ("The 4 means 4 tens. That is 40."), then the 6 with the six ones, then "40 and 6 make 46." |
+| Together | 23 loose blocks: "Tap the blocks. Make a ten." A dashed outline shows the next ten; if the child does not tap for 6 seconds, Wraggies makes the ten. "1 ten! Tap again.", "2 tens!", then "3 left. Not enough for a ten." Then "What does the 2 mean?" (2 tens or 2 ones). Each ten shows 10, 20, 30 under it.                      |
+| You try  | "Which one is 35?" (3 tens and 5 ones, or 8 ones) and "Which one is 40?" (4 ones or 4 tens).                                                                                                                                                                                                                                        |
 
-Board actions the child performs (draft renderer only): `bundle`, `makeTens`, `countOn`, `jump`,
-`jumpTo`, `countOut`, `take`. The validator refuses an action the model cannot support (for
-example `makeTens` with fewer than 10 loose blocks, or `jumpTo` past the end of the line).
+**LESSON-PV-001-B: Big jumps and small jumps** (ST-PV-03, the genuinely different way, 14
+screens): the same order on a number line to 50. One big jump is 10; four big jumps make 40; six
+small jumps make 46; the 4 lights up with the big jumps, the 6 with the small jumps. The line is an
+empty number line, not to scale: the big jumps are short and the last ten is drawn wider, so a
+child can count the small jumps on a phone (open question 216). Together: the jumps to 28 are
+shown first, then how many big jumps, then how many small jumps. You try: which line goes to 24; which one
+is 30.
+
+**LESSON-CNT-001-A: Count and say how many** (ST-CNT-01, the step back, 8 screens): Wraggies
+counts 7 blocks and says the last number says how many. Together: the child touches each of 10
+blocks (each shows its number), the 10 become one ten, and three tens are counted. You try: how
+many blocks (9; then 2 tens).
+
+**When the child answers wrongly:** the first time, Wraggies shows a simpler picture with one
+sentence (for example the blocks for 35 with "35 is 3 tens and 5 ones.") and the child tries the
+same question again. The second time, Wraggies shows the right answer kindly and moves on.
+Never a mark, never a cross. Questions during the lesson are never evidence.
+
+**Later questions, on another day:** 7 for A, 5 for B, 6 for CNT, each with its own question key
+(unchanged from MIF3.2, so the Brain and the journeys are unchanged). They are picture or number
+answers only (the yes/no questions were removed: open question 209). The child gets a neutral
+"Thank you!", never right or wrong. Only these answers can be evidence, and only the Brain decides
+what they mean. Distractors are tens and ones added (3 tens and 8 ones shown, 11 offered) and the
+tens digit alone; reversed numbers (83 for 38) were dropped because they go past 50.
+
+Every right answer is computed from the pictures by `child-script.cjs`, which also refuses a
+question with no right answer or with two.
 
 ## 3. When Wraggies changes approach (founder decision, 21 December 2026)
 
@@ -83,28 +106,29 @@ The preview's "Simulated journeys" screen shows each step and why.
 
 ## 5. Where things live, and what keeps them apart
 
-- Lesson source (authoring only): `docs/specs/master-teaching-library/mif3/d1-place-value.cjs`.
-- Draft records with the MIF3.2 fields: `data/curriculum/teaching/mif3-records/d1-records.json`.
-- Review preview: `review/teaching/D1Review.js` with **draft copies** of the renderer
-  (`D1TeachingScene.js`, `D1Models.js`, `d1Envelope.cjs`, `d1Transitions.cjs`) that add the
-  ten-tray (`tensOnes`), the jump line (`jumpLine`) and the board actions above. **The approved
-  renderer and its byte-identical phone copy (`mobile/teaching`) are unchanged.** Adopting the
-  additions needs founder approval and Astra's visual design (the cubes and jumps were drawn by
-  Claude in the Wraggies palette).
-- The review data (`d1.json`, `journeys.json`) contains routes and expected answers. It is a
-  review tool, never part of a learner build (`scripts/review/mtl-boundary.test.ts`).
+- Lesson script (authoring only): `docs/specs/master-teaching-library/mif3/d1-place-value.cjs`.
+- Child-centred rules and answer computing: `docs/specs/master-teaching-library/mif3/child-script.cjs`.
+- Draft records: `data/curriculum/teaching/mif3-records/d1-records.json` (version 2).
+- Review preview: `review/teaching/D1Review.js` (reviewer screens) and `review/teaching/D1Child.js`
+  (what the child sees). The MIF3.2 draft renderer copies were deleted. **The approved renderer
+  and its byte-identical phone copy (`mobile/teaching`) are unchanged.** The cubes, rods and
+  number line were drawn by Claude in the Wraggies palette; Astra restyles them before any
+  adoption (open question 213).
+- Read-aloud in the preview uses the browser's own voice where the device has one (often none
+  for Afrikaans). It is a stand-in only; the real voice is open question 214.
+- The review data (`d1.json`, `journeys.json`) contains answers and routes. It is a review tool,
+  built by `review/teaching/d1-build.cjs`, never part of a learner build
+  (`scripts/review/mtl-boundary.test.ts`).
 - Tests: `src/teaching/mif3/d1.test.ts`, `scripts/review/mif3-d1.test.ts`.
 
 ## 6. Limits and open points
 
 - Not teacher-reviewed; all citations unverified; human teacher review and website
   teaching-scene parity remain outstanding.
-- The Afrikaans was checked by a language reviewer only: the KABV Grondslagfase Wiskunde document
-  is not in `docs/sources`.
+- The Afrikaans was not checked against the KABV Grondslagfase Wiskunde document, which is not in
+  `docs/sources`. D1 now says "beteken" ("means"; open question 211).
 - No 2026 Grade 2 ATP exists yet; the 2023/24 ATP is the reference.
-- Reversed-order answers (72 for 27) are not a mix-up in the r2 taxonomy, so they show "no known
-  mix-up".
-- After `jumpTo`, the picture shows the tens first, whatever order the child jumped in.
+- Two-answer questions can be guessed half the time (open question 215).
+- On a phone the small jumps on a line to 50 are close together (open question 216).
 - The journey stories and the reasons on the reviewer screens are in English only.
-- No audio narration; Grade 2 children may need words read aloud.
-- Open questions 205-213.
+- Open questions 205-207, 210-218.

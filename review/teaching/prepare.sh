@@ -18,9 +18,9 @@ mkdir -p "$dest/assets/workshop"
 cp assets/workshop/*-blink.webp assets/workshop/*-smile.webp "$dest/assets/workshop/"
 node "$here/walks.cjs" "$dest/walks.json"
 # MIF3.2 D1 review data: routes and expected answers for the reviewer, never a learner build.
-node "$here/d1-walks.cjs" "$dest/d1.json"
+node "$here/d1-build.cjs" "$dest/d1.json"
 (cd "$root" && npx tsx scripts/teaching/mif3-d1-journeys.ts "$dest/journeys.json")
-cp "$here"/{index.js,D1Review.js,D1TeachingScene.js,D1Models.js,d1Envelope.cjs,d1Transitions.cjs,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
+cp "$here"/{index.js,D1Review.js,D1Child.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
 cd "$dest"
 echo '{"expo":{"name":"Teaching review","slug":"teaching-review","plugins":["expo-font"]}}' >app.json
 if [[ "${1:-}" == "--install" || "${1:-}" == "--web" ]]; then
