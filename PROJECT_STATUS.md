@@ -160,6 +160,16 @@ one ten-frame rule for ones, and a 6 px smallest cube below which a phone shows 
 `scripts/review/g4-base-ten.test.ts` checks all of it for every number 0-999 in the five G2 formats.
 Afrikaans formal terms still need a teacher. Open questions 227-228.
 
+**G4.2 number lines (21 December 2026; draft design standard, not yet used by the app):** one
+reusable number line for every grade (`docs/design/intelligent-teaching/number-lines/`): exact
+values on a fixed grid (equal differences always equal lengths, off-grid values refused), ticks and
+labels that never collide, jumps in the G4.1 colours with chalk size labels and arrowheads, a dot
+that rides each arc, a magnified view whenever a jump is too small to see or label, highlighting,
+counting, placement by tap, slide or magnified line, reduced-motion stills and screen-reader words
+in English and Afrikaans. Nothing is specific to D1. A mathematics review and a screens review
+tried to break it; every finding is fixed with a test or listed. `scripts/review/g4-number-line.test.ts`
+checks it in the five G2 formats. Open questions 229-230.
+
 **G3 Master Mascot Library integrated (21 December 2026):** Astra's complete approved library (10
 mascots, 60 poses, G3.11 manifest) is in `docs/design/intelligent-teaching/teachers/`, checksums and
 placement checks passing. Astra's app-code commits on her branch (responsive Home and mobile

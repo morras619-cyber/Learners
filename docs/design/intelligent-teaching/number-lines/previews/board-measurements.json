@@ -1,0 +1,97 @@
+[
+  {
+    "view": "phone-portrait",
+    "file": "board-phone-portrait.png",
+    "area": {
+      "x": 42,
+      "y": 148,
+      "w": 296,
+      "h": 348
+    },
+    "unitPx": 2.44,
+    "magnified": true,
+    "zoom": 10
+  },
+  {
+    "view": "phone-landscape",
+    "file": "board-phone-landscape.png",
+    "area": {
+      "x": 42,
+      "y": 95,
+      "w": 355,
+      "h": 232
+    },
+    "unitPx": 3.03,
+    "magnified": true,
+    "zoom": 10
+  },
+  {
+    "view": "tablet-portrait",
+    "file": "board-tablet-portrait.png",
+    "area": {
+      "x": 63,
+      "y": 157,
+      "w": 594,
+      "h": 392
+    },
+    "unitPx": 5.36,
+    "magnified": true,
+    "zoom": 10
+  },
+  {
+    "view": "tablet-landscape",
+    "file": "board-tablet-landscape.png",
+    "area": {
+      "x": 58,
+      "y": 178,
+      "w": 490,
+      "h": 441
+    },
+    "unitPx": 4.32,
+    "magnified": true,
+    "zoom": 10
+  },
+  {
+    "view": "desktop",
+    "file": "board-desktop.png",
+    "area": {
+      "x": 64,
+      "y": 166,
+      "w": 618,
+      "h": 415
+    },
+    "unitPx": 5.6,
+    "magnified": true,
+    "zoom": 10
+  },
+  {
+    "view": "desktop",
+    "file": "placement-tap-desktop.png",
+    "area": {
+      "x": 64,
+      "y": 166,
+      "w": 618,
+      "h": 415
+    },
+    "unitPx": 56.04,
+    "magnified": false,
+    "zoom": null,
+    "placement": "tap",
+    "gap": 56
+  },
+  {
+    "view": "phone-portrait",
+    "file": "placement-slide-phone-portrait.png",
+    "area": {
+      "x": 42,
+      "y": 148,
+      "w": 296,
+      "h": 348
+    },
+    "unitPx": 12.2,
+    "magnified": false,
+    "zoom": null,
+    "placement": "slide",
+    "gap": 12.2
+  }
+]

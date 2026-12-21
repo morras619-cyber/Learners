@@ -328,4 +328,4 @@ if (require.main === module)
     process.exit(1);
   });
 
-module.exports = { masterList, comparison, unitsToTen, tensToHundred, digits, tally, VIEWS };
+module.exports = { masterList, comparison, unitsToTen, tensToHundred, digits, tally, VIEWS, measureArea, page };

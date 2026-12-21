@@ -24,6 +24,8 @@ export const DOCS_READ_BY_TESTS = [
   "docs/research/",
   // G4.1: scripts/review/g4-base-ten.test.ts reads the base-ten generator and masters.
   "docs/design/intelligent-teaching/manipulatives/",
+  // G4.2: scripts/review/g4-number-line.test.ts reads the number-line module and previews.
+  "docs/design/intelligent-teaching/number-lines/",
 ];
 
 const IMAGE = /\.(png|jpe?g|webp|gif|avif)$/i;
