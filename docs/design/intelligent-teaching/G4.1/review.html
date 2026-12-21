@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><title>Wraggies · Base ten</title>
+<style>
+@font-face{font-family:F;src:url(../../../../src/app/kids/home/fonts/Fredoka_600SemiBold.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#fff6da;font:24px F;background:#03443e}main{width:1080px;height:760px;position:relative;background:radial-gradient(ellipse at 42% 40%,#13665a,#074f47 60%,#023c39);overflow:hidden}
+header{position:absolute;top:32px;left:52px;font-size:40px}small{display:block;font:600 14px sans-serif;letter-spacing:3px;color:#ffd570;margin-bottom:7px}
+#logo{position:absolute;right:47px;top:39px;width:159px}
+.obj{position:absolute;display:flex;align-items:end;justify-content:center;transform:translateX(-50%)}
+.obj svg{display:block;flex-shrink:0}
+.label{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.label span{display:block;color:#b5ddd3;font:18px sans-serif;margin-top:5px}
+footer{position:absolute;bottom:28px;width:100%;text-align:center;color:#b5ddd3;font:17px sans-serif}
+</style>
+<main><header><small>WRAGGIES &nbsp; / &nbsp; G4.1</small><b>Base-ten blocks</b></header><img id="logo" src="logo.png"><section></section><footer></footer></main>
+<script src="base.js"></script>
+<script>
+const B=BaseTen,area=document.querySelector('section')
+function put(cells,x,y,u,prefix,state='neutral'){
+ const el=document.createElement('div');el.className='obj';el.style.left=x+'px';el.style.bottom=(760-y)+'px'
+ el.innerHTML=B.svg(cells,{prefix,state,padding:0})
+ const s=el.firstChild;s.style.width=s.viewBox.baseVal.width*u+'px';s.style.height=s.viewBox.baseVal.height*u+'px'
+ area.append(el)
+}
+function label(x,y,a,b=''){area.insertAdjacentHTML('beforeend','<div class="label" style="left:'+x+'px;top:'+y+'px">'+a+'<span>'+b+'</span></div>')}
+function title(t,f=''){area.innerHTML='';document.querySelector('b').textContent=t;document.querySelector('footer').textContent=f}
+function compare(){
+ title('Base-ten blocks')
+ put(B.grid(1,1,'u').map(c=>({...c,color:'aqua'})),133,613,45,'cube')
+ put(B.grid(1,10,'r'),343,613,45,'rod')
+ put(B.grid(10,10,'f'),738,613,45,'flat')
+ label(133,653,'Unit cube','1 unit');label(343,653,'Tens rod','10 units');label(738,653,'Hundreds flat','10 × 10 units')
+}
+function states(){
+ title('Visual states','Continuous outline for a teaching cue   ·   Broken outline for a learner selection')
+ ;['neutral','highlighted','selected'].forEach((s,i)=>{
+  let x=192+348*i
+  put(B.grid(1,10,'r'),x-62,562,39,'r'+i,s)
+  put(B.grid(1,1,'u').map(c=>({...c,color:'aqua'})),x+64,562,39,'u'+i,s)
+  label(x,615,['Neutral','Highlighted','Selected'][i])
+ })
+}
+function demo(t){
+ title('Grouping by tens')
+ put(B.frame(false,t),210,420+(10+B.d+5.22*(1-t))*17,34,'ones')
+ put(B.frame(true,t),715,420+(10+B.d)*17,34,'tens')
+ label(210,704,t===1?'One ten':'Ten units')
+ label(715,704,t===1?'One hundred':'Ten tens')
+}
+compare()
+</script>

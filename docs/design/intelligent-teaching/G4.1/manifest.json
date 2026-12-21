@@ -1,0 +1,600 @@
+{
+  "status": "founder-approved visual reference",
+  "depth": 0.2692307692307692,
+  "assets": {
+    "cube": {
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "color": "aqua",
+      "states": {
+        "neutral": "cube-neutral.svg",
+        "highlighted": "cube-highlighted.svg",
+        "selected": "cube-selected.svg"
+      },
+      "cells": [
+        {
+          "id": "cube-0",
+          "column": 0,
+          "row": 0
+        }
+      ]
+    },
+    "rod": {
+      "width": 1,
+      "height": 10,
+      "depth": 1,
+      "color": "gold",
+      "states": {
+        "neutral": "rod-neutral.svg",
+        "highlighted": "rod-highlighted.svg",
+        "selected": "rod-selected.svg"
+      },
+      "cells": [
+        {
+          "id": "rod-0",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "rod-1",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "id": "rod-2",
+          "column": 0,
+          "row": 2
+        },
+        {
+          "id": "rod-3",
+          "column": 0,
+          "row": 3
+        },
+        {
+          "id": "rod-4",
+          "column": 0,
+          "row": 4
+        },
+        {
+          "id": "rod-5",
+          "column": 0,
+          "row": 5
+        },
+        {
+          "id": "rod-6",
+          "column": 0,
+          "row": 6
+        },
+        {
+          "id": "rod-7",
+          "column": 0,
+          "row": 7
+        },
+        {
+          "id": "rod-8",
+          "column": 0,
+          "row": 8
+        },
+        {
+          "id": "rod-9",
+          "column": 0,
+          "row": 9
+        }
+      ]
+    },
+    "flat": {
+      "width": 10,
+      "height": 10,
+      "depth": 1,
+      "color": "gold",
+      "states": {
+        "neutral": "flat-neutral.svg",
+        "highlighted": "flat-highlighted.svg",
+        "selected": "flat-selected.svg"
+      },
+      "cells": [
+        {
+          "id": "flat-0",
+          "column": 0,
+          "row": 0
+        },
+        {
+          "id": "flat-1",
+          "column": 0,
+          "row": 1
+        },
+        {
+          "id": "flat-2",
+          "column": 0,
+          "row": 2
+        },
+        {
+          "id": "flat-3",
+          "column": 0,
+          "row": 3
+        },
+        {
+          "id": "flat-4",
+          "column": 0,
+          "row": 4
+        },
+        {
+          "id": "flat-5",
+          "column": 0,
+          "row": 5
+        },
+        {
+          "id": "flat-6",
+          "column": 0,
+          "row": 6
+        },
+        {
+          "id": "flat-7",
+          "column": 0,
+          "row": 7
+        },
+        {
+          "id": "flat-8",
+          "column": 0,
+          "row": 8
+        },
+        {
+          "id": "flat-9",
+          "column": 0,
+          "row": 9
+        },
+        {
+          "id": "flat-10",
+          "column": 1,
+          "row": 0
+        },
+        {
+          "id": "flat-11",
+          "column": 1,
+          "row": 1
+        },
+        {
+          "id": "flat-12",
+          "column": 1,
+          "row": 2
+        },
+        {
+          "id": "flat-13",
+          "column": 1,
+          "row": 3
+        },
+        {
+          "id": "flat-14",
+          "column": 1,
+          "row": 4
+        },
+        {
+          "id": "flat-15",
+          "column": 1,
+          "row": 5
+        },
+        {
+          "id": "flat-16",
+          "column": 1,
+          "row": 6
+        },
+        {
+          "id": "flat-17",
+          "column": 1,
+          "row": 7
+        },
+        {
+          "id": "flat-18",
+          "column": 1,
+          "row": 8
+        },
+        {
+          "id": "flat-19",
+          "column": 1,
+          "row": 9
+        },
+        {
+          "id": "flat-20",
+          "column": 2,
+          "row": 0
+        },
+        {
+          "id": "flat-21",
+          "column": 2,
+          "row": 1
+        },
+        {
+          "id": "flat-22",
+          "column": 2,
+          "row": 2
+        },
+        {
+          "id": "flat-23",
+          "column": 2,
+          "row": 3
+        },
+        {
+          "id": "flat-24",
+          "column": 2,
+          "row": 4
+        },
+        {
+          "id": "flat-25",
+          "column": 2,
+          "row": 5
+        },
+        {
+          "id": "flat-26",
+          "column": 2,
+          "row": 6
+        },
+        {
+          "id": "flat-27",
+          "column": 2,
+          "row": 7
+        },
+        {
+          "id": "flat-28",
+          "column": 2,
+          "row": 8
+        },
+        {
+          "id": "flat-29",
+          "column": 2,
+          "row": 9
+        },
+        {
+          "id": "flat-30",
+          "column": 3,
+          "row": 0
+        },
+        {
+          "id": "flat-31",
+          "column": 3,
+          "row": 1
+        },
+        {
+          "id": "flat-32",
+          "column": 3,
+          "row": 2
+        },
+        {
+          "id": "flat-33",
+          "column": 3,
+          "row": 3
+        },
+        {
+          "id": "flat-34",
+          "column": 3,
+          "row": 4
+        },
+        {
+          "id": "flat-35",
+          "column": 3,
+          "row": 5
+        },
+        {
+          "id": "flat-36",
+          "column": 3,
+          "row": 6
+        },
+        {
+          "id": "flat-37",
+          "column": 3,
+          "row": 7
+        },
+        {
+          "id": "flat-38",
+          "column": 3,
+          "row": 8
+        },
+        {
+          "id": "flat-39",
+          "column": 3,
+          "row": 9
+        },
+        {
+          "id": "flat-40",
+          "column": 4,
+          "row": 0
+        },
+        {
+          "id": "flat-41",
+          "column": 4,
+          "row": 1
+        },
+        {
+          "id": "flat-42",
+          "column": 4,
+          "row": 2
+        },
+        {
+          "id": "flat-43",
+          "column": 4,
+          "row": 3
+        },
+        {
+          "id": "flat-44",
+          "column": 4,
+          "row": 4
+        },
+        {
+          "id": "flat-45",
+          "column": 4,
+          "row": 5
+        },
+        {
+          "id": "flat-46",
+          "column": 4,
+          "row": 6
+        },
+        {
+          "id": "flat-47",
+          "column": 4,
+          "row": 7
+        },
+        {
+          "id": "flat-48",
+          "column": 4,
+          "row": 8
+        },
+        {
+          "id": "flat-49",
+          "column": 4,
+          "row": 9
+        },
+        {
+          "id": "flat-50",
+          "column": 5,
+          "row": 0
+        },
+        {
+          "id": "flat-51",
+          "column": 5,
+          "row": 1
+        },
+        {
+          "id": "flat-52",
+          "column": 5,
+          "row": 2
+        },
+        {
+          "id": "flat-53",
+          "column": 5,
+          "row": 3
+        },
+        {
+          "id": "flat-54",
+          "column": 5,
+          "row": 4
+        },
+        {
+          "id": "flat-55",
+          "column": 5,
+          "row": 5
+        },
+        {
+          "id": "flat-56",
+          "column": 5,
+          "row": 6
+        },
+        {
+          "id": "flat-57",
+          "column": 5,
+          "row": 7
+        },
+        {
+          "id": "flat-58",
+          "column": 5,
+          "row": 8
+        },
+        {
+          "id": "flat-59",
+          "column": 5,
+          "row": 9
+        },
+        {
+          "id": "flat-60",
+          "column": 6,
+          "row": 0
+        },
+        {
+          "id": "flat-61",
+          "column": 6,
+          "row": 1
+        },
+        {
+          "id": "flat-62",
+          "column": 6,
+          "row": 2
+        },
+        {
+          "id": "flat-63",
+          "column": 6,
+          "row": 3
+        },
+        {
+          "id": "flat-64",
+          "column": 6,
+          "row": 4
+        },
+        {
+          "id": "flat-65",
+          "column": 6,
+          "row": 5
+        },
+        {
+          "id": "flat-66",
+          "column": 6,
+          "row": 6
+        },
+        {
+          "id": "flat-67",
+          "column": 6,
+          "row": 7
+        },
+        {
+          "id": "flat-68",
+          "column": 6,
+          "row": 8
+        },
+        {
+          "id": "flat-69",
+          "column": 6,
+          "row": 9
+        },
+        {
+          "id": "flat-70",
+          "column": 7,
+          "row": 0
+        },
+        {
+          "id": "flat-71",
+          "column": 7,
+          "row": 1
+        },
+        {
+          "id": "flat-72",
+          "column": 7,
+          "row": 2
+        },
+        {
+          "id": "flat-73",
+          "column": 7,
+          "row": 3
+        },
+        {
+          "id": "flat-74",
+          "column": 7,
+          "row": 4
+        },
+        {
+          "id": "flat-75",
+          "column": 7,
+          "row": 5
+        },
+        {
+          "id": "flat-76",
+          "column": 7,
+          "row": 6
+        },
+        {
+          "id": "flat-77",
+          "column": 7,
+          "row": 7
+        },
+        {
+          "id": "flat-78",
+          "column": 7,
+          "row": 8
+        },
+        {
+          "id": "flat-79",
+          "column": 7,
+          "row": 9
+        },
+        {
+          "id": "flat-80",
+          "column": 8,
+          "row": 0
+        },
+        {
+          "id": "flat-81",
+          "column": 8,
+          "row": 1
+        },
+        {
+          "id": "flat-82",
+          "column": 8,
+          "row": 2
+        },
+        {
+          "id": "flat-83",
+          "column": 8,
+          "row": 3
+        },
+        {
+          "id": "flat-84",
+          "column": 8,
+          "row": 4
+        },
+        {
+          "id": "flat-85",
+          "column": 8,
+          "row": 5
+        },
+        {
+          "id": "flat-86",
+          "column": 8,
+          "row": 6
+        },
+        {
+          "id": "flat-87",
+          "column": 8,
+          "row": 7
+        },
+        {
+          "id": "flat-88",
+          "column": 8,
+          "row": 8
+        },
+        {
+          "id": "flat-89",
+          "column": 8,
+          "row": 9
+        },
+        {
+          "id": "flat-90",
+          "column": 9,
+          "row": 0
+        },
+        {
+          "id": "flat-91",
+          "column": 9,
+          "row": 1
+        },
+        {
+          "id": "flat-92",
+          "column": 9,
+          "row": 2
+        },
+        {
+          "id": "flat-93",
+          "column": 9,
+          "row": 3
+        },
+        {
+          "id": "flat-94",
+          "column": 9,
+          "row": 4
+        },
+        {
+          "id": "flat-95",
+          "column": 9,
+          "row": 5
+        },
+        {
+          "id": "flat-96",
+          "column": 9,
+          "row": 6
+        },
+        {
+          "id": "flat-97",
+          "column": 9,
+          "row": 7
+        },
+        {
+          "id": "flat-98",
+          "column": 9,
+          "row": 8
+        },
+        {
+          "id": "flat-99",
+          "column": 9,
+          "row": 9
+        }
+      ]
+    }
+  }
+}

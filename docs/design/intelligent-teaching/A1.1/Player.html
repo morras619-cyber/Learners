@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhino motion study · Wraggies</title>
+<style>body{margin:0;background:#053d3b;color:#fff5d9;font:18px system-ui;text-align:center}main{max-width:1280px;margin:auto}canvas{display:block;width:100%;background:url(stage.png) center/cover;filter:none}button,input{vertical-align:middle;margin:12px;min-height:44px}button{background:#ffcf65;border:none;border-radius:16px;padding:0 24px;font:inherit;color:#073735}input{width:50%;accent-color:#ffcf65}</style>
+<main><canvas width="1280" height="720" aria-label="Rhino gestures beside a still place-value board showing 46. Silent motion study."></canvas>
+<button disabled>Play</button><input type="range" min="0" max="14.4" value="0" step=".04" aria-label="Review time in seconds"><output></output></main>
+<script src="motion.js"></script><script>
+const images=names.map(n=>{let im=new Image();im.src=n==='pointing'?'../source/rhino-pointing.png':'../teachers/rhino/'+n+'.png';return im})
+const hero=document.createElement('canvas');hero.width=880;hero.height=840
+const play=makeRig(hero,images),out=document.querySelector('canvas'),g=out.getContext('2d')
+const btn=document.querySelector('button'),slider=document.querySelector('input'), label=document.querySelector('output')
+let start=null,token
+function show(t){
+ slider.value=t;label.textContent=t.toFixed(1)+' s'
+ play(t);g.clearRect(0,0,1280,720);g.save();g.shadowColor='#38180066';g.shadowOffsetY=5;g.shadowBlur=6
+ g.drawImage(hero,72,234,371.8,354.9);g.restore()
+}
+function stop(){cancelAnimationFrame(token);start=null;btn.textContent='Play'}
+function step(now){const t=Math.max(0,Math.min(total,(now-start)/1000));show(t);if(t>=total)stop();else token=requestAnimationFrame(step)}
+Promise.all(images.map(im=>im.decode())).then(()=>{
+ show(0);btn.disabled=false
+ btn.onclick=()=>{if(start!==null)return stop();btn.textContent='Pause';start=performance.now()-(+slider.value>=total?0:+slider.value)*1000;token=requestAnimationFrame(step)}
+ slider.oninput=()=>{stop();show(+slider.value)}
+ document.onvisibilitychange=()=>{if(document.hidden)stop()}
+})
+</script></html>

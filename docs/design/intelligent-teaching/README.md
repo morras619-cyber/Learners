@@ -66,4 +66,24 @@ For each graphics change, present all five formats together against this set and
 
 ## G3.11 · Master Mascot Library
 
-All ten teachers and 60 static poses have founder approval. See the [implementation handover](teachers/README.md) and [asset index](teachers/manifest.json). G4 mathematical graphics, animation and production integration remain separate work.
+All ten teachers and 60 static poses have founder approval. See the [implementation handover](teachers/README.md) and [asset index](teachers/manifest.json). Production integration remains separate work.
+
+## A1.1 · Rhino motion benchmark
+
+[Watch the classroom preview](A1.1/Rhino.mp4) · [Close-up](A1.1/Rhino.gif) · [Motion handover](A1.1/Motion.md)
+
+The founder approved the silent visual benchmark. Open [Player.html](A1.1/Player.html) locally from a checkout to play, pause or scrub. It reuses the original G3 Rhino files. The other nine teachers remain static. The timeline is for visual review only.
+
+## G4.1 · Base-ten manipulatives
+
+[Compare the pieces](G4.1/Comparison.png) · [Inspect the three states](G4.1/States.png) · [Watch grouping and regrouping](G4.1/Grouping.mp4) · [Implementation specification](G4.1/Specification.md) · [Manifest](G4.1/manifest.json)
+
+The founder approved the base-ten visual reference. Review the classroom at [portrait phone](G4.1/phone-portrait.png), [landscape phone](G4.1/phone-landscape.png), [portrait tablet](G4.1/tablet-portrait.png), [landscape tablet](G4.1/tablet-landscape.png) and [desktop](G4.1/desktop.png) sizes. The host owns gestures, accessibility and learner state. The review renderer supplies geometry and stable cell IDs.
+
+Run these checks from this directory in a clean checkout. The generator rewrites the SVG templates and manifest.
+
+```sh
+(cd G4.1 && node make.cjs)
+sha256sum -c A1.1/SHA256SUMS
+sha256sum -c G4.1/SHA256SUMS
+```
