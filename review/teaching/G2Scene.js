@@ -16,12 +16,19 @@
 // is drawn in the same slot over the still pose; without one (today, and always with reduced
 // motion) the still pose shows. This file draws no animation of its own. The neutral portrait
 // is now drawn at the same head size as the poses (founder decision), resting on the desk.
+//
+// A1: the teacher is the shared LivingMascot (mobile/LivingMascot.js). `live` is the cue for
+// Astra's A1.12 living animation (mobile/livingMascot/cue.cjs), null in independent assessment
+// and whenever nothing may move; `reducedMotion`, `muted` and `narration` come from the player.
+// The animation itself lives in LivingMascot and its layer, never in this file.
 import React, { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { POSES, teacherArt } from "./teacherAssets";
+import LivingMascot from "./LivingMascot";
 
 const G = require("./g2-scene.json");
+const { fillScreen } = require("./g2-fill.cjs");
 const ART = {
   sky: require("./assets/workshop/treehouse.webp"),
   wood: require("./assets/adventure/wood.webp"),
@@ -31,6 +38,11 @@ const ART = {
 const FRAME_SIZE = { w: 760, h: 366 };
 /** Where the neutral portrait sits in the teacher's slot (fractions of the slot). */
 export const NEUTRAL = { left: 0.02, w: 0.96, h: 0.92 };
+/** Founder, 21 December 2026: "the mascots should be taken a bit back", not cut off by the table.
+ * The teacher is drawn a little smaller (bottom kept on the desk) and behind the desk lip, so the
+ * pose's flat lower edge is hidden by the desk instead of sitting on top of it. The living layer
+ * is inside the same box, so it stays exactly over the still. */
+export const SET_BACK = 0.9;
 const CREAM = "#fff6e2";
 const INK = "#093f3b";
 
@@ -80,9 +92,8 @@ function Frame({ w, h, b }) {
 
 /** Six poses stacked in one slot, only the current one visible, so changing pose never moves
  * the teacher or waits for a picture to load. */
-function Teacher({ teacher, pose, box, event, motionAsset }) {
+function Teacher({ teacher, pose, box, event, motionAsset, live, reducedMotion, muted, narration }) {
   const art = teacherArt[teacher] ?? teacherArt.lion;
-  const neutral = !POSES.includes(pose);
   return (
     <View
       pointerEvents="none"
@@ -90,21 +101,20 @@ function Teacher({ teacher, pose, box, event, motionAsset }) {
       importantForAccessibility="no-hide-descendants"
       aria-hidden
       testID="teacher"
-      style={{ position: "absolute", left: box.x, top: box.y, width: box.w, height: box.h }}
+      style={{
+        position: "absolute",
+        left: box.x,
+        top: box.y,
+        width: box.w,
+        height: box.h,
+        transform: [{ translateY: (box.h * (1 - SET_BACK)) / 2 }, { scale: SET_BACK }],
+      }}
     >
       {event && <View testID={`teacher-event-${event}`} />}
-      {POSES.map((p) => (
-        <Image key={p} source={art[p]} resizeMode="contain" testID={p === pose ? `pose-${p}` : undefined} style={{ position: "absolute", left: 0, top: 0, width: box.w, height: box.h, opacity: p === pose ? 1 : 0 }} />
-      ))}
-      {/* The neutral model is a head-and-shoulders portrait. G5.1A (founder): drawn so the head
-          is the same size as in the poses (measured on the lion: 0.96 of the slot's width), and
-          resting on the desk like them. */}
-      <Image
-        source={art.neutral}
-        resizeMode="contain"
-        testID={neutral ? "pose-neutral" : undefined}
-        style={{ position: "absolute", left: box.w * NEUTRAL.left, width: box.w * NEUTRAL.w, bottom: 0, height: box.h * NEUTRAL.h, opacity: neutral ? 1 : 0 }}
-      />
+      {/* A1: the shared educational mascot (mobile/LivingMascot.js): the approved still pose or
+          neutral portrait (head the same size as the poses, resting on the desk; G5.1A), and
+          Astra's A1.12 living animation over it for the current authorised cue. */}
+      <LivingMascot art={art} pose={POSES.includes(pose) ? pose : null} box={box} neutral={NEUTRAL} cue={live} reducedMotion={reducedMotion} muted={muted} narration={narration} />
       {motionAsset && (
         <Image key={String(event)} source={motionAsset.source} resizeMode="contain" testID={`motion-${event}`} style={{ position: "absolute", left: 0, top: 0, width: box.w, height: box.h }} />
       )}
@@ -112,11 +122,12 @@ function Teacher({ teacher, pose, box, event, motionAsset }) {
   );
 }
 
-export default function G2Scene({ teacher = "lion", pose, event, motionAsset, say, onSound, onExit, locale, children }) {
+export default function G2Scene({ teacher = "lion", pose, event, motionAsset, live = null, reducedMotion = true, muted = true, narration = null, say, onSound, onExit, locale, children }) {
   const [screen, setScreen] = useState(null);
   const view = screen ? viewFor(screen.w, screen.h) : "phone-portrait";
-  const g = geometry(view, teacher);
-  const k = screen ? Math.min(screen.w / g.w, screen.h / g.h) : 1;
+  // The scene grows to the screen's shape (g2-fill.cjs), so there are no empty bands.
+  const fit = screen ? fillScreen(geometry(view, teacher), screen.w, screen.h) : { g: geometry(view, teacher), k: 1 };
+  const { g, k } = fit;
   const tailBelow = g.bubble.y + g.bubble.h < g.hero.y + g.hero.h * 0.45 && g.bubble.x < g.hero.x + g.hero.w * 0.6;
   const t = g.bubbleText;
   const af = locale === "af";
@@ -124,24 +135,14 @@ export default function G2Scene({ teacher = "lion", pose, event, motionAsset, sa
   return (
     <View style={s.outer} onLayout={(e) => setScreen({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })} testID={`g2-${view}`}>
       {screen && (
-        <View
-          style={{
-            position: "absolute",
-            width: g.w,
-            height: g.h,
-            left: (screen.w - g.w) / 2,
-            top: (screen.h - g.h) / 2,
-            transform: [{ scale: k }],
-            overflow: "hidden",
-            backgroundColor: "#995632",
-          }}
-        >
+        <Stage screen={screen} g={g} k={k}>
           <Image source={ART.sky} resizeMode="cover" blurRadius={2} style={[s.abs, box(g.sky)]} accessibilityIgnoresInvertColors />
           <Image source={ART.wood} resizeMode="cover" style={[s.abs, box(g.desk)]} />
+          {/* The teacher stands behind the desk: the desk lip is drawn over the bottom of the pose. */}
+          <Teacher teacher={teacher} pose={pose} box={g.hero} event={event} motionAsset={motionAsset} live={live} reducedMotion={reducedMotion} muted={muted} narration={narration} />
           <View style={[s.abs, box(g.lip), s.lip]}>
             <Image source={ART.wood} resizeMode="cover" style={{ position: "absolute", left: 0, top: 0, width: g.lip.w, height: g.lip.h }} />
           </View>
-          <Teacher teacher={teacher} pose={pose} box={g.hero} event={event} motionAsset={motionAsset} />
           <Image source={ART.logo} resizeMode="contain" style={[s.abs, box(g.logo)]} accessibilityLabel="Wraggies" />
           {onExit && (
             <Pressable onPress={onExit} accessibilityRole="button" accessibilityLabel={af ? "Maak toe" : "Close"} testID="exit" style={[s.abs, box(g.exit), s.round, s.cream]}>
@@ -191,8 +192,33 @@ export default function G2Scene({ teacher = "lion", pose, event, motionAsset, sa
             <Frame w={g.slate.w} h={g.slate.h} b={f} />
             <View style={{ position: "absolute", left: f.l, top: f.t, right: f.r, bottom: f.b }}>{children({ view, w: g.slate.w - f.l - f.r, h: g.slate.h - f.t - f.b })}</View>
           </View>
-        </View>
+        </Stage>
       )}
+    </View>
+  );
+}
+
+/**
+ * The scene, drawn at its design size (g.w x g.h) and fitted to the screen by k.
+ *
+ * Web (founder, 21 December 2026: "a constant brown line on the green board"): a scene shrunk
+ * with a CSS transform is drawn by iPhone Safari in tiles that are then scaled, and the joins
+ * between tiles can show as hairlines of whatever lies behind. CSS zoom lays the scene out at
+ * the screen's own size instead, so there is nothing to join. Sizes measured inside the scene
+ * (offsetWidth, which React Native Web's onLayout reads) stay in design units, as before.
+ * Native keeps the transform; it does not draw in tiles.
+ */
+function Stage({ screen, g, k, children }) {
+  const look = { overflow: "hidden", backgroundColor: "#995632" };
+  if (Platform.OS === "web")
+    return (
+      <View style={{ position: "absolute", left: (screen.w - g.w * k) / 2, top: (screen.h - g.h * k) / 2, width: g.w * k, height: g.h * k, overflow: "hidden" }}>
+        <View style={{ position: "absolute", left: 0, top: 0, width: g.w, height: g.h, zoom: k, ...look }}>{children}</View>
+      </View>
+    );
+  return (
+    <View style={{ position: "absolute", width: g.w, height: g.h, left: (screen.w - g.w) / 2, top: (screen.h - g.h) / 2, transform: [{ scale: k }], ...look }}>
+      {children}
     </View>
   );
 }

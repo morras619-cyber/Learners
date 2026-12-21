@@ -8,6 +8,7 @@ const NL = require("../../docs/design/intelligent-teaching/number-lines/number-l
 
 const CHALK = "#fff9df";
 const LABEL_H = 30; // room under the rods for "10", "20" ...
+const LABEL_TEXT_H = 22; // the numbers under the rods (18 px text)
 
 /** The counts a blocks picture passes through in one scene: the picture itself, the ten loose
  * blocks before a "bundle" slides them into a rod, and every step of making tens. All of them
@@ -61,7 +62,33 @@ function blockLayout(m, box, { states, labels = true, onesFirst = m.onesFirst, m
   const order = cubes
     .map((c) => c.i)
     .sort((a, b) => cubes[b].y - cubes[a].y || cubes[a].x - cubes[b].x);
-  const groups = L.groups.map(mirror);
+  // Founder, 21 December 2026: pictures centred on the board. G4.1's arrange() keeps a slot for
+  // every place shown (an empty Ones slot beside four tens, say) and starts at the top of the
+  // box, so the drawing can sit left of centre or high up. Centre what is actually drawn: the
+  // cubes, the numbers under the rods and any tap areas, inside the picture box.
+  const boxPx = (BT.U + BT.D.x) * s;
+  const xs = [];
+  const ys = [];
+  for (const c of cubes) {
+    xs.push(c.x, c.x + boxPx);
+    ys.push(c.y, c.y + boxPx);
+    if (c.hit) xs.push(c.hit.x, c.hit.x + c.hit.w), ys.push(c.hit.y, c.hit.y + c.hit.h);
+  }
+  if (labels) for (const r of rods) ys.push(r.y + r.h + 4 + LABEL_TEXT_H);
+  const dx = xs.length ? box.x + (box.w - (Math.max(...xs) - Math.min(...xs))) / 2 - Math.min(...xs) : 0;
+  const dy = ys.length ? box.y + (box.h - (Math.max(...ys) - Math.min(...ys))) / 2 - Math.min(...ys) : 0;
+  const move = (it) => ({
+    ...it,
+    x: it.x + dx,
+    y: it.y + dy,
+    ...(it.hit && { hit: { ...it.hit, x: it.hit.x + dx, y: it.hit.y + dy } }),
+    ...(it.labelY != null && { labelY: it.labelY + dy }),
+    ...(it.centre != null && { centre: it.centre + dx }),
+    ...(it.slot && { slot: { ...it.slot, x: it.slot.x + dx } }),
+  });
+  cubes.forEach((c, k) => (cubes[k] = move(c)));
+  const groups = L.groups.map(mirror).map(move);
+  rods.forEach((r, k) => (rods[k] = move(r)));
   return {
     scale: s,
     cubePx: L.cubePx,
@@ -200,6 +227,9 @@ function padSize(padCompact, row) {
   return { keyW, keyH: 48, cols: 4, gap: 6, w: 4 * keyW + 3 * 6, h: 50 + 6 + 3 * 48 + 2 * 6 };
 }
 
+/** Width of the side column of round buttons (64 px arrow, 60 px build keys) on a wide board. */
+const BUTTON_COLUMN_W = 84;
+
 function boardLayout(inner, { kind, options = [], model } = {}) {
   const compact = inner.h < 320;
   // The number pad's keys drop to 48 px tall (the child minimum) when the board is short.
@@ -209,7 +239,9 @@ function boardLayout(inner, { kind, options = [], model } = {}) {
   // Number-line answers need the board's full width, so they always go below the picture.
   const row = inner.w > inner.h * 1.15 && !lineAnswers;
   const pad = kind === "type" ? padSize(padCompact, row) : null;
-  const footW = row ? Math.max(Math.round(inner.w * 0.46), pad ? pad.w + 8 : 0) : inner.w;
+  // A1 (founder: "more centered"): with no answers or number pad, the side column holds only
+  // round buttons stacked one above the other, so it is narrow and the picture gets the board.
+  const footW = !row ? inner.w : kind === "other" ? BUTTON_COLUMN_W : Math.max(Math.round(inner.w * 0.46), pad ? pad.w + 8 : 0);
   const avail = inner.h - top;
   const digitSize = digitSizeFor(inner.h);
   const onTop = model && model.digits && model.kind !== "digits";

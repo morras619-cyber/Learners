@@ -173,6 +173,21 @@ content, MTL boundary and Brain. Two small additions to the design modules, each
 tens). `scripts/review/g5-d1.test.ts` checks poses, no cues in later questions, the 60 pose pictures
 and that every D1 picture, answer card and number pad fits in each format. Reviewed by the UX and assessment reviewers (no answer cue found in the later questions; their fixes made and tested: 48 px back button, cream Next button, room for the frame leaf, keypad 1-9 then 0, the teacher pose from one tested function, still pictures in both player paths, one-answer wording in the reviewer panel). Open questions 231-241.
 
+**A1 Living Mascot integration (21 December 2026; review player only, nothing activated):**
+Astra's A1.12 library is copied unchanged into `docs/design/intelligent-teaching/A1.12/`
+(checksums and her verify script pass; no films or masters). Her controller and rigs run in one
+shared component, `mobile/LivingMascot.js` (`mobile/livingMascot/`): ten teachers, six poses,
+any subject, grade or language. D1 is the benchmark host. Each authored frame gives one short
+gesture (welcoming, pointing, thinking, encouraging, explaining, celebrating). The mouth follows
+real narration only. In independent questions and with reduced motion nothing is mounted.
+Native apps show the still poses until a native renderer is approved. The home screen and
+non-teaching mascots are untouched. TeachingScene.js, MTL, Brain and marking are unchanged.
+Details, performance, limitations and the obsolete "Tamagotchi" list:
+`docs/design/living-mascot-integration.md`. Tests: `scripts/review/a1-living-mascot.test.ts`.
+Open questions 248-253. Founder review the same day: the scene fills the screen, pictures are
+centred, the teacher stands behind the desk, and counted numbers count as narration. Then, after
+seeing Astra's rigs paint a flat mouth over her artwork, the founder chose **still poses only**
+until Astra revises the mouths (`LIVING_LAYER_ON = false`; brief in the integration doc).
 **G5.1A child interaction refinement (21 December 2026; review player only, D1 still draft, MIF2
 frozen and inactive):** audited D1 against the founder's nine requirements, then changed only what
 was missing. Lessons A and B are now child-led: the child taps to count (blocks or jumps light one

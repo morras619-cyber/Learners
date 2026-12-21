@@ -12,7 +12,8 @@ root=$(git -C "$here" rev-parse --show-toplevel)
 dest=$(mktemp -d "${TMPDIR:-/tmp}/wraggies-teaching.XXXXXXXX")
 cd "$root/mobile"
 cp --parents package.json package-lock.json PracticeDesk.js practiceDesk.cjs mascotGrounding.cjs PageScene.js pageLayout.cjs chalkExpression.cjs teachingBoard.cjs \
-  BuddyPortrait.js LearningMotion.js mascotAssets.js brandTheme.js "$dest/"
+  BuddyPortrait.js LearningMotion.js mascotAssets.js brandTheme.js LivingMascot.js livingMascot/controller.js \
+  livingMascot/adapters.js livingMascot/cue.cjs livingMascot/narration.cjs livingMascot/LiveLayer.js livingMascot/LiveLayer.web.js "$dest/"
 cp -r --parents assets/practice-desk assets/mascots/optimised "$dest/"
 mkdir -p "$dest/assets/workshop"
 cp assets/workshop/*-blink.webp assets/workshop/*-smile.webp "$dest/assets/workshop/"
@@ -26,7 +27,7 @@ node "$here/d2-build.cjs" "$dest/d2.json"
 cp "$here"/{index.js,D1Review.js,D1Child.js,DecimalPictures.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
 # G5.1 (D1): the G2 scene, G3 teacher poses, G4.1 blocks and G4.2 number line. The two G4 design
 # modules are copied beside the player and the picture module is pointed at the copies.
-cp "$here"/{G2Scene.js,G4Pictures.js,teacherAssets.js,g2-scene.json,presentation-events.cjs} "$dest/"
+cp "$here"/{G2Scene.js,G4Pictures.js,teacherAssets.js,g2-scene.json,g2-fill.cjs,presentation-events.cjs} "$dest/"
 cp "$root/docs/design/intelligent-teaching/manipulatives/base-ten.cjs" "$root/docs/design/intelligent-teaching/number-lines/number-line.cjs" "$dest/"
 sed -e 's#\.\./\.\./docs/design/intelligent-teaching/manipulatives/#./#' \
   -e 's#\.\./\.\./docs/design/intelligent-teaching/number-lines/#./#' "$here/g5-pictures.cjs" >"$dest/g5-pictures.cjs"

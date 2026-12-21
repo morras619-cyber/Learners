@@ -12,6 +12,8 @@ import Svg, { Circle, Line, Path, Rect } from "react-native-svg";
 import { Ionicons } from "@expo/vector-icons";
 import BuddyPortrait from "./BuddyPortrait";
 import { useLearningMotion } from "./LearningMotion";
+const { cueFor } = require("./livingMascot/cue.cjs");
+const { createNarration } = require("./livingMascot/narration.cjs");
 // MIF3.3 D2 (Grade 6 decimals): the same player, with decimal pictures, shading and a comma key.
 import { DEC_KINDS, DecMini, DecPicture, dec, decPlan, parseDec } from "./DecimalPictures";
 // G5.1 (D1 only): Astra's G2 scene, the child's chosen teacher in the six G3 poses, G4.1 blocks
@@ -41,7 +43,9 @@ const STEP_MS = { ones: 700, tens: 950, on: 700, jump: 900, tenths: 800 };
 // ---- read aloud --------------------------------------------------------------------------
 // Uses the device's own voice (no outside service). Many devices have no Afrikaans voice:
 // then there is no speaker button rather than English sounds reading Afrikaans.
-function useVoice(locale) {
+// A1: `narration` (livingMascot/narration.cjs) is told when a line tagged with a cue id really
+// starts, reaches each word and ends, so the teacher's mouth follows the actual voice.
+function useVoice(locale, narration) {
   const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
   const [voice, setVoice] = useState(null);
   useEffect(() => {
@@ -56,18 +60,39 @@ function useVoice(locale) {
     return () => synth.removeEventListener?.("voiceschanged", choose);
   }, [synth, locale]);
   const speak = useCallback(
-    (text, queue = false) => {
+    (text, queue = false, tag = null) => {
       if (!synth || !voice || !text) return;
-      if (!queue) synth.cancel();
+      if (!queue) {
+        synth.cancel();
+        narration?.stop();
+      }
       const u = new window.SpeechSynthesisUtterance(String(text));
       u.voice = voice;
       u.lang = voice.lang;
       u.rate = 0.9;
+      if (tag && narration) {
+        u.onstart = () => narration.start(tag);
+        // The word itself (from the boundary's place in the line) sets how long the mouth moves.
+        const line = String(text);
+        u.onboundary = (e) => {
+          if (e.name !== "word") return;
+          const from = Number(e.charIndex) || 0;
+          const len = Number(e.charLength) || line.slice(from).search(/\s|$/);
+          narration.word(tag, performance.now(), line.slice(from, from + Math.max(0, len)));
+        };
+        u.onend = u.onerror = () => narration.end(tag);
+      }
       synth.speak(u);
     },
-    [synth, voice],
+    [synth, voice, narration],
   );
-  useEffect(() => () => synth?.cancel(), [synth]);
+  useEffect(
+    () => () => {
+      synth?.cancel();
+      narration?.stop();
+    },
+    [synth, narration],
+  );
   return { speak, can: Boolean(voice) };
 }
 
@@ -615,7 +640,7 @@ function Pad({ onDone, decimal, compact, size, locale }) {
 
 /** G5.1A building keys: add a ten, add a one, take the last one away. Each is at least 56 px,
  * and says its value in words and number, not by colour alone. */
-function BuildKeys({ locale, model, canUndo, onStep }) {
+function BuildKeys({ locale, model, canUndo, onStep, column }) {
   const af = locale === "af";
   const key = (id, label, a11y, style, enabled) => (
     <Pressable
@@ -632,7 +657,7 @@ function BuildKeys({ locale, model, canUndo, onStep }) {
     </Pressable>
   );
   return (
-    <View style={s.footRow}>
+    <View style={[s.footRow, column && { flexDirection: "column", gap: 12 }]}>
       {key("ten", <Text style={s.buildText}>+10</Text>, af ? "Sit ’n tien by" : "Add a ten", s.buildTen, Boolean(P.buildStep(model, "ten")))}
       {key("one", <Text style={s.buildText}>+1</Text>, af ? "Sit ’n een by" : "Add a one", s.buildOne, Boolean(P.buildStep(model, "one")))}
       {key("undo", <Ionicons name="arrow-undo" size={26} color="#093f3b" />, af ? "Haal die laaste weg" : "Take the last one away", null, canUndo)}
@@ -684,9 +709,13 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
   const [replay, setReplay] = useState(0);
   const [log, setLog] = useState([]);
   const motion = useLearningMotion();
-  const { speak, can } = useVoice(locale);
+  const [narration] = useState(() => createNarration());
+  const { speak, can } = useVoice(locale, narration);
   const [sound, setSound] = useState(true);
   const scene = items[i];
+  // A1: the authored frame on screen. A new screen, response frame or replay is a new frame, so
+  // the teacher's living cue (and its narration) for the old one is cancelled.
+  const frame = `${mode}:${i}:${scene.id}:${st.mode}:${st.tries}:${replay}`;
   const thanks = locale === "af" ? "Dankie!" : "Thank you!";
   const note = (entry) => setLog((l) => [...l, entry]);
   // G5.1A (founder-approved): answer cards in a shuffled order that stays the same for the
@@ -696,7 +725,9 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
   const shownOptions = order?.map((k) => scene.options[k]);
 
   useEffect(() => {
-    if (sound) speak(st.say);
+    if (sound) speak(st.say, false, frame);
+    // `frame` changes with every authored frame; the line is read when its words change or on replay.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [st.say, replay, sound, speak]);
 
   const go = (n) => {
@@ -772,7 +803,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
   const tapCube = (k, byWraggies = false) => {
     if (st.ready || st.tapOrder.includes(k)) return;
     const order = [...st.tapOrder, k];
-    if (sound) speak(String(order.length), true);
+    if (sound) speak(String(order.length), true, frame);
     const done = order.length === scene.show.loose;
     setSt((cur) => ({ ...cur, tapOrder: order, offered: false, ...(done ? { say: scene.done, ready: true } : byWraggies ? { say: scene.shown } : cur.offered ? { say: scene.say } : {}) }));
   };
@@ -783,7 +814,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     const k = st.count + 1;
     if (k > plan.total) return;
     if (byWraggies) note({ id: scene.id, shownByWraggies: `count ${k}` });
-    if (sound) speak(String(plan.say(k - 1)), true);
+    if (sound) speak(String(plan.say(k - 1)), true, frame);
     const done = k === plan.total;
     setSt((cur) => ({
       ...cur,
@@ -799,7 +830,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     const line = place === "tens" ? scene.tens : scene.ones;
     if (byWraggies) note({ id: scene.id, shownByWraggies: `digit ${place}` });
     if (st.digits.includes(place)) {
-      if (sound) speak(line);
+      if (sound) speak(line, false, frame);
       return;
     }
     const digits = [...st.digits, place];
@@ -822,7 +853,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     const hist = step === "undo" ? st.hist.slice(0, -1) : [...st.hist, st.model];
     const v = worth(m);
     if (byWraggies) note({ id: scene.id, shownByWraggies: step });
-    if (sound) speak(String(v), true);
+    if (sound) speak(String(v), true, frame);
     const done = v === scene.target;
     const helped = st.helped || byWraggies;
     // The record says when Wraggies helped build it, so a helped build is never read as the
@@ -847,7 +878,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     if (scene.kind !== "shade" || st.ready) return;
     const cols = st.made === k + 1 ? k : k + 1;
     const done = cols * 10 === scene.target;
-    if (sound) speak(String(cols), true);
+    if (sound) speak(String(cols), true, frame);
     setSt((cur) => ({ ...cur, made: cols, offered: false, say: done ? scene.done : byWraggies ? scene.shown : cur.offered ? scene.say : cur.say, ready: done }));
   };
   // D2 placing: the child taps the magnified line and the dot moves there (to the nearest
@@ -855,7 +886,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
   const place = (h, byWraggies = false) => {
     if (scene.kind !== "place" || st.ready) return;
     const done = h === scene.target;
-    if (sound) speak(dec(h), true);
+    if (sound) speak(dec(h), true, frame);
     setSt((cur) => ({ ...cur, at: h, offered: false, say: done ? scene.done : byWraggies ? scene.shown : cur.offered ? scene.say : cur.say, ready: done }));
   };
   // Help on offer: after a quiet spell the hand appears. Wraggies acts only when it is tapped.
@@ -912,6 +943,10 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     // G5.1A: an approved motion asset for this authored pose, if Astra's are approved; never on
     // your own unless it is the same whatever the child does (presentation-events.cjs).
     const shows = PE.resolve({ pose, mode, teacher, reducedMotion: !motion });
+    // A1: Astra's living mascot for this authored frame. None on your own (no cue, so nothing is
+    // mounted that could move), and the mouth only while this frame's words are really being read:
+    // its line, and (founder, 21 December 2026) the numbers said aloud as the child counts.
+    const live = cueFor({ host: mode, phase: scene.phase, state: st.mode, pose, teacher, frame, narration: sound && can });
     const sign = P.phaseSign(mode, scene.phase);
     return (
       <G2Scene
@@ -919,6 +954,10 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
         pose={pose}
         event={shows.event}
         motionAsset={shows.asset}
+        live={live}
+        reducedMotion={!motion}
+        muted={!(sound && can)}
+        narration={narration}
         say={st.say}
         locale={locale}
         onExit={onExit}
@@ -961,7 +1000,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
                     replay={replay}
                     epoch={`${i}-${st.mode}-${st.tries}`}
                     motion={motion && mode !== "later"}
-                    onCount={(n) => sound && mode !== "later" && speak(String(n), true)}
+                    onCount={(n) => sound && mode !== "later" && speak(String(n), true, frame)}
                     onSettled={onSettled}
                     tapOrder={scene.kind === "tapEach" ? st.tapOrder : null}
                     onTapCube={scene.kind === "tapEach" ? (k) => tapCube(k) : undefined}
@@ -984,14 +1023,14 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
                   ) : scene.kind === "type" && st.mode !== "thanks" ? (
                     <Pad onDone={typed} decimal={scene.pad === "decimal"} compact={B.padCompact} size={B.pad} locale={locale} />
                   ) : (
-                    <View style={s.footRow}>
+                    <View style={[s.footRow, row && { flexDirection: "column", gap: 12 }]}>
                       {st.mode === "reveal" && (
                         <Pressable testID="watch" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Kyk weer" : "Watch again"} onPress={() => setReplay((n) => n + 1)} style={s.boardSmall}>
                           <Ionicons name="refresh" size={28} color="#093f3b" />
                         </Pressable>
                       )}
                       {scene.kind === "build" && !st.ready && (
-                        <BuildKeys locale={locale} model={st.model} canUndo={st.hist.length > 0} onStep={(k) => buildDo(k)} />
+                        <BuildKeys locale={locale} model={st.model} canUndo={st.hist.length > 0} onStep={(k) => buildDo(k)} column={row} />
                       )}
                       {doing && st.offered && !st.ready && (
                         <Pressable testID="help" accessibilityRole="button" accessibilityLabel={locale === "af" ? "Hulp" : "Help"} onPress={help} style={s.boardSmall}>
@@ -1048,7 +1087,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
           replay={replay}
           epoch={`${i}-${st.mode}-${st.tries}`}
           motion={motion && mode !== "later"}
-          onCount={(n) => sound && mode !== "later" && speak(String(n), true)}
+          onCount={(n) => sound && mode !== "later" && speak(String(n), true, frame)}
           onSettled={onSettled}
           tapOrder={scene.kind === "tapEach" ? st.tapOrder : null}
           onTapCube={scene.kind === "tapEach" ? (k) => tapCube(k) : undefined}
