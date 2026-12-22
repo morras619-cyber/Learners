@@ -32,6 +32,7 @@ env:
   APP_ENV: preview
   ALLOW_DRAFT_CONTENT: "true"
   TEACHING_ENGINE: "true"
+  RETEACH_V44: "true"
   PIZZA_SHOP: "true"
   MAIL_TRANSPORT: memory
   DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_testenv

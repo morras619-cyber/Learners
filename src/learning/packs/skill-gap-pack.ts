@@ -19,8 +19,11 @@
  *     check is "not available yet", never "shown".
  *   - A TYPED QUESTION IN EVERY CHECK (review B3): most kinds are 2 to 4 choice taps, so a child
  *     who only guessed could reach "can do it alone". Where the skill has a typed (numeric) kind,
- *     a "new" check or later-check question is typed whenever the last one of that purpose in
- *     this sitting was not (so the first of each sitting, and at least every other one). The
+ *     a "new" after-lesson, check or later-check question is typed whenever the last one of that
+ *     purpose in this sitting was not (so the first of each sitting, and at least every other
+ *     one; after-lesson questions since review N1, so guessing cannot make "the explanation
+ *     worked" either). When no fresh typed question is left, the question is any fresh kind of
+ *     the skill (never a repeat): chooseQuestion's own rules, stated in a test. The
  *     engine's thresholds and scoring are unchanged: only the choice of question is.
  */
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
@@ -176,7 +179,9 @@ export function skillGapPack(c: SkillGapConfig): SkillGapPack {
     }
     return v;
   }
-  const EVIDENCE: readonly Purpose[] = ["check", "later-check"];
+  // The questions alone after a lesson ("did the explanation work?") too (review N1): the
+  // choice of question only; "worked" still needs the same 3 of 4 right.
+  const EVIDENCE: readonly Purpose[] = ["after-explain", "check", "later-check"];
 
   return {
     key: c.key,

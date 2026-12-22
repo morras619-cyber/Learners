@@ -197,6 +197,19 @@ describe("Grade 7 calculations question kinds (D3)", () => {
       }
   });
 
+  it("5000 seeds: no option is a lesson calculation with brackets added (review N3)", () => {
+    // e.g. "(8 × 5) + 9" for "Thandi has R8 and earns R9 five times" is lesson A's 9 + 5 × 8.
+    const lesson = new Set(LESSON_CALCS.map(termsKey));
+    expect(lesson.has(termsKey("8 × 5 + 9"))).toBe(true);
+    for (const key of ["ops-story-calc", "ops-same-as"])
+      for (let seed = 1; seed <= 5000; seed++) {
+        const q = generateAny(key, {}, seededRng(seed), en);
+        if (q.type !== "multiple_choice") continue;
+        for (const c of q.choices)
+          expect(lesson.has(termsKey(c.label.replace(/[()]/g, ""))), c.label).toBe(false);
+      }
+  });
+
   it("the calculations of both lessons are on the list that is never asked", () => {
     const text = JSON.stringify(diagnostics.lessons);
     for (const c of text.match(/\d+(?: [+−×÷] \d+){2,}/g) ?? [])

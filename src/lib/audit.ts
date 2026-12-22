@@ -23,6 +23,8 @@ export type AuditAction =
   | "learner.logout"
   | "learner.data_exported"
   | "learner.deleted"
+  /** Temporary test environment only: "pretend a day has passed" for a made-up child. */
+  | "learner.preview_day_passed"
   | "device.created"
   | "device.revoked"
   | "device.link_code_created"

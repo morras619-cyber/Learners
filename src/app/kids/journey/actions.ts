@@ -18,6 +18,7 @@ import {
   submitJourneyAnswer,
   submitJourneyHelp,
 } from "@/learning/engine/sitting";
+import { pretendDayPassed, previewDayShiftOn } from "@/learning/engine/preview-day";
 
 /** The child taps a skill's journey card: carry on, or start today's sitting. */
 export async function startJourneyAction(topicId: string, skillId: string) {
@@ -83,4 +84,21 @@ export async function finishJourneyLessonAction(sessionId: string, explanation: 
   if (!getConfig().teachingEngine || !z.uuid().safeParse(sessionId).success) notFound();
   await finishJourneyLesson(getDb(), learner, sessionId, Number(explanation));
   redirect(`/kids/journey/${sessionId}`);
+}
+
+/** Where the "pretend a day has passed" control may send the child back to (its own pages). */
+const PreviewReturn = z
+  .string()
+  .regex(/^\/kids\/(home|topics\/[0-9a-f-]{36}|journey\/[0-9a-f-]{36})$/);
+
+/**
+ * Temporary test environment only: "pretend a day has passed" for the signed-in made-up child
+ * (their own learning dates only; preview-day.ts). Not found anywhere else.
+ */
+export async function pretendDayPassedAction(returnTo: string) {
+  const { learner } = await requireChild();
+  const back = PreviewReturn.safeParse(returnTo);
+  if (!previewDayShiftOn() || !back.success) notFound();
+  await pretendDayPassed(getDb(), learner.id, { type: "learner" });
+  redirect(back.data);
 }

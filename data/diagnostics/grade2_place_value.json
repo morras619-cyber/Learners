@@ -1,7 +1,7 @@
 {
   "curriculumVersion": "2026 ATP",
   "topicCode": "G2-T2-06",
-  "note": "DRAFT, for teacher review (D1 demonstration). Our breakdown of the Grade 2 'Place value' objectives (2023/24 ATP Grade 2, Term 2, p.4, verbatim: 'Place value: Recognise place value of number between 11 and 50'; 'Identify and state the value of each digit'; 'Decompose two-digit numbers into multiples of tens and units, ones to 50'; the app says 'ones' for the ATP's 'units') into one skill that can be checked and taught, plus one earlier skill (counting objects, G2-T2-03, the same term). Curriculum placement from the MIF3.2 check (Grade 2 Term 2, CAPS FP 2011 PDF p.62). Nothing here adds a CAPS requirement. Every number a child sees, wrong options included, is 50 or less (D1 catalogue termRanges, Term 2). No question points to a mix-up: the D1 catalogue's PV-001 to PV-005 are draft research, so every journey here is a general skill-gap journey (decision 268). Lessons are built by scripts/teaching/build-d-lessons.cjs from the MIF3 D1 draft (d1-place-value.cjs, written by Claude for founder review): A (tens and ones: making bundles of ten), B (big jumps of ten and small jumps on a number line), C (counting, for the earlier skill). The library's blocks are drawn as the app's bundles of sticks, so the words say sticks. The earlier skill has one lesson only, so there is no step back yet (as D2); no transfer form (sticks and beads are the same idea in a new setting, not a new application). LATER GRAPHICS ITEM: a number line with big and small jumps in one picture. TEACHER REVIEW (open): 1. Number lines and jumps of ten are CAPS calculation techniques; using them for place value is our design. 2. Short reading only, but a Grade 2 child may still need the words read aloud. 3. All Afrikaans needs a first-language reviewer (AI-checked only; the KABV Grondslagfase document is not in docs/sources). 4. 'Which is the same as' (pv-split): a wrong option such as '50 + 9' adds up to more than the number range (50) although each number shown is 50 or less: acceptable as a wrong option? No teacher has reviewed anything here.",
+  "note": "DRAFT, for teacher review (D1 demonstration). Our breakdown of the Grade 2 'Place value' objectives (2023/24 ATP Grade 2, Term 2, p.4, verbatim: 'Place value: Recognise place value of number between 11 and 50'; 'Identify and state the value of each digit'; 'Decompose two-digit numbers into multiples of tens and units, ones to 50'; the app says 'ones' for the ATP's 'units') into one skill that can be checked and taught, plus one earlier skill (counting objects, G2-T2-03, the same term). Curriculum placement from the MIF3.2 check (Grade 2 Term 2, CAPS FP 2011 PDF p.62). Nothing here adds a CAPS requirement. Every number a child sees, wrong options included, is 50 or less (D1 catalogue termRanges, Term 2). No question points to a mix-up: the D1 catalogue's PV-001 to PV-005 are draft research, so every journey here is a general skill-gap journey (decision 268). Lessons are built by scripts/teaching/build-d-lessons.cjs from the MIF3 D1 draft (d1-place-value.cjs, written by Claude for founder review): A (tens and ones: making bundles of ten), B (big jumps of ten and small jumps on a number line), C (counting, for the earlier skill). The library's blocks are drawn as the app's bundles of sticks, so the words say sticks. The earlier skill has one lesson only, so there is no step back yet (as D2); no transfer form (sticks and beads are the same idea in a new setting, not a new application). LATER GRAPHICS ITEM: a number line with big and small jumps in one picture. TEACHER REVIEW (open): 1. Number lines and jumps of ten are CAPS calculation techniques; using them for place value is our design. 2. Short reading only, but a Grade 2 child may still need the words read aloud. 3. All Afrikaans needs a first-language reviewer (AI-checked only; the KABV Grondslagfase document is not in docs/sources). 4. 'Which is the same as' (pv-split): a wrong option such as '50 + 9' adds up to more than the number range (50) although each number shown is 50 or less: acceptable as a wrong option? 5. Lessons are split into short screens (one idea, at most 8 words a sentence): is that right for Grade 2, or should a grown-up read longer screens aloud? No teacher has reviewed anything here.",
   "skills": [
     {
       "code": "PV2-TENS",
@@ -164,7 +164,7 @@
           }
         },
         {
-          "text": "The 4 stands for 4 tens: 40. The 6 stands for 6 ones. 40 and 6 make 46.",
+          "text": "The 4 stands for 4 tens: 40.",
           "visual": {
             "kind": "bundles",
             "tens": 4,
@@ -172,7 +172,15 @@
           }
         },
         {
-          "text": "Make tens from 23 sticks. 3 left over. 23 is 2 tens and 3 ones.",
+          "text": "The 6 stands for 6 ones. 40 and 6 make 46.",
+          "visual": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 6
+          }
+        },
+        {
+          "text": "Make tens from 23 sticks. 3 left over.",
           "visual": {
             "kind": "bundles",
             "tens": 2,
@@ -180,7 +188,23 @@
           }
         },
         {
-          "text": "What does the 2 stand for? The 2 stands for 2 tens. 10, 20: that is 20.",
+          "text": "23 is 2 tens and 3 ones.",
+          "visual": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 3
+          }
+        },
+        {
+          "text": "What is the 2 in 23 worth?",
+          "visual": {
+            "kind": "placeValue",
+            "numbers": [23],
+            "highlightPlace": 1
+          }
+        },
+        {
+          "text": "It is 2 tens: 20. 23 is 20 and 3.",
           "visual": {
             "kind": "placeValue",
             "numbers": [23],
@@ -227,7 +251,7 @@
           }
         },
         {
-          "text": "Die 4 staan vir 4 tiene: 40. Die 6 staan vir 6 ene. 40 en 6 maak 46.",
+          "text": "Die 4 staan vir 4 tiene: 40.",
           "visual": {
             "kind": "bundles",
             "tens": 4,
@@ -235,7 +259,15 @@
           }
         },
         {
-          "text": "Maak tiene van 23 stokkies. 3 bly oor. 23 is 2 tiene en 3 ene.",
+          "text": "Die 6 staan vir 6 ene. 40 en 6 maak 46.",
+          "visual": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 6
+          }
+        },
+        {
+          "text": "Maak tiene van 23 stokkies. 3 bly oor.",
           "visual": {
             "kind": "bundles",
             "tens": 2,
@@ -243,7 +275,23 @@
           }
         },
         {
-          "text": "Waarvoor staan die 2? Die 2 staan vir 2 tiene. 10, 20: dit is 20.",
+          "text": "23 is 2 tiene en 3 ene.",
+          "visual": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 3
+          }
+        },
+        {
+          "text": "Wat is die 2 in 23 werd?",
+          "visual": {
+            "kind": "placeValue",
+            "numbers": [23],
+            "highlightPlace": 1
+          }
+        },
+        {
+          "text": "Dit is 2 tiene: 20. 23 is 20 en 3.",
           "visual": {
             "kind": "placeValue",
             "numbers": [23],
@@ -285,7 +333,7 @@
           }
         },
         {
-          "text": "The 4 stands for 4 tens: 40. The 6 stands for 6 ones. 40 and 6 make 46.",
+          "text": "The 4 stands for 4 tens: 40.",
           "visual": {
             "kind": "numberLine",
             "numbers": [40, 46],
@@ -294,16 +342,16 @@
           }
         },
         {
-          "text": "Let's jump to 28 together: 10, 20, then one jump of 8 ones. We are on 28!",
+          "text": "The 6 stands for 6 ones. 40 and 6 make 46.",
           "visual": {
             "kind": "numberLine",
-            "numbers": [20, 28],
-            "step": 8,
+            "numbers": [40, 46],
+            "step": 6,
             "forwards": true
           }
         },
         {
-          "text": "How many big jumps to 28? The 2 in 28 stands for 2 tens: 2 big jumps. 10, 20.",
+          "text": "Let's jump to 28 together. 10, 20.",
           "visual": {
             "kind": "numberLine",
             "numbers": [0, 10, 20],
@@ -312,7 +360,52 @@
           }
         },
         {
-          "text": "How many ones from 20 to 28? One jump of 8 ones. The 8 in 28 stands for 8 ones.",
+          "text": "Then one jump of 8 ones. We are on 28!",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "text": "How many big jumps to 28?",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "text": "The 2 in 28 stands for 2 tens. 2 big jumps.",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "text": "How many ones from 20 to 28?",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "text": "One jump of 8 ones.",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "text": "The 8 in 28 stands for 8 ones.",
           "visual": {
             "kind": "numberLine",
             "numbers": [20, 28],
@@ -355,7 +448,7 @@
           }
         },
         {
-          "text": "Die 4 staan vir 4 tiene: 40. Die 6 staan vir 6 ene. 40 en 6 maak 46.",
+          "text": "Die 4 staan vir 4 tiene: 40.",
           "visual": {
             "kind": "numberLine",
             "numbers": [40, 46],
@@ -364,16 +457,16 @@
           }
         },
         {
-          "text": "Kom ons spring saam na 28: 10, 20, dan een sprong van 8 ene. Ons is by 28!",
+          "text": "Die 6 staan vir 6 ene. 40 en 6 maak 46.",
           "visual": {
             "kind": "numberLine",
-            "numbers": [20, 28],
-            "step": 8,
+            "numbers": [40, 46],
+            "step": 6,
             "forwards": true
           }
         },
         {
-          "text": "Hoeveel groot spronge tot by 28? Die 2 in 28 staan vir 2 tiene: 2 groot spronge. 10, 20.",
+          "text": "Kom ons spring saam na 28. 10, 20.",
           "visual": {
             "kind": "numberLine",
             "numbers": [0, 10, 20],
@@ -382,7 +475,52 @@
           }
         },
         {
-          "text": "Hoeveel ene van 20 tot by 28? Een sprong van 8 ene. Die 8 in 28 staan vir 8 ene.",
+          "text": "Dan een sprong van 8 ene. Ons is by 28!",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "text": "Hoeveel groot spronge tot by 28?",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "text": "Die 2 in 28 staan vir 2 tiene. 2 groot spronge.",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "text": "Hoeveel ene van 20 tot by 28?",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "text": "Een sprong van 8 ene.",
+          "visual": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "text": "Die 8 in 28 staan vir 8 ene.",
           "visual": {
             "kind": "numberLine",
             "numbers": [20, 28],

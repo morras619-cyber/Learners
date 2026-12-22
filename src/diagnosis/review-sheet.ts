@@ -32,6 +32,8 @@ function picture(v: LessonStep["visual"]): string {
       return `${v.tens} bundles of ten sticks and ${v.ones} loose sticks`;
     case "numberLine":
       return `Number line: ${v.numbers.join(", ")} (jumps of ${v.step})`;
+    case "table":
+      return `Table: ${v.top} ${v.columns.map((c) => c[0] ?? "?").join(" | ")}; ${v.bottom} ${v.columns.map((c) => c[1] ?? "?").join(" | ")}`;
   }
 }
 

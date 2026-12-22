@@ -11,7 +11,7 @@
  *   - the parent is asked to act only when the engine suggested it (parent_suggested).
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
-import { addDays, dateToDay, todayInSA } from "@/lib/calendar";
+import { addDays, dateToDay, formatStoredDay, todayInSA } from "@/lib/calendar";
 
 export type ParentDecision = {
   kind: LearningDecisionKind;
@@ -119,7 +119,9 @@ export function decisionWords(
     case "explanation_worked":
       return `After the lesson, ${name} got the next few questions right alone. A good start; we'll check again over the coming days.`;
     case "b_helped":
-      return `The first explanation didn't help enough, so we taught it a different way. After that, ${name} got more of the next questions right.`;
+      // The outcome only: the switch itself is its own entry (switched_method), so this one
+      // does not repeat it (review B3, 22 December 2026).
+      return `After the second explanation, ${name} got more of the next questions right.`;
     case "b_not_shown":
       return `${name} improved. We can't say which explanation made the difference.`;
     case "independent_confirmed":
@@ -158,7 +160,8 @@ export function decisionWords(
     // v4.4 (founder decisions 268-270).
     case "switched_method":
       return d.note.startsWith("clearly confused")
-        ? `The first explanation wasn't working for ${name}, so we switched straight away to a different way of explaining it.`
+        ? // Factual: explanation B comes at the next sitting, not "straight away" (review B3).
+          `The first explanation wasn't working for ${name}, so we moved on to a different way of explaining it without waiting for more practice.`
         : `The first explanation didn't help enough, so we're teaching it a different way.`;
     case "stepped_back":
       return `${name} seemed to find an earlier step hard too, so we went back to practise that first.`;
@@ -204,7 +207,8 @@ export function journeyForParent(
 ): ParentJourneyView {
   const last = j.decisions.at(-1);
   const asked = [...j.decisions].reverse().find((d) => d.kind === "parent_suggested");
-  const due = j.nextDueOn ? fmtDay(j.nextDueOn) : null;
+  // The same words for the day as the child's screen (formatStoredDay), so they agree (B2).
+  const due = j.nextDueOn ? formatStoredDay(j.nextDueOn) : null;
   const dueLater = j.nextDueOn && dateToDay(j.nextDueOn) > today;
 
   let label: ParentJourneyView["label"];

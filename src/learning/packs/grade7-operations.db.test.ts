@@ -171,7 +171,7 @@ describe("D3: Grade 7 calculations skill-gap journeys", () => {
     expect(await db.skillJourney.count()).toBe(0);
   });
 
-  it("lesson A (packets as dots), then B another way (terms), in the learner's language", async () => {
+  it("lesson A (packets as dots), then B another way (terms in a table), in the learner's language", async () => {
     const { learner } = await makeChild("c@example.com", "Cai", 7, "af");
     const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: SKILL } });
     const a = await lessonFor(db, learner, skill.id, true, 1);
@@ -184,7 +184,9 @@ describe("D3: Grade 7 calculations skill-gap journeys", () => {
     });
     expect(b).toMatchObject({ explanation: 2, english: false });
     expect(a!.steps[0].visual).toMatchObject({ kind: "dots", rows: 6, cols: 4 });
-    expect(b!.steps.every((s) => !s.visual)).toBe(true);
+    // B's own picture, in the learner's language: each term boxed, then one number (B4).
+    expect(b!.steps.every((s) => s.visual?.kind === "table")).toBe(true);
+    expect(b!.steps[0].visual).toMatchObject({ top: "Terme", bottom: "Getal" });
     expect(b!.steps.map((s) => s.text).join(" ")).toMatch(/terme/);
   });
 

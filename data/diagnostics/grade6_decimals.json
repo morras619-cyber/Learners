@@ -1,7 +1,7 @@
 {
   "curriculumVersion": "2026 ATP",
   "topicCode": "G6-T2-06",
-  "note": "DRAFT, for teacher review (D2 demonstration). Our breakdown of the Grade 6 'DECIMAL FRACTIONS' objectives (2023/24 ATP Grade 6, Term 2, weeks 8-9, p.2; CAPS IP 2011 p.252) into one skill that can be checked and taught, plus one earlier skill (tenths and hundredths as common fractions, the Grade 6 common fractions objective that comes first in the ATP and is listed there as prior knowledge for decimals). Every skill lists the ATP objectives it comes from; nothing here adds a CAPS requirement. Decimal comma throughout; at most two decimal places. No question here points to a mix-up: the D2 catalogue's difficulties are draft research, so every journey here is a general skill-gap journey (decision 268). Question wording, the story questions and the lessons are ours: A (hundredths grid) and C (tenths and hundredths) come from the MIF3 D2 draft written by Claude for founder review; B (write both as hundredths, compare like whole numbers) was written for the app because it has no decimal number-line picture yet. LATER GRAPHICS ITEM: a decimal number line, so the MIF3 number-line lesson can become B. Lessons are built by scripts/teaching/build-d-lessons.cjs. No teacher has reviewed anything here.",
+  "note": "DRAFT, for teacher review (D2 demonstration). Our breakdown of the Grade 6 'DECIMAL FRACTIONS' objectives (2023/24 ATP Grade 6, Term 2, weeks 8-9, p.2; CAPS IP 2011 p.252) into one skill that can be checked and taught, plus one earlier skill (tenths and hundredths as common fractions, the Grade 6 common fractions objective that comes first in the ATP and is listed there as prior knowledge for decimals). Every skill lists the ATP objectives it comes from; nothing here adds a CAPS requirement. Decimal comma throughout; at most two decimal places. No question here points to a mix-up: the D2 catalogue's difficulties are draft research, so every journey here is a general skill-gap journey (decision 268). Question wording, the story questions and the lessons are ours: A (hundredths grid) and C (tenths and hundredths) come from the MIF3 D2 draft written by Claude for founder review; B (write both as hundredths, compare like whole numbers) was written for the app because it has no decimal number-line picture yet. LATER GRAPHICS ITEM: a decimal number line, so the MIF3 number-line lesson can become B. Lessons are built by scripts/teaching/build-d-lessons.cjs. TEACHER REVIEW (open): 1. Lesson B compares 0,50 and 0,25 as 50 and 25 hundredths in a whole-number place-value chart (tens and units columns): the words say hundredths, never tens, but could the chart itself feed the tens/tenths mix-up? (The 3,5 or 3,48 screen has no picture, as the chart cannot show the ones.) 2. All Afrikaans needs a first-language reviewer (AI-checked only). No teacher has reviewed anything here.",
   "skills": [
     {
       "code": "DEC6-COMPARE",
@@ -409,11 +409,10 @@
           }
         },
         {
-          "text": "Compare 50 and 25 like whole numbers: 5 tens is more than 2 tens. So 0,5 is bigger.",
+          "text": "Compare 50 and 25 like whole numbers: 50 hundredths is more than 25 hundredths. So 0,5 is bigger.",
           "visual": {
             "kind": "placeValue",
-            "numbers": [50, 25],
-            "highlightPlace": 1
+            "numbers": [50, 25]
           }
         },
         {
@@ -436,12 +435,7 @@
           }
         },
         {
-          "text": "With ones: 3,5 or 3,48? Both have 3 ones. Then 50 hundredths and 48 hundredths: 3,5 is bigger.",
-          "visual": {
-            "kind": "placeValue",
-            "numbers": [50, 48],
-            "highlightPlace": 0
-          }
+          "text": "With ones: 3,5 or 3,48? Both have 3 ones. Then 50 hundredths and 48 hundredths: 3,5 is bigger."
         },
         {
           "text": "The rule: if the ones are the same, write both with two decimal places, then compare the hundredths like whole numbers."
@@ -467,11 +461,10 @@
           }
         },
         {
-          "text": "Vergelyk 50 en 25 soos heelgetalle: 5 tiene is meer as 2 tiene. Dus is 0,5 groter.",
+          "text": "Vergelyk 50 en 25 soos heelgetalle: 50 honderdstes is meer as 25 honderdstes. Dus is 0,5 groter.",
           "visual": {
             "kind": "placeValue",
-            "numbers": [50, 25],
-            "highlightPlace": 1
+            "numbers": [50, 25]
           }
         },
         {
@@ -494,12 +487,7 @@
           }
         },
         {
-          "text": "Met ene: 3,5 of 3,48? Albei het 3 ene. Dan 50 honderdstes en 48 honderdstes: 3,5 is groter.",
-          "visual": {
-            "kind": "placeValue",
-            "numbers": [50, 48],
-            "highlightPlace": 0
-          }
+          "text": "Met ene: 3,5 of 3,48? Albei het 3 ene. Dan 50 honderdstes en 48 honderdstes: 3,5 is groter."
         },
         {
           "text": "Die reël: as die ene dieselfde is, skryf albei met twee desimale plekke, en vergelyk dan die honderdstes soos heelgetalle."

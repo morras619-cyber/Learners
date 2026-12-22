@@ -6,13 +6,20 @@
  * The engine's thresholds and scoring are not touched.
  */
 import { describe, expect, it } from "vitest";
+import { generateAny } from "@/diagnosis/registry";
+import { messagesFor } from "@/i18n";
+import { seededRng } from "@/practice/numbers";
 import { journey, newTrace } from "@/learning/engine/policy";
+import { chooseWithReuse } from "@/learning/engine/sitting-rules";
 import type { EngineAnswer, Purpose } from "@/learning/engine/types";
-import type { ChosenQuestion } from "./grade6-fractions-questions";
+import { questionKey, type ChosenQuestion } from "./grade6-fractions-questions";
 import type { SkillGapPack } from "./skill-gap-pack";
 import { grade2PlaceValue } from "./grade2-place-value";
 import { grade6Decimals } from "./grade6-decimals";
 import { grade7Operations } from "./grade7-operations";
+import d1 from "../../../data/diagnostics/grade2_place_value.json";
+import d2 from "../../../data/diagnostics/grade6_decimals.json";
+import d3 from "../../../data/diagnostics/grade7_operations.json";
 
 type Chosen = ChosenQuestion;
 type Learner = (c: Chosen, rng: () => number) => string;
@@ -79,13 +86,24 @@ const strong: Learner = (c, rng) => {
 };
 
 const PACKS = [
-  ["D2", grade6Decimals, "DEC6-COMPARE"],
-  ["D3", grade7Operations, "OPS7-ORDER"],
-  ["D1", grade2PlaceValue, "PV2-TENS"],
+  ["D2", grade6Decimals, "DEC6-COMPARE", d2],
+  ["D3", grade7Operations, "OPS7-ORDER", d3],
+  ["D1", grade2PlaceValue, "PV2-TENS", d1],
 ] as const;
 
 describe("skill-gap packs: a typed question in every check (review B3)", () => {
   for (const [name, pack, skill] of PACKS) {
+    it(`${name}: after a lesson too: a random tapper never makes "the explanation worked" (N1)`, () => {
+      // Before review N1 (after-lesson questions could all be taps), 189 of these 3000 D2
+      // journeys reached "explanation worked" (D1 and D3: 0). Now 0 for each pack.
+      let worked = 0;
+      for (let seed = 1; seed <= 3000; seed++) {
+        const { t } = run(pack, skill, tapper, seed);
+        if (t.decisions.some((d) => d.kind === "explanation-worked")) worked++;
+      }
+      expect(worked).toBe(0);
+    });
+
     it(`${name}: every check block and every later-check sitting has a typed question`, () => {
       let laterSittings = 0;
       for (let seed = 1; seed <= 150; seed++) {
@@ -119,6 +137,78 @@ describe("skill-gap packs: a typed question in every check (review B3)", () => {
         const { t } = run(pack, skill, tapsOnly, seed);
         expect(t.decisions.some((d) => d.kind === "independent-confirmed")).toBe(false);
       }
+    });
+  }
+});
+
+/**
+ * Review N2: what happens when the typed questions run out. The packs' typed kinds have many
+ * number choices, so this is rare, but the behaviour is explicit:
+ *   1. no fresh TYPED question left: the question is a fresh question of another kind of the
+ *      skill (a tap), never a repeat;
+ *   2. no fresh question of ANY kind left: the pack throws "no fresh question"; for questions
+ *      that are evidence (after a lesson, checks, memory checks) the sitting never reuses one
+ *      (chooseWithReuse rethrows: evidence is never built on a repeat); only practice may reuse
+ *      a question last seen 28+ days ago, marked as a repeat.
+ */
+describe("skill-gap packs: when the typed questions run out (review N2)", () => {
+  const en = messagesFor("en");
+  // Every question chooseQuestion could make for these kinds with this seed (400 tries each).
+  const every = (file: (typeof PACKS)[number][3], forms: Set<string>, seed: number) =>
+    file.items
+      .filter((it) => forms.has(it.generator))
+      .flatMap((it) =>
+        Array.from({ length: 400 }, (_, t) => ({
+          form: it.generator,
+          key: questionKey(generateAny(it.generator, it.params, seededRng(seed * 1009 + t), en)),
+        })),
+      );
+  for (const [name, pack, skill, file] of PACKS) {
+    const kinds = pack.gapKinds(skill).kinds;
+    const isTyped = (form: string) =>
+      generateAny(form, file.items.find((i) => i.generator === form)!.params, seededRng(1), en)
+        .type === "numeric";
+    const typed = new Set(kinds.filter((k) => isTyped(k.form)).map((k) => k.form));
+    const input = (purpose: Purpose, seed: number) => ({
+      code: null,
+      skill,
+      request: {
+        type: "ask" as const,
+        kind: "new" as const,
+        purpose,
+        help: "independent" as const,
+      },
+      seed,
+      language: "en" as const,
+    });
+
+    it(`${name}: no fresh typed question left: a fresh tap of the skill, never a repeat`, () => {
+      expect(typed.size).toBeGreaterThan(0);
+      for (const purpose of ["after-explain", "check", "later-check"] as const) {
+        const seed = 77;
+        const asked = every(file, typed, seed);
+        const c = pack.choose({ ...input(purpose, seed), asked }) as ChosenQuestion;
+        expect(c.question.type).not.toBe("numeric");
+        expect(asked.some((a) => a.key === c.key)).toBe(false);
+      }
+    });
+
+    it(`${name}: nothing fresh at all: refused for evidence, a marked repeat for practice`, () => {
+      const seed = 78;
+      const all = every(file, new Set(kinds.map((k) => k.form)), seed);
+      expect(() => pack.choose({ ...input("check", seed), asked: all })).toThrow(
+        /no fresh question/,
+      );
+      const o = (purpose: Purpose) => ({
+        input: input(purpose, seed),
+        earlier: all.map((a) => ({ ...a, day: 0 })),
+        now: [],
+        seen: new Map<string, Date>(),
+        today: 40,
+        at: new Date("2027-03-01T08:00:00Z"),
+      });
+      expect(() => chooseWithReuse(pack, o("check"))).toThrow(/no fresh question/);
+      expect(chooseWithReuse(pack, o("practice")).repeat).toBe(true);
     });
   }
 });

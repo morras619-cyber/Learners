@@ -238,6 +238,7 @@ describe("a teaching sitting", () => {
       finished: null,
       nextOn: dayToDate("2027-03-02"),
       memoryCheck: false,
+      howItWent: null,
     });
     const [card] = await journeyCards(db, kid, skill.topicId, NOW);
     expect(card).toMatchObject({ state: "wait", on: dayToDate("2027-03-02") });

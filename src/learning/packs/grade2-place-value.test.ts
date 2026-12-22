@@ -168,17 +168,19 @@ describe("the D1 lesson screens say what the picture shows (review N2, N5)", () 
     const text = diagnostics.lessons.flatMap((l) => l.steps.map((s) => s.text)).join(" ");
     expect(text).toContain("one jump of 6 ones");
     expect(text).toContain("een sprong van 8 ene");
-    expect(text).toContain("The 2 in 28 stands for 2 tens: 2 big jumps.");
-    expect(text).toContain("Die 2 in 28 staan vir 2 tiene: 2 groot spronge.");
+    expect(text).toContain("The 2 in 28 stands for 2 tens. 2 big jumps.");
+    expect(text).toContain("Die 2 in 28 staan vir 2 tiene. 2 groot spronge.");
     expect(text).not.toContain("’n");
   });
-  it("short sentences for a Grade 2 reader: at most 7 words (numbers included) in the tens-making step", () => {
-    const step = diagnostics.lessons
-      .flatMap((l) => l.steps as { text: string }[])
-      .filter((s) => /^(Make tens from 23|Maak tiene van 23)/.test(s.text));
-    expect(step).toHaveLength(2);
-    for (const s of step)
-      for (const sentence of s.text.split(/(?<=\.)\s+/))
-        expect(sentence.split(" ").length, sentence).toBeLessThanOrEqual(7);
+  it("short screens for a Grade 2 reader: at most 11 words a screen, 8 a sentence (review N4)", () => {
+    let screens = 0;
+    for (const l of diagnostics.lessons)
+      for (const s of l.steps as { text: string }[]) {
+        screens++;
+        expect(s.text.split(" ").length, s.text).toBeLessThanOrEqual(11);
+        for (const sentence of s.text.split(/(?<=[.!?])\s+/))
+          expect(sentence.split(" ").length, sentence).toBeLessThanOrEqual(8);
+      }
+    expect(screens).toBeGreaterThan(40);
   });
 });

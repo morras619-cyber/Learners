@@ -93,6 +93,18 @@ const NumberLine = z.object({
   step: z.number().int().min(1).max(10),
   forwards: z.literal(true),
 });
+/** A two-row table (D3 lesson B: each term of a calculation in its own box, then each term
+ * worked out to one number below it). Drawn as the app's existing table picture. */
+const Cell = z.string().max(12).nullable();
+const Table = z.object({
+  kind: z.literal("table"),
+  top: z.string().min(1).max(20),
+  bottom: z.string().min(1).max(20),
+  columns: z
+    .array(z.tuple([Cell, Cell]))
+    .min(1)
+    .max(7),
+});
 const Visual = z.union([
   Strips,
   Dots,
@@ -102,6 +114,7 @@ const Visual = z.union([
   PlaceValue,
   Bundles,
   NumberLine,
+  Table,
 ]);
 
 export const LessonStepSchema = z.object({

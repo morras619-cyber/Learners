@@ -1,7 +1,7 @@
 {
   "curriculumVersion": "2026 ATP",
   "topicCode": "G7-T1-01",
-  "note": "DRAFT, for teacher review (D3 demonstration). Our breakdown of the Grade 7 'WHOLE NUMBERS' objective 'Calculations using all operations with whole numbers' (2023/24 ATP Grade 7, Term 1, weeks 1-4, p.1) into one skill that can be checked and taught: working out a calculation with all four operations in the right order (catalogue d3-grade7-operations.json, WN-004). Nothing here adds a CAPS requirement. Numbers below 100 (CAPS SP printed p.41, 'familiar and smaller number ranges'); whole numbers only. No question points to a mix-up: the D3 catalogue's difficulties are draft research, so every journey here is a general skill-gap journey (decision 268). Lessons are built by scripts/teaching/build-d-lessons.cjs from the MIF3 D3 draft (d3-operations.cjs, written by Claude for founder review): A (a money story, packets drawn as rows of dots) and B (terms: split at + and −, work each term, combine). No earlier skill with two lessons exists in the D3 content, so there is no step back; no transfer form (the stories repeat taught shapes). NOT USED YET: lesson G (brackets), WN-001 column multiplication (no area or column-multiplication lesson picture in the app) and WN-003 remainders as decimals (the check-up card has no comma key). TEACHER REVIEW (open, not resolved here): 1. Calculations without brackets (18 + 6 × 4) are the difficulty itself, so they are asked and taught: does Grade 7 assess them? (CAPS IP 2011 p.217, Grade 6: 'In Grade 6 learners do multiple operations with and without brackets.') 2. Would the money stories (an amount plus a number of equal amounts) count as transfer for a learner taught with packets? They are story questions, not transfer. 3. 'Terms' / 'terme' is used before Grade 7 algebra: is it the right word here? 4. All Afrikaans needs a first-language reviewer (AI-checked only). 5. Afrikaans 'bedrag' ('× en ÷ maak een bedrag') is also used for calculations that are not about money: is it the right word there? (human language review). 6. 'Can do it alone' needs a right story question, and one story kind (ops-story-calc) is a 3-choice tap: is a tapped story enough for 'including a story question'? (Every check block also has a typed question.) No teacher has reviewed anything here.",
+  "note": "DRAFT, for teacher review (D3 demonstration). Our breakdown of the Grade 7 'WHOLE NUMBERS' objective 'Calculations using all operations with whole numbers' (2023/24 ATP Grade 7, Term 1, weeks 1-4, p.1) into one skill that can be checked and taught: working out a calculation with all four operations in the right order (catalogue d3-grade7-operations.json, WN-004). Nothing here adds a CAPS requirement. Numbers below 100 (CAPS SP printed p.41, 'familiar and smaller number ranges'); whole numbers only. No question points to a mix-up: the D3 catalogue's difficulties are draft research, so every journey here is a general skill-gap journey (decision 268). Lessons are built by scripts/teaching/build-d-lessons.cjs from the MIF3 D3 draft (d3-operations.cjs, written by Claude for founder review): A (a money story, packets drawn as rows of dots) and B (terms: split at + and −, work each term, combine). No earlier skill with two lessons exists in the D3 content, so there is no step back; no transfer form (the stories repeat taught shapes). NOT USED YET: lesson G (brackets), WN-001 column multiplication (no area or column-multiplication lesson picture in the app) and WN-003 remainders as decimals (the check-up card has no comma key). TEACHER REVIEW (open, not resolved here): 1. Calculations without brackets (18 + 6 × 4) are the difficulty itself, so they are asked and taught: does Grade 7 assess them? (CAPS IP 2011 p.217, Grade 6: 'In Grade 6 learners do multiple operations with and without brackets.') 2. Would the money stories (an amount plus a number of equal amounts) count as transfer for a learner taught with packets? They are story questions, not transfer. 3. 'Terms' / 'terme' is used before Grade 7 algebra: is it the right word here? 4. All Afrikaans needs a first-language reviewer (AI-checked only). 5. Afrikaans 'bedrag' ('× en ÷ maak een bedrag') is also used for calculations that are not about money: is it the right word there? (human language review). 6. 'Can do it alone' needs a right story question, and one story kind (ops-story-calc) is a 3-choice tap: is a tapped story enough for 'including a story question'? (Every check block also has a typed question.) 7. Lesson B draws each term in a box of a two-row table (top: the terms; below: each term as one number, then = and the answer): is a table the right picture for terms at Grade 7? No teacher has reviewed anything here.",
   "skills": [
     {
       "code": "OPS7-ORDER",
@@ -96,12 +96,7 @@
           }
         },
         {
-          "text": "R18 and R24 make R42 altogether.",
-          "visual": {
-            "kind": "dots",
-            "rows": 6,
-            "cols": 4
-          }
+          "text": "R18 and R24 make R42 altogether."
         },
         {
           "text": "As one calculation: 18 + 6 × 4 = 42."
@@ -164,12 +159,7 @@
           }
         },
         {
-          "text": "R18 en R24 maak altesaam R42.",
-          "visual": {
-            "kind": "dots",
-            "rows": 6,
-            "cols": 4
-          }
+          "text": "R18 en R24 maak altesaam R42."
         },
         {
           "text": "As een berekening: 18 + 6 × 4 = 42."
@@ -216,34 +206,144 @@
       "explanation": 2,
       "steps": [
         {
-          "text": "Look at how 18 + 6 × 4 is built."
+          "text": "Look at how 18 + 6 × 4 is built.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["18", null],
+              ["+", "+"],
+              ["6 × 4", null]
+            ]
+          }
         },
         {
-          "text": "+ and − split 18 + 6 × 4 into terms."
+          "text": "+ and − split 18 + 6 × 4 into terms.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["18", null],
+              ["+", "+"],
+              ["6 × 4", null]
+            ]
+          }
         },
         {
-          "text": "Here there are two terms: 18 and 6 × 4."
+          "text": "Here there are two terms: 18 and 6 × 4.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["18", null],
+              ["+", "+"],
+              ["6 × 4", null]
+            ]
+          }
         },
         {
-          "text": "Each term becomes one number: 6 × 4 is 24."
+          "text": "Each term becomes one number: 18 stays 18, and 6 × 4 is 24.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["18", "18"],
+              ["+", "+"],
+              ["6 × 4", "24"]
+            ]
+          }
         },
         {
-          "text": "Then combine the terms: 18 + 24 = 42."
+          "text": "Then combine the terms: 18 + 24 = 42.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["18", "18"],
+              ["+", "+"],
+              ["6 × 4", "24"],
+              ["=", "="],
+              ["", "42"]
+            ]
+          }
         },
         {
-          "text": "Two terms: 5 × 3 + 20 ÷ 4. Work each one."
+          "text": "Two terms: 5 × 3 + 20 ÷ 4. Work each one.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["5 × 3", "15"],
+              ["+", "+"],
+              ["20 ÷ 4", "5"]
+            ]
+          }
         },
         {
-          "text": "5 × 3 is 15. 20 ÷ 4 is 5. Together 20."
+          "text": "5 × 3 is 15. 20 ÷ 4 is 5. Together 20.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["5 × 3", "15"],
+              ["+", "+"],
+              ["20 ÷ 4", "5"],
+              ["=", "="],
+              ["", "20"]
+            ]
+          }
         },
         {
-          "text": "When only + and − are left, go left to right: 25 − 7 + 3. 25 − 7 = 18, then 18 + 3 = 21."
+          "text": "When only + and − are left, go left to right: 25 − 7 + 3. 25 − 7 = 18, then 18 + 3 = 21.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["25", "25"],
+              ["−", "−"],
+              ["7", "7"],
+              ["+", "+"],
+              ["3", "3"],
+              ["=", "="],
+              ["", "21"]
+            ]
+          }
         },
         {
-          "text": "Work out each term of 7 × 3 + 2 × 9. The terms are 21 and 18: together 39."
+          "text": "Work out each term of 7 × 3 + 2 × 9. The terms are 21 and 18: together 39.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["7 × 3", "21"],
+              ["+", "+"],
+              ["2 × 9", "18"],
+              ["=", "="],
+              ["", "39"]
+            ]
+          }
         },
         {
-          "text": "What is worked out first in 50 − 6 × 7? − splits it into 50 and 6 × 7. So 6 × 7 is worked out first."
+          "text": "What is worked out first in 50 − 6 × 7? − splits it into 50 and 6 × 7. So 6 × 7 is worked out first.",
+          "visual": {
+            "kind": "table",
+            "top": "Terms",
+            "bottom": "Number",
+            "columns": [
+              ["50", "50"],
+              ["−", "−"],
+              ["6 × 7", "42"]
+            ]
+          }
         }
       ]
     },
@@ -253,34 +353,144 @@
       "explanation": 2,
       "steps": [
         {
-          "text": "Kyk hoe 18 + 6 × 4 opgebou is."
+          "text": "Kyk hoe 18 + 6 × 4 opgebou is.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["18", null],
+              ["+", "+"],
+              ["6 × 4", null]
+            ]
+          }
         },
         {
-          "text": "+ en − verdeel 18 + 6 × 4 in terme."
+          "text": "+ en − verdeel 18 + 6 × 4 in terme.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["18", null],
+              ["+", "+"],
+              ["6 × 4", null]
+            ]
+          }
         },
         {
-          "text": "Hier is daar twee terme: 18 en 6 × 4."
+          "text": "Hier is daar twee terme: 18 en 6 × 4.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["18", null],
+              ["+", "+"],
+              ["6 × 4", null]
+            ]
+          }
         },
         {
-          "text": "Elke term word een getal: 6 × 4 is 24."
+          "text": "Elke term word een getal: 18 bly 18, en 6 × 4 is 24.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["18", "18"],
+              ["+", "+"],
+              ["6 × 4", "24"]
+            ]
+          }
         },
         {
-          "text": "Kombineer dan die terme: 18 + 24 = 42."
+          "text": "Kombineer dan die terme: 18 + 24 = 42.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["18", "18"],
+              ["+", "+"],
+              ["6 × 4", "24"],
+              ["=", "="],
+              ["", "42"]
+            ]
+          }
         },
         {
-          "text": "Twee terme: 5 × 3 + 20 ÷ 4. Werk elkeen uit."
+          "text": "Twee terme: 5 × 3 + 20 ÷ 4. Werk elkeen uit.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["5 × 3", "15"],
+              ["+", "+"],
+              ["20 ÷ 4", "5"]
+            ]
+          }
         },
         {
-          "text": "5 × 3 is 15. 20 ÷ 4 is 5. Saam 20."
+          "text": "5 × 3 is 15. 20 ÷ 4 is 5. Saam 20.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["5 × 3", "15"],
+              ["+", "+"],
+              ["20 ÷ 4", "5"],
+              ["=", "="],
+              ["", "20"]
+            ]
+          }
         },
         {
-          "text": "As net + en − oorbly, werk van links na regs: 25 − 7 + 3. 25 − 7 = 18, dan 18 + 3 = 21."
+          "text": "As net + en − oorbly, werk van links na regs: 25 − 7 + 3. 25 − 7 = 18, dan 18 + 3 = 21.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["25", "25"],
+              ["−", "−"],
+              ["7", "7"],
+              ["+", "+"],
+              ["3", "3"],
+              ["=", "="],
+              ["", "21"]
+            ]
+          }
         },
         {
-          "text": "Werk elke term van 7 × 3 + 2 × 9 uit. Die terme is 21 en 18: saam 39."
+          "text": "Werk elke term van 7 × 3 + 2 × 9 uit. Die terme is 21 en 18: saam 39.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["7 × 3", "21"],
+              ["+", "+"],
+              ["2 × 9", "18"],
+              ["=", "="],
+              ["", "39"]
+            ]
+          }
         },
         {
-          "text": "Wat word eerste uitgewerk in 50 − 6 × 7? − verdeel dit in 50 en 6 × 7. Dus word 6 × 7 eerste uitgewerk."
+          "text": "Wat word eerste uitgewerk in 50 − 6 × 7? − verdeel dit in 50 en 6 × 7. Dus word 6 × 7 eerste uitgewerk.",
+          "visual": {
+            "kind": "table",
+            "top": "Terme",
+            "bottom": "Getal",
+            "columns": [
+              ["50", "50"],
+              ["−", "−"],
+              ["6 × 7", "42"]
+            ]
+          }
         }
       ]
     }

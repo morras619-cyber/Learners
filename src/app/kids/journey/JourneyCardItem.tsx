@@ -2,9 +2,10 @@ import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
 import { BookIcon, Chevron, PencilIcon } from "@/components/kids/icons";
 import { journeyMessagesFor } from "@/i18n/journey";
 import type { Language } from "@/i18n/languages";
-import { dateToDay, formatDay } from "@/lib/calendar";
+import { formatStoredDay } from "@/lib/calendar";
 import type { JourneyCard } from "@/learning/engine/sitting";
 import { startExtraPracticeAction, startJourneyAction } from "./actions";
+import { PreviewDayButton } from "./PreviewDayButton";
 
 const BUTTON = `ring-brand-teal flex min-h-16 w-full items-center gap-3 rounded-[22px] bg-white pr-3 text-left text-xl font-extrabold text-[#1b2540] ring-2 transition active:scale-[0.99] ${SOFT_SHADOW}`;
 
@@ -18,18 +19,21 @@ export function JourneyCardItem({
   topicId,
   language,
   topicName,
+  returnTo,
 }: {
   card: JourneyCard;
   topicId: string;
   language: Language;
   /** On the home page: the topic the skill belongs to. */
   topicName?: string;
+  /** The page this card is on (the topic page unless given), for the preview's day control. */
+  returnTo?: string;
 }) {
   const j = journeyMessagesFor(language);
   const line =
     card.state === "wait" && card.on
       ? card.memoryCheck
-        ? j.memoryOn(formatDay(dateToDay(card.on), language))
+        ? j.memoryOn(formatStoredDay(card.on, language))
         : j.waitTomorrow
       : card.state === "finished"
         ? card.finished === "alone"
@@ -77,6 +81,9 @@ export function JourneyCardItem({
             </span>
           </button>
         </form>
+      )}
+      {card.state === "wait" && (
+        <PreviewDayButton returnTo={returnTo ?? `/kids/topics/${topicId}`} language={language} />
       )}
     </div>
   );

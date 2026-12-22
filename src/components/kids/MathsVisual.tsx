@@ -563,10 +563,16 @@ function TransformPicture({ move }: { move: "translation" | "reflection" | "rota
 
 // ---------- Counting pictures ----------
 
+/**
+ * Bundles of ten and loose sticks. Every stick drawn is one stick (data-stick, counted by
+ * MathsVisual.test.tsx); loose sticks stand in groups of five so a child can count them, and a
+ * picture of 10 loose sticks is easy to check by eye (review B1).
+ */
 function Bundles({ hundreds = 0, tens, ones }: { hundreds?: number; tens: number; ones: number }) {
-  const stick = <span className="inline-block h-10 w-1 rounded-sm bg-amber-700" />;
+  const stick = <span data-stick className="inline-block h-10 w-1 rounded-sm bg-amber-700" />;
+  const fives = Array.from({ length: Math.ceil(ones / 5) }, (_, g) => Math.min(5, ones - g * 5));
   return (
-    <div className="flex flex-wrap items-end justify-center gap-3">
+    <div className="flex flex-wrap items-end justify-center gap-3" data-picture="bundles">
       {Array.from({ length: hundreds }, (_, i) => (
         <span
           key={`h${i}`}
@@ -585,8 +591,12 @@ function Bundles({ hundreds = 0, tens, ones }: { hundreds?: number; tens: number
           <span className="absolute top-4 right-0 left-0 h-1.5 bg-rose-500" />
         </span>
       ))}
-      {Array.from({ length: ones }, (_, i) => (
-        <span key={`o${i}`}>{stick}</span>
+      {fives.map((n, g) => (
+        <span key={`o${g}`} className="flex gap-1.5" data-loose-group>
+          {Array.from({ length: n }, (_, k) => (
+            <span key={k}>{stick}</span>
+          ))}
+        </span>
       ))}
     </div>
   );
@@ -1019,11 +1029,13 @@ export function MathsPicture({ v }: { v: MathsVisual; m: Messages }) {
           <tbody>
             {[v.top, v.bottom].map((head, row) => (
               <tr key={row}>
-                <th className="border-2 border-zinc-700 bg-zinc-100 px-2 py-1 text-left">{head}</th>
+                <th className="border-2 border-zinc-700 bg-zinc-100 px-2 py-1 text-left whitespace-nowrap">
+                  {head}
+                </th>
                 {v.columns.map((c, i) => (
                   <td
                     key={i}
-                    className={`border-2 border-zinc-700 px-3 py-1 text-center font-bold ${c[row] === null ? "bg-rose-50" : ""}`}
+                    className={`border-2 border-zinc-700 px-2 py-1 text-center font-bold whitespace-nowrap ${c[row] === null ? "bg-rose-50" : ""}`}
                   >
                     {c[row] ?? "?"}
                   </td>

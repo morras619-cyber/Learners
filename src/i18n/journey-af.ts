@@ -27,6 +27,12 @@ export const journeyAf: JourneyMessages = {
   exampleTitle: "Voorbeeld",
   exampleAnswer: (answer: string) => `Antwoord: ${answer}`,
   sittingDone: "Klaar vir vandag. Mooi so!",
+  // Review B6 (Afrikaans AI-checked only: for a first-language reviewer).
+  improvedAlone: (date: string) =>
+    `Jy het dié op jou eie gedoen. Ons kyk weer op ${date} of dit bly.`,
+  goodTry: "Mooi probeer!",
+  anotherWayOn: (date: string) => `Volgende keer (${date}): 'n ander manier.`,
+  notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",
   extraDone: "Goed geoefen. Mooi so!",
   answered: (n: number) => `Jy het vandag ${n} ${n === 1 ? "vraag" : "vrae"} beantwoord.`,
   practiseMore: "Oefen nog",

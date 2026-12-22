@@ -139,9 +139,10 @@ const LESSON_B = [
     pv([50, 25]),
   ],
   [
-    "Compare 50 and 25 like whole numbers: 5 tens is more than 2 tens. So 0,5 is bigger.",
-    "Vergelyk 50 en 25 soos heelgetalle: 5 tiene is meer as 2 tiene. Dus is 0,5 groter.",
-    pv([50, 25], 1),
+    // Hundredths, never "5 tens": "tens" here would feed the tens/tenths mix-up (review B5).
+    "Compare 50 and 25 like whole numbers: 50 hundredths is more than 25 hundredths. So 0,5 is bigger.",
+    "Vergelyk 50 en 25 soos heelgetalle: 50 honderdstes is meer as 25 honderdstes. Dus is 0,5 groter.",
+    pv([50, 25]),
   ],
   [
     "Careful: 0,25 has more digits, but it is not bigger. Make them the same length first.",
@@ -160,7 +161,7 @@ const LESSON_B = [
   [
     "With ones: 3,5 or 3,48? Both have 3 ones. Then 50 hundredths and 48 hundredths: 3,5 is bigger.",
     "Met ene: 3,5 of 3,48? Albei het 3 ene. Dan 50 honderdstes en 48 honderdstes: 3,5 is groter.",
-    pv([50, 48], 0),
+    // No picture: a chart of 50 and 48 would leave out the 3 ones (review B5).
   ],
   [
     "The rule: if the ones are the same, write both with two decimal places, then compare the hundredths like whole numbers.",
@@ -212,11 +213,17 @@ function libraryRows(lesson, skill, explanation, opts) {
     skill,
     language,
     explanation,
-    steps: frames.map((scene) => {
+    steps: frames.flatMap((scene) => {
       const own = opts.words[`${lesson.lessonId}/${scene.id}`];
-      const text = opts.say(own ? own[language] : frameText(scene, language), language);
-      const visual = opts.picture(scene);
-      return visual ? { text, visual } : { text };
+      const visual = opts.picture(scene, language);
+      // A frame's words may be split into several short screens (a list), each with the frame's
+      // picture unless a part names its own (review N4: one idea per screen for Grade 2).
+      const parts = Array.isArray(own) ? own : [own ?? null];
+      return parts.map((part) => {
+        const text = opts.say(part ? part[language] : frameText(scene, language), language);
+        const v = part && part.visual !== undefined ? part.visual : visual;
+        return v ? { text, visual: v } : { text };
+      });
     }),
   }));
 }
@@ -244,8 +251,10 @@ function writeOrCheck(name, file, lessonsNow, revision) {
  *   lesson B (terms: split at + and −, work each term)  -> OPS7-ORDER explanation 2
  *
  * Pictures: the library's packets (R18 and 6 packets of R4) -> rows of dots, one row a packet
- * (the app's dots picture). The written calculation (lesson B's own representation) is the
- * screen's text: there is no calculation picture in the app. Lesson G ("brackets show what
+ * (the app's dots picture); the "total" frame (R18 and R24 make R42) has no picture, as the dots
+ * cannot show the R18 (review N3). Lesson B's calculations -> the app's table picture: each
+ * term in its own box on the top row, and below it the term worked out to one number once the
+ * words have done so (review B4). The calculation is also written in the screen's text. Lesson G ("brackets show what
  * belongs together") and the WN-001 and WN-003 lessons are not used yet (see the data file note).
  */
 // A lesson screen has no calculation picture, so every screen that talks about a calculation,
@@ -271,6 +280,11 @@ const D3_WORDS = {
     en: "+ and − split 18 + 6 × 4 into terms.",
     af: "+ en − verdeel 18 + 6 × 4 in terme.",
   },
+  // The picture shows both terms as numbers, so the words name both (review B4).
+  "LESSON-WN-004-B/one-number": {
+    en: "Each term becomes one number: 18 stays 18, and 6 × 4 is 24.",
+    af: "Elke term word een getal: 18 bly 18, en 6 × 4 is 24.",
+  },
   "LESSON-WN-004-B/more-terms": {
     en: "Two terms: 5 × 3 + 20 ÷ 4. Work each one.",
     af: "Twee terme: 5 × 3 + 20 ÷ 4. Werk elkeen uit.",
@@ -292,6 +306,59 @@ const D3_WORDS = {
     af: "Werk elke term van 7 × 3 + 2 × 9 uit. Die terme is 21 en 18: saam 39.",
   },
 };
+/** Lesson B's frames (scene ids): the term picture. */
+const B_IDS = new Set([
+  "look",
+  "split",
+  "two-terms",
+  "one-number",
+  "combine",
+  "more-terms",
+  "more-sum",
+  "plain",
+  "tap-terms",
+  "first",
+]);
+const value = (e) => {
+  if (typeof e === "number") return e;
+  const a = value(e.a);
+  const b = value(e.b);
+  return { "+": a + b, "−": a - b, "×": a * b, "÷": a / b }[e.op];
+};
+const written = (e) => {
+  if (typeof e === "number") return String(e);
+  const t = `${written(e.a)} ${e.op} ${written(e.b)}`;
+  return e.br ? `(${t})` : t;
+};
+/** The terms of a calculation: split at + and − outside brackets, with the signs between. */
+const terms = (e) =>
+  typeof e !== "number" && (e.op === "+" || e.op === "−") && !e.br
+    ? [...terms(e.a), e.op, ...terms(e.b)]
+    : [e];
+/**
+ * Each term boxed on the top row; below it, the term as one number, shown once the frame's own
+ * words work the terms out (count parts, reduced, a sum, or a worked or asked frame), "?" before.
+ * A sum adds "=" and the answer.
+ */
+function termsTable(show, scene, language) {
+  const worked =
+    show.count === "parts" ||
+    show.reduced ||
+    show.sum ||
+    scene.do.kind === "work" ||
+    scene.do.kind === "ask";
+  const sum = show.sum || scene.do.kind === "work";
+  const columns = terms(show.e).map((t) =>
+    typeof t === "string" ? [t, t] : [written(t), worked ? String(value(t)) : null],
+  );
+  if (sum) columns.push(["=", "="], ["", String(value(show.e))]);
+  return {
+    kind: "table",
+    top: language === "af" ? "Terme" : "Terms",
+    bottom: language === "af" ? "Getal" : "Number",
+    columns,
+  };
+}
 function buildD3() {
   const { lessons: d3, REVISION: rev } = require(join(lib, "d3-operations.cjs"));
   const [A, B] = d3();
@@ -300,11 +367,13 @@ function buildD3() {
   const opts = {
     words: D3_WORDS,
     say: (t) => t,
-    picture: (scene) => {
+    picture: (scene, language) => {
       const show = scene.show;
-      if (show && show.kind === "packets")
+      if (show && show.kind === "packets" && !show.sum)
         return { kind: "dots", rows: show.groups, cols: show.each };
-      return undefined; // expr, onum: the calculation is in the text
+      if (show && show.kind === "expr" && show.e && B_IDS.has(`${scene.id}`))
+        return termsTable(show, scene, language);
+      return undefined; // lesson A's calculations: in the text
     },
   };
   return {
@@ -327,6 +396,13 @@ function buildD3() {
  * a number line with big and small jumps in one picture. C has no second lesson, so there is no
  * step back yet (as D2).
  */
+const DIGITS_46 = [
+  { en: "The 4 stands for 4 tens: 40.", af: "Die 4 staan vir 4 tiene: 40." },
+  {
+    en: "The 6 stands for 6 ones. 40 and 6 make 46.",
+    af: "Die 6 staan vir 6 ene. 40 en 6 maak 46.",
+  },
+];
 const D1_WORDS = {
   "LESSON-PV-001-A/count": {
     en: "Count the sticks: 10 sticks!",
@@ -338,23 +414,40 @@ const D1_WORDS = {
     en: "Now one jump of 6 ones. We are on 46!",
     af: "Nou een sprong van 6 ene. Ons is by 46!",
   },
-  "LESSON-PV-001-B/to-28": {
-    en: "Let's jump to 28 together: 10, 20, then one jump of 8 ones. We are on 28!",
-    af: "Kom ons spring saam na 28: 10, 20, dan een sprong van 8 ene. Ons is by 28!",
-  },
-  "LESSON-PV-001-B/how-many-big": {
-    en: "How many big jumps to 28? The 2 in 28 stands for 2 tens: 2 big jumps. 10, 20.",
-    af: "Hoeveel groot spronge tot by 28? Die 2 in 28 staan vir 2 tiene: 2 groot spronge. 10, 20.",
-  },
-  "LESSON-PV-001-B/how-many-small": {
-    en: "How many ones from 20 to 28? One jump of 8 ones. The 8 in 28 stands for 8 ones.",
-    af: "Hoeveel ene van 20 tot by 28? Een sprong van 8 ene. Die 8 in 28 staan vir 8 ene.",
-  },
-  // Short sentences for a Grade 2 reader (review N5).
-  "LESSON-PV-001-A/make-tens": {
-    en: "Make tens from 23 sticks. 3 left over. 23 is 2 tens and 3 ones.",
-    af: "Maak tiene van 23 stokkies. 3 bly oor. 23 is 2 tiene en 3 ene.",
-  },
+  "LESSON-PV-001-B/to-28": [
+    {
+      en: "Let's jump to 28 together. 10, 20.",
+      af: "Kom ons spring saam na 28. 10, 20.",
+      visual: { kind: "numberLine", numbers: [0, 10, 20], step: 10, forwards: true },
+    },
+    { en: "Then one jump of 8 ones. We are on 28!", af: "Dan een sprong van 8 ene. Ons is by 28!" },
+  ],
+  "LESSON-PV-001-B/how-many-big": [
+    { en: "How many big jumps to 28?", af: "Hoeveel groot spronge tot by 28?" },
+    {
+      en: "The 2 in 28 stands for 2 tens. 2 big jumps.",
+      af: "Die 2 in 28 staan vir 2 tiene. 2 groot spronge.",
+    },
+  ],
+  "LESSON-PV-001-B/how-many-small": [
+    { en: "How many ones from 20 to 28?", af: "Hoeveel ene van 20 tot by 28?" },
+    { en: "One jump of 8 ones.", af: "Een sprong van 8 ene." },
+    { en: "The 8 in 28 stands for 8 ones.", af: "Die 8 in 28 staan vir 8 ene." },
+  ],
+  // Short sentences for a Grade 2 reader, one idea per screen (review N5, N4).
+  "LESSON-PV-001-A/make-tens": [
+    { en: "Make tens from 23 sticks. 3 left over.", af: "Maak tiene van 23 stokkies. 3 bly oor." },
+    { en: "23 is 2 tens and 3 ones.", af: "23 is 2 tiene en 3 ene." },
+  ],
+  "LESSON-PV-001-A/digits-46": DIGITS_46,
+  "LESSON-PV-001-B/digits-46": DIGITS_46,
+  "LESSON-PV-001-A/the-2": [
+    { en: "What is the 2 in 23 worth?", af: "Wat is die 2 in 23 werd?" },
+    {
+      en: "It is 2 tens: 20. 23 is 20 and 3.",
+      af: "Dit is 2 tiene: 20. 23 is 20 en 3.",
+    },
+  ],
   "LESSON-CNT-001-A/touch-10": {
     en: "Count each stick: 10 sticks!",
     af: "Tel elke stokkie: 10 stokkies!",

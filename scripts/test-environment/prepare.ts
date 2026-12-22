@@ -9,6 +9,8 @@
  *   one "Start learning" button open different activities (founder direction, 18 December 2026),
  *   and prints what the button does for each. One of them (Thando) has nine made-up days of
  *   learning behind him, played through the real server functions, so "another way" is next.
+ *   It also adds the made-up children of the three DRAFT teaching journeys (D1, D2, D3), each
+ *   parked at explanation A, at explanation B, or ready to show improvement (journey-children.ts).
  *
  * It refuses to run unless TEST_ENVIRONMENT=temporary and the database is on this machine, so it
  * can never touch a hosted database. It prints no password, PIN or link code.
@@ -17,7 +19,7 @@ import { randomBytes } from "node:crypto";
 import { createDb, type Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
-import { parseConfig } from "@/lib/config";
+import { parseConfig, resetConfigForTests } from "@/lib/config";
 import { hashPassword } from "@/lib/password";
 import { LEVELS } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
@@ -28,6 +30,7 @@ import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { mixUpBlocked, mixUpKinds } from "@/learning/packs/grade6-fractions";
 import checkKinds from "../../data/engine/grade6-fractions-check-kinds.json";
 import { syntheticChildren, type Child } from "./synthetic-child";
+import { JOURNEY_CHILDREN, JOURNEYS, parkJourneyChild } from "./journey-children";
 import { DEMO_ADMIN_EMAIL, DEMO_PARENT_EMAIL } from "../../src/db/seed";
 
 /** The two demonstrations, word for word as the generators write them. */
@@ -163,6 +166,24 @@ export async function playFirstDays(db: Db, learnerId: string, now: Date, days =
 const DAY_MS = 86_400_000;
 
 /**
+ * Thando's days are played under engine v4.3, as before RETEACH_V44 was switched on in the test
+ * environment (22 December 2026): his journey keeps the rules it started with, so "another way"
+ * is still next. Under v4.4 the same answers end in "a grown-up can help" (one round of A and B).
+ */
+async function asV43<T>(f: () => Promise<T>): Promise<T> {
+  const was = process.env.RETEACH_V44;
+  process.env.RETEACH_V44 = "false";
+  resetConfigForTests();
+  try {
+    return await f();
+  } finally {
+    if (was === undefined) delete process.env.RETEACH_V44;
+    else process.env.RETEACH_V44 = was;
+    resetConfigForTests();
+  }
+}
+
+/**
  * Made-up check-up answers that make one fractions mix-up "likely" (the same mix-up three times,
  * over two days), as the tutor's own tests do (src/learning/tutor.db.test.ts).
  */
@@ -276,13 +297,31 @@ async function main() {
             consent: true,
           });
           if (l.evidence === "mix-up") await seedLikelyMixUp(db, child.id, opts.now);
-          if (l.evidence === "another-way") await playFirstDays(db, child.id, opts.now);
+          const id = child.id;
+          if (l.evidence === "another-way") await asV43(() => playFirstDays(db, id, opts.now));
           if (l.evidence === "look-back")
             await seedLikelyMixUp(db, child.id, opts.now, {
               code: "NO_COMMON_DENOMINATOR",
               days: [-3, -3, -3, -2, -2, -2],
             });
         }
+      }
+      // The three teaching journeys (D1, D2, D3), each at A, B and C (journey-children.ts).
+      for (const l of JOURNEY_CHILDREN) {
+        const found = await db.learnerProfile.findFirst({
+          where: { nickname: l.nickname, guardianLinks: { some: { userId: parent.id } } },
+        });
+        if (found) continue;
+        const child = await createChild(db, parent.id, {
+          nickname: l.nickname,
+          gradeNumber: JOURNEYS[l.journey].grade,
+          avatarKey: l.avatarKey,
+          language: l.language,
+          homeLanguage: l.language,
+          pin: l.pin,
+          consent: true,
+        });
+        await parkJourneyChild(db, child.id, l.journey, l.point, opts.now);
       }
       // Only the new learner gets the welcome; everyone else has already met their buddy.
       await db.learnerProfile.updateMany({
@@ -297,7 +336,12 @@ async function main() {
       });
       // What the button does now, for every Grade 6 learner in the demo family.
       const sixes = await db.learnerProfile.findMany({
-        where: { gradeNumber: 6, guardianLinks: { some: { userId: parent.id } } },
+        where: {
+          gradeNumber: 6,
+          guardianLinks: { some: { userId: parent.id } },
+          // The journey children are listed below: they use their journey card on Home.
+          nickname: { notIn: JOURNEY_CHILDREN.map((l) => l.nickname) },
+        },
         orderBy: { nickname: "asc" },
       });
       for (const c of sixes) {
@@ -314,6 +358,17 @@ async function main() {
             : "";
         console.log(
           `| ${c.nickname} | ${c.language === "af" ? "Afrikaans" : "English"} | ${pin ?? "-"} | ${hello}${describeStep(next)}${another} |`,
+        );
+      }
+      // The teaching-journey children: where each one's journey stands today.
+      const POINT = {
+        A: "check-up showed the gap: explanation A next",
+        B: "explanation A did not help yet: explanation B (another way) next",
+        C: "explanation B given: fresh questions today to show improvement",
+      } as const;
+      for (const l of JOURNEY_CHILDREN) {
+        console.log(
+          `| ${l.nickname} | ${l.language === "af" ? "Afrikaans" : "English"} | ${l.pin} | ${l.journey} ${JOURNEYS[l.journey].name} (DRAFT): ${POINT[l.point]} |`,
         );
       }
     }

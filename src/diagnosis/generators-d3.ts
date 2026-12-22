@@ -363,6 +363,9 @@ export const D3_GENERATORS = {
         const s = story(rng);
         const wrong = wrongBracketings(s.calc);
         if (wrong.some((w) => same(w.value, s.v))) continue;
+        // No option may be a lesson's calculation with brackets added (review N3: "(8 × 5) + 9"
+        // is lesson A's 9 + 5 × 8): compared without brackets, by termsKey.
+        if (wrong.some((w) => LESSON_KEYS.has(termsKey(w.label.replace(/[()]/g, ""))))) continue;
         const short = s.earns ? d.q.earnsShort : d.q.buysShort;
         const right = bracketed(s.calc);
         return {

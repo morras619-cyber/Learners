@@ -22,7 +22,9 @@ import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
+import { previewDayShiftOn } from "@/learning/engine/preview-day";
 import { EngineTestView } from "./EngineTestView";
+import { parentPretendDayPassedAction } from "./actions";
 import { JourneyBox, type JourneyBoxProps } from "./JourneyBox";
 
 export const metadata: Metadata = { title: "What Learners knows - Learners" };
@@ -255,39 +257,91 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
       })
       // Open journeys first, then the finished or stopped ones.
       .sort((a, b) => Number(ended(a)) - Number(ended(b)));
+  // Skill-gap journeys on skills outside Grade 6 fractions (D1, D2, D3: DRAFT, for teacher
+  // review): shown in their own section with the skill's name, so no journey is hidden.
+  const shown = new Set(topics.flatMap((t) => t.skills.map((s) => s.code)));
+  const otherCodes = [...new Set(rows.map((r) => r.skillCode).filter((c) => !shown.has(c)))];
+  const otherSkills = otherCodes.length
+    ? await db.diagnosticSkill.findMany({
+        where: { code: { in: otherCodes } },
+        select: { code: true, name: true },
+        distinct: ["code"],
+      })
+    : [];
+  // "Pretend a day has passed" moves the learning dates back, but the engine's dated
+  // conclusions cannot move (append-only): say so rather than show dates as exact (B2). Shown
+  // next to the journeys: in their own section when there is one, otherwise at the top.
+  const previewNote = previewDayShiftOn() && rows.length > 0 && (
+    <p
+      className="rounded-lg border-2 border-dashed border-zinc-400 bg-zinc-50 p-3 text-base"
+      data-testid="preview-dates-note"
+    >
+      Test preview: dates are approximate after pretend days.
+    </p>
+  );
   return (
     <>
-      {topics.some((t) => t.showsDraft) && <PrototypeBanner />}
+      {(topics.some((t) => t.showsDraft) || otherSkills.length > 0) && <PrototypeBanner />}
       <h2 className="text-2xl font-bold">{child.nickname}</h2>
+      {otherSkills.length === 0 && previewNote}
       <p className="rounded-lg bg-sky-50 p-3 text-base">
-        An early version, for Grade 6 fractions only. We keep three things apart: what{" "}
-        {child.nickname} <strong>did</strong>, what the answers <strong>show</strong>, and what we
-        can fairly <strong>say</strong>. Lots of practice is not the same as understanding.
+        {otherSkills.length > 0
+          ? "An early version."
+          : "An early version, for Grade 6 fractions only."}{" "}
+        We keep three things apart: what {child.nickname} <strong>did</strong>, what the answers{" "}
+        <strong>show</strong>, and what we can fairly <strong>say</strong>. Lots of practice is not
+        the same as understanding.
       </p>
-      {topics.length === 0 ? (
-        <p className="text-base">This is only for Grade 6 fractions for now.</p>
-      ) : (
-        topics.map((t) => (
-          <section
-            key={t.topic.id}
-            className="flex flex-col gap-3"
-            aria-labelledby={`b-${t.topic.id}`}
-          >
-            <h2 id={`b-${t.topic.id}`} className="text-xl font-bold">
-              {t.topic.title}
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {t.skills.map((s) => (
-                <Skill
-                  key={s.skillId}
-                  s={s}
-                  nickname={child.nickname}
-                  journeys={journeysOf(s.code, s.name)}
-                />
+      {topics.length === 0
+        ? otherSkills.length === 0 && (
+            <p className="text-base">This is only for Grade 6 fractions for now.</p>
+          )
+        : topics.map((t) => (
+            <section
+              key={t.topic.id}
+              className="flex flex-col gap-3"
+              aria-labelledby={`b-${t.topic.id}`}
+            >
+              <h2 id={`b-${t.topic.id}`} className="text-xl font-bold">
+                {t.topic.title}
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {t.skills.map((s) => (
+                  <Skill
+                    key={s.skillId}
+                    s={s}
+                    nickname={child.nickname}
+                    journeys={journeysOf(s.code, s.name)}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))}
+      {otherSkills.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="other-journeys">
+          <h2 id="other-journeys" className="text-xl font-bold">
+            Other teaching journeys
+          </h2>
+          {previewNote}
+          {otherSkills.map((k) => (
+            <div key={k.code} className="flex flex-col gap-2" data-testid="other-journey">
+              <h3 className="text-lg font-bold">{k.name}</h3>
+              {journeysOf(k.code, k.name).map((j, i) => (
+                <JourneyBox key={i} {...j} />
               ))}
-            </ul>
-          </section>
-        ))
+            </div>
+          ))}
+        </section>
+      )}
+      {previewDayShiftOn() && rows.length > 0 && (
+        <form action={parentPretendDayPassedAction.bind(null, child.id)}>
+          <button
+            type="submit"
+            className="min-h-12 w-full rounded-lg border-2 border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 font-bold text-zinc-700"
+          >
+            Test preview: pretend a day has passed for {child.nickname}
+          </button>
+        </form>
       )}
       <details className="rounded-lg border border-zinc-300 p-3 text-base">
         <summary className="min-h-12 cursor-pointer py-3 font-semibold">How we decide</summary>

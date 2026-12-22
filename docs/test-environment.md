@@ -107,6 +107,24 @@ start; the first full run on 18 December 2026 took under 2½ minutes), and open 
 A new run is a new, empty environment: the phone has to link again (the app asks by itself when
 its old link no longer works), and anything done in the previous run is gone.
 
+## Try the three teaching journeys (DRAFT, 22 December 2026)
+
+On the **website** (Safari is fine), signed in as the demo parent: **Account**, **Set up this
+device for my children**, then pick a child and type the PIN. Tap the card under **Your learning**.
+
+| Journey                        | Explanation A next | B (another way) next | Ready to show improvement |
+| ------------------------------ | ------------------ | -------------------- | ------------------------- |
+| D1 Grade 2 tens and ones       | Tens A, 2601       | Tens B, 2602         | Tens C, 2603              |
+| D2 Grade 6 decimals            | Decimals A, 2611   | Decimals B, 2612     | Decimals C, 2613          |
+| D2 in Afrikaans                | Desimale A, 2614   |                      |                           |
+| D3 Grade 7 order of operations | Order A, 2621      | Order B, 2622        | Order C, 2623             |
+
+One sitting a day: after the sitting, tap the dashed **Grown-up test preview: pretend a day
+has passed** button below the card (also on the parent's **What Learners knows** page) and tap
+the card again. Dates are approximate after pretend days (the engine's dated notes do not move). From
+an "A" child: answer wrongly twice, next day once more, and B comes the day after; answer right
+from then on and after about four more days the parent page says the child did it without help.
+
 ## The tunnel services and their limits
 
 **Cloudflare quick tunnels (server and app)** — free, no account, made for testing. Cloudflare

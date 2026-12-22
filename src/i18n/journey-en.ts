@@ -26,6 +26,13 @@ export const journeyEn = {
   exampleTitle: "Example",
   exampleAnswer: (answer: string) => `Answer: ${answer}`,
   sittingDone: "Done for today. Well done!",
+  // Review B6: the finish screen after the engine records "did it without help", and after a
+  // day that did not go well yet (no "Great work!", no confetti).
+  improvedAlone: (date: string) =>
+    `You did these on your own. We'll check again on ${date} to see if it stays.`,
+  goodTry: "Good try!",
+  anotherWayOn: (date: string) => `Next time (${date}): another way.`,
+  notYetDone: "Done for today. Thank you for trying!",
   extraDone: "You practised well. Well done!",
   answered: (n: number) => `You answered ${n} ${n === 1 ? "question" : "questions"} today.`,
   practiseMore: "Practise more",

@@ -11,6 +11,8 @@ import {
   journeyForParent,
   type ParentJourneyInput,
 } from "./parent-words";
+import { journeyEn } from "@/i18n/journey-en";
+import { formatStoredDay } from "@/lib/calendar";
 
 const BANNED =
   /\b(forgot|forgotten|forgets|forgetting|struggl\w*|master\w*|fail\w*|proven|proof|diagnos\w*|weak\w*|lazy|behind)\b|%|\d+\s*per\s*cent/i;
@@ -143,7 +145,7 @@ describe("parent journey words (I4)", () => {
       "Thabo",
       "2027-03-05",
     );
-    expect(v.next).toBe("A short check from 12 Mar, done without hints.");
+    expect(v.next).toBe("A short check from Friday, 12 March, done without hints.");
     expect(v.practice).toBe("Worked on this on 4 days since 1 Mar; last on 4 Mar.");
     const due = journeyForParent(
       journey({ phase: "waiting_for_later_check", nextDueOn: new Date("2027-03-05T00:00:00Z") }),
@@ -151,6 +153,39 @@ describe("parent journey words (I4)", () => {
       "2027-03-05",
     );
     expect(due.next).toMatch(/due now/);
+  });
+
+  it("the parent's next-check day is the child's, in South African days (review B2)", () => {
+    // The child's screens show formatStoredDay(nextDueOn) (journey page and card).
+    for (const due of ["2026-12-29", "2027-01-01", "2027-03-31"]) {
+      const nextDueOn = new Date(`${due}T00:00:00Z`);
+      const v = journeyForParent(
+        journey({ phase: "waiting_for_later_check", nextDueOn }),
+        "Thabo",
+        "2026-12-22",
+      );
+      expect(v.next).toContain(formatStoredDay(nextDueOn, "en"));
+      expect(journeyEn.memoryOn(formatStoredDay(nextDueOn, "en"))).toContain(
+        v.next.match(/from (.+), done/)![1],
+      );
+    }
+  });
+
+  it("explanation B: the switch is said factually, and its outcome reads as a different entry (review B3)", () => {
+    const sw = decisionWords(
+      decision("switched_method", "clearly confused during explanation A"),
+      "Thabo",
+      answers,
+    );
+    expect(sw).toBe(
+      "The first explanation wasn't working for Thabo, so we moved on to a different way of explaining it without waiting for more practice.",
+    );
+    expect(sw).not.toMatch(/straight away|at once|immediately/);
+    const helped = decisionWords(decision("b_helped"), "Thabo", answers);
+    expect(helped).toBe(
+      "After the second explanation, Thabo got more of the next questions right.",
+    );
+    expect(helped).not.toMatch(/different way/);
   });
 
   it("a sighting in another journey is history, never this journey's evidence", () => {

@@ -90,7 +90,7 @@ function Picture({ v, m }: { v: VisualData; m: Messages }) {
           {v.numbers.map((n, i) => (
             <div key={i} className="flex items-end gap-1">
               {i > 0 && (
-                <span className="mb-3 text-sm font-bold text-blue-700">
+                <span className="mb-3 text-sm font-bold whitespace-nowrap text-blue-700">
                   {v.forwards ? "+" : "−"}
                   {v.step}
                   <span className="block text-lg leading-none">⤻</span>

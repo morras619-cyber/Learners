@@ -8,7 +8,7 @@ import { Visual } from "@/components/kids/Visual";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
-import { dateToDay, formatDay } from "@/lib/calendar";
+import { formatStoredDay } from "@/lib/calendar";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { journeyMessagesFor } from "@/i18n/journey";
@@ -18,6 +18,7 @@ import { totalXp } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
 import { DxCard } from "../../checkup/[sessionId]/DxCard";
 import { journeyAnswerAction, journeyHelpAction } from "../actions";
+import { PreviewDayButton } from "../PreviewDayButton";
 import {
   ActivityHeader,
   BTN_PRIMARY,
@@ -56,8 +57,11 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   );
   const xp = await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topicId}`;
-  const day = (d: Date) => formatDay(dateToDay(d), language);
+  const day = (d: Date) => formatStoredDay(d, language);
   const end = view.end;
+  // A day that did not go well yet: "Good try!", no confetti (review B6).
+  const notYet =
+    !!end && !end.finished && (end.howItWent === "another-way" || end.howItWent === "not-yet");
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
@@ -123,32 +127,48 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
           />
         </>
       ) : (
-        <FinishCard
-          title={m.kids.greatWork}
-          lines={[
-            end?.finished === "alone"
-              ? j.finishedAlone
-              : end?.finished === "grown-up"
-                ? j.finishedGrownUp
-                : end?.finished === "not-yet"
-                  ? j.finishedNotYet
-                  : view.extra
-                    ? j.extraDone
-                    : j.sittingDone,
-            // Progress, never a mark: how many the child answered in this sitting.
-            ...(view.answered > 0 ? [j.answered(view.answered)] : []),
-            ...(end && !end.finished && end.nextOn
-              ? [end.memoryCheck ? j.memoryOn(day(end.nextOn)) : j.waitOn(day(end.nextOn))]
-              : []),
-          ]}
-          earnedLabel={m.kids.youEarned}
-          xpEarned={view.xpEarned}
-          buddy={<Buddy {...buddy} mood="happy" size="md" />}
-        >
-          <Link href={topicHref} className={BTN_PRIMARY}>
-            {j.backToTopic}
-          </Link>
-        </FinishCard>
+        <>
+          <FinishCard
+            title={notYet ? j.goodTry : m.kids.greatWork}
+            confetti={!notYet}
+            lines={[
+              end?.finished === "alone"
+                ? j.finishedAlone
+                : end?.finished === "grown-up"
+                  ? j.finishedGrownUp
+                  : end?.finished === "not-yet"
+                    ? j.finishedNotYet
+                    : view.extra
+                      ? j.extraDone
+                      : end?.howItWent === "alone" && end.nextOn
+                        ? // The engine recorded "did it without help": say so, never "mastered".
+                          j.improvedAlone(day(end.nextOn))
+                        : notYet
+                          ? j.notYetDone
+                          : j.sittingDone,
+              // Progress, never a mark: how many the child answered in this sitting.
+              ...(view.answered > 0 ? [j.answered(view.answered)] : []),
+              ...(end && !end.finished && end.nextOn && end.howItWent !== "alone"
+                ? [
+                    end.howItWent === "another-way"
+                      ? j.anotherWayOn(day(end.nextOn))
+                      : end.memoryCheck
+                        ? j.memoryOn(day(end.nextOn))
+                        : j.waitOn(day(end.nextOn)),
+                  ]
+                : []),
+            ]}
+            earnedLabel={m.kids.youEarned}
+            xpEarned={view.xpEarned}
+            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+          >
+            <Link href={topicHref} className={BTN_PRIMARY}>
+              {j.backToTopic}
+            </Link>
+          </FinishCard>
+          {/* A grown-up's test control, kept out of the child's reward card (review N2). */}
+          {end && !end.finished && <PreviewDayButton returnTo={topicHref} language={language} />}
+        </>
       )}
     </div>
   );

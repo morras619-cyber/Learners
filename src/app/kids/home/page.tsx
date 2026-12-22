@@ -210,6 +210,7 @@ async function ChildHome() {
                 card={x.card}
                 topicId={x.topicId}
                 topicName={x.topicName}
+                returnTo="/kids/home"
                 language={toLanguage(learner.language)}
               />
             ))}

@@ -63,7 +63,9 @@ describe("the D3 content file", () => {
     const kinds = (e: number) =>
       new Set(steps(e).flatMap((s) => (s.visual ? [s.visual.kind] : [])));
     expect([...kinds(1)]).toEqual(["dots"]);
-    expect([...kinds(2)]).toEqual([]);
+    // B's own picture: each term boxed, then worked out to one number (review B4).
+    expect([...kinds(2)]).toEqual(["table"]);
+    expect(steps(2).every((s) => s.visual?.kind === "table")).toBe(true);
     const words = (e: number) =>
       steps(e)
         .map((s) => s.text)

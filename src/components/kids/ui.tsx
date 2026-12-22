@@ -271,8 +271,11 @@ export function FinishCard({
   xpEarned,
   buddy,
   children,
+  confetti = true,
 }: {
   title: string;
+  /** Off after a day that did not go well yet (no celebration then). */
+  confetti?: boolean;
   /** The page's main heading, e.g. "You got 9 out of 10!". */
   heading?: string;
   lines: string[];
@@ -286,7 +289,7 @@ export function FinishCard({
       className={`relative mt-14 flex w-full flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
     >
       <div className="absolute -top-12 rounded-full bg-white p-1.5 shadow-md">{buddy}</div>
-      <Confetti />
+      {confetti && <Confetti />}
       <p className="text-brand-teal text-4xl font-black">{title}</p>
       {heading && <h1 className="text-2xl font-extrabold text-[#1b2540]">{heading}</h1>}
       {lines.map((l) => (

@@ -1539,6 +1539,8 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
   const item = s.completedAt ? undefined : plan.items[index];
   const outcome =
     s.completedAt && plan.end === "finished" ? (historyOf(journey)?.outcome ?? null) : null;
+  const went =
+    s.completedAt && !outcome && !plan.extra ? await howItWent(db, learnerId, journey, s) : null;
   return {
     sessionId: s.id,
     skillId: s.skill?.id ?? null,
@@ -1578,9 +1580,43 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
           finished: outcome ? finishedWord(outcome) : null,
           nextOn: outcome ? null : (journey.nextDueOn ?? nextDay(s.completedAt)),
           memoryCheck: !outcome && journey.nextDueOn !== null,
+          howItWent: went,
         }
       : null,
   };
+}
+
+/**
+ * The finish screen's tone (review B6, 22 December 2026), read from what the engine recorded:
+ *   "alone": the engine has recorded that the child did it without help and now waits for the
+ *     next check (never "mastered": whether it stays is not known yet);
+ *   "another-way": the engine decided this day that the first explanation is not working, so the
+ *     next sitting explains it another way;
+ *   "not-yet": fewer than half of today's answers were right ("I'm not sure yet" honestly
+ *     counts as not right yet, never as wrong-and-bad), so no "Great work!" and no confetti;
+ *   null: an ordinary day.
+ */
+async function howItWent(
+  db: Db,
+  learnerId: string,
+  journey: { id: string; phase: string; nextDueOn: Date | null; startedOn: Date },
+  s: { id: string; completedAt: Date | null; _count: { attempts: number } },
+): Promise<"alone" | "another-way" | "not-yet" | null> {
+  if (journey.phase === "waiting_for_later_check" && journey.nextDueOn) return "alone";
+  const switched = await db.learningDecision.count({
+    where: {
+      journeyId: journey.id,
+      learnerProfileId: learnerId,
+      kind: "switched_method",
+      day: dayOf(journey.startedOn, s.completedAt!),
+    },
+  });
+  if (switched > 0) return "another-way";
+  const answered = s._count.attempts;
+  const right = await db.attempt.count({
+    where: { practiceSessionId: s.id, learnerProfileId: learnerId, isCorrect: true },
+  });
+  return answered > 0 && right * 2 < answered ? "not-yet" : null;
 }
 export type SittingView = NonNullable<Awaited<ReturnType<typeof sittingView>>>;
 

@@ -78,6 +78,13 @@ export type AppConfig = {
    * refused in production. Journeys keep the rules they started with.
    */
   reteachV44: boolean;
+  /**
+   * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
+   * child's learning dates back a day, so the founder can walk a teaching journey's days in one
+   * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
+   * refuses to start with it in production or on Vercel.
+   */
+  previewDayShift: boolean;
 };
 
 export class ConfigError extends Error {
@@ -120,6 +127,9 @@ const envSchema = z.object({
   EARLY_HELP: booleanString.optional(),
   PIZZA_SHOP: booleanString.optional(),
   RETEACH_V44: booleanString.optional(),
+  TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
+  VERCEL: z.string().optional(),
+  VERCEL_ENV: z.string().optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
   VAPID_PUBLIC_KEY: z
@@ -135,6 +145,15 @@ const envSchema = z.object({
 type Env = Record<string, string | undefined>;
 
 /** Pure function: turns an environment object into a checked config, or throws ConfigError. */
+/** Whether a database address is on this machine (localhost, 127.0.0.1 or ::1). */
+function localDb(url: string): boolean {
+  try {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function parseConfig(env: Env): AppConfig {
   // Treat empty strings as "not set", so `FOO=` in a .env file behaves like a missing value.
   const cleaned: Env = Object.fromEntries(
@@ -208,6 +227,12 @@ export function parseConfig(env: Env): AppConfig {
         "production needs the founder's separate approval.",
     );
   }
+  if (e.TEST_ENVIRONMENT && (isProduction || e.VERCEL || e.VERCEL_ENV)) {
+    problems.push(
+      "TEST_ENVIRONMENT=temporary in production or on Vercel. The preview's \"pretend a day has " +
+        'passed" control is for the temporary test environment only.',
+    );
+  }
   if (isProduction && e.PIZZA_SHOP) {
     problems.push(
       "PIZZA_SHOP is true in production. The Pizza Shop is approved for the test environment " +
@@ -255,6 +280,9 @@ export function parseConfig(env: Env): AppConfig {
     earlyHelp: !isProduction && (e.EARLY_HELP ?? true),
     pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
     reteachV44: !isProduction && allowDraftContent && (e.RETEACH_V44 ?? false),
+    // Defence in depth (review N1): also only against a database on this machine, never a
+    // hosted one, whatever else is set.
+    previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),
   };
 }
 
