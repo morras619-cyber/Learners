@@ -1,5 +1,5 @@
 /**
- * The four held Life Skills questions (founder, 22 December 2026; audit CA3j-02, CA3j-06).
+ * The held Life Skills questions (founder, 22 December 2026; audit CA3j-02, CA3j-06).
  * Their keys were wrong or unsafe, so each correction has a new id (`v2`) and the old id is
  * superseded:
  *  - the corrected keys are what the files say and are marked right; the old keys are gone;
@@ -26,6 +26,9 @@ const FILES: Record<string, string> = {
   "LS-G1-T4-03-04-Q3": "data/questions/ls/grade1.json",
   "LS-G1-T2-04-04-Q3": "data/questions/ls/grade1.json",
   "LS-G1-T2-04-04-Q5": "data/questions/ls/grade1.json",
+  "LS-G2-T1-04-02-Q1": "data/questions/ls/grade2.json",
+  "LS-G2-T1-04-02-Q2": "data/questions/ls/grade2.json",
+  "LS-G2-T1-04-02-Q7": "data/questions/ls/grade2.json",
   "LS-G3-T3-01-05-Q3": "data/questions/ls/grade3.json",
 };
 const OLD = Object.keys(FILES);
@@ -72,6 +75,26 @@ describe("corrected keys (no database)", () => {
     expect(markAnswer(markKey(q!), "c,b,a").status).toBe("wrong");
   });
 
+  it("the Grade 2 water-purifying items have a grown-up do the boiling", () => {
+    const one = question("LS-G2-T1-04-02-Q1v2").q!;
+    expect(one.en.options!.a).toBe("A grown-up boils it");
+    expect(markAnswer(markKey(one), "a,b").status).toBe("right");
+    expect(markAnswer(markKey(one), "a,c").status).toBe("wrong");
+    const two = question("LS-G2-T1-04-02-Q2v2").q!;
+    expect(two.en.prompt).toBe("Order the steps for safe water.");
+    expect(two.en.options!.b).toBe("A grown-up boils it");
+    expect(two.af.options!.b).toBe("'n Grootmens kook dit");
+    expect(markAnswer(markKey(two), "a,b,c,d").status).toBe("right");
+    const seven = question("LS-G2-T1-04-02-Q7v2").q!;
+    expect(seven.en.options!.c).toBe("A grown-up boils the water");
+    expect(seven.af.options!.c).toBe("'n Grootmens kook die water");
+    expect(markAnswer(markKey(seven), "a,b,c").status).toBe("right");
+    for (const q of [one, two, seven])
+      for (const lang of ["en", "af"] as const)
+        for (const o of Object.values(q[lang].options!))
+          if (/boil|kook/i.test(o)) expect(o, q.id).toMatch(/grown-up|grootmens/i);
+  });
+
   it("the warning-sign statement is about the red-bordered triangle and is true", () => {
     const { q } = question("LS-G3-T3-01-05-Q3v2");
     expect(q!.en.prompt).toBe("Road warning signs are often triangles.");
@@ -110,7 +133,7 @@ describe("importing the corrections", () => {
 
   it("a fresh database gets only the corrections, as drafts, and they stay held", async () => {
     expect(await rows(OLD)).toEqual([]);
-    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect((await rows(NEW)).map((r) => r.status)).toEqual(Array(7).fill("draft"));
     const plan = await planFounderApproval(db);
     expect(plan.unmatched).toEqual([]);
     const newIds = (await rows(NEW)).map((r) => r.id);
@@ -128,12 +151,19 @@ describe("importing the corrections", () => {
       };
     };
     const g1 = "data/questions/ls/grade1.json";
+    const g2 = "data/questions/ls/grade2.json";
     const g3 = "data/questions/ls/grade3.json";
     await importQuestionFile(db, before(g1));
+    await importQuestionFile(db, before(g2));
     await importQuestionFile(db, before(g3));
-    expect((await rows(OLD)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect((await rows(OLD)).map((r) => r.status)).toEqual(Array(7).fill("draft"));
 
     expect(await importQuestionFile(db, readQuestionFile(g1))).toEqual({
+      created: 3,
+      reworded: 0,
+      retired: 3,
+    });
+    expect(await importQuestionFile(db, readQuestionFile(g2))).toEqual({
       created: 3,
       reworded: 0,
       retired: 3,
@@ -143,13 +173,8 @@ describe("importing the corrections", () => {
       reworded: 0,
       retired: 1,
     });
-    expect((await rows(OLD)).map((r) => r.status)).toEqual([
-      "retired",
-      "retired",
-      "retired",
-      "retired",
-    ]);
-    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
+    expect((await rows(OLD)).map((r) => r.status)).toEqual(Array(7).fill("retired"));
+    expect((await rows(NEW)).map((r) => r.status)).toEqual(Array(7).fill("draft"));
 
     // Old (retired) and new rows are both under the same hold; neither is approved.
     const plan = await planFounderApproval(db);

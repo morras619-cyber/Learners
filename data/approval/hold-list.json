@@ -101,6 +101,33 @@
     },
     {
       "kind": "question",
+      "key": "LS-G2-T1-04-02-Q1",
+      "reason": "Child safety, same finding: choose-all 'How can we make water clean?' with key 'Boil it' has a Grade 2 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
+      "status": "fixed-awaiting-recheck",
+      "replacedBy": "LS-G2-T1-04-02-Q1v2",
+      "change": "New id LS-G2-T1-04-02-Q1v2 (old id superseded). Prompt -> 'How do grown-ups make water clean?' / 'Hoe maak grootmense water skoon?'; option a 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why adds 'Children do not boil water.' Same keys and answer a, b. Keeps CAPS Life Skills Gr R-3 (2011) p.42 (PDF p.47), Grade 2 Term 1 'Simple ways of purifying water'."
+    },
+    {
+      "kind": "question",
+      "key": "LS-G2-T1-04-02-Q2",
+      "reason": "Child safety, same finding: order 'How do we boil water?' (pour, boil, cool, store) has a Grade 2 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
+      "status": "fixed-awaiting-recheck",
+      "replacedBy": "LS-G2-T1-04-02-Q2v2",
+      "change": "New id LS-G2-T1-04-02-Q2v2 (old id superseded). Prompt -> 'Order the steps for safe water.' / 'Rangskik die stappe vir veilige water.'; steps -> 'A grown-up pours water into a pot', 'A grown-up boils it', 'It cools down', 'Store it in a closed container' (af: ''n Grootmens gooi water in 'n pot', ''n Grootmens kook dit', 'Dit koel af', 'Bewaar dit in 'n toe houer'). Same keys and order a, b, c, d. Keeps CAPS Life Skills Gr R-3 (2011) p.42 (PDF p.47), Grade 2 Term 1 'Simple ways of purifying water'."
+    },
+    {
+      "kind": "question",
+      "key": "LS-G2-T1-04-02-Q7",
+      "reason": "Child safety, same finding: order 'Cleaning muddy water' with the child's last step 'Boil the water' has a Grade 2 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
+      "status": "fixed-awaiting-recheck",
+      "replacedBy": "LS-G2-T1-04-02-Q7v2",
+      "change": "New id LS-G2-T1-04-02-Q7v2 (old id superseded). Step c 'Boil the water' / 'Kook die water' -> 'A grown-up boils the water' / ''n Grootmens kook die water'; why says a grown-up boils it last. Same keys and order a, b, c. Keeps CAPS Life Skills Gr R-3 (2011) p.42 (PDF p.47), Grade 2 Term 1 'Simple ways of purifying water'."
+    },
+    {
+      "kind": "question",
       "key": "LS-G3-T3-01-05-Q3",
       "reason": "True/false key 'Warning signs are often yellow' = true is contested: South African road warning signs are red-bordered triangles (audit CA3j-06, not yet changed). A wrong key on a true/false item marks the other answer wrong.",
       "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-06",

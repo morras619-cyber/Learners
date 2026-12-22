@@ -151,6 +151,9 @@ describe("the batch", () => {
       "LS-G1-T4-03-04-Q3v2",
       "LS-G1-T2-04-04-Q3v2",
       "LS-G1-T2-04-04-Q5v2",
+      "LS-G2-T1-04-02-Q1v2",
+      "LS-G2-T1-04-02-Q2v2",
+      "LS-G2-T1-04-02-Q7v2",
       "LS-G3-T3-01-05-Q3v2",
     ]) {
       const q = await db.question.findUniqueOrThrow({ where: { authoredKey: key } });

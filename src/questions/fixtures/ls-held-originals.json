@@ -94,6 +94,88 @@
         "why": "Ons kook die water, laat dit afkoel en drink dit dan."
       },
       "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q1",
+      "objective": "LS-G2-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How can we make water clean?",
+        "options": {
+          "a": "Boil it",
+          "b": "Pour it through a clean cloth",
+          "c": "Add mud",
+          "d": "Stir in sand"
+        },
+        "hint": "Think about germs and bits of dirt.",
+        "why": "Boiling kills germs and a clean cloth catches dirt."
+      },
+      "af": {
+        "prompt": "Hoe maak ons water skoon?",
+        "options": {
+          "a": "Kook dit",
+          "b": "Gooi dit deur 'n skoon lap",
+          "c": "Gooi modder in",
+          "d": "Roer sand in"
+        },
+        "hint": "Dink aan kieme en stukkies vuil.",
+        "why": "Kook maak kieme dood en 'n skoon lap vang vuilgoed."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q2",
+      "objective": "LS-G2-T1-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "How do we boil water?",
+        "options": {
+          "a": "Pour water into a pot",
+          "b": "Boil it",
+          "c": "Let it cool",
+          "d": "Store it closed"
+        },
+        "hint": "What do we do last?",
+        "why": "Pour, boil, cool, then store it in a closed container."
+      },
+      "af": {
+        "prompt": "Hoe kook ons water?",
+        "options": {
+          "a": "Gooi water in 'n pot",
+          "b": "Kook dit",
+          "c": "Laat dit afkoel",
+          "d": "Bewaar dit toe"
+        },
+        "hint": "Wat doen ons laaste?",
+        "why": "Gooi in, kook, laat afkoel en bewaar dit in 'n toe houer."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q7",
+      "objective": "LS-G2-T1-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "Cleaning muddy water: put in order.",
+        "options": {
+          "a": "Let the mud settle",
+          "b": "Pour it through a cloth",
+          "c": "Boil the water"
+        },
+        "hint": "What do we do last?",
+        "why": "First let the mud settle, then pour the top water through a clean cloth, then boil it to kill germs."
+      },
+      "af": {
+        "prompt": "Modderwater skoonmaak: sit in volgorde.",
+        "options": {
+          "a": "Laat die modder sak",
+          "b": "Gooi dit deur 'n lap",
+          "c": "Kook die water"
+        },
+        "hint": "Wat doen ons laaste?",
+        "why": "Laat eers die modder sak, gooi dan die water bo deur 'n skoon lap, en kook dit dan om kieme dood te maak."
+      },
+      "answer": ["a", "b", "c"]
     }
   ]
 }
