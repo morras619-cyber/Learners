@@ -723,3 +723,35 @@ they are next relied on.
 - Limitations:
   - v4.5 is not described as complete or commercially ready until these defects are resolved;
   - no expenditure and no public deployment.
+
+### FD-0068 · Learning Science Research Programme
+
+- Date: 22 December 2026 · Category: education · Status: Approved, permanent programme
+- Decision:
+  - Wraggies' ultimate objective is genuine, measurable and lasting improvement in children's
+    education across every applicable CAPS subject in Grades 1–7, in English and Afrikaans.
+  - Helping a struggling child move, for example, from 50% towards 80–90% is an educational
+    ambition, not a guaranteed outcome or a marketing claim.
+  - ChatGPT leads a permanent Learning Science Research Programme, covering all subjects:
+    developmental and educational psychology, cognitive science, motivation, emotional
+    wellbeing, instructional methodology, subject pedagogy, language development, memory,
+    adaptive learning and assessment.
+- How:
+  - Research builds on the existing Pedagogical Framework, Educational Brain, Master Teaching
+    Library and skill maps. No competing intelligence system is set up.
+  - Research is critically evaluated, documented, traceable and independently reviewed.
+  - Relevant findings become specific educational requirements, intervention specifications and
+    measurable validation criteria.
+  - Roles:
+    - Claude implements.
+    - ChatGPT investigates educational principles and reviews proposed behaviour.
+    - Astra supports visual teaching.
+    - The founder approves significant educational and product decisions.
+  - Linked to #43 (Brain evaluation) and #51 (v4.5 corrections).
+- Limitations:
+  - The Brain adapts to each learner over time. Any collective improvement drawn from learner
+    outcomes must preserve children's privacy and be reviewed and validated before activation.
+  - Existing child-safety, evidence, marking, mastery and retention safeguards are kept.
+  - Proprietary research and confidential specifications stay private while the repository is
+    public.
+  - No expenditure, no collection of real-child data and no commercial deployment.
