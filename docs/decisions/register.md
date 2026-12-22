@@ -757,3 +757,29 @@ they are next relied on.
     (founder, 22 December 2026). ChatGPT maintains it; GitHub Actions stay disabled there; nothing
     confidential is copied into this public repository. Public issues link to it by name only.
   - No expenditure, no collection of real-child data and no commercial deployment.
+
+### FD-0069 · v4.3 stays the stable default; cross-version educational regression standard
+
+- Date: 22 December 2026 · Category: education and release · Status: Approved. Amends FD-0067,
+  decision 1.
+- Context: the four guided-journey safeguard tests also fail under v4.4. With drafts off and the
+  founder approval batch applied, children can reach the failing Grade 6 fraction journeys.
+- Decisions:
+  1. Both v4.4 and v4.5 are off by default. v4.3 stays the stable default, subject to full
+     verification under the actual default configuration.
+  2. Both newer engines are available only for controlled synthetic testing. Real children are
+     never exposed to the unresolved safeguard defects.
+  3. The six safe corrections under #10 go ahead.
+  4. #51 covers the safeguard regressions in both v4.4 and v4.5. It first investigates their
+     shared causes, then decides whether separate corrections are needed.
+  5. The failing tests are preserved. The comparative results for Lerato, Marike, Thando and Sipho
+     across v4.3, v4.4 and v4.5 are recorded, with drafts off and the appropriate approvals
+     applied.
+  6. A permanent cross-version educational regression standard is established, so a future Brain
+     version cannot silently lose a previously approved educational behaviour.
+  7. #51 is connected to #52 (Learning Science Research Programme) and #43 (independent Brain
+     evaluation). ChatGPT reviews the proposed educational behaviour before it is implemented.
+  8. Neither newer engine is switched on by default until the required safeguards pass, the
+     educational behaviour has been independently reviewed, and the founder has approved
+     activation.
+- Limitations: no weakening of tests, no expenditure, no public deployment.
