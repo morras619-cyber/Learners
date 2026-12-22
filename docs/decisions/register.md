@@ -660,3 +660,66 @@ they are next relied on.
 - How: `.github/workflows/project-sync.yml`, environment `project-sync`, one classic token with
   only the `project` scope, created and saved by the founder (`docs/founder/project-board.md`).
 - Limitations: no paid service; Claude never sees the token.
+
+### FD-0066 · Measured progress and status reporting on the board
+
+- Date: 22 December 2026 · Category: process · Status: Approved, starts after the first
+  integration milestone and a successful board sync (#40)
+- Decision: the proposal in issue #40 (22 December 2026) is approved, with four additions from the founder:
+  - Parent milestone completion is shown separately from progress inside a single assignment.
+  - Long-running tests or processes are flagged during active development against their expected
+    run times, without waiting for the three-day inactivity threshold.
+  - A reopened issue lowers its parent's progress again.
+  - The expanded sync workflow gets an independent review, especially its handling of issue text
+    that users can edit and of confidential information.
+- How:
+  - Parent completion is GitHub's own count of closed sub-issues. An issue is closed only when the
+    evidence for its "Done when" line is posted on it.
+  - Progress inside an assignment comes from its own checklist of verified steps.
+  - Each open issue has one status block: Now, Last meaningful update, Blocked by, Next action. The
+    existing sync copies it to the board.
+  - Test reports use the shard runner's results (#18).
+  - Claude, Astra and ChatGPT follow the same standard.
+- Limitations:
+  - The existing board and workflow only; no paid service.
+  - No confidential commercial details in public issues.
+  - Required checks are never dropped automatically.
+
+### FD-0067 · Engine v4.5 off by default until its safeguards are corrected
+
+- Date: 22 December 2026 · Category: education and release · Status: Approved
+- Context: the independent reviews of the 22 database failures (rc/oneapp,
+  `docs/review/oneapp-db-failures-review-2026-12-22.md`).
+- Decisions:
+  1. v4.5 stays off by default in production, and v4.4 stays on. v4.5 remains available for
+     controlled synthetic testing on the preview. Correcting and verifying v4.5 is P1 — Critical
+     and a mandatory release requirement.
+  2. The six independently reviewed safe corrections go ahead.
+  3. Safeguards #5 and #6:
+     - Where the evidence identifies missing foundational knowledge, teach that knowledge first
+       and reassess the original skill before asking for a grown-up.
+     - Success on an easier prerequisite never counts as improvement in the target skill, and
+       never overrides the approved bad-day stopping safeguard.
+  4. The approved 14-day rest applies to every teaching journey type that targets the same skill.
+  5. After the rest:
+     - the same unsuccessful teaching cycle does not restart automatically;
+     - learning in other topics continues;
+     - the parent gets a gentle reminder, and the child gets an optional, low-pressure
+       reassessment;
+     - a child is never blocked indefinitely because a parent has not responded.
+
+     This behaviour is specified and independently reviewed before it is built.
+
+  6. Skill-gap teaching and teaching for a specific misconception are both kept. The Brain chooses
+     the most appropriate approved intervention from the evidence. Neither replaces the other
+     automatically.
+  7. The parent's gentle heads-up stays. Early awareness is kept separate from a request for
+     grown-up help, and every message is supported by evidence.
+  8. The 7- and 21-day memory checks, marking, mastery and the independent evidence requirements
+     are unchanged.
+- Verification:
+  - regression tests for the affected learner journeys;
+  - an independent review of the educational behaviour before v4.5 is switched on by default.
+- Limitations:
+  - v4.5 is not described as complete or commercially ready until these defects are resolved;
+  - no expenditure and no public deployment.
