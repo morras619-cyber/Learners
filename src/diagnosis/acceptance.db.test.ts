@@ -93,7 +93,9 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
 
     const mine = await parentDiagnosis(db, parent.id, child.id, at(day(11, 30)));
     // The fractions topic of the parent's report (other Grade 6 topics are listed, unanswered).
-    const fractions = mine.topics.find((t) => t.topic.id === topicId)!;
+    const found = mine.topics.find((t) => t.topic.id === topicId);
+    expect(found).toBeDefined();
+    const fractions = found!;
     const equiv = equivOf(fractions);
     expect(equiv.word).toBe("learnt");
     expect(equiv.laterRecheck).toMatchObject({ answered: 3, right: 2, outcome: "learnt" });

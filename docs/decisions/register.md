@@ -561,3 +561,102 @@ and the resolved open questions below 200) remain in their sources:
 [open questions](../open-questions.md) and the
 [archived project status](../archive/project-status-history-2026-12-22.md). Add them here when
 they are next relied on.
+
+### FD-0063 · Repository labels are the authoritative task record
+
+- Date: 22 December 2026 · Category: process · Status: Approved, in effect
+- Decision: "I approve the project management structure and issue organisation. For now, use the
+  repository labels as the authoritative task status, owner, priority and workstream records. I do
+  not want to maintain duplicate task information manually. Do not introduce a new access token
+  yet. Prepare a secure, least-privilege synchronisation proposal if it becomes necessary."
+- How: labels `status:`, `owner:`, `workstream:`, `priority:` on each issue; documents link to
+  live label views instead of copying them (`docs/founder/project-board.md`). Astra follows the
+  same procedure.
+- Limitations: no token, no new workflow, no paid service.
+
+### FD-0064 · Adaptive Topic Progression
+
+- Date: 22 December 2026 · Category: educational · Status: Approved, being prepared (issue #38)
+- Decision: "The tutor must not remain indefinitely attached to the topic of the child's most
+  recent check-up. I want the Educational Brain to balance current classroom learning, individual
+  difficulties, curriculum progression and retention."
+  1. "When a parent changes 'What I'm doing in class now', prioritise the new classroom topic when
+     planning the child's next suitable learning activity."
+  2. "Do not interrupt an active lesson unnecessarily."
+  3. "Preserve all unresolved difficulties, existing teaching journeys, learning evidence and
+     scheduled retention checks from previous topics."
+  4. "When a child completes a topic, progress towards the next appropriate CAPS/ATP-aligned
+     objective, subject to prerequisite knowledge and classroom pacing."
+  5. "Where prerequisite knowledge is missing, provide targeted teaching before progressing."
+  6. "Avoid repetitive teaching when sufficient independent evidence already demonstrates
+     understanding."
+  7. "Do not interpret a topic change or lesson completion as evidence of mastery."
+  8. "Ensure the welcome screen, tutor, Today's Mission and learning recommendations use the same
+     authoritative topic-planning logic."
+  9. "Preserve parent and learner control over ordinary subject and topic selection."
+  10. "Reuse the existing Educational Brain. Do not introduce a competing scheduling or
+      recommendation engine."
+- Refinements approved on 22 December 2026 (after the architecture plan on issue #38):
+  - **Pacing.** "Automatic curriculum progression should remain within the current classroom term
+    by default." After sufficient independent understanding, the child moves to the next authorised
+    objective within that term. When the term's content is done, the child gets "meaningful
+    application, transfer, revision and challenging activities rather than unnecessary
+    repetition". Optional learning ahead is allowed "where prerequisite knowledge and curriculum
+    authorisation support it", and must not replace the parent's classroom topic. "Never confuse
+    advancing through content with demonstrated mastery."
+  - **Cross-topic prerequisites.** Keep the verified within-topic look-back. "Do not activate
+    unchecked AI-proposed prerequisite relationships." Verify the existing map progressively
+    against official sources, mathematical reasoning and educational review, starting with
+    counting, place value, the four operations, fractions, decimals and percentages. "Distinguish
+    curriculum sequencing from genuine prerequisite dependency." Where uncertain, make no
+    definitive diagnosis and do not block progression. Reuse the existing skill map; there is no
+    second prerequisite system, and this work must not block #38.
+  - **Today's Mission.** "Approved: move Today's Mission to the authoritative independent-evidence
+    record used by the Educational Brain." Historical records are kept, but older mastery values
+    never override the evidence rules, and missing evidence is shown as uncertainty.
+  - **Adaptive priority, not a rigid queue.** Unfinished journeys and retention checks are kept,
+    balanced against classroom learning, outstanding difficulties, urgency, prerequisites,
+    independent understanding, engagement and workload, and learner choice. An overdue
+    retention check stays outstanding until resolved, but several overdue checks "must not
+    indefinitely prevent access to current classroom learning". "Do not force a child to resume
+    an unfinished activity before allowing ordinary subject or topic selection." The four
+    surfaces share one planning logic, though their recommendations may differ by purpose.
+  - **Verification scenarios:** rapid progress through a term; learning ahead; missing
+    prerequisite; several overdue retention checks; parent changes the class topic; child chooses
+    another subject; older mastery conflicting with newer independent evidence; return after a
+    long absence.
+- Second refinement, 22 December 2026 (supersedes the pacing point above where they differ): "The
+  official academic term must serve as a default curriculum recommendation, not a hard
+  restriction."
+  - Wraggies keeps four things apart: the official calendar term; the recommended curriculum
+    sequence; the child's actual classroom topic; and the child's individual learning needs.
+  - Parents and learners may select approved topics from any of the four terms in the child's
+    grade. An explicitly selected classroom topic takes priority even when its curriculum term
+    differs from the calendar term.
+  - "Do not classify a child as ahead or behind solely because their school follows a different
+    sequence."
+  - The official grade and term classifications of all content are kept. Curriculum authorisation,
+    content approval and educational safeguards are never bypassed.
+  - Unresolved difficulties, prerequisite teaching and retention checks carry across term
+    boundaries.
+  - A new calendar term never overrides the parent's classroom selection. Parents can return to
+    automatic recommendations at any time. Topic selection stays simple and per subject, and
+    reuses the existing classroom topic selector.
+  - Tests: schools covering earlier-term content, schools covering later-term content, different
+    pacing between subjects, and transitions between terms.
+  - Principle: "Wraggies adapts to the child and their classroom, rather than forcing the child to
+    adapt to our calendar."
+- Principle: "identify early, teach immediately, verify carefully and continue adapting."
+- Limitations: does not block #9, #10 or the permanent preview. No change to scoring, evidence
+  thresholds, parent wording or frozen files.
+
+### FD-0065 · Automatic label-to-board synchronisation
+
+- Date: 22 December 2026 · Category: process · Status: Approved, being prepared
+- Decision: "Please prioritise the secure, cost-free automatic synchronisation between repository
+  labels and the GitHub Project fields. ... Labels remain the authoritative source of truth. Use
+  the minimum required permissions, protect the credentials, prevent unnecessary workflow
+  executions and ensure untrusted pull requests cannot access the token."
+- How: `.github/workflows/project-sync.yml`, environment `project-sync`, one classic token with
+  only the `project` scope, created and saved by the founder (`docs/founder/project-board.md`).
+- Limitations: no paid service; Claude never sees the token.

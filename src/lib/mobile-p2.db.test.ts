@@ -794,7 +794,9 @@ describe("parent insights adapter (no phone route until parent sign-in, D2)", ()
     const mine = await parentLearningInsights(db, kid.parentId, kid.childId, opts);
     expect(mine).toMatchObject({ version: 1, child: { id: kid.childId, gradeNumber: 6 } });
     // The fractions check-up the child answered (other Grade 6 topics are listed too, unanswered).
-    const fr = mine!.checkups.find((c) => c.topicId === skill.topicId)!;
+    const found = mine!.checkups.find((c) => c.topicId === skill.topicId);
+    expect(found).toBeDefined();
+    const fr = found!;
     expect(fr.topicId).toBe(skill.topicId);
     // How thin the evidence is, "not sure yet" answers, and the next steps, as the website shows.
     expect(fr.notSure).toEqual(expect.any(Number));

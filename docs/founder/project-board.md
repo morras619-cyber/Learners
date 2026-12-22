@@ -1,0 +1,104 @@
+# Project board register (22 December 2026)
+
+GitHub is the central project management system (founder, 22 December 2026). All work is one issue
+in this repository, on the private project
+[**Wraggies Product Development**](https://github.com/users/morras619-cyber/projects/1/views/1).
+
+## How fields are kept
+
+GitHub refuses project changes from Claude's environment, so Claude cannot set the board's own
+fields. The four fields are mirrored as **repository labels**, which Claude keeps current:
+`status: …`, `owner: …`, `workstream: …`, `priority: …`, with exactly your field values. Each
+issue carries one label of each kind. The labels are the source of truth until the fields are
+synchronised (below). On the board, add the **Labels** column to any view to see them. Nobody fills in the board's own
+fields by hand.
+
+Rules:
+
+- **Integrated** means verified and available in the unified app through normal navigation, not
+  merely merged. Claude closes an issue only when it is Integrated.
+- **Founder Approval** items are decisions only you can make. **Blocked** names what it waits for.
+- One parent issue per workstream; sub-issues for real deliverables; no duplicates. Each issue
+  states its scope, "done when", verification and dependencies.
+- No prices, contracts, quotes or other confidential business information in issues (the
+  repository is public). Business details are private draft items on the board, under #37 in name
+  only.
+
+## Workstream parents
+
+| Workstream                                                   | Parent |
+| ------------------------------------------------------------ | ------ |
+| Application Development (one unified app, permanent preview) | #2     |
+| Design and Graphics                                          | #4     |
+| Repository and Governance                                    | #5     |
+| Educational Intelligence                                     | #6     |
+| Curriculum and Content                                       | #7     |
+| Infrastructure and Security (release before real families)   | #8     |
+| Business and Commercial                                      | #37    |
+
+## Register
+
+The labels are authoritative (founder, 22 December 2026, FD-0063); this file deliberately does not
+copy them. Live views:
+
+- [All open work, by label](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22status%3A+In+Progress%22%2C%22status%3A+Ready%22%2C%22status%3A+Blocked%22%2C%22status%3A+Founder+Approval%22%2C%22status%3A+Backlog%22%2C%22status%3A+In+Review%22)
+- [Waiting for the founder](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22status%3A+Founder+Approval%22)
+- [Blocked](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22status%3A+Blocked%22)
+- [Astra](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22owner%3A+Astra%22)
+
+Each issue names its parent and dependencies in its description.
+
+## Automatic board sync (founder, 22 December 2026, FD-0065)
+
+The workflow `.github/workflows/project-sync.yml` copies the four label families onto the board's
+fields. Labels stay authoritative. The logic is in `scripts/github/project-sync.mjs` and is tested
+in `scripts/github/project-sync.test.ts`.
+
+- **When it runs:** when someone adds or removes a `status:`, `owner:`, `workstream:` or
+  `priority:` label on an issue, and when you start it by hand. Any other label, a pull request,
+  a comment or a push does not start it. Each run takes a few seconds and costs nothing (Actions
+  minutes are free on a public repository).
+- **What it changes:** only the four board fields of that issue. It adds the issue to the board if
+  it is missing. A removed Owner, Workstream or Priority label clears that field; Status keeps its
+  value. Two labels of one kind are reported, never guessed.
+- **Protection:**
+  - The built-in workflow token has no permissions.
+  - The project token is an environment secret, usable only by runs from `integration`.
+  - Forks and pull requests cannot start it. The checkout keeps no credentials.
+  - Issue text is never read and nothing prints the token.
+  - Every action is pinned to a full commit.
+- **When it starts working:** GitHub runs issue-triggered workflows only from the default branch.
+  So it works once the workflow is on `integration` (first pull request, #11) and `integration`
+  is the default branch (#14).
+
+### Your steps (about 10 minutes, once)
+
+1. **Create the token.**
+   1. GitHub, your picture → **Settings** → **Developer settings** → **Personal access tokens** →
+      **Tokens (classic)** → **Generate new token (classic)**.
+   2. Note: `Wraggies project sync`. Expiration: **90 days**.
+   3. Tick **only `project`**, nothing else.
+   4. **Generate token**, then copy it. GitHub shows it once.
+
+   Why classic: GitHub's newer fine-grained tokens do not reach a personal account's project
+   boards. The `project` scope reaches project boards only, not code, issues' settings or other
+   repositories. If GitHub's fine-grained token page ever offers a **Projects** permission for
+   your account, use that instead with Read and write.
+
+2. **Create the protected environment.**
+   1. Repository **Settings** → **Environments** → **New environment**, name `project-sync`.
+   2. **Deployment branches and tags** → **Selected branches and tags** → add `integration`.
+   3. Leave **Required reviewers** off, otherwise every run waits for you.
+3. **Save the token there, not as a repository secret.** In the `project-sync` environment →
+   **Environment secrets** → **Add secret**, name `PROJECT_SYNC_TOKEN`, paste the token, then
+   **Add secret**. Never paste it anywhere else, including chat. Then close the page that showed
+   it.
+4. **After integration is the default branch** (Claude will tell you):
+   1. **Actions** → **Project board sync** → **Run workflow**, tick **Only report what would
+      change**, then **Run workflow**. The log lists each issue and what would be set, never the
+      token.
+   2. Run it again without the tick. This is the initial sync of every issue; after that, label
+      changes sync by themselves.
+5. **Every 90 days:** generate a new token the same way, replace the secret, and delete the old
+   token (Settings → Developer settings → Tokens (classic) → Delete). If a token may have leaked,
+   delete it at once; the sync simply stops until a new one is saved.
