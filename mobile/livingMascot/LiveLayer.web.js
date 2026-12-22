@@ -1,6 +1,9 @@
-// A1: the web renderer for Astra's A1.12 living mascot. It draws her approved Canvas rigs
-// (adapters.js, copied unchanged) over the still pose, timed and permitted only by her
-// controller (controller.js, copied unchanged). Native apps use LiveLayer.js (still poses).
+// A1: the web renderer for Astra's living mascot, now her founder-approved A1.15 motion (task
+// 365). It draws her rigs (adapters.js, copied unchanged) over the still pose, timed and
+// permitted only by her controller (controller.js, unchanged since A1.12) through her A1.15
+// createMotion, which adds the damped jaw: the painted mouth stays whenever no real voice is
+// playing for the current cue. Native apps use LiveLayer.js (still poses). Mounted only while
+// LIVING_LAYER_ON (mobile/LivingMascot.js) is on: it stays off until the founder approves.
 //
 // What it guarantees (A1.12 README and the A1 brief):
 //   - It moves only for a current authorised cue. A new cue, a cleared cue, unmounting, the page
@@ -17,7 +20,7 @@ import React, { useEffect, useRef } from "react";
 import { getAssetByID } from "react-native-web/dist/modules/AssetRegistry";
 
 const LivingTeacher = require("./controller.js");
-const { adapters, names, library } = require("./adapters.js");
+const { adapters, names, createMotion } = require("./adapters.js");
 const { cueKey } = require("./cue.cjs");
 
 /** Longest a cue may keep drawing for its narration after the gesture ends (ms). */
@@ -75,8 +78,7 @@ export default function LiveLayer({ cue, art, box, reducedMotion, muted, narrati
     // One controller per cue: clearing cancels the frame timer and brings the still pose back.
     // The layer is wiped two frames later, once the still is on screen again, so there is never
     // a frame with no teacher. `onDrawing` is the host's state setter (stable).
-    const E = LivingTeacher.create(
-      library,
+    const E = createMotion(
       () => {
         cancelAnimationFrame(raf);
         onDrawing?.(false);
@@ -88,7 +90,6 @@ export default function LiveLayer({ cue, art, box, reducedMotion, muted, narrati
           });
         });
       },
-      adapters,
     );
     let ticket = E.begin(cue);
     if (!ticket) return undefined;

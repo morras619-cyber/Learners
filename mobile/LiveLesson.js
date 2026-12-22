@@ -13,6 +13,8 @@ import FractionExplorer from "./FractionExplorer";
  * reads to the end and taps "I've finished"; only then is the lesson recorded (onDone).
  * P0.1: a step with a fraction strip or dots picture adds the hands-on Fraction Explorer (split
  * the parts, colour rows). It only shows; nothing the child does there is marked or stored.
+ * Only where the server says the lesson is a fractions lesson (`explore`): D3's rows of dots
+ * (3 x 4) and the other skill-gap lessons are not fractions, as on the website.
  */
 export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose }) {
   const t = (en, af) => (lang ? af : en);
@@ -55,7 +57,7 @@ export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose 
             {(step.visual || step.visualText) && (
               <PracticeVisual visual={step.visual} description={step.visualText} lang={lang} />
             )}
-            {step.visual && (
+            {step.visual && lesson.explore === true && (
               <FractionExplorer
                 key={index + ":" + lang}
                 visual={step.visual}

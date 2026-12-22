@@ -3,15 +3,34 @@
     "name": "Learners",
     "slug": "learners",
     "version": "0.1.0",
+    "icon": "./assets/app/icon.png",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "android": {
-      "package": "za.co.learners.mobile"
+      "package": "za.co.learners.mobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app/icon.png",
+        "backgroundColor": "#105B56"
+      }
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "buildNumber": "1"
     },
-    "plugins": ["expo-font", "expo-secure-store"],
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/brand/Wraggies-Hero-Logo.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFF7E6"
+        }
+      ]
+    ],
     "owner": "morras619s-team",
     "extra": {
       "eas": {

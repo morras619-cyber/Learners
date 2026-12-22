@@ -27,6 +27,7 @@ import {
   completeLesson,
   openLesson,
   dxView,
+  recordCheckupReason,
   lessonFor,
   mixUpText,
   startCheckup,
@@ -40,11 +41,13 @@ import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/re
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
+import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
 import { checkupFocus } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
+import fractionsFile from "../../data/diagnostics/grade6_fractions.json";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 
 const VERSION = 1;
@@ -369,7 +372,14 @@ export async function mobileCheckupAnswer(request: Request, ctx: Params<"session
   const now = await dxView(db, learner.id, sessionId);
   if (!now) return notFound();
   if (now.help && input.data.index !== now.index) return refused("help_open");
-  const r = await submitDx(db, learner.id, { sessionId, ...input.data }, opts);
+  // Decision 271, as the website (src/app/kids/checkup/actions.ts): the engine may ask "How did
+  // you choose your answer?" after a check-up answer is marked (never in practice).
+  const r = await submitDx(
+    db,
+    learner.id,
+    { sessionId, ...input.data },
+    { ...opts, offerReason: true },
+  );
   if (r.ok) {
     const sticker = r.finished ? await awardSticker(db, learner, sessionId, opts) : null;
     return mobileJson({
@@ -380,6 +390,8 @@ export async function mobileCheckupAnswer(request: Request, ctx: Params<"session
       help: helpForPhone(r.help, language),
       xp: r.xp ?? null,
       sticker,
+      // The reason question's words and choices, or null. Never says right or wrong.
+      reasonAsk: ("reasonAsk" in r && r.reasonAsk) || null,
     });
   }
   if (r.reason === "already_answered" || r.reason === "not_found") {
@@ -428,14 +440,56 @@ export async function mobileCheckupHelp(request: Request, ctx: Params<"sessionId
   });
 }
 
+const Reason = z
+  .object({
+    index: z.number().int().min(0).max(100),
+    // A code from the fixed list, or null for Skip. Never free text.
+    code: z.enum(Object.keys(REASON_IDEAS) as [ReasonCode, ...ReasonCode[]]).nullable(),
+  })
+  .strict();
+const REASON_STATUS: Record<string, number> = {
+  not_found: 404,
+  not_asked: 409,
+  already_given: 409,
+  busy: 409,
+  bad_choice: 422,
+};
+
+/**
+ * POST checkups/{sessionId}/reason {index, code}: the reason the child chose for a check-up
+ * answer the engine asked about (decision 271), or Skip (code null: nothing is stored). Only
+ * this child's check-up, only a question that was asked about, once, and only a choice offered.
+ * Observation only: the answer, its mark and the evidence stay exactly as they were.
+ */
+export async function mobileCheckupReason(request: Request, ctx: Params<"sessionId">) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await uuidParam(ctx, "sessionId");
+  if (!sessionId) return notFound();
+  const input = Reason.safeParse(await mobileBody(request));
+  if (!input.success) return invalid();
+  const r = await recordCheckupReason(getDb(), auth.session.learner.id, {
+    sessionId,
+    ...input.data,
+  });
+  if (!r.ok) return mobileJson({ error: r.reason }, REASON_STATUS[r.reason] ?? 400);
+  return mobileJson({ version: VERSION, saved: input.data.code !== null });
+}
+
 /** A lesson for the phone: each step's picture described in words too. */
 export function lessonForPhone(
   lesson: NonNullable<Awaited<ReturnType<typeof lessonFor>>>,
   language: string,
+  explore = false,
 ) {
   const m = messagesFor(lesson.english ? "en" : language);
   return {
     skillId: lesson.skillId,
+    /**
+     * The phone's hands-on fraction explorer (P0.1) belongs to the Grade 6 fractions lessons
+     * only: a dots picture in another lesson (D3's rows of dots for 3 x 4) is not a fraction.
+     */
+    explore,
     topicId: lesson.topicId,
     title: lesson.title,
     explanation: lesson.explanation,
@@ -448,6 +502,17 @@ export function lessonForPhone(
       visualText: s.visual ? describeVisual(s.visual, m) : null,
     })),
   };
+}
+
+const FRACTION_SKILLS = new Set(fractionsFile.skills.map((s) => s.code));
+
+/** Does this lesson's skill come from the Grade 6 fractions check-up (the explorer's lessons)? */
+export async function fractionsLesson(db: Db, skillId: string) {
+  const row = await db.diagnosticSkill.findUnique({
+    where: { id: skillId },
+    select: { code: true },
+  });
+  return !!row && FRACTION_SKILLS.has(row.code);
 }
 
 /** GET lessons/{skillId}?way=1|2: a skill's lesson ("way=2" is "Learn it another way"). */
@@ -471,7 +536,10 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
     allowDraftContent: getConfig().allowDraftContent,
     explanation: way,
   });
-  return mobileJson({ version: VERSION, ...lessonForPhone(lesson, learner.language) });
+  return mobileJson({
+    version: VERSION,
+    ...lessonForPhone(lesson, learner.language, await fractionsLesson(db, skillId)),
+  });
 }
 
 /** POST lessons/{skillId}/complete {explanation}: the child read the lesson to the end. */

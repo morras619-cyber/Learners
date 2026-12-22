@@ -196,3 +196,25 @@ reviewed separately:
 - **"Animal buddy comes alive"** moods on the web child screens (`Buddy.tsx`, Stage 8 and 37b).
   - These are not care progression, but they overlap with the living mascot and should be
     reconciled with Astra's library.
+
+## A1.15: founder-approved motion (task 365, 22 December 2026)
+
+Astra's A1.15 package (`wraggies-v3-mobile` at f17472b, founder-approved motion for ten teachers
+and six poses) is brought in, code only:
+
+- `docs/design/intelligent-teaching/A1.15/`: her README, SHA256SUMS and the code files (adapters,
+  controller, build, landmarks, face, lion, runtime, skeleton, library, verify), all matching her
+  checksums. Left on her branch: `Class.mp4` (9 MB), `Review.html` (5 MB) and the 60 pose
+  paintings, which are byte-identical to the ones already in `mobile/assets/mascots/poses/`.
+- `mobile/livingMascot/adapters.js`: her A1.15 rigs, unchanged apart from the same 2-line header.
+  `controller.js` is unchanged (identical in A1.12 and A1.15).
+- `mobile/livingMascot/LiveLayer.web.js` now uses her A1.15 `createMotion`, which adds the damped
+  jaw: with no real voice for the current cue (silent, muted, another cue, cancelled) the rig
+  draws the painted mouth, which is item 1 of the mouth brief above. The canvas (880 × 840) and
+  the cue, narration and cancelling rules are unchanged.
+- **`LIVING_LAYER_ON` stays `false`.** A1.15 has not been checked on a phone; her README lists the
+  device checks still needed (blink edges, glasses, teeth, trunk, beaks, hand joins, desk contact,
+  real narration, Safari and Android, context loss, frame pacing). Native apps still show the
+  still poses (no native renderer).
+- Tests: `scripts/review/a1-living-mascot.test.ts` (her checksums and verify script, byte identity,
+  the 60 paintings, the damped jaw keeping the painted mouth when silent, the layer staying off).
