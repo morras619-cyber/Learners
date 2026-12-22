@@ -1,0 +1,286 @@
+[
+  {
+    "page": "fixtures/EN-0.jpg",
+    "expected": [
+      "1. Calculate 24 + 17",
+      "2. 82 - 39",
+      "3. 12 × 4",
+      "4. 64 ÷ 8"
+    ],
+    "actual": [
+      "1. Calculate 24 + 17",
+      "2. 82 -39",
+      "3. 12x4",
+      "4. 64 ÷8"
+    ],
+    "chars": 35,
+    "edits": 0,
+    "count": 1,
+    "expressions": 4,
+    "exact": 4,
+    "tasks": [
+      "add",
+      "sub",
+      "mul",
+      "div"
+    ],
+    "detected": [
+      "add",
+      "sub",
+      "mul",
+      "div"
+    ]
+  },
+  {
+    "page": "fixtures/AF-1.jpg",
+    "expected": [
+      "1) Bereken 36 + 42",
+      "2) 5,2 + 3,7",
+      "3) 1/4 van 24"
+    ],
+    "actual": [
+      "1) Bereken 36 + 42",
+      "2) 5,2 + 3,7",
+      "3) 1/4 van 24"
+    ],
+    "chars": 33,
+    "edits": 0,
+    "count": 1,
+    "expressions": 3,
+    "exact": 3,
+    "tasks": [
+      "add",
+      "add",
+      "of"
+    ],
+    "detected": [
+      "add",
+      "add",
+      "of"
+    ]
+  },
+  {
+    "page": "fixtures/EN-2.jpg",
+    "expected": [
+      "1. What is 7.5 + 2.3?",
+      "2. 1/3 + 1/6",
+      "3. 2/5 of 30"
+    ],
+    "actual": [
+      "1. What is 7.5 + 2.3?",
+      "2. 1/3+1/6",
+      "3. 2/5 of 30"
+    ],
+    "chars": 34,
+    "edits": 0,
+    "count": 1,
+    "expressions": 3,
+    "exact": 3,
+    "tasks": [
+      "add",
+      "fractionAdd",
+      "of"
+    ],
+    "detected": [
+      "add",
+      "fractionAdd",
+      "of"
+    ]
+  },
+  {
+    "page": "fixtures/AF-3.jpg",
+    "expected": [
+      "1. 4 sakke met 6 appels elk. Hoeveel appels altesaam?",
+      "2. 42 + 36"
+    ],
+    "actual": [
+      "1. 4 sakke met 6 appels elk. Hoeveel appels altesaam?",
+      "2. 42 + 36"
+    ],
+    "chars": 51,
+    "edits": 0,
+    "count": 1,
+    "expressions": 1,
+    "exact": 1,
+    "tasks": [
+      "groups",
+      "add"
+    ],
+    "detected": [
+      "groups",
+      "add"
+    ]
+  },
+  {
+    "page": "fixtures/EN-4.jpg",
+    "expected": [
+      "1. 3 bags with 5 apples each. How many apples altogether?",
+      "2. 1/8 + 3/8"
+    ],
+    "actual": [
+      "1. 3 bags with 5 apples each. How many apples altogether?",
+      "2. 1/8 + 3/8"
+    ],
+    "chars": 56,
+    "edits": 0,
+    "count": 1,
+    "expressions": 1,
+    "exact": 1,
+    "tasks": [
+      "groups",
+      "fractionAdd"
+    ],
+    "detected": [
+      "groups",
+      "fractionAdd"
+    ]
+  },
+  {
+    "page": "fixtures/AF-5.jpg",
+    "expected": [
+      "1. 46 - 19",
+      "2. 35 ÷ 5",
+      "3. 3 × 8",
+      "4. 0,25 + 0,5"
+    ],
+    "actual": [
+      "1.46 - 19",
+      "2. 35÷5",
+      "3. 3x8",
+      "4. 0,25 + 0,5"
+    ],
+    "chars": 28,
+    "edits": 0,
+    "count": 1,
+    "expressions": 4,
+    "exact": 3,
+    "tasks": [
+      "sub",
+      "div",
+      "mul",
+      "add"
+    ],
+    "detected": [
+      "sub",
+      "div",
+      "mul",
+      "add"
+    ]
+  },
+  {
+    "page": "fixtures/EN-6.jpg",
+    "expected": [
+      "1) 238 + 159",
+      "2) 75 ÷ 3",
+      "3) 5/8 - 1/8",
+      "4) 26.4 + 0.9"
+    ],
+    "actual": [
+      "1) 238 + 159",
+      "2) 75÷ 3",
+      "3) 5/8 - 1/8",
+      "4)26.4+0.9"
+    ],
+    "chars": 34,
+    "edits": 0,
+    "count": 1,
+    "expressions": 4,
+    "exact": 4,
+    "tasks": [
+      "add",
+      "div",
+      "fractionSub",
+      "add"
+    ],
+    "detected": [
+      "add",
+      "div",
+      "fractionSub",
+      "add"
+    ]
+  },
+  {
+    "page": "fixtures/AF-7.jpg",
+    "expected": [
+      "1. Bereken 8 × 9",
+      "2. 3/4 van 16",
+      "3. 14,7 - 8,9"
+    ],
+    "actual": [
+      "1. Bereken 8 x 9",
+      "2. 3/4 van 16",
+      "3. 14,7-8,9"
+    ],
+    "chars": 32,
+    "edits": 0,
+    "count": 1,
+    "expressions": 3,
+    "exact": 3,
+    "tasks": [
+      "mul",
+      "of",
+      "sub"
+    ],
+    "detected": [
+      "mul",
+      "of",
+      "sub"
+    ]
+  },
+  {
+    "page": "fixtures/EN-8.jpg",
+    "expected": [
+      "1. 6 + 2",
+      "2. 75 - 4",
+      "3. 4 × 6",
+      "4. 42 ÷ 7"
+    ],
+    "actual": [
+      "1. 6+2",
+      "2. 75-4",
+      "3.4%x6",
+      "4. 42 ÷7"
+    ],
+    "chars": 22,
+    "edits": 1,
+    "count": 1,
+    "expressions": 4,
+    "exact": 3,
+    "tasks": [
+      "add",
+      "sub",
+      "mul",
+      "div"
+    ],
+    "detected": [
+      "add",
+      "sub",
+      null,
+      "div"
+    ]
+  },
+  {
+    "page": "fixtures/AF-9.jpg",
+    "expected": [
+      "1) 2 bokse met 6 appels elk. Hoeveel appels altesaam?",
+      "2) Teken ’n driehoek."
+    ],
+    "actual": [
+      "1) 2 bokse met 6 appels elk. Hoeveel appels altesaam?",
+      "2) Teken 'n driehoek."
+    ],
+    "chars": 62,
+    "edits": 1,
+    "count": 1,
+    "expressions": 0,
+    "exact": 0,
+    "tasks": [
+      "groups",
+      null
+    ],
+    "detected": [
+      "groups",
+      null
+    ]
+  }
+]
