@@ -132,7 +132,11 @@ const QUESTION_TEMPLATE_FILES = [
   "data/curriculum/grade7_ems_question_templates.json",
 ];
 /** Check-up content: skills, misconceptions, question kinds and lessons (all draft). */
-export const DIAGNOSTIC_FILES = ["data/diagnostics/grade6_fractions.json"];
+export const DIAGNOSTIC_FILES = [
+  "data/diagnostics/grade6_fractions.json",
+  // D2, Grade 6 decimal fractions (draft; skill-gap teaching only, local and preview).
+  "data/diagnostics/grade6_decimals.json",
+];
 /** Hand-written tap questions, one file per subject and grade (Stage 25; all draft). */
 export const QUESTION_DIR = "data/questions";
 export function questionFiles(dir = QUESTION_DIR) {

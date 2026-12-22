@@ -128,7 +128,8 @@ afterAll(() => db.$disconnect());
 
 describe("check-up content", () => {
   it("is loaded as draft, linked to real ATP objectives, and loading again changes nothing", async () => {
-    expect(await db.diagnosticSkill.count()).toBe(10);
+    // The fractions content (the D2 decimals draft adds its own two skills, tested elsewhere).
+    expect(await db.diagnosticSkill.count({ where: { topic: { code: "G6-T2-05" } } })).toBe(10);
     expect(await db.diagnosticSkill.count({ where: { status: { not: "draft" } } })).toBe(0);
     expect(await db.diagnosticItem.count({ where: { status: { not: "draft" } } })).toBe(0);
     expect(await db.misconception.count({ where: { status: { not: "draft" } } })).toBe(0);
@@ -481,9 +482,12 @@ describe("re-checks: their own question forms, and a re-check a week later (Stag
     );
   const allRecheck = async () =>
     new Set(
-      (await db.diagnosticItem.findMany({ where: { use: "recheck" }, select: { id: true } })).map(
-        (i) => i.id,
-      ),
+      (
+        await db.diagnosticItem.findMany({
+          where: { use: "recheck", skill: { topic: { code: "G6-T2-05" } } },
+          select: { id: true },
+        })
+      ).map((i) => i.id),
     );
 
   /** A child who practised equivalent fractions on day 2 and passed the re-check on day 3. */
@@ -837,8 +841,8 @@ describe("evidence and the parent report", () => {
     });
     await checkup(child.id, day(0), () => "right");
     const mine = await parentDiagnosis(db, parent.id, child.id, DRAFTS);
-    expect(mine.topics).toHaveLength(1);
-    expect(mine.topics[0].topic.code).toBe("G6-T2-05");
+    // Fractions and the D2 decimals draft (not yet checked); no other family's topics.
+    expect(mine.topics.map((t) => t.topic.code)).toEqual(["G6-T2-05", "G6-T2-06"]);
     await expect(parentDiagnosis(db, otherParent.id, child.id, DRAFTS)).rejects.toThrow(
       ChildNotFoundError,
     );

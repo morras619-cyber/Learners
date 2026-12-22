@@ -24,6 +24,10 @@ function picture(v: LessonStep["visual"]): string {
       return `100-square grid, ${v.coloured} coloured`;
     case "pie":
       return `Circle cut into ${v.slices.reduce((s, x) => s + x.parts, 0)} equal parts`;
+    case "placeValue":
+      return `Place-value chart: ${v.numbers.join(" and ")}${v.highlightPlace === undefined ? "" : `, ${v.highlightPlace === 1 ? "tens" : "units"} marked`}`;
+    case "decimalBars":
+      return `Bars of the same whole: ${v.bars.map((b) => b.label).join("; ")}`;
   }
 }
 

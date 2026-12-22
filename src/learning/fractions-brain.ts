@@ -330,7 +330,14 @@ export async function parentFractionsBrain(
   const learner: Learner = child;
   const topics: FractionsBrain[] = [];
   if (BRAIN_GRADES.includes(learner.gradeNumber)) {
-    for (const id of await checkupTopicIds(db, learner, opts.allowDraftContent)) {
+    // Fractions only: other check-up topics (the D2 decimals draft) have no Brain wording yet.
+    const ids = await checkupTopicIds(db, learner, opts.allowDraftContent);
+    const fractions = await db.topic.findMany({
+      where: { id: { in: ids }, code: "G6-T2-05" },
+      select: { id: true },
+    });
+    const keep = new Set(fractions.map((t) => t.id));
+    for (const id of ids.filter((i) => keep.has(i))) {
       const b = await fractionsBrain(db, learner, id, opts);
       if (b) topics.push(b);
     }

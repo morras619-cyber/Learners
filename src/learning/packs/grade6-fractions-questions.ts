@@ -31,13 +31,8 @@
  * docs/review/integration/i3-0-report.md.
  */
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
-import {
-  GENERATORS,
-  generateDx,
-  isGeneratorKey,
-  markDx,
-  type DxQuestion,
-} from "@/diagnosis/generators";
+import { markDx, type DxQuestion } from "@/diagnosis/generators";
+import { generateAny, isAnyGeneratorKey, revealsOf } from "@/diagnosis/registry";
 import type { Messages } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
 import type { EngineAnswer, EngineRequest } from "@/learning/engine/types";
@@ -63,13 +58,21 @@ export type ChosenQuestion = {
 /** Number choices tried per kind before moving to the next kind. */
 const TRIES = 400;
 
-const itemFor = (k: PackQuestionKind) =>
-  diagnostics.items.find(
+/** A question kind as a pack's check-up file lists it (data/diagnostics/*.json). */
+export type PackItem = {
+  skill: string;
+  category: string;
+  generator: string;
+  params: Record<string, unknown>;
+};
+
+const itemFor = (k: PackQuestionKind, items: readonly PackItem[]) =>
+  items.find(
     (it) => it.generator === k.form && it.skill === k.skill && it.category === k.category,
-  ) ?? diagnostics.items.find((it) => it.generator === k.form && it.skill === k.skill);
+  ) ?? items.find((it) => it.generator === k.form && it.skill === k.skill);
 
 const canShow = (form: string, code: string) =>
-  isGeneratorKey(form) && (GENERATORS[form].reveals as readonly string[]).includes(code);
+  isAnyGeneratorKey(form) && (revealsOf(form) as readonly string[]).includes(code);
 
 export const questionKey = (q: DxQuestion) => `${q.type}|${q.prompt}|${q.answer}`;
 /**
@@ -124,16 +127,18 @@ export function chooseQuestion(input: {
   messages: Messages;
   /** Questions the child already met elsewhere (seenKey). Never chosen again. */
   avoid?: ReadonlySet<string>;
+  /** The pack's question kinds (default: the Grade 6 fractions file's). */
+  items?: readonly PackItem[];
 }): ChosenQuestion {
   const { code, asked, seed, messages } = input;
   const seen = new Set(asked.map((a) => a.key));
   const avoid = input.avoid ?? new Set<string>();
   for (const k of kindsFor(code, input.request, asked, input.exampleForm, input.pool)) {
-    const item = itemFor(k);
-    if (!item || !isGeneratorKey(item.generator)) continue;
+    const item = itemFor(k, input.items ?? diagnostics.items);
+    if (!item || !isAnyGeneratorKey(item.generator)) continue;
     const mustShow = code !== null && canShow(item.generator, code);
     for (let t = 0; t < TRIES; t++) {
-      const q = generateDx(item.generator, item.params, seededRng(seed * 1009 + t), messages);
+      const q = generateAny(item.generator, item.params, seededRng(seed * 1009 + t), messages);
       const key = questionKey(q);
       if (seen.has(key) || avoid.has(seenKey(q.prompt, q.answer))) continue;
       const showsMixUp = code !== null && Object.values(q.wrong).includes(code as never);

@@ -288,6 +288,8 @@ export const grade6Fractions: SubjectPack = {
       pool: poolFor(skill, rest.code, rest.request.purpose, stepBackSkill),
       messages: messagesFor(language),
     }),
-  seenKey,
+  // Looked up when called: the questions module imports this one, so a copied value could be
+  // missing if the decimals pack loads first.
+  seenKey: (prompt, answer) => seenKey(prompt, answer),
   answer: (q, raw) => engineAnswer(q as ChosenQuestion, raw),
 };

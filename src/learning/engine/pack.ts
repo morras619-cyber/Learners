@@ -3,9 +3,9 @@
  * engine (policy.ts) never knows the subject; a pack says which skills it covers, which
  * question kinds can check each mix-up, and which rules apply.
  *
- * Only packs listed in ../packs/index.ts exist, and only Grade 6 fractions is implemented and
- * tested. Nothing may claim the engine supports another subject or grade until its pack is
- * built and tested (founder, 10 December 2026).
+ * Only packs listed in ../packs/index.ts exist: Grade 6 fractions, and the Grade 6 decimals
+ * skill-gap pack (D2, draft, engine v4.4 only). Nothing may claim the engine supports another
+ * subject or grade until its pack is built and tested (founder, 10 December 2026).
  */
 import type { EngineRules } from "./rules";
 import type { EngineAnswer, QuestionKind, Purpose } from "./types";

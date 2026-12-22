@@ -20,7 +20,8 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { type ImportOptions, sameJson } from "@/practice/import-templates";
 import type { Visual as PictureData } from "@/practice/visuals";
-import { checkGeneratorParams, GENERATORS, isGeneratorKey, MISCONCEPTIONS } from "./generators";
+import { MISCONCEPTIONS } from "./generators";
+import { checkAnyParams, isAnyGeneratorKey, revealsOf } from "./registry";
 
 const Strips = z.object({
   kind: z.literal("fractionStrips"),
@@ -41,10 +42,27 @@ const Dots = z.object({
   rows: z.number().int().min(1).max(10),
   cols: z.number().int().min(1).max(12),
 });
-/** A 10 by 10 grid with the first `coloured` squares coloured: hundredths and percentages. */
+/** A 10 by 10 grid with the first `coloured` squares coloured: hundredths and percentages.
+ * `byColumn` (decimals, D2): coloured a column (one tenth) at a time, top to bottom, as the
+ * decimal lessons say "one column is one tenth"; otherwise a row at a time. */
 const HundredGrid = z.object({
   kind: z.literal("hundredGrid"),
   coloured: z.number().int().min(0).max(100),
+  byColumn: z.literal(true).optional(),
+});
+/** Decimals of the same whole as bars (D2): each `h` hundredths long, labelled with the decimal
+ * comma. Drawn as the app's existing bars picture, one whole being 10 bar units. */
+const DecimalBars = z.object({
+  kind: z.literal("decimalBars"),
+  bars: z
+    .array(
+      z.object({
+        h: z.number().int().min(0).max(100),
+        label: z.string().regex(/^\d,\d{1,2}$|^[01]$/),
+      }),
+    )
+    .min(1)
+    .max(3),
 });
 /** A round "pizza", cut into equal parts (sharing). */
 const Pie = z.object({
@@ -54,7 +72,14 @@ const Pie = z.object({
     .min(1)
     .max(6),
 });
-const Visual = z.union([Strips, Dots, HundredGrid, Pie]);
+/** Whole numbers in a place-value chart (D2 lesson B: decimals written as hundredths, then
+ * compared like whole numbers), optionally one place marked (0 = units, 1 = tens). */
+const PlaceValue = z.object({
+  kind: z.literal("placeValue"),
+  numbers: z.array(z.number().int().min(0).max(100)).min(1).max(3),
+  highlightPlace: z.union([z.literal(0), z.literal(1)]).optional(),
+});
+const Visual = z.union([Strips, Dots, HundredGrid, Pie, DecimalBars, PlaceValue]);
 
 export const LessonStepSchema = z.object({
   text: z.string().min(5).max(400),
@@ -68,11 +93,15 @@ export type LessonScreen = { text: string; visual?: PictureData };
 export function lessonScreen(step: LessonStep): LessonScreen {
   const v = step.visual;
   if (!v) return { text: step.text };
+  if (v.kind === "decimalBars")
+    return {
+      text: step.text,
+      visual: { kind: "bars", bars: v.bars.map((b) => ({ label: b.label, length: b.h / 10 })) },
+    };
   if (v.kind !== "hundredGrid") return { text: step.text, visual: v };
-  const cells = Array.from({ length: v.coloured }, (_, i): [number, number] => [
-    i % 10,
-    Math.floor(i / 10),
-  ]);
+  const cells = Array.from({ length: v.coloured }, (_, i): [number, number] =>
+    v.byColumn ? [Math.floor(i / 10), i % 10] : [i % 10, Math.floor(i / 10)],
+  );
   return { text: step.text, visual: { kind: "grid", width: 10, height: 10, cells } };
 }
 
@@ -192,12 +221,12 @@ export function checkDiagnosticFile(json: unknown): DiagnosticFile {
     if (!skills.has(item.skill)) throw new DiagnosticImportError(`${where}: unknown skill.`);
     if (seen.has(where)) throw new DiagnosticImportError(`${where}: listed twice.`);
     seen.add(where);
-    if (!isGeneratorKey(item.generator)) {
+    if (!isAnyGeneratorKey(item.generator)) {
       throw new DiagnosticImportError(`${where}: unknown generator.`);
     }
-    const check = checkGeneratorParams(item.generator, item.params);
+    const check = checkAnyParams(item.generator, item.params);
     if (!check.ok) throw new DiagnosticImportError(`${where}: bad settings: ${check.error}`);
-    for (const c of GENERATORS[item.generator].reveals) usedCodes.add(c);
+    for (const c of revealsOf(item.generator)) usedCodes.add(c);
   }
   for (const s of file.skills) {
     const mine = file.items.filter((i) => i.skill === s.code);

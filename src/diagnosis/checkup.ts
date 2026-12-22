@@ -39,7 +39,6 @@ import {
 } from "./progression";
 import {
   GENERATORS,
-  generateDx,
   isGeneratorKey,
   markDx,
   type DxQuestion,
@@ -48,6 +47,7 @@ import {
 import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
 import { shouldAskCheckupReason } from "@/learning/why";
+import { generateAny, isAnyGeneratorKey } from "./registry";
 import {
   checkupReasonChoices,
   planReasons,
@@ -186,7 +186,7 @@ export async function topicContent(db: Db, learner: Learner, topicId: string, al
     .map((s) => ({
       ...s,
       items: s.items.filter(
-        (i) => isGeneratorKey(i.generatorKey) && !isRetiredForm(i.generatorKey),
+        (i) => isAnyGeneratorKey(i.generatorKey) && !isRetiredForm(i.generatorKey),
       ),
     }))
     .filter((s) => s.items.length > 0);
@@ -224,7 +224,7 @@ function makeItem(
     objectiveId: item.objectiveId,
     category: item.category,
     generatorKey: item.generatorKey,
-    q: generateDx(item.generatorKey, item.params, rng, m),
+    q: generateAny(item.generatorKey, item.params, rng, m),
     ...(followUp && { followUp: true as const }),
     ...(laterRecheck && { laterRecheck: true as const }),
   };
