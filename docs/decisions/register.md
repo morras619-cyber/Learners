@@ -625,6 +625,27 @@ they are next relied on.
     prerequisite; several overdue retention checks; parent changes the class topic; child chooses
     another subject; older mastery conflicting with newer independent evidence; return after a
     long absence.
+- Second refinement, 22 December 2026 (supersedes the pacing point above where they differ): "The
+  official academic term must serve as a default curriculum recommendation, not a hard
+  restriction."
+  - Wraggies keeps four things apart: the official calendar term; the recommended curriculum
+    sequence; the child's actual classroom topic; and the child's individual learning needs.
+  - Parents and learners may select approved topics from any of the four terms in the child's
+    grade. An explicitly selected classroom topic takes priority even when its curriculum term
+    differs from the calendar term.
+  - "Do not classify a child as ahead or behind solely because their school follows a different
+    sequence."
+  - The official grade and term classifications of all content are kept. Curriculum authorisation,
+    content approval and educational safeguards are never bypassed.
+  - Unresolved difficulties, prerequisite teaching and retention checks carry across term
+    boundaries.
+  - A new calendar term never overrides the parent's classroom selection. Parents can return to
+    automatic recommendations at any time. Topic selection stays simple and per subject, and
+    reuses the existing classroom topic selector.
+  - Tests: schools covering earlier-term content, schools covering later-term content, different
+    pacing between subjects, and transitions between terms.
+  - Principle: "Wraggies adapts to the child and their classroom, rather than forcing the child to
+    adapt to our calendar."
 - Principle: "identify early, teach immediately, verify carefully and continue adapting."
 - Limitations: does not block #9, #10 or the permanent preview. No change to scoring, evidence
   thresholds, parent wording or frozen files.
