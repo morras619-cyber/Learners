@@ -2,6 +2,7 @@
  * Draws a question's picture (see src/practice/visuals.ts) with plain HTML and colours: no
  * images to download. Each picture has a short spoken description for screen readers.
  */
+import { placeShortOf, placesOf } from "@/practice/place-names";
 import { messagesFor, type Messages } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Visual as VisualData } from "@/practice/visuals";
@@ -24,7 +25,7 @@ export function describe(v: VisualData, m: Messages): string {
     case "placeValue":
       return (
         t.placeValue(v.numbers.map(f).join(` ${t.and} `)) +
-        (v.highlightPlace === undefined ? "" : t.placeMarked(m.places[v.highlightPlace]))
+        (v.highlightPlace === undefined ? "" : t.placeMarked(placesOf(m)[v.highlightPlace]))
       );
     case "columns":
       return t.columns(f(v.a), v.op === "+", f(v.b));
@@ -147,7 +148,7 @@ function Picture({ v, m }: { v: VisualData; m: Messages }) {
                     p === v.highlightPlace ? "bg-yellow-200" : "bg-zinc-100"
                   }`}
                 >
-                  {m.placeShort[p]}
+                  {placeShortOf(m)[p]}
                 </th>
               ))}
             </tr>

@@ -121,7 +121,8 @@ export function lookFirst<T extends { subjectCode: string }>(items: T[], saysHar
     .map((x) => x.item);
 }
 
-/** The check-up topics with their subject, in the order to look first. */
+/** The check-up topics with their subject, in the order to look first: the class's topics first,
+ * then the subjects the child says feel hard first (lookFirst). */
 export async function checkupTopicsToLookAt(
   db: Db,
   learner: Learner,
@@ -135,8 +136,12 @@ export async function checkupTopicsToLookAt(
     select: { id: true, subject: { select: { code: true } } },
   });
   const code = new Map(rows.map((r) => [r.id, r.subject.code]));
+  // The topic the child's class is on comes first in its subject, as for practice
+  // (practiceTopic below; 22 December 2026): a check-up about what the class is doing now.
+  const inClass = new Set((await classTopicIds(db, learner.id)).values());
+  const ordered = [...ids.filter((id) => inClass.has(id)), ...ids.filter((id) => !inClass.has(id))];
   return lookFirst(
-    ids.map((id) => ({ topicId: id, subjectCode: code.get(id) ?? "" })),
+    ordered.map((id) => ({ topicId: id, subjectCode: code.get(id) ?? "" })),
     saysHard,
   );
 }

@@ -33,7 +33,8 @@ import { POST as checkupStart } from "@/app/api/mobile/v1/checkups/route";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { topicDiagnosis } from "@/diagnosis/report";
-import { lookFirst, welcomeFirst } from "@/learning/welcome";
+import { checkupTopicsToLookAt, lookFirst, welcomeFirst } from "@/learning/welcome";
+import { setClassTopic } from "@/lib/class-topics";
 import { tutorNextStep } from "@/learning/tutor";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
@@ -170,6 +171,17 @@ describe("the child's welcome", () => {
     const fr = await fractionsTopic();
     const other = (await welcome(kid.token)).subjects.find((s) => s.code !== fr.code)!;
     const opts = { allowDraftContent: true };
+    // Without a class topic, the first Grade 6 maths check-up in the year's order comes first.
+    await picksRoute(post(kid.token, { avatarKey: "lion", enjoys: [], hard: [fr.code] }));
+    const [firstMaths] = await checkupTopicsToLookAt(db, kid.learner, true, [fr.code]);
+    expect(await welcomeFirst(db, kid.learner, opts)).toEqual({ kind: "checkup", ...firstMaths });
+    // The child's class is on fractions ("What I'm doing in class now"): that check-up leads.
+    expect(
+      await setClassTopic(db, kid.learner.id, fr.topicId, {
+        gradeNumber: 6,
+        allowDraftContent: true,
+      }),
+    ).toBe(true);
     // Says maths feels hard: the fractions check-up (it can find a mix-up).
     await picksRoute(post(kid.token, { avatarKey: "lion", enjoys: [], hard: [fr.code] }));
     expect(await welcomeFirst(db, kid.learner, opts)).toEqual({

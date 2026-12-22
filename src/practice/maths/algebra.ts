@@ -30,12 +30,8 @@ export const ALGEBRA_TEMPLATES = {
           prompt: m.mq.biggerInteger,
           choices: [signed(a), signed(b)],
           answer: signed(big),
-          visual: {
-            kind: "numberLine",
-            numbers: [Math.min(a, b), Math.max(a, b)],
-            step: 1,
-            forwards: true,
-          },
+          // No number line before answering: it puts the bigger number on the right, which is
+          // the answer (picture-leaks.test.ts).
           workedStep: m.mq.integerCompareStep(signed(big)),
           facts: {
             kind: "steps",

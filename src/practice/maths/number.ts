@@ -292,7 +292,8 @@ export const NUMBER_TEMPLATES = {
         answer,
         visual:
           max <= 20
-            ? { kind: "numberLine", numbers: [x, answer], step: y, forwards: op === "+" }
+            ? // The answer box stays empty ("?") until the child answers (picture-leaks.test.ts).
+              { kind: "numberLine", numbers: [x, null], step: y, forwards: op === "+" }
             : undefined,
         workedStep: m.mq.opStep(f(x), op, f(y), f(answer)),
         facts: {
@@ -341,7 +342,8 @@ export const NUMBER_TEMPLATES = {
         type: "numeric",
         prompt,
         answer,
-        visual: t * k <= 50 ? { kind: "dots", rows: k, cols: t } : undefined,
+        // No picture before answering: it would show the answer (review 22 December 2026, bank-wide
+        // guard in picture-leaks.test.ts). The help after a wrong answer still draws it (tutor.ts).
         workedStep: asDivide
           ? m.mq.divideFact(f(t), f(k), f(product))
           : m.mq.groupsOf(f(k), f(t), f(product)),

@@ -61,6 +61,7 @@ import { scriptedDxAnswer } from "@/diagnosis/checkup";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { setClassTopic } from "@/lib/class-topics";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
@@ -792,17 +793,21 @@ describe("parent insights adapter (no phone route until parent sign-in, D2)", ()
     const opts = { allowDraftContent: true, teachingEngine: true };
     const mine = await parentLearningInsights(db, kid.parentId, kid.childId, opts);
     expect(mine).toMatchObject({ version: 1, child: { id: kid.childId, gradeNumber: 6 } });
-    expect(mine!.checkups[0].topicId).toBe(skill.topicId);
+    // The fractions check-up the child answered (other Grade 6 topics are listed too, unanswered).
+    const found = mine!.checkups.find((c) => c.topicId === skill.topicId);
+    expect(found).toBeDefined();
+    const fr = found!;
+    expect(fr.topicId).toBe(skill.topicId);
     // How thin the evidence is, "not sure yet" answers, and the next steps, as the website shows.
-    expect(mine!.checkups[0].notSure).toEqual(expect.any(Number));
-    expect(mine!.checkups[0].plans.length).toBeGreaterThan(0);
-    expect(mine!.checkups[0].plans[0].steps[0]).toEqual({
+    expect(fr.notSure).toEqual(expect.any(Number));
+    expect(fr.plans.length).toBeGreaterThan(0);
+    expect(fr.plans[0].steps[0]).toEqual({
       kind: expect.any(String),
       status: expect.any(String),
     });
-    for (const s of mine!.checkups[0].skills)
+    for (const s of fr.skills)
       expect(s.evidence).toEqual({ answers: expect.any(Number), days: expect.any(Number) });
-    expect(mine!.checkups[0].skills.some((s) => s.evidence.days >= 2)).toBe(true);
+    expect(fr.skills.some((s) => s.evidence.days >= 2)).toBe(true);
     expect(mine!.learningBrain[0].skills.length).toBeGreaterThan(0);
     expect(mine!.journeys[0].view.status).toEqual(expect.any(String));
     // Never the Brain's internal input.
@@ -823,6 +828,14 @@ describe("phone 'Start learning' button (GET next)", () => {
   it("names one activity from the child's own evidence, then follows the check-up it started", async () => {
     const kid = await phoneChild();
     const skill = await fractions();
+    // The child's class is on fractions ("What I'm doing in class now"): that check-up comes
+    // first, before Grade 6 topics earlier in the year (22 December 2026).
+    expect(
+      await setClassTopic(db, kid.childId, skill.topicId, {
+        gradeNumber: 6,
+        allowDraftContent: true,
+      }),
+    ).toBe(true);
     const first = await nextRoute(get(kid.token));
     expect(first.status).toBe(200);
     const a = await first.json();

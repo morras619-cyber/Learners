@@ -12,9 +12,9 @@
  *   - no mix-up is ever credited (wrong: {}, reveals none): skill-gap journeys only (268);
  *   - a question that repeats a calculation a lesson works through (lessonExamples, e.g.
  *     "3 + 2") is drawn again with the next random numbers, so lessons never give answers away;
- *   - NO ANSWER IN THE PICTURE (review B1, 22 December 2026): a picture shown before answering
- *     never shows the answer (add-subtract-within draws a number line ending on it: that box
- *     becomes "?"). Counting pictures are the question itself and keep their count;
+ *   - NO ANSWER IN THE PICTURE (review B1, 22 December 2026): the templates themselves no longer
+ *     show an answer before the child answers (fixed at the source; bank-wide guard
+ *     src/practice/picture-leaks.test.ts); the journey tests keep checking every journey kind;
  *   - no "1 oranges" or "There are 1." (review B2): stories and counting pictures with a 1
  *     are drawn again (the frozen catalogues have no singular; proposal in the report);
  *   - the file's content options (schema.ts: picture, only, worked) are applied here.
@@ -30,8 +30,8 @@ import { RAW_JOURNEYS } from "./files";
 
 type Options = {
   picture?: "plain" | "none";
-  only?: "crosses-ten" | "two-digit-factors";
-  worked?: "break-second" | "steps" | "percent-change";
+  only?: "crosses-ten" | "two-digit-factors" | "change";
+  worked?: "break-second" | "steps" | "percent-change" | "inverse" | "percent-of";
 };
 type RawForm = Options & {
   id: string;
@@ -80,6 +80,12 @@ function wanted(template: string, q: Generated, only: Options["only"]): boolean 
     if (!c) return false;
     return c.op === "+" ? (c.a % 10) + (c.b % 10) >= 10 : c.a % 10 < c.b % 10;
   }
+  if (only === "change") {
+    // "A price of R668 goes down by 50%" names the amount first; "What is 50% of 668?" the
+    // percentage first (as percentChange reads them).
+    const step = numbersIn(q.workedStep);
+    return numbersIn(q.prompt)[0] === step[1];
+  }
   if (only === "two-digit-factors") {
     const c = /(\d+) × (\d+) = /.exec(q.workedStep.replace(/(\d)[ \u00a0](?=\d{3})/g, "$1"));
     return !!c && Number(c[1]) >= 10 && Number(c[2]) >= 10;
@@ -87,25 +93,18 @@ function wanted(template: string, q: Generated, only: Options["only"]): boolean 
   return true;
 }
 
-/** The picture shown before answering, without the answer (B1) and as the file asks. */
+/** The picture shown before answering, as the file asks ("plain": no highlighted place). */
 export function pictureOf(
   visual: Picture | undefined,
-  answer: string | number,
   picture: Options["picture"],
 ): Picture | undefined {
   if (!visual || picture === "none") return undefined;
-  let v = visual;
-  if (v.kind === "numberLine")
-    v = {
-      ...v,
-      numbers: v.numbers.map((n) => (n !== null && String(n) === String(answer) ? null : n)),
-    };
-  if (picture === "plain" && "highlightPlace" in v) {
-    const rest: Record<string, unknown> = { ...v };
+  if (picture === "plain" && "highlightPlace" in visual) {
+    const rest: Record<string, unknown> = { ...visual };
     delete rest.highlightPlace;
-    v = rest as Picture;
+    return rest as Picture;
   }
-  return v;
+  return visual;
 }
 
 /** A worked step that teaches (B6): 234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808. */
@@ -117,6 +116,55 @@ export function breakSecond(prompt: string): string | null {
   const [a, t, o] = [f(c.a), f(tens), f(ones)];
   if (!tens || !ones) return `${a} × ${f(c.b)} = ${f(c.a * c.b)}`;
   return `${a} × ${f(c.b)} = ${a} × ${t} + ${a} × ${o} = ${f(c.a * tens)} + ${f(c.a * ones)} = ${f(c.a * c.b)}`;
+}
+
+const BOX =
+  /(?:^|\n)(□|\d{1,3}(?: \d{3})*) ([+−]) (□|\d{1,3}(?: \d{3})*) = (□|\d{1,3}(?: \d{3})*)$/;
+/**
+ * The inverse operation as the way to find or check an answer, in numerals only:
+ *   "685 432 − 241 815 = □" -> "685 432 − 241 815 = 443 617. Check: 443 617 + 241 815 = 685 432."
+ *   "□ − 2 093 = 6 266"     -> "□ = 6 266 + 2 093 = 8 359. Check: 8 359 − 2 093 = 6 266."
+ */
+export function inverseOf(q: Generated, af = false): string | null {
+  if (q.type !== "numeric") return null;
+  const c = BOX.exec(q.prompt.replace(/\u00a0/g, " "));
+  if (!c) return null;
+  const [, x, op, y, z] = c;
+  const n = (s: string) => (s === "□" ? q.answer : num(s));
+  const [a, b, total] = [n(x), n(y), n(z)];
+  if ((op === "+" ? a + b : a - b) !== total) return null;
+  const sum = `${f(a)} ${op} ${f(b)} = ${f(total)}`;
+  const back = op === "+" ? `${f(total)} − ${f(b)} = ${f(a)}` : `${f(total)} + ${f(b)} = ${f(a)}`;
+  if (z === "□") return `${sum}. ${af ? "Kontroleer" : "Check"}: ${back}.`;
+  const found =
+    x === "□"
+      ? op === "+"
+        ? `□ = ${f(total)} − ${f(b)} = ${f(a)}`
+        : `□ = ${f(total)} + ${f(b)} = ${f(a)}`
+      : op === "+"
+        ? `□ = ${f(total)} − ${f(a)} = ${f(b)}`
+        : `□ = ${f(a)} − ${f(total)} = ${f(b)}`;
+  return `${found}. ${af ? "Kontroleer" : "Check"}: ${sum}.`;
+}
+/**
+ * A percentage of an amount worked through a fraction or through 10% (review of batch 2, N3):
+ *   "What is 25% of 8?"    -> "25% = 1/4. 8 ÷ 4 = 2."
+ *   "What is 30% of 650?"  -> "10% of 650 is 65. 30% is 3 × 65 = 195."
+ * Otherwise the template's own step (p/100 × n).
+ */
+export function percentOf(q: Generated, af = false): string {
+  if (q.type !== "numeric") return q.workedStep;
+  const m = /(\d+)% (?:of|van) R?(\d{1,3}(?: \d{3})*)/.exec(q.prompt.replace(/\u00a0/g, " "));
+  if (!m) return q.workedStep;
+  const [p, n] = [Number(m[1]), num(m[2])];
+  if ((p * n) / 100 !== q.answer) return q.workedStep;
+  if (100 % p === 0 && n % (100 / p) === 0)
+    return `${p}% = 1/${100 / p}. ${f(n)} ÷ ${100 / p} = ${f(q.answer)}.`;
+  if (p % 10 === 0 && n % 10 === 0)
+    return af
+      ? `10% van ${f(n)} is ${f(n / 10)}. ${p}% is ${p / 10} × ${f(n / 10)} = ${f(q.answer)}.`
+      : `10% of ${f(n)} is ${f(n / 10)}. ${p}% is ${p / 10} × ${f(n / 10)} = ${f(q.answer)}.`;
+  return q.workedStep;
 }
 
 /**
@@ -170,8 +218,12 @@ export function templateQuestion(
           ? (stepsOf(q) ?? q.workedStep)
           : form.worked === "percent-change"
             ? percentChange(q)
-            : q.workedStep;
-    const visual = pictureOf(q.visual, q.answer, form.picture);
+            : form.worked === "inverse"
+              ? (inverseOf(q, af) ?? q.workedStep)
+              : form.worked === "percent-of"
+                ? percentOf(q, af)
+                : q.workedStep;
+    const visual = pictureOf(q.visual, form.picture);
     const shown = `${q.prompt} | ${workedStep}`;
     if (examples.some((e) => mentions(shown, e))) continue;
     if (q.type === "numeric") {

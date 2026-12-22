@@ -247,8 +247,7 @@
     "3 172 − 5",
     "5 × 1 000",
     "8 × 100",
-    "5 000 + 800 + 40 + 6",
-    "5 × 1 000 + 8 × 100 + 4 × 10 + 6"
+    "5 000 + 800 + 40 + 6"
   ],
   "lessons": [
     {
@@ -550,8 +549,8 @@
       "strategy": "multiply each digit by its place value (1 000, 100, 10, 1) and add the parts to build the number",
       "screens": [
         {
-          "en": "Another way: 5 × 1 000 + 8 × 100 + 4 × 10 + 6 = 5 846. Each digit is multiplied by its place value.",
-          "af": "Nog 'n manier: 5 × 1 000 + 8 × 100 + 4 × 10 + 6 = 5 846. Elke syfer word met sy plekwaarde vermenigvuldig.",
+          "en": "Another way: build 5 × 1 000 + 8 × 100 + 4 × 10 + 6. Each digit is multiplied by its place value.",
+          "af": "Nog 'n manier: bou 5 × 1 000 + 8 × 100 + 4 × 10 + 6. Elke syfer word met sy plekwaarde vermenigvuldig.",
           "picture": {
             "kind": "table",
             "top": "Parts",
@@ -662,8 +661,8 @@
           }
         },
         {
-          "en": "So the 8 in 5 846 is worth 8 × 100 = 800.",
-          "af": "Dus is die 8 in 5 846 8 × 100 = 800 werd.",
+          "en": "So the 8 in 5 846 is worth 800, because 8 × 100 = 800.",
+          "af": "Dus: die 8 in 5 846 is 800 werd, want 8 × 100 = 800.",
           "picture": {
             "kind": "table",
             "top": "Parts",
@@ -687,6 +686,7 @@
     "First-language reviewer to confirm all Afrikaans (the 2026 ATP for Grade 4 is in English; Afrikaans terms follow the app's existing catalogues).",
     "Missing-number questions with 4-digit numbers (□ + 1 378 = 3 834) are filed under 'Addition and subtraction of whole numbers of at least 4-digits' (p.1). The app's question-template file links 'Solve and complete number sentences' (G4-T1-02-02) to numbers to 100 only, so they are not filed there. Right?",
     "The column picture shows the two numbers only: no carried or exchanged digits and no answer row (review H4, a graphics item).",
-    "Earlier-skill lessons (place value, added 22 December 2026): A a place-value chart with a marked place and comparing from the biggest place, B each digit times its place value in a table. Right for Grade 4?"
+    "Earlier-skill lessons (place value, added 22 December 2026): A a place-value chart with a marked place and comparing from the biggest place, B each digit times its place value in a table. Right for Grade 4?",
+    "The lessons say 'ones'; CAPS Intermediate Phase and the app's templates say 'units' (review N7). Which term should this journey use throughout?"
   ]
 }

@@ -10,6 +10,7 @@
  * Every number in the steps is worked out here by code, never typed in by hand. The words
  * come from the phrasebook (src/i18n), so the tutor can speak Afrikaans later.
  */
+import { placesOf } from "./place-names";
 import type { Messages } from "@/i18n/en";
 import { formatNumber as f } from "./numbers";
 import type { Facts } from "./templates";
@@ -393,7 +394,7 @@ export function explain(facts: Facts, m: Messages): Lesson {
           tok(x + y, TONES[place]),
         ]);
         steps.push({
-          say: t.addPlace(m.places[place], f(x), f(y), f(x + y)),
+          say: t.addPlace(placesOf(m)[place], f(x), f(y), f(x + y)),
           scene: { kind: "lines", lines: [...lines] },
         });
       }
@@ -603,7 +604,9 @@ export function explain(facts: Facts, m: Messages): Lesson {
         const i = [...sa].findIndex((d, k) => d !== sb[k]);
         const place = sa.length - 1 - i;
         if (i > 0) {
-          const same = Array.from({ length: i }, (_, k) => m.places[sa.length - 1 - k]).join(", ");
+          const same = Array.from({ length: i }, (_, k) => placesOf(m)[sa.length - 1 - k]).join(
+            ", ",
+          );
           steps.push({
             say: t.samePlaces(same),
             scene: { kind: "chart", numbers: [a, b], highlight: place + 1 },
@@ -611,7 +614,7 @@ export function explain(facts: Facts, m: Messages): Lesson {
           });
         }
         const more = String(Math.max(Number(sa[i]), Number(sb[i])));
-        const placeName = m.places[place];
+        const placeName = placesOf(m)[place];
         steps.push({
           say: t.differentPlace(
             placeName[0].toUpperCase() + placeName.slice(1),
@@ -697,12 +700,12 @@ export function explain(facts: Facts, m: Messages): Lesson {
           steps: [
             { say: t.putInChart(f(n)), scene: { kind: "chart", numbers: [n] } },
             {
-              say: t.digitIn(String(digit), m.places[place]),
+              say: t.digitIn(String(digit), placesOf(m)[place]),
               scene: { kind: "chart", numbers: [n], highlight: place },
               mood: "thinking",
             },
             {
-              say: t.worthWords(String(digit), m.places[place], f(digit * pv)),
+              say: t.worthWords(String(digit), placesOf(m)[place], f(digit * pv)),
               scene: { kind: "chart", numbers: [digit * pv], highlight: place },
               mood: "happy",
             },
@@ -714,7 +717,7 @@ export function explain(facts: Facts, m: Messages): Lesson {
         steps: [
           { say: t.putInChart(f(n)), scene: { kind: "chart", numbers: [n] } },
           {
-            say: t.digitIn(String(digit), m.places[place]),
+            say: t.digitIn(String(digit), placesOf(m)[place]),
             scene: { kind: "chart", numbers: [n], highlight: place },
             mood: "thinking",
           },
@@ -795,7 +798,7 @@ export function explain(facts: Facts, m: Messages): Lesson {
             mood: "happy",
           },
           {
-            say: t.roundTip(m.places[placeIndex], String(decidingDigit)),
+            say: t.roundTip(placesOf(m)[placeIndex], String(decidingDigit)),
             scene: { kind: "chart", numbers: [n], highlight: placeIndex },
           },
         ],

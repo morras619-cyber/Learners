@@ -7,6 +7,7 @@
  *
  * Everything is drawn with plain HTML and SVG: no images or fonts to download.
  */
+import { placeShortOf } from "@/practice/place-names";
 import { useEffect, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
@@ -413,7 +414,11 @@ export function Tutor({
               className={`flex min-h-48 w-full items-center justify-center rounded-[28px] bg-white p-3 ring-1 ring-black/5 ${SOFT_SHADOW}`}
               data-testid="tutor-scene"
             >
-              <ScenePicture scene={step.scene} headings={m.placeShort} language={language} />
+              <ScenePicture
+                scene={step.scene}
+                headings={[...placeShortOf(m)]}
+                language={language}
+              />
             </div>
           )}
 

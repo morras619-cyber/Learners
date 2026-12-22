@@ -776,6 +776,7 @@
     "First-language reviewer to confirm all Afrikaans (the 2026 ATP for Grade 5 is in English).",
     "Story questions are filed under 'Multiplication of at least whole 3-digit by 2-digit numbers' (p.1): the question-template file links 'Solve problems' (G5-T1-05-05) to products to 144 only. Right?",
     "Story questions multiply two numbers of 10 to 100 (the template's limit), not a 3-digit by a 2-digit number: acceptable as Grade 5 problems, or should the story template be extended (review N10)?",
-    "Earlier-skill lessons (2-digit multiplication, added 22 December 2026): A break the 2-digit number into tens and ones (like Grade 5 lesson A), B times 10 and then one group less or more. Is A too close to the Grade 5 lesson A for a child who stepped back?"
+    "Earlier-skill lessons (2-digit multiplication, added 22 December 2026): A break the 2-digit number into tens and ones (like Grade 5 lesson A), B times 10 and then one group less or more. Is A too close to the Grade 5 lesson A for a child who stepped back?",
+    "The step-back lessons for MUL4-2BY1 use pictures close to the target lessons (review N8): the app's lesson pictures offer few other kinds. Is a child who steps back taught a genuinely different way, or should a teacher suggest one?"
   ]
 }
