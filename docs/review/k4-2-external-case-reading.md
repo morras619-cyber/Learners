@@ -160,5 +160,9 @@ proposed changes to the draft catalogues, for founder approval before the next c
   supports the founder's direction (decision 268): Wraggies must teach the demonstrated gap well
   even when the cause stays uncertain, rather than wait for a confident label.
 
-Next: apply findings 1–6 and 9–12, 14 to the draft catalogues once approved. Then the
-label-free teaching design (decisions 268–270).
+## 7. Outcome (founder, 22 December 2026)
+
+K4.2 approved as complete. Findings 1–6, 9–12 and 14 are applied to the draft catalogues
+(`d1-grade2-place-value.json`, `d2-grade6-decimals.json`). New draft questions: 0,4 v 0,36, an ordering task, a
+picture of 1,3, and 0,50 v 0,5. Findings 7, 13 and 16 are kept for future teacher review and do not block development.
+Decisions 271 and 272 are approved in principle. **The K4 research phase is closed.** K4.3 to K4.6 will not be started.

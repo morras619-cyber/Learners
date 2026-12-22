@@ -91,6 +91,13 @@
           "kind": "task",
           "explanation": "a guess on a two-way choice",
           "separatedBy": ["k2-dec-grid-compare"]
+        },
+        {
+          "key": "overcorrection-to-longer",
+          "kind": "teaching",
+          "explanation": "was taught that shorter is not larger and now picks the longer decimal (seen in one published learner after help)",
+          "separatedBy": [],
+          "separatedHow": "Appears only after teaching about shorter-is-larger: read the learner's teaching history and compare answers before and after that teaching, not a single item."
         }
       ],
       "prerequisites": [
@@ -128,7 +135,28 @@
             "DEC-005": "0,5",
             "DEC-006": "0,5",
             "DEC-003": "0,5",
-            "DEC-007": "0,5"
+            "DEC-007": "0,5",
+            "overcorrection-to-longer": "any"
+          }
+        },
+        {
+          "id": "k2-dec-pair-longer-smaller-b",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,4 or 0,36?",
+          "af": "Watter een is groter: 0,4 of 0,36?",
+          "answer": "0,4",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "K4.2 finding 1 (founder approved, 22 December 2026): 0,5 is known as 'a half', so some whole-number readers answer 0,25 v 0,5 right; this pair has no familiar benchmark.",
+          "predicts": {
+            "DEC-001": "0,36",
+            "DEC-002": "0,4",
+            "column-overflow": "0,36",
+            "inhibition": "any",
+            "guessing-on-choices": "any",
+            "overcorrection-to-longer": "0,36"
           }
         },
         {
@@ -146,7 +174,9 @@
             "DEC-002": "0,3",
             "column-overflow": "0,45",
             "inhibition": "0,45",
-            "guessing-on-choices": "any"
+            "guessing-on-choices": "any",
+            "overcorrection-to-longer": "any",
+            "tie-shorter": "0,45"
           }
         },
         {
@@ -165,7 +195,8 @@
             "DEC-002": "50 and 25; 0,5",
             "column-overflow": "wrong",
             "inhibition": "50 and 25; 0,5",
-            "guessing-on-choices": "50 and 25; 0,5"
+            "guessing-on-choices": "50 and 25; 0,5",
+            "overcorrection-to-longer": "any"
           },
           "accept": ["50 and 25; 0,5", "50 and 25; 0.5"]
         },
@@ -185,9 +216,31 @@
             "DEC-002": "any",
             "column-overflow": "0,012",
             "inhibition": "0,12",
-            "guessing-on-choices": "0,12"
+            "guessing-on-choices": "0,12",
+            "overcorrection-to-longer": "any"
           },
           "accept": ["0,12", "0.12"]
+        },
+        {
+          "id": "k2-dec-order-four",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Put these in order from smallest to biggest: 0,3   0,45   0,08   0,6",
+          "af": "Rangskik van kleinste tot grootste: 0,3   0,45   0,08   0,6",
+          "answer": "0,08; 0,3; 0,45; 0,6",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "K4.2 finding 6 (founder approved, 22 December 2026): a published learner was right on every pair but ordered a set by whole-number rules.",
+          "predicts": {
+            "DEC-001": "0,3; 0,6; 0,08; 0,45",
+            "DEC-002": "0,08; 0,45; 0,3; 0,6",
+            "column-overflow": "0,3; 0,6; 0,08; 0,45",
+            "inhibition": "0,08; 0,3; 0,45; 0,6",
+            "guessing-on-choices": "any",
+            "overcorrection-to-longer": "0,3; 0,6; 0,08; 0,45"
+          },
+          "accept": ["0,08; 0,3; 0,45; 0,6", "0.08; 0.3; 0.45; 0.6"]
         }
       ],
       "strengthens": [
@@ -210,7 +263,7 @@
           "validation": "proposed-not-tested"
         },
         "independentCheck": {
-          "approach": "New pairs of the type 'longer is smaller', in a format not used in teaching (a hundredths grid or money if the number line was taught), on a later day, with no help.",
+          "approach": "New pairs of the type 'longer is smaller', in a format not used in teaching (a hundredths grid or money if the number line was taught), on a later day, with no help. Include pairs where the longer decimal is larger and where it is smaller, so a flip to the opposite rule is seen.",
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
@@ -267,7 +320,8 @@
       ],
       "limitations": [
         "Almost all evidence uses the decimal point.",
-        "No South African prevalence found."
+        "No South African prevalence found.",
+        "K4.2: 0,5 is a familiar benchmark (a half); published learners who read decimals as whole numbers still got 0,25 v 0,5 right. Use 0,4 v 0,36 alongside it."
       ],
       "doNotInfer": [
         "One wrong comparison never establishes this difficulty: it is a two-way choice.",
@@ -309,7 +363,7 @@
           "key": "reciprocal",
           "kind": "conceptual",
           "explanation": "reads 0,3 like 1/3 (so 0,3 > 0,4 too); a subgroup reported in the literature, not verified",
-          "separatedBy": ["k2-dec-equal-length"]
+          "separatedBy": ["k2-dec-equal-length", "k2-dec-picture-1-3"]
         },
         {
           "key": "overcorrection",
@@ -324,6 +378,12 @@
           "explanation": "a guess on a two-way choice",
           "separatedBy": [],
           "separatedHow": "a guess does not repeat across several 'shorter is smaller' pairs on different days"
+        },
+        {
+          "key": "tie-shorter",
+          "kind": "conceptual",
+          "explanation": "compares the first digit after the comma and picks the shorter decimal only when those digits tie: fails 4,4 v 4,45 but passes 0,3 v 0,45",
+          "separatedBy": ["k2-dec-pair-longer-larger"]
         }
       ],
       "prerequisites": [
@@ -353,7 +413,8 @@
             "DEC-001": "4,45",
             "reciprocal": "any",
             "overcorrection": "4,4",
-            "guessing-on-choices": "any"
+            "guessing-on-choices": "any",
+            "tie-shorter": "4,4"
           }
         },
         {
@@ -372,7 +433,8 @@
             "DEC-001": "0,4",
             "reciprocal": "0,3",
             "overcorrection": "0,4",
-            "guessing-on-choices": "any"
+            "guessing-on-choices": "any",
+            "tie-shorter": "0,4"
           }
         },
         {
@@ -390,10 +452,31 @@
             "DEC-001": "30 and 45; 0,45",
             "reciprocal": "wrong",
             "overcorrection": "any",
-            "guessing-on-choices": "30 and 45; 0,45"
+            "guessing-on-choices": "30 and 45; 0,45",
+            "tie-shorter": "30 and 45 squares; 0,45"
           },
           "basis": "Nothing shows that a shorter-is-larger learner shades wrongly: teacher review.",
           "accept": ["30 and 45; 0,45", "30 and 45; 0.45"]
+        },
+        {
+          "id": "k2-dec-picture-1-3",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which picture shows 1,3? (A: 1 whole and 3 tenths of a whole. B: 1 whole and one third of a whole. C: 1 whole and 3 hundredths of a whole.)",
+          "af": "Watter prent wys 1,3? (A: 1 heel en 3 tiendes van 'n heel. B: 1 heel en een derde van 'n heel. C: 1 heel en 3 honderdstes van 'n heel.)",
+          "answer": "A",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "K4.2 finding 5 (founder approved, 22 December 2026): published learners drew 1,3 as one and a third while comparing decimals correctly; a symbol-only comparison cannot show this.",
+          "predicts": {
+            "DEC-002": "A or B",
+            "DEC-001": "A",
+            "reciprocal": "B",
+            "overcorrection": "A",
+            "guessing-on-choices": "any",
+            "tie-shorter": "A"
+          }
         }
       ],
       "strengthens": [
@@ -415,7 +498,7 @@
           "validation": "proposed-not-tested"
         },
         "independentCheck": {
-          "approach": "New pairs where the shorter decimal is smaller, in a new format, on a later day, with no help.",
+          "approach": "New pairs where the shorter decimal is smaller, in a new format, on a later day, with no help. Include pairs where the longer decimal is larger and where it is smaller, so a flip to the opposite rule is seen.",
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
@@ -456,9 +539,13 @@
       ],
       "limitations": [
         "The subgroups (reciprocal and negative thinking) come from work we could not read.",
-        "Teaching DEC-001 may create DEC-002 (overcorrection): an untested hypothesis that matters for the app's own teaching."
+        "Teaching DEC-001 may create DEC-002 (overcorrection): an untested hypothesis that matters for the app's own teaching.",
+        "K4.2: overcorrection runs both ways: help with one rule flipped a published learner to the opposite rule. Every independent check after teaching either rule includes pairs in both directions."
       ],
-      "doNotInfer": ["One wrong comparison never establishes this difficulty."]
+      "doNotInfer": [
+        "One wrong comparison never establishes this difficulty.",
+        "A right answer on 0,3 v 0,45 does not clear this difficulty: use a pair whose first digits tie (4,4 v 4,45). The two pairs are not interchangeable (K4.2)."
+      ]
     },
     {
       "id": "DEC-003",
@@ -474,7 +561,7 @@
       "scope": "universal",
       "scopeNote": "No country-specific evidence found.",
       "curriculumObjectives": ["G6-T2-06-02", "G6-T2-06-03"],
-      "underlying": "The learner treats a zero straight after the comma as unimportant, as leading zeros are in whole numbers (007 = 7), or does not use zero to hold a place.",
+      "underlying": "Two behaviours that research shows can come apart: (a) a zero straight after the comma treated as unimportant, as leading zeros are in whole numbers (007 = 7), or zero not used to hold a place; (b) a trailing zero thought to change the value (0,50 seen as bigger than 0,5). Read them separately.",
       "responsePatterns": [
         {
           "question": "Which is bigger: 0,05 or 0,5?",
@@ -493,7 +580,7 @@
         {
           "key": "DEC-001",
           "kind": "conceptual",
-          "explanation": "reading the digits after the comma as whole numbers gives 'the same' for 0,05 and 0,5, and '0,50 is bigger'",
+          "explanation": "reading the digits after the comma as whole numbers can give 'the same' for 0,05 and 0,5, and may give '0,50 is bigger'; published learners showed both with and without zero errors",
           "separatedBy": ["k2-dec-pair-longer-smaller"]
         },
         {
@@ -575,11 +662,29 @@
             "placeholder": "46 or 406"
           },
           "accept": ["4006", "4 006"]
+        },
+        {
+          "id": "k2-dec-trailing-zero",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,50 or 0,5? Or are they the same?",
+          "af": "Watter een is groter: 0,50 of 0,5? Of is hulle dieselfde?",
+          "answer": "the same",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "K4.2 finding 3 (founder approved, 22 December 2026): the trailing-zero pattern had no question; published learners showed trailing-zero and leading-zero errors separately.",
+          "predicts": {
+            "DEC-003": "0,50 (trailing zero) or the same (leading zero only)",
+            "DEC-001": "0,50 or the same",
+            "placeholder": "the same",
+            "slip": "the same"
+          }
         }
       ],
       "strengthens": ["Zero errors on zero items while non-zero pairs (0,4 v 0,35) are right."],
       "weakens": [
-        "Zero errors only alongside longer-is-larger errors on non-zero pairs (points to DEC-001)."
+        "Zero errors only on items where longer-is-larger alone predicts the same answer, with no zero error on equal-length pairs (points to DEC-001)."
       ],
       "teaching": {
         "targeted": {
@@ -627,7 +732,7 @@
       ],
       "doNotInfer": [
         "One zero error is not evidence.",
-        "A zero error that comes with longer-is-larger errors is not a separate difficulty."
+        "A zero error alongside longer-is-larger errors may or may not be separate: compare zero items with non-zero pairs, and read leading and trailing zeros separately (K4.2)."
       ]
     },
     {
@@ -962,7 +1067,7 @@
         {
           "key": "column-overflow",
           "kind": "conceptual",
-          "explanation": "reads 0,12 as '12 tenths' (the reading behind DEC-001 for some learners); a learner whose only difficulty is the place names compares 0,25 and 0,5 correctly",
+          "explanation": "reads 0,12 as '12 tenths' (the reading behind DEC-001 for some learners). Place-name confusion can itself produce longer-is-larger answers (thousandths seen as bigger than tenths because 1000 > 10), so a wrong comparison does not rule DEC-006 out (K4.2)",
           "separatedBy": ["k2-dec-pair-longer-smaller"]
         },
         {

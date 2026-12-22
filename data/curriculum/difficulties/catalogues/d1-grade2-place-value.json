@@ -169,7 +169,8 @@
             "answers-other-question": "23",
             "rote-label": "23",
             "slip": "any",
-            "counting-load": "23"
+            "counting-load": "23",
+            "PV-002": "23 (may be reached by counting on in ones)"
           },
           "basis": "Within the Term 1 range (to 25). A face-value learner may still write 23 by joining the digits: the prediction '5' is doubtful (teacher review).",
           "accept": ["23"]
@@ -264,7 +265,7 @@
       "scope": "universal",
       "scopeNote": "Universal, but the South African context makes it likely to persist unnoticed: written tests credit correct answers reached by counting in ones (Weitz & Venkat 2013; Graven et al. 2013).",
       "curriculumObjectives": ["G2-T1-06-01", "G2-T2-06-01"],
-      "underlying": "The learner can say decade numbers but does not use a ten as one countable thing. It shows mainly in how the answer is reached, not in the answer itself.",
+      "underlying": "The learner can say decade numbers but does not use a ten as one countable thing. It shows mainly in how the answer is reached, not in the answer itself. It develops in steps rather than all at once: adding ten to a decade number, then off a decade, then tens and ones counted apart, then combined (K4.2). A learner can use tens at one step and count in ones at the next.",
       "responsePatterns": [
         {
           "question": "(4 bundles of ten and 8 loose sticks) How many sticks?",
@@ -303,6 +304,12 @@
           "kind": "task",
           "explanation": "forgets what was shown once it is covered",
           "separatedBy": ["k1-pv-hidden-small"]
+        },
+        {
+          "key": "PV-001",
+          "kind": "conceptual",
+          "explanation": "reads a bundle as one object worth one (face value), giving the number of bundles as the answer (K4.2)",
+          "separatedBy": ["k1-pv-tens-ones-sum"]
         }
       ],
       "prerequisites": [
@@ -328,13 +335,14 @@
           "answer": "43",
           "purpose": "distinguishing",
           "draft": true,
-          "basis": "hiding the objects makes counting in ones impossible (research assistant's suggestion, after Young-Loveridge & Bicknell 2016)",
+          "basis": "Hiding the objects stops the learner counting the pictured sticks one by one. It does not stop counting on in ones from memory or on fingers, because answers are untimed (K4.2 finding 12). An answer equal to the number of bundles (each bundle counted as one) also fits PV-001 face value (K4.2 finding 11). Earlier basis: hiding the objects makes counting in ones impossible (research assistant's suggestion, after Young-Loveridge & Bicknell 2016)",
           "predicts": {
-            "PV-002": "wrong",
+            "PV-002": "wrong (often 4, each bundle counted as one; or counts loose sticks as tens)",
             "FLU-001": "43",
             "task-format": "43",
             "caution": "43",
-            "working-memory": "wrong"
+            "working-memory": "wrong",
+            "PV-001": "4"
           },
           "accept": ["43"]
         },
@@ -349,13 +357,14 @@
           "answer": "21",
           "purpose": "distinguishing",
           "draft": true,
-          "basis": "Three objects to remember instead of seven, so forgetting is much less likely; 21 sticks still cannot be counted one by one in 3 seconds. Replaces a question that only worked if answer speed was recorded (founder decision, 21 December 2026: no response-time data). Draft: teacher review.",
+          "basis": "Hiding the objects stops the learner counting the pictured sticks one by one. It does not stop counting on in ones from memory or on fingers, because answers are untimed (K4.2 finding 12). An answer equal to the number of bundles (each bundle counted as one) also fits PV-001 face value (K4.2 finding 11). Earlier basis: Three objects to remember instead of seven, so forgetting is much less likely; 21 sticks still cannot be counted one by one in 3 seconds. Replaces a question that only worked if answer speed was recorded (founder decision, 21 December 2026: no response-time data). Draft: teacher review.",
           "predicts": {
-            "PV-002": "wrong",
+            "PV-002": "wrong (often 2, each bundle counted as one; or counts loose sticks as tens)",
             "FLU-001": "21",
             "task-format": "21",
             "caution": "21",
-            "working-memory": "21"
+            "working-memory": "21",
+            "PV-001": "2"
           },
           "accept": ["21"]
         },
@@ -376,7 +385,8 @@
             "FLU-001": "29",
             "task-format": "29",
             "caution": "29",
-            "working-memory": "29"
+            "working-memory": "29",
+            "PV-001": "any"
           },
           "accept": ["29"]
         }
@@ -384,7 +394,9 @@
       "strengthens": [
         "Wrong answers on hidden-bundle questions on different days, while the same numbers in view are counted right but slowly in ones (only where response time is recorded). One slow answer is not evidence."
       ],
-      "weakens": ["Quick right answers to 'one more bundle' and '10 more'."],
+      "weakens": [
+        "Quick right answers to 'one more bundle' and '10 more' on several kinds of task, including numbers off the decade. A digit rule ('after 3 comes 4') gives right '10 more' answers too, so these alone weaken this difficulty only a little (K4.2)."
+      ],
       "teaching": {
         "targeted": {
           "approach": "Make and count bundles of ten; count in tens first, then the ones ('10, 20, 30, 40, 41, 42...'); 'one more bundle' games.",
@@ -397,7 +409,7 @@
           "validation": "described-in-research-not-tested-here"
         },
         "independentCheck": {
-          "approach": "Hidden-bundle question with a new number, on a later day, with no help.",
+          "approach": "Hidden-bundle question with a new number, on a later day, with no help. Check the step the learner is on and the next one (on the decade, off the decade, mixed tens and ones).",
           "validation": "proposed-not-tested"
         },
         "retentionCheck": {
@@ -451,7 +463,8 @@
       "doNotInfer": [
         "One answer never establishes this difficulty.",
         "A right answer does not show that tens were used.",
-        "A slow answer is not evidence of weak place-value understanding: young learners often check by counting, and speed is not recorded."
+        "A slow answer is not evidence of weak place-value understanding: young learners often check by counting, and speed is not recorded.",
+        "Using tens on one kind of task does not show tens are used on harder steps, and counting in ones on one task does not mean tens are never used (K4.2)."
       ]
     },
     {
