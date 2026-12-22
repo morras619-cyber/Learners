@@ -84,7 +84,8 @@
       "hint": {
         "en": "Find 10% first, or write the percentage as a fraction.",
         "af": "Kry eers 10%, of skryf die persentasie as 'n breuk."
-      }
+      },
+      "worked": "percent-of"
     },
     {
       "id": "j-g7-pct-change",
@@ -101,7 +102,9 @@
         "en": "Find the percentage of the amount first. Then add it for an increase, or subtract it for a decrease.",
         "af": "Kry eers die persentasie van die bedrag. Tel dit dan by vir 'n verhoging, of trek dit af vir 'n verlaging."
       },
-      "worked": "percent-change"
+      "worked": "percent-change",
+      "only": "change",
+      "beyondLink": "Only increase and decrease questions are kept (review N4): the new amount after an increase can be above the template file's sample answers; the starting amounts stay in the linked range."
     },
     {
       "id": "j-g7-fp",
@@ -134,7 +137,8 @@
         "en": "Find 10% first, or write the percentage as a fraction.",
         "af": "Kry eers 10%, of skryf die persentasie as 'n breuk."
       },
-      "use": "recheck"
+      "use": "recheck",
+      "worked": "percent-of"
     },
     {
       "id": "j-g7-pct-problems",
@@ -152,7 +156,9 @@
         "af": "Kry eers die persentasie van die bedrag. Tel dit dan by vir 'n verhoging, of trek dit af vir 'n verlaging."
       },
       "use": "recheck",
-      "worked": "percent-change"
+      "worked": "percent-change",
+      "only": "change",
+      "beyondLink": "Only increase and decrease questions are kept (review N4): the new amount after an increase can be above the template file's sample answers; the starting amounts stay in the linked range."
     },
     {
       "id": "j-g7-interest",
@@ -274,7 +280,7 @@
         },
         {
           "en": "20% is 2 lots of 10%: 2 × 45 = 90. So 20% of R450 is R90.",
-          "af": "20% is 2 keer 10%: 2 × 45 = 90. Dus is 20% van R450 R90.",
+          "af": "20% is 2 keer 10%: 2 × 45 = 90. Dus is 20% van R450 gelyk aan R90.",
           "picture": {
             "kind": "hundredGrid",
             "coloured": 20
@@ -509,6 +515,7 @@
     "The 2023/24 Grade 7 ATP is cited; whether it applies in 2026 for Senior Phase Mathematics is open question 285.",
     "First-language reviewer to confirm all Afrikaans (KABV: 'teller', 'noemer', 'verhoging', 'verlaging').",
     "The simple-interest template says 'year(s)' / 'jaar' for any number of years (frozen wording; proposal in open question 286).",
-    "Some amounts are small (R8 up by 25%): should Grade 7 percentage questions start at R100?"
+    "Some amounts are small (R8 up by 25%): should Grade 7 percentage questions start at R100?",
+    "Filing (review N5, open question 294): 'x% of y' is filed under G7-T1-03-08 and fraction-percentage equivalence under G7-T1-03-07; both are ATP p.1 prerequisites without codes, and no question asks 03-07's own skill. Right?"
   ]
 }

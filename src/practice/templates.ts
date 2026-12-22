@@ -6,9 +6,9 @@
  * be reviewed and approved like any other content. Each template here only knows how to make
  * a question of its kind, its correct answer, and a short worked step to show afterwards.
  */
+import { placesOf } from "./place-names";
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "./numbers";
-import { DOTS_LIMIT } from "./visuals";
 import { en, type Messages } from "@/i18n/en";
 
 import { choicesWith, define, range, type GeneratedQuestion, type Template } from "./template-kit";
@@ -70,7 +70,7 @@ const BASE_TEMPLATES = {
         sa.length !== sb.length
           ? m.q.compareMoreDigits(f(Math.max(a, b)))
           : m.q.compareFromLeft(
-              m.places[place],
+              placesOf(m)[place],
               sa[sa.length - 1 - place],
               sb[sb.length - 1 - place],
               f(Math.max(a, b)),
@@ -100,10 +100,9 @@ const BASE_TEMPLATES = {
         prompt: m.q.oddOrEven(f(n)),
         choices: [m.q.odd, m.q.even],
         answer,
-        visual:
-          n <= 30
-            ? { kind: "pairs", count: n }
-            : { kind: "placeValue", numbers: [n], highlightPlace: 0 },
+        // Pairs of dots would show the odd one out before the child answers (picture-leaks.test.ts):
+        // the chart marks the ones digit, the digit that decides, instead.
+        visual: { kind: "placeValue", numbers: [n], highlightPlace: 0 },
         facts: { kind: "odd-even", n },
         workedStep: m.q.oddEvenStep(String(last), f(n), n % 2 === 0),
       };
@@ -133,8 +132,8 @@ const BASE_TEMPLATES = {
           visual: { kind: "placeValue", numbers: [n], highlightPlace: place },
           facts: { kind: "place-value", n, digit: Number(d), place, ...(words ? { words } : {}) },
           workedStep: words
-            ? m.q.placeValueWords(d, m.places[place], f(value))
-            : m.q.placeValueStep(d, m.places[place], f(10 ** place), f(value)),
+            ? m.q.placeValueWords(d, placesOf(m)[place], f(value))
+            : m.q.placeValueStep(d, placesOf(m)[place], f(10 ** place), f(value)),
         };
       }
     },
@@ -155,12 +154,13 @@ const BASE_TEMPLATES = {
       const above = below + unit;
       const deciding = Math.floor((n % unit) / (unit / 10));
       const answer = deciding >= 5 ? above : below;
-      const place = m.places[Math.log10(unit) - 1];
+      const place = placesOf(m)[Math.log10(unit) - 1];
       return {
         type: "numeric",
         prompt: m.q.roundOff(f(n), f(unit)),
         answer,
-        visual: { kind: "roundLine", below, above, value: n },
+        // No round line before answering: its two ends are the two possible answers and the
+        // marker shows which is nearer (picture-leaks.test.ts).
         facts: { kind: "round-off", n, unit, below, above },
         workedStep:
           n % unit === 0
@@ -290,7 +290,8 @@ const BASE_TEMPLATES = {
         prompt: `${f(a)} × ${f(b)} = □`,
         answer,
         workedStep,
-        visual: answer <= DOTS_LIMIT ? { kind: "dots", rows: a, cols: b } : undefined,
+        // No picture before answering: it would show the answer (review 22 December 2026, bank-wide
+        // guard in picture-leaks.test.ts). The help after a wrong answer still draws it (tutor.ts).
         facts: { kind: "multiply", a, b },
       };
     },
@@ -357,7 +358,8 @@ const BASE_TEMPLATES = {
           type: "numeric",
           prompt: `${f(n)} ÷ ${d} = □`,
           answer: q,
-          visual: n <= DOTS_LIMIT ? { kind: "dots", rows: q, cols: d } : undefined,
+          // No picture before answering: it would show the answer (review 22 December 2026, bank-wide
+          // guard in picture-leaks.test.ts). The help after a wrong answer still draws it (tutor.ts).
           facts: { kind: "divide", n, d, q },
           workedStep: m.q.divideStep(f(n), String(d), f(q)),
         };
@@ -388,7 +390,7 @@ const BASE_TEMPLATES = {
         prompt: `${frac(a, d)} + ${frac(b, d)} = ?`,
         choices: choicesWith(rng, answer, wrong),
         answer,
-        visual: { kind: "fractionBars", a, b, d },
+        // No bars before answering: the coloured parts would count out the sum (picture-leaks.test.ts).
         facts: { kind: "add-fractions", a, b, d },
         workedStep: m.q.fractionStep(String(d), String(a), String(b), String(sum), answer),
       };

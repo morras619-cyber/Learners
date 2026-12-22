@@ -130,7 +130,8 @@
         "en": "Use columns, or round one number and adjust.",
         "af": "Gebruik kolomme, of rond een getal af en pas aan."
       },
-      "use": "recheck"
+      "use": "recheck",
+      "worked": "inverse"
     },
     {
       "id": "j-g6-box",
@@ -146,7 +147,8 @@
         "en": "Use the inverse operation to find the missing number.",
         "af": "Gebruik die omgekeerde bewerking om die ontbrekende getal te kry."
       },
-      "use": "recheck"
+      "use": "recheck",
+      "worked": "inverse"
     },
     {
       "id": "j-g6-props",
@@ -171,13 +173,13 @@
       "objectiveCode": "G6-T1-02-05",
       "template": "word-problem",
       "params": {
-        "ops": ["+", "−"],
+        "ops": ["−"],
         "max": 999999,
         "money": true
       },
       "hint": {
-        "en": "Do you add or subtract? Write the number sentence.",
-        "af": "Tel jy op of trek jy af? Skryf die getallesin."
+        "en": "Something is taken away or spent: subtract. Write the number sentence.",
+        "af": "Iets word weggeneem of spandeer: trek af. Skryf die getallesin."
       },
       "use": "recheck"
     },
@@ -190,7 +192,7 @@
       "params": {
         "kinds": ["length", "mass", "capacity"],
         "ops": ["+", "−"],
-        "max": 99999
+        "max": 9999
       },
       "hint": {
         "en": "Same unit? Add or subtract, then write the unit.",
@@ -285,7 +287,6 @@
     "685 432 − 300 000",
     "385 432 + 5",
     "685 432 − 299 995",
-    "5 × 100 000 + 4 × 1 000 + 3 × 10",
     "5 × 100 000",
     "4 × 1 000",
     "3 × 10",
@@ -535,7 +536,7 @@
         },
         {
           "en": "In 507 386, the 3 is worth 300, the 8 is worth 80 and the 6 is worth 6.",
-          "af": "In 507 386 is die 3 300 werd, die 8 80 werd en die 6 6 werd.",
+          "af": "In 507 386: die 3 is 300 werd, die 8 is 80 werd en die 6 is 6 werd.",
           "picture": {
             "kind": "placeValue",
             "numbers": [507386]
@@ -558,8 +559,8 @@
       "strategy": "multiply each digit by its place value and add the parts to build the number; compare two numbers from the biggest place",
       "screens": [
         {
-          "en": "Another way: 5 × 100 000 + 4 × 1 000 + 3 × 10 = 504 030.",
-          "af": "Nog 'n manier: 5 × 100 000 + 4 × 1 000 + 3 × 10 = 504 030.",
+          "en": "Another way: build 5 × 100 000 + 4 × 1 000 + 3 × 10. Each digit is multiplied by its place value.",
+          "af": "Nog 'n manier: bou 5 × 100 000 + 4 × 1 000 + 3 × 10. Elke syfer word met sy plekwaarde vermenigvuldig.",
           "picture": {
             "kind": "table",
             "top": "Parts",
@@ -610,8 +611,8 @@
           }
         },
         {
-          "en": "3 × 10 = 30. The zeros in 504 030 hold the empty places.",
-          "af": "3 × 10 = 30. Die nulle in 504 030 hou die leë plekke.",
+          "en": "3 × 10 = 30. There are no ten thousands, hundreds or ones: those places get a 0.",
+          "af": "3 × 10 = 30. Daar is geen tienduisende, honderde of ene nie: daardie plekke kry 'n 0.",
           "picture": {
             "kind": "table",
             "top": "Parts",
@@ -680,6 +681,7 @@
     "The place-value earlier skill keeps to 6-digit numbers, though the ATP says 'to at least 9-digit numbers'. Right for a step back?",
     "The 2023/24 Grade 6 ATP is cited; whether it applies in 2026 for Intermediate Phase Mathematics is open question 285.",
     "First-language reviewer to confirm all Afrikaans (KABV terms: 'dra oor', 'ruil', 'omgekeerde bewerking', 'afrond en kompenseer').",
-    "Measurement stories come from the existing template with the journey's large numbers, so some contexts are unrealistic (a 3 103 kg bag of rice). Keep the transfer kind, or limit it to lengths in metres?"
+    "Measurement stories now stay below 10 000 (review N2), but the template's contexts can still be unrealistic for some units (a 9 000 kg bag). Keep, or limit to lengths in metres?",
+    "The lessons say 'ones'; CAPS Intermediate Phase and the app's templates say 'units' (review N7). Which term should this journey use throughout?"
   ]
 }
