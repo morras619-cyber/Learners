@@ -135,9 +135,24 @@ test("phone poses: lessons welcome, explain and cheer; after an answer only in g
   assert.equal(lessonPose(0, 1), "welcoming");
   assert.equal(resultPose({ journey: true, mode: "hint", right: true }), "celebrating");
   assert.equal(resultPose({ journey: true, mode: "example", right: false }), "explaining");
-  assert.equal(resultPose({ journey: true, mode: null, right: false }), "explaining");
-  for (const mode of ["alone", "memory", "lesson-check"]) assert.equal(resultPose({ journey: true, mode, right: true }), null, mode);
+  assert.equal(resultPose({ journey: true, mode: "try-first", right: false }), "explaining");
+  assert.equal(resultPose({ journey: true, mode: "extra", right: true }), "celebrating");
+  // Only the guided modes move: independent, unknown, missing and future modes stay still.
+  for (const mode of ["alone", "memory", "lesson-check", null, undefined, "", "retest", "some-future-mode"])
+    assert.equal(resultPose({ journey: true, mode, right: true }), null, String(mode));
   assert.equal(resultPose({ journey: false, mode: null, right: true }), null);
+});
+
+test("the host label cannot bypass cue.cjs: no valid pose, teacher or frame, no cue", () => {
+  const { cueFor } = require("../livingMascot/cue.cjs");
+  const base = { host: "lesson", phase: "show", state: "plain", teacher: "lion", frame: "f" };
+  assert.ok(cueFor({ ...base, pose: "welcoming" }));
+  assert.equal(cueFor({ ...base, pose: null }), null, "resultPose null: no cue");
+  assert.equal(cueFor({ ...base, pose: "dancing" }), null);
+  assert.equal(cueFor({ ...base, pose: "welcoming", teacher: "" }), null);
+  assert.equal(cueFor({ ...base, pose: "welcoming", frame: "" }), null);
+  // TeacherMascot shows the old still portrait, with no cue at all, when there is no pose.
+  assert.match(read("TeacherMascot.js"), /\|\| !pose\)\s*return <Mascot /);
 });
 
 test("the teaching screens use the one shared component; switched off they show exactly the old portrait", () => {

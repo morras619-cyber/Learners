@@ -2,7 +2,8 @@
 // 365). It draws her rigs (adapters.js, copied unchanged) over the still pose, timed and
 // permitted only by her controller (controller.js, unchanged since A1.12) through her A1.15
 // createMotion, which adds the damped jaw: the painted mouth stays whenever no real voice is
-// playing for the current cue. Native apps use LiveLayer.js (still poses). Mounted only while
+// playing for the current cue. Phones use LiveLayer.js (the same rigs, drawn with React Native
+// Skia). Mounted only while
 // LIVING_LAYER_ON (mobile/LivingMascot.js) is on (livingMascot/switch.cjs, the one release switch).
 //
 // What it guarantees (A1.12 README and the A1 brief):

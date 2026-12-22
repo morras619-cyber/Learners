@@ -5,9 +5,10 @@
 //     last step cheers (it showed the "excited" portrait before). A one-step lesson welcomes.
 //   - After an answer in a guided part of a teaching sitting: the server's marking chose the
 //     screen ("That's right!" or "Here's how it works"); the teacher cheers or explains, as the
-//     "excited" and "neutral" portraits did before. Never on your own (independent questions,
-//     memory checks, the check after a lesson): there the teacher stays still, as before.
-const INDEPENDENT = new Set(["alone", "memory", "lesson-check"]);
+//     "excited" and "neutral" portraits did before. Only in the guided modes listed here; any
+//     other mode (on your own, memory checks, the check after a lesson, no mode, a mode added
+//     later) keeps the teacher still, as before.
+const GUIDED = new Set(["example", "hint", "try-first", "extra"]);
 
 function lessonPose(index, count) {
   if (index <= 0) return "welcoming";
@@ -17,8 +18,8 @@ function lessonPose(index, count) {
 
 /** The pose after an answer, or null when the teacher must stay still. */
 function resultPose({ journey, mode, right }) {
-  if (!journey || INDEPENDENT.has(mode)) return null;
+  if (!journey || !GUIDED.has(mode)) return null;
   return right ? "celebrating" : "explaining";
 }
 
-module.exports = { lessonPose, resultPose, INDEPENDENT };
+module.exports = { lessonPose, resultPose, GUIDED };

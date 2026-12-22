@@ -52,8 +52,11 @@ and go through a lesson (tap **Next** through the steps) and a few questions wit
 8. **Ten minutes** (battery and heat). Note the battery percentage, then use lessons for 10 minutes.
    A few percent is normal for 10 minutes with the screen on. Does the phone get warm, or the app
    slower over time?
-9. **Other teachers.** Try a learner with a different animal (the fox, the owl or the penguin).
-10. **Tablet** (if you have one): the same checks once.
+9. **Same teacher, two looks.** Lesson steps and guided help now show Astra's full pose paintings,
+   while the end-of-session and other screens still show the earlier round portrait. Say whether
+   the change between them looks right to you, or should match.
+10. **Other teachers.** Try a learner with a different animal (the fox, the owl or the penguin).
+11. **Tablet** (if you have one): the same checks once.
 
 If the phone is too slow to draw smoothly, the app puts the still teacher back by itself for the
 rest of that session. If you see the teacher move once and then never again, say so: that is
