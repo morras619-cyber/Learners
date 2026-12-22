@@ -30,6 +30,14 @@ describe("the journey validator", () => {
     expect(p).toMatch(/same pictures/);
   });
 
+  it("two kinds never ask the same questions (same template and settings)", () => {
+    const p = problems((j) => {
+      const f = j.forms.find((x) => x.template)!;
+      j.forms.push({ ...structuredClone(f), id: `${f.id}-twin` });
+    });
+    expect(p).toMatch(/asks the same questions as/);
+  });
+
   it("every screen needs its own Afrikaans", () => {
     expect(problems((j) => void (j.lessons[0].screens[0].af = j.lessons[0].screens[0].en))).toMatch(
       /no Afrikaans/,

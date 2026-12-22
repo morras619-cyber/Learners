@@ -37,6 +37,7 @@ import { isGeneratorKey } from "@/diagnosis/generators";
 import { generateAny, isDKey, revealsOf } from "@/diagnosis/registry";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
+import { leakOf } from "@/practice/picture-leaks";
 import { checkTemplateParams, generateQuestion, isTemplateKey } from "@/practice/templates";
 import { QUESTIONS_NEEDED } from "@/learning/packs/grade6-fractions";
 import { mentions } from "./forms";
@@ -141,10 +142,21 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
 
   // 1. Question kinds.
   const ids = new Set<string>();
+  const settings = new Map<string, string>();
   for (const f of file.forms) {
     const where = `form ${f.id}`;
     if (ids.has(f.id)) p.push(`${where}: listed twice`);
     ids.add(f.id);
+    // Two kinds asking the same questions (review of batch 2, N1): a check is not a second check.
+    if (f.template) {
+      const asked = Object.entries(f).filter(
+        ([k]) => !["id", "skill", "objectiveCode", "hint"].includes(k),
+      );
+      const same = JSON.stringify(asked);
+      const twin = settings.get(same);
+      if (twin) p.push(`${where}: asks the same questions as ${twin} (same template and settings)`);
+      settings.set(same, f.id);
+    }
     const skill = skills.get(f.skill);
     if (!skill) {
       p.push(`${where}: unknown skill ${f.skill}`);
@@ -259,7 +271,7 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
         const q = sample(form, params(form), seed, lang);
         const text = shown(q);
         biggest = Math.max(biggest, ...numbersIn(text));
-        const leak = answerInPicture(q);
+        const leak = f.template ? leakOf(f.template, q as never) : answerInPicture(q);
         if (leak)
           leaks.add(`form ${form}: the picture shows the answer before answering (${leak})`);
         if (f.template && lang === "en")

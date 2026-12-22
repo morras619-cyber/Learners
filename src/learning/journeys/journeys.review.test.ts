@@ -8,9 +8,9 @@ import { describe, expect, it } from "vitest";
 import { generateAny } from "@/diagnosis/registry";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
-import { generateQuestion } from "@/practice/templates";
 import { breakSecond } from "./forms";
 import { JOURNEYS, journeyByKey } from "./load";
+import { leakOf } from "@/practice/picture-leaks";
 import { answerInPicture } from "./validate";
 
 const FORMS = JOURNEYS.flatMap((j) => j.file.forms.map((f) => ({ j, f })));
@@ -21,21 +21,18 @@ const joined = (t: string) => t.replace(/(\d)[ \u00a0](?=\d{3})/g, "$1");
 const params = (id: string) => (id.startsWith("j-") ? {} : undefined);
 
 describe("review B1: no picture shows the answer before answering", () => {
-  it("the old template picture did (so the check can see a leak)", () => {
-    const leaks = Array.from({ length: 50 }, (_, s) =>
-      answerInPicture(
-        (() => {
-          const q = generateQuestion(
-            "add-subtract-within",
-            { max: 5, ops: ["+"] },
-            seededRng(s + 1),
-            messagesFor("en"),
-          );
-          return { ...q, answer: String(q.answer), wrong: {} } as never;
-        })(),
-      ),
-    ).filter(Boolean);
-    expect(leaks.length).toBeGreaterThan(0);
+  it("the check sees a leak (a number line ending on the answer)", () => {
+    const q = {
+      type: "numeric",
+      prompt: "3 + 2 = □",
+      answer: "5",
+      wrong: {},
+      hint: "",
+      workedStep: "",
+      visual: { kind: "numberLine", numbers: [3, 5], step: 2, forwards: true },
+    } as const;
+    expect(answerInPicture(q as never)).not.toBeNull();
+    expect(leakOf("add-subtract-within", q as never)).not.toBeNull();
   });
 
   it.each(FORMS.filter(({ f }) => f.template).map(({ f }) => [f.id]))("%s", (id) => {
@@ -43,6 +40,8 @@ describe("review B1: no picture shows the answer before answering", () => {
       for (const lang of ["en", "af"] as const) {
         const q = generateAny(id, params(id), seededRng(seed), messagesFor(lang));
         expect(answerInPicture(q), `${id} seed ${seed}`).toBeNull();
+        const template = JOURNEYS.flatMap((j) => j.file.forms).find((x) => x.id === id)!.template!;
+        expect(leakOf(template, q as never), `${id} seed ${seed}`).toBeNull();
       }
   });
 });
@@ -145,4 +144,21 @@ describe("batch 2 (22 December 2026): review lessons applied up front", () => {
       expect(j.pack.earlierSkill(target), key).not.toBeNull();
     }
   });
+});
+
+describe("batch 2 review B1: no broken words in any journey question", () => {
+  // The journeys' own kinds (templates and j- generators); D1-D3 check-up kinds are frozen.
+  it.each(FORMS.filter(({ f }) => f.template || f.id.startsWith("j-")).map(({ f }) => [f.id]))(
+    "%s",
+    (id) => {
+      for (let seed = 1; seed <= 300; seed++)
+        for (const lang of ["en", "af"] as const) {
+          const q = ask(id, seed, lang);
+          const choices = q.type === "multiple_choice" ? q.choices.map((c) => c.label) : [];
+          expect([q.prompt, q.workedStep, q.hint, ...choices].join(" | ")).not.toMatch(
+            /undefined|NaN|\bnull\b|\[object/,
+          );
+        }
+    },
+  );
 });

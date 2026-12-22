@@ -82,13 +82,16 @@ export const JourneyFormSchema = z
      *   - worked "break-second": the worked step breaks the second number into tens and ones
      *     (234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808), for multiply forms; "steps":
      *     the template's own tutor steps, where its worked step only states the answer;
-     *     "percent-change": a percentage increase or decrease worked to the new amount;
+     *     "percent-change": a percentage increase or decrease worked to the new amount; "inverse":
+     *     the inverse operation as the way to find or check (□ − 2 093 = 6 266: □ = 6 266 + 2 093);
+     *     "percent-of": a percentage of an amount through a fraction or 10% (25% = 1/4. 8 ÷ 4 = 2.);
+     *   - only "change": percentage questions that increase or decrease an amount, not "x% of y";
      *   - beyondLink: why this kind may go past the question-template file's sample range for
      *     its objective (for teacher review).
      */
     picture: z.enum(["plain", "none"]).optional(),
-    only: z.enum(["crosses-ten", "two-digit-factors"]).optional(),
-    worked: z.enum(["break-second", "steps", "percent-change"]).optional(),
+    only: z.enum(["crosses-ten", "two-digit-factors", "change"]).optional(),
+    worked: z.enum(["break-second", "steps", "percent-change", "inverse", "percent-of"]).optional(),
     beyondLink: z.string().min(20).optional(),
   })
   .refine((f) => !!f.generator !== !!f.template, {

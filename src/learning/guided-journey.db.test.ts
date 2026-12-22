@@ -10,6 +10,7 @@ import { writeFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { setClassTopic } from "@/lib/class-topics";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
@@ -36,6 +37,18 @@ async function makeChild(p: Profile, n: number): Promise<Child> {
     pin: "1234",
     consent: true,
   });
+  // Their class is on fractions ("What I'm doing in class now"), so the tutor starts there and
+  // not with Grade 6 topics earlier in the year (22 December 2026).
+  const fractions = await db.diagnosticSkill.findFirstOrThrow({
+    where: { code: "FR6-ADDSUB" },
+    orderBy: { createdAt: "desc" },
+    select: { topicId: true },
+  });
+  const marked = await setClassTopic(db, child.id, fractions.topicId, {
+    gradeNumber: 6,
+    allowDraftContent: true,
+  });
+  if (!marked) throw new Error("could not mark the fractions topic as the class topic");
   const learner = await db.learnerProfile.findUniqueOrThrow({
     where: { id: child.id },
     select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
