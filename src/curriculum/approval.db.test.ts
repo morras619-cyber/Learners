@@ -8,8 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum, seedDemoAdmin, seedDemoFamily } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { getConfig } from "@/lib/config";
-import { questionsForTopics } from "@/practice/session";
-import { checkupTopicIds, topicContent } from "@/diagnosis/checkup";
+import { checkupTopicIds, lessonFor, topicContent } from "@/diagnosis/checkup";
 import {
   applyFounderApproval,
   approvalBases,
@@ -147,16 +146,20 @@ describe("the batch", () => {
   });
 
   it("held items stay draft, with everything under a held skill", async () => {
-    for (const key of [
-      "LS-G1-T4-03-04-Q3v2",
-      "LS-G1-T2-04-04-Q3v2",
-      "LS-G1-T2-04-04-Q5v2",
-      "LS-G3-T3-01-05-Q3v2",
-    ]) {
-      const q = await db.question.findUniqueOrThrow({ where: { authoredKey: key } });
-      expect(q.status, key).toBe("draft");
-      expect(await approvalBases(db, "question", q.id)).toEqual([]);
-    }
+    // The Life Skills corrections were released (founder, 22 December 2026); the remaining
+    // holds include the Grade 6 fractions items and lessons.
+    const held = await db.diagnosticItem.findMany({
+      where: {
+        OR: [
+          { skill: { code: "FR6-EQUIV" }, generatorKey: "simplify" },
+          {
+            skill: { code: "FR6-MIXED" },
+            generatorKey: { in: ["mixed-to-improper", "improper-to-mixed"] },
+          },
+        ],
+      },
+    });
+    expect(held.map((i) => i.status)).toEqual(["draft", "draft", "draft"]);
     // D1-D3 are no longer held (founder decision, 22 December 2026: approved for the private
     // release candidate): their skills, items and lessons are approved with a founder record.
     for (const code of ["PV2-TENS", "CNT2-COUNT", "DEC6-COMPARE", "DEC6-TENTHS", "OPS7-ORDER"]) {
@@ -201,15 +204,19 @@ describe("the batch", () => {
     expect(topic?.showsDraft).toBe(false);
   });
 
-  it("with drafts switched off, a held question is never offered", async () => {
-    const held = await db.question.findUniqueOrThrow({
-      where: { authoredKey: "LS-G1-T4-03-04-Q3v2" },
-      include: { objective: { select: { topicId: true } } },
-    });
-    const learner = { id: "00000000-0000-4000-8000-000000000000", gradeNumber: 1 };
-    const shown = await questionsForTopics(db, learner, [held.objective.topicId], false);
-    expect(shown.length).toBeGreaterThan(0);
-    expect(shown.map((q) => q.id)).not.toContain(held.id);
+  it("with drafts switched off, a held lesson is never offered", async () => {
+    const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FR6-MIXED" } });
+    const learner = {
+      id: "00000000-0000-4000-8000-000000000000",
+      gradeNumber: 6,
+      language: "en",
+    };
+    const off = await lessonFor(db, learner, skill.id, false, 2);
+    expect(off).not.toBeNull();
+    expect(off!.explanation).toBe(1);
+    expect(off!.hasOtherWay).toBe(false);
+    const on = await lessonFor(db, learner, skill.id, true, 2);
+    expect(on!.explanation).toBe(2);
   });
 
   it("with drafts switched off, the Grade 6 fractions check-up runs on approved skills, and the founder-approved D2 decimals check-up is offered", async () => {
@@ -248,10 +255,13 @@ describe("the batch", () => {
     ).toBe(1);
   });
 
-  it("a teacher approval cannot be recorded on draft content, nor by a parent", async () => {
-    const q = await db.question.findUniqueOrThrow({
-      where: { authoredKey: "LS-G1-T4-03-04-Q3v2" },
+  it("a teacher approval cannot be recorded on content that is not approved, nor by a parent", async () => {
+    // No held question is left (the Life Skills corrections were released), so take an
+    // approved question out of approved for the check, then put it back.
+    const q = await db.question.findFirstOrThrow({
+      where: { status: "approved", authoredKey: { not: null } },
     });
+    await changeContentStatus(db, adminId, { type: "question", id: q.id, to: "in_review" });
     await expect(
       recordTeacherApproval(db, adminId, {
         type: "question",
@@ -259,6 +269,8 @@ describe("the batch", () => {
         decision: "Teacher review",
       }),
     ).rejects.toThrow(/approved content only/);
+    await changeContentStatus(db, adminId, { type: "question", id: q.id, to: "approved" });
+    expect(await approvalBases(db, "question", q.id)).toEqual(["founder"]);
     const parent = await db.user.findFirstOrThrow({ where: { role: "parent" } });
     const t = await db.topic.findFirstOrThrow({ where: { status: "approved" } });
     await expect(

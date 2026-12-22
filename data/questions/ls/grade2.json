@@ -2033,58 +2033,58 @@
       }
     },
     {
-      "id": "LS-G2-T1-04-02-Q1",
+      "id": "LS-G2-T1-04-02-Q1v2",
       "objective": "LS-G2-T1-04-02",
       "format": "choose_all",
       "en": {
-        "prompt": "How can we make water clean?",
+        "prompt": "How do grown-ups make water clean?",
         "options": {
-          "a": "Boil it",
+          "a": "A grown-up boils it",
           "b": "Pour it through a clean cloth",
           "c": "Add mud",
           "d": "Stir in sand"
         },
         "hint": "Think about germs and bits of dirt.",
-        "why": "Boiling kills germs and a clean cloth catches dirt."
+        "why": "A grown-up boils water to kill germs, and a clean cloth catches dirt. Children do not boil water."
       },
       "af": {
-        "prompt": "Hoe maak ons water skoon?",
+        "prompt": "Hoe maak grootmense water skoon?",
         "options": {
-          "a": "Kook dit",
+          "a": "'n Grootmens kook dit",
           "b": "Gooi dit deur 'n skoon lap",
           "c": "Gooi modder in",
           "d": "Roer sand in"
         },
         "hint": "Dink aan kieme en stukkies vuil.",
-        "why": "Kook maak kieme dood en 'n skoon lap vang vuilgoed."
+        "why": "'n Grootmens kook water om kieme dood te maak, en 'n skoon lap vang vuilgoed. Kinders kook nie water nie."
       },
       "answer": ["a", "b"]
     },
     {
-      "id": "LS-G2-T1-04-02-Q2",
+      "id": "LS-G2-T1-04-02-Q2v2",
       "objective": "LS-G2-T1-04-02",
       "format": "order",
       "en": {
-        "prompt": "How do we boil water?",
+        "prompt": "Order the steps for safe water.",
         "options": {
-          "a": "Pour water into a pot",
-          "b": "Boil it",
-          "c": "Let it cool",
-          "d": "Store it closed"
+          "a": "A grown-up pours water into a pot",
+          "b": "A grown-up boils it",
+          "c": "It cools down",
+          "d": "Store it in a closed container"
         },
-        "hint": "What do we do last?",
-        "why": "Pour, boil, cool, then store it in a closed container."
+        "hint": "What happens last?",
+        "why": "A grown-up pours the water into a pot and boils it. It cools down. Then it is stored closed and clean."
       },
       "af": {
-        "prompt": "Hoe kook ons water?",
+        "prompt": "Rangskik die stappe vir veilige water.",
         "options": {
-          "a": "Gooi water in 'n pot",
-          "b": "Kook dit",
-          "c": "Laat dit afkoel",
-          "d": "Bewaar dit toe"
+          "a": "'n Grootmens gooi water in 'n pot",
+          "b": "'n Grootmens kook dit",
+          "c": "Dit koel af",
+          "d": "Bewaar dit in 'n toe houer"
         },
-        "hint": "Wat doen ons laaste?",
-        "why": "Gooi in, kook, laat afkoel en bewaar dit in 'n toe houer."
+        "hint": "Wat gebeur laaste?",
+        "why": "'n Grootmens gooi die water in 'n pot en kook dit. Dit koel af. Dan word dit toe en skoon bewaar."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -2185,7 +2185,7 @@
       "answer": ["a", "b"]
     },
     {
-      "id": "LS-G2-T1-04-02-Q7",
+      "id": "LS-G2-T1-04-02-Q7v2",
       "objective": "LS-G2-T1-04-02",
       "format": "order",
       "en": {
@@ -2193,20 +2193,20 @@
         "options": {
           "a": "Let the mud settle",
           "b": "Pour it through a cloth",
-          "c": "Boil the water"
+          "c": "A grown-up boils the water"
         },
         "hint": "What do we do last?",
-        "why": "First let the mud settle, then pour the top water through a clean cloth, then boil it to kill germs."
+        "why": "First let the mud settle, then pour the top water through a clean cloth. Last, a grown-up boils it to kill germs."
       },
       "af": {
         "prompt": "Modderwater skoonmaak: sit in volgorde.",
         "options": {
           "a": "Laat die modder sak",
           "b": "Gooi dit deur 'n lap",
-          "c": "Kook die water"
+          "c": "'n Grootmens kook die water"
         },
         "hint": "Wat doen ons laaste?",
-        "why": "Laat eers die modder sak, gooi dan die water bo deur 'n skoon lap, en kook dit dan om kieme dood te maak."
+        "why": "Laat eers die modder sak, gooi dan die water bo deur 'n skoon lap. Laaste kook 'n grootmens dit om kieme dood te maak."
       },
       "answer": ["a", "b", "c"]
     },
@@ -11728,5 +11728,22 @@
       "en": "Did not yet link a body part, like big eyes, to living at night.",
       "af": "Het 'n liggaamsdeel, soos groot oë, nog nie met die lewe snags verbind nie."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "LS-G2-T1-04-02-Q1",
+      "by": "LS-G2-T1-04-02-Q1v2",
+      "why": "Child safety (audit CA3j-02): 'How can we make water clean? Boil it' told a Grade 2 child to boil water; CAPS p.42 'Simple ways of purifying water' is kept, and a grown-up now boils it."
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q2",
+      "by": "LS-G2-T1-04-02-Q2v2",
+      "why": "Child safety (audit CA3j-02): 'How do we boil water?' had a Grade 2 child pour and boil water; CAPS p.42 'Simple ways of purifying water' is kept, and a grown-up now does the hot steps."
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q7",
+      "by": "LS-G2-T1-04-02-Q7v2",
+      "why": "Child safety (audit CA3j-02): the last step 'Boil the water' was the child's; CAPS p.42 'Simple ways of purifying water' is kept, and a grown-up now boils it."
+    }
+  ]
 }
