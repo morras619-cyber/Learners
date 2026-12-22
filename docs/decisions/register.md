@@ -723,3 +723,63 @@ they are next relied on.
 - Limitations:
   - v4.5 is not described as complete or commercially ready until these defects are resolved;
   - no expenditure and no public deployment.
+
+### FD-0068 · Learning Science Research Programme
+
+- Date: 22 December 2026 · Category: education · Status: Approved, permanent programme
+- Decision:
+  - Wraggies' ultimate objective is genuine, measurable and lasting improvement in children's
+    education across every applicable CAPS subject in Grades 1–7, in English and Afrikaans.
+  - Helping a struggling child move, for example, from 50% towards 80–90% is an educational
+    ambition, not a guaranteed outcome or a marketing claim.
+  - ChatGPT leads a permanent Learning Science Research Programme, covering all subjects:
+    developmental and educational psychology, cognitive science, motivation, emotional
+    wellbeing, instructional methodology, subject pedagogy, language development, memory,
+    adaptive learning and assessment.
+- How:
+  - Research builds on the existing Pedagogical Framework, Educational Brain, Master Teaching
+    Library and skill maps. No competing intelligence system is set up.
+  - Research is critically evaluated, documented, traceable and independently reviewed.
+  - Relevant findings become specific educational requirements, intervention specifications and
+    measurable validation criteria.
+  - Roles:
+    - Claude implements.
+    - ChatGPT investigates educational principles and reviews proposed behaviour.
+    - Astra supports visual teaching.
+    - The founder approves significant educational and product decisions.
+  - Linked to #43 (Brain evaluation) and #51 (v4.5 corrections).
+- Limitations:
+  - The Brain adapts to each learner over time. Any collective improvement drawn from learner
+    outcomes must preserve children's privacy and be reviewed and validated before activation.
+  - Existing child-safety, evidence, marking, mastery and retention safeguards are kept.
+  - Proprietary research and confidential specifications stay private while the repository is
+    public. Their authoritative location is the private repository `morras619-cyber/Wraggies-Research`
+    (founder, 22 December 2026). ChatGPT maintains it; GitHub Actions stay disabled there; nothing
+    confidential is copied into this public repository. Public issues link to it by name only.
+  - No expenditure, no collection of real-child data and no commercial deployment.
+
+### FD-0069 · v4.3 stays the stable default; cross-version educational regression standard
+
+- Date: 22 December 2026 · Category: education and release · Status: Approved. Amends FD-0067,
+  decision 1.
+- Context: the four guided-journey safeguard tests also fail under v4.4. With drafts off and the
+  founder approval batch applied, children can reach the failing Grade 6 fraction journeys.
+- Decisions:
+  1. Both v4.4 and v4.5 are off by default. v4.3 stays the stable default, subject to full
+     verification under the actual default configuration.
+  2. Both newer engines are available only for controlled synthetic testing. Real children are
+     never exposed to the unresolved safeguard defects.
+  3. The six safe corrections under #10 go ahead.
+  4. #51 covers the safeguard regressions in both v4.4 and v4.5. It first investigates their
+     shared causes, then decides whether separate corrections are needed.
+  5. The failing tests are preserved. The comparative results for Lerato, Marike, Thando and Sipho
+     across v4.3, v4.4 and v4.5 are recorded, with drafts off and the appropriate approvals
+     applied.
+  6. A permanent cross-version educational regression standard is established, so a future Brain
+     version cannot silently lose a previously approved educational behaviour.
+  7. #51 is connected to #52 (Learning Science Research Programme) and #43 (independent Brain
+     evaluation). ChatGPT reviews the proposed educational behaviour before it is implemented.
+  8. Neither newer engine is switched on by default until the required safeguards pass, the
+     educational behaviour has been independently reviewed, and the founder has approved
+     activation.
+- Limitations: no weakening of tests, no expenditure, no public deployment.
