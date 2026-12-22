@@ -43,8 +43,13 @@ export type ParentJourneyInput = {
   /** "questions_changed": closed unfinished because the questions or rules changed. */
   closedReason?: string | null;
   decisions: ParentDecision[];
-  answers: { day: number; correct: boolean; helped: boolean }[];
+  answers: { day: number; correct: boolean; helped: boolean; purpose?: string }[];
   observations: { seenOn: Date }[];
+  /** v4.5: the rules version and what was observed when the journey started. */
+  rulesVersion?: string;
+  observed?: { answers: number; right: number } | null;
+  /** v4.5: the lessons given (journey day and explanation), from the engine's own record. */
+  lessons?: { day: number; method: "A" | "B" }[];
 };
 
 export type ParentJourneyView = {
@@ -68,7 +73,93 @@ export type ParentJourneyView = {
   timeline: { on: string; text: string }[];
   /** This mix-up seen while working on something else: history only, never evidence. */
   seenElsewhere: string[];
+  /** v4.5 journeys: four separate lines (null where nothing has happened yet). */
+  steps?: SameDaySteps | null;
 };
+
+/**
+ * v4.5 (founder, 22 December 2026): "Parent reports should distinguish between difficulties
+ * observed today, teaching provided, initial improvement and independently verified lasting
+ * understanding." Four separate lines, each only from what actually happened: never a label for
+ * the child, never "struggling", and same-day success after teaching is never "learnt".
+ */
+export type SameDaySteps = {
+  observed: string | null;
+  taught: string | null;
+  initial: string | null;
+  lasting: string;
+};
+
+export function sameDaySteps(
+  j: ParentJourneyInput,
+  name: string,
+  language: "en" | "af" = "en",
+): SameDaySteps | null {
+  if (j.rulesVersion !== "v4.5") return null;
+  const af = language === "af";
+  const start = dateToDay(j.startedOn);
+  const on = (d: number) => fmtYmd(addDays(start, d));
+  const o = j.observed;
+  const observed =
+    o && o.answers > 0
+      ? af
+        ? `Gesien op ${on(0)}: in die kykie het ${name} ${o.right} uit ${o.answers} vrae hieroor reg gehad. Dit is wat ons gesien het, nie 'n etiket nie.`
+        : `Seen on ${on(0)}: in the check-up, ${name} got ${o.right} of ${o.answers} questions on this right. This is what we saw, not a label.`
+      : null;
+  const lessons = j.lessons ?? [];
+  const byDay = [...new Set(lessons.map((l) => l.day))];
+  const taught = lessons.length
+    ? byDay
+        .map((d) => {
+          const n = lessons.filter((l) => l.day === d).length;
+          return af
+            ? `Onderrig gegee op ${on(d)}: ${n > 1 ? "'n kort les, en daarna 'n tweede, ander verduideliking" : "'n kort les"}, met oefening met hulp.`
+            : `Teaching given on ${on(d)}: ${n > 1 ? "a short lesson, then a second, different explanation" : "a short lesson"}, with practice with help.`;
+        })
+        .join(" ")
+    : null;
+  // The first conclusion after teaching: improved, or not yet (only what the engine recorded).
+  const first = j.decisions.find((d) =>
+    [
+      "explanation_worked",
+      "b_helped",
+      "b_not_shown",
+      "switched_method",
+      "parent_suggested",
+    ].includes(d.kind),
+  );
+  const improved = j.decisions.find((d) =>
+    ["explanation_worked", "b_helped", "b_not_shown"].includes(d.kind),
+  );
+  let initial: string | null = null;
+  if (improved) {
+    const ev = improved.evidence.map((i) => j.answers[i]).filter(Boolean);
+    const right = ev.filter((a) => a.correct).length;
+    const day = fmtDay(improved.decidedOn);
+    initial = af
+      ? `Eerste teken van verbetering op ${day}: ná die onderrig het ${name} ${right} uit ${ev.length} vrae reg gehad. Die les was nog vars, so dit is nog nie geleer nie.`
+      : `First sign of improvement on ${day}: after the teaching, ${name} got ${right} of ${ev.length} questions right. The lesson was still fresh, so this is not yet learnt.`;
+  } else if (first) {
+    initial = af
+      ? `Ná die onderrig op ${fmtDay(first.decidedOn)} het dit nog nie gevat nie.`
+      : `Straight after the teaching on ${fmtDay(first.decidedOn)}, it hadn't clicked yet.`;
+  }
+  const alone = j.decisions.find((d) => d.kind === "independent_confirmed");
+  const kept = j.decisions.find((d) => d.kind === "remembered");
+  let lasting: string;
+  if (alone) {
+    const ev = alone.evidence.map((i) => j.answers[i]).filter(Boolean);
+    const right = ev.filter((a) => a.correct).length;
+    const days = new Set(ev.map((a) => a.day)).size;
+    lasting = af
+      ? `Sonder hulp gewys op latere dae: ${right} uit ${ev.length} nuwe vrae reg, op ${days} dae.${kept ? " Dit was ook ná 'n week nog daar." : " Ons kyk ná een en drie weke weer of dit bly."}`
+      : `Shown without help on later days: ${right} of ${ev.length} new questions right, on ${days} days.${kept ? " It was still there at the later check." : " We check again after one and three weeks to see if it stays."}`;
+  } else
+    lasting = af
+      ? "Blywende begrip: nog nie gekontroleer nie. Ons kyk op latere dae sonder hulp, en weer ná een en drie weke."
+      : "Lasting understanding: not checked yet. We check on later days without help, and again after one and three weeks.";
+  return { observed, taught, initial, lasting };
+}
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "4 Mar" for a "YYYY-MM-DD" day (fixed format, the same on every machine). */
@@ -298,6 +389,7 @@ export function journeyForParent(
       on: fmtDay(d.decidedOn),
       text: decisionWords(d, name, j.answers),
     })),
+    steps: sameDaySteps(j, name),
     seenElsewhere: j.observations.map(
       (o) =>
         `${fmtMoment(o.seenOn)}: this mix-up also showed while ${name} was working on another mix-up. Noted, but it doesn't change anything here.`,

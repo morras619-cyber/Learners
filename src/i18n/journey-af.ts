@@ -31,6 +31,9 @@ export const journeyAf: JourneyMessages = {
   improvedAlone: (date: string) =>
     `Jy het dié op jou eie gedoen. Ons kyk weer op ${date} of dit bly.`,
   goodTry: "Mooi probeer!",
+  // v4.5: nog 'n sessie kan vandag begin, na 'n blaaskans (nooit verplig nie).
+  carryOnToday: "Neem 'n blaaskans as jy wil. Jy kan vandag verder werk.",
+  anotherWayToday: "Neem 'n blaaskans as jy wil. Dan probeer ons vandag 'n ander manier.",
   anotherWayOn: (date: string) => `Volgende keer (${date}): 'n ander manier.`,
   notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",
   extraDone: "Goed geoefen. Mooi so!",

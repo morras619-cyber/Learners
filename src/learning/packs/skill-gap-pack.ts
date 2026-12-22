@@ -28,6 +28,7 @@
  */
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
+import { ENGINE_RULES_V45 } from "@/learning/engine/same-day-rules";
 import type { Purpose } from "@/learning/engine/types";
 import { generateAny, isAnyGeneratorKey } from "@/diagnosis/registry";
 import { seededRng } from "@/practice/numbers";
@@ -66,6 +67,7 @@ export type SkillGapConfig = {
 // The check-up already shows the gap, so the engine asks no entry questions (as fractions).
 const RULES_V43 = { ...ENGINE_RULES, entryQuestions: 0 };
 const RULES_V44 = { ...ENGINE_RULES_V44, entryQuestions: 0 };
+const RULES_V45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
 
 export type SkillGapPack = SubjectPack & {
   /** Why a skill-gap journey for this skill cannot start, or null. */
@@ -190,7 +192,8 @@ export function skillGapPack(c: SkillGapConfig): SkillGapPack {
     poolVersion: c.poolVersion,
     rules: RULES_V43,
     draftRules: RULES_V44,
-    ruleVersions: [RULES_V43, RULES_V44],
+    sameDayRules: RULES_V45,
+    ruleVersions: [RULES_V43, RULES_V44, RULES_V45],
     skills: targets,
     skillGapBlocked,
     gapKinds,

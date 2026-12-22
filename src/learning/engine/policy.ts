@@ -49,6 +49,7 @@
 
  */
 import type { EngineRules } from "./rules";
+import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
 import {
   SUPPORTS,
   type EngineAnswer,
@@ -108,6 +109,8 @@ export type JourneyOptions = {
    * journey, are transfer evidence. Empty: "not available yet". Absent (pure engine tests
    * only): any form not met before counts. */
   transferForms?: readonly string[];
+  /** v4.5: the CAPS phase of the pack's grade (fixed for the journey): question counts. */
+  band?: Band;
 };
 
 /** The journey for one skill. `code` is the suspected mix-up (null if none was seen). */
@@ -120,6 +123,13 @@ export function* journey(
   const start = opts.start ?? null;
   /** v4.4's additions (absent for v4.3 and earlier: every v4.3 path below is unchanged). */
   const V = R.reteach;
+  /** v4.5's same-day teaching (absent before v4.5: every v4.4 path below is unchanged). */
+  const S = sameDayOf(R);
+  const band: Band = opts.band ?? "intermediate";
+  /** v4.5: days with a lesson. Checks alone never fall on them (same day = "after teaching"). */
+  const lessonDays = new Set<number>();
+  /** v4.5: the child ended the last round with "I'm not sure" in a row: another way waits. */
+  let tired = false;
   /** Lessons given, by explanation (v4.4: never a third time). */
   const lessons: Record<Method, number> = { A: 0, B: 0 };
   let stepBacks = 0;
@@ -164,7 +174,11 @@ export function* journey(
   ): Gen<void> {
     const ev = yield { type: "session", day, ...req } as EngineRequest;
     if (ev.type !== "session") throw new Error(`expected a session, got ${ev.type}`);
-    if (req.kind === "lesson") lessons[req.method]++;
+    if (req.kind === "lesson") {
+      lessons[req.method]++;
+      lessonDays.add(day);
+      if (S) log(`taught explanation ${req.method}`);
+    }
     lastTeach = Math.max(lastTeach, day);
     sessions++;
   };
@@ -199,6 +213,28 @@ export function* journey(
     const ev = yield { type: "help-again", day };
     if (ev.type !== "help-again") throw new Error(`expected help, got ${ev.type}`);
     lastTeach = Math.max(lastTeach, day);
+  };
+
+  /** v4.5: the check after teaching, as long as the evidence needs (afterTeachingVerdict). */
+  const afterTeaching = function* (): Gen<{
+    got: { a: EngineAnswer; i: number }[];
+    helped: boolean;
+    tired: boolean;
+  }> {
+    const got: { a: EngineAnswer; i: number }[] = [];
+    for (;;) {
+      got.push(yield* ask("after-explain", "independent"));
+      const v = afterTeachingVerdict(
+        S!,
+        band,
+        got.map((g) => ({
+          correct: g.a.correct,
+          notSure: g.a.notSure,
+          mixUp: code !== null && g.a.misconception === code,
+        })),
+      );
+      if (v.done) return { got, helped: v.helped, tired: v.tired };
+    }
   };
 
   /** Extra practice sessions so far (decision D). */
@@ -401,15 +437,31 @@ export function* journey(
     }
     // The first lesson may be on the day the journey starts; each round after that on a new day.
     // (v4.4: after a step back first, the first lesson too is on a new day.)
-    day = r === 0 && stepBacks === 0 ? yield* visit("teaching") : yield* nextDay();
-    learn++;
+    // v4.5: another way may come the same day (a new sitting: a break first), unless the child
+    // ended the last round with "I'm not sure" in a row; then it waits for another day.
+    const before = day;
+    day =
+      (r === 0 && stepBacks === 0) || (S && !tired) ? yield* visit("teaching") : yield* nextDay();
+    if (r === 0 || day > before) learn++;
+    tired = false;
     yield* session({ kind: "lesson", method: m });
     if (!explanationsTried.includes(m)) explanationsTried.push(m);
     const got: { a: EngineAnswer; i: number }[] = [];
     /** v4.4: clearly confused during this explanation (another one follows at once). */
     let confused = false;
     const more = r < order.length - 1;
-    rounds: for (let d = 0; d < R.afterExplain.days; d++) {
+    if (S) {
+      // v4.5: guided practice at once (teaching: help after a wrong try, never evidence), then
+      // the check after teaching, as long as the evidence needs (afterTeachingVerdict).
+      for (let i = 0; i < S.guidedAfterLesson[band]; i++) {
+        const { a } = yield* ask("practice", "guided", { helpAfterWrong: true });
+        if (!a.correct) yield* helpAgain();
+      }
+      const c = yield* afterTeaching();
+      got.push(...c.got);
+      tired = c.tired;
+    }
+    rounds: for (let d = 0; d < (S ? 0 : R.afterExplain.days); d++) {
       if (d > 0) {
         day = yield* nextDay();
         learn++;
@@ -431,7 +483,9 @@ export function* journey(
     const right = got.filter((g) => g.a.correct).length;
     if (m === "A") aRounds.push(right);
     const seen = got.filter((g) => code !== null && g.a.misconception === code).length;
-    const ok = right >= R.afterExplain.right && seen === 0;
+    const ok = S
+      ? right >= S.afterTeaching.right && right >= got.length * S.afterTeaching.share && seen === 0
+      : right >= R.afterExplain.right && seen === 0;
     log(
       `explanation ${m}: ${right} of ${got.length} right alone, mix-up seen ${seen}: ${ok ? "worked" : "did not work"}`,
     );
@@ -477,6 +531,8 @@ export function* journey(
         log(`already ${aRounds.join(" then ")} of 4 right after A: B is not credited`);
         decide("b-not-shown", ev, "improving already with A; B is not shown to be the cause");
       }
+      // v4.5: on the day of the lesson, this is a first sign after teaching, never "alone".
+      if (S) t.decisions.at(-1)!.note += "; after teaching, the same day: not yet shown alone";
       break;
     }
     if (V && more) {
@@ -488,8 +544,38 @@ export function* journey(
         got.map((g) => g.i),
         confused
           ? `clearly confused during explanation ${m} (${right} of ${got.length} right first time): explanation ${next} at once`
-          : `explanation ${m} did not work (${right} of ${got.length} right alone): explanation ${next}, a different way`,
+          : S && tired
+            ? `explanation ${m} did not help yet (${right} of ${got.length} right after teaching; "not sure" ${S.notSureInARow} times in a row): explanation ${next}, a different way, on another day`
+            : S
+              ? `explanation ${m} did not help yet (${right} of ${got.length} right after teaching): explanation ${next}, a different way, today if the child carries on`
+              : `explanation ${m} did not work (${right} of ${got.length} right alone): explanation ${next}, a different way`,
       );
+    }
+  }
+  // v4.5: when the explanations were all given and checked on ONE day, nothing is decided from
+  // that one day (CLAUDE.md: never from one session). The next sitting, on a later day, starts
+  // with a short check after teaching on fresh questions (the same adaptive length); only if
+  // that does not go well either does v4.4's route below go on (step back, or pause and tell).
+  if (V && S && !improvedAfterExplaining) {
+    const days = new Set(t.answers.filter((a) => a.purpose === "after-explain").map((a) => a.day));
+    if (days.size < 2) {
+      day = yield* nextDay();
+      learn++;
+      const { got: again, helped } = yield* afterTeaching();
+      const right = again.filter((g) => g.a.correct).length;
+      log(
+        `a later day after explanations ${explanationsTried.join(" and ")}: ${right} of ${again.length} right alone: ${helped ? "improved" : "not yet"}`,
+      );
+      if (helped) {
+        improvedAfterExplaining = true;
+        worked = explanationsTried.at(-1)!;
+        bEffect = explanationsTried.length > 1 ? "improved, B not shown to be the cause" : null;
+        decide(
+          explanationsTried.length > 1 ? "b-not-shown" : "explanation-worked",
+          again.map((g) => g.i),
+          `checked again on a later day after explanations ${explanationsTried.join(" and ")}: ${right} of ${again.length} right alone; not yet "can do it alone"`,
+        );
+      }
     }
   }
   // v4.4: B did not work either. Step back to the earlier skill, only with evidence that it is
@@ -535,8 +621,19 @@ export function* journey(
     /** The day the checks alone were last asked, and the last day "stuck" was counted. */
     let checkedOn = -1;
     let stuckOn = -1;
+    /** v4.5: the day of the last practice sitting (one a day, as before v4.5). */
+    let sessionsOn = -1;
+    let first = true;
     while (learn < until) {
-      const d = yield* visit("teaching");
+      // v4.5: after a lesson today, practice and checks alone start on a later day; another
+      // sitting on a day with practice already done is extra practice (not offered in the app).
+      const d = S && first && lessonDays.has(day) ? yield* nextDay() : yield* visit("teaching");
+      first = false;
+      if (S && d === day && sessionsOn === d) {
+        yield* extra();
+        continue;
+      }
+      if (S) sessionsOn = d;
       if (d - startDay > R.calendarCapDays) {
         day = d;
         capped = true;
@@ -594,7 +691,7 @@ export function* journey(
         log(`practice with ${support}: ${pass ? "passed, less help next" : "not yet"}`);
       }
 
-      if (rung >= R.practice.lowestRung && checkedOn !== day) {
+      if (rung >= R.practice.lowestRung && checkedOn !== day && !(S && lessonDays.has(day))) {
         checkedOn = day;
         checkDays++;
         const story = checkDays % 2 === 0;

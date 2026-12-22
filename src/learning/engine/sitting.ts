@@ -62,6 +62,7 @@ import type { PackQuestion, SubjectPack } from "./pack";
 import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
+import { sameDayOf } from "./same-day-rules";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
 import { getChild } from "@/lib/learners";
 import { independence } from "@/learning/independence";
@@ -81,6 +82,7 @@ import {
   dayOf,
   engineOf,
   historyOf,
+  isCurrentJourney,
   journeyStartCheck,
   SKILL_GAP,
   pickJourney,
@@ -351,15 +353,16 @@ async function today(
     select: { plan: true },
   });
   // Extra-practice sittings do not count: they are not the engine's sitting for the day.
-  if (
-    sat.some((x) => {
-      const p = readPlan(x.plan);
-      return p.journeyId === row.id && !p.extra && p.day >= day;
-    })
-  )
-    return { ok: false as const, on: day + 1, why: "tomorrow" as const };
+  // v4.5: up to sameDay.sittingsPerDay engine sittings a day (the engine itself says when
+  // another one today would not help: visitToday then says "tomorrow").
   const pos = positionOf(row);
   const { rules, opts } = engineOf(row);
+  const perDay = sameDayOf(rules)?.sittingsPerDay ?? 1;
+  const done = sat.filter((x) => {
+    const p = readPlan(x.plan);
+    return p.journeyId === row.id && !p.extra && p.day >= day;
+  }).length;
+  if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
   return visitToday(
     row.mixUp,
     rules,
@@ -1541,6 +1544,14 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
     s.completedAt && plan.end === "finished" ? (historyOf(journey)?.outcome ?? null) : null;
   const went =
     s.completedAt && !outcome && !plan.extra ? await howItWent(db, learnerId, journey, s) : null;
+  // v4.5: another sitting can start today (after a break): checked at the moment this one ended.
+  const again =
+    !!s.completedAt &&
+    !outcome &&
+    !plan.extra &&
+    !journey.finishedAt &&
+    isCurrentJourney(journey) &&
+    (await today(db, learnerId, journey, s.completedAt)).ok;
   return {
     sessionId: s.id,
     skillId: s.skill?.id ?? null,
@@ -1581,6 +1592,9 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
           nextOn: outcome ? null : (journey.nextDueOn ?? nextDay(s.completedAt)),
           memoryCheck: !outcome && journey.nextDueOn !== null,
           howItWent: went,
+          /** v4.5: the child may carry on today, after a break (never required). Only set
+           * when true, so the end of older journeys' sittings reads exactly as before. */
+          ...(again && { again: true as const }),
         }
       : null,
   };

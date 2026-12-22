@@ -61,6 +61,9 @@ export interface SubjectPack {
    * started with, so every version listed in `ruleVersions` can still be replayed.
    */
   draftRules?: EngineRules;
+  /** v4.5 (same-day teaching, same-day-rules.ts): new journeys where draft content is allowed
+   * and TEACHING_V45 is on (local and preview only). */
+  sameDayRules?: EngineRules;
   /** Every rules version a stored journey of this pack may have (includes `rules`). */
   ruleVersions: readonly EngineRules[];
   /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own

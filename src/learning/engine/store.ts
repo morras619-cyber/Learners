@@ -29,7 +29,9 @@ import { getChild } from "@/lib/learners";
 import { addDays, daysBetween, dateToDay, dayToDate, saDayStart, todayInSA } from "@/lib/calendar";
 import { packByKey, packFor } from "@/learning/packs";
 import { checkupMixUps, checkupSkillGap, type CheckupSkillGap } from "@/diagnosis/report";
+import { RULES } from "@/diagnosis/evidence";
 import type { EngineRules } from "./rules";
+import { bandOf, sameDayOf } from "./same-day-rules";
 import type { SubjectPack } from "./pack";
 import { replay, type Position } from "./replay";
 import type { DecisionKind, EngineEvent } from "./types";
@@ -155,6 +157,8 @@ export function rulesOf(pack: SubjectPack, version: string): EngineRules | null 
  */
 export function newJourneyRules(pack: SubjectPack): EngineRules {
   const c = getConfig();
+  // v4.5 (same-day teaching), the same way: local and preview only, TEACHING_V45 on.
+  if (c.allowDraftContent && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
   return c.allowDraftContent && c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
 }
 
@@ -257,6 +261,8 @@ export const optionsOf = (row: JourneyRow, rules: EngineRules): JourneyOptions =
     prerequisiteFirst:
       !!row.stepBackSkill && Observed.safeParse(row.observed).data?.earlier === "starts_earlier",
   }),
+  // v4.5: question counts by CAPS phase, from the pack's grade (fixed: replay rebuilds the same).
+  ...(sameDayOf(rules) && { band: bandOf(packByKey(row.packKey)?.grades[0] ?? 4) }),
 });
 
 function transferFormsOf(row: JourneyRow): string[] {
@@ -340,6 +346,19 @@ function observedOf(
     to: gap.to,
     sightings,
   });
+}
+
+/**
+ * v4.5: a difficulty OBSERVED in the check-up, enough to teach the skill straight away (founder,
+ * 22 December 2026), though too little for a label: the parent report still says "not enough
+ * evidence yet" (evidence.ts, unchanged) and nothing names a cause. Under half right of 3+
+ * answers in 2+ kinds of question (same-day-rules.ts). One slip never starts teaching.
+ */
+function observedToday(rules: EngineRules, e: CheckupSkillGap["evidence"]) {
+  const S = sameDayOf(rules);
+  if (!S) return false;
+  const C = S.checkup;
+  return e.answers >= C.answers && e.categories >= C.kinds && e.right < e.answers * C.below;
 }
 
 /** Skill states that show a gap (decision 268): the parent report's own labels, unchanged. */
@@ -478,6 +497,19 @@ export async function journeyStartCheck(
   const since = done?.finishedAt ?? undefined;
   const fresh = done ? " since the last episode finished" : "";
   const gap = await checkupSkillGap(db, learnerId, skill.topicId, skillCode, since);
+  // v4.5: when the last episode ended with the parent told, the skill rests for the existing
+  // "rest a skill" time (RULES.rounds.pauseDays, counted to the latest check-up answer), so the
+  // same two explanations are never started again a day later.
+  if (sameDayOf(rules) && done?.finishedAt && gap.to) {
+    const told = await db.learningDecision.count({
+      where: { journeyId: done.id, learnerProfileId: learnerId, kind: "parent_suggested" },
+    });
+    if (told && daysBetween(todayInSA(done.finishedAt), gap.to) < RULES.rounds.pauseDays)
+      return no(
+        new NotLikelyError(`${skillCode} rests after the parent was told; not started again yet.`),
+        last,
+      );
+  }
   if (mixUp === null) {
     // Decision 268: a demonstrated gap, and no likely mix-up on the skill (its own journey
     // comes first). Nothing here says what causes the gap.
@@ -488,7 +520,10 @@ export async function journeyStartCheck(
         ),
         last,
       );
-    if (!GAP_STATES.includes(gap.evidence.state))
+    // v4.5: the first episode may start from a difficulty observed today. After a finished
+    // episode (it may have ended with the parent told), the full rule again: never A and B
+    // again the next day.
+    if (!GAP_STATES.includes(gap.evidence.state) && (done || !observedToday(rules, gap.evidence)))
       return no(
         new NotLikelyError(
           `${skillCode} is "${gap.evidence.state}"${fresh}: no demonstrated gap to teach.`,
@@ -857,6 +892,12 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
       closedReason: r.closedReason,
       decisions: r.decisions,
       answers: pos?.trace.answers ?? [],
+      /** v4.5: the rules version and the lessons the engine recorded (day and explanation). */
+      rulesVersion: r.rulesVersion,
+      lessons: (pos?.trace.steps ?? []).flatMap((st) => {
+        const m = /^taught explanation ([AB])$/.exec(st.what);
+        return m ? [{ day: st.day, method: m[1] as "A" | "B" }] : [];
+      }),
       observations: seenElsewhere
         .filter(
           (a) => r.mixUp !== null && a.misconceptionCode === r.mixUp && a.skillJourneyId !== r.id,

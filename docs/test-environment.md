@@ -125,6 +125,14 @@ the card again. Dates are approximate after pretend days (the engine's dated not
 an "A" child: answer wrongly twice, next day once more, and B comes the day after; answer right
 from then on and after about four more days the parent page says the child did it without help.
 
+**Engine v4.5, teaching on the same day (22 December 2026).** New journeys use it (the B and C
+children keep v4.4, so they stay where the table says). Start from **Tens New** (2604),
+**Decimals New** (2615) or **Order New** (2624): answer the check-up's questions on the skill
+wrongly and the next questions stay on that skill in other forms; the lesson, practice with help
+and a few questions after teaching follow in the same session. If it did not help, the end screen
+offers another way today, after a break. "Can do it alone" still needs later days (use the pretend
+button), and the 7- and 21-day checks are unchanged.
+
 ## The tunnel services and their limits
 
 **Cloudflare quick tunnels (server and app)** — free, no account, made for testing. Cloudflare

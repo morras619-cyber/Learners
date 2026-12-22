@@ -79,6 +79,13 @@ export type AppConfig = {
    */
   reteachV44: boolean;
   /**
+   * Engine v4.5, teaching on the same day (founder, 22 December 2026; src/learning/engine/
+   * same-day-rules.ts): v4.4 plus same-skill check-up follow-ups, a journey the day a difficulty
+   * is observed, guided practice and another way on the same day. For NEW journeys, only where
+   * draft content is allowed, OFF unless TEACHING_V45=true, and refused in production.
+   */
+  teachingV45: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -127,6 +134,7 @@ const envSchema = z.object({
   EARLY_HELP: booleanString.optional(),
   PIZZA_SHOP: booleanString.optional(),
   RETEACH_V44: booleanString.optional(),
+  TEACHING_V45: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -227,6 +235,12 @@ export function parseConfig(env: Env): AppConfig {
         "production needs the founder's separate approval.",
     );
   }
+  if (isProduction && e.TEACHING_V45) {
+    problems.push(
+      "TEACHING_V45 is true in production. Engine v4.5 is not yet approved for real learners; " +
+        "production needs the founder's separate approval.",
+    );
+  }
   if (e.TEST_ENVIRONMENT && (isProduction || e.VERCEL || e.VERCEL_ENV)) {
     problems.push(
       "TEST_ENVIRONMENT=temporary in production or on Vercel. The preview's \"pretend a day has " +
@@ -280,6 +294,7 @@ export function parseConfig(env: Env): AppConfig {
     earlyHelp: !isProduction && (e.EARLY_HELP ?? true),
     pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
     reteachV44: !isProduction && allowDraftContent && (e.RETEACH_V44 ?? false),
+    teachingV45: !isProduction && allowDraftContent && (e.TEACHING_V45 ?? false),
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

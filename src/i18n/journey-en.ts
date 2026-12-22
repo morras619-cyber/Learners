@@ -31,6 +31,9 @@ export const journeyEn = {
   improvedAlone: (date: string) =>
     `You did these on your own. We'll check again on ${date} to see if it stays.`,
   goodTry: "Good try!",
+  // v4.5: another sitting may start today, after a break (never required).
+  carryOnToday: "Have a break if you like. You can carry on today.",
+  anotherWayToday: "Have a break if you like. Then we'll try another way, today.",
   anotherWayOn: (date: string) => `Next time (${date}): another way.`,
   notYetDone: "Done for today. Thank you for trying!",
   extraDone: "You practised well. Well done!",

@@ -29,6 +29,8 @@ import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 import { RULES, saDay, type Category } from "./evidence";
+import { getConfig } from "@/lib/config";
+import { bandOf, SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
 import { BRAIN_RULES } from "@/learning/brain";
 import {
   freshForms,
@@ -84,6 +86,8 @@ type PlanItem = {
   generatorKey: string;
   q: DxQuestion;
   followUp?: true;
+  /** v4.5: a follow-up on the SAME skill in another form (asked straight after the answer). */
+  sameSkill?: true;
   /** One of the questions mixed in about a week after the skill was learnt (Stage 24c). */
   laterRecheck?: true;
 };
@@ -945,8 +949,52 @@ export async function submitDx(
   // first; only a script could skip it). Nothing more is recorded for the skipped help.
   plan.pending = undefined;
 
+  // v4.5 (same-day teaching, only where TEACHING_V45 is on): after a wrong or "not sure"
+  // answer on a target skill, the next question is another one on the SAME skill in a form not
+  // asked yet in this check-up (the observed skill stays the thread), up to the phase's limit.
+  // A right answer adds none: one slip is followed up once, and that is all.
+  let sameSkill: PlanItem | null = null;
+  if (
+    kind === "checkup" &&
+    !correct &&
+    (!item.followUp || item.sameSkill) &&
+    plan.followUps < MAX_FOLLOW_UPS &&
+    getConfig().teachingV45 &&
+    opts.allowDraftContent
+  ) {
+    const who = await db.learnerProfile.findUnique({
+      where: { id: learnerId },
+      select: { gradeNumber: true },
+    });
+    const limit = SAME_DAY_V45.checkup.followUps[bandOf(who?.gradeNumber ?? 4)];
+    const done = plan.items.filter((i) => i.sameSkill && i.skillId === item.skillId).length;
+    const content = done < limit ? await contentFor(db, learnerId, s.topicId, true) : null;
+    const skill = content?.skills.find((k) => k.id === item.skillId && k.kind === "target");
+    if (skill) {
+      const asked = new Set(plan.items.filter((i) => i.skillId === skill.id).map((i) => i.itemId));
+      const fresh = practiceItems(skill).filter((i) => !asked.has(i.id));
+      // Another kind of question first (another representation of the same skill).
+      const other = fresh.filter((i) => i.category !== item.category);
+      const from = other.length ? other : fresh;
+      if (from.length) {
+        sameSkill = {
+          ...makeItem(skill, pick(rng, from), rng, messagesFor(plan.language), true),
+          sameSkill: true,
+        };
+        plan.items.splice(input.index + 1, 0, sameSkill);
+        plan.followUps++;
+      }
+    }
+  }
+
   // Check-ups dig deeper after a wrong or "not sure" answer.
-  if (kind === "checkup" && !correct && !item.followUp && plan.followUps < MAX_FOLLOW_UPS) {
+  if (
+    kind === "checkup" &&
+    !correct &&
+    !sameSkill &&
+    !item.followUp &&
+    plan.followUps < MAX_FOLLOW_UPS
+  ) {
     const content = await contentFor(db, learnerId, s.topicId, opts.allowDraftContent);
     const next =
       content && followUpFor(content, plan, item, misconception, rng, messagesFor(plan.language));

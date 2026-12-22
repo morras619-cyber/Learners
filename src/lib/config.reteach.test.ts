@@ -26,3 +26,16 @@ describe("parseConfig: RETEACH_V44", () => {
     expect(parseConfig(prod).reteachV44).toBe(false);
   });
 });
+
+describe("parseConfig: TEACHING_V45", () => {
+  it("is off unless switched on, needs draft content, and is never on in production", () => {
+    const dev = { ...base, APP_ENV: "development" };
+    expect(parseConfig(dev).teachingV45).toBe(false);
+    expect(parseConfig({ ...dev, TEACHING_V45: "true" }).teachingV45).toBe(true);
+    expect(
+      parseConfig({ ...dev, TEACHING_V45: "true", ALLOW_DRAFT_CONTENT: "false" }).teachingV45,
+    ).toBe(false);
+    expect(() => parseConfig({ ...prod, TEACHING_V45: "true" })).toThrow(/TEACHING_V45/);
+    expect(parseConfig(prod).teachingV45).toBe(false);
+  });
+});
