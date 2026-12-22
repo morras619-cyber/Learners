@@ -47,7 +47,9 @@ GitHub is the central project management system. Every meaningful piece of work,
 names the issue, the commit and the test status. "Integrated" means verified and available in the
 unified application, not merely merged. No prices, contracts or other confidential business
 information in issues (the repository is public): those stay as private draft items on the board.
-Register of board fields: [docs/founder/project-board.md](docs/founder/project-board.md).
+Board fields are mirrored as labels (`status:`, `owner:`, `workstream:`, `priority:`), one of each
+per issue; whoever changes an item updates its labels. Register:
+[docs/founder/project-board.md](docs/founder/project-board.md).
 
 ## Roles (directive, 22 December 2026)
 
