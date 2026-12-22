@@ -45,7 +45,13 @@ export const JourneySkillSchema = z.object({
   workOnNext: z.string().min(20),
   tryTogether: z.string().min(20),
   /** Where the skill comes from: the ATP page of its first objective, and that objective's words. */
-  source: z.object({ page: z.number().int().positive(), quote: z.string().min(5) }),
+  source: z.object({
+    page: z.number().int().positive(),
+    quote: z.string().min(5),
+    /** The document the page and quote are in, when it is not the file's own (an earlier
+     * skill from another grade's ATP, review C3, 22 December 2026). */
+    document: z.string().min(5).optional(),
+  }),
   /** The biggest number a child may see for this skill, and the document words behind it. */
   range: z.object({ max: z.number().int().positive(), basis: z.string().min(10) }),
   /** Question kinds tagged as a genuinely new application (transfer), each with its reason. */
@@ -66,11 +72,30 @@ export const JourneyFormSchema = z
     params: z.record(z.string(), z.unknown()).default({}),
     /** Shown before answering in "practise with hints" (template forms only). */
     hint: Words.optional(),
+    /**
+     * Template forms only, all applied in the journey layer (forms.ts), never in the frozen
+     * templates (review 22 December 2026). Content choices, not counts or scheduling:
+     *   - picture "plain": the template's picture without its highlighted place (a check must
+     *     not point at the answer); "none": no picture;
+     *   - only: draw again until the question is of this sort ("crosses-ten": the ones cross a
+     *     ten, 8 + 5 or 14 − 6; "two-digit-factors": a × story with both numbers 10 or more);
+     *   - worked "break-second": the worked step breaks the second number into tens and ones
+     *     (234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808), for multiply forms;
+     *   - beyondLink: why this kind may go past the question-template file's sample range for
+     *     its objective (for teacher review).
+     */
+    picture: z.enum(["plain", "none"]).optional(),
+    only: z.enum(["crosses-ten", "two-digit-factors"]).optional(),
+    worked: z.enum(["break-second"]).optional(),
+    beyondLink: z.string().min(20).optional(),
   })
   .refine((f) => !!f.generator !== !!f.template, {
     error: "a form names either a generator or a template, not both",
   })
   .refine((f) => !f.template || !!f.hint, { error: "a template form needs a hint (en and af)" })
+  .refine((f) => !f.generator || (!f.picture && !f.only && !f.worked), {
+    error: "picture, only and worked are for template forms",
+  })
   .refine((f) => !f.generator || f.id === f.generator, {
     error: "a generator form's id is the generator key",
   });
@@ -105,7 +130,13 @@ export const JourneyFileSchema = z.object({
   curriculumVersion: z.string().min(1),
   topicCode: z.string().min(1),
   /** The ATP (or CAPS) document the pages refer to, as the topic map names it. */
-  source: z.object({ document: z.string().min(5), year: z.string().min(4), file: z.string() }),
+  source: z.object({
+    document: z.string().min(5),
+    year: z.string().min(4),
+    file: z.string(),
+    /** Why this document is the one for the curriculum version label (review C1). */
+    labelNote: z.string().min(10),
+  }),
   note: z.string().min(10),
   skills: z.array(JourneySkillSchema).min(1),
   forms: z.array(JourneyFormSchema).min(1),

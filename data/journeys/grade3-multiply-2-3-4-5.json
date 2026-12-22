@@ -12,7 +12,8 @@
   "source": {
     "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 3",
     "year": "2023/24 ATP",
-    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_3.pdf"
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_3.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
   },
   "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 3 Term 1 'Calculations (context-free)' (2023/24 ATP Grade 3, Term 1, p.2: 'Multiply, 1 to 10 by 2, 5, 3, 4 (×, □, =)'), with Grade 2 Term 1 repeated addition (2023/24 ATP Grade 2, p.2: 'Add the same number repeatedly to 20') as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. Tables 2, 3, 4 and 5 only; every number a child sees is 50 or less (20 or less for the earlier skill). No question points to a mix-up (decision 268). The earlier skill has no lessons yet, so there is no step back. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
   "skills": [
@@ -29,7 +30,10 @@
       "learnAfter": [],
       "workOnNext": "Multiplying: 4 × 3 means 4 groups of 3. Add the groups (3 + 3 + 3 + 3) or count in threes (3, 6, 9, 12).",
       "tryTogether": "Make 4 small piles of 3 beans. How many piles? How many in each? Count them in threes together, then say the number sentence: 4 × 3 = 12.",
-      "source": { "page": 2, "quote": "Multiply, 1 to 10 by 2, 5, 3, 4 (×, □, =)" },
+      "source": {
+        "page": 2,
+        "quote": "Multiply, 1 to 10 by 2, 5, 3, 4 (×, □, =)"
+      },
       "range": {
         "max": 50,
         "basis": "ATP Grade 3 Term 1 p.2: 'Multiply, 1 to 10 by 2, 5, 3, 4': the biggest product is 5 × 10 = 50."
@@ -49,7 +53,11 @@
       "learnAfter": [],
       "workOnNext": "Repeated addition: 5 + 5 + 5 is three fives. Count in fives: 5, 10, 15.",
       "tryTogether": "Put out 3 cups with 5 bottle tops in each. Count in fives together: 5, 10, 15. Then try 4 cups of 2.",
-      "source": { "page": 2, "quote": "Add the same number repeatedly to 20" },
+      "source": {
+        "page": 2,
+        "quote": "Add the same number repeatedly to 20",
+        "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 2"
+      },
       "range": {
         "max": 20,
         "basis": "ATP Grade 2 Term 1 p.2: 'Add the same number repeatedly to 20'; 'Multiply number 1 to 10 by 2'."
@@ -64,7 +72,11 @@
       "category": "procedural",
       "objectiveCode": "G3-T1-08-04",
       "template": "times-table",
-      "params": { "tables": [2, 3, 4, 5], "upTo": 10, "divide": false },
+      "params": {
+        "tables": [2, 3, 4, 5],
+        "upTo": 10,
+        "divide": false
+      },
       "hint": {
         "en": "How many groups? How many in each group?",
         "af": "Hoeveel groepe? Hoeveel in elke groep?"
@@ -76,10 +88,14 @@
       "category": "conceptual",
       "objectiveCode": "G3-T1-08-04",
       "template": "repeated-addition",
-      "params": { "sizes": [2, 3, 4, 5], "maxTotal": 50, "maxGroups": 10 },
+      "params": {
+        "sizes": [2, 3, 4, 5],
+        "maxTotal": 50,
+        "maxGroups": 10
+      },
       "hint": {
-        "en": "Count in that number: 3, 6, 9 ...",
-        "af": "Tel in daardie getal: 3, 6, 9 ..."
+        "en": "Count in the number you add.",
+        "af": "Tel in spronge van die getal wat jy bytel."
       }
     },
     {
@@ -107,8 +123,15 @@
       "objectiveCode": "G3-T1-08-03",
       "use": "recheck",
       "template": "times-table",
-      "params": { "tables": [2, 5], "upTo": 10, "divide": false },
-      "hint": { "en": "Count in 2s or in 5s.", "af": "Tel in 2'e of in 5'e." }
+      "params": {
+        "tables": [2, 5],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Count in 2s or in 5s.",
+        "af": "Tel in 2'e of in 5'e."
+      }
     },
     {
       "id": "j-g3-skip",
@@ -117,10 +140,13 @@
       "objectiveCode": "G3-T1-01-02",
       "use": "recheck",
       "template": "count-on",
-      "params": { "steps": [2, 3, 4, 5], "max": 50 },
+      "params": {
+        "steps": [2, 3, 4, 5],
+        "max": 50
+      },
       "hint": {
-        "en": "How much does it grow each time?",
-        "af": "Hoeveel word dit elke keer groter?"
+        "en": "How much does it change each time?",
+        "af": "Hoeveel verander dit elke keer?"
       }
     },
     {
@@ -149,8 +175,15 @@
       "category": "conceptual",
       "objectiveCode": "G2-T1-08-03",
       "template": "repeated-addition",
-      "params": { "sizes": [2, 3, 4, 5, 10], "maxTotal": 20, "maxGroups": 5 },
-      "hint": { "en": "Add one group at a time.", "af": "Tel een groep op 'n slag by." }
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 20,
+        "maxGroups": 5
+      },
+      "hint": {
+        "en": "Add one group at a time.",
+        "af": "Tel een groep op 'n slag by."
+      }
     },
     {
       "id": "j-g3-double",
@@ -159,8 +192,15 @@
       "objectiveCode": "G2-T1-08-04",
       "use": "recheck",
       "template": "times-table",
-      "params": { "tables": [2], "upTo": 10, "divide": false },
-      "hint": { "en": "Count in 2s.", "af": "Tel in 2'e." }
+      "params": {
+        "tables": [2],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Count in 2s.",
+        "af": "Tel in 2'e."
+      }
     },
     {
       "id": "j-g3-count2-5",
@@ -169,10 +209,13 @@
       "objectiveCode": "G2-T1-01-04",
       "use": "recheck",
       "template": "count-on",
-      "params": { "steps": [2, 5], "max": 20 },
+      "params": {
+        "steps": [2, 5],
+        "max": 20
+      },
       "hint": {
-        "en": "How much does it grow each time?",
-        "af": "Hoeveel word dit elke keer groter?"
+        "en": "How much does it change each time?",
+        "af": "Hoeveel verander dit elke keer?"
       }
     },
     {
@@ -206,42 +249,74 @@
         {
           "en": "Times means equal groups.",
           "af": "Maal beteken gelyke groepe.",
-          "picture": { "kind": "dots", "rows": 4, "cols": 3 }
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
         },
         {
           "en": "4 × 3 means 4 groups of 3.",
           "af": "4 × 3 beteken 4 groepe van 3.",
-          "picture": { "kind": "dots", "rows": 4, "cols": 3 }
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
         },
         {
           "en": "Each row is one group of 3.",
           "af": "Elke ry is een groep van 3.",
-          "picture": { "kind": "dots", "rows": 4, "cols": 3 }
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
         },
         {
           "en": "Add the groups: 3 + 3 + 3 + 3 = 12.",
           "af": "Tel die groepe bymekaar: 3 + 3 + 3 + 3 = 12.",
-          "picture": { "kind": "dots", "rows": 4, "cols": 3 }
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
         },
         {
           "en": "There are 12 dots. So 4 × 3 = 12.",
           "af": "Daar is 12 kolle. Dus 4 × 3 = 12.",
-          "picture": { "kind": "dots", "rows": 4, "cols": 3 }
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
         },
         {
           "en": "Now 5 × 4: 5 groups of 4.",
           "af": "Nou 5 × 4: 5 groepe van 4.",
-          "picture": { "kind": "dots", "rows": 5, "cols": 4 }
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 4
+          }
         },
         {
           "en": "Add: 4 + 4 + 4 + 4 + 4 = 20.",
           "af": "Tel bymekaar: 4 + 4 + 4 + 4 + 4 = 20.",
-          "picture": { "kind": "dots", "rows": 5, "cols": 4 }
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 4
+          }
         },
         {
           "en": "So 5 × 4 = 20.",
           "af": "Dus 5 × 4 = 20.",
-          "picture": { "kind": "dots", "rows": 5, "cols": 4 }
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 4
+          }
         }
       ]
     },
@@ -304,17 +379,32 @@
         {
           "en": "Now 2 × 5: 2 jumps of 5.",
           "af": "Nou 2 × 5: 2 spronge van 5.",
-          "picture": { "kind": "numberLine", "numbers": [0, 5, 10], "step": 5, "forwards": true }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10],
+            "step": 5,
+            "forwards": true
+          }
         },
         {
           "en": "0, 5, 10. We are on 10.",
           "af": "0, 5, 10. Ons is by 10.",
-          "picture": { "kind": "numberLine", "numbers": [0, 5, 10], "step": 5, "forwards": true }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10],
+            "step": 5,
+            "forwards": true
+          }
         },
         {
           "en": "So 2 × 5 = 10.",
           "af": "Dus 2 × 5 = 10.",
-          "picture": { "kind": "numberLine", "numbers": [0, 5, 10], "step": 5, "forwards": true }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10],
+            "step": 5,
+            "forwards": true
+          }
         }
       ]
     }
@@ -323,6 +413,7 @@
     "4 × 3 is read as '4 groups of 3' (as the app's times-table worked steps say). Some South African classrooms read it as '4, 3 times'. Which reading should Grade 3 use?",
     "Recheck kinds include skip counting (count-on in 2s to 5s): is that a fair 'show what you learnt' question for multiplication, or a different skill?",
     "The earlier skill is a Grade 2 objective (repeated addition to 20). Right as the step back for Grade 3 Term 1, or should it be Grade 3 skip counting?",
-    "First-language reviewer to confirm all Afrikaans ('maal', 'groepe van', 'spronge van')."
+    "First-language reviewer to confirm all Afrikaans ('maal', 'groepe van', 'spronge van').",
+    "Times-table and groups questions show countable dots, also in check blocks: should checks drop the dots so the child cannot just count (review N9)?"
   ]
 }

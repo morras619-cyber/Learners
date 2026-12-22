@@ -12,7 +12,8 @@
   "source": {
     "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 2",
     "year": "2023/24 ATP",
-    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_2.pdf"
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_2.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
   },
   "note": "DRAFT, for teacher review (D1 demonstration). Our breakdown of the Grade 2 'Place value' objectives (2023/24 ATP Grade 2, Term 2, p.4, verbatim: 'Place value: Recognise place value of number between 11 and 50'; 'Identify and state the value of each digit'; 'Decompose two-digit numbers into multiples of tens and units, ones to 50'; the app says 'ones' for the ATP's 'units') into one skill that can be checked and taught, plus one earlier skill (counting objects, G2-T2-03, the same term). Curriculum placement from the MIF3.2 check (Grade 2 Term 2, CAPS FP 2011 PDF p.62). Nothing here adds a CAPS requirement. Every number a child sees, wrong options included, is 50 or less (D1 catalogue termRanges, Term 2). No question points to a mix-up: the D1 catalogue's PV-001 to PV-005 are draft research, so every journey here is a general skill-gap journey (decision 268). Lessons are built by scripts/teaching/build-d-lessons.cjs from the MIF3 D1 draft (d1-place-value.cjs, written by Claude for founder review): A (tens and ones: making bundles of ten), B (big jumps of ten and small jumps on a number line), C (counting, for the earlier skill). The library's blocks are drawn as the app's bundles of sticks, so the words say sticks. The earlier skill has one lesson only, so there is no step back yet (as D2); no transfer form (sticks and beads are the same idea in a new setting, not a new application). LATER GRAPHICS ITEM: a number line with big and small jumps in one picture. TEACHER REVIEW (open): 1. Number lines and jumps of ten are CAPS calculation techniques; using them for place value is our design. 2. Short reading only, but a Grade 2 child may still need the words read aloud. 3. All Afrikaans needs a first-language reviewer (AI-checked only; the KABV Grondslagfase document is not in docs/sources). 4. 'Which is the same as' (pv-split): a wrong option such as '50 + 9' adds up to more than the number range (50) although each number shown is 50 or less: acceptable as a wrong option? 5. Lessons are split into short screens (one idea, at most 8 words a sentence): is that right for Grade 2, or should a grown-up read longer screens aloud? No teacher has reviewed anything here.",
   "skills": [
@@ -58,7 +59,7 @@
       },
       "range": {
         "max": 50,
-        "basis": "D1 counting questions stay at 20 or less, bundles of ten to 50 (Term 2 range 50, CAPS FP p.62)"
+        "basis": "D1 counting questions stay at 20 or less, bundles of ten to 50 (Term 2 range 50, CAPS FP Mathematics Gr 1-3 (2011), printed p.57 (PDF p.62))"
       },
       "transfer": []
     }

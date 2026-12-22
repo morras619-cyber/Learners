@@ -107,6 +107,23 @@ function shown(q: ReturnType<typeof sample>) {
   return [q.prompt, q.answer, q.workedStep, q.hint, ...choices].join(" | ");
 }
 
+/** Picture kinds whose count IS the question (count the apples; read the bundles). */
+const COUNTING = new Set(["objects", "bundles", "dots", "compare", "pairs"]);
+/**
+ * Review B1: whether a question's picture, shown before answering, holds a typed answer (as a
+ * number in a number line, a table cell or the like). Counting pictures are the question.
+ */
+export function answerInPicture(q: ReturnType<typeof sample>): string | null {
+  const v = q.visual as { kind: string } | undefined;
+  if (!v || q.type !== "numeric" || COUNTING.has(v.kind)) return null;
+  const answer = q.answer.replace(/[ \u00a0]/g, "");
+  // A number line's jump size is a number of the question ("5 − 2": jumps of 2), not the answer.
+  const { step: _step, ...rest } = v as { kind: string; step?: number };
+  void _step;
+  const values = JSON.stringify(rest).match(/-?\d+(?:\.\d+)?/g) ?? ([] as string[]);
+  return values.includes(answer) ? `${v.kind} has ${q.answer}` : null;
+}
+
 export function validateJourney(j: Journey, all: readonly Journey[] = [j]): string[] {
   const p: string[] = [];
   const { file } = j;
@@ -232,6 +249,7 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
       if (!inLessons.has(e)) p.push(`lessonExample ${e} is not in a lesson`);
   }
   const links = readLinks(grade);
+  const leaks = new Set<string>();
   for (const f of file.forms) {
     const max = skills.get(f.skill)!.range.max;
     const form = f.generator ?? f.id;
@@ -241,11 +259,16 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
         const q = sample(form, params(form), seed, lang);
         const text = shown(q);
         biggest = Math.max(biggest, ...numbersIn(text));
+        const leak = answerInPicture(q);
+        if (leak)
+          leaks.add(`form ${form}: the picture shows the answer before answering (${leak})`);
         if (f.template && lang === "en")
           for (const e of file.lessonExamples)
             if (mentions(`${q.prompt} | ${q.workedStep}`, e))
               p.push(`form ${f.id}: asks the lesson's own ${e}`);
       }
+    p.push(...[...leaks].slice(0, 1));
+    leaks.clear();
     if (biggest > max) p.push(`form ${f.id}: shows ${biggest}, past the range ${max}`);
     if (f.template) {
       const link = links.find(
@@ -260,7 +283,7 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
               JSON.stringify(generateQuestion(f.template, link.params, seededRng(seed))),
             ),
           );
-        if (biggest > linkMax)
+        if (biggest > linkMax && !f.beyondLink)
           p.push(`form ${f.id}: shows ${biggest}, past the ${f.objectiveCode} link's ${linkMax}`);
       }
     }
@@ -315,6 +338,14 @@ export function checkCurriculum(j: Journey, maps: readonly TopicMap[]): string[]
     p.push(`source document is not the topic map's (${own.source.main_document_title})`);
   const objectives = maps.flatMap((m) => m.objectives);
   for (const s of j.file.skills) {
+    // C3: the quote's document is the grade's whose ATP has the skill's first objective; a
+    // skill from another grade names that document itself.
+    const home = maps.find((m) => m.objectives.some((o) => o.code === s.objectiveCodes[0]));
+    const document = s.source.document ?? j.file.source.document;
+    if (home && home.source.main_document_title !== document)
+      p.push(
+        `${s.code}: quote is in "${home.source.main_document_title}", but the skill cites "${document}"`,
+      );
     for (const code of s.objectiveCodes)
       if (!objectives.some((o) => o.code === code)) p.push(`${s.code}: unknown objective ${code}`);
     const first = objectives.find((o) => o.code === s.objectiveCodes[0]);

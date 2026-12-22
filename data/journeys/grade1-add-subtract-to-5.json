@@ -12,7 +12,8 @@
   "source": {
     "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 1",
     "year": "2023/24 ATP",
-    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_1.pdf"
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_1.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
   },
   "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 1 Term 1 'Context-free calculations to 5' (2023/24 ATP Grade 1, Term 1, p.2: 'Addition and subtraction up to 5'; 'Practise number bonds up to 5 (+, -, =, □)'), with counting objects to 10 (p.1) as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. Every number a child sees is 5 or less (10 or less for counting). No question points to a mix-up (decision 268). The earlier skill has no lessons yet, so there is no step back: A, then B, then the parent is told (as D1-D3). Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
   "skills": [
@@ -29,7 +30,10 @@
       "learnAfter": [],
       "workOnNext": "Adding and taking away to 5: put two small groups together and count them all, or take some away and count what is left.",
       "tryTogether": "Use 5 spoons or bottle tops. Put out 3, then 2 more: how many now? Take 1 away: how many are left? Let your child move the objects and say the number sentence.",
-      "source": { "page": 2, "quote": "Addition and subtraction up to 5" },
+      "source": {
+        "page": 2,
+        "quote": "Addition and subtraction up to 5"
+      },
       "range": {
         "max": 5,
         "basis": "ATP Grade 1 Term 1 p.2: 'Context-free calculations to 5', 'Addition and subtraction up to 5', 'Practise number bonds up to 5'; mental maths number range 5 (p.1)."
@@ -67,7 +71,10 @@
       "category": "procedural",
       "objectiveCode": "G1-T1-08-05",
       "template": "add-subtract-within",
-      "params": { "max": 5, "ops": ["+"] },
+      "params": {
+        "max": 5,
+        "ops": ["+"]
+      },
       "hint": {
         "en": "Start with the first number. Count on.",
         "af": "Begin by die eerste getal. Tel aan."
@@ -79,7 +86,10 @@
       "category": "procedural",
       "objectiveCode": "G1-T1-08-05",
       "template": "add-subtract-within",
-      "params": { "max": 5, "ops": ["−"] },
+      "params": {
+        "max": 5,
+        "ops": ["−"]
+      },
       "hint": {
         "en": "Start with the first number. Count back.",
         "af": "Begin by die eerste getal. Tel terug."
@@ -91,7 +101,10 @@
       "category": "application",
       "objectiveCode": "G1-T1-07-01",
       "template": "word-problem",
-      "params": { "ops": ["+", "−"], "max": 5 },
+      "params": {
+        "ops": ["+", "−"],
+        "max": 5
+      },
       "hint": {
         "en": "Do you put together or take away?",
         "af": "Sit jy bymekaar of haal jy weg?"
@@ -104,7 +117,10 @@
       "objectiveCode": "G1-T1-08-06",
       "use": "recheck",
       "template": "missing-number",
-      "params": { "ops": ["+"], "max": 5 },
+      "params": {
+        "ops": ["+"],
+        "max": 5
+      },
       "hint": {
         "en": "How many more make the total?",
         "af": "Hoeveel meer maak die totaal?"
@@ -117,10 +133,13 @@
       "objectiveCode": "G1-T1-08-06",
       "use": "recheck",
       "template": "missing-number",
-      "params": { "ops": ["−"], "max": 5 },
+      "params": {
+        "ops": ["−"],
+        "max": 5
+      },
       "hint": {
-        "en": "Count back to find the missing number.",
-        "af": "Tel terug om die getal te kry."
+        "en": "Try a number. Is the number sentence right?",
+        "af": "Probeer 'n getal. Is die getallesin reg?"
       }
     },
     {
@@ -130,7 +149,12 @@
       "objectiveCode": "G1-T1-02-02",
       "use": "recheck",
       "template": "number-neighbours",
-      "params": { "min": 0, "max": 5, "asks": ["more", "less"], "by": [1, 2] },
+      "params": {
+        "min": 0,
+        "max": 5,
+        "asks": ["more", "less"],
+        "by": [1, 2]
+      },
       "hint": {
         "en": "More: count on. Less: count back.",
         "af": "Meer: tel aan. Minder: tel terug."
@@ -142,8 +166,14 @@
       "category": "procedural",
       "objectiveCode": "G1-T1-03-01",
       "template": "count-objects",
-      "params": { "min": 1, "max": 10 },
-      "hint": { "en": "Touch each one once as you count.", "af": "Raak elkeen een keer as jy tel." }
+      "params": {
+        "min": 2,
+        "max": 10
+      },
+      "hint": {
+        "en": "Touch each one once as you count.",
+        "af": "Raak elkeen een keer as jy tel."
+      }
     },
     {
       "id": "j-g1-count-on10",
@@ -152,8 +182,14 @@
       "objectiveCode": "G1-T1-01-01",
       "use": "recheck",
       "template": "count-on",
-      "params": { "steps": [1], "max": 10 },
-      "hint": { "en": "Say the numbers in order.", "af": "Sê die getalle in volgorde." }
+      "params": {
+        "steps": [1],
+        "max": 10
+      },
+      "hint": {
+        "en": "Say the numbers in order.",
+        "af": "Sê die getalle in volgorde."
+      }
     },
     {
       "id": "j-g1-neighbours10",
@@ -162,8 +198,15 @@
       "objectiveCode": "G1-T1-01-01",
       "use": "recheck",
       "template": "number-neighbours",
-      "params": { "min": 0, "max": 10, "asks": ["after", "before"] },
-      "hint": { "en": "Count on or back by one.", "af": "Tel een aan of een terug." }
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": ["after", "before"]
+      },
+      "hint": {
+        "en": "Count on or back by one.",
+        "af": "Tel een aan of een terug."
+      }
     },
     {
       "id": "j-g1-compare5",
@@ -172,7 +215,10 @@
       "objectiveCode": "G1-T1-05-01",
       "use": "recheck",
       "template": "compare-collections",
-      "params": { "asks": ["more", "fewer"], "max": 5 },
+      "params": {
+        "asks": ["more", "fewer"],
+        "max": 5
+      },
       "hint": {
         "en": "Count each row. Which number is bigger?",
         "af": "Tel elke ry. Watter getal is groter?"
@@ -190,47 +236,92 @@
         {
           "en": "Here are 3 apples.",
           "af": "Hier is 3 appels.",
-          "picture": { "kind": "objects", "count": 3, "thing": "apple" }
+          "picture": {
+            "kind": "objects",
+            "count": 3,
+            "thing": "apple"
+          }
         },
         {
           "en": "Now 2 more come.",
           "af": "Nou kom nog 2 by.",
-          "picture": { "kind": "objects", "count": 2, "thing": "apple" }
+          "picture": {
+            "kind": "objects",
+            "count": 2,
+            "thing": "apple"
+          }
         },
         {
           "en": "Put them together. Count them all.",
           "af": "Sit hulle saam. Tel hulle almal.",
-          "picture": { "kind": "objects", "count": 5, "thing": "apple" }
+          "picture": {
+            "kind": "objects",
+            "count": 5,
+            "thing": "apple"
+          }
         },
         {
           "en": "1, 2, 3, 4, 5. There are 5 apples.",
           "af": "1, 2, 3, 4, 5. Daar is 5 appels.",
-          "picture": { "kind": "objects", "count": 5, "thing": "apple" }
+          "picture": {
+            "kind": "objects",
+            "count": 5,
+            "thing": "apple"
+          }
         },
         {
           "en": "So 3 + 2 = 5.",
           "af": "Dus 3 + 2 = 5.",
-          "picture": { "kind": "objects", "count": 5, "thing": "apple" }
+          "picture": {
+            "kind": "objects",
+            "count": 5,
+            "thing": "apple"
+          }
         },
         {
           "en": "Now take away. Here are 4 stars.",
           "af": "Nou haal ons weg. Hier is 4 sterre.",
-          "picture": { "kind": "objects", "count": 4, "thing": "star" }
+          "picture": {
+            "kind": "objects",
+            "count": 4,
+            "thing": "star"
+          }
         },
         {
-          "en": "Take 1 away. Count what is left.",
-          "af": "Haal 1 weg. Tel wat oorbly.",
-          "picture": { "kind": "objects", "count": 3, "thing": "star" }
+          "en": "Take 1 away.",
+          "af": "Haal 1 weg.",
+          "picture": {
+            "kind": "objects",
+            "count": 4,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "Count what is left.",
+          "af": "Tel wat oorbly.",
+          "picture": {
+            "kind": "objects",
+            "count": 3,
+            "thing": "star"
+          }
         },
         {
           "en": "1, 2, 3. There are 3 stars.",
           "af": "1, 2, 3. Daar is 3 sterre.",
-          "picture": { "kind": "objects", "count": 3, "thing": "star" }
+          "picture": {
+            "kind": "objects",
+            "count": 3,
+            "thing": "star"
+          }
         },
         {
           "en": "So 4 − 1 = 3.",
           "af": "Dus 4 − 1 = 3.",
-          "picture": { "kind": "objects", "count": 3, "thing": "star" }
+          "picture": {
+            "kind": "objects",
+            "count": 3,
+            "thing": "star"
+          }
         }
       ]
     },
@@ -273,12 +364,22 @@
         {
           "en": "Jump on 2 times: 4, 5.",
           "af": "Spring 2 keer aan: 4, 5.",
-          "picture": { "kind": "numberLine", "numbers": [3, 4, 5], "step": 1, "forwards": true }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [3, 4, 5],
+            "step": 1,
+            "forwards": true
+          }
         },
         {
           "en": "We are on 5. So 2 + 3 = 5.",
           "af": "Ons is by 5. Dus 2 + 3 = 5.",
-          "picture": { "kind": "numberLine", "numbers": [3, 4, 5], "step": 1, "forwards": true }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [3, 4, 5],
+            "step": 1,
+            "forwards": true
+          }
         },
         {
           "en": "Now take away: 5 − 2.",
@@ -293,12 +394,22 @@
         {
           "en": "Start on 5. Jump back 2 times: 4, 3.",
           "af": "Begin by 5. Spring 2 keer terug: 4, 3.",
-          "picture": { "kind": "numberLine", "numbers": [5, 4, 3], "step": 1, "forwards": false }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [5, 4, 3],
+            "step": 1,
+            "forwards": false
+          }
         },
         {
           "en": "We are on 3. So 5 − 2 = 3.",
           "af": "Ons is by 3. Dus 5 − 2 = 3.",
-          "picture": { "kind": "numberLine", "numbers": [5, 4, 3], "step": 1, "forwards": false }
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [5, 4, 3],
+            "step": 1,
+            "forwards": false
+          }
         }
       ]
     }
@@ -307,6 +418,8 @@
     "Story questions (word-problem template) are full sentences: a Grade 1 child will usually need them read aloud. Acceptable, or should Grade 1 stories wait for audio?",
     "Lesson B starts on the bigger number (2 + 3 as 3 + 2): CAPS lists this as a mental strategy; is it right to teach it in Term 1?",
     "'Plus' and 'minus' in the Afrikaans skill name follow the app's Grade 1 wording; KABV may prefer 'bymekaartel en aftrek'. First-language reviewer to confirm all Afrikaans.",
-    "Counting (the earlier skill) has no lessons yet, so there is no step back: after A and B the parent is told."
+    "Counting (the earlier skill) has no lessons yet, so there is no step back: after A and B the parent is told.",
+    "The Grade 1 Term 1 ATP reaches addition and subtraction to 5 only in weeks 7-8 (p.2). Should this journey be offered only from week 7 (review C5)?",
+    "Story questions come from the existing template and run to about 16 words with no picture (e.g. 'Lerato has 2 sweets. Lerato gets 2 more. How many sweets does Lerato have now?'). A shorter wording such as 'Lerato has 2 sweets. She gets 2 more. How many now?' needs a change to the frozen story wording (review H1): proposal for the founder."
   ]
 }
