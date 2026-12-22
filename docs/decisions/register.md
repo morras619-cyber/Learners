@@ -1,0 +1,563 @@
+# Founder decision register
+
+The one list of founder decisions. Started 22 December 2026 (consolidation directive, section 9).
+First pass: it covers the decisions of November and December 2026 that are still in force, the
+permanent principles, and the ones superseded since. Older detail stays in its source.
+
+## How to read and add entries
+
+- **IDs never change or get reused** (FD-0001, FD-0002, …). Add new decisions at the end.
+- **Decision** gives the founder's exact words in quotation marks where they were found. Otherwise
+  it says "summary", and "wording not located; summary" where no record of the words was found.
+  Nothing here reinterprets a decision: the source wins.
+- **Category** is one of: product direction, implementation, educational content, expenditure,
+  database change, public release, rejected, deferred. A decision that covers two gives both
+  ("educational content; implementation"). An approval in one category does not authorise
+  another (directive, section 9).
+- **Status** is one of: In force, In force (temporary), Approved, being prepared (approved but
+  not done yet), Partly superseded, Superseded, Open (still the founder's call). A note in
+  brackets may follow, such as "(merging)".
+- Decision packs that explain options in depth stay in this folder:
+  [hosting and email](hosting-and-email.md),
+  [leaked-password check](leaked-password-check.md),
+  [marking in other subjects](marking-other-subjects.md).
+- Open questions are numbered in [docs/open-questions.md](../open-questions.md) ("OQ 268" below).
+
+## Permanent principles
+
+### FD-0001 · Learning philosophy: alongside teachers
+
+- Date: 8 December 2026 · Category: product direction · Status: In force
+- Decision (summary): Learners works alongside teachers, never replaces them; patient, adaptive
+  teaching; "we don't know yet" when evidence is thin; call in a parent or teacher when needed.
+- Scope: all teaching and reporting.
+- Source: [learning philosophy](../learners-philosophy.md); `CLAUDE.md` core principle.
+
+### FD-0002 · No AI marking, no paid runtime AI, no external AI in the product
+
+- Date: 5 December 2026 (marking); 18 December 2026 (runtime AI) · Category: product direction ·
+  Status: In force
+- Decision (summary): "No AI marking." Children's answers are never sent to an AI service;
+  no paid runtime AI; no external AI, APIs or API keys in the product or the simulations.
+- Source: [marking in other subjects](marking-other-subjects.md); archived project status,
+  standing rules ([history](../archive/project-status-history-2026-12-22.md)); OQ 56.
+- Limitations: development-time agents are internal tools, never shown to families.
+
+### FD-0003 · Children's data: nickname, grade, avatar, PIN only
+
+- Date: project rules (before December 2026) · Category: product direction · Status: In force
+- Decision (summary): no surname, photo, ID, address, school, phone or free text for children;
+  consent recorded; export and real deletion; no trackers, leaderboards or child messaging.
+- Source: `AGENTS.md` "Children's data and POPIA"; [data inventory](../data-inventory.md).
+- Limitations: retention periods and consent proof need a lawyer (OQ 2, OQ 5).
+
+### FD-0004 · Founder approval, AI review and teacher review stay distinct
+
+- Date: 22 December 2026 · Category: educational content · Status: In force
+- Decision (exact): "Founder approval, AI review and teacher review remain distinct."
+- Scope: every record, screen and report; founder-approved content is never called
+  teacher-reviewed.
+- Source: FD-0034; `AGENTS.md` curriculum rules.
+
+### FD-0005 · Never invent CAPS; flag CAPS/ATP conflicts
+
+- Date: project rules; refined 10 December 2026 · Category: educational content · Status: In force
+- Decision (summary): curriculum lives in the database with document, version and page; imports
+  never reword. "CAPS sets the curriculum requirements and year-end outcomes; the applicable DBE
+  ATP sets the term sequence where it clearly gives one, but never silently erases or contradicts
+  a CAPS requirement."
+- Source: OQ 110 (decided 10 December 2026); `AGENTS.md`.
+
+### FD-0006 · The existing curriculum authority governs (CRA, K4.1)
+
+- Date: 21 December 2026 · Category: educational content · Status: In force
+- Decision (exact): "the existing curriculum authority governs. Its Grade 2 bound is 99, so the
+  102 items are withheld" (OQ 260); "the existing curriculum authority governs; unresolved items
+  are withheld" (OQ 261).
+- Files: `data/curriculum/difficulties/catalogues/curriculum-holds.json`.
+
+### FD-0007 · No automatic database reset
+
+- Date: 12 December 2026 · Category: database change · Status: In force
+- Decision (summary): "No build ever wipes, resets or replaces a database." A failed import
+  stops the build and leaves the database as it was.
+- Source: `docs/deployment.md` "No automatic database reset".
+- Supersedes: the preview-reset rule of 11 December 2026.
+
+### FD-0008 · Deployment and database safeguards (S1-S9)
+
+- Date: 12-13 December 2026 · Category: database change · Status: In force
+- Decision (summary): marking lock (a published id's marking never changes; corrections get a
+  new id and a `superseded` entry); one import at a time; only `integration` and `main` may
+  change the shared database; the S9 approval gate.
+- Source: [deployment safety](../deployment-safety.md), approval list items 1, 3, 6.
+- Files: `deploy/database-approval.json`, `scripts/build/database-approval.ts`.
+
+### FD-0009 · No public release or promotion to main without founder release authorisation
+
+- Date: 22 December 2026 · Category: public release · Status: In force
+- Decision (exact): "Nothing may be promoted to main or publicly deployed without the
+  appropriate founder release authorisation. Do not promote the candidate into main simply to
+  improve the appearance of GitHub."
+- Source: [directive](../founder/directives/2026-12-22-business-grade-consolidation.md),
+  section 4.
+
+### FD-0010 · Brand: Wraggies, "Nou verstaan ek!"
+
+- Date: 22 December 2026 (commit date; the commit message says 23 December) · Category: product
+  direction · Status: In force
+- Decision (wording not located; summary): Learners becomes Wraggies on every customer-facing
+  screen, with the tagline "Nou verstaan ek!".
+- Files: commit 1e5e352; [store listing draft](../store/listing.md).
+- Limitations: repository, package, database, env var and API names deliberately unchanged.
+
+### FD-0011 · Tamagotchi-style care removed
+
+- Date: 21 December 2026 (A1 milestone) · Category: product direction · Status: In force
+- Decision (wording not located; summary): "The founder removed pet care, clothing bought with
+  stars and accessory economies" (as recorded in the integration document).
+- Source: [living mascot integration](../design/living-mascot-integration.md); OQ 252.
+- Limitations: the leftovers (XP dress-up, Pizza Shop decorations, buddy moods) are listed, not
+  deleted; what to retire is open (OQ 252).
+
+### FD-0012 · Rewards: XP only, cosmetic, no loss-based streaks
+
+- Date: project rules · Category: product direction · Status: In force
+- Decision (summary): XP only, small daily cap, cosmetic only; no purchasable currency, loot boxes
+  or loss-based streaks; never "struggling" from one session.
+- Source: `AGENTS.md` "Children's data and POPIA".
+
+### FD-0013 · South Africa first
+
+- Date: project rules · Category: public release · Status: In force
+- Decision (summary): before any real family data exists, the live app and database run on
+  South African hosting; until then only made-up data on hosted links.
+- Source: `AGENTS.md`; [hosting and email](hosting-and-email.md) (choice still open, FD-0050).
+
+## Working rules
+
+### FD-0014 · Sixteen specialist agents
+
+- Date: 9 December 2026 · Category: implementation · Status: In force
+- Decision (summary): development-time agents in `.claude/agents/`; writers never review their
+  own work; no agent approves content, merges, deploys or adds paid services.
+- Source: `CLAUDE.md` "Specialist agents"; test `src/lib/agents-config.test.ts`.
+
+### FD-0015 · Product and educational standards charter
+
+- Date: 15 December 2026 · Category: product direction · Status: In force
+- Decision (summary): read the approved charter before planning, building, reviewing or closing
+  a milestone; approval of the charter is not approval of features, spending or deployment.
+- Source: [charter](../standards/learners-product-standards.md).
+- Limitations: one canonical charter from the `learners-product-standards` branch is still to be
+  reconciled (directive, section 5).
+
+### FD-0016 · Universal design standard
+
+- Date: 17 December 2026 · Category: product direction · Status: In force
+- Decision (summary): every screen works in six formats (phone and tablet portrait and
+  landscape, desktop, ultrawide), English and Afrikaans, one design system, web and native.
+- Source: [standard](../standards/wraggies-universal-design-standard.md); GitHub issue #4.
+
+### FD-0017 · Smart Teaching Board brief
+
+- Date: 17 December 2026 · Category: product direction · Status: In force
+- Decision (summary): trusted steps only (generator numbers or validated annotations equal to
+  the marking answer); off in tests, checks and diagnostics; Astra's graphics preserved.
+- Source: [Smart Teaching Board spec](../specs/wraggies-smart-teaching-board.md).
+
+### FD-0018 · A full GitHub CI run counts as `npm run ci`
+
+- Date: 17 December 2026 · Category: implementation · Status: In force
+- Decision (summary): a green full CI run (`ci-result` at level `full`) on the same commit
+  counts the same as a local `npm run ci`; a light or skipped run does not.
+- Source: `CLAUDE.md` "How we work".
+
+### FD-0019 · Verification levels 1-3
+
+- Date: 18 December 2026 · Category: implementation · Status: In force
+- Decision (summary): verify by risk (rapid, feature, full); unsure means the higher level;
+  founder preview links first once the environment's own checks pass.
+- Source: `CLAUDE.md` "Verification levels";
+  [CI efficiency](../integration/wui2-ci-efficiency.md) section 7.
+
+### FD-0020 · Test environment (Option B) and its one password secret
+
+- Date: 18 December 2026 · Category: implementation · Status: In force
+- Decision (summary): "Founder approval: Option B": a throwaway private copy with made-up data,
+  opened in Expo Go; only `TEST_ENVIRONMENT_PASSWORD` may be read, in that workflow only (WUI2
+  exception).
+- Source: [test environment](../test-environment.md).
+
+### FD-0021 · Pizza Shop for every learner in the test environment
+
+- Date: 18 December 2026 · Category: implementation · Status: In force
+- Decision (summary): every test-environment learner sees the Pizza Shop; production builds
+  leave it out until its review items are cleared and the founder approves.
+- Source: [test environment](../test-environment.md) "Pizza Shop for every learner".
+
+### FD-0022 · Grade 6 fractions priority and freeze list
+
+- Date: 18 December 2026 · Category: product direction · Status: Partly superseded
+- Decision (summary): one guided Grade 6 fractions experience behind one Home button, reusing
+  the Brain; frozen: STB expansion, new games, new illustrations, advanced Homework Helper,
+  unnecessary redesigns.
+- Source: [archived project status](../archive/project-status-history-2026-12-22.md), "Earlier".
+- Superseded by: the pilot was declared complete (FD-0023) and the priorities of FD-0041 list
+  Grades 1-7 expansion and Homework Helper. Which freezes still apply: open (dashboard).
+
+## Educational decisions
+
+### FD-0023 · Grade 6 fractions pilot complete (synthetic)
+
+- Date: 20 December 2026 · Category: educational content · Status: In force
+- Decision (summary): the pilot is complete in the synthetic testing environment; no further
+  refinement cycle.
+- Source: [pilot completion](../specs/grade6-fractions-pilot-completion.md).
+
+### FD-0024 · Mathematics Intelligence Framework; MIF1 accepted
+
+- Date: 20 December 2026 · Category: educational content · Status: In force
+- Decision (summary): MIF1-MIF6 plan for Grades 1-7; MIF1 accepted; MIF1.1 and MIF2 approved
+  to build; approval to change the frozen `src/learning/brain.ts` for MIF1.2 (re-frozen DX v2.2).
+- Source: [pedagogical framework](../standards/wraggies-pedagogical-framework.md);
+  [archived project status](../archive/project-status-history-2026-12-22.md).
+- Limitations: MIF2 r1/r2 readers stay inactive and frozen (FD-0029).
+
+### FD-0025 · Fraction symbols, ranges and wrong options (Foundation Phase)
+
+- Date: 10 December 2026 · Category: educational content · Status: In force
+- Decision (summary): Grades 2 and 3 use no written fraction symbols (OQ 111); "at least" is a
+  minimum, never an upper limit (OQ 109); wrong options stay in the taught range (OQ 112).
+- Source: OQ 109, 111, 112.
+
+### FD-0026 · Read-aloud mandatory for Foundation Phase teaching
+
+- Date: 21 December 2026 · Category: product direction · Status: In force
+- Decision (exact): "read-aloud is mandatory for Foundation Phase teaching before release and
+  should be available in Grades 1-7."
+- Source: OQ 214; [read-aloud audio](../standards/read-aloud-audio.md).
+- Limitations: voice, storage and cost still open (OQ 214).
+- Supersedes: "recordings later" (7 December 2026, OQ 46) for Foundation Phase teaching.
+
+### FD-0027 · Base-ten colours
+
+- Date: 21 December 2026 · Category: product direction · Status: In force
+- Decision (exact): "permanent base-ten colours are ones turquoise, tens golden yellow and
+  hundreds lavender. Colour reinforces the maths and is never the only cue."
+- Source: OQ 226.
+
+### FD-0028 · Child-centred teaching; D1 as provisional benchmark
+
+- Date: 21 December 2026 · Category: educational content · Status: In force
+- Decision (summary): the first D1 was not approved as benchmark; the redesigned D1 is the
+  provisional benchmark with refinements; permanent requirements in the child-centred standard.
+- Source: [child-centred teaching](../standards/child-centred-teaching.md); archived project
+  status, MIF3.2R and D1 refinements.
+
+### FD-0029 · Research stays inactive: MIF2 r1/r2, K0-K4
+
+- Date: 21-22 December 2026 · Category: deferred · Status: In force
+- Decision (summary): K0-K3 approved as draft research, not teacher-validated; K4.1 and limited
+  K4.2 approved; K4 research phase closed (no K4.3-K4.6). MIF2 r2 and the EI engines are never
+  activated without approval; the two r2 shortcomings stay unresolved (OQ 263).
+- Source: OQ 259-267; [K4.1](../review/k4-1-external-evidence-feasibility.md),
+  [K4.2](../review/k4-2-external-case-reading.md).
+
+### FD-0030 · Research access: hosts yes, paid library no, restricted data excluded
+
+- Date: 21 December 2026 · Category: expenditure · Status: In force
+- Decision (exact): "approved; 16 hosts added" (OQ 264); "deferred; no paid library access for
+  now" (OQ 265); "restricted or ambiguously licensed learner datasets are excluded from internal
+  benchmarks unless permission is established; children's scanned work is not reproduced without
+  authorisation" (OQ 266).
+
+### FD-0031 · Marking: no response time; comma or point
+
+- Date: 21 December 2026 · Category: educational content · Status: In force
+- Decision (exact): "no response-time data … speed is never evidence" (OQ 259); "equivalent
+  decimal answers are accepted with a comma or a point where they can be read only one way"
+  (OQ 262).
+
+### FD-0032 · Teaching without a label; one reteach policy; transfer checks
+
+- Date: 21 December 2026 · Category: educational content · Status: In force
+- Decision (exact, OQ 268): "approved … never invent a misconception ID; keep observed difficulty
+  and inferred cause apart; any database change designed, tested and rehearsed locally only."
+  OQ 269: "select one authoritative policy". OQ 270: "Simulated transfer checks … kept distinct
+  from immediate success and retention."
+- Files: [reteach policy](../specs/reteach-policy.md); migration `20270522090000_journey_basis`
+  (local only).
+
+### FD-0033 · Reasons, co-occurring difficulties, step-back threshold, honest uncertainty
+
+- Date: 22 December 2026 (OQ 275 says 23 December; recorded on 22 December) · Category:
+  educational content · Status: In force
+- Decision (exact): OQ 271 "approved in principle … never after every question; must not
+  contaminate independent assessment"; OQ 272 "A learner may have several difficulties at once";
+  OQ 273 "keep 2 of 3 provisionally, only as readiness to resume teaching the original skill;
+  never as mastery, confirmed prerequisite repair or resolution of a difficulty"; OQ 275 "reasons stay
+  observation only … children are never penalised for honestly saying they are unsure."
+
+### FD-0034 · Founder approval of the existing content
+
+- Date: 22 December 2026 · Category: educational content · Status: In force
+- Decision (exact): "I approve the existing curriculum content and question bank for
+  integration into Wraggies and preparation for release across Grades 1-7 ... Founder approval,
+  AI review and teacher review remain distinct."
+- Scope: release-candidate integration; teacher review stays a separate, ongoing record.
+- Files: commit b567026; `data/approval/hold-list.json`; `/admin/founder-approval`;
+  migration `20270525090000_content_approval` (local only).
+- Limitations: not applied to any hosted database; not public release.
+- Supersedes: the rule that teacher review is mandatory before release.
+
+### FD-0035 · D1-D3 in the private release candidate
+
+- Date: 22 December 2026 · Category: educational content; implementation · Status: In force
+- Decision (exact): "I approve D1–D3 for integration and activation in the private release
+  candidate. I approve the teaching quality, but the previously requested day-one intervention and
+  adaptive question-volume improvements must still be completed."
+- Files: commit 1b186c0. Limitations: not public release; day-one work continues (v4.5).
+
+### FD-0036 · Curriculum source labels
+
+- Date: 22 December 2026 · Category: educational content · Status: In force
+- Decision (exact): "Correct the curriculum source labels using the verified source documents.
+  Do not unnecessarily withhold otherwise eligible journeys because of a labelling issue."
+- Source: OQ 278 (resolved), OQ 285 (Grade 6-7 label still unconfirmed).
+
+### FD-0037 · Holds: Grade 6 fractions and Life Skills
+
+- Date: 22 December 2026 · Category: educational content · Status: Partly superseded
+- Decision (exact): "Keep the seven Grade 6 fractions items and three Life Skills questions held
+  until their actual educational issues have been resolved."
+- Superseded by: FD-0038 for the Life Skills part. The fractions part stays in force.
+
+### FD-0038 · Life Skills questions released
+
+- Date: 22 December 2026 · Category: educational content · Status: In force (merging)
+- Decision (exact): "Approved. Release the seven corrected Life Skills questions into the approved
+  question bank. Record my founder approval and preserve the independent review results. Keep the
+  Afrikaans first-language teacher review requirement separately recorded. Ensure the previous
+  incorrect versions remain retired and cannot be presented to children."
+- Source: `docs/review/holds/life-skills-recheck-2026-12-22.md` (on branch `rc/holds` until
+  merged).
+- Files: commit 988ff51 on `rc/holds` (not yet merged). Supersedes: Life Skills part of FD-0037.
+
+### FD-0039 · Journey checking: Build, Challenge, Correct, Verify, Integrate, Expand
+
+- Date: 22 December 2026 (the source says 23 December; recorded on 22 December, commit
+  2c04d49) · Category: implementation · Status: In force
+- Decision (summary): new journeys are challenged by the existing reviewer agents; blocking
+  defects fixed with a test; teacher review recorded, not a gate on development.
+- Source: [archived project status](../archive/project-status-history-2026-12-22.md).
+
+## Application, preview and release
+
+### FD-0040 · Complete Production Application
+
+- Date: 22 December 2026 · Category: product direction · Status: In force
+- Decision (wording not located; summary): the preview represents the release; approved
+  features on by default in production; child, accuracy, security and privacy safeguards kept;
+  unvalidated research, unreliable photo recognition and defective content stay inactive; only
+  testing utilities, fictional data and simulated dates are private-only.
+- Source: founder message of 22 December 2026; no written record of it was found on any branch.
+- Limitations (summary): does not authorise real families, public deployment, live database
+  migration or spending. Implementation: production feature settings (in development).
+
+### FD-0041 · One unified application, permanent preview, priorities 1-7
+
+- Date: 22 December 2026 · Category: product direction · Status: In force
+- Decision (summary): one stable preview address on the existing Neon test database, test
+  family preserved, mobile on the same backend, no costs, no live customer database. The
+  directive (section 2) records the rule in these words: "A completed feature must be integrated
+  into our authoritative application, appropriately verified and accessible through normal
+  application navigation."
+- Source: [directive](../founder/directives/2026-12-22-business-grade-consolidation.md),
+  sections 2 and 12; the priorities are listed in `PROJECT_STATUS.md`.
+- Priorities: 1 one app and permanent preview; 2 same-day teaching; 3 Grades 1-7 expansion;
+  4 animated teaching; 5 accuracy and assessment integrity; 6 Homework Helper; 7 commercial and
+  launch readiness.
+
+### FD-0042 · Standing integration approval
+
+- Date: 22 December 2026 · Category: implementation; database change · Status: In force
+- Decision (exact): "Yes. As I said, I want everything under one roof now."
+- Scope: merge the verified candidate into `integration`; Claude records the preview database's
+  S9 approval after a passing read-only preflight with no marking change.
+- Source: [deployment safety](../deployment-safety.md) approval list item 8; commit fc943a1.
+- Limitations: marking changes to answered questions, `main`, production data, resets, Vercel or
+  Neon settings and anything that costs money stay the founder's call each time.
+
+### FD-0043 · Business-grade consolidation directive
+
+- Date: 22 December 2026 · Category: product direction · Status: In force
+- Decision (exact, section 29): "There must be one application, one source of truth, one shared
+  development direction and one clear path to commercial release."
+- Source: [directive](../founder/directives/2026-12-22-business-grade-consolidation.md).
+- Limitations: section 27 lists what it does not authorise (public deployment, main, real
+  families, deletion of branches, history rewriting, visibility, spending).
+
+### FD-0044 · One permanent app ID
+
+- Date: 22 December 2026 · Category: public release · Status: In force
+- Decision (wording not located; summary): one app, one permanent identifier on both platforms,
+  `za.co.wraggies.app`; "Wraggies Kids" is the website's home-screen shortcut, not a separate
+  store app.
+- Source: [phone app release checklist](../mobile/release-checklist.md) item 3.
+- Files: `mobile/app.json` (commit 7fda971).
+
+### FD-0045 · 1024 px store icon from existing artwork
+
+- Date: 22 December 2026 · Category: product direction · Status: In force
+- Decision (exact): "Ask Astra to prepare the 1024px store icon using our existing approved
+  artwork. Do not redesign it." Source: GitHub issue #4 comment.
+
+### FD-0046 · React Native Skia for the animated mascot teachers
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "I approve adding React Native Skia at no additional cost. Enable it in the
+  private test environment and integrate Astra's approved animated mascot teachers."
+- Source: `docs/design/living-mascot-integration.md`, "A1.15 on iPhone and Android with React
+  Native Skia" (on branch `rc/mascot` until merged).
+- Requirements (summary): keep the approved 3D look; smooth, no mouth glitches; no teaching
+  delays; battery and memory; Android, iPhone, tablets; reduced motion; still fallback; no paid
+  APIs; Expo-compatible version; no separate engine or mascot redesign.
+- Supersedes: in part, "still poses only" of 21 December 2026 (`LIVING_LAYER_ON = false`), once
+  the Skia work is verified.
+
+### FD-0047 · Ten mascots only
+
+- Date: 11 December 2026 · Category: product direction · Status: In force
+- Decision (exact): "We only keep the 10 mascots I shared now."
+- Limitations: ownership of the artwork still to confirm (OQ 133).
+
+### FD-0048 · No store accounts or EAS builds yet
+
+- Date: 22 December 2026 (the checklist says 23 December; recorded on 22 December, commit
+  0cccc59) · Category: expenditure · Status: In force
+- Decision (summary): no EAS build, store account or public release is authorised; no
+  additional expenditure.
+- Source: [phone app release checklist](../mobile/release-checklist.md).
+
+### FD-0049 · Outdated journeys close on deploy (option 2)
+
+- Date: 11 December 2026 · Category: database change · Status: In force
+- Decision (summary): "option 2": every deploy's seed closes an unfinished journey whose question
+  pool or rules are out of date; nothing is removed; finished journeys never change.
+- Source: archived project status, "Founder decisions of 10 December 2026 (evening)".
+
+### FD-0050 · Hosting and email provider
+
+- Date: 3 December 2026 (pack) · Category: deferred · Status: Open
+- Decision: not yet taken; nothing bought. Source: [decision pack](hosting-and-email.md);
+  [low-cost hosting brief](../founder/hosting-low-cost-2026-12.md).
+
+### FD-0051 · Leaked-password check
+
+- Category: deferred · Status: Open
+- Decision: not yet taken; not switched on. Source: [decision pack](leaked-password-check.md).
+
+### FD-0052 · Default GitHub branch becomes `integration` (with conditions)
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision: "I approve making integration the default GitHub branch once it contains the
+  complete, verified Wraggies application." Before the change: confirm Vercel explicitly uses
+  `main` as its production branch; verify the effect on GitHub Actions, manual workflow triggers,
+  pull request destinations and deployment settings; ensure no unintended public deployment or
+  database modification; ensure the new homepage and founder dashboard are on `integration`.
+- How: Claude tells the founder once `integration` holds the complete verified app; the founder
+  switches it (FD-0061). The founder confirmed Vercel's production branch is `main` (FD-0062).
+- Limitations: does not authorise promotion to `main` or any deployment.
+
+### FD-0053 · Free branch protection for `integration` and `main`
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision: "I approve enabling free branch protection for integration and main. Protect both
+  against accidental deletion and force-pushes. Establish appropriate required checks and a
+  controlled integration process. Main must remain subject to explicit founder release approval.
+  Ensure the protections also account for administrator bypass permissions and do not
+  inadvertently prevent authorised development."
+- How: GitHub refused protection changes from Claude's environment, so the founder configures
+  protection and the private Project board by hand (FD-0056), following
+  [GitHub setup steps](../founder/github-setup-steps.md). The required check is
+  `required-full-ci` (FD-0057).
+
+### FD-0054 · Repository stays public temporarily
+
+- Date: 22 December 2026 · Category: deferred · Status: In force (temporary)
+- Decision: "I approve keeping the repository public temporarily because of the potential
+  additional costs. However, this is not our permanent business strategy." Required: measure
+  actual Actions consumption by aggregate job time, find duplicate runs, reduce avoidable CI use
+  without weakening verification, estimate the saving from the permanent preview, and assess the
+  real cost and implications of going private (including branch protection and deployment
+  approval safeguards). "Do not change repository visibility or incur additional expenditure."
+- Update: no self-hosted runner and no additional paid infrastructure (FD-0059).
+- Source: [CI usage and repository visibility](../release/ci-usage-and-repository-visibility.md).
+
+### FD-0055 · Database identity must be verified, not inferred
+
+- Date: 22 December 2026 · Category: database change · Status: In force
+- Decision: "Do not assume that a Preview-only environment assignment proves database isolation.
+  Verify the actual database identity before authorised changes." The founder verifies the Vercel
+  environment assignments and production branch.
+
+### FD-0056 · Founder configures branch protection and the Project board
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "I will configure branch protection and create the private GitHub Project
+  board manually."
+- Source: founder message of 22 December 2026; steps in
+  [GitHub setup steps](../founder/github-setup-steps.md).
+
+### FD-0057 · Required CI checks compatible with branch protection
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision (exact): "Ensure the exact required CI checks are available and compatible with the
+  new branch protection rules."
+- Files: `.github/workflows/ci-required.yml`, check `required-full-ci`.
+
+### FD-0058 · CI efficiency improvements
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision (exact): "I approve the proposed CI efficiency improvements, provided none of our
+  educational, security or technical verification requirements are weakened."
+- Source: [CI usage and repository visibility](../release/ci-usage-and-repository-visibility.md),
+  section 2.
+
+### FD-0059 · Public for now; no self-hosted runner or paid infrastructure
+
+- Date: 22 December 2026 · Category: expenditure · Status: In force (temporary)
+- Decision (exact): "Keep the repository public temporarily. Do not introduce a self-hosted
+  runner or additional paid infrastructure."
+- Updates: FD-0054.
+
+### FD-0060 · No sensitive commercial information in public issues
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "Keep sensitive commercial information out of public GitHub issues."
+- Scope: the repository and its issues are public; prices and commercial terms stay off them.
+
+### FD-0061 · Founder changes the default branch when told
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "Once integration contains the complete verified application, inform me so
+  that I can change the default branch."
+- Updates: FD-0052.
+
+### FD-0062 · Vercel settings verified by the founder
+
+- Date: 22 December 2026 · Category: database change · Status: In force
+- Decision (exact, the founder's confirmation): "Production branch: main. DATABASE_URL: Preview
+  only. DATABASE_URL_UNPOOLED: Preview only. No active production deployment." Existing Neon
+  integration: `neon-byzantine-house`.
+- Limitations: does not prove which database the preview uses; Claude verifies the database
+  identity with the read-only preflight before any authorised change (FD-0055).
+
+## Not yet registered
+
+Earlier decisions (Stages 1-49, I3/I4 of 10 December 2026, notifications of 8 December 2026,
+and the resolved open questions below 200) remain in their sources:
+[open questions](../open-questions.md) and the
+[archived project status](../archive/project-status-history-2026-12-22.md). Add them here when
+they are next relied on.
