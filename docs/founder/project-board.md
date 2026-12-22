@@ -1,7 +1,8 @@
 # Project board register (22 December 2026)
 
 GitHub is the central project management system (founder, 22 December 2026). All work is one issue
-in this repository, on the private project **Wraggies Product Development**.
+in this repository, on the private project
+[**Wraggies Product Development**](https://github.com/users/morras619-cyber/projects/1/views/1).
 
 ## How fields are kept
 

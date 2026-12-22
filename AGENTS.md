@@ -43,7 +43,8 @@ simple and conventional, never leave the app half-working.
 
 GitHub is the central project management system. Every meaningful piece of work, by any agent
 (Claude, Astra, ChatGPT) or the founder, is one issue in this repository, on the private project
-**Wraggies Product Development**; sub-issues sit under their parent; no duplicates. Each handover
+[**Wraggies Product Development**](https://github.com/users/morras619-cyber/projects/1/views/1), the central board for Claude, Astra and
+ChatGPT alike; sub-issues sit under their parent; no duplicates. Each handover
 names the issue, the commit and the test status. "Integrated" means verified and available in the
 unified application, not merely merged. No prices, contracts or other confidential business
 information in issues (the repository is public): those stay as private draft items on the board.

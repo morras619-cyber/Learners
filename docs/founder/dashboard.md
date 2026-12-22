@@ -22,6 +22,8 @@ Your one page. Last updated 22 December 2026. Details sit behind the links.
 
 ## Who is working on what
 
+**Central board:** [Wraggies Product Development](https://github.com/users/morras619-cyber/projects/1/views/1).
+
 The live status, owner and priority of every task are the labels on its GitHub issue (founder,
 22 December 2026). This page does not repeat them. Workstreams:
 
@@ -59,9 +61,6 @@ More, with detail: [open questions](../open-questions.md) and the
   you when; you switch it (FD-0052).
 - **Branch protection.** You set it up by hand, following
   [GitHub setup steps](github-setup-steps.md) (FD-0053).
-- **The private project "Wraggies Product Development"** exists (22 December 2026). All work is
-  tracked there as issues; set each item's fields from the
-  [project board register](project-board.md).
 - **Repository stays public for now**, pending the cost review (FD-0054,
   [CI usage](../release/ci-usage-and-repository-visibility.md)).
 
