@@ -21,10 +21,10 @@ account or public release is authorised (founder, 23 December 2026: no additiona
    accounts (a company is better than a personal name for a children's app).
 2. **Expo account and EAS builds.** `mobile/app.json` already names an Expo owner and project.
    Cloud builds can cost money beyond the free tier; local builds need a Mac for iPhone.
-3. **App identifiers are permanent once uploaded.** Android is `za.co.learners.mobile`; iPhone has
-   no `ios.bundleIdentifier` yet. Decide before the first upload whether these should carry the
-   Wraggies name (they can never change afterwards). The display name is the rebranding builder's
-   change.
+3. **App identifiers are permanent once uploaded.** Founder decision, 22 December 2026: one app,
+   one identifier on both platforms: Android package and iPhone bundle ID `za.co.wraggies.app`
+   (set in `mobile/app.json`). "Wraggies Kids" is the website's home-screen shortcut for children,
+   not a separate store app.
 4. **Icon artwork for the stores.** Apple asks for a 1024 × 1024 icon; the approved lion is
    512 × 512. A larger master (and a padded Android foreground, if the teal ring should show)
    is a graphics task for the approved artist, not new artwork made here.
