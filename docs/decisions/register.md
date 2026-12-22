@@ -596,6 +596,35 @@ they are next relied on.
   9. "Preserve parent and learner control over ordinary subject and topic selection."
   10. "Reuse the existing Educational Brain. Do not introduce a competing scheduling or
       recommendation engine."
+- Refinements approved on 22 December 2026 (after the architecture plan on issue #38):
+  - **Pacing.** "Automatic curriculum progression should remain within the current classroom term
+    by default." After sufficient independent understanding, the child moves to the next authorised
+    objective within that term. When the term's content is done, the child gets "meaningful
+    application, transfer, revision and challenging activities rather than unnecessary
+    repetition". Optional learning ahead is allowed "where prerequisite knowledge and curriculum
+    authorisation support it", and must not replace the parent's classroom topic. "Never confuse
+    advancing through content with demonstrated mastery."
+  - **Cross-topic prerequisites.** Keep the verified within-topic look-back. "Do not activate
+    unchecked AI-proposed prerequisite relationships." Verify the existing map progressively
+    against official sources, mathematical reasoning and educational review, starting with
+    counting, place value, the four operations, fractions, decimals and percentages. "Distinguish
+    curriculum sequencing from genuine prerequisite dependency." Where uncertain, make no
+    definitive diagnosis and do not block progression. Reuse the existing skill map; there is no
+    second prerequisite system, and this work must not block #38.
+  - **Today's Mission.** "Approved: move Today's Mission to the authoritative independent-evidence
+    record used by the Educational Brain." Historical records are kept, but older mastery values
+    never override the evidence rules, and missing evidence is shown as uncertainty.
+  - **Adaptive priority, not a rigid queue.** Unfinished journeys and retention checks are kept,
+    balanced against classroom learning, outstanding difficulties, urgency, prerequisites,
+    independent understanding, engagement and workload, and learner choice. An overdue
+    retention check stays outstanding until resolved, but several overdue checks "must not
+    indefinitely prevent access to current classroom learning". "Do not force a child to resume
+    an unfinished activity before allowing ordinary subject or topic selection." The four
+    surfaces share one planning logic, though their recommendations may differ by purpose.
+  - **Verification scenarios:** rapid progress through a term; learning ahead; missing
+    prerequisite; several overdue retention checks; parent changes the class topic; child chooses
+    another subject; older mastery conflicting with newer independent evidence; return after a
+    long absence.
 - Principle: "identify early, teach immediately, verify carefully and continue adapting."
 - Limitations: does not block #9, #10 or the permanent preview. No change to scoring, evidence
   thresholds, parent wording or frozen files.
