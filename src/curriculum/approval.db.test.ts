@@ -147,7 +147,7 @@ describe("the batch", () => {
   });
 
   it("held items stay draft, with everything under a held skill", async () => {
-    for (const key of ["LS-G1-T4-03-04-Q3", "LS-G1-T2-04-04-Q3", "LS-G3-T3-01-05-Q3"]) {
+    for (const key of ["LS-G1-T4-03-04-Q3v2", "LS-G1-T2-04-04-Q3v2", "LS-G3-T3-01-05-Q3v2"]) {
       const q = await db.question.findUniqueOrThrow({ where: { authoredKey: key } });
       expect(q.status, key).toBe("draft");
       expect(await approvalBases(db, "question", q.id)).toEqual([]);
@@ -195,7 +195,7 @@ describe("the batch", () => {
 
   it("with drafts switched off, a held question is never offered", async () => {
     const held = await db.question.findUniqueOrThrow({
-      where: { authoredKey: "LS-G1-T4-03-04-Q3" },
+      where: { authoredKey: "LS-G1-T4-03-04-Q3v2" },
       include: { objective: { select: { topicId: true } } },
     });
     const learner = { id: "00000000-0000-4000-8000-000000000000", gradeNumber: 1 };
@@ -241,7 +241,9 @@ describe("the batch", () => {
   });
 
   it("a teacher approval cannot be recorded on draft content, nor by a parent", async () => {
-    const q = await db.question.findUniqueOrThrow({ where: { authoredKey: "LS-G1-T4-03-04-Q3" } });
+    const q = await db.question.findUniqueOrThrow({
+      where: { authoredKey: "LS-G1-T4-03-04-Q3v2" },
+    });
     await expect(
       recordTeacherApproval(db, adminId, {
         type: "question",

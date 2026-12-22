@@ -1959,17 +1959,17 @@ The gap is shown as `___`.
 | Hint                  | Think of where fruit grows.                            | Dink aan waar vrugte groei.                         |
 | Why (after answering) | Washing fruit and vegetables takes off dirt and germs. | Om vrugte en groente te was, haal vuil en kieme af. |
 
-### LS-G1-T2-04-04-Q3: Choose one
+### LS-G1-T2-04-04-Q3v2: Choose one
 
-|                       | English                                      | Afrikaans                                             |
-| --------------------- | -------------------------------------------- | ----------------------------------------------------- |
-| Question              | How do we make water safe?                   | Hoe maak ons water veilig?                            |
-| Option a ✔            | Boil it                                      | Kook dit                                              |
-| Option b              | Add sand                                     | Gooi sand in                                          |
-| Option c              | Add mud                                      | Gooi modder in                                        |
-| Answer                | Boil it                                      | Kook dit                                              |
-| Hint                  | Heat kills germs.                            | Hitte maak kieme dood.                                |
-| Why (after answering) | Boiling water kills germs and makes it safe. | Om water te kook, maak kieme dood en maak dit veilig. |
+|                       | English                                                               | Afrikaans                                                                      |
+| --------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Question              | How is water made safe?                                               | Hoe word water veilig gemaak?                                                  |
+| Option a ✔            | A grown-up boils it                                                   | 'n Grootmens kook dit                                                          |
+| Option b              | Add sand                                                              | Gooi sand in                                                                   |
+| Option c              | Add mud                                                               | Gooi modder in                                                                 |
+| Answer                | A grown-up boils it                                                   | 'n Grootmens kook dit                                                          |
+| Hint                  | Heat kills germs. Pots are hot.                                       | Hitte maak kieme dood. Potte is warm.                                          |
+| Why (after answering) | A grown-up boils the water to kill germs. Children do not boil water. | 'n Grootmens kook die water om kieme dood te maak. Kinders kook nie water nie. |
 
 ### LS-G1-T2-04-04-Q4: Choose one
 
@@ -5063,17 +5063,17 @@ The gap is shown as `___`.
 | Hint                  | Think of what can live in dirty water.        | Dink aan wat in vuil water kan lewe.       |
 | Why (after answering) | Dirty water can have germs that make us sick. | Vuil water kan kieme hê wat ons siek maak. |
 
-### LS-G1-T4-03-04-Q3: Choose one
+### LS-G1-T4-03-04-Q3v2: Choose one
 
-|                       | English                              | Afrikaans                                  |
-| --------------------- | ------------------------------------ | ------------------------------------------ |
-| Question              | The water looks dirty. We...         | Die water lyk vuil. Ons...                 |
-| Option a ✔            | boil it first                        | kook dit eers                              |
-| Option b              | drink it fast                        | drink dit vinnig                           |
-| Option c              | add sugar                            | gooi suiker in                             |
-| Answer                | boil it first                        | kook dit eers                              |
-| Hint                  | Heat kills germs.                    | Hitte maak kieme dood.                     |
-| Why (after answering) | We boil water first to make it safe. | Ons kook water eers om dit veilig te maak. |
+|                       | English                                                             | Afrikaans                                                            |
+| --------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Question              | The water looks dirty. We...                                        | Die water lyk vuil. Ons...                                           |
+| Option a ✔            | do not drink it, and tell a grown-up                                | drink dit nie, en sê vir 'n grootmens                                |
+| Option b              | drink it fast                                                       | drink dit vinnig                                                     |
+| Option c              | add sugar                                                           | gooi suiker in                                                       |
+| Answer                | do not drink it, and tell a grown-up                                | drink dit nie, en sê vir 'n grootmens                                |
+| Hint                  | Dirty water can make us sick.                                       | Vuil water kan ons siek maak.                                        |
+| Why (after answering) | Dirty water can have germs. We do not drink it. We tell a grown-up. | Vuil water kan kieme hê. Ons drink dit nie. Ons sê vir 'n grootmens. |
 
 ### LS-G1-T4-03-04-Q4: Choose all that apply
 

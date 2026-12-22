@@ -1,0 +1,73 @@
+{
+  "note": "The three Life Skills questions held by the founder (22 December 2026) as they were before their correction (commit 40ac96c). Used by ls-holds.db.test.ts to rebuild a database that still holds them.",
+  "questions": [
+    {
+      "id": "LS-G1-T2-04-04-Q3",
+      "objective": "LS-G1-T2-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do we make water safe?",
+        "options": {
+          "a": "Boil it",
+          "b": "Add sand",
+          "c": "Add mud"
+        },
+        "hint": "Heat kills germs.",
+        "why": "Boiling water kills germs and makes it safe."
+      },
+      "af": {
+        "prompt": "Hoe maak ons water veilig?",
+        "options": {
+          "a": "Kook dit",
+          "b": "Gooi sand in",
+          "c": "Gooi modder in"
+        },
+        "hint": "Hitte maak kieme dood.",
+        "why": "Om water te kook, maak kieme dood en maak dit veilig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G1-T4-03-04-Q3",
+      "objective": "LS-G1-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The water looks dirty. We...",
+        "options": {
+          "a": "boil it first",
+          "b": "drink it fast",
+          "c": "add sugar"
+        },
+        "hint": "Heat kills germs.",
+        "why": "We boil water first to make it safe."
+      },
+      "af": {
+        "prompt": "Die water lyk vuil. Ons...",
+        "options": {
+          "a": "kook dit eers",
+          "b": "drink dit vinnig",
+          "c": "gooi suiker in"
+        },
+        "hint": "Hitte maak kieme dood.",
+        "why": "Ons kook water eers om dit veilig te maak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G3-T3-01-05-Q3",
+      "objective": "LS-G3-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Warning signs are often yellow.",
+        "hint": "Bright colours stand out.",
+        "why": "Many warning signs are yellow so we notice them."
+      },
+      "af": {
+        "prompt": "Waarskuwingstekens is dikwels geel.",
+        "hint": "Helder kleure staan uit.",
+        "why": "Baie waarskuwingstekens is geel sodat ons hulle raaksien."
+      },
+      "answer": "true"
+    }
+  ]
+}
