@@ -164,10 +164,8 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
   process.env.ALLOW_DRAFT_CONTENT = "true";
-  // An explicit engine v4.3 suite (kept while journeys started under v4.3 still run). v4.4 is
-  // the default (FD-0040) and has its own suites (sitting.v44, journey-basis, same-day); v4.5 is
-  // off by default (FD-0067) and RETEACH_V44=false switches it off too.
-  process.env.RETEACH_V44 = "false";
+  // Engine v4.3, the default (FD-0069). v4.4 and v4.5 have their own suites (sitting.v44,
+  // journey-basis, same-day), which switch them on.
   resetConfigForTests();
   await db.learnerProfile.deleteMany();
   await db.user.deleteMany();

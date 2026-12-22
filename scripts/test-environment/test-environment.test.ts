@@ -90,12 +90,15 @@ describe("test environment workflow", () => {
     expect(wf.indexOf("prepare.ts --approve")).toBeLessThan(wf.indexOf("prepare.ts --learners"));
     // One application (founder directive, 22 December 2026): features use production's defaults,
     // so the workflow sets no feature switches (none can be quietly turned off here either).
-    for (const name of ["TEACHING_ENGINE", "RETEACH_V44", "PIZZA_SHOP", "EARLY_HELP"])
+    for (const name of ["TEACHING_ENGINE", "PIZZA_SHOP", "EARLY_HELP"])
       expect(wf).not.toMatch(new RegExp(`^\\s*${name}:`, "m"));
-    // Engine v4.5 (FD-0067): off unless "on" is chosen for synthetic testing; a phone request
-    // (no inputs) never switches it on.
-    expect(wf).toContain("TEACHING_V45: ${{ inputs.teaching_v45 == 'on' && 'true' || 'false' }}");
-    expect(wf).toMatch(/teaching_v45:[\s\S]*?default: "off"/);
+    // Engines v4.4 and v4.5 (FD-0069): v4.3 unless chosen for synthetic testing; a phone request
+    // (no inputs) never switches them on.
+    expect(wf).toContain(
+      "RETEACH_V44: ${{ (inputs.engine == 'v4.4' || inputs.engine == 'v4.5') && 'true' || 'false' }}",
+    );
+    expect(wf).toContain("TEACHING_V45: ${{ inputs.engine == 'v4.5' && 'true' || 'false' }}");
+    expect(wf).toMatch(/engine:[\s\S]*?default: "v4.3"/);
     expect(wf).toMatch(/APP_ENV: preview/);
     expect(wf).toMatch(/MAIL_TRANSPORT: memory/);
   });

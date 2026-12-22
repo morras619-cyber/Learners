@@ -315,3 +315,14 @@ again. Ending the engine's sitting there needs an engine change (the engine wait
 engine owner, with #51.
 
 Rows 12-14, 16, 17, 19, 21 pass unchanged under the new defaults (v4.4).
+
+## Under FD-0069 (22 December 2026, rc/oneapp)
+
+Founder decision FD-0069 switches both newer engines off by default. Engine v4.3 is now the stable
+default. `RETEACH_V44` and `TEACHING_V45` are refused in production and are for controlled
+synthetic testing only.
+
+- The six corrections are kept.
+- Tests that exercise v4.4 or v4.5 paths now switch those engines on explicitly: journey-basis, approved-journey, the packs, same-day, sitting.v44, the mobile skill-gap and phone tests, the check-up v4.5 describe and acceptance 1b. Acceptance 1b now runs under v4.3, v4.4 and v4.5.
+- The preserved failing guided-journey tests are unchanged. They run in the `engine-regression` project (`npm run test:engines`) under v4.4 and v4.5.
+- The cross-version standard is described in `docs/standards/engine-regression-standard.md`. The results are in `docs/review/engine-comparison-2026-12-22.md`.

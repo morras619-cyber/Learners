@@ -6,10 +6,11 @@
  * teaching sitting, practice. Nothing here is evidence that the app helps real children learn;
  * it shows that the connected system behaves sensibly for very different learners.
  *
- * The suite is shared (FD-0067, 22 December 2026): `guided-journey.db.test.ts` runs it under the
- * default engine (v4.4; part of `npm run ci`), and `guided-journey.v45-regression.test.ts` runs
- * the same tests, unchanged, with engine v4.5 switched on (the `v45-regression` project, not part
- * of `npm run ci`, until issue #51 is resolved).
+ * The suite is shared (FD-0067, FD-0069, 22 December 2026): `guided-journey.db.test.ts` runs it
+ * under the default engine (v4.3; part of `npm run ci`), and the
+ * `guided-journey.v44/v45.engine-regression.test.ts` files run the same tests, unchanged, with
+ * engines v4.4 and v4.5 (the `engine-regression` project, not part of `npm run ci`, until issue
+ * #51 is resolved).
  */
 import { writeFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";

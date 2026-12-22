@@ -1078,16 +1078,19 @@ describe("the whole loop: once more, another way, a step back, a break (Stage 24
 });
 
 /**
- * Engine v4.5 check-ups, for controlled synthetic testing only: v4.5 is off by default until
- * issue #51 is resolved (FD-0067), so these switch it on. The default check-up (v4.4) is tested
+ * Engine v4.5 check-ups, for controlled synthetic testing only: v4.4 and v4.5 are off by default
+ * until issue #51 is resolved (FD-0067, FD-0069), so these switch both on (v4.5 builds on v4.4).
+ * The default check-up (v4.3) is tested
  * above. FD-0067 correction (f), review rows 3 and 4.
  */
-describe("check-ups under engine v4.5 (TEACHING_V45=true)", () => {
+describe("check-ups under engine v4.5 (RETEACH_V44 and TEACHING_V45 on)", () => {
   beforeEach(() => {
+    process.env.RETEACH_V44 = "true";
     process.env.TEACHING_V45 = "true";
     resetConfigForTests();
   });
   afterEach(() => {
+    delete process.env.RETEACH_V44;
     delete process.env.TEACHING_V45;
     resetConfigForTests();
   });

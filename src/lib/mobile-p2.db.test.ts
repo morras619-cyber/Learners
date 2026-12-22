@@ -21,7 +21,7 @@ const state = vi.hoisted(() => ({
   allowDraft: true,
   engine: false,
   production: false,
-  /** Engine v4.5 (off by default, FD-0067); on only in the v4.5 replay test below. */
+  /** Engines v4.4 and v4.5 (off by default, FD-0069); on only in the v4.5 replay test below. */
   v45: false,
 }));
 vi.mock("@/db/client", async (importOriginal) => {
@@ -37,7 +37,7 @@ vi.mock("@/lib/config", async (importOriginal) => {
       isProduction: state.production,
       allowDraftContent: state.allowDraft,
       teachingEngine: state.engine,
-      teachingV45: state.v45,
+      ...(state.v45 && { reteachV44: true, teachingV45: true }),
     }),
   };
 });

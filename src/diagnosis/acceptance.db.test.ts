@@ -111,12 +111,16 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
     expect(fractions.plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
   });
 
-  it("1b. 'Needs help' needs two separate days: one day of wrong answers is never enough, under v4.4 and v4.5", async () => {
+  it("1b. 'Needs help' needs two separate days: one day of wrong answers is never enough, under v4.3, v4.4 and v4.5", async () => {
     // Review of the 22 db failures, row 1 (FD-0067): the evidence rule is unchanged. v4.5 asks
     // more questions after a wrong answer, but more answers on ONE day never make "needs help".
-    for (const v45 of [false, true]) {
-      if (v45) process.env.TEACHING_V45 = "true";
-      else delete process.env.TEACHING_V45;
+    const engines: [string, Record<string, string>][] = [
+      ["v4.3 (default)", {}],
+      ["v4.4", { RETEACH_V44: "true" }],
+      ["v4.5", { RETEACH_V44: "true", TEACHING_V45: "true" }],
+    ];
+    for (const [name, env] of engines) {
+      Object.assign(process.env, env);
       resetConfigForTests();
       try {
         const { learner } = await struggling([0]);
@@ -124,11 +128,12 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
         const wrong = await db.attempt.count({
           where: { learnerProfileId: learner.id, skillId: skillIds["FR6-EQUIV"], isCorrect: false },
         });
-        expect(wrong, `v4.5 ${v45}`).toBeGreaterThan(0);
-        expect(equiv.word, `v4.5 ${v45}`).not.toBe("needs_help");
+        expect(wrong, name).toBeGreaterThan(0);
+        expect(equiv.word, name).not.toBe("needs_help");
         await db.learnerProfile.deleteMany();
         await db.user.deleteMany();
       } finally {
+        delete process.env.RETEACH_V44;
         delete process.env.TEACHING_V45;
         resetConfigForTests();
       }

@@ -160,7 +160,7 @@ describe("parseConfig: NEXT_ENGINE_SHADOW (founder, 10 December 2026: on for tes
   });
 });
 
-describe("parseConfig: approved features are on everywhere (founder directive, 22 December 2026)", () => {
+describe("parseConfig: approved features are on everywhere (founder directive, 22 December 2026; engines v4.4/v4.5 excepted, FD-0069)", () => {
   const preview = {
     ...base,
     APP_URL: "https://learners-git-branch.vercel.app",
@@ -170,7 +170,6 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     ["TEACHING_ENGINE", "teachingEngine"],
     ["EARLY_HELP", "earlyHelp"],
     ["PIZZA_SHOP", "pizzaShop"],
-    ["RETEACH_V44", "reteachV44"],
   ] as const;
 
   it.each(flags)("%s is on by default in development, test, preview and production", (_, key) => {
@@ -189,28 +188,25 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     expect(parseConfig({ ...prod, [name]: "false" })[key]).toBe(false);
   });
 
-  it("v4.4 does not depend on draft content or the test environment", () => {
-    expect(parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "false" }).reteachV44).toBe(true);
-    expect(parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "false" }).reteachV44).toBe(true);
-    expect(parseConfig({ ...base, TEST_ENVIRONMENT: "temporary" }).reteachV44).toBe(true);
-  });
-
-  it("v4.5 is off by default everywhere, switchable on (FD-0067, issue #51)", () => {
-    expect(parseConfig({ ...base, APP_ENV: "development" }).teachingV45).toBe(false);
-    expect(parseConfig({ ...base, APP_ENV: "test" }).teachingV45).toBe(false);
-    expect(parseConfig(preview).teachingV45).toBe(false);
-    expect(parseConfig(prod).teachingV45).toBe(false);
-    // Controlled synthetic testing outside production only.
-    expect(parseConfig({ ...preview, TEACHING_V45: "true" }).teachingV45).toBe(true);
-    expect(
-      parseConfig({ ...base, TEACHING_V45: "true", ALLOW_DRAFT_CONTENT: "false" }).teachingV45,
-    ).toBe(true);
-    expect(parseConfig({ ...prod, TEACHING_V45: "true" }).teachingV45).toBe(true);
-    expect(parseConfig({ ...prod, TEACHING_V45: "false" }).teachingV45).toBe(false);
+  // FD-0069: engines v4.4 and v4.5 are off by default (v4.3 is the stable default) and refused
+  // in production; config.reteach.test.ts holds their full checks.
+  it.each([
+    ["RETEACH_V44", "reteachV44"],
+    ["TEACHING_V45", "teachingV45"],
+  ] as const)("%s is off everywhere by default and refused in production", (name, key) => {
+    for (const env of [
+      { ...base, APP_ENV: "development" },
+      { ...base, APP_ENV: "test" },
+      preview,
+      prod,
+    ])
+      expect(parseConfig(env)[key]).toBe(false);
+    expect(parseConfig({ ...preview, [name]: "true" })[key]).toBe(true);
+    expect(() => parseConfig({ ...prod, [name]: "true" })).toThrow(new RegExp(name));
   });
 
   it("turning features on in production never lets drafts or the shadow engine in", () => {
-    const allOn = { ...prod, TEACHING_ENGINE: "true", RETEACH_V44: "true", PIZZA_SHOP: "true" };
+    const allOn = { ...prod, TEACHING_ENGINE: "true", EARLY_HELP: "true", PIZZA_SHOP: "true" };
     expect(parseConfig(allOn).allowDraftContent).toBe(false);
     expect(parseConfig(allOn).nextEngineShadow).toBe(false);
     expect(() => parseConfig({ ...allOn, ALLOW_DRAFT_CONTENT: "true" })).toThrow(

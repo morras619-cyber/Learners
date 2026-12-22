@@ -62,11 +62,19 @@ export type Child = Profile & {
   parentId?: string;
 };
 
-/** The driver for made-up children, on the given database, counting days from `start`. */
-export function syntheticChildren(db: Db, start: Date) {
+/** Keys that would give a question's answer away if a screen showed them before answering. */
+const ANSWER_KEYS = /"(answer|correctAnswer|correct|wrong|workedStep|mark|facts)":/;
+
+/**
+ * The driver for made-up children, on the given database, counting days from `start`. Check-ups
+ * and planned steps show draft content unless `allowDraftContent: false` (the engine regression
+ * standard runs with drafts off, as a paying family would see it).
+ */
+export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: boolean } = {}) {
   const day = (d: number, hour = 0) =>
     new Date(start.getTime() + d * 86_400_000 + hour * 3_600_000);
-  const opts = (now: Date) => ({ allowDraftContent: true, now, rng: seeded(now.getTime()) });
+  const allowDraftContent = o.allowDraftContent ?? true;
+  const opts = (now: Date) => ({ allowDraftContent, now, rng: seeded(now.getTime()) });
   function answerFor(c: Child, item: Item): string {
     for (const [code, needs] of Object.entries(c.gap)) {
       if (needs && needs.every((k) => c.taught.has(k))) continue;
@@ -88,6 +96,8 @@ export function syntheticChildren(db: Db, start: Date) {
     for (let guard = 0; guard < 200; guard++) {
       const v = (await dxView(db, c.learner.id, sessionId))!;
       if (v.completed) return `${right}/${total}`;
+      // No answer before answering: the screen's question never carries its answer.
+      must(!ANSWER_KEYS.test(JSON.stringify(v.current ?? {})), "a question showed its answer");
       if (v.help) {
         await submitDxHelp(
           db,
@@ -160,6 +170,8 @@ export function syntheticChildren(db: Db, start: Date) {
     for (let guard = 0; guard < 300; guard++) {
       const v = (await sittingView(db, c.learner.id, sessionId))!;
       if (v.completed) return { score: `${right}/${total}`, end: v.end, scenes };
+      // No answer before answering: the screen's question never carries its answer.
+      must(!ANSWER_KEYS.test(JSON.stringify(v.current ?? {})), "a question showed its answer");
       if (v.scene) {
         const why = v.scene.why;
         scenes.push(`${await scene(c, sessionId, now)} ${why}`);

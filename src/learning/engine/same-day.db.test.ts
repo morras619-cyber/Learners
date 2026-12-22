@@ -51,7 +51,7 @@ function set(on: Partial<Record<(typeof SWITCHES)[number], string>>) {
   Object.assign(process.env, on);
   resetConfigForTests();
 }
-// v4.4 is the default; v4.5 is off by default until issue #51 is resolved (FD-0067) and is
+// v4.3 is the default (FD-0069); v4.4 and v4.5 are off by default until issue #51 is resolved and are
 // switched on here for controlled synthetic testing.
 const V44 = {
   TEACHING_ENGINE: "true",

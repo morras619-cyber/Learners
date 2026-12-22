@@ -81,20 +81,22 @@ export type AppConfig = {
   pizzaShop: boolean;
   /**
    * Engine v4.4, the one reteaching policy (founder decisions 268-270; docs/specs/reteach-policy.md),
-   * for NEW teaching journeys, including skill-gap journeys without a confirmed mix-up. On by
-   * default everywhere, production included (founder directive, 22 December 2026); RETEACH_V44=false
-   * is a kill switch. It does not decide which content a child sees: that is the content's
-   * approval status. Journeys keep the rules they started with.
+   * for NEW teaching journeys, including skill-gap journeys without a confirmed mix-up. OFF by
+   * default everywhere until its safeguards are corrected (FD-0069, 22 December 2026; issue #51):
+   * engine v4.3 is the stable default. Controlled synthetic testing only, never real children:
+   * RETEACH_V44=true can be set on the preview, development and test, and production refuses to
+   * start with it. It does not decide which content a child sees: that is the content's approval
+   * status. Journeys keep the rules they started with.
    */
   reteachV44: boolean;
   /**
    * Engine v4.5, teaching on the same day (founder, 22 December 2026; src/learning/engine/
    * same-day-rules.ts on rc/brain): v4.4 plus same-skill check-up follow-ups, a journey the day a
    * difficulty is observed, guided practice and another way on the same day, for NEW journeys.
-   * OFF by default everywhere until its safeguards are corrected (FD-0067, 22 December 2026;
-   * issue #51): not complete or commercially ready. TEACHING_V45=true switches it on, for
-   * controlled synthetic testing on the preview (made-up children only). Used only together
-   * with RETEACH_V44 (v4.5 builds on v4.4).
+   * OFF by default everywhere until its safeguards are corrected (FD-0067, FD-0069; issue #51):
+   * not complete or commercially ready. Controlled synthetic testing only, never real children:
+   * TEACHING_V45=true can be set on the preview, development and test, and production refuses to
+   * start with it. Used only together with RETEACH_V44 (v4.5 builds on v4.4).
    */
   teachingV45: boolean;
   /**
@@ -235,6 +237,19 @@ export function parseConfig(env: Env): AppConfig {
         'passed" control is for the temporary test environment only.',
     );
   }
+  // FD-0069: the newer engines are for controlled synthetic testing only, never real children.
+  if (isProduction && e.RETEACH_V44) {
+    problems.push(
+      "RETEACH_V44 is true in production. Engine v4.4 is for controlled synthetic testing only " +
+        "until its safeguards pass and the founder approves it (FD-0069, issue #51).",
+    );
+  }
+  if (isProduction && e.TEACHING_V45) {
+    problems.push(
+      "TEACHING_V45 is true in production. Engine v4.5 is for controlled synthetic testing only " +
+        "until its safeguards pass and the founder approves it (FD-0067, FD-0069, issue #51).",
+    );
+  }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
@@ -276,8 +291,9 @@ export function parseConfig(env: Env): AppConfig {
     teachingEngine: e.TEACHING_ENGINE ?? true,
     earlyHelp: e.EARLY_HELP ?? true,
     pizzaShop: e.PIZZA_SHOP ?? true,
-    reteachV44: e.RETEACH_V44 ?? true,
-    // FD-0067: v4.5 off by default until issue #51 is resolved.
+    // FD-0069: engine v4.3 is the stable default until issue #51 is resolved.
+    reteachV44: e.RETEACH_V44 ?? false,
+    // FD-0067, FD-0069: v4.5 off by default until issue #51 is resolved.
     teachingV45: e.TEACHING_V45 ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
