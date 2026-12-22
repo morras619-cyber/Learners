@@ -26,6 +26,9 @@
  *        are unchanged (regenerated and identical): the simulated calendar never puts teaching and
  *        the child's own work on the same day, so the new rule is tested by
  *        src/learning/brain-after-teaching.test.ts, not by these results.
+ *   v2.3 "Wraggies brand name" (founder approval 22 December 2026, a strictly limited branding
+ *        exception): one child-facing line in src/i18n/en.ts and one in src/i18n/af.ts say
+ *        "Wraggies Kids" instead of "Learners Kids". Only those two files differ from v2.2.
  *
  * Internal development and testing only. Reads files; changes nothing.
  */
@@ -83,9 +86,10 @@ export const MANIFESTS = {
   v2: "data/simulation/frozen/dx-v2-manifest.json",
   "v2.1": "data/simulation/frozen/dx-v2.1-manifest.json",
   "v2.2": "data/simulation/frozen/dx-v2.2-manifest.json",
+  "v2.3": "data/simulation/frozen/dx-v2.3-manifest.json",
 } as const;
 export type FrozenVersion = keyof typeof MANIFESTS;
-export const CURRENT: FrozenVersion = "v2.2";
+export const CURRENT: FrozenVersion = "v2.3";
 /** The current frozen version's manifest. */
 export const MANIFEST_PATH = MANIFESTS[CURRENT];
 
@@ -96,6 +100,10 @@ export const V2_COMMIT = "14d4e11481a957e7b08257abb7e5248ff42f3c3d";
 /** The v2.1 manifest file's own fingerprint: kept as history from v2.2 on. */
 export const V2_1_MANIFEST_SHA256 =
   "2e8e71b6e5ab2e0b9cf70c4bfff58f0d04d8ed190c2604b3c3710e2a98dc97e4";
+
+/** The v2.2 manifest file's own fingerprint: kept as history from v2.3 on. */
+export const V2_2_MANIFEST_SHA256 =
+  "44b2edc70501fc7acd13a60c7fc5061a1100c0b4e93805f41d8fd85695a92ef7";
 
 const IMPORT = /(?:import|export)\s[^;]*?from\s+"([^"]+)"|import\s+"([^"]+)"/g;
 
@@ -143,6 +151,20 @@ export function buildManifest(frozenOn: string, version: FrozenVersion = CURRENT
       label: "DX v2 (diagnostic accuracy investigation, proposed rules)",
       frozenOn,
       note: "Frozen before the first hidden test (Grade 6 fractions milestone, phase 1). Improvements are built in a separate folder; these files stay as they are.",
+      entries: DX_V2_ENTRIES,
+      files,
+      results,
+    };
+  if (version === "v2.3")
+    return {
+      label: "DX v2.3 (Wraggies brand name)",
+      version,
+      supersedes: "v2.2",
+      decision:
+        'Founder, 22 December 2026: a strictly limited branding exception. Change "Learners Kids" to "Wraggies Kids" in the two frozen English and Afrikaans text files, preserving all other wording, educational logic, assessment rules and frozen content.',
+      v2Commit: V2_COMMIT,
+      frozenOn,
+      note: "v2.2 with one child-facing line changed in src/i18n/en.ts and one in src/i18n/af.ts (the iPhone home-screen hint). The recorded results are unchanged. Hidden set 1 ran on v2, not on this version.",
       entries: DX_V2_ENTRIES,
       files,
       results,

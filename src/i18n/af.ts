@@ -88,7 +88,7 @@ export const af: Messages = {
       on: "Herinnerings is aan.",
       blocked: "Herinnerings is op hierdie foon geblokkeer. Vra jou grootmens.",
       unsupported: "Hierdie foon kan nie herinnerings wys nie.",
-      iphone: "Op 'n iPhone voeg jou grootmens eers Learners Kids by die tuisskerm.",
+      iphone: "Op 'n iPhone voeg jou grootmens eers Wraggies Kids by die tuisskerm.",
       turnOff: "Stop herinnerings",
     },
     continueLearning: "Gaan aan met leer",
