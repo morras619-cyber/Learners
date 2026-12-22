@@ -77,8 +77,11 @@ export type AppConfig = {
    * Engine v4.4, the one reteaching policy (founder decisions 268-270, 22 December 2026;
    * docs/specs/reteach-policy.md), for NEW teaching journeys, including skill-gap journeys
    * without a confirmed mix-up. Not approved for real learners: only where draft content is
-   * allowed, OFF unless RETEACH_V44=true (so journeys and tests that expect v4.3 keep it), and
-   * refused in production. Journeys keep the rules they started with.
+   * allowed, or in the private release candidate (the temporary test environment,
+   * TEST_ENVIRONMENT=temporary, founder decision 22 December 2026: "I approve D1–D3 for
+   * integration and activation in the private release candidate"); OFF unless RETEACH_V44=true
+   * (so journeys and tests that expect v4.3 keep it), and refused in production. Journeys keep
+   * the rules they started with.
    */
   reteachV44: boolean;
   /**
@@ -226,8 +229,8 @@ export function parseConfig(env: Env): AppConfig {
   }
   if (isProduction && e.RETEACH_V44) {
     problems.push(
-      "RETEACH_V44 is true in production. Engine v4.4 is not yet approved for real learners; " +
-        "production needs the founder's separate approval.",
+      "RETEACH_V44 is true in production. Engine v4.4 is approved for the private release " +
+        "candidate only, not for real learners; production needs the founder's separate approval.",
     );
   }
   if (e.TEST_ENVIRONMENT && (isProduction || e.VERCEL || e.VERCEL_ENV)) {
@@ -282,7 +285,12 @@ export function parseConfig(env: Env): AppConfig {
     teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
     earlyHelp: !isProduction && (e.EARLY_HELP ?? true),
     pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
-    reteachV44: !isProduction && allowDraftContent && (e.RETEACH_V44 ?? false),
+    // The private release candidate (founder, 22 December 2026) runs with drafts off, so the
+    // temporary test environment may use v4.4 too; never production.
+    reteachV44:
+      !isProduction &&
+      (allowDraftContent || e.TEST_ENVIRONMENT === "temporary") &&
+      (e.RETEACH_V44 ?? false),
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),
