@@ -15,8 +15,9 @@
  * - (--approve) applies the founder's approval of the existing content (founder decision,
  *   22 December 2026; src/curriculum/approval.ts) to this throwaway database, held items kept
  *   draft, so with ALLOW_DRAFT_CONTENT=false the environment shows what a paying family would.
- *   With drafts off (the release-candidate mode) the draft D1-D3 journey children are not added:
- *   their journeys use held, draft content.
+ *   With drafts off (the release-candidate mode) the D1-D3 journey children are not added yet:
+ *   their content is founder-approved (22 December 2026), but the engine still starts a v4.4
+ *   journey only where draft content is allowed (src/learning/engine/store.ts, open).
  *
  * It refuses to run unless TEST_ENVIRONMENT=temporary and the database is on this machine, so it
  * can never touch a hosted database. It prints no password, PIN or link code.
@@ -320,8 +321,10 @@ async function main() {
             });
         }
       }
-      // The three teaching journeys (D1, D2, D3), each at A, B and C (journey-children.ts). They
-      // are drafts (held from founder approval), so only where draft content is shown.
+      // The three teaching journeys (D1, D2, D3), each at A, B and C (journey-children.ts). Only
+      // where draft content is shown for now: the engine starts their v4.4 journeys only there
+      // (src/learning/engine/store.ts), although the founder approved D1-D3 for the release
+      // candidate on 22 December 2026.
       const journeyChildren = cfg.allowDraftContent ? JOURNEY_CHILDREN : [];
       for (const l of journeyChildren) {
         const found = await db.learnerProfile.findFirst({

@@ -1,37 +1,7 @@
 {
-  "note": "Founder decision, 22 December 2026: the existing curriculum content and question bank are approved for Wraggies release-candidate integration, except the items below, which have a known mathematical or marking error, unresolved curriculum authorisation or another material educational defect. Each is isolated (kept draft) until it is corrected and re-checked; nothing else is withheld. Founder approval is not teacher review. Used by src/curriculum/approval.ts (admin page /admin/founder-approval and scripts/content/founder-approve.ts). Codes are in the active curriculum version.",
-  "decision": "Founder decision, 22 December 2026",
+  "note": "Founder decision, 22 December 2026: the existing curriculum content and question bank are approved for Wraggies release-candidate integration, except the items below, which have a known mathematical or marking error, unresolved curriculum authorisation or another material educational defect. Each is isolated (kept draft) until it is corrected and re-checked; nothing else is withheld. Founder approval is not teacher review. Used by src/curriculum/approval.ts (admin page /admin/founder-approval and scripts/content/founder-approve.ts). Codes are in the active curriculum version. Founder decision, 22 December 2026 (later the same day): \"I approve D1–D3 for integration and activation in the private release candidate. ... Correct the curriculum source labels using the verified source documents. Do not unnecessarily withhold otherwise eligible journeys because of a labelling issue.\" The five D1-D3 journey skills (PV2-TENS, CNT2-COUNT, DEC6-COMPARE, DEC6-TENTHS, OPS7-ORDER) are therefore no longer held; the source-label correction (open question 278) continues separately. Engine v4.4 is approved for the private release candidate only (TEST_ENVIRONMENT=temporary); production still refuses it.",
+  "decision": "Founder decisions, 22 December 2026 (existing content; D1-D3 for the private release candidate)",
   "holds": [
-    {
-      "kind": "diagnostic_skill",
-      "key": "PV2-TENS",
-      "reason": "D1 Grade 2 tens and ones journey: draft by design (local and preview only), needs engine v4.4, which is not approved for real learners; journey sources labelled 2026 ATP but cite the 2023/24 ATP (open question 278).",
-      "source": "PROJECT_STATUS.md, 'D1 Grade 2 tens and ones journey'; docs/open-questions.md row 278"
-    },
-    {
-      "kind": "diagnostic_skill",
-      "key": "CNT2-COUNT",
-      "reason": "D1 earlier skill (counting), part of the same draft journey; open question 278.",
-      "source": "PROJECT_STATUS.md, 'D1 Grade 2 tens and ones journey'; docs/open-questions.md row 278"
-    },
-    {
-      "kind": "diagnostic_skill",
-      "key": "DEC6-COMPARE",
-      "reason": "D2 Grade 6 decimals journey: draft by design (local and preview only), needs engine v4.4; open question 278; all Afrikaans awaiting teacher review.",
-      "source": "PROJECT_STATUS.md, 'D2 Grade 6 decimals journey'; docs/open-questions.md row 278"
-    },
-    {
-      "kind": "diagnostic_skill",
-      "key": "DEC6-TENTHS",
-      "reason": "D2 earlier skill, part of the same draft journey; open question 278.",
-      "source": "PROJECT_STATUS.md, 'D2 Grade 6 decimals journey'; docs/open-questions.md row 278"
-    },
-    {
-      "kind": "diagnostic_skill",
-      "key": "OPS7-ORDER",
-      "reason": "D3 Grade 7 calculations journey: draft by design, needs engine v4.4; 'without brackets' and 'below 100' are our reading of ATP p.1, unresolved (open question 278).",
-      "source": "PROJECT_STATUS.md, 'D3 Grade 7 calculations journey'; docs/open-questions.md row 278"
-    },
     {
       "kind": "diagnostic_item",
       "key": "FR6-EQUIV/simplify",

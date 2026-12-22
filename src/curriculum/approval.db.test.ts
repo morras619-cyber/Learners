@@ -157,14 +157,17 @@ describe("the batch", () => {
       expect(q.status, key).toBe("draft");
       expect(await approvalBases(db, "question", q.id)).toEqual([]);
     }
+    // D1-D3 are no longer held (founder decision, 22 December 2026: approved for the private
+    // release candidate): their skills, items and lessons are approved with a founder record.
     for (const code of ["PV2-TENS", "CNT2-COUNT", "DEC6-COMPARE", "DEC6-TENTHS", "OPS7-ORDER"]) {
       const s = await db.diagnosticSkill.findFirstOrThrow({
         where: { code },
         include: { items: true, lessons: true },
       });
-      expect(s.status, code).toBe("draft");
-      expect(s.items.every((i) => i.status === "draft")).toBe(true);
-      expect(s.lessons.every((l) => l.status === "draft")).toBe(true);
+      expect(s.status, code).toBe("approved");
+      expect(s.items.every((i) => i.status === "approved")).toBe(true);
+      expect(s.lessons.every((l) => l.status === "approved")).toBe(true);
+      expect(await approvalBases(db, "diagnostic_skill", s.id)).toEqual(["founder"]);
     }
     const simplify = await db.diagnosticItem.findFirstOrThrow({
       where: { skill: { code: "FR6-EQUIV" }, generatorKey: "simplify" },
@@ -209,13 +212,13 @@ describe("the batch", () => {
     expect(shown.map((q) => q.id)).not.toContain(held.id);
   });
 
-  it("with drafts switched off, the Grade 6 fractions check-up runs on approved skills, and the draft D2 journey skills stay hidden", async () => {
+  it("with drafts switched off, the Grade 6 fractions check-up runs on approved skills, and the founder-approved D2 decimals check-up is offered", async () => {
     const g6 = { id: "00000000-0000-4000-8000-000000000000", gradeNumber: 6 };
     const fractions = await db.topic.findFirstOrThrow({ where: { code: "G6-T2-05" } });
     const decimals = await db.topic.findFirstOrThrow({ where: { code: "G6-T2-06" } });
     const topics = await checkupTopicIds(db, g6, false);
     expect(topics).toContain(fractions.id);
-    expect(topics).not.toContain(decimals.id);
+    expect(topics).toContain(decimals.id);
     const content = await topicContent(db, g6, fractions.id, false);
     expect(content).not.toBeNull();
     expect(JSON.stringify(content)).not.toContain('"generatorKey":"simplify"');
