@@ -4232,28 +4232,28 @@
       }
     },
     {
-      "id": "LS-G1-T2-04-04-Q5",
+      "id": "LS-G1-T2-04-04-Q5v2",
       "objective": "LS-G1-T2-04-04",
       "format": "order",
       "en": {
         "prompt": "Order the steps for safe water.",
         "options": {
-          "b": "Boil the water",
-          "c": "Let it cool",
-          "a": "Drink it"
+          "b": "A grown-up boils the water",
+          "c": "It cools down",
+          "a": "We drink it"
         },
-        "hint": "Hot water can burn us.",
-        "why": "We boil the water, let it cool, then drink it."
+        "hint": "A grown-up does the hot part.",
+        "why": "A grown-up boils the water. It cools down. Then we drink it."
       },
       "af": {
         "prompt": "Rangskik die stappe vir veilige drinkwater.",
         "options": {
-          "b": "Kook die water",
-          "c": "Laat dit afkoel",
-          "a": "Drink dit"
+          "b": "'n Grootmens kook die water",
+          "c": "Dit koel af",
+          "a": "Ons drink dit"
         },
-        "hint": "Warm water kan ons brand.",
-        "why": "Ons kook die water, laat dit afkoel en drink dit dan."
+        "hint": "'n Grootmens doen die warm deel.",
+        "why": "'n Grootmens kook die water. Dit koel af. Dan drink ons dit."
       },
       "answer": ["b", "c", "a"]
     },
@@ -12909,6 +12909,11 @@
       "id": "LS-G1-T2-04-04-Q3",
       "by": "LS-G1-T2-04-04-Q3v2",
       "why": "Child safety (audit CA3j-02): the key 'Boil it' told a Grade 1 child to boil water; CAPS p.31 'Making water safe to drink' is kept, and the key is now 'A grown-up boils it'."
+    },
+    {
+      "id": "LS-G1-T2-04-04-Q5",
+      "by": "LS-G1-T2-04-04-Q5v2",
+      "why": "Child safety (audit CA3j-02): the steps had a Grade 1 child boil the water; CAPS p.31 'Making water safe to drink' is kept, and a grown-up now boils it."
     }
   ]
 }

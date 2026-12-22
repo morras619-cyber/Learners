@@ -88,7 +88,16 @@
       "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
       "status": "fixed-awaiting-recheck",
       "replacedBy": "LS-G1-T2-04-04-Q3v2",
-      "change": "New id LS-G1-T2-04-04-Q3v2 (old id superseded). Prompt 'How do we make water safe?' -> 'How is water made safe?'; key 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why now 'A grown-up boils the water to kill germs. Children do not boil water.' Keeps the CAPS objective (p.31, PDF p.36: 'Making water safe to drink') without telling a Grade 1 child to boil water. Note: LS-G1-T2-04-04-Q5 (order: boil, cool, drink) still has the child do the steps; not on this hold list."
+      "change": "New id LS-G1-T2-04-04-Q3v2 (old id superseded). Prompt 'How do we make water safe?' -> 'How is water made safe?'; key 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why now 'A grown-up boils the water to kill germs. Children do not boil water.' Keeps the CAPS objective (p.31, PDF p.36: 'Making water safe to drink') without telling a Grade 1 child to boil water."
+    },
+    {
+      "kind": "question",
+      "key": "LS-G1-T2-04-04-Q5",
+      "reason": "Child safety, same finding: the order steps 'Boil the water, Let it cool, Drink it' have a Grade 1 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
+      "status": "fixed-awaiting-recheck",
+      "replacedBy": "LS-G1-T2-04-04-Q5v2",
+      "change": "New id LS-G1-T2-04-04-Q5v2 (old id superseded). Steps 'Boil the water' / 'Let it cool' / 'Drink it' -> 'A grown-up boils the water' / 'It cools down' / 'We drink it' (af: ''n Grootmens kook die water' / 'Dit koel af' / 'Ons drink dit'); hint 'Hot water can burn us.' -> 'A grown-up does the hot part.'. Same keys and order answer b, c, a. Keeps CAPS p.31 (PDF p.36) 'Making water safe to drink'."
     },
     {
       "kind": "question",

@@ -1,5 +1,5 @@
 {
-  "note": "The three Life Skills questions held by the founder (22 December 2026) as they were before their correction (commit 40ac96c). Used by ls-holds.db.test.ts to rebuild a database that still holds them.",
+  "note": "The Life Skills questions held by the founder (22 December 2026) as they were before their correction (commit 40ac96c). Used by ls-holds.db.test.ts to rebuild a database that still holds them.",
   "questions": [
     {
       "id": "LS-G1-T2-04-04-Q3",
@@ -68,6 +68,32 @@
         "why": "Baie waarskuwingstekens is geel sodat ons hulle raaksien."
       },
       "answer": "true"
+    },
+    {
+      "id": "LS-G1-T2-04-04-Q5",
+      "objective": "LS-G1-T2-04-04",
+      "format": "order",
+      "en": {
+        "prompt": "Order the steps for safe water.",
+        "options": {
+          "b": "Boil the water",
+          "c": "Let it cool",
+          "a": "Drink it"
+        },
+        "hint": "Hot water can burn us.",
+        "why": "We boil the water, let it cool, then drink it."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe vir veilige drinkwater.",
+        "options": {
+          "b": "Kook die water",
+          "c": "Laat dit afkoel",
+          "a": "Drink dit"
+        },
+        "hint": "Warm water kan ons brand.",
+        "why": "Ons kook die water, laat dit afkoel en drink dit dan."
+      },
+      "answer": ["b", "c", "a"]
     }
   ]
 }

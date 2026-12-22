@@ -1985,17 +1985,17 @@ The gap is shown as `___`.
 | Mix-up if a: ILLNESS_SPREAD | Chose a way that spreads germs (for example coughing into an open hand). | Het 'n manier gekies wat kieme versprei (byvoorbeeld in 'n oop hand hoes). |
 | Mix-up if b: ILLNESS_SPREAD | Chose a way that spreads germs (for example coughing into an open hand). | Het 'n manier gekies wat kieme versprei (byvoorbeeld in 'n oop hand hoes). |
 
-### LS-G1-T2-04-04-Q5: Put in order
+### LS-G1-T2-04-04-Q5v2: Put in order
 
-|                       | English                                        | Afrikaans                                             |
-| --------------------- | ---------------------------------------------- | ----------------------------------------------------- |
-| Question              | Order the steps for safe water.                | Rangskik die stappe vir veilige drinkwater.           |
-| Option b (place 1)    | Boil the water                                 | Kook die water                                        |
-| Option c (place 2)    | Let it cool                                    | Laat dit afkoel                                       |
-| Option a (place 3)    | Drink it                                       | Drink dit                                             |
-| Answer                | Boil the water → Let it cool → Drink it        | Kook die water → Laat dit afkoel → Drink dit          |
-| Hint                  | Hot water can burn us.                         | Warm water kan ons brand.                             |
-| Why (after answering) | We boil the water, let it cool, then drink it. | Ons kook die water, laat dit afkoel en drink dit dan. |
+|                       | English                                                      | Afrikaans                                                    |
+| --------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Question              | Order the steps for safe water.                              | Rangskik die stappe vir veilige drinkwater.                  |
+| Option b (place 1)    | A grown-up boils the water                                   | 'n Grootmens kook die water                                  |
+| Option c (place 2)    | It cools down                                                | Dit koel af                                                  |
+| Option a (place 3)    | We drink it                                                  | Ons drink dit                                                |
+| Answer                | A grown-up boils the water → It cools down → We drink it     | 'n Grootmens kook die water → Dit koel af → Ons drink dit    |
+| Hint                  | A grown-up does the hot part.                                | 'n Grootmens doen die warm deel.                             |
+| Why (after answering) | A grown-up boils the water. It cools down. Then we drink it. | 'n Grootmens kook die water. Dit koel af. Dan drink ons dit. |
 
 ### LS-G1-T2-04-04-Q6: True or false
 

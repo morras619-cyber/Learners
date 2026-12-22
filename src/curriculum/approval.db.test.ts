@@ -147,7 +147,12 @@ describe("the batch", () => {
   });
 
   it("held items stay draft, with everything under a held skill", async () => {
-    for (const key of ["LS-G1-T4-03-04-Q3v2", "LS-G1-T2-04-04-Q3v2", "LS-G3-T3-01-05-Q3v2"]) {
+    for (const key of [
+      "LS-G1-T4-03-04-Q3v2",
+      "LS-G1-T2-04-04-Q3v2",
+      "LS-G1-T2-04-04-Q5v2",
+      "LS-G3-T3-01-05-Q3v2",
+    ]) {
       const q = await db.question.findUniqueOrThrow({ where: { authoredKey: key } });
       expect(q.status, key).toBe("draft");
       expect(await approvalBases(db, "question", q.id)).toEqual([]);

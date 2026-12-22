@@ -1,5 +1,5 @@
 /**
- * The three held Life Skills questions (founder, 22 December 2026; audit CA3j-02, CA3j-06).
+ * The four held Life Skills questions (founder, 22 December 2026; audit CA3j-02, CA3j-06).
  * Their keys were wrong or unsafe, so each correction has a new id (`v2`) and the old id is
  * superseded:
  *  - the corrected keys are what the files say and are marked right; the old keys are gone;
@@ -25,6 +25,7 @@ const ORIGINALS = (
 const FILES: Record<string, string> = {
   "LS-G1-T4-03-04-Q3": "data/questions/ls/grade1.json",
   "LS-G1-T2-04-04-Q3": "data/questions/ls/grade1.json",
+  "LS-G1-T2-04-04-Q5": "data/questions/ls/grade1.json",
   "LS-G3-T3-01-05-Q3": "data/questions/ls/grade3.json",
 };
 const OLD = Object.keys(FILES);
@@ -59,6 +60,18 @@ describe("corrected keys (no database)", () => {
     expect(markAnswer(markKey(q!), "c").status).toBe("wrong");
   });
 
+  it("the safe-water steps have a grown-up boil the water", () => {
+    const { q } = question("LS-G1-T2-04-04-Q5v2");
+    expect(q!.en.options).toEqual({
+      b: "A grown-up boils the water",
+      c: "It cools down",
+      a: "We drink it",
+    });
+    expect(q!.af.options!.b).toBe("'n Grootmens kook die water");
+    expect(markAnswer(markKey(q!), "b,c,a").status).toBe("right");
+    expect(markAnswer(markKey(q!), "c,b,a").status).toBe("wrong");
+  });
+
   it("the warning-sign statement is about the red-bordered triangle and is true", () => {
     const { q } = question("LS-G3-T3-01-05-Q3v2");
     expect(q!.en.prompt).toBe("Road warning signs are often triangles.");
@@ -78,7 +91,7 @@ describe("corrected keys (no database)", () => {
     }
   });
 
-  it("the hold list keeps all three, marked fixed and awaiting re-check, with their new ids", () => {
+  it("the hold list keeps all four, marked fixed and awaiting re-check, with their new ids", () => {
     for (const id of OLD) {
       const h = holdList().holds.find((x) => x.kind === "question" && x.key === id);
       expect(h?.status, id).toBe("fixed-awaiting-recheck");
@@ -97,7 +110,7 @@ describe("importing the corrections", () => {
 
   it("a fresh database gets only the corrections, as drafts, and they stay held", async () => {
     expect(await rows(OLD)).toEqual([]);
-    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft"]);
+    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
     const plan = await planFounderApproval(db);
     expect(plan.unmatched).toEqual([]);
     const newIds = (await rows(NEW)).map((r) => r.id);
@@ -118,20 +131,25 @@ describe("importing the corrections", () => {
     const g3 = "data/questions/ls/grade3.json";
     await importQuestionFile(db, before(g1));
     await importQuestionFile(db, before(g3));
-    expect((await rows(OLD)).map((r) => r.status)).toEqual(["draft", "draft", "draft"]);
+    expect((await rows(OLD)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
 
     expect(await importQuestionFile(db, readQuestionFile(g1))).toEqual({
-      created: 2,
+      created: 3,
       reworded: 0,
-      retired: 2,
+      retired: 3,
     });
     expect(await importQuestionFile(db, readQuestionFile(g3))).toEqual({
       created: 1,
       reworded: 0,
       retired: 1,
     });
-    expect((await rows(OLD)).map((r) => r.status)).toEqual(["retired", "retired", "retired"]);
-    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft"]);
+    expect((await rows(OLD)).map((r) => r.status)).toEqual([
+      "retired",
+      "retired",
+      "retired",
+      "retired",
+    ]);
+    expect((await rows(NEW)).map((r) => r.status)).toEqual(["draft", "draft", "draft", "draft"]);
 
     // Old (retired) and new rows are both under the same hold; neither is approved.
     const plan = await planFounderApproval(db);
