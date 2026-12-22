@@ -1,0 +1,489 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade6-decimals",
+    "label": "Grade 6 decimal fractions, skill gaps only (DRAFT skills, for teacher review)",
+    "grades": [6],
+    "poolVersion": "d2-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G6-T2-06",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 6",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_6.pdf"
+  },
+  "note": "DRAFT, for teacher review (D2 demonstration). Our breakdown of the Grade 6 'DECIMAL FRACTIONS' objectives (2023/24 ATP Grade 6, Term 2, weeks 8-9, p.2; CAPS IP 2011 p.252) into one skill that can be checked and taught, plus one earlier skill (tenths and hundredths as common fractions, the Grade 6 common fractions objective that comes first in the ATP and is listed there as prior knowledge for decimals). Every skill lists the ATP objectives it comes from; nothing here adds a CAPS requirement. Decimal comma throughout; at most two decimal places. No question here points to a mix-up: the D2 catalogue's difficulties are draft research, so every journey here is a general skill-gap journey (decision 268). Question wording, the story questions and the lessons are ours: A (hundredths grid) and C (tenths and hundredths) come from the MIF3 D2 draft written by Claude for founder review; B (write both as hundredths, compare like whole numbers) was written for the app because it has no decimal number-line picture yet. LATER GRAPHICS ITEM: a decimal number line, so the MIF3 number-line lesson can become B. Lessons are built by scripts/teaching/build-d-lessons.cjs. TEACHER REVIEW (open): 1. Lesson B compares 0,50 and 0,25 as 50 and 25 hundredths in a whole-number place-value chart (tens and units columns): the words say hundredths, never tens, but could the chart itself feed the tens/tenths mix-up? (The 3,5 or 3,48 screen has no picture, as the chart cannot show the ones.) 2. All Afrikaans needs a first-language reviewer (AI-checked only). No teacher has reviewed anything here.",
+  "skills": [
+    {
+      "code": "DEC6-COMPARE",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Comparing decimals and their place value",
+      "description": "Says which decimal fraction is bigger and puts decimals in order, to two decimal places, using the place value of tenths and hundredths (for example 0,5 is bigger than 0,25).",
+      "childName": "Which decimal is bigger?",
+      "childNameAf": "Watter desimale breuk is groter?",
+      "objectiveCodes": ["G6-T2-06-02", "G6-T2-06-03", "G6-T2-06-06"],
+      "earlier": ["DEC6-TENTHS"],
+      "learnAfter": [],
+      "workOnNext": "Comparing decimals: 0,5 is 5 tenths, which is 50 hundredths, so it is bigger than 0,25 (25 hundredths). More digits after the comma does not mean bigger.",
+      "tryTogether": "Draw two squares of 10 by 10 boxes. Colour 0,5 (5 columns) on one and 0,25 (2 columns and 5 boxes) on the other. Which covers more? Then try 0,4 and 0,36.",
+      "source": {
+        "page": 2,
+        "quote": "Compare and order decimal fractions to at least two decimal places"
+      },
+      "range": {
+        "max": 100,
+        "basis": "ATP Grade 6 Term 2 p.2: decimal fractions to at least two decimal places (hundredths: whole numbers to 100 as hundredths)"
+      },
+      "transfer": []
+    },
+    {
+      "code": "DEC6-TENTHS",
+      "kind": "earlier",
+      "gradeLabel": "Grade 6 (common fractions, Term 2)",
+      "name": "Tenths and hundredths of one whole",
+      "description": "Knows that one tenth is ten hundredths and compares common fractions in tenths and hundredths (for example 3/10 = 30/100).",
+      "childName": "Tenths and hundredths",
+      "childNameAf": "Tiendes en honderdstes",
+      "objectiveCodes": ["G6-T2-05-01"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Tenths and hundredths: one tenth of a whole is the same as ten hundredths, so 3/10 is the same as 30/100.",
+      "tryTogether": "Take a strip of paper and fold it into 10 equal parts. Colour 3 parts: that is 3/10. If each part were cut into 10 smaller pieces, how many small pieces would be coloured?",
+      "source": {
+        "page": 2,
+        "quote": "Compare and order common fractions, including specifically tenths and hundredths"
+      },
+      "range": {
+        "max": 100,
+        "basis": "ATP Grade 6 Term 2 p.2: tenths and hundredths (at most 100 hundredths)"
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "dec-compare-pair",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "practice",
+      "generator": "dec-compare-pair",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-hundredths",
+      "skill": "DEC6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-06-03",
+      "use": "practice",
+      "generator": "dec-hundredths",
+      "params": {
+        "tenthsShare": 0.4
+      }
+    },
+    {
+      "id": "dec-order",
+      "skill": "DEC6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "practice",
+      "generator": "dec-order",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-compare-story",
+      "skill": "DEC6-COMPARE",
+      "category": "application",
+      "objectiveCode": "G6-T2-06-06",
+      "use": "practice",
+      "generator": "dec-compare-story",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-grid-decimal",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-03",
+      "use": "recheck",
+      "generator": "dec-grid-decimal",
+      "params": {}
+    },
+    {
+      "id": "dec-digit-value",
+      "skill": "DEC6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-06-03",
+      "use": "recheck",
+      "generator": "dec-digit-value",
+      "params": {}
+    },
+    {
+      "id": "dec-between",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "recheck",
+      "generator": "dec-between",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "tenths-to-hundredths",
+      "skill": "DEC6-TENTHS",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "use": "practice",
+      "generator": "tenths-to-hundredths",
+      "params": {}
+    },
+    {
+      "id": "tenths-compare",
+      "skill": "DEC6-TENTHS",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-01",
+      "use": "practice",
+      "generator": "tenths-compare",
+      "params": {}
+    },
+    {
+      "id": "hundredths-to-tenths",
+      "skill": "DEC6-TENTHS",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "use": "recheck",
+      "generator": "hundredths-to-tenths",
+      "params": {}
+    },
+    {
+      "id": "hundredths-shaded",
+      "skill": "DEC6-TENTHS",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-01",
+      "use": "recheck",
+      "generator": "hundredths-shaded",
+      "params": {}
+    },
+    {
+      "id": "tenths-order",
+      "skill": "DEC6-TENTHS",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "use": "recheck",
+      "generator": "tenths-order",
+      "params": {}
+    }
+  ],
+  "lessonExamples": [],
+  "lessons": [
+    {
+      "skill": "DEC6-COMPARE",
+      "explanation": 1,
+      "representation": "a hundredths grid and bars of the same whole",
+      "strategy": "shade each decimal and compare how much is shaded",
+      "screens": [
+        {
+          "en": "This square is one whole.",
+          "af": "Hierdie vierkant is een hele.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 0,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "One column is one tenth: 0,1.",
+          "af": "Een kolom is een tiende: 0,1.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 10,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "One small square is one hundredth: 0,01.",
+          "af": "Een klein blokkie is een honderdste: 0,01.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 1,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "0,5 is 5 tenths.",
+          "af": "0,5 is 5 tiendes.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 50,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "0,25 is 2 tenths and 5 hundredths.",
+          "af": "0,25 is 2 tiendes en 5 honderdstes.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 25,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Same whole. Which covers more?",
+          "af": "Dieselfde hele. Watter een bedek meer?",
+          "picture": {
+            "kind": "decimalBars",
+            "bars": [
+              {
+                "h": 50,
+                "label": "0,5"
+              },
+              {
+                "h": 25,
+                "label": "0,25"
+              }
+            ]
+          }
+        },
+        {
+          "en": "0,5 is 50 hundredths. 0,25 is only 25 hundredths.",
+          "af": "0,5 is 50 honderdstes. 0,25 is net 25 honderdstes.",
+          "picture": {
+            "kind": "decimalBars",
+            "bars": [
+              {
+                "h": 50,
+                "label": "0,5"
+              },
+              {
+                "h": 25,
+                "label": "0,25"
+              }
+            ]
+          }
+        },
+        {
+          "en": "Compare hundredths, not how many digits.",
+          "af": "Vergelyk honderdstes, nie hoeveel syfers nie.",
+          "picture": {
+            "kind": "decimalBars",
+            "bars": [
+              {
+                "h": 50,
+                "label": "0,5"
+              },
+              {
+                "h": 25,
+                "label": "0,25"
+              }
+            ]
+          }
+        },
+        {
+          "en": "Look: 0,4 is shaded. That is 4 tenths.",
+          "af": "Kyk: 0,4 is ingekleur. Dit is 4 tiendes.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 40,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Which is bigger: 0,4 or 0,35? 0,35 stops at 35 hundredths. 0,4 reaches 40 hundredths.",
+          "af": "Watter een is groter: 0,4 of 0,35? 0,35 stop by 35 honderdstes. 0,4 kom tot by 40 honderdstes.",
+          "picture": {
+            "kind": "decimalBars",
+            "bars": [
+              {
+                "h": 40,
+                "label": "0,4"
+              },
+              {
+                "h": 35,
+                "label": "0,35"
+              }
+            ]
+          }
+        },
+        {
+          "en": "How many hundredths is 0,3? Each tenth is 10 hundredths. 10, 20, 30.",
+          "af": "Hoeveel honderdstes is 0,3? Elke tiende is 10 honderdstes. 10, 20, 30.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 30,
+            "byColumn": true
+          }
+        }
+      ]
+    },
+    {
+      "skill": "DEC6-COMPARE",
+      "explanation": 2,
+      "representation": "a place-value chart of whole numbers",
+      "strategy": "write both as hundredths, then compare them like whole numbers",
+      "screens": [
+        {
+          "en": "Another way: make both numbers the same length, then compare them like whole numbers.",
+          "af": "Nog 'n manier: maak albei getalle ewe lank, en vergelyk hulle dan soos heelgetalle."
+        },
+        {
+          "en": "0,5 has one decimal place. Write a zero after it: 0,5 = 0,50. The value stays the same.",
+          "af": "0,5 het een desimale plek. Skryf 'n nul agter: 0,5 = 0,50. Die waarde bly dieselfde."
+        },
+        {
+          "en": "Now both have two decimal places. 0,50 is 50 hundredths. 0,25 is 25 hundredths.",
+          "af": "Nou het albei twee desimale plekke. 0,50 is 50 honderdstes. 0,25 is 25 honderdstes.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [50, 25]
+          }
+        },
+        {
+          "en": "Compare 50 and 25 like whole numbers: 50 hundredths is more than 25 hundredths. So 0,5 is bigger.",
+          "af": "Vergelyk 50 en 25 soos heelgetalle: 50 honderdstes is meer as 25 honderdstes. Dus is 0,5 groter.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [50, 25]
+          }
+        },
+        {
+          "en": "Careful: 0,25 has more digits, but it is not bigger. Make them the same length first.",
+          "af": "Pasop: 0,25 het meer syfers, maar dit is nie groter nie. Maak hulle eers ewe lank."
+        },
+        {
+          "en": "Together: 0,4 or 0,36? 0,4 = 0,40, which is 40 hundredths. 40 is more than 36, so 0,4 is bigger.",
+          "af": "Saam: 0,4 of 0,36? 0,4 = 0,40, en dit is 40 honderdstes. 40 is meer as 36, dus is 0,4 groter.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [40, 36],
+            "highlightPlace": 1
+          }
+        },
+        {
+          "en": "Together: 0,7 or 0,72? 0,7 = 0,70, which is 70 hundredths. 72 is more than 70, so 0,72 is bigger.",
+          "af": "Saam: 0,7 of 0,72? 0,7 = 0,70, en dit is 70 honderdstes. 72 is meer as 70, dus is 0,72 groter.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [70, 72],
+            "highlightPlace": 0
+          }
+        },
+        {
+          "en": "With ones: 3,5 or 3,48? Both have 3 ones. Then 50 hundredths and 48 hundredths: 3,5 is bigger.",
+          "af": "Met ene: 3,5 of 3,48? Albei het 3 ene. Dan 50 honderdstes en 48 honderdstes: 3,5 is groter."
+        },
+        {
+          "en": "The rule: if the ones are the same, write both with two decimal places, then compare the hundredths like whole numbers.",
+          "af": "Die reël: as die ene dieselfde is, skryf albei met twee desimale plekke, en vergelyk dan die honderdstes soos heelgetalle."
+        }
+      ]
+    },
+    {
+      "skill": "DEC6-TENTHS",
+      "explanation": 1,
+      "representation": "a hundredths grid coloured a column at a time",
+      "strategy": "a column is a tenth, a square is a hundredth",
+      "screens": [
+        {
+          "en": "Here is one whole.",
+          "af": "Hier is een hele.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 100,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "The grid has 10 equal columns. Each column is one tenth of the whole.",
+          "af": "Die rooster het 10 gelyke kolomme. Elke kolom is een tiende van die hele.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 0,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Each part is one tenth.",
+          "af": "Elke deel is een tiende.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 10,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Each column has 10 small squares. Each small square is one hundredth.",
+          "af": "Elke kolom het 10 klein blokkies. Elke klein blokkie is een honderdste.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 10,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Each tiny part is one hundredth.",
+          "af": "Elke klein deeltjie is een honderdste.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 1,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Count 3 tenths.",
+          "af": "Tel 3 tiendes.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 30,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "3 tenths cover 30 hundredths.",
+          "af": "3 tiendes bedek 30 honderdstes.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 30,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "3/10 and 30/100 are both 0,3.",
+          "af": "3/10 en 30/100 is albei 0,3.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 30,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "Look: 6 tenths are shaded. That is 60 hundredths.",
+          "af": "Kyk: 6 tiendes is ingekleur. Dit is 60 honderdstes.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 60,
+            "byColumn": true
+          }
+        },
+        {
+          "en": "How many hundredths in 6 tenths? Each tenth has 10 hundredths: 10, 20, ... 60.",
+          "af": "Hoeveel honderdstes in 6 tiendes? Elke tiende het 10 honderdstes: 10, 20, ... 60.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 60,
+            "byColumn": true
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": []
+}

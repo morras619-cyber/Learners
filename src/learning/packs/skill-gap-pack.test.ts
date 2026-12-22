@@ -14,12 +14,14 @@ import { chooseWithReuse } from "@/learning/engine/sitting-rules";
 import type { EngineAnswer, Purpose } from "@/learning/engine/types";
 import { questionKey, type ChosenQuestion } from "./grade6-fractions-questions";
 import type { SkillGapPack } from "./skill-gap-pack";
-import { grade2PlaceValue } from "./grade2-place-value";
-import { grade6Decimals } from "./grade6-decimals";
-import { grade7Operations } from "./grade7-operations";
-import d1 from "../../../data/diagnostics/grade2_place_value.json";
-import d2 from "../../../data/diagnostics/grade6_decimals.json";
-import d3 from "../../../data/diagnostics/grade7_operations.json";
+import { journeyByKey } from "@/learning/journeys/load";
+
+const d1 = journeyByKey("grade2-place-value").diagnostics;
+const d2 = journeyByKey("grade6-decimals").diagnostics;
+const d3 = journeyByKey("grade7-operations").diagnostics;
+const grade2PlaceValue = journeyByKey("grade2-place-value").pack;
+const grade6Decimals = journeyByKey("grade6-decimals").pack;
+const grade7Operations = journeyByKey("grade7-operations").pack;
 
 type Chosen = ChosenQuestion;
 type Learner = (c: Chosen, rng: () => number) => string;

@@ -11,7 +11,8 @@ import { importTopicMap } from "@/curriculum/import";
 import { importNames, readNamesFile } from "@/curriculum/names";
 import { readTopicMap } from "@/curriculum/topic-map";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
-import { importDiagnostics, readDiagnosticFile } from "@/diagnosis/import";
+import { checkDiagnosticFile, importDiagnostics, readDiagnosticFile } from "@/diagnosis/import";
+import { JOURNEYS } from "@/learning/journeys/load";
 import { importQuestionFile, readQuestionFile } from "@/questions/import";
 import { importWrittenFile, readWrittenFile, writtenFiles } from "@/questions/import-written";
 import { hashPin } from "@/lib/pin";
@@ -132,15 +133,13 @@ const QUESTION_TEMPLATE_FILES = [
   "data/curriculum/grade7_ems_question_templates.json",
 ];
 /** Check-up content: skills, misconceptions, question kinds and lessons (all draft). */
-export const DIAGNOSTIC_FILES = [
-  "data/diagnostics/grade6_fractions.json",
-  // D2, Grade 6 decimal fractions (draft; skill-gap teaching only, local and preview).
-  "data/diagnostics/grade6_decimals.json",
-  // D3, Grade 7 calculations in the right order (draft; skill-gap teaching only).
-  "data/diagnostics/grade7_operations.json",
-  // D1, Grade 2 tens and ones (draft; skill-gap teaching only).
-  "data/diagnostics/grade2_place_value.json",
-];
+export const DIAGNOSTIC_FILES = ["data/diagnostics/grade6_fractions.json"];
+/**
+ * Skill-gap journeys (draft; local and preview only), one file each in data/journeys: D2 Grade 6
+ * decimals, D3 Grade 7 calculations, D1 Grade 2 tens and ones, then the Term 1 batch. Each is
+ * imported as check-up content (skills, question kinds, lessons), like the files above.
+ */
+export const JOURNEY_FILES = JOURNEYS.map((j) => j.path);
 /** Hand-written tap questions, one file per subject and grade (Stage 25; all draft). */
 export const QUESTION_DIR = "data/questions";
 export function questionFiles(dir = QUESTION_DIR) {
@@ -205,6 +204,11 @@ export async function seedCurriculum(
   }
   for (const file of DIAGNOSTIC_FILES) {
     updated.push(...(await importDiagnostics(db, readDiagnosticFile(file), opts)).updated);
+  }
+  for (const j of JOURNEYS) {
+    updated.push(
+      ...(await importDiagnostics(db, checkDiagnosticFile(j.diagnostics), opts)).updated,
+    );
   }
   await opts.beforeQuestions?.();
   for (const file of questionFiles()) {

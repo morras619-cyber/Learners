@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Builds the lesson rows of the demonstration check-up files (all DRAFT): D2 below, then D3
- * (data/diagnostics/grade7_operations.json) and D1 (data/diagnostics/grade2_place_value.json),
- * see buildD3 and buildD1. D2, data/diagnostics/grade6_decimals.json:
+ * Builds the lessons of the demonstration journey files (all DRAFT): D2 below, then D3
+ * (data/journeys/grade7-operations.json) and D1 (data/journeys/grade2-place-value.json), see
+ * buildD3 and buildD1. Each lesson is built as English and Afrikaans rows, then written into the
+ * journey file as screens (both languages on one screen; src/learning/journeys/schema.ts),
+ * keeping the file's own description of each lesson (representation, strategy). D2,
+ * data/journeys/grade6-decimals.json:
  *
  *   lesson A (hundredths grid, MIF3 D2 draft)           -> DEC6-COMPARE explanation 1
  *   lesson B (write as hundredths, compare like whole    -> DEC6-COMPARE explanation 2
@@ -37,7 +40,7 @@ const { join } = require("node:path");
 const root = join(__dirname, "..", "..");
 const lib = join(root, "docs", "specs", "master-teaching-library", "mif3");
 const { lessons, REVISION } = require(join(lib, "d2-decimals.cjs"));
-const FILE = join(root, "data", "diagnostics", "grade6_decimals.json");
+const FILE = join(root, "data", "journeys", "grade6-decimals.json");
 
 /** A value in hundredths with the decimal comma (0,25; 0,5; 1). */
 function dec(h) {
@@ -228,8 +231,38 @@ function libraryRows(lesson, skill, explanation, opts) {
   }));
 }
 
-function writeOrCheck(name, file, lessonsNow, revision) {
+/** English and Afrikaans rows -> journey lessons (one screen, both languages), keeping the
+ * file's representation and strategy for each lesson. The rows must match screen for screen. */
+function toScreens(rows, existing) {
+  return rows
+    .filter((r) => r.language === "en")
+    .map((en) => {
+      const af = rows.find(
+        (r) => r.language === "af" && r.skill === en.skill && r.explanation === en.explanation,
+      );
+      if (!af || af.steps.length !== en.steps.length)
+        throw new Error(`${en.skill} ${en.explanation}: English and Afrikaans screens differ`);
+      const old = existing.find((l) => l.skill === en.skill && l.explanation === en.explanation);
+      if (!old) throw new Error(`${en.skill} ${en.explanation}: describe this lesson in the file`);
+      return {
+        skill: en.skill,
+        explanation: en.explanation,
+        representation: old.representation,
+        strategy: old.strategy,
+        screens: en.steps.map((s, i) => {
+          const a = af.steps[i];
+          const screen = { en: s.text, af: a.text };
+          if (s.visual) screen.picture = s.visual;
+          if (JSON.stringify(s.visual) !== JSON.stringify(a.visual)) screen.pictureAf = a.visual;
+          return screen;
+        }),
+      };
+    });
+}
+
+function writeOrCheck(name, file, rowsNow, revision) {
   const data = JSON.parse(readFileSync(file, "utf8"));
+  const lessonsNow = toScreens(rowsNow, data.lessons);
   if (process.argv.includes("--check")) {
     // Compared as data: the file itself is laid out by Prettier.
     if (JSON.stringify(data.lessons) !== JSON.stringify(lessonsNow)) {
@@ -240,7 +273,7 @@ function writeOrCheck(name, file, lessonsNow, revision) {
   } else {
     writeFileSync(file, JSON.stringify({ ...data, lessons: lessonsNow }, null, 2) + "\n");
     execFileSync("npx", ["prettier", "--write", file], { cwd: root, stdio: "ignore" });
-    console.log(`Wrote ${lessonsNow.length} ${name} lesson rows (library revision ${revision}).`);
+    console.log(`Wrote ${lessonsNow.length} ${name} lessons (library revision ${revision}).`);
   }
 }
 
@@ -523,6 +556,6 @@ function buildD1() {
 
 writeOrCheck("D2", FILE, build(), REVISION);
 const d3 = buildD3();
-writeOrCheck("D3", join(root, "data", "diagnostics", "grade7_operations.json"), d3.rows, d3.rev);
+writeOrCheck("D3", join(root, "data", "journeys", "grade7-operations.json"), d3.rows, d3.rev);
 const d1 = buildD1();
-writeOrCheck("D1", join(root, "data", "diagnostics", "grade2_place_value.json"), d1.rows, d1.rev);
+writeOrCheck("D1", join(root, "data", "journeys", "grade2-place-value.json"), d1.rows, d1.rev);

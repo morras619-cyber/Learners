@@ -1,0 +1,408 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade2-add-subtract-to-20",
+    "label": "Grade 2 adding and taking away to 20, skill gaps only (DRAFT, for teacher review)",
+    "grades": [2],
+    "poolVersion": "j2-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G2-T1-08",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 2",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_2.pdf"
+  },
+  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 2 Term 1 'Calculations (context-free)' (2023/24 ATP Grade 2, Term 1, p.2: 'Addition and subtraction to 20 (+, -, =, □)'), with number bonds to 10 (p.2) as the earlier skill. Both skills have lessons A and B, so this journey can step back to number bonds. Questions come from the app's existing practice templates with fixed settings; code computes every answer. Every number a child sees is 20 or less (10 or less for the bonds). No question points to a mix-up (decision 268). One transfer kind: money and change (p.2 'Solve money problems involving totals and change'), never used in the teaching or checks. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "skills": [
+    {
+      "code": "ADD2-TO20",
+      "kind": "target",
+      "gradeLabel": "Grade 2",
+      "name": "Adding and taking away to 20",
+      "description": "Adds and takes away with numbers to 20, crossing 10 (8 + 5, 14 − 6), finds the missing number in a number sentence to 20, and solves short stories with these numbers.",
+      "childName": "Add and take away to 20",
+      "childNameAf": "Plus en minus tot 20",
+      "objectiveCodes": ["G2-T1-08-06", "G2-T1-07-01", "G2-T1-02-05", "G2-T1-07-02"],
+      "earlier": ["BOND2-TO10"],
+      "learnAfter": [],
+      "workOnNext": "Adding and taking away to 20: use 10 as a stepping stone. 8 + 5: 8 and 2 make 10, then 3 more make 13.",
+      "tryTogether": "Use 20 dry beans and an egg box with 10 holes. Fill the 10 holes first, then count on: 8 + 5 is 10 and 3. Take away the same way: 14 − 6 is 14 − 4 − 2.",
+      "source": { "page": 2, "quote": "Addition and subtraction to 20 (+, -, =, □)" },
+      "range": {
+        "max": 20,
+        "basis": "ATP Grade 2 Term 1 p.2: 'Addition and subtraction to 20 (+, -, =, □)'; money problems in Term 1 stay within 20 here (our choice inside the ATP's 'totals and change')."
+      },
+      "transfer": [
+        {
+          "form": "j-g2-change20",
+          "note": "Paying and getting change (rand): the same adding and taking away used for money, a context the lessons and checks never show. DRAFT: a teacher to confirm it is a genuinely new application, not only a new setting."
+        }
+      ]
+    },
+    {
+      "code": "BOND2-TO10",
+      "kind": "earlier",
+      "gradeLabel": "Grade 2 (number bonds, Term 1)",
+      "name": "Number bonds to 10",
+      "description": "Knows the pairs of numbers that make 10 or less (7 and 3 make 10), finds the missing number in 6 + □ = 10, and recalls adding and taking away facts to 10.",
+      "childName": "Make 10",
+      "childNameAf": "Maak 10",
+      "objectiveCodes": ["G2-T1-08-02", "G2-T1-02-03", "G2-T1-02-02"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Number bonds to 10: know which two numbers make 10 (7 and 3, 6 and 4) without counting every time.",
+      "tryTogether": "Put 10 bottle tops in a row. Hide some under a cup: how many are hidden? Say the bond: 7 and 3 make 10.",
+      "source": { "page": 2, "quote": "Practise number bonds to 10" },
+      "range": {
+        "max": 10,
+        "basis": "ATP Grade 2 Term 1 p.2: 'Practise number bonds to 10'; p.1 'Rapid recall of addition & subtraction facts to 10'."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g2-add20",
+      "skill": "ADD2-TO20",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-08-06",
+      "template": "add-subtract-within",
+      "params": { "max": 20, "ops": ["+"] },
+      "hint": {
+        "en": "Make 10 first, then add the rest.",
+        "af": "Maak eers 10, tel dan die res by."
+      }
+    },
+    {
+      "id": "j-g2-sub20",
+      "skill": "ADD2-TO20",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-08-06",
+      "template": "add-subtract-within",
+      "params": { "max": 20, "ops": ["−"] },
+      "hint": {
+        "en": "Take away to 10 first, then the rest.",
+        "af": "Haal eers weg tot by 10, dan die res."
+      }
+    },
+    {
+      "id": "j-g2-story20",
+      "skill": "ADD2-TO20",
+      "category": "application",
+      "objectiveCode": "G2-T1-07-01",
+      "template": "word-problem",
+      "params": { "ops": ["+", "−"], "max": 20 },
+      "hint": { "en": "Do you put together or take away?", "af": "Sit jy bymekaar of haal jy weg?" }
+    },
+    {
+      "id": "j-g2-box20",
+      "skill": "ADD2-TO20",
+      "category": "conceptual",
+      "objectiveCode": "G2-T1-08-06",
+      "use": "recheck",
+      "template": "missing-number",
+      "params": { "ops": ["+"], "max": 20 },
+      "hint": { "en": "How many more make the total?", "af": "Hoeveel meer maak die totaal?" }
+    },
+    {
+      "id": "j-g2-box20-take",
+      "skill": "ADD2-TO20",
+      "category": "conceptual",
+      "objectiveCode": "G2-T1-08-06",
+      "use": "recheck",
+      "template": "missing-number",
+      "params": { "ops": ["−"], "max": 20 },
+      "hint": {
+        "en": "Count back to find the missing number.",
+        "af": "Tel terug om die getal te kry."
+      }
+    },
+    {
+      "id": "j-g2-ten-more",
+      "skill": "ADD2-TO20",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-02-05",
+      "use": "recheck",
+      "template": "number-neighbours",
+      "params": { "min": 0, "max": 20, "asks": ["more", "less"], "by": [1, 2, 10] },
+      "hint": {
+        "en": "10 more: the tens digit grows by 1.",
+        "af": "10 meer: die tiene-syfer word 1 groter."
+      }
+    },
+    {
+      "id": "j-g2-change20",
+      "skill": "ADD2-TO20",
+      "category": "application",
+      "objectiveCode": "G2-T1-07-02",
+      "use": "recheck",
+      "template": "money",
+      "params": { "max": 19, "change": true },
+      "hint": {
+        "en": "Add the prices. Then take that from what you paid.",
+        "af": "Tel die pryse bymekaar. Trek dit af van wat jy betaal het."
+      }
+    },
+    {
+      "id": "j-g2-bond10",
+      "skill": "BOND2-TO10",
+      "category": "conceptual",
+      "objectiveCode": "G2-T1-08-02",
+      "template": "missing-number",
+      "params": { "ops": ["+"], "max": 10 },
+      "hint": { "en": "Which number makes the total?", "af": "Watter getal maak die totaal?" }
+    },
+    {
+      "id": "j-g2-facts10",
+      "skill": "BOND2-TO10",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-02-03",
+      "use": "recheck",
+      "template": "add-subtract-within",
+      "params": { "max": 10, "ops": ["+", "−"] },
+      "hint": {
+        "en": "Do you know this one without counting?",
+        "af": "Ken jy hierdie een sonder om te tel?"
+      }
+    },
+    {
+      "id": "j-g2-bond10-take",
+      "skill": "BOND2-TO10",
+      "category": "conceptual",
+      "objectiveCode": "G2-T1-08-02",
+      "use": "recheck",
+      "template": "missing-number",
+      "params": { "ops": ["−"], "max": 10 },
+      "hint": {
+        "en": "Count back to find the missing number.",
+        "af": "Tel terug om die getal te kry."
+      }
+    },
+    {
+      "id": "j-g2-more-less10",
+      "skill": "BOND2-TO10",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-02-02",
+      "use": "recheck",
+      "template": "number-neighbours",
+      "params": { "min": 0, "max": 10, "asks": ["more", "less"], "by": [1, 2] },
+      "hint": {
+        "en": "More: count on. Less: count back.",
+        "af": "Meer: tel aan. Minder: tel terug."
+      }
+    }
+  ],
+  "lessonExamples": ["8 + 5", "14 − 6", "7 + 6", "13 − 6", "7 + 3", "6 + 4"],
+  "lessons": [
+    {
+      "skill": "ADD2-TO20",
+      "explanation": 1,
+      "representation": "loose sticks bundled into a ten",
+      "strategy": "make a bundle of ten from the loose sticks, then read the tens and ones",
+      "screens": [
+        {
+          "en": "Work out 8 + 5. Here are 8 sticks.",
+          "af": "Werk 8 + 5 uit. Hier is 8 stokkies.",
+          "picture": { "kind": "bundles", "tens": 0, "ones": 8 }
+        },
+        {
+          "en": "Add 5 more. Now there are 13 sticks.",
+          "af": "Sit nog 5 by. Nou is daar 13 stokkies.",
+          "picture": { "kind": "bundles", "tens": 0, "ones": 13 }
+        },
+        {
+          "en": "Bundle ten of them: 1 ten.",
+          "af": "Bind tien saam: 1 tien.",
+          "picture": { "kind": "bundles", "tens": 1, "ones": 3 }
+        },
+        {
+          "en": "1 ten and 3 ones make 13.",
+          "af": "1 tien en 3 ene maak 13.",
+          "picture": { "kind": "bundles", "tens": 1, "ones": 3 }
+        },
+        {
+          "en": "So 8 + 5 = 13.",
+          "af": "Dus 8 + 5 = 13.",
+          "picture": { "kind": "bundles", "tens": 1, "ones": 3 }
+        },
+        {
+          "en": "Now 14 − 6. Here are 14 sticks.",
+          "af": "Nou 14 − 6. Hier is 14 stokkies.",
+          "picture": { "kind": "bundles", "tens": 1, "ones": 4 }
+        },
+        {
+          "en": "Take away the 4 loose sticks first.",
+          "af": "Haal eers die 4 los stokkies weg.",
+          "picture": { "kind": "bundles", "tens": 1, "ones": 0 }
+        },
+        {
+          "en": "1 ten is left. Take away 2 more.",
+          "af": "1 tien bly oor. Haal nog 2 weg.",
+          "picture": { "kind": "bundles", "tens": 1, "ones": 0 }
+        },
+        {
+          "en": "Open the ten: 8 sticks are left.",
+          "af": "Maak die tien oop: 8 stokkies bly oor.",
+          "picture": { "kind": "bundles", "tens": 0, "ones": 8 }
+        },
+        {
+          "en": "So 14 − 6 = 8.",
+          "af": "Dus 14 − 6 = 8.",
+          "picture": { "kind": "bundles", "tens": 0, "ones": 8 }
+        }
+      ]
+    },
+    {
+      "skill": "ADD2-TO20",
+      "explanation": 2,
+      "representation": "a number line with two jumps, one to 10",
+      "strategy": "jump to 10 first, then jump the rest of the number",
+      "screens": [
+        {
+          "en": "Another way: jump on a number line.",
+          "af": "Nog 'n manier: spring op 'n getallelyn.",
+          "picture": { "kind": "numberLine", "numbers": [7, 10, 13], "step": 3, "forwards": true }
+        },
+        {
+          "en": "Work out 7 + 6. Start on 7.",
+          "af": "Werk 7 + 6 uit. Begin by 7.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [7, null, null],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Jump 3 to get to 10.",
+          "af": "Spring 3 tot by 10.",
+          "picture": { "kind": "numberLine", "numbers": [7, 10], "step": 3, "forwards": true }
+        },
+        {
+          "en": "6 is 3 and 3. Jump 3 more.",
+          "af": "6 is 3 en 3. Spring nog 3.",
+          "picture": { "kind": "numberLine", "numbers": [7, 10, 13], "step": 3, "forwards": true }
+        },
+        {
+          "en": "We are on 13. So 7 + 6 = 13.",
+          "af": "Ons is by 13. Dus 7 + 6 = 13.",
+          "picture": { "kind": "numberLine", "numbers": [7, 10, 13], "step": 3, "forwards": true }
+        },
+        {
+          "en": "Now 13 − 6. Start on 13.",
+          "af": "Nou 13 − 6. Begin by 13.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [13, null, null],
+            "step": 3,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Jump back 3 to get to 10.",
+          "af": "Spring 3 terug tot by 10.",
+          "picture": { "kind": "numberLine", "numbers": [13, 10], "step": 3, "forwards": false }
+        },
+        {
+          "en": "Jump back 3 more. We are on 7.",
+          "af": "Spring nog 3 terug. Ons is by 7.",
+          "picture": { "kind": "numberLine", "numbers": [13, 10, 7], "step": 3, "forwards": false }
+        },
+        {
+          "en": "So 13 − 6 = 7.",
+          "af": "Dus 13 − 6 = 7.",
+          "picture": { "kind": "numberLine", "numbers": [13, 10, 7], "step": 3, "forwards": false }
+        }
+      ]
+    },
+    {
+      "skill": "BOND2-TO10",
+      "explanation": 1,
+      "representation": "pictures of balls filled up to 10",
+      "strategy": "add one at a time until there are 10, then count how many were added",
+      "screens": [
+        {
+          "en": "Make 10. Here are 7 balls.",
+          "af": "Maak 10. Hier is 7 balle.",
+          "picture": { "kind": "objects", "count": 7, "thing": "ball" }
+        },
+        {
+          "en": "How many more make 10?",
+          "af": "Hoeveel meer maak 10?",
+          "picture": { "kind": "objects", "count": 7, "thing": "ball" }
+        },
+        {
+          "en": "Add 1 at a time: 8, 9, 10.",
+          "af": "Sit 1 op 'n slag by: 8, 9, 10.",
+          "picture": { "kind": "objects", "count": 10, "thing": "ball" }
+        },
+        {
+          "en": "There are 10 balls. We added 3.",
+          "af": "Daar is 10 balle. Ons het 3 bygesit.",
+          "picture": { "kind": "objects", "count": 10, "thing": "ball" }
+        },
+        {
+          "en": "So 7 + 3 = 10.",
+          "af": "Dus 7 + 3 = 10.",
+          "picture": { "kind": "objects", "count": 10, "thing": "ball" }
+        }
+      ]
+    },
+    {
+      "skill": "BOND2-TO10",
+      "explanation": 2,
+      "representation": "a number line from the number to 10",
+      "strategy": "count the jumps from the number up to 10",
+      "screens": [
+        {
+          "en": "Another way: count on to 10.",
+          "af": "Nog 'n manier: tel aan tot by 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, 7, 8, 9, 10],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "6 + □ = 10. Start on 6.",
+          "af": "6 + □ = 10. Begin by 6.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, null, null, null, 10],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Jump on 4 times: 7, 8, 9, 10.",
+          "af": "Spring 4 keer aan: 7, 8, 9, 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, 7, 8, 9, 10],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "4 jumps. So 6 + 4 = 10.",
+          "af": "4 spronge. Dus 6 + 4 = 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, 7, 8, 9, 10],
+            "step": 1,
+            "forwards": true
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lessons A and B both use 10 as a stepping stone (bridging through ten): A groups sticks into a ten, B jumps to 10 on a line. Different enough, or should B use doubles (6 + 7 = 6 + 6 + 1)?",
+    "Lesson A for 14 − 6 opens the ten after taking away the loose sticks ('Open the ten'); the picture then shows 8 loose sticks. Is this clear without seeing the bundle opened?",
+    "Transfer: money and change to R20. Is paying and change a genuinely new application for Grade 2, or only a new setting of the same sums?",
+    "'Plus en minus' in the Afrikaans skill name: KABV may prefer 'optel en aftrek'. First-language reviewer to confirm all Afrikaans."
+  ]
+}
