@@ -152,14 +152,14 @@ export function rulesOf(pack: SubjectPack, version: string): EngineRules | null 
 
 /**
  * The rules a NEW journey starts with. v4.4, the one reteaching policy (founder decisions
- * 268-270), only where draft content is allowed (local and preview) and RETEACH_V44 is on: it is
- * not yet approved for real learners. Everywhere else v4.3, as before.
+ * 268-270) when config's `reteachV44` is on, and v4.5 (same-day teaching) when `teachingV45`
+ * is on. Only those config fields decide (founder, 22 December 2026): whether content may run is
+ * decided by its approval status, never by engine flags. Otherwise v4.3, as before.
  */
 export function newJourneyRules(pack: SubjectPack): EngineRules {
   const c = getConfig();
-  // v4.5 (same-day teaching), the same way: local and preview only, TEACHING_V45 on.
-  if (c.allowDraftContent && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
-  return c.allowDraftContent && c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
+  if (c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
+  return c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
 }
 
 /** The rules of a stored journey, with the same checks as packOf. */
@@ -358,7 +358,11 @@ function observedToday(rules: EngineRules, e: CheckupSkillGap["evidence"]) {
   const S = sameDayOf(rules);
   if (!S) return false;
   const C = S.checkup;
-  return e.answers >= C.answers && e.categories >= C.kinds && e.right < e.answers * C.below;
+  // At least one actual wrong answer: "not sure" alone never starts teaching (decision 275).
+  const wrong = e.answers - e.right - e.notSure;
+  return (
+    e.answers >= C.answers && e.categories >= C.kinds && e.right < e.answers * C.below && wrong >= 1
+  );
 }
 
 /** Skill states that show a gap (decision 268): the parent report's own labels, unchanged. */

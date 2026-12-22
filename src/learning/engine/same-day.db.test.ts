@@ -15,7 +15,8 @@ import { createChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
 import { seededRng } from "@/practice/numbers";
 import { dxView, startCheckup, submitDx, submitDxHelp, type Learner } from "@/diagnosis/checkup";
-import type { DxQuestion } from "@/diagnosis/generators";
+import { GENERATORS, isGeneratorKey, type DxQuestion } from "@/diagnosis/generators";
+import { isRetiredForm } from "@/diagnosis/retired-forms";
 import {
   finishJourneyLesson,
   journeyCards,
@@ -25,6 +26,7 @@ import {
   submitJourneyHelp,
 } from "./sitting";
 import { parentJourneys } from "./store";
+import { questionsLeftToday } from "./daily-limit";
 import { journeyForParent } from "./parent-words";
 import { wrongAnswer } from "../../../scripts/test-environment/journey-children";
 import { syntheticChildren, type Child } from "../../../scripts/test-environment/synthetic-child";
@@ -40,6 +42,7 @@ const SWITCHES = [
   "RETEACH_V44",
   "TEACHING_V45",
   "APP_ENV",
+  "TEST_ENVIRONMENT",
 ] as const;
 function set(on: Partial<Record<(typeof SWITCHES)[number], string>>) {
   for (const k of SWITCHES) delete process.env[k];
@@ -296,7 +299,9 @@ describe("the founder's case: tens and ones answered wrong (D1, Grade 2)", () =>
       /^Seen on 1 Mar: in the check-up, Tens got 0 of \d+ questions on this right/,
     );
     expect(v.steps!.taught).toMatch(/^Teaching given on 1 Mar: a short lesson/);
-    expect(v.steps!.initial).toMatch(/^First sign of improvement on 1 Mar: .* not yet learnt/);
+    expect(v.steps!.initial).toMatch(
+      /^First sign of improvement after the teaching on 1 Mar: .* not yet learnt/,
+    );
     expect(v.steps!.lasting).toMatch(/not checked yet/);
     expect(JSON.stringify(v)).not.toMatch(/struggl|master|needs help/i);
   });
@@ -466,5 +471,175 @@ describe("v4.5 on D2, D3 and Grade 6 fractions (skill gaps)", () => {
     );
     const j = await db.skillJourney.findFirstOrThrow({ where: { learnerProfileId: learner.id } });
     expect(j.rulesVersion).toBe("v4.4");
+  });
+});
+
+describe("v4.5 review fixes (22 December 2026)", () => {
+  it("a lesson at 23:50 and a visit at 00:10: no practice or check is offered", async () => {
+    set(V45);
+    const { learner } = await makeChild("late@example.com", 2);
+    const skill = await skillRow("PV2-TENS");
+    const ans = gapChild("PV2-TENS", () => "right");
+    const log: Log = [];
+    // 23:20 and 23:50 in South Africa (09:00 + 14h20 / + 14h50).
+    await checkup(learner, skill.topicId, at(0, 860), ans, log, 0);
+    const card = async (t: Date) =>
+      (await journeyCards(db, learner, skill.topicId, t)).find((c) => c.skillId === skill.id)!;
+    expect((await card(at(0, 890))).state).toBe("start");
+    await sitting(learner, skill.id, "PV2-TENS", at(0, 890), ans, log, 0);
+    expect(lessonsOf(log)).toEqual(["LESSON 1@0"]);
+    const after = await card(at(0, 910)); // 00:10, the next South African day
+    expect(after.state).toBe("wait");
+    expect(after.pause).toBe("rest");
+    expect((await startSkillSitting(db, learner, skill.id, at(0, 910))).ok).toBe(false);
+    // Six hours after the lesson, practice is offered again.
+    expect((await card(at(0, 890 + 6 * 60 + 5))).state).toBe("ready");
+  });
+
+  it("daily limit: Grade 2 stops at 25 questions, check-up questions included", async () => {
+    set(V45);
+    const { learner } = await makeChild("limit@example.com", 2);
+    const skill = await skillRow("PV2-TENS");
+    const log: Log = [];
+    await checkup(
+      learner,
+      skill.topicId,
+      at(0),
+      gapChild("PV2-TENS", () => "right"),
+      log,
+      0,
+    );
+    const asked = await db.attempt.count({ where: { learnerProfileId: learner.id } });
+    expect(await questionsLeftToday(db, learner.id, at(0, 5))).toBe(25 - asked);
+    // Made-up answers from earlier today, up to the limit.
+    const a = await db.attempt.findFirstOrThrow({ where: { learnerProfileId: learner.id } });
+    const ses = await db.practiceSession.findUniqueOrThrow({ where: { id: a.practiceSessionId } });
+    for (let n = 0; n < 25 - asked; n++) {
+      const { id: _s, ...copy } = ses;
+      void _s;
+      const extra = await db.practiceSession.create({
+        data: { ...copy, plan: copy.plan as object, startedAt: at(0, 1) } as never,
+      });
+      const { id: _a, ...row } = a;
+      void _a;
+      await db.attempt.create({
+        data: {
+          ...row,
+          practiceSessionId: extra.id,
+          shown: row.shown as object,
+          answeredAt: at(0, 1),
+        } as never,
+      });
+    }
+    expect(await questionsLeftToday(db, learner.id, at(0, 5))).toBe(0);
+    const c = (await journeyCards(db, learner, skill.topicId, at(0, 5))).find(
+      (k) => k.skillId === skill.id,
+    )!;
+    expect(c.state).toBe("wait");
+    expect(c.pause).toBe("daily-limit");
+    // Tomorrow is a fresh day.
+    expect(await questionsLeftToday(db, learner.id, at(1))).toBe(25);
+    set(V44);
+    expect(await questionsLeftToday(db, learner.id, at(0, 5))).toBeNull();
+  });
+
+  it("'not sure' alone never starts a journey; one real wrong answer is needed", async () => {
+    set(V45);
+    const skill = await skillRow("PV2-TENS");
+    const unsure = await makeChild("unsure@example.com", 2);
+    const log: Log = [];
+    const onlyUnsure: Answerer = (c) => (c.skill === "PV2-TENS" ? null : "right");
+    await checkup(unsure.learner, skill.topicId, at(0), onlyUnsure, log, 0);
+    const card = (await journeyCards(db, unsure.learner, skill.topicId, at(0, 20))).find(
+      (c) => c.skillId === skill.id,
+    );
+    expect(card?.state).not.toBe("start");
+    const mixed = await makeChild("mixed@example.com", 2);
+    let first = true;
+    const oneWrong: Answerer = (c) => {
+      if (c.skill !== "PV2-TENS") return "right";
+      if (first) return ((first = false), "wrong");
+      return null;
+    };
+    await checkup(mixed.learner, skill.topicId, at(0), oneWrong, log, 0);
+    const card2 = (await journeyCards(db, mixed.learner, skill.topicId, at(0, 20))).find(
+      (c) => c.skillId === skill.id,
+    );
+    expect(card2?.state).toBe("start");
+  });
+
+  it("check-up: a wrong answer showing a mix-up is followed by a question that can show it; every weak skill gets a follow-up", async () => {
+    set(V45);
+    const { learner } = await makeChild("mixup@example.com", 6);
+    const topic = (await skillRow("FR6-EQUIV")).topicId;
+    const opts = { allowDraftContent: true, now: at(0), rng: seededRng(5) };
+    const r = await startCheckup(db, learner, topic, opts);
+    if (!r.ok) throw new Error(r.reason);
+    type P = Item & { skillId: string; followUp?: boolean; sameSkill?: true; forSkill?: string };
+    const coded: { code: string; asked: string[]; next: P | undefined }[] = [];
+    for (let g = 0; g < 80; g++) {
+      const v = (await dxView(db, learner.id, r.sessionId))!;
+      if (v.completed) break;
+      if (v.help) {
+        await submitDxHelp(
+          db,
+          learner.id,
+          { sessionId: r.sessionId, index: v.index, step: v.help.step, gaveUp: true },
+          opts,
+        );
+        continue;
+      }
+      const it = (await planItem(r.sessionId, v.index)) as P;
+      // Wrong on every target question; a wrong answer that shows a mix-up where there is one.
+      const codedTap = Object.entries(it.q.wrong ?? {}).find(([, c]) => c)?.[0];
+      const answer = it.skillCode?.startsWith("FR6")
+        ? (codedTap ?? wrongAnswer(it.q))
+        : it.q.answer;
+      const before = (
+        (await db.practiceSession.findUniqueOrThrow({ where: { id: r.sessionId } }))
+          .plan as unknown as { items: (P & { itemId: string })[] }
+      ).items.map((i) => i.itemId);
+      await submitDx(
+        db,
+        learner.id,
+        { sessionId: r.sessionId, index: v.index, answer, notSure: false },
+        opts,
+      );
+      if (codedTap && it.skillCode?.startsWith("FR6") && !it.followUp)
+        coded.push({
+          code: it.q.wrong[codedTap]!,
+          asked: before,
+          next: (await planItem(r.sessionId, v.index + 1)) as P | undefined,
+        });
+    }
+    expect(coded.length).toBeGreaterThan(0);
+    // Where the skill has another practice question whose kind can show the mix-up, the
+    // same-skill follow-up is one of those (not asked in this check-up), and can show it.
+    const showsIt = async (c: (typeof coded)[number]) => {
+      const items = await db.diagnosticItem.findMany({
+        where: { skillId: c.next!.skillId, use: "practice" },
+      });
+      return items.some(
+        (i) =>
+          !c.asked.includes(i.id) &&
+          !isRetiredForm(i.generatorKey) &&
+          isGeneratorKey(i.generatorKey) &&
+          (GENERATORS[i.generatorKey].reveals as readonly string[]).includes(c.code),
+      );
+    };
+    let checked = 0;
+    for (const c of coded.filter((k) => k.next?.sameSkill))
+      if (await showsIt(c)) {
+        checked++;
+        expect(Object.values(c.next!.q.wrong)).toContain(c.code);
+      }
+    expect(checked).toBeGreaterThan(0);
+    const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id: r.sessionId } }))
+      .plan as unknown as { items: P[] };
+    const targets = new Set(
+      plan.items.filter((i) => !i.followUp && i.skillCode?.startsWith("FR6")).map((i) => i.skillId),
+    );
+    for (const id of targets)
+      expect(plan.items.some((i) => i.followUp && i.forSkill === id)).toBe(true);
   });
 });

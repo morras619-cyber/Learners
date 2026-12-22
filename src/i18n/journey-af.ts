@@ -34,6 +34,9 @@ export const journeyAf: JourneyMessages = {
   // v4.5: nog 'n sessie kan vandag begin, na 'n blaaskans (nooit verplig nie).
   carryOnToday: "Neem 'n blaaskans as jy wil. Jy kan vandag verder werk.",
   anotherWayToday: "Neem 'n blaaskans as jy wil. Dan probeer ons vandag 'n ander manier.",
+  // v4.5: die daaglikse vraag-limiet, en 'n blaaskans ná 'n les voor oefening.
+  dailyLimit: "Dis baie leer vir vandag. Mooi so! Kom ons gaan môre verder.",
+  restFirst: "Rus 'n bietjie ná die les. Jy kan later oefen.",
   anotherWayOn: (date: string) => `Volgende keer (${date}): 'n ander manier.`,
   notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",
   extraDone: "Goed geoefen. Mooi so!",

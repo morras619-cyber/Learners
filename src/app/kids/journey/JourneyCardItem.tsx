@@ -31,17 +31,21 @@ export function JourneyCardItem({
 }) {
   const j = journeyMessagesFor(language);
   const line =
-    card.state === "wait" && card.on
-      ? card.memoryCheck
-        ? j.memoryOn(formatStoredDay(card.on, language))
-        : j.waitTomorrow
-      : card.state === "finished"
-        ? card.finished === "alone"
-          ? j.finishedAlone
-          : card.finished === "grown-up"
-            ? j.finishedGrownUp
-            : j.finishedNotYet
-        : null;
+    card.state === "wait" && card.pause
+      ? card.pause === "daily-limit"
+        ? j.dailyLimit
+        : j.restFirst
+      : card.state === "wait" && card.on
+        ? card.memoryCheck
+          ? j.memoryOn(formatStoredDay(card.on, language))
+          : j.waitTomorrow
+        : card.state === "finished"
+          ? card.finished === "alone"
+            ? j.finishedAlone
+            : card.finished === "grown-up"
+              ? j.finishedGrownUp
+              : j.finishedNotYet
+          : null;
   const go = card.state === "start" || card.state === "resume" || card.state === "ready";
   return (
     <div className="flex flex-col gap-2" data-state={card.state}>
@@ -69,7 +73,7 @@ export function JourneyCardItem({
           </button>
         </form>
       )}
-      {card.state === "wait" && (
+      {card.state === "wait" && card.pause !== "daily-limit" && (
         <form action={startExtraPracticeAction.bind(null, topicId, card.skillId)}>
           <button type="submit" className={BUTTON}>
             <IconTile tone="yellow">

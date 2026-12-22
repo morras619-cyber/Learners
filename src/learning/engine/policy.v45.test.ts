@@ -13,7 +13,7 @@ import { replay } from "./replay";
 import { visitToday } from "./sitting-rules";
 import type { JourneyOptions } from "./policy";
 import type { EngineEvent, EngineRequest, Purpose } from "./types";
-import { sameDaySteps } from "./parent-words";
+import { decisionWords, sameDaySteps } from "./parent-words";
 
 const v45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
 type Ask = Extract<EngineRequest, { type: "ask" }>;
@@ -22,7 +22,10 @@ type Ask = Extract<EngineRequest, { type: "ask" }>;
 type Answer = (req: Ask, n: number, lesson: string | null) => boolean | "not-sure";
 
 /** A keen child: every sitting the app would allow, up to the daily cap, then the next day. */
-function run(answer: Answer, o: { band?: Band; code?: string | null; days?: number } = {}) {
+function run(
+  answer: Answer,
+  o: { band?: Band; code?: string | null; days?: number; perDay?: number } = {},
+) {
   const code = o.code === undefined ? null : o.code;
   const opts: JourneyOptions = { band: o.band ?? "foundation", stepBack: false, transferForms: [] };
   const events: EngineEvent[] = [];
@@ -40,7 +43,7 @@ function run(answer: Answer, o: { band?: Band; code?: string | null; days?: numb
       // A new sitting: the app's own rule decides whether today still has one.
       for (;;) {
         const v =
-          sittingsToday < SAME_DAY_V45.sittingsPerDay
+          sittingsToday < (o.perDay ?? SAME_DAY_V45.sittingsPerDay)
             ? visitToday(code, v45, events, opts, today)
             : null;
         if (v?.ok) break;
@@ -151,7 +154,7 @@ describe("engine v4.5: teaching on the same day", () => {
     expect(r.pos.trace.decisions[0].note).toMatch(/today if the child carries on/);
   });
 
-  it("unsure child: two 'not sure' in a row: B waits for another day", () => {
+  it("unsure child: two 'not sure' in a row: B waits for another day, A not called a failure", () => {
     const r = run((req, n, lesson) =>
       lesson === "A" && req.purpose === "after-explain" ? "not-sure" : true,
     );
@@ -216,8 +219,41 @@ describe("engine v4.5: teaching on the same day", () => {
   });
 });
 
+describe("v4.5 review fixes (22 December 2026)", () => {
+  it("the parent is never told from answers straight after teaching only", () => {
+    // Once a day: A on day 0, B on day 1, all wrong after each lesson.
+    const r = run((req) => req.purpose !== "after-explain", { perDay: 1 });
+    expect(lessonDays(r)).toEqual(["A@0", "B@1"]);
+    const told = r.pos.trace.decisions.find((d) => d.kind === "parent-suggested")!;
+    const fresh = r.pos.trace.answers.filter((a) => a.purpose === "after-explain" && a.day >= 2);
+    expect(fresh.length).toBeGreaterThan(0);
+    expect(told.day).toBeGreaterThanOrEqual(2);
+  });
+
+  it("'not sure' twice after A, then all wrong: a later-day check, and no pause from it", () => {
+    const r = run((req, n, lesson) =>
+      req.purpose === "after-explain" ? (lesson === "A" ? "not-sure" : false) : true,
+    );
+    expect(lessonDays(r)).toEqual(["A@0", "B@1"]);
+    const fresh = r.pos.trace.answers.filter((a) => a.purpose === "after-explain" && a.day >= 2);
+    expect(fresh.length).toBeGreaterThan(0);
+    // Decision 275: the unsure round never counts towards a pause.
+    const k = kinds(r);
+    const told = r.pos.trace.decisions.find((d) => d.kind === "parent-suggested");
+    if (told) expect(told.note).not.toMatch(/explanations A and B/);
+    expect(k[0]).toBe("switched-method@0");
+    expect(r.pos.trace.decisions[0].note).toMatch(
+      /^child unsure after explanation A: not shown yet/,
+    );
+  });
+});
+
 /** The parent's four lines, from a made-up journey's own record (as store.parentJourneys reads it). */
-function parentSteps(r: ReturnType<typeof run>, language: "en" | "af" = "en") {
+function parentSteps(
+  r: ReturnType<typeof run>,
+  language: "en" | "af" = "en",
+  observed: NonNullable<Parameters<typeof sameDaySteps>[0]["observed"]> = { answers: 4, right: 0 },
+) {
   const start = new Date("2027-03-01T00:00:00Z");
   const at = (d: number) => new Date(start.getTime() + d * 86_400_000);
   return sameDaySteps(
@@ -230,7 +266,7 @@ function parentSteps(r: ReturnType<typeof run>, language: "en" | "af" = "en") {
       nextDueOn: null,
       finished: !!r.pos.outcome,
       rulesVersion: "v4.5",
-      observed: { answers: 4, right: 0 },
+      observed,
       lessons: r.pos.trace.steps.flatMap((s) => {
         const m = /^taught explanation ([AB])$/.exec(s.what);
         return m ? [{ day: s.day, method: m[1] as "A" | "B" }] : [];
@@ -245,6 +281,7 @@ function parentSteps(r: ReturnType<typeof run>, language: "en" | "af" = "en") {
         laterCheck: d.check?.number ?? null,
         mixUpShown: d.check?.mixUpShown ?? null,
         practiceSessions: d.check?.practiceSessions ?? null,
+        day: d.day,
       })),
     },
     "Ana",
@@ -261,7 +298,9 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
     const s = parentSteps(r);
     expect(s.observed).toMatch(/Seen on 1 Mar: in the check-up, Ana got 0 of 4 .* not a label/);
     expect(s.taught).toBe("Teaching given on 1 Mar: a short lesson, with practice with help.");
-    expect(s.initial).toMatch(/First sign of improvement on 1 Mar: .* 3 of 3 .* not yet learnt/);
+    expect(s.initial).toMatch(
+      /^First sign of improvement after the teaching on 1 Mar: Ana got 3 of 3 .* still fresh, so this is not yet learnt/,
+    );
     expect(s.lasting).toMatch(/not checked yet/);
     const full = parentSteps(run(() => true));
     expect(full.lasting).toMatch(
@@ -290,6 +329,74 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
         ),
       ])
         for (const line of Object.values(s)) if (line) expect(line).not.toMatch(BANNED);
+  });
+
+  it("states only what happened: real dates, 'not sure' apart, lesson date, 'fresh' only same day", () => {
+    const days = parentSteps(
+      run(() => true, { days: 0 }),
+      "en",
+      {
+        answers: 6,
+        right: 1,
+        notSure: 2,
+        from: "2027-02-27",
+        to: "2027-03-01",
+      },
+    );
+    expect(days.observed).toBe(
+      'Seen in check-ups between 27 Feb and 1 Mar: Ana got 1 of 6 questions on this right (3 wrong, 2 "not sure"). This is what we saw, not a label.',
+    );
+    const af = parentSteps(
+      run(() => true, { days: 0 }),
+      "af",
+      {
+        answers: 6,
+        right: 1,
+        notSure: 2,
+        from: "2027-02-27",
+        to: "2027-03-01",
+      },
+    );
+    expect(af.observed).toMatch(
+      /^Gesien in die kykies tussen 27 Feb en 1 Mar: .*3 verkeerd, 2 "nie seker nie"/,
+    );
+    // Improved only at the later-day look: the lesson's date, and no "still fresh".
+    const late = parentSteps(
+      run((req, n) => req.purpose !== "after-explain" || n >= 6, { days: 1 }),
+    );
+    expect(late.initial).toMatch(
+      /^First sign of improvement after the teaching on 1 Mar: .* on 2 Mar\./,
+    );
+    expect(late.initial).not.toMatch(/fresh/);
+  });
+
+  it("'not sure' twice after A: no wording says A failed (decision 275)", () => {
+    const r = run(
+      (req, n, lesson) => (req.purpose === "after-explain" && lesson === "A" ? "not-sure" : true),
+      { days: 0 },
+    );
+    for (const lang of ["en", "af"] as const) {
+      const s = parentSteps(r, lang);
+      expect(s.initial).toMatch(
+        lang === "en" ? /wasn't sure yet, so we don't know yet/ : /nog nie seker nie/,
+      );
+      expect(s.initial).not.toMatch(/hadn't clicked|nie gevat nie/);
+    }
+    const words = decisionWords(
+      {
+        kind: "switched_method",
+        decidedOn: new Date("2027-03-01"),
+        evidence: [],
+        note: r.pos.trace.decisions[0].note,
+        laterCheck: null,
+        mixUpShown: null,
+        practiceSessions: null,
+      },
+      "Ana",
+      [],
+    );
+    expect(words).toMatch(/We don't know yet whether it helped/);
+    expect(words).not.toMatch(/didn't help|wasn't working/);
   });
 
   it("Afrikaans has the same four lines", () => {

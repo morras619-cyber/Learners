@@ -11,7 +11,7 @@
  *   - the parent is asked to act only when the engine suggested it (parent_suggested).
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
-import { addDays, dateToDay, formatStoredDay, todayInSA } from "@/lib/calendar";
+import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
 
 export type ParentDecision = {
   kind: LearningDecisionKind;
@@ -21,6 +21,8 @@ export type ParentDecision = {
   laterCheck: number | null;
   mixUpShown: boolean | null;
   practiceSessions: number | null;
+  /** The journey day of the decision (stored with it; absent in older test inputs). */
+  day?: number;
 };
 
 export type ParentJourneyInput = {
@@ -47,7 +49,14 @@ export type ParentJourneyInput = {
   observations: { seenOn: Date }[];
   /** v4.5: the rules version and what was observed when the journey started. */
   rulesVersion?: string;
-  observed?: { answers: number; right: number } | null;
+  observed?: {
+    answers: number;
+    right: number;
+    notSure?: number;
+    /** First and last check-up answer counted (South African dates, "YYYY-MM-DD"). */
+    from?: string | null;
+    to?: string | null;
+  } | null;
   /** v4.5: the lessons given (journey day and explanation), from the engine's own record. */
   lessons?: { day: number; method: "A" | "B" }[];
 };
@@ -100,11 +109,16 @@ export function sameDaySteps(
   const start = dateToDay(j.startedOn);
   const on = (d: number) => fmtYmd(addDays(start, d));
   const o = j.observed;
+  // The real dates of the check-up answers; "not sure" counted apart from wrong answers.
+  const from = o?.from ? fmtYmd(o.from) : on(0);
+  const to = o?.to ? fmtYmd(o.to) : from;
+  const unsure = o?.notSure ?? 0;
+  const wrong = o ? o.answers - o.right - unsure : 0;
   const observed =
     o && o.answers > 0
       ? af
-        ? `Gesien op ${on(0)}: in die kykie het ${name} ${o.right} uit ${o.answers} vrae hieroor reg gehad. Dit is wat ons gesien het, nie 'n etiket nie.`
-        : `Seen on ${on(0)}: in the check-up, ${name} got ${o.right} of ${o.answers} questions on this right. This is what we saw, not a label.`
+        ? `${from === to ? `Gesien op ${from}: in die kykie` : `Gesien in die kykies tussen ${from} en ${to}:`} het ${name} ${o.right} uit ${o.answers} vrae hieroor reg gehad (${wrong} verkeerd${unsure ? `, ${unsure} "nie seker nie"` : ""}). Dit is wat ons gesien het, nie 'n etiket nie.`
+        : `${from === to ? `Seen on ${from}: in the check-up,` : `Seen in check-ups between ${from} and ${to}:`} ${name} got ${o.right} of ${o.answers} questions on this right (${wrong} wrong${unsure ? `, ${unsure} "not sure"` : ""}). This is what we saw, not a label.`
       : null;
   const lessons = j.lessons ?? [];
   const byDay = [...new Set(lessons.map((l) => l.day))];
@@ -131,18 +145,30 @@ export function sameDaySteps(
   const improved = j.decisions.find((d) =>
     ["explanation_worked", "b_helped", "b_not_shown"].includes(d.kind),
   );
+  // The latest lesson on or before a journey day (the date the teaching was given).
+  const lessonBy = (d: number) =>
+    lessons.filter((l) => l.day <= d).reduce((a, l) => Math.max(a, l.day), lessons[0]?.day ?? 0);
   let initial: string | null = null;
   if (improved) {
     const ev = improved.evidence.map((i) => j.answers[i]).filter(Boolean);
     const right = ev.filter((a) => a.correct).length;
-    const day = fmtDay(improved.decidedOn);
+    const last = Math.max(...ev.map((a) => a.day));
+    const taughtOn = lessonBy(last);
+    // "Still fresh" only when the questions came the same day as the lesson.
+    const sameDay = ev.every((a) => a.day === taughtOn);
     initial = af
-      ? `Eerste teken van verbetering op ${day}: ná die onderrig het ${name} ${right} uit ${ev.length} vrae reg gehad. Die les was nog vars, so dit is nog nie geleer nie.`
-      : `First sign of improvement on ${day}: after the teaching, ${name} got ${right} of ${ev.length} questions right. The lesson was still fresh, so this is not yet learnt.`;
+      ? `Eerste teken van verbetering ná die onderrig op ${on(taughtOn)}: ${name} het ${right} uit ${ev.length} vrae reg gehad${sameDay ? ". Die les was nog vars, so dit is nog nie geleer nie." : ` op ${on(last)}. Dit is nog nie "kan dit alleen doen" nie.`}`
+      : `First sign of improvement after the teaching on ${on(taughtOn)}: ${name} got ${right} of ${ev.length} questions right${sameDay ? ". The lesson was still fresh, so this is not yet learnt." : ` on ${on(last)}. This is not yet "can do it alone".`}`;
   } else if (first) {
-    initial = af
-      ? `Ná die onderrig op ${fmtDay(first.decidedOn)} het dit nog nie gevat nie.`
-      : `Straight after the teaching on ${fmtDay(first.decidedOn)}, it hadn't clicked yet.`;
+    const taughtOn = on(lessonBy(first.day ?? daysBetween(start, dateToDay(first.decidedOn))));
+    initial =
+      first.kind === "switched_method" && first.note.startsWith("child unsure")
+        ? af
+          ? `Ná die onderrig op ${taughtOn} was ${name} nog nie seker nie, so ons weet nog nie of dit gehelp het nie.`
+          : `After the teaching on ${taughtOn}, ${name} wasn't sure yet, so we don't know yet whether it helped.`
+        : af
+          ? `Ná die onderrig op ${taughtOn} het dit nog nie gevat nie.`
+          : `Straight after the teaching on ${taughtOn}, it hadn't clicked yet.`;
   }
   const alone = j.decisions.find((d) => d.kind === "independent_confirmed");
   const kept = j.decisions.find((d) => d.kind === "remembered");
@@ -250,6 +276,10 @@ export function decisionWords(
       return referralWords(d.note, name);
     // v4.4 (founder decisions 268-270).
     case "switched_method":
+      // v4.5 (decision 275): the child said "not sure": nothing is known about the first
+      // explanation yet, so nothing says it failed.
+      if (d.note.startsWith("child unsure"))
+        return `${name} wasn't sure yet after the first explanation, which is fine. We don't know yet whether it helped; next time we'll also explain it a different way.`;
       return d.note.startsWith("clearly confused")
         ? // Factual: explanation B comes at the next sitting, not "straight away" (review B3).
           `The first explanation wasn't working for ${name}, so we moved on to a different way of explaining it without waiting for more practice.`

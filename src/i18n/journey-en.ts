@@ -34,6 +34,9 @@ export const journeyEn = {
   // v4.5: another sitting may start today, after a break (never required).
   carryOnToday: "Have a break if you like. You can carry on today.",
   anotherWayToday: "Have a break if you like. Then we'll try another way, today.",
+  // v4.5: the daily question limit, and a rest after a lesson before practice.
+  dailyLimit: "That's a lot of learning today. Well done! Let's carry on tomorrow.",
+  restFirst: "Have a rest after the lesson. You can practise a bit later.",
   anotherWayOn: (date: string) => `Next time (${date}): another way.`,
   notYetDone: "Done for today. Thank you for trying!",
   extraDone: "You practised well. Well done!",

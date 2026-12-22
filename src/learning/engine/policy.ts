@@ -130,6 +130,9 @@ export function* journey(
   const lessonDays = new Set<number>();
   /** v4.5: the child ended the last round with "I'm not sure" in a row: another way waits. */
   let tired = false;
+  /** v4.5 (decision 275): rounds ended by the child being unsure: "not shown yet", never "did
+   * not help", and never a reason to pause. */
+  const unsure = new Set<Method | "look">();
   /** Lessons given, by explanation (v4.4: never a third time). */
   const lessons: Record<Method, number> = { A: 0, B: 0 };
   let stepBacks = 0;
@@ -460,6 +463,7 @@ export function* journey(
       const c = yield* afterTeaching();
       got.push(...c.got);
       tired = c.tired;
+      if (tired) unsure.add(m);
     }
     rounds: for (let d = 0; d < (S ? 0 : R.afterExplain.days); d++) {
       if (d > 0) {
@@ -487,7 +491,7 @@ export function* journey(
       ? right >= S.afterTeaching.right && right >= got.length * S.afterTeaching.share && seen === 0
       : right >= R.afterExplain.right && seen === 0;
     log(
-      `explanation ${m}: ${right} of ${got.length} right alone, mix-up seen ${seen}: ${ok ? "worked" : "did not work"}`,
+      `explanation ${m}: ${right} of ${got.length} right alone, mix-up seen ${seen}: ${ok ? "worked" : S && unsure.has(m) ? "not shown yet (child unsure)" : "did not work"}`,
     );
     if (ok) {
       improvedAfterExplaining = true;
@@ -545,7 +549,7 @@ export function* journey(
         confused
           ? `clearly confused during explanation ${m} (${right} of ${got.length} right first time): explanation ${next} at once`
           : S && tired
-            ? `explanation ${m} did not help yet (${right} of ${got.length} right after teaching; "not sure" ${S.notSureInARow} times in a row): explanation ${next}, a different way, on another day`
+            ? `child unsure after explanation ${m}: not shown yet whether it helped ("not sure" ${S.notSureInARow} times in a row, ${right} of ${got.length} right); explanation ${next}, a different way, on another day`
             : S
               ? `explanation ${m} did not help yet (${right} of ${got.length} right after teaching): explanation ${next}, a different way, today if the child carries on`
               : `explanation ${m} did not work (${right} of ${got.length} right alone): explanation ${next}, a different way`,
@@ -557,14 +561,16 @@ export function* journey(
   // with a short check after teaching on fresh questions (the same adaptive length); only if
   // that does not go well either does v4.4's route below go on (step back, or pause and tell).
   if (V && S && !improvedAfterExplaining) {
-    const days = new Set(t.answers.filter((a) => a.purpose === "after-explain").map((a) => a.day));
-    if (days.size < 2) {
+    // Only answers on a day after the last lesson are a fresh look (review, 22 December 2026).
+    const lastLesson = Math.max(...lessonDays);
+    if (!t.answers.some((a) => a.purpose === "after-explain" && a.day > lastLesson)) {
       day = yield* nextDay();
       learn++;
-      const { got: again, helped } = yield* afterTeaching();
+      const { got: again, helped, tired: lookUnsure } = yield* afterTeaching();
+      if (lookUnsure) unsure.add("look");
       const right = again.filter((g) => g.a.correct).length;
       log(
-        `a later day after explanations ${explanationsTried.join(" and ")}: ${right} of ${again.length} right alone: ${helped ? "improved" : "not yet"}`,
+        `a later day after explanations ${explanationsTried.join(" and ")}: ${right} of ${again.length} right alone: ${helped ? "improved" : lookUnsure ? "not shown yet (child unsure)" : "not yet"}`,
       );
       if (helped) {
         improvedAfterExplaining = true;
@@ -582,7 +588,11 @@ export function* journey(
   // the gap (and only if fewer than two step backs were given). Then, unless the step back
   // made the child ready to resume this skill, pause and tell the parent: never run on through the same
   // teaching. The reason names only what was actually tried.
-  if (V && !improvedAfterExplaining) {
+  // v4.5 (decision 275): an "unsure" round is not evidence that teaching failed, so it never
+  // leads to a pause: the child goes on to practice with help (the help ladder) instead.
+  if (V && S && !improvedAfterExplaining && unsure.size > 0)
+    log("a round ended with the child unsure: no pause; practice with help next");
+  else if (V && !improvedAfterExplaining) {
     const before = stepBacks;
     const after = opts.stepBack && stepBacks < V.stepBack.max ? yield* stepBack("after-b") : null;
     if (after !== "ready") {

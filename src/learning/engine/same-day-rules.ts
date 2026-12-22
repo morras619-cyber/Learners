@@ -46,7 +46,23 @@ export type SameDayRules = {
    * that skill in a form not yet asked this check-up. A skill-gap journey may start today when
    * the skill has `answers`+ answers in `kinds`+ kinds of question, under `below` of them right.
    */
-  checkup: { followUps: Record<Band, number>; answers: number; kinds: number; below: number };
+  checkup: {
+    followUps: Record<Band, number>;
+    /** All follow-ups in one check-up; one is kept for each later weak skill. */
+    maxFollowUps: Record<Band, number>;
+    answers: number;
+    kinds: number;
+    below: number;
+  };
+  /**
+   * Questions a child answers in a day (check-ups and journey sittings together). No new
+   * sitting starts if it could go past this, and a check-up is shortened to fit; then the child
+   * is told, kindly, to carry on tomorrow. FOR TEACHER REVIEW (first guesses).
+   */
+  dailyQuestions: Record<Band, number>;
+  /** The most questions one journey sitting can ask (guided after a lesson, then after
+   * teaching; or practice and checks): used with `dailyQuestions`. */
+  sittingMax: number;
 };
 
 export const SAME_DAY_V45: SameDayRules = {
@@ -62,10 +78,13 @@ export const SAME_DAY_V45: SameDayRules = {
   notSureInARow: 2,
   checkup: {
     followUps: { foundation: 2, intermediate: 3, senior: 3 },
+    maxFollowUps: { foundation: 6, intermediate: 8, senior: 8 },
     answers: 3,
     kinds: 2,
     below: 0.5,
   },
+  dailyQuestions: { foundation: 25, intermediate: 35, senior: 35 },
+  sittingMax: 7,
 };
 
 export type EngineRulesV45 = EngineRules & { sameDay: SameDayRules };

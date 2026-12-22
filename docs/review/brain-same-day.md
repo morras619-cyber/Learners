@@ -47,6 +47,21 @@ Founder's case after: **day 0, 4 tens questions and 1 counting question (5 in al
 lesson, practice and the check after teaching** in the same session: the explanation after 5 questions, the
 session over after 10 (v4.4: after 9 questions on day 2). D2, D3 and Grade 6 fractions skill gaps: taught on day 0 (v4.4: not yet started).
 
+## Review fixes (22 December 2026)
+
+- The parent is told "a grown-up could help" only after answers on a day AFTER the last lesson.
+- Two "not sure" after a lesson: recorded as "not shown yet (child unsure)", never "did not
+  help"; the next explanation comes another day; such a round never leads to a pause.
+- A journey needs at least one real wrong answer; "not sure" alone never starts teaching.
+- Check-up: after a wrong answer showing a mix-up, a same-skill question that can show it again;
+  then the earlier-skill or mix-up probe; one follow-up is kept for every later weak skill.
+- No practice or check within 6 hours of a lesson sitting (BRAIN_RULES.afterTeaching, read only).
+- Parent lines: real check-up dates, "not sure" counted apart, the lesson's date, "still fresh"
+  only for a same-day check.
+- **Teacher review** (first guesses, data in `same-day-rules.ts`): a daily limit of **25**
+  questions (Grades 1-3) and **35** (Grades 4-7), check-ups included, then "carry on tomorrow";
+  check-up follow-ups at most 2/3/3 per skill and 6/8/8 in all; a sitting counts as up to 7.
+
 ## Personas (same-day.db.test.ts, policy.v45.test.ts)
 
 Repeatedly struggles: A and B on day 0, a fresh look on day 1, then the parent is told; no third

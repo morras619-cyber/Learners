@@ -63,6 +63,10 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { ENGINE_RULES } from "./rules";
+import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
+import { replay } from "./replay";
+import { BRAIN_RULES } from "@/learning/brain";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
 import { getChild } from "@/lib/learners";
 import { independence } from "@/learning/independence";
@@ -136,6 +140,8 @@ type JPlan = {
   /** The lesson to read now, before any question (explanation 1 is A, 2 is B). A v4.4 step
    * back is a lesson on the EARLIER skill (`skillId`): explanation 1, then 2 the second time. */
   lesson?: { method: "A" | "B"; explanation: 1 | 2; skillId?: string; stepBack?: true };
+  /** v4.5: this sitting gave a lesson (kept after it is read, for the hours after teaching). */
+  taught?: true;
   /**
    * The teaching scene of this sitting (server delivery of the Master Teaching Library). With
    * the lesson: explanation A taught as the scene for the journey's mix-up. Without: "another
@@ -183,6 +189,9 @@ export type JourneyCard = {
   memoryCheck: boolean;
   /** For "finished": the honest outcome (F6). */
   finished: FinishedWord | null;
+  /** v4.5, for "wait" only, when set: the daily question limit was reached, or a rest after a
+   * lesson before practice. Absent otherwise. */
+  pause?: "daily-limit" | "rest";
 };
 
 /** What a finished journey may say to a child (F6). Never "mastered" or "struggling". */
@@ -291,7 +300,18 @@ export async function journeyCards(
     const memoryDue = states.some((x) => x.state === "ready" && x.memoryCheck);
     if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
     else if (memoryDue) cards.push({ ...base, state: "ready", memoryCheck: true });
-    else if (b.offers.length) cards.push({ ...base, state: "start" });
+    else if (b.offers.length)
+      // v4.5: a new journey's first sitting also keeps to the daily question limit.
+      cards.push(
+        (await sittingFitsToday(db, learner.id, now))
+          ? { ...base, state: "start" }
+          : {
+              ...base,
+              state: "wait",
+              on: dayToDate(addDays(today, 1)),
+              pause: "daily-limit",
+            },
+      );
     else if (states.some((x) => x.state === "ready")) cards.push({ ...base, state: "ready" });
     else if (states.length) {
       const soonest = states.reduce((a, x) => ((x.on ?? today) < (a.on ?? today) ? x : a));
@@ -300,6 +320,7 @@ export async function journeyCards(
         state: "wait",
         on: dayToDate(soonest.on ?? today),
         memoryCheck: soonest.memoryCheck,
+        ...(soonest.pause && { pause: soonest.pause }),
       });
     } else if (b.finished.length) {
       // historyOf: a finished journey from an older question pool is still history to show.
@@ -320,24 +341,30 @@ type JourneyRow = NonNullable<Awaited<ReturnType<typeof childJourney>>>;
 /** An open journey's sitting today: under way, ready to start, or come back on a day. */
 async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Date) {
   const open = await openSitting(db, learnerId, row);
-  if (open) return { state: "resume" as const, on: null, memoryCheck: false, row };
+  if (open)
+    return { state: "resume" as const, on: null, memoryCheck: false, pause: undefined, row };
   const v = await today(db, learnerId, row, now);
   // Ready, and today's sitting begins with a memory check.
-  if (v.ok) return { state: "ready" as const, on: null, memoryCheck: v.memoryCheck, row };
+  if (v.ok)
+    return { state: "ready" as const, on: null, memoryCheck: v.memoryCheck, pause: undefined, row };
   return {
     state: "wait" as const,
     on: dateOfDay(row.startedOn, v.on),
     memoryCheck: v.why === "memory-check",
+    /** v4.5: why the child waits, when it is the daily limit or a rest after a lesson. */
+    pause: v.why === "daily-limit" || v.why === "rest" ? v.why : undefined,
     row,
   };
 }
 
 /**
- * Whether today's sitting can start: one the engine can use for its next step (F5), and at most
- * one sitting a day in each journey, so "come back tomorrow" on the end screen is always true.
+ * Whether a sitting can start now: one the engine can use for its next step (F5), and at most
+ * `sameDay.sittingsPerDay` engine sittings a day in each journey (1 before v4.5). v4.5 also
+ * waits when the child's daily question limit is reached ("daily-limit"), and keeps practice
+ * and checks out of the hours just after a lesson ("rest": BRAIN_RULES.afterTeaching).
  */
 async function today(
-  db: Pick<Db, "practiceSession">,
+  db: Pick<Db, "practiceSession" | "attempt" | "learnerProfile">,
   learnerId: string,
   row: JourneyRow,
   now: Date,
@@ -350,7 +377,7 @@ async function today(
       skillId: row.skillId,
       completedAt: { not: null },
     },
-    select: { plan: true },
+    select: { plan: true, completedAt: true },
   });
   // Extra-practice sittings do not count: they are not the engine's sitting for the day.
   // v4.5: up to sameDay.sittingsPerDay engine sittings a day (the engine itself says when
@@ -363,13 +390,36 @@ async function today(
     return p.journeyId === row.id && !p.extra && p.day >= day;
   }).length;
   if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
-  return visitToday(
-    row.mixUp,
-    rules,
-    pos.events.map((e) => (e.type === "ask" ? { type: "ask" as const, answer: e.answer } : e)),
-    opts,
-    day,
+  const events = pos.events.map((e) =>
+    e.type === "ask" ? { type: "ask" as const, answer: e.answer } : e,
   );
+  const v = visitToday(row.mixUp, rules, events, opts, day);
+  if (!v.ok || !sameDayOf(rules)) return v;
+  // v4.5: never past the child's daily limit (a new sitting may ask up to sittingMax).
+  if (!(await sittingFitsToday(db, learnerId, now)))
+    return { ok: false as const, on: day + 1, why: "daily-limit" as const };
+  // v4.5: practice and checks never within BRAIN_RULES.afterTeaching.withinHours of a lesson
+  // sitting (a lesson at 23:50 is still "after teaching" at 00:10). A lesson may come at once.
+  const visits = Array.from({ length: v.visits }, () => ({ type: "visit" as const, day }));
+  const next = replay(row.mixUp, rules, [...events, ...visits], opts).next;
+  const lessonNext =
+    next?.type === "session" && (next.kind === "lesson" || next.kind === "step-back");
+  if (!lessonNext) {
+    const lastLesson = sat
+      .filter((x) => {
+        const p = readPlan(x.plan);
+        return p.journeyId === row.id && !!p.taught;
+      })
+      .reduce((a, x) => Math.max(a, x.completedAt!.getTime()), 0);
+    const until = lastLesson + BRAIN_RULES.afterTeaching.withinHours * 3_600_000;
+    if (until > now.getTime())
+      return {
+        ok: false as const,
+        on: dayOf(row.startedOn, new Date(until)),
+        why: "rest" as const,
+      };
+  }
+  return v;
 }
 
 /** The unfinished sitting of a journey, if any (the child's own). */
@@ -484,7 +534,8 @@ export async function startSitting(
         journeyId: row.id,
         language: toLanguage(learner.language),
         // The pack's questions and skills are DRAFT, for teacher review: always the banner.
-        showsDraft: true,
+        // Draft content shows the prototype banner; approved content (founder approval) does not.
+        showsDraft: content.showsDraft,
         day,
         items: [],
         shownKeys: [],
@@ -648,6 +699,7 @@ async function advance(
         throw new SittingError("An extra-practice sitting is not offered in the app.");
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
+        if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
         // A skill-gap journey (no mix-up) gets a general scene: one that targets no single mix-up.
         const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
         // The first lesson is followed by two questions alone; a lesson taught again (going over
@@ -671,6 +723,7 @@ async function advance(
           skillId: earlier.id,
           stepBack: true,
         };
+        if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
         break;
       }
       if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
@@ -951,6 +1004,10 @@ export async function startExtraPractice(
     (c) => c.skillId === skillId,
   );
   if (!card || card.state !== "wait") return { ok: false, reason: "not_available" };
+  // v4.5: extra practice is more questions: never past the daily limit.
+  const left = await questionsLeftToday(db, learner.id, now);
+  if (left !== null && left < ENGINE_RULES.extraPractice.questions)
+    return { ok: false, reason: "not_available" };
   const row = await db.skillJourney.findFirst({
     where: { learnerProfileId: learner.id, skillId, open: true },
     orderBy: { startedOn: "asc" },
@@ -963,7 +1020,8 @@ export async function startExtraPractice(
       const plan: JPlan = {
         journeyId: row.id,
         language: toLanguage(learner.language),
-        showsDraft: true,
+        // Draft content shows the prototype banner; approved content (founder approval) does not.
+        showsDraft: content.showsDraft,
         day: dayOf(row.startedOn, now),
         items: [],
         shownKeys: [],
