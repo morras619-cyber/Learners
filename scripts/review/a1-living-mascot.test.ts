@@ -197,8 +197,13 @@ describe("A1: Astra's A1.12 library is here, unchanged", () => {
     );
   });
 
-  it("the moving layer stays off (the founder's still-poses decision stands)", () => {
-    expect(read("mobile/LivingMascot.js")).toMatch(/export const LIVING_LAYER_ON = false;/);
+  it("the moving layer is preview only (founder, 22 December 2026): off in store builds", () => {
+    expect(read("mobile/LivingMascot.js")).toMatch(
+      /export const LIVING_LAYER_ON = livingLayerOn\(/,
+    );
+    expect(JSON.parse(read("mobile/eas.json")).build.production.env.EXPO_PUBLIC_LIVING_MASCOT).toBe(
+      "0",
+    );
     expect(read("mobile/livingMascot/LiveLayer.web.js")).toMatch(/createMotion\(/);
   });
 
@@ -225,6 +230,7 @@ describe("A1: Astra's A1.12 library is here, unchanged", () => {
         "controller.js",
         "cue.cjs",
         "narration.cjs",
+        "switch.cjs",
       ]
         .map((f) => `mobile/livingMascot/${f}`)
         .sort(),
@@ -454,7 +460,10 @@ describe("A1: the mouth follows real narration, never simulated speech", () => {
     const E = engine();
     const s = E.sample(E.begin(cue), 500, { ...PREFS, reducedMotion: true });
     expect(s.static).toBe(true);
-    expect(read("mobile/LivingMascot.js")).toMatch(/!reducedMotion \? cue : null/);
+    expect(read("mobile/LivingMascot.js")).toMatch(
+      /const calm = reducedMotion \|\| systemReduced;/,
+    );
+    expect(read("mobile/LivingMascot.js")).toMatch(/!calm \? cue : null/);
   });
 });
 
@@ -516,6 +525,8 @@ describe("A1: one shared component, used only by teaching hosts", () => {
     for (const d of ["mobile", "review", "src"]) scan(d);
     expect(users.sort()).toEqual([
       "mobile/LivingMascot.js",
+      // A1.15: the tests of the preview switch and still fallback (not a screen).
+      "mobile/tests/livingMascotSwitch.test.cjs",
       "review/teaching/D1Child.js",
       "review/teaching/G2Scene.js",
     ]);
@@ -588,10 +599,14 @@ describe("A1 founder review: teacher behind the desk, no seams, centred pictures
   });
 });
 
-describe("A1 founder decision: still poses only until Astra revises the mouths", () => {
+describe("A1 founder decision: still poses only until Astra revises the mouths (A1.15: preview only)", () => {
   const mascot = read("mobile/LivingMascot.js");
-  it("the living layer is switched off in one place, and the component honours it", () => {
-    expect(mascot).toMatch(/export const LIVING_LAYER_ON = false;/);
+  it("the living layer is switched in one place, preview only, and the component honours it", () => {
+    const { livingLayerOn } = require("../../mobile/livingMascot/switch.cjs");
+    expect(livingLayerOn({ flag: undefined, dev: false })).toBe(false);
+    expect(livingLayerOn({ flag: "0", dev: true })).toBe(false);
+    expect(livingLayerOn({ flag: "1", dev: false })).toBe(true);
+    expect(mascot).toMatch(/export const LIVING_LAYER_ON = livingLayerOn\(/);
     expect(mascot).toMatch(/const live = LIVING_LAYER_ON && cue && still/);
     // Nothing else is removed: the layer is still wired for when it comes back.
     expect(mascot).toMatch(/\{live && <LiveLayer /);

@@ -12,12 +12,12 @@
     },
     "preview": {
       "distribution": "internal",
-      "env": { "EXPO_PUBLIC_PREVIEW_TOOLS": "0" },
+      "env": { "EXPO_PUBLIC_PREVIEW_TOOLS": "0", "EXPO_PUBLIC_LIVING_MASCOT": "0" },
       "android": { "buildType": "apk" }
     },
     "production": {
       "distribution": "store",
-      "env": { "EXPO_PUBLIC_PREVIEW_TOOLS": "0" },
+      "env": { "EXPO_PUBLIC_PREVIEW_TOOLS": "0", "EXPO_PUBLIC_LIVING_MASCOT": "0" },
       "android": { "buildType": "app-bundle" }
     }
   },

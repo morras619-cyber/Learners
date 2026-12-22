@@ -234,6 +234,9 @@ Open questions 248-253. Founder review the same day: the scene fills the screen,
 centred, the teacher stands behind the desk, and counted numbers count as narration. Then, after
 seeing Astra's rigs paint a flat mouth over her artwork, the founder chose **still poses only**
 until Astra revises the mouths (`LIVING_LAYER_ON = false`; brief in the integration doc).
+**A1.15 (22 December 2026):** the living layer is now **preview only** (development and the
+private test environment; off in every store build), with reduced motion and a still fallback.
+The founder's phone check: `docs/review/mascot-a115/device-checklist.md`.
 **G5.1A child interaction refinement (21 December 2026; review player only, D1 still draft, MIF2
 frozen and inactive):** audited D1 against the founder's nine requirements, then changed only what
 was missing. Lessons A and B are now child-led: the child taps to count (blocks or jumps light one

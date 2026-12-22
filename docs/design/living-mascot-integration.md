@@ -212,9 +212,28 @@ and six poses) is brought in, code only:
   jaw: with no real voice for the current cue (silent, muted, another cue, cancelled) the rig
   draws the painted mouth, which is item 1 of the mouth brief above. The canvas (880 × 840) and
   the cue, narration and cancelling rules are unchanged.
-- **`LIVING_LAYER_ON` stays `false`.** A1.15 has not been checked on a phone; her README lists the
+- **`LIVING_LAYER_ON` stayed `false`** (now preview only, see below). A1.15 has not been checked on a phone; her README lists the
   device checks still needed (blink edges, glasses, teeth, trunk, beaks, hand joins, desk contact,
   real narration, Safari and Android, context loss, frame pacing). Native apps still show the
   still poses (no native renderer).
 - Tests: `scripts/review/a1-living-mascot.test.ts` (her checksums and verify script, byte identity,
   the 60 paintings, the damped jaw keeping the painted mouth when silent, the layer staying off).
+
+## A1.15 device testing: preview-only switch (22 December 2026)
+
+Founder: "Continue integrating the mascot animation and conduct appropriate device testing."
+
+- **Preview-only switch** (`mobile/livingMascot/switch.cjs`). `LIVING_LAYER_ON` is now on in
+  development (`__DEV__`: `expo start`, the review player) and wherever
+  `EXPO_PUBLIC_LIVING_MASCOT=1` (only the Expo step of `.github/workflows/test-environment.yml`).
+  It is off everywhere else; `mobile/eas.json` sets `EXPO_PUBLIC_LIVING_MASCOT=0` for the preview
+  and production builds, and "0" always wins.
+- **Reduced motion from the phone itself.** `LivingMascot` reads the operating system's setting
+  (`AccessibilityInfo`; `prefers-reduced-motion` on the web) as well as the host's, treats motion
+  as reduced until the phone answers, and passes it to Astra's controller as `systemReduced`.
+- **Still fallback.** A drawing error (for example a lost graphics context) or a phone that cannot
+  keep up (a median under 20 frames a second over the first half second of a movement) puts the
+  still pose back for the rest of the session. A failed image load cancels that cue, as before.
+- **Device checks and the founder's phone checklist:** `docs/review/mascot-a115/device-checklist.md`.
+  Native apps still have no renderer, so in Expo Go the teacher stays still; the moving teacher is
+  checked on a phone in the browser review page.
