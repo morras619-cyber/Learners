@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DraftLegalBanner, LegalSection, Page, ToComplete } from "@/components/ui";
 import { PRIVACY_NOTICE_VERSION } from "@/legal/versions";
 
-export const metadata: Metadata = { title: "Privacy Notice (draft) - Learners" };
+export const metadata: Metadata = { title: "Privacy Notice (draft) - Wraggies" };
 
 /**
  * DRAFT Privacy Notice, written from what the code stores and does (docs/data-inventory.md).
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <p className="text-sm text-zinc-600">Version: {PRIVACY_NOTICE_VERSION}</p>
       <div className="flex flex-col gap-6 text-base leading-relaxed">
         <p>
-          Learners helps children in Grades 1 to 7 practise their schoolwork, following the South
+          Wraggies helps children in Grades 1 to 7 practise their schoolwork, following the South
           African curriculum (CAPS). Parents and guardians create the account and add their
           children. This notice explains, in plain words, what personal information we keep, why,
           who can see it, and your rights under the Protection of Personal Information Act (POPIA).
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
 
         <LegalSection title="1. Who we are">
           <p>
-            Learners is run by{" "}
+            Wraggies is run by{" "}
             <ToComplete>legal name and registration number of the business</ToComplete>, the
             &quot;responsible party&quot; under POPIA. Our Information Officer is{" "}
             <ToComplete>name</ToComplete>. Contact: <ToComplete>privacy email address</ToComplete>.
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
               Your email address: to log in, confirm your account and send you account emails.
             </li>
             <li>
-              Your password, stored only in a scrambled one-way form. Nobody at Learners can read
+              Your password, stored only in a scrambled one-way form. Nobody at Wraggies can read
               it.
             </li>
             <li>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
               screen.
             </li>
           </ul>
-          <p>While your child uses Learners, we keep their learning activity:</p>
+          <p>While your child uses Wraggies, we keep their learning activity:</p>
           <ul className="list-disc pl-6">
             <li>
               the questions shown and the answers given (numbers, the options tapped, a single
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
             calls a child &quot;struggling&quot; from one session, says &quot;we don&apos;t know
             yet&quot; when there is too little to go on, and suggests involving you or a teacher
             when it cannot help enough. These conclusions are shown only to you; they are not school
-            marks and are not used for any decision about your child outside Learners.
+            marks and are not used for any decision about your child outside Wraggies.
           </p>
           <p>
             We do not use anyone&apos;s information for advertising, we do not sell it, and we do
@@ -157,13 +157,13 @@ export default function PrivacyPage() {
               Your child, on a device you set up, after typing their PIN: only their own profile.
             </li>
             <li>
-              Learners staff only when needed to run, secure or fix the service. Staff accounts need
+              Wraggies staff only when needed to run, secure or fix the service. Staff accounts need
               a second log-in step (an authenticator app).
             </li>
           </ul>
         </LegalSection>
 
-        <LegalSection title="6. Companies that help us run Learners">
+        <LegalSection title="6. Companies that help us run Wraggies">
           <p>
             We use no third-party analytics, trackers, advertising, outside fonts or outside
             scripts. Only these kinds of service providers (&quot;operators&quot;) handle
@@ -172,7 +172,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-6">
             <li>
               Hosting (our servers and database): <ToComplete>provider</ToComplete>. Before any real
-              family uses Learners, the live app and database will be hosted in South Africa.
+              family uses Wraggies, the live app and database will be hosted in South Africa.
             </li>
             <li>
               Email delivery, to send account emails to your address:{" "}
@@ -215,7 +215,7 @@ export default function PrivacyPage() {
 
         <LegalSection title="9. How long we keep it">
           <p>
-            We keep your account and your children&apos;s information while you use Learners, until
+            We keep your account and your children&apos;s information while you use Wraggies, until
             you delete it (section 10). Some records are removed sooner: log-in sessions after 7
             days, children&apos;s log-ins after 2 hours, password-guessing counters within about a
             day, password-reset links after 1 hour, phone-link codes a day after they end, and the
@@ -248,7 +248,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Withdraw consent</strong> from your account page. You are then logged out,
-              your family devices are removed, and Learners cannot be used until you agree again.
+              your family devices are removed, and Wraggies cannot be used until you agree again.
             </li>
             <li>
               Ask us for a copy of the information about you, to correct it, or object to how we use
@@ -264,7 +264,7 @@ export default function PrivacyPage() {
         <LegalSection title="11. Children">
           <p>
             Only a parent or legal guardian aged 18 or older can create an account and add children.
-            Children cannot sign up, buy anything or contact other people in Learners. Stars and
+            Children cannot sign up, buy anything or contact other people in Wraggies. Stars and
             other rewards are for fun only and have no money value.
           </p>
         </LegalSection>
@@ -272,7 +272,7 @@ export default function PrivacyPage() {
         <LegalSection title="12. Changes to this notice">
           <p>
             When we change this notice we give it a new version number, and you are asked to read
-            and agree to the new version before you continue using Learners.
+            and agree to the new version before you continue using Wraggies.
           </p>
         </LegalSection>
       </div>

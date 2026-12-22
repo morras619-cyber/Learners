@@ -154,7 +154,7 @@ describe("choosing a new password", () => {
 
     const old = await auth.api.getSession({ headers: new Headers({ cookie }) });
     expect(old).toBeNull();
-    expect(memoryOutbox.map((m) => m.subject)).toContain("Your Learners password was changed");
+    expect(memoryOutbox.map((m) => m.subject)).toContain("Your Wraggies password was changed");
     expect(await actions()).toEqual(
       expect.arrayContaining(["auth.password_reset_requested", "auth.password_reset_completed"]),
     );

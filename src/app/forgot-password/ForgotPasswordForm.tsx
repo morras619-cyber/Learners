@@ -41,7 +41,7 @@ export function ForgotPasswordForm() {
       <Alert kind="info">
         <p className="font-semibold">Check your email</p>
         <p>
-          If there is a Learners account for that address, we have sent it a link. The link works
+          If there is a Wraggies account for that address, we have sent it a link. The link works
           once, for 1 hour. Nothing arrived? Check your spam folder, or try again in a few minutes.
         </p>
       </Alert>

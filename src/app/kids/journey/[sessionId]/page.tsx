@@ -27,7 +27,7 @@ import {
 } from "@/components/kids/ui";
 import { BulbIcon } from "@/components/kids/icons";
 
-export const metadata: Metadata = { title: "Learning - Learners" };
+export const metadata: Metadata = { title: "Learning - Wraggies" };
 
 /** A teaching sitting (I3): the lesson, practice and checks the shared teaching engine asks for. */
 async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {

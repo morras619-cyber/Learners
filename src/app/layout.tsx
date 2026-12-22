@@ -25,9 +25,10 @@ const fredoka = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Learners",
-  description: "Practice aligned to the South African CAPS curriculum, Grades 1-7.",
-  applicationName: "Learners",
+  title: "Wraggies",
+  description:
+    "Wraggies: Nou verstaan ek! Practice aligned to the South African CAPS curriculum, Grades 1-7.",
+  applicationName: "Wraggies",
 };
 
 export const viewport: Viewport = {

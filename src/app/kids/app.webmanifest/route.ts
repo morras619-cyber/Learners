@@ -1,5 +1,5 @@
 /**
- * The children's app ("Learners Kids", Stage 41): opens at "Who is learning?" and stays on the
+ * The children's app ("Wraggies Kids", Stage 41): opens at "Who is learning?" and stays on the
  * children's pages. Linked from every page under /kids (see ../layout.tsx).
  */
 import { LION_ICONS } from "@/lib/app-icons";
@@ -8,9 +8,9 @@ export function GET() {
   return new Response(
     JSON.stringify({
       id: "/kids",
-      name: "Learners Kids",
-      short_name: "Learners Kids",
-      description: "Practise with your animal buddy.",
+      name: "Wraggies Kids",
+      short_name: "Wraggies Kids",
+      description: "Nou verstaan ek! Practise with your animal buddy.",
       start_url: "/kids",
       scope: "/kids",
       display: "standalone",

@@ -75,7 +75,7 @@ export function LoginForm() {
         <p className="text-base">
           {useBackup
             ? "Type one of your saved backup codes."
-            : "Open your authenticator app and type the 6-digit code for Learners."}
+            : "Open your authenticator app and type the 6-digit code for Wraggies."}
         </p>
         <Field
           label={useBackup ? "Backup code" : "6-digit code"}

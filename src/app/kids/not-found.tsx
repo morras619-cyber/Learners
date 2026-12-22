@@ -6,7 +6,7 @@ import { getChildToken } from "@/lib/child-session";
 import { findLearnerSession } from "@/lib/family-device";
 import { toLanguage } from "@/i18n/languages";
 
-export const metadata: Metadata = { title: "Page not found - Learners" };
+export const metadata: Metadata = { title: "Page not found - Wraggies" };
 
 /** In the signed-in child's language; English and Afrikaans when no child is signed in. */
 async function InChildLanguage() {

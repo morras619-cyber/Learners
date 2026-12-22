@@ -12,7 +12,7 @@ import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Check-up - Learners" };
+export const metadata: Metadata = { title: "Check-up - Wraggies" };
 
 const WORD: Record<SkillWord, { label: string; style: string }> = {
   not_checked: { label: "Not checked yet", style: "bg-zinc-100 text-zinc-900" },
@@ -283,7 +283,7 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
           href={`/account/children/${child.id}/learning`}
           className="min-h-12 text-blue-700 underline"
         >
-          What Learners knows so far, skill by skill (early version)
+          What Wraggies knows so far, skill by skill (early version)
         </Link>
       )}
       <details className="rounded-lg border border-zinc-300 p-3 text-base">

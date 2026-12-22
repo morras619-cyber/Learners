@@ -234,8 +234,8 @@ async function dueForChildPhones(
       kind: "child_adventure",
       ref: today,
       payload: af
-        ? { title: "Learners Kids", body: "Tyd vir vandag se avontuur!", url: "/kids" }
-        : { title: "Learners Kids", body: "Time for today's adventure!", url: "/kids" },
+        ? { title: "Wraggies Kids", body: "Tyd vir vandag se avontuur!", url: "/kids" }
+        : { title: "Wraggies Kids", body: "Time for today's adventure!", url: "/kids" },
     });
   }
   return out;

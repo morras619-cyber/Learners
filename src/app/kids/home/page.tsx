@@ -47,7 +47,7 @@ import { journeyCards, type JourneyCard } from "@/learning/engine/sitting";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 
-export const metadata: Metadata = { title: "Your subjects - Learners" };
+export const metadata: Metadata = { title: "Your subjects - Wraggies" };
 
 /** Morning, afternoon or evening in South Africa. */
 function greeting(t: ReturnType<typeof messagesFor>["kids"]) {

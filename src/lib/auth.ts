@@ -51,7 +51,7 @@ export const SignUpConsentSchema = z.object({
 
 export function createAuth(db: Db, cfg: AppConfig) {
   const options = {
-    appName: "Learners",
+    appName: "Wraggies",
     baseURL: cfg.appUrl,
     secret: cfg.authSecret,
     trustedOrigins: [cfg.appUrl],
@@ -285,7 +285,7 @@ export function createAuth(db: Db, cfg: AppConfig) {
       // Two-step login with an authenticator app. Required for admins (see requireAdmin);
       // after 10 wrong codes the account is locked for 15 minutes.
       twoFactor({
-        issuer: "Learners",
+        issuer: "Wraggies",
         // The library's default keeps backup codes as plain text; we encrypt them.
         backupCodeOptions: { storeBackupCodes: "encrypted" },
       }),

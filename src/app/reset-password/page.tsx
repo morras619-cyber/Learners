@@ -7,7 +7,7 @@ import { ResetPasswordForm } from "./ResetPasswordForm";
 
 // The link's secret is in this page's address: never pass it on to another site.
 export const metadata: Metadata = {
-  title: "Choose a new password - Learners",
+  title: "Choose a new password - Wraggies",
   referrer: "no-referrer",
 };
 

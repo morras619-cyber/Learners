@@ -1,5 +1,5 @@
 /**
- * The Learners lion (founder, 11 December 2026): the mascot files stay small and see-through,
+ * The Wraggies lion (founder, 11 December 2026): the mascot files stay small and see-through,
  * the guide picture is the thumb-free head, and both home-screen apps use the lion icons.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";

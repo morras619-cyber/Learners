@@ -29,7 +29,7 @@ function Welcome() {
   );
 }
 
-export const metadata: Metadata = { title: "Who is learning? - Learners" };
+export const metadata: Metadata = { title: "Who is learning? - Wraggies" };
 
 async function Picker() {
   const db = getDb();

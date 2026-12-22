@@ -149,7 +149,7 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          # Founder (18 December 2026): every test learner sees the Pizza Shop in Learners World.
+          # Founder (18 December 2026): every test learner sees the Pizza Shop in Wraggies World.
           # The audited game file is checked by its fingerprint; the production build still leaves it out.
           npx expo install react-native-webview --npm
           python3 ../scripts/prepare-pizza-preview.py

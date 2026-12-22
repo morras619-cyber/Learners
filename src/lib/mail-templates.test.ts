@@ -48,7 +48,7 @@ describe("email templates", () => {
   });
 
   it("keeps the subjects other code relies on", () => {
-    expect(all[0].subject).toBe("Confirm your email for Learners");
-    expect(all[1].subject).toBe("Someone tried to create a Learners account with your email");
+    expect(all[0].subject).toBe("Confirm your email for Wraggies");
+    expect(all[1].subject).toBe("Someone tried to create a Wraggies account with your email");
   });
 });

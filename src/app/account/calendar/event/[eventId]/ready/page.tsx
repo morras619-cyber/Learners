@@ -12,7 +12,7 @@ import { requireParent } from "@/lib/session";
 import { HelpTonight } from "../../../HelpTonight";
 import { ReadyCard } from "../../../ReadyCard";
 
-export const metadata: Metadata = { title: "Ready for the test? - Learners" };
+export const metadata: Metadata = { title: "Ready for the test? - Wraggies" };
 
 async function Ready({ params }: { params: Promise<{ eventId: string }> }) {
   const parent = await requireParent();

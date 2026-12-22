@@ -30,7 +30,7 @@ import { ActivityCard } from "@/components/kids/ActivityCard";
 import { topicOffers } from "@/practice/activities";
 import { startMasteryAction, startPuzzlesAction } from "../../practice/actions";
 
-export const metadata: Metadata = { title: "Topic - Learners" };
+export const metadata: Metadata = { title: "Topic - Wraggies" };
 
 async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const { learner } = await requireChild();

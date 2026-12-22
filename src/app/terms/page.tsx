@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DraftLegalBanner, LegalSection, Page, ToComplete } from "@/components/ui";
 import { TERMS_VERSION } from "@/legal/versions";
 
-export const metadata: Metadata = { title: "Terms (draft) - Learners" };
+export const metadata: Metadata = { title: "Terms (draft) - Wraggies" };
 
 /**
  * DRAFT Terms of use. Keep the draft banner until a lawyer approves the text. Whenever this text
@@ -19,20 +19,20 @@ export default function TermsPage() {
       <div className="flex flex-col gap-6 text-base leading-relaxed">
         <p>
           These terms are the agreement between you (the parent or guardian) and{" "}
-          <ToComplete>legal name of the business</ToComplete> (&quot;Learners&quot;, &quot;we&quot;)
-          for using Learners. Please also read our{" "}
+          <ToComplete>legal name of the business</ToComplete> (&quot;Wraggies&quot;, &quot;we&quot;)
+          for using Wraggies. Please also read our{" "}
           <Link href="/privacy" className="text-blue-700 underline">
             Privacy Notice
           </Link>
           .
         </p>
 
-        <LegalSection title="1. What Learners is">
+        <LegalSection title="1. What Wraggies is">
           <p>
-            Learners gives children in Grades 1 to 7 practice, explanations and check-ups that
+            Wraggies gives children in Grades 1 to 7 practice, explanations and check-ups that
             follow the South African curriculum (CAPS and the Department of Basic Education&apos;s
             annual teaching plans). It works alongside teachers and school; it does not replace
-            them. Learners is not a product of the Department of Basic Education.
+            them. Wraggies is not a product of the Department of Basic Education.
           </p>
         </LegalSection>
 
@@ -43,7 +43,7 @@ export default function TermsPage() {
               You may add only children you are the parent or legal guardian of, and you agree to
               their information being used as the Privacy Notice describes.
             </li>
-            <li>Children use Learners through your account, on devices you set up.</li>
+            <li>Children use Wraggies through your account, on devices you set up.</li>
           </ul>
         </LegalSection>
 
@@ -74,7 +74,7 @@ export default function TermsPage() {
               Some content may be shown with a note that it has not yet been reviewed by a teacher.
             </li>
             <li>
-              The progress Learners shows is a guide based on your child&apos;s answers in the app.
+              The progress Wraggies shows is a guide based on your child&apos;s answers in the app.
               It is not a school mark, a formal assessment or a diagnosis.
             </li>
           </ul>
@@ -88,7 +88,7 @@ export default function TermsPage() {
               try to get around our security, overload the service, or copy it with automated tools;
             </li>
             <li>share your account with people outside your family;</li>
-            <li>use Learners against the law.</li>
+            <li>use Wraggies against the law.</li>
           </ul>
         </LegalSection>
 
@@ -112,7 +112,7 @@ export default function TermsPage() {
 
         <LegalSection title="8. Availability and changes">
           <p>
-            We work to keep Learners available, but it may sometimes be unavailable for maintenance
+            We work to keep Wraggies available, but it may sometimes be unavailable for maintenance
             or reasons outside our control. We may improve or change features over time.
           </p>
         </LegalSection>
@@ -139,9 +139,9 @@ export default function TermsPage() {
 
         <LegalSection title="11. Ownership">
           <p>
-            The Learners app, its questions, explanations, pictures and characters belong to us or
+            The Wraggies app, its questions, explanations, pictures and characters belong to us or
             are used with permission. Curriculum documents belong to the Department of Basic
-            Education. You may use Learners for your own family&apos;s learning.
+            Education. You may use Wraggies for your own family&apos;s learning.
           </p>
         </LegalSection>
 

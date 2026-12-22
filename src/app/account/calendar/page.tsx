@@ -7,7 +7,7 @@ import { addDays, familyCalendar, formatDay } from "@/lib/calendar";
 import { EventLine } from "./EventLine";
 import { requireParent } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Calendar - Learners" };
+export const metadata: Metadata = { title: "Calendar - Wraggies" };
 
 const NOTICES: Record<string, string> = {
   added: "Added to the calendar.",

@@ -4,7 +4,7 @@ import { KidsPage } from "../KidsPage";
 import { LinkForm } from "./LinkForm";
 import { BackButton } from "@/components/kids/ui";
 
-export const metadata: Metadata = { title: "Link this phone - Learners" };
+export const metadata: Metadata = { title: "Link this phone - Wraggies" };
 
 async function Panel({ searchParams }: { searchParams: Promise<{ code?: string | string[] }> }) {
   const { code } = await searchParams;

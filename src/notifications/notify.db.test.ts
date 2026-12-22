@@ -275,7 +275,7 @@ describe("a child's phone", () => {
     const { sent, send } = fakeSender();
     await runNotifications(db, send, { ...opts, now: at("16:00") });
     expect(forChild(sent).map((s) => s.payload)).toEqual([
-      { title: "Learners Kids", body: "Time for today's adventure!", url: "/kids" },
+      { title: "Wraggies Kids", body: "Time for today's adventure!", url: "/kids" },
     ]);
 
     const again = fakeSender();

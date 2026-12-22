@@ -7,7 +7,7 @@ import { listChildren } from "@/lib/learners";
 import { requireSignedIn } from "@/lib/session";
 import { DeleteAccountForm } from "./DeleteAccountForm";
 
-export const metadata: Metadata = { title: "Delete your account - Learners" };
+export const metadata: Metadata = { title: "Delete your account - Wraggies" };
 
 async function ConfirmDeleteAccount() {
   // Signed in is enough: someone who withdrew consent must still be able to delete.

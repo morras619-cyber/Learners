@@ -26,7 +26,7 @@ import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 
-export const metadata: Metadata = { title: "Practice - Learners" };
+export const metadata: Metadata = { title: "Practice - Wraggies" };
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner } = await requireChild();

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ErrorScreen } from "@/components/ErrorScreen";
 
-export const metadata: Metadata = { title: "Page not found - Learners" };
+export const metadata: Metadata = { title: "Page not found - Wraggies" };
 
 /** Any address that does not exist (Next.js answers with status 404). */
 export default function NotFound() {

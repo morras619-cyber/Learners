@@ -25,7 +25,7 @@ import { startTestAction } from "../actions";
 import { GentleClock } from "./GentleClock";
 import { TestQuestion } from "./TestQuestion";
 
-export const metadata: Metadata = { title: "Practice test - Learners" };
+export const metadata: Metadata = { title: "Practice test - Wraggies" };
 
 type Result = NonNullable<Awaited<ReturnType<typeof testResult>>>;
 

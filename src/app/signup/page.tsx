@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Page } from "@/components/ui";
 import { SignupForm } from "./SignupForm";
 
-export const metadata: Metadata = { title: "Create a parent account - Learners" };
+export const metadata: Metadata = { title: "Create a parent account - Wraggies" };
 
 export default function SignupPage() {
   return (

@@ -102,7 +102,7 @@ function referralWords(note: string, name: string): string {
     return `We've explained this two different ways, and ${name} can't yet do it without help. We're pausing here rather than repeating the same lessons. A chat with the teacher, or doing it together, could help.`;
   if (note.startsWith("still"))
     return `Even after going over it again with extra support, ${name} can't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
-  return `Learners can't help ${name} enough with this on its own yet.`;
+  return `Wraggies can't help ${name} enough with this on its own yet.`;
 }
 
 /** One stored conclusion, in a sentence. */
@@ -254,7 +254,7 @@ export function journeyForParent(
       status = asked
         ? /explanations A and B/.test(asked.note)
           ? `We've paused this for now, rather than repeating the same lessons.`
-          : `Learners has done what it can on this for now.`
+          : `Wraggies has done what it can on this for now.`
         : last?.kind === "remembered"
           ? `${name} can do this without help, and it was still there at the later checks.`
           : last?.kind === "alone_while_practising"

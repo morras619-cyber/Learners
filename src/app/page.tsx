@@ -6,7 +6,7 @@ const linkButton =
 export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 p-6 text-center">
-      {/* The Learners lion (founder, 11 December 2026); decorative, the heading names the app. */}
+      {/* The Wraggies lion (founder, 11 December 2026); decorative, the heading names the app. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/mascot/lion-full-384.webp"
@@ -17,7 +17,11 @@ export default function Home() {
         className="h-auto w-40"
         data-testid="mascot"
       />
-      <h1 className="text-brand-teal text-4xl font-bold">Learners</h1>
+      <h1 className="text-brand-teal text-4xl font-bold">Wraggies</h1>
+      {/* The brand line (founder, 23 December 2026): Afrikaans in both languages, never translated. */}
+      <p lang="af" className="text-brand-teal -mt-4 text-xl font-semibold">
+        Nou verstaan ek!
+      </p>
       <p className="text-lg">
         CAPS-aligned practice for Grades 1-7. This is an early build: practice is not available yet.
       </p>

@@ -27,7 +27,7 @@ export function ErrorScreen({
       data-testid="error-screen"
       className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-6 p-6 text-center"
     >
-      {/* The Learners lion; decorative, the heading carries the meaning. */}
+      {/* The Wraggies lion; decorative, the heading carries the meaning. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/mascot/lion-head-192.webp"

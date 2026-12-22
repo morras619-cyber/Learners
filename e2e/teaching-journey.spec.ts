@@ -142,7 +142,7 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
   await page.screenshot({ path: test.info().outputPath("journey-home.png"), fullPage: true });
   await check(page, "home with a journey");
 
-  // I4: the parent sees the journey on "What Learners knows", in plain words, with nothing to
+  // I4: the parent sees the journey on "What Wraggies knows", in plain words, with nothing to
   // do yet; and (outside production only) the labelled Test view of the new diagnosis engine.
   await logIn(page, email);
   await expect(page).toHaveURL(/\/account$/);

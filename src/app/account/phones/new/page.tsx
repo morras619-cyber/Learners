@@ -7,7 +7,7 @@ import { listChildren } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 import { LinkPhoneForm } from "../LinkPhoneForm";
 
-export const metadata: Metadata = { title: "Link a child's phone - Learners" };
+export const metadata: Metadata = { title: "Link a child's phone - Wraggies" };
 
 async function Panel() {
   const parent = await requireParent();
@@ -16,7 +16,7 @@ async function Panel() {
   return (
     <>
       <p className="text-base">
-        Your child can use Learners on their own phone without your email or password. You show a
+        Your child can use Wraggies on their own phone without your email or password. You show a
         one-time code here; their phone shows only the children you choose, and each child still
         types their PIN.
       </p>

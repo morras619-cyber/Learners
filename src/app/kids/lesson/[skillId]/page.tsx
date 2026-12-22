@@ -15,7 +15,7 @@ import { messagesFor } from "@/i18n";
 import { sittingView } from "@/learning/engine/sitting";
 import { finishJourneyLessonAction } from "../../journey/actions";
 
-export const metadata: Metadata = { title: "Lesson - Learners" };
+export const metadata: Metadata = { title: "Lesson - Wraggies" };
 
 async function Lesson({
   params,

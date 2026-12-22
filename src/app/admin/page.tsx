@@ -9,7 +9,7 @@ import type { ContentStatus } from "@/generated/prisma/client";
 import { requireAdmin } from "@/lib/session";
 import { StatusBadge } from "./StatusBadge";
 
-export const metadata: Metadata = { title: "Admin: curriculum - Learners" };
+export const metadata: Metadata = { title: "Admin: curriculum - Wraggies" };
 
 const STATUSES = Object.keys(STATUS_LABELS) as ContentStatus[];
 

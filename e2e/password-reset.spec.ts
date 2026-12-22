@@ -22,7 +22,7 @@ test("forgot password: email link, new password, link works once", async ({ page
   await page.getByRole("button", { name: "Send me a link" }).click();
   await expect(page.getByText(/if there is a learners account for that address/i)).toBeVisible();
 
-  const link = await linkFromEmail(page, email, "Reset your Learners password");
+  const link = await linkFromEmail(page, email, "Reset your Wraggies password");
   expect(link).toContain("/reset-password?token=");
   await page.goto(link);
   await page.getByLabel("New password").fill(NEW_PASSWORD);

@@ -114,7 +114,7 @@ export function Horizon({
         "Oefen\u00adsentrum",
         "Eksamen\u00adsentrum",
         "Huiswerk\u00adhulp",
-        "Learners-wêreld",
+        "Wraggies-wêreld",
         "Studie\u00adplan",
         "My klubhuis",
       ]
@@ -122,11 +122,11 @@ export function Horizon({
         "Practice Centre",
         "Exam Centre",
         "Homework Helper",
-        "Learners World",
+        "Wraggies World",
         "Study plan",
         "My clubhouse",
       ];
-  // Learners World opens the Pizza Shop where it is switched on (test environment).
+  // Wraggies World opens the Pizza Shop where it is switched on (test environment).
   const links = [
     "#subjects",
     null,

@@ -29,7 +29,8 @@ export function renderEmail(subject: string, heading: string, blocks: Block[]): 
     "",
     ...blocks.flatMap((b) => (b.kind === "p" ? [b.text, ""] : [`${b.label}:`, b.url, ""])),
     "-- ",
-    "Learners: CAPS practice for Grades 1-7",
+    "Wraggies - Nou verstaan ek!",
+    "CAPS practice for Grades 1-7",
   ].join("\n");
 
   const body = blocks
@@ -46,13 +47,13 @@ export function renderEmail(subject: string, heading: string, blocks: Block[]): 
     `<div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;padding:24px">` +
     `<h1 style="margin:0 0 16px;font-size:22px;color:${BRAND}">${escapeHtml(heading)}</h1>` +
     body +
-    `<p style="margin:24px 0 0;font-size:13px;color:#71717a">Learners: CAPS practice for Grades 1-7</p>` +
+    `<p style="margin:24px 0 0;font-size:13px;color:#71717a">Wraggies - <span lang="af">Nou verstaan ek!</span><br>CAPS practice for Grades 1-7</p>` +
     `</div></body></html>`;
   return { subject, text, html };
 }
 
 export function verificationEmail(url: string): EmailContent {
-  return renderEmail("Confirm your email for Learners", "Welcome to Learners", [
+  return renderEmail("Confirm your email for Wraggies", "Welcome to Wraggies", [
     { kind: "p", text: "Please confirm your email address. The link works for 1 hour." },
     { kind: "button", label: "Confirm my email", url },
     { kind: "p", text: "If you did not sign up, you can ignore this email." },
@@ -61,12 +62,12 @@ export function verificationEmail(url: string): EmailContent {
 
 export function existingAccountEmail(): EmailContent {
   return renderEmail(
-    "Someone tried to create a Learners account with your email",
+    "Someone tried to create a Wraggies account with your email",
     "You already have an account",
     [
       {
         kind: "p",
-        text: "Someone (maybe you) tried to create a new Learners account with this email address.",
+        text: "Someone (maybe you) tried to create a new Wraggies account with this email address.",
       },
       {
         kind: "p",
@@ -79,10 +80,10 @@ export function existingAccountEmail(): EmailContent {
 }
 
 export function passwordResetEmail(url: string, validMinutes: number): EmailContent {
-  return renderEmail("Reset your Learners password", "Reset your password", [
+  return renderEmail("Reset your Wraggies password", "Reset your password", [
     {
       kind: "p",
-      text: `Someone (we hope you) asked to reset the password for this Learners account. The link works once, for ${validMinutes} minutes.`,
+      text: `Someone (we hope you) asked to reset the password for this Wraggies account. The link works once, for ${validMinutes} minutes.`,
     },
     { kind: "button", label: "Choose a new password", url },
     {
@@ -93,10 +94,10 @@ export function passwordResetEmail(url: string, validMinutes: number): EmailCont
 }
 
 export function passwordChangedEmail(appUrl: string): EmailContent {
-  return renderEmail("Your Learners password was changed", "Your password was changed", [
+  return renderEmail("Your Wraggies password was changed", "Your password was changed", [
     {
       kind: "p",
-      text: "The password for this Learners account was just changed with a reset link. You have been logged out everywhere; log in with your new password.",
+      text: "The password for this Wraggies account was just changed with a reset link. You have been logged out everywhere; log in with your new password.",
     },
     {
       kind: "p",

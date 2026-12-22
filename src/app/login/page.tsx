@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Alert, Page } from "@/components/ui";
 import { LoginForm } from "./LoginForm";
 
-export const metadata: Metadata = { title: "Log in - Learners" };
+export const metadata: Metadata = { title: "Log in - Wraggies" };
 
 const NOTICES: Record<string, string> = {
   verify_error: "That confirmation link has expired or was already used. Log in to get a new one.",

@@ -11,7 +11,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   return (
     <html lang="en-ZA" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <title>Something went wrong - Learners</title>
+        <title>Something went wrong - Wraggies</title>
         <ErrorScreen
           title="Something went wrong on our side"
           message="Sorry about that. Please try again in a moment."

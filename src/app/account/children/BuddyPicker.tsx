@@ -86,7 +86,7 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
       <div className="overflow-hidden rounded-3xl shadow-sm">
         <div className="bg-brand-teal px-4 pt-4 pb-5 text-center text-white" aria-hidden="true">
           <p className="text-2xl font-extrabold">Choose your buddy</p>
-          <p className="text-sm">Pick a character to be your learning buddy in Learners.</p>
+          <p className="text-sm">Pick a character to be your learning buddy in Wraggies.</p>
         </div>
         <div className="bg-brand-cream relative overflow-hidden py-4">
           <button

@@ -34,7 +34,7 @@ import { totalXp } from "@/practice/session";
 import { KidsPage } from "../KidsPage";
 import { bookStepDoneAction, startStepAction, swapStepAction } from "./actions";
 
-export const metadata: Metadata = { title: "Today's adventure - Learners" };
+export const metadata: Metadata = { title: "Today's adventure - Wraggies" };
 
 type Step = MissionView["steps"][number];
 

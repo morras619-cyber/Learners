@@ -1,5 +1,5 @@
 /**
- * I4: a teaching journey on the parent's "What Learners knows" page. The words come from
+ * I4: a teaching journey on the parent's "What Wraggies knows" page. The words come from
  * src/learning/engine/parent-words.ts (draft wording, for the founder's approval).
  */
 import type { ParentJourneyView, headsUpWords } from "@/learning/engine/parent-words";

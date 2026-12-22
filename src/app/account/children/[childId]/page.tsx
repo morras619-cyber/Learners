@@ -20,7 +20,7 @@ import { answersToCheck } from "@/exams/practice-test";
 import { MissionsSwitch } from "./missions/MissionsSwitch";
 import { readWithChildNote } from "@/questions/read-aloud";
 
-export const metadata: Metadata = { title: "Progress - Learners" };
+export const metadata: Metadata = { title: "Progress - Wraggies" };
 
 const LEVEL_STYLES: Record<string, string> = {
   getting_started: "bg-sky-100 text-sky-950",
@@ -343,7 +343,7 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
           </button>
         </form>
         <p className="text-sm text-zinc-700">
-          A file with everything Learners stores about {child.nickname} (a JSON file, readable in
+          A file with everything Wraggies stores about {child.nickname} (a JSON file, readable in
           any text editor).
         </p>
         <Link
