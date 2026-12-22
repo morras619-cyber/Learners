@@ -1,5 +1,7 @@
 # Homework Helper · HH1–HH3
 
+**Start with the [Claude handover and iPhone failures](CLAUDE-HANDOVER.md).** The latest real stacked-fraction test failed after the synthetic checks passed. Handwriting remains experimental.
+
 Isolated founder preview for printed maths. No production imports, routes, experimental activation, billing, database, evidence or marking. Use adult-supervised synthetic pages without personal information. Do not onboard children or bypass consent. Rollback means stop the preview and discard the local HTML.
 
 ## Run
