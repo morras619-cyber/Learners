@@ -21,6 +21,8 @@ const state = vi.hoisted(() => ({
   allowDraft: true,
   engine: false,
   production: false,
+  /** Engine v4.5 (off by default, FD-0067); on only in the v4.5 replay test below. */
+  v45: false,
 }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
@@ -35,6 +37,7 @@ vi.mock("@/lib/config", async (importOriginal) => {
       isProduction: state.production,
       allowDraftContent: state.allowDraft,
       teachingEngine: state.engine,
+      teachingV45: state.v45,
     }),
   };
 });
@@ -80,6 +83,7 @@ beforeEach(() => {
   state.allowDraft = true;
   state.engine = false;
   state.production = false;
+  state.v45 = false;
 });
 afterAll(() => db.$disconnect());
 
@@ -778,6 +782,68 @@ describe("phone teaching journeys", () => {
     // Switched off again: the journey routes are gone, the record stays.
     state.engine = false;
     expect((await journeyView(get(kid.token), sp(sessionId))).status).toBe(404);
+  });
+});
+
+describe("phone teaching journeys under engine v4.5 (synthetic testing, FD-0067)", () => {
+  it("lesson-done sent again after the lesson is a replay, though v4.5 asks practice first (correction d)", async () => {
+    state.engine = true;
+    state.v45 = true;
+    const kid = await phoneChild();
+    const skill = await likelyMixUp(kid.childId, "FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS");
+    const start = await journeyStart(post(kid.token, { skillId: skill.id }));
+    expect(start.status).toBe(200);
+    const { sessionId } = await start.json();
+    const journey = await db.skillJourney.findFirstOrThrow({
+      where: { learnerProfileId: kid.childId },
+    });
+    expect(journey.rulesVersion).toBe("v4.5");
+    let v = await (await journeyView(get(kid.token), sp(sessionId))).json();
+    expect(v.lessonExplanation).toBe(1);
+    if (v.scene) {
+      const lib =
+        allScenes().find((l) => l.difficultyId === v.scene.difficultyId) ??
+        allScenes().find((l) => l.difficultyId === "FR-005")!;
+      for (let i = 0; i < 80 && v.scene; i++) {
+        const frame = v.scene.frame;
+        const route = lib.frames[frame.frameId].route;
+        const choiceId = route.kind === "choice" ? route.correct : null;
+        const r = await journeyScene(
+          post(kid.token, { frameId: frame.frameId, choiceId }),
+          sp(sessionId),
+        );
+        expect(r.status).toBe(200);
+        v = await r.json();
+      }
+      expect(v.scene).toBeNull();
+    } else {
+      const done = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+      expect(await done.json()).toEqual({ version: 1, done: true, replayed: false });
+    }
+    // v4.5: the first question after the lesson is guided practice, not "after the lesson".
+    const row = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+    const plan = row.plan as { taught?: boolean; items: { purpose: string }[] };
+    expect(plan.taught).toBe(true);
+    expect(plan.items[0]?.purpose).toBe("practice");
+    // The phone lost the reply and sends "lesson finished" again: already done, nothing new.
+    const again = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+    expect(again.status).toBe(200);
+    expect(await again.json()).toEqual({ version: 1, done: true, replayed: true });
+    expect(await db.attempt.count({ where: { practiceSessionId: sessionId } })).toBe(0);
+    // A sitting that never had a lesson is still refused.
+    await db.practiceSession.update({
+      where: { id: sessionId },
+      data: {
+        plan: {
+          ...plan,
+          taught: undefined,
+          items: plan.items.map((i) => ({ ...i, purpose: "check" })),
+        },
+      },
+    });
+    const noLesson = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+    expect(noLesson.status).toBe(409);
+    expect(await noLesson.json()).toEqual({ error: "no_lesson" });
   });
 });
 

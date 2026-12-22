@@ -91,8 +91,10 @@ export type AppConfig = {
    * Engine v4.5, teaching on the same day (founder, 22 December 2026; src/learning/engine/
    * same-day-rules.ts on rc/brain): v4.4 plus same-skill check-up follow-ups, a journey the day a
    * difficulty is observed, guided practice and another way on the same day, for NEW journeys.
-   * On by default everywhere, production included (founder directive, 22 December 2026);
-   * TEACHING_V45=false is a kill switch. Not tied to draft content or the test environment.
+   * OFF by default everywhere until its safeguards are corrected (FD-0067, 22 December 2026;
+   * issue #51): not complete or commercially ready. TEACHING_V45=true switches it on, for
+   * controlled synthetic testing on the preview (made-up children only). Used only together
+   * with RETEACH_V44 (v4.5 builds on v4.4).
    */
   teachingV45: boolean;
   /**
@@ -275,7 +277,8 @@ export function parseConfig(env: Env): AppConfig {
     earlyHelp: e.EARLY_HELP ?? true,
     pizzaShop: e.PIZZA_SHOP ?? true,
     reteachV44: e.RETEACH_V44 ?? true,
-    teachingV45: e.TEACHING_V45 ?? true,
+    // FD-0067: v4.5 off by default until issue #51 is resolved.
+    teachingV45: e.TEACHING_V45 ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

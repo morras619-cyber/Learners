@@ -53,9 +53,13 @@ Founder-approved content is released to the private release candidate only (not 
 database); held items are in `data/approval/hold-list.json`.
 
 **One application (FD-0040, 22 December 2026).** `src/lib/config.ts` switches on
-`TEACHING_ENGINE`, `RETEACH_V44` (v4.4), `TEACHING_V45` (v4.5 same-day teaching), `EARLY_HELP`
-and `PIZZA_SHOP` by default in every environment, production included; each variable is only a
-kill switch (`=false`). Content shown is decided by approval status, never by these switches.
+`TEACHING_ENGINE`, `RETEACH_V44` (v4.4), `EARLY_HELP` and `PIZZA_SHOP` by default in every
+environment, production included; each variable is only a kill switch (`=false`). Content shown
+is decided by approval status, never by these switches; a journey starts only when its lessons,
+step-back skill and questions are approved. **Engine v4.5 (`TEACHING_V45`): v4.5 off by default
+until #51 is resolved; not complete or commercially ready (FD-0067).** It can be switched on for
+controlled synthetic preview testing only; its failing tests are kept in the `v45-regression`
+project (`npm run test:v45`, not part of `npm run ci`).
 Teaching scenes run wherever the engine runs (draft scenes only where drafts are allowed); the
 phone API no longer answers 404 in production. The Pizza Shop stays out of store builds until its
 webview dependency and real payload are packaged and tested. Kept

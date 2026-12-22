@@ -2,7 +2,7 @@
  * Check-ups, the evidence rules and the parent report, against the test database with the
  * real curriculum and the Grade 6 fractions check-up content.
  */
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { DIAGNOSTIC_FILES, seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -35,6 +35,8 @@ const TEMPLATE_FILE = "data/curriculum/grade6_maths_question_templates.json";
 import { en } from "@/i18n/en";
 import { GENERATORS, isGeneratorKey } from "./generators";
 import { isRetiredForm } from "./retired-forms";
+import { resetConfigForTests } from "@/lib/config";
+import { SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
 
 const db = testDb();
 const DRAFTS = { allowDraftContent: true };
@@ -66,6 +68,8 @@ type Item = {
   category: string;
   followUp?: boolean;
   laterRecheck?: boolean;
+  sameSkill?: boolean;
+  forSkill?: string;
   q: { wrong: Record<string, string> };
 };
 async function items(sessionId: string): Promise<Item[]> {
@@ -1070,5 +1074,78 @@ describe("the whole loop: once more, another way, a step back, a break (Stage 24
     expect((await planFor(L, day(7, 30))).resting).toEqual([]);
     await round(child, L, 8, 2);
     expect((await planFor(L, day(9, 30))).resting).toEqual(["Equivalent fractions"]);
+  });
+});
+
+/**
+ * Engine v4.5 check-ups, for controlled synthetic testing only: v4.5 is off by default until
+ * issue #51 is resolved (FD-0067), so these switch it on. The default check-up (v4.4) is tested
+ * above. FD-0067 correction (f), review rows 3 and 4.
+ */
+describe("check-ups under engine v4.5 (TEACHING_V45=true)", () => {
+  beforeEach(() => {
+    process.env.TEACHING_V45 = "true";
+    resetConfigForTests();
+  });
+  afterEach(() => {
+    delete process.env.TEACHING_V45;
+    resetConfigForTests();
+  });
+
+  it("follows a mix-up straight away with another question on the SAME skill", async () => {
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const child = await makeChild();
+      const r = (await startCheckup(db, learnerOf(child), fractionsId, {
+        ...DRAFTS,
+        rng: seededRng(seed),
+      })) as { sessionId: string };
+      const list = await items(r.sessionId);
+      const i = list.findIndex((x) => Object.values(x.q.wrong).some(Boolean));
+      expect(i).toBeGreaterThanOrEqual(0);
+      const code = Object.values(list[i].q.wrong).find(Boolean)!;
+      for (let k = 0; k < i; k++) {
+        const answer = await scriptedDxAnswer(db, r.sessionId, k, "right");
+        await submitDx(db, child.id, { sessionId: r.sessionId, index: k, answer }, DRAFTS);
+      }
+      const answer = await scriptedDxAnswer(db, r.sessionId, i, { misconception: code });
+      await submitDx(
+        db,
+        child.id,
+        { sessionId: r.sessionId, index: i, answer },
+        { ...DRAFTS, rng: seededRng(seed + 100) },
+      );
+      const after = await items(r.sessionId);
+      expect(after).toHaveLength(list.length + 1);
+      // Inserted straight after the answer, not at the end; every other question unchanged.
+      const added = after[i + 1];
+      expect(added).toMatchObject({
+        followUp: true,
+        sameSkill: true,
+        skillId: list[i].skillId,
+        skillCode: list[i].skillCode,
+        forSkill: list[i].skillId,
+      });
+      expect(added.itemId).not.toBe(list[i].itemId);
+      expect([...after.slice(0, i + 1), ...after.slice(i + 2)]).toEqual(list);
+      const stored = await db.attempt.findFirstOrThrow({
+        where: { questionIndex: i, learnerProfileId: child.id },
+      });
+      expect(stored.misconceptionCode).toBe(code);
+      await db.learnerProfile.deleteMany();
+    }
+  });
+
+  it("still checks the earlier-grade skill, and stops at the intermediate cap", async () => {
+    const child = await makeChild(); // Grade 6: the intermediate band
+    const id = await checkup(child.id, day(0), () => "notSure");
+    const list = await items(id);
+    const extra = list.filter((x) => x.followUp);
+    expect(extra.length).toBeGreaterThan(MAX_FOLLOW_UPS);
+    expect(extra.length).toBeLessThanOrEqual(SAME_DAY_V45.checkup.maxFollowUps.intermediate);
+    expect(extra.some((x) => x.sameSkill)).toBe(true);
+    // The FR5 (earlier-grade) probe still comes after the same-skill questions.
+    expect(
+      extra.filter((x) => !x.sameSkill && x.skillCode.startsWith("FR5-")).length,
+    ).toBeGreaterThan(0);
   });
 });

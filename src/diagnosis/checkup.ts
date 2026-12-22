@@ -966,7 +966,8 @@ export async function submitDx(
   // asked yet in this check-up (the observed skill stays the thread), up to the phase's limit.
   // A right answer adds none: one slip is followed up once, and that is all.
   let sameSkill: PlanItem | null = null;
-  const v45 = kind === "checkup" && !correct && getConfig().teachingV45;
+  // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
+  const v45 = kind === "checkup" && !correct && getConfig().reteachV44 && getConfig().teachingV45;
   /** v4.5: the skill a follow-up investigates (its own, or the one whose answer led to it). */
   const origin = item.forSkill ?? item.skillId;
   let budget = plan.followUps < MAX_FOLLOW_UPS;

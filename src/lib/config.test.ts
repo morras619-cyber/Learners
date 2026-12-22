@@ -171,7 +171,6 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     ["EARLY_HELP", "earlyHelp"],
     ["PIZZA_SHOP", "pizzaShop"],
     ["RETEACH_V44", "reteachV44"],
-    ["TEACHING_V45", "teachingV45"],
   ] as const;
 
   it.each(flags)("%s is on by default in development, test, preview and production", (_, key) => {
@@ -190,12 +189,24 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     expect(parseConfig({ ...prod, [name]: "false" })[key]).toBe(false);
   });
 
-  it("v4.4 and v4.5 do not depend on draft content or the test environment", () => {
-    for (const key of ["reteachV44", "teachingV45"] as const) {
-      expect(parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "false" })[key]).toBe(true);
-      expect(parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "false" })[key]).toBe(true);
-      expect(parseConfig({ ...base, TEST_ENVIRONMENT: "temporary" })[key]).toBe(true);
-    }
+  it("v4.4 does not depend on draft content or the test environment", () => {
+    expect(parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "false" }).reteachV44).toBe(true);
+    expect(parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "false" }).reteachV44).toBe(true);
+    expect(parseConfig({ ...base, TEST_ENVIRONMENT: "temporary" }).reteachV44).toBe(true);
+  });
+
+  it("v4.5 is off by default everywhere, switchable on (FD-0067, issue #51)", () => {
+    expect(parseConfig({ ...base, APP_ENV: "development" }).teachingV45).toBe(false);
+    expect(parseConfig({ ...base, APP_ENV: "test" }).teachingV45).toBe(false);
+    expect(parseConfig(preview).teachingV45).toBe(false);
+    expect(parseConfig(prod).teachingV45).toBe(false);
+    // Controlled synthetic testing outside production only.
+    expect(parseConfig({ ...preview, TEACHING_V45: "true" }).teachingV45).toBe(true);
+    expect(
+      parseConfig({ ...base, TEACHING_V45: "true", ALLOW_DRAFT_CONTENT: "false" }).teachingV45,
+    ).toBe(true);
+    expect(parseConfig({ ...prod, TEACHING_V45: "true" }).teachingV45).toBe(true);
+    expect(parseConfig({ ...prod, TEACHING_V45: "false" }).teachingV45).toBe(false);
   });
 
   it("turning features on in production never lets drafts or the shadow engine in", () => {

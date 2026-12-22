@@ -51,12 +51,12 @@ function set(on: Partial<Record<(typeof SWITCHES)[number], string>>) {
   Object.assign(process.env, on);
   resetConfigForTests();
 }
-// v4.5 is on by default (founder directive, 22 December 2026): v4.4 runs need the kill switch.
+// v4.4 is the default; v4.5 is off by default until issue #51 is resolved (FD-0067) and is
+// switched on here for controlled synthetic testing.
 const V44 = {
   TEACHING_ENGINE: "true",
   ALLOW_DRAFT_CONTENT: "true",
   RETEACH_V44: "true",
-  TEACHING_V45: "false",
 };
 const V45 = { ...V44, TEACHING_V45: "true" };
 

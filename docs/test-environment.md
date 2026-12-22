@@ -116,8 +116,9 @@ content to this throwaway database (everything except the hold list,
 `ALLOW_DRAFT_CONTENT=false`, as a paying family would see it. Approved content shows no prototype
 banner and is not called teacher-reviewed. One application (founder directive, 22 December
 2026): the workflow sets no feature switches; the teaching engine, v4.4, early help and the Pizza
-Shop are on by the same defaults as production, and the engine follows those switches alone, so
-new journeys use v4.5; the draft teaching scenes, the D1-D3 journeys and their
+Shop are on by the same defaults as production, so new journeys use v4.4. Engine v4.5 is off by
+default until #51 is resolved; not complete or commercially ready (FD-0067): choose **on** under
+"Engine v4.5" in the Run workflow form only for controlled synthetic testing; the draft teaching scenes, the D1-D3 journeys and their
 made-up children are left out. Practice tests and the Pizza Shop still show the prototype banner
 (their test shape and game are drafts).
 
@@ -142,7 +143,8 @@ the card again. Dates are approximate after pretend days (the engine's dated not
 an "A" child: answer wrongly twice, next day once more, and B comes the day after; answer right
 from then on and after about four more days the parent page says the child did it without help.
 
-**Engine v4.5, teaching on the same day (22 December 2026).** New journeys use it (the B and C
+**Engine v4.5, teaching on the same day (22 December 2026; off by default since FD-0067, choose
+"Engine v4.5: on" for this walkthrough).** New journeys then use it (the B and C
 children keep v4.4, so they stay where the table says). Start from **Tens New** (2604),
 **Decimals New** (2615) or **Order New** (2624): answer the check-up's questions on the skill
 wrongly and the next questions stay on that skill in other forms; the lesson, practice with help

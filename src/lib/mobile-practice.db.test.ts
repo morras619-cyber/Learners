@@ -127,6 +127,41 @@ function keys(v: unknown, out = new Set<string>()): Set<string> {
 const SECRET_KEYS = ["answer", "mark", "facts", "correctAnswer", "workedStep", "tutor", "plan"];
 
 describe("phone practice: the website's engine, no answers before answering", () => {
+  it("pictures shown before answering never show the answer, and some are really checked", async () => {
+    // FD-0067 (f), review row 11: multiplication no longer shows pictures before answering (its
+    // dots counted out the answer, 3a315aa), so the round below could check none. This round is
+    // on a Grade 4 topic whose pictures ARE the question (graphs, tallies, pie charts), so the
+    // bank-wide rule (leakOf) is applied to real pictures, with each question's own template.
+    const { token } = await phoneChild(4);
+    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T3-03" } });
+    const id = await start(token, topic.id);
+    let checked = 0;
+    for (let i = 0; i < SESSION_LENGTH; i++) {
+      const v = await view(token, id);
+      const right = await scriptedAnswer(db, id, i, true);
+      const first = await answer(token, id, { index: i, answer: right, timeTakenMs: 4000 });
+      expect(first.status).toBe(200);
+      if (!v.current.visual) continue;
+      expect(typeof v.current.visualText).toBe("string");
+      const attempt = await db.attempt.findFirstOrThrow({
+        where: { practiceSessionId: id, questionIndex: i },
+        select: { question: { select: { templateKey: true } } },
+      });
+      const shown = {
+        type: typeof first.body.correctAnswer === "number" ? "numeric" : "multiple_choice",
+        prompt: v.current.prompt,
+        answer: first.body.correctAnswer,
+        visual: v.current.visual,
+      };
+      expect(
+        leakOf(attempt.question?.templateKey ?? "", shown as never),
+        v.current.prompt,
+      ).toBeNull();
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it("a whole maths round: questions without answers, marking, levels, mastery, XP once", async () => {
     const { token, childId, parentId } = await phoneChild(4);
     const id = await start(token, multiplicationId);

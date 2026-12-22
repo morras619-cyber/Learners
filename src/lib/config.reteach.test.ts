@@ -51,14 +51,17 @@ describe("parseConfig: RETEACH_V44", () => {
 });
 
 describe("parseConfig: TEACHING_V45", () => {
-  // One application (founder directive, 22 December 2026): on by default everywhere, a kill switch.
-  it("is on by default everywhere, production included, without drafts, and can be switched off", () => {
+  // FD-0067 (22 December 2026): off by default until issue #51 is resolved; not complete or
+  // commercially ready. Switchable on for controlled synthetic testing on the preview.
+  it("is off by default everywhere, production included, and can be switched on", () => {
     const dev = { ...base, APP_ENV: "development" };
-    expect(parseConfig(dev).teachingV45).toBe(true);
-    expect(parseConfig({ ...dev, ALLOW_DRAFT_CONTENT: "false" }).teachingV45).toBe(true);
-    expect(parseConfig(prod).teachingV45).toBe(true);
+    expect(parseConfig(dev).teachingV45).toBe(false);
+    expect(parseConfig(prod).teachingV45).toBe(false);
+    expect(parseConfig({ ...dev, TEACHING_V45: "true" }).teachingV45).toBe(true);
+    expect(
+      parseConfig({ ...dev, TEACHING_V45: "true", ALLOW_DRAFT_CONTENT: "false" }).teachingV45,
+    ).toBe(true);
     expect(parseConfig({ ...prod, TEACHING_V45: "true" }).teachingV45).toBe(true);
-    expect(parseConfig({ ...dev, TEACHING_V45: "false" }).teachingV45).toBe(false);
     expect(parseConfig({ ...prod, TEACHING_V45: "false" }).teachingV45).toBe(false);
   });
 });
