@@ -319,6 +319,23 @@ learn first, Stage 24), `misconceptions`,
 no information about any child. The only personal link is the reviewer's user ID and time on topics and objectives
 (who last changed the review status). Admin pages show the reviewer's email to other admins.
 
+### Approval records (`curriculum.content_approvals`, founder decision 22 December 2026)
+
+Local migration `20270525090000_content_approval`; not in any hosted database yet. No information
+about any child, so nothing here is in a family's data download or deleted with a child.
+
+| Field          | Purpose                                                                                                                       |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `contentType`  | Which content table the item is in (topic, objective, question, names, prior knowledge, check-up skill, item, mix-up, lesson) |
+| `contentId`    | The item's id in that table                                                                                                   |
+| `basis`        | `founder` (the founder approved it for release-candidate integration) or `teacher` (a teacher's review was recorded)          |
+| `approvedById` | The admin who recorded it (user id only, no foreign key, like the audit log); the only personal link                          |
+| `approvedAt`   | When                                                                                                                          |
+| `decision`     | What it rests on, e.g. "Founder decision, 22 December 2026" or the name of a teacher review (never a teacher's details)       |
+
+Kept only while the item is approved; the audit log keeps every change (`admin.content_status_changed`,
+`admin.content_founder_approved`, `admin.teacher_approval_recorded`).
+
 ### Proposed curriculum verification fields (CRA5E.3 release candidate, not yet in the live database)
 
 Stage files in `docs/specs/cra5e1/proposed-*.sql`; since CRA5E.3 also in `prisma/schema.prisma` and

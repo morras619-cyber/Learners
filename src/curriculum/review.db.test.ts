@@ -38,6 +38,7 @@ beforeEach(async () => {
     data: { status: "draft", reviewedById: null, reviewedAt: null },
   });
   await db.curriculumVersion.updateMany({ data: { isActive: true } });
+  await db.contentApproval.deleteMany();
   await db.session.deleteMany();
   await db.account.deleteMany();
   await db.consentRecord.deleteMany();
@@ -140,7 +141,7 @@ describe("changing content status", () => {
     });
     expect(logs.map((l) => l.metadata)).toEqual([
       { code: t.code, from: "draft", to: "in_review" },
-      { code: t.code, from: "in_review", to: "approved" },
+      { code: t.code, from: "in_review", to: "approved", basis: "founder" },
     ]);
     expect(logs[0].actorUserId).toBe(adminId);
   });
@@ -166,7 +167,7 @@ describe("changing content status", () => {
     });
     expect(logs.map((l) => l.metadata)).toEqual([
       { code: "multiply", from: "draft", to: "in_review" },
-      { code: "multiply", from: "in_review", to: "approved" },
+      { code: "multiply", from: "in_review", to: "approved", basis: "founder" },
     ]);
     await db.question.update({ where: { id: q.id }, data: { status: "draft" } });
   });

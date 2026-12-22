@@ -29,6 +29,33 @@ enum ContentStatus {
   @@schema("curriculum")
 }
 
+/// What KIND of approval content has (founder decision, 22 December 2026), kept apart from its
+/// status. "founder": the founder approved it for release-candidate integration (not a teacher
+/// review). "teacher": a teacher's review of it was recorded. One item can carry both, as
+/// separate records (a teacher may later review founder-approved content).
+enum ApprovalBasis {
+  founder
+  teacher
+
+  @@schema("curriculum")
+}
+
+/// The content tables that can carry an approval record.
+enum ApprovableContent {
+  topic
+  objective
+  question
+  topic_translation
+  objective_translation
+  prior_knowledge
+  diagnostic_skill
+  diagnostic_item
+  misconception
+  skill_lesson
+
+  @@schema("curriculum")
+}
+
 enum TopicKind {
   topic // teachable content; can have objectives and questions
   assessment // formal assessment task (shown in the term plan, not practised)
@@ -176,6 +203,27 @@ model TopicReference {
 
   @@index([topicId])
   @@map("topic_references")
+  @@schema("curriculum")
+}
+
+/// One approval of one content item (founder decision, 22 December 2026). The item's status
+/// says whether learners may see it; this says on what basis it was approved. Kept only while
+/// the item is approved (moving it out of "approved" removes its records; the audit log keeps the
+/// history). No personal data: approvedById is the admin who recorded it (no foreign key, like
+/// the audit log, so the record outlives the account).
+model ContentApproval {
+  id           String            @id @default(uuid()) @db.Uuid
+  contentType  ApprovableContent
+  contentId    String            @db.Uuid
+  basis        ApprovalBasis
+  approvedById String?           @db.Uuid
+  approvedAt   DateTime          @default(now())
+  /// Which decision or review this rests on, e.g. "Founder decision, 22 December 2026".
+  decision     String
+
+  @@unique([contentType, contentId, basis])
+  @@index([basis, contentType])
+  @@map("content_approvals")
   @@schema("curriculum")
 }
 

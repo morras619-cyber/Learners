@@ -12,10 +12,17 @@
  *   It also adds the made-up children of the three DRAFT teaching journeys (D1, D2, D3), each
  *   parked at explanation A, at explanation B, or ready to show improvement (journey-children.ts).
  *
+ * - (--approve) applies the founder's approval of the existing content (founder decision,
+ *   22 December 2026; src/curriculum/approval.ts) to this throwaway database, held items kept
+ *   draft, so with ALLOW_DRAFT_CONTENT=false the environment shows what a paying family would.
+ *   With drafts off (the release-candidate mode) the draft D1-D3 journey children are not added:
+ *   their journeys use held, draft content.
+ *
  * It refuses to run unless TEST_ENVIRONMENT=temporary and the database is on this machine, so it
  * can never touch a hosted database. It prints no password, PIN or link code.
  */
 import { randomBytes } from "node:crypto";
+import { founderApproveTestEnvironment } from "@/curriculum/approval";
 import { createDb, type Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
@@ -280,6 +287,13 @@ async function main() {
       console.log("Demo parent: private test password set. Demo admin: locked.");
     }
 
+    if (process.argv.includes("--approve")) {
+      const r = await founderApproveTestEnvironment(db, process.env);
+      console.log(
+        `Founder approval (22 December 2026) applied: ${r.approved} items approved, ${r.held} held as draft.`,
+      );
+    }
+
     if (process.argv.includes("--learners")) {
       const opts = { allowDraftContent: true, now: new Date() };
       for (const l of TUTOR_LEARNERS) {
@@ -306,8 +320,10 @@ async function main() {
             });
         }
       }
-      // The three teaching journeys (D1, D2, D3), each at A, B and C (journey-children.ts).
-      for (const l of JOURNEY_CHILDREN) {
+      // The three teaching journeys (D1, D2, D3), each at A, B and C (journey-children.ts). They
+      // are drafts (held from founder approval), so only where draft content is shown.
+      const journeyChildren = cfg.allowDraftContent ? JOURNEY_CHILDREN : [];
+      for (const l of journeyChildren) {
         const found = await db.learnerProfile.findFirst({
           where: { nickname: l.nickname, guardianLinks: { some: { userId: parent.id } } },
         });
@@ -345,7 +361,11 @@ async function main() {
         orderBy: { nickname: "asc" },
       });
       for (const c of sixes) {
-        const next = await tutorNextStep(db, c, opts);
+        // What the button does with this environment's own content setting.
+        const next = await tutorNextStep(db, c, {
+          ...opts,
+          allowDraftContent: cfg.allowDraftContent,
+        });
         const hello = (await needsWelcome(db, c, opts.now))
           ? "the welcome (buddy, subject picks, a few questions, a game, a look around), then "
           : "";
@@ -366,7 +386,7 @@ async function main() {
         B: "explanation A did not help yet: explanation B (another way) next",
         C: "explanation B given: fresh questions today to show improvement",
       } as const;
-      for (const l of JOURNEY_CHILDREN) {
+      for (const l of journeyChildren) {
         console.log(
           `| ${l.nickname} | ${l.language === "af" ? "Afrikaans" : "English"} | ${l.pin} | ${l.journey} ${JOURNEYS[l.journey].name} (DRAFT): ${POINT[l.point]} |`,
         );

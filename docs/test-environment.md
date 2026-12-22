@@ -107,7 +107,23 @@ start; the first full run on 18 December 2026 took under 2½ minutes), and open 
 A new run is a new, empty environment: the phone has to link again (the app asks by itself when
 its old link no longer works), and anything done in the previous run is gone.
 
-## Try the three teaching journeys (DRAFT, 22 December 2026)
+## Release candidate or drafts (founder decision, 22 December 2026)
+
+By default (and always for a request from the phone) the environment is the **private release
+candidate**: after the seed, `prepare.ts --approve` applies the founder's approval of the existing
+content to this throwaway database (everything except the hold list,
+`data/approval/hold-list.json`, which stays draft), and the app runs with
+`ALLOW_DRAFT_CONTENT=false`, as a paying family would see it. Approved content shows no prototype
+banner and is not called teacher-reviewed. `TEACHING_ENGINE` and `PIZZA_SHOP` stay on.
+`RETEACH_V44` is still set, but the app keeps engine v4.4 off whenever draft content is off (a
+config safety rule), so journeys use v4.3; the draft teaching scenes, the D1-D3 journeys and their
+made-up children are left out. Practice tests and the Pizza Shop still show the prototype banner
+(their test shape and game are drafts).
+
+Choose **drafts** under "Content" in the Run workflow form for the earlier development preview
+(draft content with the banner, engine v4.4 and the D1-D3 journeys below).
+
+## Try the three teaching journeys (DRAFT, 22 December 2026; "drafts" only)
 
 On the **website** (Safari is fine), signed in as the demo parent: **Account**, **Set up this
 device for my children**, then pick a child and type the PIN. Tap the card under **Your learning**.

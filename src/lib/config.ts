@@ -36,7 +36,10 @@ export type AppConfig = {
   smtp: { host: string; port: number; from: string; user?: string; pass?: string; secure: boolean };
   /** "smtp" sends real email (Mailpit locally); "memory" keeps emails in memory for tests. */
   mailTransport: "smtp" | "memory";
-  /** May learners see curriculum content that is not yet teacher-approved? */
+  /**
+   * May learners see content that is not yet approved (draft or in review)? Approved content
+   * (founder or teacher basis, founder decision 22 December 2026) is always shown.
+   */
   allowDraftContent: boolean;
   /**
    * Stage 47: notifications on the phone (standard web push). Our own key pair, made once with
@@ -198,7 +201,7 @@ export function parseConfig(env: Env): AppConfig {
   if (isProduction) {
     if (allowDraftContent && e[DRAFT_OVERRIDE_VAR] !== "yes") {
       problems.push(
-        `ALLOW_DRAFT_CONTENT is true in production. Learners would see content that no teacher has approved. ` +
+        `ALLOW_DRAFT_CONTENT is true in production. Learners would see draft content that nobody has approved. ` +
           `Set it to false, or, if you really mean it, also set ${DRAFT_OVERRIDE_VAR}=yes.`,
       );
     }

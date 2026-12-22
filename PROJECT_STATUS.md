@@ -2,7 +2,7 @@
 
 **Read this first** at the start of any session, after `CLAUDE.md` and
 `docs/learners-philosophy.md`. It records what exists, what is authoritative, what is
-experimental, and what is waiting for the founder. Last updated: 20 December 2026.
+experimental, and what is waiting for the founder. Last updated: 22 December 2026.
 
 ## Standing rules (founder; do not break without explicit approval)
 
@@ -10,7 +10,9 @@ experimental, and what is waiting for the founder. Last updated: 20 December 202
   what a child or a parent sees or what is stored about them.
 - **The live Learning Brain stays authoritative** (`src/learning/brain.ts`, the 80% rule in
   `src/diagnosis/evidence.ts`). Do not change its rules or thresholds.
-- **No database or schema changes, no parent-facing diagnostic claims** without approval.
+- **No database or schema changes, no parent-facing diagnostic claims** without approval. (The
+  local `content_approval` migration of 22 December 2026 was asked for by the founder's decision
+  of that day; it is not applied to any hosted database.)
 - **Protected baselines stay untouched:** the frozen S1 simulation, the frozen DX system
   (`npx tsx --tsconfig tsconfig.json scripts/review/dx-freeze.ts --check` must say "Frozen
   system intact"), and the
@@ -28,10 +30,29 @@ experimental, and what is waiting for the founder. Last updated: 20 December 202
 
 ## Current milestone
 
+**Founder approval of the existing content (founder decision, 22 December 2026; local and the
+temporary test environment only so far).** "I approve the existing curriculum content and question
+bank for integration into Wraggies and preparation for release across Grades 1-7 ... Founder
+approval, AI review and teacher review remain distinct." This replaces the earlier rule that teacher
+review is mandatory before release: **teacher review remains a recorded, separate, ongoing
+validation; founder approval authorises release-candidate integration.** Built: the approval kind
+is recorded apart from status (`ContentApproval`, basis `founder` or `teacher`; local migration
+`20270525090000_content_approval`, rehearsed fresh and as an upgrade on local databases only); one
+batch (`/admin/founder-approval`, admin with two-step login, type "I APPROVE AS FOUNDER"; or
+`scripts/content/founder-approve.ts` on a local database) approves every draft or in-review item of
+the active version except the hold list (`data/approval/hold-list.json`: 13 entries, 62 items: the
+draft D1-D3 journey skills, the Grade 6 simplifying and conversion check-up items and lessons (I3
+review A2, A3), three Life Skills questions with a safety or contested key). Fix candidates are
+listed there too. On a full local copy: 33,610 items approved, 62 held, in about 12 seconds. The
+temporary test environment now runs as the private release candidate by default
+(`ALLOW_DRAFT_CONTENT=false`, founder approval applied; "drafts" keeps the development preview).
+Not applied to any hosted database; no production migration; nothing called teacher-reviewed.
+
 **20 December 2026 (founder): the Grade 6 fractions pilot is complete in the synthetic testing
 environment.** Record: `docs/specs/grade6-fractions-pilot-completion.md`. Not released; all
-content draft. Mandatory before release: human teacher review (Grade 6 and Afrikaans) and
-website teaching-scene parity. No further refinement cycle on the pilot.
+content draft. Before release: website teaching-scene parity; human teacher review (Grade 6 and
+Afrikaans) stays recorded and ongoing but, by the founder decision of 22 December 2026, no longer
+blocks release-candidate integration. No further refinement cycle on the pilot.
 
 **Mathematics Intelligence Framework (founder, 20 December 2026).** Grades 1 to 7, reusing the
 pilot's architecture: MIF1 consolidate skills and prerequisites; MIF2 common difficulties and
