@@ -46,6 +46,16 @@ const HoldSchema = z.object({
   key: z.string().min(1),
   reason: z.string().min(10),
   source: z.string().min(5),
+  /**
+   * "fixed-awaiting-recheck": the defect has been corrected, but the item stays held until an
+   * independent reviewer re-checks the correction (founder, 22 December 2026). Absent = open.
+   */
+  status: z.literal("fixed-awaiting-recheck").optional(),
+  /** Question holds: the new id of a corrected question (the old id is superseded). It is
+   * held under the same entry, so a correction is never approved before it is re-checked. */
+  replacedBy: z.string().min(1).optional(),
+  /** What the correction changed, in plain words. */
+  change: z.string().min(10).optional(),
 });
 export type Hold = z.infer<typeof HoldSchema>;
 
@@ -148,7 +158,7 @@ export async function planFounderApproval(
     ]);
 
   const holdFor = (kind: Hold["kind"], key: string) =>
-    list.holds.find((h) => h.kind === kind && h.key === key);
+    list.holds.find((h) => h.kind === kind && (h.key === key || h.replacedBy === key));
 
   const items: PlanItem[] = [];
   const topicInfo = new Map<string, { grade: number; subject: string; hold?: Hold }>();

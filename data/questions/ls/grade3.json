@@ -6183,18 +6183,18 @@
       }
     },
     {
-      "id": "LS-G3-T3-01-05-Q3",
+      "id": "LS-G3-T3-01-05-Q3v2",
       "objective": "LS-G3-T3-01-05",
       "format": "true_false",
       "en": {
-        "prompt": "Warning signs are often yellow.",
-        "hint": "Bright colours stand out.",
-        "why": "Many warning signs are yellow so we notice them."
+        "prompt": "Road warning signs are often triangles.",
+        "hint": "Think of the sign before a sharp bend.",
+        "why": "In South Africa, road warning signs are triangles with a red border. They warn us of danger ahead."
       },
       "af": {
-        "prompt": "Waarskuwingstekens is dikwels geel.",
-        "hint": "Helder kleure staan uit.",
-        "why": "Baie waarskuwingstekens is geel sodat ons hulle raaksien."
+        "prompt": "Padwaarskuwingstekens is dikwels driehoeke.",
+        "hint": "Dink aan die teken voor 'n skerp draai.",
+        "why": "In Suid-Afrika is padwaarskuwingstekens driehoeke met 'n rooi rand. Hulle waarsku ons teen gevaar voor ons."
       },
       "answer": "true"
     },
@@ -11544,5 +11544,12 @@
       "en": "Thinks the land, the sea or the size of Earth change from day to day in space photos; it is the clouds that move.",
       "af": "Dink die land, die see of die grootte van die aarde verander van dag tot dag op ruimtefoto's; dit is die wolke wat beweeg."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "LS-G3-T3-01-05-Q3",
+      "by": "LS-G3-T3-01-05-Q3v2",
+      "why": "Wrong key (audit CA3j-06): 'Warning signs are often yellow' = true; South African road warning signs are red-bordered triangles (SARTSM), so the statement is now about their shape."
+    }
+  ]
 }
