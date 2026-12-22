@@ -33,12 +33,13 @@ function discard() {
 function clearAll() {
   discard();
   items = [];
+  skipped = false;
   selected = -1;
   edit.value = edit.defaultValue = "";
   $("paper").textContent = "";
   list.replaceChildren();
 }
-let expiry;
+let expiry, skipped = false;
 function expire() {
   clearTimeout(expiry);
   if (stage !== "home") expiry = setTimeout(reset, 10 * 60 * 1000);
@@ -223,8 +224,8 @@ function preview() {
     "preview",
     tr("Check your photo", "Gaan jou foto na"),
     tr(
-      "Drag around the questions or read the whole page.",
-      "Sleep om die vrae of lees die hele bladsy.",
+      "Drag around a printed maths question. For handwriting, type it below.",
+      "Sleep om ’n gedrukte wiskundevraag. Tik handgeskrewe vrae hieronder.",
     ),
   );
   canvas.hidden = false;
@@ -260,6 +261,7 @@ function preview() {
     "",
     row,
   );
+  button(tr("Type from photo", "Tik vanaf foto"), () => openEdit(-1));
   exit();
 }
 function prepare() {
@@ -304,14 +306,34 @@ function scan() {
     worker.onmessage = (e) => {
       if (id !== job) return;
       stop();
-      items = segment(e.data || "");
-      if (!items.length) return failure();
+      if (e.data === null) return failure();
+      const lines = segment(e.data);
+      items = reviewable(lines);
+      skipped = items.length < lines.length;
+      if (!items.length) return unclear();
       choose();
     };
     worker.postMessage(data, [data.pixels.buffer]);
   } catch {
     failure();
   }
+}
+function unclear() {
+  list.replaceChildren();
+  page(
+    "unclear",
+    tr("Let’s try one question", "Kom ons probeer een vraag"),
+    tr(
+      "I couldn’t find a clear printed maths question. If it’s handwritten, type it here.",
+      "Ek kon nie ’n duidelike gedrukte wiskundevraag kry nie. Tik dit hier as dit met die hand geskryf is.",
+    ),
+  );
+  canvas.hidden = false;
+  canvas.style.touchAction = "auto";
+  button(tr("Type from photo", "Tik vanaf foto"), () => openEdit(-1), "gold");
+  button(tr("Crop one question", "Knip een vraag uit"), preview);
+  button(tr("Retake photo", "Neem weer ’n foto"), () => $("camera").click());
+  exit();
 }
 function choose() {
   page(
@@ -321,6 +343,10 @@ function choose() {
       "Choose a line to check or fix it.",
       "Kies ’n reël om dit na te gaan of reg te maak.",
     ),
+    skipped ? tr(
+      "Some lines were unclear or unsupported. You can type a missing question.",
+      "Party reëls was onduidelik of word nog nie ondersteun nie. Jy kan ’n vraag bytik.",
+    ) : "",
   );
   list.hidden = false;
   list.replaceChildren();
@@ -384,6 +410,7 @@ function openEdit(i, keep = false) {
     "gold",
   );
   if (items.length) button(tr("Other questions", "Ander vrae"), choose);
+  else if (original) button(tr("Back to photo", "Terug na foto"), preview);
   exit();
 }
 const labels = {
@@ -441,6 +468,7 @@ $("lang").onclick = () => {
   if (previous === "teacher") pickTeacher();
   else if (previous === "edit") openEdit(selected, true);
   else if (previous === "task") showTask();
+  else if (previous === "unclear") unclear();
   else if (previous === "choose") choose();
   else if (original) preview();
   else reset();

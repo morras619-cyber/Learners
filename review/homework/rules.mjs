@@ -31,22 +31,38 @@ export function segment(tsv) {
       last = word;
     }
   }
+  // Join only continuations that complete a known task. Never concatenate
+  // unrelated prose, ingredients or a page of low-confidence fragments.
   const result = [];
-  for (const item of items) {
-    const prev = result.at(-1);
-    if (
-      prev &&
-      !marker.test(item.text) &&
-      /[a-z]{2}/i.test(prev.text) &&
-      !/[?=:]$/.test(prev.text) &&
-      /[a-z]{2}/i.test(item.text) &&
-      !/^(calculate|bereken|find|bepaal)\b/i.test(item.text)
-    ) {
-      prev.text += " " + item.text;
-      prev.low ||= item.low;
-    } else result.push(item);
+  for (let i = 0; i < items.length; i++) {
+    const first = items[i];
+    let text = first.text, low = first.low;
+    if (!interpret(text) && /[a-z]{2}/i.test(text)) {
+      for (let j = i + 1; j < Math.min(items.length, i + 3); j++) {
+        const next = items[j];
+        if (marker.test(next.text) || interpret(next.text)) break;
+        text += " " + next.text;
+        low ||= next.low;
+        if (interpret(text)) {
+          i = j;
+          break;
+        }
+      }
+    }
+    result.push(text !== first.text && interpret(text) ? { text, low } : first);
   }
   return result;
+}
+
+// Recognition, task eligibility and learner confirmation are separate.
+export function reviewable(lines) {
+  const numbered = lines.some(({ text }) => /^\d{1,3}\.\s/.test(text));
+  const accepted = lines.filter(({ text }) =>
+    !(numbered && /^\d{1,3}\.\d/.test(text)) && interpret(text)
+  );
+  // A single accidental calculation in a badly garbled page is unsafe.
+  if (accepted.every(x => x.low) && accepted.length * 2 < lines.length) return [];
+  return accepted;
 }
 export function interpret(raw) {
   if (raw.length > 350) return null;

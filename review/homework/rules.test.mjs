@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { interpret, segment } from "./rules.mjs";
+import { interpret, segment, reviewable } from "./rules.mjs";
 const cases = [
   ["1. Calculate 4 + 12", "add"],
   ["Bereken 12,3 - 4,5", "sub"],
@@ -57,3 +57,16 @@ console.log(
   reject.length,
   "abstentions passed",
 );
+
+const fakeScan = (...lines) =>
+  segment(lines.map((s,i)=>[5,1,1,1,i,1,0,0,100,30,30,s].join("\t")).join("\n"));
+const prose = fakeScan("3 bags of rice", "2 large pears", "Stir the mixture", "Wait 1-3 min");
+assert.equal(prose.length, 4);
+assert.deepEqual(reviewable(prose), []);
+assert.deepEqual(reviewable([...prose, { text: "1-3", low: true }]), []);
+assert.deepEqual(reviewable(fakeScan("V W A", "a - ]", "7 IE i ON", "2. Mix well")), []);
+assert.equal(reviewable(fakeScan("2 bags with 5 apples each.", "How many apples altogether?")).length, 1);
+assert.equal(reviewable(fakeScan("1.46 - 19", "2. 35 ÷ 5")).length, 1);
+assert.equal(reviewable(fakeScan("1.46 - 0.19")).length, 1);
+assert.equal(reviewable(fakeScan("2. 64 ÷ 8", "3.4%x6")).length, 1);
+console.log("Scan triage passed");

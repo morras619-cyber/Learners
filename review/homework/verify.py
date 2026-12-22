@@ -39,6 +39,8 @@ with sync_playwright() as p:
  t.route('https://offline.invalid/',lambda r:r.fulfill(path=root/'Homework.html'))
  t.goto('https://offline.invalid/')
  t.evaluate('document.fonts.ready')
+ # Observe raw segmentation in this synthetic harness only.
+ t.evaluate("window.raw=[];const keep=reviewable;reviewable=lines=>{window.raw=lines.map(x=>x.text);return keep(lines)};void 0")
  t.screenshot(path='dist/start.jpg')
  print(req)
  req.clear()
@@ -65,7 +67,9 @@ with sync_playwright() as p:
    if t.evaluate("stage")!="busy":break
    t.wait_for_timeout(70)
   assert t.evaluate("stage==='choose'"), i
-  rows=t.evaluate('items.map(x=>x.text)')
+  rows=t.evaluate('window.raw')
+  visible=t.evaluate('items.map(x=>x.text)')
+  assert len(visible)==len(rows)-(i in [5,8,9]),(i,visible)
   expected=lines
   if i==8:expected=['1. 6 + 2','2. 75 - 4','3. 4 × 6','4. 42 ÷ 7']
   if i==9:expected=[lines[0]+' '+lines[1],lines[2]]
@@ -88,6 +92,27 @@ with sync_playwright() as p:
    assert 'Breuk' in t.inner_text('#title') and '6' not in t.inner_text('#paper')
   t.evaluate('reset()')
   assert t.evaluate("items.length===0&&!canvas.width&&!original&&!edit.value&&!worker")
+ for lang,words in [('EN',['2 cups of rice','4 eggs','Mix in a bowl']),('AF',['2 koppies rys','4 eiers','Meng in ’n bak'])]:
+  if t.evaluate('af')!=(lang=='AF'):t.click('#lang')
+  t.evaluate('''words=>{
+    let c=document.createElement('canvas'),g=c.getContext('2d')
+    c.width=920;c.height=420;g.fillStyle='white';g.fillRect(0,0,c.width,c.height)
+    g.fillStyle='#222';g.font='42px Arial'
+    words.forEach((s,j)=>g.fillText(s,50,100+j*100))
+    original=c;preview();scan()
+  }''',words)
+  for _ in range(200):
+   if t.evaluate('stage')!='busy':break
+   t.wait_for_timeout(70)
+  assert t.evaluate("raw.length>0 && stage==='unclear' && !items.length && !list.childElementCount && !canvas.hidden")
+  t.screenshot(path='dist/recovery-'+lang+'.jpg',full_page=True)
+  t.click('#actions .gold')
+  assert t.evaluate("!edit.value && !canvas.hidden")
+  t.fill('#edit','4 + 8')
+  t.click('#actions .gold')
+  assert t.evaluate("stage==='task' && $('paper').textContent==='4 + 8'")
+  t.evaluate('reset()')
+ print('English and Afrikaans recipe recovery passed')
  t.set_input_files('#camera',bank/'EN-0.jpg')
  t.locator("#photo").wait_for()
  t.evaluate("crop=[40,50,980,180];scan();reset()")
