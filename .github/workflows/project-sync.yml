@@ -6,7 +6,8 @@
 #   run. Never pull requests, comments, pushes or schedules, so a fork or an outsider cannot
 #   start it.
 # - The built-in token gets no permissions. The project token lives only in the `project-sync`
-#   environment, which is limited to the default branch.
+#   environment, which only `integration` may use (the default
+#   branch, which is where issue-triggered runs come from).
 # - The checkout keeps no credentials. Issue text is never read; the script uses label names
 #   only to pick an existing board option.
 name: Project board sync
@@ -30,7 +31,7 @@ permissions: {}
 concurrency:
   # Several labels added at once give several events; each run reads the issue's current labels,
   # so only the newest run per issue needs to finish.
-  group: project-sync-${{ github.event.issue.number || 'all' }}
+  group: project-sync-${{ github.event.issue.number || inputs.issue || 'all' }}
   cancel-in-progress: true
 
 jobs:

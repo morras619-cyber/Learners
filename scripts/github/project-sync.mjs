@@ -88,6 +88,16 @@ export function planUpdates(wanted, fields) {
   return { updates, problems };
 }
 
+/**
+ * An issue with no board labels is left alone unless it is already on the board: then its last
+ * label was just removed, and Owner, Workstream and Priority must be cleared.
+ * @param {string[]} labelNames
+ * @param {boolean} onBoard
+ */
+export function needsSync(labelNames, onBoard) {
+  return onBoard || labelNames.some((n) => Object.keys(FAMILIES).some((p) => n.startsWith(p)));
+}
+
 // ---------- GitHub calls (not used by the tests) ----------
 
 async function graphql(token, query, variables) {
@@ -126,12 +136,10 @@ async function syncIssue(token, ctx, number, dryRun) {
   const issue = data.repository?.issue;
   if (!issue) return { number, skipped: "not an issue" };
   const labels = issue.labels.nodes.map((l) => l.name);
-  if (!labels.some((n) => Object.keys(FAMILIES).some((p) => n.startsWith(p)))) {
-    return { number, skipped: "no board labels" };
-  }
+  let itemId = issue.projectItems.nodes.find((n) => n.project.id === ctx.projectId)?.id;
+  if (!needsSync(labels, Boolean(itemId))) return { number, skipped: "no board labels" };
   const { wanted, problems: p1 } = desiredFields(labels);
   const { updates, problems: p2 } = planUpdates(wanted, ctx.fields);
-  let itemId = issue.projectItems.nodes.find((n) => n.project.id === ctx.projectId)?.id;
   if (dryRun) return { number, updates: updates.map((u) => u.field), problems: [...p1, ...p2] };
   if (!itemId) {
     const added = await graphql(

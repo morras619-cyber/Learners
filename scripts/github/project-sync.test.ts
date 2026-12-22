@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { desiredFields, normalise, planUpdates } from "./project-sync.mjs";
+import { desiredFields, needsSync, normalise, planUpdates } from "./project-sync.mjs";
 
 const opts = (...names: string[]) => names.map((name, i) => ({ id: `o${i}-${name}`, name }));
 const FIELDS = [
@@ -57,6 +57,22 @@ describe("project sync: labels decide the board fields", () => {
     expect(wanted.has("Status")).toBe(false);
     expect(wanted.get("Workstream")).toBeNull();
     expect(wanted.get("Priority")).toBeNull();
+  });
+
+  it("still clears the fields when the last board label is removed from an issue on the board", () => {
+    expect(needsSync(["bug"], true)).toBe(true);
+    expect(needsSync([], true)).toBe(true);
+    const { wanted } = desiredFields(["bug"]);
+    expect([...wanted.entries()]).toEqual([
+      ["Owner", null],
+      ["Workstream", null],
+      ["Priority", null],
+    ]);
+  });
+
+  it("leaves alone an issue that has no board labels and is not on the board", () => {
+    expect(needsSync(["bug"], false)).toBe(false);
+    expect(needsSync(["owner: Claude"], false)).toBe(true);
   });
 
   it("refuses to guess when an issue has two labels of one family", () => {
