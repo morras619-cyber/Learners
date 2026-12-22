@@ -660,3 +660,27 @@ they are next relied on.
 - How: `.github/workflows/project-sync.yml`, environment `project-sync`, one classic token with
   only the `project` scope, created and saved by the founder (`docs/founder/project-board.md`).
 - Limitations: no paid service; Claude never sees the token.
+
+### FD-0066 · Measured progress and status reporting on the board
+
+- Date: 22 December 2026 · Category: process · Status: Approved, starts after the first
+  integration milestone and a successful board sync (#40)
+- Decision: the proposal in issue #40 (22 December 2026) is approved, with four additions from the founder:
+  - Parent milestone completion is shown separately from progress inside a single assignment.
+  - Long-running tests or processes are flagged during active development against their expected
+    run times, without waiting for the three-day inactivity threshold.
+  - A reopened issue lowers its parent's progress again.
+  - The expanded sync workflow gets an independent review, especially its handling of issue text
+    that users can edit and of confidential information.
+- How:
+  - Parent completion is GitHub's own count of closed sub-issues. An issue is closed only when the
+    evidence for its "Done when" line is posted on it.
+  - Progress inside an assignment comes from its own checklist of verified steps.
+  - Each open issue has one status block: Now, Last meaningful update, Blocked by, Next action. The
+    existing sync copies it to the board.
+  - Test reports use the shard runner's results (#18).
+  - Claude, Astra and ChatGPT follow the same standard.
+- Limitations:
+  - The existing board and workflow only; no paid service.
+  - No confidential commercial details in public issues.
+  - Required checks are never dropped automatically.
