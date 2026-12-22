@@ -57,7 +57,8 @@ database); held items are in `data/approval/hold-list.json`.
 and `PIZZA_SHOP` by default in every environment, production included; each variable is only a
 kill switch (`=false`). Content shown is decided by approval status, never by these switches.
 Teaching scenes run wherever the engine runs (draft scenes only where drafts are allowed); the
-phone API no longer answers 404 in production; the Pizza Shop is in every EAS build profile. Kept
+phone API no longer answers 404 in production. The Pizza Shop stays out of store builds until its
+webview dependency and real payload are packaged and tested. Kept
 refused in production: draft content, the next-engine shadow, `TEST_ENVIRONMENT` and the day
 shift (also on Vercel), in-memory email. Launch steps and the four migrations not yet on any
 hosted database: [production readiness](docs/release/production-readiness.md). Nothing deployed.

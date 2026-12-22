@@ -161,7 +161,8 @@ jobs:
         run: |
           set -euo pipefail
           npm ci
-          # Every learner sees the Pizza Shop in Wraggies World, store builds included (mobile/eas.json).
+          # Every test learner sees the Pizza Shop in Wraggies World. Store builds leave it out until the
+          # webview dependency and the real payload are packaged and tested (production-readiness.md).
           # The audited game file is checked by its fingerprint.
           npx expo install react-native-webview --npm
           python3 ../scripts/prepare-pizza-preview.py
@@ -183,7 +184,7 @@ jobs:
           set -euo pipefail
           export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
           export EXPO_PACKAGER_PROXY_URL="$METRO_URL"
-          # Production mode, as learners would run it (same Pizza Shop setting as the store build).
+          # Production mode, as learners would run it; the Pizza Shop is the one part store builds lack.
           nohup npx expo start --go --no-dev --minify --port 8081 > /tmp/expo.log 2>&1 &
           pid=$!
           echo "EXPO_PID=$pid" >> "$GITHUB_ENV"

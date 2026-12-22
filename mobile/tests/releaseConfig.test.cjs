@@ -55,10 +55,11 @@ test("build profiles: development, preview and production; no secrets or account
   assert.equal(eas.build.production.env.EXPO_PUBLIC_PREVIEW_TOOLS, "0");
   assert.equal(eas.build.preview.env.EXPO_PUBLIC_PREVIEW_TOOLS, "0");
   assert.equal(eas.build.production.distribution, "store");
-  // One application (founder directive, 22 December 2026): the Pizza Shop is in every build,
-  // store builds included; the server's PIZZA_SHOP switch remains the kill switch.
+  // The Pizza Shop needs react-native-webview and the real game payload, which only the private
+  // test-environment workflow installs. Until both are packaged and tested, no EAS build (and
+  // above all no store build) turns it on (docs/release/production-readiness.md).
   for (const profile of ["development", "preview", "production"])
-    assert.equal(eas.build[profile].env.EXPO_PUBLIC_PIZZA_SHOP, "1", profile);
+    assert.equal(eas.build[profile].env.EXPO_PUBLIC_PIZZA_SHOP, undefined, profile);
 });
 
 test("the large unused source pictures stay out of the app bundle", () => {

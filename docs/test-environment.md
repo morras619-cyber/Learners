@@ -179,8 +179,8 @@ the opening time plus about 3 minutes of setup.
 ## Pizza Shop for every learner (founder, 18 December 2026)
 
 In this test environment every learner sees the Pizza Shop in Learners World (flag `EXPO_PUBLIC_PIZZA_SHOP=1`,
-set in `test-environment.yml` and, since 22 December 2026, in every `mobile/eas.json` build profile). A new child's welcome opens it straight after the first questions when the
+set only in `test-environment.yml`, which also installs the webview and the game payload). A new child's welcome opens it straight after the first questions when the
 topic they got most wrong is maths; for other subjects the welcome opens practice puzzles as before. Closing the
 Pizza Shop returns the child to the welcome's look around. It is still the playtest: it gives no rewards and
-records nothing. (Superseded 22 December 2026: store builds include it too.) Earlier: production builds set neither flag, so the Pizza Shop stayed out of them until its review items
+records nothing. Production builds set neither flag, so the Pizza Shop stays out of them until the webview dependency and the real payload are packaged and tested, and its review items
 are cleared and the founder approves.

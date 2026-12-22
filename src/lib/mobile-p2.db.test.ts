@@ -492,6 +492,20 @@ describe("phone check-ups", () => {
     expect((await stepsRoute(get("x".repeat(43)), tp(skill.topicId))).status).toBe(401);
   });
 
+  it("in production with drafts off (the real setting), unapproved content is never offered", async () => {
+    const kid = await phoneChild();
+    const skill = await fractions();
+    state.production = true;
+    state.engine = true;
+    state.allowDraft = false;
+    // The test database has no founder approval applied: the check-up content is still draft.
+    expect((await stepsRoute(get(kid.token), tp(skill.topicId))).status).toBe(404);
+    expect((await checkupStart(post(kid.token, { topicId: skill.topicId }))).status).toBe(404);
+    expect((await lessonRoute(get(kid.token), kp(skill.id))).status).toBe(404);
+    expect(await db.practiceSession.count({ where: { learnerProfileId: kid.childId } })).toBe(0);
+    expect(await db.skillJourney.count({ where: { learnerProfileId: kid.childId } })).toBe(0);
+  });
+
   it("Afrikaans children get Afrikaans names; drafts off offers nothing", async () => {
     const kid = await phoneChild("af");
     const skill = await fractions();

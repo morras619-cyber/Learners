@@ -265,7 +265,8 @@ export async function journeyCards(
   }
   // Decision 268: a general skill-gap journey (no confirmed mix-up) for each skill where the
   // check-up demonstrated a gap and no mix-up on it is likely (journeyStartCheck). Only where
-  // engine v4.4 is used (draft content allowed); elsewhere journeyStartCheck refuses at once.
+  // engine v4.4 or later is used (RETEACH_V44 or TEACHING_V45 on, the default); under v4.3
+  // journeyStartCheck refuses at once.
   for (const s of skills) {
     const gap = rows.filter((r) => r.skillId === s.id && r.basis === "skill_gap");
     const open = gap.find((r) => r.open);

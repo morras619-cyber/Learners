@@ -474,7 +474,7 @@ export async function journeyStartCheck(
   if (mixUp === null && !rules.reteach)
     return no(
       new EngineOffError(
-        "General skill-gap teaching (engine v4.4) is used only where draft content is allowed and RETEACH_V44 is on.",
+        "General skill-gap teaching needs engine v4.4 or later (RETEACH_V44 or TEACHING_V45 is switched off).",
       ),
     );
   const blocked = pack.blocked(skillCode, mixUp);
