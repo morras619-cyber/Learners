@@ -12,11 +12,13 @@ import {
   checkResult,
   chooseCheck,
   separates,
+  shouldAskCheckupReason,
   shouldAskReason,
   suspicion,
   whyHard,
   withinLimit,
   type CheckInstance,
+  type CheckupReasonFacts,
   type IdeaCheck,
   type ReasonAskFacts,
   type ReasonRecord,
@@ -467,5 +469,78 @@ describe("limits per session (founder decision 3)", () => {
     expect(withinLimit("ideaChecks", 2)).toBe(false);
     expect(withinLimit("teaching", 0)).toBe(true);
     expect(withinLimit("teaching", 1)).toBe(false);
+  });
+});
+
+describe("decision 271: 'How did you choose your answer?' in check-ups", () => {
+  const base: CheckupReasonFacts = {
+    activity: "checkup",
+    flagged: true,
+    followUp: false,
+    laterRecheck: false,
+    laterSameSkill: false,
+    notSure: false,
+    askedThisSession: 0,
+    askedLastQuestion: false,
+  };
+  const ask = (more: Partial<CheckupReasonFacts>) => shouldAskCheckupReason({ ...base, ...more });
+
+  it("asks only after a flagged check-up question", () => {
+    expect(ask({})).toEqual({ ask: true, because: "flagged_question" });
+    expect(ask({ flagged: false })).toEqual({ ask: false, because: "not_flagged" });
+  });
+
+  it("never in journeys, practice or any independent check", () => {
+    for (const activity of [
+      "journey",
+      "guided",
+      "independent",
+      "retest",
+      "lesson",
+      "after-explain",
+      "verify",
+      "memory",
+      "transfer",
+      "earlier-check",
+      "lesson-check",
+      "check",
+      "extra",
+    ])
+      expect(ask({ activity }), activity).toEqual({ ask: false, because: "not_a_checkup" });
+  });
+
+  it("never on a follow-up (earlier-grade or second look) or the later re-check (memory)", () => {
+    expect(ask({ followUp: true }).because).toBe("follow_up");
+    expect(ask({ laterRecheck: true }).because).toBe("later_recheck");
+  });
+
+  it("only on a skill's last question, so the reason cannot prime a later one (review F1)", () => {
+    expect(ask({ laterSameSkill: true })).toEqual({ ask: false, because: "same_skill_later" });
+  });
+
+  it("not after 'I'm not sure yet', at most twice per session, never twice in a row", () => {
+    expect(ask({ notSure: true }).because).toBe("said_not_sure");
+    expect(ask({ askedThisSession: SESSION_LIMITS.reasons - 1 }).ask).toBe(true);
+    expect(ask({ askedThisSession: SESSION_LIMITS.reasons }).because).toBe("session_limit");
+    expect(ask({ askedLastQuestion: true }).because).toBe("asked_just_before");
+  });
+
+  it("whether the answer was right is not even an input (check-ups show no marks)", () => {
+    // Extra fields are ignored: the same facts give the same answer, right or wrong.
+    const right = shouldAskCheckupReason({ ...base, correct: true } as CheckupReasonFacts);
+    const wrong = shouldAskCheckupReason({ ...base, correct: false } as CheckupReasonFacts);
+    expect(right).toEqual(wrong);
+  });
+
+  it("'I'm not sure' as a reason counts for nothing; 'I guessed' only in case D, as before", () => {
+    const answers = [calc(0, true), calc(1, true)];
+    const at = (d: number, chosen: ReasonRecord["chosen"]) => ({ at: day(d, 55), chosen });
+    const plain = whyHard(child(answers));
+    const notSure = [0, 0, 1].map((d) => at(d, "not_sure"));
+    expect(whyHard(child(answers, [], notSure))).toEqual(plain);
+    for (const c of [lindi(), sipho(), ayanda(), musa()])
+      expect(whyHard({ ...c, reasons: notSure })).toEqual(whyHard(c));
+    const guessed = [0, 0, 1].map((d) => at(d, "guessed"));
+    expect(whyHard(child(answers, [], guessed))).toMatchObject({ show: "unsure", route: "said" });
   });
 });

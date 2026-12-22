@@ -16,6 +16,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { audit } from "./audit";
 import { ChildNotFoundError, getChild } from "./learners";
+import { planReasons } from "@/learning/checkup-reasons";
 
 export const EXPORT_FORMAT_VERSION = 1;
 
@@ -315,6 +316,9 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       ...(x.kind === "lesson" && {
         explanation: (plan as { explanation?: number } | null)?.explanation ?? 1,
       }),
+      // Decision 271: the reasons the child chose in a check-up ("How did you choose your
+      // answer?"), by question number. Codes from a fixed list; never free text.
+      ...(x.kind === "checkup" && { reasonsChosen: planReasons(plan).reasons }),
     })),
     progress: mastery,
     xp,

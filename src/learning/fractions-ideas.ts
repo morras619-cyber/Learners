@@ -77,6 +77,18 @@ export const REASON_IDEAS = {
   worked_with_fraction_part: ["I4"],
   used_first_numbers_i_saw: ["I8"],
   guessed: [],
+  /**
+   * Founder decision 271 (22 December 2026): "I'm not sure", offered with the check-up reason
+   * question. Points to no idea and is counted by nothing (docs/open-questions.md).
+   */
+  not_sure: [],
+  /**
+   * Decision 271 review (F1): neutral check-up choices that describe what the child did without
+   * hinting which way is right. They point to no idea (observation only).
+   */
+  looked_at_top_numbers: [],
+  looked_at_bottom_numbers: [],
+  pictured_it: [],
   another_way: [],
 } as const satisfies Record<string, readonly Idea[]>;
 export type ReasonCode = keyof typeof REASON_IDEAS;

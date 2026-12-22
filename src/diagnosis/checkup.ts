@@ -47,6 +47,15 @@ import {
 } from "./generators";
 import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
+import { shouldAskCheckupReason } from "@/learning/why";
+import {
+  checkupReasonChoices,
+  planReasons,
+  reasonChoiceLabels,
+  reasonsShowable,
+  type ReasonChoice,
+} from "@/learning/checkup-reasons";
+import type { ReasonCode } from "@/learning/fractions-ideas";
 
 export const QUESTIONS_PER_SKILL = 2;
 export const MAX_FOLLOW_UPS = 4;
@@ -92,6 +101,12 @@ type DxPlan = {
   reusedForms?: true;
   /** Stage 49a: the open help step after a wrong first answer (server only). */
   pending?: DxPending;
+  /**
+   * Founder decision 271: check-up questions after which "How did you choose your answer?" was
+   * asked, and the reasons chosen (codes from a fixed list, never free text). Observation only.
+   */
+  reasonAsks?: number[];
+  reasons?: { index: number; code: ReasonCode }[];
 };
 
 /**
@@ -874,6 +889,11 @@ export type DxAnswerResult =
        * answer or worked step yet (the child has not finished with this question).
        */
       help: DxHelpView | null;
+      /**
+       * Founder decision 271: check-ups only, on a few flagged questions, whether the answer was
+       * right or wrong: "How did you choose your answer?" with these choices (and Skip).
+       */
+      reasonAsk?: { choices: ReasonChoice[] } | null;
     }
   | {
       ok: false;
@@ -890,7 +910,13 @@ export async function submitDx(
     notSure?: boolean;
     hintShown?: boolean;
   },
-  opts: { allowDraftContent: boolean; now?: Date; rng?: Rng },
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    rng?: Rng;
+    /** Decision 271: the screen can ask "How did you choose your answer?" (the web check-up). */
+    offerReason?: boolean;
+  },
 ): Promise<DxAnswerResult> {
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
@@ -957,6 +983,30 @@ export async function submitDx(
       }
     }
   }
+  // Decision 271: maybe ask why, AFTER the answer is marked. Right or wrong is not an input.
+  const reasonCodes =
+    opts.offerReason && reasonsShowable(opts.allowDraftContent) ? checkupReasonChoices(item) : null;
+  const asks = planReasons(plan).reasonAsks;
+  const reasonAsk =
+    reasonCodes &&
+    shouldAskCheckupReason({
+      activity: kind,
+      flagged: true,
+      followUp: !!item.followUp,
+      laterRecheck: !!item.laterRecheck,
+      // The check-up's own questions only: a follow-up is added only after a wrong answer, so
+      // counting it would make asking depend on right or wrong (and so give away the mark).
+      laterSameSkill: plan.items
+        .slice(input.index + 1)
+        .some((i) => !i.followUp && i.skillId === item.skillId),
+      notSure: !!input.notSure,
+      askedThisSession: asks.length,
+      askedLastQuestion: asks.includes(input.index - 1),
+    }).ask
+      ? { choices: reasonChoiceLabels(reasonCodes, plan.language) }
+      : null;
+  if (reasonAsk) plan.reasonAsks = [...asks, input.index];
+
   const finished = input.index === plan.items.length - 1;
 
   try {
@@ -1021,6 +1071,7 @@ export async function submitDx(
       ok: true,
       finished,
       help: null,
+      reasonAsk,
       feedback: showFeedback
         ? {
             correct,
@@ -1044,6 +1095,43 @@ export async function submitDx(
     }
     throw e;
   }
+}
+
+export type ReasonResult =
+  | { ok: true }
+  | { ok: false; reason: "not_found" | "not_asked" | "already_given" | "bad_choice" | "busy" };
+
+/**
+ * Founder decision 271: the child chose a reason for a check-up answer (or Skip: `code` null,
+ * nothing is stored). Only THIS child's check-up, only a question the check-up asked about,
+ * once, and only one of the choices offered. Observation only: the answer, its mark and every
+ * piece of evidence stay exactly as they were.
+ */
+export async function recordCheckupReason(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; code: string | null },
+): Promise<ReasonResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s || s.kind !== "checkup") return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const { reasonAsks, reasons } = planReasons(plan);
+  if (!reasonAsks.includes(input.index) || input.index >= s._count.attempts) {
+    return { ok: false, reason: "not_asked" };
+  }
+  if (reasons.some((r) => r.index === input.index)) return { ok: false, reason: "already_given" };
+  if (input.code === null) return { ok: true };
+  const item = plan.items[input.index];
+  const offered = item ? checkupReasonChoices(item) : null;
+  const code = offered?.find((c) => c === input.code);
+  if (!code) return { ok: false, reason: "bad_choice" };
+  plan.reasons = [...reasons, { index: input.index, code }];
+  // Only if no answer was saved meanwhile (an answer rewrites the plan too).
+  const saved = await db.practiceSession.updateMany({
+    where: { id: s.id, learnerProfileId: learnerId, questionCount: s.questionCount },
+    data: { plan: asJson(plan) },
+  });
+  return saved.count === 1 ? { ok: true } : { ok: false, reason: "busy" };
 }
 
 /** The topic content this child may see (for follow-ups and twins). */

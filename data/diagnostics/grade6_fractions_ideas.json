@@ -2109,6 +2109,22 @@
         "en": "I guessed.",
         "af": "Ek het geraai."
       },
+      "not_sure": {
+        "en": "I'm not sure.",
+        "af": "Ek is nie seker nie."
+      },
+      "looked_at_top_numbers": {
+        "en": "I looked at the top numbers.",
+        "af": "Ek het na die boonste getalle gekyk."
+      },
+      "looked_at_bottom_numbers": {
+        "en": "I looked at the bottom numbers.",
+        "af": "Ek het na die onderste getalle gekyk."
+      },
+      "pictured_it": {
+        "en": "I pictured it in my head.",
+        "af": "Ek het dit in my kop voorgestel."
+      },
       "another_way": {
         "en": "I worked it out another way.",
         "af": "Ek het dit op 'n ander manier uitgewerk."
@@ -2129,6 +2145,24 @@
       "of_amount": ["divided_by_bottom", "multiplied_by_bottom", "guessed", "another_way"],
       "percent": ["wrote_the_digits_as_percent", "counted_pieces", "guessed", "another_way"],
       "word_problem": ["used_first_numbers_i_saw", "guessed", "another_way"]
+    },
+    "checkup": {
+      "note": "Founder decision 271 (22 December 2026), draft for teacher review. The check-up question that may ask \"How did you choose your answer?\" (askReason): only compare-unit, a two-choice question where guessing is common, so the child's reason adds evidence. The choices describe what the child did without hinting which way is right. Asked whether the answer was right or wrong, only when no later question in the same check-up tests the same skill, at most twice per check-up, never on follow-up or re-check questions. A reason is only something the child said: it never changes the marking or counts as evidence.",
+      "items": [
+        {
+          "skill": "FR6-COMPARE",
+          "category": "conceptual",
+          "generator": "compare-unit",
+          "askReason": true,
+          "choices": [
+            "looked_at_top_numbers",
+            "looked_at_bottom_numbers",
+            "pictured_it",
+            "guessed",
+            "not_sure"
+          ]
+        }
+      ]
     }
   },
   "messages": {

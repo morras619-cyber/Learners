@@ -1592,6 +1592,17 @@ The choices shown for each kind of question:
 | I guessed.                                     | Ek het geraai.                                    |
 | I worked it out another way.                   | Ek het dit op 'n ander manier uitgewerk.          |
 
+**Check-ups: "How did you choose your answer?"** (decision 271)
+
+Founder decision 271 (22 December 2026), draft for teacher review. The check-up question that may ask "How did you choose your answer?" (askReason): only compare-unit, a two-choice question where guessing is common, so the child's reason adds evidence. The choices describe what the child did without hinting which way is right. Asked whether the answer was right or wrong, only when no later question in the same check-up tests the same skill, at most twice per check-up, never on follow-up or re-check questions. A reason is only something the child said: it never changes the marking or counts as evidence.
+
+| Question (skill, kind, form)            | Choices (English)                                                                                                           | Choices (Afrikaans)                                                                                                                                         |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR6-COMPARE, conceptual, `compare-unit` | I looked at the top numbers.<br>I looked at the bottom numbers.<br>I pictured it in my head.<br>I guessed.<br>I'm not sure. | Ek het na die boonste getalle gekyk.<br>Ek het na die onderste getalle gekyk.<br>Ek het dit in my kop voorgestel.<br>Ek het geraai.<br>Ek is nie seker nie. |
+
+- Not flagged after review: `of-whole` (FR6-OF) and `percent-equiv` (FR6-PERCENT): their wrong answers already show the mix-up, so a reason adds little and costs the child time.
+- **Teacher review:** the reason "I'm not sure." sits close to the check-up's existing "I'm not sure yet" button. Is the difference clear to a Grade 6 child, or should one be reworded?
+
 **Teacher's mark:** ☐ Agree ☐ Change ☐ Unsure. Notes: ______________________________
 
 ## 6. Messages
