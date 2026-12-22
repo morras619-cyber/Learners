@@ -73,7 +73,7 @@ export function JourneyCardItem({
           </button>
         </form>
       )}
-      {card.state === "wait" && card.pause !== "daily-limit" && (
+      {card.state === "wait" && !card.pause && (
         <form action={startExtraPracticeAction.bind(null, topicId, card.skillId)}>
           <button type="submit" className={BUTTON}>
             <IconTile tone="yellow">

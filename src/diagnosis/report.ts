@@ -421,6 +421,7 @@ export async function topicDiagnosis(
       days: new Set(checkupDays.map((c) => saDay(c.completedAt!))).size,
       unfinished: !!checkups.unfinishedId,
       doneToday: checkups.doneToday,
+      dailyLimit: checkups.dailyLimit,
     },
     skills: withLoop,
     overall: overallWord(targets),

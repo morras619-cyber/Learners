@@ -227,6 +227,7 @@ export function decisionWords(
   d: ParentDecision,
   name: string,
   answers: ParentJourneyInput["answers"],
+  language: "en" | "af" = "en",
 ): string {
   const ev = d.evidence.map((i) => answers[i]).filter(Boolean);
   const right = ev.filter((a) => a.correct).length;
@@ -279,7 +280,9 @@ export function decisionWords(
       // v4.5 (decision 275): the child said "not sure": nothing is known about the first
       // explanation yet, so nothing says it failed.
       if (d.note.startsWith("child unsure"))
-        return `${name} wasn't sure yet after the first explanation, which is fine. We don't know yet whether it helped; next time we'll also explain it a different way.`;
+        return language === "af"
+          ? `${name} was ná die eerste verduideliking nog nie seker nie, en dis reg so. Ons weet nog nie of dit gehelp het nie; volgende keer verduidelik ons dit ook op 'n ander manier.`
+          : `${name} wasn't sure yet after the first explanation, which is fine. We don't know yet whether it helped; next time we'll also explain it a different way.`;
       return d.note.startsWith("clearly confused")
         ? // Factual: explanation B comes at the next sitting, not "straight away" (review B3).
           `The first explanation wasn't working for ${name}, so we moved on to a different way of explaining it without waiting for more practice.`
@@ -325,6 +328,8 @@ export function journeyForParent(
   j: ParentJourneyInput,
   name: string,
   today: string,
+  /** The language of the same-day lines and the "not sure" line (the rest is English so far). */
+  language: "en" | "af" = "en",
 ): ParentJourneyView {
   const last = j.decisions.at(-1);
   const asked = [...j.decisions].reverse().find((d) => d.kind === "parent_suggested");
@@ -413,13 +418,13 @@ export function journeyForParent(
     label,
     status,
     next,
-    parentAsked: asked && !closed ? decisionWords(asked, name, j.answers) : null,
+    parentAsked: asked && !closed ? decisionWords(asked, name, j.answers, language) : null,
     practice,
     timeline: j.decisions.map((d) => ({
       on: fmtDay(d.decidedOn),
-      text: decisionWords(d, name, j.answers),
+      text: decisionWords(d, name, j.answers, language),
     })),
-    steps: sameDaySteps(j, name),
+    steps: sameDaySteps(j, name, language),
     seenElsewhere: j.observations.map(
       (o) =>
         `${fmtMoment(o.seenOn)}: this mix-up also showed while ${name} was working on another mix-up. Noted, but it doesn't change anything here.`,

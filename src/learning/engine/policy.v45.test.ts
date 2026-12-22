@@ -13,7 +13,7 @@ import { replay } from "./replay";
 import { visitToday } from "./sitting-rules";
 import type { JourneyOptions } from "./policy";
 import type { EngineEvent, EngineRequest, Purpose } from "./types";
-import { decisionWords, sameDaySteps } from "./parent-words";
+import { decisionWords, journeyForParent, sameDaySteps } from "./parent-words";
 
 const v45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
 type Ask = Extract<EngineRequest, { type: "ask" }>;
@@ -24,10 +24,14 @@ type Answer = (req: Ask, n: number, lesson: string | null) => boolean | "not-sur
 /** A keen child: every sitting the app would allow, up to the daily cap, then the next day. */
 function run(
   answer: Answer,
-  o: { band?: Band; code?: string | null; days?: number; perDay?: number } = {},
+  o: { band?: Band; code?: string | null; days?: number; perDay?: number; stepBack?: boolean } = {},
 ) {
   const code = o.code === undefined ? null : o.code;
-  const opts: JourneyOptions = { band: o.band ?? "foundation", stepBack: false, transferForms: [] };
+  const opts: JourneyOptions = {
+    band: o.band ?? "foundation",
+    stepBack: o.stepBack ?? false,
+    transferForms: [],
+  };
   const events: EngineEvent[] = [];
   const requests: EngineRequest[] = [];
   const counts = new Map<Purpose, number>();
@@ -219,7 +223,47 @@ describe("engine v4.5: teaching on the same day", () => {
   });
 });
 
+/** The most questions any one sitting asked (between two visits). */
+const mostPerSitting = (r: ReturnType<typeof run>) => {
+  let most = 0;
+  let n = 0;
+  for (const q of r.requests) {
+    if (q.type === "visit") n = 0;
+    else if (q.type === "ask") most = Math.max(most, ++n);
+  }
+  return most;
+};
+
+describe("v4.5: one sitting never asks more than sittingMax (the daily limit relies on it)", () => {
+  const children: Record<string, Answer> = {
+    right: () => true,
+    wrong: () => false,
+    unsure: () => "not-sure",
+    alternating: (_q, n) => n % 2 === 0,
+    "wrong after teaching": (q) => q.purpose !== "after-explain",
+  };
+  for (const band of ["foundation", "intermediate", "senior"] as const)
+    for (const [name, a] of Object.entries(children))
+      it(`${band}, ${name}`, () => {
+        expect(mostPerSitting(run(a, { band }))).toBeLessThanOrEqual(SAME_DAY_V45.sittingMax);
+      });
+});
+
 describe("v4.5 review fixes (22 December 2026)", () => {
+  it("unsure after A, B and the later day all wrong: the step back is still offered, no 'A and B have not worked'", () => {
+    const r = run(
+      (req, n, lesson) =>
+        req.purpose === "after-explain"
+          ? lesson === "A"
+            ? "not-sure"
+            : false
+          : req.purpose !== "earlier-check" && true,
+      { stepBack: true, days: 20 },
+    );
+    expect(r.requests.some((q) => q.type === "session" && q.kind === "step-back")).toBe(true);
+    for (const d of r.pos.trace.decisions) expect(d.note).not.toMatch(/A and B have not worked/);
+  });
+
   it("the parent is never told from answers straight after teaching only", () => {
     // Once a day: A on day 0, B on day 1, all wrong after each lesson.
     const r = run((req) => req.purpose !== "after-explain", { perDay: 1 });
@@ -249,44 +293,47 @@ describe("v4.5 review fixes (22 December 2026)", () => {
 });
 
 /** The parent's four lines, from a made-up journey's own record (as store.parentJourneys reads it). */
+function parentInput(
+  r: ReturnType<typeof run>,
+  observed: NonNullable<Parameters<typeof sameDaySteps>[0]["observed"]> = { answers: 4, right: 0 },
+): Parameters<typeof sameDaySteps>[0] {
+  const start = new Date("2027-03-01T00:00:00Z");
+  const at = (d: number) => new Date(start.getTime() + d * 86_400_000);
+  return {
+    mixUp: null,
+    basis: "skill_gap",
+    episode: 1,
+    phase: "explaining",
+    startedOn: start,
+    nextDueOn: null,
+    finished: !!r.pos.outcome,
+    rulesVersion: "v4.5",
+    observed,
+    lessons: r.pos.trace.steps.flatMap((s) => {
+      const m = /^taught explanation ([AB])$/.exec(s.what);
+      return m ? [{ day: s.day, method: m[1] as "A" | "B" }] : [];
+    }),
+    answers: r.pos.trace.answers,
+    observations: [],
+    decisions: r.pos.trace.decisions.map((d) => ({
+      kind: d.kind.replaceAll("-", "_") as never,
+      decidedOn: at(d.day),
+      evidence: d.evidence,
+      note: d.note,
+      laterCheck: d.check?.number ?? null,
+      mixUpShown: d.check?.mixUpShown ?? null,
+      practiceSessions: d.check?.practiceSessions ?? null,
+      day: d.day,
+    })),
+  };
+}
+
 function parentSteps(
   r: ReturnType<typeof run>,
   language: "en" | "af" = "en",
   observed: NonNullable<Parameters<typeof sameDaySteps>[0]["observed"]> = { answers: 4, right: 0 },
 ) {
-  const start = new Date("2027-03-01T00:00:00Z");
-  const at = (d: number) => new Date(start.getTime() + d * 86_400_000);
-  return sameDaySteps(
-    {
-      mixUp: null,
-      basis: "skill_gap",
-      episode: 1,
-      phase: "explaining",
-      startedOn: start,
-      nextDueOn: null,
-      finished: !!r.pos.outcome,
-      rulesVersion: "v4.5",
-      observed,
-      lessons: r.pos.trace.steps.flatMap((s) => {
-        const m = /^taught explanation ([AB])$/.exec(s.what);
-        return m ? [{ day: s.day, method: m[1] as "A" | "B" }] : [];
-      }),
-      answers: r.pos.trace.answers,
-      observations: [],
-      decisions: r.pos.trace.decisions.map((d) => ({
-        kind: d.kind.replaceAll("-", "_") as never,
-        decidedOn: at(d.day),
-        evidence: d.evidence,
-        note: d.note,
-        laterCheck: d.check?.number ?? null,
-        mixUpShown: d.check?.mixUpShown ?? null,
-        practiceSessions: d.check?.practiceSessions ?? null,
-        day: d.day,
-      })),
-    },
-    "Ana",
-    language,
-  )!;
+  return sameDaySteps(parentInput(r, observed), "Ana", language)!;
 }
 
 const BANNED = /struggl|master|fail|forgot|diagnos|proven|weak|behind|sukkel|bemeester|swak/i;
@@ -397,6 +444,19 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
     );
     expect(words).toMatch(/We don't know yet whether it helped/);
     expect(words).not.toMatch(/didn't help|wasn't working/);
+  });
+
+  it("an Afrikaans parent view uses the Afrikaans lines, the 'not sure' line included", () => {
+    const r = run(
+      (req, n, lesson) => (req.purpose === "after-explain" && lesson === "A" ? "not-sure" : true),
+      { days: 0 },
+    );
+    const af = journeyForParent(parentInput(r), "Ana", "2027-03-01", "af");
+    expect(af.steps!.observed).toMatch(/^Gesien op 1 Mar/);
+    expect(af.steps!.initial).toMatch(/nog nie seker nie/);
+    expect(af.timeline.map((t) => t.text).join(" ")).toMatch(/nog nie seker nie/);
+    const en = journeyForParent(parentInput(r), "Ana", "2027-03-01");
+    expect(en.steps!.observed).toMatch(/^Seen on 1 Mar/);
   });
 
   it("Afrikaans has the same four lines", () => {

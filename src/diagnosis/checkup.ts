@@ -522,9 +522,12 @@ export async function checkupStatus(db: Db, learnerId: string, topicId: string, 
   });
   const unfinished = sessions.find((s) => !s.completedAt);
   const finished = sessions.filter((s) => s.completedAt);
+  // v4.5: the child's daily question limit was reached (no new check-up today).
+  const left = unfinished ? null : await questionsLeftToday(db, learnerId, now);
   return {
     unfinishedId: unfinished?.id ?? null,
     doneToday: finished.some((s) => saDay(s.completedAt!) === saDay(now)),
+    dailyLimit: left !== null && left < 1,
     finishedCount: finished.length,
   };
 }
@@ -978,12 +981,22 @@ export async function submitDx(
     const C = SAME_DAY_V45.checkup;
     const band = bandOf(who?.gradeNumber ?? 4);
     const mine = plan.items.filter((i) => i.followUp && (i.forSkill ?? i.skillId) === origin);
+    // Skills already answered right in this check-up (and never wrong) need no reserve.
+    const answered = await db.attempt.findMany({
+      where: { practiceSessionId: s.id },
+      select: { skillId: true, isCorrect: true },
+    });
+    const allRight = (id: string) => {
+      const mineA = answered.filter((x) => x.skillId === id);
+      return mineA.length > 0 && mineA.every((x) => x.isCorrect);
+    };
     const later = new Set(
       plan.items
         .slice(input.index + 1)
         .filter((i) => !i.followUp && i.skillId !== origin)
         .map((i) => i.skillId)
-        .filter((id) => !plan.items.some((f) => f.followUp && f.forSkill === id)),
+        .filter((id) => !plan.items.some((f) => f.followUp && f.forSkill === id))
+        .filter((id) => !allRight(id)),
     );
     // ...and never past the daily question limit (this answer is not saved yet).
     const left = await questionsLeftToday(db, learnerId, now);

@@ -588,14 +588,15 @@ export function* journey(
   // the gap (and only if fewer than two step backs were given). Then, unless the step back
   // made the child ready to resume this skill, pause and tell the parent: never run on through the same
   // teaching. The reason names only what was actually tried.
-  // v4.5 (decision 275): an "unsure" round is not evidence that teaching failed, so it never
-  // leads to a pause: the child goes on to practice with help (the help ladder) instead.
-  if (V && S && !improvedAfterExplaining && unsure.size > 0)
-    log("a round ended with the child unsure: no pause; practice with help next");
-  else if (V && !improvedAfterExplaining) {
+  // v4.5 (decision 275): an "unsure" round is not evidence that teaching failed. The step back
+  // is still offered, but nothing claims "A and B have not worked" and it never leads to a
+  // pause: the child goes on to practice with help (the help ladder) instead.
+  if (V && !improvedAfterExplaining) {
     const before = stepBacks;
     const after = opts.stepBack && stepBacks < V.stepBack.max ? yield* stepBack("after-b") : null;
-    if (after !== "ready") {
+    if (after !== "ready" && S && unsure.size > 0)
+      log("a round ended with the child unsure: no pause; practice with help next");
+    else if (after !== "ready") {
       // Every route names only what actually happened in this journey.
       const why =
         after === "not-repaired" || (after === null && stepBackResult === "not-repaired")

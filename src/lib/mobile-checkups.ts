@@ -161,7 +161,8 @@ export async function childTopicSteps(
     showsDraft: d.showsDraft,
     checkup: {
       // Today's check-up is done: no button until tomorrow.
-      doneToday: d.checkups.doneToday && !d.checkups.unfinished,
+      // v4.5: at the daily question limit there is no check-up today either.
+      doneToday: (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished,
       unfinished: d.checkups.unfinished,
       firstTime: d.checkups.finished === 0 && !d.checkups.unfinished,
     },

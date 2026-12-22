@@ -1,9 +1,9 @@
 /**
  * TEACHING SITTINGS in the real app (I3; founder approval, 10 December 2026: "begin I3 child-
  * screen integration in the existing Learners app, using the approved architecture and the
- * existing parent/child account system"). Development and private preview only: everything
- * here refuses to run unless the TEACHING_ENGINE switch is on, and the switch cannot be on in
- * production (src/lib/config.ts).
+ * existing parent/child account system"). Everything here refuses to run unless config's
+ * TEACHING_ENGINE switch is on (src/lib/config.ts decides where); content runs only by its
+ * approval status, and the prototype banner shows whenever the content is not approved.
  *
  * A SITTING is one practice session (kind "journey") in one journey (decision 2: one journey per
  * sitting). It runs from an accepted visit until the engine next waits for a visit, or the journey
@@ -16,9 +16,10 @@
  *       the mix-up and the pack can teach it. Mix-ups the pack blocks keep the existing practice.
  *   F3  Right or wrong is shown only after practice questions. Questions that find out (after a
  *       lesson, checks alone, memory checks) say only "thanks"; they are never marked on screen.
- *   F5  One engine sitting a day in each journey: when the engine could not use a sitting for
- *       its next step, the child is told to come back tomorrow, or on the memory check's day
- *       (sitting-rules.ts). Founder decision after the I3 report: a keen child may then do EXTRA
+ *   F5  One engine sitting a day in each journey (v4.5: up to sameDay.sittingsPerDay, within the
+ *       daily question limit and not within the rest after a lesson): when the engine could not
+ *       use a sitting for its next step, the child is told to come back later, tomorrow, or on
+ *       the memory check's day (sitting-rules.ts). Founder decision after the I3 report: a keen child may then do EXTRA
  *       PRACTICE. An extra sitting is the app's own (right or wrong shown, help after a wrong
  *       try); the engine never sees its answers. It hears only that the child practised the
  *       skill that day ("elsewhere" events: practice history, never evidence), so extra practice
@@ -533,7 +534,6 @@ export async function startSitting(
       const plan: JPlan = {
         journeyId: row.id,
         language: toLanguage(learner.language),
-        // The pack's questions and skills are DRAFT, for teacher review: always the banner.
         // Draft content shows the prototype banner; approved content (founder approval) does not.
         showsDraft: content.showsDraft,
         day,
@@ -1004,6 +1004,8 @@ export async function startExtraPractice(
     (c) => c.skillId === skillId,
   );
   if (!card || card.state !== "wait") return { ok: false, reason: "not_available" };
+  // v4.5: no extra practice during the rest after a lesson, nor at the daily limit.
+  if (card.pause) return { ok: false, reason: "not_available" };
   // v4.5: extra practice is more questions: never past the daily limit.
   const left = await questionsLeftToday(db, learner.id, now);
   if (left !== null && left < ENGINE_RULES.extraPractice.questions)

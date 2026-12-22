@@ -58,9 +58,17 @@ session over after 10 (v4.4: after 9 questions on day 2). D2, D3 and Grade 6 fra
 - No practice or check within 6 hours of a lesson sitting (BRAIN_RULES.afterTeaching, read only).
 - Parent lines: real check-up dates, "not sure" counted apart, the lesson's date, "still fresh"
   only for a same-day check.
-- **Teacher review** (first guesses, data in `same-day-rules.ts`): a daily limit of **25**
-  questions (Grades 1-3) and **35** (Grades 4-7), check-ups included, then "carry on tomorrow";
-  check-up follow-ups at most 2/3/3 per skill and 6/8/8 in all; a sitting counts as up to 7.
+- At the daily limit the check-up panel says "carry on tomorrow" instead of its button; no
+  extra practice at the limit or during the rest after a lesson.
+- After an unsure round the step back is still offered; only the "A and B did not work" claim
+  and the pause are left out.
+- **Teacher review** (first guesses, data in `same-day-rules.ts`; open question 279): daily
+  limit **25** (Grades 1-3) and **35** (Grades 4-7), check-ups included; check-up follow-ups at
+  most 2/3/3 per skill and 6/8/8 in all, so the earlier-skill or mix-up probe comes after 3
+  (Foundation) or 4 wrong in a row; a sitting counts as up to 7 questions; the 6-hour rest;
+  whether "not sure" counts towards the "under half right" start rule; the unsure step back;
+  all Afrikaans wording. Parent screens are English today: the Afrikaans parent lines are
+  ready (`journeyForParent(..., "af")`) but not shown until parents can choose a language.
 
 ## Personas (same-day.db.test.ts, policy.v45.test.ts)
 

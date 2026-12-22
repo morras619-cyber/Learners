@@ -21,12 +21,14 @@ import {
   finishJourneyLesson,
   journeyCards,
   sittingView,
+  startExtraPractice,
   startSkillSitting,
   submitJourneyAnswer,
   submitJourneyHelp,
 } from "./sitting";
 import { parentJourneys } from "./store";
 import { questionsLeftToday } from "./daily-limit";
+import { topicDiagnosis } from "@/diagnosis/report";
 import { journeyForParent } from "./parent-words";
 import { wrongAnswer } from "../../../scripts/test-environment/journey-children";
 import { syntheticChildren, type Child } from "../../../scripts/test-environment/synthetic-child";
@@ -491,6 +493,8 @@ describe("v4.5 review fixes (22 December 2026)", () => {
     const after = await card(at(0, 910)); // 00:10, the next South African day
     expect(after.state).toBe("wait");
     expect(after.pause).toBe("rest");
+    // No extra practice during the rest either.
+    expect((await startExtraPractice(db, learner, skill.id, at(0, 910))).ok).toBe(false);
     expect((await startSkillSitting(db, learner, skill.id, at(0, 910))).ok).toBe(false);
     // Six hours after the lesson, practice is offered again.
     expect((await card(at(0, 890 + 6 * 60 + 5))).state).toBe("ready");
@@ -537,10 +541,44 @@ describe("v4.5 review fixes (22 December 2026)", () => {
     )!;
     expect(c.state).toBe("wait");
     expect(c.pause).toBe("daily-limit");
+    // The check-up panel shows "carry on tomorrow" instead of its button, and none starts.
+    const panel = await topicDiagnosis(db, learner, skill.topicId, {
+      allowDraftContent: true,
+      now: at(0, 5),
+    });
+    expect(panel!.checkups.dailyLimit).toBe(true);
+    const other = await startCheckup(db, learner, skill.topicId, {
+      allowDraftContent: true,
+      now: at(0, 5),
+    });
+    expect(other).toEqual({ ok: false, reason: "done_today" });
+    expect((await startExtraPractice(db, learner, skill.id, at(0, 5))).ok).toBe(false);
     // Tomorrow is a fresh day.
     expect(await questionsLeftToday(db, learner.id, at(1))).toBe(25);
     set(V44);
     expect(await questionsLeftToday(db, learner.id, at(0, 5))).toBeNull();
+  });
+
+  it("check-up: after the same-skill follow-ups, the earlier-skill probe is really asked", async () => {
+    set(V45);
+    const { learner } = await makeChild("probe@example.com", 2);
+    const skill = await skillRow("PV2-TENS");
+    const log: Log = [];
+    await checkup(
+      learner,
+      skill.topicId,
+      at(0),
+      gapChild("PV2-TENS", () => "right"),
+      log,
+      0,
+    );
+    // Foundation Phase: a wrong tens answer, two more tens questions wrong, then counting.
+    const asked = log.map((l) => l.what);
+    const firstProbe = asked.findIndex((w) => w.includes("CNT2-COUNT"));
+    expect(firstProbe).toBeGreaterThan(0);
+    expect(
+      asked.slice(0, firstProbe).filter((w) => /PV2-TENS .*: wrong/.test(w)).length,
+    ).toBeGreaterThanOrEqual(3);
   });
 
   it("'not sure' alone never starts a journey; one real wrong answer is needed", async () => {
