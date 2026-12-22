@@ -122,9 +122,14 @@ describe("Grade 6 fractions pack", () => {
   });
 
   it("covers only Grade 6 fraction skills; nothing else claims the engine", () => {
-    // D2 (22 December 2026): the Grade 6 decimals skill-gap pack, built and tested in
-    // grade6-decimals.test.ts. No other pack.
-    expect(PACKS.map((p) => p.key)).toEqual(["grade6-fractions", "grade6-decimals"]);
+    // D2, D3 and D1 (22 December 2026): the draft skill-gap packs, built and tested in
+    // grade6-decimals, grade7-operations and grade2-place-value .test.ts. No other pack.
+    expect(PACKS.map((p) => p.key)).toEqual([
+      "grade6-fractions",
+      "grade6-decimals",
+      "grade7-operations",
+      "grade2-place-value",
+    ]);
     expect(packFor("FR6-ADDSUB")).toBe(grade6Fractions);
     expect(packFor("FR5-ADDSUB")).toBeNull();
     expect(packFor("G6-T2-05-01")).toBeNull();

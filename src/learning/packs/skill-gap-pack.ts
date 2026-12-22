@@ -17,11 +17,17 @@
  *   - Transfer (decisions 270 and 273): only kinds TAGGED as a genuinely new mathematical
  *     application, which the journey's own teaching and checks never use. None: the transfer
  *     check is "not available yet", never "shown".
+ *   - A TYPED QUESTION IN EVERY CHECK (review B3): most kinds are 2 to 4 choice taps, so a child
+ *     who only guessed could reach "can do it alone". Where the skill has a typed (numeric) kind,
+ *     a "new" check or later-check question is typed whenever the last one of that purpose in
+ *     this sitting was not (so the first of each sitting, and at least every other one). The
+ *     engine's thresholds and scoring are unchanged: only the choice of question is.
  */
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
 import type { Purpose } from "@/learning/engine/types";
-import { isAnyGeneratorKey } from "@/diagnosis/registry";
+import { generateAny, isAnyGeneratorKey } from "@/diagnosis/registry";
+import { seededRng } from "@/practice/numbers";
 import { isRetiredForm } from "@/diagnosis/retired-forms";
 import { messagesFor } from "@/i18n";
 import {
@@ -156,6 +162,22 @@ export function skillGapPack(c: SkillGapConfig): SkillGapPack {
     return purpose === "transfer" ? transferKinds(skill) : gapKinds(skill);
   }
 
+  /** Whether a kind's answer is typed (a numeric question), not tapped. Fixed per kind. */
+  const typed = new Map<string, boolean>();
+  function isTyped(form: string): boolean {
+    let v = typed.get(form);
+    if (v === undefined) {
+      const it = file.items.find((i) => i.generator === form);
+      v =
+        !!it &&
+        isAnyGeneratorKey(form) &&
+        generateAny(form, it.params, seededRng(1), messagesFor("en")).type === "numeric";
+      typed.set(form, v);
+    }
+    return v;
+  }
+  const EVIDENCE: readonly Purpose[] = ["check", "later-check"];
+
   return {
     key: c.key,
     label: c.label,
@@ -178,12 +200,25 @@ export function skillGapPack(c: SkillGapConfig): SkillGapPack {
         : `${c.key} teaches skill gaps only: no mix-up (${code}) is taught by this pack.`,
     choose: ({ language, skill, stepBackSkill, ...rest }) => {
       if (rest.code !== null) throw new Error(`${c.key} has no mix-up journeys`);
-      return chooseQuestion({
+      const { purpose, kind } = rest.request;
+      const input = {
         ...rest,
-        pool: poolFor(skill, rest.request.purpose, stepBackSkill),
+        pool: poolFor(skill, purpose, stepBackSkill),
         messages: messagesFor(language),
         items: file.items,
-      });
+      };
+      if (EVIDENCE.includes(purpose) && kind === "new") {
+        const kinds = input.pool.kinds.filter((k) => isTyped(k.form));
+        const last = [...rest.asked].reverse().find((a) => a.purpose === purpose);
+        if (kinds.length && !(last && isTyped(last.form))) {
+          try {
+            return chooseQuestion({ ...input, pool: { ...input.pool, kinds } });
+          } catch {
+            // No fresh typed question left: any kind of the skill (never a repeat).
+          }
+        }
+      }
+      return chooseQuestion(input);
     },
     seenKey: (prompt: string, answer: string) => seenKey(prompt, answer),
     answer: (q, raw) => engineAnswer(q as ChosenQuestion, raw),

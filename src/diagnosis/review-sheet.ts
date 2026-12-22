@@ -28,6 +28,10 @@ function picture(v: LessonStep["visual"]): string {
       return `Place-value chart: ${v.numbers.join(" and ")}${v.highlightPlace === undefined ? "" : `, ${v.highlightPlace === 1 ? "tens" : "units"} marked`}`;
     case "decimalBars":
       return `Bars of the same whole: ${v.bars.map((b) => b.label).join("; ")}`;
+    case "bundles":
+      return `${v.tens} bundles of ten sticks and ${v.ones} loose sticks`;
+    case "numberLine":
+      return `Number line: ${v.numbers.join(", ")} (jumps of ${v.step})`;
   }
 }
 

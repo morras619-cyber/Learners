@@ -78,7 +78,7 @@ export const REUSE_AFTER_DAYS = 28;
 export const REUSABLE: readonly Purpose[] = ["practice", "extra-practice"];
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-type Key = { form: string; key: string };
+type Key = { form: string; key: string; purpose?: Purpose };
 
 /**
  * A fresh question if there is one. Otherwise, for teaching purposes only, a question the child

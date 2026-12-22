@@ -136,6 +136,10 @@ export const DIAGNOSTIC_FILES = [
   "data/diagnostics/grade6_fractions.json",
   // D2, Grade 6 decimal fractions (draft; skill-gap teaching only, local and preview).
   "data/diagnostics/grade6_decimals.json",
+  // D3, Grade 7 calculations in the right order (draft; skill-gap teaching only).
+  "data/diagnostics/grade7_operations.json",
+  // D1, Grade 2 tens and ones (draft; skill-gap teaching only).
+  "data/diagnostics/grade2_place_value.json",
 ];
 /** Hand-written tap questions, one file per subject and grade (Stage 25; all draft). */
 export const QUESTION_DIR = "data/questions";

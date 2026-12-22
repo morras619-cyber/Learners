@@ -608,7 +608,10 @@ function choose(
       language: plan.language,
     },
     earlier: ctx.asked,
-    now: [...plan.items.map((i) => ({ form: i.generatorKey, key: i.key })), ...plan.shownKeys],
+    now: [
+      ...plan.items.map((i) => ({ form: i.generatorKey, key: i.key, purpose: i.purpose })),
+      ...plan.shownKeys,
+    ],
     seen: ctx.avoid,
     today: plan.day,
     at: ctx.now,

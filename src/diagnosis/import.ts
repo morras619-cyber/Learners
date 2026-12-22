@@ -79,7 +79,30 @@ const PlaceValue = z.object({
   numbers: z.array(z.number().int().min(0).max(100)).min(1).max(3),
   highlightPlace: z.union([z.literal(0), z.literal(1)]).optional(),
 });
-const Visual = z.union([Strips, Dots, HundredGrid, Pie, DecimalBars, PlaceValue]);
+/** Bundles of ten sticks and loose sticks (D1 lessons: making tens), the practice picture. */
+const Bundles = z.object({
+  kind: z.literal("bundles"),
+  tens: z.number().int().min(0).max(5),
+  ones: z.number().int().min(0).max(25),
+});
+/** Jumps along a number line (D1 lesson B: big jumps of ten), the practice picture: at most 5
+ * numbers, so it fits a phone. */
+const NumberLine = z.object({
+  kind: z.literal("numberLine"),
+  numbers: z.array(z.number().int().min(0).max(100)).min(2).max(5),
+  step: z.number().int().min(1).max(10),
+  forwards: z.literal(true),
+});
+const Visual = z.union([
+  Strips,
+  Dots,
+  HundredGrid,
+  Pie,
+  DecimalBars,
+  PlaceValue,
+  Bundles,
+  NumberLine,
+]);
 
 export const LessonStepSchema = z.object({
   text: z.string().min(5).max(400),

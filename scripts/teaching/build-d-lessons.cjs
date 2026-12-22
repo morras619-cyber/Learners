@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Builds the lesson rows of data/diagnostics/grade6_decimals.json (D2, DRAFT):
+ * Builds the lesson rows of the demonstration check-up files (all DRAFT): D2 below, then D3
+ * (data/diagnostics/grade7_operations.json) and D1 (data/diagnostics/grade2_place_value.json),
+ * see buildD3 and buildD1. D2, data/diagnostics/grade6_decimals.json:
  *
  *   lesson A (hundredths grid, MIF3 D2 draft)           -> DEC6-COMPARE explanation 1
  *   lesson B (write as hundredths, compare like whole    -> DEC6-COMPARE explanation 2
@@ -25,8 +27,8 @@
  * Pictures: grid -> hundredGrid (coloured a column at a time); two grids or "a versus b" ->
  * decimalBars (the app's bars picture, the same whole for both); B -> placeValue.
  *
- *   node scripts/teaching/build-d-lessons.cjs          write the lesson rows
- *   node scripts/teaching/build-d-lessons.cjs --check  fail if the file is out of date
+ *   node scripts/teaching/build-d-lessons.cjs          write the lesson rows (all three files)
+ *   node scripts/teaching/build-d-lessons.cjs --check  fail if a file is out of date
  */
 const { execFileSync } = require("node:child_process");
 const { readFileSync, writeFileSync } = require("node:fs");
@@ -156,13 +158,13 @@ const LESSON_B = [
     pv([70, 72], 0),
   ],
   [
-    "With ones: 3,5 or 3,48? Both have 3 ones. Then 50 hundredths against 48: 3,5 is bigger.",
-    "Met ene: 3,5 of 3,48? Albei het 3 ene. Dan 50 honderdstes teen 48: 3,5 is groter.",
+    "With ones: 3,5 or 3,48? Both have 3 ones. Then 50 hundredths and 48 hundredths: 3,5 is bigger.",
+    "Met ene: 3,5 of 3,48? Albei het 3 ene. Dan 50 honderdstes en 48 honderdstes: 3,5 is groter.",
     pv([50, 48], 0),
   ],
   [
-    "The rule: write both with two decimal places, then compare the hundredths like whole numbers.",
-    "Die reël: skryf albei met twee desimale plekke, en vergelyk dan die honderdstes soos heelgetalle.",
+    "The rule: if the ones are the same, write both with two decimal places, then compare the hundredths like whole numbers.",
+    "Die reël: as die ene dieselfde is, skryf albei met twee desimale plekke, en vergelyk dan die honderdstes soos heelgetalle.",
   ],
 ];
 
@@ -187,17 +189,247 @@ function build() {
   return [...rows(A, "DEC6-COMPARE", 1), ...lessonB(), ...rows(C, "DEC6-TENTHS", 1)];
 }
 
-const file = JSON.parse(readFileSync(FILE, "utf8"));
-const lessonsNow = build();
-if (process.argv.includes("--check")) {
-  // Compared as data: the file itself is laid out by Prettier.
-  if (JSON.stringify(file.lessons) !== JSON.stringify(lessonsNow)) {
-    console.error(`${FILE} is out of date: run node scripts/teaching/build-d-lessons.cjs`);
-    process.exit(1);
-  }
-  console.log(`D2 lessons up to date (library revision ${REVISION}).`);
-} else {
-  writeFileSync(FILE, JSON.stringify({ ...file, lessons: lessonsNow }, null, 2) + "\n");
-  execFileSync("npx", ["prettier", "--write", FILE], { cwd: root, stdio: "ignore" });
-  console.log(`Wrote ${lessonsNow.length} D2 lesson rows (library revision ${REVISION}).`);
+// ---- D3 and D1: one shared way of turning a library frame into a lesson screen -------------
+
+/** A frame's words on a lesson screen: what the frame says, without "Tap ..." (nothing can be
+ * tapped on a lesson screen), then the frame's own result (`done`) or explanation (`reveal`). */
+function frameText(scene, lang) {
+  const d = scene.do;
+  const say = scene.say[lang];
+  const told = say
+    .split(/(?<=[.!?])\s+/)
+    .filter((x) => !/^(Tap|Tik)\b/.test(x))
+    .join(" ");
+  if (d.kind === "ask") return `${say} ${d.reveal[lang]}`;
+  if (d.kind === "tapDigits") return `${d.tens[lang]} ${d.ones[lang]} ${d.done[lang]}`;
+  if (d.done) return told ? `${told} ${d.done[lang]}` : d.done[lang];
+  return say;
 }
+
+function libraryRows(lesson, skill, explanation, opts) {
+  const frames = lesson.scenes.filter((s) => s.phase === "show" || s.phase === "together");
+  return ["en", "af"].map((language) => ({
+    skill,
+    language,
+    explanation,
+    steps: frames.map((scene) => {
+      const own = opts.words[`${lesson.lessonId}/${scene.id}`];
+      const text = opts.say(own ? own[language] : frameText(scene, language), language);
+      const visual = opts.picture(scene);
+      return visual ? { text, visual } : { text };
+    }),
+  }));
+}
+
+function writeOrCheck(name, file, lessonsNow, revision) {
+  const data = JSON.parse(readFileSync(file, "utf8"));
+  if (process.argv.includes("--check")) {
+    // Compared as data: the file itself is laid out by Prettier.
+    if (JSON.stringify(data.lessons) !== JSON.stringify(lessonsNow)) {
+      console.error(`${file} is out of date: run node scripts/teaching/build-d-lessons.cjs`);
+      process.exit(1);
+    }
+    console.log(`${name} lessons up to date (library revision ${revision}).`);
+  } else {
+    writeFileSync(file, JSON.stringify({ ...data, lessons: lessonsNow }, null, 2) + "\n");
+    execFileSync("npx", ["prettier", "--write", file], { cwd: root, stdio: "ignore" });
+    console.log(`Wrote ${lessonsNow.length} ${name} lesson rows (library revision ${revision}).`);
+  }
+}
+
+/**
+ * D3, Grade 7 calculations (WN-004 in the MIF3 D3 draft, d3-operations.cjs):
+ *
+ *   lesson A (a money story: packets are one amount)   -> OPS7-ORDER explanation 1
+ *   lesson B (terms: split at + and −, work each term)  -> OPS7-ORDER explanation 2
+ *
+ * Pictures: the library's packets (R18 and 6 packets of R4) -> rows of dots, one row a packet
+ * (the app's dots picture). The written calculation (lesson B's own representation) is the
+ * screen's text: there is no calculation picture in the app. Lesson G ("brackets show what
+ * belongs together") and the WN-001 and WN-003 lessons are not used yet (see the data file note).
+ */
+// A lesson screen has no calculation picture, so every screen that talks about a calculation,
+// its terms or "left to right" writes the calculation itself (review B1, B2).
+const D3_WORDS = {
+  "LESSON-WN-004-A/not-story": {
+    en: "(18 + 6) × 4 is 18 × 4 + 6 × 4: your R18 is multiplied by 4 too. Not our story.",
+    af: "(18 + 6) × 4 is 18 × 4 + 6 × 4: jou R18 word ook met 4 vermenigvuldig. Nie ons storie nie.",
+  },
+  "LESSON-WN-004-A/rule": {
+    en: "× and ÷ make one amount, as in 18 + (6 × 4). Work them out first.",
+    af: "× en ÷ maak een bedrag, soos in 18 + (6 × 4). Werk hulle eerste uit.",
+  },
+  "LESSON-WN-004-A/only-add": {
+    en: "Only + and −, as in 26 − 8 + 5? Work left to right: 26 − 8 = 18, then 18 + 5 = 23.",
+    af: "Net + en −, soos in 26 − 8 + 5? Werk van links na regs: 26 − 8 = 18, dan 18 + 5 = 23.",
+  },
+  "LESSON-WN-004-A/match": {
+    en: "Which calculation tells this story: (15 + 3) × 7 or 15 + 3 × 7? It is 15 + 3 × 7: 3 packets of R7 make R21. R15 + R21 = R36.",
+    af: "Watter berekening vertel hierdie storie: (15 + 3) × 7 of 15 + 3 × 7? Dit is 15 + 3 × 7: 3 pakkies van R7 maak R21. R15 + R21 = R36.",
+  },
+  "LESSON-WN-004-B/split": {
+    en: "+ and − split 18 + 6 × 4 into terms.",
+    af: "+ en − verdeel 18 + 6 × 4 in terme.",
+  },
+  "LESSON-WN-004-B/more-terms": {
+    en: "Two terms: 5 × 3 + 20 ÷ 4. Work each one.",
+    af: "Twee terme: 5 × 3 + 20 ÷ 4. Werk elkeen uit.",
+  },
+  "LESSON-WN-004-B/more-sum": {
+    en: "5 × 3 is 15. 20 ÷ 4 is 5. Together 20.",
+    af: "5 × 3 is 15. 20 ÷ 4 is 5. Saam 20.",
+  },
+  "LESSON-WN-004-B/plain": {
+    en: "When only + and − are left, go left to right: 25 − 7 + 3. 25 − 7 = 18, then 18 + 3 = 21.",
+    af: "As net + en − oorbly, werk van links na regs: 25 − 7 + 3. 25 − 7 = 18, dan 18 + 3 = 21.",
+  },
+  "LESSON-WN-004-B/first": {
+    en: "What is worked out first in 50 − 6 × 7? − splits it into 50 and 6 × 7. So 6 × 7 is worked out first.",
+    af: "Wat word eerste uitgewerk in 50 − 6 × 7? − verdeel dit in 50 en 6 × 7. Dus word 6 × 7 eerste uitgewerk.",
+  },
+  "LESSON-WN-004-B/tap-terms": {
+    en: "Work out each term of 7 × 3 + 2 × 9. The terms are 21 and 18: together 39.",
+    af: "Werk elke term van 7 × 3 + 2 × 9 uit. Die terme is 21 en 18: saam 39.",
+  },
+};
+function buildD3() {
+  const { lessons: d3, REVISION: rev } = require(join(lib, "d3-operations.cjs"));
+  const [A, B] = d3();
+  if (`${A.lessonId},${B.lessonId}` !== "LESSON-WN-004-A,LESSON-WN-004-B")
+    throw new Error(`unexpected D3 lessons: ${A.lessonId},${B.lessonId}`);
+  const opts = {
+    words: D3_WORDS,
+    say: (t) => t,
+    picture: (scene) => {
+      const show = scene.show;
+      if (show && show.kind === "packets")
+        return { kind: "dots", rows: show.groups, cols: show.each };
+      return undefined; // expr, onum: the calculation is in the text
+    },
+  };
+  return {
+    rows: [...libraryRows(A, "OPS7-ORDER", 1, opts), ...libraryRows(B, "OPS7-ORDER", 2, opts)],
+    rev,
+  };
+}
+
+/**
+ * D1, Grade 2 tens and ones (MIF3 D1 draft, d1-place-value.cjs):
+ *
+ *   lesson A (tens and ones with blocks)           -> PV2-TENS explanation 1
+ *   lesson B (big jumps and small jumps on a line)  -> PV2-TENS explanation 2
+ *   lesson C (count and say how many)               -> CNT2-COUNT explanation 1
+ *
+ * Pictures: the library's blocks and rods -> the app's bundles of ten sticks, so the words say
+ * "sticks" and "bundle" (stokkies, bondel); the number on the board -> a place-value chart; the
+ * number line -> the app's number line, at most 5 numbers so it fits a phone: the big jumps of
+ * ten, or (for the small jumps) one jump from the last ten to the number. LATER GRAPHICS ITEM:
+ * a number line with big and small jumps in one picture. C has no second lesson, so there is no
+ * step back yet (as D2).
+ */
+const D1_WORDS = {
+  "LESSON-PV-001-A/count": {
+    en: "Count the sticks: 10 sticks!",
+    af: "Tel die stokkies: 10 stokkies!",
+  },
+  // Lesson B's picture of the ones is ONE jump (from the last ten to the number), so the words
+  // say one jump of 6 (or 8) ones, never "6 small jumps" (review N2).
+  "LESSON-PV-001-B/small": {
+    en: "Now one jump of 6 ones. We are on 46!",
+    af: "Nou een sprong van 6 ene. Ons is by 46!",
+  },
+  "LESSON-PV-001-B/to-28": {
+    en: "Let's jump to 28 together: 10, 20, then one jump of 8 ones. We are on 28!",
+    af: "Kom ons spring saam na 28: 10, 20, dan een sprong van 8 ene. Ons is by 28!",
+  },
+  "LESSON-PV-001-B/how-many-big": {
+    en: "How many big jumps to 28? The 2 in 28 stands for 2 tens: 2 big jumps. 10, 20.",
+    af: "Hoeveel groot spronge tot by 28? Die 2 in 28 staan vir 2 tiene: 2 groot spronge. 10, 20.",
+  },
+  "LESSON-PV-001-B/how-many-small": {
+    en: "How many ones from 20 to 28? One jump of 8 ones. The 8 in 28 stands for 8 ones.",
+    af: "Hoeveel ene van 20 tot by 28? Een sprong van 8 ene. Die 8 in 28 staan vir 8 ene.",
+  },
+  // Short sentences for a Grade 2 reader (review N5).
+  "LESSON-PV-001-A/make-tens": {
+    en: "Make tens from 23 sticks. 3 left over. 23 is 2 tens and 3 ones.",
+    af: "Maak tiene van 23 stokkies. 3 bly oor. 23 is 2 tiene en 3 ene.",
+  },
+  "LESSON-CNT-001-A/touch-10": {
+    en: "Count each stick: 10 sticks!",
+    af: "Tel elke stokkie: 10 stokkies!",
+  },
+};
+const STICKS = {
+  en: [
+    [/\bblocks\b/g, "sticks"],
+    [/\bblock\b/g, "stick"],
+  ],
+  af: [
+    [/\bblokkies\b/g, "stokkies"],
+    [/\bblokkie\b/g, "stokkie"],
+  ],
+};
+function d1Picture(scene) {
+  const d = scene.do;
+  const show = d.kind === "tapCount" && d.after ? d.after : scene.show;
+  if (!show) return undefined;
+  if (show.kind === "blocks") {
+    // Making tens: the picture shows the tens made.
+    if (d.kind === "makeTens")
+      return {
+        kind: "bundles",
+        tens: show.tens + Math.floor(show.loose / 10),
+        ones: show.loose % 10,
+      };
+    return { kind: "bundles", tens: show.tens, ones: show.loose };
+  }
+  if (show.kind === "digits") {
+    const n = Number(show.digits);
+    const place = show.light === "tens" ? 1 : show.light === "ones" ? 0 : undefined;
+    return {
+      kind: "placeValue",
+      numbers: [n],
+      ...(place === undefined ? {} : { highlightPlace: place }),
+    };
+  }
+  if (show.kind === "line") {
+    const tens = Array.from({ length: show.big + 1 }, (_, i) => i * 10);
+    if (show.small === 0 || show.light === "tens")
+      return { kind: "numberLine", numbers: tens, step: 10, forwards: true };
+    const from = show.big * 10;
+    return {
+      kind: "numberLine",
+      numbers: [from, from + show.small],
+      step: show.small,
+      forwards: true,
+    };
+  }
+  return undefined;
+}
+function buildD1() {
+  const { lessons: d1, REVISION: rev } = require(join(lib, "d1-place-value.cjs"));
+  const [A, B, C] = d1();
+  const ids = [A, B, C].map((l) => l.lessonId).join(",");
+  if (ids !== "LESSON-PV-001-A,LESSON-PV-001-B,LESSON-CNT-001-A")
+    throw new Error(`unexpected D1 lessons: ${ids}`);
+  const opts = {
+    words: D1_WORDS,
+    say: (t, lang) => STICKS[lang].reduce((s, [re, w]) => s.replace(re, w), t),
+    picture: d1Picture,
+  };
+  return {
+    rows: [
+      ...libraryRows(A, "PV2-TENS", 1, opts),
+      ...libraryRows(B, "PV2-TENS", 2, opts),
+      ...libraryRows(C, "CNT2-COUNT", 1, opts),
+    ],
+    rev,
+  };
+}
+
+writeOrCheck("D2", FILE, build(), REVISION);
+const d3 = buildD3();
+writeOrCheck("D3", join(root, "data", "diagnostics", "grade7_operations.json"), d3.rows, d3.rev);
+const d1 = buildD1();
+writeOrCheck("D1", join(root, "data", "diagnostics", "grade2_place_value.json"), d1.rows, d1.rev);

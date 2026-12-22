@@ -36,3 +36,36 @@ describe("v4.4 pause wording", () => {
     }
   });
 });
+
+describe("v4.4 finished status after an early pause", () => {
+  it("never says every kind of help was tried", async () => {
+    const { journeyForParent } = await import("./parent-words");
+    const v = journeyForParent(
+      {
+        mixUp: null,
+        episode: 1,
+        phase: "finished",
+        startedOn: new Date("2027-02-20"),
+        nextDueOn: null,
+        finished: true,
+        answers: [],
+        observations: [],
+        decisions: [
+          {
+            kind: "parent_suggested",
+            decidedOn: new Date("2027-03-01"),
+            evidence: [],
+            note: "explanations A and B have not worked; there is no earlier step to go back to: pause and tell the parent",
+            laterCheck: null,
+            mixUpShown: null,
+            practiceSessions: null,
+          },
+        ],
+      } as unknown as Parameters<typeof journeyForParent>[0],
+      "Ana",
+      "2027-03-02",
+    );
+    expect(v.status).not.toMatch(/done what it can/);
+    expect(v.status).toMatch(/paused/);
+  });
+});

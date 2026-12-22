@@ -249,8 +249,12 @@ export function journeyForParent(
       break;
     case "finished":
       label = "Finished";
+      // v4.4's early pause (after explanations A and B) names what happened; it never claims
+      // that every kind of help was tried (adversarial review, 23 December 2026).
       status = asked
-        ? `Learners has done what it can on this for now.`
+        ? /explanations A and B/.test(asked.note)
+          ? `We've paused this for now, rather than repeating the same lessons.`
+          : `Learners has done what it can on this for now.`
         : last?.kind === "remembered"
           ? `${name} can do this without help, and it was still there at the later checks.`
           : last?.kind === "alone_while_practising"

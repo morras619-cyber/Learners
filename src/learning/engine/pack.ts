@@ -3,8 +3,9 @@
  * engine (policy.ts) never knows the subject; a pack says which skills it covers, which
  * question kinds can check each mix-up, and which rules apply.
  *
- * Only packs listed in ../packs/index.ts exist: Grade 6 fractions, and the Grade 6 decimals
- * skill-gap pack (D2, draft, engine v4.4 only). Nothing may claim the engine supports another
+ * Only packs listed in ../packs/index.ts exist: Grade 6 fractions, and the draft skill-gap packs
+ * D2 (Grade 6 decimals), D3 (Grade 7 calculations) and D1 (Grade 2 tens and ones), engine v4.4
+ * only. Nothing may claim the engine supports another
  * subject or grade until its pack is built and tested (founder, 10 December 2026).
  */
 import type { EngineRules } from "./rules";
@@ -85,7 +86,9 @@ export interface SubjectPack {
     /** v4.4: the earlier skill, for "earlier-check" questions. */
     stepBackSkill?: string | null;
     request: { kind: QuestionKind; purpose: Purpose };
-    asked: readonly { form: string; key: string }[];
+    /** In the order asked. `purpose` is set on the questions of THIS sitting (the skill-gap
+     * packs use it to put a typed question in every check, review B3); older ones may omit it. */
+    asked: readonly { form: string; key: string; purpose?: Purpose }[];
     exampleForm?: string;
     seed: number;
     language: string;

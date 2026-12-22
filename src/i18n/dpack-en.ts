@@ -1,12 +1,16 @@
 /**
- * English words for the Grade 6 decimals questions (D2, DRAFT, for teacher review). Kept apart
- * from en.ts and dx-en.ts, which belong to the frozen check-up system and must not change.
+ * English words for the D-pack questions: Grade 6 decimals (D2), Grade 7 calculations (D3, `ops`)
+ * and Grade 2 tens and ones (D1, `pv`); all DRAFT, for teacher review. Kept apart from en.ts and
+ * dx-en.ts, which belong to the frozen check-up system and must not change.
  * dpack-af.ts has exactly the same shape (TypeScript checks it).
  *
  * Decimals are passed in already written with the decimal comma ("0,25"); common fractions as
  * "3/10". The wording is ours, short and plain for 11 to 12 year olds; a teacher should review it.
  */
 type S = string;
+/** "1 ten", "2 tens"; "1 one", "3 ones" (review N1: never "1 tens"). */
+const tens = (t: S) => `${t} ${t === "1" ? "ten" : "tens"}`;
+const ones = (o: S) => `${o} ${o === "1" ? "one" : "ones"}`;
 
 export const dpackEn = {
   q: {
@@ -27,7 +31,8 @@ export const dpackEn = {
     fractionShaded: "The whole grid is 1. What fraction of the grid is shaded?",
   },
   hint: {
-    compare: "Write both numbers with two decimal places. Then compare the hundredths.",
+    compare:
+      "If the ones are the same, write both numbers with two decimal places. Then compare the hundredths.",
     hundredths: "Each tenth is 10 hundredths.",
     shaded: "Count the shaded columns (tenths), then the single squares (hundredths).",
     digit: "Look at the place of the digit: ones, tenths or hundredths.",
@@ -57,6 +62,63 @@ export const dpackEn = {
   line: (from: S, to: S, marks: S) =>
     `A number line from ${from} to ${to}${marks ? `, marked at ${marks}` : ""}.`,
   zoomed: (from: S, to: S) => `Below it, the part from ${from} to ${to} made bigger.`,
+  /** D3, Grade 7 calculations with whole numbers (DRAFT, for teacher review). Calculations
+   * are passed in already written ("18 + 6 × 4"); money in whole rand ("15" for R15). */
+  ops: {
+    q: {
+      workOut: (e: S) => `Work out: ${e}`,
+      sameAs: (e: S) => `Which is the same as ${e}?`,
+      first: (e: S) => `In ${e}, what do you work out first?`,
+      earns: (p: S, a: S, b: S, c: S) =>
+        `${p} has R${a}. ${p} earns R${c} for each of ${b} jobs. How much money does ${p} have now?`,
+      buys: (p: S, a: S, b: S, c: S) =>
+        `${p} has R${a}. ${p} buys ${b} pens at R${c} each. How much money is left?`,
+      whichCalc: (story: S) => `${story} Which calculation tells this story?`,
+      earnsShort: (p: S, a: S, b: S, c: S) =>
+        `${p} has R${a} and earns R${c} for each of ${b} jobs.`,
+      buysShort: (p: S, a: S, b: S, c: S) => `${p} has R${a} and buys ${b} pens at R${c} each.`,
+    },
+    hint: {
+      terms: "× and ÷ make one amount: work them out first. Then + and −.",
+      leftToRight: "Only + and −: work from left to right.",
+      story: "Which amount is made by multiplying? Work that out first.",
+    },
+    step: {
+      terms: (e: S, parts: S, v: S) => `${e}: first ${parts}. The answer is ${v}.`,
+      leftToRight: (e: S, v: S) => `${e}: work from left to right. The answer is ${v}.`,
+      sameAs: (e: S, b: S) => `In ${e}, the × or ÷ part is one amount, so ${b}.`,
+      first: (e: S, f: S) => `In ${e}, ${f} is one amount, so it comes first.`,
+      story: (calc: S, v: S) => `${calc} = ${v}.`,
+    },
+  },
+  /** D1, Grade 2 tens and ones (DRAFT, for teacher review): very short, for a 7 or 8 year old. */
+  pv: {
+    q: {
+      digitWorth: (n: S, d: S) => `${n}. What is the ${d} worth?`,
+      howManySticks: "How many sticks?",
+      tensOnes: (t: S, o: S) => `${tens(t)} and ${ones(o)}. How many?`,
+      story: (p: S, t: S, o: S) =>
+        `${p} has ${t} ${t === "1" ? "pack" : "packs"} of 10. And ${o} more. How many?`,
+      whichNumber: "Which number is this?",
+      sameAs: (n: S) => `Which is the same as ${n}?`,
+      tensIn: (n: S) => `How many tens are in ${n}?`,
+      howMany: "How many?",
+      howManyDots: "How many dots?",
+    },
+    hint: {
+      tens: "Each bundle is 10. Count the tens, then the ones.",
+      digit: "The first digit says how many tens. The last says how many ones.",
+      count: "Touch each one as you count. The last number says how many.",
+    },
+    step: {
+      worth: (d: S, v: S) => `The ${d} stands for ${v}.`,
+      tensOnes: (t: S, o: S, n: S) =>
+        `${tens(t)} ${t === "1" ? "makes" : "make"} ${t}0. ${t}0 and ${o} make ${n}.`,
+      tensIn: (n: S, t: S) => `${n} has ${tens(t)}.`,
+      sameAs: (n: S, s: S) => `${n} is ${s}.`,
+      counted: (n: S) => `Count them all: ${n}.`,
+    },
+  },
 };
 
 export type DpackMessages = typeof dpackEn;

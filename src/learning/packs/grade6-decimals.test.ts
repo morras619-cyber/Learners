@@ -79,7 +79,12 @@ describe("the D2 content file", () => {
 
 describe("the D2 skill-gap pack", () => {
   it("is registered, teaches the target skill only, and never a mix-up", () => {
-    expect(PACKS.map((x) => x.key)).toEqual(["grade6-fractions", "grade6-decimals"]);
+    expect(PACKS.map((x) => x.key)).toEqual([
+      "grade6-fractions",
+      "grade6-decimals",
+      "grade7-operations",
+      "grade2-place-value",
+    ]);
     expect(packFor(SKILL)).toBe(p);
     expect(packByKey("grade6-decimals")).toBe(p);
     expect(packFor("DEC6-TENTHS")).toBeNull();

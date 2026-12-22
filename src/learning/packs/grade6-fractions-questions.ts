@@ -35,14 +35,14 @@ import { markDx, type DxQuestion } from "@/diagnosis/generators";
 import { generateAny, isAnyGeneratorKey, revealsOf } from "@/diagnosis/registry";
 import type { Messages } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
-import type { EngineAnswer, EngineRequest } from "@/learning/engine/types";
+import type { EngineAnswer, EngineRequest, Purpose } from "@/learning/engine/types";
 import type { CheckKinds, PackQuestionKind } from "@/learning/engine/pack";
 import { mixUpKinds } from "./grade6-fractions";
 
 type Ask = Extract<EngineRequest, { type: "ask" }>;
 
 /** A question already asked in this journey (for turns and "never the same question twice"). */
-export type Asked = { form: string; key: string };
+export type Asked = { form: string; key: string; purpose?: Purpose };
 
 export type ChosenQuestion = {
   form: string;
