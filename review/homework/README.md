@@ -52,3 +52,9 @@ Run python3 pencil_test.py with the same prerequisites as verify.py. Six synthet
 ### Edge and digit correction review
 
 A second development set adds four synthetic cases with a broken sheet edge and curved five. The reader checks for aligned stroke extensions near the margin and tests for two substantial enclosed spaces before returning 8. Neither check guarantees recognition on real photos. Watch for open loops, noise forming false loops, and cropped genuine ones. On the handwritten draft tap a character to replace or remove it. Use keyboard to insert missing text. Confirm only after comparing the photo. The ten synthetic scans passed in Chromium, including a genuine leading 1 and the manual correction path. No original phone image was tested or retained.
+
+### Stacked fractions on ruled paper
+
+Read handwriting now checks for two side-by-side, single-digit stacked fractions before trying the single-line reader. Crop around the complete pair including both fraction bars. The experimental path suppresses some red rules, filters sparse noise, finds two horizontal bars and inspects ink independently above and below each. It can still misread touching digits, dark rulings, extra marks, uneven lighting or rotation. Learners must confirm. Tap a numerator, denominator or sign to replace it. If the scan fails, Enter two fractions opens five blank slots without preselecting the operation.
+
+For addition and subtraction, the UI can describe a confirmed operation even when no CRA6 candidate exists. The proposed skill mapping and its restrictions are unchanged. No result or marking is generated. Run python3 stacked_test.py after building. It checks five synthetic scans, including red ruling, rotation, the two locales, symbol replacement and an unresolved slot. This is development evidence only. Handwritten multi-digit fractions, general worksheets and physical device accuracy remain unverified.

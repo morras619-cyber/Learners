@@ -45,6 +45,8 @@ let html = text("index.html")
       "\n" +
       text("pencil.js") +
       "\n" +
+      text("stacked.js") +
+      "\n" +
       text("preprocess.js") +
       "\n" +
       text("app.js"),

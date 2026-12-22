@@ -266,7 +266,7 @@ function preview() {
   button(tr("Type from photo", "Tik vanaf foto"), () => openEdit(-1));
   exit();
 }
-function prepare() {
+function prepare(handwritten = false) {
   const [x, y, width, height] = crop || [0, 0, original.width, original.height];
   const factor = Math.min(2, 2100 / Math.max(width, height));
   const w = Math.round(width * factor) + 48,
@@ -277,6 +277,17 @@ function prepare() {
   ctx.fillRect(0, 0, w, h);
   ctx.drawImage(original, x, y, width, height, 24, 24, w - 48, h - 48);
   const rgba = ctx.getImageData(0, 0, w, h).data;
+  if (handwritten) {
+    // A red rule on blue-grey paper is much lighter in the red channel.
+    // Keep neutral or blue-black ink where a bar overlaps the rule.
+    for (let i = 0; i < rgba.length; i += 4) {
+      const red = rgba[i],
+        green = rgba[i + 1],
+        blue = rgba[i + 2];
+      if (red > green + 22 && red > blue + 4)
+        rgba[i] = rgba[i + 1] = rgba[i + 2] = Math.min(255, red + 24);
+    }
+  }
   return { ...normalize(rgba, w, h), lang: af ? "afr" : "eng" };
 }
 function readPencil() {
@@ -286,8 +297,8 @@ function readPencil() {
   setTimeout(() => {
     if (id !== job) return;
     try {
-      const sample = prepare();
-      const text = pencil(sample) || pencil(sample, 190);
+      const sample = prepare(true);
+      const text = stacked(sample) || pencil(sample) || pencil(sample, 190);
       if (crop) {
         canvas.width = Math.round(crop[2]);
         canvas.height = Math.round(crop[3]);
@@ -357,6 +368,10 @@ function unclear() {
   canvas.hidden = false;
   canvas.style.touchAction = "auto";
   button(tr("Type from photo", "Tik vanaf foto"), () => openEdit(-1), "gold");
+  button(tr("Enter two fractions", "Vul twee breuke in"), () => {
+    items = [{ text: "□/□ □ □/□", pencil: true, low: true }];
+    openEdit(0);
+  });
   button(tr("Read handwriting", "Lees handskrif"), readPencil);
   button(tr("Crop one question", "Knip een vraag uit"), preview);
   button(tr("Retake photo", "Neem weer ’n foto"), () => $("camera").click());
@@ -393,6 +408,7 @@ function choose() {
   exit();
 }
 // A single draft backs both correction modes. No guessing a phone cursor position.
+const pairPattern = /^[0-9□]\/[0-9□] [+−×÷□] [0-9□]\/[0-9□]$/;
 function correctionRow(symbols) {
   edit.hidden = symbols.hidden = true;
   const row = document.createElement("div");
@@ -405,9 +421,11 @@ function correctionRow(symbols) {
     pad.replaceChildren();
     pad.hidden = active < 0;
     const value = edit.value;
+    const paired = pairPattern.test(value);
+    row.classList.toggle("pair", paired);
     for (let at = 0; at < value.length; at++) {
       const ch = value[at];
-      if (/\s/.test(ch)) continue;
+      if (/\s/.test(ch) || (paired && ch === "/")) continue;
       const key = button(
         ch,
         () => paint(active === at ? -1 : at),
@@ -416,6 +434,16 @@ function correctionRow(symbols) {
       );
       key.setAttribute("aria-pressed", String(at === active));
       key.setAttribute("aria-label", tr("Change ", "Verander ") + ch);
+      if (paired) {
+        const position =
+          at === 4
+            ? tr("Operation", "Bewerking")
+            : (at < 4 ? tr("Left ", "Linker") : tr("Right ", "Regter")) +
+              (at === 0 || at === 6
+                ? tr("numerator", "teller")
+                : tr("denominator", "noemer"));
+        key.setAttribute("aria-label", position + " " + ch);
+      }
       if (at === active) key.focus({ preventScroll: true });
     }
     if (active < 0) return;
@@ -430,8 +458,10 @@ function correctionRow(symbols) {
     const choices = /[0-9□]/.test(value[active])
       ? digits + signs
       : signs + digits;
-    for (const s of choices) button(s, () => replace(s), "", pad);
-    button(tr("Remove", "Verwyder"), () => replace(""), "remove", pad);
+    for (const s of paired ? (active === 4 ? "+−×÷" : digits) : choices)
+      button(s, () => replace(s), "", pad);
+    if (!paired)
+      button(tr("Remove", "Verwyder"), () => replace(""), "remove", pad);
   }
   function keyboard() {
     row.remove();
@@ -495,11 +525,19 @@ function openEdit(i, keep = false) {
       symbols,
     );
   actions.append(symbols);
-  if (items[i]?.pencil && /^[0-9+−×÷=□\s]+$/.test(edit.value)) {
+  if (
+    items[i]?.pencil &&
+    (pairPattern.test(edit.value) || /^[0-9+−×÷=□\s]+$/.test(edit.value))
+  ) {
     $("hint").textContent = tr(
       "Tap a digit or sign to change or remove it.",
       "Tik op ’n syfer of teken om dit te verander of te verwyder.",
     );
+    if (pairPattern.test(edit.value))
+      $("hint").textContent = tr(
+        "Check the top and bottom numbers. Tap one to fix it.",
+        "Gaan die boonste en onderste getalle na. Tik om dit reg te maak.",
+      );
     correctionRow(symbols);
   }
   button(
@@ -519,12 +557,27 @@ function openEdit(i, keep = false) {
         edit.setSelectionRange(at, at + 1);
         return;
       }
+      if (
+        edit.hidden &&
+        pairPattern.test(edit.value) &&
+        edit.value.includes("/0")
+      ) {
+        $("hint").textContent = tr(
+          "Check the bottom number. It cannot be zero.",
+          "Gaan die onderste getal na. Dit kan nie nul wees nie.",
+        );
+        return;
+      }
       if (!edit.value.trim()) {
         edit.focus();
         return;
       }
       if (selected < 0) selected = items.length;
-      items[selected] = { text: edit.value.trim(), low: false };
+      items[selected] = {
+        text: edit.value.trim(),
+        low: false,
+        pencil: !!items[selected]?.pencil,
+      };
       showTask();
     },
     "gold",
@@ -551,7 +604,16 @@ function showTask() {
     items.length > 1 &&
     /^\d{1,3}\.\d/.test(text) &&
     items.some((x) => /^\d{1,3}\.\s/.test(x.text));
-  const result = ambiguous ? null : interpret(text);
+  // Describing an operation does not establish a curriculum skill match.
+  const unlinked = text.match(
+    /^(\d+)\/([1-9]\d*)\s*([+−-])\s*(\d+)\/([1-9]\d*)$/,
+  );
+  const result = ambiguous
+    ? null
+    : interpret(text) ||
+      (unlinked && {
+        type: unlinked[3] === "+" ? "fractionAdd" : "fractionSub",
+      });
   page(
     "task",
     result
