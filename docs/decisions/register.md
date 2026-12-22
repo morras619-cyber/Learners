@@ -441,6 +441,42 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 - Category: deferred · Status: Open
 - Decision: not yet taken; not switched on. Source: [decision pack](leaked-password-check.md).
 
+### FD-0052 · Default GitHub branch becomes `integration` (with conditions)
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, not yet done
+- Decision: "I approve making integration the default GitHub branch once it contains the
+  complete, verified Wraggies application." Before the change: confirm Vercel explicitly uses
+  `main` as its production branch; verify the effect on GitHub Actions, manual workflow triggers,
+  pull request destinations and deployment settings; ensure no unintended public deployment or
+  database modification; ensure the new homepage and founder dashboard are on `integration`.
+- Limitations: does not authorise promotion to `main` or any deployment.
+
+### FD-0053 · Free branch protection for `integration` and `main`
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision: "I approve enabling free branch protection for integration and main. Protect both
+  against accidental deletion and force-pushes. Establish appropriate required checks and a
+  controlled integration process. Main must remain subject to explicit founder release approval.
+  Ensure the protections also account for administrator bypass permissions and do not
+  inadvertently prevent authorised development."
+
+### FD-0054 · Repository stays public temporarily
+
+- Date: 22 December 2026 · Category: deferred · Status: In force (temporary)
+- Decision: "I approve keeping the repository public temporarily because of the potential
+  additional costs. However, this is not our permanent business strategy." Required: measure
+  actual Actions consumption by aggregate job time, find duplicate runs, reduce avoidable CI use
+  without weakening verification, estimate the saving from the permanent preview, and assess the
+  real cost and implications of going private (including branch protection and deployment
+  approval safeguards). "Do not change repository visibility or incur additional expenditure."
+
+### FD-0055 · Database identity must be verified, not inferred
+
+- Date: 22 December 2026 · Category: database change · Status: In force
+- Decision: "Do not assume that a Preview-only environment assignment proves database isolation.
+  Verify the actual database identity before authorised changes." The founder verifies the Vercel
+  environment assignments and production branch.
+
 ## Not yet registered
 
 Earlier decisions (Stages 1-49, I3/I4 of 10 December 2026, notifications of 8 December 2026,
