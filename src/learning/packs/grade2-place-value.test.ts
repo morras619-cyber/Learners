@@ -7,15 +7,18 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import diagnostics from "../../../data/diagnostics/grade2_place_value.json";
-import { readDiagnosticFile } from "@/diagnosis/import";
-import { DIAGNOSTIC_FILES } from "@/db/seed";
+import { checkDiagnosticFile } from "@/diagnosis/import";
+import { JOURNEY_FILES } from "@/db/seed";
 import { ENGINE_RULES } from "@/learning/engine/rules";
 import type { Purpose } from "@/learning/engine/types";
 import { engineOf } from "@/learning/engine/store";
-import { grade2PlaceValue, PLACE_VALUE_TRANSFER_TAGS } from "./grade2-place-value";
 import { QUESTIONS_NEEDED } from "./grade6-fractions";
 import { packByKey, packFor } from "./index";
+import { journeyByKey, transferTags } from "@/learning/journeys/load";
+
+const diagnostics = journeyByKey("grade2-place-value").diagnostics;
+const grade2PlaceValue = journeyByKey("grade2-place-value").pack;
+const PLACE_VALUE_TRANSFER_TAGS = transferTags(journeyByKey("grade2-place-value").file);
 
 const SKILL = "PV2-TENS";
 const p = grade2PlaceValue;
@@ -24,8 +27,8 @@ type Step = { text: string; visual?: { kind: string; numbers?: number[] } };
 
 describe("the D1 content file", () => {
   it("imports (draft, real ATP objectives, no mix-up) and is seeded", () => {
-    const file = readDiagnosticFile("data/diagnostics/grade2_place_value.json");
-    expect(DIAGNOSTIC_FILES).toContain("data/diagnostics/grade2_place_value.json");
+    const file = checkDiagnosticFile(diagnostics);
+    expect(JOURNEY_FILES).toContain("data/journeys/grade2-place-value.json");
     expect(file.topicCode).toBe("G2-T2-06");
     expect(file.misconceptions).toEqual([]);
     expect(file.skills.map((s) => [s.code, s.kind, s.objectiveCodes])).toEqual([

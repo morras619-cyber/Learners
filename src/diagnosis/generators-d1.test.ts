@@ -6,12 +6,14 @@
  * numbers are never asked.
  */
 import { describe, expect, it } from "vitest";
-import diagnostics from "../../data/diagnostics/grade2_place_value.json";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
 import { markDx, type DxQuestion } from "./generators";
 import { D1_GENERATORS, D1_MAX, LESSON_COUNTS, LESSON_NUMBERS, LESSON_TENS } from "./generators-d1";
 import { generateAny, isAnyGeneratorKey, isDKey, revealsOf } from "./registry";
+import { journeyByKey } from "@/learning/journeys/load";
+
+const diagnostics = journeyByKey("grade2-place-value").diagnostics;
 
 const en = messagesFor("en");
 const af = messagesFor("af");

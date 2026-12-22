@@ -6,7 +6,6 @@
  * no calculation from the D3 lessons is asked.
  */
 import { describe, expect, it } from "vitest";
-import diagnostics from "../../data/diagnostics/grade7_operations.json";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
 import { markDx, type DxQuestion } from "./generators";
@@ -14,6 +13,9 @@ import { D_GENERATORS as D2 } from "./generators-d";
 import { D1_GENERATORS } from "./generators-d1";
 import { D3_GENERATORS, LESSON_CALCS, termsKey } from "./generators-d3";
 import { generateAny, isAnyGeneratorKey, isDKey, revealsOf } from "./registry";
+import { journeyByKey } from "@/learning/journeys/load";
+
+const diagnostics = journeyByKey("grade7-operations").diagnostics;
 
 const en = messagesFor("en");
 const af = messagesFor("af");

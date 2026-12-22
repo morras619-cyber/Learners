@@ -1,0 +1,122 @@
+/**
+ * THE JOURNEY FILE FORMAT (data/journeys/<pack key>.json): one file declares one skill-gap
+ * teaching journey as data, so a new curriculum skill needs a file, not new code. The
+ * loader (load.ts) builds from it what the hand-written D1-D3 packs had: the check-up content
+ * the database imports (skills, question kinds, lessons), the subject pack (skill-gap-pack.ts)
+ * and the question kinds the registry knows. validate.ts checks every file at test time.
+ *
+ * A file declares:
+ *   - the pack (key, label, grade, question-pool version) and its curriculum source document;
+ *   - skills: the target skill (the gap taught) and its earlier ("step back") skill, each with
+ *     its ATP objective codes, the page and the objective's own words, the number range and
+ *     where the range comes from, and any transfer tags (decisions 270 and 273);
+ *   - forms: the question kinds. Either an existing check-up generator by key (D1-D3, code in
+ *     src/diagnosis/generators-d*.ts), or an existing PRACTICE TEMPLATE (src/practice/templates.ts
+ *     and maths/) with fixed settings and a hint in English and Afrikaans. Code computes every
+ *     answer either way: a file can never state an answer;
+ *   - lessons: explanation A (1) and B (2, a different representation AND strategy), screens
+ *     with the words in English and Afrikaans and a picture (the app's lesson pictures);
+ *   - lessonExamples: the calculations the lessons work through, never asked as questions.
+ *
+ * Everything is DRAFT: a file cannot say "approved" (approval is a database status set by a
+ * reviewer, never by a file). Internal identifiers stay as they are (founder, 22 December 2026).
+ */
+import { z } from "zod";
+import { LessonStepSchema } from "@/diagnosis/import";
+
+const CODE = z.string().regex(/^[A-Z0-9-]{3,20}$/);
+/** Our own question-kind keys: lower case, never a frozen or existing generator key. */
+const FORM_ID = z.string().regex(/^[a-z0-9-]{3,40}$/);
+const Words = z.object({ en: z.string().min(2), af: z.string().min(2) });
+
+const LessonVisual = LessonStepSchema.shape.visual.unwrap();
+
+export const JourneySkillSchema = z.object({
+  code: CODE,
+  kind: z.enum(["target", "earlier"]),
+  gradeLabel: z.string().min(1),
+  name: z.string().min(3),
+  description: z.string().min(10),
+  childName: z.string().min(3),
+  childNameAf: z.string().min(3),
+  objectiveCodes: z.array(z.string().min(1)).min(1),
+  earlier: z.array(CODE),
+  learnAfter: z.array(CODE).default([]),
+  workOnNext: z.string().min(20),
+  tryTogether: z.string().min(20),
+  /** Where the skill comes from: the ATP page of its first objective, and that objective's words. */
+  source: z.object({ page: z.number().int().positive(), quote: z.string().min(5) }),
+  /** The biggest number a child may see for this skill, and the document words behind it. */
+  range: z.object({ max: z.number().int().positive(), basis: z.string().min(10) }),
+  /** Question kinds tagged as a genuinely new application (transfer), each with its reason. */
+  transfer: z.array(z.object({ form: z.string(), note: z.string().min(20) })).default([]),
+});
+
+export const JourneyFormSchema = z
+  .object({
+    id: FORM_ID,
+    skill: CODE,
+    category: z.enum(["conceptual", "procedural", "application"]),
+    objectiveCode: z.string().min(1),
+    use: z.enum(["practice", "recheck"]).default("practice"),
+    /** An existing check-up generator (D1-D3), used as it is. */
+    generator: z.string().min(1).optional(),
+    /** Or an existing practice template with fixed settings. */
+    template: z.string().min(1).optional(),
+    params: z.record(z.string(), z.unknown()).default({}),
+    /** Shown before answering in "practise with hints" (template forms only). */
+    hint: Words.optional(),
+  })
+  .refine((f) => !!f.generator !== !!f.template, {
+    error: "a form names either a generator or a template, not both",
+  })
+  .refine((f) => !f.template || !!f.hint, { error: "a template form needs a hint (en and af)" })
+  .refine((f) => !f.generator || f.id === f.generator, {
+    error: "a generator form's id is the generator key",
+  });
+
+export const ScreenSchema = z.object({
+  en: z.string().min(2).max(400),
+  af: z.string().min(2).max(400),
+  picture: LessonVisual.optional(),
+  /** Only where the picture has words of its own (a table's labels). */
+  pictureAf: LessonVisual.optional(),
+});
+
+export const JourneyLessonSchema = z.object({
+  skill: CODE,
+  explanation: z.union([z.literal(1), z.literal(2)]),
+  /** What the child looks at (A and B must differ). */
+  representation: z.string().min(5),
+  /** How the child thinks it through (A and B must differ). */
+  strategy: z.string().min(5),
+  screens: z.array(ScreenSchema).min(2).max(12),
+});
+
+export const JourneyFileSchema = z.object({
+  format: z.literal("journey-1"),
+  status: z.literal("draft"),
+  pack: z.object({
+    key: z.string().regex(/^grade[1-7]-[a-z0-9-]+$/),
+    label: z.string().min(10),
+    grades: z.array(z.number().int().min(1).max(7)).length(1),
+    poolVersion: z.string().min(3),
+  }),
+  curriculumVersion: z.string().min(1),
+  topicCode: z.string().min(1),
+  /** The ATP (or CAPS) document the pages refer to, as the topic map names it. */
+  source: z.object({ document: z.string().min(5), year: z.string().min(4), file: z.string() }),
+  note: z.string().min(10),
+  skills: z.array(JourneySkillSchema).min(1),
+  forms: z.array(JourneyFormSchema).min(1),
+  lessonExamples: z
+    .array(z.string().regex(/^\d{1,3}(?: \d{3})*(?: [+−×÷] \d{1,3}(?: \d{3})*)+$/))
+    .default([]),
+  lessons: z.array(JourneyLessonSchema).min(2),
+  /** Open questions for the teacher reviewers (never shown to children or parents). */
+  teacherReview: z.array(z.string().min(10)).default([]),
+});
+
+export type JourneyFile = z.infer<typeof JourneyFileSchema>;
+export type JourneyForm = z.infer<typeof JourneyFormSchema>;
+export type JourneySkill = z.infer<typeof JourneySkillSchema>;

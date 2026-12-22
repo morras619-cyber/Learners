@@ -129,6 +129,13 @@ describe("Grade 6 fractions pack", () => {
       "grade6-decimals",
       "grade7-operations",
       "grade2-place-value",
+      // Term 1 batch 1 data-driven journeys (data/journeys, 22 December 2026), tested in
+      // src/learning/journeys.
+      "grade1-add-subtract-to-5",
+      "grade2-add-subtract-to-20",
+      "grade3-multiply-2-3-4-5",
+      "grade4-add-subtract-4-digit",
+      "grade5-multiply-3-by-2-digit",
     ]);
     expect(packFor("FR6-ADDSUB")).toBe(grade6Fractions);
     expect(packFor("FR5-ADDSUB")).toBeNull();

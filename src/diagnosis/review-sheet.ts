@@ -25,13 +25,17 @@ function picture(v: LessonStep["visual"]): string {
     case "pie":
       return `Circle cut into ${v.slices.reduce((s, x) => s + x.parts, 0)} equal parts`;
     case "placeValue":
-      return `Place-value chart: ${v.numbers.join(" and ")}${v.highlightPlace === undefined ? "" : `, ${v.highlightPlace === 1 ? "tens" : "units"} marked`}`;
+      return `Place-value chart: ${v.numbers.join(" and ")}${v.highlightPlace === undefined ? "" : `, ${["units", "tens", "hundreds", "thousands", "ten thousands", "hundred thousands", "millions"][v.highlightPlace]} marked`}`;
     case "decimalBars":
       return `Bars of the same whole: ${v.bars.map((b) => b.label).join("; ")}`;
     case "bundles":
       return `${v.tens} bundles of ten sticks and ${v.ones} loose sticks`;
     case "numberLine":
-      return `Number line: ${v.numbers.join(", ")} (jumps of ${v.step})`;
+      return `Number line: ${v.numbers.map((n) => n ?? "?").join(", ")} (jumps of ${v.step}${v.forwards ? "" : ", back"})`;
+    case "objects":
+      return `${v.count} pictures of ${v.thing}s`;
+    case "columns":
+      return `Columns: ${v.a} ${v.op} ${v.b}`;
     case "table":
       return `Table: ${v.top} ${v.columns.map((c) => c[0] ?? "?").join(" | ")}; ${v.bottom} ${v.columns.map((c) => c[1] ?? "?").join(" | ")}`;
   }

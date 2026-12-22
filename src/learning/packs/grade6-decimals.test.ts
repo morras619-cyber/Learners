@@ -7,24 +7,27 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import diagnostics from "../../../data/diagnostics/grade6_decimals.json";
-import { checkDiagnosticFile, readDiagnosticFile } from "@/diagnosis/import";
-import { DIAGNOSTIC_FILES } from "@/db/seed";
+import { checkDiagnosticFile } from "@/diagnosis/import";
+import { JOURNEY_FILES } from "@/db/seed";
 import { ENGINE_RULES } from "@/learning/engine/rules";
 import type { Purpose } from "@/learning/engine/types";
-import { DECIMALS_TRANSFER_TAGS, grade6Decimals } from "./grade6-decimals";
 import { grade6Fractions } from "./grade6-fractions";
 import { engineOf } from "@/learning/engine/store";
 import { packByKey, packFor, PACKS } from "./index";
 import { QUESTIONS_NEEDED } from "./grade6-fractions";
+import { journeyByKey, transferTags } from "@/learning/journeys/load";
+
+const diagnostics = journeyByKey("grade6-decimals").diagnostics;
+const DECIMALS_TRANSFER_TAGS = transferTags(journeyByKey("grade6-decimals").file);
+const grade6Decimals = journeyByKey("grade6-decimals").pack;
 
 const SKILL = "DEC6-COMPARE";
 const p = grade6Decimals;
 
 describe("the D2 content file", () => {
   it("imports (draft content, real ATP objectives, nothing invented) and is seeded", () => {
-    const file = readDiagnosticFile("data/diagnostics/grade6_decimals.json");
-    expect(DIAGNOSTIC_FILES).toContain("data/diagnostics/grade6_decimals.json");
+    const file = checkDiagnosticFile(diagnostics);
+    expect(JOURNEY_FILES).toContain("data/journeys/grade6-decimals.json");
     expect(file.topicCode).toBe("G6-T2-06");
     expect(file.misconceptions).toEqual([]);
     expect(file.skills.find((s) => s.code === SKILL)!.objectiveCodes).toEqual([
@@ -84,6 +87,13 @@ describe("the D2 skill-gap pack", () => {
       "grade6-decimals",
       "grade7-operations",
       "grade2-place-value",
+      // Term 1 batch 1 data-driven journeys (data/journeys, 22 December 2026), tested in
+      // src/learning/journeys.
+      "grade1-add-subtract-to-5",
+      "grade2-add-subtract-to-20",
+      "grade3-multiply-2-3-4-5",
+      "grade4-add-subtract-4-digit",
+      "grade5-multiply-3-by-2-digit",
     ]);
     expect(packFor(SKILL)).toBe(p);
     expect(packByKey("grade6-decimals")).toBe(p);

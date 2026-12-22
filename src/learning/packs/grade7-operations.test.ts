@@ -7,15 +7,18 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import diagnostics from "../../../data/diagnostics/grade7_operations.json";
-import { readDiagnosticFile } from "@/diagnosis/import";
-import { DIAGNOSTIC_FILES } from "@/db/seed";
+import { checkDiagnosticFile } from "@/diagnosis/import";
+import { JOURNEY_FILES } from "@/db/seed";
 import { ENGINE_RULES } from "@/learning/engine/rules";
 import type { Purpose } from "@/learning/engine/types";
 import { engineOf } from "@/learning/engine/store";
-import { grade7Operations, OPERATIONS_TRANSFER_TAGS } from "./grade7-operations";
 import { QUESTIONS_NEEDED } from "./grade6-fractions";
 import { packByKey, packFor } from "./index";
+import { journeyByKey, transferTags } from "@/learning/journeys/load";
+
+const diagnostics = journeyByKey("grade7-operations").diagnostics;
+const grade7Operations = journeyByKey("grade7-operations").pack;
+const OPERATIONS_TRANSFER_TAGS = transferTags(journeyByKey("grade7-operations").file);
 
 const SKILL = "OPS7-ORDER";
 const p = grade7Operations;
@@ -23,8 +26,8 @@ type Scene = { id: string; phase: string; say: { en: string; af: string } };
 
 describe("the D3 content file", () => {
   it("imports (draft, real ATP objective, no mix-up) and is seeded", () => {
-    const file = readDiagnosticFile("data/diagnostics/grade7_operations.json");
-    expect(DIAGNOSTIC_FILES).toContain("data/diagnostics/grade7_operations.json");
+    const file = checkDiagnosticFile(diagnostics);
+    expect(JOURNEY_FILES).toContain("data/journeys/grade7-operations.json");
     expect(file.topicCode).toBe("G7-T1-01");
     expect(file.misconceptions).toEqual([]);
     expect(file.skills.map((s) => [s.code, s.objectiveCodes])).toEqual([[SKILL, ["G7-T1-01-01"]]]);

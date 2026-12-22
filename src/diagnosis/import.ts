@@ -19,7 +19,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { type ImportOptions, sameJson } from "@/practice/import-templates";
-import type { Visual as PictureData } from "@/practice/visuals";
+import { THINGS, type Visual as PictureData } from "@/practice/visuals";
 import { MISCONCEPTIONS } from "./generators";
 import { checkAnyParams, isAnyGeneratorKey, revealsOf } from "./registry";
 
@@ -73,11 +73,12 @@ const Pie = z.object({
     .max(6),
 });
 /** Whole numbers in a place-value chart (D2 lesson B: decimals written as hundredths, then
- * compared like whole numbers), optionally one place marked (0 = units, 1 = tens). */
+ * compared like whole numbers; journey lessons: the parts of a number), optionally one place
+ * marked (0 = units, 1 = tens, ...). */
 const PlaceValue = z.object({
   kind: z.literal("placeValue"),
-  numbers: z.array(z.number().int().min(0).max(100)).min(1).max(3),
-  highlightPlace: z.union([z.literal(0), z.literal(1)]).optional(),
+  numbers: z.array(z.number().int().min(0).max(9_999_999)).min(1).max(4),
+  highlightPlace: z.number().int().min(0).max(6).optional(),
 });
 /** Bundles of ten sticks and loose sticks (D1 lessons: making tens), the practice picture. */
 const Bundles = z.object({
@@ -85,13 +86,28 @@ const Bundles = z.object({
   tens: z.number().int().min(0).max(5),
   ones: z.number().int().min(0).max(25),
 });
-/** Jumps along a number line (D1 lesson B: big jumps of ten), the practice picture: at most 5
- * numbers, so it fits a phone. */
+/** Jumps along a number line (D1 lesson B: big jumps of ten; journey lessons: counting on and
+ * back), the practice picture: at most 5 numbers, so it fits a phone; null is a number still to
+ * be found (drawn as an empty box). */
 const NumberLine = z.object({
   kind: z.literal("numberLine"),
-  numbers: z.array(z.number().int().min(0).max(100)).min(2).max(5),
+  numbers: z.array(z.number().int().min(0).max(100).nullable()).min(2).max(5),
   step: z.number().int().min(1).max(10),
-  forwards: z.literal(true),
+  forwards: z.boolean(),
+});
+/** A few pictures of one thing (journey lessons: putting together and taking away), the
+ * practice picture. */
+const Objects = z.object({
+  kind: z.literal("objects"),
+  count: z.number().int().min(1).max(20),
+  thing: z.enum(THINGS),
+});
+/** A sum written in columns, as on paper (journey lessons: the column method). */
+const Columns = z.object({
+  kind: z.literal("columns"),
+  a: z.number().int().min(0).max(9_999_999),
+  b: z.number().int().min(0).max(9_999_999),
+  op: z.enum(["+", "−"]),
 });
 /** A two-row table (D3 lesson B: each term of a calculation in its own box, then each term
  * worked out to one number below it). Drawn as the app's existing table picture. */
@@ -115,6 +131,8 @@ const Visual = z.union([
   Bundles,
   NumberLine,
   Table,
+  Objects,
+  Columns,
 ]);
 
 export const LessonStepSchema = z.object({

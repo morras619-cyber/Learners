@@ -1,18 +1,18 @@
 /**
  * Pictures and words agree (review B1, 22 December 2026): the sticks picture draws exactly the
- * sticks in its data, and every D1, D2 and D3 lesson screen's picture shows the numbers its
- * words say (sticks, tens and ones, jumps, squares shaded, packets, terms). Counted in the
- * rendered picture where the count is drawn, from the picture's data otherwise.
+ * sticks in its data, and every journey lesson screen's picture (D1, D2, D3 and every file in
+ * data/journeys) shows the numbers its words say (sticks, tens and ones, jumps, squares shaded,
+ * packets, groups, objects, terms, columns). Counted in the rendered picture where the count is
+ * drawn, from the picture's data otherwise.
  */
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import d1 from "../../../data/diagnostics/grade2_place_value.json";
-import d2 from "../../../data/diagnostics/grade6_decimals.json";
-import d3 from "../../../data/diagnostics/grade7_operations.json";
 import { lessonScreen, type LessonStep } from "@/diagnosis/import";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { Visual } from "./Visual";
+import { JOURNEYS } from "@/learning/journeys/load";
+import { CHECKED_PICTURES } from "@/learning/journeys/validate";
 
 const html = (v: VisualData) =>
   renderToStaticMarkup(createElement(Visual, { visual: v, language: "en" }));
@@ -51,22 +51,39 @@ function calc(e: string): number {
       continue;
     }
     const mul = part.split(/ ([×÷]) /);
-    let v = Number(mul[0]);
+    let v = Number(mul[0].replace(/ /g, ""));
     for (let i = 1; i < mul.length; i += 2)
-      v = mul[i] === "×" ? v * Number(mul[i + 1]) : v / Number(mul[i + 1]);
+      v =
+        mul[i] === "×"
+          ? v * Number(mul[i + 1].replace(/ /g, ""))
+          : v / Number(mul[i + 1].replace(/ /g, ""));
     total += sign * v;
   }
   return total;
 }
 
-const lessons = [...d1.lessons, ...d2.lessons, ...d3.lessons] as {
+/** Numbers as the app writes them ("2 456") read as one number ("2456"). */
+const joined = (t: string) => t.replace(/(\d) (?=\d{3}(?!\d))/g, "$1");
+/** The things an objects picture can show, as the lessons name them (singular and plural). */
+const THING_WORDS: Record<string, string[]> = {
+  apple: ["apple", "apples", "appel", "appels"],
+  star: ["star", "stars", "ster", "sterre"],
+  fish: ["fish", "vis", "visse"],
+  ball: ["ball", "balls", "bal", "balle"],
+  flower: ["flower", "flowers", "blom", "blomme"],
+  car: ["car", "cars", "motor", "motors"],
+  bird: ["bird", "birds", "voël", "voëls"],
+  orange: ["orange", "oranges", "lemoen", "lemoene"],
+};
+
+const lessons = JOURNEYS.flatMap((j) => j.diagnostics.lessons) as {
   skill: string;
   language: string;
   explanation: number;
   steps: LessonStep[];
 }[];
 
-describe("every D1, D2 and D3 lesson picture shows what its words say", () => {
+describe("every journey lesson picture shows what its words say", () => {
   const screens = lessons.flatMap((l) =>
     l.steps.map((s) => ({
       where: `${l.skill} ${l.language} ${l.explanation}`,
@@ -103,6 +120,34 @@ describe("every D1, D2 and D3 lesson picture shows what its words say", () => {
           expect(v.step).toBe(n);
         }
         for (const n of all(t, /(?:We are on|Ons is by) (\d+)/g)) expect(v.numbers.at(-1)).toBe(n);
+        // Journey lessons: where the jumps start, how many, and how big.
+        for (const n of all(t, /(?:Start on|Begin by) (\d+)/g)) expect(v.numbers[0]).toBe(n);
+        for (const n of all(t, /(\d+) (?:times|keer)\b/g)) expect(jumps).toBe(n);
+        for (const n of all(t, /(\d+) (?:jumps|spronge)\b/g)) expect(jumps).toBe(n);
+        for (const n of all(t, /(?:jumps of|spronge van) (\d+)/g)) expect(v.step).toBe(n);
+        for (const n of all(t, /(?:Jump|Spring|Spring nog)(?: back)? (\d+)(?! (?:times|keer))/g))
+          expect(v.step).toBe(n);
+        if (v.numbers.every((x) => x !== null))
+          for (const n of all(t, /= (\d+)\.?$/g)) expect(v.numbers.at(-1)).toBe(n);
+        break;
+      }
+      case "objects": {
+        expect(count(html(v), /<span>/g)).toBe(v.count);
+        const words = THING_WORDS[v.thing].join("|");
+        for (const n of all(t, new RegExp(`(\\d+) (?:${words})\\b`, "g"))) expect(n).toBe(v.count);
+        for (const n of all(t, /(?:There are|Daar is|Here are|Hier is) (\d+)/g))
+          expect(n).toBe(v.count);
+        for (const n of all(t, /(\d+) (?:are left|bly oor)/g)) expect(n).toBe(v.count);
+        for (const n of all(t, /(?:more come|kom by)\D*?(\d+)?/g)) if (n) expect(n).toBe(v.count);
+        for (const n of all(t, /= (\d+)\.?$/g)) expect(n).toBe(v.count);
+        break;
+      }
+      case "columns": {
+        // The sum in the words is the sum in the columns.
+        const sum = joined(t).match(/(\d+) ([+−]) (\d+)/);
+        if (sum && Number(sum[1]) >= 1000) {
+          expect([Number(sum[1]), sum[2], Number(sum[3])]).toEqual([v.a, v.op, v.b]);
+        }
         break;
       }
       case "grid": {
@@ -122,12 +167,17 @@ describe("every D1, D2 and D3 lesson picture shows what its words say", () => {
         break;
       }
       case "placeValue":
-        for (const n of v.numbers) expect(t).toMatch(new RegExp(`\\b${n}\\b`));
+        for (const n of v.numbers) expect(joined(t)).toMatch(new RegExp(`\\b${n}\\b`));
         break;
       case "dots": {
         expect(count(html(v), /rounded-full/g)).toBe(v.rows * v.cols);
         for (const n of all(t, /(\d+) (?:packets|pakkies)\b/g)) expect(n).toBe(v.rows);
         for (const n of all(t, /(?:worth R|of R|van R)(\d+)/g)) expect(n).toBe(v.cols);
+        // Journey lessons: equal groups, one row a group.
+        for (const n of all(t, /(\d+) (?:groups|groepe|rows|rye)\b/g)) expect(n).toBe(v.rows);
+        for (const n of all(t, /(?:groups? of|groepe? van) (\d+)/g)) expect(n).toBe(v.cols);
+        for (const n of all(t, /(\d+) (?:dots|kolle)\b/g)) expect(n).toBe(v.rows * v.cols);
+        for (const n of all(t, /= (\d+)\.?$/g)) expect(n).toBe(v.rows * v.cols);
         break;
       }
       case "table": {
@@ -138,10 +188,12 @@ describe("every D1, D2 and D3 lesson picture shows what its words say", () => {
         for (const [term, n] of terms)
           if (term && !"+−".includes(term)) {
             expect(t.includes(term) || (n !== null && t.includes(n)), term).toBe(true);
-            if (n !== null) expect(Number(n)).toBe(calc(term));
+            if (n !== null) expect(Number(n.replace(/ /g, ""))).toBe(calc(term));
           }
         if (end >= 0)
-          expect(Number(v.columns.at(-1)![1])).toBe(calc(terms.map((c) => c[0]).join(" ")));
+          expect(Number(v.columns.at(-1)![1]!.replace(/ /g, ""))).toBe(
+            calc(terms.map((c) => c[0]).join(" ")),
+          );
         break;
       }
       default:
@@ -149,9 +201,9 @@ describe("every D1, D2 and D3 lesson picture shows what its words say", () => {
     }
   });
 
-  it("checked every kind of picture the three lessons use", () => {
-    expect([...checked].sort()).toEqual(
-      ["bars", "bundles", "dots", "grid", "numberLine", "placeValue", "table"].sort(),
-    );
+  it("checked every kind of picture the journey lessons use", () => {
+    const used = new Set(screens.flatMap((s) => (s.visual ? [s.visual.kind] : [])));
+    expect([...checked].sort()).toEqual([...used].sort());
+    for (const k of used) expect(CHECKED_PICTURES as readonly string[]).toContain(k);
   });
 });
