@@ -753,5 +753,7 @@ they are next relied on.
     outcomes must preserve children's privacy and be reviewed and validated before activation.
   - Existing child-safety, evidence, marking, mastery and retention safeguards are kept.
   - Proprietary research and confidential specifications stay private while the repository is
-    public.
+    public. Their authoritative location is the private repository `morras619-cyber/Wraggies-Research`
+    (founder, 22 December 2026). ChatGPT maintains it; GitHub Actions stay disabled there; nothing
+    confidential is copied into this public repository. Public issues link to it by name only.
   - No expenditure, no collection of real-child data and no commercial deployment.
