@@ -56,8 +56,11 @@ More, with detail: [open questions](../open-questions.md) and the
   database identity with the read-only preflight before any authorised change (FD-0055).
 - **Default branch → `integration`** once it holds the complete verified app. Claude will tell
   you when; you switch it (FD-0052).
-- **Branch protection and the private Project board.** You set them up by hand, following
+- **Branch protection.** You set it up by hand, following
   [GitHub setup steps](github-setup-steps.md) (FD-0053).
+- **The private project "Wraggies Product Development"** exists (22 December 2026). All work is
+  tracked there as issues; set each item's fields from the
+  [project board register](project-board.md).
 - **Repository stays public for now**, pending the cost review (FD-0054,
   [CI usage](../release/ci-usage-and-repository-visibility.md)).
 

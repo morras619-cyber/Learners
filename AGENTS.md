@@ -39,6 +39,16 @@ simple and conventional, never leave the app half-working.
 4. [Founder decision register](docs/decisions/register.md) and the
    [founder dashboard](docs/founder/dashboard.md).
 
+## Where work is tracked (founder, 22 December 2026)
+
+GitHub is the central project management system. Every meaningful piece of work, by any agent
+(Claude, Astra, ChatGPT) or the founder, is one issue in this repository, on the private project
+**Wraggies Product Development**; sub-issues sit under their parent; no duplicates. Each handover
+names the issue, the commit and the test status. "Integrated" means verified and available in the
+unified application, not merely merged. No prices, contracts or other confidential business
+information in issues (the repository is public): those stay as private draft items on the board.
+Register of board fields: [docs/founder/project-board.md](docs/founder/project-board.md).
+
 ## Roles (directive, 22 December 2026)
 
 - **Founder:** direction, approvals, testing, release.

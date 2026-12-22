@@ -27,7 +27,9 @@ the app stores without the founder's release decision.
 - [Release-readiness register](docs/release/readiness.md)
 - [Open questions](docs/open-questions.md)
 - [Consolidation directive](docs/founder/directives/2026-12-22-business-grade-consolidation.md)
-- GitHub Issues and one Project board: (coming).
+- **Where work is tracked:** GitHub Issues in this repository, on the private project
+  **Wraggies Product Development** (founder's GitHub profile → Projects). Field register:
+  [docs/founder/project-board.md](docs/founder/project-board.md).
 
 ## Education
 
