@@ -80,13 +80,15 @@ export const JourneyFormSchema = z
      *   - only: draw again until the question is of this sort ("crosses-ten": the ones cross a
      *     ten, 8 + 5 or 14 − 6; "two-digit-factors": a × story with both numbers 10 or more);
      *   - worked "break-second": the worked step breaks the second number into tens and ones
-     *     (234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808), for multiply forms;
+     *     (234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808), for multiply forms; "steps":
+     *     the template's own tutor steps, where its worked step only states the answer;
+     *     "percent-change": a percentage increase or decrease worked to the new amount;
      *   - beyondLink: why this kind may go past the question-template file's sample range for
      *     its objective (for teacher review).
      */
     picture: z.enum(["plain", "none"]).optional(),
     only: z.enum(["crosses-ten", "two-digit-factors"]).optional(),
-    worked: z.enum(["break-second"]).optional(),
+    worked: z.enum(["break-second", "steps", "percent-change"]).optional(),
     beyondLink: z.string().min(20).optional(),
   })
   .refine((f) => !!f.generator !== !!f.template, {

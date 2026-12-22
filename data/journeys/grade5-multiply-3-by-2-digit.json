@@ -15,7 +15,7 @@
     "file": "docs/sources/2026_ATP_Mathematics_Grade_5.pdf",
     "labelNote": "The 2026 ATP itself (DBE Circular S19 of 2025, p.2); the curriculum version label is '2026 ATP'."
   },
-  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 5 Term 1 'Whole numbers: multiplication' (2026 ATP Grade 5, Term 1, p.1: 'Multiplication of at least whole 3-digit by 2-digit numbers'; 'Use any two techniques to perform and check written and mental calculations'), with Grade 4 Term 1 multiplication of a 2-digit by a 1-digit number (2026 ATP Grade 4, p.1) as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. The biggest product is 999 × 99 = 98 901. No question points to a mix-up (decision 268). The earlier skill has no lessons yet, so there is no step back. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 5 Term 1 'Whole numbers: multiplication' (2026 ATP Grade 5, Term 1, p.1: 'Multiplication of at least whole 3-digit by 2-digit numbers'; 'Use any two techniques to perform and check written and mental calculations'), with Grade 4 Term 1 multiplication of a 2-digit by a 1-digit number (2026 ATP Grade 4, p.1) as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. The biggest product is 999 × 99 = 98 901. No question points to a mix-up (decision 268). The earlier skill (2-digit multiplication, Grade 4) has its own lessons A and B, so the journey can step back to it. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
   "skills": [
     {
       "code": "MUL5-3BY2",
@@ -284,7 +284,17 @@
     "100 × 24",
     "50 × 24",
     "3 × 24",
-    "2 400 + 1 200 + 72"
+    "2 400 + 1 200 + 72",
+    "30 × 6",
+    "4 × 6",
+    "180 + 24",
+    "34 × 6",
+    "34 × 10",
+    "340 − 34",
+    "34 × 9",
+    "250 + 25",
+    "25 × 11",
+    "34 × 10 − 34"
   ],
   "lessons": [
     {
@@ -542,6 +552,222 @@
           }
         }
       ]
+    },
+    {
+      "skill": "MUL4-2BY1",
+      "explanation": 1,
+      "representation": "place-value parts of the 2-digit number in a chart",
+      "strategy": "break the 2-digit number into tens and ones, multiply each part, then add",
+      "screens": [
+        {
+          "en": "Work out 34 × 6. Break 34 into 30 and 4.",
+          "af": "Bereken 34 × 6. Breek 34 op in 30 en 4.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [34]
+          }
+        },
+        {
+          "en": "30 × 6 = 180.",
+          "af": "30 × 6 = 180.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [180]
+          }
+        },
+        {
+          "en": "4 × 6 = 24.",
+          "af": "4 × 6 = 24.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [24]
+          }
+        },
+        {
+          "en": "Add the parts: 180 + 24 = 204.",
+          "af": "Tel die dele bymekaar: 180 + 24 = 204.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [180, 24]
+          }
+        },
+        {
+          "en": "So 34 × 6 = 204.",
+          "af": "Dus 34 × 6 = 204.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [204]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL4-2BY1",
+      "explanation": 2,
+      "representation": "a table that starts from times 10",
+      "strategy": "multiply by 10 first (a fact you know), then take away or add one more group",
+      "screens": [
+        {
+          "en": "Another way: 34 × 9. 9 is 1 less than 10, so start with 34 × 10.",
+          "af": "Nog 'n manier: 34 × 9. 9 is 1 minder as 10, dus begin met 34 × 10.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", null],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", null],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          }
+        },
+        {
+          "en": "34 × 10 = 340.",
+          "af": "34 × 10 = 340.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          }
+        },
+        {
+          "en": "9 groups is one group less, so take away one 34: 340 − 34 = 306.",
+          "af": "9 groepe is een groep minder, dus trek een 34 af: 340 − 34 = 306.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          }
+        },
+        {
+          "en": "34 × 10 − 34 = 306. So 34 × 9 = 306.",
+          "af": "34 × 10 − 34 = 306. Dus 34 × 9 = 306.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          }
+        },
+        {
+          "en": "For 25 × 11, add one group: 250 + 25 = 275.",
+          "af": "Vir 25 × 11, tel een groep by: 250 + 25 = 275.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          }
+        },
+        {
+          "en": "25 × 10 = 250, so 25 × 11 = 275.",
+          "af": "25 × 10 = 250, dus 25 × 11 = 275.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          }
+        }
+      ]
     }
   ],
   "teacherReview": [
@@ -549,6 +775,7 @@
     "Story questions (word-problem template, factorMax 100) multiply two numbers up to 100, not always a 3-digit by a 2-digit number. Acceptable as Grade 5 problems?",
     "First-language reviewer to confirm all Afrikaans (the 2026 ATP for Grade 5 is in English).",
     "Story questions are filed under 'Multiplication of at least whole 3-digit by 2-digit numbers' (p.1): the question-template file links 'Solve problems' (G5-T1-05-05) to products to 144 only. Right?",
-    "Story questions multiply two numbers of 10 to 100 (the template's limit), not a 3-digit by a 2-digit number: acceptable as Grade 5 problems, or should the story template be extended (review N10)?"
+    "Story questions multiply two numbers of 10 to 100 (the template's limit), not a 3-digit by a 2-digit number: acceptable as Grade 5 problems, or should the story template be extended (review N10)?",
+    "Earlier-skill lessons (2-digit multiplication, added 22 December 2026): A break the 2-digit number into tens and ones (like Grade 5 lesson A), B times 10 and then one group less or more. Is A too close to the Grade 5 lesson A for a child who stepped back?"
   ]
 }

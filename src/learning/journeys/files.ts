@@ -12,8 +12,10 @@ import g2 from "../../../data/journeys/grade2-add-subtract-to-20.json";
 import g3 from "../../../data/journeys/grade3-multiply-2-3-4-5.json";
 import g4 from "../../../data/journeys/grade4-add-subtract-4-digit.json";
 import g5 from "../../../data/journeys/grade5-multiply-3-by-2-digit.json";
+import g6 from "../../../data/journeys/grade6-add-subtract-6-digit.json";
+import g7 from "../../../data/journeys/grade7-percentages.json";
 
 export const JOURNEY_DIR = "data/journeys";
 
 /** Raw file contents, keyed by pack key (= file name). */
-export const RAW_JOURNEYS: readonly unknown[] = [d2, d3, d1, g1, g2, g3, g4, g5];
+export const RAW_JOURNEYS: readonly unknown[] = [d2, d3, d1, g1, g2, g3, g4, g5, g6, g7];

@@ -120,3 +120,29 @@ describe("review N9-N11: content options", () => {
         expect(JSON.stringify(ask(id, seed).visual ?? {})).not.toMatch(/highlightPlace/);
   });
 });
+
+describe("batch 2 (22 December 2026): review lessons applied up front", () => {
+  it("Grade 7 percentage changes are worked to the new price", () => {
+    for (const id of ["j-g7-pct-change", "j-g7-pct-problems"])
+      for (let seed = 1; seed <= 200; seed++)
+        for (const lang of ["en", "af"] as const) {
+          const q = ask(id, seed, lang);
+          const change = !/^(What|Wat) is/.test(q.prompt);
+          expect(/[+−] [\d ]+ = [\d ]+\.$/.test(plain(q.workedStep)), q.prompt).toBe(change);
+        }
+  });
+  it("the earlier skills of Grades 1, 3, 4 and 5 have lessons A and B, so a step back exists", () => {
+    for (const key of [
+      "grade1-add-subtract-to-5",
+      "grade3-multiply-2-3-4-5",
+      "grade4-add-subtract-4-digit",
+      "grade5-multiply-3-by-2-digit",
+      "grade6-add-subtract-6-digit",
+      "grade7-percentages",
+    ]) {
+      const j = journeyByKey(key);
+      const target = j.file.skills.find((s) => s.kind === "target")!.code;
+      expect(j.pack.earlierSkill(target), key).not.toBeNull();
+    }
+  });
+});

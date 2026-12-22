@@ -412,6 +412,117 @@
           }
         }
       ]
+    },
+    {
+      "skill": "CNT1-TO10",
+      "explanation": 1,
+      "representation": "a picture of objects to touch and count",
+      "strategy": "touch each object once and say one number for it; the last number says how many",
+      "screens": [
+        {
+          "en": "Count the balls. Touch each one.",
+          "af": "Tel die balle. Raak elkeen aan.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "Say one number for each ball.",
+          "af": "Sê een getal vir elke bal.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "1, 2, 3, 4, 5, 6.",
+          "af": "1, 2, 3, 4, 5, 6.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "The last number tells how many.",
+          "af": "Die laaste getal sê hoeveel.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "There are 6 balls.",
+          "af": "Daar is 6 balle.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "ball"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "CNT1-TO10",
+      "explanation": 2,
+      "representation": "a number line",
+      "strategy": "start from a number you know and count on (or back) one jump at a time, instead of starting at 1",
+      "screens": [
+        {
+          "en": "Another way: count on a number line.",
+          "af": "Nog 'n manier: tel op 'n getallelyn.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [4, 5, 6, 7, 8],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Start on 4. Count on: 5, 6, 7.",
+          "af": "Begin by 4. Tel aan: 5, 6, 7.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [4, 5, 6, 7],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Each jump is one more.",
+          "af": "Elke sprong is een meer.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [4, 5, 6, 7],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now count back from 9: 8, 7, 6.",
+          "af": "Tel nou terug van 9: 8, 7, 6.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, 8, 7, 6],
+            "step": 1,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Each jump back is one less.",
+          "af": "Elke sprong terug is een minder.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, 8, 7, 6],
+            "step": 1,
+            "forwards": false
+          }
+        }
+      ]
     }
   ],
   "teacherReview": [
@@ -420,6 +531,7 @@
     "'Plus' and 'minus' in the Afrikaans skill name follow the app's Grade 1 wording; KABV may prefer 'bymekaartel en aftrek'. First-language reviewer to confirm all Afrikaans.",
     "Counting (the earlier skill) has no lessons yet, so there is no step back: after A and B the parent is told.",
     "The Grade 1 Term 1 ATP reaches addition and subtraction to 5 only in weeks 7-8 (p.2). Should this journey be offered only from week 7 (review C5)?",
-    "Story questions come from the existing template and run to about 16 words with no picture (e.g. 'Lerato has 2 sweets. Lerato gets 2 more. How many sweets does Lerato have now?'). A shorter wording such as 'Lerato has 2 sweets. She gets 2 more. How many now?' needs a change to the frozen story wording (review H1): proposal for the founder."
+    "Story questions come from the existing template and run to about 16 words with no picture (e.g. 'Lerato has 2 sweets. Lerato gets 2 more. How many sweets does Lerato have now?'). A shorter wording such as 'Lerato has 2 sweets. She gets 2 more. How many now?' needs a change to the frozen story wording (review H1): proposal for the founder.",
+    "Earlier-skill lessons (counting to 10, added 22 December 2026): A touch-and-count objects, B count on and back on a number line. Right for Grade 1 Term 1?"
   ]
 }

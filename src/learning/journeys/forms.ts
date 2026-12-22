@@ -31,7 +31,7 @@ import { RAW_JOURNEYS } from "./files";
 type Options = {
   picture?: "plain" | "none";
   only?: "crosses-ten" | "two-digit-factors";
-  worked?: "break-second";
+  worked?: "break-second" | "steps" | "percent-change";
 };
 type RawForm = Options & {
   id: string;
@@ -119,6 +119,32 @@ export function breakSecond(prompt: string): string | null {
   return `${a} × ${f(c.b)} = ${a} × ${t} + ${a} × ${o} = ${f(c.a * tens)} + ${f(c.a * ones)} = ${f(c.a * c.b)}`;
 }
 
+/**
+ * A percentage increase or decrease worked to the end: the template's "25% of 8 is 2." then
+ * "8 + 2 = 10." (or "8 − 2 = 6."), in numerals only, so in either language.
+ */
+function percentChange(q: Generated): string {
+  if (q.type !== "numeric") return q.workedStep;
+  const [, amount, part] = numbersIn(q.workedStep);
+  if (amount === undefined || part === undefined) return q.workedStep;
+  // "What is 50% of 668?" names the percentage first; "A price of R668 goes down by 50%" the
+  // amount first: only the second is a change, worked to the new price.
+  if (numbersIn(q.prompt)[0] !== amount) return q.workedStep;
+  if (q.answer === amount + part)
+    return `${q.workedStep} ${f(amount)} + ${f(part)} = ${f(q.answer)}.`;
+  if (q.answer === amount - part)
+    return `${q.workedStep} ${f(amount)} − ${f(part)} = ${f(q.answer)}.`;
+  return q.workedStep;
+}
+
+/** The template's own tutor steps as one worked step ("Multiples of 6: 6, 12, 18 ..."), in
+ * the child's language: for templates whose short worked step only states the answer. */
+function stepsOf(q: Generated): string | null {
+  const facts = (q as { facts?: { kind: string; steps?: { say: string; show?: string }[] } }).facts;
+  if (facts?.kind !== "steps" || !facts.steps?.length) return null;
+  return facts.steps.map((t) => (t.show ? `${t.say} ${t.show}` : t.say)).join(" ");
+}
+
 export function templateQuestion(
   form: Options & {
     id: string;
@@ -138,7 +164,13 @@ export function templateQuestion(
     const q = generateQuestion(form.template, form.params, rng, m);
     if (!wanted(form.template, q, form.only)) continue;
     const workedStep =
-      form.worked === "break-second" ? (breakSecond(q.prompt) ?? q.workedStep) : q.workedStep;
+      form.worked === "break-second"
+        ? (breakSecond(q.prompt) ?? q.workedStep)
+        : form.worked === "steps"
+          ? (stepsOf(q) ?? q.workedStep)
+          : form.worked === "percent-change"
+            ? percentChange(q)
+            : q.workedStep;
     const visual = pictureOf(q.visual, q.answer, form.picture);
     const shown = `${q.prompt} | ${workedStep}`;
     if (examples.some((e) => mentions(shown, e))) continue;
