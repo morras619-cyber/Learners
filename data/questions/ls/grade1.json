@@ -4186,7 +4186,7 @@
           "b": "Add sand",
           "c": "Add mud"
         },
-        "hint": "Heat kills germs. Pots are hot.",
+        "hint": "Heat kills germs. Boiling water is very hot.",
         "why": "A grown-up boils the water to kill germs. Children do not boil water."
       },
       "af": {
@@ -4196,7 +4196,7 @@
           "b": "Gooi sand in",
           "c": "Gooi modder in"
         },
-        "hint": "Hitte maak kieme dood. Potte is warm.",
+        "hint": "Hitte maak kieme dood. Kookwater is baie warm.",
         "why": "'n Grootmens kook die water om kieme dood te maak. Kinders kook nie water nie."
       },
       "answer": "a"

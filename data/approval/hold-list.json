@@ -88,7 +88,7 @@
       "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
       "status": "fixed-awaiting-recheck",
       "replacedBy": "LS-G1-T2-04-04-Q3v2",
-      "change": "New id LS-G1-T2-04-04-Q3v2 (old id superseded). Prompt 'How do we make water safe?' -> 'How is water made safe?'; key 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why now 'A grown-up boils the water to kill germs. Children do not boil water.' Keeps the CAPS objective (p.31, PDF p.36: 'Making water safe to drink') without telling a Grade 1 child to boil water."
+      "change": "New id LS-G1-T2-04-04-Q3v2 (old id superseded). Prompt 'How do we make water safe?' -> 'How is water made safe?'; key 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why now 'A grown-up boils the water to kill germs. Children do not boil water.' Keeps the CAPS objective (p.31, PDF p.36: 'Making water safe to drink') without telling a Grade 1 child to boil water. Hint 'Heat kills germs. Boiling water is very hot.' / 'Hitte maak kieme dood. Kookwater is baie warm.'"
     },
     {
       "kind": "question",
