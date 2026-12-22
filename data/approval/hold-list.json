@@ -1,0 +1,128 @@
+{
+  "note": "Founder decision, 22 December 2026: the existing curriculum content and question bank are approved for Wraggies release-candidate integration, except the items below, which have a known mathematical or marking error, unresolved curriculum authorisation or another material educational defect. Each is isolated (kept draft) until it is corrected and re-checked; nothing else is withheld. Founder approval is not teacher review. Used by src/curriculum/approval.ts (admin page /admin/founder-approval and scripts/content/founder-approve.ts). Codes are in the active curriculum version.",
+  "decision": "Founder decision, 22 December 2026",
+  "holds": [
+    {
+      "kind": "diagnostic_skill",
+      "key": "PV2-TENS",
+      "reason": "D1 Grade 2 tens and ones journey: draft by design (local and preview only), needs engine v4.4, which is not approved for real learners; journey sources labelled 2026 ATP but cite the 2023/24 ATP (open question 278).",
+      "source": "PROJECT_STATUS.md, 'D1 Grade 2 tens and ones journey'; docs/open-questions.md row 278"
+    },
+    {
+      "kind": "diagnostic_skill",
+      "key": "CNT2-COUNT",
+      "reason": "D1 earlier skill (counting), part of the same draft journey; open question 278.",
+      "source": "PROJECT_STATUS.md, 'D1 Grade 2 tens and ones journey'; docs/open-questions.md row 278"
+    },
+    {
+      "kind": "diagnostic_skill",
+      "key": "DEC6-COMPARE",
+      "reason": "D2 Grade 6 decimals journey: draft by design (local and preview only), needs engine v4.4; open question 278; all Afrikaans awaiting teacher review.",
+      "source": "PROJECT_STATUS.md, 'D2 Grade 6 decimals journey'; docs/open-questions.md row 278"
+    },
+    {
+      "kind": "diagnostic_skill",
+      "key": "DEC6-TENTHS",
+      "reason": "D2 earlier skill, part of the same draft journey; open question 278.",
+      "source": "PROJECT_STATUS.md, 'D2 Grade 6 decimals journey'; docs/open-questions.md row 278"
+    },
+    {
+      "kind": "diagnostic_skill",
+      "key": "OPS7-ORDER",
+      "reason": "D3 Grade 7 calculations journey: draft by design, needs engine v4.4; 'without brackets' and 'below 100' are our reading of ATP p.1, unresolved (open question 278).",
+      "source": "PROJECT_STATUS.md, 'D3 Grade 7 calculations journey'; docs/open-questions.md row 278"
+    },
+    {
+      "kind": "diagnostic_item",
+      "key": "FR6-EQUIV/simplify",
+      "reason": "Assesses simplifying in a Grade 6 check-up and marks 6/8 wrong for 12/16; CAPS p.227: 'It is not expected that learners know rules for simplifying fractions' (I3 review A2, still open; generator in the frozen DX files).",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A2"
+    },
+    {
+      "kind": "diagnostic_item",
+      "key": "FR6-MIXED/mixed-to-improper",
+      "reason": "Assesses converting mixed numbers to improper fractions in Grade 6; CAPS p.227 says conversion rules are not expected (I3 review A3, still open).",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A3"
+    },
+    {
+      "kind": "diagnostic_item",
+      "key": "FR6-MIXED/improper-to-mixed",
+      "reason": "Same as above: conversion assessed in Grade 6 against CAPS p.227 (I3 review A3, still open).",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A3"
+    },
+    {
+      "kind": "skill_lesson",
+      "key": "FR6-EQUIV/2",
+      "reason": "Lesson 2 teaches 'this is called simplifying' as Grade 6 content (I3 review A2, still open); both languages.",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A2"
+    },
+    {
+      "kind": "skill_lesson",
+      "key": "FR6-MIXED/2",
+      "reason": "Lesson 2 teaches '2 3/4 = 11/4' conversion, which contradicts CAPS p.227 and our own idea I4 (I3 review A3, still open); both languages.",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A3"
+    },
+    {
+      "kind": "question",
+      "key": "LS-G1-T4-03-04-Q3",
+      "reason": "Child safety: key 'boil it first' teaches a Grade 1 child to boil dirty-looking water; the safer key is 'Do not drink it. Tell a grown-up.' (audit, major, safety; not yet changed).",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02"
+    },
+    {
+      "kind": "question",
+      "key": "LS-G1-T2-04-04-Q3",
+      "reason": "Child safety, same finding: 'How do we make water safe? Boil it' for Grade 1 (audit CA3j-02, not yet changed).",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02"
+    },
+    {
+      "kind": "question",
+      "key": "LS-G3-T3-01-05-Q3",
+      "reason": "True/false key 'Warning signs are often yellow' = true is contested: South African road warning signs are red-bordered triangles (audit CA3j-06, not yet changed). A wrong key on a true/false item marks the other answer wrong.",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-06"
+    }
+  ],
+  "fixCandidates": [
+    {
+      "key": "LS-G1-T1-03-05-Q1",
+      "fix": "Option 'tooth' / 'tand' to 'teeth' / 'tande' (the stem asks what we brush; the 'why' says teeth). Marking unchanged in meaning, but the option text is part of the marking lock, so it needs a new id and a superseded entry.",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 1 #9 (CA3j-03)"
+    },
+    {
+      "key": "data/diagnostics/grade6_fractions_ideas.json idea I6 explanation B",
+      "fix": "'Four 25c coins make R1': there is no 25c coin in South Africa (I3 review A6). Ideas are not database content; they reach children only through draft teaching journeys.",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A6"
+    },
+    {
+      "key": "Grade 6 fractions Afrikaans lessons and ideas",
+      "fix": "KABV terms: 'ekwivalente breuke', 'agtstes', 'halwes', 'as 'n persentasie'; ''n geheel' for ''n heel' (I3 review A9, B2; audit CA4b-13). Partly in the frozen grade6_fractions.json; needs a first-language Afrikaans teacher.",
+      "source": "docs/review/integration/i3-teacher-review.md, A9 and B2"
+    }
+  ],
+  "notInDatabase": [
+    {
+      "item": "MIF2 r2 difficulty reader and its probes",
+      "status": "Frozen and inactive; not content in the database, so this batch neither approves nor activates it.",
+      "source": "PROJECT_STATUS.md, MIF2 r2"
+    },
+    {
+      "item": "CRA6 learning-skill pilot keys",
+      "status": "Not certified; inactive; not content in the database.",
+      "source": "docs/specs/cra6-fractions-pilot.md"
+    },
+    {
+      "item": "K4.2 catalogue findings 7, 13 and 16",
+      "status": "Kept for teacher review; difficulty catalogues are draft research, not database content.",
+      "source": "PROJECT_STATUS.md, K4.2 (founder, 22 December 2026)"
+    },
+    {
+      "item": "Catalogue and r2 probes withheld for unresolved CAPS/ATP placement",
+      "status": "Already withheld in data/curriculum/difficulties/catalogues/curriculum-holds.json; not database content.",
+      "source": "data/curriculum/difficulties/catalogues/curriculum-holds.json"
+    },
+    {
+      "item": "Teaching scenes, D1-D3 review lessons, Grade 6 fraction ideas I1-I8",
+      "status": "Code and data drafts shown only where draft content is allowed; not changed by this batch.",
+      "source": "src/teaching/scenes.ts; PROJECT_STATUS.md"
+    }
+  ]
+}

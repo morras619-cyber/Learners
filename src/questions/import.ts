@@ -8,8 +8,8 @@
  *    option keys or the mix-ups, the whole import is refused (that becomes a new question);
  *  - a corrected question gets a new id; the file lists the old id under "superseded" and the
  *    import retires the old (draft) question, keeping its row and answers (13 December 2026);
- *  - only the WORDING of a question that is still "draft" (not yet reviewed by a teacher) may be
- *    corrected by an import (Stage 27b: official Afrikaans terms). A reviewed question is never
+ *  - only the WORDING of a question that is still "draft" (not yet approved by the founder or
+ *    reviewed by a teacher) may be corrected by an import (Stage 27b: official Afrikaans terms). A reviewed question is never
  *    changed.
  */
 import { readFileSync } from "node:fs";

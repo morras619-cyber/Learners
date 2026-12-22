@@ -2,7 +2,8 @@
  * Loads a topic map into the curriculum tables.
  *
  * Safety rules:
- *  - New items are created with status "draft".
+ *  - New items are created with status "draft" (founder decision, 22 December 2026: approval
+ *    is a separate step, by the founder or after teacher review, never by an import).
  *  - Existing items keep their status and reviewer (re-importing never "un-approves" or
  *    "approves" anything).
  *  - Wording is never changed by an import. If the spreadsheet's wording differs from what is

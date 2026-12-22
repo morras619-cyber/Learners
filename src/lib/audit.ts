@@ -36,6 +36,9 @@ export type AuditAction =
   | "admin.granted"
   | "admin.revoked"
   | "admin.content_status_changed"
+  /** One summary row for the founder's batch approval (each item also has its own row). */
+  | "admin.content_founder_approved"
+  | "admin.teacher_approval_recorded"
   | "content.question_superseded";
 
 export async function audit(

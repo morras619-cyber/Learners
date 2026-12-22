@@ -34,6 +34,11 @@ export default function TermsPage() {
             annual teaching plans). It works alongside teachers and school; it does not replace
             them. Wraggies is not a product of the Department of Basic Education.
           </p>
+          <p>
+            Practice content is checked against CAPS and approved by Wraggies; anything still in
+            draft is marked as a prototype. Review by practising teachers is ongoing: the content is
+            not yet teacher-reviewed.
+          </p>
         </LegalSection>
 
         <LegalSection title="2. Who can use it">

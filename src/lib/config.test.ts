@@ -25,7 +25,9 @@ describe("parseConfig: ALLOW_DRAFT_CONTENT", () => {
 
   it("refuses to start in production when set to true", () => {
     expect(() => parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "true" })).toThrow(ConfigError);
-    expect(() => parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "TRUE" })).toThrow(/teacher/);
+    expect(() => parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "TRUE" })).toThrow(
+      /nobody has approved/,
+    );
   });
 
   it("allows true in production only with the explicit override", () => {

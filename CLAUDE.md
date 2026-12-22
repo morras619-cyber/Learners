@@ -108,10 +108,17 @@ an API; this Next.js version differs from older ones (e.g. `proxy.ts` replaces m
 - **Never invent CAPS requirements.** Curriculum lives in the database, not in code.
 - Every topic/objective has a source reference: document name, version/year, page.
 - Status lifecycle: `draft` -> `in_review` -> `approved` -> `retired`. Everything starts `draft`.
+- Approval kind is recorded apart from status (founder decision, 22 December 2026): "I approve
+  the existing curriculum content and question bank for integration into Wraggies ... Founder
+  approval, AI review and teacher review remain distinct." Founder approval (basis `founder`,
+  `/admin/founder-approval`, hold list `data/approval/hold-list.json`) authorises
+  release-candidate integration; teacher review stays a separate, later, ongoing record (basis
+  `teacher`). Never call founder-approved content teacher-reviewed.
 - Imports never reword objectives. Keep ATP page numbers.
 - Curriculum is versioned (e.g. "2026 ATP"); new versions import without code changes.
-- Any screen showing non-approved content shows `<PrototypeBanner />`
-  ("Prototype - content not yet teacher-reviewed").
+- Any screen showing non-approved (draft or in-review) content shows `<PrototypeBanner />`
+  ("Prototype - content not yet teacher-reviewed"). Founder-approved content shows no banner, and
+  nothing may claim it is teacher-reviewed (22 December 2026).
 - Arithmetic questions come from templates where code computes the answer.
 - Where 2012 CAPS and 2026 ATP disagree (e.g. term placement), **flag it to the founder**.
 

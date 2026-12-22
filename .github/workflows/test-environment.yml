@@ -4,6 +4,10 @@
 # Expo Go app). It reads one secret only, TEST_ENVIRONMENT_PASSWORD (founder-approved WUI2 exception). Everything disappears when the
 # run ends or is cancelled.
 # It never connects to the hosted database or the website hosting, and imports nothing there.
+# Founder decision, 22 December 2026: by default it is the private RELEASE CANDIDATE, run as a
+# paying family would see it: the founder's approval of the existing content is applied to this
+# throwaway database (held items stay draft) and ALLOW_DRAFT_CONTENT is false. The "drafts" choice
+# keeps the earlier development preview (draft content and the draft D1-D3 journeys).
 name: Wraggies test environment
 on:
   # From the phone: edit and commit .github/test-environment-request on the candidate branch.
@@ -21,6 +25,11 @@ on:
       branch:
         description: "Branch to test"
         default: wraggies-unified-candidate
+      content:
+        description: "Release candidate (approved content only) or drafts (development preview)"
+        type: choice
+        options: ["release-candidate", "drafts"]
+        default: "release-candidate"
 permissions:
   contents: read
 concurrency:
@@ -30,7 +39,8 @@ concurrency:
 env:
   TEST_ENVIRONMENT: temporary
   APP_ENV: preview
-  ALLOW_DRAFT_CONTENT: "true"
+  # Release candidate unless "drafts" was chosen (a phone request has no inputs: release candidate).
+  ALLOW_DRAFT_CONTENT: ${{ inputs.content == 'drafts' && 'true' || 'false' }}
   TEACHING_ENGINE: "true"
   RETEACH_V44: "true"
   PIZZA_SHOP: "true"
@@ -115,6 +125,8 @@ jobs:
           npx prisma migrate deploy
           npx tsx scripts/db/seed.ts
           npx tsx scripts/test-environment/prepare.ts --password
+          # Founder approval of the existing content (22 December 2026), held items kept draft.
+          npx tsx scripts/test-environment/prepare.ts --approve
           # Made-up Grade 6 learners for the one "Start learning" button, and what it does for each.
           npx tsx scripts/test-environment/prepare.ts --learners | tee /tmp/learners.md
       - run: npm run build
@@ -213,6 +225,11 @@ jobs:
             echo "| Expo Go link (copy into Safari) | \`$url\` |"
             echo "| Website (parent sign-in, link a phone) | $SERVER_URL |"
             echo "| Commit | \`$COMMIT\` ($BRANCH) |"
+            if [ "$ALLOW_DRAFT_CONTENT" = "false" ]; then
+              echo "| Content | Release candidate: founder-approved content only (not teacher-reviewed), as a paying family would see it |"
+            else
+              echo "| Content | Drafts: development preview, draft content shown with the prototype banner |"
+            fi
             echo "| Opened | $(sast "$start") |"
             echo "| Closes | $(sast "$end"), or when you cancel this run |"
             echo

@@ -540,7 +540,7 @@ async function missionView(db: Db, learnerId: string, row: Row) {
       })
     ).map((x) => [x.id, x.activity]),
   );
-  // Any step on a topic no teacher has approved yet: the screen shows the prototype banner.
+  // Any step on a topic not yet approved (draft or in review): the screen shows the prototype banner.
   const draftTopics = await db.topic.count({
     where: { id: { in: steps.map((s) => s.topic.id) }, status: { not: "approved" } },
   });

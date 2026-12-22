@@ -80,4 +80,15 @@ describe("test environment workflow", () => {
     expect(wf).toMatch(/DATABASE_URL: postgresql:\/\/learners:[^@]+@localhost:5432\//);
     expect(wf).toMatch(/TEST_ENVIRONMENT: temporary/);
   });
+  it("is the release candidate by default: founder approval applied, drafts off unless chosen", () => {
+    // Founder decision, 22 December 2026: as a paying family would see it.
+    expect(wf).toContain(
+      "ALLOW_DRAFT_CONTENT: ${{ inputs.content == 'drafts' && 'true' || 'false' }}",
+    );
+    expect(wf).toMatch(/default: "release-candidate"/);
+    expect(wf).toMatch(/prepare\.ts --approve/);
+    expect(wf.indexOf("prepare.ts --approve")).toBeLessThan(wf.indexOf("prepare.ts --learners"));
+    expect(wf).toMatch(/TEACHING_ENGINE: "true"/);
+    expect(wf).toMatch(/PIZZA_SHOP: "true"/);
+  });
 });
