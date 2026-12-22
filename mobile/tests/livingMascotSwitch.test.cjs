@@ -5,28 +5,27 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { livingLayerOn, createPaceGuard, PACE_FRAMES, SLOW_MEDIAN_MS } = require("../livingMascot/switch.cjs");
+const { RELEASED, livingLayerOn, createPaceGuard, PACE_FRAMES, SLOW_MEDIAN_MS } = require("../livingMascot/switch.cjs");
 
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 const root = (f) => fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8");
 
-test("the switch: on in development and with the preview flag, off in every other build", () => {
-  assert.equal(livingLayerOn({ flag: undefined, dev: false }), false, "store/production build");
-  assert.equal(livingLayerOn({}), false, "nothing known: off");
+test("one release switch: on in development and the private test environment, off in store builds until released", () => {
+  assert.equal(RELEASED, false, "flipped to true after the founder's phone check");
+  assert.equal(livingLayerOn({ flag: undefined, dev: false }), false, "store build before release");
+  assert.equal(livingLayerOn({ flag: undefined, dev: false, released: true }), true, "store build after release");
   assert.equal(livingLayerOn({ flag: undefined, dev: true }), true, "expo start / review player");
   assert.equal(livingLayerOn({ flag: "1", dev: false }), true, "private test environment");
-  assert.equal(livingLayerOn({ flag: "0", dev: true }), false, '"0" always wins');
+  assert.equal(livingLayerOn({ flag: "0", dev: true, released: true }), false, '"0" always wins');
   assert.equal(livingLayerOn({ flag: "yes", dev: false }), false, "only exactly 1 turns it on");
-  assert.equal(livingLayerOn({ flag: "true", dev: false }), false);
 });
 
-test("store and preview builds say off; only the private test environment says on", () => {
+test("no build profile holds it back: the release change is the one line in switch.cjs", () => {
   const eas = JSON.parse(read("eas.json"));
-  assert.equal(eas.build.production.env.EXPO_PUBLIC_LIVING_MASCOT, "0");
-  assert.equal(eas.build.preview.env.EXPO_PUBLIC_LIVING_MASCOT, "0");
-  assert.equal(eas.build.development.env.EXPO_PUBLIC_LIVING_MASCOT, undefined);
+  for (const b of Object.values(eas.build)) assert.equal(b.env?.EXPO_PUBLIC_LIVING_MASCOT, undefined);
+  assert.match(read("livingMascot/switch.cjs"), /^const RELEASED = false;$/m);
+  assert.match(root("docs/mobile/release-checklist.md"), /const RELEASED = true;/);
   const wf = root(".github/workflows/test-environment.yml");
-  assert.match(wf, /EXPO_PUBLIC_LIVING_MASCOT: "1"/);
   // Set only in the step that starts the app for Expo Go, never for the whole workflow.
   const expoStep = wf.slice(wf.indexOf("- name: Start the app for Expo Go"));
   assert.match(expoStep.slice(0, expoStep.indexOf("run: |")), /EXPO_PUBLIC_LIVING_MASCOT: "1"/);
@@ -37,7 +36,8 @@ test("the component reads the switch once, statically (so Expo can inline it)", 
   const m = read("LivingMascot.js");
   assert.match(m, /export const LIVING_LAYER_ON = livingLayerOn\(\{\s*flag: process\.env\.EXPO_PUBLIC_LIVING_MASCOT,/);
   assert.match(m, /dev: typeof __DEV__ !== "undefined" && __DEV__ === true/);
-  assert.match(m, /const live = LIVING_LAYER_ON && cue && still && cue\.pose === still && !calm \? cue : null;/);
+  assert.match(m, /const LiveLayer = LIVING_LAYER_ON \? loadLayer\(\) : null;/);
+  assert.match(m, /const live = LiveLayer && cue && still && cue\.pose === still && !calm \? cue : null;/);
   assert.match(m, /\{live && <LiveLayer /);
 });
 
@@ -86,6 +86,6 @@ test("the layer stops for the session on a drawing error or a slow phone, and on
   assert.match(layer, /if \(pace\.frame\(now\) === "slow"\) return stop\("slow"\);/);
   assert.match(layer, /const stop = \(reason\) => \{\s*stopped = reason;[\s\S]*?E\.cancel\(\);/);
   assert.match(layer, /if \(E\.current\(t\)\) E\.cancel\(\);/);
-  // Native apps have no renderer: still poses (unchanged).
-  assert.match(read("livingMascot/LiveLayer.js").replace(/\/\/.*$/gm, ""), /return null;/);
+  // Phones draw with Skia and follow the same rules (livingMascotSkia.test.cjs).
+  assert.match(read("livingMascot/LiveLayer.js"), /if \(pace\.frame\(now\) === "slow"\) return stop\("slow"\);/);
 });

@@ -3,8 +3,9 @@
 // educational games), all ten teachers, Grades 1-7, English and Afrikaans. NOT for the home
 // screen or other non-teaching screens, whose approved mascot artwork stays as it is.
 //
-// It shows Astra's approved still pose (or the neutral portrait) and, over it, her A1.12 living
-// animation for the current authorised cue (livingMascot/cue.cjs). It is presentation only: it
+// It shows Astra's approved still pose (or the neutral portrait) and, over it, her A1.15 living
+// animation for the current authorised cue (livingMascot/cue.cjs): a browser canvas on the web,
+// React Native Skia on iPhone and Android (livingMascot/LiveLayer.js), the same rig code on both. It is presentation only: it
 // never decides correctness, understanding, progress or help; the host passes a cue only from
 // an authored frame, and no cue at all in independent assessment, so nothing moves there.
 //   art        { neutral, welcoming, pointing, thinking, explaining, encouraging, celebrating }
@@ -16,19 +17,17 @@
 // Decorative: hidden from assistive technology (the speech bubble carries the words).
 import React, { useEffect, useState } from "react";
 import { AccessibilityInfo, Image } from "react-native";
-import LiveLayer from "./livingMascot/LiveLayer";
 const { livingLayerOn } = require("./livingMascot/switch.cjs");
 
 export const STILL_POSES = ["welcoming", "pointing", "thinking", "explaining", "encouraging", "celebrating"];
 
 // Founder decision, 21 December 2026: still poses only, because Astra's A1.12 rigs painted a flat
 // mouth over her artwork. Her A1.15 rigs (founder-approved motion, 22 December 2026) keep the
-// painted mouth whenever no real voice is playing. Founder, 22 December 2026: "Continue
-// integrating the mascot animation and conduct appropriate device testing." So the layer is now
-// PREVIEW ONLY (livingMascot/switch.cjs): on in development and in the founder's private test
-// environment (EXPO_PUBLIC_LIVING_MASCOT=1), off in every store, production and preview build.
-// Turning it on for real families stays a founder decision after the device checklist
-// (docs/review/mascot-a115/device-checklist.md).
+// painted mouth whenever no real voice is playing, and the founder made animated mascot teaching
+// part of the real app (iPhone and Android with React Native Skia). One release switch
+// (livingMascot/switch.cjs): on in development and in the private test environment, off in
+// store builds until the founder has checked it on their own phone
+// (docs/review/mascot-a115/device-checklist.md); then `RELEASED = true` there.
 export const LIVING_LAYER_ON = livingLayerOn({
   flag: process.env.EXPO_PUBLIC_LIVING_MASCOT,
   dev: typeof __DEV__ !== "undefined" && __DEV__ === true,
@@ -63,6 +62,17 @@ export function useSystemReducedMotion() {
 }
 const NEUTRAL = { left: 0.02, w: 0.96, h: 0.92 };
 
+// The moving layer is loaded only when the switch is on. If it cannot load (for example a phone
+// app without Skia), the still pose stays: the static fallback.
+function loadLayer() {
+  try {
+    return require("./livingMascot/LiveLayer").default ?? null;
+  } catch {
+    return null;
+  }
+}
+const LiveLayer = LIVING_LAYER_ON ? loadLayer() : null;
+
 export default function LivingMascot({ art, pose, box, neutral = NEUTRAL, cue = null, reducedMotion = true, muted = true, narration = null }) {
   const [drawing, setDrawing] = useState(false);
   const systemReduced = useSystemReducedMotion();
@@ -70,7 +80,7 @@ export default function LivingMascot({ art, pose, box, neutral = NEUTRAL, cue = 
   // A cue for another pose than the one shown is never drawn (the host passes both together).
   // The host's reduced motion and the phone's own setting both mean the still pose only.
   const calm = reducedMotion || systemReduced;
-  const live = LIVING_LAYER_ON && cue && still && cue.pose === still && !calm ? cue : null;
+  const live = LiveLayer && cue && still && cue.pose === still && !calm ? cue : null;
   const hideStill = drawing && live != null;
   return (
     <>

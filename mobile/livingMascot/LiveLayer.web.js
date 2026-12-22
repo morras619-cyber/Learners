@@ -3,7 +3,7 @@
 // permitted only by her controller (controller.js, unchanged since A1.12) through her A1.15
 // createMotion, which adds the damped jaw: the painted mouth stays whenever no real voice is
 // playing for the current cue. Native apps use LiveLayer.js (still poses). Mounted only while
-// LIVING_LAYER_ON (mobile/LivingMascot.js) is on: preview only (livingMascot/switch.cjs).
+// LIVING_LAYER_ON (mobile/LivingMascot.js) is on (livingMascot/switch.cjs, the one release switch).
 //
 // What it guarantees (A1.12 README and the A1 brief):
 //   - It moves only for a current authorised cue. A new cue, a cleared cue, unmounting, the page
@@ -70,12 +70,8 @@ function load(teacher, art) {
   return cache.get(teacher);
 }
 
-/** The 880 x 840 rig layer over a still pose drawn "contain" in a w x h box. */
-export function layerBox(w, h) {
-  const d = Math.min(w, h);
-  const s = d / 400;
-  return { left: (w - d) / 2 - 20 * s, top: (h - d) / 2 - 12 * s, width: 440 * s, height: 420 * s };
-}
+/** The 880 x 840 rig layer over a still pose drawn "contain" in a w x h box (geometry.cjs). */
+export const { layerBox } = require("./geometry.cjs");
 
 export default function LiveLayer({ cue, art, box, reducedMotion, systemReduced = false, muted, narration, onDrawing }) {
   const canvas = useRef(null);

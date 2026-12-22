@@ -4,11 +4,13 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import Mascot from "./Mascot";
+import TeacherMascot from "./TeacherMascot";
 import { mascotExpression } from "./mascotAssets";
 import LiveLesson from "./LiveLesson";
 import TeachingScene from "./teaching/TeachingScene";
 import { Action, Question, s } from "./LiveCheckup";
 const { sessionView, endLines, endTitle, notYetToday, WORDS } = require("./tutorFlow.cjs");
+const { resultPose } = require("./livingMascot/phonePoses.cjs");
 
 /**
  * One teaching sitting (source "journey": the shared teaching engine) or one planned step
@@ -287,8 +289,11 @@ export default function LiveSession({
         {top}
         {banner}
         <View style={s.card} accessibilityLiveRegion="polite">
-          <Mascot
-            source={mascotExpression(buddy, right ? "excited" : "neutral")}
+          <TeacherMascot
+            buddy={buddy}
+            pose={resultPose({ journey, mode: view.mode, right })}
+            frame={`result:${sessionId}:${view.index}:${help?.step ?? ""}:${right ? 1 : 0}`}
+            expression={right ? "excited" : "neutral"}
             style={s.mascot}
           />
           <Text style={s.heading}>{line}</Text>

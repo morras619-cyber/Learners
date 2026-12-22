@@ -1,21 +1,22 @@
-// A1.15 (founder, 22 December 2026: "Continue integrating the mascot animation and conduct
-// appropriate device testing"). The one switch for Astra's living mascot layer, and the cheap
-// guards that put the still pose back when the phone cannot keep up. Pure: no React, no timers.
+// A1.15 (founder, 22 December 2026): animated mascot teaching is part of the real app ("make
+// animated mascot teaching the standard experience on supported devices"). This is its ONE
+// release switch, and the cheap guards that decide "unsupported device" automatically (a drawing
+// error or under 20 frames a second puts the still pose back). Pure: no React, no timers.
 //
-// The switch is PREVIEW ONLY:
-//   - ON in development (Expo's __DEV__: `expo start`, the review player, a development build),
-//     and in the founder's private test environment, which sets EXPO_PUBLIC_LIVING_MASCOT=1
-//     (.github/workflows/test-environment.yml).
-//   - OFF everywhere else, including every store/production and preview build (eas.json sets
-//     EXPO_PUBLIC_LIVING_MASCOT=0 there, and "0" always wins, even in development).
-// Turning it on for real families is a founder decision after the device checklist
-// (docs/review/mascot-a115/device-checklist.md).
+// Until the founder has verified the animation on their own phone, RELEASED stays false:
+//   - ON in development (Expo's __DEV__) and in the private test environment, which runs the
+//     same app with EXPO_PUBLIC_LIVING_MASCOT=1 (.github/workflows/test-environment.yml).
+//   - OFF in store builds.
+// After verification the release change is this one line: RELEASED = true
+// (docs/mobile/release-checklist.md, "After founder verification"). EXPO_PUBLIC_LIVING_MASCOT=0
+// still turns it off in any build, if ever needed.
+const RELEASED = false;
 
-/** Is the living layer allowed in this build? `flag` is EXPO_PUBLIC_LIVING_MASCOT, `dev` is __DEV__. */
-function livingLayerOn({ flag, dev } = {}) {
+/** Is the living layer on in this build? `flag` is EXPO_PUBLIC_LIVING_MASCOT, `dev` is __DEV__. */
+function livingLayerOn({ flag, dev, released = RELEASED } = {}) {
   if (flag === "0") return false;
   if (flag === "1") return true;
-  return dev === true;
+  return released === true || dev === true;
 }
 
 /** Frames measured before judging the pace (about half a second at 60 fps). */
@@ -57,4 +58,4 @@ function createPaceGuard({ frames = PACE_FRAMES, windowMs = PACE_WINDOW_MS, slow
   };
 }
 
-module.exports = { livingLayerOn, createPaceGuard, PACE_FRAMES, PACE_WINDOW_MS, SLOW_MEDIAN_MS };
+module.exports = { RELEASED, livingLayerOn, createPaceGuard, PACE_FRAMES, PACE_WINDOW_MS, SLOW_MEDIAN_MS };
