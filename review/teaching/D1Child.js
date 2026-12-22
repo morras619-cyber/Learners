@@ -16,6 +16,9 @@ const { cueFor } = require("./livingMascot/cue.cjs");
 const { createNarration } = require("./livingMascot/narration.cjs");
 // MIF3.3 D2 (Grade 6 decimals): the same player, with decimal pictures, shading and a comma key.
 import { DEC_KINDS, DecMini, DecPicture, dec, decPlan, parseDec } from "./DecimalPictures";
+// MIF3.4 D3 (Grade 7 operations): calculation pictures whose numbers the D3 script computed, a
+// "work it out" tap on each part, and longer typed answers.
+import { OPS_KINDS, OpsMini, OpsPicture, opsPlan, parseOps } from "./OperationPictures";
 // G5.1 (D1 only): Astra's G2 scene, the child's chosen teacher in the six G3 poses, G4.1 blocks
 // and the G4.2 number line. D2 keeps the earlier look while it stays a draft.
 import G2Scene from "./G2Scene";
@@ -38,7 +41,7 @@ const C = {
   card: "#FFFFFF",
   border: "#E7DABF",
 };
-const STEP_MS = { ones: 700, tens: 950, on: 700, jump: 900, tenths: 800 };
+const STEP_MS = { ones: 700, tens: 950, on: 700, jump: 900, tenths: 800, parts: 1100 };
 
 // ---- read aloud --------------------------------------------------------------------------
 // Uses the device's own voice (no outside service). Many devices have no Afrikaans voice:
@@ -100,6 +103,7 @@ function useVoice(locale, narration) {
 /** The items a demonstration counts, one at a time, and the number said for each. */
 function countPlan(m) {
   if (DEC_KINDS.includes(m.kind)) return decPlan(m);
+  if (OPS_KINDS.includes(m.kind)) return opsPlan(m);
   const mode = m.count ?? (m.anim === "jump" ? "jump" : null);
   if (!mode) return null;
   if (m.kind === "blocks") {
@@ -432,7 +436,7 @@ function Digits({ m, size = 76 }) {
 }
 
 /** The one picture on the board. Runs the demonstration's counting, one item at a time. */
-function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed, g2, states, digitSize, manualStep, tapHint, onTapDigit, tappedDigits }) {
+function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, onTapCube, onTapPile, labels, hint, onTapColumn, shaded, locale, onTapStep, placed, g2, states, digitSize, manualStep, tapHint, onTapDigit, tappedDigits, revealed, onTapPart }) {
   const [box, setBox] = useState(null);
   const plan = countPlan(model);
   const [step, setStep] = useState(0);
@@ -486,6 +490,9 @@ function Picture({ model, replay, epoch, motion, onCount, onSettled, tapOrder, o
       {DEC_KINDS.includes(shown.kind) && (
         <DecPicture m={shown} W={box.w} H={box.h} step={step} plan={plan} motion={motion} onTapColumn={onTapColumn} shaded={shaded} locale={locale} labels={labels} onTapStep={onTapStep} placed={placed} />
       )}
+      {OPS_KINDS.includes(shown.kind) && (
+        <OpsPicture m={shown} W={box.w} H={box.h} step={step} plan={plan} revealed={revealed} onTapPart={onTapPart} locale={locale} />
+      )}
       {shown.kind === "digits" && (
         <View style={{ flex: 1, justifyContent: "center" }}>
           {g2 ? <ChalkDigits m={shown} size={Math.min(140, box.h * 0.6)} /> : <Digits m={shown} size={Math.min(140, box.h * 0.6)} />}
@@ -521,6 +528,7 @@ function Mini({ m, w, h, most, g2, states, locale, fontPx }) {
   if (g2 && m.kind === "blocks") return <BlocksG4 m={{ ...m, light: undefined }} W={w} H={h} motion={false} labels={false} states={states} />;
   if (g2 && m.kind === "line") return <LineG4 m={m} W={w} H={h} motion={false} fontPx={fontPx ?? 13} locale={locale} />;
   if (DEC_KINDS.includes(m.kind)) return <DecMini m={m} w={w} h={h} />;
+  if (OPS_KINDS.includes(m.kind)) return <OpsMini m={m} w={w} h={h} />;
   if (m.kind === "number")
     return <Text style={{ fontFamily: "Fredoka_700Bold", fontSize: Math.min(56, h * 0.6), color: C.ink }}>{m.n}</Text>;
   if (m.kind === "blocks") return <Blocks m={{ ...m, light: undefined }} W={w} H={h} step={0} plan={null} motion={false} most={most} />;
@@ -554,10 +562,10 @@ function BoardAnswers({ options, onPick, locale, room }) {
 }
 
 function Answers({ options, onPick, locale }) {
-  const wide = options.some((o) => o.kind === "line" || o.kind === "dline");
+  const wide = options.some((o) => o.kind === "line" || o.kind === "dline" || (o.kind === "expr" && o.e) || o.kind === "area");
   const tall = options.some((o) => (o.kind === "blocks" && o.tens > 0) || o.kind === "grid");
   const w = wide ? 320 : options.length === 3 ? 86 : 150;
-  const h = wide ? (options.some((o) => (o.kind === "line" && o.small > 0) || (o.kind === "dline" && o.zoom != null)) ? 150 : 96) : tall ? 150 : 84;
+  const h = wide ? (options.some((o) => (o.kind === "line" && o.small > 0) || (o.kind === "dline" && o.zoom != null) || o.kind === "area") ? 150 : 96) : tall ? 150 : 84;
   // One block size for every card, so a ten always looks ten times as big as a one.
   const most = Math.min(...options.filter((o) => o.kind === "blocks").map((o) => blockLayout(o, w, h).s), 46);
   return (
@@ -585,17 +593,19 @@ function Answers({ options, onPick, locale }) {
 }
 
 /** A number pad for typed answers (later questions): 48-point keys, one number, then OK. */
-function Pad({ onDone, decimal, compact, size, locale }) {
+function Pad({ onDone, decimal, compact, size, locale, long }) {
   const [v, setV] = useState("");
+  // D3 (long): whole numbers up to six digits (7222), decimals with up to three whole digits
+  // (6,75). OK gives the value in hundredths (parseOps), or null if it is not one.
   // Whole numbers: at most two digits. Decimals (D2): "0,35" style. Three places may be typed so
   // the CAPS-noted slip (12 hundredths written 0,012) can be seen; it is never right. OK gives the
   // value in hundredths (null if it is not a two-place decimal) and the text as typed.
   const add = (d) =>
     setV((x) => {
-      if (!decimal) return x.length < 2 ? x + d : x;
+      if (!decimal) return x.length < (long ? 6 : 2) ? x + d : x;
       if (d === ",") return x.includes(",") ? x : (x || "0") + ",";
       const [, places = null] = x.split(",");
-      if (places == null) return x.length < 1 ? x + d : x;
+      if (places == null) return x.length < (long ? 3 : 1) ? x + d : x;
       return places.length < 3 ? x + d : x;
     });
   // G5.1A: the keys with pictures have spoken names, and "done" is an arrow, never a tick: a
@@ -629,9 +639,9 @@ function Pad({ onDone, decimal, compact, size, locale }) {
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => key(d, () => add(d), `key-${d}`))}
         {decimal && key(",", () => add(","), "key-comma")}
         {!decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
-        {key("0", () => (decimal ? add("0") : setV((x) => (x && x.length < 2 ? x + "0" : x))), "key-0")}
+        {key("0", () => (decimal ? add("0") : setV((x) => (x && x.length < (long ? 6 : 2) ? x + "0" : x))), "key-0")}
         {decimal && key(<Ionicons name="backspace-outline" size={26} color={C.ink} />, () => setV((x) => x.slice(0, -1)), "key-del")}
-        {key(<Ionicons name="arrow-forward" size={30} color="#FFFFFF" />, () => v && onDone(decimal ? parseDec(v) : Number(v), v), "key-ok", decimal)}
+        {key(<Ionicons name="arrow-forward" size={30} color="#FFFFFF" />, () => v && onDone(long ? parseOps(v) : decimal ? parseDec(v) : Number(v), v), "key-ok", decimal)}
       </View>
       )}
     </View>
@@ -758,6 +768,8 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
         // D2: which shortcut the wrong choice fits ("pick the longer" or "pick the shorter").
         longer: scene.longer != null && k === scene.longer,
         shorter: scene.shorter != null && k === scene.shorter,
+        // D3: the catalogue pattern a wrong choice fits, if any (one answer is never evidence).
+        mixUp: scene.mixUps?.[String(k)] ?? null,
       });
       setSt({ ...st, mode: "thanks", say: thanks, ready: true });
       return;
@@ -781,6 +793,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
       added: scene.added != null && n === scene.added,
       // D2: the CAPS p252 slip, 12 hundredths typed as 0,012.
       zeroSlip: scene.zeroSlip != null && text === scene.zeroSlip,
+      mixUp: n != null ? scene.mixUps?.[String(n)] ?? null : null,
     });
     setSt({ ...st, mode: "thanks", say: thanks, ready: true });
   };
@@ -889,8 +902,21 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
     if (sound) speak(dec(h), true, frame);
     setSt((cur) => ({ ...cur, at: h, offered: false, say: done ? scene.done : byWraggies ? scene.shown : cur.offered ? scene.say : cur.say, ready: done }));
   };
+  // D3 working out: the child taps each part (a term, a pair of brackets, a row, a part of the
+  // rectangle, a packet or a friend) and its value appears. The values come with the picture,
+  // computed by the D3 script; for packets the running total is said.
+  const workPart = (k, byWraggies = false) => {
+    if (scene.kind !== "work" || st.ready || st.tapOrder.includes(k) || k >= scene.parts) return;
+    const order = [...st.tapOrder, k];
+    if (byWraggies) note({ id: scene.id, shownByWraggies: `part ${k + 1}` });
+    const parts = scene.show.calc?.parts ?? [];
+    const said = scene.show.kind === "packets" ? parts[order.length - 1] : parts[k];
+    if (sound && said) speak(String(said), true, frame);
+    const done = order.length === scene.parts;
+    setSt((cur) => ({ ...cur, tapOrder: order, offered: false, ...(done ? { say: scene.done, ready: true } : byWraggies ? { say: scene.shown } : cur.offered ? { say: scene.say } : {}) }));
+  };
   // Help on offer: after a quiet spell the hand appears. Wraggies acts only when it is tapped.
-  const doing = ["makeTens", "tapEach", "tapCount", "tapDigits", "build", "shade", "place"].includes(scene.kind);
+  const doing = ["makeTens", "tapEach", "tapCount", "tapDigits", "build", "shade", "place", "work"].includes(scene.kind);
   useEffect(() => {
     if (!doing || st.ready || st.busy || st.offered) return undefined;
     const t = setTimeout(() => setSt((cur) => ({ ...cur, offered: true, say: scene.offer })), OFFER_AFTER_MS);
@@ -910,6 +936,11 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
       if (st.made === want) return;
       note({ id: scene.id, shownByWraggies: `column ${st.made < want ? st.made + 1 : st.made}` });
       return shade(st.made < want ? st.made : st.made - 1, true);
+    }
+    if (scene.kind === "work") {
+      // Wraggies works out the next part the child has not done yet, and says so.
+      const k = Array.from({ length: scene.parts }, (_, j) => j).find((j) => !st.tapOrder.includes(j));
+      return k == null ? undefined : workPart(k, true);
     }
     if (scene.kind === "place") {
       // One hundredth towards the target, starting from the start of the magnified tenth.
@@ -1098,6 +1129,8 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
           shaded={scene.kind === "shade" ? st.made * 10 : undefined}
           onTapStep={scene.kind === "place" ? (h) => place(h) : undefined}
           placed={scene.kind === "place" && st.at != null ? st.at : undefined}
+          revealed={scene.kind === "work" ? st.tapOrder : undefined}
+          onTapPart={scene.kind === "work" && !st.ready ? (k) => workPart(k) : undefined}
           locale={locale}
         />
       </View>
@@ -1105,7 +1138,7 @@ export default function D1Child({ data, mode, buddy, locale, onDone, g2, teacher
         {asking ? (
           <Answers options={scene.options} onPick={pick} locale={locale} />
         ) : scene.kind === "type" && st.mode !== "thanks" ? (
-          <Pad onDone={typed} decimal={scene.pad === "decimal"} locale={locale} />
+          <Pad onDone={typed} decimal={scene.pad === "decimal"} long={scene.long} locale={locale} />
         ) : (
           <View style={s.footRow}>
             {st.mode === "reveal" && (

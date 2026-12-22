@@ -27,6 +27,7 @@ const query = () => {
     index: Number(q.get("i") ?? 0) || 0,
     d1: q.get("d1") === "1",
     d2: q.get("d2") === "1",
+    d3: q.get("d3") === "1",
     // G5.1A: a fixed answer-card order for screenshots and walks (otherwise shuffled per attempt).
     seed: q.get("seed") ?? undefined,
   };
@@ -40,7 +41,8 @@ export function Review() {
   const [animal, setAnimal] = useState("lion");
   // MIF3.2: the D1 place-value demonstration, tried as a child would (D1Review.js).
   // MIF3.3: D2 (Grade 6 decimals) uses the same review screen; d1 holds "d1", "d2" or false.
-  const [d1, setD1] = useState(start.d2 ? "d2" : start.d1 ? "d1" : false);
+  // MIF3.4: so does D3 (Grade 7 operations), "d3".
+  const [d1, setD1] = useState(start.d3 ? "d3" : start.d2 ? "d2" : start.d1 ? "d1" : false);
   const [d1Run, setD1Run] = useState(0);
   // G5.1A: true while a child screen (a D1 lesson or the later questions) is showing.
   const [childScreen, setChildScreen] = useState(false);
@@ -75,7 +77,9 @@ export function Review() {
         {!(d1 && childScreen) && (
         <View style={s.bar}>
           <Text style={s.title} numberOfLines={1}>
-            {d1 === "d2"
+            {d1 === "d3"
+              ? t("D3 operations · draft", "D3 bewerkings · konsep")
+              : d1 === "d2"
               ? t("D2 decimals · draft", "D2 desimale breuke · konsep")
               : d1
               ? t("D1 place value · draft", "D1 plekwaarde · konsep")
@@ -145,6 +149,23 @@ export function Review() {
                 {t(
                   "Grade 6 decimal fractions. Same child-centred principles, for an eleven- or twelve-year-old. Draft for founder review.",
                   "Graad 6 desimale breuke. Dieselfde kindgesentreerde beginsels, vir ’n elf- of twaalfjarige. Konsep vir die stigter.",
+                )}
+              </Text>
+            </Pressable>
+            <Pressable
+              testID="open-d3"
+              accessibilityRole="button"
+              style={s.d1}
+              onPress={() => {
+                setD1Run((n) => n + 1);
+                setD1("d3");
+              }}
+            >
+              <Text style={s.lessonName}>{t("D3 · draft · 18 + 6 × 4, 314 × 23 and 23 ÷ 4", "D3 · konsep · 18 + 6 × 4, 314 × 23 en 23 ÷ 4")}</Text>
+              <Text style={s.note}>
+                {t(
+                  "Grade 7 calculations with whole numbers: three difficulties, nine lessons. Same child-centred principles, for a twelve- or thirteen-year-old. Draft for founder review.",
+                  "Graad 7 berekeninge met heelgetalle: drie probleme, nege lesse. Dieselfde kindgesentreerde beginsels, vir ’n twaalf- of dertienjarige. Konsep vir die stigter.",
                 )}
               </Text>
             </Pressable>

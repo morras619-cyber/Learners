@@ -1,5 +1,6 @@
 /**
- * MIF2 difficulty catalogues D1 (Grade 2 place value) and D2 (Grade 6 decimals): checks the
+ * MIF2 difficulty catalogues D1 (Grade 2 place value), D2 (Grade 6 decimals) and D3 (Grade 7
+ * operations): checks the
  * founder's rules (21 December 2026, framework section 10.14) hold in the data. These files are
  * drafts for teacher review; nothing in the app reads them. The test changes nothing.
  */
@@ -12,6 +13,7 @@ import { resolveNumeric } from "@/curriculum/numeric-registry";
 const FILES = [
   "data/curriculum/difficulties/catalogues/d1-grade2-place-value.json",
   "data/curriculum/difficulties/catalogues/d2-grade6-decimals.json",
+  "data/curriculum/difficulties/catalogues/d3-grade7-operations.json",
 ];
 
 const Validation = z.enum(["proposed-not-tested", "described-in-research-not-tested-here"]);
@@ -29,7 +31,7 @@ const Source = z.object({
   limitations: z.string(),
 });
 const Question = z.object({
-  id: z.string().regex(/^k[12]-[a-z0-9-]+$/),
+  id: z.string().regex(/^k[1-3]-[a-z0-9-]+$/),
   grade: z.number().int().min(1).max(7),
   form: z.enum(["tap", "constructed"]),
   languageLoad: z.enum(["low", "medium", "high"]),
@@ -73,6 +75,8 @@ const Difficulty = z.object({
   strengthens: z.array(z.string()).min(1),
   weakens: z.array(z.string()).min(1),
   teaching: z.object({
+    /** Founder decision 268 (22 December 2026): a route for when the cause is not known yet. */
+    general: Step.optional(),
     targeted: Step,
     alternative: Step,
     independentCheck: Step,
@@ -359,5 +363,55 @@ describe("both catalogues", () => {
       c.data.difficulties.flatMap((d) => d.questions.map((q) => q.en)),
     );
     expect(new Set(texts).size).toBe(texts.length);
+  });
+});
+
+describe("D3 Grade 7 number policy (curriculum authority)", () => {
+  const d3 = catalogues.find((c) => c.file.endsWith("d3-grade7-operations.json"));
+  const policy = z
+    .object({
+      rows: z.array(
+        z.object({
+          skill: z.enum([
+            "whole_numbers",
+            "fractions",
+            "decimals",
+            "percentages",
+            "money",
+            "notation",
+          ]),
+          operation: z.string().nullable(),
+          status: z.enum(["bounded", "confirmed_no_bound", "missing_evidence"]),
+          usedBy: z.array(z.string()),
+        }),
+      ),
+    })
+    .parse((JSON.parse(d3?.raw ?? "{}") as { numericPolicy?: unknown }).numericPolicy);
+
+  it("every recorded status is what resolveNumeric gives for Grade 7 in 2027", () => {
+    for (const r of policy.rows)
+      expect(
+        resolveNumeric({ academicYear: 2027, grade: 7, skill: r.skill, operation: r.operation })
+          .status,
+        `${r.skill} ${r.operation ?? ""}`,
+      ).toBe(r.status);
+  });
+
+  it("no difficulty relies on a skill the registry has no evidence for, and every difficulty names its skill", () => {
+    const ids = new Set(d3?.data.difficulties.map((d) => d.id));
+    for (const r of policy.rows) {
+      if (r.status === "missing_evidence") expect(r.usedBy, r.operation ?? r.skill).toEqual([]);
+      for (const u of r.usedBy) expect(ids.has(u), u).toBe(true);
+    }
+    for (const id of ids)
+      expect(
+        policy.rows.some((r) => r.usedBy.includes(id)),
+        id,
+      ).toBe(true);
+  });
+
+  it("every D3 difficulty has a general teaching route for when the cause is not known", () => {
+    for (const d of d3?.data.difficulties ?? [])
+      expect(d.teaching.general?.approach, d.id).toMatch(/cause is not known/);
   });
 });

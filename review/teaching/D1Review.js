@@ -49,6 +49,41 @@ const DEMOS = {
     ],
     back: ["Back to D2", "Terug na D2"],
   },
+  // MIF3.4: D3 (Grade 7 whole-number operations). No simulated journeys yet: those are built by
+  // the app's own journey code, which this demonstration does not change.
+  d3: {
+    data: require("./d3.json"),
+    journeys: null,
+    heading: ["D3: 18 + 6 × 4, 314 × 23 and 23 ÷ 4", "D3: 18 + 6 × 4, 314 × 23 en 23 ÷ 4"],
+    intro: [
+      "Grade 7, Term 1 (calculations with whole numbers). Three difficulties, each with a first way, a genuinely different way and a general lesson for when the cause is not known yet. Same principles as D1 and D2, in a voice for a twelve- or thirteen-year-old. Draft for founder review: not teacher-reviewed, not active anywhere.",
+      "Graad 7, Kwartaal 1 (berekeninge met heelgetalle). Drie probleme, elk met ’n eerste manier, ’n werklik ander manier en ’n algemene les vir wanneer die oorsaak nog nie bekend is nie. Dieselfde beginsels as D1 en D2, in ’n stem vir ’n twaalf- of dertienjarige. Konsep vir die stigter: nog nie deur onderwysers hersien nie, nêrens aktief nie.",
+    ],
+    ways: [
+      ["WN-004 left to right · first way: a story with packets", "WN-004 links na regs · eerste manier: ’n storie met pakkies"],
+      ["WN-004 · different way: terms in the calculation itself", "WN-004 · ander manier: terme in die berekening self"],
+      ["WN-004 · general: brackets around × and ÷", "WN-004 · algemeen: hakies om × en ÷"],
+      ["WN-001 second row not moved · first way: an area model", "WN-001 tweede ry nie geskuif nie · eerste manier: ’n oppervlaktemodel"],
+      ["WN-001 · different way: what each part is worth, then check the size", "WN-001 · ander manier: wat elke deel werd is, kontroleer dan die grootte"],
+      ["WN-001 · general: estimate first, then row by row", "WN-001 · algemeen: skat eers, dan ry vir ry"],
+      ["WN-003 remainder as decimal · first way: share the money", "WN-003 res as desimaal · eerste manier: deel die geld"],
+      ["WN-003 · different way: the remainder is a fraction", "WN-003 · ander manier: die res is ’n breuk"],
+      ["WN-003 · general: multiply back to check", "WN-003 · algemeen: kontroleer met vermenigvuldiging"],
+    ],
+    probe: ["short check of the earlier skill", "kort toets van die vroeër vaardigheid"],
+    journeyList: ["", ""],
+    back: ["Back to D3", "Terug na D3"],
+  },
+};
+
+// D3: the catalogue pattern a wrong answer on your own fits. One answer never establishes a
+// difficulty (catalogue doNotInfer); it could be a slip or a guess.
+const MIXUPS = {
+  "WN-004": ["Not right: fits working strictly left to right (WN-004); one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by streng van links na regs werk (WN-004); een antwoord, kan ’n glips, raaiskoot of verkeerde lees wees."],
+  "add-first": ["Not right: fits adding before subtracting (a memorised order taken literally); one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by optel voor aftrek (’n gememoriseerde volgorde letterlik geneem); een antwoord, kan ’n glips, raaiskoot of verkeerde lees wees."],
+  "WN-001": ["Not right: fits the second row not moved one place (WN-001); one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by die tweede ry wat nie een plek geskuif is nie (WN-001); een antwoord, kan ’n glips, raaiskoot of verkeerde lees wees."],
+  "WN-003": ["Not right: fits the remainder written as the decimal part (WN-003); one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by die res as die desimale deel geskryf (WN-003); een antwoord, kan ’n glips, raaiskoot of verkeerde lees wees."],
+  truncation: ["Not right: fits the remainder left out; one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by die res wat weggelaat is; een antwoord, kan ’n glips, raaiskoot of verkeerde lees wees."],
 };
 
 const lessonFor = (intervention) => intervention.replace(/^INT-/, "LESSON-");
@@ -167,16 +202,18 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1", onChild
             <Text style={s.decision}>
               {a.right
                 ? t("Right without help: one answer, for the Brain to weigh with others.", "Reg sonder hulp: een antwoord, wat die Brein saam met ander weeg.")
-                : a.longer
+                : a.mixUp && MIXUPS[a.mixUp]
+                  ? L(MIXUPS[a.mixUp])
+                  : a.longer
                   ? t("Not right: chose the longer decimal (DEC-001, longer is larger).", "Nie reg nie: die langer desimale breuk gekies (DEC-001, langer is groter).")
                   : a.shorter
                     ? t("Not right: chose the shorter decimal (DEC-002, shorter is larger).", "Nie reg nie: die korter desimale breuk gekies (DEC-002, korter is groter).")
                     : a.zeroSlip
                       ? t("Not right: hundredths written as thousandths (the slip CAPS warns about).", "Nie reg nie: honderdstes as duisendstes geskryf (die fout waarteen KABV waarsku).")
                       : a.face
-                  ? t("Not right: fits the mix-up PV_DIGIT_FACE (the digit read as ones); one answer, could be a slip or a guess.", "Nie reg nie: pas by die verwarring PV_DIGIT_FACE (die syfer as ene gelees); een antwoord, kan 'n glips of raai wees.")
+                  ? t("Not right: fits the mix-up PV_DIGIT_FACE (the digit read as ones); one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by die verwarring PV_DIGIT_FACE (die syfer as ene gelees); een antwoord, kan 'n glips of raai wees.")
                   : a.added
-                    ? t("Not right: fits tens and ones added (the digits read as ones); one answer, could be a slip or a guess.", "Nie reg nie: pas by tiene en ene bymekaargetel (die syfers as ene gelees); een antwoord, kan 'n glips of raai wees.")
+                    ? t("Not right: fits tens and ones added (the digits read as ones); one answer, could be a slip, a guess or a misreading.", "Nie reg nie: pas by tiene en ene bymekaargetel (die syfers as ene gelees); een antwoord, kan 'n glips of raai wees.")
                     : t("Not right; no known mix-up.", "Nie reg nie; geen bekende verwarring nie.")}
             </Text>
           </View>
@@ -191,7 +228,7 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1", onChild
       </ScrollView>
     );
 
-  if (view.screen === "journeys") {
+  if (view.screen === "journeys" && journeys) {
     return (
       <ScrollView contentContainerStyle={s.page}>
         <Text style={s.heading}>{t("Simulated journeys", "Gesimuleerde reise")}</Text>
@@ -294,11 +331,13 @@ export default function D1Review({ locale, t, buddy, start, demo = "d1", onChild
           <Button label={t("Try it", "Probeer dit")} onPress={() => open(l.lessonId)} id={`d1-try-${l.lessonId}`} />
         </View>
       ))}
-      <View style={s.card}>
-        <Text style={s.cardTitle}>{t("Simulated journeys", "Gesimuleerde reise")}</Text>
-        <Text style={s.small}>{L(D.journeyList)}</Text>
-        <Button label={t("See the journeys", "Sien die reise")} onPress={() => setView({ screen: "journeys" })} id="d1-journeys" />
-      </View>
+      {journeys && (
+        <View style={s.card}>
+          <Text style={s.cardTitle}>{t("Simulated journeys", "Gesimuleerde reise")}</Text>
+          <Text style={s.small}>{L(D.journeyList)}</Text>
+          <Button label={t("See the journeys", "Sien die reise")} onPress={() => setView({ screen: "journeys" })} id="d1-journeys" />
+        </View>
+      )}
     </ScrollView>
   );
 }

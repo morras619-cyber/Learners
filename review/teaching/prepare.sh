@@ -24,7 +24,9 @@ node "$here/d1-build.cjs" "$dest/d1.json"
 # MIF3.3 D2 (Grade 6 decimals): the same kind of review data.
 node "$here/d2-build.cjs" "$dest/d2.json"
 (cd "$root" && npx tsx scripts/teaching/mif3-d2-journeys.ts "$dest/d2-journeys.json")
-cp "$here"/{index.js,D1Review.js,D1Child.js,DecimalPictures.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
+# MIF3.4 D3 (Grade 7 operations): the same kind of review data (no simulated journeys yet).
+node "$here/d3-build.cjs" "$dest/d3.json"
+cp "$here"/{index.js,D1Review.js,D1Child.js,DecimalPictures.js,OperationPictures.js,TeachingScene.js,Models.js,envelope.cjs,transitions.cjs,layout.cjs,inputs.cjs} "$dest/"
 # G5.1 (D1): the G2 scene, G3 teacher poses, G4.1 blocks and G4.2 number line. The two G4 design
 # modules are copied beside the player and the picture module is pointed at the copies.
 cp "$here"/{G2Scene.js,G4Pictures.js,teacherAssets.js,g2-scene.json,g2-fill.cjs,presentation-events.cjs} "$dest/"
