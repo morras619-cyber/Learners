@@ -599,3 +599,14 @@ they are next relied on.
 - Principle: "identify early, teach immediately, verify carefully and continue adapting."
 - Limitations: does not block #9, #10 or the permanent preview. No change to scoring, evidence
   thresholds, parent wording or frozen files.
+
+### FD-0065 · Automatic label-to-board synchronisation
+
+- Date: 22 December 2026 · Category: process · Status: Approved, being prepared
+- Decision: "Please prioritise the secure, cost-free automatic synchronisation between repository
+  labels and the GitHub Project fields. ... Labels remain the authoritative source of truth. Use
+  the minimum required permissions, protect the credentials, prevent unnecessary workflow
+  executions and ensure untrusted pull requests cannot access the token."
+- How: `.github/workflows/project-sync.yml`, environment `project-sync`, one classic token with
+  only the `project` scope, created and saved by the founder (`docs/founder/project-board.md`).
+- Limitations: no paid service; Claude never sees the token.

@@ -1,0 +1,160 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { desiredFields, normalise, planUpdates } from "./project-sync.mjs";
+
+const opts = (...names: string[]) => names.map((name, i) => ({ id: `o${i}-${name}`, name }));
+const FIELDS = [
+  {
+    id: "fS",
+    name: "Status",
+    options: opts(
+      "Backlog",
+      "Ready",
+      "In Progress",
+      "In Review",
+      "Founder Approval",
+      "Integrated",
+      "Blocked",
+    ),
+  },
+  { id: "fO", name: "Owner", options: opts("Founder", "Claude", "Astra", "ChatGPT") },
+  {
+    id: "fW",
+    name: "Workstream",
+    options: opts("Educational Intelligence", "Repository and Governance"),
+  },
+  { id: "fP", name: "Priority", options: opts("P1 — Critical", "P2 — Urgent") },
+];
+
+describe("project sync: labels decide the board fields", () => {
+  it("maps one label of each family to its board option", () => {
+    const { wanted, problems } = desiredFields([
+      "status: In Review",
+      "owner: Claude",
+      "workstream: Educational Intelligence",
+      "priority: P1 — Critical",
+      "bug",
+    ]);
+    expect(problems).toEqual([]);
+    const { updates, problems: p2 } = planUpdates(wanted, FIELDS);
+    expect(p2).toEqual([]);
+    expect(updates).toEqual([
+      { fieldId: "fS", field: "Status", optionId: "o3-In Review" },
+      { fieldId: "fO", field: "Owner", optionId: "o1-Claude" },
+      { fieldId: "fW", field: "Workstream", optionId: "o0-Educational Intelligence" },
+      { fieldId: "fP", field: "Priority", optionId: "o0-P1 — Critical" },
+    ]);
+  });
+
+  it("treats a plain hyphen and an em dash in priority names as the same", () => {
+    expect(normalise("P1 - Critical")).toBe(normalise("P1 — Critical"));
+    const { updates } = planUpdates(desiredFields(["priority: P2 - Urgent"]).wanted, FIELDS);
+    expect(updates.find((u) => u.field === "Priority")?.optionId).toBe("o1-P2 — Urgent");
+  });
+
+  it("clears Owner, Workstream and Priority when their label is removed, but keeps Status", () => {
+    const { wanted } = desiredFields(["owner: Astra"]);
+    expect(wanted.has("Status")).toBe(false);
+    expect(wanted.get("Workstream")).toBeNull();
+    expect(wanted.get("Priority")).toBeNull();
+  });
+
+  it("refuses to guess when an issue has two labels of one family", () => {
+    const { wanted, problems } = desiredFields(["status: Ready", "status: Blocked"]);
+    expect(wanted.has("Status")).toBe(false);
+    expect(problems).toEqual(["Status: 2 labels; left unchanged"]);
+  });
+
+  it("reports a label value the board has no option for instead of setting something else", () => {
+    const { updates, problems } = planUpdates(desiredFields(["owner: Somebody"]).wanted, FIELDS);
+    expect(updates.find((u) => u.field === "Owner")).toBeUndefined();
+    expect(problems).toContain('Owner: no option "Somebody" on the board');
+  });
+
+  it("every repository label of the four families matches a real board option", () => {
+    // The board options as the founder configured them, 22 December 2026.
+    const board = [
+      {
+        id: "s",
+        name: "Status",
+        options: opts(
+          "Backlog",
+          "Ready",
+          "In Progress",
+          "In Review",
+          "Founder Approval",
+          "Integrated",
+          "Blocked",
+        ),
+      },
+      { id: "o", name: "Owner", options: opts("Founder", "Claude", "Astra", "ChatGPT") },
+      {
+        id: "w",
+        name: "Workstream",
+        options: opts(
+          "Educational Intelligence",
+          "Curriculum and Content",
+          "Design and Graphics",
+          "Application Development",
+          "Infrastructure and Security",
+          "Business and Commercial",
+          "Repository and Governance",
+        ),
+      },
+      {
+        id: "p",
+        name: "Priority",
+        options: opts(
+          "P1 — Critical",
+          "P2 — Urgent",
+          "P3 — High",
+          "P4 — Medium",
+          "P5 — Low",
+          "P6 — Future",
+          "P7 — Deferred",
+        ),
+      },
+    ];
+    for (const f of board) {
+      for (const o of f.options) {
+        const prefix = `${f.name.toLowerCase()}: `;
+        const { updates, problems } = planUpdates(desiredFields([prefix + o.name]).wanted, board);
+        expect(problems, prefix + o.name).toEqual([]);
+        expect(updates.find((u) => u.field === f.name)?.optionId).toBe(o.id);
+      }
+    }
+  });
+});
+
+describe("project sync workflow: least privilege and no untrusted triggers", () => {
+  const yml = readFileSync(".github/workflows/project-sync.yml", "utf8");
+
+  it("runs only on issue label changes and a manual run, never on pull requests", () => {
+    expect(yml).toMatch(/issues:\s*\n\s*types: \[labeled, unlabeled\]/);
+    expect(yml).toContain("workflow_dispatch:");
+    const triggers = yml.slice(yml.indexOf("\non:"), yml.indexOf("\npermissions:"));
+    expect(triggers).not.toMatch(/pull_request|issue_comment|schedule|push/);
+    // A pull request's label change never reaches the job.
+    expect(yml).toContain("github.event.issue.pull_request == null");
+  });
+
+  it("gives the built-in token no permissions and keeps the project token in a protected environment", () => {
+    expect(yml).toMatch(/^permissions: \{\}/m);
+    expect(yml).toContain("environment: project-sync");
+    expect(yml).toContain("persist-credentials: false");
+    expect(yml).toContain("PROJECT_SYNC_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}");
+    // Only the secret's own expression may mention the secret, and nothing echoes it.
+    expect(yml.match(/secrets\./g)).toHaveLength(1);
+    expect(yml).not.toMatch(/echo .*PROJECT_SYNC_TOKEN/);
+  });
+
+  it("skips label changes outside the four families, and never reads issue text into the shell", () => {
+    expect(yml).toContain("startsWith(github.event.label.name, 'status: ')");
+    expect(yml).not.toMatch(/github\.event\.issue\.(title|body)/);
+    expect(yml).not.toMatch(/github\.event\.label\.name \}\}/);
+  });
+
+  it("pins every action to a full commit", () => {
+    for (const m of yml.matchAll(/uses: (\S+)/g)) expect(m[1], m[1]).toMatch(/@[0-9a-f]{40}$/);
+  });
+});

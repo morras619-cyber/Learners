@@ -48,20 +48,57 @@ copy them. Live views:
 
 Each issue names its parent and dependencies in its description.
 
-## Synchronising board fields with labels (investigated 22 December 2026)
+## Automatic board sync (founder, 22 December 2026, FD-0065)
 
-- **GitHub's built-in board automations cannot do it.** They add items and set Status on add,
-  close or merge; none reads labels.
-- **A small GitHub Actions workflow can, at no cost.** Actions minutes are free on a public
-  repository. When an issue's labels change, it would set the matching board field. A run takes
-  seconds and fires only on label changes. No new service or infrastructure is needed.
-- **What it needs from you:** the workflow's built-in token cannot reach a personal account's
-  project. You would create one GitHub token with access to projects (and nothing else) and save
-  it as a repository secret. That is a credential decision, so it is yours. The token never
-  appears in code or logs.
-- **After going private:** it would use a few minutes a month of the free allowance.
-- **Decision (FD-0063):** no token for now. If synchronisation becomes necessary, Claude prepares
-  a written least-privilege proposal first: a fine-grained token limited to projects, read and
-  write, on this one project only where GitHub allows, with an expiry date; used by one
-  workflow that runs only on issue label changes, never on pull requests from forks; no other
-  permissions; revocable at any time.
+The workflow `.github/workflows/project-sync.yml` copies the four label families onto the board's
+fields. Labels stay authoritative. The logic is in `scripts/github/project-sync.mjs` and is tested
+in `scripts/github/project-sync.test.ts`.
+
+- **When it runs:** when someone adds or removes a `status:`, `owner:`, `workstream:` or
+  `priority:` label on an issue, and when you start it by hand. Any other label, a pull request,
+  a comment or a push does not start it. Each run takes a few seconds and costs nothing (Actions
+  minutes are free on a public repository).
+- **What it changes:** only the four board fields of that issue. It adds the issue to the board if
+  it is missing. A removed Owner, Workstream or Priority label clears that field; Status keeps its
+  value. Two labels of one kind are reported, never guessed.
+- **Protection:**
+  - The built-in workflow token has no permissions.
+  - The project token is an environment secret, usable only by runs from `integration`.
+  - Forks and pull requests cannot start it. The checkout keeps no credentials.
+  - Issue text is never read and nothing prints the token.
+  - Every action is pinned to a full commit.
+- **When it starts working:** GitHub runs issue-triggered workflows only from the default branch.
+  So it works once the workflow is on `integration` (first pull request, #11) and `integration`
+  is the default branch (#14).
+
+### Your steps (about 10 minutes, once)
+
+1. **Create the token.**
+   1. GitHub, your picture → **Settings** → **Developer settings** → **Personal access tokens** →
+      **Tokens (classic)** → **Generate new token (classic)**.
+   2. Note: `Wraggies project sync`. Expiration: **90 days**.
+   3. Tick **only `project`**, nothing else.
+   4. **Generate token**, then copy it. GitHub shows it once.
+
+   Why classic: GitHub's newer fine-grained tokens do not reach a personal account's project
+   boards. The `project` scope reaches project boards only, not code, issues' settings or other
+   repositories. If GitHub's fine-grained token page ever offers a **Projects** permission for
+   your account, use that instead with Read and write.
+
+2. **Create the protected environment.**
+   1. Repository **Settings** → **Environments** → **New environment**, name `project-sync`.
+   2. **Deployment branches and tags** → **Selected branches and tags** → add `integration`.
+   3. Leave **Required reviewers** off, otherwise every run waits for you.
+3. **Save the token there, not as a repository secret.** In the `project-sync` environment →
+   **Environment secrets** → **Add secret**, name `PROJECT_SYNC_TOKEN`, paste the token, then
+   **Add secret**. Never paste it anywhere else, including chat. Then close the page that showed
+   it.
+4. **After integration is the default branch** (Claude will tell you):
+   1. **Actions** → **Project board sync** → **Run workflow**, tick **Only report what would
+      change**, then **Run workflow**. The log lists each issue and what would be set, never the
+      token.
+   2. Run it again without the tick. This is the initial sync of every issue; after that, label
+      changes sync by themselves.
+5. **Every 90 days:** generate a new token the same way, replace the secret, and delete the old
+   token (Settings → Developer settings → Tokens (classic) → Delete). If a token may have leaked,
+   delete it at once; the sync simply stops until a new one is saved.
