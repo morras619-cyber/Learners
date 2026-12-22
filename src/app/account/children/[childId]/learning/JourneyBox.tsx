@@ -50,6 +50,17 @@ export function JourneyBox({ mixUpText, doTogether, episode, view, headsUp }: Jo
       <p className="mt-2" data-testid="journey-status">
         {view.status}
       </p>
+      {view.steps && (
+        // v4.5: what was seen, what was taught, the first sign after teaching, and what is
+        // shown without help later: four separate lines, never one claim (founder, 22 Dec 2026).
+        <ul className="mt-2 flex flex-col gap-1" data-testid="journey-steps">
+          {[view.steps.observed, view.steps.taught, view.steps.initial, view.steps.lasting]
+            .filter((x): x is string => !!x)
+            .map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+        </ul>
+      )}
       <p className="mt-1">
         <strong>Next:</strong> {view.next}
       </p>

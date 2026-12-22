@@ -2,8 +2,8 @@ import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import PracticeVisual from "./PracticeVisual";
-import Mascot from "./Mascot";
-import { mascotExpression } from "./mascotAssets";
+import TeacherMascot from "./TeacherMascot";
+const { lessonPose } = require("./livingMascot/phonePoses.cjs");
 import { PrimaryAction } from "./FractionsUI";
 import FractionExplorer from "./FractionExplorer";
 
@@ -48,7 +48,13 @@ export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose 
         <Text style={s.body}>{t("Here is another way.", "Hier is 'n ander manier.")}</Text>
       )}
       <View style={s.card}>
-        <Mascot source={mascotExpression(buddy, last ? "excited" : "neutral")} style={s.mascot} />
+        <TeacherMascot
+          buddy={buddy}
+          pose={lessonPose(index, steps.length)}
+          frame={`lesson:${lesson.lessonId ?? lesson.title ?? ""}:${lesson.explanation ?? 1}:${index}`}
+          expression={last ? "excited" : "neutral"}
+          style={s.mascot}
+        />
         {step && (
           <>
             <Text style={s.step} accessibilityRole="text">

@@ -49,3 +49,16 @@ describe("parseConfig: RETEACH_V44", () => {
     ).toThrow(/ALLOW_DRAFT_CONTENT/);
   });
 });
+
+describe("parseConfig: TEACHING_V45", () => {
+  // One application (founder directive, 22 December 2026): on by default everywhere, a kill switch.
+  it("is on by default everywhere, production included, without drafts, and can be switched off", () => {
+    const dev = { ...base, APP_ENV: "development" };
+    expect(parseConfig(dev).teachingV45).toBe(true);
+    expect(parseConfig({ ...dev, ALLOW_DRAFT_CONTENT: "false" }).teachingV45).toBe(true);
+    expect(parseConfig(prod).teachingV45).toBe(true);
+    expect(parseConfig({ ...prod, TEACHING_V45: "true" }).teachingV45).toBe(true);
+    expect(parseConfig({ ...dev, TEACHING_V45: "false" }).teachingV45).toBe(false);
+    expect(parseConfig({ ...prod, TEACHING_V45: "false" }).teachingV45).toBe(false);
+  });
+});

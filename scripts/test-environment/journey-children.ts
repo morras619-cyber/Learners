@@ -10,7 +10,10 @@
  *   A: check-ups on three days showed the gap; the journey starts with explanation A.
  *   B: explanation A given and not yet working (clearly confused), so explanation B is next.
  *   C: explanation B given and the first questions after it right: fresh questions today.
- * "Pretend a day has passed" (src/learning/engine/preview-day.ts) opens each next day.
+ *   N (engine v4.5, 22 December 2026): no learning yet. With TEACHING_V45 on, the first check-up
+ *     leads straight to teaching in the same session (src/learning/engine/same-day-rules.ts).
+ * A, B and C are parked under engine v4.4 (their journeys keep it), so each point stays as
+ * labelled. "Pretend a day has passed" (src/learning/engine/preview-day.ts) opens each next day.
  * Made-up children only: nothing here is evidence that the app helps real children learn.
  */
 import type { Db } from "@/db/client";
@@ -24,9 +27,10 @@ import {
   submitJourneyAnswer,
   submitJourneyHelp,
 } from "@/learning/engine/sitting";
+import { resetConfigForTests } from "@/lib/config";
 import { seeded, syntheticChildren, type Child } from "./synthetic-child";
 
-export type JourneyPoint = "A" | "B" | "C";
+export type JourneyPoint = "A" | "B" | "C" | "N";
 export const JOURNEYS = {
   D1: { skill: "PV2-TENS", grade: 2, name: "Grade 2 tens and ones" },
   D2: { skill: "DEC6-COMPARE", grade: 6, name: "Grade 6 decimals" },
@@ -46,6 +50,30 @@ export const JOURNEY_CHILDREN: readonly {
   { nickname: "Tens A", journey: "D1", point: "A", language: "en", pin: "2601", avatarKey: "lion" },
   { nickname: "Tens B", journey: "D1", point: "B", language: "en", pin: "2602", avatarKey: "lion" },
   { nickname: "Tens C", journey: "D1", point: "C", language: "en", pin: "2603", avatarKey: "lion" },
+  {
+    nickname: "Tens New",
+    journey: "D1",
+    point: "N",
+    language: "en",
+    pin: "2604",
+    avatarKey: "lion",
+  },
+  {
+    nickname: "Decimals New",
+    journey: "D2",
+    point: "N",
+    language: "en",
+    pin: "2615",
+    avatarKey: "zebra",
+  },
+  {
+    nickname: "Order New",
+    journey: "D3",
+    point: "N",
+    language: "en",
+    pin: "2624",
+    avatarKey: "elephant",
+  },
   {
     nickname: "Decimals A",
     journey: "D2",
@@ -116,6 +144,7 @@ const PLAN: Record<
   { checkups: number[]; sittings: { day: number; right: boolean }[] }
 > = {
   A: { checkups: [-3, -2, -1], sittings: [] },
+  N: { checkups: [], sittings: [] },
   B: {
     checkups: [-5, -4, -3],
     sittings: [
@@ -269,6 +298,16 @@ export async function parkJourneyChild(
   const today = Date.UTC(sa.getUTCFullYear(), sa.getUTCMonth(), sa.getUTCDate(), 7);
   const at = (k: number, hour = 0) => new Date(today + k * DAY_MS + hour * 3_600_000);
   const plan = PLAN[point];
-  for (const d of plan.checkups) await checkup(db, learner, s.topicId, skill, at(d));
-  for (const x of plan.sittings) await sitting(db, learner, s.id, x.right, at(x.day, 1));
+  // Parked under engine v4.4, so the point is as labelled (one sitting a day, as it was planned).
+  const was = process.env.TEACHING_V45;
+  process.env.TEACHING_V45 = "false";
+  resetConfigForTests();
+  try {
+    for (const d of plan.checkups) await checkup(db, learner, s.topicId, skill, at(d));
+    for (const x of plan.sittings) await sitting(db, learner, s.id, x.right, at(x.day, 1));
+  } finally {
+    if (was === undefined) delete process.env.TEACHING_V45;
+    else process.env.TEACHING_V45 = was;
+    resetConfigForTests();
+  }
 }

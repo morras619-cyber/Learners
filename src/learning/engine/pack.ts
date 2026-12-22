@@ -56,11 +56,14 @@ export interface SubjectPack {
    * approved). */
   rules: EngineRules;
   /**
-   * v4.4 (founder decisions 268-270): the rules new journeys use where draft content is allowed
-   * (local and preview only; not approved for real learners). Journeys keep the rules they
-   * started with, so every version listed in `ruleVersions` can still be replayed.
+   * v4.4 (founder decisions 268-270): the rules new journeys use when config's `reteachV44` is
+   * on (config decides where). Journeys keep the rules they started with, so every version
+   * listed in `ruleVersions` can still be replayed.
    */
   draftRules?: EngineRules;
+  /** v4.5 (same-day teaching, same-day-rules.ts): new journeys when config's `teachingV45` is
+   * on (config decides where). */
+  sameDayRules?: EngineRules;
   /** Every rules version a stored journey of this pack may have (includes `rules`). */
   ruleVersions: readonly EngineRules[];
   /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own

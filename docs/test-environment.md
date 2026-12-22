@@ -116,8 +116,8 @@ content to this throwaway database (everything except the hold list,
 `ALLOW_DRAFT_CONTENT=false`, as a paying family would see it. Approved content shows no prototype
 banner and is not called teacher-reviewed. One application (founder directive, 22 December
 2026): the workflow sets no feature switches; the teaching engine, v4.4, early help and the Pizza
-Shop are on by the same defaults as production. The engine still keeps v4.4 off whenever draft
-content is off (`newJourneyRules`, another builder's file), so journeys use v4.3; the draft teaching scenes, the D1-D3 journeys and their
+Shop are on by the same defaults as production, and the engine follows those switches alone, so
+new journeys use v4.5; the draft teaching scenes, the D1-D3 journeys and their
 made-up children are left out. Practice tests and the Pizza Shop still show the prototype banner
 (their test shape and game are drafts).
 
@@ -141,6 +141,14 @@ has passed** button below the card (also on the parent's **What Learners knows**
 the card again. Dates are approximate after pretend days (the engine's dated notes do not move). From
 an "A" child: answer wrongly twice, next day once more, and B comes the day after; answer right
 from then on and after about four more days the parent page says the child did it without help.
+
+**Engine v4.5, teaching on the same day (22 December 2026).** New journeys use it (the B and C
+children keep v4.4, so they stay where the table says). Start from **Tens New** (2604),
+**Decimals New** (2615) or **Order New** (2624): answer the check-up's questions on the skill
+wrongly and the next questions stay on that skill in other forms; the lesson, practice with help
+and a few questions after teaching follow in the same session. If it did not help, the end screen
+offers another way today, after a break. "Can do it alone" still needs later days (use the pretend
+button), and the 7- and 21-day checks are unchanged.
 
 ## The tunnel services and their limits
 

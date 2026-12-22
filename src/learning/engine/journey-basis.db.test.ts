@@ -109,8 +109,9 @@ const gap = (learnerId: string, skill = "FR6-COMPARE") =>
 function withV44(on = true) {
   process.env.TEACHING_ENGINE = "true";
   process.env.ALLOW_DRAFT_CONTENT = "true";
-  if (on) process.env.RETEACH_V44 = "true";
-  else delete process.env.RETEACH_V44;
+  // Both engines are on by default (founder directive, 22 December 2026): pin them explicitly.
+  process.env.RETEACH_V44 = on ? "true" : "false";
+  process.env.TEACHING_V45 = "false";
   resetConfigForTests();
 }
 
@@ -127,6 +128,7 @@ afterEach(() => {
   delete process.env.TEACHING_ENGINE;
   delete process.env.ALLOW_DRAFT_CONTENT;
   delete process.env.RETEACH_V44;
+  delete process.env.TEACHING_V45;
   resetConfigForTests();
 });
 afterAll(() => db.$disconnect());
@@ -222,7 +224,7 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     expect(engineOf(k).opts).toMatchObject({ stepBack: true, prerequisiteFirst: false });
   });
 
-  it("is v4.3 and mix-up only unless draft content is allowed and RETEACH_V44 is on", async () => {
+  it("is v4.3 and mix-up only with RETEACH_V44 off; v4.4 follows the switch, not drafts", async () => {
     withV44(false);
     const { childId } = await makeFamily("d@example.com", "Dee");
     await gap(childId);
@@ -237,13 +239,14 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     const m = await startJourney(db, childId, "FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS", NOW);
     expect(m.rulesVersion).toBe("v4.3");
     expect(m.stepBackSkill).toBeNull();
-    // RETEACH_V44 alone is not enough: draft content must be allowed too.
+    // One application (FD-0040, 22 December 2026; newJourneyRules since b18e226): the engine
+    // version follows RETEACH_V44 alone; which content is shown is decided by approval status.
     process.env.RETEACH_V44 = "true";
     process.env.ALLOW_DRAFT_CONTENT = "false";
     resetConfigForTests();
-    expect((await journeyStartCheck(db, childId, "FR6-COMPARE", null)).error).toBeInstanceOf(
-      EngineOffError,
-    );
+    expect(await journeyStartCheck(db, childId, "FR6-COMPARE", null)).toMatchObject({
+      ok: true,
+    });
   });
 });
 

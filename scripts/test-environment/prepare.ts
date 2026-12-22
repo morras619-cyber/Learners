@@ -388,6 +388,7 @@ async function main() {
         A: "check-up showed the gap: explanation A next",
         B: "explanation A did not help yet: explanation B (another way) next",
         C: "explanation B given: fresh questions today to show improvement",
+        N: "no learning yet: engine v4.5, the first check-up leads straight to teaching today",
       } as const;
       for (const l of journeyChildren) {
         console.log(

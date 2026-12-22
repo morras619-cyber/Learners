@@ -2,8 +2,9 @@
 // 365). It draws her rigs (adapters.js, copied unchanged) over the still pose, timed and
 // permitted only by her controller (controller.js, unchanged since A1.12) through her A1.15
 // createMotion, which adds the damped jaw: the painted mouth stays whenever no real voice is
-// playing for the current cue. Native apps use LiveLayer.js (still poses). Mounted only while
-// LIVING_LAYER_ON (mobile/LivingMascot.js) is on: it stays off until the founder approves.
+// playing for the current cue. Phones use LiveLayer.js (the same rigs, drawn with React Native
+// Skia). Mounted only while
+// LIVING_LAYER_ON (mobile/LivingMascot.js) is on (livingMascot/switch.cjs, the one release switch).
 //
 // What it guarantees (A1.12 README and the A1 brief):
 //   - It moves only for a current authorised cue. A new cue, a cleared cue, unmounting, the page
@@ -15,6 +16,10 @@
 //   - The mouth moves only while the device is actually reading this cue's words (narration),
 //     including numbers said aloud later in the same frame, which wake the resting teacher.
 //   - Images: only the selected teacher's six poses, decoded once and cached for the session.
+//   - Still fallback (A1.15 device testing, 22 December 2026): if the rig throws while drawing
+//     (for example a lost graphics context) or the phone cannot keep up (switch.cjs: a median
+//     under 20 frames a second over the first half second), the still pose comes back and stays
+//     for the rest of the session. A failed image load cancels that cue (as before).
 /* global document, window, Image */
 import React, { useEffect, useRef } from "react";
 import { getAssetByID } from "react-native-web/dist/modules/AssetRegistry";
@@ -22,6 +27,13 @@ import { getAssetByID } from "react-native-web/dist/modules/AssetRegistry";
 const LivingTeacher = require("./controller.js");
 const { adapters, names, createMotion } = require("./adapters.js");
 const { cueKey } = require("./cue.cjs");
+const { createPaceGuard } = require("./switch.cjs");
+
+/** Why the layer stopped for this session ("slow" or "draw-error"), or null while it may draw. */
+let stopped = null;
+export function fallbackReason() {
+  return stopped;
+}
 
 /** Longest a cue may keep drawing for its narration after the gesture ends (ms). */
 const SPEECH_TAIL_MS = 8000;
@@ -59,18 +71,14 @@ function load(teacher, art) {
   return cache.get(teacher);
 }
 
-/** The 880 x 840 rig layer over a still pose drawn "contain" in a w x h box. */
-export function layerBox(w, h) {
-  const d = Math.min(w, h);
-  const s = d / 400;
-  return { left: (w - d) / 2 - 20 * s, top: (h - d) / 2 - 12 * s, width: 440 * s, height: 420 * s };
-}
+/** The 880 x 840 rig layer over a still pose drawn "contain" in a w x h box (geometry.cjs). */
+export const { layerBox } = require("./geometry.cjs");
 
-export default function LiveLayer({ cue, art, box, reducedMotion, muted, narration, onDrawing }) {
+export default function LiveLayer({ cue, art, box, reducedMotion, systemReduced = false, muted, narration, onDrawing }) {
   const canvas = useRef(null);
   const rig = useRef(null); // { teacher, el, draw }: bound once per teacher
   const wipe = useRef(0); // a pending clear of the layer, after the still pose is back
-  const key = `${cueKey(cue)}|${reducedMotion ? 1 : 0}|${muted ? 1 : 0}`;
+  const key = `${cueKey(cue)}|${reducedMotion ? 1 : 0}|${systemReduced ? 1 : 0}|${muted ? 1 : 0}`;
 
   useEffect(() => {
     let raf = 0;
@@ -91,9 +99,20 @@ export default function LiveLayer({ cue, art, box, reducedMotion, muted, narrati
         });
       },
     );
+    // After a drawing error or a slow phone: the still pose for the rest of the session. The
+    // reason is left on the canvas for testing.
+    if (stopped) {
+      canvas.current?.setAttribute("data-fallback", stopped);
+      return undefined;
+    }
+    const stop = (reason) => {
+      stopped = reason;
+      canvas.current?.setAttribute("data-fallback", reason);
+      E.cancel();
+    };
     let ticket = E.begin(cue);
     if (!ticket) return undefined;
-    const prefs = { reducedMotion: reducedMotion === true, systemReduced: false, muted: muted === true };
+    const prefs = { reducedMotion: reducedMotion === true, systemReduced: systemReduced === true, muted: muted === true };
     const first = E.sample(ticket, 0, prefs);
     if (!first || first.static) return () => E.cancel();
     const limit = LivingTeacher.duration[ticket.pose];
@@ -108,6 +127,7 @@ export default function LiveLayer({ cue, art, box, reducedMotion, muted, narrati
           if (rig.current?.teacher !== t.teacher || rig.current.el !== el) rig.current = { teacher: t.teacher, el, draw: adapters[t.teacher](el, imgs) };
           const draw = rig.current.draw;
           const start = performance.now() - from;
+          const pace = createPaceGuard();
           const tick = (now) => {
             if (!E.current(t)) return;
             const ms = Math.max(0, now - start);
@@ -116,7 +136,12 @@ export default function LiveLayer({ cue, art, box, reducedMotion, muted, narrati
             // The gesture is over (a cheer ends itself) and nothing is being read: the still pose.
             if (!state || (state.settled && !audio?.playing) || ms > limit + SPEECH_TAIL_MS) return E.cancel();
             if (!shown) cancelAnimationFrame(wipe.current); // a new cue draws over the old layer
-            draw(state);
+            try {
+              draw(state);
+            } catch {
+              return stop("draw-error");
+            }
+            if (pace.frame(now) === "slow") return stop("slow");
             if (!shown) {
               shown = true;
               onDrawing?.(true);

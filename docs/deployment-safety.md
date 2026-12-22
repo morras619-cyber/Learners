@@ -505,3 +505,13 @@ delete-account flow, or start the live database fresh. Listed in `docs/open-ques
 6. Done: the mobile work removed the reset in 3ec8c7d (section 7). Follow the synchronisation
    rules in section 7 at the next merge between the branches.
 7. Deferred: 8a, 8b, the evidence-integrity proposal and the open questions in section 9.
+8. **Standing approval (founder, 22 December 2026): one permanent preview.** Founder's words: "Yes.
+   As I said, I want everything under one roof now." Approved: (a) merge `wraggies-unified-candidate`
+   into `integration` whenever the full checks pass and the independent reviews are cleared, so the
+   `integration` preview address is the one Wraggies the founder uses every day (website and phone app,
+   same backend); (b) for the **preview database only**, Claude records the S9 approval
+   (`approved.preview`) once the read-only hosted preflight passes for that exact content version and no
+   answered question's marking changes. Still the founder's call each time: any marking change to a
+   question that has answers, anything on `main` or a production database, deleting or resetting data,
+   Vercel or Neon settings, and anything that costs money. The test family and its progress are kept
+   (no reset rule, section "No automatic database reset" in `docs/deployment.md`).

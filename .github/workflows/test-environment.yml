@@ -41,8 +41,8 @@ env:
   APP_ENV: preview
   # Release candidate unless "drafts" was chosen (a phone request has no inputs: release candidate).
   ALLOW_DRAFT_CONTENT: ${{ inputs.content == 'drafts' && 'true' || 'false' }}
-  # One application (founder directive, 22 December 2026): the teaching engine, v4.4, early help and
-  # the Pizza Shop are on by the same defaults as production, so no feature switches are set here.
+  # One application (founder directive, 22 December 2026): the teaching engine, v4.4, v4.5, early
+  # help and the Pizza Shop are on by the same defaults as production, so no feature switches are set here.
   MAIL_TRANSPORT: memory
   DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_testenv
   CLOUDFLARED_IMAGE: cloudflare/cloudflared:2026.12.1@sha256:f982e967f083fdb1c6da08954f21e839e117c269f914ec84bfb364f944788cc7
@@ -172,6 +172,9 @@ jobs:
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "0"
           EXPO_PUBLIC_PIZZA_SHOP: "1"
+          # Founder (22 December 2026): Astra's A1.15 living mascot, preview only, for the device
+          # checklist (docs/review/mascot-a115/device-checklist.md). Store builds keep it off (eas.json).
+          EXPO_PUBLIC_LIVING_MASCOT: "1"
           # Founder approval (18 December 2026): sign the app in to the founder's Expo account so
           # Expo Go opens it while signed in. Only this step sees the token.
           EXPO_TOKEN: ${{ secrets.Expo }}

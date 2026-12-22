@@ -29,6 +29,9 @@ import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 import { RULES, saDay, type Category } from "./evidence";
+import { getConfig } from "@/lib/config";
+import { bandOf, SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
+import { questionsLeftToday } from "@/learning/engine/daily-limit";
 import { BRAIN_RULES } from "@/learning/brain";
 import {
   freshForms,
@@ -84,6 +87,10 @@ type PlanItem = {
   generatorKey: string;
   q: DxQuestion;
   followUp?: true;
+  /** v4.5: a follow-up on the SAME skill in another form (asked straight after the answer). */
+  sameSkill?: true;
+  /** v4.5: the target skill whose wrong answer this follow-up investigates. */
+  forSkill?: string;
   /** One of the questions mixed in about a week after the skill was learnt (Stage 24c). */
   laterRecheck?: true;
 };
@@ -315,6 +322,12 @@ export async function startCheckup(
   }
   const checkupItems = rounds.flatMap((r) => shuffle(rng, r));
   await mixInLaterRecheck(db, learner.id, content, checkupItems, rng, m, now);
+  // v4.5: the child's daily question limit counts check-up questions too (same-day-rules.ts).
+  const left = await questionsLeftToday(db, learner.id, now);
+  if (left !== null) {
+    if (left < 1) return { ok: false, reason: "done_today" };
+    if (checkupItems.length > left) checkupItems.length = left;
+  }
   const plan: DxPlan = {
     items: checkupItems,
     language,
@@ -509,9 +522,12 @@ export async function checkupStatus(db: Db, learnerId: string, topicId: string, 
   });
   const unfinished = sessions.find((s) => !s.completedAt);
   const finished = sessions.filter((s) => s.completedAt);
+  // v4.5: the child's daily question limit was reached (no new check-up today).
+  const left = unfinished ? null : await questionsLeftToday(db, learnerId, now);
   return {
     unfinishedId: unfinished?.id ?? null,
     doneToday: finished.some((s) => saDay(s.completedAt!) === saDay(now)),
+    dailyLimit: left !== null && left < 1,
     finishedCount: finished.length,
   };
 }
@@ -945,13 +961,102 @@ export async function submitDx(
   // first; only a script could skip it). Nothing more is recorded for the skipped help.
   plan.pending = undefined;
 
-  // Check-ups dig deeper after a wrong or "not sure" answer.
-  if (kind === "checkup" && !correct && !item.followUp && plan.followUps < MAX_FOLLOW_UPS) {
+  // v4.5 (same-day teaching, only where TEACHING_V45 is on): after a wrong or "not sure"
+  // answer on a target skill, the next question is another one on the SAME skill in a form not
+  // asked yet in this check-up (the observed skill stays the thread), up to the phase's limit.
+  // A right answer adds none: one slip is followed up once, and that is all.
+  let sameSkill: PlanItem | null = null;
+  const v45 = kind === "checkup" && !correct && getConfig().teachingV45;
+  /** v4.5: the skill a follow-up investigates (its own, or the one whose answer led to it). */
+  const origin = item.forSkill ?? item.skillId;
+  let budget = plan.followUps < MAX_FOLLOW_UPS;
+  if (v45) {
+    // An adaptive budget per skill (same-skill follow-ups, then one earlier-skill or mix-up
+    // probe) within an overall cap, keeping one follow-up for each later target skill not yet
+    // followed up, so a weak skill asked later is never left with none (review, 22 Dec 2026).
+    const who = await db.learnerProfile.findUnique({
+      where: { id: learnerId },
+      select: { gradeNumber: true },
+    });
+    const C = SAME_DAY_V45.checkup;
+    const band = bandOf(who?.gradeNumber ?? 4);
+    const mine = plan.items.filter((i) => i.followUp && (i.forSkill ?? i.skillId) === origin);
+    // Skills already answered right in this check-up (and never wrong) need no reserve.
+    const answered = await db.attempt.findMany({
+      where: { practiceSessionId: s.id },
+      select: { skillId: true, isCorrect: true },
+    });
+    const allRight = (id: string) => {
+      const mineA = answered.filter((x) => x.skillId === id);
+      return mineA.length > 0 && mineA.every((x) => x.isCorrect);
+    };
+    const later = new Set(
+      plan.items
+        .slice(input.index + 1)
+        .filter((i) => !i.followUp && i.skillId !== origin)
+        .map((i) => i.skillId)
+        .filter((id) => !plan.items.some((f) => f.followUp && f.forSkill === id))
+        .filter((id) => !allRight(id)),
+    );
+    // ...and never past the daily question limit (this answer is not saved yet).
+    const left = await questionsLeftToday(db, learnerId, now);
+    const remaining = plan.items.length - input.index - 1;
+    budget =
+      mine.length < C.followUps[band] + 1 &&
+      plan.followUps + 1 + later.size <= C.maxFollowUps[band] &&
+      (left === null || left - 1 - remaining >= 1);
+    const done = mine.filter((i) => i.sameSkill).length;
+    const content =
+      budget && (!item.followUp || item.sameSkill) && done < C.followUps[band]
+        ? await contentFor(db, learnerId, s.topicId, opts.allowDraftContent)
+        : null;
+    const skill = content?.skills.find((k) => k.id === item.skillId && k.kind === "target");
+    if (skill) {
+      const asked = new Set(plan.items.filter((i) => i.skillId === skill.id).map((i) => i.itemId));
+      const fresh = practiceItems(skill).filter((i) => !asked.has(i.id));
+      // A mix-up was seen: first a same-skill question that can show it again.
+      const reveals = misconception
+        ? fresh.filter(
+            (i) =>
+              isGeneratorKey(i.generatorKey) &&
+              (GENERATORS[i.generatorKey].reveals as readonly string[]).includes(misconception),
+          )
+        : [];
+      // Otherwise another kind of question first (another representation of the same skill).
+      const other = fresh.filter((i) => i.category !== item.category);
+      const from = reveals.length ? reveals : other.length ? other : fresh;
+      const m = messagesFor(plan.language);
+      let made: PlanItem | null = null;
+      for (let tries = 0; tries < 30 && from.length; tries++) {
+        made = makeItem(skill, pick(rng, from), rng, m, true);
+        if (!reveals.length || Object.values(made.q.wrong).includes(misconception as never)) break;
+        made = null;
+      }
+      if (!made && from.length && !reveals.length)
+        made = makeItem(skill, pick(rng, from), rng, m, true);
+      if (made) {
+        if (reveals.length && misconception) plan.askedCodes.push(misconception);
+        sameSkill = { ...made, sameSkill: true, forSkill: origin };
+        plan.items.splice(input.index + 1, 0, sameSkill);
+        plan.followUps++;
+      }
+    }
+  }
+
+  // Check-ups dig deeper after a wrong or "not sure" answer. v4.5: also after the last
+  // same-skill follow-up (the mix-up or earlier-skill probe still comes).
+  if (
+    kind === "checkup" &&
+    !correct &&
+    !sameSkill &&
+    (!item.followUp || (v45 && item.sameSkill)) &&
+    budget
+  ) {
     const content = await contentFor(db, learnerId, s.topicId, opts.allowDraftContent);
     const next =
       content && followUpFor(content, plan, item, misconception, rng, messagesFor(plan.language));
     if (next) {
-      plan.items.push(next);
+      plan.items.push(v45 ? { ...next, forSkill: origin } : next);
       plan.followUps++;
     }
   }

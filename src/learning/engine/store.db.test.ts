@@ -166,11 +166,18 @@ beforeAll(async () => {
   await seedCurriculum(db);
 });
 beforeEach(async () => {
+  // These journeys check engine v4.3: v4.4 and v4.5 are on by default (founder directive,
+  // 22 December 2026), so both are switched off explicitly.
+  process.env.RETEACH_V44 = "false";
+  process.env.TEACHING_V45 = "false";
+  resetConfigForTests();
   await db.learnerProfile.deleteMany();
   await db.user.deleteMany();
 });
 afterEach(() => {
   delete process.env.TEACHING_ENGINE;
+  delete process.env.RETEACH_V44;
+  delete process.env.TEACHING_V45;
   resetConfigForTests();
 });
 afterAll(() => db.$disconnect());

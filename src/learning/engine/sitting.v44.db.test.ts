@@ -193,6 +193,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   process.env.ALLOW_DRAFT_CONTENT = "true";
   process.env.RETEACH_V44 = "true";
+  process.env.TEACHING_V45 = "false"; // on by default since 22 December 2026; these check v4.4
   resetConfigForTests();
   await db.learnerProfile.deleteMany();
   await db.user.deleteMany();
@@ -201,6 +202,7 @@ afterEach(() => {
   delete process.env.TEACHING_ENGINE;
   delete process.env.ALLOW_DRAFT_CONTENT;
   delete process.env.RETEACH_V44;
+  delete process.env.TEACHING_V45;
   resetConfigForTests();
 });
 afterAll(() => db.$disconnect());
