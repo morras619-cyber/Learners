@@ -11,11 +11,26 @@ const { reasonAskOf, REASON_WORDS } = require("../liveCheckup.cjs");
 
 const root = path.join(__dirname, "..", "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+// D1-D3 are data-driven journey files since rc/journeys (22 December 2026): each lesson has
+// screens with the English and Afrikaans words, a picture and (for tables) an Afrikaans picture.
 const FILES = {
-  D1: "data/diagnostics/grade2_place_value.json",
-  D2: "data/diagnostics/grade6_decimals.json",
-  D3: "data/diagnostics/grade7_operations.json",
+  D1: "data/journeys/grade2-place-value.json",
+  D2: "data/journeys/grade6-decimals.json",
+  D3: "data/journeys/grade7-operations.json",
 };
+/** The lesson rows the server imports from a journey file (src/learning/journeys/load.ts). */
+const lessonRows = (file) =>
+  file.lessons.flatMap((l) =>
+    ["en", "af"].map((language) => ({
+      skill: l.skill,
+      explanation: l.explanation,
+      language,
+      steps: l.screens.map((s) => ({
+        text: s[language],
+        visual: language === "af" ? (s.pictureAf ?? s.picture) : s.picture,
+      })),
+    })),
+  );
 
 // The server's lessonScreen (src/diagnosis/import.ts): the file's short forms as the phone gets them.
 function screen(v) {
@@ -30,7 +45,7 @@ function screen(v) {
 
 test("every D1, D2 and D3 lesson picture, A and B, English and Afrikaans, is drawn on the phone", () => {
   for (const [d, file] of Object.entries(FILES)) {
-    const lessons = JSON.parse(read(file)).lessons;
+    const lessons = lessonRows(JSON.parse(read(file)));
     assert.ok(lessons.length >= 4, d);
     const kinds = new Set();
     for (const l of lessons)
