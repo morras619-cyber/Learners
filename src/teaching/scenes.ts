@@ -69,12 +69,25 @@ export function scenesAvailable(): boolean {
 const released = (l: SceneLesson) => l.reviewStatus === "approved" || getConfig().allowDraftContent;
 
 /** The scene for a skill's mix-up (null if the library has none). */
-export function sceneFor(skillCode: string, mixUp: string): SceneLesson | null {
-  if (!scenesAvailable()) return null;
+/**
+ * Whether a scene is the one for a skill and mix-up (pure). Founder decision 268: a skill-gap
+ * journey (no confirmed mix-up) gets a GENERAL scene, one that targets no single mix-up; never a
+ * mix-up's scene chosen for it.
+ */
+export function sceneFits(
+  l: Pick<SceneLesson, "skills" | "mixUps">,
+  skillCode: string,
+  mixUp: string | null,
+): boolean {
   return (
-    LESSONS.find((l) => released(l) && l.skills.includes(skillCode) && l.mixUps.includes(mixUp)) ??
-    null
+    l.skills.includes(skillCode) &&
+    (mixUp === null ? l.mixUps.length === 0 : l.mixUps.includes(mixUp))
   );
+}
+
+export function sceneFor(skillCode: string, mixUp: string | null): SceneLesson | null {
+  if (!scenesAvailable()) return null;
+  return LESSONS.find((l) => released(l) && sceneFits(l, skillCode, mixUp)) ?? null;
 }
 
 /**
@@ -83,7 +96,7 @@ export function sceneFor(skillCode: string, mixUp: string): SceneLesson | null {
  */
 export function anotherSceneFor(
   skillCode: string,
-  mixUp: string,
+  mixUp: string | null,
   shown: readonly string[],
 ): SceneLesson | null {
   if (!scenesAvailable()) return null;
@@ -91,7 +104,7 @@ export function anotherSceneFor(
     (l) =>
       released(l) &&
       l.skills.includes(skillCode) &&
-      !l.mixUps.includes(mixUp) &&
+      (mixUp === null || !l.mixUps.includes(mixUp)) &&
       !shown.includes(l.difficultyId),
   );
   options.sort(

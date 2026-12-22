@@ -12,7 +12,18 @@ export type Method = "A" | "B";
 /** What a question is for. Only "check" and "later-check" answers can confirm independence or
  * retention; "practice" and "extra-practice" are teaching, never proof. */
 export type Purpose =
-  "entry" | "after-explain" | "practice" | "extra-practice" | "check" | "later-check";
+  | "entry"
+  | "after-explain"
+  | "practice"
+  | "extra-practice"
+  | "check"
+  | "later-check"
+  /** v4.4: a short check alone on the EARLIER skill (is it the gap?). Never evidence for this
+   * skill's "can do it alone". */
+  | "earlier-check"
+  /** v4.4: the transfer check after "can do it alone" (unfamiliar questions, alone). Its own
+   * conclusion: never "can do it alone", never memory. */
+  | "transfer";
 
 /** The kind of question wanted: new numbers, an unfamiliar story, or one like the example. */
 export type QuestionKind = "new" | "application" | "same-as-example";
@@ -32,6 +43,8 @@ export type EngineRequest =
   /** Extra practice in a sitting the engine cannot use for its next step (the same day again,
    * or before a later check is due). Teaching only: its answers are never evidence. */
   | { type: "session"; kind: "extra"; day: number }
+  /** v4.4: a lesson on the EARLIER skill (the step back). `n` is 1 or 2 (never a third). */
+  | { type: "session"; kind: "step-back"; day: number; n: number }
   /** One first try at a question. */
   | {
       type: "ask";
@@ -94,6 +107,24 @@ export type DecisionKind =
    * practice at the lightest help, then "can do it alone" must be shown again in full. */
   | "practise-again"
   | "not-yet-confirmed"
+  /** v4.4: the next explanation was chosen because the last one did not work (or the child was
+   * clearly confused during it). The note says which and why. */
+  | "switched-method"
+  /** v4.4: the earlier skill was taught first (a step back), with the evidence that it is the gap. */
+  | "stepped-back"
+  /** v4.4: the check alone on the earlier skill did not show a gap there: no step back. */
+  | "step-back-not-needed"
+  /** v4.4: the transfer check (unfamiliar questions alone): shown or not shown. Never memory. */
+  | "transfer-shown"
+  | "transfer-not-shown"
+  /** v4.4: fewer than the needed transfer questions were in a form new to the child: we don't
+   * know yet (neither shown nor not shown). */
+  | "transfer-not-enough-evidence"
+  /** v4.4: the pack has no question tagged for transfer that this journey has not used. */
+  | "transfer-not-available"
+  /** v4.4 (decision 273): after a step back, the provisional 2-of-3 check on the earlier skill
+   * says only "ready to resume teaching this skill". Never mastery or a confirmed repair. */
+  | "ready-to-resume"
   | "insufficient-recent-evidence"
   | "copying-noticed"
   | "parent-suggested";
@@ -144,6 +175,20 @@ export type EngineOutcome = {
   notYetConfirmed: boolean;
   insufficientRecentEvidence: boolean;
   lastTeachingDay: number;
+  /** v4.4 only (absent in earlier versions). The transfer check, if it was taken. */
+  transfer?: {
+    day: number;
+    /** null: too few questions in a form new to the child, so we don't know yet. */
+    shown: boolean | null;
+    /** Transfer answers in a form not met before in this journey. */
+    unfamiliar: number;
+    /** False: no transfer-tagged questions for this journey ("not available yet"). */
+    available: boolean;
+  } | null;
+  /** v4.4 only: step-back lessons given (at most 2). */
+  stepBacks?: number;
+  /** v4.4 only: B started early because the child was clearly confused during A. */
+  switchedEarly?: boolean;
 };
 
 export type Step = { day: number; what: string };

@@ -98,6 +98,16 @@ export type JourneyOptions = {
    * from the earlier episode counts as evidence.
    */
   start?: Method | null;
+  /** v4.4: the pack has an earlier skill to step back to (fixed when the journey started). */
+  stepBack?: boolean;
+  /** v4.4: the check-up already showed that the gap starts in the earlier skill: step back first
+   * (with the evidence written when the journey started). Needs `stepBack`. */
+  prerequisiteFirst?: boolean;
+  /** v4.4: the question forms the pack TAGS for transfer for this journey (decision 270: a
+   * different application of the skill). Only answers in these forms, never met before in the
+   * journey, are transfer evidence. Empty: "not available yet". Absent (pure engine tests
+   * only): any form not met before counts. */
+  transferForms?: readonly string[];
 };
 
 /** The journey for one skill. `code` is the suspected mix-up (null if none was seen). */
@@ -108,6 +118,13 @@ export function* journey(
   opts: JourneyOptions = {},
 ): Gen<EngineOutcome> {
   const start = opts.start ?? null;
+  /** v4.4's additions (absent for v4.3 and earlier: every v4.3 path below is unchanged). */
+  const V = R.reteach;
+  /** Lessons given, by explanation (v4.4: never a third time). */
+  const lessons: Record<Method, number> = { A: 0, B: 0 };
+  let stepBacks = 0;
+  let switchedEarly = false;
+  let transfer: NonNullable<EngineOutcome["transfer"]> | null = null;
   let day = 0;
   /** Sessions started (lessons, guided and extra practice), for the practice history. */
   let sessions = 0;
@@ -140,10 +157,14 @@ export function* journey(
   };
   const session = function* (
     req:
-      { kind: "lesson"; method: Method } | { kind: "guided"; support: Support } | { kind: "extra" },
+      | { kind: "lesson"; method: Method }
+      | { kind: "guided"; support: Support }
+      | { kind: "extra" }
+      | { kind: "step-back"; n: number },
   ): Gen<void> {
     const ev = yield { type: "session", day, ...req } as EngineRequest;
     if (ev.type !== "session") throw new Error(`expected a session, got ${ev.type}`);
+    if (req.kind === "lesson") lessons[req.method]++;
     lastTeach = Math.max(lastTeach, day);
     sessions++;
   };
@@ -235,6 +256,117 @@ export function* journey(
     log(`call in a parent or teacher: ${why}`);
     decide("parent-suggested", evidence, why);
   };
+  /** v4.4: pause and tell the parent (the referral route, with the reason). */
+  const pause = (why: string, evidence: number[]) =>
+    refer(`${why}: pause and tell the parent`, evidence);
+
+  /** v4.4: the latest check alone on the earlier skill (the evidence for a pause). */
+  let lastEarlier: number[] = [];
+  /** v4.4: the transfer check is asked once in a journey. */
+  let transferTaken = false;
+  /** v4.4: a short check alone on the earlier skill. A gap: under the Stage 24 share right. */
+  const earlierCheck = function* (): Gen<{ gap: boolean; ev: number[]; right: number }> {
+    const S = V!.stepBack;
+    const got: { a: EngineAnswer; i: number }[] = [];
+    for (let i = 0; i < S.questions; i++) got.push(yield* ask("earlier-check", "independent"));
+    const right = got.filter((g) => g.a.correct).length;
+    lastEarlier = got.map((g) => g.i);
+    return { gap: right < got.length * S.gapBelow, ev: lastEarlier, right };
+  };
+  /**
+   * v4.4: the step back. With `gate` ("after-b"), first a check alone on the earlier skill: only
+   * if it shows the gap is the earlier skill taught (otherwise "not needed"). Without a gate the
+   * evidence is the check-up's, written when the journey started. Each step back is a lesson on
+   * the earlier skill and, on a later day, the check again; at most V.stepBack.max in a journey.
+   */
+  const stepBack = function* (
+    gate: "after-b" | null,
+  ): Gen<"ready" | "not-needed" | "not-repaired"> {
+    const S = V!.stepBack;
+    let why = "the check-up showed the gap starts in the earlier skill";
+    let evidence: number[] = [];
+    if (gate) {
+      day = yield* nextDay();
+      learn++;
+      const c = yield* earlierCheck();
+      if (!c.gap) {
+        log(`earlier skill ${c.right} of ${S.questions} right alone: no step back`);
+        decide(
+          "step-back-not-needed",
+          c.ev,
+          `the earlier skill: ${c.right} of ${S.questions} right alone; the gap is in this skill`,
+        );
+        return "not-needed";
+      }
+      why = `the earlier skill: ${c.right} of ${S.questions} right alone`;
+      evidence = c.ev;
+    }
+    for (;;) {
+      // A step back after its check is in the same sitting; at the very start it is the first
+      // sitting; a second step back is on a later day.
+      if (stepBacks > 0) {
+        day = yield* nextDay();
+        learn++;
+      } else if (!gate) {
+        day = yield* visit("teaching");
+        learn++;
+      }
+      stepBacks++;
+      yield* session({ kind: "step-back", n: stepBacks });
+      log(`step back ${stepBacks}: the earlier skill taught (${why})`);
+      decide("stepped-back", evidence, `step back ${stepBacks}: the earlier skill taught (${why})`);
+      day = yield* nextDay();
+      learn++;
+      const c = yield* earlierCheck();
+      if (!c.gap) {
+        // Decision 273 (founder, 22 December 2026): the provisional 2-of-3 bar means only "ready
+        // to resume teaching this skill". Never mastery, a confirmed repair of the earlier skill,
+        // or the difficulty resolved; "can do it alone" still needs its own full standard.
+        log(
+          `after step back ${stepBacks}: ${c.right} of ${S.questions} right alone on the earlier skill: ready to resume this skill`,
+        );
+        decide(
+          "ready-to-resume",
+          c.ev,
+          `after step back ${stepBacks}: ${c.right} of ${S.questions} right alone on the earlier skill; ready to resume teaching this skill (not mastery, not a confirmed repair)`,
+        );
+        return "ready";
+      }
+      why = `after step back ${stepBacks}: ${c.right} of ${S.questions} right alone on the earlier skill`;
+      evidence = c.ev;
+      if (stepBacks >= S.max) return "not-repaired";
+    }
+  };
+  /** v4.4: the transfer check: unfamiliar questions alone, its own conclusion (decision 270). */
+  const transferCheck = function* (): Gen<void> {
+    const T = V!.transfer;
+    const met = new Set(t.answers.map((a) => a.form));
+    t.phase = "checking";
+    const got: { a: EngineAnswer; i: number }[] = [];
+    for (let i = 0; i < T.questions; i++) got.push(yield* ask("transfer", "independent"));
+    const right = got.filter((g) => g.a.correct).length;
+    const seen = got.filter((g) => code !== null && g.a.misconception === code).length;
+    // Only answers in a form the child had not met in this journey are transfer evidence.
+    const tags = opts.transferForms ? new Set(opts.transferForms) : null;
+    const fresh = got.filter((g) => !met.has(g.a.form) && (!tags || tags.has(g.a.form)));
+    const unfamiliar = fresh.length;
+    const freshRight = fresh.filter((g) => g.a.correct).length;
+    // Too few really unfamiliar questions: we don't know yet (neither shown nor not shown).
+    const shown = unfamiliar < T.passRight ? null : freshRight >= T.passRight && seen === 0;
+    transfer = { day, shown, unfamiliar, available: true };
+    log(
+      `transfer check: ${right} of ${T.questions} right alone, ${freshRight} of ${unfamiliar} in a new form: ${shown === null ? "not enough evidence yet" : shown ? "shown" : "not shown"}`,
+    );
+    decide(
+      shown === null
+        ? "transfer-not-enough-evidence"
+        : shown
+          ? "transfer-shown"
+          : "transfer-not-shown",
+      got.map((g) => g.i),
+      `${freshRight} of ${unfamiliar} questions in a form not met before in this journey right alone (${right} of ${T.questions} in all${seen ? `; mix-up seen ${seen}` : ""}); not "can do it alone", not memory`,
+    );
+  };
 
   // 0. Start.
   day = yield* visit("start");
@@ -245,30 +377,56 @@ export function* journey(
   // 1. Explanations A (twice, as a comparison) and then B. A later episode starts with the
   // explanation that worked before (A is already first; B first means B, then A).
   t.phase = "explaining";
+  // v4.4: one round of A, then B (never A twice).
   const order: Method[] =
-    start === "B" ? ["B", "A"] : R.bCredit.repeatA ? ["A", "A", "B"] : ["A", "B"];
+    start === "B" ? ["B", "A"] : V || !R.bCredit.repeatA ? ["A", "B"] : ["A", "A", "B"];
   const aRounds: number[] = [];
   /** Extra practice sessions before the B round started (B is credited only with none since). */
   let extrasBeforeB = 0;
   let elsewhereBeforeB = 0;
+  /** v4.4: paused (the parent is told); nothing more is taught. */
+  let paused = false;
+  /** v4.4: how the step back went (null: none was tried). */
+  let stepBackResult: "ready" | "not-needed" | "not-repaired" | null = null;
+  if (V && opts.stepBack && opts.prerequisiteFirst) {
+    // The check-up showed the gap starts in the earlier skill: step back first. Whatever its
+    // result, explanations A and B follow; the parent is told only after they have been given.
+    t.phase = "explaining";
+    stepBackResult = yield* stepBack(null);
+  }
   for (const [r, m] of order.entries()) {
     if (m === "B") {
       extrasBeforeB = extras;
       elsewhereBeforeB = t.elsewhere.length;
     }
     // The first lesson may be on the day the journey starts; each round after that on a new day.
-    day = r === 0 ? yield* visit("teaching") : yield* nextDay();
+    // (v4.4: after a step back first, the first lesson too is on a new day.)
+    day = r === 0 && stepBacks === 0 ? yield* visit("teaching") : yield* nextDay();
     learn++;
     yield* session({ kind: "lesson", method: m });
     if (!explanationsTried.includes(m)) explanationsTried.push(m);
     const got: { a: EngineAnswer; i: number }[] = [];
-    for (let d = 0; d < R.afterExplain.days; d++) {
+    /** v4.4: clearly confused during this explanation (another one follows at once). */
+    let confused = false;
+    const more = r < order.length - 1;
+    rounds: for (let d = 0; d < R.afterExplain.days; d++) {
       if (d > 0) {
         day = yield* nextDay();
         learn++;
       }
-      for (let i = 0; i < R.afterExplain.perDay; i++)
+      for (let i = 0; i < R.afterExplain.perDay; i++) {
         got.push(yield* ask("after-explain", "independent"));
+        if (
+          V &&
+          more &&
+          got.length >= V.confused.minAnswers &&
+          got.length < R.afterExplain.days * R.afterExplain.perDay &&
+          got.filter((g) => g.a.correct).length < got.length * V.confused.belowShare
+        ) {
+          confused = true;
+          break rounds;
+        }
+      }
     }
     const right = got.filter((g) => g.a.correct).length;
     if (m === "A") aRounds.push(right);
@@ -297,7 +455,11 @@ export function* journey(
       ) {
         worked = "B";
         bEffect = "B helped";
-        decide("b-helped", ev, "A twice showed no learning; B did");
+        decide(
+          "b-helped",
+          ev,
+          V ? "A showed no learning; B did" : "A twice showed no learning; B did",
+        );
       } else if (t.elsewhere.length !== elsewhereBeforeB) {
         bEffect = "improved, B not shown to be the cause";
         log("practice on this skill in another journey during the B round: B is not credited");
@@ -316,6 +478,41 @@ export function* journey(
         decide("b-not-shown", ev, "improving already with A; B is not shown to be the cause");
       }
       break;
+    }
+    if (V && more) {
+      // v4.4: the next explanation is a different one (never the same again), and why.
+      const next = order[r + 1];
+      if (confused) switchedEarly = true;
+      decide(
+        "switched-method",
+        got.map((g) => g.i),
+        confused
+          ? `clearly confused during explanation ${m} (${right} of ${got.length} right first time): explanation ${next} at once`
+          : `explanation ${m} did not work (${right} of ${got.length} right alone): explanation ${next}, a different way`,
+      );
+    }
+  }
+  // v4.4: B did not work either. Step back to the earlier skill, only with evidence that it is
+  // the gap (and only if fewer than two step backs were given). Then, unless the step back
+  // made the child ready to resume this skill, pause and tell the parent: never run on through the same
+  // teaching. The reason names only what was actually tried.
+  if (V && !improvedAfterExplaining) {
+    const before = stepBacks;
+    const after = opts.stepBack && stepBacks < V.stepBack.max ? yield* stepBack("after-b") : null;
+    if (after !== "ready") {
+      // Every route names only what actually happened in this journey.
+      const why =
+        after === "not-repaired" || (after === null && stepBackResult === "not-repaired")
+          ? "explanations A and B and the step back have not worked"
+          : before > 0
+            ? after === "not-needed"
+              ? "after a step back, explanations A and B have not worked; the earlier step is not the gap now"
+              : "after a step back, explanations A and B have not worked"
+            : after === "not-needed"
+              ? "explanations A and B have not worked; the earlier step is not the gap"
+              : "explanations A and B have not worked; there is no earlier step to go back to";
+      pause(why, after !== null || before > 0 ? lastEarlier : []);
+      paused = true;
     }
   }
 
@@ -520,7 +717,7 @@ export function* journey(
   // 2. Daily practice with checks (a light start if an explanation worked).
   t.phase = "practising";
   const firstRung = improvedAfterExplaining ? R.practice.lowestRung : 0;
-  if (verified(yield* teachDaily(firstRung, R.window)) && !worked) worked = "practice";
+  if (!paused && verified(yield* teachDaily(firstRung, R.window)) && !worked) worked = "practice";
 
   /**
    * One memory check: due on day `due`, on time until `windowEnd`. It is the first thing the
@@ -528,11 +725,17 @@ export function* journey(
    * Missing the window is "insufficient recent evidence", never forgetting; a catch-up check
    * follows, and it is never shown as memory at one or three weeks.
    */
-  const memoryCheck = function* (n: 1 | 2, due: number, windowEnd: number): Gen<boolean> {
+  const memoryCheck = function* (
+    n: 1 | 2,
+    due: number,
+    windowEnd: number,
+    /** v4.4: the child is already here (the transfer sitting fell on or after the due day). */
+    arrived = false,
+  ): Gen<boolean> {
     t.phase = "waiting-for-later-check";
     const P = R.retention;
     const label = n === 1 ? "one-week" : "three-week";
-    day = yield* checkVisit(due);
+    if (!arrived) day = yield* checkVisit(due);
     learn++;
     let late = false;
     const missed = (why: string) => {
@@ -637,7 +840,28 @@ export function* journey(
     const P = R.retention;
     const M = milestone;
     const firstDue = M + R.laterCheck.afterDays;
-    if (!(yield* memoryCheck(1, firstDue, firstDue + P.firstWindowDays))) return false;
+    // v4.4: the transfer check once, after the first "can do it alone": on the next later day,
+    // or, if that day is the memory check's, straight after the memory check.
+    let transferAfter = false;
+    if (V && !transferTaken && opts.transferForms?.length === 0) {
+      // The pack has no question tagged for transfer that this journey has not used: no
+      // transfer claim can be made (never "shown").
+      transferTaken = true;
+      transfer = { day, shown: null, unfamiliar: 0, available: false };
+      log("transfer check: not available yet for this skill");
+      decide("transfer-not-available", [], "no unfamiliar transfer questions for this skill yet");
+    }
+    if (V && transfer === null && !transferTaken) {
+      transferTaken = true;
+      day = yield* nextDay();
+      if (day < firstDue) {
+        learn++;
+        yield* transferCheck();
+      } else transferAfter = true;
+    }
+    const first = yield* memoryCheck(1, firstDue, firstDue + P.firstWindowDays, transferAfter);
+    if (transferAfter) yield* transferCheck();
+    if (!first) return false;
     const firstLate = laterChecks.at(-1)!.late === true;
     const secondDue =
       P.schedule === "v4"
@@ -686,13 +910,23 @@ export function* journey(
     const forgot =
       R.retention.failedWhilePractising !== "v4.3" ||
       (lastFailed !== null && !lastFailed.late && !lastFailed.practised);
+    let method: Method | null =
+      worked === "A" || worked === "B" ? worked : explanationsTried.at(-1)!;
+    if (V && lessons[method] >= V.maxLessonsPerMethod) {
+      // v4.4: no explanation a third time: the other one, or none (practice and checks alone).
+      const other: Method = method === "A" ? "B" : "A";
+      method = lessons[other] < V.maxLessonsPerMethod ? other : null;
+    }
+    if (method === null) {
+      log("both explanations already given twice: no lesson a third time; practice and checks");
+      decide(why, [], "practising and checking alone again; no explanation is given a third time");
+      verifiedDay = null;
+      return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window));
+    }
     const d = yield* visit("teaching");
     if (d > day) learn++;
     day = d;
-    yield* session({
-      kind: "lesson",
-      method: worked === "A" || worked === "B" ? worked : explanationsTried.at(-1)!,
-    });
+    yield* session({ kind: "lesson", method });
     log(
       why === "retaught"
         ? whilePractising
@@ -748,7 +982,9 @@ export function* journey(
 
   if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");
   t.phase = "finished";
+  const v44 = V ? { transfer, stepBacks, switchedEarly } : {};
   return {
+    ...v44,
     worked,
     bEffect,
     explanationsTried,

@@ -79,8 +79,10 @@ import {
   childJourney,
   dateOfDay,
   dayOf,
+  engineOf,
   historyOf,
   journeyStartCheck,
+  SKILL_GAP,
   pickJourney,
   positionOf,
   notePracticeOnSkill,
@@ -129,8 +131,9 @@ type JPlan = {
   items: JItem[];
   /** The guided-practice help level of this sitting, if any. */
   support?: Support;
-  /** The lesson to read now, before any question (explanation 1 is A, 2 is B). */
-  lesson?: { method: "A" | "B"; explanation: 1 | 2 };
+  /** The lesson to read now, before any question (explanation 1 is A, 2 is B). A v4.4 step
+   * back is a lesson on the EARLIER skill (`skillId`): explanation 1, then 2 the second time. */
+  lesson?: { method: "A" | "B"; explanation: 1 | 2; skillId?: string; stepBack?: true };
   /**
    * The teaching scene of this sitting (server delivery of the Master Teaching Library). With
    * the lesson: explanation A taught as the scene for the journey's mix-up. Without: "another
@@ -223,7 +226,7 @@ export async function journeyCards(
   };
   const codes = new Set([
     ...findings.filter((f) => f.status === "likely").map((f) => f.code),
-    ...rows.map((r) => r.mixUp),
+    ...rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])),
   ]);
   for (const code of codes) {
     const open = rows.find((r) => r.mixUp === code && r.open);
@@ -247,6 +250,23 @@ export async function journeyCards(
     // A journey closed because the questions changed is not a finish to show the child.
     const done = rows.find((r) => r.mixUp === code && r.finishedAt && !r.closedReason);
     if (done) at(done.skillId).finished.push(done);
+  }
+  // Decision 268: a general skill-gap journey (no confirmed mix-up) for each skill where the
+  // check-up demonstrated a gap and no mix-up on it is likely (journeyStartCheck). Only where
+  // engine v4.4 is used (draft content allowed); elsewhere journeyStartCheck refuses at once.
+  for (const s of skills) {
+    const gap = rows.filter((r) => r.skillId === s.id && r.basis === "skill_gap");
+    const open = gap.find((r) => r.open);
+    if (open) {
+      at(s.id).open.push(open);
+      continue;
+    }
+    const c = await journeyStartCheck(db, learner.id, s.code, null);
+    if (c.ok) at(s.id).offers.push(SKILL_GAP);
+    else {
+      const done = gap.find((r) => r.finishedAt && !r.closedReason);
+      if (done) at(s.id).finished.push(done);
+    }
   }
 
   const today = todayInSA(now);
@@ -339,11 +359,12 @@ async function today(
   )
     return { ok: false as const, on: day + 1, why: "tomorrow" as const };
   const pos = positionOf(row);
+  const { rules, opts } = engineOf(row);
   return visitToday(
     row.mixUp,
-    dxPack(row.packKey).rules,
+    rules,
     pos.events.map((e) => (e.type === "ask" ? { type: "ask" as const, answer: e.answer } : e)),
-    { start: row.startMethod === "A" || row.startMethod === "B" ? row.startMethod : null },
+    opts,
     day,
   );
 }
@@ -395,6 +416,10 @@ export async function startSkillSitting(
       const c = await journeyStartCheck(db, learner.id, skill.code, f.code);
       if (c.ok) await startJourney(db, learner.id, skill.code, f.code, now);
     }
+    // Decision 268: a skill gap with no likely mix-up gets a general journey (journeyStartCheck
+    // refuses it when a mix-up on the skill is likely: that journey comes first).
+    const gap = await journeyStartCheck(db, learner.id, skill.code, null);
+    if (gap.ok) await startJourney(db, learner.id, skill.code, null, now);
   }
   const rows = await db.skillJourney.findMany({
     where: { learnerProfileId: learner.id, skillId, open: true },
@@ -575,6 +600,8 @@ function choose(
   return chooseWithReuse(ctx.pack, {
     input: {
       code: ctx.row.mixUp,
+      skill: skillCodeOf(ctx),
+      stepBackSkill: ctx.row.stepBackSkill,
       request,
       exampleForm,
       seed: seedOf(`${ctx.row.id}:${salt}`),
@@ -615,6 +642,7 @@ async function advance(
         throw new SittingError("An extra-practice sitting is not offered in the app.");
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
+        // A skill-gap journey (no mix-up) gets a general scene: one that targets no single mix-up.
         const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
         // The first lesson is followed by two questions alone; a lesson taught again (going over
         // it, or after a memory check) ends the sitting, and practice follows next time.
@@ -624,6 +652,19 @@ async function advance(
             "lesson",
             pos.trace.phase === "explaining" ? "alone" : "later",
           );
+        break;
+      }
+      if (req.kind === "step-back") {
+        // v4.4: the earlier skill's lesson (explanation 1; a second step back, explanation 2:
+        // never the same lesson a third time). No scene: the scenes teach this skill.
+        const earlier = ctx.content.skills.find((k) => k.code === ctx.row.stepBackSkill);
+        if (!earlier) throw new SittingError(`No earlier skill ${ctx.row.stepBackSkill} here.`);
+        plan.lesson = {
+          method: "A",
+          explanation: req.n >= 2 ? 2 : 1,
+          skillId: earlier.id,
+          stepBack: true,
+        };
         break;
       }
       if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
@@ -1336,12 +1377,17 @@ export async function finishJourneyLesson(
   if (!got) return false;
   const { s, plan, row, content } = got;
   const pos = positionOf(row);
-  if (!plan.lesson || pos.next?.type !== "session" || pos.next.kind !== "lesson") return false;
+  if (
+    !plan.lesson ||
+    pos.next?.type !== "session" ||
+    pos.next.kind !== (plan.lesson.stepBack ? "step-back" : "lesson")
+  )
+    return false;
   if (explanation !== plan.lesson.explanation) return false;
   const lesson = await lessonFor(
     db,
     learner,
-    row.skillId,
+    plan.lesson.skillId ?? row.skillId,
     getConfig().allowDraftContent,
     plan.lesson.explanation,
   );
@@ -1464,7 +1510,8 @@ const modeOf = (item: JItem, support: Support | undefined): SittingMode =>
     ? "extra"
     : item.purpose === "after-explain"
       ? "lesson-check"
-      : item.purpose === "check"
+      : // v4.4's earlier-skill and transfer checks are asked alone, like the checks.
+        item.purpose === "check" || item.purpose === "earlier-check" || item.purpose === "transfer"
         ? "alone"
         : item.purpose === "later-check"
           ? "memory"
@@ -1500,6 +1547,8 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
     /** The lesson to read first (the page sends the child there). */
     lesson: !s.completedAt && plan.lesson ? plan.lesson.explanation : null,
+    /** The skill whose lesson that is: the journey's own, or the earlier skill (a step back). */
+    lessonSkillId: plan.lesson?.skillId ?? s.skill?.id ?? null,
     /** The teaching scene to do first, if any: its current frame only (server delivery). */
     scene: s.completedAt ? null : sceneView(plan),
     current: item ? screen(p?.step === "twin" ? p.twin!.q : item.q, item.hintBefore) : null,

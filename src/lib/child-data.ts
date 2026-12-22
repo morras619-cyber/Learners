@@ -95,7 +95,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
             timeTakenMs: true,
             answeredAt: true,
             // I3-0b: the teaching journey this answer belongs to (one owner per answer), if any.
-            skillJourney: { select: { mixUp: true, episode: true } },
+            skillJourney: { select: { basis: true, mixUp: true, episode: true } },
             // Stage 49a: the tries after help that followed a wrong first answer.
             helpTries: {
               orderBy: { answeredAt: "asc" },
@@ -237,8 +237,14 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         packKey: true,
         rulesVersion: true,
         poolVersion: true,
+        // Decision 268: why the journey started; the mix-up (null for a skill gap); the focus key
+        // naming the journey's kind; what was observed at the start; the v4.4 step-back skill.
+        basis: true,
         mixUp: true,
-        episode: true, // the episodes of one skill and mix-up share skill and mixUp
+        focus: true,
+        observed: true,
+        stepBackSkill: true,
+        episode: true, // the episodes of one skill and focus share skill and focus
         startMethod: true,
         worked: true,
         startedOn: true,

@@ -37,8 +37,9 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   // Only this child's own sittings; anything else is "not found".
   const view = await sittingView(getDb(), learner.id, sessionId);
   if (!view) notFound();
-  if (view.lesson && view.skillId)
-    redirect(`/kids/lesson/${view.skillId}?journey=${view.sessionId}`);
+  // The lesson's own skill: the journey's, or the earlier skill of a v4.4 step back.
+  if (view.lesson && view.lessonSkillId)
+    redirect(`/kids/lesson/${view.lessonSkillId}?journey=${view.sessionId}`);
 
   const m = messagesFor(learner.language);
   const j = journeyMessagesFor(learner.language);

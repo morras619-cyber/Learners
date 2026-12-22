@@ -51,18 +51,39 @@ export interface SubjectPack {
   grades: number[];
   /** Version of the question pool (stored with every journey; a change needs a new version). */
   poolVersion: string;
-  /** The rules this pack runs with (the shared rules, adjusted only where approved). */
+  /** The rules new journeys of this pack run with (the shared rules, adjusted only where
+   * approved). */
   rules: EngineRules;
+  /**
+   * v4.4 (founder decisions 268-270): the rules new journeys use where draft content is allowed
+   * (local and preview only; not approved for real learners). Journeys keep the rules they
+   * started with, so every version listed in `ruleVersions` can still be replayed.
+   */
+  draftRules?: EngineRules;
+  /** Every rules version a stored journey of this pack may have (includes `rules`). */
+  ruleVersions: readonly EngineRules[];
+  /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own
+   * teaching and checks never use; no kinds: the transfer check is "not available yet". */
+  transferKinds(skillKey: string, code: string | null): CheckKinds;
+  /** v4.4: the earlier skill to step back to from a skill (null: none the pack can question).
+   * `prefer`: the one the check-up evidence points to, used if it is linked and has questions. */
+  earlierSkill(skillKey: string, prefer?: string | null): string | null;
   /** Whether the engine teaches this skill (a skill key from the pack's own data). */
   covers(skillKey: string): boolean;
   /** Question kinds that can check a mix-up (or the skill when no mix-up was seen). */
   checkKinds(skillKey: string, code: string | null): CheckKinds;
-  /** Why a journey for this skill and mix-up cannot start yet, or null when it can. */
-  blocked(skillKey: string, code: string): string | null;
+  /** Why a journey for this skill and mix-up cannot start yet, or null when it can. A null code
+   * is a general skill-gap journey (decision 268: no confirmed mix-up). */
+  blocked(skillKey: string, code: string | null): string | null;
   /** The question for one engine request (I3-0c): reproducible from `seed`; never a question
    * already asked in this journey; separated from other mix-ups (see the pack). */
   choose(input: {
-    code: string;
+    /** The journey's mix-up; null for a skill-gap journey (general questions on the skill). */
+    code: string | null;
+    /** The journey's skill (needed for skill-gap and transfer questions). */
+    skill?: string;
+    /** v4.4: the earlier skill, for "earlier-check" questions. */
+    stepBackSkill?: string | null;
     request: { kind: QuestionKind; purpose: Purpose };
     asked: readonly { form: string; key: string }[];
     exampleForm?: string;

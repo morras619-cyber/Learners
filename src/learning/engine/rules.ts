@@ -37,6 +37,8 @@
  * Every value except those listed is exactly version 4's (ENGINE_V4_RULES in
  * the frozen simulation engine engine-v4.ts). policy.equivalence.test.ts checks they match.
  */
+import { RULES } from "@/diagnosis/evidence";
+
 export const ENGINE_RULES = {
   version: "v4.3",
   /** Questions answered alone at the very start. The app's own check-up replaces these (0);
@@ -102,7 +104,49 @@ export const ENGINE_RULES = {
   forgottenTwice: "revise" as "revise" | "refer",
 };
 
-export type EngineRules = typeof ENGINE_RULES;
+/**
+ * VERSION "v4.4" (founder decisions 268-270, 22 December 2026; docs/specs/reteach-policy.md, the
+ * one reteaching policy). NOT APPROVED FOR REAL LEARNERS: new journeys use it only where draft
+ * content is allowed (local and preview); journeys keep the rules they started with. Every v4.3
+ * value is kept; `reteach` adds:
+ *   - one round of A, then B; B at once when the child is clearly confused during A (under half
+ *     of 3+ answers after the lesson right first time). B is never A again.
+ *   - a step back to the earlier skill after B did not work, only when a short check alone on the
+ *     earlier skill shows it is the gap (the Stage 24 thresholds, RULES.earlier), at most twice.
+ *     Or first of all, when the check-up already showed the gap starts earlier.
+ *   - a transfer check after "can do it alone": unfamiliar but curriculum-appropriate questions,
+ *     recorded on its own, never as "can do it alone" or memory.
+ *   - pause and tell the parent when A, B and the step back have not worked.
+ *   - no explanation is given a third time.
+ * The window, the six-week cap and the memory checks are v4.3's, unchanged.
+ */
+export type ReteachRules = {
+  /** "Clearly confused" during the first explanation: at least `minAnswers` answers after the
+   * lesson, and under `belowShare` of them right first time. */
+  confused: { minAnswers: number; belowShare: number };
+  /** The step back to the earlier skill. A gap: under `gapBelow` of `questions` right alone. */
+  stepBack: { max: number; questions: number; gapBelow: number };
+  /** The transfer check: `questions` alone, shown with `passRight` right and the mix-up never. */
+  transfer: { questions: number; passRight: number };
+  /** No explanation is given more often than this in one journey. */
+  maxLessonsPerMethod: number;
+};
+
+export type EngineRules = typeof ENGINE_RULES & { reteach?: ReteachRules };
+
+/** The Stage 24 skill loop's "the gap may start earlier" numbers, reused as they are. */
+const EARLIER = RULES.earlier;
+
+export const ENGINE_RULES_V44: EngineRules = {
+  ...ENGINE_RULES,
+  version: "v4.4",
+  reteach: {
+    confused: { minAnswers: 3, belowShare: 0.5 },
+    stepBack: { max: 2, questions: EARLIER.answers, gapBelow: EARLIER.below },
+    transfer: { questions: 3, passRight: 2 },
+    maxLessonsPerMethod: 2,
+  },
+};
 
 /** Frozen version 4 exactly (for the equivalence test and the simulation). */
 export const FROZEN_V4: EngineRules = {

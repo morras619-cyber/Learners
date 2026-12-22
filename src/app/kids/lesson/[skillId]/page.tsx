@@ -34,7 +34,7 @@ async function Lesson({
       ? await sittingView(getDb(), learner.id, query.journey)
       : null;
   if (typeof query.journey === "string") {
-    if (!sitting || sitting.skillId !== skillId) notFound();
+    if (!sitting || sitting.lessonSkillId !== skillId) notFound();
     // The lesson is already finished (e.g. the page re-rendered after "I've got it!"):
     // carry on with the sitting rather than showing a dead end.
     if (!sitting.lesson) redirect(`/kids/journey/${sitting.sessionId}`);

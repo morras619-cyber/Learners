@@ -1296,6 +1296,17 @@ enum JourneyPhase {
   @@schema("app")
 }
 
+/// Why a journey was started (founder decision 268, 22 December 2026). The observed difficulty
+/// (SkillJourney.observed) is kept apart from the inferred cause (SkillJourney.mixUp).
+enum JourneyBasis {
+  /// A mix-up the live check-up rated "likely" (decision B): teaching for that mix-up.
+  misconception
+  /// A demonstrated gap in the skill with no confirmed cause: general teaching. No mix-up code.
+  skill_gap
+
+  @@schema("app")
+}
+
 /// A child's journey through one skill with the shared teaching engine (src/learning/engine).
 /// The record IS the list of events (what happened in reply to each engine request): replaying
 /// it rebuilds the exact position, so learning resumes reliably between sessions and devices.
@@ -1311,7 +1322,20 @@ model SkillJourney {
   packKey           String // the subject pack, e.g. "grade6-fractions"
   rulesVersion      String // the engine rules the journey runs with, e.g. "v4.1"
   poolVersion       String // the pack's question pool, e.g. "g6-pool-2" (founder decision A)
-  mixUp             String // the mix-up the live check-up rated "likely" (decision B); one journey each (C)
+  /// misconception: started for a "likely" mix-up; skill_gap: a demonstrated gap, cause unknown.
+  basis             JourneyBasis    @default(misconception)
+  mixUp             String? // the mix-up the live check-up rated "likely" (decision B); null for skill_gap (never invented)
+  /// The key that names the journey's kind in the unique constraints (Postgres treats NULLs as
+  /// distinct, so the nullable mixUp cannot be used): the mix-up code for a misconception
+  /// journey, the literal "skill-gap" for a general one. NOT a misconception ID. A generated
+  /// column (never written by the app): COALESCE(mixUp, 'skill-gap').
+  focus             String          @default(dbgenerated("COALESCE(\"mixUp\", 'skill-gap'::text)"))
+  /// What was observed when the journey started (no cause inferred, no child free text): the
+  /// skill, its evidence state and counts, the evidence dates, the earlier-skill verdict, and for
+  /// a misconception journey the mix-up's sightings. Null for journeys started before 22 Dec 2026.
+  observed          Json?
+  /// v4.4: the earlier skill (code) a step back would teach, fixed at the start; null: none.
+  stepBackSkill     String?
   episode           Int             @default(1) // 2, 3...: the mix-up came back after a finished journey
   previousJourneyId String?         @unique @db.Uuid // the finished episode before this one
   previous          SkillJourney?   @relation("JourneyEpisodes", fields: [previousJourneyId], references: [id], onDelete: NoAction, onUpdate: NoAction)
@@ -1334,8 +1358,8 @@ model SkillJourney {
   decisions LearningDecision[]
   attempts  Attempt[]
 
-  @@unique([learnerProfileId, skillId, mixUp, episode])
-  @@unique([learnerProfileId, skillId, mixUp, open])
+  @@unique([learnerProfileId, skillId, focus, episode])
+  @@unique([learnerProfileId, skillId, focus, open])
   @@map("skill_journeys")
   @@schema("app")
 }
@@ -1359,6 +1383,14 @@ enum LearningDecisionKind {
   insufficient_recent_evidence
   copying_noticed
   parent_suggested
+  switched_method
+  stepped_back
+  step_back_not_needed
+  transfer_shown
+  transfer_not_shown
+  transfer_not_enough_evidence
+  transfer_not_available
+  ready_to_resume
 
   @@schema("app")
 }

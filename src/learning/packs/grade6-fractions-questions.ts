@@ -41,7 +41,7 @@ import {
 import type { Messages } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
 import type { EngineAnswer, EngineRequest } from "@/learning/engine/types";
-import type { PackQuestionKind } from "@/learning/engine/pack";
+import type { CheckKinds, PackQuestionKind } from "@/learning/engine/pack";
 import { mixUpKinds } from "./grade6-fractions";
 
 type Ask = Extract<EngineRequest, { type: "ask" }>;
@@ -82,12 +82,15 @@ export const seenKey = (prompt: string, answer: string) => `${prompt}|${answer}`
 
 /** The kinds to use for a request, in the order they should be tried (least used first). */
 export function kindsFor(
-  code: string,
+  code: string | null,
   req: Pick<Ask, "kind">,
   asked: readonly Asked[],
   exampleForm?: string,
+  /** The kinds to choose from (default: the mix-up's). Skill-gap, earlier-skill and transfer
+   * questions pass their own (grade6-fractions.ts poolFor). */
+  given?: CheckKinds,
 ): PackQuestionKind[] {
-  const pool = mixUpKinds(code);
+  const pool = given ?? mixUpKinds(code ?? "");
   if (req.kind === "same-as-example") {
     const k = [...pool.kinds, ...pool.application].find((x) => x.form === exampleForm);
     if (!k) throw new Error(`no kind ${exampleForm ?? "(none)"} for a same-as-example question`);
@@ -110,7 +113,10 @@ export function kindsFor(
  * pack's tests show never happens for a mix-up that is not blocked.
  */
 export function chooseQuestion(input: {
-  code: string;
+  /** The journey's mix-up, or null (a skill-gap journey: no mix-up is looked for). */
+  code: string | null;
+  /** The kinds to choose from (default: the mix-up's). */
+  pool?: CheckKinds;
   request: Pick<Ask, "kind" | "purpose">;
   asked: readonly Asked[];
   exampleForm?: string;
@@ -122,15 +128,15 @@ export function chooseQuestion(input: {
   const { code, asked, seed, messages } = input;
   const seen = new Set(asked.map((a) => a.key));
   const avoid = input.avoid ?? new Set<string>();
-  for (const k of kindsFor(code, input.request, asked, input.exampleForm)) {
+  for (const k of kindsFor(code, input.request, asked, input.exampleForm, input.pool)) {
     const item = itemFor(k);
     if (!item || !isGeneratorKey(item.generator)) continue;
-    const mustShow = canShow(item.generator, code);
+    const mustShow = code !== null && canShow(item.generator, code);
     for (let t = 0; t < TRIES; t++) {
       const q = generateDx(item.generator, item.params, seededRng(seed * 1009 + t), messages);
       const key = questionKey(q);
       if (seen.has(key) || avoid.has(seenKey(q.prompt, q.answer))) continue;
-      const showsMixUp = Object.values(q.wrong).includes(code as never);
+      const showsMixUp = code !== null && Object.values(q.wrong).includes(code as never);
       if (mustShow && !showsMixUp) continue;
       return {
         form: k.form,
@@ -142,7 +148,7 @@ export function chooseQuestion(input: {
       };
     }
   }
-  throw new Error(`no fresh question for ${code} (${input.request.kind})`);
+  throw new Error(`no fresh question for ${code ?? "the skill"} (${input.request.kind})`);
 }
 
 /**

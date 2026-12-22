@@ -167,6 +167,77 @@ export async function checkupMixUps(
   return misconceptionFindings(rows.filter(forMixUps).map((r) => r.attempt));
 }
 
+/**
+ * What the live check-up OBSERVED about one skill (founder decision 268, 22 December 2026):
+ * the skill's evidence state from the child's own answers (the same rules as the parent report,
+ * evidence.ts), the mix-ups rated "likely" on it, and, when the skill needs help, whether the
+ * gap may start in an earlier skill. Observations only: no cause is inferred here. A teaching
+ * journey for a skill gap with no confirmed mix-up starts from this (store.ts).
+ */
+export async function checkupSkillGap(
+  db: Db,
+  learnerId: string,
+  topicId: string,
+  skillCode: string,
+  /** Only answers given after this moment (a later journey episode needs fresh evidence). */
+  since?: Date,
+) {
+  const rows = await evidenceAttempts(db, learnerId, topicId, since);
+  const skill = await db.diagnosticSkill.findFirst({
+    where: { code: skillCode, topicId },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      earlier: { select: { earlierSkill: { select: { id: true, code: true } } } },
+    },
+  });
+  const own = rows.filter((r) => r.use === "independent");
+  const mine = own.filter((r) => r.attempt.skillCode === skillCode).map((r) => r.attempt);
+  const evidence = skillEvidence(mine);
+  // "The gap may start earlier" (evidence.ts rule 6), judged for EACH linked earlier skill on
+  // its own, only when this skill needs help. The step back goes to the weakest one that is
+  // actually below the threshold (`earlierSkill`); none when no earlier skill is.
+  const earlierSkills =
+    evidence.state === "needs_help"
+      ? (skill?.earlier ?? []).map(({ earlierSkill: e }) => {
+          const answers = own.filter((r) => r.skillId === e.id).map((r) => r.attempt);
+          const right = answers.filter((a) => a.correct).length;
+          return {
+            skill: e.code,
+            verdict: earlierVerdict(answers),
+            answers: answers.length,
+            right,
+          };
+        })
+      : [];
+  const weakest = earlierSkills
+    .filter((e) => e.verdict === "starts_earlier")
+    .sort((a, b) => a.right / a.answers - b.right / b.answers || a.skill.localeCompare(b.skill))[0];
+  const earlier: EarlierVerdict | null = !earlierSkills.length
+    ? null
+    : weakest
+      ? "starts_earlier"
+      : earlierSkills.every((e) => e.verdict === "earlier_fine")
+        ? "earlier_fine"
+        : "unknown";
+  const likely = misconceptionFindings(rows.filter(forMixUps).map((r) => r.attempt))
+    .filter((f) => f.status === "likely" && f.skills.includes(skillCode))
+    .map((f) => f.code);
+  return {
+    skill: skillCode,
+    evidence,
+    earlier,
+    /** The earlier skill the gap may start in (the weakest below the threshold), if any. */
+    earlierSkill: weakest?.skill ?? null,
+    earlierSkills,
+    likely,
+    /** The first and last counted answer on the skill (South African dates). */
+    from: mine.length ? saDay(mine[0].at) : null,
+    to: mine.length ? saDay(mine.at(-1)!.at) : null,
+  };
+}
+export type CheckupSkillGap = Awaited<ReturnType<typeof checkupSkillGap>>;
+
 /** Mix-up evidence: the child's own answers, and wrong answers straight after teaching. */
 function forMixUps(r: { use: AnswerUse; attempt: EvidenceAttempt }) {
   return r.use === "independent" || (r.use === "after_teaching" && !r.attempt.correct);

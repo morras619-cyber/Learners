@@ -24,7 +24,10 @@ export type ParentDecision = {
 };
 
 export type ParentJourneyInput = {
-  mixUp: string;
+  /** Decision 268: null for a skill-gap journey (no confirmed mix-up). */
+  mixUp: string | null;
+  /** Why the journey started; absent means "misconception" (journeys before 22 Dec 2026). */
+  basis?: "misconception" | "skill_gap";
   episode: number;
   phase:
     | "starting"
@@ -89,6 +92,14 @@ function referralWords(note: string, name: string): string {
     return `After many sessions, ${name} isn't yet making progress on the questions done without help.`;
   if (note.includes("two later checks") || note.startsWith("forgotten twice"))
     return `Twice now, ${name} couldn't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
+  // v4.4: two different explanations and a step back to an earlier skill have not worked.
+  // v4.4's pause: the words name only the teaching that was actually given.
+  if (note.startsWith("explanations A and B and the step back have not worked"))
+    return `We've explained this two different ways and gone back to an earlier step, and ${name} can't yet do it without help. We're pausing here rather than repeating the same lessons. A chat with the teacher, or doing it together, could help.`;
+  if (note.startsWith("after a step back, explanations A and B have not worked"))
+    return `We've gone back to an earlier step and explained this two different ways, and ${name} can't yet do it without help. We're pausing here rather than repeating the same lessons. A chat with the teacher, or doing it together, could help.`;
+  if (note.startsWith("explanations A and B have not worked"))
+    return `We've explained this two different ways, and ${name} can't yet do it without help. We're pausing here rather than repeating the same lessons. A chat with the teacher, or doing it together, could help.`;
   if (note.startsWith("still"))
     return `Even after going over it again with extra support, ${name} can't yet do this without help at a later check. Regular revision with you or the teacher can help.`;
   return `Learners can't help ${name} enough with this on its own yet.`;
@@ -144,7 +155,45 @@ export function decisionWords(
       return `${name} follows the worked example closely, but can't yet do new questions without it.`;
     case "parent_suggested":
       return referralWords(d.note, name);
+    // v4.4 (founder decisions 268-270).
+    case "switched_method":
+      return d.note.startsWith("clearly confused")
+        ? `The first explanation wasn't working for ${name}, so we switched straight away to a different way of explaining it.`
+        : `The first explanation didn't help enough, so we're teaching it a different way.`;
+    case "stepped_back":
+      return `${name} seemed to find an earlier step hard too, so we went back to practise that first.`;
+    case "step_back_not_needed":
+      return `We checked an earlier step, and it doesn't look like the reason this is hard, so the work stays on this skill.`;
+    case "ready_to_resume":
+      // Decision 273: readiness to carry on, never mastery or a fixed difficulty.
+      return `After going back to the earlier step, ${name} was ready to carry on with this skill. That doesn't yet mean the earlier step is fully learnt; we keep watching how it goes.`;
+    case "transfer_not_available":
+      return `We don't have questions of a new kind for this yet, so we can't yet say whether ${name} can use it in a new situation.`;
+    case "transfer_shown":
+      return `${name} also used this without help on questions of a new kind, in a new situation.`;
+    case "transfer_not_enough_evidence":
+      return `We tried ${name} on questions of a new kind, but too few of them were really new to ${name} to tell yet. We don't know yet whether ${name} can use this in a new situation.`;
+    case "transfer_not_shown":
+      return `On questions of a new kind, in a new situation, ${name} couldn't yet use this without help. That is a harder step; it doesn't undo what ${name} can do.`;
   }
+}
+
+/**
+ * Decision 268: what a journey is about, for the parent, in English and Afrikaans. A journey
+ * for a "likely" mix-up names it (`mixUpText`, the parent wording of that mix-up); a skill-gap
+ * journey says honestly that the exact cause is not known yet. Never a made-up mix-up.
+ */
+export function journeyFocusWords(
+  basis: "misconception" | "skill_gap" | undefined,
+  skillName: string,
+  mixUpText: string | null,
+  language: "en" | "af" = "en",
+): string {
+  if (basis === "skill_gap" || mixUpText === null)
+    return language === "af"
+      ? `Oefen ${skillName}; die presiese oorsaak is nog nie bekend nie.`
+      : `Practising ${skillName}; the exact cause is not known yet.`;
+  return mixUpText;
 }
 
 /** The whole parent view of one journey. */
@@ -217,7 +266,9 @@ export function journeyForParent(
         ? "See below for how you can help."
         : last?.kind === "not_yet_confirmed"
           ? "More practice will help; we'll start again from what helped."
-          : "Nothing more for now. If the mix-up shows again, we'll start again from what helped.";
+          : j.basis === "skill_gap"
+            ? "Nothing more for now. If this gets hard again, we'll start again from what helped."
+            : "Nothing more for now. If the mix-up shows again, we'll start again from what helped.";
       break;
   }
 

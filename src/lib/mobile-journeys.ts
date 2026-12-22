@@ -110,11 +110,12 @@ export async function sittingForPhone(
   const view = await sittingView(db, learner.id, sessionId);
   if (!view) return null;
   let lesson = null;
-  if (view.lesson && view.skillId) {
+  if (view.lesson && view.lessonSkillId) {
+    // The lesson's own skill: the journey's, or the earlier skill of a v4.4 step back.
     const l = await lessonFor(
       db,
       learner,
-      view.skillId,
+      view.lessonSkillId,
       getConfig().allowDraftContent,
       view.lesson === 2 ? 2 : 1,
     );

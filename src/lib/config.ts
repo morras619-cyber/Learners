@@ -70,6 +70,14 @@ export type AppConfig = {
    * default so a hosted preview, whose database has no game tables, never offers it.
    */
   pizzaShop: boolean;
+  /**
+   * Engine v4.4, the one reteaching policy (founder decisions 268-270, 22 December 2026;
+   * docs/specs/reteach-policy.md), for NEW teaching journeys, including skill-gap journeys
+   * without a confirmed mix-up. Not approved for real learners: only where draft content is
+   * allowed, OFF unless RETEACH_V44=true (so journeys and tests that expect v4.3 keep it), and
+   * refused in production. Journeys keep the rules they started with.
+   */
+  reteachV44: boolean;
 };
 
 export class ConfigError extends Error {
@@ -111,6 +119,7 @@ const envSchema = z.object({
   TEACHING_ENGINE: booleanString.optional(),
   EARLY_HELP: booleanString.optional(),
   PIZZA_SHOP: booleanString.optional(),
+  RETEACH_V44: booleanString.optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
   VAPID_PUBLIC_KEY: z
@@ -193,6 +202,12 @@ export function parseConfig(env: Env): AppConfig {
         "needs the founder's separate approval.",
     );
   }
+  if (isProduction && e.RETEACH_V44) {
+    problems.push(
+      "RETEACH_V44 is true in production. Engine v4.4 is not yet approved for real learners; " +
+        "production needs the founder's separate approval.",
+    );
+  }
   if (isProduction && e.PIZZA_SHOP) {
     problems.push(
       "PIZZA_SHOP is true in production. The Pizza Shop is approved for the test environment " +
@@ -239,6 +254,7 @@ export function parseConfig(env: Env): AppConfig {
     teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
     earlyHelp: !isProduction && (e.EARLY_HELP ?? true),
     pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
+    reteachV44: !isProduction && allowDraftContent && (e.RETEACH_V44 ?? false),
   };
 }
 

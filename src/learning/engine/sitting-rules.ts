@@ -24,7 +24,7 @@ const MAX_VISITS = 3;
 
 /** Whether a sitting today (journey day `today`) is one the engine can use for its next step. */
 export function visitToday(
-  code: string,
+  code: string | null,
   rules: EngineRules,
   events: EngineEvent[],
   opts: JourneyOptions,

@@ -14,7 +14,7 @@ import {
   type NextStep,
   type Pattern,
 } from "@/learning/brain";
-import { headsUpWords, journeyForParent } from "@/learning/engine/parent-words";
+import { headsUpWords, journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
 import { parentHeadsUps } from "@/learning/engine/sitting";
 import { parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
@@ -216,7 +216,7 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
   // Early help (founder decision 1): a gentle note on hard journeys, never in production.
   const headsUps = await parentHeadsUps(db, parent.userId, childId);
   const mixUps = await db.misconception.findMany({
-    where: { code: { in: rows.map((r) => r.mixUp) } },
+    where: { code: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
     select: { code: true, parentText: true, doTogether: true },
   });
   const today = todayInSA();
@@ -226,9 +226,14 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
     rows
       .filter((r) => r.skillCode === code)
       .map((r) => {
-        const m = mixUps.find((x) => x.code === r.mixUp);
+        const m = r.mixUp ? mixUps.find((x) => x.code === r.mixUp) : undefined;
         return {
-          mixUpText: m?.parentText ?? r.mixUp,
+          // Decision 268: a skill-gap journey says the cause is not known yet (no mix-up named).
+          mixUpText: journeyFocusWords(
+            r.basis,
+            skillName.toLowerCase(),
+            r.mixUp ? (m?.parentText ?? r.mixUp) : null,
+          ),
           doTogether:
             m?.doTogether ?? "Work through a few examples together, away from the screen.",
           // A round stopped because the questions changed is not counted as a time taught.
@@ -237,6 +242,7 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
               (x) =>
                 x.skillCode === r.skillCode &&
                 x.mixUp === r.mixUp &&
+                x.basis === r.basis &&
                 x.episode < r.episode &&
                 !x.closedReason,
             ).length + 1,

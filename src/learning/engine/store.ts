@@ -28,7 +28,8 @@ import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { addDays, daysBetween, dateToDay, dayToDate, saDayStart, todayInSA } from "@/lib/calendar";
 import { packByKey, packFor } from "@/learning/packs";
-import { checkupMixUps } from "@/diagnosis/report";
+import { checkupMixUps, checkupSkillGap, type CheckupSkillGap } from "@/diagnosis/report";
+import type { EngineRules } from "./rules";
 import type { SubjectPack } from "./pack";
 import { replay, type Position } from "./replay";
 import type { DecisionKind, EngineEvent } from "./types";
@@ -116,7 +117,15 @@ type DbDecisionKind =
   | "copying_noticed"
   | "parent_suggested"
   | "not_shown_while_practising"
-  | "practise_again";
+  | "practise_again"
+  | "switched_method"
+  | "stepped_back"
+  | "step_back_not_needed"
+  | "transfer_shown"
+  | "transfer_not_shown"
+  | "transfer_not_enough_evidence"
+  | "transfer_not_available"
+  | "ready_to_resume";
 
 type JourneyRow = {
   id: string;
@@ -125,17 +134,40 @@ type JourneyRow = {
   packKey: string;
   rulesVersion: string;
   poolVersion: string;
-  mixUp: string;
+  mixUp: string | null;
+  observed?: unknown;
+  stepBackSkill?: string | null;
   startMethod: string | null;
   startedOn: Date;
   events: unknown;
   eventCount: number;
 };
 
+/** The rules a journey runs with: the version it started with, if the pack still knows it. */
+export function rulesOf(pack: SubjectPack, version: string): EngineRules | null {
+  return pack.ruleVersions.find((r) => r.version === version) ?? null;
+}
+
+/**
+ * The rules a NEW journey starts with. v4.4, the one reteaching policy (founder decisions
+ * 268-270), only where draft content is allowed (local and preview) and RETEACH_V44 is on: it is
+ * not yet approved for real learners. Everywhere else v4.3, as before.
+ */
+export function newJourneyRules(pack: SubjectPack): EngineRules {
+  const c = getConfig();
+  return c.allowDraftContent && c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
+}
+
+/** The rules of a stored journey, with the same checks as packOf. */
+function rulesFor(row: JourneyRow): EngineRules {
+  const pack = packOf(row);
+  return rulesOf(pack, row.rulesVersion)!;
+}
+
 function packOf(row: JourneyRow): SubjectPack {
   const pack = packByKey(row.packKey);
   if (!pack) throw new Error(`no subject pack "${row.packKey}"`);
-  if (pack.rules.version !== row.rulesVersion)
+  if (!rulesOf(pack, row.rulesVersion))
     // A journey always continues with the rules it started with. A new rules version needs
     // its own approval and a stated plan for journeys already under way.
     throw new Error(
@@ -147,12 +179,12 @@ function packOf(row: JourneyRow): SubjectPack {
   return pack;
 }
 
-/** Whether a stored journey can still be replayed: its pack exists with the same rules and pool. */
+/** Whether a stored journey can still be replayed: its pack exists with its rules and pool. */
 export function isCurrentJourney(
   row: Pick<JourneyRow, "packKey" | "rulesVersion" | "poolVersion">,
 ) {
   const pack = packByKey(row.packKey);
-  return !!pack && pack.rules.version === row.rulesVersion && pack.poolVersion === row.poolVersion;
+  return !!pack && !!rulesOf(pack, row.rulesVersion) && pack.poolVersion === row.poolVersion;
 }
 
 /** Why a journey was closed unfinished (founder decision, 11 December 2026). */
@@ -193,10 +225,11 @@ export async function closeOutdatedJourneys(db: Db, now = new Date()) {
  */
 export function historyOf(row: JourneyRow): (Position & { events: StoredEvent[] }) | null {
   const pack = packByKey(row.packKey);
-  if (!pack || pack.rules.version !== row.rulesVersion) return null;
+  const rules = pack && rulesOf(pack, row.rulesVersion);
+  if (!rules) return null;
   const events = StoredEvents.parse(row.events);
   return {
-    ...replay(row.mixUp, pack.rules, events.map(toEngine), optionsOf(row)),
+    ...replay(row.mixUp, rules, events.map(toEngine), optionsOf(row, rules)),
     events,
   };
 }
@@ -204,13 +237,113 @@ export function historyOf(row: JourneyRow): (Position & { events: StoredEvent[] 
 /** The engine's position for a stored journey (replayed from its events). */
 export function positionOf(row: JourneyRow): Position & { events: StoredEvent[] } {
   const events = StoredEvents.parse(row.events);
-  return { ...replay(row.mixUp, packOf(row).rules, events.map(toEngine), optionsOf(row)), events };
+  const rules = rulesFor(row);
+  return { ...replay(row.mixUp, rules, events.map(toEngine), optionsOf(row, rules)), events };
 }
 
-/** The engine options a journey was started with (a later episode's first explanation). */
-const optionsOf = (row: JourneyRow): JourneyOptions => ({
+/**
+ * The engine options a journey was started with: a later episode's first explanation and, with
+ * v4.4, whether there is an earlier skill to step back to and whether the check-up evidence
+ * (written once, when the journey started) said to step back first. Only fixed data: replay
+ * always rebuilds the same position.
+ */
+export const optionsOf = (row: JourneyRow, rules: EngineRules): JourneyOptions => ({
   start: row.startMethod === "A" || row.startMethod === "B" ? row.startMethod : null,
+  ...(rules.reteach && {
+    stepBack: !!row.stepBackSkill,
+    // Transfer needs questions the pack tags for it (decision 270); the skill is the one the
+    // journey started on (observed, written once), so replay always rebuilds the same.
+    transferForms: transferFormsOf(row),
+    prerequisiteFirst:
+      !!row.stepBackSkill && Observed.safeParse(row.observed).data?.earlier === "starts_earlier",
+  }),
 });
+
+function transferFormsOf(row: JourneyRow): string[] {
+  const skill = Observed.safeParse(row.observed).data?.skill;
+  const pack = packByKey(row.packKey);
+  if (!skill || !pack) return [];
+  return [...new Set(pack.transferKinds(skill, row.mixUp).kinds.map((k) => k.form))];
+}
+
+/** The rules and options of a stored journey (for screens that replay it themselves). */
+export const engineOf = (row: JourneyRow) => {
+  const rules = rulesFor(row);
+  return { rules, opts: optionsOf(row, rules) };
+};
+
+/**
+ * What was OBSERVED when a journey started (founder decision 268), kept apart from the inferred
+ * cause (the journey's mix-up, null for a skill gap). Counts, states and dates only: never the
+ * child's typed answers. Written once at the start; null for journeys from before 22 Dec 2026.
+ */
+export const Observed = z.object({
+  skill: z.string().max(40),
+  /** The skill's evidence state from the child's own check-up answers (evidence.ts). */
+  state: z.enum(["not_enough_evidence", "needs_help", "still_learning", "strong"]),
+  confidence: z.enum(["none", "low", "some", "strong"]),
+  answers: z.number().int().min(0),
+  right: z.number().int().min(0),
+  notSure: z.number().int().min(0),
+  days: z.number().int().min(0),
+  kinds: z.number().int().min(0),
+  /** "the gap may start earlier" (evidence.ts rule 6), only when the skill needs help. */
+  earlier: z.enum(["starts_earlier", "earlier_fine", "unknown"]).nullable(),
+  /** The earlier skill the gap may start in: the weakest linked one below the threshold. */
+  earlierSkill: z.string().max(40).nullable().default(null),
+  /** Each linked earlier skill's own verdict and counts (only when the skill needs help). */
+  earlierSkills: z
+    .array(
+      z.object({
+        skill: z.string().max(40),
+        verdict: z.enum(["starts_earlier", "earlier_fine", "unknown"]),
+        answers: z.number().int().min(0),
+        right: z.number().int().min(0),
+      }),
+    )
+    .max(10)
+    .default([]),
+  /** First and last counted answer on the skill (South African dates, YYYY-MM-DD). */
+  from: z.string().max(10).nullable(),
+  to: z.string().max(10).nullable(),
+  /** Misconception journeys: the mix-up's sightings that made it "likely". */
+  sightings: z
+    .object({ times: z.number().int(), days: z.number().int(), kinds: z.number().int() })
+    .nullable(),
+});
+export type Observed = z.infer<typeof Observed>;
+
+/** A journey's kind (decision 268): for a "likely" mix-up, or a skill gap with no known cause. */
+export type JourneyBasis = "misconception" | "skill_gap";
+/** The focus key of a skill-gap journey: names the journey's kind, NOT a misconception ID. */
+export const SKILL_GAP = "skill-gap";
+const focusOf = (mixUp: string | null) => mixUp ?? SKILL_GAP;
+
+function observedOf(
+  gap: CheckupSkillGap,
+  sightings: { times: number; days: number; kinds: number } | null,
+): Observed {
+  const e = gap.evidence;
+  return Observed.parse({
+    skill: gap.skill,
+    state: e.state,
+    confidence: e.confidence,
+    answers: e.answers,
+    right: e.right,
+    notSure: e.notSure,
+    days: e.days,
+    kinds: e.categories,
+    earlier: gap.earlier,
+    earlierSkill: gap.earlierSkill,
+    earlierSkills: gap.earlierSkills,
+    from: gap.from,
+    to: gap.to,
+    sightings,
+  });
+}
+
+/** Skill states that show a gap (decision 268): the parent report's own labels, unchanged. */
+const GAP_STATES: readonly Observed["state"][] = ["needs_help", "still_learning"];
 
 const toEngine = (e: StoredEvent): EngineEvent =>
   e.type === "ask" ? { type: "ask", answer: e.answer } : e;
@@ -244,31 +377,46 @@ export class NotLikelyError extends Error {
  *   A. Mix-ups the pack blocks (today the two percentage mix-ups, which have no Grade 6 story
  *      question yet) never start.
  *
+ * Founder decision 268 (22 December 2026): `mixUp` null starts a SKILL-GAP journey: general
+ * teaching for a gap the check-up demonstrated (the skill "needs help" or is "still learning",
+ * the parent report's own labels) when no mix-up on the skill is "likely". No mix-up code is
+ * ever invented: the journey's mix-up stays null, and what was observed is stored apart
+ * (`observed`). One skill-gap journey per child and skill at a time. When a likely mix-up is
+ * seen on the skill, its own journey is preferred and no skill-gap journey starts (decision
+ * 272: several journeys may be open at once, never a forced single diagnosis). Skill-gap
+ * journeys use engine v4.4, so they start only where draft content is allowed.
+ *
  * Episodes (founder approval of the retention and restart design): if the open journey for this
  * child, skill and mix-up exists it is returned. If the last one is finished, a new episode
- * starts only when the mix-up is "likely" again from answers given after that episode finished;
- * the old evidence never counts twice. The new episode starts with the explanation that worked
- * last time (if one did) and checks it afresh. Finished episodes are kept unchanged.
+ * starts only when the mix-up is "likely" again (or the gap shows again) from answers given
+ * after that episode finished; the old evidence never counts twice. The new episode starts
+ * with the explanation that worked last time (if one did) and checks it afresh. Finished
+ * episodes are kept unchanged.
  */
 export async function startJourney(
   db: Db,
   learnerId: string,
   skillCode: string,
-  mixUp: string,
+  mixUp: string | null,
   now = new Date(),
 ) {
   const c = await journeyStartCheck(db, learnerId, skillCode, mixUp);
   if (c.open) return c.open;
   if (!c.ok) throw c.error;
-  const { pack, skill, last } = c;
+  const { pack, skill, last, rules, observed } = c;
   return db.skillJourney.create({
     data: {
       learnerProfileId: learnerId,
       skillId: skill.id,
       packKey: pack.key,
-      rulesVersion: pack.rules.version,
+      rulesVersion: rules.version,
       poolVersion: pack.poolVersion,
-      mixUp,
+      basis: mixUp === null ? "skill_gap" : "misconception",
+      mixUp, // the focus key is derived from it by the database (never written here)
+      observed,
+      // The step back goes where the check-up evidence points (the weakest earlier skill below
+      // the threshold); without such evidence, the first linked earlier skill.
+      stepBackSkill: rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
       episode: last ? last.episode + 1 : 1,
       previousJourneyId: last?.id ?? null,
       startMethod: last?.closedReason
@@ -282,15 +430,16 @@ export async function startJourney(
 }
 
 /**
- * Whether a journey for this child, skill and mix-up could start now (the rules of startJourney,
- * without starting it). `open` is the journey already under way, if any. Never throws for a
- * child's evidence: the reason is returned, so screens can keep the existing practice.
+ * Whether a journey for this child, skill and mix-up (null: a skill gap) could start now (the
+ * rules of startJourney, without starting it). `open` is the journey already under way, if any.
+ * Never throws for a child's evidence: the reason is returned, so screens can keep the existing
+ * practice.
  */
 export async function journeyStartCheck(
   db: Db,
   learnerId: string,
   skillCode: string,
-  mixUp: string,
+  mixUp: string | null,
 ) {
   type Last = Awaited<ReturnType<Db["skillJourney"]["findFirst"]>>;
   const no = (error: Error, last: Last = null) => ({ ok: false as const, error, open: null, last });
@@ -298,6 +447,13 @@ export async function journeyStartCheck(
     return no(new EngineOffError("The teaching engine is switched off."));
   const pack = packFor(skillCode);
   if (!pack) return no(new EngineOffError(`No subject pack teaches ${skillCode}.`));
+  const rules = newJourneyRules(pack);
+  if (mixUp === null && !rules.reteach)
+    return no(
+      new EngineOffError(
+        "General skill-gap teaching (engine v4.4) is used only where draft content is allowed and RETEACH_V44 is on.",
+      ),
+    );
   const blocked = pack.blocked(skillCode, mixUp);
   if (blocked) return no(new EngineOffError(blocked));
   const skill = await db.diagnosticSkill.findFirst({
@@ -306,7 +462,7 @@ export async function journeyStartCheck(
     select: { id: true, topicId: true },
   });
   if (!skill) return no(new EngineOffError(`Skill ${skillCode} is not in the database.`));
-  const where = { learnerProfileId: learnerId, skillId: skill.id, mixUp };
+  const where = { learnerProfileId: learnerId, skillId: skill.id, focus: focusOf(mixUp) };
   const open = await db.skillJourney.findFirst({ where: { ...where, open: true } });
   if (open) return { ok: false as const, error: null, open, last: open };
   const last = await db.skillJourney.findFirst({ where, orderBy: { episode: "desc" } });
@@ -320,17 +476,55 @@ export async function journeyStartCheck(
       })
     : last;
   const since = done?.finishedAt ?? undefined;
+  const fresh = done ? " since the last episode finished" : "";
+  const gap = await checkupSkillGap(db, learnerId, skill.topicId, skillCode, since);
+  if (mixUp === null) {
+    // Decision 268: a demonstrated gap, and no likely mix-up on the skill (its own journey
+    // comes first). Nothing here says what causes the gap.
+    if (gap.likely.length)
+      return no(
+        new NotLikelyError(
+          `A likely mix-up (${gap.likely.join(", ")}) was seen on ${skillCode}${fresh}: its own journey comes first.`,
+        ),
+        last,
+      );
+    if (!GAP_STATES.includes(gap.evidence.state))
+      return no(
+        new NotLikelyError(
+          `${skillCode} is "${gap.evidence.state}"${fresh}: no demonstrated gap to teach.`,
+        ),
+        last,
+      );
+    return {
+      ok: true as const,
+      error: null,
+      open: null,
+      pack,
+      rules,
+      skill,
+      last,
+      observed: observedOf(gap, null),
+    };
+  }
   const finding = (await checkupMixUps(db, learnerId, skill.topicId, since)).find(
     (f) => f.code === mixUp,
   );
-  const fresh = done ? " since the last episode finished" : "";
   if (!finding)
     return no(new NotLikelyError(`${mixUp} was not seen in the check-up${fresh}.`), last);
   if (finding.status !== "likely")
     return no(new NotLikelyError(`${mixUp} is "${finding.status}"${fresh}, not "likely".`), last);
   if (!finding.skills.includes(skillCode))
     return no(new NotLikelyError(`${mixUp} was not seen on ${skillCode}${fresh}.`), last);
-  return { ok: true as const, error: null, open: null, pack, skill, last };
+  return {
+    ok: true as const,
+    error: null,
+    open: null,
+    pack,
+    rules,
+    skill,
+    last,
+    observed: observedOf(gap, { times: finding.times, days: finding.days, kinds: finding.kinds }),
+  };
 }
 
 /** The child's own journey (null if it is not theirs). */
@@ -389,7 +583,8 @@ export async function appendEventsIn(
     throw new AnswerOwnershipError("Practice elsewhere is recorded by the store only.");
   const before = StoredEvents.parse(row.events);
   const events = [...before, ...fresh];
-  const pos = replay(row.mixUp, packOf(row).rules, events.map(toEngine), optionsOf(row));
+  const { rules, opts: o } = engineOf(row);
+  const pos = replay(row.mixUp, rules, events.map(toEngine), o);
   const next = pos.next;
   const { count } = await tx.skillJourney.updateMany({
     where: { id: row.id, eventCount: expectedCount },
@@ -534,7 +729,8 @@ async function notePractice(
     const events = StoredEvents.parse(o.events);
     if (events.some((e) => e.type === "elsewhere" && e.day === day)) continue;
     const next = [...events, { type: "elsewhere" as const, day }];
-    replay(o.mixUp, packOf(o).rules, next.map(toEngine), optionsOf(o)); // must still fit
+    const e = engineOf(o);
+    replay(o.mixUp, e.rules, next.map(toEngine), e.opts); // must still fit
     const { count } = await tx.skillJourney.updateMany({
       where: { id: o.id, eventCount: o.eventCount },
       data: { events: next as unknown as object[], eventCount: next.length },
@@ -636,7 +832,7 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
     where: {
       learnerProfileId: child.id,
       skillJourneyId: { not: null },
-      misconceptionCode: { in: rows.map((r) => r.mixUp) },
+      misconceptionCode: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) },
     },
     select: { skillJourneyId: true, misconceptionCode: true, answeredAt: true },
     orderBy: { answeredAt: "asc" },
@@ -646,7 +842,10 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
     return {
       id: r.id,
       skillCode: r.skill.code,
+      /** Decision 268: why the journey started; the mix-up is null for a skill gap. */
+      basis: r.basis,
       mixUp: r.mixUp,
+      observed: Observed.safeParse(r.observed).data ?? null,
       episode: r.episode,
       previousJourneyId: r.previousJourneyId,
       startMethod: r.startMethod,
@@ -659,7 +858,9 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
       decisions: r.decisions,
       answers: pos?.trace.answers ?? [],
       observations: seenElsewhere
-        .filter((a) => a.misconceptionCode === r.mixUp && a.skillJourneyId !== r.id)
+        .filter(
+          (a) => r.mixUp !== null && a.misconceptionCode === r.mixUp && a.skillJourneyId !== r.id,
+        )
         .map((a) => ({ seenOn: a.answeredAt, kind: "history" as const })),
     };
   });
