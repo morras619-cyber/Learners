@@ -27,7 +27,9 @@ function tutorNext(data) {
 /** A South African day ("2027-03-04" or an ISO time) in the child's language. */
 function dayText(value, lang) {
   if (typeof value !== "string" || !value) return "";
-  const d = new Date(value.length === 10 ? value + "T12:00:00+02:00" : value);
+  // A stored day (midnight UTC, as the server sends a journey's next day) is that same day.
+  const day = value.length === 10 || /^\d{4}-\d{2}-\d{2}T00:00:00(?:\.000)?Z$/.test(value);
+  const d = new Date(day ? value.slice(0, 10) + "T12:00:00+02:00" : value);
   if (Number.isNaN(d.getTime())) return value.slice(0, 10);
   try {
     return d.toLocaleDateString(lang ? "af-ZA" : "en-ZA", {
@@ -180,6 +182,11 @@ const WORDS = [
     answered: (n) => `You answered ${n} ${n === 1 ? "question" : "questions"} today.`,
     waitOn: (d) => `Next time: ${d}`,
     memoryOn: (d) => `On ${d}, let's see what you remember.`,
+    greatWork: "Great work!",
+    improvedAlone: (d) => `You did these on your own. We'll check again on ${d} to see if it stays.`,
+    goodTry: "Good try!",
+    anotherWayOn: (d) => `Next time (${d}): another way.`,
+    notYetDone: "Done for today. Thank you for trying!",
   },
   {
     mode: {
@@ -212,13 +219,35 @@ const WORDS = [
     answered: (n) => `Jy het vandag ${n} ${n === 1 ? "vraag" : "vrae"} beantwoord.`,
     waitOn: (d) => `Volgende keer: ${d}`,
     memoryOn: (d) => `Op ${d} kyk ons wat jy onthou.`,
+    greatWork: "Puik werk!",
+    improvedAlone: (d) => `Jy het dié op jou eie gedoen. Ons kyk weer op ${d} of dit bly.`,
+    goodTry: "Mooi probeer!",
+    anotherWayOn: (d) => `Volgende keer (${d}): 'n ander manier.`,
+    notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",
   },
 ];
+
+/**
+ * A day that did not go well yet (review B6): "Good try!" and no celebration, exactly as the
+ * website's journey page (src/app/kids/journey/[sessionId]/page.tsx).
+ */
+function notYetToday(view) {
+  const end = view.end;
+  return !!end && !end.finished && (end.howItWent === "another-way" || end.howItWent === "not-yet");
+}
+
+/** The finish screen's heading: "Good try!" after a day that did not go well yet. */
+function endTitle(view, lang) {
+  const w = WORDS[lang ? 1 : 0];
+  return notYetToday(view) ? w.goodTry : w.greatWork;
+}
 
 /** The end-of-sitting lines, as the website's journey page shows them (never a mark). */
 function endLines(view, lang) {
   const w = WORDS[lang ? 1 : 0];
   const end = view.end;
+  const day = (d) => dayText(d, lang);
+  const notYet = notYetToday(view);
   const lines = [
     end?.finished === "alone"
       ? w.finishedAlone
@@ -228,12 +257,21 @@ function endLines(view, lang) {
           ? w.finishedNotYet
           : view.extra
             ? w.extraDone
-            : w.sittingDone,
+            : end?.howItWent === "alone" && end.nextOn
+              ? // The engine recorded "did it without help": say so, never "mastered".
+                w.improvedAlone(day(end.nextOn))
+              : notYet
+                ? w.notYetDone
+                : w.sittingDone,
   ];
   if (view.answered > 0) lines.push(w.answered(view.answered));
-  if (end && !end.finished && end.nextOn)
+  if (end && !end.finished && end.nextOn && end.howItWent !== "alone")
     lines.push(
-      end.memoryCheck ? w.memoryOn(dayText(end.nextOn, lang)) : w.waitOn(dayText(end.nextOn, lang)),
+      end.howItWent === "another-way"
+        ? w.anotherWayOn(day(end.nextOn))
+        : end.memoryCheck
+          ? w.memoryOn(day(end.nextOn))
+          : w.waitOn(day(end.nextOn)),
     );
   return lines;
 }
@@ -289,4 +327,13 @@ function sessionView(data, sessionId, source) {
   };
 }
 
-module.exports = { tutorNext, tutorWords, dayText, endLines, sessionView, WORDS };
+module.exports = {
+  tutorNext,
+  tutorWords,
+  dayText,
+  endLines,
+  endTitle,
+  notYetToday,
+  sessionView,
+  WORDS,
+};

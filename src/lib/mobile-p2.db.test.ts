@@ -247,7 +247,8 @@ describe("phone check-ups", () => {
     const raw = await scriptedDxAnswer(db, sessionId, 0, "right");
     const res = await checkupAnswer(post(kid.token, { index: 0, answer: raw }), sp(sessionId));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({
+    const answered = await res.json();
+    expect(answered).toEqual({
       version: 1,
       replayed: false,
       finished: false,
@@ -255,6 +256,11 @@ describe("phone check-ups", () => {
       help: null,
       xp: null,
       sticker: null,
+      // Decision 271: maybe "How did you choose your answer?" (never right or wrong).
+      reasonAsk:
+        answered.reasonAsk === null
+          ? null
+          : { choices: expect.arrayContaining([expect.any(Object)]) },
     });
     // The same answer sent again (the first reply was lost): recorded once, still no marking.
     const replay = await checkupAnswer(post(kid.token, { index: 0, answer: raw }), sp(sessionId));

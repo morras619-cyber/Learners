@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
-const { diagnosticAnswer, checkupView } = require("./liveCheckup.cjs");
+const { diagnosticAnswer, checkupView, reasonAskOf, REASON_WORDS } = require("./liveCheckup.cjs");
 
 export function Action({ label, onPress, disabled, selected, primary }) {
   return (
@@ -114,9 +114,13 @@ export default function LiveCheckup({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [reload, setReload] = useState(0);
+  // Decision 271: the reason question after a check-up answer, and whether one was chosen.
+  const [ask, setAsk] = useState(null);
+  const [thanked, setThanked] = useState(false);
   const lock = useRef(false);
   const alive = useRef(false);
   const expired = useEffectEvent(() => onExpired());
+  const why = REASON_WORDS[lang ? 1 : 0];
   useEffect(() => {
     alive.current = true;
     let live = true;
@@ -149,8 +153,13 @@ export default function LiveCheckup({
       const result = await api.answerCheckup(token, sessionId, { index: view.index, ...answer });
       if (result.version !== 1 || result.feedback !== null || result.help !== null)
         throw Error("invalid_response");
+      const reason = reasonAskOf(result, view.index);
       const next = checkupView(await api.checkup(token, sessionId), sessionId, topicId);
-      if (alive.current) setView(next);
+      if (alive.current) {
+        setThanked(false);
+        setAsk(reason);
+        setView(next);
+      }
     } catch (e) {
       if (alive.current) {
         if (e.message === "unauthorized") onExpired();
@@ -159,6 +168,24 @@ export default function LiveCheckup({
     } finally {
       lock.current = false;
       if (alive.current) setBusy(false);
+    }
+  };
+  // A reason chosen, or Skip (null). Saved or not, the check-up carries on (as the website).
+  const chooseReason = async (code) => {
+    if (lock.current || !ask) return;
+    lock.current = true;
+    setBusy(true);
+    try {
+      await api.reasonCheckup(token, sessionId, ask.index, code);
+      if (alive.current && code) setThanked(true);
+    } catch (e) {
+      if (alive.current && e.message === "unauthorized") onExpired();
+    } finally {
+      lock.current = false;
+      if (alive.current) {
+        setAsk(null);
+        setBusy(false);
+      }
     }
   };
   return (
@@ -199,6 +226,20 @@ export default function LiveCheckup({
         </View>
       ) : !view ? (
         <ActivityIndicator color={WRAGGIES.teal} />
+      ) : ask ? (
+        <View style={s.card} accessibilityLiveRegion="polite">
+          <Text style={s.heading}>{why.title}</Text>
+          <Text style={s.body}>{why.intro}</Text>
+          {ask.choices.map((c) => (
+            <Action
+              key={c.code}
+              label={c.label}
+              disabled={busy}
+              onPress={() => chooseReason(c.code)}
+            />
+          ))}
+          <Action label={why.skip} disabled={busy} onPress={() => chooseReason(null)} />
+        </View>
       ) : view.completed ? (
         <View style={s.card}>
           <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
@@ -215,6 +256,7 @@ export default function LiveCheckup({
         </View>
       ) : (
         <>
+          {thanked && <Text style={s.label}>{why.thanks}</Text>}
           <Text style={s.body}>
             {t("Question", "Vraag")} {view.index + 1}
           </Text>

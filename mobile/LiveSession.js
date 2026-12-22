@@ -8,7 +8,7 @@ import { mascotExpression } from "./mascotAssets";
 import LiveLesson from "./LiveLesson";
 import TeachingScene from "./teaching/TeachingScene";
 import { Action, Question, s } from "./LiveCheckup";
-const { sessionView, endLines, WORDS } = require("./tutorFlow.cjs");
+const { sessionView, endLines, endTitle, notYetToday, WORDS } = require("./tutorFlow.cjs");
 
 /**
  * One teaching sitting (source "journey": the shared teaching engine) or one planned step
@@ -246,8 +246,13 @@ export default function LiveSession({
         {top}
         {banner}
         <View style={s.card}>
-          <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
-          <Text style={s.heading}>{t("Great work!", "Puik werk!")}</Text>
+          <Mascot
+            source={mascotExpression(buddy, journey && notYetToday(view) ? "neutral" : "excited")}
+            style={s.mascot}
+          />
+          <Text style={s.heading}>
+            {journey ? endTitle(view, lang) : t("Great work!", "Puik werk!")}
+          </Text>
           {(journey ? endLines(view, lang) : [w.sittingDone]).map((line) => (
             <Text key={line} style={s.body}>
               {line}

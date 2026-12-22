@@ -34,7 +34,12 @@ import {
 } from "@/learning/engine/sitting";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
-import { helpForPhone, lessonForPhone, withVisualText } from "@/lib/mobile-checkups";
+import {
+  fractionsLesson,
+  helpForPhone,
+  lessonForPhone,
+  withVisualText,
+} from "@/lib/mobile-checkups";
 import { mobileBody } from "@/lib/mobile-device-api";
 
 const VERSION = 1;
@@ -121,7 +126,8 @@ export async function sittingForPhone(
     );
     // Only the explanation the engine asked for, never the quiet fallback to the first one
     // ("B helped" must rest on B), exactly as the website's lesson page.
-    if (l && l.explanation === view.lesson) lesson = lessonForPhone(l, learner.language);
+    if (l && l.explanation === view.lesson)
+      lesson = lessonForPhone(l, learner.language, await fractionsLesson(db, view.lessonSkillId));
   }
   const m = messagesFor(learner.language);
   return {

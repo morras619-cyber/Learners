@@ -31,6 +31,7 @@ export const DOCS_READ_BY_TESTS = [
   "docs/design/intelligent-teaching/teachers/manifest.json",
   // A1: scripts/review/a1-living-mascot.test.ts checks Astra's A1.12 library and the artwork it animates.
   "docs/design/intelligent-teaching/A1.12/",
+  "docs/design/intelligent-teaching/A1.15/",
   "docs/design/intelligent-teaching/teachers/",
   // A1 founder decision: the same test checks the reason and Astra's brief are recorded.
   "docs/design/living-mascot-integration.md",

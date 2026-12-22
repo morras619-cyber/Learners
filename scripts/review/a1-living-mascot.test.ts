@@ -14,10 +14,11 @@ const require = createRequire(import.meta.url);
 const ROOT = path.resolve(__dirname, "../..");
 const read = (f: string) => readFileSync(path.join(ROOT, f), "utf8");
 const A112 = "docs/design/intelligent-teaching/A1.12/"; // a folder (trailing slash)
+const A115 = "docs/design/intelligent-teaching/A1.15/"; // task 365: founder-approved motion
 const TEACHER_ART = "docs/design/intelligent-teaching/teachers/";
 const SOURCE_ART = "docs/design/intelligent-teaching/source/";
 const LivingTeacher = require("../../mobile/livingMascot/controller.js");
-const { adapters, library } = require("../../mobile/livingMascot/adapters.js");
+const { adapters, library, createMotion } = require("../../mobile/livingMascot/adapters.js");
 const { cueFor, cueKey, POSES } = require("../../mobile/livingMascot/cue.cjs");
 const {
   createNarration,
@@ -44,6 +45,13 @@ const TEACHERS = [
 ];
 const engine = () => LivingTeacher.create(library, () => {}, adapters);
 const PREFS = { reducedMotion: false, systemReduced: false, muted: false };
+const FRAME = {
+  id: "f1",
+  teacher: "lion",
+  pose: "explaining",
+  mode: "teaching",
+  authorised: true,
+};
 
 describe("A1: Astra's A1.12 library is here, unchanged", () => {
   const sums = new Map(
@@ -99,20 +107,99 @@ describe("A1: Astra's A1.12 library is here, unchanged", () => {
     expect(out).toMatch(/60 pose mappings/);
   });
 
-  it("the app copies are hers byte for byte: the controller exactly, the rigs with only a header and an export", () => {
+  it("the app copies are hers byte for byte: the controller exactly, the A1.15 rigs with only a header", () => {
+    // The controller is unchanged from A1.12 to A1.15; the rigs are her A1.15 motion (task 365).
     expect(read("mobile/livingMascot/controller.js")).toBe(read(`${A112}controller.js`));
+    expect(read("mobile/livingMascot/controller.js")).toBe(read(`${A115}controller.js`));
     const lines = read("mobile/livingMascot/adapters.js").split("\n");
-    const original = read(`${A112}adapters.js`);
-    expect(lines.slice(2, 2 + original.split("\n").length).join("\n")).toBe(original);
+    expect(lines.slice(2).join("\n")).toBe(read(`${A115}adapters.js`));
     expect(lines.slice(0, 2).join("\n")).toBe(
-      '/* global document, Path2D */ // Copied unchanged from docs/design/intelligent-teaching/A1.12/adapters.js (Astra). Web only.\nconst LivingTeacher = require("./controller.js");',
+      '/* global document */ // Copied unchanged from docs/design/intelligent-teaching/A1.15/adapters.js (Astra). Web only.\nconst LivingTeacher = require("./controller.js");',
     );
-    expect(
-      lines
-        .slice(2 + original.split("\n").length)
-        .join("\n")
-        .trim(),
-    ).toBe("module.exports = { adapters, names, library };");
+  });
+
+  it("every A1.15 code file matches Astra's own checksums, and her controller check passes", () => {
+    const sums = new Map(
+      read(`${A115}SHA256SUMS`)
+        .trim()
+        .split("\n")
+        .map((l) => l.split(/\s+/))
+        .map(([h, f]) => [f.replace(/^\.\//, ""), h] as [string, string]),
+    );
+    const files = readdirSync(path.join(ROOT, A115)).filter((f) => f !== "SHA256SUMS");
+    expect(files.sort()).toEqual(
+      [
+        "README.md",
+        "adapters.js",
+        "build.cjs",
+        "controller.js",
+        "face.js",
+        "landmarks.js",
+        "library.json",
+        "lion.js",
+        "runtime.js",
+        "skeleton.js",
+        "verify.cjs",
+      ].sort(),
+    );
+    for (const f of files) {
+      const hash = createHash("sha256")
+        .update(readFileSync(path.join(ROOT, A115, f)))
+        .digest("hex");
+      expect(hash, f).toBe(sums.get(f));
+    }
+    const out = execFileSync("node", [path.join(ROOT, A115, "verify.cjs")], { encoding: "utf8" });
+    expect(out).toMatch(/60 pose mappings/);
+  });
+
+  it("A1.15 animates the 60 approved pose paintings already in the app (no copies)", () => {
+    const sums = read(`${A115}SHA256SUMS`);
+    let checked = 0;
+    for (const t of TEACHERS)
+      for (const pose of library.poses) {
+        const f = `mobile/assets/mascots/poses/${t}/${pose}.webp`;
+        expect(library.teachers[t].poses[pose]).toBe(f);
+        const hash = createHash("sha256")
+          .update(readFileSync(path.join(ROOT, f)))
+          .digest("hex");
+        expect(sums).toContain(`${hash}  ./${f}`);
+        checked++;
+      }
+    expect(checked).toBe(60);
+  });
+
+  it("A1.15 keeps the painted mouth unless real voice plays for this cue (the damped jaw)", () => {
+    const m = createMotion(() => {});
+    const t = m.begin({ ...FRAME, narration: true });
+    // Silent: no jaw at all, so the rig draws the original painted mouth.
+    const silent = m.sample(t, 120, PREFS, null);
+    expect(silent.jaw ?? 0).toBe(0);
+    expect(silent.mouth).toBe(0);
+    // Speaking: the jaw follows the voice smoothly, a little at a time, never past 0.92.
+    const audio = { ticket: t, playing: true, openness: 0.8 };
+    let last = 0;
+    for (let ms = 140; ms < 400; ms += 20) {
+      const s = m.sample(t, ms, PREFS, audio);
+      expect(s.jaw).toBeGreaterThanOrEqual(0);
+      expect(s.jaw).toBeLessThan(0.92);
+      last = s.jaw;
+    }
+    expect(last).toBeGreaterThan(0);
+    // Muted, another cue's voice, or cancelled: back to the painted mouth or nothing.
+    expect(m.sample(t, 420, { ...PREFS, muted: true }, audio).jaw ?? 0).toBe(0);
+    expect(m.sample(t, 440, PREFS, { ...audio, ticket: {} }).jaw ?? 0).toBe(0);
+    m.cancel();
+    expect(m.sample(t, 460, PREFS, audio)).toBeNull();
+    // Thinking and celebrating ignore voice.
+    const think = m.begin({ ...FRAME, pose: "thinking", narration: true });
+    expect(m.sample(think, 300, PREFS, { ticket: think, playing: true, openness: 1 }).mouth).toBe(
+      0,
+    );
+  });
+
+  it("the moving layer stays off (the founder's still-poses decision stands)", () => {
+    expect(read("mobile/LivingMascot.js")).toMatch(/export const LIVING_LAYER_ON = false;/);
+    expect(read("mobile/livingMascot/LiveLayer.web.js")).toMatch(/createMotion\(/);
   });
 
   it("one rig per teacher, for all ten teachers, and the same six poses", () => {

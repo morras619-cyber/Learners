@@ -33,6 +33,8 @@ const knownErrors = new Set([
   "wait",
   "lesson_first",
   "no_lesson",
+  "not_asked",
+  "already_given",
 ]);
 function createMobileApi(base, fetcher = fetch) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
@@ -134,6 +136,9 @@ function createMobileApi(base, fetcher = fetch) {
       call("/checkups/" + encodeURIComponent(id) + "/answer", token, body),
     helpCheckup: (token, id, body) =>
       call("/checkups/" + encodeURIComponent(id) + "/help", token, body),
+    // Decision 271: the reason the child tapped for a check-up answer, or Skip (code null).
+    reasonCheckup: (token, id, index, code) =>
+      call("/checkups/" + encodeURIComponent(id) + "/reason", token, { index, code }),
     lesson: (token, skillId, way = 1) =>
       call("/lessons/" + encodeURIComponent(skillId) + "?way=" + encodeURIComponent(way), token),
     completeLesson: (token, skillId, explanation) =>

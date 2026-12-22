@@ -58,6 +58,14 @@ const cases = [
   ["checkup", [child, id], "GET", "/checkups/" + id, child],
   ["answerCheckup", [child, id, unsure], "POST", "/checkups/" + id + "/answer", child, unsure],
   ["helpCheckup", [child, id, help], "POST", "/checkups/" + id + "/help", child, help],
+  [
+    "reasonCheckup",
+    [child, id, 2, "guessed"],
+    "POST",
+    "/checkups/" + id + "/reason",
+    child,
+    { index: 2, code: "guessed" },
+  ],
   ["lesson", [child, skill], "GET", "/lessons/" + skill + "?way=1", child],
   [
     "completeLesson",
