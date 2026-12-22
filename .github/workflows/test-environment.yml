@@ -176,6 +176,9 @@ jobs:
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "0"
           EXPO_PUBLIC_PIZZA_SHOP: "1"
+          # Founder (22 December 2026): Astra's A1.15 living mascot, preview only, for the device
+          # checklist (docs/review/mascot-a115/device-checklist.md). Store builds keep it off (eas.json).
+          EXPO_PUBLIC_LIVING_MASCOT: "1"
           # Founder approval (18 December 2026): sign the app in to the founder's Expo account so
           # Expo Go opens it while signed in. Only this step sees the token.
           EXPO_TOKEN: ${{ secrets.Expo }}
