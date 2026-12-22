@@ -232,8 +232,13 @@ describe("the tutor's next step", () => {
     expect(await tutorNextStep(db, kid, opts)).toMatchObject({ kind: "checkup", why: "discover" });
   });
 
-  it("a child the tutor does not lead yet (no Grade 6 fractions) gets no button", async () => {
+  it("a child the tutor does not lead yet (no check-up they may see) gets no button", async () => {
+    // Grade 4 has only a draft journey (G4-T1-03, 22 December 2026): no button where draft
+    // content is not shown; where it is, its first check-up.
     const kid = await makeChild("g4@example.com", 4);
-    expect(await tutorNextStep(db, kid, opts)).toEqual({ kind: "none" });
+    expect(await tutorNextStep(db, kid, { ...opts, allowDraftContent: false })).toEqual({
+      kind: "none",
+    });
+    expect(await tutorNextStep(db, kid, opts)).toMatchObject({ kind: "checkup", why: "discover" });
   });
 });

@@ -134,14 +134,27 @@ export async function tutorNextStep(
     where: { id: learner.id },
     select: { saysHard: true },
   });
-  const [first] = await checkupTopicsToLookAt(
+  const topics = await checkupTopicsToLookAt(
     db,
     learner,
     opts.allowDraftContent,
     says?.saysHard ?? [],
   );
-  if (!first) return { kind: "none" };
-  const topicId = first.topicId;
+  if (!topics.length) return { kind: "none" };
+  // Stay with a topic the child has already started (a check-up answered or begun): an observed
+  // difficulty is followed up and taught there, never left for a first check-up in another topic
+  // (founder, day-one intervention; 22 December 2026). A child who has started none begins with
+  // the first topic in the order above.
+  const started = await db.practiceSession.findFirst({
+    where: {
+      learnerProfileId: learner.id,
+      kind: "checkup",
+      topicId: { in: topics.map((t) => t.topicId) },
+    },
+    orderBy: { startedAt: "desc" },
+    select: { topicId: true },
+  });
+  const topicId = started?.topicId ?? topics[0].topicId;
   const d = await topicDiagnosis(db, learner, topicId, {
     allowDraftContent: opts.allowDraftContent,
     now,

@@ -92,7 +92,9 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
     expect(later).toBe(3);
 
     const mine = await parentDiagnosis(db, parent.id, child.id, at(day(11, 30)));
-    const equiv = equivOf(mine.topics[0]);
+    // The fractions topic of the parent's report (other Grade 6 topics are listed, unanswered).
+    const fractions = mine.topics.find((t) => t.topic.id === topicId)!;
+    const equiv = equivOf(fractions);
     expect(equiv.word).toBe("learnt");
     expect(equiv.laterRecheck).toMatchObject({ answered: 3, right: 2, outcome: "learnt" });
     // 5 Nov (practice straight after the lesson) and 6 Nov (one re-check day) change nothing
@@ -103,7 +105,7 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
       { day: "2026-11-07", word: "strong" },
       { day: "2026-11-13", word: "learnt" },
     ]);
-    expect(mine.topics[0].plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
+    expect(fractions.plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
   });
 
   it("2. Struggle path: 2 of 5 offers 'Learn it another way', which shows the second lesson", async () => {

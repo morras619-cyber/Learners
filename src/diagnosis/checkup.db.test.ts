@@ -841,8 +841,9 @@ describe("evidence and the parent report", () => {
     });
     await checkup(child.id, day(0), () => "right");
     const mine = await parentDiagnosis(db, parent.id, child.id, DRAFTS);
-    // Fractions and the D2 decimals draft (not yet checked); no other family's topics.
-    expect(mine.topics.map((t) => t.topic.code)).toEqual(["G6-T2-05", "G6-T2-06"]);
+    // Fractions, the Grade 6 adding and subtracting journey draft (G6-T1-02) and the D2 decimals
+    // draft (neither yet checked), in the year's order; no other family's topics.
+    expect(mine.topics.map((t) => t.topic.code)).toEqual(["G6-T1-02", "G6-T2-05", "G6-T2-06"]);
     await expect(parentDiagnosis(db, otherParent.id, child.id, DRAFTS)).rejects.toThrow(
       ChildNotFoundError,
     );
