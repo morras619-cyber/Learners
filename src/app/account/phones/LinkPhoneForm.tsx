@@ -24,7 +24,7 @@ export function LinkPhoneForm({ kids }: { kids: Child[] }) {
     return (
       <div className="flex flex-col gap-4">
         <p className="text-base">
-          On your child&apos;s phone, open the Learners Kids page and either:
+          On your child&apos;s phone, open the Wraggies Kids page and either:
         </p>
         <ol className="flex list-decimal flex-col gap-1 pl-6 text-base">
           <li>point the phone&apos;s camera at this QR code and open the link, or</li>

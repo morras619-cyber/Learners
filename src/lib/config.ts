@@ -116,7 +116,7 @@ const envSchema = z.object({
   AUTH_SECRET: z.string().min(32, { error: "must be at least 32 characters" }),
   SMTP_HOST: z.string().min(1).default("localhost"),
   SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(1025),
-  MAIL_FROM: z.string().min(1).default("Learners <no-reply@localhost>"),
+  MAIL_FROM: z.string().min(1).default("Wraggies <no-reply@localhost>"),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_SECURE: booleanString.optional(),

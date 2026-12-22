@@ -10,7 +10,7 @@ import { missionsForParent } from "@/missions/mission";
 import { reasonWords, STEP_NAMES } from "@/missions/reasons";
 import { MissionsSwitch } from "./MissionsSwitch";
 
-export const metadata: Metadata = { title: "Daily missions - Learners" };
+export const metadata: Metadata = { title: "Daily missions - Wraggies" };
 
 const dayWords = (day: string) =>
   new Intl.DateTimeFormat("en-ZA", {

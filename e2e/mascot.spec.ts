@@ -1,5 +1,5 @@
 /**
- * The Learners lion (founder, 11 December 2026): the parents' front page, "Who is learning?",
+ * The Wraggies lion (founder, 11 December 2026): the parents' front page, "Who is learning?",
  * the logo and the "Let's learn!" guide show the lion. A child whose own buddy is the lion
  * sees only one lion in "Let's learn!". Screens pass the accessibility checks.
  * Screenshots go to the test's output folder (copied into docs/screenshots by hand).

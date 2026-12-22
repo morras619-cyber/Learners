@@ -79,7 +79,30 @@ export function DraftLegalBanner() {
       role="note"
       className="rounded-lg border-2 border-amber-600 bg-amber-100 p-3 font-semibold text-amber-950"
     >
-      Draft - needs review by a POPIA-experienced lawyer before launch.
+      <p>Draft – awaiting legal review</p>
+      <p className="text-sm font-normal">
+        This text has not yet been checked by a POPIA-experienced lawyer. It describes what the app
+        does today; parts marked &quot;To be completed&quot; are not written yet.
+      </p>
     </div>
+  );
+}
+
+/** A part of a legal draft that is not written yet (e.g. prices, the company's details). */
+export function ToComplete({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded bg-amber-100 px-1 font-semibold text-amber-950">
+      [To be completed: {children}]
+    </span>
+  );
+}
+
+/** A numbered section of a legal page. */
+export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-xl font-bold">{title}</h2>
+      {children}
+    </section>
   );
 }

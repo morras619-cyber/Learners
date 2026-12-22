@@ -16,16 +16,29 @@ Retention periods are **not decided** and need a POPIA-experienced lawyer (open 
 
 ## Sign-in records (managed by the login library, Better Auth)
 
-| Table         | Field(s)                                                                                          | Why                                                                                                                                                                                                                                                                        |
-| ------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| accounts      | user, password (argon2 one-way hash only), timestamps                                             | Checking the password at log in                                                                                                                                                                                                                                            |
-| sessions      | user, random token, expiry (7 days), timestamps                                                   | Keeping the parent logged in. IP address and browser are **never** stored (database refuses them)                                                                                                                                                                          |
-| verifications | email-confirmation token data, expiry (1 hour)                                                    | Confirming the parent's email address                                                                                                                                                                                                                                      |
-| rate_limits   | key = visitor IP address + page path, count, last request time                                    | Slowing down password guessing. **Contains IP addresses**; rows not used for 24 hours are deleted automatically (checked at most every 10 minutes, on log-ins and PIN tries). Our own limits use keys `app:pin:<device ID>` and `app:export:<parent ID>` (IDs only, no IP) |
-| two_factors   | user, authenticator secret (encrypted), 10 backup codes (encrypted), failed-code count, lock time | Two-step login for admins. Encrypted with the server's secret key, so a copy of the database alone cannot be used to make codes                                                                                                                                            |
+| Table         | Field(s)                                                                                                                                        | Why                                                                                                                                                                                                                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| accounts      | user, password (argon2 one-way hash only), timestamps                                                                                           | Checking the password at log in                                                                                                                                                                                                                                                                                                 |
+| sessions      | user, random token, expiry (7 days), timestamps                                                                                                 | Keeping the parent logged in. IP address and browser are **never** stored (database refuses them)                                                                                                                                                                                                                               |
+| verifications | email-confirmation token data, expiry (1 hour); password-reset link: one-way hash (SHA-256) of the token, the parent's user ID, expiry (1 hour) | Confirming the parent's email address; resetting a forgotten password. A reset link works once (the row is deleted when used) and is deleted with the account. The real token is only in the email                                                                                                                              |
+| rate_limits   | key = visitor IP address + page path, count, last request time                                                                                  | Slowing down password guessing. **Contains IP addresses**; rows not used for 24 hours are deleted automatically (checked at most every 10 minutes, on log-ins and PIN tries). Our own limits use keys `app:pin:<device ID>`, `app:export:<parent ID>` and `app:pwreset:<parent ID>` (reset emails per account; IDs only, no IP) |
+| two_factors   | user, authenticator secret (encrypted), 10 backup codes (encrypted), failed-code count, lock time                                               | Two-step login for admins. Encrypted with the server's secret key, so a copy of the database alone cannot be used to make codes                                                                                                                                                                                                 |
 
-Emails sent: email confirmation, and a notice to an existing account holder if someone tries to
-sign up with their address. Locally these go to Mailpit; no real email provider is chosen yet.
+Emails sent (all from `src/lib/mail-templates.ts`, plain text plus simple HTML with no pictures,
+tracking or outside content): email confirmation; a notice to an existing account holder if
+someone tries to sign up with their address; a password-reset link (at most 3 an hour per
+account); and a "your password was changed" notice after a reset. Locally these go to Mailpit;
+no real email provider is chosen yet.
+
+The password-reset pages (`/forgot-password`, `/reset-password`) store nothing beyond the
+`verifications` row above. The reply to "send me a link" is the same whether or not the email
+has an account.
+
+**Server error log** (`src/lib/server-log.ts`, not stored in the database): one JSON line per
+server error in the host's logs, with the page template (never the real address), a request
+id, Next.js's reference code and a shortened error message from which email addresses, web and
+database addresses and long numbers are removed. No headers, cookies, form data or names. How
+long the host keeps logs is part of the hosting decision.
 
 ## Child (`app.learner_profiles`)
 
@@ -273,7 +286,8 @@ Notes:
 | audit_log | actor ID, action, target ID, small non-personal details, time | Security and accountability; IDs only |
 
 Audit actions so far: sign-up, email confirmed, log in, failed log in (reason only, no email
-or password), log out, consent given, consent withdrawn; child added, child details changed
+or password), log out, password reset asked for (the account's ID and whether an email was
+sent; nothing when the email has no account) and password reset done, consent given, consent withdrawn; child added, child details changed
 (field names only, never the values), PIN reset, child log in, wrong PIN, profile locked, child
 log out; family device set up, family device removed; admin granted / removed, content status changed
 (item code, old and new status); child's data downloaded, child deleted, whole account deleted;

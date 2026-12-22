@@ -12,7 +12,7 @@ import { requireParent } from "@/lib/session";
 import { saveClassTopicsAction } from "./actions";
 import { ClassTopicsForm } from "./ClassTopicsForm";
 
-export const metadata: Metadata = { title: "In class now - Learners" };
+export const metadata: Metadata = { title: "In class now - Wraggies" };
 
 async function ClassTopics({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();

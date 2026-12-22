@@ -27,7 +27,7 @@ import { EngineTestView } from "./EngineTestView";
 import { parentPretendDayPassedAction } from "./actions";
 import { JourneyBox, type JourneyBoxProps } from "./JourneyBox";
 
-export const metadata: Metadata = { title: "What Learners knows - Learners" };
+export const metadata: Metadata = { title: "What Wraggies knows - Wraggies" };
 
 /** The provisional levels (spec 4.6): early rules being checked with teachers. */
 const LEVEL: Record<Level, { label: string; style: string }> = {
@@ -396,7 +396,7 @@ export default function LearningPage({
   params,
 }: PageProps<"/account/children/[childId]/learning">) {
   return (
-    <Page title="What Learners knows">
+    <Page title="What Wraggies knows">
       <Suspense fallback={<p>Loading...</p>}>
         <Learning params={params} />
       </Suspense>

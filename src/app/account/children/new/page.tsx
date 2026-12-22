@@ -6,7 +6,7 @@ import { requireParent } from "@/lib/session";
 import { addChildAction } from "../actions";
 import { ChildForm } from "../ChildForm";
 
-export const metadata: Metadata = { title: "Add a child - Learners" };
+export const metadata: Metadata = { title: "Add a child - Wraggies" };
 
 async function Gate() {
   await requireParent();

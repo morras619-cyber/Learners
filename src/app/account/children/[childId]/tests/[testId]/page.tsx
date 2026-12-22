@@ -115,7 +115,7 @@ function WrittenCheck({
   );
 }
 
-export const metadata: Metadata = { title: "Practice test result - Learners" };
+export const metadata: Metadata = { title: "Practice test result - Wraggies" };
 
 async function Report({
   params,

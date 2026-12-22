@@ -15,7 +15,7 @@ const server = http.createServer((q, r) => {
   fs.createReadStream(p).pipe(r);
 }).listen(0);
 const port = server.address().port;
-const DEST = [["home", null], ["practice-centre", /^Practice Centre|^Oefensentrum/], ["exam-centre", /^Exam Centre|^Eksamensentrum/], ["homework", /^Homework Helper|^Huiswerkhulp/], ["world", /^Learners World/], ["study-plan", /^Study plan|^Studieplan/], ["clubhouse", /^My clubhouse|^My klubhuis/]];
+const DEST = [["home", null], ["practice-centre", /^Practice Centre|^Oefensentrum/], ["exam-centre", /^Exam Centre|^Eksamensentrum/], ["homework", /^Homework Helper|^Huiswerkhulp/], ["world", /^Wraggies World/], ["study-plan", /^Study plan|^Studieplan/], ["clubhouse", /^My clubhouse|^My klubhuis/]];
 
 function measure() {
   const vw = innerWidth;

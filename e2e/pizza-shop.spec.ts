@@ -1,5 +1,5 @@
 /**
- * PS3-PS7: the connected Pizza Shop on the website. A Grade 4 child opens Learners World from
+ * PS3-PS7: the connected Pizza Shop on the website. A Grade 4 child opens Wraggies World from
  * Home; the game asks the server for each order's question, the help ladder ends with the worked
  * answer, and the kitchen opens once the child has answered. The game frame cannot reach the
  * network itself; only the page around it talks to the server.

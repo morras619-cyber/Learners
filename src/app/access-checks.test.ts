@@ -43,7 +43,7 @@ const PAGE_EXCEPTIONS: Record<string, string> = {
 /** Public pages with no data at all: they must not even open the database. */
 const PUBLIC_PAGES: Record<string, string> = {
   "kids/link/page.tsx": "Stage 41: the 'I have a code' form; only fills in the box",
-  "kids/app.webmanifest/route.ts": "Stage 41: the public 'Learners Kids' app description",
+  "kids/app.webmanifest/route.ts": "Stage 41: the public 'Wraggies Kids' app description",
 };
 
 const all = files(APP);

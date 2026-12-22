@@ -14,7 +14,7 @@ import { htmlLang } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { Logo } from "@/components/kids/icons";
 
-export const metadata: Metadata = { title: "Type your PIN - Learners" };
+export const metadata: Metadata = { title: "Type your PIN - Wraggies" };
 
 async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   const { childId } = await params;

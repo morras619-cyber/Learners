@@ -9,7 +9,7 @@ import { requireParent } from "@/lib/session";
 import { resetPinAction, updateChildAction } from "../../actions";
 import { ChildForm, ResetPinForm } from "../../ChildForm";
 
-export const metadata: Metadata = { title: "Child profile - Learners" };
+export const metadata: Metadata = { title: "Child profile - Wraggies" };
 
 async function EditChild({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();

@@ -337,7 +337,7 @@ function Confetti() {
 // ---- The helper character ------------------------------------------------------------------
 
 /**
- * The Learners lion (founder, 11 December 2026): the app's mascot and the guide in the speech
+ * The Wraggies lion (founder, 11 December 2026): the app's mascot and the guide in the speech
  * bubble. A small local picture file; decorative, because the words beside it carry the meaning.
  * "head" is the head-and-shoulders crop without the thumbs-up (safe after any answer);
  * "full" is the whole lion for welcome screens.

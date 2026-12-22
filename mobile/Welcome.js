@@ -89,7 +89,7 @@ export default function Welcome({
     run(async () => {
       const game = gameTopic(await api.welcomeGame(token));
       if (!game) return setStep("tour");
-      // Maths: the Learners World game, the Pizza Shop (founder, 18 December 2026).
+      // Maths: the Wraggies World game, the Pizza Shop (founder, 18 December 2026).
       if (game.subjectCode === "MATH" && pizzaShop) return onPizzaShop(game.topicId);
       const topicId = game.topicId;
       let r;

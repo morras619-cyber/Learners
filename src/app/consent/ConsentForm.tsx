@@ -27,7 +27,7 @@ export function ConsentForm() {
           <Link href="/privacy" className="text-blue-700 underline" target="_blank">
             Privacy Notice
           </Link>{" "}
-          and agree to Learners processing my information as it describes.
+          and agree to Wraggies processing my information as it describes.
         </span>
       </label>
       <Button type="submit" disabled={pending}>

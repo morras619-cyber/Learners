@@ -20,7 +20,7 @@ import { startMemoryAction, startQuickAction } from "../../practice/actions";
 
 const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-brand-coral"];
 
-export const metadata: Metadata = { title: "Topics - Learners" };
+export const metadata: Metadata = { title: "Topics - Wraggies" };
 
 async function Topics({ params }: { params: Promise<{ code: string }> }) {
   const { learner } = await requireChild();

@@ -12,7 +12,7 @@ import { chooseOutfitAction } from "./actions";
 import { htmlLang } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 
-export const metadata: Metadata = { title: "Dress up - Learners" };
+export const metadata: Metadata = { title: "Dress up - Wraggies" };
 
 const tile = `relative flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-[22px] bg-white text-base font-bold text-[#1b2540] transition active:scale-95 ${SOFT_SHADOW}`;
 const chosenRing = "ring-brand-teal ring-[3px]";

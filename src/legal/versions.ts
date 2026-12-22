@@ -4,5 +4,5 @@
  *
  * Both documents are DRAFTS that need review by a POPIA-experienced lawyer before launch.
  */
-export const TERMS_VERSION = "terms-draft-2026-12-03";
-export const PRIVACY_NOTICE_VERSION = "privacy-notice-draft-2026-12-03";
+export const TERMS_VERSION = "terms-draft-2026-12-22";
+export const PRIVACY_NOTICE_VERSION = "privacy-notice-draft-2026-12-22";

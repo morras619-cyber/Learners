@@ -9,7 +9,7 @@ import { practiceTestsForParent } from "@/exams/practice-test";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Practice tests - Learners" };
+export const metadata: Metadata = { title: "Practice tests - Wraggies" };
 
 async function Tests({
   params,

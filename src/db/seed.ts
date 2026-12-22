@@ -233,6 +233,7 @@ export async function seedDemoFamily(db: Db, { isProduction }: { isProduction: b
       await db.user.update({ where: { id: existing.id }, data: { emailVerified: true } });
     }
     await ensureDemoPassword(db, existing.id);
+    await ensureDemoConsent(db, existing.id);
     // Demo children added in later versions (for example Anri, who learns in Afrikaans).
     const have = await db.learnerProfile.findMany({
       where: { guardianLinks: { some: { userId: existing.id } } },
@@ -348,8 +349,25 @@ export async function seedDemoAdmin(
     });
   }
   await ensureDemoPassword(db, admin.id);
+  await ensureDemoConsent(db, admin.id);
   await ensureDemoTwoFactor(db, admin.id, authSecret);
   return db.user.findUniqueOrThrow({ where: { id: admin.id } });
+}
+
+/**
+ * The made-up demo accounts agree to the CURRENT Terms and Privacy Notice, so a new version of
+ * either document does not lock them out of an existing local or preview database.
+ */
+async function ensureDemoConsent(db: Db, userId: string) {
+  for (const c of [
+    { type: "terms_of_service", documentVersion: TERMS_VERSION },
+    { type: "privacy_notice", documentVersion: PRIVACY_NOTICE_VERSION },
+  ] as const) {
+    const has = await db.consentRecord.count({
+      where: { userId, learnerProfileId: null, withdrawnAt: null, ...c },
+    });
+    if (!has) await db.consentRecord.create({ data: { userId, ...c } });
+  }
 }
 
 /** Two-step login for the demo admin, stored exactly as the login library stores it. */

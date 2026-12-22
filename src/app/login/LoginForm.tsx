@@ -75,7 +75,7 @@ export function LoginForm() {
         <p className="text-base">
           {useBackup
             ? "Type one of your saved backup codes."
-            : "Open your authenticator app and type the 6-digit code for Learners."}
+            : "Open your authenticator app and type the 6-digit code for Wraggies."}
         </p>
         <Field
           label={useBackup ? "Backup code" : "6-digit code"}
@@ -116,6 +116,12 @@ export function LoginForm() {
       <Button type="submit" disabled={busy}>
         {busy ? "Logging in..." : "Log in"}
       </Button>
+      <Link
+        href="/forgot-password"
+        className="flex min-h-12 items-center text-base text-blue-700 underline"
+      >
+        Forgot password?
+      </Link>
       <p className="text-base">
         New here?{" "}
         <Link href="/signup" className="text-blue-700 underline">

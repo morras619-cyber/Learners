@@ -117,7 +117,7 @@ describe("sign up", () => {
     ]);
     expect(await actions()).toEqual(["auth.signup", "consent.given", "consent.given"]);
     expect(memoryOutbox).toHaveLength(1);
-    expect(memoryOutbox[0].subject).toBe("Confirm your email for Learners");
+    expect(memoryOutbox[0].subject).toBe("Confirm your email for Wraggies");
   });
 
   it("never lets anyone sign up as an admin", async () => {
@@ -151,7 +151,7 @@ describe("sign up", () => {
     expect(second.status).toBe(first.status);
     expect(await db.user.count()).toBe(1);
     expect(memoryOutbox.map((m) => m.subject)).toContain(
-      "Someone tried to create a Learners account with your email",
+      "Someone tried to create a Wraggies account with your email",
     );
   });
 

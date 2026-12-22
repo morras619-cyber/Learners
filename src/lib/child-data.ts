@@ -303,7 +303,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
   });
   return {
     about:
-      "Everything Learners stores about this child. The PIN is only stored in a scrambled form " +
+      "Everything Wraggies stores about this child. The PIN is only stored in a scrambled form " +
       "that cannot be turned back into the PIN, so it is not included.",
     formatVersion: EXPORT_FORMAT_VERSION,
     exportedAt: now.toISOString(),

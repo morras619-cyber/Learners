@@ -12,7 +12,7 @@ import { getConfig } from "@/lib/config";
 import { KidsPage } from "../../KidsPage";
 import { PizzaFrame } from "./PizzaFrame";
 
-export const metadata: Metadata = { title: "Pizza Shop - Learners" };
+export const metadata: Metadata = { title: "Pizza Shop - Wraggies" };
 
 // The prepared game (scripts/prepare-pizza-preview.py). Read only when this page is opened, so
 // no other page carries its weight.
