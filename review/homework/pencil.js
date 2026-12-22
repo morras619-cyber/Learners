@@ -14,6 +14,8 @@ const strokes = {
   ],
   4: ["M13 1 L1 20 H19 M14 1 V30", "M5 1 L1 19 H19 M14 5 V30"],
   5: [
+    "M19 2 C12 0 5 3 10 17 C23 9 21 39 1 22",
+    "M17 1 Q6 1 7 17 C21 9 23 37 1 23",
     "M18 1 H4 L2 14 C20 5 26 31 8 30 L1 26",
     "M17 2 Q-1 -2 5 16 Q17 8 18 23 Q15 35 2 26",
   ],
@@ -86,10 +88,38 @@ function glyphLibrary() {
 function score(a, b) {
   return a.ink.reduce((s, k) => s + b.grid[k], 0) / a.ink.length;
 }
+// Count enclosed white regions away from the outside of the glyph.
+// Two substantial loops are necessary for an 8. An open shape can abstain.
+function loopCount({ grid }) {
+  const seen = new Uint8Array(grid.length);
+  let count = 0;
+  for (let i = 0; i < grid.length; i++) {
+    if (seen[i] || grid[i] === 0) continue;
+    const todo = [i];
+    seen[i] = 1;
+    let outer = false;
+    for (let j = 0; j < todo.length; j++) {
+      const k = todo[j],
+        x = k % side;
+      if (x === 0 || x === side - 1 || k < side || k >= grid.length - side) {
+        outer = true;
+      }
+      for (const next of [k - 1, k + 1, k - side, k + side]) {
+        if (!seen[next] && grid[next] > 0) {
+          seen[next] = 1;
+          todo.push(next);
+        }
+      }
+    }
+    if (!outer && todo.length >= 8) count++;
+  }
+  return count;
+}
 function identify(pts, ratio) {
   if (ratio > 3.6) return "−";
   if (ratio < 0.17) return "1";
   const best = {};
+  const loops = loopCount(shape(pts));
   for (const skew of [0, 0.16, -0.16]) {
     const adjusted = pts.map(([x, y]) => [x + skew * y, y]);
     let l = Infinity,
@@ -104,6 +134,14 @@ function identify(pts, ratio) {
       best[s] = Math.min(best[s] ?? Infinity, d);
     }
   }
+  if (
+    loops < 2 &&
+    best["8"] === Math.min(...Object.values(best)) &&
+    best["5"] - best["8"] < 0.7
+  )
+    return "□";
+  if (loops < 2) delete best["8"];
+  if (loops >= 2 && best["8"] < 3.3) return "8";
   const [[s, d], [, next]] = Object.entries(best).sort((a, b) => a[1] - b[1]);
   return d < 3.3 && next - d > 0.16 ? s : "□";
 }
@@ -159,12 +197,31 @@ function pencil({ pixels, w, h }, threshold = 130) {
   const median = (a) => a.sort((x, y) => x - y)[Math.floor(a.length / 2)];
   const height = median(large.map((p) => p.b - p.t));
   const cy = median(large.map((p) => (p.b + p.t) / 2));
+  // A long narrow mark at the page boundary may be a torn-up
+  // edge. Require evidence that it continues above or below the row.
+  function edge(p) {
+    const width = p.r - p.l,
+      mid = (p.l + p.r) / 2;
+    if (width > height * 0.21 || Math.min(mid, w - mid) > height * 0.65)
+      return false;
+    return parts.some(
+      (q) =>
+        q !== p &&
+        q.b - q.t > height * 0.5 &&
+        q.r - q.l < height * 0.28 &&
+        Math.abs((q.l + q.r) / 2 - mid) < height * 0.22 &&
+        (q.b < p.t || q.t > p.b) &&
+        Math.min(Math.abs(q.b - p.t), Math.abs(q.t - p.b)) < height * 0.35 &&
+        (q.b > cy + height || q.t < cy - height),
+    );
+  }
   const band = parts
     .filter(
       (p) =>
         Math.abs((p.b + p.t) / 2 - cy) < height * 0.78 &&
         p.b - p.t < height * 1.9 &&
-        p.ink.length > height * 0.23,
+        p.ink.length > height * 0.23 &&
+        !edge(p),
     )
     .sort((a, b) => a.l - b.l);
   const groups = [];
@@ -184,6 +241,13 @@ function pencil({ pixels, w, h }, threshold = 130) {
     const width = g.r - g.l,
       gh = g.b - g.t;
     if (Math.max(width, gh) < height * 0.26 || width > height * 1.6) return "□";
+    if (
+      width < gh * 0.18 &&
+      (gh > height * 1.43 ||
+        gh < height * 0.53 ||
+        Math.abs((g.b + g.t) / 2 - cy) > height * 0.42)
+    )
+      return "□";
     const points = [];
     for (const p of g.parts)
       for (const k of p.ink)

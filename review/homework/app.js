@@ -392,6 +392,65 @@ function choose() {
     button(tr("Scan a smaller area", "Lees ’n kleiner deel"), preview);
   exit();
 }
+// A single draft backs both correction modes. No guessing a phone cursor position.
+function correctionRow(symbols) {
+  edit.hidden = symbols.hidden = true;
+  const row = document.createElement("div");
+  row.className = "digits";
+  const pad = document.createElement("div");
+  pad.className = "symbols";
+  actions.append(row, pad);
+  function paint(active = -1) {
+    row.replaceChildren();
+    pad.replaceChildren();
+    pad.hidden = active < 0;
+    const value = edit.value;
+    for (let at = 0; at < value.length; at++) {
+      const ch = value[at];
+      if (/\s/.test(ch)) continue;
+      const key = button(
+        ch,
+        () => paint(active === at ? -1 : at),
+        at === active || ch === "□" ? "marked" : "",
+        row,
+      );
+      key.setAttribute("aria-pressed", String(at === active));
+      key.setAttribute("aria-label", tr("Change ", "Verander ") + ch);
+      if (at === active) key.focus({ preventScroll: true });
+    }
+    if (active < 0) return;
+    const replace = (s) => {
+      edit.value = value.slice(0, active) + s + value.slice(active + 1);
+      if (!edit.value.trim()) return keyboard();
+      paint();
+      row.querySelector("button")?.focus({ preventScroll: true });
+    };
+    const digits = "1234567890",
+      signs = "+−×÷=";
+    const choices = /[0-9□]/.test(value[active])
+      ? digits + signs
+      : signs + digits;
+    for (const s of choices) button(s, () => replace(s), "", pad);
+    button(tr("Remove", "Verwyder"), () => replace(""), "remove", pad);
+  }
+  function keyboard() {
+    row.remove();
+    pad.remove();
+    toggle.remove();
+    edit.hidden = symbols.hidden = false;
+    edit.focus();
+    $("hint").textContent = tr(
+      "Check the whole sum before confirming.",
+      "Gaan die hele som na voor jy bevestig.",
+    );
+  }
+  const toggle = button(
+    tr("Use keyboard", "Gebruik sleutelbord"),
+    keyboard,
+    "quiet",
+  );
+  paint();
+}
 function openEdit(i, keep = false) {
   selected = i;
   page(
@@ -436,10 +495,25 @@ function openEdit(i, keep = false) {
       symbols,
     );
   actions.append(symbols);
+  if (items[i]?.pencil && /^[0-9+−×÷=□\s]+$/.test(edit.value)) {
+    $("hint").textContent = tr(
+      "Tap a digit or sign to change or remove it.",
+      "Tik op ’n syfer of teken om dit te verander of te verwyder.",
+    );
+    correctionRow(symbols);
+  }
   button(
     tr("This matches my page", "Dit pas by my bladsy"),
     () => {
       if (edit.value.includes("□")) {
+        if (edit.hidden) {
+          $("hint").textContent = tr(
+            "Tap □ to fill in the missing symbol.",
+            "Tik op □ om die ontbrekende teken in te vul.",
+          );
+          actions.querySelector(".digits .marked")?.focus();
+          return;
+        }
         const at = edit.value.indexOf("□");
         edit.focus();
         edit.setSelectionRange(at, at + 1);
