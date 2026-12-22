@@ -140,15 +140,20 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
                     ? j.finishedNotYet
                     : view.extra
                       ? j.extraDone
-                      : end?.howItWent === "alone" && end.nextOn
-                        ? // The engine recorded "did it without help": say so, never "mastered".
-                          j.improvedAlone(day(end.nextOn))
-                        : notYet
-                          ? j.notYetDone
-                          : j.sittingDone,
+                      : end?.again
+                        ? // v4.5: more can happen today, after a break; never "done for today".
+                          end.howItWent === "another-way"
+                          ? j.anotherWayToday
+                          : j.carryOnToday
+                        : end?.howItWent === "alone" && end.nextOn
+                          ? // The engine recorded "did it without help": say so, never "mastered".
+                            j.improvedAlone(day(end.nextOn))
+                          : notYet
+                            ? j.notYetDone
+                            : j.sittingDone,
               // Progress, never a mark: how many the child answered in this sitting.
               ...(view.answered > 0 ? [j.answered(view.answered)] : []),
-              ...(end && !end.finished && end.nextOn && end.howItWent !== "alone"
+              ...(end && !end.finished && !end.again && end.nextOn && end.howItWent !== "alone"
                 ? [
                     end.howItWent === "another-way"
                       ? j.anotherWayOn(day(end.nextOn))

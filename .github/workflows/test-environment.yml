@@ -43,6 +43,9 @@ env:
   ALLOW_DRAFT_CONTENT: ${{ inputs.content == 'drafts' && 'true' || 'false' }}
   TEACHING_ENGINE: "true"
   RETEACH_V44: "true"
+  # Engine v4.5, teaching on the same day (founder, 22 December 2026): new journeys only; the
+  # parked D1-D3 children keep v4.4. Refused in production (src/lib/config.ts).
+  TEACHING_V45: "true"
   PIZZA_SHOP: "true"
   MAIL_TRANSPORT: memory
   DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_testenv
