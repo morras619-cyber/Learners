@@ -11,9 +11,12 @@ permanent principles, and the ones superseded since. Older detail stays in its s
   it says "summary", and "wording not located; summary" where no record of the words was found.
   Nothing here reinterprets a decision: the source wins.
 - **Category** is one of: product direction, implementation, educational content, expenditure,
-  database change, public release, rejected, deferred. An approval in one category does not
-  authorise another (directive, section 9).
-- **Status**: In force, Partly superseded, Superseded, Deferred, Open (still the founder's call).
+  database change, public release, rejected, deferred. A decision that covers two gives both
+  ("educational content; implementation"). An approval in one category does not authorise
+  another (directive, section 9).
+- **Status** is one of: In force, In force (temporary), Approved, being prepared (approved but
+  not done yet), Partly superseded, Superseded, Open (still the founder's call). A note in
+  brackets may follow, such as "(merging)".
 - Decision packs that explain options in depth stay in this folder:
   [hosting and email](hosting-and-email.md),
   [leaked-password check](leaked-password-check.md),
@@ -101,8 +104,8 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0010 · Brand: Wraggies, "Nou verstaan ek!"
 
-- Date: 23 December 2026 (as recorded in the commit) · Category: product direction ·
-  Status: In force
+- Date: 22 December 2026 (commit date; the commit message says 23 December) · Category: product
+  direction · Status: In force
 - Decision (wording not located; summary): Learners becomes Wraggies on every customer-facing
   screen, with the tagline "Nou verstaan ek!".
 - Files: commit 1e5e352; [store listing draft](../store/listing.md).
@@ -288,10 +291,12 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0033 · Reasons, co-occurring difficulties, step-back threshold, honest uncertainty
 
-- Date: 22-23 December 2026 · Category: educational content · Status: In force
+- Date: 22 December 2026 (OQ 275 says 23 December; recorded on 22 December) · Category:
+  educational content · Status: In force
 - Decision (exact): OQ 271 "approved in principle … never after every question; must not
   contaminate independent assessment"; OQ 272 "A learner may have several difficulties at once";
-  OQ 273 "keep 2 of 3 provisionally, only as readiness to resume teaching"; OQ 275 "reasons stay
+  OQ 273 "keep 2 of 3 provisionally, only as readiness to resume teaching the original skill;
+  never as mastery, confirmed prerequisite repair or resolution of a difficulty"; OQ 275 "reasons stay
   observation only … children are never penalised for honestly saying they are unsure."
 
 ### FD-0034 · Founder approval of the existing content
@@ -308,7 +313,7 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0035 · D1-D3 in the private release candidate
 
-- Date: 22 December 2026 · Category: educational content and implementation · Status: In force
+- Date: 22 December 2026 · Category: educational content; implementation · Status: In force
 - Decision (exact): "I approve D1–D3 for integration and activation in the private release
   candidate. I approve the teaching quality, but the previously requested day-one intervention and
   adaptive question-volume improvements must still be completed."
@@ -335,11 +340,14 @@ permanent principles, and the ones superseded since. Older detail stays in its s
   question bank. Record my founder approval and preserve the independent review results. Keep the
   Afrikaans first-language teacher review requirement separately recorded. Ensure the previous
   incorrect versions remain retired and cannot be presented to children."
+- Source: `docs/review/holds/life-skills-recheck-2026-12-22.md` (on branch `rc/holds` until
+  merged).
 - Files: commit 988ff51 on `rc/holds` (not yet merged). Supersedes: Life Skills part of FD-0037.
 
 ### FD-0039 · Journey checking: Build, Challenge, Correct, Verify, Integrate, Expand
 
-- Date: 23 December 2026 (as recorded) · Category: implementation · Status: In force
+- Date: 22 December 2026 (the source says 23 December; recorded on 22 December, commit
+  2c04d49) · Category: implementation · Status: In force
 - Decision (summary): new journeys are challenged by the existing reviewer agents; blocking
   defects fixed with a test; teacher review recorded, not a gate on development.
 - Source: [archived project status](../archive/project-status-history-2026-12-22.md).
@@ -349,27 +357,31 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 ### FD-0040 · Complete Production Application
 
 - Date: 22 December 2026 · Category: product direction · Status: In force
-- Decision (summary): the preview represents the release; approved features on by default in
-  production; child, accuracy, security and privacy safeguards kept; unvalidated research,
-  unreliable photo recognition and defective content stay inactive; only testing utilities,
-  fictional data and simulated dates are private-only.
-- Limitations (exact scope): does not authorise real families, public deployment, live database
+- Decision (wording not located; summary): the preview represents the release; approved
+  features on by default in production; child, accuracy, security and privacy safeguards kept;
+  unvalidated research, unreliable photo recognition and defective content stay inactive; only
+  testing utilities, fictional data and simulated dates are private-only.
+- Source: founder message of 22 December 2026; no written record of it was found on any branch.
+- Limitations (summary): does not authorise real families, public deployment, live database
   migration or spending. Implementation: production feature settings (in development).
 
 ### FD-0041 · One unified application, permanent preview, priorities 1-7
 
 - Date: 22 December 2026 · Category: product direction · Status: In force
-- Decision (summary, with exact words): one stable preview address on the existing Neon test
-  database, test family preserved, mobile on the same backend, no costs, no live customer
-  database; "a feature is not considered complete until it is integrated into that application
-  and accessible through its normal user experience."
+- Decision (summary): one stable preview address on the existing Neon test database, test
+  family preserved, mobile on the same backend, no costs, no live customer database. The
+  directive (section 2) records the rule in these words: "A completed feature must be integrated
+  into our authoritative application, appropriately verified and accessible through normal
+  application navigation."
+- Source: [directive](../founder/directives/2026-12-22-business-grade-consolidation.md),
+  sections 2 and 12; the priorities are listed in `PROJECT_STATUS.md`.
 - Priorities: 1 one app and permanent preview; 2 same-day teaching; 3 Grades 1-7 expansion;
   4 animated teaching; 5 accuracy and assessment integrity; 6 Homework Helper; 7 commercial and
   launch readiness.
 
 ### FD-0042 · Standing integration approval
 
-- Date: 22 December 2026 · Category: implementation and database change · Status: In force
+- Date: 22 December 2026 · Category: implementation; database change · Status: In force
 - Decision (exact): "Yes. As I said, I want everything under one roof now."
 - Scope: merge the verified candidate into `integration`; Claude records the preview database's
   S9 approval after a passing read-only preflight with no marking change.
@@ -389,9 +401,11 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 ### FD-0044 · One permanent app ID
 
 - Date: 22 December 2026 · Category: public release · Status: In force
-- Decision (exact): "I approve the Wraggies naming convention for our permanent app IDs … If they
-  represent the same application, prefer a consistent identifier across Android and iOS."
-- Files: `za.co.wraggies.app` on both platforms (commit 7fda971, `mobile/app.json`).
+- Decision (wording not located; summary): one app, one permanent identifier on both platforms,
+  `za.co.wraggies.app`; "Wraggies Kids" is the website's home-screen shortcut, not a separate
+  store app.
+- Source: [phone app release checklist](../mobile/release-checklist.md) item 3.
+- Files: `mobile/app.json` (commit 7fda971).
 
 ### FD-0045 · 1024 px store icon from existing artwork
 
@@ -404,6 +418,8 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 - Date: 22 December 2026 · Category: implementation · Status: In force
 - Decision (exact): "I approve adding React Native Skia at no additional cost. Enable it in the
   private test environment and integrate Astra's approved animated mascot teachers."
+- Source: `docs/design/living-mascot-integration.md`, "A1.15 on iPhone and Android with React
+  Native Skia" (on branch `rc/mascot` until merged).
 - Requirements (summary): keep the approved 3D look; smooth, no mouth glitches; no teaching
   delays; battery and memory; Android, iPhone, tablets; reduced motion; still fallback; no paid
   APIs; Expo-compatible version; no separate engine or mascot redesign.
@@ -418,7 +434,8 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0048 · No store accounts or EAS builds yet
 
-- Date: 23 December 2026 (as recorded) · Category: expenditure · Status: In force
+- Date: 22 December 2026 (the checklist says 23 December; recorded on 22 December, commit
+  0cccc59) · Category: expenditure · Status: In force
 - Decision (summary): no EAS build, store account or public release is authorised; no
   additional expenditure.
 - Source: [phone app release checklist](../mobile/release-checklist.md).
@@ -443,12 +460,14 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0052 · Default GitHub branch becomes `integration` (with conditions)
 
-- Date: 22 December 2026 · Category: implementation · Status: Approved, not yet done
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
 - Decision: "I approve making integration the default GitHub branch once it contains the
   complete, verified Wraggies application." Before the change: confirm Vercel explicitly uses
   `main` as its production branch; verify the effect on GitHub Actions, manual workflow triggers,
   pull request destinations and deployment settings; ensure no unintended public deployment or
   database modification; ensure the new homepage and founder dashboard are on `integration`.
+- How: Claude tells the founder once `integration` holds the complete verified app; the founder
+  switches it (FD-0061). The founder confirmed Vercel's production branch is `main` (FD-0062).
 - Limitations: does not authorise promotion to `main` or any deployment.
 
 ### FD-0053 · Free branch protection for `integration` and `main`
@@ -459,6 +478,10 @@ permanent principles, and the ones superseded since. Older detail stays in its s
   controlled integration process. Main must remain subject to explicit founder release approval.
   Ensure the protections also account for administrator bypass permissions and do not
   inadvertently prevent authorised development."
+- How: GitHub refused protection changes from Claude's environment, so the founder configures
+  protection and the private Project board by hand (FD-0056), following
+  [GitHub setup steps](../founder/github-setup-steps.md). The required check is
+  `required-full-ci` (FD-0057).
 
 ### FD-0054 · Repository stays public temporarily
 
@@ -469,6 +492,8 @@ permanent principles, and the ones superseded since. Older detail stays in its s
   without weakening verification, estimate the saving from the permanent preview, and assess the
   real cost and implications of going private (including branch protection and deployment
   approval safeguards). "Do not change repository visibility or incur additional expenditure."
+- Update: no self-hosted runner and no additional paid infrastructure (FD-0059).
+- Source: [CI usage and repository visibility](../release/ci-usage-and-repository-visibility.md).
 
 ### FD-0055 · Database identity must be verified, not inferred
 
@@ -476,6 +501,58 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 - Decision: "Do not assume that a Preview-only environment assignment proves database isolation.
   Verify the actual database identity before authorised changes." The founder verifies the Vercel
   environment assignments and production branch.
+
+### FD-0056 · Founder configures branch protection and the Project board
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "I will configure branch protection and create the private GitHub Project
+  board manually."
+- Source: founder message of 22 December 2026; steps in
+  [GitHub setup steps](../founder/github-setup-steps.md).
+
+### FD-0057 · Required CI checks compatible with branch protection
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision (exact): "Ensure the exact required CI checks are available and compatible with the
+  new branch protection rules."
+- Files: `.github/workflows/ci-required.yml`, check `required-full-ci`.
+
+### FD-0058 · CI efficiency improvements
+
+- Date: 22 December 2026 · Category: implementation · Status: Approved, being prepared
+- Decision (exact): "I approve the proposed CI efficiency improvements, provided none of our
+  educational, security or technical verification requirements are weakened."
+- Source: [CI usage and repository visibility](../release/ci-usage-and-repository-visibility.md),
+  section 2.
+
+### FD-0059 · Public for now; no self-hosted runner or paid infrastructure
+
+- Date: 22 December 2026 · Category: expenditure · Status: In force (temporary)
+- Decision (exact): "Keep the repository public temporarily. Do not introduce a self-hosted
+  runner or additional paid infrastructure."
+- Updates: FD-0054.
+
+### FD-0060 · No sensitive commercial information in public issues
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "Keep sensitive commercial information out of public GitHub issues."
+- Scope: the repository and its issues are public; prices and commercial terms stay off them.
+
+### FD-0061 · Founder changes the default branch when told
+
+- Date: 22 December 2026 · Category: implementation · Status: In force
+- Decision (exact): "Once integration contains the complete verified application, inform me so
+  that I can change the default branch."
+- Updates: FD-0052.
+
+### FD-0062 · Vercel settings verified by the founder
+
+- Date: 22 December 2026 · Category: database change · Status: In force
+- Decision (exact, the founder's confirmation): "Production branch: main. DATABASE_URL: Preview
+  only. DATABASE_URL_UNPOOLED: Preview only. No active production deployment." Existing Neon
+  integration: `neon-byzantine-house`.
+- Limitations: does not prove which database the preview uses; Claude verifies the database
+  identity with the read-only preflight before any authorised change (FD-0055).
 
 ## Not yet registered
 

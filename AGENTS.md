@@ -20,7 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 This is the one starting point for every development agent on Wraggies ("Nou verstaan ek!"):
 Claude, Astra and ChatGPT. Agent-specific notes live in their own files (Claude: `CLAUDE.md`).
-Where an agent file and this file disagree, this file wins unless the founder decided otherwise.
+Where AGENTS.md, CLAUDE.md or an agent file differ, the stricter rule applies.
 
 CAPS-aligned learning app for South African learners, Grades 1-7. Parents pay and monitor;
 children practise. The founder is not a developer: explain decisions in plain language, keep code
@@ -195,7 +195,8 @@ unvalidated research. Bring the founder the exact decision needed.
   [WVLL](docs/specs/wraggies-virtual-learning-laboratory.md). WVLL's proposed first phase is a
   read-only audit and research/evaluation design; begin only when asked by the founder, report and
   stop for approval. Do not treat synthetic scores as real-child efficacy, select a model in
-  advance, change protected baselines or activate experiments.
+  advance, change protected baselines or activate experiments. Existing rules and canonical
+  standards remain binding.
 - **Continuous learning and Wraggies World** (founder-endorsed, 16 December 2026): read
   [Continuous Learning Cycle and Content Engine](docs/specs/wraggies-continuous-learning-cycle.md)
   and [Wraggies World](docs/specs/wraggies-world.md) alongside WHIE, WLI and WVLL before work on

@@ -31,7 +31,10 @@ time, rounded up to the next minute.
   - 417 minutes were in runs cancelled because a newer push replaced them, which is the
     intended saving behaviour but still billed.
 
-## 2. Reductions that keep every check
+## 2. Reductions that keep every check (approved, being done)
+
+The founder approved these on 22 December 2026, provided no educational, security or technical
+verification requirement is weakened (FD-0058). They are being done now; none removes a check.
 
 | Change                                                                                                              | Expected saving                       | Verification kept?                                                                |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------- |
@@ -62,10 +65,9 @@ on GitHub's pricing and billing pages before deciding.** Prices change.
 
 Conclusion: going private on the free plan would **remove** branch protection and the protected
 database-preflight secret. Both are safeguards we rely on. Realistically, private means GitHub Pro
-plus paid Actions minutes, unless check usage drops below the included minutes. A free
-alternative would be running the checks on a computer we already own (a "self-hosted runner").
-That needs an always-on machine and its own security review; not recommended yet.
+plus paid Actions minutes, unless check usage drops below the included minutes. The founder has
+excluded a self-hosted runner and any additional paid infrastructure (FD-0059).
 
 **Decision for the founder, later:** when the reductions have been measured, choose between
-staying public for longer, GitHub Pro with a monthly Actions budget, or a self-hosted runner.
-Nothing changes until then.
+staying public for longer or GitHub Pro with a monthly Actions budget. Nothing changes until
+then.

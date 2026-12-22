@@ -33,7 +33,8 @@ the app stores without the founder's release decision.
 
 - [Learning philosophy](docs/learners-philosophy.md)
 - [Educational standards](docs/standards/educational-standards.md) (every agent reads this first)
-- [Product and educational standards charter](docs/standards/learners-product-standards.md)
+- [Product and educational standards charter](docs/standards/learners-product-standards.md) (copy;
+  canonical on branch `learners-product-standards`)
 - [Pedagogical framework](docs/standards/wraggies-pedagogical-framework.md)
 - [Teaching architecture](docs/standards/mif3-teaching-architecture.md) and
   [reteach policy](docs/specs/reteach-policy.md)

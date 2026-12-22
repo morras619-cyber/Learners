@@ -40,20 +40,26 @@ test-environment doc updates are scheduled after the current merges.
 
 ## Decisions waiting for you
 
-1. **Vercel database check.** Confirm in Vercel that `DATABASE_URL` is ticked for Preview only,
-   not Production. Read-only, from your phone:
-   [deployment safety, section 6](../deployment-safety.md).
-2. **Default branch.** Whether GitHub should open on `integration` instead of `main`. We will
-   first check that the change starts no deployment.
-3. **Repository visibility.** Whether to make the repository private (plan, Actions minutes,
-   Vercel and agent access, cost). Nothing changes without your explicit approval.
-4. **Branch deletion, later.** Old branches are tagged and archived first; deleting any needs
+1. **Branch deletion, later.** Old branches are tagged and archived first; deleting any needs
    your separate approval.
-5. **The 18 December freeze list.** Whether priorities 1-7 of 22 December replace it
+2. **The 18 December freeze list.** Whether priorities 1-7 of 22 December replace it
    (register FD-0022 and FD-0041).
 
 More, with detail: [open questions](../open-questions.md) and the
 [phone app release checklist](../mobile/release-checklist.md) (store accounts, costs).
+
+## Decided, being prepared
+
+- **Vercel and database.** You verified on 22 December: Production branch `main`;
+  `DATABASE_URL` and `DATABASE_URL_UNPOOLED` set for Preview only; no active production
+  deployment. That does not prove which database the preview uses, so Claude checks the actual
+  database identity with the read-only preflight before any authorised change (FD-0055).
+- **Default branch → `integration`** once it holds the complete verified app. Claude will tell
+  you when; you switch it (FD-0052).
+- **Branch protection and the private Project board.** You set them up by hand, following
+  [GitHub setup steps](github-setup-steps.md) (FD-0053).
+- **Repository stays public for now**, pending the cost review (FD-0054,
+  [CI usage](../release/ci-usage-and-repository-visibility.md)).
 
 ## Completed recently
 
@@ -64,6 +70,13 @@ More, with detail: [open questions](../open-questions.md) and the
 - One permanent app ID on both phones: `za.co.wraggies.app`.
 - Commercial basics: password recovery, error pages, backups, legal drafts.
 - Phone app: D1-D3 journeys, check-up reasons, icon and splash screen.
+
+## Words used here
+
+Preflight: a read-only check of the database before any change. Neon: the hosting service of the
+test database. S9 approval gate: the recorded approval a database needs before a build may change
+it. `rc/` branches: work waiting to be merged into the candidate. FD and OQ numbers: entries in
+the decision register and the open questions.
 
 ## Registers
 

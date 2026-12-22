@@ -12,10 +12,17 @@ Repeat for each branch, `integration` first:
 2. **Branch name pattern:** `integration` (then `main` the second time).
 3. Tick **Require a pull request before merging**. Untick **Require approvals**: you are the only
    human reviewer, and GitHub does not let an account approve its own pull request.
-4. Tick **Require status checks to pass before merging**. Search for and add
+4. Tick **Require status checks to pass before merging**. Search for and add exactly
    `required-full-ci`. Leave **Require branches to be up to date** unticked.
-   - If `required-full-ci` does not appear in the search, save without it. It appears once it has
-     run on a pull request. Claude will tell you when to come back and add it.
+   - `required-full-ci` is the last job of the workflow "Required full CI"
+     (`.github/workflows/ci-required.yml`). It runs on every pull request into `integration` and
+     `main`, always at the full level, and is never skipped.
+   - GitHub only offers it in the search after it has run once on a pull request. That first run
+     happens when Claude opens the first pull request from the candidate into `integration`.
+     Until then, save without it; Claude will tell you when to come back and add it.
+   - Do not require any other check name (such as `ci-result` or names starting `full / …`).
+     Those also come from push runs or from the workflow it calls, and requiring them could
+     block merges.
 5. Tick **Do not allow bypassing the above settings**. This is the administrator bypass: Claude
    works through your GitHub account, so GitHub cannot tell Claude and you apart. With this ticked,
    every change, Claude's or yours, goes through a pull request and the full checks.
@@ -43,9 +50,9 @@ Checked by Claude: no workflow runs on a schedule or depends on the default bran
 appearing for `integration`'s workflows; that is wanted. New pull requests will suggest
 `integration` as their destination; that is also wanted.
 
-Still to be confirmed by you first: Vercel → project `learners` → **Settings** → **Git** →
-**Production Branch** says `main`. Vercel keeps its own setting, so changing GitHub's default
-branch does not change what Vercel publishes. Tell Claude what it says.
+Confirmed by you on 22 December 2026: Vercel's **Production Branch** is `main` (FD-0062).
+Vercel keeps its own setting, so changing GitHub's default branch does not change what Vercel
+publishes.
 
 Then: GitHub → **Settings** → **General** → **Default branch** → switch icon → `integration` →
 **Update** → confirm.
@@ -74,7 +81,11 @@ Then: GitHub → **Settings** → **General** → **Default branch** → switch 
    - the default **Board** grouped by Status;
    - a **Table** view named `Waiting for me`, filtered `status:"Founder approval"`;
    - a **Table** view named `By workstream`, grouped by Workstream.
-7. Tell Claude the board exists. Claude then creates the parent issues: one per active workstream
+7. Do not put prices, commercial terms or other sensitive commercial information in issues: the
+   repository is public, so its issues are too (FD-0060). Keep those in the private board's draft
+   items (which only people with access to the board can see) or in private notes outside
+   GitHub.
+8. Tell Claude the board exists. Claude then creates the parent issues: one per active workstream
    and one per consolidation phase, with owner, scope, acceptance criteria and verification. They
    are added automatically. Claude keeps them current; Astra and ChatGPT work from the same
    issues.

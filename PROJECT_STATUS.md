@@ -60,8 +60,8 @@ content or in the temporary test environment, and is refused in production
 | Improvement tracker                                 | `src/learning/next/outcomes.ts`          | Experimental, locked                  |
 | Error-pattern reader, capability switches           | `src/learning/next/`                     | Inactive                              |
 | Next diagnosis engine shadow (`NEXT_ENGINE_SHADOW`) | `src/learning/next/shadow.ts`            | Test view only; refused in production |
-| MIF2 difficulty readers r1 and r2                   | `src/teaching/difficulty/`               | Frozen, simulation only               |
-| First-day diagnostic research (MIF2 r2, EI engines) | branch `wraggies-first-day-diagnostic`   | Preserved, never activated            |
+| MIF2 difficulty readers r1 and r2 (frozen code)     | `src/teaching/difficulty/` (in the app)  | Frozen, inactive, simulation only     |
+| First-day diagnostic research (EI engines)          | branch `wraggies-first-day-diagnostic`   | Branch only, never activated          |
 | MIF3 strategy library, D1-D3 review players         | `src/teaching/mif3/`, `review/teaching/` | Review only                           |
 | Teaching simulations T1, T2, v3, v4; S1 and DX      | `src/simulation/`                        | Simulation only                       |
 | Living mascot layer (`LIVING_LAYER_ON = false`)     | `mobile/livingMascot/`                   | Still poses until approved            |
@@ -69,15 +69,41 @@ content or in the temporary test environment, and is refused in production
 | Pizza Shop (`PIZZA_SHOP`)                           | `src/games/pizza/`                       | Test environment only                 |
 | Photo recognition of homework                       | none approved                            | Inactive                              |
 
+The r1/r2 code sits in the app's source tree but nothing in the app uses it. The EI engines exist
+only on their research branch.
+
+Still not approved for the app (archived status, "What is experimental" and the 10 December
+2026 checkpoint): automatic referrals, new diagnostic conclusions, and mastery or retention
+claims from the next engine or the simulations; production activation of the teaching engine;
+changes to the live Brain, database or parent reporting without a founder decision. Approved
+since: D1-D3 and engine v4.4/v4.5 teaching for the private release candidate (FD-0035) and the
+MIF1.2 Brain change (FD-0024). The teaching engine stays off in production.
+
 A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
 `src/learning/next` or the simulation imports the next engine. The preview-reset scripts of
 `learners-mobile-development` must never be restored.
 
+## Evidence rules that must not weaken
+
+- **MIF1.2:** a first try inside the teaching window (the rest of that South African day and 6
+  hours) after a lesson, hints, a journey sitting on the same skill or help earlier in the
+  session is at most "Getting it", never "Can do it alone" or "Remembers it".
+- An immediate check never counts as mastery.
+- Grade 6 fractions mix-ups without enough question forms or questions are blocked from teaching
+  journeys and keep the existing practice. On the candidate (checked 22 December 2026) that is
+  eight: the six of the archived status (STOPS_AFTER_FIRST_STEP, ANSWERS_A_DIFFERENT_QUESTION,
+  PART_TO_PART, FRACTION_UPSIDE_DOWN, EQUIV_CHANGES_ONE_PART, MIXED_CONVERSION) plus
+  PERCENT_FROM_DIGITS and PERCENT_AS_PLAIN_NUMBER (no story question yet). Worked out by
+  `mixUpBlocked` in `src/learning/packs/grade6-fractions.ts`.
+- Ideas I1-I8 and their explanations A and B (`data/diagnostics/grade6_fractions_ideas.json`)
+  are draft, awaiting teacher review.
+
 ## Protected baselines
 
 - The frozen S1 simulation (`data/simulation/frozen/`).
-- The frozen DX system: `npx tsx --tsconfig tsconfig.json scripts/review/dx-freeze.ts --check`
-  must say "Frozen system intact".
+- The frozen DX system, current freeze DX v2.3 (`data/simulation/frozen/dx-v2.3-manifest.json`):
+  `npx tsx --tsconfig tsconfig.json scripts/review/dx-freeze.ts --check` must say "Frozen system
+  intact".
 - The sealed hidden test sets (`data/simulation/hidden/`, byte-exact; never read, reformat or
   edit). Every used set needs a new set to judge a changed engine.
 - MIF2 held-out records and freezes (`data/simulation/difficulty/`, checksummed).
