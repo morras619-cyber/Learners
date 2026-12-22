@@ -136,6 +136,9 @@ describe("Grade 6 fractions pack", () => {
       "grade3-multiply-2-3-4-5",
       "grade4-add-subtract-4-digit",
       "grade5-multiply-3-by-2-digit",
+      // Term 1 batch 2 (22 December 2026).
+      "grade6-add-subtract-6-digit",
+      "grade7-percentages",
     ]);
     expect(packFor("FR6-ADDSUB")).toBe(grade6Fractions);
     expect(packFor("FR5-ADDSUB")).toBeNull();

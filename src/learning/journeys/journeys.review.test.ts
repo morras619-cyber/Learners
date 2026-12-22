@@ -1,0 +1,148 @@
+/**
+ * The fixes for the independent review of rc/journeys 8d42aac (22 December 2026), one test
+ * each, on every journey file: B1 no answer in a picture before answering; B2 no "1 oranges"
+ * or "There are 1."; B3-B5 hints and lesson words that fit every question of the kind; B6 a
+ * worked step that teaches; C3 a source document per skill; N9-N11 the content options.
+ */
+import { describe, expect, it } from "vitest";
+import { generateAny } from "@/diagnosis/registry";
+import { messagesFor } from "@/i18n";
+import { seededRng } from "@/practice/numbers";
+import { generateQuestion } from "@/practice/templates";
+import { breakSecond } from "./forms";
+import { JOURNEYS, journeyByKey } from "./load";
+import { answerInPicture } from "./validate";
+
+const FORMS = JOURNEYS.flatMap((j) => j.file.forms.map((f) => ({ j, f })));
+const ask = (form: string, seed: number, lang: "en" | "af" = "en") =>
+  generateAny(form, {}, seededRng(seed), messagesFor(lang));
+const plain = (t: string) => t.replace(/\u00a0/g, " ");
+const joined = (t: string) => t.replace(/(\d)[ \u00a0](?=\d{3})/g, "$1");
+const params = (id: string) => (id.startsWith("j-") ? {} : undefined);
+
+describe("review B1: no picture shows the answer before answering", () => {
+  it("the old template picture did (so the check can see a leak)", () => {
+    const leaks = Array.from({ length: 50 }, (_, s) =>
+      answerInPicture(
+        (() => {
+          const q = generateQuestion(
+            "add-subtract-within",
+            { max: 5, ops: ["+"] },
+            seededRng(s + 1),
+            messagesFor("en"),
+          );
+          return { ...q, answer: String(q.answer), wrong: {} } as never;
+        })(),
+      ),
+    ).filter(Boolean);
+    expect(leaks.length).toBeGreaterThan(0);
+  });
+
+  it.each(FORMS.filter(({ f }) => f.template).map(({ f }) => [f.id]))("%s", (id) => {
+    for (let seed = 1; seed <= 300; seed++)
+      for (const lang of ["en", "af"] as const) {
+        const q = generateAny(id, params(id), seededRng(seed), messagesFor(lang));
+        expect(answerInPicture(q), `${id} seed ${seed}`).toBeNull();
+      }
+  });
+});
+
+describe("review B2: no singular number with a plural word", () => {
+  const stories = FORMS.filter(
+    ({ f }) => f.template === "word-problem" || f.template === "count-objects",
+  );
+  it.each(stories.map(({ f }) => [f.id]))("%s", (id) => {
+    for (let seed = 1; seed <= 300; seed++)
+      for (const lang of ["en", "af"] as const) {
+        const q = ask(id, seed, lang);
+        expect(q.prompt).not.toMatch(/(?<![\d ]|R)1 (?!\d{3})[a-zA-Z]/);
+        expect(q.workedStep).not.toMatch(/There are 1\.|Daar is 1\./);
+      }
+  });
+});
+
+describe("review B3-B5: hints and words that fit every question", () => {
+  it("a missing-number take-away hint does not point the wrong way", () => {
+    for (const id of ["j-g1-bond5-take", "j-g2-box20-take", "j-g2-bond10-take"]) {
+      const q = ask(id, 3);
+      expect(q.hint).toBe("Try a number. Is the number sentence right?");
+      expect(ask(id, 3, "af").hint).toBe("Probeer 'n getal. Is die getallesin reg?");
+    }
+  });
+  it("the distributive check's hint describes the distributive property", () => {
+    expect(ask("j-g5-props", 1).hint).toBe("Which one multiplies each part by the same number?");
+  });
+  it("Grade 5 lesson B says 'break', as lesson A and the hints do", () => {
+    const b = journeyByKey("grade5-multiply-3-by-2-digit").file.lessons[1].screens[0];
+    expect(b.en).toMatch(/break 234 into/);
+    expect(b.af).toMatch(/breek 234 op in/);
+  });
+});
+
+describe("review B6: the Grade 5 worked step breaks the 2-digit number up", () => {
+  it("234 × 12", () => {
+    expect(plain(breakSecond("234 × 12 = □")!)).toBe(
+      "234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808",
+    );
+  });
+  it.each([["j-g5-mult"], ["j-g5-mult-check"]])("%s", (id) => {
+    for (let seed = 1; seed <= 100; seed++) {
+      const q = ask(id, seed);
+      const [a, b] = joined(q.prompt).match(/\d+/g)!.map(Number);
+      const tens = b - (b % 10);
+      if (b % 10) expect(q.workedStep).toContain(`× ${tens} + `);
+      expect(joined(q.workedStep)).toMatch(new RegExp(`= ${a * b}$`));
+    }
+  });
+});
+
+describe("review N9-N11: content options", () => {
+  it("Grade 2 adding and taking away to 20 always cross a ten", () => {
+    for (const id of ["j-g2-add20", "j-g2-sub20"])
+      for (let seed = 1; seed <= 200; seed++) {
+        const [, a, op, b] = /^(\d+) ([+−]) (\d+)/.exec(ask(id, seed).prompt)!;
+        const [x, y] = [Number(a), Number(b)];
+        expect(op === "+" ? (x % 10) + (y % 10) >= 10 : x % 10 < y % 10).toBe(true);
+      }
+  });
+  it("Grade 5 stories multiply two numbers of 10 or more", () => {
+    for (const id of ["j-g5-story", "j-g5-story-money"])
+      for (let seed = 1; seed <= 200; seed++) {
+        const s = joined(ask(id, seed).workedStep);
+        const [, a, b] = /(\d+) × (\d+) =/.exec(s)!;
+        expect(Number(a)).toBeGreaterThanOrEqual(10);
+        expect(Number(b)).toBeGreaterThanOrEqual(10);
+      }
+  });
+  it("Grade 4 place-value checks do not highlight the digit asked about", () => {
+    for (const id of ["j-g4-digit", "j-g4-expand"])
+      for (let seed = 1; seed <= 50; seed++)
+        expect(JSON.stringify(ask(id, seed).visual ?? {})).not.toMatch(/highlightPlace/);
+  });
+});
+
+describe("batch 2 (22 December 2026): review lessons applied up front", () => {
+  it("Grade 7 percentage changes are worked to the new price", () => {
+    for (const id of ["j-g7-pct-change", "j-g7-pct-problems"])
+      for (let seed = 1; seed <= 200; seed++)
+        for (const lang of ["en", "af"] as const) {
+          const q = ask(id, seed, lang);
+          const change = !/^(What|Wat) is/.test(q.prompt);
+          expect(/[+−] [\d ]+ = [\d ]+\.$/.test(plain(q.workedStep)), q.prompt).toBe(change);
+        }
+  });
+  it("the earlier skills of Grades 1, 3, 4 and 5 have lessons A and B, so a step back exists", () => {
+    for (const key of [
+      "grade1-add-subtract-to-5",
+      "grade3-multiply-2-3-4-5",
+      "grade4-add-subtract-4-digit",
+      "grade5-multiply-3-by-2-digit",
+      "grade6-add-subtract-6-digit",
+      "grade7-percentages",
+    ]) {
+      const j = journeyByKey(key);
+      const target = j.file.skills.find((s) => s.kind === "target")!.code;
+      expect(j.pack.earlierSkill(target), key).not.toBeNull();
+    }
+  });
+});

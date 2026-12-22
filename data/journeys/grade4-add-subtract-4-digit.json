@@ -12,9 +12,10 @@
   "source": {
     "document": "2026 Annual Teaching Plans: English Mathematics: Grade 4",
     "year": "2026 ATP",
-    "file": "docs/sources/2026_ATP_Mathematics_Grade_4.pdf"
+    "file": "docs/sources/2026_ATP_Mathematics_Grade_4.pdf",
+    "labelNote": "The 2026 ATP itself (DBE Circular S19 of 2025, p.2); the curriculum version label is '2026 ATP'."
   },
-  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 4 Term 1 'Whole numbers: addition and subtraction' (2026 ATP Grade 4, Term 1, p.1: 'Addition and subtraction of whole numbers of at least 4-digits'; 'Use any two techniques ... Building up and breaking down numbers'), with the place value of 4-digit numbers (p.1) as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. Numbers are 4-digit (1 000 to 9 999); a sum of two can reach 19 998. No question points to a mix-up (decision 268). The earlier skill has no lessons yet, so there is no step back. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 4 Term 1 'Whole numbers: addition and subtraction' (2026 ATP Grade 4, Term 1, p.1: 'Addition and subtraction of whole numbers of at least 4-digits'; 'Use any two techniques ... Building up and breaking down numbers'), with the place value of 4-digit numbers (p.1) as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. Numbers are 4-digit (1 000 to 9 999); a sum of two can reach 19 998. No question points to a mix-up (decision 268). The earlier skill (place value) has its own lessons A and B, so the journey can step back to it. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
   "skills": [
     {
       "code": "ADD4-4DIGIT",
@@ -75,8 +76,8 @@
         "max": 9999
       },
       "hint": {
-        "en": "Line up the places. Start with the ones.",
-        "af": "Maak die plekke reg onder mekaar. Begin by die ene."
+        "en": "Write ones under ones. Start with the ones.",
+        "af": "Skryf ene onder ene. Begin by die ene."
       }
     },
     {
@@ -90,8 +91,8 @@
         "max": 9999
       },
       "hint": {
-        "en": "Line up the places. Start with the ones.",
-        "af": "Maak die plekke reg onder mekaar. Begin by die ene."
+        "en": "Write ones under ones. Start with the ones.",
+        "af": "Skryf ene onder ene. Begin by die ene."
       }
     },
     {
@@ -121,8 +122,8 @@
         "max": 9999
       },
       "hint": {
-        "en": "Use the opposite operation to find the box.",
-        "af": "Gebruik die teenoorgestelde bewerking om die blokkie te kry."
+        "en": "Use the inverse operation to find the missing number.",
+        "af": "Gebruik die omgekeerde bewerking om die ontbrekende getal te kry."
       }
     },
     {
@@ -154,8 +155,8 @@
         "money": true
       },
       "hint": {
-        "en": "Rand are whole numbers here: add or subtract them.",
-        "af": "Rand is hier heelgetalle: tel hulle op of trek hulle af."
+        "en": "Do you add or subtract? Write the number sentence.",
+        "af": "Tel jy op of trek jy af? Skryf die getallesin."
       }
     },
     {
@@ -171,7 +172,8 @@
       "hint": {
         "en": "Which place is the digit in?",
         "af": "In watter plek is die syfer?"
-      }
+      },
+      "picture": "plain"
     },
     {
       "id": "j-g4-expand",
@@ -187,7 +189,8 @@
       "hint": {
         "en": "Thousands + hundreds + tens + ones.",
         "af": "Duisende + honderde + tiene + ene."
-      }
+      },
+      "picture": "plain"
     },
     {
       "id": "j-g4-compare",
@@ -218,8 +221,8 @@
         "count": 4
       },
       "hint": {
-        "en": "Look at the biggest place first.",
-        "af": "Kyk eers na die grootste plek."
+        "en": "Look at the thousands first.",
+        "af": "Kyk eers na die duisende."
       }
     }
   ],
@@ -241,7 +244,11 @@
     "5 342 − 2 000",
     "3 342 − 100",
     "3 242 − 70",
-    "3 172 − 5"
+    "3 172 − 5",
+    "5 × 1 000",
+    "8 × 100",
+    "5 000 + 800 + 40 + 6",
+    "5 × 1 000 + 8 × 100 + 4 × 10 + 6"
   ],
   "lessons": [
     {
@@ -251,18 +258,8 @@
       "strategy": "work column by column from the ones, carrying (or exchanging) a ten when a column is 10 or more (or too small)",
       "screens": [
         {
-          "en": "Write the numbers in columns: ones under ones, tens under tens.",
-          "af": "Skryf die getalle in kolomme: ene onder ene, tiene onder tiene.",
-          "picture": {
-            "kind": "columns",
-            "a": 2456,
-            "b": 1378,
-            "op": "+"
-          }
-        },
-        {
-          "en": "Work out 2 456 + 1 378. Start with the ones column.",
-          "af": "Bereken 2 456 + 1 378. Begin by die ene-kolom.",
+          "en": "Work out 2 456 + 1 378. Write ones under ones, tens under tens.",
+          "af": "Bereken 2 456 + 1 378. Skryf ene onder ene, tiene onder tiene.",
           "picture": {
             "kind": "columns",
             "a": 2456,
@@ -291,8 +288,18 @@
           }
         },
         {
-          "en": "Hundreds: 4 + 3 + 1 = 8. Write 8. Thousands: 2 + 1 = 3. Write 3.",
-          "af": "Honderde: 4 + 3 + 1 = 8. Skryf 8. Duisende: 2 + 1 = 3. Skryf 3.",
+          "en": "Hundreds: 4 + 3 + 1 = 8. Write 8.",
+          "af": "Honderde: 4 + 3 + 1 = 8. Skryf 8.",
+          "picture": {
+            "kind": "columns",
+            "a": 2456,
+            "b": 1378,
+            "op": "+"
+          }
+        },
+        {
+          "en": "Thousands: 2 + 1 = 3. Write 3.",
+          "af": "Duisende: 2 + 1 = 3. Skryf 3.",
           "picture": {
             "kind": "columns",
             "a": 2456,
@@ -341,8 +348,18 @@
           }
         },
         {
-          "en": "Hundreds: 3 became 2, and 2 − 1 = 1. Thousands: 5 − 2 = 3.",
-          "af": "Honderde: 3 het 2 geword, en 2 − 1 = 1. Duisende: 5 − 2 = 3.",
+          "en": "Hundreds: 3 became 2, and 2 − 1 = 1.",
+          "af": "Honderde: 3 het 2 geword, en 2 − 1 = 1.",
+          "picture": {
+            "kind": "columns",
+            "a": 5342,
+            "b": 2175,
+            "op": "−"
+          }
+        },
+        {
+          "en": "Thousands: 5 − 2 = 3.",
+          "af": "Duisende: 5 − 2 = 3.",
           "picture": {
             "kind": "columns",
             "a": 5342,
@@ -457,6 +474,210 @@
           }
         }
       ]
+    },
+    {
+      "skill": "PV4-PLACE",
+      "explanation": 1,
+      "representation": "a place-value chart with one place marked at a time",
+      "strategy": "read each digit from its column: the column says what the digit is worth",
+      "screens": [
+        {
+          "en": "Look at 3 725 in the place-value chart.",
+          "af": "Kyk na 3 725 in die plekwaardekaart.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3725]
+          }
+        },
+        {
+          "en": "In 3 725, the 3 is in the thousands place, so it is worth 3 000.",
+          "af": "In 3 725 is die 3 in die duisende-plek, dus is dit 3 000 werd.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3725],
+            "highlightPlace": 3
+          }
+        },
+        {
+          "en": "In 3 725, the 7 is in the hundreds place, so it is worth 700.",
+          "af": "In 3 725 is die 7 in die honderde-plek, dus is dit 700 werd.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3725],
+            "highlightPlace": 2
+          }
+        },
+        {
+          "en": "In 3 725, the 2 is in the tens place (20) and the 5 in the ones place (5).",
+          "af": "In 3 725 is die 2 in die tiene-plek (20) en die 5 in die ene-plek (5).",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3725],
+            "highlightPlace": 1
+          }
+        },
+        {
+          "en": "So 3 725 = 3 000 + 700 + 20 + 5.",
+          "af": "Dus 3 725 = 3 000 + 700 + 20 + 5.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3725]
+          }
+        },
+        {
+          "en": "To compare 5 846 and 5 864, look at the thousands first, then the hundreds, then the tens.",
+          "af": "Om 5 846 en 5 864 te vergelyk, kyk eers na die duisende, dan die honderde, dan die tiene.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [5846, 5864]
+          }
+        },
+        {
+          "en": "The tens differ: 4 tens is less than 6 tens, so 5 846 is less than 5 864.",
+          "af": "Die tiene verskil: 4 tiene is minder as 6 tiene, dus is 5 846 minder as 5 864.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [5846, 5864],
+            "highlightPlace": 1
+          }
+        }
+      ]
+    },
+    {
+      "skill": "PV4-PLACE",
+      "explanation": 2,
+      "representation": "a table of each digit times its place value",
+      "strategy": "multiply each digit by its place value (1 000, 100, 10, 1) and add the parts to build the number",
+      "screens": [
+        {
+          "en": "Another way: 5 × 1 000 + 8 × 100 + 4 × 10 + 6 = 5 846. Each digit is multiplied by its place value.",
+          "af": "Nog 'n manier: 5 × 1 000 + 8 × 100 + 4 × 10 + 6 = 5 846. Elke syfer word met sy plekwaarde vermenigvuldig.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["5 × 1 000", null],
+              ["+", "+"],
+              ["8 × 100", null],
+              ["+", "+"],
+              ["4 × 10", null],
+              ["+", "+"],
+              ["6", null]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 × 1 000", null],
+              ["+", "+"],
+              ["8 × 100", null],
+              ["+", "+"],
+              ["4 × 10", null],
+              ["+", "+"],
+              ["6", null]
+            ]
+          }
+        },
+        {
+          "en": "5 × 1 000 = 5 000 and 8 × 100 = 800.",
+          "af": "5 × 1 000 = 5 000 en 8 × 100 = 800.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["5 × 1 000", "5 000"],
+              ["+", "+"],
+              ["8 × 100", "800"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 × 1 000", "5 000"],
+              ["+", "+"],
+              ["8 × 100", "800"]
+            ]
+          }
+        },
+        {
+          "en": "4 × 10 = 40, and 6 ones are 6.",
+          "af": "4 × 10 = 40, en 6 ene is 6.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["4 × 10", "40"],
+              ["+", "+"],
+              ["6", "6"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["4 × 10", "40"],
+              ["+", "+"],
+              ["6", "6"]
+            ]
+          }
+        },
+        {
+          "en": "Add the parts: 5 000 + 800 + 40 + 6 = 5 846.",
+          "af": "Tel die dele bymekaar: 5 000 + 800 + 40 + 6 = 5 846.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["5 × 1 000", "5 000"],
+              ["+", "+"],
+              ["8 × 100", "800"],
+              ["+", "+"],
+              ["4 × 10", "40"],
+              ["+", "+"],
+              ["6", "6"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 × 1 000", "5 000"],
+              ["+", "+"],
+              ["8 × 100", "800"],
+              ["+", "+"],
+              ["4 × 10", "40"],
+              ["+", "+"],
+              ["6", "6"]
+            ]
+          }
+        },
+        {
+          "en": "So the 8 in 5 846 is worth 8 × 100 = 800.",
+          "af": "Dus is die 8 in 5 846 8 × 100 = 800 werd.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [["8 × 100", "800"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [["8 × 100", "800"]]
+          }
+        }
+      ]
     }
   ],
   "teacherReview": [
@@ -464,6 +685,8 @@
     "Lesson B subtracts one part at a time from the first number (5 342 − 2 000 − 100 − 70 − 5). The ATP lists 'building up and breaking down numbers' and 'using a number line': is this the right second technique?",
     "Story questions may use small numbers (the word-problem template draws totals from 3 to 9 999). Should Grade 4 stories always use 4-digit numbers?",
     "First-language reviewer to confirm all Afrikaans (the 2026 ATP for Grade 4 is in English; Afrikaans terms follow the app's existing catalogues).",
-    "Missing-number questions with 4-digit numbers (□ + 1 378 = 3 834) are filed under 'Addition and subtraction of whole numbers of at least 4-digits' (p.1). The app's question-template file links 'Solve and complete number sentences' (G4-T1-02-02) to numbers to 100 only, so they are not filed there. Right?"
+    "Missing-number questions with 4-digit numbers (□ + 1 378 = 3 834) are filed under 'Addition and subtraction of whole numbers of at least 4-digits' (p.1). The app's question-template file links 'Solve and complete number sentences' (G4-T1-02-02) to numbers to 100 only, so they are not filed there. Right?",
+    "The column picture shows the two numbers only: no carried or exchanged digits and no answer row (review H4, a graphics item).",
+    "Earlier-skill lessons (place value, added 22 December 2026): A a place-value chart with a marked place and comparing from the biggest place, B each digit times its place value in a table. Right for Grade 4?"
   ]
 }

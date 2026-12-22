@@ -1,0 +1,685 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade6-add-subtract-6-digit",
+    "label": "Grade 6 adding and subtracting 5- and 6-digit numbers, skill gaps only (DRAFT, for teacher review)",
+    "grades": [6],
+    "poolVersion": "j6-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G6-T1-02",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 6",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_6.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'. Whether the retention covers Intermediate Phase Mathematics is open (open question 285)."
+  },
+  "note": "DRAFT, for teacher review (Term 1 batch 2, data-driven journey, 22 December 2026). One skill gap from Grade 6 Term 1 'Whole numbers: addition and subtraction' (2023/24 ATP Grade 6, Term 1, p.1: 'Addition and subtraction of whole numbers with at least 5-digit and 6-digit numbers'; techniques include 'Adding, subtracting in columns' and 'Rounding off and compensating'), with the place value of whole numbers (p.1) as the earlier skill, which has its own lessons A and B. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). The measurement story kind is tagged for transfer: the journey's teaching and checks never use it. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "skills": [
+    {
+      "code": "ADD6-6DIGIT",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Adding and subtracting 5- and 6-digit numbers",
+      "description": "Adds and subtracts whole numbers with 5 and 6 digits (348 275 + 216 413, 685 432 − 241 815) in columns or by rounding off and compensating, and solves money and measurement problems with them.",
+      "childName": "Add and subtract very big numbers",
+      "childNameAf": "Tel baie groot getalle op en trek af",
+      "objectiveCodes": ["G6-T1-02-01", "G6-T1-02-02", "G6-T1-02-05", "G6-T1-02-03"],
+      "earlier": ["PV6-PLACE"],
+      "learnAfter": [],
+      "workOnNext": "Adding and subtracting 6-digit numbers: write ones under ones and work from the ones, carrying or exchanging; or round one number to a friendly number and adjust.",
+      "tryTogether": "Use two big numbers from a news report or a price list (for example a car's price). Add them in columns, then check by rounding one number and adjusting.",
+      "source": {
+        "page": 1,
+        "quote": "Addition and subtraction of whole numbers with at least 5-digit and 6-digit numbers"
+      },
+      "range": {
+        "max": 1999998,
+        "basis": "2023/24 ATP Grade 6 Term 1 p.1: 'Addition and subtraction of whole numbers with at least 5-digit and 6-digit numbers': two 6-digit numbers add to at most 1 999 998."
+      },
+      "transfer": [
+        {
+          "form": "j-g6-measure",
+          "note": "A measurement problem (lengths, masses, capacities with units), a new application of the same calculation that the journey's teaching and checks never use (ATP p.1 'Measurement contexts')."
+        }
+      ]
+    },
+    {
+      "code": "PV6-PLACE",
+      "kind": "earlier",
+      "gradeLabel": "Grade 6 (place value, Term 1)",
+      "name": "Place value in 6-digit numbers",
+      "description": "Knows the value of each digit in a 6-digit number (the 5 in 507 386 is 500 000), writes a number as the sum of its place values, and compares and orders big numbers.",
+      "childName": "Place value to 999 999",
+      "childNameAf": "Plekwaarde tot 999 999",
+      "objectiveCodes": ["G6-T1-01-03", "G6-T1-01-01"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Place value: in 507 386 the 5 is 500 000, the 0 means no ten thousands, the 7 is 7 000, the 3 is 300, the 8 is 80 and the 6 is 6.",
+      "tryTogether": "Find a 6-digit number (a population, a car's price). Say what each digit is worth, then write it as hundred thousands + ten thousands + ... + ones.",
+      "source": {
+        "page": 1,
+        "quote": "Recognize the place value of digits in whole numbers to at least 9-digit numbers"
+      },
+      "range": {
+        "max": 999999,
+        "basis": "2023/24 ATP Grade 6 Term 1 p.1: place value 'to at least 9-digit numbers'; this journey keeps to 6 digits, the numbers its target skill uses."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g6-add",
+      "skill": "ADD6-6DIGIT",
+      "category": "procedural",
+      "objectiveCode": "G6-T1-02-01",
+      "template": "add",
+      "params": {
+        "min": 10000,
+        "max": 999999
+      },
+      "hint": {
+        "en": "Write ones under ones. Start with the ones.",
+        "af": "Skryf ene onder ene. Begin by die ene."
+      }
+    },
+    {
+      "id": "j-g6-sub",
+      "skill": "ADD6-6DIGIT",
+      "category": "procedural",
+      "objectiveCode": "G6-T1-02-01",
+      "template": "subtract",
+      "params": {
+        "min": 10000,
+        "max": 999999
+      },
+      "hint": {
+        "en": "Write ones under ones. Start with the ones.",
+        "af": "Skryf ene onder ene. Begin by die ene."
+      }
+    },
+    {
+      "id": "j-g6-story-money",
+      "skill": "ADD6-6DIGIT",
+      "category": "application",
+      "objectiveCode": "G6-T1-02-05",
+      "template": "word-problem",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 999999,
+        "money": true
+      },
+      "hint": {
+        "en": "Do you add or subtract? Write the number sentence.",
+        "af": "Tel jy op of trek jy af? Skryf die getallesin."
+      }
+    },
+    {
+      "id": "j-g6-mixed",
+      "skill": "ADD6-6DIGIT",
+      "category": "procedural",
+      "objectiveCode": "G6-T1-02-02",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 999999,
+        "ops": ["+", "−"]
+      },
+      "hint": {
+        "en": "Use columns, or round one number and adjust.",
+        "af": "Gebruik kolomme, of rond een getal af en pas aan."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g6-box",
+      "skill": "ADD6-6DIGIT",
+      "category": "conceptual",
+      "objectiveCode": "G6-T1-02-01",
+      "template": "missing-number",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 999999
+      },
+      "hint": {
+        "en": "Use the inverse operation to find the missing number.",
+        "af": "Gebruik die omgekeerde bewerking om die ontbrekende getal te kry."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g6-props",
+      "skill": "ADD6-6DIGIT",
+      "category": "conceptual",
+      "objectiveCode": "G6-T1-02-03",
+      "template": "number-properties",
+      "params": {
+        "laws": ["commutative", "associative"],
+        "max": 999
+      },
+      "hint": {
+        "en": "Which one has the same numbers in a different order or grouping?",
+        "af": "Watter een het dieselfde getalle in 'n ander volgorde of groepering?"
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g6-story-check",
+      "skill": "ADD6-6DIGIT",
+      "category": "application",
+      "objectiveCode": "G6-T1-02-05",
+      "template": "word-problem",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 999999,
+        "money": true
+      },
+      "hint": {
+        "en": "Do you add or subtract? Write the number sentence.",
+        "af": "Tel jy op of trek jy af? Skryf die getallesin."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g6-measure",
+      "skill": "ADD6-6DIGIT",
+      "category": "application",
+      "objectiveCode": "G6-T1-02-05",
+      "template": "measure-story",
+      "params": {
+        "kinds": ["length", "mass", "capacity"],
+        "ops": ["+", "−"],
+        "max": 99999
+      },
+      "hint": {
+        "en": "Same unit? Add or subtract, then write the unit.",
+        "af": "Dieselfde eenheid? Tel op of trek af, en skryf die eenheid."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g6-digit",
+      "skill": "PV6-PLACE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T1-01-03",
+      "template": "place-value",
+      "params": {
+        "min": 100000,
+        "max": 999999
+      },
+      "hint": {
+        "en": "Which place is the digit in? What is that place worth?",
+        "af": "In watter plek is die syfer? Wat is daardie plek werd?"
+      },
+      "picture": "plain"
+    },
+    {
+      "id": "j-g6-expand",
+      "skill": "PV6-PLACE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T1-01-03",
+      "template": "expand-number",
+      "params": {
+        "min": 100000,
+        "max": 999999
+      },
+      "hint": {
+        "en": "Write the value of each digit, then add them.",
+        "af": "Skryf die waarde van elke syfer, en tel hulle dan bymekaar."
+      },
+      "use": "recheck",
+      "picture": "plain"
+    },
+    {
+      "id": "j-g6-compare",
+      "skill": "PV6-PLACE",
+      "category": "procedural",
+      "objectiveCode": "G6-T1-01-01",
+      "template": "compare-symbol",
+      "params": {
+        "min": 100000,
+        "max": 999999
+      },
+      "hint": {
+        "en": "Compare from the biggest place.",
+        "af": "Vergelyk van die grootste plek af."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g6-order",
+      "skill": "PV6-PLACE",
+      "category": "procedural",
+      "objectiveCode": "G6-T1-01-01",
+      "template": "order-numbers",
+      "params": {
+        "min": 100000,
+        "max": 999999,
+        "count": 4
+      },
+      "hint": {
+        "en": "Compare from the biggest place.",
+        "af": "Vergelyk van die grootste plek af."
+      },
+      "use": "recheck"
+    }
+  ],
+  "lessonExamples": [
+    "7 + 1",
+    "2 + 4",
+    "8 + 6",
+    "4 + 1 + 1",
+    "3 + 2",
+    "348 275 + 216 413",
+    "12 − 5",
+    "2 − 1",
+    "14 − 8",
+    "4 − 1",
+    "8 − 4",
+    "6 − 2",
+    "685 432 − 241 815",
+    "348 275 + 200 000",
+    "548 275 − 2",
+    "348 275 + 199 998",
+    "685 432 − 300 000",
+    "385 432 + 5",
+    "685 432 − 299 995",
+    "5 × 100 000 + 4 × 1 000 + 3 × 10",
+    "5 × 100 000",
+    "4 × 1 000",
+    "3 × 10",
+    "500 000 + 4 000 + 30"
+  ],
+  "lessons": [
+    {
+      "skill": "ADD6-6DIGIT",
+      "explanation": 1,
+      "representation": "the numbers written in columns, as on paper",
+      "strategy": "work column by column from the ones, carrying a ten (adding) or exchanging one (subtracting) when needed",
+      "screens": [
+        {
+          "en": "Work out 348 275 + 216 413. Write the numbers in columns, ones under ones.",
+          "af": "Bereken 348 275 + 216 413. Skryf die getalle in kolomme, ene onder ene.",
+          "picture": {
+            "kind": "columns",
+            "a": 348275,
+            "b": 216413,
+            "op": "+"
+          }
+        },
+        {
+          "en": "Add the ones, tens and hundreds: 5 + 3 = 8, 7 + 1 = 8 and 2 + 4 = 6.",
+          "af": "Tel die ene, tiene en honderde: 5 + 3 = 8, 7 + 1 = 8 en 2 + 4 = 6.",
+          "picture": {
+            "kind": "columns",
+            "a": 348275,
+            "b": 216413,
+            "op": "+"
+          }
+        },
+        {
+          "en": "Thousands: 8 + 6 = 14. Write 4 and carry 1 to the ten thousands.",
+          "af": "Duisende: 8 + 6 = 14. Skryf 4 en dra 1 oor na die tienduisende.",
+          "picture": {
+            "kind": "columns",
+            "a": 348275,
+            "b": 216413,
+            "op": "+"
+          }
+        },
+        {
+          "en": "Ten thousands: 4 + 1 + 1 = 6.",
+          "af": "Tienduisende: 4 + 1 + 1 = 6.",
+          "picture": {
+            "kind": "columns",
+            "a": 348275,
+            "b": 216413,
+            "op": "+"
+          }
+        },
+        {
+          "en": "Hundred thousands: 3 + 2 = 5.",
+          "af": "Honderdduisende: 3 + 2 = 5.",
+          "picture": {
+            "kind": "columns",
+            "a": 348275,
+            "b": 216413,
+            "op": "+"
+          }
+        },
+        {
+          "en": "So 348 275 + 216 413 = 564 688.",
+          "af": "Dus 348 275 + 216 413 = 564 688.",
+          "picture": {
+            "kind": "columns",
+            "a": 348275,
+            "b": 216413,
+            "op": "+"
+          }
+        },
+        {
+          "en": "Now subtract in columns: 685 432 − 241 815.",
+          "af": "Trek nou in kolomme af: 685 432 − 241 815.",
+          "picture": {
+            "kind": "columns",
+            "a": 685432,
+            "b": 241815,
+            "op": "−"
+          }
+        },
+        {
+          "en": "Ones: 2 is less than 5. Exchange 1 ten for 10 ones: 12 − 5 = 7.",
+          "af": "Ene: 2 is minder as 5. Ruil 1 tien vir 10 ene: 12 − 5 = 7.",
+          "picture": {
+            "kind": "columns",
+            "a": 685432,
+            "b": 241815,
+            "op": "−"
+          }
+        },
+        {
+          "en": "Tens: 3 tens became 2, and 2 − 1 = 1.",
+          "af": "Tiene: 3 tiene het 2 geword, en 2 − 1 = 1.",
+          "picture": {
+            "kind": "columns",
+            "a": 685432,
+            "b": 241815,
+            "op": "−"
+          }
+        },
+        {
+          "en": "Hundreds: 4 is less than 8. Exchange 1 thousand: 14 − 8 = 6.",
+          "af": "Honderde: 4 is minder as 8. Ruil 1 duisend: 14 − 8 = 6.",
+          "picture": {
+            "kind": "columns",
+            "a": 685432,
+            "b": 241815,
+            "op": "−"
+          }
+        },
+        {
+          "en": "Thousands: 5 became 4, and 4 − 1 = 3.",
+          "af": "Duisende: 5 het 4 geword, en 4 − 1 = 3.",
+          "picture": {
+            "kind": "columns",
+            "a": 685432,
+            "b": 241815,
+            "op": "−"
+          }
+        },
+        {
+          "en": "Then 8 − 4 = 4 and 6 − 2 = 4. So 685 432 − 241 815 = 443 617.",
+          "af": "Dan 8 − 4 = 4 en 6 − 2 = 4. Dus 685 432 − 241 815 = 443 617.",
+          "picture": {
+            "kind": "columns",
+            "a": 685432,
+            "b": 241815,
+            "op": "−"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD6-6DIGIT",
+      "explanation": 2,
+      "representation": "place-value charts of the numbers and a friendly round number",
+      "strategy": "round off and compensate: change one number to a friendly round number, calculate, then adjust by the amount you changed it",
+      "screens": [
+        {
+          "en": "Another way for 348 275 + 199 998: 199 998 is 2 less than 200 000.",
+          "af": "Nog 'n manier vir 348 275 + 199 998: 199 998 is 2 minder as 200 000.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [348275, 199998, 200000]
+          }
+        },
+        {
+          "en": "Add the friendly number: 348 275 + 200 000 = 548 275.",
+          "af": "Tel die maklike getal by: 348 275 + 200 000 = 548 275.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [348275, 200000, 548275]
+          }
+        },
+        {
+          "en": "We added 2 too many, so take 2 away: 548 275 − 2 = 548 273.",
+          "af": "Ons het 2 te veel bygetel, dus trek 2 af: 548 275 − 2 = 548 273.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [548275, 548273]
+          }
+        },
+        {
+          "en": "So 348 275 + 199 998 = 548 273.",
+          "af": "Dus 348 275 + 199 998 = 548 273.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [548273]
+          }
+        },
+        {
+          "en": "Subtract the same way: 685 432 − 299 995. 299 995 is 5 less than 300 000.",
+          "af": "Trek op dieselfde manier af: 685 432 − 299 995. 299 995 is 5 minder as 300 000.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [685432, 299995, 300000]
+          }
+        },
+        {
+          "en": "Take away the friendly number: 685 432 − 300 000 = 385 432.",
+          "af": "Trek die maklike getal af: 685 432 − 300 000 = 385 432.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [685432, 300000, 385432]
+          }
+        },
+        {
+          "en": "We took away 5 too many, so add 5 back: 385 432 + 5 = 385 437.",
+          "af": "Ons het 5 te veel afgetrek, dus tel 5 terug: 385 432 + 5 = 385 437.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [385432, 385437]
+          }
+        },
+        {
+          "en": "So 685 432 − 299 995 = 385 437.",
+          "af": "Dus 685 432 − 299 995 = 385 437.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [385437]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "PV6-PLACE",
+      "explanation": 1,
+      "representation": "a place-value chart with one place marked at a time",
+      "strategy": "read each digit from its column: the column says what the digit is worth; a 0 holds an empty place",
+      "screens": [
+        {
+          "en": "Look at 507 386 in the place-value chart.",
+          "af": "Kyk na 507 386 in die plekwaardekaart.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [507386]
+          }
+        },
+        {
+          "en": "In 507 386, the 5 is in the hundred thousands place: it is worth 500 000.",
+          "af": "In 507 386 is die 5 in die honderdduisende-plek: dit is 500 000 werd.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [507386],
+            "highlightPlace": 5
+          }
+        },
+        {
+          "en": "In 507 386, the 0 shows that there are no ten thousands.",
+          "af": "In 507 386 wys die 0 dat daar geen tienduisende is nie.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [507386],
+            "highlightPlace": 4
+          }
+        },
+        {
+          "en": "In 507 386, the 7 is in the thousands place: it is worth 7 000.",
+          "af": "In 507 386 is die 7 in die duisende-plek: dit is 7 000 werd.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [507386],
+            "highlightPlace": 3
+          }
+        },
+        {
+          "en": "In 507 386, the 3 is worth 300, the 8 is worth 80 and the 6 is worth 6.",
+          "af": "In 507 386 is die 3 300 werd, die 8 80 werd en die 6 6 werd.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [507386]
+          }
+        },
+        {
+          "en": "So 507 386 = 500 000 + 7 000 + 300 + 80 + 6.",
+          "af": "Dus 507 386 = 500 000 + 7 000 + 300 + 80 + 6.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [507386]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "PV6-PLACE",
+      "explanation": 2,
+      "representation": "a table of each digit times its place value",
+      "strategy": "multiply each digit by its place value and add the parts to build the number; compare two numbers from the biggest place",
+      "screens": [
+        {
+          "en": "Another way: 5 × 100 000 + 4 × 1 000 + 3 × 10 = 504 030.",
+          "af": "Nog 'n manier: 5 × 100 000 + 4 × 1 000 + 3 × 10 = 504 030.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["5 × 100 000", null],
+              ["+", "+"],
+              ["4 × 1 000", null],
+              ["+", "+"],
+              ["3 × 10", null]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 × 100 000", null],
+              ["+", "+"],
+              ["4 × 1 000", null],
+              ["+", "+"],
+              ["3 × 10", null]
+            ]
+          }
+        },
+        {
+          "en": "5 × 100 000 = 500 000 and 4 × 1 000 = 4 000.",
+          "af": "5 × 100 000 = 500 000 en 4 × 1 000 = 4 000.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["5 × 100 000", "500 000"],
+              ["+", "+"],
+              ["4 × 1 000", "4 000"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 × 100 000", "500 000"],
+              ["+", "+"],
+              ["4 × 1 000", "4 000"]
+            ]
+          }
+        },
+        {
+          "en": "3 × 10 = 30. The zeros in 504 030 hold the empty places.",
+          "af": "3 × 10 = 30. Die nulle in 504 030 hou die leë plekke.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [["3 × 10", "30"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [["3 × 10", "30"]]
+          }
+        },
+        {
+          "en": "Add the parts: 500 000 + 4 000 + 30 = 504 030.",
+          "af": "Tel die dele bymekaar: 500 000 + 4 000 + 30 = 504 030.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["5 × 100 000", "500 000"],
+              ["+", "+"],
+              ["4 × 1 000", "4 000"],
+              ["+", "+"],
+              ["3 × 10", "30"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 × 100 000", "500 000"],
+              ["+", "+"],
+              ["4 × 1 000", "4 000"],
+              ["+", "+"],
+              ["3 × 10", "30"]
+            ]
+          }
+        },
+        {
+          "en": "To compare 504 030 and 540 030, start at the biggest place. Both have 5 hundred thousands.",
+          "af": "Om 504 030 en 540 030 te vergelyk, begin by die grootste plek. Albei het 5 honderdduisende.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [504030, 540030],
+            "highlightPlace": 5
+          }
+        },
+        {
+          "en": "Ten thousands: 0 is less than 4, so 504 030 is less than 540 030.",
+          "af": "Tienduisende: 0 is minder as 4, dus is 504 030 minder as 540 030.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [504030, 540030],
+            "highlightPlace": 4
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson B (round off and compensate) uses numbers close to a round number (199 998, 299 995). Most questions are not that close: is it still a fair second way, or should B be building up and breaking down numbers (also listed in the ATP)?",
+    "Story questions draw totals from 3 to 999 999, so a few are small. Should Grade 6 stories always use 5- or 6-digit numbers?",
+    "The place-value earlier skill keeps to 6-digit numbers, though the ATP says 'to at least 9-digit numbers'. Right for a step back?",
+    "The 2023/24 Grade 6 ATP is cited; whether it applies in 2026 for Intermediate Phase Mathematics is open question 285.",
+    "First-language reviewer to confirm all Afrikaans (KABV terms: 'dra oor', 'ruil', 'omgekeerde bewerking', 'afrond en kompenseer').",
+    "Measurement stories come from the existing template with the journey's large numbers, so some contexts are unrealistic (a 3 103 kg bag of rice). Keep the transfer kind, or limit it to lengths in metres?"
+  ]
+}

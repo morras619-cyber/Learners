@@ -99,5 +99,19 @@ describe("the journey validator", () => {
       expect(p).toMatch(/quote is not the objective's words/);
       expect(checkCurriculum(journeyByKey(KEY), [map])).toEqual([]);
     });
+    it("a skill from another grade's ATP cites that grade's document (review C3)", async () => {
+      const maps = await Promise.all(
+        ["grade2_maths_2023-24", "grade3_maths_2023-24"].map((f) =>
+          readTopicMap(`data/curriculum/${f}_atp_topic_map.xlsx`),
+        ),
+      );
+      const g3 = journeyByKey("grade3-multiply-2-3-4-5");
+      expect(checkCurriculum(g3, maps)).toEqual([]);
+      const j = structuredClone(g3.file) as JourneyFile;
+      delete j.skills[1].source.document;
+      expect(checkCurriculum(loadJourney(j), maps).join("\n")).toMatch(
+        /REP3-ADD: quote is in "2023\/24 Annual Teaching Plans: Mathematics: Grade 2"/,
+      );
+    });
   });
 });
