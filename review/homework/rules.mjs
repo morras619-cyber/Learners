@@ -8,15 +8,13 @@ export function segment(tsv) {
     if (f[0] !== "5" || !f[11]?.trim()) continue;
     const key = f.slice(1, 5).join(".");
     if (!lines.has(key)) lines.set(key, []);
-    lines
-      .get(key)
-      .push({
-        x: +f[6],
-        w: +f[8],
-        h: +f[9],
-        low: +f[10] < 75,
-        s: f[11].trim(),
-      });
+    lines.get(key).push({
+      x: +f[6],
+      w: +f[8],
+      h: +f[9],
+      low: +f[10] < 75,
+      s: f[11].trim(),
+    });
   }
   const items = [];
   for (const line of lines.values()) {
@@ -36,7 +34,8 @@ export function segment(tsv) {
   const result = [];
   for (let i = 0; i < items.length; i++) {
     const first = items[i];
-    let text = first.text, low = first.low;
+    let text = first.text,
+      low = first.low;
     if (!interpret(text) && /[a-z]{2}/i.test(text)) {
       for (let j = i + 1; j < Math.min(items.length, i + 3); j++) {
         const next = items[j];
@@ -57,11 +56,12 @@ export function segment(tsv) {
 // Recognition, task eligibility and learner confirmation are separate.
 export function reviewable(lines) {
   const numbered = lines.some(({ text }) => /^\d{1,3}\.\s/.test(text));
-  const accepted = lines.filter(({ text }) =>
-    !(numbered && /^\d{1,3}\.\d/.test(text)) && interpret(text)
+  const accepted = lines.filter(
+    ({ text }) => !(numbered && /^\d{1,3}\.\d/.test(text)) && interpret(text),
   );
   // A single accidental calculation in a badly garbled page is unsafe.
-  if (accepted.every(x => x.low) && accepted.length * 2 < lines.length) return [];
+  if (accepted.every((x) => x.low) && accepted.length * 2 < lines.length)
+    return [];
   return accepted;
 }
 export function interpret(raw) {
@@ -81,6 +81,16 @@ export function interpret(raw) {
     .replace(/^(?:calculate|bereken|what is|wat is|work out)\s*:?\s+/, "")
     .replace(/\s*(?:=\s*(?:\?|_+)?|\?)$/, "")
     .trim();
+  // Classify only. Preserve operation order, with no solution or grade inference.
+  if (/^\d{1,7}(?:\s*[+−\-×x*÷]\s*\d{1,7}){2,7}$/.test(clean)) {
+    const inputs = clean.match(/\d+/g);
+    const operators = clean
+      .match(/[+−\-×x*÷]/g)
+      .map((op) => ({ x: "×", "*": "×", "-": "−" })[op] || op);
+    if (operators.some((op, i) => op === "÷" && /^0+$/.test(inputs[i + 1])))
+      return null;
+    return { type: "chain", inputs, operators };
+  }
   const match = clean.match(
     /^(\d{1,7}(?:[.,]\d{1,4}|\s*\/\s*\d{1,4})?)\s*([+−\-×x*÷]|of|van)\s*(\d{1,7}(?:[.,]\d{1,4}|\s*\/\s*\d{1,4})?)$/,
   );

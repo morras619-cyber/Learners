@@ -39,7 +39,8 @@ function clearAll() {
   $("paper").textContent = "";
   list.replaceChildren();
 }
-let expiry, skipped = false;
+let expiry,
+  skipped = false;
 function expire() {
   clearTimeout(expiry);
   if (stage !== "home") expiry = setTimeout(reset, 10 * 60 * 1000);
@@ -105,8 +106,8 @@ function reset() {
     "home",
     tr("Homework Helper", "Huiswerkhulp"),
     tr(
-      "Show me a page of printed maths.",
-      "Wys vir my ’n bladsy gedrukte wiskunde.",
+      "Show me printed maths or one handwritten sum.",
+      "Wys vir my gedrukte wiskunde of een handgeskrewe som.",
     ),
     tr(
       "Private preview · Use a practice page without names. Photos stay on this device.",
@@ -224,14 +225,15 @@ function preview() {
     "preview",
     tr("Check your photo", "Gaan jou foto na"),
     tr(
-      "Drag around a printed maths question. For handwriting, type it below.",
-      "Sleep om ’n gedrukte wiskundevraag. Tik handgeskrewe vrae hieronder.",
+      "For handwriting, drag around one sum. Include every sign.",
+      "Sleep om een handgeskrewe som. Sluit elke teken in.",
     ),
   );
   canvas.hidden = false;
   canvas.style.touchAction = "none";
   draw();
-  button(tr("Read questions", "Lees vrae"), scan, "gold");
+  button(tr("Read printed maths", "Lees gedrukte wiskunde"), scan, "gold");
+  button(tr("Read handwriting", "Lees handskrif"), readPencil);
   const row = document.createElement("div");
   row.className = "row";
   actions.append(row);
@@ -276,6 +278,30 @@ function prepare() {
   ctx.drawImage(original, x, y, width, height, 24, 24, w - 48, h - 48);
   const rgba = ctx.getImageData(0, 0, w, h).data;
   return { ...normalize(rgba, w, h), lang: af ? "afr" : "eng" };
+}
+function readPencil() {
+  const id = job;
+  page("busy", tr("Checking the strokes…", "Ek kyk na die skrif…"), "");
+  exit();
+  setTimeout(() => {
+    if (id !== job) return;
+    try {
+      const sample = prepare();
+      const text = pencil(sample) || pencil(sample, 190);
+      if (crop) {
+        canvas.width = Math.round(crop[2]);
+        canvas.height = Math.round(crop[3]);
+        ctx.drawImage(original, ...crop, 0, 0, canvas.width, canvas.height);
+      } else draw();
+      items = [];
+      skipped = false;
+      if (!text) return unclear();
+      items = [{ text, low: true, pencil: true }];
+      openEdit(0);
+    } catch {
+      failure();
+    }
+  }, 40);
 }
 function scan() {
   const id = job;
@@ -324,13 +350,14 @@ function unclear() {
     "unclear",
     tr("Let’s try one question", "Kom ons probeer een vraag"),
     tr(
-      "I couldn’t find a clear printed maths question. If it’s handwritten, type it here.",
-      "Ek kon nie ’n duidelike gedrukte wiskundevraag kry nie. Tik dit hier as dit met die hand geskryf is.",
+      "I couldn’t read this reliably. Crop one sum or type it here.",
+      "Ek kon dit nie goed lees nie. Knip een som uit of tik dit hier.",
     ),
   );
   canvas.hidden = false;
   canvas.style.touchAction = "auto";
   button(tr("Type from photo", "Tik vanaf foto"), () => openEdit(-1), "gold");
+  button(tr("Read handwriting", "Lees handskrif"), readPencil);
   button(tr("Crop one question", "Knip een vraag uit"), preview);
   button(tr("Retake photo", "Neem weer ’n foto"), () => $("camera").click());
   exit();
@@ -343,10 +370,12 @@ function choose() {
       "Choose a line to check or fix it.",
       "Kies ’n reël om dit na te gaan of reg te maak.",
     ),
-    skipped ? tr(
-      "Some lines were unclear or unsupported. You can type a missing question.",
-      "Party reëls was onduidelik of word nog nie ondersteun nie. Jy kan ’n vraag bytik.",
-    ) : "",
+    skipped
+      ? tr(
+          "Some lines were unclear or unsupported. You can type a missing question.",
+          "Party reëls was onduidelik of word nog nie ondersteun nie. Jy kan ’n vraag bytik.",
+        )
+      : "",
   );
   list.hidden = false;
   list.replaceChildren();
@@ -373,6 +402,17 @@ function openEdit(i, keep = false) {
       "Maak foute reg. Hou net een vraag.",
     ),
   );
+  if (items[i]?.pencil) {
+    $("hint").textContent = items[i].text.includes("□")
+      ? tr(
+          "Replace each □ and check every sign.",
+          "Vervang elke □ en gaan elke teken na.",
+        )
+      : tr(
+          "Compare every digit and sign with your photo.",
+          "Vergelyk elke syfer en teken met jou foto.",
+        );
+  }
   canvas.hidden = !original;
   canvas.style.touchAction = "auto";
   edit.hidden = false;
@@ -399,6 +439,12 @@ function openEdit(i, keep = false) {
   button(
     tr("This matches my page", "Dit pas by my bladsy"),
     () => {
+      if (edit.value.includes("□")) {
+        const at = edit.value.indexOf("□");
+        edit.focus();
+        edit.setSelectionRange(at, at + 1);
+        return;
+      }
       if (!edit.value.trim()) {
         edit.focus();
         return;
@@ -409,11 +455,13 @@ function openEdit(i, keep = false) {
     },
     "gold",
   );
-  if (items.length) button(tr("Other questions", "Ander vrae"), choose);
+  if (items[i]?.pencil) button(tr("Crop again", "Knip weer uit"), preview);
+  else if (items.length) button(tr("Other questions", "Ander vrae"), choose);
   else if (original) button(tr("Back to photo", "Terug na foto"), preview);
   exit();
 }
 const labels = {
+  chain: ["Several operations", "Verskillende bewerkings"],
   add: ["Addition", "Optelling"],
   sub: ["Subtraction", "Aftrekking"],
   mul: ["Multiplication", "Vermenigvuldiging"],

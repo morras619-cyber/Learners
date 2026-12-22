@@ -43,6 +43,8 @@ let html = text("index.html")
     () =>
       text("rules.mjs").replaceAll("export function", "function") +
       "\n" +
+      text("pencil.js") +
+      "\n" +
       text("preprocess.js") +
       "\n" +
       text("app.js"),
