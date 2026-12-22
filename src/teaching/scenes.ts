@@ -60,10 +60,13 @@ export type SceneState = {
   done: boolean;
 };
 
-/** Scenes are shown only where the teaching engine runs, and drafts only where drafts may be. */
+/**
+ * Scenes are shown wherever the teaching engine runs, production included (founder directive,
+ * 22 December 2026). Which scenes is decided by approval status: `released` below shows approved
+ * scenes everywhere and draft scenes only where drafts may be.
+ */
 export function scenesAvailable(): boolean {
-  const c = getConfig();
-  return c.teachingEngine && c.allowDraftContent;
+  return getConfig().teachingEngine;
 }
 
 const released = (l: SceneLesson) => l.reviewStatus === "approved" || getConfig().allowDraftContent;

@@ -406,11 +406,14 @@ describe("phone practice: whose session it is", () => {
     expect(await db.attempt.count({ where: { practiceSessionId: id } })).toBe(0);
   });
 
-  it("is switched off in production", async () => {
+  it("works in production too (founder directive, 22 December 2026: one application)", async () => {
     const { token } = await phoneChild(4);
     state.production = true;
     try {
-      expect((await startRoute(post(token, { topicId: multiplicationId }))).status).toBe(404);
+      expect((await startRoute(post(token, { topicId: multiplicationId }))).status).toBe(201);
+      expect((await startRoute(post("x".repeat(43), { topicId: multiplicationId }))).status).toBe(
+        401,
+      );
     } finally {
       state.production = false;
     }

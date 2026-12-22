@@ -14,6 +14,7 @@ import {
   currentFrame,
   moveScene,
   sceneFor,
+  scenesAvailable,
   startScene,
   type SceneState,
 } from "./scenes";
@@ -110,8 +111,12 @@ describe("teaching scenes delivered by the server", () => {
     expect(anotherSceneFor("FR6-COMPARE", "WHOLE_NUMBER_THINKING", all)).toBeNull();
   });
 
-  it("nothing is delivered where draft content is not allowed (real learners)", () => {
+  it("where drafts are not allowed, only approved scenes are delivered (none approved yet)", () => {
     withEnv({ ALLOW_DRAFT_CONTENT: "false", TEACHING_ENGINE: "true" });
+    // One application (founder directive, 22 December 2026): scenes run wherever the engine
+    // runs; approval status alone decides which ones a child sees.
+    expect(scenesAvailable()).toBe(true);
+    expect(allScenes().some((l) => l.reviewStatus === "approved")).toBe(false);
     expect(sceneFor("FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS")).toBeNull();
     expect(anotherSceneFor("FR6-COMPARE", "WHOLE_NUMBER_THINKING", [])).toBeNull();
     const state = startScene(allScenes()[0], "lesson");

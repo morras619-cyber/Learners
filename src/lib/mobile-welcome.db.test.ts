@@ -228,7 +228,7 @@ describe("the child's welcome", () => {
     });
   });
 
-  it("needs a signed-in child and is closed in production", async () => {
+  it("needs a signed-in child, and works in production too (one application)", async () => {
     expect((await welcomeRoute(new Request(URL_))).status).toBe(401);
     expect((await picksRoute(new Request(URL_, { method: "POST" }))).status).toBe(401);
     const kid = await phoneChild();
@@ -239,6 +239,7 @@ describe("the child's welcome", () => {
       await gameRoute(get(kid.token)),
       await doneRoute(post(kid.token)),
     ])
-      expect(res.status).toBe(404);
+      expect(res.status).not.toBe(401);
+    expect((await welcomeRoute(get("x".repeat(43)))).status).toBe(401);
   });
 });

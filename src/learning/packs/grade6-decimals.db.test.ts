@@ -144,10 +144,11 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     expect(mix.error?.message).toMatch(/skill gaps only/);
   });
 
-  it("is refused without RETEACH_V44, without draft content, and in production", async () => {
+  it("is refused with RETEACH_V44 off, without draft content, and drafts in production", async () => {
     const { learner } = await makeChild("b@example.com", "Ben");
     await gapCheckup(learner.id);
-    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true" });
+    // RETEACH_V44 is on by default (founder directive, 22 December 2026); "false" is the kill switch.
+    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true", RETEACH_V44: "false" });
     expect((await journeyStartCheck(db, learner.id, SKILL, null)).error).toBeInstanceOf(
       EngineOffError,
     );
@@ -155,10 +156,13 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     expect((await journeyStartCheck(db, learner.id, SKILL, null)).error).toBeInstanceOf(
       EngineOffError,
     );
-    // Production: the app refuses to start with any of the switches a D2 journey needs.
-    for (const on of ["TEACHING_ENGINE", "ALLOW_DRAFT_CONTENT", "RETEACH_V44"] as const) {
+    // Production: drafts stay refused; the engine switches are allowed (one application,
+    // founder directive, 22 December 2026).
+    set({ APP_ENV: "production", ALLOW_DRAFT_CONTENT: "true" });
+    expect(() => getConfig()).toThrow(/ALLOW_DRAFT_CONTENT/);
+    for (const on of ["TEACHING_ENGINE", "RETEACH_V44"] as const) {
       set({ APP_ENV: "production", [on]: "true" });
-      expect(() => getConfig(), on).toThrow(new RegExp(on));
+      expect(() => getConfig(), on).not.toThrow(new RegExp(on));
     }
     expect(await db.skillJourney.count()).toBe(0);
   });

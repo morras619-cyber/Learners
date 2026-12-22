@@ -9,6 +9,12 @@
  *  - In production, ALLOW_DRAFT_CONTENT=true makes the app refuse to start,
  *    unless ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND=yes is also set.
  *  - In production, the example AUTH_SECRET and non-https APP_URL are rejected.
+ *
+ * One application (founder directive, 22 December 2026): approved, finished features are ON by
+ * default in every environment, production included. Their switches stay only as operational
+ * kill switches (set to "false" to turn one off). Which content a child sees is decided by its
+ * approval status, never by a feature switch. Only genuine safeguards are refused in production:
+ * draft content, the research shadow engine, test-only utilities and in-memory email.
  */
 import { z } from "zod";
 
@@ -56,34 +62,39 @@ export type AppConfig = {
   nextEngineShadow: boolean;
   /**
    * The shared teaching engine (src/learning/engine) as the decision-maker for skills that have
-   * a subject pack (today Grade 6 fractions only). Founder, 10 December 2026: on in development
-   * and preview, OFF in production; switching it on in production needs separate approval, so
-   * the app refuses to start with it true there.
+   * a subject pack. On by default everywhere, production included (founder directive,
+   * 22 December 2026); TEACHING_ENGINE=false is a kill switch.
    */
   teachingEngine: boolean;
   /**
    * Early help (src/learning/early-help.ts): a different teaching scene after three unsuccessful
-   * teaching sittings. Founder, 19 December 2026: a proposal under evaluation. On by default in
-   * development, test and preview, never in production (the app refuses to start with it true).
+   * teaching sittings. On by default everywhere, production included (founder directive,
+   * 22 December 2026); EARLY_HELP=false is a kill switch.
    */
   earlyHelp: boolean;
   /**
-   * The connected Pizza Shop game (phone route and website page). Founder, 18 December 2026:
-   * built for the test environment; OFF unless PIZZA_SHOP=true, and refused in production. Off by
-   * default so a hosted preview, whose database has no game tables, never offers it.
+   * The connected Pizza Shop game (phone route and website page). On by default everywhere,
+   * production included (founder directive, 22 December 2026); PIZZA_SHOP=false is a kill
+   * switch. Its game tables must exist: a database without the Pizza Shop migration must apply
+   * it first (docs/release/production-readiness.md) or set PIZZA_SHOP=false.
    */
   pizzaShop: boolean;
   /**
-   * Engine v4.4, the one reteaching policy (founder decisions 268-270, 22 December 2026;
-   * docs/specs/reteach-policy.md), for NEW teaching journeys, including skill-gap journeys
-   * without a confirmed mix-up. Not approved for real learners: only where draft content is
-   * allowed, or in the private release candidate (the temporary test environment,
-   * TEST_ENVIRONMENT=temporary, founder decision 22 December 2026: "I approve D1–D3 for
-   * integration and activation in the private release candidate"); OFF unless RETEACH_V44=true
-   * (so journeys and tests that expect v4.3 keep it), and refused in production. Journeys keep
-   * the rules they started with.
+   * Engine v4.4, the one reteaching policy (founder decisions 268-270; docs/specs/reteach-policy.md),
+   * for NEW teaching journeys, including skill-gap journeys without a confirmed mix-up. On by
+   * default everywhere, production included (founder directive, 22 December 2026); RETEACH_V44=false
+   * is a kill switch. It does not decide which content a child sees: that is the content's
+   * approval status. Journeys keep the rules they started with.
    */
   reteachV44: boolean;
+  /**
+   * Engine v4.5, teaching on the same day (founder, 22 December 2026; src/learning/engine/
+   * same-day-rules.ts on rc/brain): v4.4 plus same-skill check-up follow-ups, a journey the day a
+   * difficulty is observed, guided practice and another way on the same day, for NEW journeys.
+   * On by default everywhere, production included (founder directive, 22 December 2026);
+   * TEACHING_V45=false is a kill switch. Not tied to draft content or the test environment.
+   */
+  teachingV45: boolean;
   /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
@@ -133,6 +144,7 @@ const envSchema = z.object({
   EARLY_HELP: booleanString.optional(),
   PIZZA_SHOP: booleanString.optional(),
   RETEACH_V44: booleanString.optional(),
+  TEACHING_V45: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -215,34 +227,10 @@ export function parseConfig(env: Env): AppConfig {
         "production yet; it may only run in development, test and preview with made-up data.",
     );
   }
-  if (isProduction && e.TEACHING_ENGINE) {
-    problems.push(
-      "TEACHING_ENGINE is true in production. The shared teaching engine is approved for " +
-        "development and preview only; production needs the founder's separate approval.",
-    );
-  }
-  if (isProduction && e.EARLY_HELP) {
-    problems.push(
-      "EARLY_HELP is true in production. Early help is a proposal under evaluation; production " +
-        "needs the founder's separate approval.",
-    );
-  }
-  if (isProduction && e.RETEACH_V44) {
-    problems.push(
-      "RETEACH_V44 is true in production. Engine v4.4 is approved for the private release " +
-        "candidate only, not for real learners; production needs the founder's separate approval.",
-    );
-  }
   if (e.TEST_ENVIRONMENT && (isProduction || e.VERCEL || e.VERCEL_ENV)) {
     problems.push(
       "TEST_ENVIRONMENT=temporary in production or on Vercel. The preview's \"pretend a day has " +
         'passed" control is for the temporary test environment only.',
-    );
-  }
-  if (isProduction && e.PIZZA_SHOP) {
-    problems.push(
-      "PIZZA_SHOP is true in production. The Pizza Shop is approved for the test environment " +
-        "only; production needs the founder's separate approval.",
     );
   }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
@@ -282,15 +270,12 @@ export function parseConfig(env: Env): AppConfig {
           }
         : null,
     nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? !isProduction,
-    teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
-    earlyHelp: !isProduction && (e.EARLY_HELP ?? true),
-    pizzaShop: !isProduction && (e.PIZZA_SHOP ?? false),
-    // The private release candidate (founder, 22 December 2026) runs with drafts off, so the
-    // temporary test environment may use v4.4 too; never production.
-    reteachV44:
-      !isProduction &&
-      (allowDraftContent || e.TEST_ENVIRONMENT === "temporary") &&
-      (e.RETEACH_V44 ?? false),
+    // Approved features: on unless switched off (founder directive, 22 December 2026).
+    teachingEngine: e.TEACHING_ENGINE ?? true,
+    earlyHelp: e.EARLY_HELP ?? true,
+    pizzaShop: e.PIZZA_SHOP ?? true,
+    reteachV44: e.RETEACH_V44 ?? true,
+    teachingV45: e.TEACHING_V45 ?? true,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

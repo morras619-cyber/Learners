@@ -55,6 +55,10 @@ test("build profiles: development, preview and production; no secrets or account
   assert.equal(eas.build.production.env.EXPO_PUBLIC_PREVIEW_TOOLS, "0");
   assert.equal(eas.build.preview.env.EXPO_PUBLIC_PREVIEW_TOOLS, "0");
   assert.equal(eas.build.production.distribution, "store");
+  // One application (founder directive, 22 December 2026): the Pizza Shop is in every build,
+  // store builds included; the server's PIZZA_SHOP switch remains the kill switch.
+  for (const profile of ["development", "preview", "production"])
+    assert.equal(eas.build[profile].env.EXPO_PUBLIC_PIZZA_SHOP, "1", profile);
 });
 
 test("the large unused source pictures stay out of the app bundle", () => {

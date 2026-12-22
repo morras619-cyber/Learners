@@ -479,30 +479,16 @@ describe("phone check-ups", () => {
     expect(rows.map((r) => r.plan)).toEqual([{ explanation: 1 }]);
   });
 
-  it("every Priority 2 route is closed in production", async () => {
+  it("Priority 2 routes work in production too (founder directive, 22 December 2026)", async () => {
+    // One application: no production-only 404. A signed-in child still needs a real token.
     const kid = await phoneChild();
     const skill = await fractions();
     state.production = true;
     state.engine = true;
-    const id = skill.id;
-    const replies = [
-      await stepsRoute(get(kid.token), tp(skill.topicId)),
-      await stepRoute(post(kid.token, { skillId: id, kind: "lesson" }), tp(skill.topicId)),
-      await checkupStart(post(kid.token, { topicId: skill.topicId })),
-      await checkupView(get(kid.token), sp(id)),
-      await checkupAnswer(post(kid.token, { index: 0, answer: "1" }), sp(id)),
-      await checkupHelp(post(kid.token, { index: 0, step: "again", gaveUp: true }), sp(id)),
-      await lessonRoute(get(kid.token), kp(id)),
-      await lessonDone(post(kid.token, { explanation: 1 }), kp(id)),
-      await journeyStart(post(kid.token, { skillId: id })),
-      await journeyExtra(post(kid.token, { skillId: id })),
-      await journeyView(get(kid.token), sp(id)),
-      await journeyAnswer(post(kid.token, { index: 0, answer: "1" }), sp(id)),
-      await journeyHelp(post(kid.token, { index: 0, step: "again", gaveUp: true }), sp(id)),
-      await journeyLesson(post(kid.token, { explanation: 1 }), sp(id)),
-    ];
-    expect(replies.map((r) => r.status)).toEqual(replies.map(() => 404));
-    expect(await db.practiceSession.count({ where: { learnerProfileId: kid.childId } })).toBe(0);
+    expect((await stepsRoute(get(kid.token), tp(skill.topicId))).status).toBe(200);
+    expect((await checkupStart(post(kid.token, { topicId: skill.topicId }))).status).toBe(201);
+    expect(await db.practiceSession.count({ where: { learnerProfileId: kid.childId } })).toBe(1);
+    expect((await stepsRoute(get("x".repeat(43)), tp(skill.topicId))).status).toBe(401);
   });
 
   it("Afrikaans children get Afrikaans names; drafts off offers nothing", async () => {
@@ -841,13 +827,15 @@ describe("phone 'Start learning' button (GET next)", () => {
     expect(c.next).toMatchObject({ kind: "checkup", why: "discover" });
   });
 
-  it("needs a signed-in child, offers nothing with drafts off, and is closed in production", async () => {
+  it("needs a signed-in child, offers nothing with drafts off, also in production", async () => {
     expect((await nextRoute(new Request(URL_))).status).toBe(401);
     const kid = await phoneChild();
     state.allowDraft = false;
     const off = await (await nextRoute(get(kid.token))).json();
     expect(off).toMatchObject({ next: { kind: "none" }, skillName: null, showsDraft: false });
     state.production = true;
-    expect((await nextRoute(get(kid.token))).status).toBe(404);
+    const prod = await (await nextRoute(get(kid.token))).json();
+    expect(prod).toMatchObject({ next: { kind: "none" }, showsDraft: false });
+    expect((await nextRoute(new Request(URL_))).status).toBe(401);
   });
 });

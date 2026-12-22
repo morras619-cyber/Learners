@@ -160,36 +160,76 @@ describe("parseConfig: NEXT_ENGINE_SHADOW (founder, 10 December 2026: on for tes
   });
 });
 
-describe("parseConfig: TEACHING_ENGINE (founder approval, 10 December 2026)", () => {
-  it("is on in development, test and preview, and off in production", () => {
-    expect(parseConfig({ ...base, APP_ENV: "development" }).teachingEngine).toBe(true);
-    expect(parseConfig({ ...base, APP_ENV: "test" }).teachingEngine).toBe(true);
-    const preview = { ...base, APP_URL: "https://learners-git-branch.vercel.app" };
-    expect(parseConfig({ ...preview, VERCEL_ENV: "preview" }).teachingEngine).toBe(true);
-    expect(parseConfig({ ...preview, APP_ENV: "preview" }).teachingEngine).toBe(true);
-    expect(parseConfig(prod).teachingEngine).toBe(false);
+describe("parseConfig: approved features are on everywhere (founder directive, 22 December 2026)", () => {
+  const preview = {
+    ...base,
+    APP_URL: "https://learners-git-branch.vercel.app",
+    APP_ENV: "preview",
+  };
+  const flags = [
+    ["TEACHING_ENGINE", "teachingEngine"],
+    ["EARLY_HELP", "earlyHelp"],
+    ["PIZZA_SHOP", "pizzaShop"],
+    ["RETEACH_V44", "reteachV44"],
+    ["TEACHING_V45", "teachingV45"],
+  ] as const;
+
+  it.each(flags)("%s is on by default in development, test, preview and production", (_, key) => {
+    expect(parseConfig({ ...base, APP_ENV: "development" })[key]).toBe(true);
+    expect(parseConfig({ ...base, APP_ENV: "test" })[key]).toBe(true);
+    expect(parseConfig(preview)[key]).toBe(true);
+    expect(parseConfig(prod)[key]).toBe(true);
   });
 
-  it("can be switched off outside production", () => {
-    expect(
-      parseConfig({ ...base, APP_ENV: "development", TEACHING_ENGINE: "false" }).teachingEngine,
-    ).toBe(false);
+  it.each(flags)("%s=true is accepted in production (no refusal)", (name, key) => {
+    expect(parseConfig({ ...prod, [name]: "true" })[key]).toBe(true);
   });
 
-  it("refuses to start in production with it on, with or without any override", () => {
-    expect(() => parseConfig({ ...prod, TEACHING_ENGINE: "true" })).toThrow(/separate approval/);
-    expect(() =>
-      parseConfig({ ...prod, TEACHING_ENGINE: "true", [DRAFT_OVERRIDE_VAR]: "yes" }),
-    ).toThrow(ConfigError);
-    expect(parseConfig({ ...prod, TEACHING_ENGINE: "false" }).teachingEngine).toBe(false);
+  it.each(flags)("%s=false is a kill switch in every environment", (name, key) => {
+    expect(parseConfig({ ...base, [name]: "false" })[key]).toBe(false);
+    expect(parseConfig({ ...prod, [name]: "false" })[key]).toBe(false);
+  });
+
+  it("v4.4 and v4.5 do not depend on draft content or the test environment", () => {
+    for (const key of ["reteachV44", "teachingV45"] as const) {
+      expect(parseConfig({ ...base, ALLOW_DRAFT_CONTENT: "false" })[key]).toBe(true);
+      expect(parseConfig({ ...prod, ALLOW_DRAFT_CONTENT: "false" })[key]).toBe(true);
+      expect(parseConfig({ ...base, TEST_ENVIRONMENT: "temporary" })[key]).toBe(true);
+    }
+  });
+
+  it("turning features on in production never lets drafts or the shadow engine in", () => {
+    const allOn = { ...prod, TEACHING_ENGINE: "true", RETEACH_V44: "true", PIZZA_SHOP: "true" };
+    expect(parseConfig(allOn).allowDraftContent).toBe(false);
+    expect(parseConfig(allOn).nextEngineShadow).toBe(false);
+    expect(() => parseConfig({ ...allOn, ALLOW_DRAFT_CONTENT: "true" })).toThrow(
+      /nobody has approved/,
+    );
+    expect(() => parseConfig({ ...allOn, NEXT_ENGINE_SHADOW: "true" })).toThrow(/not approved/);
   });
 });
 
-describe("parseConfig: PIZZA_SHOP (founder, 18 December 2026: test environment only)", () => {
-  it("is off unless switched on, and never on in production", () => {
-    expect(parseConfig({ ...base, APP_ENV: "development" }).pizzaShop).toBe(false);
-    expect(parseConfig({ ...base, APP_ENV: "test", PIZZA_SHOP: "true" }).pizzaShop).toBe(true);
-    expect(() => parseConfig({ ...prod, PIZZA_SHOP: "true" })).toThrow(/test environment only/);
-    expect(parseConfig(prod).pizzaShop).toBe(false);
+describe("parseConfig: test-environment utilities stay out of production", () => {
+  it("refuses TEST_ENVIRONMENT in production and on Vercel", () => {
+    expect(() => parseConfig({ ...prod, TEST_ENVIRONMENT: "temporary" })).toThrow(/temporary/);
+    expect(() =>
+      parseConfig({ ...base, TEST_ENVIRONMENT: "temporary", VERCEL_ENV: "preview" }),
+    ).toThrow(/Vercel/);
+  });
+
+  it("offers the day shift only in the temporary test environment on a local database", () => {
+    expect(parseConfig({ ...base, TEST_ENVIRONMENT: "temporary" }).previewDayShift).toBe(true);
+    expect(parseConfig(base).previewDayShift).toBe(false);
+    expect(
+      parseConfig({
+        ...base,
+        TEST_ENVIRONMENT: "temporary",
+        DATABASE_URL: "postgresql://u:p@db.example.com:5432/db",
+      }).previewDayShift,
+    ).toBe(false);
+  });
+
+  it("refuses in-memory email in production", () => {
+    expect(() => parseConfig({ ...prod, MAIL_TRANSPORT: "memory" })).toThrow(/MAIL_TRANSPORT/);
   });
 });

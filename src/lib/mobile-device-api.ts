@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { getConfig } from "@/lib/config";
 import { getDb } from "@/db/client";
 import { childrenForDevice, childLogin, endLearnerSession } from "@/lib/family-device";
 import { redeemLinkCode } from "@/lib/phone-link";
@@ -36,12 +35,10 @@ export async function mobileBody(request: Request) {
     reader.releaseLock();
   }
 }
-const unavailable = () => mobileJson({ error: "not_found" }, 404);
 const unauthorized = () => mobileJson({ error: "unauthorized" }, 401);
 const invalid = () => mobileJson({ error: "invalid_request" }, 400);
 
 export async function linkMobileDevice(request: Request) {
-  if (getConfig().isProduction) return unavailable();
   const input = Link.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const result = await redeemLinkCode(getDb(), input.data.code);
@@ -50,7 +47,6 @@ export async function linkMobileDevice(request: Request) {
 }
 
 export async function mobileDeviceChildren(request: Request) {
-  if (getConfig().isProduction) return unavailable();
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
   const children = await childrenForDevice(getDb(), token);
@@ -58,7 +54,6 @@ export async function mobileDeviceChildren(request: Request) {
 }
 
 export async function mobileChildLogin(request: Request) {
-  if (getConfig().isProduction) return unavailable();
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
   const input = Login.safeParse(await mobileBody(request));
@@ -77,7 +72,6 @@ export async function mobileChildLogin(request: Request) {
 }
 
 export async function mobileChildLogout(request: Request) {
-  if (getConfig().isProduction) return unavailable();
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
   await endLearnerSession(getDb(), token);

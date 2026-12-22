@@ -114,9 +114,10 @@ candidate**: after the seed, `prepare.ts --approve` applies the founder's approv
 content to this throwaway database (everything except the hold list,
 `data/approval/hold-list.json`, which stays draft), and the app runs with
 `ALLOW_DRAFT_CONTENT=false`, as a paying family would see it. Approved content shows no prototype
-banner and is not called teacher-reviewed. `TEACHING_ENGINE` and `PIZZA_SHOP` stay on.
-`RETEACH_V44` is still set, but the app keeps engine v4.4 off whenever draft content is off (a
-config safety rule), so journeys use v4.3; the draft teaching scenes, the D1-D3 journeys and their
+banner and is not called teacher-reviewed. One application (founder directive, 22 December
+2026): the workflow sets no feature switches; the teaching engine, v4.4, early help and the Pizza
+Shop are on by the same defaults as production. The engine still keeps v4.4 off whenever draft
+content is off (`newJourneyRules`, another builder's file), so journeys use v4.3; the draft teaching scenes, the D1-D3 journeys and their
 made-up children are left out. Practice tests and the Pizza Shop still show the prototype banner
 (their test shape and game are drafts).
 
@@ -170,8 +171,8 @@ the opening time plus about 3 minutes of setup.
 ## Pizza Shop for every learner (founder, 18 December 2026)
 
 In this test environment every learner sees the Pizza Shop in Learners World (flag `EXPO_PUBLIC_PIZZA_SHOP=1`,
-set only in `test-environment.yml`). A new child's welcome opens it straight after the first questions when the
+set in `test-environment.yml` and, since 22 December 2026, in every `mobile/eas.json` build profile). A new child's welcome opens it straight after the first questions when the
 topic they got most wrong is maths; for other subjects the welcome opens practice puzzles as before. Closing the
 Pizza Shop returns the child to the welcome's look around. It is still the playtest: it gives no rewards and
-records nothing. Production builds set neither flag, so the Pizza Shop stays out of them until its review items
+records nothing. (Superseded 22 December 2026: store builds include it too.) Earlier: production builds set neither flag, so the Pizza Shop stayed out of them until its review items
 are cleared and the founder approves.

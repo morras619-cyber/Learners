@@ -1,8 +1,8 @@
 /**
- * RETEACH_V44 (founder decisions 268-270, 22 December 2026): engine v4.4 for new teaching
- * journeys is not yet approved for real learners. Off unless switched on, only where draft
- * content is allowed or in the private release candidate (TEST_ENVIRONMENT=temporary, founder
- * decision 22 December 2026, D1-D3), and refused in production.
+ * RETEACH_V44 (founder decisions 268-270): engine v4.4 for new teaching journeys. Founder
+ * directive, 22 December 2026 (one application): on by default in every environment, production
+ * included; RETEACH_V44=false is an operational kill switch. It is not tied to draft content or
+ * to the temporary test environment: which content a child sees is decided by approval status.
  */
 import { describe, expect, it } from "vitest";
 import { parseConfig } from "./config";
@@ -16,55 +16,36 @@ const base = {
 const prod = { ...base, APP_ENV: "production", APP_URL: "https://learners.example" };
 
 describe("parseConfig: RETEACH_V44", () => {
-  it("is off unless switched on, needs draft content, and is never on in production", () => {
+  it("is on by default everywhere, production included, and can be switched off", () => {
     const dev = { ...base, APP_ENV: "development" };
-    expect(parseConfig(dev).reteachV44).toBe(false);
-    expect(parseConfig({ ...dev, RETEACH_V44: "true" }).reteachV44).toBe(true);
-    expect(
-      parseConfig({ ...dev, RETEACH_V44: "true", ALLOW_DRAFT_CONTENT: "false" }).reteachV44,
-    ).toBe(false);
-    expect(() => parseConfig({ ...prod, RETEACH_V44: "true" })).toThrow(/RETEACH_V44/);
-    expect(parseConfig(prod).reteachV44).toBe(false);
+    expect(parseConfig(dev).reteachV44).toBe(true);
+    expect(parseConfig({ ...dev, ALLOW_DRAFT_CONTENT: "false" }).reteachV44).toBe(true);
+    expect(parseConfig(prod).reteachV44).toBe(true);
+    expect(parseConfig({ ...prod, RETEACH_V44: "true" }).reteachV44).toBe(true);
+    expect(parseConfig({ ...dev, RETEACH_V44: "false" }).reteachV44).toBe(false);
+    expect(parseConfig({ ...prod, RETEACH_V44: "false" }).reteachV44).toBe(false);
   });
 
-  it("the private release candidate (temporary test environment, drafts off) may use v4.4", () => {
+  it("the private release candidate and a hosted preview get the same answer (drafts off)", () => {
     const rc = {
       ...base,
       APP_ENV: "preview",
       APP_URL: "https://localhost:3000",
       TEST_ENVIRONMENT: "temporary",
       ALLOW_DRAFT_CONTENT: "false",
-      TEACHING_ENGINE: "true",
     };
-    expect(parseConfig(rc).reteachV44).toBe(false);
-    const on = parseConfig({ ...rc, RETEACH_V44: "true" });
-    expect(on.reteachV44).toBe(true);
-    expect(on.allowDraftContent).toBe(false);
-    // The same settings without the temporary test environment (a hosted preview): still off.
     const { TEST_ENVIRONMENT: _t, ...hosted } = rc;
     void _t;
-    expect(parseConfig({ ...hosted, RETEACH_V44: "true" }).reteachV44).toBe(false);
+    expect(parseConfig(rc)).toMatchObject({ reteachV44: true, allowDraftContent: false });
+    expect(parseConfig(hosted)).toMatchObject({ reteachV44: true, allowDraftContent: false });
   });
 
-  it("the drafts preview is unchanged: drafts on and RETEACH_V44 on give v4.4", () => {
-    const drafts = {
-      ...base,
-      APP_ENV: "preview",
-      APP_URL: "https://localhost:3000",
-      TEST_ENVIRONMENT: "temporary",
-      ALLOW_DRAFT_CONTENT: "true",
-      RETEACH_V44: "true",
-    };
-    expect(parseConfig(drafts)).toMatchObject({ reteachV44: true, allowDraftContent: true });
-  });
-
-  it("production still refuses RETEACH_V44, also with TEST_ENVIRONMENT set", () => {
-    expect(() => parseConfig({ ...prod, RETEACH_V44: "true" })).toThrow(/RETEACH_V44/);
+  it("production still refuses the test environment and drafts, whatever RETEACH_V44 says", () => {
     expect(() =>
       parseConfig({ ...prod, RETEACH_V44: "true", TEST_ENVIRONMENT: "temporary" }),
-    ).toThrow(/RETEACH_V44/);
-    expect(() => parseConfig({ ...prod, TEST_ENVIRONMENT: "temporary" })).toThrow(
-      /TEST_ENVIRONMENT/,
-    );
+    ).toThrow(/TEST_ENVIRONMENT/);
+    expect(() =>
+      parseConfig({ ...prod, RETEACH_V44: "true", ALLOW_DRAFT_CONTENT: "true" }),
+    ).toThrow(/ALLOW_DRAFT_CONTENT/);
   });
 });

@@ -88,7 +88,17 @@ describe("test environment workflow", () => {
     expect(wf).toMatch(/default: "release-candidate"/);
     expect(wf).toMatch(/prepare\.ts --approve/);
     expect(wf.indexOf("prepare.ts --approve")).toBeLessThan(wf.indexOf("prepare.ts --learners"));
-    expect(wf).toMatch(/TEACHING_ENGINE: "true"/);
-    expect(wf).toMatch(/PIZZA_SHOP: "true"/);
+    // One application (founder directive, 22 December 2026): features use production's defaults,
+    // so the workflow sets no feature switches (none can be quietly turned off here either).
+    for (const name of [
+      "TEACHING_ENGINE",
+      "RETEACH_V44",
+      "PIZZA_SHOP",
+      "EARLY_HELP",
+      "TEACHING_V45",
+    ])
+      expect(wf).not.toMatch(new RegExp(`^\\s*${name}:`, "m"));
+    expect(wf).toMatch(/APP_ENV: preview/);
+    expect(wf).toMatch(/MAIL_TRANSPORT: memory/);
   });
 });

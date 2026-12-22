@@ -157,10 +157,11 @@ describe("D3: Grade 7 calculations skill-gap journeys", () => {
     expect(mix.error).toBeInstanceOf(EngineOffError);
   });
 
-  it("is refused without RETEACH_V44 or without draft content", async () => {
+  it("is refused with RETEACH_V44 off or without draft content", async () => {
     const { learner } = await makeChild("b@example.com", "Ben");
     await gapCheckup(learner.id);
-    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true" });
+    // RETEACH_V44 is on by default (founder directive, 22 December 2026); "false" is the kill switch.
+    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true", RETEACH_V44: "false" });
     expect((await journeyStartCheck(db, learner.id, SKILL, null)).error).toBeInstanceOf(
       EngineOffError,
     );

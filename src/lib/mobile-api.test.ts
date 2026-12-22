@@ -21,12 +21,13 @@ describe("mobile API boundary", () => {
   it("never caches responses", () => {
     expect(mobileJson({}).headers.get("cache-control")).toBe("no-store");
   });
-  it("refuses production before looking up credentials", async () => {
+  it("works in production like everywhere else, still refusing a missing credential first", async () => {
+    // One application (founder directive, 22 December 2026): no production-only 404.
     vi.mocked(getConfig).mockReturnValue({ isProduction: true } as ReturnType<typeof getConfig>);
     vi.mocked(findLearnerSession).mockClear();
     const result = await mobileLearner(new Request("https://example.test"));
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.response.status).toBe(404);
+    if (!result.ok) expect(result.response.status).toBe(401);
     expect(findLearnerSession).not.toHaveBeenCalled();
   });
   it("rejects unknown or expired sessions", async () => {
