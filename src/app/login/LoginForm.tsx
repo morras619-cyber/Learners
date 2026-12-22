@@ -116,6 +116,12 @@ export function LoginForm() {
       <Button type="submit" disabled={busy}>
         {busy ? "Logging in..." : "Log in"}
       </Button>
+      <Link
+        href="/forgot-password"
+        className="flex min-h-12 items-center text-base text-blue-700 underline"
+      >
+        Forgot password?
+      </Link>
       <p className="text-base">
         New here?{" "}
         <Link href="/signup" className="text-blue-700 underline">

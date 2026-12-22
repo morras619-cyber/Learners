@@ -7,6 +7,9 @@
  * - Requests are checked for the app's own origin (CSRF protection) and rate-limited.
  * - Sign-up requires agreeing to the current Terms and Privacy Notice; consent is recorded.
  * - Sensitive events are written to the audit log.
+ * - Forgotten password: the library's own reset flow. The emailed link works once, for 1 hour,
+ *   and is stored only as a one-way hash; the reply is the same whether or not the email has an
+ *   account; a reset logs the parent out everywhere.
  */
 import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
@@ -20,11 +23,25 @@ import { removeFamilyData } from "./account-deletion";
 import { audit } from "./audit";
 import { giveAccountConsent } from "./consent";
 import { sendMail } from "./mail";
+import {
+  existingAccountEmail,
+  passwordChangedEmail,
+  passwordResetEmail,
+  verificationEmail,
+} from "./mail-templates";
 import { hashPassword, verifyPassword } from "./password";
-import { maybePruneRateLimits } from "./rate-limit";
+import {
+  PASSWORD_MAX,
+  PASSWORD_MIN,
+  RequestPasswordResetSchema,
+  ResetPasswordSchema,
+} from "./auth-schemas";
+import { hitRateLimit, LIMITS, maybePruneRateLimits } from "./rate-limit";
 
-export const PASSWORD_MIN = 10;
-export const PASSWORD_MAX = 128;
+export { PASSWORD_MAX, PASSWORD_MIN };
+
+/** How long a password-reset link works. */
+export const RESET_LINK_MINUTES = 60;
 
 /** Extra fields the sign-up form must send. */
 export const SignUpConsentSchema = z.object({
@@ -79,14 +96,34 @@ export function createAuth(db: Db, cfg: AppConfig) {
       // the same "check your email" message either way, so it does not reveal who has an
       // account; the real owner is told instead.
       onExistingUserSignUp: async ({ user }) => {
-        await sendMail({
-          to: user.email,
-          subject: "Someone tried to create a Learners account with your email",
-          text:
-            "Someone (maybe you) tried to create a new Learners account with this email address.\n\n" +
-            "You already have an account, so nothing was changed. You can log in as usual.\n" +
-            "If this was not you, you can ignore this email.",
+        await sendMail({ to: user.email, ...existingAccountEmail() });
+      },
+      // Forgotten password. The library answers "check your email" whether or not the address
+      // has an account. The link goes to our own page, which sends the token back with the new
+      // password; at most 3 emails an hour per account, however many people ask.
+      resetPasswordTokenExpiresIn: RESET_LINK_MINUTES * 60,
+      sendResetPassword: async ({ user, token }) => {
+        const allowed = await hitRateLimit(db, `pwreset:${user.id}`, LIMITS.passwordResetPerParent);
+        await audit(db, {
+          action: "auth.password_reset_requested",
+          actorType: "anonymous",
+          targetType: "user",
+          targetId: user.id,
+          metadata: { emailSent: allowed },
         });
+        if (!allowed) return;
+        const url = `${cfg.appUrl}/reset-password?token=${encodeURIComponent(token)}`;
+        await sendMail({ to: user.email, ...passwordResetEmail(url, RESET_LINK_MINUTES) });
+      },
+      onPasswordReset: async ({ user }) => {
+        await audit(db, {
+          action: "auth.password_reset_completed",
+          actorType: "parent",
+          actorUserId: user.id,
+          targetType: "user",
+          targetId: user.id,
+        });
+        await sendMail({ to: user.email, ...passwordChangedEmail(cfg.appUrl) });
       },
     },
     emailVerification: {
@@ -95,13 +132,7 @@ export function createAuth(db: Db, cfg: AppConfig) {
       autoSignInAfterVerification: true,
       expiresIn: 60 * 60, // 1 hour
       sendVerificationEmail: async ({ user, url }) => {
-        await sendMail({
-          to: user.email,
-          subject: "Confirm your email for Learners",
-          text:
-            "Welcome to Learners.\n\nPlease confirm your email address by opening this link " +
-            `(it works for 1 hour):\n\n${url}\n\nIf you did not sign up, you can ignore this email.`,
-        });
+        await sendMail({ to: user.email, ...verificationEmail(url) });
       },
       afterEmailVerification: async (user) => {
         await audit(db, {
@@ -113,6 +144,11 @@ export function createAuth(db: Db, cfg: AppConfig) {
         });
       },
     },
+    verification: {
+      // Password-reset tokens are kept only as a one-way hash, so a copy of the database
+      // cannot be used to reset anyone's password.
+      storeIdentifier: { default: "plain", overrides: { "reset-password:": "hashed" } },
+    },
     rateLimit: {
       enabled: true,
       storage: "database",
@@ -123,6 +159,8 @@ export function createAuth(db: Db, cfg: AppConfig) {
         "/sign-in/email": { window: 60, max: 5 },
         "/sign-up/email": { window: 60, max: 3 },
         "/send-verification-email": { window: 60, max: 3 },
+        "/request-password-reset": { window: 60, max: 3 },
+        "/reset-password": { window: 60, max: 5 },
         "/delete-user": { window: 60, max: 5 },
         "/two-factor/verify-totp": { window: 60, max: 5 },
         "/two-factor/verify-backup-code": { window: 60, max: 5 },
@@ -165,8 +203,35 @@ export function createAuth(db: Db, cfg: AppConfig) {
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
         // Clean up old counters on log-ins and sign-ups (not on page loads, which also pass here).
-        if (ctx.path === "/sign-in/email" || ctx.path === "/sign-up/email") {
+        if (
+          ctx.path === "/sign-in/email" ||
+          ctx.path === "/sign-up/email" ||
+          ctx.path === "/request-password-reset"
+        ) {
           await maybePruneRateLimits(db);
+        }
+        if (ctx.path === "/request-password-reset") {
+          if (!RequestPasswordResetSchema.safeParse(ctx.body).success) {
+            throw new APIError("BAD_REQUEST", {
+              message: "Please check your email address.",
+              code: "INVALID_EMAIL",
+            });
+          }
+        }
+        if (ctx.path === "/reset-password") {
+          if (ctx.query?.token !== undefined) {
+            throw new APIError("BAD_REQUEST", { message: "Send the token in the form only." });
+          }
+          const parsed = ResetPasswordSchema.safeParse(ctx.body);
+          if (!parsed.success) {
+            const badPassword = parsed.error.issues.some((i) => i.path[0] === "newPassword");
+            throw new APIError("BAD_REQUEST", {
+              message: badPassword
+                ? "Please choose a password of 10 to 128 characters."
+                : "Invalid link.",
+              code: badPassword ? "PASSWORD_LENGTH" : "INVALID_TOKEN",
+            });
+          }
         }
         if (ctx.path === "/sign-up/email") {
           if (!SignUpConsentSchema.safeParse(ctx.body).success) {

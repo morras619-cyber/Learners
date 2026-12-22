@@ -8,7 +8,7 @@ test("home page loads on a phone", async ({ page }) => {
 test("health check responds", async ({ request }) => {
   const res = await request.get("/api/health");
   expect(res.ok()).toBe(true);
-  expect(await res.json()).toEqual({ status: "ok" });
+  expect(await res.json()).toEqual({ status: "ok", database: "ok" });
 });
 
 test("security headers are set and the framework is not advertised", async ({ request }) => {

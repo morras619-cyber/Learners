@@ -13,11 +13,12 @@ export async function freshVisitor(page: Page) {
 export const uniqueEmail = (tag: string) =>
   `${tag}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
 
-/** Wait for an email to this address and return the first link in it. */
-export async function linkFromEmail(page: Page, to: string): Promise<string> {
+/** Wait for an email to this address (optionally with this subject) and return its first link. */
+export async function linkFromEmail(page: Page, to: string, subject?: string): Promise<string> {
+  const query = subject ? `to:"${to}" subject:"${subject}"` : `to:"${to}"`;
   for (let i = 0; i < 40; i++) {
     const res = await page.request.get(
-      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`,
+      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(query)}`,
     );
     const { messages } = await res.json();
     if (messages?.length) {

@@ -17,7 +17,17 @@ async function logIn(page: Page, email: string) {
 }
 
 test("public pages", async ({ page }) => {
-  for (const path of ["/", "/login", "/signup", "/privacy", "/terms", "/kids"]) {
+  for (const path of [
+    "/",
+    "/login",
+    "/signup",
+    "/privacy",
+    "/terms",
+    "/kids",
+    "/forgot-password",
+    "/reset-password?token=madeUpTokenMadeUpToken12",
+    "/does-not-exist",
+  ]) {
     await page.goto(path);
     await check(page, path);
   }

@@ -11,6 +11,8 @@ export type AuditAction =
   | "auth.login"
   | "auth.login_failed"
   | "auth.logout"
+  | "auth.password_reset_requested"
+  | "auth.password_reset_completed"
   | "account.deleted"
   | "consent.given"
   | "consent.withdrawn"
