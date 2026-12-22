@@ -573,3 +573,29 @@ they are next relied on.
   live label views instead of copying them (`docs/founder/project-board.md`). Astra follows the
   same procedure.
 - Limitations: no token, no new workflow, no paid service.
+
+### FD-0064 · Adaptive Topic Progression
+
+- Date: 22 December 2026 · Category: educational · Status: Approved, being prepared (issue #38)
+- Decision: "The tutor must not remain indefinitely attached to the topic of the child's most
+  recent check-up. I want the Educational Brain to balance current classroom learning, individual
+  difficulties, curriculum progression and retention."
+  1. "When a parent changes 'What I'm doing in class now', prioritise the new classroom topic when
+     planning the child's next suitable learning activity."
+  2. "Do not interrupt an active lesson unnecessarily."
+  3. "Preserve all unresolved difficulties, existing teaching journeys, learning evidence and
+     scheduled retention checks from previous topics."
+  4. "When a child completes a topic, progress towards the next appropriate CAPS/ATP-aligned
+     objective, subject to prerequisite knowledge and classroom pacing."
+  5. "Where prerequisite knowledge is missing, provide targeted teaching before progressing."
+  6. "Avoid repetitive teaching when sufficient independent evidence already demonstrates
+     understanding."
+  7. "Do not interpret a topic change or lesson completion as evidence of mastery."
+  8. "Ensure the welcome screen, tutor, Today's Mission and learning recommendations use the same
+     authoritative topic-planning logic."
+  9. "Preserve parent and learner control over ordinary subject and topic selection."
+  10. "Reuse the existing Educational Brain. Do not introduce a competing scheduling or
+      recommendation engine."
+- Principle: "identify early, teach immediately, verify carefully and continue adapting."
+- Limitations: does not block #9, #10 or the permanent preview. No change to scoring, evidence
+  thresholds, parent wording or frozen files.
