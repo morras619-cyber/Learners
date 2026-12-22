@@ -561,3 +561,15 @@ and the resolved open questions below 200) remain in their sources:
 [open questions](../open-questions.md) and the
 [archived project status](../archive/project-status-history-2026-12-22.md). Add them here when
 they are next relied on.
+
+### FD-0063 · Repository labels are the authoritative task record
+
+- Date: 22 December 2026 · Category: process · Status: Approved, in effect
+- Decision: "I approve the project management structure and issue organisation. For now, use the
+  repository labels as the authoritative task status, owner, priority and workstream records. I do
+  not want to maintain duplicate task information manually. Do not introduce a new access token
+  yet. Prepare a secure, least-privilege synchronisation proposal if it becomes necessary."
+- How: labels `status:`, `owner:`, `workstream:`, `priority:` on each issue; documents link to
+  live label views instead of copying them (`docs/founder/project-board.md`). Astra follows the
+  same procedure.
+- Limitations: no token, no new workflow, no paid service.

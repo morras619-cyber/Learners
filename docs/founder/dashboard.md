@@ -22,21 +22,22 @@ Your one page. Last updated 22 December 2026. Details sit behind the links.
 
 ## Who is working on what
 
-| Workstream                                   | Owner                    | State          |
-| -------------------------------------------- | ------------------------ | -------------- |
-| Day-one teaching (engine v4.5)               | Claude                   | In development |
-| Production feature settings                  | Claude                   | In development |
-| Animated mascot teachers (Skia)              | Claude, with Astra's rig | In development |
-| Journeys Grades 1-7, answer-in-picture check | Claude                   | In development |
-| Life Skills release (seven questions)        | Claude                   | Done, merging  |
-| Repository consolidation                     | Claude                   | In development |
-| Graphics library                             | Astra                    | Requested      |
-| 1024 px store icon                           | Astra                    | Requested      |
-| Open-questions split                         | Claude                   | After merges   |
-| Deployment and test-environment doc updates  | Claude                   | After merges   |
+The live status, owner and priority of every task are the labels on its GitHub issue (founder,
+22 December 2026). This page does not repeat them. Workstreams:
 
-"Requested": asked of Astra; nothing is in the repository yet. ChatGPT gives independent oversight. The open-questions split and the deployment and
-test-environment doc updates are scheduled after the current merges.
+- [One unified app and the permanent preview (#2)](https://github.com/morras619-cyber/Learners/issues/2) · Claude
+- [Day-one intelligent teaching (#6)](https://github.com/morras619-cyber/Learners/issues/6) · Claude
+- [Curriculum and content (#7)](https://github.com/morras619-cyber/Learners/issues/7) · Claude
+- [Design, graphics and the mascot (#4)](https://github.com/morras619-cyber/Learners/issues/4) · Astra and Claude
+- [Repository consolidation (#5)](https://github.com/morras619-cyber/Learners/issues/5) · Claude
+- [Release before real families (#8)](https://github.com/morras619-cyber/Learners/issues/8) · Founder
+- [Business (#37)](https://github.com/morras619-cyber/Learners/issues/37) · Founder; details private on the board only
+
+[Everything waiting for you](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22status%3A+Founder+Approval%22) ·
+[Your open tasks](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22owner%3A+Founder%22) ·
+[Critical](https://github.com/morras619-cyber/Learners/issues?q=is%3Aopen+label%3A%22priority%3A+P1+%E2%80%94+Critical%22)
+
+ChatGPT gives independent oversight.
 
 ## Decisions waiting for you
 
