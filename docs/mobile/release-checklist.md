@@ -13,7 +13,22 @@ account or public release is authorised (founder, 23 December 2026: no additiona
 | Splash screen         | `expo-splash-screen` plugin: the approved Wraggies hero logo on the app's cream `#FFF7E6`, 240 px wide                                                                             | `expo-splash-screen` (Expo's own module, MIT, no tracking) was added to `mobile/package.json` and the lock file.                               |
 | Version numbers       | `version` 0.1.0, `android.versionCode` 1, `ios.buildNumber` "1"                                                                                                                    | Raise `versionCode` and `buildNumber` by one for every store upload.                                                                           |
 | Build profiles        | `mobile/eas.json`: `development`, `preview`, `production`                                                                                                                          | No secrets, account IDs or Apple/Google keys. The founder's preview tools are off in `preview` and `production`.                               |
-| App size              | The large unused source pictures (about 70 MB in `mobile/assets/mascots/front-facing`, `full-body`, `poses` masters) are not in the app: Expo bundles only pictures the code uses. | Offline export (Android) today: 3.4 MB code, 30 MB pictures (212 files), unchanged by this work.                                               |
+| App size              | The large unused source pictures (about 70 MB in `mobile/assets/mascots/front-facing`, `full-body`, `poses` masters) are not in the app: Expo bundles only pictures the code uses. | Offline export (Android): 3.6 MB code, 34 MB pictures (272 files), including the animated teachers (Skia, 60 pose paintings).                  |
+
+## After founder verification
+
+**Animated mascot teachers** (founder, 22 December 2026: "once verified and approved, make animated
+mascot teaching the standard experience on supported devices"). After the founder has checked
+them on their own phone (`docs/review/mascot-a115/device-checklist.md`), the release change is this one
+line in `mobile/livingMascot/switch.cjs`:
+
+```js
+const RELEASED = true;
+```
+
+Nothing else changes: the same code already runs in the private test environment. Reduced motion
+and the still fallback (drawing errors, under 20 frames a second, pictures that fail to load) stay.
+Also update the test that pins the line (`mobile/tests/livingMascotSwitch.test.cjs`).
 
 ## Founder decisions (cost or legal; flag, don't decide)
 
@@ -59,7 +74,7 @@ For Apple's "App Privacy" and Google's "Data safety" forms. Ask a lawyer to conf
 - `cd mobile && npm ci && npm run lint && npm test`
 - `npx expo export --platform ios` and `--platform android` (offline bundle)
 - Root `npm run ci`
-- On real phones (Android and iPhone): icon on the home screen, splash on a cold start, light and
+- On real phones (Android and iPhone): the animated teacher in a lesson (smooth, painted mouth, still with Reduce Motion), icon on the home screen, splash on a cold start, light and
   dark mode, Afrikaans and English, a D1, D2 and D3 journey, a fractions check-up with the reason
   question.
 - `TEACHING_ENGINE`, `RETEACH_V44` and draft content stay off for real families until the founder

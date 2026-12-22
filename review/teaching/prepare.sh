@@ -13,7 +13,7 @@ dest=$(mktemp -d "${TMPDIR:-/tmp}/wraggies-teaching.XXXXXXXX")
 cd "$root/mobile"
 cp --parents package.json package-lock.json PracticeDesk.js practiceDesk.cjs mascotGrounding.cjs PageScene.js pageLayout.cjs chalkExpression.cjs teachingBoard.cjs \
   BuddyPortrait.js LearningMotion.js mascotAssets.js brandTheme.js LivingMascot.js livingMascot/controller.js \
-  livingMascot/adapters.js livingMascot/cue.cjs livingMascot/narration.cjs livingMascot/LiveLayer.js livingMascot/LiveLayer.web.js "$dest/"
+  livingMascot/adapters.js livingMascot/cue.cjs livingMascot/switch.cjs livingMascot/geometry.cjs livingMascot/skiaCanvas.cjs livingMascot/adaptersNative.cjs livingMascot/narration.cjs livingMascot/LiveLayer.js livingMascot/LiveLayer.web.js "$dest/"
 cp -r --parents assets/practice-desk assets/mascots/optimised "$dest/"
 mkdir -p "$dest/assets/workshop"
 cp assets/workshop/*-blink.webp assets/workshop/*-smile.webp "$dest/assets/workshop/"

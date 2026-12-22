@@ -201,21 +201,27 @@ describe("release-candidate mode with D1-D3 approved by the founder", () => {
     }
   });
 
-  it("the three held Life Skills questions stay draft and are never offered", async () => {
+  it("the replaced Life Skills originals are retired and never offered; their founder-released corrections are", async () => {
+    // Founder, 22 December 2026: the corrected (v2) questions are released into the approved bank;
+    // "Ensure the previous incorrect versions remain retired and cannot be presented to children."
     for (const [key, grade] of [
       ["LS-G1-T4-03-04-Q3", 1],
       ["LS-G1-T2-04-04-Q3", 1],
+      ["LS-G1-T2-04-04-Q5", 1],
       ["LS-G3-T3-01-05-Q3", 3],
     ] as const) {
-      const held = await db.question.findUniqueOrThrow({
-        where: { authoredKey: key },
+      // A fresh database never stores a replaced original; an upgraded one keeps it retired.
+      const original = await db.question.findUnique({ where: { authoredKey: key } });
+      if (original) expect(original.status, key).toBe("retired");
+      const corrected = await db.question.findUniqueOrThrow({
+        where: { authoredKey: `${key}v2` },
         include: { objective: { select: { topicId: true } } },
       });
-      expect(held.status, key).toBe("draft");
+      expect(corrected.status, `${key}v2`).toBe("approved");
       const learner = { id: "00000000-0000-4000-8000-000000000000", gradeNumber: grade };
-      const shown = await questionsForTopics(db, learner, [held.objective.topicId], false);
-      expect(shown.length).toBeGreaterThan(0);
-      expect(shown.map((q) => q.id)).not.toContain(held.id);
+      const shown = await questionsForTopics(db, learner, [corrected.objective.topicId], false);
+      if (original) expect(shown.map((q) => q.id)).not.toContain(original.id);
+      expect(shown.map((q) => q.id)).toContain(corrected.id);
     }
   });
 });

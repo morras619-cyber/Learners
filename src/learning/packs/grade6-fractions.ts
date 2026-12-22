@@ -36,6 +36,7 @@ import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.json";
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
+import { ENGINE_RULES_V45 } from "@/learning/engine/same-day-rules";
 import type { Purpose } from "@/learning/engine/types";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { messagesFor } from "@/i18n";
@@ -265,6 +266,7 @@ function poolFor(
 // The live check-up already identifies the mix-up, so the engine asks no entry questions.
 const RULES_V43 = { ...ENGINE_RULES, entryQuestions: 0 };
 const RULES_V44 = { ...ENGINE_RULES_V44, entryQuestions: 0 };
+const RULES_V45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
 
 export const grade6Fractions: SubjectPack = {
   key: "grade6-fractions",
@@ -273,7 +275,8 @@ export const grade6Fractions: SubjectPack = {
   poolVersion: POOL_VERSION,
   rules: RULES_V43,
   draftRules: RULES_V44,
-  ruleVersions: [RULES_V43, RULES_V44],
+  sameDayRules: RULES_V45,
+  ruleVersions: [RULES_V43, RULES_V44, RULES_V45],
   earlierSkill: earlierSkillOf,
   covers: (skillKey) => G6_SKILLS.has(skillKey),
   checkKinds: (skillKey, code) => (code ? mixUpKinds(code) : gapKinds(skillKey)),

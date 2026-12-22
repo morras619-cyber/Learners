@@ -977,31 +977,31 @@ The gap is shown as `___`.
 
 ## LS-G2-T1-04-02
 
-### LS-G2-T1-04-02-Q1: Choose all that apply
+### LS-G2-T1-04-02-Q1v2: Choose all that apply
 
-|                       | English                                             | Afrikaans                                           |
-| --------------------- | --------------------------------------------------- | --------------------------------------------------- |
-| Question              | How can we make water clean?                        | Hoe maak ons water skoon?                           |
-| Option a ✔            | Boil it                                             | Kook dit                                            |
-| Option b ✔            | Pour it through a clean cloth                       | Gooi dit deur 'n skoon lap                          |
-| Option c              | Add mud                                             | Gooi modder in                                      |
-| Option d              | Stir in sand                                        | Roer sand in                                        |
-| Answer                | Boil it, Pour it through a clean cloth              | Kook dit, Gooi dit deur 'n skoon lap                |
-| Hint                  | Think about germs and bits of dirt.                 | Dink aan kieme en stukkies vuil.                    |
-| Why (after answering) | Boiling kills germs and a clean cloth catches dirt. | Kook maak kieme dood en 'n skoon lap vang vuilgoed. |
+|                       | English                                                                                           | Afrikaans                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question              | How do grown-ups make water clean?                                                                | Hoe maak grootmense water skoon?                                                                          |
+| Option a ✔            | A grown-up boils it                                                                               | 'n Grootmens kook dit                                                                                     |
+| Option b ✔            | Pour it through a clean cloth                                                                     | Gooi dit deur 'n skoon lap                                                                                |
+| Option c              | Add mud                                                                                           | Gooi modder in                                                                                            |
+| Option d              | Stir in sand                                                                                      | Roer sand in                                                                                              |
+| Answer                | A grown-up boils it, Pour it through a clean cloth                                                | 'n Grootmens kook dit, Gooi dit deur 'n skoon lap                                                         |
+| Hint                  | Think about germs and bits of dirt.                                                               | Dink aan kieme en stukkies vuil.                                                                          |
+| Why (after answering) | A grown-up boils water to kill germs, and a clean cloth catches dirt. Children do not boil water. | 'n Grootmens kook water om kieme dood te maak, en 'n skoon lap vang vuilgoed. Kinders kook nie water nie. |
 
-### LS-G2-T1-04-02-Q2: Put in order
+### LS-G2-T1-04-02-Q2v2: Put in order
 
-|                       | English                                                         | Afrikaans                                                          |
-| --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Question              | How do we boil water?                                           | Hoe kook ons water?                                                |
-| Option a (place 1)    | Pour water into a pot                                           | Gooi water in 'n pot                                               |
-| Option b (place 2)    | Boil it                                                         | Kook dit                                                           |
-| Option c (place 3)    | Let it cool                                                     | Laat dit afkoel                                                    |
-| Option d (place 4)    | Store it closed                                                 | Bewaar dit toe                                                     |
-| Answer                | Pour water into a pot → Boil it → Let it cool → Store it closed | Gooi water in 'n pot → Kook dit → Laat dit afkoel → Bewaar dit toe |
-| Hint                  | What do we do last?                                             | Wat doen ons laaste?                                               |
-| Why (after answering) | Pour, boil, cool, then store it in a closed container.          | Gooi in, kook, laat afkoel en bewaar dit in 'n toe houer.          |
+|                       | English                                                                                                  | Afrikaans                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question              | Order the steps for safe water.                                                                          | Rangskik die stappe vir veilige water.                                                               |
+| Option a (place 1)    | A grown-up pours water into a pot                                                                        | 'n Grootmens gooi water in 'n pot                                                                    |
+| Option b (place 2)    | A grown-up boils it                                                                                      | 'n Grootmens kook dit                                                                                |
+| Option c (place 3)    | It cools down                                                                                            | Dit koel af                                                                                          |
+| Option d (place 4)    | Store it in a closed container                                                                           | Bewaar dit in 'n toe houer                                                                           |
+| Answer                | A grown-up pours water into a pot → A grown-up boils it → It cools down → Store it in a closed container | 'n Grootmens gooi water in 'n pot → 'n Grootmens kook dit → Dit koel af → Bewaar dit in 'n toe houer |
+| Hint                  | What happens last?                                                                                       | Wat gebeur laaste?                                                                                   |
+| Why (after answering) | A grown-up pours the water into a pot and boils it. It cools down. Then it is stored closed and clean.   | 'n Grootmens gooi die water in 'n pot en kook dit. Dit koel af. Dan word dit toe en skoon bewaar.    |
 
 ### LS-G2-T1-04-02-Q3: True or false
 
@@ -1051,17 +1051,17 @@ The gap is shown as `___`.
 | Hint                  | Keep dirt and germs out.                                                         | Hou vuilgoed en kieme uit.                                                           |
 | Why (after answering) | We keep clean water in a clean container with a lid, so dirt and germs stay out. | Ons hou skoon water in 'n skoon houer met 'n deksel, sodat vuilgoed en kieme uitbly. |
 
-### LS-G2-T1-04-02-Q7: Put in order
+### LS-G2-T1-04-02-Q7v2: Put in order
 
-|                       | English                                                                                              | Afrikaans                                                                                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Question              | Cleaning muddy water: put in order.                                                                  | Modderwater skoonmaak: sit in volgorde.                                                                   |
-| Option a (place 1)    | Let the mud settle                                                                                   | Laat die modder sak                                                                                       |
-| Option b (place 2)    | Pour it through a cloth                                                                              | Gooi dit deur 'n lap                                                                                      |
-| Option c (place 3)    | Boil the water                                                                                       | Kook die water                                                                                            |
-| Answer                | Let the mud settle → Pour it through a cloth → Boil the water                                        | Laat die modder sak → Gooi dit deur 'n lap → Kook die water                                               |
-| Hint                  | What do we do last?                                                                                  | Wat doen ons laaste?                                                                                      |
-| Why (after answering) | First let the mud settle, then pour the top water through a clean cloth, then boil it to kill germs. | Laat eers die modder sak, gooi dan die water bo deur 'n skoon lap, en kook dit dan om kieme dood te maak. |
+|                       | English                                                                                                           | Afrikaans                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Question              | Cleaning muddy water: put in order.                                                                               | Modderwater skoonmaak: sit in volgorde.                                                                                |
+| Option a (place 1)    | Let the mud settle                                                                                                | Laat die modder sak                                                                                                    |
+| Option b (place 2)    | Pour it through a cloth                                                                                           | Gooi dit deur 'n lap                                                                                                   |
+| Option c (place 3)    | A grown-up boils the water                                                                                        | 'n Grootmens kook die water                                                                                            |
+| Answer                | Let the mud settle → Pour it through a cloth → A grown-up boils the water                                         | Laat die modder sak → Gooi dit deur 'n lap → 'n Grootmens kook die water                                               |
+| Hint                  | What do we do last?                                                                                               | Wat doen ons laaste?                                                                                                   |
+| Why (after answering) | First let the mud settle, then pour the top water through a clean cloth. Last, a grown-up boils it to kill germs. | Laat eers die modder sak, gooi dan die water bo deur 'n skoon lap. Laaste kook 'n grootmens dit om kieme dood te maak. |
 
 ### LS-G2-T1-04-02-Q8: Choose one
 

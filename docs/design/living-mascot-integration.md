@@ -212,9 +212,57 @@ and six poses) is brought in, code only:
   jaw: with no real voice for the current cue (silent, muted, another cue, cancelled) the rig
   draws the painted mouth, which is item 1 of the mouth brief above. The canvas (880 × 840) and
   the cue, narration and cancelling rules are unchanged.
-- **`LIVING_LAYER_ON` stays `false`.** A1.15 has not been checked on a phone; her README lists the
+- **`LIVING_LAYER_ON` stayed `false`** (now preview only, see below). A1.15 has not been checked on a phone; her README lists the
   device checks still needed (blink edges, glasses, teeth, trunk, beaks, hand joins, desk contact,
   real narration, Safari and Android, context loss, frame pacing). Native apps still show the
   still poses (no native renderer).
 - Tests: `scripts/review/a1-living-mascot.test.ts` (her checksums and verify script, byte identity,
   the 60 paintings, the damped jaw keeping the painted mouth when silent, the layer staying off).
+
+## A1.15 device testing and the release switch (22 December 2026)
+
+Founder: "Continue integrating the mascot animation and conduct appropriate device testing."
+
+- **One release switch** (`mobile/livingMascot/switch.cjs`). `LIVING_LAYER_ON` is on in
+  development (`__DEV__`) and wherever `EXPO_PUBLIC_LIVING_MASCOT=1` (only the Expo step of
+  `.github/workflows/test-environment.yml`). Store builds keep it off until the founder has
+  verified it on their own phone; then the release change is the one line `const RELEASED = true;`
+  (`docs/mobile/release-checklist.md`). `EXPO_PUBLIC_LIVING_MASCOT=0` turns it off in any build.
+- **Reduced motion from the phone itself.** `LivingMascot` reads the operating system's setting
+  (`AccessibilityInfo`; `prefers-reduced-motion` on the web) as well as the host's, treats motion
+  as reduced until the phone answers, and passes it to Astra's controller as `systemReduced`.
+- **Unsupported devices, decided automatically (no device list).** A drawing error (for example a
+  lost graphics context) or a phone that cannot keep up (a median under 20 frames a second over
+  the first half second of a movement) puts the still pose back for the rest of the session. A
+  picture that fails to load cancels that cue. If Skia itself cannot load, the still pose stays.
+  There is no cheap memory check in React Native without a new library, so none is made.
+- **Phone checklist:** `docs/review/mascot-a115/device-checklist.md`.
+
+## A1.15 on iPhone and Android with React Native Skia (22 December 2026)
+
+Founder: "I approve adding React Native Skia at no additional cost ... integrate Astra's
+approved animated mascot teachers ... Do not create a separate animation engine or redesign our
+mascots."
+
+- **`@shopify/react-native-skia` 2.14.0**, the version Expo SDK 58 lists (`expo install`), which
+  Expo Go for SDK 58 already contains. Free, open source (MIT), no service, nothing stored.
+- **Same rigs, thin adapter.** `livingMascot/adaptersNative.cjs` is Astra's `adapters.js` byte for
+  byte inside a wrapper (`build-native.cjs`; a test checks it) that hands her rigs a Skia-backed
+  `document` (`skiaCanvas.cjs`): her 2D canvas calls become Skia picture recordings, her pixel
+  reads use a small CPU surface, and her one WebGL vertex shader is followed line for line (a test
+  checks her shader text has not changed) and drawn with Skia's `drawVertices`. Skia (CanvasKit)
+  draws 85 sample frames (all ten teachers, all six poses, blinks and open mouths) within 0.61% of
+  the pixels of her original browser rig in Chromium (differences over 16 of 255).
+- **On the phone** (`livingMascot/LiveLayer.js`): one Skia view over the still pose, frames timed by
+  `requestAnimationFrame` only while a gesture plays (Reanimated is not in the app), stopped in the
+  background and when the screen closes. The damped jaw stays: the phone app reads nothing aloud,
+  so the painted mouth is never moved.
+- **Where:** the phone app's teaching screens, through `mobile/TeacherMascot.js`: a lesson's steps
+  (`LiveLesson.js`: welcoming, then explaining, a cheer on the last step) and the help after an
+  answer in a guided part of a teaching sitting (`LiveSession.js`: a cheer for "That's right!",
+  explaining for "Here's how it works"; never in independent questions, memory checks or the check
+  after a lesson). With the switch off these show exactly the portraits they showed before. The
+  frozen teaching scenes (`mobile/teaching/TeachingScene.js`) and every other screen are unchanged.
+- **Download size:** +152 KB app code (+59 KB compressed; only the parts of Skia used) and the 60
+  pose paintings (+3.8 MB, 60 files). Skia's native library is in Expo Go already; its size in a
+  store build is not measured here (no store build was made).

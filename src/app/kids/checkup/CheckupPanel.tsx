@@ -101,7 +101,11 @@ export async function CheckupPanel({
           {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
         </h2>
       </div>
-      {d.checkups.doneToday && !d.checkups.unfinished ? (
+      {d.checkups.dailyLimit && !d.checkups.unfinished ? (
+        <p className="text-lg font-semibold text-zinc-600" data-testid="daily-limit">
+          {j.dailyLimit}
+        </p>
+      ) : d.checkups.doneToday && !d.checkups.unfinished ? (
         <p className="text-lg font-semibold text-zinc-600">{t.checkupDoneToday}</p>
       ) : (
         <>
