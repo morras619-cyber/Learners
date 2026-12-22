@@ -1,20 +1,31 @@
 /**
- * The held Life Skills questions (founder, 22 December 2026; audit CA3j-02, CA3j-06).
+ * The seven corrected Life Skills questions (founder, 22 December 2026; audit CA3j-02, CA3j-06).
  * Their keys were wrong or unsafe, so each correction has a new id (`v2`) and the old id is
  * superseded:
  *  - the corrected keys are what the files say and are marked right; the old keys are gone;
  *  - a fresh database gets only the corrections, as drafts;
  *  - a database that still holds the originals retires them (rows kept) and adds the corrections;
- *  - the corrections stay held under the same hold-list entries until an independent re-check,
- *    so the founder approval batch never approves them.
+ *  - after the independent re-check passed all seven, the founder released them (22 December
+ *    2026): they are off the hold list, so the founder approval batch approves them (basis
+ *    "founder", never "teacher"), while every original stays retired and is never offered to a
+ *    child, with drafts on or off, and cannot come back through a later import.
  */
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { seedCurriculum } from "@/db/seed";
+import { seedCurriculum, seedDemoAdmin } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { holdList, planFounderApproval } from "@/curriculum/approval";
+import {
+  applyFounderApproval,
+  approvalBases,
+  FOUNDER_PHRASE,
+  holdList,
+  planFounderApproval,
+} from "@/curriculum/approval";
+import { getConfig } from "@/lib/config";
+import { questionsForTopics } from "@/practice/session";
 import { markAnswer, markKey, type QuestionDef, type QuestionFile } from "./formats";
-import { importQuestionFile, readQuestionFile } from "./import";
+import { importQuestionFile, parseQuestionFile, readQuestionFile } from "./import";
+import { readLock } from "./marking-lock";
 
 const db = testDb();
 const ORIGINALS = (
@@ -114,74 +125,133 @@ describe("corrected keys (no database)", () => {
     }
   });
 
-  it("the hold list keeps all four, marked fixed and awaiting re-check, with their new ids", () => {
-    for (const id of OLD) {
-      const h = holdList().holds.find((x) => x.kind === "question" && x.key === id);
-      expect(h?.status, id).toBe("fixed-awaiting-recheck");
-      expect(h?.replacedBy).toBe(`${id}v2`);
-      expect(h?.change).toBeTruthy();
-    }
+  it("the released corrections are off the hold list (founder, 22 December 2026)", () => {
+    const keys = holdList()
+      .holds.map((h) => [h.key, h.replacedBy])
+      .flat();
+    for (const id of [...OLD, ...NEW]) expect(keys, id).not.toContain(id);
+    expect(holdList().note).toMatch(/seven corrected Life Skills questions/);
   });
 });
 
-describe("importing the corrections", () => {
+const G = {
+  g1: "data/questions/ls/grade1.json",
+  g2: "data/questions/ls/grade2.json",
+  g3: "data/questions/ls/grade3.json",
+};
+/** The file as it was before the fix: the originals under their old ids, nothing superseded. */
+const before = (path: string): QuestionFile => {
+  const file = readQuestionFile(path);
+  return {
+    ...file,
+    questions: file.questions.map((q) => ORIGINALS.find((o) => `${o.id}v2` === q.id) ?? q),
+    superseded: file.superseded.filter((s) => !OLD.includes(s.id)),
+  };
+};
+const LEARNER = { id: "00000000-0000-4000-8000-000000000000" };
+/** Authored ids offered for practice to a learner of each grade, on the items' topics. */
+async function offered(allowDraft: boolean) {
+  const qs = await db.question.findMany({
+    where: { authoredKey: { in: [...OLD, ...NEW] } },
+    select: { objective: { select: { topicId: true, topic: { select: { grade: true } } } } },
+  });
+  const out: string[] = [];
+  for (const grade of [1, 2, 3]) {
+    const topics = [
+      ...new Set(
+        qs.filter((q) => q.objective.topic.grade.number === grade).map((q) => q.objective.topicId),
+      ),
+    ];
+    const shown = await questionsForTopics(
+      db,
+      { ...LEARNER, gradeNumber: grade },
+      topics,
+      allowDraft,
+    );
+    out.push(...shown.map((q) => q.authoredKey ?? ""));
+  }
+  return out;
+}
+
+describe("releasing the corrections", () => {
+  let adminId = "";
   beforeAll(async () => {
     await resetDb(db);
     await seedCurriculum(db);
+    adminId = (await seedDemoAdmin(db, { isProduction: false, authSecret: getConfig().authSecret }))
+      .id;
   }, 600_000);
   afterAll(() => db.$disconnect());
 
-  it("a fresh database gets only the corrections, as drafts, and they stay held", async () => {
+  it("a fresh database gets only the corrections, as drafts, and the founder run will approve them", async () => {
     expect(await rows(OLD)).toEqual([]);
     expect((await rows(NEW)).map((r) => r.status)).toEqual(Array(7).fill("draft"));
     const plan = await planFounderApproval(db);
     expect(plan.unmatched).toEqual([]);
     const newIds = (await rows(NEW)).map((r) => r.id);
-    expect(plan.toApprove.filter((i) => newIds.includes(i.id))).toEqual([]);
+    expect(plan.toApprove.filter((i) => newIds.includes(i.id)).length).toBe(7);
   });
 
   it("a database holding the originals retires them and adds the corrections", async () => {
     await db.question.deleteMany({ where: { authoredKey: { in: NEW } } });
-    const before = (path: string): QuestionFile => {
-      const file = readQuestionFile(path);
-      return {
-        ...file,
-        questions: file.questions.map((q) => ORIGINALS.find((o) => `${o.id}v2` === q.id) ?? q),
-        superseded: file.superseded.filter((s) => !OLD.includes(s.id)),
-      };
-    };
-    const g1 = "data/questions/ls/grade1.json";
-    const g2 = "data/questions/ls/grade2.json";
-    const g3 = "data/questions/ls/grade3.json";
-    await importQuestionFile(db, before(g1));
-    await importQuestionFile(db, before(g2));
-    await importQuestionFile(db, before(g3));
+    for (const path of Object.values(G)) await importQuestionFile(db, before(path));
     expect((await rows(OLD)).map((r) => r.status)).toEqual(Array(7).fill("draft"));
 
-    expect(await importQuestionFile(db, readQuestionFile(g1))).toEqual({
+    expect(await importQuestionFile(db, readQuestionFile(G.g1))).toEqual({
       created: 3,
       reworded: 0,
       retired: 3,
     });
-    expect(await importQuestionFile(db, readQuestionFile(g2))).toEqual({
+    expect(await importQuestionFile(db, readQuestionFile(G.g2))).toEqual({
       created: 3,
       reworded: 0,
       retired: 3,
     });
-    expect(await importQuestionFile(db, readQuestionFile(g3))).toEqual({
+    expect(await importQuestionFile(db, readQuestionFile(G.g3))).toEqual({
       created: 1,
       reworded: 0,
       retired: 1,
     });
     expect((await rows(OLD)).map((r) => r.status)).toEqual(Array(7).fill("retired"));
     expect((await rows(NEW)).map((r) => r.status)).toEqual(Array(7).fill("draft"));
+  });
 
-    // Old (retired) and new rows are both under the same hold; neither is approved.
-    const plan = await planFounderApproval(db);
-    expect(plan.unmatched).toEqual([]);
-    for (const r of await rows([...OLD, ...NEW])) {
-      const item = plan.items.find((i) => i.id === r.id)!;
-      expect(item.hold?.key, r.authoredKey!).toBe(r.authoredKey!.replace(/v2$/, ""));
+  it("the founder run approves the seven corrections (basis founder, not teacher) and leaves the originals retired", async () => {
+    await applyFounderApproval(db, adminId, { confirm: FOUNDER_PHRASE });
+    const fixed = await rows(NEW);
+    expect(fixed.map((r) => r.status)).toEqual(Array(7).fill("approved"));
+    for (const r of fixed) expect(await approvalBases(db, "question", r.id)).toEqual(["founder"]);
+    const originals = await rows(OLD);
+    expect(originals.map((r) => r.status)).toEqual(Array(7).fill("retired"));
+    for (const r of originals) expect(await approvalBases(db, "question", r.id)).toEqual([]);
+  });
+
+  it("no original is ever offered to a child, with drafts off or on; the corrections are", async () => {
+    for (const allowDraft of [false, true]) {
+      const shown = await offered(allowDraft);
+      for (const id of OLD) expect(shown, `${id} (drafts ${allowDraft})`).not.toContain(id);
+      for (const id of NEW) expect(shown, `${id} (drafts ${allowDraft})`).toContain(id);
     }
+  });
+
+  it("a superseded original cannot come back through a later import", async () => {
+    // The old file (originals, nothing superseded) imported again: the rows stay retired.
+    for (const path of Object.values(G)) await importQuestionFile(db, before(path));
+    expect((await rows(OLD)).map((r) => r.status)).toEqual(Array(7).fill("retired"));
+    expect((await rows(NEW)).map((r) => r.status)).toEqual(Array(7).fill("approved"));
+    for (const allowDraft of [false, true]) {
+      const shown = await offered(allowDraft);
+      for (const id of OLD) expect(shown, id).not.toContain(id);
+    }
+    // A file that lists an original as superseded and also as a question is refused.
+    const g1 = readQuestionFile(G.g1);
+    const both: QuestionFile = {
+      ...g1,
+      questions: [...g1.questions, ORIGINALS.find((o) => o.id === "LS-G1-T4-03-04-Q3")!],
+    };
+    expect(() => parseQuestionFile(both)).toThrow(/still a question/);
+    // And the marking lock keeps each old id as replaced, so it can never be reused.
+    const lock = readLock();
+    for (const id of OLD) expect(lock.questions[id], id).toBe(`superseded by ${id}v2`);
   });
 });

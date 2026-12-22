@@ -1968,7 +1968,7 @@ The gap is shown as `___`.
 | Option b              | Add sand                                                              | Gooi sand in                                                                   |
 | Option c              | Add mud                                                               | Gooi modder in                                                                 |
 | Answer                | A grown-up boils it                                                   | 'n Grootmens kook dit                                                          |
-| Hint                  | Heat kills germs. Pots are hot.                                       | Hitte maak kieme dood. Potte is warm.                                          |
+| Hint                  | Heat kills germs. Boiling water is very hot.                          | Hitte maak kieme dood. Kookwater is baie warm.                                 |
 | Why (after answering) | A grown-up boils the water to kill germs. Children do not boil water. | 'n Grootmens kook die water om kieme dood te maak. Kinders kook nie water nie. |
 
 ### LS-G1-T2-04-04-Q4: Choose one

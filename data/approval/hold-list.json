@@ -1,5 +1,5 @@
 {
-  "note": "Founder decision, 22 December 2026: the existing curriculum content and question bank are approved for Wraggies release-candidate integration, except the items below, which have a known mathematical or marking error, unresolved curriculum authorisation or another material educational defect. Each is isolated (kept draft) until it is corrected and re-checked; nothing else is withheld. Founder approval is not teacher review. Used by src/curriculum/approval.ts (admin page /admin/founder-approval and scripts/content/founder-approve.ts). Codes are in the active curriculum version.",
+  "note": "Founder decision, 22 December 2026: the existing curriculum content and question bank are approved for Wraggies release-candidate integration, except the items below, which have a known mathematical or marking error, unresolved curriculum authorisation or another material educational defect. Each is isolated (kept draft) until it is corrected and re-checked; nothing else is withheld. Founder approval is not teacher review. Used by src/curriculum/approval.ts (admin page /admin/founder-approval and scripts/content/founder-approve.ts). Codes are in the active curriculum version. Released 22 December 2026 (founder approval): the seven corrected Life Skills questions (v2 ids) after an independent Life Skills re-check passed all seven; record in docs/review/holds/life-skills-recheck-2026-12-22.md. Their original ids stay superseded (retired) and cannot be served.",
   "decision": "Founder decision, 22 December 2026",
   "holds": [
     {
@@ -71,69 +71,6 @@
       "source": "docs/review/integration/i3-teacher-review.md, section A, A3",
       "status": "fixed-awaiting-recheck",
       "change": "Lesson 2 (en and af) was rewritten in ee1e67e (10 December 2026), before the v2.3 freeze: it now adds and subtracts by jumping through a whole (5 1/4 - 2 3/4 = 2 2/4), with no mixed-to-improper conversion, matching idea I4 and CAPS p.227. Never independently re-checked, so it stays held. Frozen file; not edited (docs/review/holds-fractions-proposal.md)."
-    },
-    {
-      "kind": "question",
-      "key": "LS-G1-T4-03-04-Q3",
-      "reason": "Child safety: key 'boil it first' teaches a Grade 1 child to boil dirty-looking water; the safer key is 'Do not drink it. Tell a grown-up.' (audit, major, safety; not yet changed).",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G1-T4-03-04-Q3v2",
-      "change": "New id LS-G1-T4-03-04-Q3v2 (old id superseded; import retires a draft row). Key option a 'boil it first' / 'kook dit eers' -> 'do not drink it, and tell a grown-up' / 'drink dit nie, en sê vir 'n grootmens'; hint 'Heat kills germs.' -> 'Dirty water can make us sick.'; why now 'Dirty water can have germs. We do not drink it. We tell a grown-up.' Answer key letter, format and options unchanged. CAPS Life Skills Gr R-3 (2011) p.33 (PDF p.38) Grade 1 Term 4 'Safe and unsafe drinking water'."
-    },
-    {
-      "kind": "question",
-      "key": "LS-G1-T2-04-04-Q3",
-      "reason": "Child safety, same finding: 'How do we make water safe? Boil it' for Grade 1 (audit CA3j-02, not yet changed).",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G1-T2-04-04-Q3v2",
-      "change": "New id LS-G1-T2-04-04-Q3v2 (old id superseded). Prompt 'How do we make water safe?' -> 'How is water made safe?'; key 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why now 'A grown-up boils the water to kill germs. Children do not boil water.' Keeps the CAPS objective (p.31, PDF p.36: 'Making water safe to drink') without telling a Grade 1 child to boil water. Hint 'Heat kills germs. Boiling water is very hot.' / 'Hitte maak kieme dood. Kookwater is baie warm.'"
-    },
-    {
-      "kind": "question",
-      "key": "LS-G1-T2-04-04-Q5",
-      "reason": "Child safety, same finding: the order steps 'Boil the water, Let it cool, Drink it' have a Grade 1 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G1-T2-04-04-Q5v2",
-      "change": "New id LS-G1-T2-04-04-Q5v2 (old id superseded). Steps 'Boil the water' / 'Let it cool' / 'Drink it' -> 'A grown-up boils the water' / 'It cools down' / 'We drink it' (af: ''n Grootmens kook die water' / 'Dit koel af' / 'Ons drink dit'); hint 'Hot water can burn us.' -> 'A grown-up does the hot part.'. Same keys and order answer b, c, a. Keeps CAPS p.31 (PDF p.36) 'Making water safe to drink'."
-    },
-    {
-      "kind": "question",
-      "key": "LS-G2-T1-04-02-Q1",
-      "reason": "Child safety, same finding: choose-all 'How can we make water clean?' with key 'Boil it' has a Grade 2 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G2-T1-04-02-Q1v2",
-      "change": "New id LS-G2-T1-04-02-Q1v2 (old id superseded). Prompt -> 'How do grown-ups make water clean?' / 'Hoe maak grootmense water skoon?'; option a 'Boil it' / 'Kook dit' -> 'A grown-up boils it' / ''n Grootmens kook dit'; why adds 'Children do not boil water.' Same keys and answer a, b. Keeps CAPS Life Skills Gr R-3 (2011) p.42 (PDF p.47), Grade 2 Term 1 'Simple ways of purifying water'."
-    },
-    {
-      "kind": "question",
-      "key": "LS-G2-T1-04-02-Q2",
-      "reason": "Child safety, same finding: order 'How do we boil water?' (pour, boil, cool, store) has a Grade 2 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G2-T1-04-02-Q2v2",
-      "change": "New id LS-G2-T1-04-02-Q2v2 (old id superseded). Prompt -> 'Order the steps for safe water.' / 'Rangskik die stappe vir veilige water.'; steps -> 'A grown-up pours water into a pot', 'A grown-up boils it', 'It cools down', 'Store it in a closed container' (af: ''n Grootmens gooi water in 'n pot', ''n Grootmens kook dit', 'Dit koel af', 'Bewaar dit in 'n toe houer'). Same keys and order a, b, c, d. Keeps CAPS Life Skills Gr R-3 (2011) p.42 (PDF p.47), Grade 2 Term 1 'Simple ways of purifying water'."
-    },
-    {
-      "kind": "question",
-      "key": "LS-G2-T1-04-02-Q7",
-      "reason": "Child safety, same finding: order 'Cleaning muddy water' with the child's last step 'Boil the water' has a Grade 2 child boil water (audit CA3j-02; added 22 December 2026 under the founder's isolate-defective-items decision).",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-02",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G2-T1-04-02-Q7v2",
-      "change": "New id LS-G2-T1-04-02-Q7v2 (old id superseded). Step c 'Boil the water' / 'Kook die water' -> 'A grown-up boils the water' / ''n Grootmens kook die water'; why says a grown-up boils it last. Same keys and order a, b, c. Keeps CAPS Life Skills Gr R-3 (2011) p.42 (PDF p.47), Grade 2 Term 1 'Simple ways of purifying water'."
-    },
-    {
-      "kind": "question",
-      "key": "LS-G3-T3-01-05-Q3",
-      "reason": "True/false key 'Warning signs are often yellow' = true is contested: South African road warning signs are red-bordered triangles (audit CA3j-06, not yet changed). A wrong key on a true/false item marks the other answer wrong.",
-      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 3, CA3j-06",
-      "status": "fixed-awaiting-recheck",
-      "replacedBy": "LS-G3-T3-01-05-Q3v2",
-      "change": "New id LS-G3-T3-01-05-Q3v2 (old id superseded). True/false 'Warning signs are often yellow.' = true -> 'Road warning signs are often triangles.' / 'Padwaarskuwingstekens is dikwels driehoeke.' = true; why: 'In South Africa, road warning signs are triangles with a red border. They warn us of danger ahead.' (SARTSM W-series). Same objective, CAPS p.56 (PDF p.61) 'Signs that warn us of danger'."
     }
   ],
   "fixCandidates": [
