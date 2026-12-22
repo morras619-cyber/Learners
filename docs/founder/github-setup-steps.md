@@ -45,7 +45,9 @@ What this gives:
 Do this **only when Claude says `integration` holds the complete verified app**, with the new
 homepage and dashboard.
 
-Checked by Claude: no workflow runs on a schedule or depends on the default branch. Manual
+Checked by Claude: no workflow runs on a schedule. One workflow depends on the default branch on
+purpose: the project board sync (`project-sync.yml`) runs from the default branch's copy, so it
+starts working only after this switch. Manual
 "Run workflow" buttons appear for workflows that exist on the default branch, so they will start
 appearing for `integration`'s workflows; that is wanted. New pull requests will suggest
 `integration` as their destination; that is also wanted.
