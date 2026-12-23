@@ -164,6 +164,8 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
   process.env.ALLOW_DRAFT_CONTENT = "true";
+  // Engine v4.3, the default (FD-0069). v4.4 and v4.5 have their own suites (sitting.v44,
+  // journey-basis, same-day), which switch them on.
   resetConfigForTests();
   await db.learnerProfile.deleteMany();
   await db.user.deleteMany();
@@ -171,6 +173,7 @@ beforeEach(async () => {
 afterEach(() => {
   delete process.env.TEACHING_ENGINE;
   delete process.env.ALLOW_DRAFT_CONTENT;
+  delete process.env.RETEACH_V44;
   resetConfigForTests();
 });
 afterAll(() => db.$disconnect());

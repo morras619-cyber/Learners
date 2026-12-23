@@ -14,7 +14,7 @@ export async function questionsLeftToday(
   learnerId: string,
   now = new Date(),
 ): Promise<number | null> {
-  if (!getConfig().teachingV45) return null;
+  if (!getConfig().reteachV44 || !getConfig().teachingV45) return null; // v4.5 needs v4.4 (FD-0067 c)
   const who = await db.learnerProfile.findUnique({
     where: { id: learnerId },
     select: { gradeNumber: true },

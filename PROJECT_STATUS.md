@@ -41,16 +41,33 @@ what is protected, and what comes next. Last updated: 22 December 2026.
 | Evidence rules and the 80% rule              | `src/diagnosis/evidence.ts`                      |
 | Question generators                          | `src/diagnosis/generators*.ts`                   |
 | Help, then try again                         | `src/learning/independence.ts`                   |
-| Teaching engine v4.3 (`TEACHING_ENGINE`)     | `src/learning/engine/` (off in production)       |
+| Teaching engine (`TEACHING_ENGINE`)          | `src/learning/engine/` (on everywhere)           |
 | One reteach policy (engine v4.4)             | `docs/specs/reteach-policy.md`                   |
 | Founder approval of content                  | `docs/specs/founder-approval.md`, hold list      |
 | Teaching journeys (data-driven)              | `data/journeys/`, `src/learning/journeys/`       |
 | Phone app backend (same server as the site)  | `src/app/api/mobile/v1/`, `mobile/mobileApi.cjs` |
+| Early Help (`EARLY_HELP`)                    | `src/learning/early-help.ts`                     |
+| Pizza Shop (`PIZZA_SHOP`)                    | `src/games/pizza/`                               |
 
 Founder-approved content is released to the private release candidate only (not to a hosted
-database); held items are in `data/approval/hold-list.json`. Engine v4.4 runs only with draft
-content or in the temporary test environment, and is refused in production
-(`src/lib/config.ts`).
+database); held items are in `data/approval/hold-list.json`.
+
+**One application (FD-0040, 22 December 2026).** `src/lib/config.ts` switches on
+`TEACHING_ENGINE`, `EARLY_HELP` and `PIZZA_SHOP` by default in every environment, production
+included; each variable is only a kill switch (`=false`). Content shown is decided by approval
+status, never by these switches; a journey starts only when its lessons, step-back skill and
+questions are approved. **Engines v4.4 (`RETEACH_V44`) and v4.5 (`TEACHING_V45`): off until #51
+is resolved; not complete or commercially ready (FD-0067, FD-0069).** Engine v4.3 is the stable
+default; production refuses either newer engine; they are for controlled synthetic testing only.
+The engine regression standard (`docs/standards/engine-regression-standard.md`) decides when a
+version may become the default; its failing tests run in the `engine-regression` project
+(`npm run test:engines`, not part of `npm run ci`).
+Teaching scenes run wherever the engine runs (draft scenes only where drafts are allowed); the
+phone API no longer answers 404 in production. The Pizza Shop stays out of store builds until its
+webview dependency and real payload are packaged and tested. Kept
+refused in production: draft content, the next-engine shadow, `TEST_ENVIRONMENT` and the day
+shift (also on Vercel), in-memory email. Launch steps and the four migrations not yet on any
+hosted database: [production readiness](docs/release/production-readiness.md). Nothing deployed.
 
 ## Experimental or inactive (never activate without approval)
 
@@ -65,8 +82,6 @@ content or in the temporary test environment, and is refused in production
 | MIF3 strategy library, D1-D3 review players         | `src/teaching/mif3/`, `review/teaching/` | Review only                                                                                      |
 | Teaching simulations T1, T2, v3, v4; S1 and DX      | `src/simulation/`                        | Simulation only                                                                                  |
 | Living mascot (Skia 2.14.0, A1.15)                  | `mobile/livingMascot/switch.cjs`         | Dev and private test only; store builds off until the founder's phone check (`RELEASED = false`) |
-| Early Help (`EARLY_HELP`)                           | `src/learning/early-help.ts`             | Outside production only                                                                          |
-| Pizza Shop (`PIZZA_SHOP`)                           | `src/games/pizza/`                       | Test environment only                                                                            |
 | Photo recognition of homework                       | none approved                            | Inactive                                                                                         |
 
 The r1/r2 code sits in the app's source tree but nothing in the app uses it. The EI engines exist
@@ -74,10 +89,9 @@ only on their research branch.
 
 Still not approved for the app (archived status, "What is experimental" and the 10 December
 2026 checkpoint): automatic referrals, new diagnostic conclusions, and mastery or retention
-claims from the next engine or the simulations; production activation of the teaching engine;
-changes to the live Brain, database or parent reporting without a founder decision. Approved
+claims from the next engine or the simulations; changes to the live Brain, database or parent reporting without a founder decision. Approved
 since: D1-D3 and engine v4.4/v4.5 teaching for the private release candidate (FD-0035) and the
-MIF1.2 Brain change (FD-0024). The teaching engine stays off in production.
+MIF1.2 Brain change (FD-0024), and production defaults for approved features (FD-0040, above).
 
 A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
 `src/learning/next` or the simulation imports the next engine. The preview-reset scripts of

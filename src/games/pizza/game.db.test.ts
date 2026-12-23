@@ -18,7 +18,7 @@ vi.mock("@/lib/config", async (importOriginal) => {
     getConfig: () => ({
       ...real.getConfig(),
       isProduction: state.production,
-      pizzaShop: !state.production && !state.off,
+      pizzaShop: !state.off,
       allowDraftContent: true,
     }),
   };
@@ -298,7 +298,7 @@ describe("Pizza Shop on the server", () => {
     ).toBe(404);
     expect((await call(b.token, { op: "served", gameId: body.gameId, slot: 0 })).status).toBe(404);
     expect((await call(b.token, { op: "check", gameId: body.gameId })).status).toBe(409);
-    // Not reachable without a phone session, or in production.
+    // Not reachable without a phone session.
     const res = await pizzaRoute(
       new Request("http://localhost/api/mobile/v1/pizza", { method: "POST" }),
     );
@@ -307,8 +307,10 @@ describe("Pizza Shop on the server", () => {
     state.off = true;
     expect((await call(a.token, { op: "view", gameId: body.gameId })).status).toBe(404);
     state.off = false;
+    // One application (founder directive, 22 December 2026): the same game in production.
     state.production = true;
-    expect((await call(a.token, { op: "view", gameId: body.gameId })).status).toBe(404);
+    expect((await call(a.token, { op: "view", gameId: body.gameId })).status).toBe(200);
+    state.production = false;
   });
 
   it("refuses anything but the game's own small messages", async () => {

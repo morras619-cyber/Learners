@@ -16,7 +16,8 @@
  *     once a day, and never on a day with a lesson (same-day success after teaching is "after
  *     teaching", never independent: the Brain's v2.2 rule). "Can do it alone" still needs check
  *     blocks on 2+ later days; the 7- and 21-day memory checks are unchanged.
- * Not approved for real learners: only where draft content is allowed and TEACHING_V45 is on.
+ * Used for new journeys wherever TEACHING_V45 is on (on by default, founder directive of
+ * 22 December 2026; TEACHING_V45=false is the kill switch).
  *
  * These values are DATA for journeys (data/journeys/**) to reference by name; first guesses for
  * teacher review, like every engine number.

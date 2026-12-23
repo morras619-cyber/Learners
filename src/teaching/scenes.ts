@@ -14,8 +14,9 @@
  * journey's skill AND the mix-up the check-up found. Another way: a different scene for the
  * same skill the child has not had in this journey, general pictures (no single mix-up) first.
  *
- * Release: every scene is a draft, not teacher-reviewed. Scenes exist only where the teaching
- * engine runs and draft content is allowed (never production; src/lib/config.ts refuses it).
+ * Release: scenes run wherever the teaching engine runs, production included (founder directive,
+ * 22 December 2026). A scene is shown by its approval status: approved scenes everywhere, draft
+ * scenes only where draft content is allowed. Today every scene is a draft, not teacher-reviewed.
  * Only this file and src/learning/engine/sitting.ts may use the library
  * (scripts/review/mtl-boundary.test.ts).
  */
@@ -60,10 +61,13 @@ export type SceneState = {
   done: boolean;
 };
 
-/** Scenes are shown only where the teaching engine runs, and drafts only where drafts may be. */
+/**
+ * Scenes are shown wherever the teaching engine runs, production included (founder directive,
+ * 22 December 2026). Which scenes is decided by approval status: `released` below shows approved
+ * scenes everywhere and draft scenes only where drafts may be.
+ */
 export function scenesAvailable(): boolean {
-  const c = getConfig();
-  return c.teachingEngine && c.allowDraftContent;
+  return getConfig().teachingEngine;
 }
 
 const released = (l: SceneLesson) => l.reviewStatus === "approved" || getConfig().allowDraftContent;

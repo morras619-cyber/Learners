@@ -13,7 +13,7 @@ export default defineConfig({
         test: {
           name: "unit",
           include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
-          exclude: ["**/*.db.test.ts", "**/node_modules/**"],
+          exclude: ["**/*.db.test.ts", "**/*.engine-regression.test.ts", "**/node_modules/**"],
           environment: "node",
           // Some simulation and question-format checks are CPU-heavy. The 5-second default made
           // them fail when a busy machine ran them next to the db project (CI run for bc04439,
@@ -36,6 +36,23 @@ export default defineConfig({
           testTimeout: 30_000,
           // Seeding the whole curriculum and every question file takes about a minute on a
           // slow machine, and grows as content is added.
+          hookTimeout: 180_000,
+        },
+      },
+      {
+        // Engine regression (FD-0069, 22 December 2026; docs/standards/engine-regression-standard.md):
+        // the cross-version suite for engines that are not the default (v4.4, v4.5) and their
+        // preserved failing tests, unchanged. Not part of `npm run ci` or the CI db shards: run
+        // with `npm run test:engines`. Same database setup as the db project.
+        resolve: { alias },
+        test: {
+          name: "engine-regression",
+          include: ["src/**/*.engine-regression.test.ts"],
+          environment: "node",
+          globalSetup: ["src/db/test-global-setup.ts"],
+          env: { MAIL_TRANSPORT: "memory" },
+          fileParallelism: false,
+          testTimeout: 30_000,
           hookTimeout: 180_000,
         },
       },

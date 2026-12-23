@@ -51,7 +51,13 @@ function set(on: Partial<Record<(typeof SWITCHES)[number], string>>) {
   Object.assign(process.env, on);
   resetConfigForTests();
 }
-const V44 = { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true", RETEACH_V44: "true" };
+// v4.3 is the default (FD-0069); v4.4 and v4.5 are off by default until issue #51 is resolved and are
+// switched on here for controlled synthetic testing.
+const V44 = {
+  TEACHING_ENGINE: "true",
+  ALLOW_DRAFT_CONTENT: "true",
+  RETEACH_V44: "true",
+};
 const V45 = { ...V44, TEACHING_V45: "true" };
 
 async function makeChild(email: string, gradeNumber: number) {

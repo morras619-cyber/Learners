@@ -27,6 +27,8 @@ let fractionsId = "";
 let skillIds: Record<string, string> = {};
 
 type Item = {
+  itemId: string;
+  q: { prompt: string };
   skillId: string;
   skillCode: string;
   category: string;
@@ -144,10 +146,17 @@ describe("when a check-up asks why", () => {
     const askedRight = await play(a.child.id, ca.sessionId, () => "right", at);
     const askedWrong = await play(b.child.id, r.sessionId, () => "wrong", at);
     expect(askedRight).toEqual(ca.idx);
-    expect(askedWrong).toEqual(askedRight);
+    // The same flagged question (decision 271), compared by the question itself, not by its
+    // position: follow-ups after wrong answers may move later questions down (FD-0067 (f)).
+    const keyOf = (i: Item) => `${i.itemId}:${i.q.prompt}`;
+    const itemsRight = (await planOf(ca.sessionId)).items;
+    const items = (await planOf(r.sessionId)).items;
+    expect(askedWrong).toHaveLength(askedRight.length);
+    expect(askedWrong.map((i) => keyOf(items[i]))).toEqual(
+      askedRight.map((i) => keyOf(itemsRight[i])),
+    );
     expect(askedRight.length).toBeLessThanOrEqual(SESSION_LIMITS.reasons);
     // Never on a follow-up (the wrong answers added some, even on the same skill).
-    const items = (await planOf(r.sessionId)).items;
     expect(items.some((i) => i.followUp)).toBe(true);
     for (const i of askedWrong) expect(flagged(items[i])).toBe(true);
   });

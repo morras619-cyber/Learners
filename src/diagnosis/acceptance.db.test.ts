@@ -7,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { deleteChild, exportChildData } from "@/lib/child-data";
+import { resetConfigForTests } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { lessonFor, startSkillSession, type Learner } from "./checkup";
 import { day, loopKit, type Answer, type KitItem } from "./loop-test-kit";
@@ -108,6 +109,35 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
       { day: "2026-11-13", word: "learnt" },
     ]);
     expect(fractions.plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
+  });
+
+  it("1b. 'Needs help' needs two separate days: one day of wrong answers is never enough, under v4.3, v4.4 and v4.5", async () => {
+    // Review of the 22 db failures, row 1 (FD-0067): the evidence rule is unchanged. v4.5 asks
+    // more questions after a wrong answer, but more answers on ONE day never make "needs help".
+    const engines: [string, Record<string, string>][] = [
+      ["v4.3 (default)", {}],
+      ["v4.4", { RETEACH_V44: "true" }],
+      ["v4.5", { RETEACH_V44: "true", TEACHING_V45: "true" }],
+    ];
+    for (const [name, env] of engines) {
+      Object.assign(process.env, env);
+      resetConfigForTests();
+      try {
+        const { learner } = await struggling([0]);
+        const equiv = equivOf(await report(learner, day(0, 30)));
+        const wrong = await db.attempt.count({
+          where: { learnerProfileId: learner.id, skillId: skillIds["FR6-EQUIV"], isCorrect: false },
+        });
+        expect(wrong, name).toBeGreaterThan(0);
+        expect(equiv.word, name).not.toBe("needs_help");
+        await db.learnerProfile.deleteMany();
+        await db.user.deleteMany();
+      } finally {
+        delete process.env.RETEACH_V44;
+        delete process.env.TEACHING_V45;
+        resetConfigForTests();
+      }
+    }
   });
 
   it("2. Struggle path: 2 of 5 offers 'Learn it another way', which shows the second lesson", async () => {

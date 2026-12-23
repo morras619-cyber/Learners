@@ -29,6 +29,7 @@ import { getChild } from "@/lib/learners";
 import { addDays, daysBetween, dateToDay, dayToDate, saDayStart, todayInSA } from "@/lib/calendar";
 import { packByKey, packFor } from "@/learning/packs";
 import { checkupMixUps, checkupSkillGap, type CheckupSkillGap } from "@/diagnosis/report";
+import { lessonFor, topicContent } from "@/diagnosis/checkup";
 import { RULES } from "@/diagnosis/evidence";
 import type { EngineRules } from "./rules";
 import { bandOf, sameDayOf } from "./same-day-rules";
@@ -153,12 +154,14 @@ export function rulesOf(pack: SubjectPack, version: string): EngineRules | null 
 /**
  * The rules a NEW journey starts with. v4.4, the one reteaching policy (founder decisions
  * 268-270) when config's `reteachV44` is on, and v4.5 (same-day teaching) when `teachingV45`
- * is on. Only those config fields decide (founder, 22 December 2026): whether content may run is
- * decided by its approval status, never by engine flags. Otherwise v4.3, as before.
+ * is on as well (off by default until issue #51 is resolved, FD-0067). Only those config fields
+ * decide the version; whether content may run is decided by its approval status, checked when
+ * a journey starts (journeyStartCheck). Otherwise v4.3, as before.
  */
 export function newJourneyRules(pack: SubjectPack): EngineRules {
   const c = getConfig();
-  if (c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
+  // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
+  if (c.reteachV44 && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
   return c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
 }
 
@@ -453,6 +456,44 @@ export async function startJourney(
 }
 
 /**
+ * FD-0067 corrections (a) and (b), 22 December 2026: a journey is offered and started only when
+ * everything it will teach may be shown to this child: lesson A, lesson B ("another way"), the
+ * skill's question pool and, if the journey would step back, that earlier skill's lesson and
+ * questions. With drafts off only approved content counts (the same filters the sittings use),
+ * so a child never starts a journey that then stops at a missing lesson. Returns the reason, or
+ * null when everything is there.
+ */
+async function contentMissing(
+  db: Db,
+  learnerId: string,
+  skill: { id: string; topicId: string },
+  stepBackCode: string | null,
+): Promise<string | null> {
+  const learner = await db.learnerProfile.findUnique({
+    where: { id: learnerId },
+    select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
+  });
+  if (!learner) return "The child was not found.";
+  const allow = getConfig().allowDraftContent;
+  // The same content the sitting will use: the journey's topic, filtered for this child.
+  const content = await topicContent(db, learner, skill.topicId, allow);
+  if (!content?.skills.some((x) => x.id === skill.id))
+    return "The skill's questions are not approved yet.";
+  if ((await lessonFor(db, learner, skill.id, allow, 1))?.explanation !== 1)
+    return "Lesson A is not approved yet.";
+  if ((await lessonFor(db, learner, skill.id, allow, 2))?.explanation !== 2)
+    return "Lesson B (another way) is not approved yet.";
+  if (stepBackCode) {
+    // The sitting looks the step-back skill up in the same topic content.
+    const back = content.skills.find((x) => x.code === stepBackCode);
+    if (!back) return `The step-back skill ${stepBackCode} has no approved questions.`;
+    if ((await lessonFor(db, learner, back.id, allow, 1))?.explanation !== 1)
+      return `The step-back skill ${stepBackCode} has no approved lesson.`;
+  }
+  return null;
+}
+
+/**
  * Whether a journey for this child, skill and mix-up (null: a skill gap) could start now (the
  * rules of startJourney, without starting it). `open` is the journey already under way, if any.
  * Never throws for a child's evidence: the reason is returned, so screens can keep the existing
@@ -474,7 +515,7 @@ export async function journeyStartCheck(
   if (mixUp === null && !rules.reteach)
     return no(
       new EngineOffError(
-        "General skill-gap teaching (engine v4.4) is used only where draft content is allowed and RETEACH_V44 is on.",
+        "General skill-gap teaching needs engine v4.4 or later (RETEACH_V44 is switched off).",
       ),
     );
   const blocked = pack.blocked(skillCode, mixUp);
@@ -534,6 +575,14 @@ export async function journeyStartCheck(
         ),
         last,
       );
+    const observed = observedOf(gap, null);
+    const missing = await contentMissing(
+      db,
+      learnerId,
+      skill,
+      rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
+    );
+    if (missing) return no(new EngineOffError(missing), last);
     return {
       ok: true as const,
       error: null,
@@ -542,7 +591,7 @@ export async function journeyStartCheck(
       rules,
       skill,
       last,
-      observed: observedOf(gap, null),
+      observed,
     };
   }
   const finding = (await checkupMixUps(db, learnerId, skill.topicId, since)).find(
@@ -554,6 +603,18 @@ export async function journeyStartCheck(
     return no(new NotLikelyError(`${mixUp} is "${finding.status}"${fresh}, not "likely".`), last);
   if (!finding.skills.includes(skillCode))
     return no(new NotLikelyError(`${mixUp} was not seen on ${skillCode}${fresh}.`), last);
+  const observed = observedOf(gap, {
+    times: finding.times,
+    days: finding.days,
+    kinds: finding.kinds,
+  });
+  const missing = await contentMissing(
+    db,
+    learnerId,
+    skill,
+    rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
+  );
+  if (missing) return no(new EngineOffError(missing), last);
   return {
     ok: true as const,
     error: null,
@@ -562,7 +623,7 @@ export async function journeyStartCheck(
     rules,
     skill,
     last,
-    observed: observedOf(gap, { times: finding.times, days: finding.days, kinds: finding.kinds }),
+    observed,
   };
 }
 

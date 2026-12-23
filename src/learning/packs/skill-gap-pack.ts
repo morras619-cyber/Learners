@@ -6,8 +6,8 @@
  *
  *   - SKILL-GAP BASIS ONLY (decision 268): a journey starts for a gap the check-up demonstrated,
  *     never for a mix-up. Every mix-up code is blocked, and the helper adds no mix-ups.
- *   - Engine v4.4 only, so only where draft content is allowed and RETEACH_V44 is on (store.ts
- *     refuses a skill gap under v4.3, which is what production uses).
+ *   - Engine v4.4 or later only, so only where RETEACH_V44 (or TEACHING_V45) is on, which is the
+ *     default everywhere (store.ts refuses a skill gap under v4.3, kept only behind the switches).
  *   - A skill is taught only if it has a check kind, a story ("application") kind, at least
  *     minForms forms, and BOTH lessons (explanation 1 is A, 2 is B, a different way): without
  *     B the journey would stall at "another way".

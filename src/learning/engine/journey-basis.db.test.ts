@@ -109,8 +109,9 @@ const gap = (learnerId: string, skill = "FR6-COMPARE") =>
 function withV44(on = true) {
   process.env.TEACHING_ENGINE = "true";
   process.env.ALLOW_DRAFT_CONTENT = "true";
-  if (on) process.env.RETEACH_V44 = "true";
-  else delete process.env.RETEACH_V44;
+  // v4.4 is on by default (FD-0040); off here only for the explicit v4.3 test. v4.5 stays at
+  // its default (off, FD-0067).
+  process.env.RETEACH_V44 = on ? "true" : "false";
   resetConfigForTests();
 }
 
@@ -153,6 +154,42 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     // Starting again returns the same open journey.
     const again = await startJourney(db, childId, "FR6-COMPARE", null, NOW);
     expect(again.id).toBe(j.id);
+  });
+
+  it("is offered only when the step-back skill's lesson and questions can be shown (FD-0067 b)", async () => {
+    const { childId } = await makeFamily("sb@example.com", "Sibu");
+    await gap(childId);
+    const back = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR5-COMPARE" },
+      orderBy: { createdAt: "desc" },
+    });
+    const lessons = await db.skillLesson.findMany({ where: { skillId: back.id } });
+    const items = await db.diagnosticItem.findMany({ where: { skillId: back.id } });
+    const restore = async () => {
+      for (const l of lessons)
+        await db.skillLesson.update({ where: { id: l.id }, data: { status: l.status } });
+      for (const i of items)
+        await db.diagnosticItem.update({ where: { id: i.id }, data: { status: i.status } });
+    };
+    try {
+      // Retired content is never shown, even where drafts are allowed.
+      await db.skillLesson.updateMany({ where: { skillId: back.id }, data: { status: "retired" } });
+      const noLesson = await journeyStartCheck(db, childId, "FR6-COMPARE", null);
+      expect(noLesson.error).toBeInstanceOf(EngineOffError);
+      expect(noLesson.error?.message).toMatch(/step-back skill FR5-COMPARE has no approved lesson/);
+      await restore();
+      await db.diagnosticItem.updateMany({
+        where: { skillId: back.id },
+        data: { status: "retired" },
+      });
+      const noItems = await journeyStartCheck(db, childId, "FR6-COMPARE", null);
+      expect(noItems.error).toBeInstanceOf(EngineOffError);
+      expect(noItems.error?.message).toMatch(/step-back skill FR5-COMPARE/);
+      expect(await db.skillJourney.count({ where: { learnerProfileId: childId } })).toBe(0);
+    } finally {
+      await restore();
+    }
+    expect(await journeyStartCheck(db, childId, "FR6-COMPARE", null)).toMatchObject({ ok: true });
   });
 
   it("never starts from thin evidence, and never while a mix-up on the skill is likely", async () => {
@@ -222,7 +259,7 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     expect(engineOf(k).opts).toMatchObject({ stepBack: true, prerequisiteFirst: false });
   });
 
-  it("is v4.3 and mix-up only unless draft content is allowed and RETEACH_V44 is on", async () => {
+  it("is v4.3 and mix-up only with RETEACH_V44 off; draft content is refused at the start", async () => {
     withV44(false);
     const { childId } = await makeFamily("d@example.com", "Dee");
     await gap(childId);
@@ -237,7 +274,8 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     const m = await startJourney(db, childId, "FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS", NOW);
     expect(m.rulesVersion).toBe("v4.3");
     expect(m.stepBackSkill).toBeNull();
-    // RETEACH_V44 alone is not enough: draft content must be allowed too.
+    // The engine version follows RETEACH_V44 alone (b18e226), but a journey on content that
+    // is not approved never starts when drafts are off (FD-0067 correction a).
     process.env.RETEACH_V44 = "true";
     process.env.ALLOW_DRAFT_CONTENT = "false";
     resetConfigForTests();

@@ -21,6 +21,8 @@ const state = vi.hoisted(() => ({
   allowDraft: true,
   engine: false,
   production: false,
+  /** Engines v4.4 and v4.5 (off by default, FD-0069); on only in the v4.5 replay test below. */
+  v45: false,
 }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
@@ -35,6 +37,7 @@ vi.mock("@/lib/config", async (importOriginal) => {
       isProduction: state.production,
       allowDraftContent: state.allowDraft,
       teachingEngine: state.engine,
+      ...(state.v45 && { reteachV44: true, teachingV45: true }),
     }),
   };
 });
@@ -80,6 +83,7 @@ beforeEach(() => {
   state.allowDraft = true;
   state.engine = false;
   state.production = false;
+  state.v45 = false;
 });
 afterAll(() => db.$disconnect());
 
@@ -480,30 +484,30 @@ describe("phone check-ups", () => {
     expect(rows.map((r) => r.plan)).toEqual([{ explanation: 1 }]);
   });
 
-  it("every Priority 2 route is closed in production", async () => {
+  it("Priority 2 routes work in production too (founder directive, 22 December 2026)", async () => {
+    // One application: no production-only 404. A signed-in child still needs a real token.
     const kid = await phoneChild();
     const skill = await fractions();
     state.production = true;
     state.engine = true;
-    const id = skill.id;
-    const replies = [
-      await stepsRoute(get(kid.token), tp(skill.topicId)),
-      await stepRoute(post(kid.token, { skillId: id, kind: "lesson" }), tp(skill.topicId)),
-      await checkupStart(post(kid.token, { topicId: skill.topicId })),
-      await checkupView(get(kid.token), sp(id)),
-      await checkupAnswer(post(kid.token, { index: 0, answer: "1" }), sp(id)),
-      await checkupHelp(post(kid.token, { index: 0, step: "again", gaveUp: true }), sp(id)),
-      await lessonRoute(get(kid.token), kp(id)),
-      await lessonDone(post(kid.token, { explanation: 1 }), kp(id)),
-      await journeyStart(post(kid.token, { skillId: id })),
-      await journeyExtra(post(kid.token, { skillId: id })),
-      await journeyView(get(kid.token), sp(id)),
-      await journeyAnswer(post(kid.token, { index: 0, answer: "1" }), sp(id)),
-      await journeyHelp(post(kid.token, { index: 0, step: "again", gaveUp: true }), sp(id)),
-      await journeyLesson(post(kid.token, { explanation: 1 }), sp(id)),
-    ];
-    expect(replies.map((r) => r.status)).toEqual(replies.map(() => 404));
+    expect((await stepsRoute(get(kid.token), tp(skill.topicId))).status).toBe(200);
+    expect((await checkupStart(post(kid.token, { topicId: skill.topicId }))).status).toBe(201);
+    expect(await db.practiceSession.count({ where: { learnerProfileId: kid.childId } })).toBe(1);
+    expect((await stepsRoute(get("x".repeat(43)), tp(skill.topicId))).status).toBe(401);
+  });
+
+  it("in production with drafts off (the real setting), unapproved content is never offered", async () => {
+    const kid = await phoneChild();
+    const skill = await fractions();
+    state.production = true;
+    state.engine = true;
+    state.allowDraft = false;
+    // The test database has no founder approval applied: the check-up content is still draft.
+    expect((await stepsRoute(get(kid.token), tp(skill.topicId))).status).toBe(404);
+    expect((await checkupStart(post(kid.token, { topicId: skill.topicId }))).status).toBe(404);
+    expect((await lessonRoute(get(kid.token), kp(skill.id))).status).toBe(404);
     expect(await db.practiceSession.count({ where: { learnerProfileId: kid.childId } })).toBe(0);
+    expect(await db.skillJourney.count({ where: { learnerProfileId: kid.childId } })).toBe(0);
   });
 
   it("Afrikaans children get Afrikaans names; drafts off offers nothing", async () => {
@@ -781,6 +785,68 @@ describe("phone teaching journeys", () => {
   });
 });
 
+describe("phone teaching journeys under engine v4.5 (synthetic testing, FD-0067)", () => {
+  it("lesson-done sent again after the lesson is a replay, though v4.5 asks practice first (correction d)", async () => {
+    state.engine = true;
+    state.v45 = true;
+    const kid = await phoneChild();
+    const skill = await likelyMixUp(kid.childId, "FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS");
+    const start = await journeyStart(post(kid.token, { skillId: skill.id }));
+    expect(start.status).toBe(200);
+    const { sessionId } = await start.json();
+    const journey = await db.skillJourney.findFirstOrThrow({
+      where: { learnerProfileId: kid.childId },
+    });
+    expect(journey.rulesVersion).toBe("v4.5");
+    let v = await (await journeyView(get(kid.token), sp(sessionId))).json();
+    expect(v.lessonExplanation).toBe(1);
+    if (v.scene) {
+      const lib =
+        allScenes().find((l) => l.difficultyId === v.scene.difficultyId) ??
+        allScenes().find((l) => l.difficultyId === "FR-005")!;
+      for (let i = 0; i < 80 && v.scene; i++) {
+        const frame = v.scene.frame;
+        const route = lib.frames[frame.frameId].route;
+        const choiceId = route.kind === "choice" ? route.correct : null;
+        const r = await journeyScene(
+          post(kid.token, { frameId: frame.frameId, choiceId }),
+          sp(sessionId),
+        );
+        expect(r.status).toBe(200);
+        v = await r.json();
+      }
+      expect(v.scene).toBeNull();
+    } else {
+      const done = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+      expect(await done.json()).toEqual({ version: 1, done: true, replayed: false });
+    }
+    // v4.5: the first question after the lesson is guided practice, not "after the lesson".
+    const row = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+    const plan = row.plan as { taught?: boolean; items: { purpose: string }[] };
+    expect(plan.taught).toBe(true);
+    expect(plan.items[0]?.purpose).toBe("practice");
+    // The phone lost the reply and sends "lesson finished" again: already done, nothing new.
+    const again = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+    expect(again.status).toBe(200);
+    expect(await again.json()).toEqual({ version: 1, done: true, replayed: true });
+    expect(await db.attempt.count({ where: { practiceSessionId: sessionId } })).toBe(0);
+    // A sitting that never had a lesson is still refused.
+    await db.practiceSession.update({
+      where: { id: sessionId },
+      data: {
+        plan: {
+          ...plan,
+          taught: undefined,
+          items: plan.items.map((i) => ({ ...i, purpose: "check" })),
+        },
+      },
+    });
+    const noLesson = await journeyLesson(post(kid.token, { explanation: 1 }), sp(sessionId));
+    expect(noLesson.status).toBe(409);
+    expect(await noLesson.json()).toEqual({ error: "no_lesson" });
+  });
+});
+
 describe("parent insights adapter (no phone route until parent sign-in, D2)", () => {
   it("answers only for the parent's own child", async () => {
     state.engine = true;
@@ -854,13 +920,15 @@ describe("phone 'Start learning' button (GET next)", () => {
     expect(c.next).toMatchObject({ kind: "checkup", why: "discover" });
   });
 
-  it("needs a signed-in child, offers nothing with drafts off, and is closed in production", async () => {
+  it("needs a signed-in child, offers nothing with drafts off, also in production", async () => {
     expect((await nextRoute(new Request(URL_))).status).toBe(401);
     const kid = await phoneChild();
     state.allowDraft = false;
     const off = await (await nextRoute(get(kid.token))).json();
     expect(off).toMatchObject({ next: { kind: "none" }, skillName: null, showsDraft: false });
     state.production = true;
-    expect((await nextRoute(get(kid.token))).status).toBe(404);
+    const prod = await (await nextRoute(get(kid.token))).json();
+    expect(prod).toMatchObject({ next: { kind: "none" }, showsDraft: false });
+    expect((await nextRoute(new Request(URL_))).status).toBe(401);
   });
 });

@@ -347,15 +347,18 @@ export async function mobileJourneyLessonDone(request: Request, ctx: Ctx) {
   const before = await sittingView(db, learner.id, sessionId);
   if (!before) return notFound();
   if (!before.lesson) {
-    // Already read (a lost reply): after a lesson the engine always asks its "after the lesson"
-    // questions in the same sitting, so those show the lesson was read here. Otherwise this
-    // sitting never had a lesson to finish.
+    // Already read (a lost reply). v4.4: after a lesson the engine always asks its "after the
+    // lesson" questions in the same sitting, so those show the lesson was read here. v4.5 marks
+    // the sitting `taught` instead (its first question after a lesson is practice; FD-0067
+    // correction d). Otherwise this sitting never had a lesson to finish.
     const row = await db.practiceSession.findFirst({
       where: { id: sessionId, learnerProfileId: learner.id, kind: "journey" },
       select: { plan: true },
     });
-    const items = (row?.plan as { items?: { purpose?: string }[] } | null)?.items ?? [];
-    if (!items.some((i) => i.purpose === "after-explain")) return refused("no_lesson");
+    const plan = row?.plan as { taught?: boolean; items?: { purpose?: string }[] } | null;
+    const items = plan?.items ?? [];
+    if (!plan?.taught && !items.some((i) => i.purpose === "after-explain"))
+      return refused("no_lesson");
     return mobileJson({ version: VERSION, done: true, replayed: true });
   }
   // The server decides how explanation A is taught: while its teaching scene is under way, the

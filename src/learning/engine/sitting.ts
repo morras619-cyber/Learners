@@ -265,7 +265,8 @@ export async function journeyCards(
   }
   // Decision 268: a general skill-gap journey (no confirmed mix-up) for each skill where the
   // check-up demonstrated a gap and no mix-up on it is likely (journeyStartCheck). Only where
-  // engine v4.4 is used (draft content allowed); elsewhere journeyStartCheck refuses at once.
+  // engine v4.4 or later is used (RETEACH_V44 or TEACHING_V45 on, the default); under v4.3
+  // journeyStartCheck refuses at once.
   for (const s of skills) {
     const gap = rows.filter((r) => r.skillId === s.id && r.basis === "skill_gap");
     const open = gap.find((r) => r.open);
@@ -1064,6 +1065,88 @@ async function ownSitting(db: Pick<Db, "practiceSession">, learnerId: string, se
   });
 }
 
+/**
+ * FD-0067 correction (e): the sitting's current question, re-checked against today's approval
+ * status. If its question record was retired (or is no longer shown to this child) after it was
+ * chosen, the question is replaced by another of the same kind the engine asked for, from the
+ * content the child may see now; nothing was answered yet, so no evidence changes. Null when the
+ * pack offers no visible question for that request (for example the only item of a required
+ * form was retired): the sitting is then unavailable, as when its topic's content goes away,
+ * and never shows or marks the retired question. Ending the engine's sitting there would need an
+ * engine change (the engine waits for this answer), so it is left for the engine owner.
+ */
+async function keepCurrentVisible(
+  db: Db,
+  learnerId: string,
+  s: NonNullable<Awaited<ReturnType<typeof ownSitting>>>,
+  plan: JPlan,
+  row: JourneyRow,
+): Promise<{ changed: boolean } | null> {
+  const index = s._count.attempts;
+  const item = plan.items[index];
+  const learner = await db.learnerProfile.findUnique({
+    where: { id: learnerId },
+    select: { id: true, gradeNumber: true, language: true, homeLanguage: true, artForms: true },
+  });
+  if (!learner) return null;
+  const content = await topicContent(db, learner, s.topicId, getConfig().allowDraftContent);
+  if (!content) return null;
+  const visible = (itemId: string) =>
+    content.skills.some((k) => k.items.some((i) => i.id === itemId));
+  if (visible(item.itemId)) return { changed: false };
+  if (plan.extra || index !== plan.items.length - 1) return null;
+  const next = positionOf(row).next;
+  if (next?.type !== "ask") return null;
+  try {
+    await db.$transaction(async (tx) => {
+      const ctx = await contextFor(tx, learner, row, content, s.id, new Date());
+      const without = { ...plan, items: plan.items.slice(0, index) };
+      for (let n = 0; n < 5; n++) {
+        let chosen: PackQuestion & { repeat: boolean };
+        let record: ReturnType<typeof recordFor>;
+        try {
+          chosen = choose(
+            ctx,
+            without,
+            { kind: next.kind, purpose: next.purpose },
+            `ask:${positionOf(row).trace.answers.length}:retired:${n}`,
+            next.kind === "same-as-example" ? plan.example?.form : undefined,
+          );
+          record = recordFor(ctx, chosen);
+        } catch (e) {
+          if (e instanceof SittingError) continue;
+          throw e;
+        }
+        if (!visible(record.itemId)) continue;
+        plan.items[index] = {
+          ...item,
+          ...record,
+          category: chosen.category,
+          generatorKey: chosen.form,
+          key: chosen.key,
+          ...(chosen.repeat ? { repeat: true } : { repeat: undefined }),
+          q: dxOf(chosen),
+        };
+        // Only if nobody answered or changed the sitting in the meantime.
+        const now = await tx.practiceSession.findUnique({
+          where: { id: s.id },
+          select: { completedAt: true, plan: true, _count: { select: { attempts: true } } },
+        });
+        const was = now && readPlan(now.plan).items[index];
+        if (!now || now.completedAt || now._count.attempts !== index || was?.key !== item.key)
+          throw new JourneyChangedError();
+        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        return;
+      }
+      throw new SittingError("No visible question is left for this sitting.");
+    });
+    return { changed: true };
+  } catch (e) {
+    if (e instanceof SittingError || e instanceof JourneyChangedError) return null;
+    throw e;
+  }
+}
+
 /** The session, its journey and the topic content, for an action on a sitting under way. */
 async function loadSitting(db: Db, learner: Learner, sessionId: string) {
   if (!engineOn()) return null;
@@ -1102,6 +1185,10 @@ export async function submitJourneyAnswer(
   if (!plan.extra && positionOf(row).next?.type !== "ask")
     return { ok: false, reason: "already_answered" };
   const item = plan.items[index];
+  // FD-0067 correction (e): a question retired since it was chosen is never marked; the screen
+  // reloads the sitting, which replaces it (sittingView).
+  if (!content.skills.some((k) => k.items.some((i) => i.id === item.itemId)))
+    return { ok: false, reason: "already_answered" };
   const q = item.q;
   const pack = dxPack(row.packKey);
 
@@ -1590,13 +1677,23 @@ const modeOf = (item: JItem, support: Support | undefined): SittingMode =>
 /** What a sitting's screen shows. Never the answer to the current question. */
 export async function sittingView(db: Db, learnerId: string, sessionId: string) {
   if (!engineOn()) return null;
-  const s = await ownSitting(db, learnerId, sessionId);
+  let s = await ownSitting(db, learnerId, sessionId);
   if (!s) return null;
-  const plan = readPlan(s.plan);
+  let plan = readPlan(s.plan);
   const journey = await db.skillJourney.findFirst({
     where: { id: plan.journeyId, learnerProfileId: learnerId },
   });
   if (!journey) return null;
+  // FD-0067 correction (e): the question waiting for an answer is checked against today's
+  // approval status. One retired (or no longer visible) since it was chosen is never shown.
+  if (!s.completedAt && !plan.pending && !plan.lesson && plan.items[s._count.attempts]) {
+    const kept = await keepCurrentVisible(db, learnerId, s, plan, journey);
+    if (!kept) return null;
+    if (kept.changed) {
+      s = (await ownSitting(db, learnerId, sessionId))!;
+      plan = readPlan(s.plan);
+    }
+  }
   const p = plan.pending;
   const index = p ? p.index : s._count.attempts;
   const item = s.completedAt ? undefined : plan.items[index];

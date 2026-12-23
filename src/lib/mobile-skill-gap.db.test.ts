@@ -7,7 +7,7 @@
  * answer, the marking or any future teaching before the child answers; the fraction explorer is
  * offered only for fractions lessons; another family can never read or move a sitting. The
  * check-up reason question (decision 271) through the phone too. Only the needed switches:
- * TEACHING_ENGINE, draft content and RETEACH_V44 (all refused in production).
+ * TEACHING_ENGINE, draft content and RETEACH_V44 (draft content stays refused in production).
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -294,7 +294,7 @@ describe("D1, D2 and D3 skill-gap journeys on the phone", () => {
     const l = await lessonRoute(get(kid.token), kp(fr.id));
     expect(l.status).toBe(200);
     expect(await l.json()).toMatchObject({ explore: true });
-    set({ ALLOW_DRAFT_CONTENT: "true" });
+    set({ ALLOW_DRAFT_CONTENT: "true", RETEACH_V44: "false" });
     const d3 = await phoneChild(7);
     const skill = await gapCheckup(d3.childId, "OPS7-ORDER");
     expect((await journeyStart(post(d3.token, { skillId: skill.id }))).status).toBe(404);

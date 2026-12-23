@@ -144,10 +144,11 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     expect(mix.error?.message).toMatch(/skill gaps only/);
   });
 
-  it("is refused without RETEACH_V44, without draft content, and in production", async () => {
+  it("is refused with RETEACH_V44 off, without draft content, and drafts in production", async () => {
     const { learner } = await makeChild("b@example.com", "Ben");
     await gapCheckup(learner.id);
-    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true" });
+    // RETEACH_V44 is off by default (FD-0069); this checks the explicit "false" too.
+    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true", RETEACH_V44: "false" });
     expect((await journeyStartCheck(db, learner.id, SKILL, null)).error).toBeInstanceOf(
       EngineOffError,
     );
@@ -155,11 +156,15 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     expect((await journeyStartCheck(db, learner.id, SKILL, null)).error).toBeInstanceOf(
       EngineOffError,
     );
-    // Production: the app refuses to start with any of the switches a D2 journey needs.
-    for (const on of ["TEACHING_ENGINE", "ALLOW_DRAFT_CONTENT", "RETEACH_V44"] as const) {
-      set({ APP_ENV: "production", [on]: "true" });
-      expect(() => getConfig(), on).toThrow(new RegExp(on));
-    }
+    // Production: drafts stay refused; the teaching engine switch is allowed (one application,
+    // founder directive, 22 December 2026); engine v4.4 is refused (FD-0069: controlled
+    // synthetic testing only until #51 is resolved and the founder approves it).
+    set({ APP_ENV: "production", ALLOW_DRAFT_CONTENT: "true" });
+    expect(() => getConfig()).toThrow(/ALLOW_DRAFT_CONTENT/);
+    set({ APP_ENV: "production", TEACHING_ENGINE: "true" });
+    expect(() => getConfig(), "TEACHING_ENGINE").not.toThrow(/TEACHING_ENGINE/);
+    set({ APP_ENV: "production", RETEACH_V44: "true" });
+    expect(() => getConfig(), "RETEACH_V44").toThrow(/RETEACH_V44 is true in production/);
     expect(await db.skillJourney.count()).toBe(0);
   });
 

@@ -240,17 +240,24 @@ describe("the child's welcome", () => {
     });
   });
 
-  it("needs a signed-in child and is closed in production", async () => {
+  it("needs a signed-in child, and works in production too (one application)", async () => {
     expect((await welcomeRoute(new Request(URL_))).status).toBe(401);
     expect((await picksRoute(new Request(URL_, { method: "POST" }))).status).toBe(401);
     const kid = await phoneChild();
     state.production = true;
-    for (const res of [
-      await welcomeRoute(get(kid.token)),
-      await firstRoute(get(kid.token)),
-      await gameRoute(get(kid.token)),
-      await doneRoute(post(kid.token)),
-    ])
-      expect(res.status).toBe(404);
+    const w = await welcomeRoute(get(kid.token));
+    expect(w.status).toBe(200);
+    const body = await w.json();
+    expect(body.needed).toBe(true);
+    expect(Array.isArray(body.subjects)).toBe(true);
+    const first = await firstRoute(get(kid.token));
+    expect(first.status).toBe(200);
+    expect(await first.json()).toHaveProperty("first");
+    const game = await gameRoute(get(kid.token));
+    expect(game.status).toBe(200);
+    expect((await game.json()).game).toBeNull();
+    expect((await doneRoute(post(kid.token))).status).toBe(200);
+    expect((await welcome(kid.token)).needed).toBe(false);
+    expect((await welcomeRoute(get("x".repeat(43)))).status).toBe(401);
   });
 });
