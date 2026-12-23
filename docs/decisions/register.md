@@ -810,3 +810,32 @@ they are next relied on.
   6. Before the candidate is pushed and the integration pull request opened: the database
      verification, a clean unit-test rerun and an independent review are complete.
 - Limitations: no production deployment; v4.4 and v4.5 are not activated.
+
+### FD-0071 · Known v4.3 defects move out of the CI gate; integration preview stays synthetic-only
+
+- Date: 23 December 2026 · Category: education, testing and release · Status: Approved (Option A).
+- Context: the tightened regression standard (FD-0070) shows genuine v4.3 failures: the same
+  unsuccessful cycle restarts after the 14-day rest; a referral without its own heads-up; no
+  reassessment of the original skill before a referral; and the bad-day stop lifted by helped
+  answers. An independent review confirmed them.
+- Decisions:
+  1. The genuine v4.3 failures stay unchanged, keep running in the separate engine-regression
+     suite and are mandatory #51 release blockers. The remaining checks keep gating CI.
+  2. The integration preview stays strictly limited to synthetic learners and non-production data.
+  3. The unexercised regression scenario (earlier-skill success lifting the bad-day stop) is a test
+     coverage gap, not an engine defect. A synthetic scenario exercises it in both tie orders.
+  4. Nondeterministic question selection and same-day journey ordering are mandatory #51
+     investigations. Pinning them in tests does not resolve the engine behaviour.
+  5. v4.3 stays the temporary development baseline. v4.4 and v4.5 stay inactive.
+  6. F5 (#51 requirement): supported answers never qualify as independent evidence for lifting a
+     bad-day restriction. The approved stop duration is kept, and earlier-skill success never
+     overrides it.
+  7. F6 (#51 requirement): the Educational Brain reconsiders its original diagnostic interpretation
+     when the evidence changes. It does not repeatedly teach an outdated misconception or refer a
+     child based solely on an unsupported historical diagnosis. The absence of a misconception is not
+     automatically read as resolution.
+  8. ChatGPT's specifications LSR10-A to LSR10-D (in the private research repository) inform the
+     #51 work. They are not incorporated into the current stabilisation candidate.
+  9. The integration pull request goes ahead only if the synthetic-only preview restrictions and the
+     mandatory release blockers are preserved.
+- Limitations: no production authorisation.
