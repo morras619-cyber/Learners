@@ -268,6 +268,8 @@ jobs:
               echo
               echo "Made-up test family only. Never paste the key, password or PIN into chat or GitHub."
             } >> "$GITHUB_STEP_SUMMARY"
+            # The app stays open in the next step; the throwaway-server summary below is not for this mode.
+            exit 0
           elif [ "$SELF_CHECK_ONLY" = "1" ]; then
             {
               echo "## Wraggies test environment: every check passed, not opened"

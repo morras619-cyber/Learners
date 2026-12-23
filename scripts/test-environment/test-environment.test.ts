@@ -98,6 +98,10 @@ describe("test environment workflow", () => {
     ])
       expect(wf).toMatch(new RegExp(`name: ${step}[^\\n]*\\n\\s+if: env\\.SHARED_PREVIEW != '1'`));
     expect(wf).toContain("learners.preview.connection.v1");
+    // Its summary ends the step: the throwaway-server summary (with its address) must not follow.
+    expect(wf).toMatch(
+      /into chat or GitHub\."\n\s+\} >> "\$GITHUB_STEP_SUMMARY"\n(\s+#.*\n)?\s+exit 0\n/,
+    );
   });
   it("is the release candidate by default: founder approval applied, drafts off unless chosen", () => {
     // Founder decision, 22 December 2026: as a paying family would see it.
