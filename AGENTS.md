@@ -45,8 +45,11 @@ GitHub is the central project management system. Every meaningful piece of work,
 (Claude, Astra, ChatGPT) or the founder, is one issue in this repository, on the private project
 [**Wraggies Product Development**](https://github.com/users/morras619-cyber/projects/1/views/1), the central board for Claude, Astra and
 ChatGPT alike; sub-issues sit under their parent; no duplicates. Each handover
-names the issue, the commit and the test status. "Integrated" means verified and available in the
-unified application, not merely merged. No prices, contracts or other confidential business
+names the issue, the commit and the test status. Status values, the same for Claude, Astra and
+ChatGPT: Backlog, Ready, In Progress, In Review, Founder Approval, Blocked, Done. "Done" means every
+applicable acceptance requirement of the issue is satisfied (for app work: verified and available in
+the unified application through normal navigation), not merely merged. Labels change as work moves,
+each move with a short evidence comment. No prices, contracts or other confidential business
 information in issues (the repository is public): those stay as private draft items on the board.
 Board fields are mirrored as labels (`status:`, `owner:`, `workstream:`, `priority:`), one of each
 per issue; whoever changes an item updates its labels. Register:

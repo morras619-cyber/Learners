@@ -15,8 +15,14 @@ fields by hand.
 
 Rules:
 
-- **Integrated** means verified and available in the unified app through normal navigation, not
-  merely merged. Claude closes an issue only when it is Integrated.
+- **Done** (renamed from "Integrated", founder, 23 December 2026) means every applicable acceptance
+  requirement in the issue's "done when" is satisfied. For app work that means verified and
+  available in the unified app through normal navigation, not merely merged. An issue is closed only
+  when it is Done. The same status values and rules apply to Claude, Astra and ChatGPT.
+- Labels change as work moves, not only at the end of a stage, and each move gets a short comment
+  with the evidence.
+- The board's Status field, the `status:` labels and the sync workflow use exactly the same names:
+  Backlog, Ready, In Progress, In Review, Founder Approval, Blocked, Done.
 - **Founder Approval** items are decisions only you can make. **Blocked** names what it waits for.
 - One parent issue per workstream; sub-issues for real deliverables; no duplicates. Each issue
   states its scope, "done when", verification and dependencies.
@@ -72,6 +78,11 @@ in `scripts/github/project-sync.test.ts`.
   is the default branch (#14).
 
 ### Your steps (about 10 minutes, once)
+
+0. **Rename the board's Status option** (Claude cannot reach the board's settings). On the board →
+   **⋯** (top right) → **Settings** → **Status** → rename the option **Integrated** to **Done**
+   → **Save**. If the board already has a **Done** option, delete **Integrated** instead. The
+   option name must match the `status: Done` label exactly, or the sync reports it as unknown.
 
 1. **Create the token.**
    1. GitHub, your picture → **Settings** → **Developer settings** → **Personal access tokens** →
