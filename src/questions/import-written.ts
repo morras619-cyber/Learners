@@ -35,12 +35,12 @@ export type ParsedWrittenFile = {
 
 /** Written-question files, one per subject and grade. */
 export function writtenFiles(dir = "data/questions") {
-  return readdirSync(dir, { withFileTypes: true })
+  return readdirSync(/* turbopackIgnore: true */ dir, { withFileTypes: true })
     .filter((d) => d.isDirectory())
     .flatMap((d) =>
-      readdirSync(join(dir, d.name))
+      readdirSync(/* turbopackIgnore: true */ join(/* turbopackIgnore: true */ dir, d.name))
         .filter((f) => /^grade[1-7]-written\.json$/.test(f))
-        .map((f) => join(dir, d.name, f)),
+        .map((f) => join(/* turbopackIgnore: true */ dir, d.name, f)),
     )
     .sort();
 }
@@ -67,8 +67,13 @@ export function parseWrittenFile(
 /** Read a written file, with the passages of the same subject and grade's tap file. */
 export function readWrittenFile(path: string): ParsedWrittenFile {
   const tapPath = path.replace(/-written\.json$/, ".json");
-  const tapPassages = existsSync(tapPath) ? readQuestionFile(tapPath).passages : {};
-  return parseWrittenFile(JSON.parse(readFileSync(path, "utf8")), tapPassages);
+  const tapPassages = existsSync(/* turbopackIgnore: true */ tapPath)
+    ? readQuestionFile(tapPath).passages
+    : {};
+  return parseWrittenFile(
+    JSON.parse(readFileSync(/* turbopackIgnore: true */ path, "utf8")),
+    tapPassages,
+  );
 }
 
 /** What is stored per written question: everything but the id and objective, plus the passage. */

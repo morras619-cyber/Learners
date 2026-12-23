@@ -161,8 +161,11 @@ export const BlueprintFile = z
 
 let cached: z.infer<typeof BlueprintFile> | null = null;
 export function readBlueprints(path = BLUEPRINT_FILE) {
-  if (path !== BLUEPRINT_FILE) return BlueprintFile.parse(JSON.parse(readFileSync(path, "utf8")));
-  cached ??= BlueprintFile.parse(JSON.parse(readFileSync(path, "utf8")));
+  if (path !== BLUEPRINT_FILE)
+    return BlueprintFile.parse(JSON.parse(readFileSync(/* turbopackIgnore: true */ path, "utf8")));
+  cached ??= BlueprintFile.parse(
+    JSON.parse(readFileSync(/* turbopackIgnore: true */ path, "utf8")),
+  );
   return cached;
 }
 

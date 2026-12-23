@@ -164,6 +164,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npx prisma migrate deploy
       - run: npm run build
+      # Vercel refuses server bundles over 250 MB, after an otherwise green build (#12).
+      - name: Server bundles stay small and keep their data files
+        run: node scripts/build/check-trace-size.mjs
       - run: npm run test:e2e
 
   ci-result:
