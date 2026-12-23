@@ -5,7 +5,7 @@
     "production": null
   },
   "verified": {
-    "preview": null,
+    "preview": "fdc06fd7 imported on integration fe6c572 (23 December 2026): read-only preflight run 51449440834 shows the imported content version; founder signed in with the test family on the integration branch address.",
     "production": null
   }
 }
