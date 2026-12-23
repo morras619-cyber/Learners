@@ -35,6 +35,11 @@ on:
         type: choice
         options: ["v4.3", "v4.4", "v4.5"]
         default: "v4.3"
+      backend:
+        description: "Server: a throwaway one in this run (made-up learners), or the permanent shared preview (#15: type its address and bypass key on the phone)"
+        type: choice
+        options: ["this-run", "shared-preview"]
+        default: "this-run"
 permissions:
   contents: read
 concurrency:
@@ -53,6 +58,9 @@ env:
   RETEACH_V44: ${{ (inputs.engine == 'v4.4' || inputs.engine == 'v4.5') && 'true' || 'false' }}
   TEACHING_V45: ${{ inputs.engine == 'v4.5' && 'true' || 'false' }}
   MAIL_TRANSPORT: memory
+  # "shared-preview" (#15): no server, database or website in this run; the phone app is built with
+  # its Preview connection screen and talks to the integration preview. A phone request: this-run.
+  SHARED_PREVIEW: ${{ inputs.backend == 'shared-preview' && '1' || '0' }}
   DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_testenv
   CLOUDFLARED_IMAGE: cloudflare/cloudflared:2026.12.1@sha256:f982e967f083fdb1c6da08954f21e839e117c269f914ec84bfb364f944788cc7
 jobs:
@@ -86,7 +94,11 @@ jobs:
           secret() { node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'; }
           AUTH=$(secret)
           echo "::add-mask::$AUTH"
-          if [ "${#PRIVATE_PASSWORD}" -ge 12 ]; then
+          if [ "$SHARED_PREVIEW" = "1" ]; then
+            # No website in this run: the shared preview has its own protection and sign-in.
+            PASSWORD=$(secret)
+            echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
+          elif [ "${#PRIVATE_PASSWORD}" -ge 12 ]; then
             PASSWORD="$PRIVATE_PASSWORD"
             echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
           else
@@ -114,20 +126,25 @@ jobs:
             done
             docker logs "$1" >&2; return 1
           }
-          server=$(tunnel wraggies-server 8080)
+          if [ "$SHARED_PREVIEW" != "1" ]; then
+            server=$(tunnel wraggies-server 8080)
+            echo "Server address: $server"
+            echo "SERVER_URL=$server" >> "$GITHUB_ENV"
+            echo "APP_URL=$server" >> "$GITHUB_ENV"
+          fi
           app=$(tunnel wraggies-app 8081)
-          echo "Server address: $server"
           echo "App address: $app"
-          echo "SERVER_URL=$server" >> "$GITHUB_ENV"
-          echo "APP_URL=$server" >> "$GITHUB_ENV"
           echo "METRO_URL=$app" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@v4
+        if: env.SHARED_PREVIEW != '1'
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+        if: env.SHARED_PREVIEW != '1'
       - name: Throwaway database in this runner (migrations, content, made-up family)
+        if: env.SHARED_PREVIEW != '1'
         run: |
           set -euo pipefail
           npx prisma migrate deploy
@@ -138,8 +155,10 @@ jobs:
           # Made-up Grade 6 learners for the one "Start learning" button, and what it does for each.
           npx tsx scripts/test-environment/prepare.ts --learners | tee /tmp/learners.md
       - run: npm run build
+        if: env.SHARED_PREVIEW != '1'
 
       - name: Start the app behind the password gate
+        if: env.SHARED_PREVIEW != '1'
         run: |
           set -euo pipefail
           nohup npx next start -p 3000 > /tmp/app.log 2>&1 &
@@ -155,6 +174,7 @@ jobs:
           echo "App reachable through the public address (phone API answers 401 without a token)."
 
       - name: Self-check through the public address (link, PIN, board EN and AF)
+        if: env.SHARED_PREVIEW != '1'
         run: |
           set -euo pipefail
           npx tsx scripts/test-environment/self-check.ts
@@ -180,7 +200,9 @@ jobs:
         id: expo
         working-directory: mobile
         env:
-          EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+          # The Preview connection screen (address and bypass key typed on the phone, kept in its
+          # secure store) exists only in preview-tools builds; the shared-preview mode needs it.
+          EXPO_PUBLIC_PREVIEW_TOOLS: ${{ inputs.backend == 'shared-preview' && '1' || '0' }}
           EXPO_PUBLIC_PIZZA_SHOP: "1"
           # Founder (22 December 2026): Astra's A1.15 living mascot, preview only, for the device
           # checklist (docs/review/mascot-a115/device-checklist.md). Store builds keep it off (eas.json).
@@ -191,7 +213,8 @@ jobs:
           CI: "1"
         run: |
           set -euo pipefail
-          export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
+          # Shared preview: no address is built in; it is typed on the phone (never in GitHub).
+          [ "$SHARED_PREVIEW" = "1" ] || export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
           export EXPO_PACKAGER_PROXY_URL="$METRO_URL"
           # Production mode, as learners would run it; the Pizza Shop is the one part store builds lack.
           nohup npx expo start --go --no-dev --minify --port 8081 > /tmp/expo.log 2>&1 &
@@ -210,8 +233,12 @@ jobs:
           # The phone app's bundle downloads through the tunnel (first build takes a minute).
           curl -fsS --max-time 300 -o /tmp/bundle.js "$launch" || { tail -60 /tmp/expo.log; exit 1; }
           echo "App bundle through the public address: $(wc -c < /tmp/bundle.js) bytes."
-          grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
-          if grep -q -E 'LOCAL VISUAL TEST' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
+          if [ "$SHARED_PREVIEW" = "1" ]; then
+            grep -q 'learners.preview.connection.v1' /tmp/bundle.js || { echo "Preview connection screen missing from the bundle."; exit 1; }
+          else
+            grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
+            if grep -q -E 'LOCAL VISUAL TEST' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
+          fi
           grep -q WRAGGIES_PIZZA_PREVIEW_ONLY /tmp/bundle.js || { echo "Pizza Shop missing from the bundle."; exit 1; }
           url="exps://$host"
           echo "address=$url" >> "$GITHUB_OUTPUT"
@@ -219,7 +246,29 @@ jobs:
           end=$((start + MINUTES * 60))
           echo "END=$end" >> "$GITHUB_ENV"
           sast() { TZ=Africa/Johannesburg date -d "@$1" '+%H:%M on %a %d %b (SAST)'; }
-          if [ "$SELF_CHECK_ONLY" = "1" ]; then
+          if [ "$SHARED_PREVIEW" = "1" ]; then
+            {
+              echo "## Wraggies phone app open for the shared preview (#15)"
+              echo
+              echo "| | |"
+              echo "|---|---|"
+              echo "| Expo Go link (copy into Safari) | \`$url\` |"
+              echo "| Server | The permanent integration preview (its address and bypass key are typed on the phone) |"
+              echo "| Commit | \`$COMMIT\` ($BRANCH) |"
+              echo "| Opened | $(sast "$start") |"
+              echo "| Closes | $(sast "$end"), or when you cancel this run. The app's code only: no data lives in this run. |"
+              echo
+              echo "**1. Get a link code.** On the preview website, sign in as the test-family parent and open **Account**, **Link a child's phone**. Keep the code on screen."
+              echo
+              echo "**2. Open the app.** Copy the Expo Go link above into Safari and open it in Expo Go. Scroll to the bottom and tap **Open connected learner**."
+              echo
+              echo "**3. Connect.** Type the preview's \`-git-integration-\` address and the bypass key, then tap **Verify and connect**. Both stay on this phone only."
+              echo
+              echo "**4. Link and sign in.** Type the link code, pick the test child, enter the test PIN."
+              echo
+              echo "Made-up test family only. Never paste the key, password or PIN into chat or GitHub."
+            } >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$SELF_CHECK_ONLY" = "1" ]; then
             {
               echo "## Wraggies test environment: every check passed, not opened"
               echo
@@ -270,7 +319,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: "Website ${{ env.SERVER_URL }}"
-        if: env.SELF_CHECK_ONLY != '1'
+        if: env.SELF_CHECK_ONLY != '1' && env.SHARED_PREVIEW != '1'
         run: echo "Website (parent sign-in, link a phone) $SERVER_URL"
 
       - name: "Open · ${{ steps.expo.outputs.address }}"
@@ -280,10 +329,11 @@ jobs:
           echo "Expo Go link: ${{ steps.expo.outputs.address }}"
           echo "Server: $SERVER_URL"
           while [ "$(date -u +%s)" -lt "$END" ]; do
-            for pid in "$APP_PID" "$GATE_PID" "$EXPO_PID"; do
-              kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log; exit 1; }
+            for pid in ${APP_PID:-} ${GATE_PID:-} "$EXPO_PID"; do
+              kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log 2>/dev/null; exit 1; }
             done
-            for t in wraggies-server wraggies-app; do
+            tunnels="wraggies-app"; [ "$SHARED_PREVIEW" = "1" ] || tunnels="wraggies-server wraggies-app"
+            for t in $tunnels; do
               docker inspect -f '{{.State.Running}}' "$t" | grep -q true || { echo "Tunnel $t stopped."; exit 1; }
             done
             sleep 20
