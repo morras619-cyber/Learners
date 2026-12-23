@@ -37,4 +37,10 @@ jobs:
       - name: Verify preview export without starting a tunnel
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "1"
-        run: npx expo export --platform ios --output-dir dist-preview-ios
+        # The Pizza Shop playtest's WebView is installed only for preview builds, never committed
+        # (docs/specs/pizza-shop-v2-ps3a-playtest.md; same step as mobile-preview.yml and
+        # test-environment.yml). The production exports above run before it, without it.
+        run: |
+          set -euo pipefail
+          npx expo install react-native-webview --npm
+          npx expo export --platform ios --output-dir dist-preview-ios
