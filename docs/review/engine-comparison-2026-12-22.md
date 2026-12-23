@@ -75,9 +75,82 @@ one run Marike was referred on day 6 instead of day 3. The v4.3 results did not 
 runs. A newer engine only passes the standard when every assertion passes on repeated runs. The
 engine owner should make the driver fully repeatable under #51.
 
+## Strengthened standard (23 December 2026): v4.3 fails three corrected checks
+
+The founder approved tightening the checks, tests only (23 December 2026): no check may pass when
+the behaviour it claims never happened. The standard now runs 45 days (past the rest), adds
+Lerato-B (FD-0067 point 3b) and Sipho's expected outcome, and requires each behaviour to occur.
+Engines were not changed. The earlier "10/10 under v4.3" was partly vacuous: the restart check
+ended on day 30, before the rest after the day-19 referral was over.
+
+Commands: `npx vitest run --project db src/learning/engine-regression/default.db.test.ts` (v4.3,
+three runs, the same three failures each time) and `npm run test:engines` (v4.4, v4.5, two runs),
+with `TEST_DATABASE_URL` on `learners_test_oneapp`. Simulated children only.
+
+| Approved behaviour (standard.ts)                                  | v4.3 (default)                      | v4.4                                                                                            | v4.5                                        |
+| ----------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| runs the version under test                                       | pass                                | pass                                                                                            | pass                                        |
+| a skill gap is never recorded as a mix-up                         | pass                                | pass                                                                                            | pass                                        |
+| no answer before answering; no refused step                       | pass                                | pass                                                                                            | pass                                        |
+| earlier idea taught first (Lerato)                                | pass                                | **fail** (day 3 adding sitting)                                                                 | **fail** (grown-up on day 3)                |
+| no grown-up before earlier idea taught, checked, skill reassessed | **fail** (Lerato-B)                 | **fail** (Marike, Thando, Lerato-B)                                                             | **fail** (Lerato, Marike, Thando, Lerato-B) |
+| bad-day stop                                                      | **fail** (Lerato-B)                 | **fail** (Marike, Thando)                                                                       | **fail** (Marike, Lerato-B)                 |
+| 14-day rest across journey types                                  | pass                                | pass in the last run; failed in the first (Lerato-B: practice the same day, after the referral) | pass                                        |
+| no automatic restart after the rest                               | **fail** (Marike, Thando, Lerato-B) | **fail** (Marike, Thando, Lerato-B)                                                             | **fail** (Lerato, Marike, Thando, Lerato-B) |
+| heads-up before, and separate from, every referral                | pass                                | **fail** (Marike, Thando: none)                                                                 | **fail** (Marike, Thando: none)             |
+| Sipho: no grown-up, can do it alone by the end                    | pass                                | pass                                                                                            | pass                                        |
+| earlier success is not target progress (3b)                       | pass                                | pass in the last run (see note)                                                                 | pass                                        |
+| helped answers never become independent evidence (point 8)        | pass                                | pass                                                                                            | pass                                        |
+| 7/21-day memory checks                                            | pass                                | pass                                                                                            | pass                                        |
+
+### v4.3 failures, with the log evidence (for the founder; engine not changed, tests not loosened)
+
+1. **No automatic restart (FD-0067 point 5). Marike and Thando.** Both are referred on day 19
+   (`day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)`), rest
+   days 19-32 (`rest (grown_up)`), and then on day 33, after a check-up (`day 33: check-up
+(memory_check) 10/14`), a new journey starts on the same skill: `day 33: teaching (teach)
+FR6-COMPARE 0/2`, then daily sittings at 0/2-0/3 to day 45, with a new heads-up on day 37.
+   **Lerato-B:** referred on FR6-ADDSUB on day 19, then the same skill is taught again on day 33 and
+   she is referred again the same day (`day 33: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up`).
+   In one earlier run she was taught again on day 34 and referred again on day 35. The old 30-day
+   run ended before day 33, so it could not see this.
+2. **Reassess the original skill before a grown-up (point 3a). Lerato-B.** The equivalent-fractions
+   lesson on day 5, guided 6/6 on day 6, `day 7: independent FR6-EQUIV 6/6`; then FR6-ADDSUB
+   teaching sittings and practice only (no independent step, retest or check-up answer on
+   FR6-ADDSUB) until `day 19: ... FR6-ADDSUB ... -> grown-up`. For Marike and Thando the check-ups
+   of days 11 and 18 included FR6-COMPARE answers, so they pass.
+3. **Bad-day stop. Lerato-B.** `practice FR6-ADDSUB 0/3` on 11 days in a row (days 8-18). She has
+   two open mix-up journeys on FR6-ADDSUB (ADDS_TOPS_AND_BOTTOMS and NO_COMMON_DENOMINATOR) and two
+   teaching sittings a day.
+
+Lerato-B is a new made-up child (added for point 3b). Failures 2 and 3 are newly exposed by her;
+failure 1 is newly exposed by the longer run. Proposed outcome for each: **open-question** for the
+founder (#51). `default.db.test.ts` is in the db project, so `npm run ci` now fails on these three
+checks until the founder decides.
+
+**Note on 3b under v4.4.** The first engines run reported 63 conclusions "resting on an earlier
+skill" (stepped back, step back not needed, grown-up called in). Those conclusions are about the
+earlier skill itself or are referrals, not claims of progress in the target skill, so the check
+was narrowed to progress claims (can do it alone, remembers, transfer, explanation worked, B
+helped) before the final run. A first version that counted every other skill also flagged Sipho's
+FR6-MIXED answers in his adding mix-up journey. FR6-MIXED is a related skill showing the same
+mix-up, not an earlier one. These were mistakes in the new check, not loosening of an approved one.
+
+### Known defects found by the new db-level tests (engine-regression project)
+
+| Finding | Test                                                                                                                                         | v4.3     | v4.4     | v4.5     | Evidence                                                                                                                                                                          |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P6      | `pool-and-help.engine-regression.test.ts` "P6: a needed question kind with no approved item"                                                 | **fail** | n/a      | n/a      | journey offered (pool not empty); finishing the first lesson throws `No question record for FR6-ADDSUB add-sub.`, so the child is stuck                                           |
+| P8      | same file, "P8: a question retired while its help try is open"                                                                               | **fail** | n/a      | n/a      | the retired question is still shown, and an answer to it is marked (a help try is recorded)                                                                                       |
+| P7      | `step-back-and-replay.engine-regression.test.ts` "no skill-gap journey is offered while the step-back skill's explanation 2 is not approved" | n/a      | **fail** | n/a      | the journey is still offered                                                                                                                                                      |
+| P9      | same file, "answers replayed: true only after the lesson was really read"                                                                    | n/a      | n/a      | **fail** | `replayed: true` with no lesson-read event. The state is built in the database (lesson no longer pending, `taught` kept); no normal app path to it was found, so it may be latent |
+
+They stay in the engine-regression project until fixed, so CI is not broken by a known defect.
+Proposed outcome: **fix** under #51, then move them to the db project.
+
 ## What this means
 
-- Engine v4.3 keeps every approved behaviour on this suite. It is the default (FD-0069).
+- Engine v4.3 is the default (FD-0069). It kept every behaviour on the first (30-day) suite, but the strengthened suite of 23 December 2026 shows three failures (restart after the rest; reassessment before a grown-up and the bad-day stop for Lerato-B). They are with the founder; see above.
 - v4.4 and v4.5 share these regressions:
   - no heads-up;
   - the bad-day stop fails;
