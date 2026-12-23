@@ -1,8 +1,8 @@
 # LE2 — Intelligent Homepage, Navigation and Personal Mascot Learning Invitations
 
-**Status:** Final product specification for founder approval — not yet formally approved as a complete LE2 specification. Prepared 24 December 2026 (South African time).
+**Status:** Founder-approved product direction, 24 December 2026 (South African time). No implementation or final artwork authorised.
 **Predecessor:** [LE1 — Complete Learner Journey](LE1-complete-learner-journey.md), founder-approved product direction.
-**Decision provenance:** The founder explicitly supported keeping Homework Helper, Calendar and Exam Centre accessible, raised the risk that children may ignore a recommendation when games and other choices are equally prominent, strongly endorsed personal mascot learning invitations, and requested finalisation of LE2 for approval and GitHub recording. The complete decision set below awaits explicit founder approval. No new FD number is assigned here.
+**Decision provenance:** The founder explicitly supported keeping Homework Helper, Calendar and Exam Centre accessible, raised the risk that children may ignore a recommendation when games and other choices are equally prominent, strongly endorsed personal mascot learning invitations, and requested finalisation of LE2 for approval and GitHub recording. The founder explicitly approved the complete decision set in the subsequent message: “LE2 is approved. But before we continue, i want to share what Claude said”. No new FD number is assigned here.
 **Scope:** Grades 1–7; English and Afrikaans; native phone app and responsive website (including tablets and desktop). Documentation only. No implementation, artwork, hosted changes, expenditure, real-child use or release authorised.
 
 ## 1. Purpose and success
@@ -81,8 +81,8 @@ Proposed measurement design (requires privacy and educational review before impl
 - Usability: ability to find all six destinations, accept/decline without confusion, find homework/calendar/exams, and safely pause/exit; compare across grades/languages/devices and test accessibility.
 Use minimal first-party, pseudonymous or aggregate data, no advertising trackers, unnecessary personal identifiers or individual profiling for engagement optimisation. Consent, retention, access and deletion follow existing child privacy policy and legal review. No external analytics, database schema, real-child research or collection is approved here. Initial synthetic scenario testing, then separately authorised teacher/parent review and ethically designed learner usability/effectiveness testing. Compare mascot-led invitations with conventional recommendation cards and alternative hierarchies; measure educational engagement and accessibility together, not clicks alone. Predefine comparison criteria, observation windows and analysis before any authorised study. No numeric uptake target or causal effect claimed at this stage.
 
-## 9. Decision register — complete LE2 approval set
-| ID | Proposed requirement for founder approval |
+## 9. Decision register — founder-approved LE2 direction
+| ID | Approved product direction |
 | --- | --- |
 | LE2.01 | Retain approved premium 3D Wraggies identity. |
 | LE2.02 | Present one primary personalised recommendation when eligible. |
@@ -124,5 +124,5 @@ Use minimal first-party, pseudonymous or aggregate data, no advertising trackers
 
 ## 11. Dependencies, boundaries and handover
 CAR1 remains the inventory of previously approved work, platform implementation and gaps. Reconcile LE2 against CAR1, LE1, existing Today’s Mission/Brain/home/navigation/calendar/exam/homework/game requirements, approved visual standards, subsequent founder decisions and consolidated scientific evidence. Resolve conflicts explicitly; do not discard approved functionality or duplicate issues. Preserve frozen assessment rules, mandatory #51 release blockers, production isolation and engine restrictions; no real-child use or further activation. Do not modify application code, hosted settings, database, production, content status or costs under this specification.
-After founder approval and reconciliation, propose bounded engineering assignments for Claude (shared selection, state, navigation, tests), design assignments for Astra (approved assets, responsive visual hierarchy, invitation animation), independent review by ChatGPT and founder device/design approval. No implementation is authorised simply by approving LE2 product direction.
-Next planning milestone after LE2 founder approval: LE3 — Learning and Practice Centre (subject selection, invitation handoff, learning/practice/teaching/independent verification workflow).
+After reconciliation and separate implementation approval, propose bounded engineering assignments for Claude (shared selection, state, navigation, tests), design assignments for Astra (approved assets, responsive visual hierarchy, invitation animation), independent review by ChatGPT and founder device/design approval. No implementation is authorised simply by approving LE2 product direction.
+Next planning milestone after reviewing CAR1: LE3 — Learning and Practice Centre (subject selection, invitation handoff, learning/practice/teaching/independent verification workflow).
