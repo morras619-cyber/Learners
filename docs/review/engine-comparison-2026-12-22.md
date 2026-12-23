@@ -51,19 +51,29 @@ That was days 14 and 28 under v4.3 and v4.4, and days 11 and 25 under v4.5, wher
 earlier. The guided suite's hard-coded days `[14, 28]` therefore fail under v4.5 even though the
 intervals are kept. The new standard checks the intervals against the milestone, not fixed days.
 
-## Engine regression suite results (committed standard)
+## Engine regression suite results (committed standard, commit 42a60d0)
 
-| Approved behaviour                                                               | v4.3 (default) | v4.4                  | v4.5                          |
-| -------------------------------------------------------------------------------- | -------------- | --------------------- | ----------------------------- |
-| runs the version under test                                                      | pass           | pass                  | pass                          |
-| no answer before answering; no refused step                                      | pass           | pass                  | pass                          |
-| earlier idea taught first, then adding works                                     | pass           | see the commit report | see the commit report         |
-| no grown-up before the earlier idea is taught, checked and the skill tried again | pass           | see the commit report | fail (Lerato)                 |
-| bad-day stop                                                                     | pass           | fail (Marike, Thando) | fail (Marike, Thando)         |
-| 14-day rest across journey types                                                 | pass           | pass                  | pass                          |
-| no automatic restart of the same cycle                                           | pass           | fail (Marike, Thando) | fail (Lerato, Marike, Thando) |
-| heads-up before, and separate from, a referral                                   | pass           | fail (no heads-up)    | fail (no heads-up)            |
-| 7/21-day memory checks on calendar days                                          | pass           | pass                  | pass                          |
+The v4.3 results come from the db project: 10/10 (9 behaviours plus the default-engine check),
+in two separate runs and in the full sharded db run. The v4.4 and v4.5 results come from the
+final `npm run test:engines` run, on 23 December 2026 UTC.
+
+| Approved behaviour                                                               | v4.3 (default) | v4.4                                                           | v4.5                                                |
+| -------------------------------------------------------------------------------- | -------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| runs the version under test                                                      | pass           | pass                                                           | pass                                                |
+| no answer before answering; no refused step                                      | pass           | pass                                                           | pass                                                |
+| earlier idea taught first, then adding works                                     | pass           | **fail** (Lerato: adding taught again before the earlier idea) | **fail** (Lerato)                                   |
+| no grown-up before the earlier idea is taught, checked and the skill tried again | pass           | pass                                                           | **fail** (Lerato: grown-up on day 3)                |
+| bad-day stop                                                                     | pass           | **fail** (Marike: two practices at 0)                          | pass in this run; failed in an earlier run (Thando) |
+| 14-day rest across journey types                                                 | pass           | pass                                                           | pass in this run; failed in an earlier run (Marike) |
+| no automatic restart of the same cycle                                           | pass           | **fail** (Marike)                                              | **fail** (Lerato)                                   |
+| heads-up before, and separate from, a referral                                   | pass           | **fail** (Marike: no heads-up)                                 | **fail** (Marike: no heads-up)                      |
+| 7/21-day memory checks on calendar days                                          | pass           | pass                                                           | pass                                                |
+
+**Run-to-run variation.** Some v4.5 results changed between runs. The made-up children answer with
+a seeded random source, but the order of questions and records the database returns can vary. In
+one run Marike was referred on day 6 instead of day 3. The v4.3 results did not change over three
+runs. A newer engine only passes the standard when every assertion passes on repeated runs. The
+engine owner should make the driver fully repeatable under #51.
 
 ## What this means
 
