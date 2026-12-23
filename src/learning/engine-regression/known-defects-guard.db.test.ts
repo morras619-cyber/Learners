@@ -4,7 +4,7 @@
  * cannot quietly grow, shrink or lose its #51 release-blocker status, and that the excluded checks
  * still run, unchanged, in the known-defect file. It lives in the db project so CI runs it.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -13,6 +13,7 @@ import {
   DEFAULT_ENGINE,
   selectedChecks,
   V43_BASELINE_CHECKS,
+  V43_KNOWN_DEFECT_FILES,
   V43_KNOWN_DEFECT_NAMES,
   V43_KNOWN_DEFECTS,
 } from "./standard";
@@ -57,10 +58,11 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
       "v4.3 baseline: Marike and Thando each get a heads-up before their first request for a grown-up",
       "v4.3 baseline: at most one practice a day, for every child",
       "v4.3 baseline: every child whose evidence shows a missing earlier idea gets a look-back",
-      "v4.3 baseline: at most one practice with nothing right, for every child except Lerato-B (her bad-day stop is a known defect: it fails in the descending order)",
+      "v4.3 baseline: at most one practice with nothing right, for every child except Lerato-B in the descending order (where her bad-day stop, a known defect, fails)",
     ]);
-    // The one exclusion (round 5, N2): the child the bad-day known defect fails for.
-    expect([...BAD_DAY_DEFECT_CHILDREN]).toEqual(["Lerato-B"]);
+    // The one exclusion (round 5, N2; closeout F6): Lerato-B, and only in the descending order,
+    // where the bad-day known defect fails for her.
+    expect(BAD_DAY_DEFECT_CHILDREN).toEqual({ asc: [], desc: ["Lerato-B"] });
   });
 
   it("each carries its #51 reference and the words 'mandatory #51 release blocker'", () => {
@@ -110,5 +112,56 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
     expect(matches("default-known-defects.engine-regression.test.ts", include("db"))).toBe(false);
     expect(matches("default.db.test.ts", include("db"))).toBe(true);
     expect(matches("known-defects-guard.db.test.ts", include("db"))).toBe(true);
+  });
+
+  it("the fifth release blocker (FD-0073): the earlier-skill bad-day test, outside the db project", () => {
+    const config = readFileSync(path.join(root, "vitest.config.mts"), "utf8");
+    const include = (name: string) => {
+      const block = new RegExp(`name: "${name}",\\s*include: \\[([^\\]]*)\\]`).exec(config);
+      expect(block, `no include for the ${name} project`).not.toBeNull();
+      return [...block![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    };
+    expect(V43_KNOWN_DEFECT_FILES).toHaveLength(1);
+    const [blocker] = V43_KNOWN_DEFECT_FILES;
+    expect(blocker.file).toBe(
+      "src/learning/engine/bad-day-earlier-skill.engine-regression.test.ts",
+    );
+    expect(blocker.issue).toBe("#51");
+    expect(blocker.note).toContain("mandatory #51 release blocker");
+    // The file exists, the engine-regression project picks it up, the db project does not.
+    expect(existsSync(path.join(root, blocker.file))).toBe(true);
+    expect(include("engine-regression").some((g) => path.matchesGlob(blocker.file, g))).toBe(true);
+    expect(include("db").some((g) => path.matchesGlob(blocker.file, g))).toBe(false);
+    // Its tests, pinned: both tie orders of the one check.
+    expect([...blocker.tests]).toEqual([
+      "FD-0072 A, engine v4.3 (the default), drafts off, ties asc > right answers on the earlier skill alone never lift the bad-day stop on the main skill",
+      "FD-0072 A, engine v4.3 (the default), drafts off, ties desc > right answers on the earlier skill alone never lift the bad-day stop on the main skill",
+    ]);
+    const text = readFileSync(path.join(root, blocker.file), "utf8");
+    expect(text).toContain("for (const order of ORDERS)");
+    expect(text).toContain(
+      "describe(`FD-0072 A, engine v4.3 (the default), drafts off, ties ${order}`",
+    );
+    expect(text).toContain(
+      'it("right answers on the earlier skill alone never lift the bad-day stop on the main skill"',
+    );
+    expect(text.match(/\bit\(/g)).toHaveLength(1);
+    expect(text).toContain(
+      "control: no practice offered even after a right answer on the main skill",
+    );
+    // No db-project file runs it (none imports or names it), and its old db name is gone.
+    expect(
+      existsSync(path.join(root, "src/learning/engine/bad-day-earlier-skill.db.test.ts")),
+    ).toBe(false);
+    const dbFiles = (readdirSync(path.join(root, "src"), { recursive: true }) as string[])
+      .map((f) => path.join("src", f))
+      .filter((f) => include("db").some((g) => path.matchesGlob(f, g)));
+    expect(dbFiles.length).toBeGreaterThan(0);
+    const runners = dbFiles.filter(
+      (f) =>
+        f !== path.relative(root, path.join(here, "known-defects-guard.db.test.ts")) &&
+        readFileSync(path.join(root, f), "utf8").includes("bad-day-earlier-skill"),
+    );
+    expect(runners).toEqual([]);
   });
 });

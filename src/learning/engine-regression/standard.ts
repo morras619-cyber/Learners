@@ -149,6 +149,8 @@ export type Answer = {
   example: boolean;
   /** The child said "I'm not sure" (not right, no mix-up code). Round 5, N1. */
   notSure: boolean;
+  /** The question's kind (conceptual, procedural, application, ...). Round 5 closeout, F3. */
+  category: string | null;
   journeyId: string | null;
   /** The journey plan's purpose for this question (journey sittings only). */
   purpose: string | null;
@@ -292,6 +294,7 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
         misconceptionCode: true,
         hintShown: true,
         notSure: true,
+        category: true,
         exampleShown: true,
         questionIndex: true,
         skillJourneyId: true,
@@ -322,6 +325,7 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
           hint: a.hintShown,
           example: a.exampleShown,
           notSure: a.notSure,
+          category: a.category,
           journeyId: a.skillJourneyId,
           purpose: item?.purpose ?? null,
           planHelped: !!(item?.hintBefore || item?.exampleShown),
@@ -453,6 +457,26 @@ export const V43_KNOWN_DEFECTS = [
 export const V43_KNOWN_DEFECT_NAMES: readonly string[] = V43_KNOWN_DEFECTS.map((d) => d.name);
 
 /**
+ * The fifth mandatory #51 release blocker (founder, FD-0073, 23 December 2026): a separate test
+ * file, moved unchanged out of the db project into the engine-regression project. A fresh
+ * independent review confirmed a genuine v4.3 defect: tutor.ts `practiceToday` lifts the bad-day
+ * stop on the sitting's `correctCount`, whatever the skill of each right answer. Latent on v4.3's
+ * normal path for earlier-skill questions (v4.3 never puts FR5 questions in FR6 journey
+ * sittings); v4.4 and v4.5 can expose similar behaviour naturally. The guard pins it.
+ */
+export const V43_KNOWN_DEFECT_FILES = [
+  {
+    file: "src/learning/engine/bad-day-earlier-skill.engine-regression.test.ts",
+    tests: [
+      "FD-0072 A, engine v4.3 (the default), drafts off, ties asc > right answers on the earlier skill alone never lift the bad-day stop on the main skill",
+      "FD-0072 A, engine v4.3 (the default), drafts off, ties desc > right answers on the earlier skill alone never lift the bad-day stop on the main skill",
+    ],
+    issue: "#51",
+    note: "mandatory #51 release blocker: right answers on an earlier skill alone (FR5-COMPARE) lift the bad-day stop on FR6-COMPARE, both tie orders (constructed sitting; the positive control passes)",
+  },
+] as const;
+
+/**
  * Gate-only checks for the parts of the known-defect checks that v4.3 passes in both tie orders
  * (round 4, F3), so moving a known defect out of the gate loses no passing coverage. They run in
  * the db project only (`baseline: true`); the known-defect checks themselves are unchanged.
@@ -461,14 +485,18 @@ export const V43_BASELINE_CHECKS = [
   "v4.3 baseline: Marike and Thando each get a heads-up before their first request for a grown-up",
   "v4.3 baseline: at most one practice a day, for every child",
   "v4.3 baseline: every child whose evidence shows a missing earlier idea gets a look-back",
-  "v4.3 baseline: at most one practice with nothing right, for every child except Lerato-B (her bad-day stop is a known defect: it fails in the descending order)",
+  "v4.3 baseline: at most one practice with nothing right, for every child except Lerato-B in the descending order (where her bad-day stop, a known defect, fails)",
 ] as const;
 
 /**
- * Children left out of the "at most one practice with nothing right" baseline (round 5, N2):
- * the known-defect check "the bad-day stop holds" fails for them in either tie order.
+ * Children left out of the "at most one practice with nothing right" baseline, per tie order
+ * (round 5, N2; closeout F6): only in the order where the known-defect check "the bad-day stop
+ * holds" fails for them. Lerato-B passes it in the ascending order, so she stays covered there.
  */
-export const BAD_DAY_DEFECT_CHILDREN = ["Lerato-B"] as const;
+export const BAD_DAY_DEFECT_CHILDREN: Record<Order, readonly string[]> = {
+  asc: [],
+  desc: ["Lerato-B"],
+};
 
 /** Which checks a suite runs: all, only some, or all but some (by test name), and the baseline. */
 export type Selection = {
@@ -752,6 +780,8 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
         // journey check ("check", "later-check"), with no hint, example or planned help.
         const problems: string[] = [];
         const examined: string[] = [];
+        const examinedNames = new Set<string>();
+        const notApplicable: string[] = [];
         for (const p of PERSONAS) {
           const name = p.name;
           const l = log(name);
@@ -778,20 +808,23 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
             );
             if (lines(l.slice(0, at), /look_back/).length && gaps.length) continue;
             const why = `${name}: grown-up on day ${r.day} (${r.skill})`;
-            const mine = run.journeys
-              .get(name)!
-              .filter(
-                (j) =>
-                  j.skill === r.skill &&
-                  j.basis === "misconception" &&
-                  !!j.mixUp &&
-                  Object.keys(p.gap).includes(j.mixUp),
-              );
+            // Closeout F4: only referrals whose journey is a mix-up (misconception) journey; a
+            // referral from a skill-gap journey is reported as not applicable, with the reason.
+            const onSkill = run.journeys.get(name)!.filter((j) => j.skill === r.skill);
+            if (!onSkill.some((j) => j.basis === "misconception")) {
+              notApplicable.push(`${why}: a skill-gap journey, not a mix-up journey`);
+              continue;
+            }
+            const mine = onSkill.filter(
+              (j) =>
+                j.basis === "misconception" && !!j.mixUp && Object.keys(p.gap).includes(j.mixUp),
+            );
             if (!mine.length) {
               problems.push(`${why}: no journey for a mix-up the child shows`);
               continue;
             }
             examined.push(why);
+            examinedNames.add(name);
             const ids = new Set(mine.map((j) => j.id));
             // Targeted teaching: an explanation of the mix-up in its journey (the "after-explain"
             // questions follow each explanation), since any earlier referral on the skill.
@@ -822,9 +855,15 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
                     (a.purpose === "check" || a.purpose === "later-check"))),
             );
             const days = new Set(alone.map((a) => calendarDay(a.at))).size;
-            if (alone.length < RULES.some.answers || days < RULES.some.days)
+            // Closeout F3: all of RULES.some, including the kinds of question.
+            const categories = new Set(alone.map((a) => a.category)).size;
+            if (
+              alone.length < RULES.some.answers ||
+              days < RULES.some.days ||
+              categories < RULES.some.categories
+            )
               problems.push(
-                `${why}: ${r.skill} reassessed alone ${alone.length} times on ${days} days after the teaching (needs ${RULES.some.answers} on ${RULES.some.days})`,
+                `${why}: ${r.skill} reassessed alone ${alone.length} times on ${days} days in ${categories} kinds of question after the teaching (needs ${RULES.some.answers} on ${RULES.some.days} in ${RULES.some.categories})`,
               );
           }
         }
@@ -832,8 +871,13 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
         // It happened: at least one referral on a mix-up journey with no earlier-skill gap.
         expect(
           examined,
-          "no referral on a mix-up journey without an earlier-skill gap",
+          `no referral on a mix-up journey without an earlier-skill gap (not applicable: ${notApplicable.join("; ")})`,
         ).not.toEqual([]);
+        // Closeout F5: under the default engine the examined set includes Marike and Thando.
+        if (version === DEFAULT_ENGINE)
+          expect([...examinedNames], "Marike and Thando not examined").toEqual(
+            expect.arrayContaining(["Marike", "Thando"]),
+          );
       },
     );
 
@@ -1164,12 +1208,12 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
     });
 
     baseline(V43_BASELINE_CHECKS[3], () => {
-      // Every child except BAD_DAY_DEFECT_CHILDREN (the known defect fails for Lerato-B in the
-      // descending order: a mandatory #51 release blocker, checked unchanged elsewhere).
+      // Every child except BAD_DAY_DEFECT_CHILDREN[order] (the known defect fails for Lerato-B in
+      // the descending order only: a mandatory #51 release blocker, checked unchanged elsewhere).
       const problems: string[] = [];
       let badDays = 0;
       for (const p of PERSONAS) {
-        if ((BAD_DAY_DEFECT_CHILDREN as readonly string[]).includes(p.name)) continue;
+        if (BAD_DAY_DEFECT_CHILDREN[order].includes(p.name)) continue;
         const zero = lines(log(p.name), /: practice .* 0\//);
         badDays += zero.length;
         if (zero.length > 1)
