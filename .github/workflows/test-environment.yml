@@ -268,6 +268,8 @@ jobs:
               echo
               echo "Made-up test family only. Never paste the key, password or PIN into chat or GitHub."
             } >> "$GITHUB_STEP_SUMMARY"
+            # The app stays open in the next step; the throwaway-server summary below is not for this mode.
+            exit 0
           elif [ "$SELF_CHECK_ONLY" = "1" ]; then
             {
               echo "## Wraggies test environment: every check passed, not opened"
@@ -327,7 +329,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "Expo Go link: ${{ steps.expo.outputs.address }}"
-          echo "Server: $SERVER_URL"
+          echo "Server: ${SERVER_URL:-the shared preview, typed on the phone}"
           while [ "$(date -u +%s)" -lt "$END" ]; do
             for pid in ${APP_PID:-} ${GATE_PID:-} "$EXPO_PID"; do
               kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log 2>/dev/null; exit 1; }
