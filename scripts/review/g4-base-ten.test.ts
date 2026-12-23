@@ -155,7 +155,7 @@ describe("G4.1 base-ten objects", () => {
           expect(g.w, `${view} ${v} ${g.kind}`).toBeGreaterThanOrEqual(area.labelW[g.kind] - 1e-6);
         expect(layout.cubePx, `${view} ${v}`).toBeGreaterThanOrEqual(B.MIN_CUBE_PX);
       }
-  });
+  }, 120_000); // 1,000 numbers x every layout: exhaustive, so allow for slow CI runners (#18).
 
   it("two-digit numbers are always shown whole, except 99 in phone landscape", () => {
     for (const [view, area] of areas)
