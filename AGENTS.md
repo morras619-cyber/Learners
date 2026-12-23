@@ -46,7 +46,7 @@ GitHub is the central project management system. Every meaningful piece of work,
 [**Wraggies Product Development**](https://github.com/users/morras619-cyber/projects/1/views/1), the central board for Claude, Astra and
 ChatGPT alike; sub-issues sit under their parent; no duplicates. Each handover
 names the issue, the commit and the test status. Status values, the same for Claude, Astra and
-ChatGPT: Backlog, Ready, In Progress, In Review, Founder Approval, Blocked, Done. "Done" means every
+ChatGPT: Backlog, Ready, In Progress, In Review, Founder Approval, Blocked, Integrated. "Integrated" means every
 applicable acceptance requirement of the issue is satisfied (for app work: verified and available in
 the unified application through normal navigation), not merely merged. Labels change as work moves,
 each move with a short evidence comment. No prices, contracts or other confidential business
