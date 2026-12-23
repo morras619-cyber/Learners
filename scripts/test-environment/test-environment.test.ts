@@ -98,6 +98,8 @@ describe("test environment workflow", () => {
     ])
       expect(wf).toMatch(new RegExp(`name: ${step}[^\\n]*\\n\\s+if: env\\.SHARED_PREVIEW != '1'`));
     expect(wf).toContain("learners.preview.connection.v1");
+    // The keep-open step runs in both modes and must not need the throwaway server's address.
+    expect(wf).toContain('echo "Server: ${SERVER_URL:-the shared preview, typed on the phone}"');
     // Its summary ends the step: the throwaway-server summary (with its address) must not follow.
     expect(wf).toMatch(
       /into chat or GitHub\."\n\s+\} >> "\$GITHUB_STEP_SUMMARY"\n(\s+#.*\n)?\s+exit 0\n/,

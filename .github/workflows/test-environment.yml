@@ -329,7 +329,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "Expo Go link: ${{ steps.expo.outputs.address }}"
-          echo "Server: $SERVER_URL"
+          echo "Server: ${SERVER_URL:-the shared preview, typed on the phone}"
           while [ "$(date -u +%s)" -lt "$END" ]; do
             for pid in ${APP_PID:-} ${GATE_PID:-} "$EXPO_PID"; do
               kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log 2>/dev/null; exit 1; }
