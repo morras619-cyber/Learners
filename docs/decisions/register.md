@@ -904,3 +904,22 @@ they are next relied on.
   independently verified". (4) The permanent preview link and phone steps. (5) Prepare the app for
   ChatGPT's independent audit (#42). No new broad stabilisation round without a specific blocking
   issue.
+
+### FD-0074 · F5 covers every other skill; the reachable v4.3 scenario joins blocker 5
+
+- Date: 23 December 2026 · Category: education and release · Status: Approved.
+- Decisions:
+  1. F5 is extended. Success on any skill other than the main skill, whether an earlier prerequisite,
+     a related skill at the same level, a more advanced skill or an unrelated skill, never on its
+     own lifts a bad-day stop on the main skill. Even independent success on the main skill respects
+     the approved stopping, rest and reassessment rules.
+  2. The normally reachable v4.3 scenario (right answers on a same-level skill, such as FR6-EQUIV,
+     inside a main-skill journey sitting, with the main skill wrong) is recorded under the fifth
+     mandatory #51 blocker. #51 explicitly covers every affected engine version, v4.3 included.
+  3. Test A's documented limitations are preserved. The eventual correction phase must add a
+     representative normal-path regression test.
+  4. The remaining round-5 corrections are approved. No new broad stabilisation round.
+- Next: final verification, required-full-ci, the integration merge and the permanent preview under
+  the existing conditions. Then One App consolidation, followed by targeted Educational Brain
+  corrections.
+- Limitations: integration approval does not authorise real-child use or production release.
