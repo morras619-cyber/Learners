@@ -107,7 +107,7 @@ export type IdeaContent = z.infer<typeof IdeaContent>;
 export type IdeaCheckContent = IdeaContent["checks"][number];
 
 export function readIdeaContent(path = CONTENT_FILE): IdeaContent {
-  return IdeaContent.parse(JSON.parse(readFileSync(path, "utf8")));
+  return IdeaContent.parse(JSON.parse(readFileSync(/* turbopackIgnore: true */ path, "utf8")));
 }
 
 /** Fill {placeholders}; a missing value is an error, never a blank on a child's screen. */

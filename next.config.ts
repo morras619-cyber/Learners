@@ -42,6 +42,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Server code reads two data files at runtime. Their reads take a path argument (tests pass
+  // another file), which the bundler cannot pin down, so those calls carry
+  // "turbopackIgnore" and the files are listed here instead. Without this the bundler traced the
+  // whole repository (docs, mobile, design files: about 750 MB per page), over Vercel's 250 MB
+  // limit, and the preview deployment failed. scripts/build/check-trace-size.mjs guards it.
+  outputFileTracingIncludes: {
+    "/*": ["data/exams/blueprints.json", "data/diagnostics/grade6_fractions_ideas.json"],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
