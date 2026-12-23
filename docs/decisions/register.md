@@ -866,3 +866,30 @@ they are next relied on.
 - Limitations: frozen files, marking rules, independence criteria and existing engine behaviour are
   preserved. The synthetic-only preview restrictions are unchanged. No recurring CI expenditure and no
   production authorisation.
+
+### FD-0073 · Fifth v4.3 release blocker: earlier-skill answers lift the bad-day stop
+
+- Date: 23 December 2026 · Category: education, testing and release · Status: Approved, subject to
+  a fresh independent reviewer confirming the failure is a genuine v4.3 defect.
+- Context: the FD-0072 test (right answers on an earlier skill alone must never lift an applicable
+  bad-day stop on the main skill) fails under v4.3 in both tie orders. v4.3 lifts the stop on the
+  sitting's count of right answers, whatever skill they are on.
+- Decisions:
+  1. The test moves, completely unchanged, into the separate release-blocker set as the fifth
+     mandatory #51 release blocker.
+  2. Both tie-order cases, the positive control and the complete failure evidence are preserved.
+  3. The v4.3 defect is recorded as latent on its normal teaching path (it never puts earlier-skill
+     questions into a main-skill journey sitting). v4.4 and v4.5 can expose similar behaviour
+     naturally.
+  4. A green main check is not educational release readiness. All five mandatory blockers must be
+     resolved and independently verified before the affected teaching engine is authorised for
+     release.
+  5. Ayo's original check-up evidence requirement (at least RULES.some chosen code-free wrong answers
+     in check-ups) stays explicitly unresolved. Her chosen wrong answers across all independent
+     sessions are useful additional evidence but do not satisfy it.
+  6. No change to engine behaviour, question selection, educational thresholds or frozen validation
+     files during stabilisation.
+  7. The independent round-5 review and the required checks are complete before the integration pull
+     request is opened.
+- Limitations: approval to open the integration pull request is not approval to merge it or to deploy
+  to production.
