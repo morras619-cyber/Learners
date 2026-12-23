@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  BAD_DAY_DEFECT_CHILDREN,
   checkTitles,
   DEFAULT_ENGINE,
   selectedChecks,
@@ -20,13 +21,14 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const source = (file: string) => readFileSync(path.join(here, file), "utf8");
 const root = path.resolve(here, "../../..");
 
-/** Every check of the standard (round 4, F6): deleting or renaming any one fails the guard. */
+/** Every check of the standard (round 4, F6; the FD-0072 check added in round 5): deleting or renaming any one fails the guard. */
 const ALL_CHECKS = [
   "runs v4.3 for every new journey",
   "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
   "no answer before answering, and no refused step (the driver checks every screen)",
   "the earlier idea is taught first (Lerato: equivalent fractions before more adding, then adding works)",
   "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+  "a mix-up journey with no earlier-skill gap gets targeted teaching and a meaningful reassessment of the main skill alone before any grown-up is called in (FD-0072)",
   "right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)",
   "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
   "after a grown-up is called in, the skill rests 14 days, whatever the journey type",
@@ -49,13 +51,16 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
     ]);
   });
 
-  it("the standard has exactly these 14 checks, and the gate adds the three v4.3 baseline checks", () => {
+  it("the standard has exactly these 15 checks, and the gate adds the four v4.3 baseline checks", () => {
     expect(checkTitles(DEFAULT_ENGINE)).toEqual(ALL_CHECKS);
     expect([...V43_BASELINE_CHECKS]).toEqual([
       "v4.3 baseline: Marike and Thando each get a heads-up before their first request for a grown-up",
       "v4.3 baseline: at most one practice a day, for every child",
       "v4.3 baseline: every child whose evidence shows a missing earlier idea gets a look-back",
+      "v4.3 baseline: at most one practice with nothing right, for every child except Lerato-B (her bad-day stop is a known defect: it fails in the descending order)",
     ]);
+    // The one exclusion (round 5, N2): the child the bad-day known defect fails for.
+    expect([...BAD_DAY_DEFECT_CHILDREN]).toEqual(["Lerato-B"]);
   });
 
   it("each carries its #51 reference and the words 'mandatory #51 release blocker'", () => {

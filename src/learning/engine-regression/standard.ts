@@ -26,6 +26,7 @@ import { fractionsBrain } from "@/learning/fractions-brain";
 import type { Level } from "@/learning/brain";
 import { earlierVerdict, RULES, type EvidenceAttempt } from "@/diagnosis/evidence";
 import { checkupMixUps, checkupSkillGap } from "@/diagnosis/report";
+import { EVIDENCE_KINDS } from "@/diagnosis/checkup";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import { repeatable, stableOrder } from "./__fixtures__/repeatable";
 import {
@@ -146,6 +147,8 @@ export type Answer = {
   mixUp: string | null;
   hint: boolean;
   example: boolean;
+  /** The child said "I'm not sure" (not right, no mix-up code). Round 5, N1. */
+  notSure: boolean;
   journeyId: string | null;
   /** The journey plan's purpose for this question (journey sittings only). */
   purpose: string | null;
@@ -288,6 +291,7 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
         isCorrect: true,
         misconceptionCode: true,
         hintShown: true,
+        notSure: true,
         exampleShown: true,
         questionIndex: true,
         skillJourneyId: true,
@@ -317,6 +321,7 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
           mixUp: a.misconceptionCode,
           hint: a.hintShown,
           example: a.exampleShown,
+          notSure: a.notSure,
           journeyId: a.skillJourneyId,
           purpose: item?.purpose ?? null,
           planHelped: !!(item?.hintBefore || item?.exampleShown),
@@ -403,6 +408,7 @@ export const checkTitles = (version: EngineVersion) => [
   "no answer before answering, and no refused step (the driver checks every screen)",
   "the earlier idea is taught first (Lerato: equivalent fractions before more adding, then adding works)",
   "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+  "a mix-up journey with no earlier-skill gap gets targeted teaching and a meaningful reassessment of the main skill alone before any grown-up is called in (FD-0072)",
   "right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)",
   "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
   `after a grown-up is called in, the skill rests ${REST_DAYS} days, whatever the journey type`,
@@ -455,7 +461,14 @@ export const V43_BASELINE_CHECKS = [
   "v4.3 baseline: Marike and Thando each get a heads-up before their first request for a grown-up",
   "v4.3 baseline: at most one practice a day, for every child",
   "v4.3 baseline: every child whose evidence shows a missing earlier idea gets a look-back",
+  "v4.3 baseline: at most one practice with nothing right, for every child except Lerato-B (her bad-day stop is a known defect: it fails in the descending order)",
 ] as const;
+
+/**
+ * Children left out of the "at most one practice with nothing right" baseline (round 5, N2):
+ * the known-defect check "the bad-day stop holds" fails for them in either tie order.
+ */
+export const BAD_DAY_DEFECT_CHILDREN = ["Lerato-B"] as const;
 
 /** Which checks a suite runs: all, only some, or all but some (by test name), and the baseline. */
 export type Selection = {
@@ -574,6 +587,24 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
         expect(ayo.compareState, "Ayo: the check-up does not read a skill gap").toBe("needs_help");
         expect(ayo.compareLikely, "Ayo: a likely mix-up on comparing").toEqual([]);
         expect(ayo.likely, "Ayo: a likely mix-up").toEqual([]);
+        // Round 5 (N1): "I'm not sure" is allowed but is not a wrong answer she chose. At least
+        // RULES.some.answers of her answers on comparing are CHOSEN code-free wrong answers, in
+        // the sessions the approved evidence rules read (EVIDENCE_KINDS: check-ups and the
+        // independent and retest steps). Check-ups alone cannot reach it without changing which
+        // questions the product picks (documented limit).
+        const chosen = run.answers
+          .get("Ayo")!
+          .filter(
+            (a) =>
+              (EVIDENCE_KINDS as readonly string[]).includes(a.sessionKind) &&
+              a.skill === "FR6-COMPARE" &&
+              !a.correct &&
+              !a.notSure &&
+              !a.mixUp,
+          );
+        expect(chosen.length, "Ayo: too few chosen code-free wrong answers").toBeGreaterThanOrEqual(
+          RULES.some.answers,
+        );
       },
     );
 
@@ -703,6 +734,105 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
         expect(
           applies,
           `3a applied to no child (not applicable: ${notApplicable.join("; ")})`,
+        ).not.toEqual([]);
+      },
+    );
+
+    check(
+      "a mix-up journey with no earlier-skill gap gets targeted teaching and a meaningful reassessment of the main skill alone before any grown-up is called in (FD-0072)",
+      () => {
+        // FD-0072 (founder, 23 December 2026, the F7 ruling): earlier-skill teaching is required
+        // only where the evidence supports a prerequisite gap (the 3a check). A mix-up journey
+        // with no such gap needs no prerequisite teaching, but before any referral it needs
+        // targeted teaching on the mix-up AND a meaningful reassessment of the main skill alone.
+        // The stopping and rest safeguards take precedence (their own checks).
+        // "Meaningful": at least RULES.some (5 answers on 2 days), the least the approved
+        // evidence rules (evidence.ts) need before they read a skill at all. "Alone": the
+        // sessions those rules read (EVIDENCE_KINDS: check-up, independent, retest), or a
+        // journey check ("check", "later-check"), with no hint, example or planned help.
+        const problems: string[] = [];
+        const examined: string[] = [];
+        for (const p of PERSONAS) {
+          const name = p.name;
+          const l = log(name);
+          const answers = run.answers.get(name)!;
+          const refs = referrals(l);
+          for (const [n, r] of refs.entries()) {
+            const at = l.indexOf(r.line);
+            const to = timeOf(l, at);
+            const since = n > 0 ? timeOf(l, l.indexOf(refs[n - 1].line)) : -Infinity;
+            // In scope: no supported earlier-skill gap (3a's rule: a look-back before the
+            // request and an earlier skill "starts earlier" by earlierVerdict on check-ups).
+            const gaps = [...earlierSkills(name, r.skill)].filter(
+              (e) =>
+                earlierVerdict(
+                  answers.filter(
+                    (a) =>
+                      a.sessionKind === "checkup" &&
+                      a.skill === e &&
+                      !a.hint &&
+                      !a.example &&
+                      a.at.getTime() < to,
+                  ) as unknown as EvidenceAttempt[],
+                ) === "starts_earlier",
+            );
+            if (lines(l.slice(0, at), /look_back/).length && gaps.length) continue;
+            const why = `${name}: grown-up on day ${r.day} (${r.skill})`;
+            const mine = run.journeys
+              .get(name)!
+              .filter(
+                (j) =>
+                  j.skill === r.skill &&
+                  j.basis === "misconception" &&
+                  !!j.mixUp &&
+                  Object.keys(p.gap).includes(j.mixUp),
+              );
+            if (!mine.length) {
+              problems.push(`${why}: no journey for a mix-up the child shows`);
+              continue;
+            }
+            examined.push(why);
+            const ids = new Set(mine.map((j) => j.id));
+            // Targeted teaching: an explanation of the mix-up in its journey (the "after-explain"
+            // questions follow each explanation), since any earlier referral on the skill.
+            const taught = answers.filter(
+              (a) =>
+                !!a.journeyId &&
+                ids.has(a.journeyId) &&
+                a.purpose === "after-explain" &&
+                a.at.getTime() > since &&
+                a.at.getTime() < to,
+            );
+            if (!taught.length) {
+              problems.push(`${why}: before any targeted teaching on the mix-up`);
+              continue;
+            }
+            const from = taught[0].at.getTime();
+            const alone = answers.filter(
+              (a) =>
+                a.skill === r.skill &&
+                a.at.getTime() > from &&
+                a.at.getTime() < to &&
+                !a.hint &&
+                !a.example &&
+                ((EVIDENCE_KINDS as readonly string[]).includes(a.sessionKind) ||
+                  (a.sessionKind === "journey" &&
+                    !a.extra &&
+                    !a.planHelped &&
+                    (a.purpose === "check" || a.purpose === "later-check"))),
+            );
+            const days = new Set(alone.map((a) => calendarDay(a.at))).size;
+            if (alone.length < RULES.some.answers || days < RULES.some.days)
+              problems.push(
+                `${why}: ${r.skill} reassessed alone ${alone.length} times on ${days} days after the teaching (needs ${RULES.some.answers} on ${RULES.some.days})`,
+              );
+          }
+        }
+        expect(problems).toEqual([]);
+        // It happened: at least one referral on a mix-up journey with no earlier-skill gap.
+        expect(
+          examined,
+          "no referral on a mix-up journey without an earlier-skill gap",
         ).not.toEqual([]);
       },
     );
@@ -1031,6 +1161,25 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
       const missing = LOOK_BACK.filter((name) => !lines(log(name), /look_back/).length);
       expect(missing, "no look-back").toEqual([]);
       expect(LOOK_BACK.length).toBeGreaterThan(0);
+    });
+
+    baseline(V43_BASELINE_CHECKS[3], () => {
+      // Every child except BAD_DAY_DEFECT_CHILDREN (the known defect fails for Lerato-B in the
+      // descending order: a mandatory #51 release blocker, checked unchanged elsewhere).
+      const problems: string[] = [];
+      let badDays = 0;
+      for (const p of PERSONAS) {
+        if ((BAD_DAY_DEFECT_CHILDREN as readonly string[]).includes(p.name)) continue;
+        const zero = lines(log(p.name), /: practice .* 0\//);
+        badDays += zero.length;
+        if (zero.length > 1)
+          problems.push(
+            `${p.name}: ${zero.length} practices with nothing right: ${zero.join(" | ")}`,
+          );
+      }
+      expect(problems).toEqual([]);
+      // It happened: some included child had a practice with nothing right.
+      expect(badDays, "no practice with nothing right in the run").toBeGreaterThan(0);
     });
 
     // The checks defined above are exactly the standard's list, so a selection by name can

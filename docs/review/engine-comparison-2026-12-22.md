@@ -228,11 +228,16 @@ both orders, and **v4.3 passes it**. It stays in the db project.
 
 Correction (round 4, F4): FR6-EQUIV is **not** an earlier skill of FR6-COMPARE. The earlier skill
 of FR6-COMPARE is FR5-COMPARE (`data/diagnostics/grade6_fractions.json`). Naledi's stop is lifted
-by right answers on FR6-COMPARE itself. So her run shows that the check is exercised and that v4.3
-lifts the stop only after right answers on the skill. It does not show what happens when only
-earlier-skill answers come in between: that case is still seen only under v4.4 and v4.5, where it
-fails. The check counts a lift by any child; in the v4.3 runs, the lifts it examines are Naledi's.
-A deterministic db test for an earlier-skill-only lift waits for the founder.
+by right answers on FR6-COMPARE, so her run shows that the check is exercised. Two corrections
+(round 5, N3):
+
+- It does not show that v4.3 lifts the stop only after right answers on the skill. The stop
+  (tutor.ts `practiceToday`) reads the sitting's `correctCount`, which counts right answers on any
+  skill in the sitting. A right FR6-EQUIV answer also fell in Naledi's window.
+- The check counts a lift by any child. In the ascending order the lifts it examines are Naledi's.
+  In the descending order Lerato-B's lifts (FR6-ADDSUB, days 8-18) are examined too.
+
+The earlier-skill-only case is now tested directly (round 5, below).
 
 Side observation (v4.4 and v4.5, not active): both call in a grown-up for Naledi straight after a
 fully right teaching sitting (`day 6: teaching (next_sitting) FR6-COMPARE 3/3 -> grown-up` under
@@ -280,6 +285,90 @@ Tests, fixtures and docs only. No engine change, and no check body loosened.
   - Sipho, Lerato, Ayo, Naledi and Kagiso: no grown-up called in;
   - Marike and Thando: no gap found in an earlier skill of FR6-COMPARE (their look-back at
     FR5-COMPARE does not read "starts earlier").
+
+## Fifth round (FD-0072, founder, 23 December 2026)
+
+Tests, the fixture driver and docs only. No engine change, and no check body loosened. The four
+known-defect checks are byte-identical.
+
+### A: earlier-skill answers alone never lift the bad-day stop (new gate test; v4.3 FAILS)
+
+`src/learning/engine/bad-day-earlier-skill.db.test.ts` (db project). Under v4.3 the normal app
+path never puts an FR5 question into an FR6 journey sitting (no such answer in any standard run,
+in either order). So the test builds the window, in both tie orders:
+
+1. A Marike-like child lives 3 days on the real path: `day 2: practice FR6-COMPARE 0/3`, and on
+   day 3 no practice is offered.
+2. A completed FR6-COMPARE journey sitting is written straight to the database: 2 right FR5-COMPARE
+   answers (the `earlier` skill in grade6_fractions.json) and 1 wrong FR6-COMPARE answer.
+3. The check: the tutor must still offer no FR6-COMPARE practice.
+4. The control: after a right FR6-COMPARE check answer, the tutor offers practice. This shows the
+   moment examined was one where practice could be offered.
+
+**Result: v4.3 fails, in both orders.** The tutor offers FR6-COMPARE practice after the
+earlier-skill-only sitting, because `practiceToday` reads the sitting's `correctCount` whatever the
+skill of each answer. The control passes in both orders.
+
+The founder's rule: the test stays in the gate (so `npm run ci` is red), is not in
+`V43_KNOWN_DEFECTS`, and goes to the founder before it moves anywhere. Limit: the sitting in step
+2 is a constructed state; v4.3 does not reach it by itself. v4.4 and v4.5 do reach it on their own
+path (the standard's 3b stop-lift check fails there).
+
+### B: mix-up journeys before referral (FD-0072, the F7 ruling; v4.3 passes)
+
+The scope is a referral where there is no supported earlier-skill gap, by 3a's own rule. Before
+such a referral the child must have had:
+
+- targeted teaching on the mix-up: an explanation in the journey for a mix-up the child shows,
+  witnessed by its "after-explain" questions;
+- then a meaningful reassessment of the main skill alone.
+
+"Meaningful" is `RULES.some` (5 answers on 2 days), the least the approved evidence rules read a
+skill at all. "Alone" is `EVIDENCE_KINDS` (check-up, independent, retest), or a journey check, with
+no hint, example or planned help.
+
+Witnesses, the same in both orders:
+
+| Child  | Referral                                                      | Teaching                 | Alone on FR6-COMPARE                    |
+| ------ | ------------------------------------------------------------- | ------------------------ | --------------------------------------- |
+| Marike | `day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up` | after-explain from day 2 | 9 check-up answers on days 4, 11 and 18 |
+| Thando | the same                                                      | the same                 | the same                                |
+
+Lerato-B is out of scope: her referral has a supported gap, so 3a covers it.
+
+### N1: Ayo's chosen wrong answers
+
+Ayo's answers now record "not sure". In check-ups alone she gives 16 not-right answers on
+FR6-COMPARE: 12 "not sure" and 4 chosen code-free wrong answers.
+
+Limit: the check-up picks two-choice comparing questions whose only wrong choice names a mix-up,
+so 5 chosen answers cannot be reached in check-ups without changing which questions the product
+picks. The new precondition counts chosen code-free wrong answers in all the sessions the approved
+evidence rules read (`EVIDENCE_KINDS`). There she gives 45 (26 "not sure", not counted).
+
+### N2: baseline bad-day check
+
+A fourth gate-only baseline check: "at most one practice with nothing right" for every child
+except `BAD_DAY_DEFECT_CHILDREN = ["Lerato-B"]`, because the known-defect check fails for her in
+the descending order. It passes in both orders; Marike, Thando and Naledi each have one zero-right
+practice.
+
+### #51 findings: premature referrals under v4.4 and v4.5 (not active)
+
+A grown-up is called in straight after a fully right sitting:
+
+- Naledi, v4.4: `day 6: teaching (next_sitting) FR6-COMPARE 3/3 -> grown-up`;
+- Naledi, v4.5: `day 3: teaching (teach) FR6-COMPARE 3/3 -> grown-up`;
+- Kagiso, v4.5: `day 3: teaching (next_sitting) FR6-ADDSUB 3/3 -> grown-up`.
+
+Proposed outcome: fix under #51. The new FD-0072 check (B) also examines these referrals under
+v4.4 and v4.5.
+
+### Release blockers and CI cost
+
+The release-blocker tests are mandatory before any production authorisation. For now they run
+locally or by hand (`npm run test:engines`). Any recurring GitHub Actions run is coordinated with
+#18 first. No workflow was added.
 
 ## What this means
 
