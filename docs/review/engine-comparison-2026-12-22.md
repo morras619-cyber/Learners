@@ -178,8 +178,8 @@ FR6-COMPARE 0/2`, with daily sittings at 0/2-0/3 to day 45.
    - Neither fixed order reaches it, so the rest check passes here.
    - It depends on order (F1). The #51 engine fix for order dependence must cover it.
 
-All of these stay failing in the db project (`default.db.test.ts`), so `npm run ci` fails until
-the founder decides.
+These failures were first kept in the db project (`default.db.test.ts`). The founder then chose
+Option A (23 December 2026): see "Third round" below.
 
 ### Known defects found by the new db-level tests (engine-regression project)
 
@@ -193,9 +193,64 @@ the founder decides.
 They stay in the engine-regression project until fixed, so CI is not broken by a known defect.
 Proposed outcome: **fix** under #51, then move them to the db project.
 
+## Third round (founder, Option A, 23 December 2026)
+
+### Known v4.3 defects: mandatory #51 release blockers
+
+The genuine v4.3 failures above are moved out of the CI gate, unchanged, into
+`src/learning/engine-regression/default-known-defects.engine-regression.test.ts`
+(`npm run test:engines`). They run there under v4.3 in both tie orders with byte-for-byte the same
+assertions. They are selected by test name from one constant, `V43_KNOWN_DEFECTS` in
+`src/learning/engine-regression/standard.ts`. Each entry carries "#51" and the words "mandatory #51
+release blocker". **Each of these is a mandatory #51 release blocker:**
+
+| Known v4.3 defect (test name)                                                                                       | Evidence (v4.3, simulated)                                               | Founder question |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------- |
+| no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a) | Lerato-B, both orders: failure 4 above                                   | -                |
+| the bad-day stop holds: never practice again straight after one with nothing right; one practice a day              | Lerato-B, descending order: failure 5 above (the ascending run passes)   | F5 (row 299)     |
+| no automatic restart of the same unsuccessful cycle after the rest                                                  | Marike, Thando and Lerato-B, both orders, day 33: failures 1 and 2 above | F6 (row 300)     |
+| the parent's heads-up comes before, and separately from, every request for a grown-up                               | Lerato-B's second referral on day 33, both orders: failure 3 above       | F6 (row 300)     |
+
+Every other check of the standard runs under v4.3 in the db project (`default.db.test.ts`) and
+must pass. The guard `known-defects-guard.db.test.ts` (db project) pins the exact list, the #51
+wording, that the gate runs every other check, and that the known-defect file runs every listed
+check. The P6 and P8 known defects (table above) stay where they are and are also #51 release
+blockers.
+
+### Coverage gap closed: Naledi (not an engine defect)
+
+Failure 6 above (the 3b stop-lift check never exercised in the ascending order) was a coverage
+gap. A synthetic child, **Naledi**, was added: Marike's mix-up, cleared by the equivalent-fractions
+lesson. In both tie orders under v4.3 her `day 2: practice FR6-COMPARE 0/3` is followed by
+practice on FR6-COMPARE again on day 6, with right FR6-COMPARE answers in teaching sittings in
+between (`day 5: teaching (next_sitting) FR6-COMPARE 2/2`). So the check examines a lifted stop in
+both orders, and **v4.3 passes it**. It stays in the db project. Limit: in her run the stop is
+lifted by right answers on both the skill and an earlier skill (FR6-EQUIV), so the scenario where
+only earlier-skill answers come between is still seen only under v4.4 and v4.5 (where it fails).
+
+Side observation (v4.4 and v4.5, not active): both call in a grown-up for Naledi straight after a
+fully right teaching sitting (`day 6: teaching (next_sitting) FR6-COMPARE 3/3 -> grown-up` under
+v4.4; `day 3: ... 3/3 -> grown-up` under v4.5). Proposed outcome: fix under #51.
+
+### Mandatory #51 investigations
+
+Pinning these in the tests (seeded ids, seeded `Math.random`, a ticking clock, id tie-breaks, both
+tie orders) makes the runs repeatable. It **does not resolve the engine behaviour**. Both are
+mandatory #51 investigations (founder, 23 December 2026):
+
+1. **Question selection depends on random record ids**: the engine seeds its question choice from
+   the journey's id (`seedOf(row.id …)`), and ids come from `crypto.randomUUID()`.
+2. **Same-day journey order depends on missing or tied database ordering and the wall clock**:
+   `startExtraPractice` (earliest `startedOn`, no tie-break), `contextFor` and the open-journey
+   list in `startSkillSitting` (no `orderBy`), and `pickJourney` (`updatedAt`, real time).
+
+### Founder answers
+
+- F5 (open-questions 299) and F6 (open-questions 300) were answered by the founder on 23 December 2026. Both are #51 requirements, not implemented now; v4.3 is unchanged.
+
 ## What this means
 
-- Engine v4.3 is the default (FD-0069). It kept every behaviour on the first (30-day) suite, but the strengthened suite of 23 December 2026 shows three failures (restart after the rest; reassessment before a grown-up and the bad-day stop for Lerato-B). They are with the founder; see above.
+- Engine v4.3 is the default (FD-0069) and the temporary development baseline; its four known defects are mandatory #51 release blockers (third round, above). It kept every behaviour on the first (30-day) suite, but the strengthened suite of 23 December 2026 shows three failures (restart after the rest; reassessment before a grown-up and the bad-day stop for Lerato-B). They are with the founder; see above.
 - v4.4 and v4.5 share these regressions:
   - no heads-up;
   - the bad-day stop fails;

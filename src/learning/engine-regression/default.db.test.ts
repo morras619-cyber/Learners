@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { parseConfig } from "@/lib/config";
-import { DEFAULT_ENGINE, engineStandardSuite, versionOf } from "./standard";
+import { DEFAULT_ENGINE, engineStandardSuite, V43_KNOWN_DEFECT_NAMES, versionOf } from "./standard";
 
 describe("the default engine", () => {
   it(`is ${DEFAULT_ENGINE} in development, preview and production (FD-0069)`, () => {
@@ -20,4 +20,6 @@ describe("the default engine", () => {
   });
 });
 
-engineStandardSuite(DEFAULT_ENGINE);
+// Every check except the known v4.3 defects (mandatory #51 release blockers), which run unchanged
+// in default-known-defects.engine-regression.test.ts (founder, Option A, 23 December 2026).
+engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES });

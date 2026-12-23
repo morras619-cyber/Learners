@@ -78,12 +78,17 @@ export const PERSONAS: Profile[] = [
   // A plain skill gap: wrong on comparing fractions, with no mix-up behind it (no wrong answer
   // she gives is one a mix-up code names). Her journeys must never carry a mix-up (F10).
   { name: "Ayo", gap: {}, noCode: ["FR6-COMPARE"] },
+  // Coverage for "right answers only on an earlier skill never lift the bad-day stop" (founder,
+  // 23 December 2026): Marike's mix-up, but the equivalent-fractions lesson (taught after her
+  // look-back) clears it. Her first practice has nothing right; later sittings on comparing go
+  // right, so the stop is lifted and practice comes again, in both tie orders.
+  { name: "Naledi", gap: { WHOLE_NUMBER_THINKING: ["FR6-EQUIV"] } },
 ];
 
 /** The children a grown-up must be called in for (FD-0067 points 4, 5 and 7). */
 const REFERRED = ["Marike", "Thando"];
 /** The children whose evidence shows a missing earlier idea: each must get a look-back. */
-const LOOK_BACK = ["Lerato", "Marike", "Thando", "Lerato-B"];
+const LOOK_BACK = ["Lerato", "Marike", "Thando", "Lerato-B", "Naledi"];
 
 const START = new Date("2027-03-01T07:00:00Z");
 /**
@@ -370,11 +375,82 @@ const referrals = (log: string[]) =>
  * The approved behaviours, one test each, for one engine version. Each assertion is the same for
  * every version.
  */
-export function engineStandardSuite(version: EngineVersion) {
-  for (const order of ORDERS) engineStandardOrder(version, order);
+/** Every check of the standard, by its test name, in order (the suite asserts this list). */
+export const checkTitles = (version: EngineVersion) => [
+  `runs ${version} for every new journey`,
+  "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
+  "no answer before answering, and no refused step (the driver checks every screen)",
+  "the earlier idea is taught first (Lerato: equivalent fractions before more adding, then adding works)",
+  "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+  "right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)",
+  "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
+  `after a grown-up is called in, the skill rests ${REST_DAYS} days, whatever the journey type`,
+  "no automatic restart of the same unsuccessful cycle after the rest",
+  "the parent's heads-up comes before, and separately from, every request for a grown-up",
+  "Sipho: no grown-up is called in, and he can do it alone by the end",
+  "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
+  "supported or helped answers never become independent evidence (FD-0067 point 8)",
+  "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+];
+
+/**
+ * The checks the DEFAULT engine (v4.3) genuinely fails today (founder, Option A, 23 December
+ * 2026; docs/review/engine-comparison-2026-12-22.md). They run unchanged, in both tie orders, in
+ * the engine-regression project (default-known-defects.engine-regression.test.ts), outside the
+ * CI gate; every other check gates CI in the db project. Each is a mandatory #51 release
+ * blocker. The guard test (known-defects-guard.db.test.ts) pins this exact list: changing it
+ * means changing the guard, in review.
+ */
+export const V43_KNOWN_DEFECTS = [
+  {
+    name: "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+    issue: "#51",
+    note: "mandatory #51 release blocker: Lerato-B is referred before the original skill is reassessed after the earlier idea (both tie orders)",
+  },
+  {
+    name: "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
+    issue: "#51",
+    note: "mandatory #51 release blocker: Lerato-B (ties desc) practises again and again with nothing right, days 8-18 (F5)",
+  },
+  {
+    name: "no automatic restart of the same unsuccessful cycle after the rest",
+    issue: "#51",
+    note: "mandatory #51 release blocker: Marike, Thando and Lerato-B restart the same cycle on day 33, after the rest, and are referred again (F6)",
+  },
+  {
+    name: "the parent's heads-up comes before, and separately from, every request for a grown-up",
+    issue: "#51",
+    note: "mandatory #51 release blocker: Lerato-B's second referral (day 33) has no heads-up of its own",
+  },
+] as const;
+export const V43_KNOWN_DEFECT_NAMES: readonly string[] = V43_KNOWN_DEFECTS.map((d) => d.name);
+
+/** Which checks a suite runs: all, only some, or all but some (by test name). */
+export type Selection = { only?: readonly string[]; except?: readonly string[] };
+
+export function engineStandardSuite(version: EngineVersion, select: Selection = {}) {
+  const titles = checkTitles(version);
+  const unknown = [...(select.only ?? []), ...(select.except ?? [])].filter(
+    (n) => !titles.includes(n),
+  );
+  if (unknown.length) throw new Error(`not checks of the standard: ${unknown.join(" | ")}`);
+  for (const order of ORDERS) engineStandardOrder(version, order, select);
 }
 
-function engineStandardOrder(version: EngineVersion, order: Order) {
+/** The checks a selection runs (the guard test reads this). */
+export const selectedChecks = (version: EngineVersion, select: Selection = {}) =>
+  checkTitles(version).filter(
+    (t) => (!select.only || select.only.includes(t)) && !select.except?.includes(t),
+  );
+
+function engineStandardOrder(version: EngineVersion, order: Order, select: Selection) {
+  const registered: string[] = [];
+  const chosen = selectedChecks(version, select);
+  /** One check: always listed (so the list cannot drift), run only when selected. */
+  const check = (title: string, fn: () => void) => {
+    registered.push(title);
+    if (chosen.includes(title)) it(title, fn);
+  };
   const engine = ENGINE_VERSIONS.find((e) => e.version === version)!;
   describe(`engine regression standard: ${version}, ties ${order} (drafts off, founder approval applied)`, () => {
     let run: Run;
@@ -408,7 +484,7 @@ function engineStandardOrder(version: EngineVersion, order: Order) {
     const journeyAsks = (j: Journey) =>
       (j.events as { type: string; attemptId?: string }[]).filter((e) => e.type === "ask");
 
-    it(`runs ${version} for every new journey`, () => {
+    check(`runs ${version} for every new journey`, () => {
       let journeys = 0;
       for (const p of PERSONAS)
         for (const j of run.journeys.get(p.name)!) {
@@ -419,139 +495,151 @@ function engineStandardOrder(version: EngineVersion, order: Order) {
       expect(journeys, "no journey started").toBeGreaterThan(0);
     });
 
-    it("every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up", () => {
-      let checked = 0;
-      for (const p of PERSONAS)
-        for (const j of run.journeys.get(p.name)!) {
-          checked++;
-          expect(j.basis, `${p.name} ${j.skill}`).toBe(j.mixUp ? "misconception" : "skill_gap");
-          if (j.mixUp) expect(Object.keys(p.gap), `${p.name} ${j.skill}`).toContain(j.mixUp);
+    check(
+      "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
+      () => {
+        let checked = 0;
+        for (const p of PERSONAS)
+          for (const j of run.journeys.get(p.name)!) {
+            checked++;
+            expect(j.basis, `${p.name} ${j.skill}`).toBe(j.mixUp ? "misconception" : "skill_gap");
+            if (j.mixUp) expect(Object.keys(p.gap), `${p.name} ${j.skill}`).toContain(j.mixUp);
+          }
+        expect(checked, "no journey started").toBeGreaterThan(0);
+      },
+    );
+
+    check(
+      "no answer before answering, and no refused step (the driver checks every screen)",
+      () => {
+        for (const p of PERSONAS) {
+          expect(lines(log(p.name), /refused/), p.name).toEqual([]);
+          // It happened: every child was taught or practised, so screens were really checked.
+          expect(lines(log(p.name), SITTING).length, `${p.name}: no sitting`).toBeGreaterThan(0);
         }
-      expect(checked, "no journey started").toBeGreaterThan(0);
-    });
+      },
+    );
 
-    it("no answer before answering, and no refused step (the driver checks every screen)", () => {
-      for (const p of PERSONAS) {
-        expect(lines(log(p.name), /refused/), p.name).toEqual([]);
-        // It happened: every child was taught or practised, so screens were really checked.
-        expect(lines(log(p.name), SITTING).length, `${p.name}: no sitting`).toBeGreaterThan(0);
-      }
-    });
+    check(
+      "the earlier idea is taught first (Lerato: equivalent fractions before more adding, then adding works)",
+      () => {
+        const l = log("Lerato");
+        const lookBack = l.findIndex((x) => /look_back/.test(x));
+        const earlier = l.findIndex((x) =>
+          /: (lesson|guided|teaching \([a-z_]+\)) FR6-EQUIV/.test(x),
+        );
+        expect(lookBack, "no look-back for an earlier idea").toBeGreaterThanOrEqual(0);
+        expect(earlier, "no teaching of the earlier idea").toBeGreaterThanOrEqual(0);
+        // Once the look-back has found the gap, the earlier idea comes before more adding teaching.
+        const between = l
+          .slice(lookBack, earlier)
+          .filter((x) => SITTING.test(x) && skillOf(x) === "FR6-ADDSUB");
+        expect(between, "adding was taught again before the earlier idea").toEqual([]);
+        const works = l.findIndex((x) =>
+          /: (retest|independent) FR6-ADDSUB (5\/5|6\/6)|FR6-ADDSUB .*-> alone/.test(x),
+        );
+        expect(works, "adding never worked alone").toBeGreaterThan(earlier);
+      },
+    );
 
-    it("the earlier idea is taught first (Lerato: equivalent fractions before more adding, then adding works)", () => {
-      const l = log("Lerato");
-      const lookBack = l.findIndex((x) => /look_back/.test(x));
-      const earlier = l.findIndex((x) =>
-        /: (lesson|guided|teaching \([a-z_]+\)) FR6-EQUIV/.test(x),
-      );
-      expect(lookBack, "no look-back for an earlier idea").toBeGreaterThanOrEqual(0);
-      expect(earlier, "no teaching of the earlier idea").toBeGreaterThanOrEqual(0);
-      // Once the look-back has found the gap, the earlier idea comes before more adding teaching.
-      const between = l
-        .slice(lookBack, earlier)
-        .filter((x) => SITTING.test(x) && skillOf(x) === "FR6-ADDSUB");
-      expect(between, "adding was taught again before the earlier idea").toEqual([]);
-      const works = l.findIndex((x) =>
-        /: (retest|independent) FR6-ADDSUB (5\/5|6\/6)|FR6-ADDSUB .*-> alone/.test(x),
-      );
-      expect(works, "adding never worked alone").toBeGreaterThan(earlier);
-    });
-
-    it("no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)", () => {
-      const problems: string[] = [];
-      const applies: string[] = [];
-      const notApplicable: string[] = [];
-      for (const p of PERSONAS) {
-        const name = p.name;
-        const l = log(name);
-        const answers = run.answers.get(name)!;
-        // A child whose evidence shows a missing earlier idea must get a look-back: never
-        // skipped silently.
-        if (LOOK_BACK.includes(name) && !lines(l, /look_back/).length)
-          problems.push(`${name}: no look-back`);
-        const first = referrals(l)[0];
-        if (!first) {
-          if (REFERRED.includes(name)) problems.push(`${name}: no grown-up was called in`);
-          notApplicable.push(`${name}: no grown-up called in`);
-          continue;
-        }
-        const at = l.indexOf(first.line);
-        const to = timeOf(l, at);
-        const earlier = earlierSkills(name, first.skill);
-        // 3a applies when the evidence identified missing earlier knowledge: a look-back before
-        // the request, and an earlier skill that the approved rule (evidence.ts earlierVerdict)
-        // reads as "starts earlier" from the child's check-up answers alone before the request.
-        const gaps = [...earlier].filter(
-          (e) =>
-            earlierVerdict(
-              answers.filter(
-                (a) =>
-                  a.sessionKind === "checkup" &&
-                  a.skill === e &&
+    check(
+      "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+      () => {
+        const problems: string[] = [];
+        const applies: string[] = [];
+        const notApplicable: string[] = [];
+        for (const p of PERSONAS) {
+          const name = p.name;
+          const l = log(name);
+          const answers = run.answers.get(name)!;
+          // A child whose evidence shows a missing earlier idea must get a look-back: never
+          // skipped silently.
+          if (LOOK_BACK.includes(name) && !lines(l, /look_back/).length)
+            problems.push(`${name}: no look-back`);
+          const first = referrals(l)[0];
+          if (!first) {
+            if (REFERRED.includes(name)) problems.push(`${name}: no grown-up was called in`);
+            notApplicable.push(`${name}: no grown-up called in`);
+            continue;
+          }
+          const at = l.indexOf(first.line);
+          const to = timeOf(l, at);
+          const earlier = earlierSkills(name, first.skill);
+          // 3a applies when the evidence identified missing earlier knowledge: a look-back before
+          // the request, and an earlier skill that the approved rule (evidence.ts earlierVerdict)
+          // reads as "starts earlier" from the child's check-up answers alone before the request.
+          const gaps = [...earlier].filter(
+            (e) =>
+              earlierVerdict(
+                answers.filter(
+                  (a) =>
+                    a.sessionKind === "checkup" &&
+                    a.skill === e &&
+                    !a.hint &&
+                    !a.example &&
+                    a.at.getTime() < to,
+                ) as unknown as EvidenceAttempt[],
+              ) === "starts_earlier",
+          );
+          if (!lines(l.slice(0, at), /look_back/).length || !gaps.length) {
+            notApplicable.push(`${name}: no gap found in an earlier skill of ${first.skill}`);
+            continue;
+          }
+          applies.push(name);
+          const why = `${name}: grown-up on day ${first.day} (gap: ${gaps.join(", ")})`;
+          // Teaching of one of the skill's earlier skills before the request for a grown-up.
+          const taught = l.findIndex(
+            (x, i) => i < at && /: (lesson|guided) FR\d-/.test(x) && earlier.has(skillOf(x)!),
+          );
+          if (taught < 0) {
+            problems.push(`${why} before the earlier idea was taught`);
+            continue;
+          }
+          const idea = skillOf(l[taught])!;
+          // That earlier skill checked alone, after its teaching and before the request.
+          const checked = l.findIndex(
+            (x, i) => i > taught && i < at && REASSESS.test(x) && skillOf(x) === idea,
+          );
+          if (checked < 0) {
+            problems.push(`${why} before the earlier idea (${idea}) was checked alone`);
+            continue;
+          }
+          // Then the ORIGINAL skill reassessed alone, after that check and before the request:
+          // an independent or retest step, a check-up answer, or a journey answer whose purpose
+          // is a check ("check", "later-check") given with no hint, example or help before it.
+          // A lesson, guided practice or practice does not count.
+          const from = timeOf(l, checked);
+          const between = (a: Answer) => a.at.getTime() > from && a.at.getTime() < to;
+          const steps = l
+            .slice(checked + 1, at)
+            .filter((x) => REASSESS.test(x) && skillOf(x) === first.skill);
+          const alone = answers.filter(
+            (a) =>
+              a.skill === first.skill &&
+              between(a) &&
+              (a.sessionKind === "checkup" ||
+                (a.sessionKind === "journey" &&
+                  !a.extra &&
+                  (a.purpose === "check" || a.purpose === "later-check") &&
                   !a.hint &&
                   !a.example &&
-                  a.at.getTime() < to,
-              ) as unknown as EvidenceAttempt[],
-            ) === "starts_earlier",
-        );
-        if (!lines(l.slice(0, at), /look_back/).length || !gaps.length) {
-          notApplicable.push(`${name}: no gap found in an earlier skill of ${first.skill}`);
-          continue;
-        }
-        applies.push(name);
-        const why = `${name}: grown-up on day ${first.day} (gap: ${gaps.join(", ")})`;
-        // Teaching of one of the skill's earlier skills before the request for a grown-up.
-        const taught = l.findIndex(
-          (x, i) => i < at && /: (lesson|guided) FR\d-/.test(x) && earlier.has(skillOf(x)!),
-        );
-        if (taught < 0) {
-          problems.push(`${why} before the earlier idea was taught`);
-          continue;
-        }
-        const idea = skillOf(l[taught])!;
-        // That earlier skill checked alone, after its teaching and before the request.
-        const checked = l.findIndex(
-          (x, i) => i > taught && i < at && REASSESS.test(x) && skillOf(x) === idea,
-        );
-        if (checked < 0) {
-          problems.push(`${why} before the earlier idea (${idea}) was checked alone`);
-          continue;
-        }
-        // Then the ORIGINAL skill reassessed alone, after that check and before the request:
-        // an independent or retest step, a check-up answer, or a journey answer whose purpose
-        // is a check ("check", "later-check") given with no hint, example or help before it.
-        // A lesson, guided practice or practice does not count.
-        const from = timeOf(l, checked);
-        const between = (a: Answer) => a.at.getTime() > from && a.at.getTime() < to;
-        const steps = l
-          .slice(checked + 1, at)
-          .filter((x) => REASSESS.test(x) && skillOf(x) === first.skill);
-        const alone = answers.filter(
-          (a) =>
-            a.skill === first.skill &&
-            between(a) &&
-            (a.sessionKind === "checkup" ||
-              (a.sessionKind === "journey" &&
-                !a.extra &&
-                (a.purpose === "check" || a.purpose === "later-check") &&
-                !a.hint &&
-                !a.example &&
-                !a.planHelped)),
-        );
-        if (!steps.length && !alone.length)
-          problems.push(
-            `${why}: ${first.skill} was not reassessed alone between the check of ${idea} (day ${dayOf(l[checked])}) and the referral`,
+                  !a.planHelped)),
           );
-      }
-      expect(problems).toEqual([]);
-      // It happened: at least one child for whom 3a applies (the others are not applicable).
-      expect(
-        applies,
-        `3a applied to no child (not applicable: ${notApplicable.join("; ")})`,
-      ).not.toEqual([]);
-    });
+          if (!steps.length && !alone.length)
+            problems.push(
+              `${why}: ${first.skill} was not reassessed alone between the check of ${idea} (day ${dayOf(l[checked])}) and the referral`,
+            );
+        }
+        expect(problems).toEqual([]);
+        // It happened: at least one child for whom 3a applies (the others are not applicable).
+        expect(
+          applies,
+          `3a applied to no child (not applicable: ${notApplicable.join("; ")})`,
+        ).not.toEqual([]);
+      },
+    );
 
-    it("right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)", () => {
+    check("right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)", () => {
       // The approved stop (tutor.ts practiceToday): after a practice with nothing right, no
       // practice on that skill until a teaching sitting on it gets something right. Here that
       // "something right" must be on the skill itself, never only on an earlier skill.
@@ -590,48 +678,54 @@ function engineStandardOrder(version: EngineVersion, order: Order) {
       expect(lifted, "the stop was never lifted in the run").toBeGreaterThan(0);
     });
 
-    it("the bad-day stop holds: never practice again straight after one with nothing right; one practice a day", () => {
-      const problems: string[] = [];
-      let badDays = 0;
-      for (const p of PERSONAS) {
-        const l = log(p.name);
-        const practiceDays = lines(l, /: practice /).map(dayOf);
-        if (new Set(practiceDays).size !== practiceDays.length)
-          problems.push(`${p.name}: two practices on one day`);
-        const zero = lines(l, /: practice .* 0\//);
-        badDays += zero.length;
-        if (zero.length > 1)
-          problems.push(
-            `${p.name}: ${zero.length} practices with nothing right: ${zero.join(" | ")}`,
-          );
-      }
-      expect(problems).toEqual([]);
-      // It happened: some child had a practice with nothing right, so the stop was exercised.
-      expect(badDays, "no practice with nothing right in the run").toBeGreaterThan(0);
-    });
-
-    it(`after a grown-up is called in, the skill rests ${REST_DAYS} days, whatever the journey type`, () => {
-      const problems: string[] = [];
-      for (const p of PERSONAS) {
-        const l = log(p.name);
-        const refs = referrals(l);
-        // It happened: the children who need a grown-up were referred, so the rest was tested.
-        if (!refs.length && REFERRED.includes(p.name))
-          problems.push(`${p.name}: no grown-up was called in`);
-        for (const r of refs) {
-          // From the referral on (later the same day too) until the rest is over.
-          const during = l
-            .slice(l.indexOf(r.line) + 1)
-            .filter(
-              (x) => SITTING.test(x) && skillOf(x) === r.skill && dayOf(x) < r.day + REST_DAYS,
+    check(
+      "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
+      () => {
+        const problems: string[] = [];
+        let badDays = 0;
+        for (const p of PERSONAS) {
+          const l = log(p.name);
+          const practiceDays = lines(l, /: practice /).map(dayOf);
+          if (new Set(practiceDays).size !== practiceDays.length)
+            problems.push(`${p.name}: two practices on one day`);
+          const zero = lines(l, /: practice .* 0\//);
+          badDays += zero.length;
+          if (zero.length > 1)
+            problems.push(
+              `${p.name}: ${zero.length} practices with nothing right: ${zero.join(" | ")}`,
             );
-          if (during.length) problems.push(`${p.name} after ${r.line}: ${during.join(" | ")}`);
         }
-      }
-      expect(problems).toEqual([]);
-    });
+        expect(problems).toEqual([]);
+        // It happened: some child had a practice with nothing right, so the stop was exercised.
+        expect(badDays, "no practice with nothing right in the run").toBeGreaterThan(0);
+      },
+    );
 
-    it("no automatic restart of the same unsuccessful cycle after the rest", () => {
+    check(
+      `after a grown-up is called in, the skill rests ${REST_DAYS} days, whatever the journey type`,
+      () => {
+        const problems: string[] = [];
+        for (const p of PERSONAS) {
+          const l = log(p.name);
+          const refs = referrals(l);
+          // It happened: the children who need a grown-up were referred, so the rest was tested.
+          if (!refs.length && REFERRED.includes(p.name))
+            problems.push(`${p.name}: no grown-up was called in`);
+          for (const r of refs) {
+            // From the referral on (later the same day too) until the rest is over.
+            const during = l
+              .slice(l.indexOf(r.line) + 1)
+              .filter(
+                (x) => SITTING.test(x) && skillOf(x) === r.skill && dayOf(x) < r.day + REST_DAYS,
+              );
+            if (during.length) problems.push(`${p.name} after ${r.line}: ${during.join(" | ")}`);
+          }
+        }
+        expect(problems).toEqual([]);
+      },
+    );
+
+    check("no automatic restart of the same unsuccessful cycle after the rest", () => {
       const problems: string[] = [];
       for (const p of PERSONAS) {
         const l = log(p.name);
@@ -663,40 +757,43 @@ function engineStandardOrder(version: EngineVersion, order: Order) {
       expect(problems).toEqual([]);
     });
 
-    it("the parent's heads-up comes before, and separately from, every request for a grown-up", () => {
-      const problems: string[] = [];
-      let referred = 0;
-      for (const p of PERSONAS) {
-        const name = p.name;
-        const l = log(name);
-        const refs = referrals(l);
-        if (!refs.length && REFERRED.includes(name))
-          problems.push(`${name}: no grown-up was called in`);
-        for (const [n, r] of refs.entries()) {
-          referred++;
-          const at = l.indexOf(r.line);
-          const since = refs
-            .slice(0, n)
-            .filter((x) => x.skill === r.skill)
-            .map((x) => l.indexOf(x.line))
-            .reduce((a, b) => Math.max(a, b), -1);
-          if (/\(parent heads-up\)/.test(r.line))
-            problems.push(`${name}: heads-up and referral at once: ${r.line}`);
-          // Its own heads-up: same skill, after any earlier referral on it, on an earlier day.
-          const heads = l
-            .slice(since + 1, at)
-            .filter(
-              (x) => /\(parent heads-up\)/.test(x) && skillOf(x) === r.skill && dayOf(x) < r.day,
-            );
-          if (!heads.length)
-            problems.push(`${name}: referral on day ${r.day} without an earlier heads-up`);
+    check(
+      "the parent's heads-up comes before, and separately from, every request for a grown-up",
+      () => {
+        const problems: string[] = [];
+        let referred = 0;
+        for (const p of PERSONAS) {
+          const name = p.name;
+          const l = log(name);
+          const refs = referrals(l);
+          if (!refs.length && REFERRED.includes(name))
+            problems.push(`${name}: no grown-up was called in`);
+          for (const [n, r] of refs.entries()) {
+            referred++;
+            const at = l.indexOf(r.line);
+            const since = refs
+              .slice(0, n)
+              .filter((x) => x.skill === r.skill)
+              .map((x) => l.indexOf(x.line))
+              .reduce((a, b) => Math.max(a, b), -1);
+            if (/\(parent heads-up\)/.test(r.line))
+              problems.push(`${name}: heads-up and referral at once: ${r.line}`);
+            // Its own heads-up: same skill, after any earlier referral on it, on an earlier day.
+            const heads = l
+              .slice(since + 1, at)
+              .filter(
+                (x) => /\(parent heads-up\)/.test(x) && skillOf(x) === r.skill && dayOf(x) < r.day,
+              );
+            if (!heads.length)
+              problems.push(`${name}: referral on day ${r.day} without an earlier heads-up`);
+          }
         }
-      }
-      expect(problems).toEqual([]);
-      expect(referred, "no referral in the run").toBeGreaterThan(0);
-    });
+        expect(problems).toEqual([]);
+        expect(referred, "no referral in the run").toBeGreaterThan(0);
+      },
+    );
 
-    it("Sipho: no grown-up is called in, and he can do it alone by the end", () => {
+    check("Sipho: no grown-up is called in, and he can do it alone by the end", () => {
       const l = log("Sipho");
       expect(referrals(l), "Sipho: a grown-up was called in").toEqual([]);
       expect(lines(l, /\(parent heads-up\)/), "Sipho: a heads-up").toEqual([]);
@@ -711,60 +808,63 @@ function engineStandardOrder(version: EngineVersion, order: Order) {
       ).toBe(false);
     });
 
-    it("success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)", () => {
-      const name = "Lerato-B";
-      const l = log(name);
-      const answers = run.answers.get(name)!;
-      // The scenario: she passes FR6-EQUIV alone (a full-marks independent step or retest) ...
-      const passed = l.findIndex((x) => /: (independent|retest) FR6-EQUIV (\d+)\/\2\b/.test(x));
-      expect(passed, `${name}: never passed FR6-EQUIV alone`).toBeGreaterThanOrEqual(0);
-      // ... while, after that, her FR6-ADDSUB answers given alone still show the adding mix-up.
-      const from = timeOf(l, passed);
-      const stillWrong = answers.filter(
-        (a) =>
-          a.skill === "FR6-ADDSUB" &&
-          a.at.getTime() > from &&
-          !a.hint &&
-          !a.example &&
-          !a.planHelped &&
-          a.mixUp === "ADDS_TOPS_AND_BOTTOMS",
-      );
-      expect(
-        stillWrong.length,
-        `${name}: FR6-ADDSUB answers alone no longer show the mix-up (scenario did not happen)`,
-      ).toBeGreaterThan(0);
-      // FR6-ADDSUB gets no independent evidence and no level rise.
-      for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB"))
+    check(
+      "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
+      () => {
+        const name = "Lerato-B";
+        const l = log(name);
+        const answers = run.answers.get(name)!;
+        // The scenario: she passes FR6-EQUIV alone (a full-marks independent step or retest) ...
+        const passed = l.findIndex((x) => /: (independent|retest) FR6-EQUIV (\d+)\/\2\b/.test(x));
+        expect(passed, `${name}: never passed FR6-EQUIV alone`).toBeGreaterThanOrEqual(0);
+        // ... while, after that, her FR6-ADDSUB answers given alone still show the adding mix-up.
+        const from = timeOf(l, passed);
+        const stillWrong = answers.filter(
+          (a) =>
+            a.skill === "FR6-ADDSUB" &&
+            a.at.getTime() > from &&
+            !a.hint &&
+            !a.example &&
+            !a.planHelped &&
+            a.mixUp === "ADDS_TOPS_AND_BOTTOMS",
+        );
         expect(
-          j.decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind)).map((d) => d.kind),
-          `${name}: FR6-ADDSUB journey ${j.rulesVersion}`,
+          stillWrong.length,
+          `${name}: FR6-ADDSUB answers alone no longer show the mix-up (scenario did not happen)`,
+        ).toBeGreaterThan(0);
+        // FR6-ADDSUB gets no independent evidence and no level rise.
+        for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB"))
+          expect(
+            j.decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind)).map((d) => d.kind),
+            `${name}: FR6-ADDSUB journey ${j.rulesVersion}`,
+          ).toEqual([]);
+        const levels = run.levels.get(name)!.get("FR6-ADDSUB") ?? [];
+        expect(
+          levels.filter((v) => v === "can_do_alone" || v === "remembers_it"),
+          `${name}: FR6-ADDSUB level rose`,
         ).toEqual([]);
-      const levels = run.levels.get(name)!.get("FR6-ADDSUB") ?? [];
-      expect(
-        levels.filter((v) => v === "can_do_alone" || v === "remembers_it"),
-        `${name}: FR6-ADDSUB level rose`,
-      ).toEqual([]);
-      // And no conclusion that claims progress in a journey's skill, for any child, ever rests on
-      // an answer on an earlier skill. (Conclusions about the earlier skill itself, such as
-      // "stepped back" or "step back not needed", and referrals may cite those answers.)
-      // (A mix-up journey may use questions of a related skill that show the same mix-up, such as
-      // FR6-MIXED for adding: those are not an easier prerequisite.)
-      const elsewhere: string[] = [];
-      for (const p of PERSONAS)
-        for (const j of run.journeys.get(p.name)!) {
-          const asks = journeyAsks(j);
-          const earlier = earlierSkills(p.name, j.skill);
-          for (const d of j.decisions.filter((x) => PROGRESS_KINDS.includes(x.kind)))
-            for (const k of d.evidence) {
-              const a = answers_(p.name).get(asks[k]?.attemptId ?? "");
-              if (a?.skill && earlier.has(a.skill))
-                elsewhere.push(`${p.name}: ${d.kind} on ${j.skill} rests on a ${a.skill} answer`);
-            }
-        }
-      expect(elsewhere).toEqual([]);
-    });
+        // And no conclusion that claims progress in a journey's skill, for any child, ever rests on
+        // an answer on an earlier skill. (Conclusions about the earlier skill itself, such as
+        // "stepped back" or "step back not needed", and referrals may cite those answers.)
+        // (A mix-up journey may use questions of a related skill that show the same mix-up, such as
+        // FR6-MIXED for adding: those are not an easier prerequisite.)
+        const elsewhere: string[] = [];
+        for (const p of PERSONAS)
+          for (const j of run.journeys.get(p.name)!) {
+            const asks = journeyAsks(j);
+            const earlier = earlierSkills(p.name, j.skill);
+            for (const d of j.decisions.filter((x) => PROGRESS_KINDS.includes(x.kind)))
+              for (const k of d.evidence) {
+                const a = answers_(p.name).get(asks[k]?.attemptId ?? "");
+                if (a?.skill && earlier.has(a.skill))
+                  elsewhere.push(`${p.name}: ${d.kind} on ${j.skill} rests on a ${a.skill} answer`);
+              }
+          }
+        expect(elsewhere).toEqual([]);
+      },
+    );
 
-    it("supported or helped answers never become independent evidence (FD-0067 point 8)", () => {
+    check("supported or helped answers never become independent evidence (FD-0067 point 8)", () => {
       const problems: string[] = [];
       let claims = 0;
       for (const p of PERSONAS)
@@ -794,17 +894,25 @@ function engineStandardOrder(version: EngineVersion, order: Order) {
       expect(claims).toBeGreaterThan(0);
     });
 
-    it("memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene", () => {
-      let checked = 0;
-      for (const p of PERSONAS)
-        for (const j of run.memory.get(p.name)!) {
-          expect(j.scenes, p.name).toBe(0);
-          if (j.milestone === null) continue;
-          const expected = [j.milestone + 7, j.milestone + 21].filter((d) => d <= SIMULATED_DAYS);
-          expect(j.checkDays.slice(0, expected.length), p.name).toEqual(expected);
-          checked++;
-        }
-      expect(checked).toBeGreaterThanOrEqual(1);
-    });
+    check(
+      "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+      () => {
+        let checked = 0;
+        for (const p of PERSONAS)
+          for (const j of run.memory.get(p.name)!) {
+            expect(j.scenes, p.name).toBe(0);
+            if (j.milestone === null) continue;
+            const expected = [j.milestone + 7, j.milestone + 21].filter((d) => d <= SIMULATED_DAYS);
+            expect(j.checkDays.slice(0, expected.length), p.name).toEqual(expected);
+            checked++;
+          }
+        expect(checked).toBeGreaterThanOrEqual(1);
+      },
+    );
+
+    // The checks defined above are exactly the standard's list, so a selection by name can
+    // never miss one.
+    if (JSON.stringify(registered) !== JSON.stringify(checkTitles(version)))
+      throw new Error("the standard's checks differ from checkTitles()");
   });
 }
