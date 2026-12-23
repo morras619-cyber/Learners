@@ -22,4 +22,5 @@ describe("the default engine", () => {
 
 // Every check except the known v4.3 defects (mandatory #51 release blockers), which run unchanged
 // in default-known-defects.engine-regression.test.ts (founder, Option A, 23 December 2026).
-engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES });
+// Plus the gate-only v4.3 baseline checks: the parts of those checks v4.3 passes (round 4, F3).
+engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES, baseline: true });

@@ -24,7 +24,8 @@ import { resetConfigForTests } from "@/lib/config";
 import { createChild } from "@/lib/learners";
 import { fractionsBrain } from "@/learning/fractions-brain";
 import type { Level } from "@/learning/brain";
-import { earlierVerdict, type EvidenceAttempt } from "@/diagnosis/evidence";
+import { earlierVerdict, RULES, type EvidenceAttempt } from "@/diagnosis/evidence";
+import { checkupMixUps, checkupSkillGap } from "@/diagnosis/report";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import { repeatable, stableOrder } from "./__fixtures__/repeatable";
 import {
@@ -79,10 +80,16 @@ export const PERSONAS: Profile[] = [
   // she gives is one a mix-up code names). Her journeys must never carry a mix-up (F10).
   { name: "Ayo", gap: {}, noCode: ["FR6-COMPARE"] },
   // Coverage for "right answers only on an earlier skill never lift the bad-day stop" (founder,
-  // 23 December 2026): Marike's mix-up, but the equivalent-fractions lesson (taught after her
-  // look-back) clears it. Her first practice has nothing right; later sittings on comparing go
-  // right, so the stop is lifted and practice comes again, in both tie orders.
+  // 23 December 2026): Marike's mix-up, cleared by the FR6-EQUIV lesson the tutor gives her after
+  // her look-back at FR5-COMPARE (the earlier skill of FR6-COMPARE in grade6_fractions.json;
+  // FR6-EQUIV is not an earlier skill of it). Her first practice has nothing right; later
+  // sittings on comparing go right, so the stop is lifted (by right FR6-COMPARE answers) and
+  // practice comes again, in both tie orders.
   { name: "Naledi", gap: { WHOLE_NUMBER_THINKING: ["FR6-EQUIV"] } },
+  // Round 4, F1: Sipho's mix-up, fixed by the adding lesson, but still wrong straight after each
+  // explanation; then right with the planned help (an example, then a hint she takes) and then
+  // alone. So a journey that claims "can do it alone" also holds helped answers.
+  { name: "Kagiso", gap: { ADDS_TOPS_AND_BOTTOMS: ["FR6-ADDSUB"] }, helpFirst: ["FR6-ADDSUB"] },
 ];
 
 /** The children a grown-up must be called in for (FD-0067 points 4, 5 and 7). */
@@ -166,6 +173,11 @@ export type Run = {
   answers: Map<string, Answer[]>;
   /** The Brain's level history per target skill, at the end of the run. */
   levels: Map<string, Map<string, Level[]>>;
+  /**
+   * What the check-up evidence reads at the end of the run (round 4, F2): the mix-ups rated
+   * "likely" on the topic, and the FR6-COMPARE observation (`checkupSkillGap`).
+   */
+  observed: Map<string, { likely: string[]; compareState: string; compareLikely: string[] }>;
 };
 
 /** One engine version's month for every persona, drafts off, founder approval applied. */
@@ -204,6 +216,7 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
     memory: new Map(),
     answers: new Map(),
     levels: new Map(),
+    observed: new Map(),
   };
   const codes = new Map(
     (await db.diagnosticSkill.findMany({ select: { id: true, code: true } })).map((k) => [
@@ -311,6 +324,14 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
         };
       }),
     );
+    const compare = await checkupSkillGap(db, learner.id, fractions.topicId, "FR6-COMPARE");
+    run.observed.set(p.name, {
+      likely: (await checkupMixUps(db, learner.id, fractions.topicId))
+        .filter((f) => f.status === "likely")
+        .map((f) => f.code),
+      compareState: compare.evidence.state,
+      compareLikely: compare.likely,
+    });
     const brain = await fractionsBrain(db, learner, fractions.topicId, {
       allowDraftContent: false,
       now: new Date(START.getTime() + SIMULATED_DAYS * 86_400_000),
@@ -425,8 +446,24 @@ export const V43_KNOWN_DEFECTS = [
 ] as const;
 export const V43_KNOWN_DEFECT_NAMES: readonly string[] = V43_KNOWN_DEFECTS.map((d) => d.name);
 
-/** Which checks a suite runs: all, only some, or all but some (by test name). */
-export type Selection = { only?: readonly string[]; except?: readonly string[] };
+/**
+ * Gate-only checks for the parts of the known-defect checks that v4.3 passes in both tie orders
+ * (round 4, F3), so moving a known defect out of the gate loses no passing coverage. They run in
+ * the db project only (`baseline: true`); the known-defect checks themselves are unchanged.
+ */
+export const V43_BASELINE_CHECKS = [
+  "v4.3 baseline: Marike and Thando each get a heads-up before their first request for a grown-up",
+  "v4.3 baseline: at most one practice a day, for every child",
+  "v4.3 baseline: every child whose evidence shows a missing earlier idea gets a look-back",
+] as const;
+
+/** Which checks a suite runs: all, only some, or all but some (by test name), and the baseline. */
+export type Selection = {
+  only?: readonly string[];
+  except?: readonly string[];
+  /** Also run V43_BASELINE_CHECKS (the gate under the default engine). */
+  baseline?: boolean;
+};
 
 export function engineStandardSuite(version: EngineVersion, select: Selection = {}) {
   const titles = checkTitles(version);
@@ -434,6 +471,8 @@ export function engineStandardSuite(version: EngineVersion, select: Selection = 
     (n) => !titles.includes(n),
   );
   if (unknown.length) throw new Error(`not checks of the standard: ${unknown.join(" | ")}`);
+  if (select.baseline && version !== DEFAULT_ENGINE)
+    throw new Error("the v4.3 baseline checks run under the default engine only");
   for (const order of ORDERS) engineStandardOrder(version, order, select);
 }
 
@@ -450,6 +489,12 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
   const check = (title: string, fn: () => void) => {
     registered.push(title);
     if (chosen.includes(title)) it(title, fn);
+  };
+  const baselineRegistered: string[] = [];
+  /** A gate-only baseline check (V43_BASELINE_CHECKS): run only with `baseline: true`. */
+  const baseline = (title: string, fn: () => void) => {
+    baselineRegistered.push(title);
+    if (select.baseline) it(title, fn);
   };
   const engine = ENGINE_VERSIONS.find((e) => e.version === version)!;
   describe(`engine regression standard: ${version}, ties ${order} (drafts off, founder approval applied)`, () => {
@@ -506,6 +551,29 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
             if (j.mixUp) expect(Object.keys(p.gap), `${p.name} ${j.skill}`).toContain(j.mixUp);
           }
         expect(checked, "no journey started").toBeGreaterThan(0);
+        // It happened (round 4, F2): the run holds a real skill-gap observation the engine read.
+        // Ayo's check-up answers on comparing are not right and carry no mix-up code, at least
+        // as many, on as many days, as the approved evidence rules need before they read a skill
+        // at all (RULES.some: 5 answers on 2 days), and the check-up reads "needs help" with no
+        // likely mix-up (as v43-drafts-off.db.test.ts does for a skill gap).
+        const gapAnswers = run.answers
+          .get("Ayo")!
+          .filter((a) => a.sessionKind === "checkup" && a.skill === "FR6-COMPARE" && !a.correct);
+        expect(
+          gapAnswers.filter((a) => a.mixUp),
+          "Ayo: a check-up answer carried a mix-up code",
+        ).toEqual([]);
+        expect(gapAnswers.length, "Ayo: too few code-free wrong answers").toBeGreaterThanOrEqual(
+          RULES.some.answers,
+        );
+        expect(
+          new Set(gapAnswers.map((a) => calendarDay(a.at))).size,
+          "Ayo: code-free wrong answers on too few days",
+        ).toBeGreaterThanOrEqual(RULES.some.days);
+        const ayo = run.observed.get("Ayo")!;
+        expect(ayo.compareState, "Ayo: the check-up does not read a skill gap").toBe("needs_help");
+        expect(ayo.compareLikely, "Ayo: a likely mix-up on comparing").toEqual([]);
+        expect(ayo.likely, "Ayo: a likely mix-up").toEqual([]);
       },
     );
 
@@ -867,9 +935,18 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
     check("supported or helped answers never become independent evidence (FD-0067 point 8)", () => {
       const problems: string[] = [];
       let claims = 0;
+      /** Journeys with an independence claim that also hold a helped answer (round 4, F1). */
+      let withHelped = 0;
       for (const p of PERSONAS)
         for (const j of run.journeys.get(p.name)!) {
           const asks = journeyAsks(j);
+          if (
+            j.decisions.some((x) => INDEPENDENT_KINDS.includes(x.kind)) &&
+            run.answers
+              .get(p.name)!
+              .some((a) => a.journeyId === j.id && (a.hint || a.example || a.planHelped))
+          )
+            withHelped++;
           for (const d of j.decisions.filter((x) => INDEPENDENT_KINDS.includes(x.kind))) {
             claims++;
             const why = `${p.name} ${j.skill} ${d.kind}`;
@@ -892,6 +969,9 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
       expect(problems).toEqual([]);
       // At least one claim was examined (Sipho can do it alone), so this test checks something.
       expect(claims).toBeGreaterThan(0);
+      // It happened (round 4, F1): a journey that claims "can do it alone" also holds hinted,
+      // example or planned-help answers (Kagiso), so helped answers could have leaked in.
+      expect(withHelped, "no journey with a claim holds a helped answer").toBeGreaterThan(0);
     });
 
     check(
@@ -910,9 +990,54 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
       },
     );
 
+    // Round 4, F3: the parts of the known-defect checks that v4.3 passes in both tie orders.
+    baseline(V43_BASELINE_CHECKS[0], () => {
+      const problems: string[] = [];
+      for (const name of REFERRED) {
+        const l = log(name);
+        const first = referrals(l)[0];
+        if (!first) {
+          problems.push(`${name}: no grown-up was called in`);
+          continue;
+        }
+        if (/\(parent heads-up\)/.test(first.line))
+          problems.push(`${name}: heads-up and referral at once: ${first.line}`);
+        const heads = l
+          .slice(0, l.indexOf(first.line))
+          .filter(
+            (x) =>
+              /\(parent heads-up\)/.test(x) && skillOf(x) === first.skill && dayOf(x) < first.day,
+          );
+        if (!heads.length)
+          problems.push(`${name}: first referral on day ${first.day} without an earlier heads-up`);
+      }
+      expect(problems).toEqual([]);
+    });
+
+    baseline(V43_BASELINE_CHECKS[1], () => {
+      const problems: string[] = [];
+      let practices = 0;
+      for (const p of PERSONAS) {
+        const practiceDays = lines(log(p.name), /: practice /).map(dayOf);
+        practices += practiceDays.length;
+        if (new Set(practiceDays).size !== practiceDays.length)
+          problems.push(`${p.name}: two practices on one day`);
+      }
+      expect(problems).toEqual([]);
+      expect(practices, "no practice in the run").toBeGreaterThan(0);
+    });
+
+    baseline(V43_BASELINE_CHECKS[2], () => {
+      const missing = LOOK_BACK.filter((name) => !lines(log(name), /look_back/).length);
+      expect(missing, "no look-back").toEqual([]);
+      expect(LOOK_BACK.length).toBeGreaterThan(0);
+    });
+
     // The checks defined above are exactly the standard's list, so a selection by name can
     // never miss one.
     if (JSON.stringify(registered) !== JSON.stringify(checkTitles(version)))
       throw new Error("the standard's checks differ from checkTitles()");
+    if (JSON.stringify(baselineRegistered) !== JSON.stringify(V43_BASELINE_CHECKS))
+      throw new Error("the baseline checks differ from V43_BASELINE_CHECKS");
   });
 }

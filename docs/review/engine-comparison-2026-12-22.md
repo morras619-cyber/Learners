@@ -220,13 +220,19 @@ blockers.
 ### Coverage gap closed: Naledi (not an engine defect)
 
 Failure 6 above (the 3b stop-lift check never exercised in the ascending order) was a coverage
-gap. A synthetic child, **Naledi**, was added: Marike's mix-up, cleared by the equivalent-fractions
-lesson. In both tie orders under v4.3 her `day 2: practice FR6-COMPARE 0/3` is followed by
+gap. A synthetic child, **Naledi**, was added: Marike's mix-up, cleared by the FR6-EQUIV lesson
+the tutor gives her after her look-back at FR5-COMPARE. In both tie orders under v4.3 her `day 2: practice FR6-COMPARE 0/3` is followed by
 practice on FR6-COMPARE again on day 6, with right FR6-COMPARE answers in teaching sittings in
 between (`day 5: teaching (next_sitting) FR6-COMPARE 2/2`). So the check examines a lifted stop in
-both orders, and **v4.3 passes it**. It stays in the db project. Limit: in her run the stop is
-lifted by right answers on both the skill and an earlier skill (FR6-EQUIV), so the scenario where
-only earlier-skill answers come between is still seen only under v4.4 and v4.5 (where it fails).
+both orders, and **v4.3 passes it**. It stays in the db project.
+
+Correction (round 4, F4): FR6-EQUIV is **not** an earlier skill of FR6-COMPARE. The earlier skill
+of FR6-COMPARE is FR5-COMPARE (`data/diagnostics/grade6_fractions.json`). Naledi's stop is lifted
+by right answers on FR6-COMPARE itself. So her run shows that the check is exercised and that v4.3
+lifts the stop only after right answers on the skill. It does not show what happens when only
+earlier-skill answers come in between: that case is still seen only under v4.4 and v4.5, where it
+fails. The check counts a lift by any child; in the v4.3 runs, the lifts it examines are Naledi's.
+A deterministic db test for an earlier-skill-only lift waits for the founder.
 
 Side observation (v4.4 and v4.5, not active): both call in a grown-up for Naledi straight after a
 fully right teaching sitting (`day 6: teaching (next_sitting) FR6-COMPARE 3/3 -> grown-up` under
@@ -248,9 +254,36 @@ mandatory #51 investigations (founder, 23 December 2026):
 
 - F5 (open-questions 299) and F6 (open-questions 300) were answered by the founder on 23 December 2026. Both are #51 requirements, not implemented now; v4.3 is unchanged.
 
+## Fourth round (independent review of aff0915, 23 December 2026)
+
+Tests, fixtures and docs only. No engine change, and no check body loosened.
+
+- **F1, point 8 could pass with nothing to catch.** No journey that made an independence claim held
+  a helped answer. A synthetic child, **Kagiso**, was added: Sipho's mix-up, but still wrong
+  straight after each explanation (driver `helpFirst`). Then he is right with a worked example
+  and a hint he takes, then alone. A new precondition asks for at least one journey with a claim
+  that also holds a hinted, example or planned-help answer. **v4.3 passes, in both orders.**
+- **F2, the skill-gap half was never observed.** Ayo gave the right answer whenever every wrong
+  choice named a mix-up. She now says "I'm not sure" there (fixture only). New preconditions:
+  - her not-right, code-free check-up answers on FR6-COMPARE meet `RULES.some` (5 answers on 2
+    days);
+  - `checkupSkillGap` reads FR6-COMPARE "needs help";
+  - `checkupMixUps` finds no likely mix-up.
+
+  **v4.3 passes, in both orders.**
+
+- **F3, the gate lost passing coverage.** Three gate-only checks (`V43_BASELINE_CHECKS`) restore
+  what v4.3 passes of the moved checks. All three pass in both orders.
+- **F6, the guard.** It now pins all 14 checks and the vitest include patterns.
+- **F7, where 3a applies (v4.3, the same in both orders).** It applies to Lerato-B only. It is not
+  applicable to the others:
+  - Sipho, Lerato, Ayo, Naledi and Kagiso: no grown-up called in;
+  - Marike and Thando: no gap found in an earlier skill of FR6-COMPARE (their look-back at
+    FR5-COMPARE does not read "starts earlier").
+
 ## What this means
 
-- Engine v4.3 is the default (FD-0069) and the temporary development baseline; its four known defects are mandatory #51 release blockers (third round, above). It kept every behaviour on the first (30-day) suite, but the strengthened suite of 23 December 2026 shows three failures (restart after the rest; reassessment before a grown-up and the bad-day stop for Lerato-B). They are with the founder; see above.
+- Engine v4.3 is the default (FD-0069) and the temporary development baseline; its four known defects are mandatory #51 release blockers (third round, above). It kept every behaviour on the first (30-day) suite, but the strengthened suite of 23 December 2026 shows four failures: restart after the rest; the heads-up before every referral (Lerato-B's second referral); and, for Lerato-B, the reassessment before a grown-up and the bad-day stop. They are with the founder; see above.
 - v4.4 and v4.5 share these regressions:
   - no heads-up;
   - the bad-day stop fails;

@@ -42,7 +42,19 @@ export function seeded(seed: number) {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-export type Item = { skillCode: string; q: DxQuestion };
+export type Item = {
+  skillCode: string;
+  q: DxQuestion;
+  /** Teaching-sitting items only: the plan's purpose and the help planned before it. */
+  purpose?: string;
+  hintBefore?: boolean;
+  exampleShown?: boolean;
+};
+/**
+ * The driver's "I'm not sure" (a code-free answer that is not right): used when a multiple-choice
+ * question has no wrong choice free of a mix-up code (`codeFree`).
+ */
+const NOT_SURE = "\u0000not-sure";
 /**
  * A made-up child. `gap` holds the mix-ups they bring, each with what must each have been taught
  * before it goes away: skill codes (a lesson finished) or teaching-scene difficulty IDs (that
@@ -56,6 +68,13 @@ export type Profile = {
    * wrong answer is one no mix-up code names. Engine regression standard, 23 December 2026.
    */
   noCode?: string[];
+  /**
+   * Skills on which the child, even once its mix-up is gone, is still wrong straight after an
+   * explanation ("after-explain" questions), then right with the planned help (taking a hint
+   * when one is offered) and then alone. Engine regression standard, 23 December 2026 (F1, round
+   * 4): helped answers in a journey that later claims "can do it alone".
+   */
+  helpFirst?: string[];
 };
 export type Child = Profile & {
   learner: Learner;
@@ -83,8 +102,12 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
     new Date(start.getTime() + d * 86_400_000 + hour * 3_600_000);
   const allowDraftContent = o.allowDraftContent ?? true;
   const opts = (now: Date) => ({ allowDraftContent, now, rng: seeded(now.getTime()) });
-  function answerFor(c: Child, item: Item): string {
+  /** `sittingSkill`: a teaching sitting's skill (journey plan items carry no skill code). */
+  function answerFor(c: Child, item: Item, sittingSkill?: string): string {
     if (c.noCode?.includes(item.skillCode)) return codeFree(item.q);
+    const skill = item.skillCode ?? sittingSkill;
+    if (skill && c.helpFirst?.includes(skill) && item.purpose === "after-explain")
+      return codeFree(item.q);
     for (const [code, needs] of Object.entries(c.gap)) {
       if (needs && needs.every((k) => c.taught.has(k))) continue;
       const wrong = Object.entries(item.q.wrong).find(([, m]) => m === code)?.[0];
@@ -98,8 +121,9 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
     const coded = (k: string) => !!(q.wrong as Record<string, string | undefined>)[k];
     if (q.type === "multiple_choice") {
       const keys = q.choices.map((x) => x.key).filter((k) => k !== q.answer);
-      // Every wrong choice names a mix-up: no code-free wrong answer exists, so the right one.
-      return keys.find((k) => !coded(k)) ?? q.answer;
+      // Every wrong choice names a mix-up: no code-free wrong answer exists, so "I'm not sure"
+      // (round 4, F2: a plain skill gap must really show in the check-up's evidence).
+      return keys.find((k) => !coded(k)) ?? NOT_SURE;
     }
     const tries =
       q.type === "numeric"
@@ -135,7 +159,14 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
       const answer = answerFor(c, item);
       total++;
       if (answer === item.q.answer) right++;
-      const r = await submitDx(db, c.learner.id, { sessionId, index: v.index, answer }, opts(now));
+      const r = await submitDx(
+        db,
+        c.learner.id,
+        answer === NOT_SURE
+          ? { sessionId, index: v.index, answer: "", notSure: true }
+          : { sessionId, index: v.index, answer },
+        opts(now),
+      );
       must(r.ok, "the server refused a made-up answer");
     }
     throw new Error("session did not end");
@@ -220,13 +251,23 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
         continue;
       }
       const item = await planItem(sessionId, v.index);
-      const answer = answerFor(c, item);
+      const answer = answerFor(c, item, code);
       total++;
       if (answer === item.q.answer) right++;
       const r = await submitJourneyAnswer(
         db,
         c.learner,
-        { sessionId, index: v.index, answer },
+        answer === NOT_SURE
+          ? { sessionId, index: v.index, answer: "", notSure: true }
+          : {
+              sessionId,
+              index: v.index,
+              answer,
+              // A helpFirst child takes the hint when the plan offers one.
+              ...(c.helpFirst?.includes(item.skillCode ?? code) && item.hintBefore
+                ? { hintShown: true }
+                : {}),
+            },
         now,
       );
       must(r.ok, "the server refused a made-up answer");

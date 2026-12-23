@@ -11,12 +11,32 @@ import {
   checkTitles,
   DEFAULT_ENGINE,
   selectedChecks,
+  V43_BASELINE_CHECKS,
   V43_KNOWN_DEFECT_NAMES,
   V43_KNOWN_DEFECTS,
 } from "./standard";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const source = (file: string) => readFileSync(path.join(here, file), "utf8");
+const root = path.resolve(here, "../../..");
+
+/** Every check of the standard (round 4, F6): deleting or renaming any one fails the guard. */
+const ALL_CHECKS = [
+  "runs v4.3 for every new journey",
+  "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
+  "no answer before answering, and no refused step (the driver checks every screen)",
+  "the earlier idea is taught first (Lerato: equivalent fractions before more adding, then adding works)",
+  "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+  "right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)",
+  "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
+  "after a grown-up is called in, the skill rests 14 days, whatever the journey type",
+  "no automatic restart of the same unsuccessful cycle after the rest",
+  "the parent's heads-up comes before, and separately from, every request for a grown-up",
+  "Sipho: no grown-up is called in, and he can do it alone by the end",
+  "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
+  "supported or helped answers never become independent evidence (FD-0067 point 8)",
+  "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+];
 
 describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
   it("are exactly these four checks", () => {
@@ -26,6 +46,15 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
       "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
       "no automatic restart of the same unsuccessful cycle after the rest",
       "the parent's heads-up comes before, and separately from, every request for a grown-up",
+    ]);
+  });
+
+  it("the standard has exactly these 14 checks, and the gate adds the three v4.3 baseline checks", () => {
+    expect(checkTitles(DEFAULT_ENGINE)).toEqual(ALL_CHECKS);
+    expect([...V43_BASELINE_CHECKS]).toEqual([
+      "v4.3 baseline: Marike and Thando each get a heads-up before their first request for a grown-up",
+      "v4.3 baseline: at most one practice a day, for every child",
+      "v4.3 baseline: every child whose evidence shows a missing earlier idea gets a look-back",
     ]);
   });
 
@@ -53,10 +82,28 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
     );
     const gateFile = source("default.db.test.ts");
     expect(gateFile).toContain(
-      "engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES });",
+      "engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES, baseline: true });",
     );
     // No other way into the suite in either file (no second call with a different selection).
     expect(knownFile.match(/engineStandardSuite\(/g)).toHaveLength(1);
     expect(gateFile.match(/engineStandardSuite\(/g)).toHaveLength(1);
+  });
+
+  it("the known-defect file is picked up by the engine-regression project, the gate by the db project", () => {
+    const config = readFileSync(path.join(root, "vitest.config.mts"), "utf8");
+    const include = (name: string) => {
+      const block = new RegExp(`name: "${name}",\\s*include: \\[([^\\]]*)\\]`).exec(config);
+      expect(block, `no include for the ${name} project`).not.toBeNull();
+      return [...block![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    };
+    const rel = (file: string) => path.relative(root, path.join(here, file));
+    const matches = (file: string, globs: string[]) =>
+      globs.some((g) => path.matchesGlob(rel(file), g));
+    expect(
+      matches("default-known-defects.engine-regression.test.ts", include("engine-regression")),
+    ).toBe(true);
+    expect(matches("default-known-defects.engine-regression.test.ts", include("db"))).toBe(false);
+    expect(matches("default.db.test.ts", include("db"))).toBe(true);
+    expect(matches("known-defects-guard.db.test.ts", include("db"))).toBe(true);
   });
 });
