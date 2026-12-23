@@ -542,6 +542,13 @@ export function formatDay(
   });
 }
 
+/**
+ * A stored @db.Date (e.g. a teaching journey's next check) as the child and the parent both see
+ * it: "Tuesday, 29 December". One function for both, so they never disagree (review B2).
+ */
+export const formatStoredDay = (d: Date, locale: "en" | "af" = "en") =>
+  formatDay(dateToDay(d), locale);
+
 /** Read the event form's fields (the same names on every form). */
 export function eventInputFromForm(form: FormData): EventInput {
   const text = (k: string) => String(form.get(k) ?? "");

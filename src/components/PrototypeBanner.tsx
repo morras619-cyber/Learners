@@ -3,7 +3,8 @@ import { htmlLang, type Language } from "@/i18n/languages";
 
 /**
  * Must be shown on any screen that displays curriculum content whose status is
- * not "approved". No teacher has reviewed the content yet.
+ * not "approved" (draft or in review). Approved content, including founder-approved content
+ * (22 December 2026), shows no banner; nothing may call founder approval teacher review.
  * Child screens pass the child's language; parent and admin screens are English.
  */
 export function PrototypeBanner({ language = "en" }: { language?: Language }) {

@@ -1,0 +1,31 @@
+[
+  {
+    "passageId": "ENGHL-G5-CORE-T1-INSTRUCTIONS-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-instructions",
+    "language": "en",
+    "title": "How to make a paper boat",
+    "text": "You need: one rectangle of paper\n\n1. Fold the paper in half from top to bottom.\n2. Fold the top corners down to the middle to make a triangle.\n3. Fold up the bottom strips on both sides.\n4. Open the middle and press it flat into a square.\n5. Fold the bottom corners up to make a small triangle.\n6. Gently pull the two top points outwards. Your boat is ready to sail!",
+    "passageSha256": "734b2ea0cb7f5db2eec09ef220cc6d5974c723e8cf7e34f4e0100d007da0f0f5",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-05-Q1",
+        "format": "order",
+        "prompt": "Put these steps for the paper boat in order."
+      },
+      {
+        "id": "ENGHL-G5-T1-02-05-Q2",
+        "format": "choose_one",
+        "prompt": "What do you do straight after folding up the bottom strips?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G5-T1-02-05-Q3",
+        "format": "true_false",
+        "prompt": "True or false: You need scissors to make this boat.",
+        "reason": "Materials panel may highlight answer; retain existing delivery"
+      }
+    ]
+  }
+]

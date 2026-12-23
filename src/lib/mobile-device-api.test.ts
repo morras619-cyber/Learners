@@ -33,15 +33,12 @@ beforeEach(() => {
   vi.mocked(getConfig).mockReturnValue({ isProduction: false } as ReturnType<typeof getConfig>);
 });
 describe("mobile device boundary", () => {
-  it("blocks every endpoint in production", async () => {
+  it("applies the same checks in production as everywhere else (one application)", async () => {
+    // Founder directive, 22 December 2026: no production-only 404; credentials are still required.
     vi.mocked(getConfig).mockReturnValue({ isProduction: true } as ReturnType<typeof getConfig>);
-    for (const handler of [
-      linkMobileDevice,
-      mobileDeviceChildren,
-      mobileChildLogin,
-      mobileChildLogout,
-    ])
-      expect((await handler(req())).status).toBe(404);
+    for (const handler of [mobileDeviceChildren, mobileChildLogin, mobileChildLogout])
+      expect((await handler(req(undefined, false))).status).toBe(401);
+    expect((await linkMobileDevice(req({ code: "a".repeat(3000) }, false))).status).toBe(400);
     expect(redeemLinkCode).not.toHaveBeenCalled();
     expect(childLogin).not.toHaveBeenCalled();
   });

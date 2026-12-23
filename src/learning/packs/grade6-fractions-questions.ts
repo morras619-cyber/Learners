@@ -31,23 +31,18 @@
  * docs/review/integration/i3-0-report.md.
  */
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
-import {
-  GENERATORS,
-  generateDx,
-  isGeneratorKey,
-  markDx,
-  type DxQuestion,
-} from "@/diagnosis/generators";
+import { markDx, type DxQuestion } from "@/diagnosis/generators";
+import { generateAny, isAnyGeneratorKey, revealsOf } from "@/diagnosis/registry";
 import type { Messages } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
-import type { EngineAnswer, EngineRequest } from "@/learning/engine/types";
-import type { PackQuestionKind } from "@/learning/engine/pack";
+import type { EngineAnswer, EngineRequest, Purpose } from "@/learning/engine/types";
+import type { CheckKinds, PackQuestionKind } from "@/learning/engine/pack";
 import { mixUpKinds } from "./grade6-fractions";
 
 type Ask = Extract<EngineRequest, { type: "ask" }>;
 
 /** A question already asked in this journey (for turns and "never the same question twice"). */
-export type Asked = { form: string; key: string };
+export type Asked = { form: string; key: string; purpose?: Purpose };
 
 export type ChosenQuestion = {
   form: string;
@@ -63,13 +58,21 @@ export type ChosenQuestion = {
 /** Number choices tried per kind before moving to the next kind. */
 const TRIES = 400;
 
-const itemFor = (k: PackQuestionKind) =>
-  diagnostics.items.find(
+/** A question kind as a pack's check-up file lists it (data/diagnostics/*.json). */
+export type PackItem = {
+  skill: string;
+  category: string;
+  generator: string;
+  params: Record<string, unknown>;
+};
+
+const itemFor = (k: PackQuestionKind, items: readonly PackItem[]) =>
+  items.find(
     (it) => it.generator === k.form && it.skill === k.skill && it.category === k.category,
-  ) ?? diagnostics.items.find((it) => it.generator === k.form && it.skill === k.skill);
+  ) ?? items.find((it) => it.generator === k.form && it.skill === k.skill);
 
 const canShow = (form: string, code: string) =>
-  isGeneratorKey(form) && (GENERATORS[form].reveals as readonly string[]).includes(code);
+  isAnyGeneratorKey(form) && (revealsOf(form) as readonly string[]).includes(code);
 
 export const questionKey = (q: DxQuestion) => `${q.type}|${q.prompt}|${q.answer}`;
 /**
@@ -82,16 +85,21 @@ export const seenKey = (prompt: string, answer: string) => `${prompt}|${answer}`
 
 /** The kinds to use for a request, in the order they should be tried (least used first). */
 export function kindsFor(
-  code: string,
+  code: string | null,
   req: Pick<Ask, "kind">,
   asked: readonly Asked[],
   exampleForm?: string,
+  /** The kinds to choose from (default: the mix-up's). Skill-gap, earlier-skill and transfer
+   * questions pass their own (grade6-fractions.ts poolFor). */
+  given?: CheckKinds,
 ): PackQuestionKind[] {
-  const pool = mixUpKinds(code);
+  const pool = given ?? mixUpKinds(code ?? "");
   if (req.kind === "same-as-example") {
     const k = [...pool.kinds, ...pool.application].find((x) => x.form === exampleForm);
     if (!k) throw new Error(`no kind ${exampleForm ?? "(none)"} for a same-as-example question`);
-    return [k];
+    // The example's own kind first. Only when it has no fresh question left (a long journey can
+    // use them all: found by the guided walk-through, P0.1) another kind of the same mix-up.
+    return [k, ...pool.kinds.filter((x) => x !== k)];
   }
   const xs = req.kind === "application" ? pool.application : pool.kinds;
   const used = (k: PackQuestionKind) => asked.filter((a) => a.form === k.form).length;
@@ -108,7 +116,10 @@ export function kindsFor(
  * pack's tests show never happens for a mix-up that is not blocked.
  */
 export function chooseQuestion(input: {
-  code: string;
+  /** The journey's mix-up, or null (a skill-gap journey: no mix-up is looked for). */
+  code: string | null;
+  /** The kinds to choose from (default: the mix-up's). */
+  pool?: CheckKinds;
   request: Pick<Ask, "kind" | "purpose">;
   asked: readonly Asked[];
   exampleForm?: string;
@@ -116,19 +127,21 @@ export function chooseQuestion(input: {
   messages: Messages;
   /** Questions the child already met elsewhere (seenKey). Never chosen again. */
   avoid?: ReadonlySet<string>;
+  /** The pack's question kinds (default: the Grade 6 fractions file's). */
+  items?: readonly PackItem[];
 }): ChosenQuestion {
   const { code, asked, seed, messages } = input;
   const seen = new Set(asked.map((a) => a.key));
   const avoid = input.avoid ?? new Set<string>();
-  for (const k of kindsFor(code, input.request, asked, input.exampleForm)) {
-    const item = itemFor(k);
-    if (!item || !isGeneratorKey(item.generator)) continue;
-    const mustShow = canShow(item.generator, code);
+  for (const k of kindsFor(code, input.request, asked, input.exampleForm, input.pool)) {
+    const item = itemFor(k, input.items ?? diagnostics.items);
+    if (!item || !isAnyGeneratorKey(item.generator)) continue;
+    const mustShow = code !== null && canShow(item.generator, code);
     for (let t = 0; t < TRIES; t++) {
-      const q = generateDx(item.generator, item.params, seededRng(seed * 1009 + t), messages);
+      const q = generateAny(item.generator, item.params, seededRng(seed * 1009 + t), messages);
       const key = questionKey(q);
       if (seen.has(key) || avoid.has(seenKey(q.prompt, q.answer))) continue;
-      const showsMixUp = Object.values(q.wrong).includes(code as never);
+      const showsMixUp = code !== null && Object.values(q.wrong).includes(code as never);
       if (mustShow && !showsMixUp) continue;
       return {
         form: k.form,
@@ -140,7 +153,7 @@ export function chooseQuestion(input: {
       };
     }
   }
-  throw new Error(`no fresh question for ${code} (${input.request.kind})`);
+  throw new Error(`no fresh question for ${code ?? "the skill"} (${input.request.kind})`);
 }
 
 /**

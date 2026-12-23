@@ -5,7 +5,7 @@
  * - The child's phone types the code: it shows only that child, who logs in with their PIN.
  * - The QR code's link fills the code in; a used code does not work again.
  * - The parent sees the linked phones and removes one: the child's phone stops working.
- * - Children's pages offer the "Learners Kids" home-screen app, parents' pages "Learners".
+ * - Children's pages offer the "Wraggies Kids" home-screen app, parents' pages "Wraggies".
  * Screenshots go to the test's output folder (copied into docs/screenshots by hand).
  */
 import AxeBuilder from "@axe-core/playwright";

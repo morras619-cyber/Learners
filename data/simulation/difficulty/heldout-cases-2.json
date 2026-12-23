@@ -1,0 +1,1194 @@
+{
+ "label": "simulated, AI-written held-out cases set 2; not teacher-reviewed",
+ "cases": [
+  {
+   "id": "K01-sub-pattern-pv-check-right",
+   "grade": 4,
+   "story": "Swaps the column digits on both subtractions that need regrouping, on two days. Answers 'how many tens in 352' correctly (35) and gets the no-regrouping subtraction right.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "k01-1",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "sub-place-value-check",
+     "questionKey": "k01-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "k01-3",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-no-regroup",
+     "questionKey": "k01-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "SUB-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    },
+    "PV-001": {
+     "stage": "persistent",
+     "stillDeveloping": false
+    },
+    "FLU-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "This is the textbook SUB-001 pattern: the right answer on the place-value check rules out PV-001. A teacher would call SUB-001 likely and PV-001 not indicated.",
+   "contractMayBeWrong": true,
+   "contractWhy": "PV-001 predicts the same code on both regrouping probes, so no fitting answer can ever separate it from SUB-001. SUB-001 can therefore never be more than possible. PV-001 collects the same answers, is not separated from SUB-001 (SUB-001 is not one of its rivals) and one right answer does not outweigh two, so PV-001 becomes persistent. The blame is the wrong way round."
+  },
+  {
+   "id": "K02-sub-and-pv-both",
+   "grade": 4,
+   "story": "The column swap on two days, plus a digit-face answer on the place-value check. A right 'worth' answer on day 2.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "k02-1",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "sub-place-value-check",
+     "questionKey": "k02-2",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "k02-3",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "pv-digit-worth",
+     "questionKey": "k02-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "SUB-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    },
+    "PV-001": {
+     "stage": "persistent",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Place value is the likely root, and teaching should check it before regrouping. A teacher would also note that the right answer on '46, the 4 is worth' is in conflict, so PV-001 is likely but not yet firmly settled.",
+   "contractMayBeWrong": false,
+   "contractWhy": "The results agree with a teacher. But the 'check earlier first' prompt never fires, because SUB-001 cannot become likely (see K01). PV-001 is only reported as a difficulty in its own right."
+  },
+  {
+   "id": "K03-dec-persistent-pv-never-asked",
+   "grade": 6,
+   "story": "Says 0,25 is bigger than 0,5 twice (tap) and marks 0,25 past 0,5 on a number line the next day. Has never been asked about place value.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "k03-1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "k03-2",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "k03-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-number-line",
+     "questionKey": "k03-4",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "persistent",
+     "stillDeveloping": false
+    },
+    "PV-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [
+    {
+     "kind": "same-idea-elsewhere",
+     "difficulty": "DEC-001",
+     "elsewhere": "FR-003"
+    },
+    {
+     "kind": "same-idea-elsewhere",
+     "difficulty": "DEC-001",
+     "elsewhere": "PV-001"
+    }
+   ],
+   "educationalVerdict": "DEC-001 persistent is fair, and the right answer on 0,3 vs 0,45 says nothing either way. A teacher would first check place value to the right of the comma, because it has never been tested.",
+   "contractMayBeWrong": true,
+   "contractWhy": "PV-001 makes no prediction on the DEC probes, so on a literal reading it counts as 'separated' and check-earlier-first does not fire. A prerequisite that has never been tested is treated as if it were ruled out."
+  },
+  {
+   "id": "K04-dec-opposite-rule",
+   "grade": 7,
+   "story": "Consistently thinks the shorter decimal is bigger: picks 0,3 over 0,45 and orders 0,4; 0,375; 0,35. Happens to be right on 0,25 vs 0,5 and on the number line.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "k04-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "k04-2",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-order-built",
+     "questionKey": "k04-3",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-number-line",
+     "questionKey": "k04-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "not supported",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "There is a clear decimal-size misconception (the opposite rule) that needs place-value teaching. 'Not supported' is true only in the narrow sense, and it hides a real need.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Evidence for a rival is never shown. A wrong constructed answer on a sensitive probe (k04-3) is ignored, and NOT SUPPORTED is reached anyway."
+  },
+  {
+   "id": "K05-dec-same-question-repeated",
+   "grade": 6,
+   "story": "The same ordering question is answered the same wrong way three times, and the same tap pair twice.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-order-built",
+     "questionKey": "k05-A",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-order-built",
+     "questionKey": "k05-A",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-order-built",
+     "questionKey": "k05-A",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "k05-B",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "k05-B",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "In effect this is two pieces of evidence. Possible, so ask new questions.",
+   "contractMayBeWrong": false,
+   "contractWhy": "After counting each key once, the weight is 1 + 2/3 = 1.67, below 2. Without that, the weight would be 4.33 and the stage persistent. This tests that repeats are counted once."
+  },
+  {
+   "id": "K06-op-whole-story-also-wrong",
+   "grade": 7,
+   "story": "Divides for 0,5 kg and cannot make 40 x [] smaller. Also gets the 3 kg version of the same story wrong twice.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "op-price-half",
+     "questionKey": "k06-1",
+     "response": "OP_DIVIDES_FOR_SMALLER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "op-same-story-whole",
+     "questionKey": "k06-2",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "op-make-smaller",
+     "questionKey": "k06-3",
+     "response": "OP_NO_SMALLER_PRODUCT",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "op-same-story-whole",
+     "questionKey": "k06-4",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "OP-001": {
+     "stage": "persistent",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [
+    {
+     "kind": "same-idea-elsewhere",
+     "difficulty": "OP-001",
+     "elsewhere": "DEC-001"
+    }
+   ],
+   "educationalVerdict": "OP-001 is only possible. The taxonomy's own evidenceAgainst says that a wrong whole-number story points to reading the story. A teacher would read the story aloud before deciding.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Wrong answers on probes where the difficulty predicts 'correct' never count against it, so the evidenceAgainst field has no effect. Reading-load also does not fire (no right answers on low-reading probes)."
+  },
+  {
+   "id": "K07-op-two-choice-taps-above-grade",
+   "grade": 6,
+   "story": "A Grade 6 learner says 'bigger' twice on the two-choice size question and divides once on the high-reading price story. All three probes are Grade 7. One day.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "op-predict-size",
+     "questionKey": "k07-1",
+     "response": "OP_SAYS_BIGGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "op-predict-size",
+     "questionKey": "k07-2",
+     "response": "OP_SAYS_BIGGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "op-price-half",
+     "questionKey": "k07-3",
+     "response": "OP_DIVIDES_FOR_SMALLER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "OP-001": {
+     "stage": "likely",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [
+    {
+     "kind": "same-idea-elsewhere",
+     "difficulty": "OP-001",
+     "elsewhere": "DEC-001"
+    }
+   ],
+   "educationalVerdict": "Possible at most. On a two-choice tap, half of all guesses land on 'bigger'. The only constructed answer comes with heavy reading. The work may not have been taught yet at Grade 6.",
+   "contractMayBeWrong": true,
+   "contractWhy": "A tap counts for 2/3 whatever the number of options. Answers above the learner's grade are counted as if the work had been taught. The weight is 2.33 on 2 probes, and the rivals are separated by the low-reading tap."
+  },
+  {
+   "id": "K08-wp-grade1-classic-contrast",
+   "grade": 1,
+   "story": "Gives the larger number for 'how many more' (written and read aloud) on two days, but is right on the 'won't get a worm' wording.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "k08-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "wp-wont-get",
+     "questionKey": "k08-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "k08-3",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "persistent",
+     "stillDeveloping": true
+    }
+   },
+   "expectedLeads": [
+    {
+     "kind": "same-idea-elsewhere",
+     "difficulty": "WP-001",
+     "elsewhere": "EQ-001"
+    }
+   ],
+   "educationalVerdict": "The contrast is real, but this is normal for Grade 1 (Riley: .28 correct). Keep teaching one-to-one matching. A teacher would not call two answers 'persistent' or raise a concern.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Two constructed answers on two days reach the top stage. stillDeveloping is only a flag beside it. A right answer on the contrast probe is not sensitive, so it adds nothing, even though it is the key evidence for WP-001."
+  },
+  {
+   "id": "K09-wp-wrong-after-teaching-and-hint",
+   "grade": 2,
+   "story": "Wrong on 'how many more' alone. After teaching, still gives the larger number on the fewer-cars tap. Then, with a hint, also on the read-aloud question.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "k09-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "wp-fewer-picture",
+     "questionKey": "k09-2",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "k09-3",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true,
+      "hintBefore": true
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Likely as a working hypothesis. The same error survived teaching and a hint, and the read-aloud answer rules out general language. Try a different method (bar model).",
+   "contractMayBeWrong": true,
+   "contractWhy": "A wrong answer after teaching plus a hint is thrown away, though it is stronger evidence that the difficulty is still there. That answer was the only low-reading one, so reading and LANG-001 stay unseparated. The counted weight is 1.67."
+  },
+  {
+   "id": "K10-reading-load-lang-unreachable",
+   "grade": 3,
+   "story": "Wrong on three high-reading questions and right on three low-reading questions of the same maths.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "k10-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "wp-wont-get",
+     "questionKey": "k10-2",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-balance-story",
+     "questionKey": "k10-3",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-bare-subtraction",
+     "questionKey": "k10-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "k10-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-open-middle",
+     "questionKey": "k10-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    },
+    "EQ-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false
+    },
+    "LANG-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [
+    {
+     "kind": "reading-load"
+    }
+   ],
+   "educationalVerdict": "LANG-001 is likely: offer Read to me. WP-001 is not indicated, because the read-aloud comparison was right.",
+   "contractMayBeWrong": true,
+   "contractWhy": "LANG-001 has no probes and no specific code, so it can never get past no conclusion. It shows up only as a lead. WP-001 is possible (1 fitting vs 1 right, conflicting), not 'not supported'."
+  },
+  {
+   "id": "K11-reading-load-blocked-by-one-slip",
+   "grade": 3,
+   "story": "As K10, plus one off-by-one on 8 + 5.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "k11-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "wp-wont-get",
+     "questionKey": "k11-2",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-balance-story",
+     "questionKey": "k11-3",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-bare-subtraction",
+     "questionKey": "k11-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "k11-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-open-middle",
+     "questionKey": "k11-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "flu-near-double",
+     "questionKey": "k11-7",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    },
+    "FLU-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    },
+    "LANG-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "The language pattern still stands. One off-by-one on a bare fact is a slip.",
+   "contractMayBeWrong": true,
+   "contractWhy": "'None wrong on low-reading' is all or nothing. A single slip on an unrelated low-reading fact removes the reading-load lead."
+  },
+  {
+   "id": "K12-eq-likely-then-tap-rights",
+   "grade": 4,
+   "story": "Writes the left-hand sum in both blank-in-the-middle sentences on day 1. Then taps 'true' for 7 = 3 + 4 three times over two days.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "k12-1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "eq-same-value",
+     "questionKey": "k12-2",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "k12-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "k12-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "k12-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Still likely, perhaps improving. A two-choice true/false tap is weak, and in an easier form. Ask a new blank-in-the-middle sentence that the child writes.",
+   "contractMayBeWrong": true,
+   "contractWhy": "It is not resolved (no constructed right answer). But three taps weigh 2, which equals the fitting weight, so 'conflicting' moves the stage from likely down to possible. Taps can undo constructed evidence even though they cannot resolve it."
+  },
+  {
+   "id": "K13-eq-adds-all",
+   "grade": 3,
+   "story": "Adds every number shown, in two blank-in-the-middle sentences on two days, and calls 7 = 3 + 4 false once.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "k13-1",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-balance-story",
+     "questionKey": "k13-2",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "k13-3",
+     "response": "EQ_SAYS_FALSE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "A stable operational reading of '=' (McNeil & Alibali name both patterns). A teacher would teach it as the equals-sign difficulty, and would call it likely.",
+   "contractMayBeWrong": true,
+   "contractWhy": "EQ-ADDS-ALL is only a rival, so its evidence is never shown. EQ-001 gets one tap (weight 0.67), and guessing is not separated."
+  },
+  {
+   "id": "K14-flu-but-objects-wrong",
+   "grade": 3,
+   "story": "Off by one on 8 + 5 and on 7 + __ = 10. Also wrong when counting on with real counters.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "k14-1",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-bond-ten",
+     "questionKey": "k14-2",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-count-on-objects",
+     "questionKey": "k14-3",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "FLU-001": {
+     "stage": "likely",
+     "stillDeveloping": false
+    },
+    "CNT-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Check counting first (CNT-001). FLU-001's own evidenceFor needs the object version to be right.",
+   "contractMayBeWrong": true,
+   "contractWhy": "A wrong answer where FLU-001 predicts 'correct' is ignored. CNT-001 predicts 'other-wrong', so an off-by-one code 'separates' it, and check-earlier-first stays silent. An off-by-one is itself a typical counting error."
+  },
+  {
+   "id": "K15-flu-slips-become-resolved",
+   "grade": 2,
+   "story": "Mostly right on bare facts with two off-by-one slips early on day 1. Four right answers spread over two days.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "k15-1",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "k15-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-bond-ten",
+     "questionKey": "k15-3",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-bond-ten",
+     "questionKey": "k15-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "flu-near-double",
+     "questionKey": "k15-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "flu-bond-ten",
+     "questionKey": "k15-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "FLU-001": {
+     "stage": "resolved",
+     "stillDeveloping": true
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Ordinary slips while counting out facts, normal in Grade 2. A teacher would say there never was a difficulty: no conclusion or not supported.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Up to k15-3 the stage is likely (2 fitting vs 1 right). Three right answers after that, on two days, including constructed ones, then make it 'resolved'. Calling it resolved implies a difficulty that was overcome. If the reader judges 'was likely' on all the answers instead, the result becomes possible. This case pins that choice down."
+  },
+  {
+   "id": "K16-cnt-grade1-rights-after-teaching",
+   "grade": 1,
+   "story": "Recounts and grabs a handful. After teaching, the same session, gets all three right.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "k16-1",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-give-me",
+     "questionKey": "k16-2",
+     "response": "CNT_GIVES_HANDFUL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "k16-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-give-me",
+     "questionKey": "k16-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "k16-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    }
+   ],
+   "expected": {
+    "CNT-001": {
+     "stage": "likely",
+     "stillDeveloping": true
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "A working hypothesis that is part of normal Grade 1 learning. The child is 'getting it', so check again on another day.",
+   "contractMayBeWrong": false,
+   "contractWhy": "Right answers after teaching neither resolve nor conflict, so the stage stays likely."
+  },
+  {
+   "id": "K17-cnt-proper-recovery",
+   "grade": 2,
+   "story": "Fitting answers on days 1 and 2, then right on all three probes over days 3 and 4, two of them constructed.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "k17-1",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "cnt-give-me",
+     "questionKey": "k17-2",
+     "response": "CNT_GIVES_HANDFUL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "k17-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "k17-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "cnt-give-me",
+     "questionKey": "k17-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "CNT-001": {
+     "stage": "resolved",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Improved. Plan a later check with no teaching in between.",
+   "contractMayBeWrong": false,
+   "contractWhy": "The contract and a teacher agree. This is a baseline case."
+  },
+  {
+   "id": "K18-pv-grade1-on-grade2-probes",
+   "grade": 1,
+   "story": "A Grade 1 learner, given Grade 2 place-value questions, says the 4 in 46 is worth 4, on two days.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "k18-1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "pv-blocks",
+     "questionKey": "k18-2",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "pv-digit-worth",
+     "questionKey": "k18-3",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "stage": "persistent",
+     "stillDeveloping": true
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Not yet taught at this depth. Still learning tens and ones. No difficulty to report.",
+   "contractMayBeWrong": true,
+   "contractWhy": "The grade limit only stops these probes being proposed next. Answers above grade still build up to 'persistent'. 'Not yet taught' is not one of the rivals."
+  },
+  {
+   "id": "K19-meas-recovery-one-sitting",
+   "grade": 4,
+   "story": "Reads the end mark on both shifted objects, then gets three shifted questions right in the same sitting, with no teaching flagged.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "meas-shifted",
+     "questionKey": "k19-1",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "k19-2",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "meas-shifted",
+     "questionKey": "k19-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "k19-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "meas-shifted",
+     "questionKey": "k19-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "MEAS-001": {
+     "stage": "possible",
+     "stillDeveloping": false
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Self-corrected within the session. Likely improving, so recheck on another day before calling it resolved.",
+   "contractMayBeWrong": false,
+   "contractWhy": "It is not resolved (one day only), and three rights against two fitting answers is conflicting, so the stage drops to possible. That is cautious and acceptable. But the earlier 'likely' is lost from the stage."
+  },
+  {
+   "id": "K20-meas-units-invisible",
+   "grade": 3,
+   "story": "Counts marks on both shifted rulers and counts the gaps between paper clips. Right when the object starts at 0.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "meas-shifted",
+     "questionKey": "k20-1",
+     "response": "MEAS_COUNTS_MARKS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "meas-paper-clips",
+     "questionKey": "k20-2",
+     "response": "MEAS_COUNTS_GAPS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "k20-3",
+     "response": "MEAS_COUNTS_MARKS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "meas-from-zero",
+     "questionKey": "k20-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "MEAS-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": true
+    }
+   },
+   "expectedLeads": [],
+   "educationalVerdict": "Unit iteration is not yet in place (three consistent answers on two days). Normal at Grade 3. Teach equal units laid end to end.",
+   "contractMayBeWrong": true,
+   "contractWhy": "The deeper explanation (MEAS-UNITS) is only a rival, so its evidence is never shown. Wrong answers on MEAS-001's own sensitive probes give 'no conclusion'."
+  }
+ ]
+}

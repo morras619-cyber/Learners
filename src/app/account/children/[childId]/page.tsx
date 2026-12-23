@@ -20,7 +20,7 @@ import { answersToCheck } from "@/exams/practice-test";
 import { MissionsSwitch } from "./missions/MissionsSwitch";
 import { readWithChildNote } from "@/questions/read-aloud";
 
-export const metadata: Metadata = { title: "Progress - Learners" };
+export const metadata: Metadata = { title: "Progress - Wraggies" };
 
 const LEVEL_STYLES: Record<string, string> = {
   getting_started: "bg-sky-100 text-sky-950",
@@ -58,6 +58,12 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
     child.nickname,
   );
   const missionsOff = !(await missionsOn(getDb(), child.id));
+  // What the child told us in their welcome: their own words, never evidence (src/learning/welcome.ts).
+  const said = await getDb().subject.findMany({
+    where: { code: { in: [...child.saysEnjoys, ...child.saysHard] } },
+    select: { code: true, name: true },
+  });
+  const subjectName = (code: string) => said.find((s) => s.code === code)?.name ?? code;
   // Written answers in practice tests waiting for the parent to check (Stage 46).
   const toCheck = await answersToCheck(getDb(), parent.userId, child.id);
   const inClass = await classTopicsForLearner(getDb(), child.id, {
@@ -268,6 +274,24 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
         </Link>
       </section>
 
+      {(child.saysEnjoys.length > 0 || child.saysHard.length > 0) && (
+        <section className="flex flex-col gap-2" aria-labelledby="child-says">
+          <h2 id="child-says" className="text-xl font-bold">
+            What {child.nickname} told us
+          </h2>
+          {child.saysEnjoys.length > 0 && (
+            <p className="text-base">Enjoys: {child.saysEnjoys.map(subjectName).join(", ")}</p>
+          )}
+          {child.saysHard.length > 0 && (
+            <p className="text-base">Finds hard: {child.saysHard.map(subjectName).join(", ")}</p>
+          )}
+          <p className="text-sm text-zinc-700">
+            This is what {child.nickname} said, not a result. We use it only to choose where to look
+            first; {child.nickname}&apos;s answers decide what we teach.
+          </p>
+        </section>
+      )}
+
       <section className="flex flex-col gap-2" aria-labelledby="daily-missions">
         <h2 id="daily-missions" className="text-xl font-bold">
           Daily missions
@@ -319,7 +343,7 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
           </button>
         </form>
         <p className="text-sm text-zinc-700">
-          A file with everything Learners stores about {child.nickname} (a JSON file, readable in
+          A file with everything Wraggies stores about {child.nickname} (a JSON file, readable in
           any text editor).
         </p>
         <Link
@@ -340,6 +364,7 @@ const ACTIVITY_NAMES = {
   memory: "Memory challenge",
   mastery: "Mastery challenge",
   puzzle: "Puzzles",
+  game_check: "Pizza Shop check",
 } as const;
 
 export default function ChildProgressPage({ params }: PageProps<"/account/children/[childId]">) {

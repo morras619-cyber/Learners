@@ -1,5 +1,8 @@
 # Stage 49: The Learning Brain, proven on Grade 6 fractions
 
+> The Smart Teaching Board ([spec](wraggies-smart-teaching-board.md)) is part of this Brain: board
+> help that reveals a step is recorded as support through `independence()`, never as a separate system.
+
 Status: **final plan (version 3), approved by the founder on 8 December 2026.** Work
 continues part by part (section 10), with a report and a stop after each.
 Part 49a (help, then try again) is built and approved. **Part 49b is built and waiting for
@@ -827,3 +830,264 @@ Everyday practice in other subjects keeps today's help until fractions shows thi
    wrong answers would tell the child the answer was wrong, which check-ups avoid).
 4. I draft the fractions teaching content (19.5) as **draft for teacher review**. Who is the
    reviewing teacher, and by when? Real children should not see it before that review.
+
+## 20. Roadmap note: Smart Teaching Board and the Brain (founder, 18 December 2026)
+
+- Only independent answers are evidence (decision 1): everyday practice `mastery` now uses the
+  same rule as the Brain (`independentAnswer`, `src/learning/independence.ts`).
+- The Smart Teaching Board gives immediate help with one question; that answer is assisted. The
+  Master Teaching Library teaches recurring difficulties found by the evidence system. Both work
+  through the existing learner-evidence records; neither adds mistake codes, and a help request
+  is never read as a misconception (decision 7).
+- Plan and status: `docs/specs/wraggies-smart-teaching-board.md`, section 10.
+
+## 21. Current priority: one guided Grade 6 fractions experience (founder, 18 December 2026)
+
+Founder direction: complete one exceptional guided Grade 6 fractions learning experience, behind
+one primary button on the existing approved Home screen, like a personal tutor: understand the
+learner, choose the next skill, teach interactively, ask an independent question, teach another
+way if still unsure, verify and check retention later. Frozen meanwhile: STB expansion, new games,
+new illustrations, advanced Homework Helper, unnecessary redesigns, competing engines.
+
+What was missing was the connection, not a new Brain. Implementation sequence (as built, waiting
+for review):
+
+1. **G1 Tutor next step** (`src/learning/tutor.ts`, `GET /api/mobile/v1/next`): one function
+   reads the existing evidence (check-ups and how sure we are, planned steps, teaching journeys,
+   memory checks) and names the one next activity. Order: carry on; memory check due; teach a
+   likely mix-up; next planned step; short discovery check-up for a new learner; practice of a
+   skill taught today; more evidence when not sure yet; done for today. No new evidence, store or
+   rule; never reads `mastery`.
+2. **G2 Phone** (`mobile/LiveTutor.js`, `LiveSession.js`, `LiveLesson.js`, `tutorFlow.cjs`): the
+   Home mission button shows the tutor's line and opens the activity; journeys and planned steps
+   play on the phone with the lesson first, right or wrong where the website shows it, and the
+   website's help ladder (hint and try again; first one explained and a similar one alone; "Show
+   me the answer"). After each activity the tutor is asked again, so the next activity adapts.
+   Wiring only: the approved Home looks the same (its locked fingerprints were updated for the
+   new button wiring, founder direction of 18 December 2026).
+3. **G3 Made-up learners** (`scripts/test-environment/prepare.ts --learners`, test environment
+   only): Lerato (new: discovery check-up), Sipho and Marike (likely mix-up: teaching journey, in
+   English and Afrikaans), Thabo (demo history: planned step). The self-check proves two of
+   these through the public address.
+4. **Next**: the founder tests on the phone; then language review of the new phone lines; then
+   the teaching visuals of the Master Teaching Library inside the phone lesson, once the MTL
+   isolation guard's trusted server delivery is approved.
+
+Path to interpretable knowledge tracing (not built, not active):
+
+- The deterministic Brain stays the baseline. Its rules are rules, not machine learning.
+- First step when approved: Bayesian Knowledge Tracing per skill, offline and in shadow only,
+  fed by the same independent answers (`independentAnswer`), with its four parameters visible
+  and explainable to a teacher. It changes nothing a child or parent sees.
+- It may only be compared against the deterministic Brain on recorded and made-up data. Made-up
+  learner simulations can test that the system behaves sensibly; they are never evidence that
+  it helps children learn.
+- Any switch-on needs founder approval after a review with real (consented) evidence. No paid
+  runtime AI service.
+
+## 22. What the child says: the welcome (founder, 18 December 2026)
+
+A new child (Grade 4 and up; Grades 1-3 wait for read-aloud) picks a buddy, taps up to three
+subjects they enjoy and up to three that feel hard, answers a few questions, plays a game on the
+topic with the most wrong answers, sees around the app and is invited back tomorrow
+(`src/learning/welcome.ts`, `mobile/Welcome.js`).
+
+**How the picks feed the Brain (the founder's question: how many points is a pick worth?).** The
+Brain does not add points; it weighs answers with how sure it is. A pick is worth **zero
+evidence**, on purpose: a child may tap a subject for fun, out of shyness, or because a friend
+finds it hard. Instead a pick decides **where to look first**, and the answers decide the rest:
+
+| The child says      | The answers show | The Brain                              |
+| ------------------- | ---------------- | -------------------------------------- |
+| feels hard          | a difficulty     | teaches it (because of the answers)    |
+| feels hard          | it goes well     | claims nothing; keeps looking as usual |
+| nothing / enjoys it | a difficulty     | still teaches it: the evidence wins    |
+
+That is how day one already gives an indication without guessing: the first questions go where
+the child points (the Grade 6 fractions check-up when maths is picked; otherwise practice in that
+subject, which gives right or wrong but no mix-up claims). The tutor's one button orders its
+check-up topics the same way. More than three picks is refused, so "everything is hard" is not a
+pick. The parent sees the picks as "What the child told us", with the note that it is not a
+result. Stored: `saysEnjoys`, `saysHard`, `welcomedAt` (docs/data-inventory.md).
+
+Later, and only offline in shadow (section 21): a knowledge-tracing model may try a pick as a
+small starting guess for a skill, and must show on recorded data that it predicts better than
+ignoring it before anyone proposes switching it on. Comparing what children say with what their
+answers show (over- or under-confidence) is a possible later parent insight; it needs
+educational review first.
+
+## 23. P0.1/P0.2: the guided journey, gaps closed (founder, 19 December 2026)
+
+As built, waiting for founder acceptance. A 30-day walk-through with four made-up children
+(`src/learning/guided-journey.db.test.ts`) drives the one "Start learning" button through the real
+server functions and showed where the loop broke. The tutor (`src/learning/tutor.ts`) now keeps
+reading only the existing Brain (check-up evidence, plans, teaching journeys); no rule of the Brain,
+the 80% rule or the teaching engine changed.
+
+| Gap found            | Before                                                                                              | Now                                                                                                                                                                                                                                                                                                           |
+| -------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Missing earlier idea | Lerato (equivalent fractions missing) got 0 right on adding for 18 days, then "a grown-up"          | "Look back": when a skill needs help and a skill it builds on (`learnAfter`, earlier-grade skills) has not been seen enough, today's check-up asks 3 questions on that skill. An earlier skill that needs help is taught first. Lerato: equivalent fractions taught on day 3, adding shown alone 5/5 on day 5 |
+| Endless practice     | Practice offered up to 3 times a day, every day, also at 0 right                                    | At most once a day; not again after a practice with nothing right until teaching shows progress; never while a memory check waits ("remembered" needs a week without practice)                                                                                                                                |
+| Child who knows it   | "Done for today" forever after three check-ups                                                      | A check-up a week after the last one (shows what stuck, keeps the Brain's evidence fresh); "You know your fractions well!"                                                                                                                                                                                    |
+| Old evidence         | A skill taught well in a journey kept its old check-up answers, so the plan taught the lesson again | The weekly check-up (above) refreshes the evidence for every child when nothing else is due                                                                                                                                                                                                                   |
+| After a referral     | The same mix-up was taught again at once on another skill                                           | It rests for `RULES.rounds.pauseDays` (14 days); the child hears "A grown-up will help you with the tricky part"                                                                                                                                                                                              |
+| Crash                | A long journey could run out of new questions of the example's kind (server error)                  | Another kind of question for the same mix-up                                                                                                                                                                                                                                                                  |
+| Passive lesson       | The phone lesson was words and a picture only                                                       | Steps with a fraction strip or dots picture add the hands-on Fraction Explorer (split the parts, colour rows); presentation only, never marked or stored                                                                                                                                                      |
+
+Open for the founder and a teacher:
+
+- The approved teaching engine (v4.3) refers to a grown-up only after 12 practice days. Marike
+  (a mix-up the app cannot fix) had 18 daily sittings with nothing right first. Changing that is an
+  engine rule change and needs a separate decision.
+- The new child lines (EN and AF) in `mobile/tutorFlow.cjs` need the language review.
+- The Master Teaching Library's interactive scenes stay out of the app (isolation guard) until a
+  trusted server delivery is approved separately.
+
+## 24. Teaching quality: teaching scenes and earlier help (founder, 19 December 2026)
+
+Development and the temporary test environment only. Every scene is a draft, not
+teacher-reviewed; nothing here reaches real learners (`ALLOW_DRAFT_CONTENT` is false in
+production, and `EARLY_HELP` cannot be switched on there).
+
+### 24.1 Teaching scenes, delivered by the server
+
+- The eleven approved Master Teaching Library scenes (FR-001 to FR-011) are built from the
+  library's own compiler into `src/teaching/scene-library.json`
+  (`scripts/teaching/build-scene-library.cjs`, checked in CI). Only `src/teaching/scenes.ts`
+  reads it, and only the teaching sitting (`src/learning/engine/sitting.ts`) uses that.
+- Which scene: the permanent difficulty ID whose library entry covers the journey's skill and the
+  mix-up the check-up found (for example FR6-ADDSUB with "adds tops and bottoms" is FR-005).
+  The engine's own order is unchanged: explanation A (now that scene), A again, then B (the idea
+  lesson the library names as the alternative), then guided practice.
+- The phone gets one frame at a time; routes, expected choices, the scene's own independent tasks
+  and later frames stay on the server (`POST journeys/{id}/scene`, doc 02). A choice in a scene
+  only picks the next authored frame: teaching, never marking, never evidence. Independent
+  evidence still comes only from the app's own check-ups and journey questions.
+
+### 24.2 Early help: four different responses
+
+| Response                               | When                                                                    | What happens                                                                                         | Status                                                            |
+| -------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Change the explanation ("another way") | 3 unsuccessful teaching sittings since the last new explanation         | A different scene for the same skill the child has not had, general pictures (the number line) first | Built, `EARLY_HELP` switch, development and test environment only |
+| Look back at earlier skills            | Existing tutor rule (P0.1)                                              | A short check-up on the earlier skills, then teaching them first                                     | Unchanged                                                         |
+| Gentle parent heads-up                 | 5 meaningful unsuccessful sittings on at least 2 days                   | Computed only; nothing is sent or shown                                                              | Proposal, needs approval and wording                              |
+| Formal referral to a grown-up          | Existing engine rule (12 flat practice days, or the 21-day window ends) | Unchanged                                                                                            | Unchanged, as instructed                                          |
+
+A sitting is "meaningful" when the child answered at least 2 questions; "unsuccessful" when
+fewer than half were right (`src/learning/early-help.ts`).
+
+### 24.3 What the 30-day walk-through showed (made-up children)
+
+| Child                                     | Without early help               | With early help                                                                |
+| ----------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------ |
+| Thando (a different picture helps)        | Referred to a grown-up on day 19 | Number line scene (FR-009) on day 10; right answers from then on; no referral  |
+| Marike (the app's teaching does not help) | Referred on day 19               | Three other scenes (days 10, 13, 16); referred on day 19, the same day         |
+| Sipho (one mix-up, lesson fixes it)       | Can do it alone                  | The same: FR-005 scene on day 3, memory checks on days 14 and 28, "remembered" |
+| Ayanda, Lerato                            | Unchanged                        | Unchanged                                                                      |
+
+The heads-up would be computed on day 6 for both Thando and Marike, before "another way" starts
+on day 10, because the engine's own A, A again, B lesson sittings count as unsuccessful too.
+These are constructed children: this shows the mechanism works, not that the scenes help real
+children.
+
+### 24.4 Memory checks are protected
+
+Check-ups (look-back and weekly), extra practice and scenes cannot move or spoil the 7-day and
+21-day memory checks: the walk-through checks that every journey's later checks fall exactly on
+"can do it alone" + 7 and + 21 days and never carry a scene. Fixed on the way: the tutor now
+offers a due memory check before a look-back check-up, and the journey card says it is a memory
+check (it never did before). The independent-evidence and "remembered" rules (no practice in the
+7 days before) are unchanged.
+
+### 24.5 For the founder's decision
+
+1. Heads-up timing: keep 5 sittings (day 6, before another way is tried), or only after the
+   first "another way" has also not helped?
+2. Heads-up wording, proposed for approval (not built): "Thando has found comparing fractions
+   tricky this week. Wraggies is trying a different way to explain it. You could ask Thando to
+   show you one of the pictures." Never "struggling", never from one session.
+3. Whether to evaluate an earlier formal referral, now that early help exists (not changed).
+4. Afrikaans scene wording and the new header "Kom ons probeer dit anders" need language review.
+5. Teacher review: several scenes' closing frames say "No hints will appear in the independent
+   questions" (FR-001 to FR-004, FR-006) or "Try two different questions independently" (FR-007
+   to FR-009, FR-011). After an "another way" scene the next questions are guided practice with
+   help, so that sentence does not match. The wording belongs to the library and was not changed.
+
+### 24.6 Independent review (assessment specialist, 19 December 2026)
+
+Passed: a scene choice is never marking or evidence; only the current frame reaches the phone;
+nothing is delivered where drafts are not allowed; a heads-up never comes from one day. Fixed
+after review: (1) a memory check due today now goes first when a skill has two open journeys
+(`startSkillSitting` passes the due check to `pickJourney`; a full two-journey database scenario
+is still to be written); (2) only finished scenes count as "already shown", so a scene left
+unfinished, for example on the website, which does not draw scenes yet, is offered again rather
+than using up the library; (3) the phone's answers wait (409 `scene_first`) while an "another way"
+scene is open (test in `src/lib/mobile-p2.db.test.ts`); (4) unit tests for the early-help rule
+(`src/learning/early-help.test.ts`).
+
+### 24.7 Founder decisions, 20 December 2026, as built
+
+All of this works only where the teaching engine, draft content and early help are switched on
+(made-up test families). Production refuses to start with any of them on.
+
+1. **Parent heads-up (decision 1).** After 5 meaningful unsuccessful sittings on at least 2
+   different days, the parent's learning page shows "A gentle heads-up" on that journey
+   (`parentHeadsUps` in `src/learning/engine/sitting.ts`, scoped to the parent's own family).
+   Only completed sittings count. It is withdrawn when later evidence shows improvement: the
+   latest 2 meaningful sittings both went well (`EARLY_HELP.improvedAfter`), or the engine finds
+   the child can do it alone (waiting for a later check, or finished). Improvement counts only
+   on the child's own answers (item 7). After an improvement the count starts again from zero, so it comes back only after 5 new unsuccessful sittings on 2
+   days, never after one. It is never sent as a message. Walk-through: Thando's note appears on day 6 and
+   goes on day 11, after the number-line scene helped; Marike's appears on day 6 and gives way to
+   the unchanged formal referral on day 19.
+2. **Supportive wording (decision 2).** `headsUpWords` in `parent-words.ts`: what was tried, that
+   it is a normal part of learning, what Wraggies is doing differently (a different explanation
+   with new pictures, said only once that scene was finished, or going over it again in small
+   steps), an optional suggestion only when there are new pictures to show, and "This note goes away by itself once the next
+   sittings go better." No label for the child; tested against banned words.
+3. **Referral (decision 3).** Unchanged: still after 12 practice days without enough progress.
+   An earlier referral is to be evaluated separately.
+4. **Afrikaans review (decision 4).** Language-accessibility review of all 745 Afrikaans scene
+   lines and the new app lines. Fixed in the library sources (pins updated, library rebuilt):
+   "pizza's"; FR-004 "Albei getalle moet met dieselfde getal vermenigvuldig word"; FR-003's
+   condition restored; FR-011 "tienrandnote"; FR-010 "vra na"; FR-001 "Op ons stafie ...";
+   "tellings" replaced by "aantalle"; "weggeneemde" and "kwartdele" made consistent. The header
+   "Kom ons probeer dit anders" and the new closing lines were found correct. For a human
+   Afrikaans maths teacher: "tellers" for counters next to "teller" for numerator; "boaan" and
+   "onderaan" for parts of a fraction; two heavy FR-004 and FR-006 sentences; "beker",
+   "kwartmeters" and "kwartliters"; the greater-than sign phrasing. All Afrikaans is AI-checked
+   only, not approved.
+5. **Closing instructions (decision 5).** The library's closing lines ("or leave the lesson", "no
+   hints will appear") are replaced at delivery by the server (`CLOSING` in
+   `src/teaching/scenes.ts`), chosen by the engine when the scene starts from what really comes
+   next. After the first lesson: "Now try two questions on your own, with no hints, to show what
+   you have learnt." ("Try on my own"). After a lesson taught again, which ends the sitting:
+   "That's the lesson for today. Next time you'll practise it." ("Done"). After an "another way"
+   scene, one line per help level of the practice that follows: the example first, a hint on
+   request, help after a wrong answer, or on your own ("Let's practise"). A test locks the "two"
+   to the engine's rule and checks every scene and every line in English and Afrikaans. The FR-010 reminder "check the starting amount" is no longer in its closing line.
+6. **Memory-check test (decision 6).** `src/learning/engine/sitting.db.test.ts`, "two journeys on
+   one skill": one journey's 7-day memory check is due while a second journey on the same skill
+   has waited longer; the card opens the memory check. The review found that an extra
+   "memory check" flag in the journey choice was redundant (a due memory check always carries its
+   due date, and dated journeys go first) and that the test passed without it; the flag was
+   removed so the test now guards the one rule that does the work.
+7. **Assisted and independent improvement (founder, 20 December 2026, second message).** When
+   the latest 2 meaningful sittings go well but not on enough of the child's own answers, the
+   heads-up becomes "Getting better, with help": real progress, and Wraggies will next ask
+   questions with no help to see whether the child can now do it alone. The note is withdrawn
+   only after 2 sittings that went well on at least 2 independent answers each, at least half of
+   them right, or when the engine confirms "can do it alone". Independence is the one rule
+   (`src/learning/independence.ts`, applied as `brain.ts` does): guided practice, a hint offered
+   or opened, a worked example in the sitting, a repeated question, or teaching earlier in the
+   same sitting makes an answer supported. Sittings that went well only with help
+   never reset the count of hard sittings, so a hard sitting after them brings the heads-up back.
+   The engine's evidence, mastery and the formal referral are unchanged. Tests: four cases in
+   `src/learning/early-help.test.ts` (assisted improvement, independent improvement, insufficient
+   evidence, recurrence) and the walk-through (Thando: heads-up day 6, new pictures day 10,
+   "better with help" day 11, withdrawn day 12 once the engine's own checks found he can do it
+   alone). The 50% and 2-answer thresholds reuse the existing early-help values; changing them is
+   a founder decision.
+8. **Website (decision 7).** The website does not draw teaching scenes yet; it gets the same
+   server delivery when platform parity is completed. Until then a scene left unfinished on the
+   website is offered again on the phone.

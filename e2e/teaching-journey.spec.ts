@@ -101,7 +101,10 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
 
   // The end of today's sitting: XP, and when to come back.
   await expect(finished).toBeVisible();
-  await expect(visible(page, "Done for today. Well done!")).toBeVisible();
+  // Every answer above was "I'm not sure yet", so the sitting went "not yet": the honest ending
+  // (07d1fb3), never "Well done!".
+  await expect(visible(page, "Done for today. Thank you for trying!")).toBeVisible();
+  await expect(page.getByText("Done for today. Well done!")).toHaveCount(0);
   // Progress, never a mark.
   await expect(visible(page, /^You answered \d+ questions? today\.$/)).toBeVisible();
   await expect(visible(page, /^Next time: /)).toBeVisible();
@@ -142,7 +145,7 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
   await page.screenshot({ path: test.info().outputPath("journey-home.png"), fullPage: true });
   await check(page, "home with a journey");
 
-  // I4: the parent sees the journey on "What Learners knows", in plain words, with nothing to
+  // I4: the parent sees the journey on "What Wraggies knows", in plain words, with nothing to
   // do yet; and (outside production only) the labelled Test view of the new diagnosis engine.
   await logIn(page, email);
   await expect(page).toHaveURL(/\/account$/);

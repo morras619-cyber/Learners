@@ -1,0 +1,181 @@
+{
+  "note": "The Life Skills questions held by the founder (22 December 2026) as they were before their correction (commit 40ac96c). Used by ls-holds.db.test.ts to rebuild a database that still holds them.",
+  "questions": [
+    {
+      "id": "LS-G1-T2-04-04-Q3",
+      "objective": "LS-G1-T2-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "How do we make water safe?",
+        "options": {
+          "a": "Boil it",
+          "b": "Add sand",
+          "c": "Add mud"
+        },
+        "hint": "Heat kills germs.",
+        "why": "Boiling water kills germs and makes it safe."
+      },
+      "af": {
+        "prompt": "Hoe maak ons water veilig?",
+        "options": {
+          "a": "Kook dit",
+          "b": "Gooi sand in",
+          "c": "Gooi modder in"
+        },
+        "hint": "Hitte maak kieme dood.",
+        "why": "Om water te kook, maak kieme dood en maak dit veilig."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G1-T4-03-04-Q3",
+      "objective": "LS-G1-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The water looks dirty. We...",
+        "options": {
+          "a": "boil it first",
+          "b": "drink it fast",
+          "c": "add sugar"
+        },
+        "hint": "Heat kills germs.",
+        "why": "We boil water first to make it safe."
+      },
+      "af": {
+        "prompt": "Die water lyk vuil. Ons...",
+        "options": {
+          "a": "kook dit eers",
+          "b": "drink dit vinnig",
+          "c": "gooi suiker in"
+        },
+        "hint": "Hitte maak kieme dood.",
+        "why": "Ons kook water eers om dit veilig te maak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "LS-G3-T3-01-05-Q3",
+      "objective": "LS-G3-T3-01-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "Warning signs are often yellow.",
+        "hint": "Bright colours stand out.",
+        "why": "Many warning signs are yellow so we notice them."
+      },
+      "af": {
+        "prompt": "Waarskuwingstekens is dikwels geel.",
+        "hint": "Helder kleure staan uit.",
+        "why": "Baie waarskuwingstekens is geel sodat ons hulle raaksien."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "LS-G1-T2-04-04-Q5",
+      "objective": "LS-G1-T2-04-04",
+      "format": "order",
+      "en": {
+        "prompt": "Order the steps for safe water.",
+        "options": {
+          "b": "Boil the water",
+          "c": "Let it cool",
+          "a": "Drink it"
+        },
+        "hint": "Hot water can burn us.",
+        "why": "We boil the water, let it cool, then drink it."
+      },
+      "af": {
+        "prompt": "Rangskik die stappe vir veilige drinkwater.",
+        "options": {
+          "b": "Kook die water",
+          "c": "Laat dit afkoel",
+          "a": "Drink dit"
+        },
+        "hint": "Warm water kan ons brand.",
+        "why": "Ons kook die water, laat dit afkoel en drink dit dan."
+      },
+      "answer": ["b", "c", "a"]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q1",
+      "objective": "LS-G2-T1-04-02",
+      "format": "choose_all",
+      "en": {
+        "prompt": "How can we make water clean?",
+        "options": {
+          "a": "Boil it",
+          "b": "Pour it through a clean cloth",
+          "c": "Add mud",
+          "d": "Stir in sand"
+        },
+        "hint": "Think about germs and bits of dirt.",
+        "why": "Boiling kills germs and a clean cloth catches dirt."
+      },
+      "af": {
+        "prompt": "Hoe maak ons water skoon?",
+        "options": {
+          "a": "Kook dit",
+          "b": "Gooi dit deur 'n skoon lap",
+          "c": "Gooi modder in",
+          "d": "Roer sand in"
+        },
+        "hint": "Dink aan kieme en stukkies vuil.",
+        "why": "Kook maak kieme dood en 'n skoon lap vang vuilgoed."
+      },
+      "answer": ["a", "b"]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q2",
+      "objective": "LS-G2-T1-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "How do we boil water?",
+        "options": {
+          "a": "Pour water into a pot",
+          "b": "Boil it",
+          "c": "Let it cool",
+          "d": "Store it closed"
+        },
+        "hint": "What do we do last?",
+        "why": "Pour, boil, cool, then store it in a closed container."
+      },
+      "af": {
+        "prompt": "Hoe kook ons water?",
+        "options": {
+          "a": "Gooi water in 'n pot",
+          "b": "Kook dit",
+          "c": "Laat dit afkoel",
+          "d": "Bewaar dit toe"
+        },
+        "hint": "Wat doen ons laaste?",
+        "why": "Gooi in, kook, laat afkoel en bewaar dit in 'n toe houer."
+      },
+      "answer": ["a", "b", "c", "d"]
+    },
+    {
+      "id": "LS-G2-T1-04-02-Q7",
+      "objective": "LS-G2-T1-04-02",
+      "format": "order",
+      "en": {
+        "prompt": "Cleaning muddy water: put in order.",
+        "options": {
+          "a": "Let the mud settle",
+          "b": "Pour it through a cloth",
+          "c": "Boil the water"
+        },
+        "hint": "What do we do last?",
+        "why": "First let the mud settle, then pour the top water through a clean cloth, then boil it to kill germs."
+      },
+      "af": {
+        "prompt": "Modderwater skoonmaak: sit in volgorde.",
+        "options": {
+          "a": "Laat die modder sak",
+          "b": "Gooi dit deur 'n lap",
+          "c": "Kook die water"
+        },
+        "hint": "Wat doen ons laaste?",
+        "why": "Laat eers die modder sak, gooi dan die water bo deur 'n skoon lap, en kook dit dan om kieme dood te maak."
+      },
+      "answer": ["a", "b", "c"]
+    }
+  ]
+}

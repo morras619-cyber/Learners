@@ -7,6 +7,11 @@
  *            draft        in_review (re-check)      retired -> draft (bring back for review)
  *
  * Only admins can change status. Every change is written to the audit log.
+ *
+ * Founder decision, 22 December 2026: the KIND of approval is recorded apart from the status
+ * (ContentApproval, basis "founder" or "teacher"; src/curriculum/approval.ts). Approving here
+ * records the basis given (founder unless stated); leaving "approved" removes the item's approval
+ * records (the audit log keeps the history). Founder approval is never teacher review.
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
@@ -50,6 +55,8 @@ export const StatusChangeSchema = z.object({
   type: z.enum(["topic", "objective", "question"]),
   id: z.uuid(),
   to: z.enum(["draft", "in_review", "approved", "retired"]),
+  /** Only for "approved": on what basis (default founder: the founder is the admin today). */
+  basis: z.enum(["founder", "teacher"]).optional(),
 });
 
 export type StatusChange = z.infer<typeof StatusChangeSchema>;
@@ -58,14 +65,18 @@ export type StatusChange = z.infer<typeof StatusChangeSchema>;
  * Change a topic's, objective's or question template's status. The actor's admin role is checked here, in the
  * database, as well as on the page (defence in depth).
  */
-export async function changeContentStatus(db: Db, actorUserId: string, input: StatusChange) {
-  const change = StatusChangeSchema.parse(input);
+/** Admins only, and only once they have two-step login set up (checked in the database). */
+export async function assertContentAdmin(db: Db, actorUserId: string) {
   const actor = await db.user.findUnique({
     where: { id: actorUserId },
     select: { role: true, twoFactorEnabled: true },
   });
-  // Admins only, and only once they have two-step login set up.
   if (actor?.role !== "admin" || !actor.twoFactorEnabled) throw new NotAuthorizedError();
+}
+
+export async function changeContentStatus(db: Db, actorUserId: string, input: StatusChange) {
+  const change = StatusChangeSchema.parse(input);
+  await assertContentAdmin(db, actorUserId);
 
   const current =
     change.type === "topic"
@@ -87,12 +98,37 @@ export async function changeContentStatus(db: Db, actorUserId: string, input: St
   } else {
     await db.question.update({ where: { id: change.id }, data });
   }
+  const basis = change.to === "approved" ? (change.basis ?? "founder") : undefined;
+  if (basis) {
+    await db.contentApproval.upsert({
+      where: {
+        contentType_contentId_basis: { contentType: change.type, contentId: change.id, basis },
+      },
+      create: {
+        contentType: change.type,
+        contentId: change.id,
+        basis,
+        approvedById: actorUserId,
+        decision: basis === "founder" ? "Founder approval (admin page)" : "Teacher review",
+      },
+      update: { approvedById: actorUserId, approvedAt: new Date() },
+    });
+  } else if (current.status === "approved") {
+    await db.contentApproval.deleteMany({
+      where: { contentType: change.type, contentId: change.id },
+    });
+  }
   await audit(db, {
     action: "admin.content_status_changed",
     actorType: "admin",
     actorUserId,
     targetType: change.type,
     targetId: change.id,
-    metadata: { code: current.code, from: current.status, to: change.to },
+    metadata: {
+      code: current.code,
+      from: current.status,
+      to: change.to,
+      ...(basis ? { basis } : {}),
+    },
   });
 }

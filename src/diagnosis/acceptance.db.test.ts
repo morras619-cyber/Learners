@@ -7,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { deleteChild, exportChildData } from "@/lib/child-data";
+import { resetConfigForTests } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { lessonFor, startSkillSession, type Learner } from "./checkup";
 import { day, loopKit, type Answer, type KitItem } from "./loop-test-kit";
@@ -73,7 +74,16 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
 
     const { plan } = await kit.round(learner, topicId, 3, 4, "right");
     expect(plan.steps.map((s) => s.kind)).toEqual(["lesson", "guided", "independent", "retest"]);
-    expect(equivOf(await report(learner, day(4, 30))).word).toBe("strong");
+    // MIF1.2 (founder, 20 December 2026): the "on my own" step came straight after the lesson,
+    // so it shows immediate recall, not what she can do alone; this report reads answers the
+    // way the learning page does. One re-check day is not yet enough to lift her own earlier
+    // answers.
+    expect(equivOf(await report(learner, day(4, 30))).word).toBe("needs_help");
+    // She practises on her own on a day without a lesson (as the learning page advises).
+    const own = await startSkillSession(db, learner, plan.skillId, "independent", at(day(5)));
+    if (!own.ok) throw new Error(own.reason);
+    await kit.play(learner.id, own.sessionId, () => "right", day(5));
+    expect(equivOf(await report(learner, day(5, 30))).word).toBe("strong");
 
     // About a week later the re-check is mixed into the next check-up: 2 of 3 right.
     let later = 0;
@@ -83,18 +93,51 @@ describe("Stage 24 acceptance tests (spec section 10)", () => {
     expect(later).toBe(3);
 
     const mine = await parentDiagnosis(db, parent.id, child.id, at(day(11, 30)));
-    const equiv = equivOf(mine.topics[0]);
+    // The fractions topic of the parent's report (other Grade 6 topics are listed, unanswered).
+    const found = mine.topics.find((t) => t.topic.id === topicId);
+    expect(found).toBeDefined();
+    const fractions = found!;
+    const equiv = equivOf(fractions);
     expect(equiv.word).toBe("learnt");
     expect(equiv.laterRecheck).toMatchObject({ answered: 3, right: 2, outcome: "learnt" });
-    // 5 Nov (practice) already moved it to "still developing", 6 Nov (re-check) to "strong",
-    // and the re-check a week later to "learnt".
+    // 5 Nov (practice straight after the lesson) and 6 Nov (one re-check day) change nothing
+    // yet; 7 Nov (practice on her own, no lesson that day) moves it to "strong", and the re-check
+    // a week later to "learnt".
     expect(equiv.history).toEqual([
       { day: "2026-11-04", word: "needs_help" },
-      { day: "2026-11-05", word: "still_developing" },
-      { day: "2026-11-06", word: "strong" },
+      { day: "2026-11-07", word: "strong" },
       { day: "2026-11-13", word: "learnt" },
     ]);
-    expect(mine.topics[0].plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
+    expect(fractions.plans.map((p) => p.code)).not.toContain("FR6-EQUIV");
+  });
+
+  it("1b. 'Needs help' needs two separate days: one day of wrong answers is never enough, under v4.3, v4.4 and v4.5", async () => {
+    // Review of the 22 db failures, row 1 (FD-0067): the evidence rule is unchanged. v4.5 asks
+    // more questions after a wrong answer, but more answers on ONE day never make "needs help".
+    const engines: [string, Record<string, string>][] = [
+      ["v4.3 (default)", {}],
+      ["v4.4", { RETEACH_V44: "true" }],
+      ["v4.5", { RETEACH_V44: "true", TEACHING_V45: "true" }],
+    ];
+    for (const [name, env] of engines) {
+      Object.assign(process.env, env);
+      resetConfigForTests();
+      try {
+        const { learner } = await struggling([0]);
+        const equiv = equivOf(await report(learner, day(0, 30)));
+        const wrong = await db.attempt.count({
+          where: { learnerProfileId: learner.id, skillId: skillIds["FR6-EQUIV"], isCorrect: false },
+        });
+        expect(wrong, name).toBeGreaterThan(0);
+        expect(equiv.word, name).not.toBe("needs_help");
+        await db.learnerProfile.deleteMany();
+        await db.user.deleteMany();
+      } finally {
+        delete process.env.RETEACH_V44;
+        delete process.env.TEACHING_V45;
+        resetConfigForTests();
+      }
+    }
   });
 
   it("2. Struggle path: 2 of 5 offers 'Learn it another way', which shows the second lesson", async () => {

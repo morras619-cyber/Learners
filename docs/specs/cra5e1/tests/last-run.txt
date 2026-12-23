@@ -1,0 +1,64 @@
+# run-isolated.sh on PostgreSQL 16.15 (local), client tools: pg_dump (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+# CRA5E.3, 2026-12-17T01:50Z. Local throwaway *_test databases only.
+== Database A (learners_cra5e1_test): migration, skill identity and roles
+PASS  helpers load on the pre-migration schema
+PASS  fixtures load
+PASS  proposed migration applies
+PASS  proposed skill identity applies
+PASS  proposed reviewer authentication applies
+PASS  proposed roles apply
+PASS  migration tests (20) (41 checks)
+PASS  skill identity tests (40) (29 checks)
+PASS  role tests (50) (30 checks)
+PASS  reviewer authentication tests (70) (20 checks)
+PASS  rollback-schema refuses while scope rows exist (refused: numeric scope rows exist)
+PASS  rollback-skill-identity refuses while reviewer authentication exists (refused: rollback-reviewer-authentication.sql first)
+PASS  rollback-reviewer-authentication refuses while decisions are recorded (refused: Export them)
+PASS  rollback-roles removes all five groups
+PASS  no learners_* group role remains
+== Database B (learners_cra5e1_backfill_test): backfill, activation guard and recovery
+PASS  helpers + fixtures on B
+PASS  full pre-migration dump (restore point)
+PASS  migration on B
+PASS  backfill refuses without legacy_hash (refused: legacy_hash is not set)
+PASS  backfill refuses a malformed hash (refused: 64 lowercase hex)
+PASS  backfill refuses a wrong row count (refused: expected 3 version rows)
+PASS  backfill applies once
+PASS  backfill wrote exactly one audit row
+PASS  backfill re-run is a no-op
+PASS  re-run wrote no second audit row (idempotent)
+PASS  legacy row has the recorded facts and stays active
+PASS  backfill refuses drift with different facts (refused: drift)
+PASS  restore the recorded hash
+PASS  activation guard applies after the backfill
+PASS  activation tests (60) (8 checks)
+PASS  rollback-schema refuses while the activation guard exists (refused: rollback-activation-guard.sql first)
+PASS  data rollback refuses a wrong row count (refused: expected 3 version rows)
+PASS  data rollback reverts the legacy row (guard still present)
+PASS  data rollback cleared the registry id; 2026 ATP still active
+PASS  data rollback re-run is a no-op
+PASS  data rollback audit written once
+PASS  activation guard rollback
+PASS  schema rollback runs after guard and data rollback
+PASS  after full recovery every protected column matches the pre-migration digests
+== Database D (learners_cra5e2_restore_test): restore rehearsal from the pre-migration dump
+NOTICE:  database "learners_cra5e2_restore_test" does not exist, skipping
+PASS  pg_restore of the pre-migration dump
+PASS  restored data matches the pre-migration digests (all protected tables)
+PASS  restored schema is the pre-migration schema (no registryId column)
+PASS  restored database has exactly one active curriculum version
+== Database C (learners_cra5e1_roundtrip_test): round trip of every stage
+PASS  round trip: helpers, fixtures, migration, skill identity, reviewer authentication
+PASS  round trip: backfill
+PASS  round trip: activation guard
+PASS  round trip: roles
+PASS  round trip: roles rollback
+PASS  round trip: activation guard rollback
+PASS  round trip: data rollback
+PASS  round trip: reviewer authentication rollback
+PASS  round trip: skill identity rollback (no skills)
+PASS  round trip: schema rollback
+PASS  schema and grants after round trip are identical to the baseline (pg_dump diff empty)
+
+PostgreSQL server: 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+ALL ISOLATED CHECKS PASSED

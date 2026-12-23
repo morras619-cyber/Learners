@@ -4,7 +4,9 @@
     "deploymentEnabled": {
       "learners-mobile-development": false,
       "learners-m2-reconciliation": false,
-      "learners-reading-reconciliation": false
+      "learners-reading-reconciliation": false,
+      "learners-cra5a-academic-calendar": false,
+      "wraggies-unified-candidate": false
     }
   },
   "ignoreCommand": "node scripts/build/vercel-ignore.mjs"

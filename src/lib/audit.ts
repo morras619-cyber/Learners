@@ -11,6 +11,8 @@ export type AuditAction =
   | "auth.login"
   | "auth.login_failed"
   | "auth.logout"
+  | "auth.password_reset_requested"
+  | "auth.password_reset_completed"
   | "account.deleted"
   | "consent.given"
   | "consent.withdrawn"
@@ -23,6 +25,8 @@ export type AuditAction =
   | "learner.logout"
   | "learner.data_exported"
   | "learner.deleted"
+  /** Temporary test environment only: "pretend a day has passed" for a made-up child. */
+  | "learner.preview_day_passed"
   | "device.created"
   | "device.revoked"
   | "device.link_code_created"
@@ -32,6 +36,9 @@ export type AuditAction =
   | "admin.granted"
   | "admin.revoked"
   | "admin.content_status_changed"
+  /** One summary row for the founder's batch approval (each item also has its own row). */
+  | "admin.content_founder_approved"
+  | "admin.teacher_approval_recorded"
   | "content.question_superseded";
 
 export async function audit(

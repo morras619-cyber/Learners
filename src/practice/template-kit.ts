@@ -2,6 +2,7 @@
  * The building blocks every question template uses. Templates live in src/practice/templates.ts
  * (the Grade 4 originals) and src/practice/maths/ (Stage 23); this file has no templates itself.
  */
+import type { BoardModel } from "./board";
 import { z } from "zod";
 import type { Rng } from "./numbers";
 import { shuffle } from "./numbers";
@@ -44,7 +45,17 @@ export type Facts =
   /** Stage 23 templates: the explanation written as steps when the question is made. */
   | { kind: "steps"; steps: TutorLine[] };
 
-type Common = { prompt: string; workedStep: string; visual?: Visual; facts: Facts };
+type Common = {
+  prompt: string;
+  workedStep: string;
+  visual?: Visual;
+  facts: Facts;
+  /**
+   * Smart Teaching Board: the question's steps from its own numbers (src/practice/board.ts).
+   * Server only, like the answer; checked against the answer before it is ever offered.
+   */
+  board?: BoardModel;
+};
 
 export type GeneratedQuestion =
   | ({ type: "numeric"; answer: number } & Common)

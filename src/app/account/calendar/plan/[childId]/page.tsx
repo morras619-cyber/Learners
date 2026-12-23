@@ -16,7 +16,7 @@ import { StudyTimesForm } from "../StudyTimesForm";
 import { missionsOn } from "@/missions/mission";
 import { MissionsSwitch } from "@/app/account/children/[childId]/missions/MissionsSwitch";
 
-export const metadata: Metadata = { title: "Study plan - Learners" };
+export const metadata: Metadata = { title: "Study plan - Wraggies" };
 
 const NOTICES: Record<string, [kind: "info" | "error", text: string]> = {
   skipped: ["info", "Day skipped. The other days have been rearranged."],

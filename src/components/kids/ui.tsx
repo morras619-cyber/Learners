@@ -18,13 +18,13 @@ export const SOFT_SHADOW =
   "shadow-[0_1px_2px_rgba(16,91,86,0.08),0_10px_24px_-10px_rgba(16,91,86,0.30)]";
 
 /** The main action: Next, Start, Continue. Deep teal. */
-export const BTN_PRIMARY = `flex min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
+export const BTN_PRIMARY = `flex font-display min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
 /** "Check answer": green, with a tick. */
-export const BTN_CHECK = `flex min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
+export const BTN_CHECK = `flex font-display min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
 /** Finishing something well: "I've got it!". */
 export const BTN_DONE = BTN_PRIMARY;
 /** A quieter choice: log out, back to the list. */
-export const BTN_QUIET = `flex min-h-14 w-full items-center justify-center gap-2 rounded-[22px] bg-white px-4 text-xl font-bold text-brand-teal ring-1 ring-brand-teal/10 ${SOFT_SHADOW} ${PRESS}`;
+export const BTN_QUIET = `flex font-display min-h-14 w-full items-center justify-center gap-2 rounded-[22px] bg-white px-4 text-xl font-bold text-brand-teal ring-1 ring-brand-teal/10 ${SOFT_SHADOW} ${PRESS}`;
 
 const ACCENTS = {
   teal: "",
@@ -271,8 +271,11 @@ export function FinishCard({
   xpEarned,
   buddy,
   children,
+  confetti = true,
 }: {
   title: string;
+  /** Off after a day that did not go well yet (no celebration then). */
+  confetti?: boolean;
   /** The page's main heading, e.g. "You got 9 out of 10!". */
   heading?: string;
   lines: string[];
@@ -286,7 +289,7 @@ export function FinishCard({
       className={`relative mt-14 flex w-full flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
     >
       <div className="absolute -top-12 rounded-full bg-white p-1.5 shadow-md">{buddy}</div>
-      <Confetti />
+      {confetti && <Confetti />}
       <p className="text-brand-teal text-4xl font-black">{title}</p>
       {heading && <h1 className="text-2xl font-extrabold text-[#1b2540]">{heading}</h1>}
       {lines.map((l) => (
@@ -334,7 +337,7 @@ function Confetti() {
 // ---- The helper character ------------------------------------------------------------------
 
 /**
- * The Learners lion (founder, 11 December 2026): the app's mascot and the guide in the speech
+ * The Wraggies lion (founder, 11 December 2026): the app's mascot and the guide in the speech
  * bubble. A small local picture file; decorative, because the words beside it carry the meaning.
  * "head" is the head-and-shoulders crop without the thumbs-up (safe after any answer);
  * "full" is the whole lion for welcome screens.

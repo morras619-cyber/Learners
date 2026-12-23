@@ -9,7 +9,7 @@ import { requireParent } from "@/lib/session";
 import { deleteChildAction } from "../../actions";
 import { DeleteForm } from "./DeleteForm";
 
-export const metadata: Metadata = { title: "Delete child profile - Learners" };
+export const metadata: Metadata = { title: "Delete child profile - Wraggies" };
 
 async function ConfirmDelete({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();

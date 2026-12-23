@@ -221,6 +221,25 @@ export function ideasReviewSheet(
     for (const code of codes) out.push(`| ${r.words[code]!.en} | ${r.words[code]!.af} |`);
     out.push("");
   }
+  // Founder decision 271: the check-up questions flagged "askReason".
+  out.push(
+    '**Check-ups: "How did you choose your answer?"** (decision 271)',
+    "",
+    r.checkup.note,
+    "",
+    "| Question (skill, kind, form) | Choices (English) | Choices (Afrikaans) |",
+    "| --- | --- | --- |",
+  );
+  for (const i of r.checkup.items)
+    out.push(
+      `| ${i.skill}, ${i.category}, \`${i.generator}\` | ${i.choices.map((c) => r.words[c]!.en).join("<br>")} | ${i.choices.map((c) => r.words[c]!.af).join("<br>")} |`,
+    );
+  out.push(
+    "",
+    "- Not flagged after review: `of-whole` (FR6-OF) and `percent-equiv` (FR6-PERCENT): their wrong answers already show the mix-up, so a reason adds little and costs the child time.",
+    '- **Teacher review:** the reason "I\'m not sure." sits close to the check-up\'s existing "I\'m not sure yet" button. Is the difference clear to a Grade 6 child, or should one be reworded?',
+    "",
+  );
   out.push(MARK, "", "## 6. Messages", "", "| When | English | Afrikaans |", "| --- | --- | --- |");
   for (const [k, t] of Object.entries(content.messages)) out.push(`| ${k} | ${t.en} | ${t.af} |`);
   out.push(

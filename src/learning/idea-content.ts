@@ -18,6 +18,8 @@ export const CONTENT_STATUS = ["draft", "in_review", "approved", "retired"] as c
 const Screen = z.object({ text: Text, picture: IdeaPicture });
 const Explanation = z.object({ approach: Text, screens: z.array(Screen).min(3).max(5) });
 const REASON_CODES = Object.keys(REASON_IDEAS) as [ReasonCode, ...ReasonCode[]];
+/** A generous cap on flagged check-up questions, so "selective" stays selective. */
+const FLAGGED_ITEMS_MAX = 12;
 
 export const IdeaContent = z.object({
   status: z.enum(CONTENT_STATUS),
@@ -72,6 +74,32 @@ export const IdeaContent = z.object({
     skip: Text,
     words: z.record(z.enum(REASON_CODES), Text),
     forKind: z.record(z.string(), z.array(z.enum(REASON_CODES)).min(3).max(5)),
+    /**
+     * Founder decision 271: the check-up questions content flags "askReason", with the choices
+     * shown (3 to 5, always "I guessed" and "I'm not sure"). Flagged here, not in
+     * grade6_fractions.json, because that file belongs to the frozen diagnostic system.
+     */
+    checkup: z.object({
+      note: z.string().min(20),
+      items: z
+        .array(
+          z.object({
+            skill: z.string().min(1),
+            category: z.enum(["conceptual", "procedural", "application", "misconception_check"]),
+            generator: z.string().min(1),
+            askReason: z.literal(true),
+            choices: z
+              .array(z.enum(REASON_CODES))
+              .min(3)
+              .max(5)
+              .refine((c) => c.includes("guessed") && c.includes("not_sure"), {
+                message: 'Choices must include "guessed" and "not_sure".',
+              })
+              .refine((c) => new Set(c).size === c.length, { message: "A choice is repeated." }),
+          }),
+        )
+        .max(FLAGGED_ITEMS_MAX),
+    }),
   }),
   messages: z.record(z.string(), Text),
 });

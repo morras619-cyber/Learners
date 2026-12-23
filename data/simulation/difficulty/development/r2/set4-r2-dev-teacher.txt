@@ -1,0 +1,51 @@
+AGREE  T01 a EQ-001 expected: persistent got: persistent  
+AGREE  T01 a FLU-001 expected: likely got: likely  
+DIFFER T02 a PV-001 expected: likely got: no conclusion open: isolated-error 
+AGREE  T02 a MEAS-001 expected: likely got: likely  
+DIFFER T03 a DEC-001 expected: likely got: possible open: isolated-error 
+DIFFER T03 a OP-001 expected: likely got: possible open: isolated-error 
+AGREE  T04 b MEAS-001 expected: possible got: possible  
+DIFFER T05 b WP-001 expected: likely got: persistent  
+AGREE  T06 b DEC-001 expected: possible got: possible open: isolated-error 
+DIFFER T07 c LANG-001 expected: likely got: no conclusion open: WP-001,guessing-on-choices 
+DIFFER T07 c OP-001 expected: not supported got: no conclusion open: LANG-001,WP-001,guessing-on-choices 
+AGREE  T07 c EQ-001 expected: no conclusion got: no conclusion open: EQ-002,FLU-001,guessing-on-choices,LANG-001 
+DIFFER T08 c LANG-001 expected: likely got: no conclusion open: WP-001,guessing-on-choices 
+DIFFER T08 c WP-001 expected: not supported got: no conclusion open: LANG-001,FLU-001,guessing-on-choices 
+AGREE  T09 c WP-001 expected: likely got: likely  
+DIFFER T09 c LANG-001 expected: not supported got: no conclusion open: WP-001,guessing-on-choices 
+AGREE  T10 d EQ-001 expected: not supported got: not supported open: isolated-error 
+DIFFER T11 d MEAS-001 expected: not supported got: no conclusion open: isolated-error 
+AGREE  T12 e PV-001 expected: likely got: likely  
+AGREE  T12 e SUB-001 expected: no conclusion got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+AGREE  T13 e SUB-001 expected: likely got: likely  
+DIFFER T13 e PV-001 expected: not supported got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  T14 f FLU-001 expected: persistent got: persistent  
+AGREE  T15 f DEC-001 expected: possible got: possible open: isolated-error 
+AGREE  T16 g MEAS-001 expected: likely got: likely  
+AGREE  T17 g EQ-001 expected: persistent got: persistent  
+DIFFER T18 h PV-001 expected: resolved got: no conclusion open: isolated-error 
+DIFFER T19 h MEAS-001 expected: resolved got: likely  
+DIFFER T20 j PV-001 expected: likely got: no conclusion open: LANG-001,isolated-error 
+AGREE  T20 j SUB-001 expected: no conclusion got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+DIFFER T21 h EQ-001 expected: resolved got: likely  
+AGREE  T22 i CNT-001 expected: possible got: possible open: isolated-error 
+DIFFER T23 i WP-001 expected: possible got: likely  
+DIFFER T24 j EQ-001 expected: possible got: no conclusion open: isolated-error 
+
+--- scores (policy r2) ---
+readings scored 34 ; field teacherStage
+exact stage agreement 17/34 (50%)
+precision (likely/persistent) 10/13 (77%) ; recall 10/16 (63%)
+false-positive RATE, FP / (FP + TN) 3/18 (17%)
+false DISCOVERY proportion, FP / (TP + FP) = 1 - precision 3/13 (23%)
+appropriate uncertainty (expected open, reader open) 8/9 (89%)
+coverage: expected definite conclusions reached 13/25 (52%) ; readings with any definite conclusion 14/34 (41%)
+resolution 0/3 (0%) ; premature 'resolved' 0
+stillDeveloping matches 34/34 (100%) ; proposed questions above the child's grade 0
+efficiency: answers per case 4.8 ; 'possible' readings with an informative next question 5/6 (83%)
+efficiency (profile cases): adaptive reached the target n/a with n/a questions per case; fixed order n/a with n/a
+prerequisite reasoning: origin agreement n/a ; coexistence read as a gap 0 ; causal claims 0
+language contrasts: explanation and stage agreement n/a
+provisional engineering targets (internal, not validated effectiveness): precision>=95% BELOW; recall>=85% BELOW; FP rate<=5% BELOW; uncertainty>=95% BELOW
+by scenario: a 3/6; b 2/3; c 2/7; d 1/2; e 3/4; f 2/2; g 2/2; h 0/3; j 1/3; i 1/2

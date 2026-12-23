@@ -41,7 +41,17 @@ import { independence, type AnswerFacts, type Support } from "./independence";
  * src/diagnosis/evidence.ts), now on independent answers only.
  */
 export const BRAIN_RULES = {
-  changes: ["2026-12-08: first version (Stage 49b, spec section 4.6)"],
+  changes: [
+    "2026-12-08: first version (Stage 49b, spec section 4.6)",
+    "2026-12-20: MIF1.2 - a first try after teaching of the skill (a lesson, opened or " +
+      "finished, hints practice or a journey sitting earlier that South African day; help " +
+      "earlier in the same session) is 'after teaching' (immediate recall), never independent " +
+      "evidence (window: BRAIN_RULES.afterTeaching, a Wraggies policy); patterns also read " +
+      "answers whose only support is after teaching but are never cleared by them, mix-ups " +
+      "read only the wrong ones " +
+      "(founder approval, 20 December 2026; docs/standards/wraggies-pedagogical-framework.md " +
+      "section 6.5)",
+  ],
   /** Level 1 "Getting it": right on this many DIFFERENT questions, with or without help... */
   gettingIt: { differentRight: 3, days: 2 },
   /** Level 3 "Remembers it": a later check, with no teaching of the skill in between. */
@@ -53,6 +63,16 @@ export const BRAIN_RULES = {
   /** A pattern (not a slip): under half right of this many recent independent answers, over
    * 2+ days and 2+ kinds of question (spec 4.7 and 4.9). A likely mix-up is also a pattern. */
   pattern: { answers: 6, days: 2, kinds: 2, below: RULES.learningAtLeast },
+  /**
+   * MIF1.2: how long teaching of a skill makes later first tries "after teaching" (immediate
+   * recall). A Wraggies policy, not a research value: research separates performance straight
+   * after teaching from lasting learning but gives no cut-off (framework section 6.5). Teaching
+   * covers the rest of that South African day, and also anything within `withinHours` of it, so
+   * a lesson at 23:50 still covers an answer at 00:05. A night's sleep (more than 6 hours) and a
+   * new day make the next answers the child's own work again. Change here only with founder
+   * approval and a re-recorded freeze.
+   */
+  afterTeaching: { sameDay: true, withinHours: 6 },
 } as const;
 
 // ---------------------------------------------------------------------------------------
@@ -76,6 +96,8 @@ export type HistoryAnswer = {
   multipleChoice: boolean;
   hintBefore: boolean;
   exampleBefore: boolean;
+  /** The session the answer was given in (MIF1.2: help counts as teaching within it). */
+  sessionId?: string;
 };
 
 /** A try after help (49a): the same question again, a twin, or "Show me the answer". */
@@ -86,11 +108,18 @@ export type HistoryHelpTry = {
   questionKey: string;
   correct: boolean;
   gaveUp: boolean;
+  /** The session of the question the help was for. */
+  sessionId?: string;
 };
 
 /** A session: a lesson read, a practice, a check-up or a "show what you learnt". */
 export type HistorySession = {
-  kind: "lesson" | ActivityKind;
+  /**
+   * "journey": a guided teaching sitting (I3) that taught (a lesson, scene, example or help
+   * level; the loader leaves out sittings that only checked, such as memory checks). Its own
+   * answers are not read here.
+   */
+  kind: "lesson" | "journey" | ActivityKind;
   startedAt: Date;
   completedAt: Date | null;
 };
@@ -118,14 +147,58 @@ export function familiarFlags(
   return answers.map((a) => seen.some((s) => s.key === a.questionKey && s.at < a.at.getTime()));
 }
 
+/**
+ * MIF1.2: which first tries came AFTER TEACHING of this skill. Such an answer shows immediate
+ * recall, not that the child can do it alone: performance during or straight after teaching is
+ * an unreliable sign of lasting learning (Soderstrom & Bjork 2015). Teaching is:
+ *  - a lesson (opened, finished or not), hints practice or a journey sitting that taught: it
+ *    covers the window (BRAIN_RULES.afterTeaching: the rest of that South African day, and
+ *    anything within 6 hours) after its start, its finish and, for hints practice, each of its
+ *    answers, so a session resumed on a later day teaches that day too; in any session and on
+ *    any device;
+ *  - help after a wrong answer: it covers the same window, in that session only (it is help with
+ *    one question, triggered by a wrong answer, so a whole day would hide the right answers that
+ *    follow it). Without session ids it covers the window.
+ * The window is a Wraggies policy (the Brain already counts evidence in days), not a research
+ * value. Returns, for each answer in order, whether it came after teaching.
+ */
+export function afterTeachingFlags(
+  answers: readonly Pick<HistoryAnswer, "at" | "sessionId" | "activity">[],
+  h: Pick<SkillHistory, "sessions" | "helpTries">,
+): boolean[] {
+  // A teaching session can be resumed on a later day: its start, its finish and the child's
+  // answers inside hints practice all mark a day of teaching (review pass 2, finding 2).
+  const daylong = [
+    ...h.sessions
+      .filter((s) => s.kind === "lesson" || s.kind === "guided" || s.kind === "journey")
+      .flatMap((s) => (s.completedAt ? [s.startedAt, s.completedAt] : [s.startedAt])),
+    ...answers.filter((a) => a.activity === "guided").map((a) => a.at),
+  ];
+  const covers = (t: Date, a: Date) =>
+    t <= a &&
+    ((BRAIN_RULES.afterTeaching.sameDay && saDay(t) === saDay(a)) ||
+      a.getTime() - t.getTime() < BRAIN_RULES.afterTeaching.withinHours * 3600_000);
+  return answers.map(
+    (a) =>
+      daylong.some((t) => covers(t, a.at)) ||
+      // Help: the rest of that session, within the same window only (a session resumed days
+      // later is the child's own work again; review pass 2, finding 1). No session ids: the
+      // window alone.
+      h.helpTries.some(
+        (t) => covers(t.at, a.at) && (!t.sessionId || !a.sessionId || t.sessionId === a.sessionId),
+      ),
+  );
+}
+
 /** The one rule (src/learning/independence.ts), for a first try in the history. */
-export function answerIndependence(a: HistoryAnswer, familiar: boolean) {
+export function answerIndependence(a: HistoryAnswer, familiar: boolean, afterTeaching = false) {
   const facts: AnswerFacts = {
     attempt: "first",
     hintBefore: a.hintBefore,
     exampleBefore: a.exampleBefore,
     supportedActivity: a.activity === "guided",
     familiar,
+    afterTeaching,
   };
   return independence(facts);
 }
@@ -162,7 +235,9 @@ export function activity(h: SkillHistory): Activity {
     hintsOpened: h.answers.filter((a) => a.hintBefore).length,
     examplesWatched: h.answers.filter((a) => a.exampleBefore).length,
     lessonsRead: h.sessions.filter((s) => s.kind === "lesson" && s.completedAt).length,
-    sessionsFinished: h.sessions.filter((s) => s.kind !== "lesson" && s.completedAt).length,
+    sessionsFinished: h.sessions.filter(
+      (s) => s.kind !== "lesson" && s.kind !== "journey" && s.completedAt,
+    ).length,
     days: new Set(times.map(saDay)).size,
     lastActive: last,
   };
@@ -172,8 +247,8 @@ export function activity(h: SkillHistory): Activity {
 // Layer 2: EVIDENCE (what the answers show)
 
 export type Evidence = {
-  /** First tries with no help on questions new to the child: the only answers that can show
-   * "can do it alone", "remembers it" or a weakness. */
+  /** First tries with no help, not straight after teaching, on questions new to the child: the
+   * only answers that can show "can do it alone" or "remembers it". */
   independent: SkillEvidence;
   /** Everything else: kept (it shows learning), never counted towards levels 2-3. */
   supported: {
@@ -182,17 +257,56 @@ export type Evidence = {
     /** How many answers had each kind of support (an answer can have more than one). */
     because: Partial<Record<Support, number>>;
   };
-  /** Mix-ups seen in independent answers that meet the "likely" rule (or were grown out of). */
+  /**
+   * MIF1.2: the answers a PATTERN or mix-up is read from: independent answers and answers whose
+   * only support is "after teaching". Straight after teaching, a right answer cannot show the
+   * child can do it alone, but it still argues against a general weakness (it is never used to
+   * resolve a mix-up: see `mixUps`). Levels 2-3 read `independent` only.
+   */
+  forPatterns: SkillEvidence;
+  /** First tries whose only support was "after teaching" (immediate recall). */
+  onlyAfterTeaching: number;
+  /**
+   * Mix-ups that meet the "likely" rule (or were grown out of), read from independent answers and
+   * WRONG answers straight after teaching. Right answers straight after teaching never count
+   * towards growing out of a mix-up.
+   */
   mixUps: MisconceptionFinding[];
 };
 
 type Classified = { answer: HistoryAnswer; independent: boolean; support: Support[] };
 
 function classify(h: SkillHistory, familiar: readonly boolean[]): Classified[] {
+  const taught = afterTeachingFlags(h.answers, h);
   return h.answers.map((answer, i) => {
-    const r = answerIndependence(answer, familiar[i] ?? false);
+    const r = answerIndependence(answer, familiar[i] ?? false, taught[i]);
     return { answer, independent: r.independent, support: r.support };
   });
+}
+
+/** How one answer may be used as evidence: the ONE classification (MIF1.2). */
+export type AnswerUse =
+  /** The child's own first try at a new question, not straight after teaching. */
+  | "independent"
+  /** Only support: straight after teaching (immediate recall). Patterns and mix-ups read the
+   * wrong ones; never "Can do it alone". */
+  | "after_teaching"
+  /** Any other support (hint, example, help, familiar, hints practice). */
+  | "supported";
+
+/**
+ * The Brain's classification of each answer, in the order given, for any other reader of the
+ * same answers (the check-up report), so no second assessment rule exists (founder, 20 December
+ * 2026: the parent check-up report and the learning page use the same classification).
+ */
+export function classifyAnswers(h: SkillHistory, familiar: readonly boolean[]): AnswerUse[] {
+  return classify(h, familiar).map((c) =>
+    c.independent
+      ? "independent"
+      : c.support.length === 1 && c.support[0] === "after_teaching"
+        ? "after_teaching"
+        : "supported",
+  );
 }
 
 function asEvidenceAttempt(a: HistoryAnswer): EvidenceAttempt {
@@ -212,6 +326,16 @@ function asEvidenceAttempt(a: HistoryAnswer): EvidenceAttempt {
 function evidenceFrom(classified: readonly Classified[], helpTries: readonly HistoryHelpTry[]) {
   const ind = classified.filter((c) => c.independent).map((c) => asEvidenceAttempt(c.answer));
   const sup = classified.filter((c) => !c.independent);
+  const recall = sup.filter((c) => c.support.length === 1 && c.support[0] === "after_teaching");
+  const forPatterns = classified
+    .filter((c) => c.independent || recall.includes(c))
+    .map((c) => asEvidenceAttempt(c.answer));
+  // Mix-ups: a wrong answer straight after teaching still counts (the mix-up survived the
+  // teaching), but a RIGHT answer straight after teaching never counts towards growing out of
+  // it: supported success must not resolve an underlying difficulty (founder, 20 December 2026).
+  const mixUpEvidence = classified
+    .filter((c) => c.independent || (recall.includes(c) && !c.answer.correct))
+    .map((c) => asEvidenceAttempt(c.answer));
   const because: Partial<Record<Support, number>> = {};
   for (const c of sup) for (const s of c.support) because[s] = (because[s] ?? 0) + 1;
   const tries = helpTries.filter((t) => !t.gaveUp);
@@ -225,7 +349,9 @@ function evidenceFrom(classified: readonly Classified[], helpTries: readonly His
       right: sup.filter((c) => c.answer.correct).length + tries.filter((t) => t.correct).length,
       because,
     },
-    mixUps: misconceptionFindings(ind).filter((f) => f.status !== "possible"),
+    forPatterns: skillEvidence(forPatterns),
+    onlyAfterTeaching: recall.length,
+    mixUps: misconceptionFindings(mixUpEvidence).filter((f) => f.status !== "possible"),
   } satisfies Evidence;
 }
 
@@ -306,18 +432,18 @@ function canDoAlone(ev: Evidence) {
 }
 
 function patternOf(ev: Evidence): Pattern {
-  const i = ev.independent;
+  const i = ev.forPatterns;
   const r = BRAIN_RULES.pattern;
   if (ev.mixUps.some((m) => m.status === "likely")) return "pattern";
-  if (
-    i.answers >= r.answers &&
-    i.days >= r.days &&
-    i.categories >= r.kinds &&
-    i.recentShare !== null &&
-    i.recentShare < r.below
-  ) {
-    return "pattern";
-  }
+  const shows = (e: SkillEvidence) =>
+    e.answers >= r.answers &&
+    e.days >= r.days &&
+    e.categories >= r.kinds &&
+    e.recentShare !== null &&
+    e.recentShare < r.below;
+  // MIF1.2: answers straight after teaching may show a pattern, but right ones there never
+  // clear a pattern the child's own answers show (supported success never resolves it).
+  if (shows(i) || shows(ev.independent)) return "pattern";
   const recentWrong = i.recentShare !== null && i.recentShare < 1;
   return recentWrong ? "slips" : "none";
 }
@@ -331,10 +457,13 @@ function sureOf(i: SkillEvidence): HowSure {
 const DAY_MS = 24 * 3600_000;
 const endOfDay = (day: string) => new Date(Date.parse(day) + DAY_MS - 2 * 3600_000 - 1);
 
-/** Teaching that resets the clock for "remembers it": a lesson, hints practice, or help. */
-function teachingTimes(h: SkillHistory): Date[] {
+/** Teaching that resets the clock for "remembers it": a lesson, hints practice, a teaching
+ * journey sitting, or help. */
+function teachingTimes(h: Pick<SkillHistory, "sessions" | "helpTries">): Date[] {
   return [
-    ...h.sessions.filter((s) => s.kind === "lesson" || s.kind === "guided").map((s) => s.startedAt),
+    ...h.sessions
+      .filter((s) => s.kind === "lesson" || s.kind === "guided" || s.kind === "journey")
+      .flatMap((s) => (s.completedAt ? [s.startedAt, s.completedAt] : [s.startedAt])),
     ...h.helpTries.map((t) => t.at),
   ];
 }

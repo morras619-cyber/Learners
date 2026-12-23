@@ -1,0 +1,1354 @@
+{
+  "catalogueVersion": "MIF2-catalogue-D2-1",
+  "concept": "Decimal fractions, Grade 6 (demonstration D2)",
+  "status": "draft",
+  "verification": "ai-drafted-not-teacher-reviewed",
+  "note": "Founder approval, 21 December 2026 (framework section 10.14). The evidence decides how many difficulties this concept has: seven are registered here; others were investigated and are listed under notRegistered or observationsNotDifficulties with the reason. Nothing here is read by the app, imported into a database or shown to anyone. DEC-001 and DEC-002 are the frozen r2 difficulties of the same IDs (unchanged); this catalogue adds to them. Almost all the research uses the decimal point and comes from Australia, the USA, Israel, France, Belgium or Greece; no reachable South African study of learners' decimal misconceptions was found. Several sources were confirmed to exist (publisher record) but not read: entries resting on them say so and are on the library-check list. No teacher has reviewed anything here. Questions marked 'draft' are new and have not passed any validation check.",
+  "grade": 6,
+  "curriculum": [
+    {
+      "what": "Grade 6 decimal fractions (Term 2, weeks 8-9; CAPS 10 hours, ATP 12 hours)",
+      "ref": "ATP Grade 6 (2023/24) p.2; CAPS IP 2011 p.17, p.252",
+      "quote": "Count forwards and backwards in decimal fractions to at least two decimal places; Compare and order decimal fractions to at least two decimal places; Place value of digits to at least two decimal places; Addition and subtraction of decimal fractions of at least two decimal places; Multiply decimal fractions by 10 and 100; Solve problems in context involving decimal fractions"
+    },
+    {
+      "what": "Scope limit on equivalence",
+      "ref": "CAPS IP 2011 p.252",
+      "quote": "Learners are not expected to be able to convert all common fraction into its decimal fraction form, merely to see the relationship between tenths and hundredths"
+    },
+    {
+      "what": "Not in Grade 6",
+      "ref": "ATP Grade 6 (2023/24) p.2; register D-21",
+      "quote": "The ATP lists only multiplying by 10 and 100 for Grade 6; rounding and multiplying or dividing decimals by whole numbers are Grade 7 (ATP Grade 7 p.1). CAPS IP p.261 (Grade 6 Term 3, mass, 'decimal fractions up to 2 decimal places') uses multiplying and dividing by 1 000 for conversions: open question 261."
+    },
+    {
+      "what": "Afrikaans terms (KABV IF)",
+      "ref": "KABV Wiskunde IF pp.18, 231",
+      "quote": "Desimale breuke; Herkenning, ordening en plekwaarde van desimale breuke; tot minstens twee desimale plekke; Plekwaarde van syfers; Vermenigvuldig desimale breuke met 10 en 100; tiendes en honderdstes"
+    },
+    {
+      "what": "Number lines for decimals in Grade 6",
+      "ref": "CAPS IP 2011 p.292",
+      "quote": "Indicate the position of the numbers 0,1; [fractions] ... on a number line"
+    },
+    {
+      "what": "Percentages (term differs)",
+      "ref": "CAPS IP 2011 p.267 (Term 3); ATP Grade 6 (2023/24) p.2 (Term 2, weeks 5-7)",
+      "quote": "convert any decimal fraction in tenths or hundredths into a percentage (CAPS); CAPS and ATP disagree on the term (open question 261)"
+    }
+  ],
+  "crossCuttingEvidence": [
+    "Comparison items should come in types that separate the explanations: pairs where the longer decimal is smaller (0,5 v 0,25), pairs where it is larger (0,45 v 0,3), zero items (0,05 v 0,5), equal values (0,5 v 0,50). Each pattern is judged across several items of each type on more than one occasion, never from one answer (after the Melbourne decimal comparison work; primary sources not read).",
+    "Passing comparison items is not the same as understanding: learners can get every comparison right by a rule (padding with zeros) and still be unable to place a decimal on a number line. A comparison score alone must never count as 'understood'.",
+    "Comparing decimals needs learners to inhibit 'more digits means larger' even when they understand (Roell et al. 2017, full text): under time pressure an understanding learner can still slip."
+  ],
+  "difficulties": [
+    {
+      "id": "DEC-001",
+      "r2": "DEC-001",
+      "title": {
+        "en": "Longer is larger (the digits after the comma read as a whole number)",
+        "af": "Langer is groter (die syfers ná die komma as 'n heelgetal gelees)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "research-supported",
+      "scope": "universal",
+      "scopeNote": "Reported in many countries, with the decimal point and the decimal comma (France, Belgium).",
+      "curriculumObjectives": ["G6-T2-06-02", "G6-T2-06-03"],
+      "underlying": "The learner reads the digits after the comma as a whole number, so the decimal with more digits, or a bigger digit string, looks larger.",
+      "responsePatterns": [
+        {
+          "question": "Which is bigger: 0,25 or 0,5?",
+          "typicalAnswer": "0,25"
+        },
+        {
+          "question": "Which is bigger: 4,63 or 4,8?",
+          "typicalAnswer": "4,63"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "DEC-002",
+          "kind": "conceptual",
+          "explanation": "the opposite rule (shorter is larger): a single pair can fit either",
+          "separatedBy": ["k2-dec-pair-longer-larger"]
+        },
+        {
+          "key": "column-overflow",
+          "kind": "conceptual",
+          "explanation": "reads 0,25 as '25 tenths'; gives the same comparison answers but also writes 12 hundredths as 0,012 (see DEC-006)",
+          "separatedBy": ["k2-dec-write-12-hundredths"]
+        },
+        {
+          "key": "inhibition",
+          "kind": "task",
+          "explanation": "understands, but slips under time pressure (Roell et al. 2017)",
+          "separatedBy": ["k2-dec-grid-compare"]
+        },
+        {
+          "key": "guessing-on-choices",
+          "kind": "task",
+          "explanation": "a guess on a two-way choice",
+          "separatedBy": ["k2-dec-grid-compare"]
+        },
+        {
+          "key": "overcorrection-to-longer",
+          "kind": "teaching",
+          "explanation": "was taught that shorter is not larger and now picks the longer decimal (seen in one published learner after help)",
+          "separatedBy": [],
+          "separatedHow": "Appears only after teaching about shorter-is-larger: read the learner's teaching history and compare answers before and after that teaching, not a single item."
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "why": "whole-number place value"
+        },
+        {
+          "id": "FR-001",
+          "why": "tenths and hundredths as parts of one whole"
+        }
+      ],
+      "language": {
+        "en": "Reading 0,25 as 'nought comma twenty-five' may support the whole-number reading; 'twenty-five hundredths' names the size.",
+        "af": "'nul komma vyf-en-twintig' against 'vyf-en-twintig honderdstes': the same contrast.",
+        "evidence": "One US study found that learners who used place-value labels ('five tenths') understood decimal size better, and those who used whole-number labels worse (Malone et al. 2017, full text: correlational, English, at-risk Grade 4). It does not show that labels cause understanding. Nothing found for Afrikaans."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-pair-longer-smaller",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,25 or 0,5?",
+          "af": "Watter een is groter: 0,25 of 0,5?",
+          "answer": "0,5",
+          "purpose": "diagnostic",
+          "r2Probe": "dec-pair-longer-smaller",
+          "predicts": {
+            "DEC-001": "0,25",
+            "DEC-002": "0,5",
+            "column-overflow": "0,25",
+            "inhibition": "any",
+            "guessing-on-choices": "any",
+            "DEC-005": "0,5",
+            "DEC-006": "0,5",
+            "DEC-003": "0,5",
+            "DEC-007": "0,5",
+            "overcorrection-to-longer": "any"
+          }
+        },
+        {
+          "id": "k2-dec-pair-longer-smaller-b",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,4 or 0,36?",
+          "af": "Watter een is groter: 0,4 of 0,36?",
+          "answer": "0,4",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "K4.2 finding 1 (founder approved, 22 December 2026): 0,5 is known as 'a half', so some whole-number readers answer 0,25 v 0,5 right; this pair has no familiar benchmark.",
+          "predicts": {
+            "DEC-001": "0,36",
+            "DEC-002": "0,4",
+            "column-overflow": "0,36",
+            "inhibition": "any",
+            "guessing-on-choices": "any",
+            "overcorrection-to-longer": "0,36"
+          }
+        },
+        {
+          "id": "k2-dec-pair-longer-larger",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,3 or 0,45?",
+          "af": "Watter een is groter: 0,3 of 0,45?",
+          "answer": "0,45",
+          "purpose": "distinguishing",
+          "r2Probe": "dec-pair-longer-larger",
+          "predicts": {
+            "DEC-001": "0,45",
+            "DEC-002": "0,3",
+            "column-overflow": "0,45",
+            "inhibition": "0,45",
+            "guessing-on-choices": "any",
+            "overcorrection-to-longer": "any",
+            "tie-shorter": "0,45"
+          }
+        },
+        {
+          "id": "k2-dec-grid-compare",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Two grids of 100 squares.) Shade 0,5 on the first grid and 0,25 on the second. Which shows more?",
+          "af": "(Twee roosters met 100 blokkies.) Kleur 0,5 op die eerste rooster en 0,25 op die tweede in. Watter een wys meer?",
+          "answer": "50 squares and 25 squares; 0,5 shows more",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "untimed, no symbol comparison needed",
+          "predicts": {
+            "DEC-001": "wrong",
+            "DEC-002": "50 and 25; 0,5",
+            "column-overflow": "wrong",
+            "inhibition": "50 and 25; 0,5",
+            "guessing-on-choices": "50 and 25; 0,5",
+            "overcorrection-to-longer": "any"
+          },
+          "accept": ["50 and 25; 0,5", "50 and 25; 0.5"]
+        },
+        {
+          "id": "k2-dec-write-12-hundredths",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "Write 12 hundredths as a decimal fraction.",
+          "af": "Skryf 12 honderdstes as 'n desimale breuk.",
+          "answer": "0,12",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "CAPS IP p.252 names 0,012 as a possible error",
+          "predicts": {
+            "DEC-001": "0,12",
+            "DEC-002": "any",
+            "column-overflow": "0,012",
+            "inhibition": "0,12",
+            "guessing-on-choices": "0,12",
+            "overcorrection-to-longer": "any"
+          },
+          "accept": ["0,12", "0.12"]
+        },
+        {
+          "id": "k2-dec-order-four",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Put these in order from smallest to biggest: 0,3   0,45   0,08   0,6",
+          "af": "Rangskik van kleinste tot grootste: 0,3   0,45   0,08   0,6",
+          "answer": "0,08; 0,3; 0,45; 0,6",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "K4.2 finding 6 (founder approved, 22 December 2026): a published learner was right on every pair but ordered a set by whole-number rules.",
+          "predicts": {
+            "DEC-001": "0,3; 0,6; 0,08; 0,45",
+            "DEC-002": "0,08; 0,45; 0,3; 0,6",
+            "column-overflow": "0,3; 0,6; 0,08; 0,45",
+            "inhibition": "0,08; 0,3; 0,45; 0,6",
+            "guessing-on-choices": "any",
+            "overcorrection-to-longer": "0,3; 0,6; 0,08; 0,45"
+          },
+          "accept": ["0,08; 0,3; 0,45; 0,6", "0.08; 0.3; 0.45; 0.6"]
+        }
+      ],
+      "strengthens": [
+        "The same choice on pairs where the longer decimal is smaller, on different days, in symbols and on grids or number lines, without help.",
+        "Explanations like '25 is bigger than 5'."
+      ],
+      "weakens": [
+        "Right answers on grids and number lines while wrong only on quick symbol comparisons (points to inhibition).",
+        "No consistent pattern across item types (points to guessing)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Decimals as parts of the same whole: tenths and hundredths grids; compare by place value, not length.",
+          "basis": "r2 DEC-001-T1; MIF3 D2 lesson LESSON-DEC-001-A (hundredths grid)",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Money: R0,50 and R0,25 as 50c and 25c, then back to the bare decimals 0,5 and 0,25.",
+          "basis": "Replaces a decimal number line: where number lines for decimals are placed in the curriculum is unresolved (open question 255).",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New pairs of the type 'longer is smaller', in a format not used in teaching (a hundredths grid or money if the number line was taught), on a later day, with no help. Include pairs where the longer decimal is larger and where it is smaller, so a flip to the opposite rule is seen.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Use size in context: 'Which is longer: 0,8 m or 0,75 m?' and order three measurements.",
+          "validation": "proposed-not-tested",
+          "note": "Length with decimals is Term 3 in both CAPS (p.272) and the ATP (p.3): use after Term 3, or with money."
+        }
+      },
+      "sources": [
+        {
+          "citation": "Resnick, L. B., Nesher, P., Leonard, F., Magone, M., Omanson, S., & Peled, I. (1989). Conceptual bases of arithmetic errors: The case of decimal fractions. Journal for Research in Mathematics Education, 20(1), 8-27.",
+          "doi": "10.5951/jresematheduc.20.1.0008",
+          "access": "abstract",
+          "participants": "Grades 4-6, USA, France and Israel",
+          "findingsRead": "Major categories of errors appear consistently as children learn decimal fractions: whole-number errors from applying rules for multidigit integers, and fraction errors.",
+          "limitations": "older study; decimal point in the USA and Israel"
+        },
+        {
+          "citation": "Roell, M., Viarouge, A., Houdé, O., & Borst, G. (2017). Inhibitory control and decimal number comparison in school-aged children. PLoS ONE, 12(11), e0188276.",
+          "doi": "10.1371/journal.pone.0188276",
+          "access": "full-text",
+          "participants": "French Grade 7 learners",
+          "findingsRead": "Comparing pairs such as 1.45 and 1.5 requires inhibiting the rule 'more digits means larger', and partly the physical length of the number.",
+          "limitations": "Grade 7; stimuli used the decimal point"
+        },
+        {
+          "citation": "Malone, A. S., Loehr, A. M., & Fuchs, L. S. (2017). The role of domain-general cognitive abilities and decimal labels in at-risk fourth-grade students' decimal magnitude understanding. Learning and Individual Differences, 58, 90-96.",
+          "doi": "10.1016/j.lindif.2017.05.007",
+          "access": "full-text",
+          "participants": "127 at-risk US Grade 4 learners",
+          "findingsRead": "Place-value labels correlated positively with decimal magnitude understanding; whole-number labels negatively.",
+          "limitations": "correlational; English only; Grade 4"
+        },
+        {
+          "citation": "Pierce, R., Steinle, V., Stacey, K., & Widjaja, W. (2008). Understanding decimal numbers: A foundation for correct calculations. International Journal of Nursing Education Scholarship, 5(1).",
+          "doi": "10.2202/1548-923x.1439",
+          "access": "abstract",
+          "participants": "nursing students (adults)",
+          "findingsRead": "A diagnostic instrument identified students with inadequate understanding of decimals; a remedial intervention gave significant improvement on a delayed post-test.",
+          "limitations": "adults"
+        },
+        {
+          "citation": "Durkin, K., & Rittle-Johnson, B. (2015). Diagnosing misconceptions: Revealing changing decimal fraction knowledge. Learning and Instruction, 37, 21-29.",
+          "doi": "10.1016/j.learninstruc.2014.08.003",
+          "access": "second-hand",
+          "participants": "US Grades 4-5, longitudinal (as reported by Roell et al. 2017)",
+          "findingsRead": "As reported by Roell et al. 2017: 'more digits means larger' was among the most common misconceptions and decreased over time.",
+          "limitations": "second-hand only"
+        }
+      ],
+      "limitations": [
+        "Almost all evidence uses the decimal point.",
+        "No South African prevalence found.",
+        "K4.2: 0,5 is a familiar benchmark (a half); published learners who read decimals as whole numbers still got 0,25 v 0,5 right. Use 0,4 v 0,36 alongside it."
+      ],
+      "doNotInfer": [
+        "One wrong comparison never establishes this difficulty: it is a two-way choice.",
+        "A right answer on a pair where the longer decimal is larger fits every explanation."
+      ]
+    },
+    {
+      "id": "DEC-002",
+      "r2": "DEC-002",
+      "title": {
+        "en": "Shorter is larger (more digits seen as smaller pieces)",
+        "af": "Korter is groter (meer syfers as kleiner stukke gesien)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "research-supported",
+      "scope": "universal",
+      "scopeNote": "Reported in several countries. One study found that pre-service teachers often did not know this misconception exists (Stacey et al. 2001, publisher record only), a reason to show it to teacher reviewers.",
+      "curriculumObjectives": ["G6-T2-06-02", "G6-T2-06-03"],
+      "underlying": "The learner reasons that more decimal places means smaller pieces, so the shorter decimal is larger. Research describes subgroups (thinking of 0,3 like 1/3; treating decimals as below zero) that we could not verify first-hand.",
+      "responsePatterns": [
+        {
+          "question": "Which is bigger: 0,3 or 0,45?",
+          "typicalAnswer": "0,3"
+        },
+        {
+          "question": "Which is bigger: 4,4 or 4,45?",
+          "typicalAnswer": "4,4"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "DEC-001",
+          "kind": "conceptual",
+          "explanation": "the opposite rule (longer is larger)",
+          "separatedBy": ["k2-dec-pair-longer-smaller"]
+        },
+        {
+          "key": "reciprocal",
+          "kind": "conceptual",
+          "explanation": "reads 0,3 like 1/3 (so 0,3 > 0,4 too); a subgroup reported in the literature, not verified",
+          "separatedBy": ["k2-dec-equal-length", "k2-dec-picture-1-3"]
+        },
+        {
+          "key": "overcorrection",
+          "kind": "teaching",
+          "explanation": "was taught 'longer is not always larger' and now picks the shorter (hypothesis; relevant to how the app teaches DEC-001)",
+          "separatedBy": [],
+          "separatedHow": "from the learner's teaching history: answers before and after DEC-001 teaching"
+        },
+        {
+          "key": "guessing-on-choices",
+          "kind": "task",
+          "explanation": "a guess on a two-way choice",
+          "separatedBy": [],
+          "separatedHow": "a guess does not repeat across several 'shorter is smaller' pairs on different days"
+        },
+        {
+          "key": "tie-shorter",
+          "kind": "conceptual",
+          "explanation": "compares the first digit after the comma and picks the shorter decimal only when those digits tie: fails 4,4 v 4,45 but passes 0,3 v 0,45",
+          "separatedBy": ["k2-dec-pair-longer-larger"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "FR-001",
+          "why": "fraction size: tenths and hundredths of one whole"
+        }
+      ],
+      "language": {
+        "en": "None specific found.",
+        "af": "None specific found.",
+        "evidence": "None found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-pair-longer-larger-b",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 4,4 or 4,45?",
+          "af": "Watter een is groter: 4,4 of 4,45?",
+          "answer": "4,45",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "DEC-002": "4,4",
+            "DEC-001": "4,45",
+            "reciprocal": "any",
+            "overcorrection": "4,4",
+            "guessing-on-choices": "any",
+            "tie-shorter": "4,4"
+          }
+        },
+        {
+          "id": "k2-dec-equal-length",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,3 or 0,4?",
+          "af": "Watter een is groter: 0,3 of 0,4?",
+          "answer": "0,4",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "equal-length pair: separates reciprocal thinking from shorter-is-larger. Two options: a guess is right half the time.",
+          "predicts": {
+            "DEC-002": "0,4",
+            "DEC-001": "0,4",
+            "reciprocal": "0,3",
+            "overcorrection": "0,4",
+            "guessing-on-choices": "any",
+            "tie-shorter": "0,4"
+          }
+        },
+        {
+          "id": "k2-dec-grid-compare-2",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Two grids of 100 squares.) Shade 0,3 on the first grid and 0,45 on the second. Which shows more?",
+          "af": "(Twee roosters met 100 blokkies.) Kleur 0,3 op die eerste rooster en 0,45 op die tweede in. Watter een wys meer?",
+          "answer": "30 squares and 45 squares; 0,45 shows more",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-002": "any (may shade correctly)",
+            "DEC-001": "30 and 45; 0,45",
+            "reciprocal": "wrong",
+            "overcorrection": "any",
+            "guessing-on-choices": "30 and 45; 0,45",
+            "tie-shorter": "30 and 45 squares; 0,45"
+          },
+          "basis": "Nothing shows that a shorter-is-larger learner shades wrongly: teacher review.",
+          "accept": ["30 and 45; 0,45", "30 and 45; 0.45"]
+        },
+        {
+          "id": "k2-dec-picture-1-3",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which picture shows 1,3? (A: 1 whole and 3 tenths of a whole. B: 1 whole and one third of a whole. C: 1 whole and 3 hundredths of a whole.)",
+          "af": "Watter prent wys 1,3? (A: 1 heel en 3 tiendes van 'n heel. B: 1 heel en een derde van 'n heel. C: 1 heel en 3 honderdstes van 'n heel.)",
+          "answer": "A",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "K4.2 finding 5 (founder approved, 22 December 2026): published learners drew 1,3 as one and a third while comparing decimals correctly; a symbol-only comparison cannot show this.",
+          "predicts": {
+            "DEC-002": "A or B",
+            "DEC-001": "A",
+            "reciprocal": "B",
+            "overcorrection": "A",
+            "guessing-on-choices": "any",
+            "tie-shorter": "A"
+          }
+        }
+      ],
+      "strengthens": [
+        "Choosing the shorter decimal on pairs where it is smaller, on different days and formats, without help."
+      ],
+      "weakens": [
+        "Right answers on grids.",
+        "A pattern that appears only straight after DEC-001 teaching (points to overcorrection)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Tenths and hundredths grids: 0,3 is 30 hundredths, so compare 30 and 45 hundredths.",
+          "basis": "r2 DEC-001-T1 (shared underlying difficulty); MIF3 LESSON-DEC-001-A",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Incorrect worked examples: two made-up learners compare decimals, one with 'longer is larger' and one with 'shorter is larger'; the learner explains what each did wrong.",
+          "basis": "Durkin & Rittle-Johnson 2015 compared incorrect and correct examples for decimals (publisher record; findings not read here). The number-line zoom was removed: placement unresolved (open question 255).",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New pairs where the shorter decimal is smaller, in a new format, on a later day, with no help. Include pairs where the longer decimal is larger and where it is smaller, so a flip to the opposite rule is seen.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Order three measurements in context: 0,4 kg; 0,45 kg; 0,5 kg (shorter-is-larger gives 0,45 < 0,4 < 0,5).",
+          "validation": "proposed-not-tested",
+          "note": "Mass with decimals is Term 3 in CAPS (p.261) and Term 4 in the ATP (p.5): use after that term, or with money."
+        }
+      },
+      "sources": [
+        {
+          "citation": "Resnick, L. B., et al. (1989). Journal for Research in Mathematics Education, 20(1), 8-27.",
+          "doi": "10.5951/jresematheduc.20.1.0008",
+          "access": "abstract",
+          "participants": "Grades 4-6, USA, France and Israel",
+          "findingsRead": "Error categories include 'fraction errors' as well as whole-number errors.",
+          "limitations": "older study"
+        },
+        {
+          "citation": "Moloney, K., & Stacey, K. (1997). Changes with age in students' conceptions of decimal notation. Mathematics Education Research Journal, 9(1), 25-38.",
+          "doi": "10.1007/BF03217300",
+          "access": "publisher-record",
+          "participants": "Australia, Grades 3-10 (record)",
+          "findingsRead": null,
+          "limitations": "not read"
+        },
+        {
+          "citation": "Stacey, K., Helme, S., Steinle, V., Baturo, A., Irwin, K., & Bana, J. (2001). Preservice teachers' knowledge of difficulties in decimal numeration. Journal of Mathematics Teacher Education, 4(3), 205-225.",
+          "doi": "10.1023/A:1011463205491",
+          "access": "publisher-record",
+          "participants": "pre-service teachers",
+          "findingsRead": null,
+          "limitations": "not read"
+        }
+      ],
+      "limitations": [
+        "The subgroups (reciprocal and negative thinking) come from work we could not read.",
+        "Teaching DEC-001 may create DEC-002 (overcorrection): an untested hypothesis that matters for the app's own teaching.",
+        "K4.2: overcorrection runs both ways: help with one rule flipped a published learner to the opposite rule. Every independent check after teaching either rule includes pairs in both directions."
+      ],
+      "doNotInfer": [
+        "One wrong comparison never establishes this difficulty.",
+        "A right answer on 0,3 v 0,45 does not clear this difficulty: use a pair whose first digits tie (4,4 v 4,45). The two pairs are not interchangeable (K4.2)."
+      ]
+    },
+    {
+      "id": "DEC-003",
+      "r2": null,
+      "title": {
+        "en": "Zeros in decimals ignored or misplaced",
+        "af": "Nulle in desimale breuke geïgnoreer of verkeerd geplaas"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Zero items are part of the published comparison tests, but no source was read first-hand: experimental until the library check (open question 256).",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G6-T2-06-02", "G6-T2-06-03"],
+      "underlying": "Two behaviours that research shows can come apart: (a) a zero straight after the comma treated as unimportant, as leading zeros are in whole numbers (007 = 7), or zero not used to hold a place; (b) a trailing zero thought to change the value (0,50 seen as bigger than 0,5). Read them separately.",
+      "responsePatterns": [
+        {
+          "question": "Which is bigger: 0,05 or 0,5?",
+          "typicalAnswer": "the same"
+        },
+        {
+          "question": "Write 3 hundredths as a decimal.",
+          "typicalAnswer": "0,3"
+        },
+        {
+          "question": "Is 0,50 the same as 0,5?",
+          "typicalAnswer": "no, 0,50 is bigger"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "DEC-001",
+          "kind": "conceptual",
+          "explanation": "reading the digits after the comma as whole numbers can give 'the same' for 0,05 and 0,5, and may give '0,50 is bigger'; published learners showed both with and without zero errors",
+          "separatedBy": ["k2-dec-pair-longer-smaller"]
+        },
+        {
+          "key": "placeholder",
+          "kind": "missing-prerequisite",
+          "explanation": "zero as a placeholder not secure in whole numbers either (writes 46 or 406 for four thousand and six; 40006 would instead be the written-as-said error PV-003)",
+          "separatedBy": ["k2-dec-whole-zero"]
+        },
+        {
+          "key": "slip",
+          "kind": "isolated-error",
+          "explanation": "a reading or writing slip",
+          "separatedBy": ["k2-dec-zero-compare"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "why": "place value in whole numbers, including zero as a placeholder (link to D1)"
+        }
+      ],
+      "language": {
+        "en": "None specific found.",
+        "af": "None specific found.",
+        "evidence": "None. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-zero-compare",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,05 or 0,5? Or are they the same?",
+          "af": "Watter een is groter: 0,05 of 0,5? Of is hulle dieselfde?",
+          "answer": "0,5",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "DEC-003": "the same",
+            "DEC-001": "the same or 0,05",
+            "slip": "0,5",
+            "DEC-007": "0,5",
+            "placeholder": "any"
+          },
+          "basis": "Reading the digits after the comma as a whole number also gives 'the same' (05 = 5): this question does not separate DEC-003 from DEC-001; the non-zero pair k2-dec-pair-longer-smaller does."
+        },
+        {
+          "id": "k2-dec-write-3-hundredths",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "Write 3 hundredths as a decimal fraction.",
+          "af": "Skryf 3 honderdstes as 'n desimale breuk.",
+          "answer": "0,03",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "DEC-003": "0,3",
+            "DEC-001": "0,03",
+            "slip": "any",
+            "placeholder": "any"
+          },
+          "accept": ["0,03", "0.03"]
+        },
+        {
+          "id": "k2-dec-whole-zero",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Write the number: four thousand and six.",
+          "af": "Skryf die getal: vier duisend en ses.",
+          "answer": "4006",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-003": "4006",
+            "DEC-001": "4006",
+            "slip": "4006",
+            "placeholder": "46 or 406"
+          },
+          "accept": ["4006", "4 006"]
+        },
+        {
+          "id": "k2-dec-trailing-zero",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which is bigger: 0,50 or 0,5? Or are they the same?",
+          "af": "Watter een is groter: 0,50 of 0,5? Of is hulle dieselfde?",
+          "answer": "the same",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "K4.2 finding 3 (founder approved, 22 December 2026): the trailing-zero pattern had no question; published learners showed trailing-zero and leading-zero errors separately.",
+          "predicts": {
+            "DEC-003": "0,50 (trailing zero) or the same (leading zero only)",
+            "DEC-001": "0,50 or the same",
+            "placeholder": "the same",
+            "slip": "the same"
+          }
+        }
+      ],
+      "strengthens": ["Zero errors on zero items while non-zero pairs (0,4 v 0,35) are right."],
+      "weakens": [
+        "Zero errors only on items where longer-is-larger alone predicts the same answer, with no zero error on equal-length pairs (points to DEC-001)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Place-value chart with tenths and hundredths columns; build 0,05 and 0,5 on a hundredths grid and compare.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Money: R0,05 (5c) and R0,50 (50c), then back to the bare decimals.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New zero items on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Measurement: write 7 cm in metres (0,07 m).",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Durkin, K., & Rittle-Johnson, B. (2015). Learning and Instruction, 37, 21-29.",
+          "doi": "10.1016/j.learninstruc.2014.08.003",
+          "access": "publisher-record",
+          "participants": "US Grades 4-5 (record)",
+          "findingsRead": null,
+          "limitations": "not read; the zero category is the research assistant's recollection"
+        },
+        {
+          "citation": "Moloney, K., & Stacey, K. (1997). Mathematics Education Research Journal, 9(1), 25-38.",
+          "doi": "10.1007/BF03217300",
+          "access": "publisher-record",
+          "participants": "Australia (record)",
+          "findingsRead": null,
+          "limitations": "not read"
+        }
+      ],
+      "limitations": [
+        "No source read first-hand: library check needed before this can stay research-supported.",
+        "Measurement in Grade 6 uses decimals only to 2 places (CAPS IP p.261)."
+      ],
+      "doNotInfer": [
+        "One zero error is not evidence.",
+        "A zero error alongside longer-is-larger errors may or may not be separate: compare zero items with non-zero pairs, and read leading and trailing zeros separately (K4.2)."
+      ]
+    },
+    {
+      "id": "DEC-004",
+      "r2": null,
+      "title": {
+        "en": "The comma as a separator between two whole numbers",
+        "af": "Die komma as skeiding tussen twee heelgetalle"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Rule-based symbol manipulation detached from meaning is documented (Hiebert & Wearne 1985), but the source was not read first-hand: experimental until the library check (open question 256).",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G6-T2-06-04"],
+      "underlying": "The learner treats the parts before and after the comma as two separate whole numbers, so ten tenths do not make one.",
+      "responsePatterns": [
+        {
+          "question": "2,8 + 0,5",
+          "typicalAnswer": "2,13"
+        },
+        {
+          "question": "0,7 + 0,6",
+          "typicalAnswer": "0,13"
+        },
+        {
+          "question": "3,9 + 0,1",
+          "typicalAnswer": "3,10"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "regrouping",
+          "kind": "missing-prerequisite",
+          "explanation": "regrouping not secure in general (whole numbers too)",
+          "separatedBy": ["k2-dec-whole-carry"]
+        },
+        {
+          "key": "slip",
+          "kind": "isolated-error",
+          "explanation": "a careless carry",
+          "separatedBy": ["k2-dec-money-sum"]
+        },
+        {
+          "key": "context-only",
+          "kind": "context",
+          "explanation": "the learner can add in money but not with bare decimals (knowledge tied to context, not a 'two numbers' model)",
+          "separatedBy": ["k2-dec-money-sum"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-005",
+          "why": "exchange: ten of one unit make one of the next"
+        }
+      ],
+      "language": {
+        "en": "Reading 2,13 as 'two comma thirteen' fits this model.",
+        "af": "'twee komma dertien': the same.",
+        "evidence": "None found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-carry-sum",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "0,7 + 0,6 = __",
+          "af": "0,7 + 0,6 = __",
+          "answer": "1,3",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "DEC-004": "0,13",
+            "regrouping": "any",
+            "slip": "any",
+            "context-only": "0,13"
+          },
+          "accept": ["1,3", "1.3", "1,30", "1.30"]
+        },
+        {
+          "id": "k2-dec-money-sum",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "A pen costs R2,80 and a rubber costs R0,50. How much together?",
+          "af": "'n Pen kos R2,80 en 'n uitveër kos R0,50. Hoeveel kos hulle saam?",
+          "answer": "R3,30",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-004": "R2,130 or R2,13",
+            "regrouping": "any",
+            "slip": "R3,30",
+            "context-only": "R3,30"
+          },
+          "accept": ["R3,30", "R3.30", "R3,3", "R3.3", "3,30", "3.30", "330c"]
+        },
+        {
+          "id": "k2-dec-whole-carry",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "28 + 5 = __",
+          "af": "28 + 5 = __",
+          "answer": "33",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-004": "33",
+            "regrouping": "wrong",
+            "slip": "33",
+            "context-only": "33"
+          },
+          "accept": ["33"]
+        }
+      ],
+      "strengthens": [
+        "'Two numbers' answers on carry sums in symbols and money, on different days."
+      ],
+      "weakens": [
+        "Right money sums with wrong bare sums (points to context-only knowledge).",
+        "Whole-number carrying errors as well (points to regrouping)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Estimate first ('Is 2,8 + 0,5 more or less than 3?'), then add on a tenths number line or with base-ten blocks where a flat is one whole.",
+          "basis": "conceptually based instruction (Wearne & Hiebert 1989, publisher record only)",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Money first (rands and cents), then the same sums without the R.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New carry sums on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Subtraction across the comma: 3,2 - 0,5.",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Hiebert, J., & Wearne, D. (1985). A model of students' decimal computation procedures. Cognition and Instruction, 2(3-4), 175-205.",
+          "doi": "10.1080/07370008.1985.9648916",
+          "access": "publisher-record",
+          "participants": "US (record)",
+          "findingsRead": null,
+          "limitations": "not read"
+        },
+        {
+          "citation": "Wearne, D., & Hiebert, J. (1989). Cognitive changes during conceptually based instruction on decimal fractions. Journal of Educational Psychology, 81(4), 507-513.",
+          "doi": "10.1037/0022-0663.81.4.507",
+          "access": "publisher-record",
+          "participants": "US (record)",
+          "findingsRead": null,
+          "limitations": "not read"
+        }
+      ],
+      "limitations": ["No source read first-hand: library check needed."],
+      "doNotInfer": ["One wrong sum is not evidence."]
+    },
+    {
+      "id": "DEC-005",
+      "r2": null,
+      "title": {
+        "en": "Digits lined up from the right in decimal addition and subtraction",
+        "af": "Syfers van regs af in lyn gesit by desimale optel en aftrek"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Alignment errors from carrying over whole-number procedures are documented (Hiebert & Wearne 1985), but the source was not read first-hand: experimental until the library check (open question 256).",
+      "scope": "universal",
+      "scopeNote": "The error is universal; how often it appears depends on how textbooks and screens lay out sums.",
+      "curriculumObjectives": ["G6-T2-06-04"],
+      "underlying": "The learner lines up the last digits, as for whole numbers, instead of lining up the commas.",
+      "responsePatterns": [
+        {
+          "question": "3,5 + 1,25",
+          "typicalAnswer": "1,60"
+        },
+        {
+          "question": "2,4 + 1,35",
+          "typicalAnswer": "1,59"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "DEC-001",
+          "kind": "conceptual",
+          "explanation": "reads the digits after the comma as whole numbers",
+          "separatedBy": ["k2-dec-pair-longer-smaller"]
+        },
+        {
+          "key": "layout",
+          "kind": "task",
+          "explanation": "the layout on paper or screen, not the idea",
+          "separatedBy": [],
+          "separatedHow": "by giving the same sums on paper and on the screen: an error in only one layout points to the layout, not the idea"
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "DEC-001",
+          "why": "decimal size and place value"
+        }
+      ],
+      "language": {
+        "en": "None specific found.",
+        "af": "None specific found.",
+        "evidence": "None. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-horizontal-sum",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "3,5 + 1,25 = __",
+          "af": "3,5 + 1,25 = __",
+          "answer": "4,75",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "DEC-005": "1,60",
+            "DEC-001": "any",
+            "layout": "1,60"
+          },
+          "accept": ["4,75", "4.75"]
+        },
+        {
+          "id": "k2-dec-prealigned",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Written in columns with the commas lined up, 3,5 above 1,25, no zero added.) 3,5 + 1,25 = __",
+          "af": "(In kolomme geskryf met die kommas in lyn, 3,5 bo 1,25, sonder 'n ekstra nul.) 3,5 + 1,25 = __",
+          "answer": "4,75",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-005": "4,75",
+            "DEC-001": "any",
+            "layout": "4,75"
+          },
+          "basis": "Shows whether the learner can add once the commas are lined up for them; it does not separate the explanations on its own.",
+          "accept": ["4,75", "4.75"]
+        }
+      ],
+      "strengthens": [
+        "Right-aligned answers on horizontal sums with different lengths, on different days."
+      ],
+      "weakens": [
+        "Right answers whenever the learner sets out the sum themselves with commas aligned."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Estimate first; write both numbers on a place-value chart with the comma fixed; fill empty places with zero.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Money or measurement in the same unit (R3,50 + R1,25).",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New horizontal sums with different lengths, on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "A word problem with two measurements of different lengths (2,5 m and 1,75 m).",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Hiebert, J., & Wearne, D. (1985). Cognition and Instruction, 2(3-4), 175-205.",
+          "doi": "10.1080/07370008.1985.9648916",
+          "access": "publisher-record",
+          "participants": "US (record)",
+          "findingsRead": null,
+          "limitations": "not read"
+        }
+      ],
+      "limitations": [
+        "No source read first-hand.",
+        "The app's own layout can create or hide this error: a design decision, not only a diagnosis."
+      ],
+      "doNotInfer": [
+        "One misaligned sum is not evidence.",
+        "An error on a pre-aligned sum is not this difficulty."
+      ],
+      "shortlistNote": "Teachers may judge that the two difficulties DEC-004 and DEC-005 are one ('whole-number procedures carried into decimals'). Kept separate because the wrong answers differ and the questions that separate them differ."
+    },
+    {
+      "id": "DEC-006",
+      "r2": null,
+      "title": {
+        "en": "Decimal place names and positions confused (12 hundredths written as 0,012)",
+        "af": "Desimale plekname en posisies verwar (12 honderdstes as 0,012 geskryf)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "curriculum-guided",
+      "curriculumNamed": true,
+      "scope": "mixed",
+      "scopeNote": "The idea is universal; the wording is language-specific (English tens / tenths; Afrikaans tiene / tiendes).",
+      "curriculumObjectives": ["G6-T2-06-03"],
+      "underlying": "The learner loses track of which place is which after the comma: confuses tenths with tens, or puts a number of hundredths one place too far.",
+      "responsePatterns": [
+        {
+          "question": "Write 12 hundredths as a decimal fraction.",
+          "typicalAnswer": "0,012"
+        },
+        {
+          "question": "In 2,4, what does the 4 stand for?",
+          "typicalAnswer": "4 tens"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "column-overflow",
+          "kind": "conceptual",
+          "explanation": "reads 0,12 as '12 tenths' (the reading behind DEC-001 for some learners). Place-name confusion can itself produce longer-is-larger answers (thousandths seen as bigger than tenths because 1000 > 10), so a wrong comparison does not rule DEC-006 out (K4.2)",
+          "separatedBy": ["k2-dec-pair-longer-smaller"]
+        },
+        {
+          "key": "vocabulary",
+          "kind": "language",
+          "explanation": "the words tens and tenths (tiene and tiendes) sound alike; the learner may understand the places but not the words",
+          "separatedBy": ["k2-dec-grid-then-write"]
+        },
+        {
+          "key": "home-language",
+          "kind": "language",
+          "explanation": "the language of learning is not the learner's home language",
+          "separatedBy": [],
+          "separatedHow": "from a teacher's knowledge of the learner's languages, and by giving the same item in each language"
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "why": "place value in whole numbers"
+        }
+      ],
+      "language": {
+        "en": "'Tens' and 'tenths' differ by one sound.",
+        "af": "'Tiene' and 'tiendes' differ by one syllable. KABV uses 'tiendes' and 'honderdstes'.",
+        "evidence": "Place-value labels correlated with decimal understanding in one US English study (Malone et al. 2017, correlational). Nothing found for Afrikaans or South African home languages: any language effect is an experimental hypothesis to be asked of teachers."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-write-34-hundredths",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "Write 34 hundredths as a decimal fraction.",
+          "af": "Skryf 34 honderdstes as 'n desimale breuk.",
+          "answer": "0,34",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "CAPS IP p.252 'Possible error'",
+          "predicts": {
+            "DEC-006": "0,034",
+            "column-overflow": "0,034",
+            "vocabulary": "any",
+            "home-language": "any"
+          },
+          "accept": ["0,34", "0.34"]
+        },
+        {
+          "id": "k2-dec-grid-then-write",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(A grid of 100 squares with 12 shaded.) Write the shaded part as a decimal fraction.",
+          "af": "('n Rooster met 100 blokkies, waarvan 12 ingekleur is.) Skryf die ingekleurde deel as 'n desimale breuk.",
+          "answer": "0,12",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-006": "0,012",
+            "column-overflow": "0,012",
+            "vocabulary": "0,12",
+            "home-language": "0,12"
+          },
+          "accept": ["0,12", "0.12"]
+        }
+      ],
+      "strengthens": ["Place errors on worded and picture items alike, on different days."],
+      "weakens": ["Right on picture items and wrong only on worded items (points to the words)."],
+      "teaching": {
+        "targeted": {
+          "approach": "Place-value chart with the names written under each place (ones, tenths, hundredths / ene, tiendes, honderdstes); say the place names aloud when reading decimals ('twelve hundredths').",
+          "basis": "CAPS IP p.252; Malone et al. 2017 (correlational)",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Hundredths grid: shade, then write, then say, in that order.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "A new number of hundredths to write, on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Money: write 34c in rand (R0,34), and 7c (R0,07).",
+          "validation": "proposed-not-tested",
+          "note": "Percentages are Term 3 in CAPS (p.267) and Term 2 weeks 5-7 in the ATP (p.2): CAPS and ATP disagree (open question 261)."
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Mathematics, Intermediate Phase, p.252.",
+          "doi": null,
+          "access": "full-text",
+          "participants": "curriculum document",
+          "findingsRead": "'Possible error: At this point learners often lose track of the place value and instead of writing 12 hundredths as 0,12 they write it as 0,012'.",
+          "limitations": "a curriculum note, not a study"
+        },
+        {
+          "citation": "Malone, A. S., Loehr, A. M., & Fuchs, L. S. (2017). Learning and Individual Differences, 58, 90-96.",
+          "doi": "10.1016/j.lindif.2017.05.007",
+          "access": "full-text",
+          "participants": "127 at-risk US Grade 4 learners",
+          "findingsRead": "Place-value labels correlated positively with decimal magnitude understanding.",
+          "limitations": "correlational; English"
+        }
+      ],
+      "limitations": [
+        "The KABV version of the CAPS note was read from overlapping text and needs checking against the page image."
+      ],
+      "doNotInfer": [
+        "One misplaced digit is not evidence.",
+        "A vocabulary mix-up in a second language is not a mathematical difficulty."
+      ]
+    },
+    {
+      "id": "DEC-007",
+      "r2": null,
+      "title": {
+        "en": "Multiplying a decimal by 10 or 100 by 'adding a zero'",
+        "af": "'n Desimale breuk met 10 of 100 vermenigvuldig deur 'n nul by te sit"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Widely reported in teaching literature, but no research source was found or verified. In Grade 6 scope (multiply decimals by 10 and 100).",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G6-T2-06-05"],
+      "underlying": "The learner carries over the whole-number shortcut 'to multiply by 10, add a zero', which gives 2,5 x 10 = 2,50.",
+      "responsePatterns": [
+        {
+          "question": "2,5 x 10",
+          "typicalAnswer": "2,50"
+        },
+        {
+          "question": "0,36 x 100",
+          "typicalAnswer": "0,3600"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "direction",
+          "kind": "procedural",
+          "explanation": "knows 'move the comma' but moves it the wrong way (0,25)",
+          "separatedBy": ["k2-dec-x10"]
+        },
+        {
+          "key": "DEC-003",
+          "kind": "conceptual",
+          "explanation": "zeros in decimals not understood",
+          "separatedBy": ["k2-dec-zero-compare"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "DEC-003",
+          "why": "the value of zeros after the comma"
+        }
+      ],
+      "language": {
+        "en": "None specific found.",
+        "af": "None specific found.",
+        "evidence": "None. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k2-dec-x10",
+          "grade": 6,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "2,5 x 10 = __",
+          "af": "2,5 x 10 = __",
+          "answer": "25",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "DEC-007": "2,50",
+            "direction": "0,25",
+            "DEC-003": "any"
+          },
+          "accept": ["25", "25,0", "25.0"]
+        },
+        {
+          "id": "k2-dec-x10-estimate",
+          "grade": 6,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Without working it out: is 3,4 x 10 about 3 or about 34?",
+          "af": "Sonder om dit uit te werk: is 3,4 x 10 ongeveer 3 of ongeveer 34?",
+          "answer": "about 34",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "DEC-007": "about 34",
+            "direction": "about 34",
+            "DEC-003": "any"
+          },
+          "basis": "DEC-007 is treated as a procedure carried over from whole numbers, not a belief about size: a right estimate with an 'add a zero' written answer fits it."
+        }
+      ],
+      "strengthens": [
+        "'Add a zero' answers on different numbers on different days, while whole-number items (25 x 10) are right.",
+        "A right estimate together with an 'add a zero' written answer (a rule used without checking size)."
+      ],
+      "weakens": [
+        "Wrong answers that are not 'add a zero' (0,25 points to moving the comma the wrong way)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "A place-value chart where the digits move one place left for x10 (the comma stays); estimate first.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Money: ten lots of R2,50 (a R2 coin and a 50c coin each) make R25.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New x10 and x100 items on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Measurement: 1,5 m in centimetres.",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [],
+      "limitations": [
+        "No research source found: an experimental hypothesis until evidence or teacher experience supports it."
+      ],
+      "doNotInfer": ["One 'add a zero' answer is not evidence."]
+    }
+  ],
+  "observationsNotDifficulties": [
+    {
+      "what": "Apparent expertise: right on every comparison by a rule (padding zeros) but unable to place decimals on a number line or explain",
+      "why": "A diagnostic caution, not a misconception: passing comparisons must not count as 'understood' on its own. Use number-line and thousandths items."
+    },
+    {
+      "what": "Number-line placement errors",
+      "why": "A format that reveals DEC-001, DEC-002 and apparent expertise, not a separate difficulty. CAPS IP p.292 places 0,1 on a number line in Grade 6; Grade 7 extends this (SP p.51)."
+    }
+  ],
+  "notRegistered": [
+    {
+      "candidate": "Fraction-decimal equivalence errors (1/4 = 0,4; 3/5 = 0,35)",
+      "why": "CAPS Grade 6 limits equivalence to tenths and hundredths (IP p.252); within that scope the errors overlap DEC-003 and DEC-006. No primary study at this age found."
+    },
+    {
+      "candidate": "Rounding decimals",
+      "why": "Not in Grade 6 (register D-21); no research evidence found. For D3 (Grade 7) if evidence is found."
+    },
+    {
+      "candidate": "'Multiplying makes bigger' (OP-001)",
+      "why": "Grade 6 multiplies decimals only by 10 and 100; multiplying by a decimal is Grade 7. Belongs to D3."
+    },
+    {
+      "candidate": "Decimal comma and decimal point confused (calculators, phones, 1,500 read as fifteen hundred)",
+      "why": "A South African context hypothesis with no evidence found. Asked of teachers; not registered without evidence."
+    },
+    {
+      "candidate": "Density (no number between 0,3 and 0,4)",
+      "why": "Evidence is from Greek secondary learners (Vamvakoussi & Vosniadou 2010); beyond Grade 6."
+    }
+  ],
+  "libraryCheckNeeded": [
+    "Resnick et al. 1989 (full text)",
+    "Moloney & Stacey 1997",
+    "Stacey et al. 2001",
+    "Hiebert & Wearne 1985",
+    "Wearne & Hiebert 1989",
+    "Durkin & Rittle-Johnson 2012 and 2015",
+    "Steinle & Stacey (1998 and the 2004 thesis; no DOI found)",
+    "KABV IF p.259 page image"
+  ],
+  "acceptNote": "Founder decision, 21 December 2026: a mathematically equivalent decimal answer is accepted with either a comma or a point (0,12 or 0.12) when it can be read only one way. Every accepted comma form is listed with its point twin. An answer whose meaning depends on the sign (such as 1,250 or 1.250, which could be a decimal or a thousands separator) is not accepted either way; the question is reworded instead. The local notation (the comma) is taught, and a learner who uses a point is shown the comma without the answer being marked wrong. A question that explicitly assesses notation is a separate matter and is marked 'assessesNotation'."
+}

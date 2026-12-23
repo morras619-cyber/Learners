@@ -17,7 +17,17 @@ async function logIn(page: Page, email: string) {
 }
 
 test("public pages", async ({ page }) => {
-  for (const path of ["/", "/login", "/signup", "/privacy", "/terms", "/kids"]) {
+  for (const path of [
+    "/",
+    "/login",
+    "/signup",
+    "/privacy",
+    "/terms",
+    "/kids",
+    "/forgot-password",
+    "/reset-password?token=madeUpTokenMadeUpToken12",
+    "/does-not-exist",
+  ]) {
     await page.goto(path);
     await check(page, path);
   }
@@ -26,7 +36,7 @@ test("public pages", async ({ page }) => {
 test("parent pages", async ({ page }) => {
   await logIn(page, "demo.parent@example.com");
   await check(page, "account");
-  await page.getByRole("link", { name: /Lindi/ }).click();
+  await page.getByRole("link", { name: /^Lindi Grade/ }).click();
   await expect(page.getByRole("heading", { name: "Recent activity" })).toBeVisible();
   await check(page, "progress");
   await page.getByRole("link", { name: "Edit profile or change PIN" }).click();

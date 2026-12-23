@@ -1,6 +1,7 @@
 import React from "react";
 import GeometryVisual from "./GeometryVisual";
 import { View, Text, StyleSheet } from "react-native";
+const { looseGroups, barWidth, pictureFits } = require("./lessonPictures.cjs");
 
 const colours = ["#105B56", "#FFB84D", "#8B80E8", "#E98270"];
 const things = {
@@ -56,7 +57,7 @@ function Picture({ v, lang }) {
         </View>
       ));
     case "dots":
-      if (!integer(v.rows, 40) || !integer(v.cols, 40) || v.rows * v.cols > 40) return null;
+      if (!pictureFits(v)) return null;
       return range(v.rows).map((r) => (
         <View key={r} style={s.row}>
           {range(v.cols).map((c) => (
@@ -185,19 +186,15 @@ function Picture({ v, lang }) {
       );
     }
     case "bars": {
-      if (
-        !Array.isArray(v.bars) ||
-        !v.bars.length ||
-        !v.bars.every((b) => Number.isFinite(b.length) && b.length > 0)
-      )
-        return null;
-      const max = Math.max(...v.bars.map((b) => b.length));
+      if (!pictureFits(v)) return null;
+      // One fixed scale, as the website (MathsVisual.tsx: 9% a unit), so a bar's length means
+      // the same in every picture: D2's decimal bars make one whole 10 units (0,5 is half).
       return v.bars.map((b, i) => (
         <View key={i} style={s.row}>
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, borderLeftWidth: 3, borderColor: "#193C38" }}>
             <View
               style={{
-                width: (b.length / max) * 100 + "%",
+                width: barWidth(b.length),
                 height: 24,
                 backgroundColor: colours[0],
                 borderRadius: 4,
@@ -575,7 +572,7 @@ function Picture({ v, lang }) {
       );
     }
     case "bundles":
-      if (![v.hundreds ?? 0, v.tens, v.ones].every((n) => integer(n, 20))) return null;
+      if (!pictureFits(v)) return null;
       return (
         <View style={s.wrap}>
           {range(v.hundreds ?? 0).map((i) => (
@@ -615,8 +612,13 @@ function Picture({ v, lang }) {
               />
             </View>
           ))}
-          {range(v.ones).map((i) => (
-            <View key={"o" + i} style={{ width: 3, height: 42, backgroundColor: "#B66B22" }} />
+          {/* Loose sticks stand in groups of five so a child can count them (website review B1). */}
+          {looseGroups(v.ones).map((n, g) => (
+            <View key={"o" + g} style={{ flexDirection: "row", gap: 4, paddingHorizontal: 3 }}>
+              {range(n).map((i) => (
+                <View key={i} style={{ width: 3, height: 42, backgroundColor: "#B66B22" }} />
+              ))}
+            </View>
           ))}
         </View>
       );

@@ -1,0 +1,49 @@
+# WUI5 (founder, 17 December 2026): Master Teaching Library authoring checks on the candidate.
+# Read-only checkout, no database, no secrets, no deployment.
+name: Candidate Master Teaching Library
+on:
+  push:
+    branches: [wraggies-unified-candidate]
+    # Founder efficiency directive (18 December 2026): run only when what these checks read changes.
+    # Pull requests into integration always run in full.
+    paths:
+      - "docs/specs/master-teaching-library/**"
+      - "review/**"
+      - ".github/workflows/candidate-mtl-library.yml"
+  pull_request:
+    branches: [integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: candidate-mtl-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  authoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      # The unified compiler checks every source manifest's Git blob fingerprint itself.
+      - name: All eleven authoring manifests, unified compiler and cross-version checks
+        run: node --test docs/specs/master-teaching-library/mtl5b/*.test.cjs
+      - name: Compiled library summary
+        run: node docs/specs/master-teaching-library/mtl5b/consolidate.cjs --summary | tee -a "$GITHUB_STEP_SUMMARY"
+      # WUI5b: the three-pilot native review harness (review/mtl5a) reads its pinned MTL5B.1/.2
+      # drafts from one public commit. Fetch only that commit; nothing is built or deployed.
+      - name: Fetch the pinned MTL5B draft commit for the review harness
+        run: git -c protocol.version=2 fetch --no-tags --depth=1 "https://github.com/${{ github.repository }}.git" 9eb0e137d3109b63947287621632a351a4f18245
+      - name: Three-pilot review harness (13 tests) and authoring comparison
+        run: |
+          node --test review/mtl5a/review.test.cjs
+          node review/mtl5a/compare-authoring.cjs
+      # WUI5d: the eleven-lesson TeachingScene harness (review/teaching). Validates all 188
+      # frames and 22 independent tasks in English and Afrikaans, route coverage, model
+      # transitions, neutral answer entry and the six-format layout. Nothing is built or deployed.
+      - name: Eleven-lesson teaching scene checks
+        run: node --test review/teaching/*.test.cjs

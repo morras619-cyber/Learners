@@ -10,7 +10,7 @@ import { StatusBadge } from "../../StatusBadge";
 import { StatusButtons } from "../../StatusButtons";
 import { QuestionReview } from "./QuestionReview";
 
-export const metadata: Metadata = { title: "Admin: topic - Learners" };
+export const metadata: Metadata = { title: "Admin: topic - Wraggies" };
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });

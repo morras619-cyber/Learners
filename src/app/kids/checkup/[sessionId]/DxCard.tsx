@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { playRight, playTryAgain } from "@/components/kids/sounds";
 import { messagesFor } from "@/i18n";
+import { reasonMessagesFor } from "@/i18n/reason";
+import type { ReasonCode } from "@/learning/fractions-ideas";
 import type {
   DxAnswerResult,
   DxExplained,
@@ -12,7 +14,7 @@ import type {
   DxKind,
   DxScreenQuestion,
 } from "@/diagnosis/checkup";
-import { dxAnswerAction, dxHelpAction } from "../actions";
+import { dxAnswerAction, dxHelpAction, dxReasonAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
 import {
   BTN_CHECK,
@@ -45,6 +47,8 @@ type Props = {
   /** A teaching sitting's own server actions (I3); the check-up's by default. */
   answerAction?: typeof dxAnswerAction;
   helpAction?: typeof dxHelpAction;
+  /** Decision 271: saves the reason a child chose (only check-ups ever ask). */
+  reasonAction?: typeof dxReasonAction;
   /** Show right or wrong after this question (default: in practice only). */
   showFeedback?: boolean;
 };
@@ -143,9 +147,11 @@ export function DxCard({
   xp,
   answerAction = dxAnswerAction,
   helpAction = dxHelpAction,
+  reasonAction = dxReasonAction,
   ...props
 }: Props) {
   const m = messagesFor(language);
+  const why = reasonMessagesFor(language);
   const t = m.kids;
   const dx = m.dx.ui;
   const router = useRouter();
@@ -158,6 +164,8 @@ export function DxCard({
     props.help?.step === "twin" ? props.help.twin : own,
   );
   const [helpDone, setHelpDone] = useState<HelpDone | null>(null);
+  // Decision 271: the reason question after a flagged check-up answer, and what the child did.
+  const [reasonGiven, setReasonGiven] = useState<"chosen" | "skipped" | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [values, setValues] = useState<Record<Field, string>>({ whole: "", top: "", bottom: "" });
   const isFraction = question.type === "fraction";
@@ -202,6 +210,15 @@ export function DxCard({
     setHelpDone({ outcome: r.outcome, explained: r.explained, finished: r.finished });
     if (r.outcome === "got_it" || r.outcome === "twin_right") playRight();
     else if (r.outcome !== "shown") playTryAgain();
+  }
+
+  /** Decision 271: a reason chosen, or Skip (null). Saved or not, the check-up carries on. */
+  function chooseReason(code: ReasonCode | null) {
+    if (pending || reasonGiven) return;
+    setReasonGiven(code ? "chosen" : "skipped");
+    startTransition(async () => {
+      await reasonAction({ sessionId, index, code });
+    });
   }
 
   /** "Show me the answer": the help ends at once. */
@@ -561,9 +578,55 @@ export function DxCard({
               {done.notSure ? dx.savedNotSure : dx.saved}
             </p>
           )}
-          <button type="button" autoFocus onClick={() => router.refresh()} className={BTN_PRIMARY}>
-            {done.finished ? t.seeResults : t.next}
-          </button>
+          {done.reasonAsk && !reasonGiven ? (
+            <div
+              data-testid="reason-ask"
+              className={`flex w-full flex-col gap-3 rounded-[24px] bg-[#efedfd] p-4 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+            >
+              <p className="text-2xl font-extrabold text-[#2d2670]">{why.title}</p>
+              <p className="text-lg text-[#3d3480]">{why.intro}</p>
+              {done.reasonAsk.choices.map((c) => (
+                <button
+                  key={c.code}
+                  type="button"
+                  disabled={pending}
+                  data-reason={c.code}
+                  onClick={() => chooseReason(c.code)}
+                  className={`${CHOICE} min-h-14 px-4 text-left text-xl`}
+                >
+                  {c.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                disabled={pending}
+                data-testid="reason-skip"
+                onClick={() => chooseReason(null)}
+                className={BTN_QUIET}
+              >
+                {why.skip}
+              </button>
+            </div>
+          ) : (
+            <>
+              {reasonGiven === "chosen" && (
+                <p
+                  className="text-center text-xl font-bold text-[#2d2670]"
+                  data-testid="reason-thanks"
+                >
+                  {why.thanks}
+                </p>
+              )}
+              <button
+                type="button"
+                autoFocus
+                onClick={() => router.refresh()}
+                className={BTN_PRIMARY}
+              >
+                {done.finished ? t.seeResults : t.next}
+              </button>
+            </>
+          )}
         </div>
       )}
       {helpDone && (

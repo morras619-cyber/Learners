@@ -1,0 +1,2635 @@
+{
+  "baseline": "RG2C-v1",
+  "sourceCommit": "c30578f752f1e2f2b4dd3f1b678188caca378710",
+  "summary": {
+    "passages": 82,
+    "coreQuestions": 343,
+    "eligibleCore": 338,
+    "heldCore": 5,
+    "written": 25,
+    "neutralHeaderPassages": 7
+  },
+  "decisions": [
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T2-03-03-Q2",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T2-03-03-Q3",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T2-03-03-Q5",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T2-03-03-Q8",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "true_false",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T2-03-06-Q1",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T2-03-07-Q2",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-RAIN-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q6",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q1",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q2",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q3",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q4",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q5",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q1",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q2",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-MY-CAT-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q3",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-DISH-SONG-EN",
+      "questionId": "ENGHL-G2-T2-03-03-Q6",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-DISH-SONG-EN",
+      "questionId": "ENGHL-G2-T2-03-03-Q7",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-DISH-SONG-EN",
+      "questionId": "ENGHL-G2-T2-03-06-Q4",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-DISH-SONG-EN",
+      "questionId": "ENGHL-G2-T2-03-06-Q7",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "order",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-DISH-SONG-EN",
+      "questionId": "ENGHL-G2-T2-03-06-Q8",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "true_false",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q6",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q7",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-04-Q8",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q4",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q5",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q7",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G2-CORE-WIND-POEM-EN",
+      "questionId": "ENGHL-G2-T4-03-06-Q8",
+      "source": "data/questions/enghl/grade2.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-WIND-EN",
+      "questionId": "ENGHL-G3-T1-03-05-Q1",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-WIND-EN",
+      "questionId": "ENGHL-G3-T1-03-05-Q2",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-WIND-EN",
+      "questionId": "ENGHL-G3-T1-03-05-Q3",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-WIND-EN",
+      "questionId": "ENGHL-G3-T1-03-11-Q3",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-WIND-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q4",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T1-03-11-Q4",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-04-Q1",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-04-Q2",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-04-Q3",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-04-Q4",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q1",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q2",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-SEA-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q3",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RAIN-EN",
+      "questionId": "ENGHL-G3-T1-03-05-Q4",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RAIN-EN",
+      "questionId": "ENGHL-G3-T1-03-05-Q5",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RAIN-EN",
+      "questionId": "ENGHL-G3-T1-03-05-Q8",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RAIN-EN",
+      "questionId": "ENGHL-G3-T1-03-11-Q5",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RAIN-EN",
+      "questionId": "ENGHL-G3-T1-03-11-Q6",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RAIN-EN",
+      "questionId": "ENGHL-G3-T3-03-04-Q8",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-YELLOW-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q6",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-YELLOW-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q7",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-YELLOW-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q8",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIDDLE-EN",
+      "questionId": "ENGHL-G3-T3-03-06-Q5",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q1",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q2",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q3",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q7",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q1",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q2",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q3",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q4",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q5",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q6",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+      "questionId": "ENGHL-G4-T2-02-01-Q8",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "match",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-TAXIRANK-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q4",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "title-only prediction: full text delivery not independently verified"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-TAXIRANK-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q5",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-TAXIRANK-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q6",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-TAXIRANK-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q7",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T3-TAXIRANK-EN",
+      "questionId": "ENGHL-G4-T3-02-04-Q8",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q1",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q2",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q3",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q1",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q2",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q3",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-TIN-ROOF-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q4",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-TIN-ROOF-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q5",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-TIN-ROOF-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q6",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-TIN-ROOF-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q7",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T2-TIN-ROOF-EN",
+      "questionId": "ENGHL-G5-T2-02-01-Q8",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-HADEDA-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q4",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-HADEDA-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q5",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-HADEDA-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q6",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-HADEDA-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q7",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T3-HADEDA-EN",
+      "questionId": "ENGHL-G5-T3-02-05-Q8",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q1",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q2",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q3",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q8",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G6-T2-02-03-W1",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G6-T2-02-03-W2",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q1",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q2",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q3",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGHL-G6-T4-02-03-W1",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGHL-G6-T4-02-03-W2",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM2-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q4",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM2-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q5",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM2-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q6",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T2-POEM2-EN",
+      "questionId": "ENGHL-G6-T2-02-03-Q7",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-HARBOUR-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q4",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-HARBOUR-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q5",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-HARBOUR-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q6",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-HARBOUR-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q7",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T4-HARBOUR-EN",
+      "questionId": "ENGHL-G6-T4-02-03-Q8",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-Q1",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-Q2",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-Q3",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-Q4",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-W1",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-W2",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGHL-G7-T1-02-02-W3",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G7-T2-02-02-Q4",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G7-T2-02-02-Q5",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G7-T2-02-02-Q8",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T2-POEM-EN",
+      "questionId": "ENGHL-G7-T2-02-02-W2",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G7-T3-02-01-Q4",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G7-T3-02-01-Q8",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "RG2 existing rhyme scheme notation issue"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T3-POEM-EN",
+      "questionId": "ENGHL-G7-T3-02-01-W3",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-WIND-EN",
+      "questionId": "ENGHL-G7-T1-02-02-Q5",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-WIND-EN",
+      "questionId": "ENGHL-G7-T1-02-02-Q6",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T4-MARKET-EN",
+      "questionId": "ENGHL-G7-T4-02-01-Q8",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T4-MARKET-EN",
+      "questionId": "ENGHL-G7-T4-02-04-Q7",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q1",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q2",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q3",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q8",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-POEM-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q1",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-POEM-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q2",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-POEM-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q3",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q4",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q5",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q6",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+      "questionId": "ENGFAL-G4-T2-02-01-Q7",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q4",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q5",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q6",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q7",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T3-MARKET-EN",
+      "questionId": "ENGFAL-G4-T3-02-04-Q8",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q1",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q2",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q3",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-POEM-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q1",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-POEM-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q2",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-POEM-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q3",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-RAIN-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q4",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-RAIN-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q5",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-RAIN-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q6",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-RAIN-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q7",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T2-RAIN-EN",
+      "questionId": "ENGFAL-G5-T2-02-01-Q8",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q4",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q5",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q6",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q7",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T3-TAXI-EN",
+      "questionId": "ENGFAL-G5-T3-02-05-Q8",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q1",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q2",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q3",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-W1",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-W2",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q1",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q2",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q3",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-W1",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q4",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q5",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q6",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q7",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T2-POEM-STORM-EN",
+      "questionId": "ENGFAL-G6-T2-02-03-Q8",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q4",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q5",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q6",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q7",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T4-POEM-MARKET-EN",
+      "questionId": "ENGFAL-G6-T4-02-03-Q8",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-Q1",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-Q2",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-Q3",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGFAL-G7-T4-02-04-Q7",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-W1",
+      "source": "data/questions/engfal/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-W2",
+      "source": "data/questions/engfal/grade7-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-RAIN-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-Q4",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-RAIN-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-Q5",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-POEM-RAIN-EN",
+      "questionId": "ENGFAL-G7-T1-02-02-Q6",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-POEM-KETTLE-EN",
+      "questionId": "ENGFAL-G7-T2-02-02-Q7",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T2-POEM-KETTLE-EN",
+      "questionId": "ENGFAL-G7-T2-02-02-Q8",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-POEM-CANDLE-EN",
+      "questionId": "ENGFAL-G7-T3-02-01-Q7",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T3-POEM-CANDLE-EN",
+      "questionId": "ENGFAL-G7-T3-02-01-Q8",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-POEM-SEA-EN",
+      "questionId": "ENGFAL-G7-T4-02-01-Q7",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T4-POEM-SEA-EN",
+      "questionId": "ENGFAL-G7-T4-02-01-Q8",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLAGGEDIG-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q1",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLAGGEDIG-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q2",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-VLAGGEDIG-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q3",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BANG-AF",
+      "questionId": "AFRHL-G2-T4-04-09-Q1",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BANG-AF",
+      "questionId": "AFRHL-G2-T4-04-09-Q2",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BANG-AF",
+      "questionId": "AFRHL-G2-T4-04-09-Q3",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-LANDGEDIG-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q4",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-LANDGEDIG-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q5",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q1",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q2",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q3",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q4",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q5",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q6",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q7",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-REEN-AF",
+      "questionId": "AFRHL-G3-T1-03-05-Q8",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q1",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q2",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q3",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q4",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q5",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q6",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q7",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G3-CORE-WIND-AF",
+      "questionId": "AFRHL-G3-T3-03-02-Q8",
+      "source": "data/questions/afrhl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q1",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q2",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q3",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q4",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q1",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q2",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q3",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q4",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q5",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q6",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q7",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T2-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T2-02-01-Q8",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q5",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q6",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q7",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T3-GEDIG2-AF",
+      "questionId": "AFRHL-G4-T3-02-04-Q8",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q1",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q2",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q3",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q1",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q2",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q3",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q4",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q1",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q2",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q3",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q4",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q5",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q4",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q5",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q6",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q7",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-REEN-AF",
+      "questionId": "AFRHL-G5-T1-02-05-Q8",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "title-only prediction: full text delivery not independently verified"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-DONKIE-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q5",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-DONKIE-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q6",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-DONKIE-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q7",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T2-DONKIE-AF",
+      "questionId": "AFRHL-G5-T2-02-01-Q8",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-WIND-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q6",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-WIND-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q7",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T3-WIND-AF",
+      "questionId": "AFRHL-G5-T3-02-05-Q8",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q1",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q2",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q3",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q4",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G6-T1-02-05-W1",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q1",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q2",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q3",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q4",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q5",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q7",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q8",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G6-T2-02-03-W1",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q1",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q2",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q3",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q4",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q5",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q6",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q7",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-Q8",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G6-T4-02-03-W1",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BAKKIE-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q5",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "title-only prediction: full text delivery not independently verified"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BAKKIE-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q6",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BAKKIE-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q7",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BAKKIE-AF",
+      "questionId": "AFRHL-G6-T1-02-05-Q8",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T2-VRAGMOTOR-AF",
+      "questionId": "AFRHL-G6-T2-02-03-Q6",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-Q1",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "RG2 existing refrain wording issue"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-Q2",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-Q3",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-Q4",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-Q7",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-W1",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRHL-G7-T1-02-02-W2",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G7-T2-02-02-Q4",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G7-T2-02-02-Q5",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G7-T2-02-02-Q8",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRHL-G7-T2-02-02-W2",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G7-T3-02-01-Q7",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T3-GEDIG-AF",
+      "questionId": "AFRHL-G7-T3-02-01-Q8",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G7-T4-02-01-Q8",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T4-GEDIG-AF",
+      "questionId": "AFRHL-G7-T4-02-04-Q7",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-LIED-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q1",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-LIED-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q2",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-LIED-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q3",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "best_explanation",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-LIED-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q4",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-neutral-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q1",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q2",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q3",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q4",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-WIND-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q5",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-WIND-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q6",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-WIND-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q7",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T2-WIND-AF",
+      "questionId": "AFRFAL-G4-T2-02-01-Q8",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-MARK-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q5",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-MARK-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q6",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-MARK-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q7",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T3-MARK-AF",
+      "questionId": "AFRFAL-G4-T3-02-04-Q8",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q1",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q2",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q3",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q4",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q5",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q6",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q7",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T1-02-05-Q8",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q1",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q2",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q3",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_all",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q4",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q5",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q6",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q7",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T2-02-01-Q8",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q1",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q2",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q3",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q4",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q5",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q6",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q7",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T3-GEDIG-AF",
+      "questionId": "AFRFAL-G5-T3-02-05-Q8",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q1",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q2",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q3",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q4",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q5",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-W1",
+      "source": "data/questions/afrfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q1",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q2",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q3",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q4",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q5",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q6",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-W1",
+      "source": "data/questions/afrfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q1",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "match",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q2",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q3",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q4",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q5",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-GEDIG-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-W1",
+      "source": "data/questions/afrfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-MARKDAG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q6",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-MARKDAG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q7",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-MARKDAG-AF",
+      "questionId": "AFRFAL-G6-T1-02-05-Q8",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-WOLKE-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q7",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T2-WOLKE-AF",
+      "questionId": "AFRFAL-G6-T2-02-03-Q8",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-TREIN-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q6",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-TREIN-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q7",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T4-TREIN-AF",
+      "questionId": "AFRFAL-G6-T4-02-03-Q8",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q1",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q2",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q3",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T4-02-04-Q2",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-W1",
+      "source": "data/questions/afrfal/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q6",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T1-02-02-Q8",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T1-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T4-02-04-Q8",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "true_false",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-Q4",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-Q5",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "best_explanation",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T4-02-04-Q4",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "true_false",
+      "status": "eligible-poetry-header"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-W3",
+      "source": "data/questions/afrfal/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-Q7",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "choose_one",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    },
+    {
+      "passageId": "AFRFAL-G7-CORE-T2-GEDIG-AF",
+      "questionId": "AFRFAL-G7-T2-02-02-Q8",
+      "source": "data/questions/afrfal/grade7.json",
+      "format": "true_false",
+      "status": "hold-existing",
+      "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+    }
+  ]
+}

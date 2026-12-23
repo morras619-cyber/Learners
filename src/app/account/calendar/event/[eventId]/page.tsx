@@ -11,7 +11,7 @@ import { requireParent } from "@/lib/session";
 import { deleteEventAction, setDoneAction, updateEventAction } from "../../actions";
 import { EventForm } from "../../EventForm";
 
-export const metadata: Metadata = { title: "Change an event - Learners" };
+export const metadata: Metadata = { title: "Change an event - Wraggies" };
 
 async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
   const parent = await requireParent();

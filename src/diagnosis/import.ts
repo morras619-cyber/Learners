@@ -19,8 +19,9 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { type ImportOptions, sameJson } from "@/practice/import-templates";
-import type { Visual as PictureData } from "@/practice/visuals";
-import { checkGeneratorParams, GENERATORS, isGeneratorKey, MISCONCEPTIONS } from "./generators";
+import { THINGS, type Visual as PictureData } from "@/practice/visuals";
+import { MISCONCEPTIONS } from "./generators";
+import { checkAnyParams, isAnyGeneratorKey, revealsOf } from "./registry";
 
 const Strips = z.object({
   kind: z.literal("fractionStrips"),
@@ -41,10 +42,27 @@ const Dots = z.object({
   rows: z.number().int().min(1).max(10),
   cols: z.number().int().min(1).max(12),
 });
-/** A 10 by 10 grid with the first `coloured` squares coloured: hundredths and percentages. */
+/** A 10 by 10 grid with the first `coloured` squares coloured: hundredths and percentages.
+ * `byColumn` (decimals, D2): coloured a column (one tenth) at a time, top to bottom, as the
+ * decimal lessons say "one column is one tenth"; otherwise a row at a time. */
 const HundredGrid = z.object({
   kind: z.literal("hundredGrid"),
   coloured: z.number().int().min(0).max(100),
+  byColumn: z.literal(true).optional(),
+});
+/** Decimals of the same whole as bars (D2): each `h` hundredths long, labelled with the decimal
+ * comma. Drawn as the app's existing bars picture, one whole being 10 bar units. */
+const DecimalBars = z.object({
+  kind: z.literal("decimalBars"),
+  bars: z
+    .array(
+      z.object({
+        h: z.number().int().min(0).max(100),
+        label: z.string().regex(/^\d,\d{1,2}$|^[01]$/),
+      }),
+    )
+    .min(1)
+    .max(3),
 });
 /** A round "pizza", cut into equal parts (sharing). */
 const Pie = z.object({
@@ -54,7 +72,68 @@ const Pie = z.object({
     .min(1)
     .max(6),
 });
-const Visual = z.union([Strips, Dots, HundredGrid, Pie]);
+/** Whole numbers in a place-value chart (D2 lesson B: decimals written as hundredths, then
+ * compared like whole numbers; journey lessons: the parts of a number), optionally one place
+ * marked (0 = units, 1 = tens, ...). */
+const PlaceValue = z.object({
+  kind: z.literal("placeValue"),
+  numbers: z.array(z.number().int().min(0).max(9_999_999)).min(1).max(4),
+  highlightPlace: z.number().int().min(0).max(6).optional(),
+});
+/** Bundles of ten sticks and loose sticks (D1 lessons: making tens), the practice picture. */
+const Bundles = z.object({
+  kind: z.literal("bundles"),
+  tens: z.number().int().min(0).max(5),
+  ones: z.number().int().min(0).max(25),
+});
+/** Jumps along a number line (D1 lesson B: big jumps of ten; journey lessons: counting on and
+ * back), the practice picture: at most 5 numbers, so it fits a phone; null is a number still to
+ * be found (drawn as an empty box). */
+const NumberLine = z.object({
+  kind: z.literal("numberLine"),
+  numbers: z.array(z.number().int().min(0).max(100).nullable()).min(2).max(5),
+  step: z.number().int().min(1).max(10),
+  forwards: z.boolean(),
+});
+/** A few pictures of one thing (journey lessons: putting together and taking away), the
+ * practice picture. */
+const Objects = z.object({
+  kind: z.literal("objects"),
+  count: z.number().int().min(1).max(20),
+  thing: z.enum(THINGS),
+});
+/** A sum written in columns, as on paper (journey lessons: the column method). */
+const Columns = z.object({
+  kind: z.literal("columns"),
+  a: z.number().int().min(0).max(9_999_999),
+  b: z.number().int().min(0).max(9_999_999),
+  op: z.enum(["+", "−"]),
+});
+/** A two-row table (D3 lesson B: each term of a calculation in its own box, then each term
+ * worked out to one number below it). Drawn as the app's existing table picture. */
+const Cell = z.string().max(12).nullable();
+const Table = z.object({
+  kind: z.literal("table"),
+  top: z.string().min(1).max(20),
+  bottom: z.string().min(1).max(20),
+  columns: z
+    .array(z.tuple([Cell, Cell]))
+    .min(1)
+    .max(7),
+});
+const Visual = z.union([
+  Strips,
+  Dots,
+  HundredGrid,
+  Pie,
+  DecimalBars,
+  PlaceValue,
+  Bundles,
+  NumberLine,
+  Table,
+  Objects,
+  Columns,
+]);
 
 export const LessonStepSchema = z.object({
   text: z.string().min(5).max(400),
@@ -68,11 +147,15 @@ export type LessonScreen = { text: string; visual?: PictureData };
 export function lessonScreen(step: LessonStep): LessonScreen {
   const v = step.visual;
   if (!v) return { text: step.text };
+  if (v.kind === "decimalBars")
+    return {
+      text: step.text,
+      visual: { kind: "bars", bars: v.bars.map((b) => ({ label: b.label, length: b.h / 10 })) },
+    };
   if (v.kind !== "hundredGrid") return { text: step.text, visual: v };
-  const cells = Array.from({ length: v.coloured }, (_, i): [number, number] => [
-    i % 10,
-    Math.floor(i / 10),
-  ]);
+  const cells = Array.from({ length: v.coloured }, (_, i): [number, number] =>
+    v.byColumn ? [Math.floor(i / 10), i % 10] : [i % 10, Math.floor(i / 10)],
+  );
   return { text: step.text, visual: { kind: "grid", width: 10, height: 10, cells } };
 }
 
@@ -192,12 +275,12 @@ export function checkDiagnosticFile(json: unknown): DiagnosticFile {
     if (!skills.has(item.skill)) throw new DiagnosticImportError(`${where}: unknown skill.`);
     if (seen.has(where)) throw new DiagnosticImportError(`${where}: listed twice.`);
     seen.add(where);
-    if (!isGeneratorKey(item.generator)) {
+    if (!isAnyGeneratorKey(item.generator)) {
       throw new DiagnosticImportError(`${where}: unknown generator.`);
     }
-    const check = checkGeneratorParams(item.generator, item.params);
+    const check = checkAnyParams(item.generator, item.params);
     if (!check.ok) throw new DiagnosticImportError(`${where}: bad settings: ${check.error}`);
-    for (const c of GENERATORS[item.generator].reveals) usedCodes.add(c);
+    for (const c of revealsOf(item.generator)) usedCodes.add(c);
   }
   for (const s of file.skills) {
     const mine = file.items.filter((i) => i.skill === s.code);

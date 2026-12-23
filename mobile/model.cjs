@@ -29,8 +29,8 @@ const centres = [
   [
     "world",
     "🌍",
-    "Learners World",
-    "Learners-wêreld",
+    "Wraggies World",
+    "Wraggies-wêreld",
     "Explore learning adventures.",
     "Verken leeravonture.",
     "#FBE6DE",

@@ -1,0 +1,52 @@
+[
+  {
+    "priority": 1,
+    "id": "[\"data/questions/afrfal/grade6.json\",\"t2-storie\",\"af\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 2,
+    "id": "[\"data/questions/enghl/grade1.json\",\"party\",\"en\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 3,
+    "id": "[\"data/questions/enghl/grade1.json\",\"bike\",\"en\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 4,
+    "id": "[\"data/questions/afrhl/grade1.json\",\"kobus\",\"af\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 5,
+    "id": "[\"data/questions/enghl/grade3.json\",\"surprise\",\"en\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 6,
+    "id": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 7,
+    "id": "[\"data/questions/engfal/grade6.json\",\"t1-story\",\"en\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 8,
+    "id": "[\"data/questions/engfal/grade7.json\",\"t3-story\",\"en\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 9,
+    "id": "[\"data/questions/engfal/grade7.json\",\"t3-story-solo\",\"en\"]",
+    "status": "brief-pending"
+  },
+  {
+    "priority": 10,
+    "id": "[\"data/questions/enghl/grade5.json\",\"t1-story\",\"en\"]",
+    "status": "brief-pending"
+  }
+]

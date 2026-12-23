@@ -1,0 +1,58 @@
+OLD docs/sources/2023-24_ATP_Mathematics_Grade_7.pdf: 125 items
+NEW docs/sources/2027/2027_ATP_Mathematics_Grade_7.pdf: 127 items
+
+## Only in OLD
+- 202324 annual teaching plans mathematics grade 7 1 202324 annual teaching plans mathematics grade 7 term 1 term 1 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 135 hrs 2 hrs 9 hrs 115 hrs 45 35 hrs 35 45 hrs topics concepts and skills whole numbers
+- solve problems involving whole numbers including  comparing of two or more quantities of the same kind ratio  comparing two quantities of different kinds rate  sharing in a given ratio where the whole is given
+- solve problems that involve whole numbers percentages and decimal fractions in financial contexts such as  profit loss and discount  budgets  accounts  loans  simple interest formal assessment task assignment
+- whole numbers nb assignment to be done in class over 2 hrs common fractions ordering comparing and simplifying common fractions
+- solve problems in contexts involving common fractions and mixed numbers including grouping and sharing and finding fractions of whole numbers
+- solve problems in contexts
+- involving percentages decimal fractions ordering and comparing decimal fractions
+- solve problems in context involving decimal fractions equivalent forms
+- recognise equivalence between common fraction decimal fraction and percentage forms of the same number revision formal assessment task test all topics prerequisite skill or preknowledge
+- properties of operations with whole numbers
+- identity element of 0 and 1
+- equivalence between fractions and percentage forms of the same number 202324 annual teaching plans mathematics grade 7 2 national annual teaching plans mathematics grade 7 term 2 term 2 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 45 hrs 9 hrs 9 hrs 9 hrs 4 hrs 3 hrs topics concepts and skills formal assessment task investigation nb administer an investigation on any one of the term 2 topics before teaching it exponents mental calculations
+- investigate and extend numeric and geometric patterns looking for relationships between numbers including patterns  represented in physical or diagram form  not limited to sequences involving a constant  difference or ratio  of learners own creation  represented in tables
+- describe and justify the general rules for observed relationships between numbers in own words functions and relationships input and output values
+- determine interpret and justify equivalence of different descriptions of the same relationship or rule presented  verbally  in flow diagrams  in tables  by formulae  by number sentences revision formal assessment task test all term 1  2 topics prerequisite skill or preknowledge
+- equivalent representations of different descriptions of the same relationship or rule presented  verbally  in a flow diagram  in a table  by a number sentence
+- rules for calculating the volume of rectangular prisms 202324 annual teaching plans mathematics grade 7 3 202324 annual teaching plans mathematics grade 7 term 3 term 3 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 135 hrs 9 hrs 9 hrs 9 hrs 3hrs topics concepts and skills nb the project must cover a combination of topics from term 1 to term 3 and must be completed before the end of term 3 construction of geometric figures measuring angles
+- draw enlargements and reductions of geometric figures on squared paper and compare them in terms of shape and size revision formal assessment task test all topics prerequisite skill or preknowledge
+- increasedecrease the sides of 2d shapes by the same ratio 202324 annual teaching plans mathematics grade 7 4 202324 annual teaching plans mathematics grade 7 term 4 term 4 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 8 hrs 9 hrs 9 hrs 9 hrs 8 hrs topics concepts and skills area and perimeter of 2d shapes area and perimeter
+- use equivalence between units when solving problems  1 cm3  1 ml  1 m3  1 kl data handling collect data provide learners with data to save time
+- summarise and distinguishing between ungrouped numerical data by determining  mean  median  mode
+- draw a variety of graphs by handtechnology to display and interpret data grouped and ungrouped including  bar graphs and double bar graphs  histograms with given intervals  pie charts interpret data
+- critically analyse data by answering questions related to  data categories including data intervals  data sources and contexts  central tendencies mean mode median  scales used on graphs report data
+- summarise data in short paragraphs that include  drawing conclusions about the data  making predictions based on the data  identifying sources of error and bias in the data  choosing appropriate summary statistics for the data mean median mode revision formal assessment task examination paper 1 and paper 2 all topics from term 14 202324 annual teaching plans mathematics grade 7 5 term 4 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 8 hrs 9 hrs 9 hrs 9 hrs 8 hrs prerequisite skill or preknowledge
+- 3d objects volume of 3d objects by counting the number of cubes complete data cycle
+
+## Only in NEW
+- 1 2027 annual teaching plans english mathematics grade 7 term 1 term 1 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 135 hrs 2 hrs 9 hrs 115 hrs 7 topics concepts and skills whole numbers
+- solve problems involving whole numbers including  comparing of two or more quantities of the same kind ratio formal assessme nt task assignme nt whole numbers nb assignment to be done in class over 2 hrs common fractions ordering comparing and simplifying common fractions
+- solve problems in contexts involving common fractions and mixed numbers decimal fractions ordering and comparing decimal fractions
+- solve problems in context involving decimal fractions revision formal assessment task test all topics 2  comparing two quantities of different kinds rate  sharing in a given ratio where the whole is given
+- solve problems that involve whole numbers percentages and decimal fractions in financial contexts such as  profit loss and discount  budgets  accounts  loans  simple interest including grouping and sharing and finding fractions of whole numbers
+- solve problems in contexts involving percentages equivalent forms
+- recognise equivalence between common fraction decimal fraction and percentage forms of the same number prerequisi te skill or preknowledg e
+- properties of operations with whole numbers identity element of 0 and 1
+- equivalence between fractions and percentage forms of the same number 3 2027 annual teaching plans english mathematics grade 7term 2 term 2 2 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 wee k 12 hours per topic 45 9 9 12 7 topics concepts and skills formal assessment task investigatio n note administer an investigation on any one of the term 2 topics before teaching it exponents mental calculations
+- investigate and extend numeric and geometric patterns looking for relationships between numbers including patterns  represented in physical or diagram form  not limited to sequences involving a constant  difference or ratio  of learners own creation  represented in tables  describe and justify the general rules for observed relationships between numbers in own words algebraic expressions algebraic language
+- recognize and interpret rules or relationships represented in symbolic form
+- identify variables and constants in given formulae andor equations functions and relationships input and output values
+- determine interpret and justify equivalence of different descriptions of the same relationship or rule presented  verbally  in flow diagrams  in tables  by formulae  by number sentences revis ion revision formal assessmen t task test all term 1  2 topics 4
+- prerequi site skill or preknowled ge
+- equivalent representations of different descriptions of the same relationship or rule presented
+- in a flow diagram
+- by a number sentence
+- rules for calculating the volume of rectangular prisms 5 2027 annual teaching plans english mathematics grade 7 term 3 term 3 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 135 hrs 9 hrs 9 hrs topics concepts and skills formal assessmen t task project note the project must cover a combination of topics from term 1 to 3 and must be completed before the end of term 3 construction of geometric figures measuring angles
+- draw enlargements and reductions of geometric figures on squared paper and compare them in terms of shape and size revision formal assessment task test term 3 topics prerequisit e skill or preknowledge
+- increasedecrease the sides of 2d shapes by the same ratio 6 2027 annual teaching plans english mathematics grade 7 term 4 term 4 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 8 9 12a topics concepts and skills area and perimeter of 2d shapes area and perimeter
+- use equivalence between units when solving problems  1 cm3  1 ml  1 m3  1 kl data handling collect data
+- summarise and distinguish between ungrouped numerical data by determining mean median and mode
+- draw a variety of graphs by handtechnology to display and interpret data grouped and ungrouped including  bar graphs and double bar graphs  histograms with given intervals  pie charts interpret data revision formal assessment task test term 14 topics 7
+- critically analyse data by answering questions related to  data categories including data intervals  data sources and contexts  dentral tendencies mean mode median  dcales used on graphs report data
+- summarise data in short paragraphs that include  drawing conclusions about the data  making predictions based on the data  identifying sources of error and bias in the data  choosing appropriate summary statistics for the data mean median mode probability probability
+- perform simple experiments where possible outcomes are equally likely and  list the possible outcomes based on the conditions of the activity  determine the probability of each possible outcome using the definition of probability prerequisi te skill or preknowledg e
+- volume of 3d objects by counting the number of cubes complete data cycle

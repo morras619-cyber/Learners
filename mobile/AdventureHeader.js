@@ -1,9 +1,11 @@
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import React from "react";
 import { ImageBackground, View, Text, StyleSheet, useWindowDimensions } from "react-native";
 import Mascot from "./Mascot";
-export default function AdventureHeader({ title, subtitle, buddy }) {
+export default function AdventureHeader({ title, subtitle, buddy, narrow = false }) {
   const { width, fontScale } = useWindowDimensions();
-  const { stacked, mascotHeight } = require("./responsive.cjs").layout(width, fontScale);
+  const { stacked: small, mascotHeight } = require("./responsive.cjs").layout(width, fontScale);
+  const stacked = narrow || small;
   return (
     <View style={[s.row, stacked && { flexDirection: "column" }]}>
       <View
@@ -23,14 +25,14 @@ export default function AdventureHeader({ title, subtitle, buddy }) {
         >
           <ImageBackground
             source={require("./assets/adventure/wood.webp")}
-            imageStyle={{ borderRadius: 4 }}
+            imageStyle={{ width: "100%", height: "100%", borderRadius: 4 }}
             style={s.rail}
           />
           {[0, 1, 2, 3].map((i) => (
             <ImageBackground
               key={i}
               source={require("./assets/adventure/wood.webp")}
-              imageStyle={{ borderRadius: 5 }}
+              imageStyle={{ width: "100%", height: "100%", borderRadius: 5 }}
               style={s.post}
             />
           ))}
@@ -45,7 +47,7 @@ export default function AdventureHeader({ title, subtitle, buddy }) {
       <View style={[s.signWrap, stacked && { width: "100%", flex: 0 }]}>
         <ImageBackground
           source={require("./assets/adventure/wood.webp")}
-          imageStyle={{ borderRadius: 18 }}
+          imageStyle={{ width: "100%", height: "100%", borderRadius: 18 }}
           style={s.sign}
         >
           <Text accessibilityRole="header" style={s.title}>
@@ -109,7 +111,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   title: {
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_BOLD,
     fontSize: 25,
     color: "#FFF7E6",
     textAlign: "center",
@@ -127,7 +129,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 5,
     color: "#193C38",
-    fontFamily: "NunitoSans_800ExtraBold",
+    fontFamily: DISPLAY_SEMIBOLD,
     textAlign: "center",
     fontSize: 15,
   },

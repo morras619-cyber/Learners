@@ -13,7 +13,7 @@ import { Chevron, SubjectIcon } from "@/components/kids/icons";
 import { KidsPage } from "../KidsPage";
 import { startQuickAction } from "../practice/actions";
 
-export const metadata: Metadata = { title: "Quick challenge - Learners" };
+export const metadata: Metadata = { title: "Quick challenge - Wraggies" };
 
 /** Stage 34: pick a subject for a quick challenge (only subjects where one is possible). */
 async function Quick() {

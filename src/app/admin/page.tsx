@@ -9,7 +9,7 @@ import type { ContentStatus } from "@/generated/prisma/client";
 import { requireAdmin } from "@/lib/session";
 import { StatusBadge } from "./StatusBadge";
 
-export const metadata: Metadata = { title: "Admin: curriculum - Learners" };
+export const metadata: Metadata = { title: "Admin: curriculum - Wraggies" };
 
 const STATUSES = Object.keys(STATUS_LABELS) as ContentStatus[];
 
@@ -49,6 +49,9 @@ async function Overview() {
           Learners see approved content only. Draft and in-review content is also shown (with the
           prototype banner) while ALLOW_DRAFT_CONTENT is on.
         </p>
+        <Link href="/admin/founder-approval" className="min-h-12 py-3 text-blue-700 underline">
+          Founder approval (approve everything not held, in one step)
+        </Link>
       </section>
 
       {versions.map((v) => {

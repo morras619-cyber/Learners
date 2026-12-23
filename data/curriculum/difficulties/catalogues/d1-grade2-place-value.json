@@ -1,0 +1,1136 @@
+{
+  "catalogueVersion": "MIF2-catalogue-D1-1",
+  "concept": "Whole-number place value, Grade 2 (demonstration D1)",
+  "status": "draft",
+  "verification": "ai-drafted-not-teacher-reviewed",
+  "note": "Founder approval, 21 December 2026 (framework section 10.14). The evidence decides how many difficulties this concept has: five are registered here because five survived the research; others were investigated and are listed under notRegistered with the reason. Nothing here is read by the app, imported into a database or shown to anyone. PV-001 is the frozen r2 difficulty of the same ID (data/curriculum/difficulties/r2, unchanged); this catalogue adds to it and never replaces it. The research was gathered by an AI research assistant on 21 December 2026 through publisher records, abstracts and the full texts it could reach; no person has checked the sources, and no teacher has reviewed anything here. Questions marked 'draft' are new and have not passed any validation check.",
+  "grade": 2,
+  "curriculum": [
+    {
+      "what": "Place value range by term",
+      "ref": "CAPS FP 2011 p.56-57; ATP Grade 2 (2023/24) pp.1, 4, 7, 11",
+      "quote": "Summary, not a quotation: decompose two-digit numbers into multiples of tens and ones; identify and state the value of each digit. Ranges by term: 11-25, 11-50, 11-75, 11-99 (CAPS FP p.57); ATP p.11 Term 4: 'Recognise place value of number between 11 and 99'"
+    },
+    {
+      "what": "Year-end requirement",
+      "ref": "CAPS FP 2011 p.20",
+      "quote": "Recognise the place value of at least two-digit numbers to 99"
+    },
+    {
+      "what": "Number symbols and names",
+      "ref": "CAPS FP 2011 p.56-57; ATP Grade 2 (2023/24) p.1",
+      "quote": "Write number symbols and number names to 25 (ATP Term 1; 50, 75, 100 in later terms); CAPS symbols 0-100, 0-150, 0-180, 0-200 by term"
+    },
+    {
+      "what": "Afrikaans terms (KABV GF)",
+      "ref": "KABV Wiskunde GF p.56-57",
+      "quote": "plekwaarde; getalsimbole en getalname; Ontbinding van twee-syfergetalle in veelvoude van tiene en ene/eenhede; Identifiseer en verklaar die waarde van elke syfer"
+    }
+  ],
+  "crossCuttingEvidence": [
+    "Reading and naming two-digit numerals is not a good sign of place value: in one US study it reached ceiling by Grade 1 (Mix et al. 2014, abstract). Questions must ask what a digit is worth.",
+    "In South Africa, Grade 2 learners who scored well on the Grade 1 ANA scored low on an oral interview, because correct written answers could be reached by counting in ones (Weitz & Venkat 2013, abstract). An app that sees only answers can miss this too.",
+    "Development is uneven: individual paths through place value differed widely in a German study of Grades 3-4 (Herzog & Fritz 2026, Child Development, doi 10.1093/chidev/aacag139, publisher record only, abstract). This supports never concluding from one or two answers."
+  ],
+  "difficulties": [
+    {
+      "id": "PV-001",
+      "r2": "PV-001",
+      "title": {
+        "en": "A digit read by its face value, not its place",
+        "af": "'n Syfer volgens sy gesigwaarde gelees, nie sy plek nie"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "research-supported",
+      "scope": "universal",
+      "scopeNote": "Reported in the USA, New Zealand, Germany and Hong Kong. No South African prevalence figures were found.",
+      "curriculumObjectives": ["G2-T1-06-02", "G2-T2-06-02"],
+      "underlying": "The learner treats each digit as a number of ones. Number names and numerals can look right: the learner reads 46 correctly but does not see the 4 as four tens.",
+      "responsePatterns": [
+        {
+          "question": "In 46, how much is the 4 worth?",
+          "typicalAnswer": "4"
+        },
+        {
+          "question": "Show me what the 3 in 35 stands for (35 beans, not grouped)",
+          "typicalAnswer": "circles 3 beans"
+        },
+        {
+          "question": "3 tens and 5 ones is __",
+          "typicalAnswer": "8"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "vocabulary",
+          "kind": "language",
+          "explanation": "does not understand 'worth', 'stands for' or 'tens' (werd, staan vir, tiene)",
+          "separatedBy": [],
+          "separatedHow": "by asking with the words the learner's teacher uses in class, or in the learner's home language: only a teacher can tell"
+        },
+        {
+          "key": "answers-other-question",
+          "kind": "task",
+          "explanation": "knows the value but answers 'which digit is it?'",
+          "separatedBy": ["k1-pv-beans-choose"]
+        },
+        {
+          "key": "rote-label",
+          "kind": "conceptual",
+          "explanation": "can name 'the tens place' by rote: gives 40 for the digit question but still chooses the 3 circled beans, so a right answer can hide the difficulty (the beans question then shows it)",
+          "separatedBy": ["k1-pv-digit-worth"]
+        },
+        {
+          "key": "slip",
+          "kind": "isolated-error",
+          "explanation": "a one-off slip",
+          "separatedBy": ["k1-pv-beans-choose", "k1-pv-tens-ones-sum"]
+        },
+        {
+          "key": "counting-load",
+          "kind": "task",
+          "explanation": "understands the 3 means 30 but loses track of a large set of objects",
+          "separatedBy": ["k1-pv-digit-worth"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "CNT-001",
+          "why": "knowing that the last number counted tells how many"
+        },
+        {
+          "id": "PV-002",
+          "why": "a ten counted as one thing"
+        }
+      ],
+      "language": {
+        "en": "'Worth' is abstract for young learners; 'stands for' or a picture may be clearer.",
+        "af": "'Werd' is equally abstract. KABV wording is 'die waarde van elke syfer'.",
+        "evidence": "No study found comparing English and Afrikaans on this difficulty. A language effect is not assumed."
+      },
+      "questions": [
+        {
+          "id": "k1-pv-digit-worth",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "In 46, how much is the 4 worth?",
+          "af": "In 46, hoeveel is die 4 werd?",
+          "answer": "40",
+          "purpose": "diagnostic",
+          "r2Probe": "pv-digit-worth",
+          "predicts": {
+            "PV-001": "4",
+            "vocabulary": "any",
+            "answers-other-question": "4",
+            "rote-label": "40",
+            "slip": "any",
+            "counting-load": "40"
+          },
+          "accept": ["40", "4 tens", "forty", "veertig", "4 tiene"]
+        },
+        {
+          "id": "k1-pv-beans-choose",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "(Picture: 35 beans, scattered. Three copies of it: in one, 3 beans are circled; in one, 30 beans; in one, 5 beans.) Which picture shows what the 3 in 35 stands for?",
+          "af": "(Prent: 35 boontjies, verspreid. Drie kopieë daarvan: in een is 3 boontjies omkring; in een 30 boontjies; in een 5 boontjies.) Watter prent wys waarvoor die 3 in 35 staan?",
+          "answer": "30 beans circled",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "Replaces a task where the learner tapped 30 of 35 beans, which added heavy counting and motor demands (founder review, 21 December 2026). The learner now only chooses. Three choices: a guess is right a third of the time, so one tap never establishes anything.",
+          "predicts": {
+            "PV-001": "3 beans circled",
+            "vocabulary": "any",
+            "answers-other-question": "30 beans circled",
+            "rote-label": "3 beans circled",
+            "slip": "30 beans circled",
+            "counting-load": "30 beans circled"
+          }
+        },
+        {
+          "id": "k1-pv-tens-ones-sum",
+          "grade": 2,
+          "fromTerm": 1,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "2 tens and 3 ones make __",
+          "af": "2 tiene en 3 ene maak __",
+          "answer": "23",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "PV-001": "5 (adds the digits)",
+            "vocabulary": "any",
+            "answers-other-question": "23",
+            "rote-label": "23",
+            "slip": "any",
+            "counting-load": "23",
+            "PV-002": "23 (may be reached by counting on in ones)"
+          },
+          "basis": "Within the Term 1 range (to 25). A face-value learner may still write 23 by joining the digits: the prediction '5' is doubtful (teacher review).",
+          "accept": ["23"]
+        }
+      ],
+      "strengthens": [
+        "Face-value answers in different formats (worded and picture), written and tapped, on different days, without help."
+      ],
+      "weakens": [
+        "Right answers with ungrouped objects.",
+        "Right 'ten more' answers.",
+        "Wrong only on worded questions and right on picture questions (points to the words, not the idea)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Bundle real objects into tens; say '4 tens and 6 ones' before 'forty-six'; match each digit to its objects.",
+          "basis": "r2 PV-001-T1; MIF3 D1 lesson LESSON-PV-001-A (tens and ones)",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Digit-correspondence problem-solving: learners in pairs explain what each digit of a two-digit number shows in an ungrouped collection, and the class discusses disagreements.",
+          "basis": "Ross & Sunflower 1995 (full text): four 90-minute lessons over 5-6 days, US Grades 3-5; 71% of those who failed the pre-test succeeded 3 months later. No control group; older learners.",
+          "validation": "described-in-research-not-tested-here"
+        },
+        "independentCheck": {
+          "approach": "A new number in a new format (beans to sticks, worded to picture), on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "basis": "Ross & Sunflower 1995 used a delayed post-test after 3 months.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Use the idea in a new task: 'What is 10 more than 46?', and 46 sticks packed into bundles of ten (how many bundles, how many loose?).",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Ross, S., & Sunflower, E. (1995). Place-value: Problem-solving and written assessment using digit-correspondence tasks. ERIC ED389624.",
+          "doi": null,
+          "access": "full-text",
+          "participants": "71 US learners, Grades 3-5, three classes",
+          "findingsRead": "18% succeeded on digit-correspondence tasks at pre-test; of the 58 who failed, 71% succeeded at a delayed post-test 3 months after four problem-solving lessons; the post-test used an ungrouped arrangement.",
+          "limitations": "older than Grade 2; no control group; small sample; teachers experienced in problem-based teaching"
+        },
+        {
+          "citation": "Fuson, K. C., Wearne, D., Hiebert, J. C., Murray, H. G., Human, P. G., Olivier, A. I., Carpenter, T. P., & Fennema, E. (1997). Children's conceptual structures for multidigit numbers and methods of multidigit addition and subtraction. Journal for Research in Mathematics Education, 28(2), 130-162.",
+          "doi": "10.5951/jresematheduc.28.2.0130",
+          "access": "abstract",
+          "participants": "children in four research projects (numbers not in the abstract)",
+          "findingsRead": "A common framework of children's conceptual structures for two-digit numbers (unitary, decade-and-ones, sequence-tens, separate-tens, integrated), each a different link between number words, written marks and quantities.",
+          "limitations": "framework paper; prevalence not given"
+        },
+        {
+          "citation": "Hiebert, J., & Wearne, D. (1992). Links between teaching and learning place value with understanding in first grade. Journal for Research in Mathematics Education, 23(2), 98-122.",
+          "doi": "10.5951/jresematheduc.23.2.0098",
+          "access": "abstract",
+          "participants": "US Grade 1, six classes, not randomised",
+          "findingsRead": "Conceptually based instruction gave better understanding of place value and regrouping than the textbook approach.",
+          "limitations": "not randomised; Grade 1"
+        },
+        {
+          "citation": "Mix, K. S., Prather, R. W., Smith, L. B., & Stockton, J. D. (2014). Young children's interpretation of multidigit number names: From emerging competence to mastery. Child Development, 85(3), 1306-1319.",
+          "doi": "10.1111/cdev.12197",
+          "access": "abstract",
+          "participants": "207 US children aged 3-7",
+          "findingsRead": "Matching spoken names to numerals and comparing numerals reached ceiling by Grade 1.",
+          "limitations": "about naming and comparing, not the value of digits"
+        }
+      ],
+      "limitations": [
+        "Base rates are from the USA; no South African prevalence found.",
+        "The intervention evidence is from older learners and has no control group."
+      ],
+      "doNotInfer": [
+        "One face-value answer never establishes this difficulty.",
+        "A right answer to 'read this number' says almost nothing about place value."
+      ]
+    },
+    {
+      "id": "PV-002",
+      "r2": null,
+      "title": {
+        "en": "A ten not yet used as one unit (counting in ones)",
+        "af": "'n Tien nog nie as een eenheid gebruik nie (tel in ene)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "research-supported",
+      "scope": "universal",
+      "scopeNote": "Universal, but the South African context makes it likely to persist unnoticed: written tests credit correct answers reached by counting in ones (Weitz & Venkat 2013; Graven et al. 2013).",
+      "curriculumObjectives": ["G2-T1-06-01", "G2-T2-06-01"],
+      "underlying": "The learner can say decade numbers but does not use a ten as one countable thing. It shows mainly in how the answer is reached, not in the answer itself. It develops in steps rather than all at once: adding ten to a decade number, then off a decade, then tens and ones counted apart, then combined (K4.2). A learner can use tens at one step and count in ones at the next.",
+      "responsePatterns": [
+        {
+          "question": "(4 bundles of ten and 8 loose sticks) How many sticks?",
+          "typicalAnswer": "48, reached by counting every stick one by one (a teacher can see this; the app sees only the answer)"
+        },
+        {
+          "question": "What is 10 more than 19?",
+          "typicalAnswer": "28 or 30 (counted on in ones and lost one)"
+        },
+        {
+          "question": "Make R31 with R10 notes and R1 coins",
+          "typicalAnswer": "31 R1 coins, with no R10 notes used"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "FLU-001",
+          "kind": "fluency",
+          "explanation": "knows tens but checks by counting because facts are slow",
+          "separatedBy": ["k1-pv-hidden-bundles"]
+        },
+        {
+          "key": "task-format",
+          "kind": "task",
+          "explanation": "loose physical objects invite counting even by learners who use tens",
+          "separatedBy": ["k1-pv-hidden-bundles"]
+        },
+        {
+          "key": "caution",
+          "kind": "disposition",
+          "explanation": "does not trust that each bundle holds ten, and checks",
+          "separatedBy": ["k1-pv-hidden-bundles"]
+        },
+        {
+          "key": "working-memory",
+          "kind": "task",
+          "explanation": "forgets what was shown once it is covered",
+          "separatedBy": ["k1-pv-hidden-small"]
+        },
+        {
+          "key": "PV-001",
+          "kind": "conceptual",
+          "explanation": "reads a bundle as one object worth one (face value), giving the number of bundles as the answer (K4.2)",
+          "separatedBy": ["k1-pv-tens-ones-sum"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "CNT-001",
+          "why": "the last number counted tells how many"
+        }
+      ],
+      "language": {
+        "en": "None specific found.",
+        "af": "None specific found.",
+        "evidence": "No language comparison found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k1-pv-hidden-bundles",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Picture: 4 bundles of ten and 3 loose sticks, shown for 3 seconds, then covered.) How many sticks were there?",
+          "af": "(Prent: 4 bondels van tien en 3 los stokkies, 3 sekondes lank gewys, dan toegemaak.) Hoeveel stokkies was daar?",
+          "answer": "43",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "Hiding the objects stops the learner counting the pictured sticks one by one. It does not stop counting on in ones from memory or on fingers, because answers are untimed (K4.2 finding 12). An answer equal to the number of bundles (each bundle counted as one) also fits PV-001 face value (K4.2 finding 11). Earlier basis: hiding the objects makes counting in ones impossible (research assistant's suggestion, after Young-Loveridge & Bicknell 2016)",
+          "predicts": {
+            "PV-002": "wrong (often 4, each bundle counted as one; or counts loose sticks as tens)",
+            "FLU-001": "43",
+            "task-format": "43",
+            "caution": "43",
+            "working-memory": "wrong",
+            "PV-001": "4"
+          },
+          "accept": ["43"]
+        },
+        {
+          "id": "k1-pv-hidden-small",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Picture: 2 bundles of ten and 1 loose stick, shown for 3 seconds, then covered.) How many sticks were there?",
+          "af": "(Prent: 2 bondels van tien en 1 los stokkie, 3 sekondes lank gewys, dan toegemaak.) Hoeveel stokkies was daar?",
+          "answer": "21",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "Hiding the objects stops the learner counting the pictured sticks one by one. It does not stop counting on in ones from memory or on fingers, because answers are untimed (K4.2 finding 12). An answer equal to the number of bundles (each bundle counted as one) also fits PV-001 face value (K4.2 finding 11). Earlier basis: Three objects to remember instead of seven, so forgetting is much less likely; 21 sticks still cannot be counted one by one in 3 seconds. Replaces a question that only worked if answer speed was recorded (founder decision, 21 December 2026: no response-time data). Draft: teacher review.",
+          "predicts": {
+            "PV-002": "wrong (often 2, each bundle counted as one; or counts loose sticks as tens)",
+            "FLU-001": "21",
+            "task-format": "21",
+            "caution": "21",
+            "working-memory": "21",
+            "PV-001": "2"
+          },
+          "accept": ["21"]
+        },
+        {
+          "id": "k1-pv-ten-more",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "What is 10 more than 19?",
+          "af": "Wat is 10 meer as 19?",
+          "answer": "29",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "Young-Loveridge & Bicknell 2016 (full text): 25% of 84 New Zealand children aged 5-7 answered correctly",
+          "predicts": {
+            "PV-002": "any (counts on in ones)",
+            "FLU-001": "29",
+            "task-format": "29",
+            "caution": "29",
+            "working-memory": "29",
+            "PV-001": "any"
+          },
+          "accept": ["29"]
+        }
+      ],
+      "strengthens": [
+        "Wrong answers on hidden-bundle questions on different days, while the same numbers in view are counted right but slowly in ones (only where response time is recorded). One slow answer is not evidence."
+      ],
+      "weakens": [
+        "Quick right answers to 'one more bundle' and '10 more' on several kinds of task, including numbers off the decade. A digit rule ('after 3 comes 4') gives right '10 more' answers too, so these alone weaken this difficulty only a little (K4.2)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Make and count bundles of ten; count in tens first, then the ones ('10, 20, 30, 40, 41, 42...'); 'one more bundle' games.",
+          "basis": "MIF3 D1 lesson LESSON-PV-001-A; Fuson et al. 1997 framework",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Group in twos and fives before tens, through sharing and packing stories (48 eggs into boxes of 10).",
+          "basis": "Young-Loveridge & Bicknell 2016 (full text): pre-post design, no control group",
+          "validation": "described-in-research-not-tested-here"
+        },
+        "independentCheck": {
+          "approach": "Hidden-bundle question with a new number, on a later day, with no help. Check the step the learner is on and the next one (on the decade, off the decade, mixed tens and ones).",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Packing: 34 eggs go into boxes of 10. How many full boxes, and how many eggs are left over?",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Young-Loveridge, J., & Bicknell, B. (2016). Using multiplication and division contexts to build place-value understanding. ERIC ED572346.",
+          "doi": null,
+          "access": "full-text",
+          "participants": "84 New Zealand children aged 5.0-7.9 (20% English learners)",
+          "findingsRead": "Correct: ten more than 19, 25%; ten less than 20, 31%; groups of ten in 60, 29%; in 23, 39%; link the 2 in 24 to groups of ten, 40%; make $31 with $10 notes and $1 coins, 45%.",
+          "limitations": "no control group; New Zealand"
+        },
+        {
+          "citation": "Weitz, M., & Venkat, H. (2013). Assessing early number learning: How useful is the Annual National Assessment in Numeracy? Perspectives in Education, 31(3), 49-65.",
+          "doi": "10.38140/pie.v31i3.1817",
+          "access": "abstract",
+          "participants": "South African Grade 2 learners (February 2011)",
+          "findingsRead": "High scores on the Grade 1 ANA but low scores on an oral interview; the ANA credited correct answers reached by rudimentary counting strategies.",
+          "limitations": "abstract only; one setting"
+        },
+        {
+          "citation": "Graven, M., et al. (2013). Place value without number sense: Exploring the need for mental mathematical skills assessment within the Annual National Assessments. South African Journal of Childhood Education, 3(2), 131-143.",
+          "doi": "10.4102/sajce.v3i2.45",
+          "access": "abstract",
+          "participants": "document analysis and learner vignettes, South Africa",
+          "findingsRead": "Counting-based strategies persist through the Foundation Phase.",
+          "limitations": "abstract only; not a prevalence study; Crossref lists only Graven as author: co-authors to confirm (library check)"
+        },
+        {
+          "citation": "Ellemor-Collins, D., & Wright, R. (2011). Developing conceptual place value: Instructional design for intensive intervention. Australian Journal of Learning Difficulties, 16(1), 41-63.",
+          "doi": "10.1080/19404158.2011.563477",
+          "access": "publisher-record",
+          "participants": "not read",
+          "findingsRead": null,
+          "limitations": "not read"
+        }
+      ],
+      "limitations": [
+        "The app sees answers, not how they were reached. Without the hidden-picture questions, this difficulty is mostly invisible to it.",
+        "Answer speed is not recorded and is never treated as evidence of understanding (founder decision, 21 December 2026). Whether an observable strategy (for example tapping each stick rather than each bundle in an interactive picture) could show counting in ones is being investigated; nothing is built.",
+        "No retention or transfer data found."
+      ],
+      "doNotInfer": [
+        "One answer never establishes this difficulty.",
+        "A right answer does not show that tens were used.",
+        "A slow answer is not evidence of weak place-value understanding: young learners often check by counting, and speed is not recorded.",
+        "Using tens on one kind of task does not show tens are used on harder steps, and counting in ones on one task does not mean tens are never used (K4.2)."
+      ]
+    },
+    {
+      "id": "PV-003",
+      "r2": null,
+      "title": {
+        "en": "Numbers written as they are said (1002 for 102)",
+        "af": "Getalle geskryf soos hulle gesê word (1002 vir 102)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "curriculumNamed": true,
+      "scope": "universal",
+      "scopeNote": "Observed across languages. CAPS and KABV both name it for Grade 2.",
+      "curriculumObjectives": ["G2-T3-04-02", "G2-T4-04-02"],
+      "underlying": "The learner writes each spoken part of the number with its own zeros ('one hundred' as 100, then 'two'). Research describes it as a normal step that fades with place-value understanding, so it is a difficulty only if it persists.",
+      "responsePatterns": [
+        {
+          "question": "Write the number: one hundred and two",
+          "typicalAnswer": "1002"
+        },
+        {
+          "question": "Write the number: one hundred and twenty",
+          "typicalAnswer": "10020"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "developmental-step",
+          "kind": "development",
+          "explanation": "a normal, passing step in learning to write numbers",
+          "separatedBy": ["k1-pv-choose-73"],
+          "separatedHow": "also over time: a step fades with teaching and practice; a difficulty lasts"
+        },
+        {
+          "key": "not-yet-taught",
+          "kind": "curriculum",
+          "explanation": "the number has not yet been taught in writing (numbers past 100 are above the Grade 2 bound and withheld)",
+          "separatedBy": [],
+          "separatedHow": "from the term and the teacher's record of what has been taught, not from the learner's answers"
+        },
+        {
+          "key": "slip",
+          "kind": "isolated-error",
+          "explanation": "a hearing or attention slip",
+          "separatedBy": ["k1-pv-choose-73"]
+        },
+        {
+          "key": "PV-001",
+          "kind": "conceptual",
+          "explanation": "does not see the digits as hundreds, tens and ones at all",
+          "separatedBy": ["k1-pv-build-73"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "why": "digits have values from their places"
+        }
+      ],
+      "language": {
+        "en": "'and' in 'one hundred and two' may signal how many digits the number has (Hewitt & Alajmi 2023, abstract).",
+        "af": "'een honderd en twee' has the same structure. CAPS and KABV name the same error: 'They might write 1002' / 'Hulle mag dalk 1002 skryf'.",
+        "evidence": "No study of Afrikaans-speaking children found."
+      },
+      "questions": [
+        {
+          "id": "k1-pv-write-73",
+          "grade": 2,
+          "fromTerm": 3,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "(Read aloud.) Write the number seventy-three.",
+          "af": "(Hardop gelees.) Skryf die getal drie-en-sewentig.",
+          "answer": "73",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "two-digit form of the same error, within the ATP writing range (to 75 in Term 3)",
+          "predicts": {
+            "PV-003": "703",
+            "developmental-step": "703",
+            "not-yet-taught": "any",
+            "slip": "any",
+            "PV-001": "any"
+          },
+          "accept": ["73"]
+        },
+        {
+          "id": "k1-pv-write-102",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "Write the number: one hundred and two",
+          "af": "Skryf die getal: een honderd en twee",
+          "answer": "102",
+          "purpose": "diagnostic",
+          "draft": true,
+          "basis": "CAPS FP p.251 names this example",
+          "predicts": {
+            "PV-003": "1002",
+            "developmental-step": "1002",
+            "not-yet-taught": "any",
+            "slip": "any",
+            "PV-001": "any"
+          },
+          "rangeNote": "CAPS FP p.251 (Grade 2 Term 2, number symbols 0-150) names this exact error ('They might write 1002'), but the ATP writes number symbols and names only to 100: CAPS and ATP disagree (open question 260).",
+          "accept": ["102"],
+          "withheld": "Withheld from learner use: above the Grade 2 number bound of 99 in the existing curriculum authority (src/curriculum/numeric-registry.ts, CRA5C), and the CAPS/ATP difference on writing numbers past 100 is unresolved (open question 260). Kept for teacher review only."
+        },
+        {
+          "id": "k1-pv-choose-73",
+          "grade": 2,
+          "fromTerm": 3,
+          "form": "tap",
+          "languageLoad": "medium",
+          "en": "(Read aloud.) Which is seventy-three? 73 / 703 / 37",
+          "af": "(Hardop gelees.) Watter een is drie-en-sewentig? 73 / 703 / 37",
+          "answer": "73",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "In-range replacement for the withheld 102 choice question (Grade 2 bound 99). Three choices: one tap never establishes anything.",
+          "predicts": {
+            "PV-003": "703",
+            "developmental-step": "73",
+            "not-yet-taught": "any",
+            "slip": "73",
+            "PV-001": "any"
+          },
+          "optionNotes": {
+            "703": "written as said (PV-003)",
+            "37": "digits reversed (PV-004 in Afrikaans; a slip in English)"
+          }
+        },
+        {
+          "id": "k1-pv-choose-written",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "tap",
+          "languageLoad": "medium",
+          "en": "Which is 'one hundred and two'? 102 / 1002 / 12",
+          "af": "Watter een is 'een honderd en twee'? 102 / 1002 / 12",
+          "answer": "102",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "choosing a written form (research assistant's suggestion)",
+          "predicts": {
+            "PV-003": "1002",
+            "developmental-step": "102",
+            "not-yet-taught": "any",
+            "slip": "102",
+            "PV-001": "any"
+          },
+          "rangeNote": "Reading 102 is within the ATP reading range (1-150 in Term 2, ATP p.4); the number name is above the ATP number-name range (open question 260).",
+          "optionNotes": {
+            "12": "drops the zero placeholder (not registered: see notRegistered)",
+            "1002": "written as said (PV-003)"
+          },
+          "withheld": "Withheld from learner use: above the Grade 2 number bound of 99 in the existing curriculum authority (src/curriculum/numeric-registry.ts, CRA5C), and the CAPS/ATP difference on writing numbers past 100 is unresolved (open question 260). Kept for teacher review only."
+        },
+        {
+          "id": "k1-pv-build-73",
+          "grade": 2,
+          "fromTerm": 3,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "(Read aloud.) Build seventy-three with tens and ones.",
+          "af": "(Hardop gelees.) Bou drie-en-sewentig met tiene en ene.",
+          "answer": "a build worth 73",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "PV-003": "a build worth 73",
+            "developmental-step": "a build worth 73",
+            "not-yet-taught": "any",
+            "slip": "a build worth 73",
+            "PV-001": "wrong"
+          },
+          "accept": ["a build worth 73"]
+        }
+      ],
+      "strengthens": [
+        "The same expanded writing on different numbers and days, and choosing 1002 from options."
+      ],
+      "weakens": [
+        "Choosing 102 from options while writing 1002 (a writing step, not a misunderstanding).",
+        "Building 105 correctly."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "A place-value chart and expanded notation (73 = 70 + 3), with arrow cards that overlap 70 and 3 so the 0 of 70 is hidden under the 3.",
+          "basis": "r2 PV-001-T2; CAPS FP p.251 describes the same idea for 102",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Build the number with blocks first, then record it, then say it.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "Write a new two-digit number from its name, within the term's range, on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Work the other way on another day: write the number for 6 tens and 8 ones, then say it.",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Byrge, L., Smith, L. B., & Mix, K. S. (2014). Beginnings of place value: How preschoolers write three-digit numbers. Child Development, 85(2), 437-443.",
+          "doi": "10.1111/cdev.12162",
+          "access": "abstract",
+          "participants": "172 US children aged 4-6",
+          "findingsRead": "Expanded writing (such as 600402) was common, and this partial knowledge increased with age.",
+          "limitations": "preschool ages"
+        },
+        {
+          "citation": "Herzog, M., & Fritz, A. (2022). Place value understanding explains individual differences in writing numbers in second and third graders but goes beyond. Frontiers in Education, 6, 642153.",
+          "doi": "10.3389/feduc.2021.642153",
+          "access": "abstract",
+          "participants": "266 German learners, Grades 2-3",
+          "findingsRead": "Grade 2 made more errors, mostly syntactic; place-value understanding explained syntactic errors more than lexical or inversion errors.",
+          "limitations": "German"
+        },
+        {
+          "citation": "Hewitt, D., & Alajmi, A. (2023). Learning from English and Kuwaiti children's transcoding errors: How might number names be temporarily adapted to assist learning of place value? Educational Studies in Mathematics, 114(1), 149-172.",
+          "doi": "10.1007/s10649-023-10231-2",
+          "access": "abstract",
+          "participants": "256 English and 396 Kuwaiti children aged 5-7",
+          "findingsRead": "The word 'and' played a role in signalling how many digits a number has.",
+          "limitations": "abstract only"
+        }
+      ],
+      "limitations": [
+        "The three-digit form (1002 for 102) that CAPS FP p.251 names is above the Grade 2 bound of 99 in the existing curriculum authority; those questions are withheld (open question 260).",
+        "No evidence found for the two-digit form (703 for 73).",
+        "No tested intervention found."
+      ],
+      "doNotInfer": [
+        "Expanded writing before it has been taught is not a difficulty.",
+        "One expanded number is not evidence."
+      ],
+      "tierNote": "The research describes the three-digit form (1002 for 102). Those questions are above the Grade 2 bound of 99 and withheld, so only the two-digit form (703 for 73) can be asked. No evidence was found that the two-digit form occurs, so this entry is experimental until a teacher or published learner work shows it."
+    },
+    {
+      "id": "PV-004",
+      "r2": null,
+      "title": {
+        "en": "Spoken order differs from written order (ones said first)",
+        "af": "Gesproke volgorde verskil van geskrewe volgorde (ene eerste gesê)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Research-supported for German and Dutch, which also say the ones first; no study of Afrikaans-speaking children was found, so for Afrikaans this is a hypothesis.",
+      "scope": "language-specific",
+      "scopeNote": "Afrikaans says the ones before the tens for 21-99 ('ses-en-veertig'); English does so only for the teens ('seventeen'). Relevant to South Africa because both are languages of learning.",
+      "curriculumObjectives": ["G2-T1-04-02", "G2-T2-04-02"],
+      "underlying": "The learner writes the digits in the order they are spoken. Research suggests this is mostly a transcoding (writing) error, not a misunderstanding of place value.",
+      "responsePatterns": [
+        {
+          "question": "(Afrikaans) Skryf: ses-en-veertig",
+          "typicalAnswer": "64"
+        },
+        {
+          "question": "(English) Write: seventeen",
+          "typicalAnswer": "71"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "PV-001",
+          "kind": "conceptual",
+          "explanation": "does not see the digits as tens and ones at all",
+          "separatedBy": ["k1-pv-build-46"]
+        },
+        {
+          "key": "slip",
+          "kind": "isolated-error",
+          "explanation": "a hearing or attention slip",
+          "separatedBy": [],
+          "separatedHow": "by dictation of different numbers on different days: a slip does not repeat"
+        },
+        {
+          "key": "code-switching",
+          "kind": "language",
+          "explanation": "moving between home language, English and Afrikaans number words",
+          "separatedBy": [],
+          "separatedHow": "from a teacher's knowledge of the learner's languages, not from the learner's answers"
+        },
+        {
+          "key": "guessing-on-choices",
+          "kind": "task",
+          "explanation": "a guess on the two-option question",
+          "separatedBy": ["k1-pv-dictate-46"]
+        }
+      ],
+      "prerequisites": [],
+      "language": {
+        "en": "Only the teens are inverted. A learner reversing only teens fits the language explanation.",
+        "af": "All two-digit numbers from 21 to 99 are said ones-first. A learner reversing across 21-99 fits the language explanation.",
+        "evidence": "Mixed. Dutch learners made more inversion errors than French learners but the same number of errors in total (Imbo et al. 2014, abstract); place-value understanding explained inversion errors only weakly (Herzog & Fritz 2022, abstract). Language changes the kind of error, not necessarily how much is understood. Many South African home languages say tens first (Larkin et al. 2025, language analysis only, no child data)."
+      },
+      "questions": [
+        {
+          "id": "k1-pv-dictate-46",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Read aloud.) Write the number seventeen.",
+          "af": "(Hardop gelees.) Skryf die getal ses-en-veertig.",
+          "answer": "en 17; af 46",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "PV-004": "en 71; af 64",
+            "PV-001": "any",
+            "slip": "any",
+            "code-switching": "any",
+            "guessing-on-choices": "en 17; af 46"
+          },
+          "basis": "English says tens first except in the teens, so the English item uses a teen (seventeen). The two language versions are different items: never pool or compare their results.",
+          "accept": ["en 17", "af 46"]
+        },
+        {
+          "id": "k1-pv-choose-46",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "(Read aloud.) Which is seventeen? 17 / 71",
+          "af": "(Hardop gelees.) Watter een is ses-en-veertig? 46 / 64",
+          "answer": "en 17; af 46",
+          "purpose": "distinguishing",
+          "draft": true,
+          "basis": "A reversal in writing may not show when choosing. Two options: a guess is right half the time (Foundation guideline 3 or 4 options: teacher review).",
+          "predicts": {
+            "PV-004": "any",
+            "PV-001": "any",
+            "slip": "en 17; af 46",
+            "code-switching": "any",
+            "guessing-on-choices": "any"
+          }
+        },
+        {
+          "id": "k1-pv-build-46",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "(Read aloud.) Build seventeen with tens and ones.",
+          "af": "(Hardop gelees.) Bou ses-en-veertig met tiene en ene.",
+          "answer": "en: a build worth 17; af: a build worth 46",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "PV-004": "en: a build worth 17; af: a build worth 46",
+            "PV-001": "wrong",
+            "slip": "en: a build worth 17; af: a build worth 46",
+            "code-switching": "any",
+            "guessing-on-choices": "en: a build worth 17; af: a build worth 46"
+          },
+          "accept": ["en: a build worth 17", "af: a build worth 46"]
+        }
+      ],
+      "strengthens": [
+        "Reversed digits in dictation on different numbers and days, while building with blocks is right."
+      ],
+      "weakens": [
+        "Reversals that also appear when building (points to PV-001).",
+        "Right written choices with wrong dictation once only (a slip)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Say the tens first while building ('four tens, six ones: ses-en-veertig') and write the tens digit first; compare the spoken and written orders openly.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Hundred chart: find the number by its row first (the tens), then its place along the row (the ones), then write it, tens digit first.",
+          "basis": "Wraggies proposal; no study found. Replaces invented temporary number names ('ten-seven'), which are not used without stronger educational justification (founder, 21 December 2026).",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "Dictation of new numbers on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Write a different number from its name on another day (en: a teen such as fourteen; af: a number such as drie-en-sewentig).",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Zuber, J., Pixner, S., Moeller, K., & Nuerk, H.-C. (2009). On the language specificity of basic number processing: Transcoding in a language with inversion and its relation to working memory capacity. Journal of Experimental Child Psychology, 102(1), 60-77.",
+          "doi": "10.1016/j.jecp.2008.04.003",
+          "access": "abstract",
+          "participants": "Austrian 7-year-olds",
+          "findingsRead": "Inversion poses a major problem in transcoding.",
+          "limitations": "German"
+        },
+        {
+          "citation": "Imbo, I., Vanden Bulcke, C., De Brauwer, J., & Fias, W. (2014). Sixty-four or four-and-sixty? The influence of language and working memory on children's number transcoding. Frontiers in Psychology, 5, 313.",
+          "doi": "10.3389/fpsyg.2014.00313",
+          "access": "abstract",
+          "participants": "Dutch- and French-speaking children",
+          "findingsRead": "Total transcoding errors were equal; inversion errors were higher in Dutch; language was the only predictor of inversion errors.",
+          "limitations": "Belgian"
+        },
+        {
+          "citation": "Poncin, A., Van Rinsveld, A., & Schiltz, C. (2020). Units-first or tens-first: Does language matter when processing visually presented two-digit numbers? Quarterly Journal of Experimental Psychology, 73(5), 726-738.",
+          "doi": "10.1177/1747021819892165",
+          "access": "abstract",
+          "participants": "German and French speakers",
+          "findingsRead": "German Grade 4 learners were still slower than French peers; no difference in adults.",
+          "limitations": "speed, not errors"
+        },
+        {
+          "citation": "Herzog, M., & Fritz, A. (2022). Place value understanding explains individual differences in writing numbers in second and third graders but goes beyond. Frontiers in Education, 6, 642153.",
+          "doi": "10.3389/feduc.2021.642153",
+          "access": "abstract",
+          "participants": "266 German learners, Grades 2-3",
+          "findingsRead": "Place-value understanding explained inversion errors only weakly.",
+          "limitations": "German"
+        },
+        {
+          "citation": "Larkin, K., et al. (2025). African Journal of Research in Mathematics, Science and Technology Education, 29(1), 68-84.",
+          "doi": "10.1080/18117295.2024.2438452",
+          "access": "publisher-record",
+          "participants": "language analysis, no learner data",
+          "findingsRead": null,
+          "limitations": "not read; no learner data"
+        }
+      ],
+      "limitations": [
+        "No Afrikaans study found.",
+        "No tested intervention found.",
+        "Teachers may want English teens and Afrikaans inversion split into two entries; kept together here because the mechanism is the same, with the two patterns reported separately.",
+        "The questions need read-aloud audio, which the app does not have yet; read silently they become reading tasks.",
+        "Invented temporary number names (proposed by Hewitt & Alajmi 2023, abstract only) are not used: the justification is too weak (founder, 21 December 2026)."
+      ],
+      "doNotInfer": [
+        "One reversed number is not evidence.",
+        "Being taught in Afrikaans is never itself evidence of a difficulty.",
+        "A reversal in dictation alone does not show a place-value misunderstanding."
+      ],
+      "questionsLanguage": "Each question has a different English and Afrikaans version (English teen, Afrikaans ones-first). Results are recorded and read per language."
+    },
+    {
+      "id": "PV-005",
+      "r2": null,
+      "title": {
+        "en": "Only the standard split accepted (34 is not 2 tens and 14 ones)",
+        "af": "Net die standaard-ontbinding aanvaar (34 is nie 2 tiene en 14 ene nie)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Reported in research, but only second-hand or from publisher records we could not read; until the papers are read, treated as a hypothesis.",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G2-T2-06-03"],
+      "underlying": "The learner accepts 34 as 3 tens and 4 ones but not as 2 tens and 14 ones, so regrouping later has no meaning. It is the bridge to regrouping in subtraction (SUB-001, Grade 5).",
+      "responsePatterns": [
+        {
+          "question": "Is 2 tens and 14 ones the same as 34?",
+          "typicalAnswer": "No"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "column-wording",
+          "kind": "language",
+          "explanation": "understands 34 = 20 + 14 but rejects the wording 'tens and ones' for a non-standard split",
+          "separatedBy": ["k1-pv-20-plus-14"]
+        },
+        {
+          "key": "not-yet-taught",
+          "kind": "curriculum",
+          "explanation": "non-standard splits not yet taught (CAPS Grade 2 asks for 'multiples of tens and ones'; CAPS FP p.253 teaches non-standard splits in Term 2)",
+          "separatedBy": [],
+          "separatedHow": "from the term and the teacher's record of what has been taught, not from the learner's answers"
+        },
+        {
+          "key": "guessing-on-choices",
+          "kind": "task",
+          "explanation": "a guess on two yes/no questions (both 'no' by chance one time in four); young children may also lean to 'yes'",
+          "separatedBy": [],
+          "separatedHow": "by a written version ('2 tens and 14 ones make __') and repetition on another day"
+        },
+        {
+          "key": "addition",
+          "kind": "missing-prerequisite",
+          "explanation": "cannot yet add 20 + 14",
+          "separatedBy": [],
+          "separatedHow": "by the written sum 20 + 14 = __"
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-002",
+          "why": "a ten as one unit that can be exchanged for ten ones"
+        }
+      ],
+      "language": {
+        "en": "None specific found.",
+        "af": "None specific found.",
+        "evidence": "None. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k1-pv-2t14o",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "tap",
+          "languageLoad": "medium",
+          "en": "Is 2 tens and 14 ones the same as 34? yes / no",
+          "af": "Is 2 tiene en 14 ene dieselfde as 34? ja / nee",
+          "answer": "yes",
+          "purpose": "diagnostic",
+          "draft": true,
+          "predicts": {
+            "PV-005": "no",
+            "column-wording": "no",
+            "not-yet-taught": "any",
+            "guessing-on-choices": "any",
+            "addition": "any"
+          }
+        },
+        {
+          "id": "k1-pv-20-plus-14",
+          "grade": 2,
+          "fromTerm": 2,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Is 20 + 14 the same as 34? yes / no",
+          "af": "Is 20 + 14 dieselfde as 34? ja / nee",
+          "answer": "yes",
+          "purpose": "distinguishing",
+          "draft": true,
+          "predicts": {
+            "PV-005": "no",
+            "column-wording": "yes",
+            "not-yet-taught": "any",
+            "guessing-on-choices": "any",
+            "addition": "any"
+          }
+        }
+      ],
+      "strengthens": ["Rejecting non-standard splits in both wordings, on different days."],
+      "weakens": [
+        "Accepting 20 + 14 while rejecting '2 tens and 14 ones' (points to the wording)."
+      ],
+      "teaching": {
+        "targeted": {
+          "approach": "Unbundle a ten with real objects: 3 bundles and 4 loose sticks become 2 bundles and 14 loose; count to check it is still 34.",
+          "basis": "MIF3 D1 step-back lesson INT-PV-001-C (draft)",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Two number-line routes to the same place: 10 + 10 + 10 + 4 and 10 + 10 + 14 both land on 34.",
+          "basis": "Wraggies proposal. Replaces a money exchange: Grade 2 money is not yet in the curriculum authority (numeric registry: 'Grade 2 money rows not extracted'), so it is not used.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "A new number split two ways, on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new picture or context), about three weeks later, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Find two different ways to make 52 with tens and ones.",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Mathematics, Foundation Phase, p.253 (Grade 2 Term 2).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "curriculum document",
+          "findingsRead": "'35 can be shown as 35 loose ones, 3 tens and 5 loose ones and 2 groups of tens and 15 loose ones'.",
+          "limitations": "a curriculum statement that non-standard splits are taught, not evidence of the difficulty"
+        },
+        {
+          "citation": "Cawley, J. F., et al. (2007), reporting Jordan & Hanich (2000). ERIC EJ797668.",
+          "doi": null,
+          "access": "second-hand",
+          "participants": "US Grade 2 (as reported)",
+          "findingsRead": "As reported by Cawley et al.: Grade 2 children did worse on chip-trading (exchange) tasks than on naming.",
+          "limitations": "second-hand report only"
+        },
+        {
+          "citation": "Chan, W. W. L., Au, T. K., & Tang, J. (2014). Strategic counting: A novel assessment of place-value understanding. Learning and Instruction, 29, 78-94.",
+          "doi": "10.1016/j.learninstruc.2013.09.001",
+          "access": "publisher-record",
+          "participants": "not read",
+          "findingsRead": null,
+          "limitations": "not read"
+        },
+        {
+          "citation": "Herzog, M., Ehlert, A., & Fritz, A. (2017). A competency model of place value understanding in South African primary school pupils. African Journal of Research in Mathematics, Science and Technology Education, 21(1), 37-48.",
+          "doi": "10.1080/18117295.2017.1279453",
+          "access": "publisher-record",
+          "participants": "South African pupils (title)",
+          "findingsRead": null,
+          "limitations": "not read; a priority for a library check because it is South African"
+        }
+      ],
+      "limitations": [
+        "No source read first-hand.",
+        "Curriculum scope at Grade 2 needs a teacher's view."
+      ],
+      "doNotInfer": [
+        "One rejected split is not evidence.",
+        "Rejecting a non-standard split before it has been taught is not a difficulty."
+      ]
+    }
+  ],
+  "observationsNotDifficulties": [
+    {
+      "what": "Number-line estimates squashed at the top (50 placed at about 70% of a 0-100 line)",
+      "why": "Normal development by Grade 2 (Siegler & Booth 2004, abstract); rival accounts exist (Moeller et al. 2009; Barth & Paladino 2011, abstracts). Used as a question format, not registered as a difficulty."
+    }
+  ],
+  "notRegistered": [
+    {
+      "candidate": "Comparing two-digit numbers by the first digit",
+      "why": "For two-digit numbers comparing tens first is correct, and comparing reached ceiling by Grade 1 (Mix et al. 2014). Nuerk et al. 2004 report a reaction-time effect, not an error pattern."
+    },
+    {
+      "candidate": "Zero as a placeholder as its own difficulty",
+      "why": "No two-digit evidence found; folded into PV-003."
+    },
+    {
+      "candidate": "Expanded notation as addition of digits (34 = 3 + 4)",
+      "why": "A question format for PV-001; no separate evidence found."
+    },
+    {
+      "candidate": "Code-switching or the language of teaching as a difficulty",
+      "why": "Context and a competing explanation, not a mathematical difficulty (Henning 2012, hypothesis; Fritz-Stratmann et al. 2014, abstract)."
+    }
+  ],
+  "libraryCheckNeeded": [
+    "Herzog, Ehlert & Fritz 2017 (South African pupils)",
+    "Chan, Au & Tang 2014",
+    "Ellemor-Collins & Wright 2011",
+    "Hanich et al. 2001 (first-hand)",
+    "Larkin et al. 2025"
+  ],
+  "termRanges": {
+    "note": "Largest number a Grade 2 question may use, by the term it is first asked (ATP Grade 2 place value and number writing: 25, 50, 75; Term 4 capped at 99, the Grade 2 bound in the existing curriculum authority, src/curriculum/numeric-registry.ts). A question above its range must be withheld from learner use and say why.",
+    "1": 25,
+    "2": 50,
+    "3": 75,
+    "4": 99
+  }
+}

@@ -105,7 +105,7 @@ export function SignupForm() {
             <Link href="/privacy" className="text-blue-700 underline" target="_blank">
               Privacy Notice
             </Link>{" "}
-            and agree to Learners processing my information as it describes. I am the parent or
+            and agree to Wraggies processing my information as it describes. I am the parent or
             legal guardian of the children I will add.
           </span>
         </label>

@@ -28,7 +28,7 @@ import { CheckButton, whenWords } from "../calendar/EventCard";
 import { KidsPage } from "../KidsPage";
 import { bookDayDoneAction } from "./actions";
 
-export const metadata: Metadata = { title: "Today's session - Learners" };
+export const metadata: Metadata = { title: "Today's session - Wraggies" };
 
 function TopicCard({
   topic,

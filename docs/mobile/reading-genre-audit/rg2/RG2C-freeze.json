@@ -1,0 +1,66 @@
+{
+  "version": "RG2C-v1",
+  "baselineCommit": "760ea02e0a0f8234330002ce747dcea09f4acff1",
+  "scope": "Reading passage identity, primary genre, subtype and mixed components only; no runtime or artwork approval.",
+  "independentVerification": "passed",
+  "repositoryNodeVerification": "required; see branch workflow run",
+  "digestContract": "SHA-256 of UTF-8 compact JSON array of [passageId,genre,subtype,components??null] in registry order",
+  "totals": {
+    "sourceBanks": 38,
+    "passages": 847,
+    "questions": 3892,
+    "primaryGenres": 37,
+    "mixedRecords": 10,
+    "artworkAssociations": 31,
+    "primaryCorrections": 14,
+    "subtypeRefinements": 170,
+    "contentFlags": 7
+  },
+  "subjects": {
+    "enghl": {
+      "passages": 252,
+      "questions": 1051,
+      "sourceBanks": 9,
+      "registryBlob": "d0f7a50cf92b650fcaa318fb74bd7586320da2e9",
+      "classificationSha256": "2fc8d3adfa78cbb2add94d73de00cb3910a3733f0c30760994f5e4686248e312"
+    },
+    "engfal": {
+      "passages": 194,
+      "questions": 860,
+      "sourceBanks": 9,
+      "registryBlob": "d54490342503f9f307abfb9279b3f4b376a035e7",
+      "classificationSha256": "603855d363db9faf459e0596c709ed6ac6ca555573a7867650283f2b45b037c7"
+    },
+    "afrhl": {
+      "passages": 261,
+      "questions": 1226,
+      "sourceBanks": 9,
+      "registryBlob": "e1fc350d8e05e16c53be1fcee82e69616c5740be",
+      "classificationSha256": "636d1443da42a229f2314a335ce89bda40011661a32e84c58e030f6717b2c081"
+    },
+    "afrfal": {
+      "passages": 140,
+      "questions": 755,
+      "sourceBanks": 11,
+      "registryBlob": "310abd8f3eb4674b5e132d7089eae6fafff3d934",
+      "classificationSha256": "173bc9cc880d242d995915adfb758487a2c5e80d8f678a5cbebdec1f0f0c2a9a"
+    }
+  },
+  "amendments": [
+    {
+      "batch": "WUI3R-integration-reconciliation",
+      "date": "2026-12-17",
+      "authority": "Founder, 17 December 2026: integration is the authoritative question bank; Claude owns mobile reconciliation.",
+      "classificationChanged": false,
+      "changes": [
+        "26 records (19 AFRFAL Grade 7, 7 AFRHL Grade 6) re-fingerprinted to integration text and linked questions; genre and subtype re-checked and kept; previous fingerprints kept on each record under integrationReconciliation.",
+        "AFRFAL questions linked to frozen passages: 730 -> 755 (25 depth top-up questions); total 3867 -> 3892.",
+        "11 passages added on integration after the freeze are registered in integration-additions.json, pending independent genre review and outside every presentation rollout."
+      ],
+      "previousRegistryBlobs": {
+        "afrfal": "6a64d19be9e1322d9bf00e3b1133eb7768002cb4",
+        "afrhl": "f5be253aa7219bf63de5e8b8910655c85e50cd81"
+      }
+    }
+  ]
+}

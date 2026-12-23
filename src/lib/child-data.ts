@@ -16,6 +16,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { audit } from "./audit";
 import { ChildNotFoundError, getChild } from "./learners";
+import { planReasons } from "@/learning/checkup-reasons";
 
 export const EXPORT_FORMAT_VERSION = 1;
 
@@ -39,6 +40,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     missions,
     phones,
     journeys,
+    games,
   ] = await Promise.all([
     db.learnerProfile.findUniqueOrThrow({
       where: { id },
@@ -52,6 +54,9 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         homeLanguage: true,
         artForms: true,
         missionsOn: true,
+        saysEnjoys: true,
+        saysHard: true,
+        welcomedAt: true,
         createdAt: true,
         updatedAt: true,
       },
@@ -91,7 +96,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
             timeTakenMs: true,
             answeredAt: true,
             // I3-0b: the teaching journey this answer belongs to (one owner per answer), if any.
-            skillJourney: { select: { mixUp: true, episode: true } },
+            skillJourney: { select: { basis: true, mixUp: true, episode: true } },
             // Stage 49a: the tries after help that followed a wrong first answer.
             helpTries: {
               orderBy: { answeredAt: "asc" },
@@ -126,7 +131,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     db.xpLedger.findMany({
       where: { learnerProfileId: id },
       orderBy: { createdAt: "asc" },
-      select: { amount: true, reason: true, createdAt: true },
+      select: { amount: true, reason: true, gameSlot: true, createdAt: true },
     }),
     // Stage 49b: "Never gave up" stickers (a reward, kept apart from the learning record).
     db.sticker.findMany({
@@ -233,8 +238,14 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         packKey: true,
         rulesVersion: true,
         poolVersion: true,
+        // Decision 268: why the journey started; the mix-up (null for a skill gap); the focus key
+        // naming the journey's kind; what was observed at the start; the v4.4 step-back skill.
+        basis: true,
         mixUp: true,
-        episode: true, // the episodes of one skill and mix-up share skill and mixUp
+        focus: true,
+        observed: true,
+        stepBackSkill: true,
+        episode: true, // the episodes of one skill and focus share skill and focus
         startMethod: true,
         worked: true,
         startedOn: true,
@@ -266,6 +277,22 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         },
       },
     }),
+    // Pizza Shop games (founder, 18 December 2026): the cards shown, how each was answered, the
+    // decoration chosen. Playing is never mastery evidence.
+    db.gameSession.findMany({
+      where: { learnerProfileId: id },
+      orderBy: { startedAt: "asc" },
+      select: {
+        game: true,
+        grade: true,
+        term: true,
+        orders: true,
+        progress: true,
+        skin: true,
+        startedAt: true,
+        finishedAt: true,
+      },
+    }),
   ]);
   await audit(db, {
     action: "learner.data_exported",
@@ -276,7 +303,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
   });
   return {
     about:
-      "Everything Learners stores about this child. The PIN is only stored in a scrambled form " +
+      "Everything Wraggies stores about this child. The PIN is only stored in a scrambled form " +
       "that cannot be turned back into the PIN, so it is not included.",
     formatVersion: EXPORT_FORMAT_VERSION,
     exportedAt: now.toISOString(),
@@ -289,6 +316,9 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       ...(x.kind === "lesson" && {
         explanation: (plan as { explanation?: number } | null)?.explanation ?? 1,
       }),
+      // Decision 271: the reasons the child chose in a check-up ("How did you choose your
+      // answer?"), by question number. Codes from a fixed list; never free text.
+      ...(x.kind === "checkup" && { reasonsChosen: planReasons(plan).reasons }),
     })),
     progress: mastery,
     xp,
@@ -315,6 +345,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       answers: answers.map(({ topic, ...a }) => ({ ...a, topic: topic.code })),
     })),
     dailyMissions: missions.map((m) => ({ ...m, day: m.day.toISOString().slice(0, 10) })),
+    gameSessions: games,
     /** The teaching engine's journey per skill: what happened (events, in order) and each
      * conclusion with the answers it rests on (evidence = positions in the journey's answers). */
     teachingJourneys: journeys.map(({ skill, startedOn, nextDueOn, decisions, ...j }) => ({

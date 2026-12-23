@@ -30,7 +30,8 @@ Parents must be able to trust Learners. Every agent and session applies these ru
    never a reason to leave a grade or subject incomplete. Work an app cannot assess (speaking, reading aloud, PE,
    practicals) gets home activity guidance and an honest note to parents.
 5. **Independent checks, human approval.** Writers never check their own work; automated tests guard grade level and
-   marking; a qualified teacher reviews and only the founder approves. Report problems honestly; never claim content is
+   marking; a qualified teacher reviews and only the founder approves. Founder decision, 22 December 2026: the absence
+   of teacher review does not block integration; founder approval and teacher review are recorded separately. Report problems honestly; never claim content is
    accurate because tests pass.
 
 ## 1. The three founder emphases (9 December 2026)
@@ -103,7 +104,15 @@ simulated.
 
 - The database has four statuses: `draft`, `in_review`, `approved`, `retired`. Everything starts
   as `draft`.
-- **Only a human, in the admin screen, sets `approved`.** No agent ever changes a status.
+- **Only a human sets `approved`:** an admin with two-step login in the admin screen, one item at a time or the
+  founder's batch (`/admin/founder-approval`, or `scripts/content/founder-approve.ts` on a local database). The temporary
+  test environment applies the founder's recorded decision of 22 December 2026 to its own throwaway database. No agent
+  ever changes a status in a shared or hosted database.
+- **Approval kind (founder, 22 December 2026):** each approval is recorded with its basis, `founder` or `teacher`
+  (`ContentApproval`). Founder approval authorises release-candidate integration; it is not teacher review. Teacher
+  review remains a separate, later, ongoing validation, recorded as its own `teacher` record. Items with a known error,
+  unresolved curriculum authorisation or another material defect are held (`data/approval/hold-list.json`) and
+  corrected, not the whole bank.
 - Agent and automated checks are recorded as verdicts: PASS, FAIL, HUMAN REVIEW REQUIRED or
   INSUFFICIENT EVIDENCE, each with the method used.
 - Teacher review is risk-based and focuses on:
@@ -144,6 +153,11 @@ simulated.
 - Code works out every number in a picture. A picture never invents mathematics or science.
 - Each step shows one idea and states what the child should notice.
 - Speech bubbles are short (the Grade 1-3 limit: six words).
+- Child-facing teaching follows `child-centred-teaching.md` (founder, 21 December 2026): one idea
+  and one instruction per screen, "I show you, we do it together, you try", simplify when the
+  child struggles. For teaching screens six words is a flexible guideline, not a rigid rule
+  (founder, 21 December 2026); help is offered, never done for the child; a second wrong answer
+  explains why; anything Wraggies shows is never the child's evidence.
 - Every sequence has next, back and "Watch again", and a still version when reduced motion is on.
 - Reuse the existing scene and picture kinds (`src/practice/tutor.ts`,
   `src/learning/idea-pictures.ts`) before adding new ones. No paid or generated animation

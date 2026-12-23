@@ -1,0 +1,533 @@
+[
+  {
+    "passageId": "ENGFAL-G4-CORE-T3-NOTES-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-notes",
+    "language": "en",
+    "title": "Research notes: What is a poem?",
+    "text": "- A poem is written in lines, not paragraphs.\n- A group of lines is called a stanza.\n- Many poems have rhyme: words that end with the same sound, like cat and hat.\n- Poems have rhythm: a beat, like music.\n- Poets use describing words to help us see pictures in our minds.",
+    "art": "engfal-g4-core-t3-notes-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "What is a group of lines in a poem called?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Which two words rhyme?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q3",
+        "format": "true_false",
+        "prompt": "True or false: Poems are written in paragraphs."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "475ca020c0a508c2bb7db87f14bd5793638bc446289c4f4a2115b07d9a1b3d01"
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T3-MYTHNOTES-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-mythnotes",
+    "language": "en",
+    "title": "Research notes: Myths and legends",
+    "text": "- Myths and legends are very old stories. People told them aloud long before they were written down.\n- A myth often explains something in nature, for example why the sun rises or why an animal looks the way it does.\n- A legend is about a hero or a special person or place. Some parts may be true, but many parts are made bigger.\n- Both kinds of stories often teach a lesson.\n- In these stories, animals and things in nature can often talk.",
+    "art": "engfal-g4-core-t3-mythnotes-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "According to the notes, what does a myth often explain?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "You want to show how myths and legends are the same and how they are different. Which graphic organiser is best?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "In a Venn diagram about myths and legends, where does 'often teach a lesson' go?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-02-Q7",
+        "format": "true_false",
+        "prompt": "True or false: The notes say myths and legends were first written in books, and later people told them aloud."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "a948696c51103bae047a4537dd44fbf57bdf2682721bd032dde23cd5d884a1e0"
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-INFO-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-info",
+    "language": "en",
+    "title": "Our school garden (with a picture)",
+    "text": "Picture: A green garden with rows of spinach, carrots and tomatoes. Two learners are watering the plants with a big watering can.\n\nGrade 5 started a vegetable garden this year. Every class looks after one row.\n\nThe spinach grows fastest. It is ready to pick after six weeks. Carrots take about ten weeks.\n\nWe give the vegetables to the school kitchen. The cooks use them to make soup on Fridays.",
+    "art": "engfal-g5-core-t1-info-en",
+    "headings": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What is the text mainly about?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Which vegetable grows fastest?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Why did the writer add a picture of learners watering the plants?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "c79151ae7b21c9884f8de0a86a781b81f5834e94888b085fe7c68bfec16a1b48"
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T3-NOTES-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-notes",
+    "language": "en",
+    "title": "Research notes: What is folklore?",
+    "text": "- Folklore is old stories that people told out loud long before they were written down.\n- Myths often explain things in nature, like why the sun rises.\n- Legends are about heroes. They may be partly true.\n- Fables are short stories with animal characters and a lesson (moral) at the end.\n- These stories were passed from grandparents to children.",
+    "art": "engfal-g5-core-t3-notes-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "How were folktales first shared?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q3",
+        "format": "true_false",
+        "prompt": "True or false: Legends are about heroes."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Which kind of story has animal characters and a moral?",
+        "reason": "Genre label may disclose answer"
+      }
+    ],
+    "subtype": null,
+    "passageSha256": "96015b72032bef881d7bc53d9954bd631f63d003ea03f0738b9a184677ac9e85"
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T4-DIAGRAM-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t4-diagram",
+    "language": "en",
+    "title": "The water cycle (with a diagram)",
+    "text": "Diagram: Arrows show water going up from the sea to the clouds, and rain falling back down to the land and rivers.\n\n1. The sun heats the water in the sea. The water turns into vapour and goes up. This is evaporation.\n2. High in the sky, the vapour cools and forms clouds. This is condensation.\n3. Water falls from the clouds as rain. This is precipitation.\n4. Rivers carry the water back to the sea, and the cycle starts again.",
+    "art": "engfal-g5-core-t4-diagram-en",
+    "headings": [
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q1",
+        "format": "order",
+        "prompt": "Put the steps of the water cycle in order."
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "What is it called when water falls as rain?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What do the arrows in the diagram show?"
+      }
+    ],
+    "held": [],
+    "subtype": "process_diagram",
+    "passageSha256": "171b5899e64ddea510e450190681098e0247529bc838f2fcd4d93332f9037434"
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-PENGUIN-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-penguin",
+    "language": "en",
+    "title": "The African Penguin (with a picture and a map)",
+    "text": "[Picture: A black and white penguin stands on a rock next to the sea. Next to it is a small map of the coast of South Africa and Namibia.]\n\nWhere does it live?\nThe African penguin lives on the coasts of South Africa and Namibia. It nests on rocky beaches and small islands.\n\nWhat does it eat?\nIt eats small fish, such as sardines and anchovies. It cannot fly, but it swims very fast under the water to catch them.\n\nA noisy bird\nAfrican penguins make a loud call that sounds like a donkey. They call to find their partners in a big group.\n\nKeeping cool\nAbove each eye there is a pink patch of skin. This patch helps the penguin to lose heat and stay cool on hot days.",
+    "art": "engfal-g5-core-t1-penguin-en",
+    "headings": [
+      "Where does it live?",
+      "What does it eat?",
+      "A noisy bird",
+      "Keeping cool"
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Look at the headings. Under which heading will you find out about the penguin's food?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Why did the writer put a small map next to the picture?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-01-Q6",
+        "format": "choose_all",
+        "prompt": "You make a mind map about the African penguin. Choose ALL the facts that belong on it."
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "270a8b016f1544b0fcb506ab06c75c276dbc97872be8ce30228e7cef54ddf6a8"
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T3-RESEARCH-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-research",
+    "language": "en",
+    "title": "Research notes: Poems and plays",
+    "text": "POEMS\n- are written in lines, and the lines are put in groups called stanzas\n- often have rhyme (words with the same end sound)\n- have rhythm (a beat you can clap)\n- use images, like similes and metaphors\n\nPLAYS\n- are written to be acted on a stage\n- have a list of characters at the start\n- use stage directions in brackets, for example (laughing)\n- tell the story through what the characters say to each other (dialogue)\n\nBOTH\n- can be read aloud\n- can tell a story",
+    "art": "engfal-g5-core-t3-research-en",
+    "headings": [
+      "POEMS",
+      "PLAYS",
+      "BOTH"
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "You want to show what is the same and what is different about poems and plays. Which graphic organiser fits best?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "According to the notes, which feature belongs to plays only?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q6",
+        "format": "choose_all",
+        "prompt": "Choose ALL the features of poems that the notes give."
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q7",
+        "format": "true_false",
+        "prompt": "True or false: The notes say that both poems and plays can tell a story."
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "What does 'dialogue' mean in the notes?"
+      }
+    ],
+    "held": [],
+    "subtype": null,
+    "passageSha256": "656b15091068b941a04b1c5c44c560d7ec027ab9443ae48cf66672b56a783711"
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T4-FROG-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t4-frog",
+    "language": "en",
+    "title": "The life cycle of a frog (with a diagram)",
+    "text": "[Diagram: five pictures in a circle, joined by arrows: eggs, tadpole, tadpole with legs, froglet, adult frog.]\n\n1. Eggs: A female frog lays many eggs in water. The eggs are in a soft jelly. A group of frog eggs is called frogspawn.\n2. Tadpole: A tiny tadpole hatches from each egg. It has a tail and breathes with gills, like a fish.\n3. Tadpole with legs: After a few weeks, back legs grow. Then front legs grow.\n4. Froglet: The tail gets shorter. The young frog can now leave the water.\n5. Adult frog: The tail is gone. When it is grown, a female frog lays eggs, and the cycle starts again.",
+    "art": "engfal-g5-core-t4-frog-en",
+    "headings": [
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Look at the title and the diagram. What will this text explain?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "What is frogspawn?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q6",
+        "format": "order",
+        "prompt": "Put these changes in the order they happen."
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q7",
+        "format": "best_explanation",
+        "prompt": "Why is the diagram drawn in a circle?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-02-Q8",
+        "format": "true_false",
+        "prompt": "True or false: A tadpole breathes with gills, like a fish."
+      }
+    ],
+    "held": [],
+    "subtype": "process_diagram",
+    "passageSha256": "3bc867a027979c8c8cac79ff03f2422b64c3eaf42245532d80c1b5157de6c819"
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T3-NOTES-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t3-notes",
+    "language": "en",
+    "title": "Research notes: Parts of a play",
+    "text": "- Script: the written words of a play.\n- Cast: the list of characters (the actors who play them).\n- Dialogue: the words the characters say to each other.\n- Stage directions: words in brackets or in italics that tell actors how to move or speak. They are not said aloud.\n- Scene: one part of a play that happens in one place and time.\n- Props: things the actors use on stage, like a cup or a bag.",
+    "art": "engfal-g6-core-t3-notes-en",
+    "headings": [
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q1",
+        "format": "match",
+        "prompt": "Match each word to its meaning."
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "What is a scene?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q3",
+        "format": "true_false",
+        "prompt": "True or false: Actors say the stage directions aloud."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G6-T3-02-02-W1",
+        "format": "type_short",
+        "prompt": "According to the notes, what are props?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "research_notes",
+    "passageSha256": "22c39a03ddc25036382d83aa9b1900684a6e92fedd0076d581cb01ec6062fa15"
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T3-NOTES-FOLKLORE-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t3-notes-folklore",
+    "language": "en",
+    "title": "Research notes: Kinds of folklore",
+    "text": "- Myth: an old story that explains how something in nature began, for example why an animal looks the way it does.\n- Legend: a story about a hero from long ago. Parts of it may be true.\n- Fable: a short story, usually with animals as characters, that ends with a lesson (a moral).\n- Folk tale: a story that people passed on by word of mouth, from grandparents to children.\n\nAll four kinds of folklore are very old. People told them aloud long before they were written down.",
+    "art": "engfal-g6-core-t3-notes-folklore-en",
+    "headings": [
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "According to the notes, which kind of folklore is about a hero from long ago?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "You want to show what is the same and what is different about a myth and a fable. Which graphic organiser is best?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q7",
+        "format": "true_false",
+        "prompt": "True or false: The notes say that folklore was first written in books."
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "What does 'passed on by word of mouth' mean?"
+      }
+    ],
+    "held": [],
+    "subtype": "research_notes",
+    "passageSha256": "d0df51361ae342c5eb64371c78afd47c4eaabb3b7aa45253d4d87635ee237825"
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-magazine",
+    "language": "en",
+    "title": "Too much screen time?",
+    "text": "YOUNG TEENS AND SCREENS\n\nMany South African teenagers spend more than five hours a day on their phones. Doctors say this is too much.\n\nToo much screen time can cause poor sleep, sore eyes and headaches. It also means less time for sport, reading and friends.\n\n\"I used to stay up late watching videos,\" says Lerato, 13. \"Now I switch my phone off at nine. I sleep better and I'm not tired at school.\"\n\nIn my view, phones are useful, but we must learn to put them down.",
+    "art": "engfal-g7-core-t1-magazine-en",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q1",
+        "format": "choose_one",
+        "prompt": "What is the main idea of the article?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q2",
+        "format": "choose_all",
+        "prompt": "Choose ALL the problems that too much screen time can cause."
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-Q3",
+        "format": "choose_one",
+        "prompt": "Which of these shows the writer's own opinion?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T1-02-05-W1",
+        "format": "written",
+        "prompt": "Give two problems that too much screen time can cause.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-05-W2",
+        "format": "type_short",
+        "prompt": "At what time does Lerato switch her phone off?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "opinion_article",
+    "passageSha256": "5a994a47bc4f48819609da543f9c3aa9a2fdf9c53ef8e8b3c264f49a71e580a9"
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-RESEARCH-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-research",
+    "language": "en",
+    "title": "Research notes: Penguins of Boulders Beach",
+    "text": "Topic: African penguins\n\nSource 1: a nature book, 2023\n- African penguins live on the coast of South Africa and Namibia.\n- At Boulders Beach near Cape Town, about 3 000 penguins live close to houses.\n- They eat small fish like sardines and anchovies.\n\nSource 2: a newspaper article, 2025\n- The number of African penguins has dropped by more than half in 30 years.\n- Overfishing means there are fewer fish for them to eat.\n\nMy question: What can people do to help the penguins?",
+    "art": "engfal-g7-core-t3-research-en",
+    "headings": [
+      "",
+      "Source 1: a nature book, 2023",
+      "Source 2: a newspaper article, 2025",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Why are there fewer African penguins today?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Where did the information about the penguins' food come from?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What will the writer probably research next?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T3-02-02-W1",
+        "format": "written",
+        "prompt": "Why has the number of African penguins dropped?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-02-W2",
+        "format": "type_short",
+        "prompt": "About how many penguins live at Boulders Beach?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "research_notes",
+    "passageSha256": "e033e9eed56742ed38d492e60ba54f20dc1449df6caa57b38dffbde49ba50df5"
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-RESEARCH-BAOBAB-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-research-baobab",
+    "language": "en",
+    "title": "Research notes: The baobab tree",
+    "text": "Topic: The baobab tree\n\nSource 1: a school encyclopaedia, 2022\n- Baobab trees grow in hot, dry parts of Africa, including Limpopo in South Africa.\n- A baobab can store a great deal of water in its thick trunk.\n- Some baobabs are more than 1 000 years old.\n\nSource 2: a nature blog, 2024\n- \"The baobab is the most beautiful tree in Africa,\" writes the blogger.\n- People use the fruit to make drinks and the bark to make rope.\n\nMy research question: How does the baobab stay alive through long dry seasons?",
+    "art": "engfal-g7-core-t3-research-baobab-en",
+    "headings": [
+      "",
+      "Source 1: a school encyclopaedia, 2022",
+      "Source 2: a nature blog, 2024",
+      ""
+    ],
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Which note helps most to answer the research question?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q5",
+        "format": "true_false",
+        "prompt": "True or false: 'The baobab is the most beautiful tree in Africa' is a fact."
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "'A baobab can store a great deal of water.' What does 'a great deal of' mean?"
+      }
+    ],
+    "held": [],
+    "subtype": "research_notes",
+    "passageSha256": "6a3f27c7e5a70ac8bae71c24bb7249d59cbee4947cee6e02634550402e664782"
+  },
+  {
+    "passageId": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
+    "source": "data/questions/engfal/grade7-written.json",
+    "key": "t1-summary",
+    "language": "en",
+    "title": "The library that comes to you",
+    "text": "THE LIBRARY THAT COMES TO YOU\n\nIn many villages in the Eastern Cape, the nearest library is more than fifty kilometres away. Most families cannot pay for a taxi to town just to borrow a book. As a result, many children have very few books to read at home.\n\nA group of retired teachers decided to change this. Three years ago, they bought an old bus and turned it into a library. They took out the seats, built wooden shelves and filled them with more than two thousand books in English, isiXhosa and Afrikaans.\n\nToday the bus visits twelve schools. It stops at each school once every two weeks. Learners may borrow two books at a time and must bring them back at the next visit.\n\nThe teachers at these schools have seen a big difference. Learners read more often, and their spelling and writing have improved. \"Before the bus came, my learners read only their textbooks,\" says Mr Peter Jacobs, a Grade 7 teacher. \"Now they argue about which story is the best!\"\n\nHowever, the project has some problems. The old bus often breaks down, and new books are expensive. The group is asking local businesses to help with money and asking families to give books that they no longer need.\n\nIn my opinion, every village deserves a library like this one.",
+    "art": "engfal-g7-written-t1-summary-en",
+    "headings": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "questions": [],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T1-02-04-W9",
+        "format": "on_paper",
+        "prompt": "On paper, summarise the article “The library that comes to you” in 5 points. Give only the main ideas, not small details or the writer's opinion. Use full sentences and your own words, 40 to 50 words (the point numbers do not count).",
+        "reason": "Existing unsupported/written response route"
+      }
+    ],
+    "subtype": "feature_opinion",
+    "passageSha256": "59524a859792a33717de2c1a95afa8619c08f580fbd9901fc6bb644a4a7cb3eb"
+  }
+]

@@ -1,10 +1,17 @@
+import { WRAGGIES } from "./brandTheme";
 import React, { useEffect, useState } from "react";
 import { AccessibilityInfo, Animated, View, Text, Pressable, StyleSheet } from "react-native";
 const { subdivide, dotCounts } = require("./fractionExplore.cjs");
-export default function FractionExplorer({ visual, lang, method, index }) {
+// `free` (P0.1, the live lessons from the server): every step whose picture is a fraction strip or
+// a dot array gets the same hands-on controls, not only the offline lesson's chosen steps.
+export default function FractionExplorer({ visual, lang, method, index, free = false }) {
   const [factor, F] = useState(1),
     [rows, R] = useState(
-      method === 2 && [1, 2].includes(index) ? 3 : method === 2 && index === 6 ? 2 : 1,
+      !free && method === 2 && [1, 2].includes(index)
+        ? 3
+        : !free && method === 2 && index === 6
+          ? 2
+          : 1,
     );
   const [reduce, S] = useState(true);
   const opacity = useState(() => new Animated.Value(1))[0];
@@ -42,9 +49,10 @@ export default function FractionExplorer({ visual, lang, method, index }) {
   const t = (en, af) => (lang ? af : en);
   const base = visual.kind === "fractionStrips" ? visual.strips?.[0] : null;
   // Keep the non-equivalence warning and worked-example steps unchanged.
-  const bar = method === 1 && index <= 2 && base ? subdivide(base.n, base.d, factor) : null;
+  const bar =
+    (free || (method === 1 && index <= 2)) && base ? subdivide(base.n, base.d, factor) : null;
   const dots =
-    method === 2 && [0, 1, 2, 6].includes(index) && visual.kind === "dots"
+    (free || (method === 2 && [0, 1, 2, 6].includes(index))) && visual.kind === "dots"
       ? dotCounts(visual.rows, visual.cols, rows)
       : null;
   if (!bar && !dots) return null;
@@ -177,7 +185,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
     padding: 10,
     borderRadius: 12,
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
   },
   dotRow: {
     flexDirection: "row",

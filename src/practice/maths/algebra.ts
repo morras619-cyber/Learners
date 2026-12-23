@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
+import { rateBoard } from "../board";
 import { choicesWith, define } from "../template-kit";
 import { notSameValue, power, signed, smaller, step } from "./kit";
 
@@ -29,12 +30,8 @@ export const ALGEBRA_TEMPLATES = {
           prompt: m.mq.biggerInteger,
           choices: [signed(a), signed(b)],
           answer: signed(big),
-          visual: {
-            kind: "numberLine",
-            numbers: [Math.min(a, b), Math.max(a, b)],
-            step: 1,
-            forwards: true,
-          },
+          // No number line before answering: it puts the bigger number on the right, which is
+          // the answer (picture-leaks.test.ts).
           workedStep: m.mq.integerCompareStep(signed(big)),
           facts: {
             kind: "steps",
@@ -260,6 +257,7 @@ export const ALGEBRA_TEMPLATES = {
         prompt: m.mq.rate(f(k), f(each * k), f(want)),
         answer: each * want,
         workedStep: m.mq.rateStep(f(each), f(want), f(each * want)),
+        board: rateBoard(m.mq, f, k, each, want),
         facts: {
           kind: "steps",
           steps: [

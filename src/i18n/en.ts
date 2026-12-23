@@ -88,7 +88,7 @@ export const en = {
       on: "Reminders are on.",
       blocked: "Reminders are blocked on this phone. Ask your grown-up.",
       unsupported: "This phone cannot show reminders.",
-      iphone: "On an iPhone, your grown-up adds Learners Kids to the home screen first.",
+      iphone: "On an iPhone, your grown-up adds Wraggies Kids to the home screen first.",
       turnOff: "Stop reminders",
     },
     continueLearning: "Continue learning",

@@ -4,7 +4,13 @@
  */
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, PASSWORD, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  freshVisitor,
+  PASSWORD,
+  signUpConfirmedParent,
+  uniqueEmail,
+  expectNotFound,
+} from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -32,7 +38,7 @@ test("a parent downloads a child's data, then deletes the child", async ({ page 
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download Thabo's data" }).click(),
   ]);
-  expect(download.suggestedFilename()).toMatch(/^learners-Thabo-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^wraggies-Thabo-\d{4}-\d{2}-\d{2}\.json$/);
   const data = JSON.parse(await readFile((await download.path())!, "utf8"));
   expect(data.profile).toMatchObject({ nickname: "Thabo", gradeNumber: 4, avatarKey: "zebra" });
   expect(JSON.stringify(data)).not.toMatch(/pinHash|argon2/);
@@ -51,7 +57,7 @@ test("a parent downloads a child's data, then deletes the child", async ({ page 
   await expect(page.getByText("all their data have been deleted")).toBeVisible();
   await expect(page.getByRole("link", { name: /Thabo/ })).toHaveCount(0);
   await page.goto(progressUrl);
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
 });
 
 test("downloads only work from our own site and for your own child", async ({ page }) => {
@@ -76,7 +82,7 @@ test("downloads only work from our own site and for your own child", async ({ pa
   expect(otherFamily.status()).toBe(404);
   expect(await otherFamily.text()).not.toContain("Zanele");
   await page.goto(exportUrl.replace(/\/export$/, "/delete"));
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
 });
 
 test("a parent deletes their whole account", async ({ page }) => {

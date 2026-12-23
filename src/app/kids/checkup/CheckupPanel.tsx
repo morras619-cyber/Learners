@@ -101,7 +101,11 @@ export async function CheckupPanel({
           {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
         </h2>
       </div>
-      {d.checkups.doneToday && !d.checkups.unfinished ? (
+      {d.checkups.dailyLimit && !d.checkups.unfinished ? (
+        <p className="text-lg font-semibold text-zinc-600" data-testid="daily-limit">
+          {j.dailyLimit}
+        </p>
+      ) : d.checkups.doneToday && !d.checkups.unfinished ? (
         <p className="text-lg font-semibold text-zinc-600">{t.checkupDoneToday}</p>
       ) : (
         <>
@@ -176,7 +180,7 @@ export async function CheckupPanel({
                       ) : (
                         <p
                           className={`flex min-h-16 items-center gap-3 text-lg font-bold ${
-                            s.status === "done" ? "text-zinc-700" : "text-zinc-500 opacity-70"
+                            s.status === "done" ? "text-zinc-700" : "text-zinc-600"
                           }`}
                         >
                           {tile}

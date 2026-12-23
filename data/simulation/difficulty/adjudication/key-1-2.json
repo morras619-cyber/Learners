@@ -1,0 +1,106 @@
+[
+ {
+  "item": 1,
+  "set": 1,
+  "case": "H17-eq-and-flu-together",
+  "difficulty": "FLU-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 2,
+  "set": 1,
+  "case": "H01-eq-tap-plus-one-constructed",
+  "difficulty": "EQ-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 3,
+  "set": 1,
+  "case": "H10-sub-rival-same-answer-but-separated",
+  "difficulty": "SUB-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 4,
+  "set": 1,
+  "case": "H13-dec-grown-out-in-one-sitting",
+  "difficulty": "DEC-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 5,
+  "set": 2,
+  "case": "K19-meas-recovery-one-sitting",
+  "difficulty": "MEAS-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 6,
+  "set": 1,
+  "case": "H09-pv-and-sub-together",
+  "difficulty": "PV-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 7,
+  "set": 2,
+  "case": "K12-eq-likely-then-tap-rights",
+  "difficulty": "EQ-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 8,
+  "set": 1,
+  "case": "H15-language-barrier",
+  "difficulty": "OP-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 9,
+  "set": 1,
+  "case": "H12-dec-one-wrong-one-lucky-tap",
+  "difficulty": "DEC-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 10,
+  "set": 2,
+  "case": "K14-flu-but-objects-wrong",
+  "difficulty": "CNT-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 11,
+  "set": 2,
+  "case": "K01-sub-pattern-pv-check-right",
+  "difficulty": "SUB-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 12,
+  "set": 1,
+  "case": "H02-eq-isolated-slip",
+  "difficulty": "EQ-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 13,
+  "set": 2,
+  "case": "K01-sub-pattern-pv-check-right",
+  "difficulty": "PV-001",
+  "X": "expected",
+  "Y": "engine"
+ }
+]

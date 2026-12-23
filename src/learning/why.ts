@@ -85,6 +85,12 @@ export type WhyInput = {
   /** First tries on this skill, oldest first, with the familiar flag for each. */
   answers: readonly HistoryAnswer[];
   familiar: readonly boolean[];
+  /**
+   * MIF1.2: for each answer, whether it came straight after teaching (afterTeachingFlags in
+   * brain.ts). Required, so no caller can silently count answers straight after teaching as
+   * the child's own (MIF1.2 review pass 3, F6).
+   */
+  afterTeaching: readonly boolean[];
   /** Idea checks given on this skill's questions. */
   checks: readonly IdeaCheck[];
   reasons: readonly ReasonRecord[];
@@ -183,7 +189,11 @@ const isMeaningMixUp = (code: string | null) =>
 
 export function whyHard(input: WhyInput): Why {
   const ind = recent(
-    input.answers.filter((a, i) => answerIndependence(a, input.familiar[i] ?? false).independent),
+    input.answers.filter(
+      (a, i) =>
+        answerIndependence(a, input.familiar[i] ?? false, input.afterTeaching[i] ?? false)
+          .independent,
+    ),
   );
   const indChecks = recent(
     input.checks.filter((c) => !c.reviewOnly && checkIndependence(c).independent),
@@ -423,4 +433,63 @@ export function shouldAskReason(f: ReasonAskFacts): ReasonAsk {
 /** Per-session limits (founder decision 3): after them, the gentle short version. */
 export function withinLimit(kind: keyof typeof SESSION_LIMITS, usedThisSession: number): boolean {
   return usedThisSession < SESSION_LIMITS[kind];
+}
+
+// ---------------------------------------------------------------------------------------
+// "How did you choose your answer?" in check-ups (founder decision 271, 22 December 2026)
+
+/** The only activity that may ask: a check-up. Never journeys, practice or any other check. */
+export const CHECKUP_REASON_ACTIVITY = "checkup";
+
+export type CheckupReasonFacts = {
+  /** The session kind (or teaching-journey step) the answer came from. */
+  activity: string;
+  /** The question's content is flagged "askReason" (a question whose wrong answers differ). */
+  flagged: boolean;
+  /** A follow-up question (a second look or the earlier-grade skill). */
+  followUp: boolean;
+  /** The re-check about a week later (what the child remembers). */
+  laterRecheck: boolean;
+  /**
+   * A later question in the same check-up tests the same skill. Asking why could then prime
+   * that question (review F1), so only a skill's last question may ask.
+   */
+  laterSameSkill: boolean;
+  /** The child already said "I'm not sure yet" instead of answering. */
+  notSure: boolean;
+  askedThisSession: number;
+  askedLastQuestion: boolean;
+};
+
+export type CheckupReasonAsk =
+  | { ask: true; because: "flagged_question" }
+  | {
+      ask: false;
+      because:
+        | "not_a_checkup"
+        | "not_flagged"
+        | "follow_up"
+        | "later_recheck"
+        | "same_skill_later"
+        | "said_not_sure"
+        | "session_limit"
+        | "asked_just_before";
+    };
+
+/**
+ * May a check-up ask "How did you choose your answer?" after this question? Whether the answer
+ * was right is NOT an input on purpose: flagged questions are asked either way, so asking tells
+ * the child nothing about their mark (check-ups show no marks). The reason is asked after the
+ * answer is saved, and it never changes the mark or any evidence.
+ */
+export function shouldAskCheckupReason(f: CheckupReasonFacts): CheckupReasonAsk {
+  if (f.activity !== CHECKUP_REASON_ACTIVITY) return { ask: false, because: "not_a_checkup" };
+  if (!f.flagged) return { ask: false, because: "not_flagged" };
+  if (f.followUp) return { ask: false, because: "follow_up" };
+  if (f.laterRecheck) return { ask: false, because: "later_recheck" };
+  if (f.laterSameSkill) return { ask: false, because: "same_skill_later" };
+  if (f.notSure) return { ask: false, because: "said_not_sure" };
+  if (!withinLimit("reasons", f.askedThisSession)) return { ask: false, because: "session_limit" };
+  if (f.askedLastQuestion) return { ask: false, because: "asked_just_before" };
+  return { ask: true, because: "flagged_question" };
 }

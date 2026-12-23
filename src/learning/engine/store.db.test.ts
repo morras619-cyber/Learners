@@ -87,12 +87,24 @@ async function checkup(
     const g = isGeneratorKey(it.generatorKey) ? GENERATORS[it.generatorKey] : null;
     return (g?.reveals as readonly string[] | undefined)?.includes(code);
   });
+  // The stored questions, in answer order: a right answer counts against the mix-up only when
+  // its own question could have shown it (FX1), so each right-answer question lists the code.
+  const asked = [
+    ...sightings.map((_, k) => items[k % items.length]),
+    ...Array.from({ length: right }, (_, k) => reveals[k % reveals.length]),
+  ];
   const session = await db.practiceSession.create({
     data: {
       learnerProfileId: learnerId,
       topicId: skill.topicId,
       kind: "checkup",
       completedAt: NOW,
+      plan: {
+        items: asked.map((it) => ({
+          generatorKey: it.generatorKey,
+          q: { answer: "1", wrong: { "2": code } },
+        })),
+      },
     },
   });
   const at = (day: number, i: number) => new Date(NOW.getTime() + day * 86_400_000 + i * 60_000);
@@ -154,11 +166,15 @@ beforeAll(async () => {
   await seedCurriculum(db);
 });
 beforeEach(async () => {
+  // Engine v4.3, the default (FD-0069). v4.4 and v4.5 have their own suites (sitting.v44,
+  // journey-basis, same-day), which switch them on.
+  resetConfigForTests();
   await db.learnerProfile.deleteMany();
   await db.user.deleteMany();
 });
 afterEach(() => {
   delete process.env.TEACHING_ENGINE;
+  delete process.env.RETEACH_V44;
   resetConfigForTests();
 });
 afterAll(() => db.$disconnect());

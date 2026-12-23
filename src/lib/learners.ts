@@ -87,6 +87,8 @@ const childSelect = {
   language: true,
   homeLanguage: true,
   artForms: true,
+  saysEnjoys: true,
+  saysHard: true,
   pinLockedUntil: true,
   createdAt: true,
 } as const;

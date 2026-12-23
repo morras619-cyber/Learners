@@ -33,6 +33,8 @@ const knownErrors = new Set([
   "wait",
   "lesson_first",
   "no_lesson",
+  "not_asked",
+  "already_given",
 ]);
 function createMobileApi(base, fetcher = fetch) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
@@ -108,6 +110,23 @@ function createMobileApi(base, fetcher = fetch) {
       call("/practice/" + encodeURIComponent(id) + "/help", token, body),
     examplePractice: (token, id) =>
       call("/practice/" + encodeURIComponent(id) + "/example", token, {}),
+    boardPractice: (token, id, body) =>
+      call("/practice/" + encodeURIComponent(id) + "/board", token, body),
+    next: (token) => call("/next", token),
+    // Pizza Shop: one door for the game's checked messages; the reply keeps its status.
+    pizza: async (token, body) => {
+      try {
+        return { status: 200, body: await call("/pizza", token, body) };
+      } catch (e) {
+        return { status: e.status || 0, body: { error: e.message } };
+      }
+    },
+    welcome: (token) => call("/welcome", token),
+    welcomePicks: (token, picks) => call("/welcome", token, picks),
+    welcomeFirst: (token) => call("/welcome/first", token),
+    welcomeGame: (token) => call("/welcome/game", token),
+    welcomeDone: (token) => call("/welcome/done", token, {}),
+    startPuzzles: (token, topicId) => call("/practice/puzzles", token, { topicId }),
     topicSteps: (token, id) => call("/topics/" + encodeURIComponent(id) + "/steps", token),
     startCheckup: (token, topicId) => call("/checkups", token, { topicId }),
     startLearningStep: (token, topicId, skillId, kind) =>
@@ -117,6 +136,9 @@ function createMobileApi(base, fetcher = fetch) {
       call("/checkups/" + encodeURIComponent(id) + "/answer", token, body),
     helpCheckup: (token, id, body) =>
       call("/checkups/" + encodeURIComponent(id) + "/help", token, body),
+    // Decision 271: the reason the child tapped for a check-up answer, or Skip (code null).
+    reasonCheckup: (token, id, index, code) =>
+      call("/checkups/" + encodeURIComponent(id) + "/reason", token, { index, code }),
     lesson: (token, skillId, way = 1) =>
       call("/lessons/" + encodeURIComponent(skillId) + "?way=" + encodeURIComponent(way), token),
     completeLesson: (token, skillId, explanation) =>
@@ -130,6 +152,8 @@ function createMobileApi(base, fetcher = fetch) {
       call("/journeys/" + encodeURIComponent(id) + "/help", token, body),
     completeJourneyLesson: (token, id, explanation) =>
       call("/journeys/" + encodeURIComponent(id) + "/lesson-done", token, { explanation }),
+    journeyScene: (token, id, body) =>
+      call("/journeys/" + encodeURIComponent(id) + "/scene", token, body),
   };
 }
 module.exports = { createMobileApi, MobileApiError };

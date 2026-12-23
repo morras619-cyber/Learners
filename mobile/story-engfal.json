@@ -1,0 +1,3154 @@
+[
+  {
+    "passageId": "ENGFAL-G1-CORE-HELLO-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "hello",
+    "language": "en",
+    "title": "At the park",
+    "text": "Lebo and Sam are at the park. Lebo says hello. Sam says hello. They play ball. They are happy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "ac62dc7c4dd08212ccb990a11d21e55414a1c1b0155520b33e34f461e49e8df1",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q1",
+        "format": "choose_one",
+        "prompt": "Where are Lebo and Sam?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q2",
+        "format": "choose_one",
+        "prompt": "What do they play?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q3",
+        "format": "true_false",
+        "prompt": "Lebo and Sam are sad."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q7",
+        "format": "choose_one",
+        "prompt": "Who says hello first?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-CAKE-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "cake",
+    "language": "en",
+    "title": "Kayla's birthday",
+    "text": "It is Kayla's birthday. She is six. Her friends eat cake. They sing. Kayla is happy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "b23bbfd6b836d088de65ff4e8f4ac625b610c2b5a5b673db342d18d2c381b1f0",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q1",
+        "format": "choose_one",
+        "prompt": "How old is Kayla?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q2",
+        "format": "choose_one",
+        "prompt": "What do the friends eat?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q3",
+        "format": "true_false",
+        "prompt": "Kayla's friends sing."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q7",
+        "format": "choose_one",
+        "prompt": "Whose birthday is it?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q8",
+        "format": "choose_one",
+        "prompt": "How does Kayla feel?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-KITE-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The kite",
+    "text": "Ben has a red kite. The wind is strong. The kite flies up, up, up! It gets stuck in a tree.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "f2616180043d8d89a469212498755dead2e128a6bcb1569a01f21225e38434ae",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q1",
+        "format": "choose_one",
+        "prompt": "What colour is the kite?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q2",
+        "format": "choose_one",
+        "prompt": "What will Ben do next?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q3",
+        "format": "word_bank",
+        "prompt": "The kite gets stuck in a ___."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q6",
+        "format": "choose_one",
+        "prompt": "Which picture fits the story?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q7",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q8",
+        "format": "choose_one",
+        "prompt": "How does Ben feel now?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-RAIN-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "rain",
+    "language": "en",
+    "title": "Rain",
+    "text": "Dark clouds come. Mia runs inside. Drip, drop! Rain falls on the roof. Mia puts on her boots.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "09cb667ba277ad4e5dbe71ffa59945e352f13adfe33f8179256a20cc50aebe01",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q1",
+        "format": "choose_one",
+        "prompt": "Why does Mia run inside?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q2",
+        "format": "choose_one",
+        "prompt": "Why does Mia put on boots?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q3",
+        "format": "true_false",
+        "prompt": "The sun is out."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q7",
+        "format": "choose_one",
+        "prompt": "What does Mia hear?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-PAINT-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "paint",
+    "language": "en",
+    "title": "Lost brush",
+    "text": "Ella wants to paint. She cannot find her brush. She looks under the bed. She looks in her bag. There it is!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "28923bfd21b733cd6de01cf80146e9e18704b522ae7a8caa3bb15fffd3e70c4e",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q1",
+        "format": "choose_one",
+        "prompt": "What does Ella want to do?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q2",
+        "format": "choose_one",
+        "prompt": "Where is the brush?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q3",
+        "format": "true_false",
+        "prompt": "Ella finds her brush."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q8",
+        "format": "true_false",
+        "prompt": "Ella is happy at the end."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "Who helps Ella?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q2",
+        "format": "true_false",
+        "prompt": "Ella looks in her bag."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Where does Ella look first?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-MANGO-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "mango",
+    "language": "en",
+    "title": "The mango tree",
+    "text": "Two boys sit under a mango tree. They both want the last mango. Gogo cuts it in half. Now they are both happy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "333fdad55fedec5e2a68ee01ba189f3e79b1f1aec59b5b2adacde7bec15d9367",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q1",
+        "format": "choose_one",
+        "prompt": "Was Gogo fair?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q2",
+        "format": "choose_one",
+        "prompt": "How many boys are there?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q3",
+        "format": "true_false",
+        "prompt": "At the end, both are sad."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q1",
+        "format": "choose_one",
+        "prompt": "Do the boys share?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q2",
+        "format": "true_false",
+        "prompt": "The boys sit under a tree."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q3",
+        "format": "choose_one",
+        "prompt": "Who has a good idea?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-JERSEY-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "jersey",
+    "language": "en",
+    "title": "Too small",
+    "text": "It is winter. Tom puts on his old jersey. Oh no! It is too small. Tom has grown so much!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "9e7c05985c3b11510807cbfc7a3ee01124bfaf69ca34d3a3f7b2211c60047e8c",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "What season is it?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "Why is the jersey small?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q3",
+        "format": "true_false",
+        "prompt": "It is a hot day."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q8",
+        "format": "choose_one",
+        "prompt": "What can Tom do now?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q1",
+        "format": "choose_one",
+        "prompt": "How does Tom feel?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q2",
+        "format": "choose_one",
+        "prompt": "Why does Tom need a jersey?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q3",
+        "format": "true_false",
+        "prompt": "Tom is bigger now."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-BISCUITS-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "biscuits",
+    "language": "en",
+    "title": "Baking day",
+    "text": "Aisha and her mother bake biscuits. They mix, roll and cut. The kitchen smells sweet. They share the biscuits with the neighbours.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "091a1a443c3befc33ff31d41f629c91d361cb78db8623bd1ac88257ae5ba2124",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-04-Q1",
+        "format": "choose_one",
+        "prompt": "What do they bake?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "Who gets some biscuits?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-04-Q3",
+        "format": "true_false",
+        "prompt": "Aisha bakes with her mother."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q1",
+        "format": "choose_one",
+        "prompt": "What is the kitchen like?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q2",
+        "format": "true_false",
+        "prompt": "Aisha and her mother are kind."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q3",
+        "format": "choose_one",
+        "prompt": "Where are Aisha and her mother?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q8",
+        "format": "choose_one",
+        "prompt": "How do the neighbours feel?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-RAINBOW-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "rainbow",
+    "language": "en",
+    "title": "After the rain",
+    "text": "The rain stops. The sun comes out. Look! A rainbow is in the sky. It has many colours.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "7bae321ec39ef799b5124a2df749dabd60e87c17f53da81676400dacd2dc6df9",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-04-Q8",
+        "format": "choose_one",
+        "prompt": "Which picture shows the story?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q1",
+        "format": "choose_one",
+        "prompt": "Where is the rainbow?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q2",
+        "format": "choose_one",
+        "prompt": "What comes out?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q3",
+        "format": "word_bank",
+        "prompt": "The rainbow has many ___."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q8",
+        "format": "true_false",
+        "prompt": "The rain stops first."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q7",
+        "format": "choose_one",
+        "prompt": "Why is there a rainbow?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-SWINGS-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "swings",
+    "language": "en",
+    "title": "The swings",
+    "text": "Nomsa and Ben are at the playground. Nomsa says hello. Ben waves. They go on the swings. They feel happy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c30fc0a71d4590f18baf2b3ba354724e276f9ceb87b0bff7071b50e460c2cd5f",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q4",
+        "format": "choose_one",
+        "prompt": "Who says hello?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q5",
+        "format": "choose_one",
+        "prompt": "What does Ben do?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q6",
+        "format": "true_false",
+        "prompt": "They go on the slide."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-01-Q8",
+        "format": "choose_one",
+        "prompt": "How do Nomsa and Ben feel?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-PARTY-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "party",
+    "language": "en",
+    "title": "Sipho's birthday",
+    "text": "It is Sipho's birthday. He is seven. His friends sing. They eat a big cake. Sipho gets a red ball.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c9046f2202c753ca49c10ccbebfce87370cc30cb2ac30e8c0dd507c2846602e4",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q4",
+        "format": "choose_one",
+        "prompt": "What does Sipho get?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q5",
+        "format": "true_false",
+        "prompt": "Sipho's friends eat cake."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-02-Q6",
+        "format": "choose_one",
+        "prompt": "What colour is the ball?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-PUPPY-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "puppy",
+    "language": "en",
+    "title": "A new puppy",
+    "text": "Lindi gets a puppy. It is small and brown. It runs and jumps. It licks Lindi. She calls it Toto.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "2fcfcf350c838d54eda61dda14a2692aee39e84f2fa2af1052f6f93f7517e5ba",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q4",
+        "format": "choose_one",
+        "prompt": "What is the puppy's name?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q5",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-09-Q8",
+        "format": "true_false",
+        "prompt": "The puppy is big."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-MUD-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "mud",
+    "language": "en",
+    "title": "Muddy feet",
+    "text": "Joshua plays in the garden. He comes in with mud on his feet. Gran looks at the floor. Joshua gets a cloth.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "d409fd95a4402156b6eb3dbfbee0ae214840e56b55c1901d13be192c7f95c88d",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q4",
+        "format": "choose_one",
+        "prompt": "Why does Joshua get a cloth?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q5",
+        "format": "choose_one",
+        "prompt": "Why is the floor dirty?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q6",
+        "format": "choose_one",
+        "prompt": "Who looks at the floor?"
+      },
+      {
+        "id": "ENGFAL-G1-T1-03-10-Q8",
+        "format": "true_false",
+        "prompt": "Joshua plays in the garden."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-GOAT-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "goat",
+    "language": "en",
+    "title": "The lost goat",
+    "text": "Sizwe's goat is lost. He looks in the field. He looks by the river. Then he hears: Meeh! The goat is in the shed!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "a66e63efb4af57684e795309014cab2e95c7dcb69452e146d75bcfb85bd2cbe4",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q4",
+        "format": "choose_one",
+        "prompt": "Why does Sizwe check the river?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q5",
+        "format": "choose_one",
+        "prompt": "How does Sizwe feel now?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q6",
+        "format": "choose_one",
+        "prompt": "What made the sound?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-01-Q7",
+        "format": "choose_one",
+        "prompt": "What will this story be about?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-BALL-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "ball",
+    "language": "en",
+    "title": "The window",
+    "text": "Ayanda kicks the ball. It breaks a window. Ayanda goes to Mr Dube. Ayanda says sorry. Mr Dube smiles.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "fadea3f8fb19023d27b317f18b4dcd0f6c87cf7de635fe7fa0201afdf1eea121",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q4",
+        "format": "choose_one",
+        "prompt": "Was it good to say sorry?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q5",
+        "format": "choose_one",
+        "prompt": "Why does Mr Dube smile?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q6",
+        "format": "true_false",
+        "prompt": "Mr Dube is cross now."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-SWEETS-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "sweets",
+    "language": "en",
+    "title": "Sharing",
+    "text": "Nandi has three sweets. Her friend Zodwa has none. Nandi gives Zodwa one sweet. Zodwa says thank you.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "2d533561906a122b4d02504c6bdb821baaeb281368f173d6aeb7432adec1c932",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q7",
+        "format": "choose_one",
+        "prompt": "Was Nandi kind?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-02-Q8",
+        "format": "choose_one",
+        "prompt": "How many sweets has Nandi now?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-BUS-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "bus",
+    "language": "en",
+    "title": "The late bus",
+    "text": "Hannah waits for the bus. It is late. She sits and reads her book. At last the bus comes.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5cd47f44db5302db86783f5ff008e904dce472cf5cc4ca1a1f4055bb4ec0e387",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q4",
+        "format": "choose_one",
+        "prompt": "Where do we wait for buses?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q5",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q6",
+        "format": "choose_one",
+        "prompt": "Which one is like a bus?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-03-Q7",
+        "format": "true_false",
+        "prompt": "A late bus makes people wait."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-SHOP-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "shop",
+    "language": "en",
+    "title": "At the shop",
+    "text": "Daniel goes to the shop with Gran. They buy milk, bread and eggs. Gran pays. Daniel carries the bag home.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "766f425ddbdbd22f5b227fc959e732c6fa405ad01c11975c3bbf2d31a7573b7c",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q4",
+        "format": "choose_all",
+        "prompt": "What do they buy?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q5",
+        "format": "choose_one",
+        "prompt": "Who pays?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q6",
+        "format": "choose_one",
+        "prompt": "Who carries the bag?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-05-Q7",
+        "format": "choose_one",
+        "prompt": "Where do they go?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q8",
+        "format": "choose_one",
+        "prompt": "Was Daniel helpful?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-GARDEN-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "garden",
+    "language": "en",
+    "title": "Gogo's garden",
+    "text": "Gogo has a garden. Lwazi helps her. He digs the soil. She plants seeds. Lwazi waters them every day.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "7853bced0dfd7989db1cf2db8cc6a013264e486096cb07aa9989929ee216e982",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q4",
+        "format": "choose_one",
+        "prompt": "What do we dig with?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "What else needs water to grow?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q6",
+        "format": "true_false",
+        "prompt": "Carrots grow on trees."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q7",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-06-Q8",
+        "format": "choose_one",
+        "prompt": "Why does Lwazi water the seeds?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-QUEUE-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "queue",
+    "language": "en",
+    "title": "The slide",
+    "text": "The children stand in a queue for the slide. Musa pushes to the front. The others are cross. Musa goes to the back.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "0e537d49ed6c5590c31a476c2e960721c8503fef728e39cdd9438c5a3eb78e86",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q4",
+        "format": "choose_one",
+        "prompt": "Was it fair to push?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q5",
+        "format": "choose_one",
+        "prompt": "Why are the others cross?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q6",
+        "format": "choose_one",
+        "prompt": "Was Musa kind to the others?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-07-Q7",
+        "format": "choose_one",
+        "prompt": "What should Musa do?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-DOG-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "dog",
+    "language": "en",
+    "title": "Waiting",
+    "text": "Rex sits by the gate. He wags his tail. A car stops. Dad gets out. Rex jumps and barks.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4e658f31bb6680758f2c4f04df62f65c3bcaea3534eee060e9bcbbe9e8aacd1f",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q4",
+        "format": "choose_one",
+        "prompt": "How does Rex feel?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q5",
+        "format": "choose_one",
+        "prompt": "Who is Rex?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q6",
+        "format": "choose_one",
+        "prompt": "Why does Rex jump?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-08-Q7",
+        "format": "true_false",
+        "prompt": "Rex waits for Dad."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G1-CORE-CAT-EN",
+    "source": "data/questions/engfal/grade1.json",
+    "key": "cat",
+    "language": "en",
+    "title": "Kiki",
+    "text": "Kiki the cat is hungry. She sits by her bowl. She looks at Nala. Nala gets the cat food.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "80472b6cbcfc073af0018660a9e128de663063fd444ab1286e156ecedea6ee16",
+    "questions": [
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q4",
+        "format": "choose_one",
+        "prompt": "Why does Kiki look at Nala?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q5",
+        "format": "choose_one",
+        "prompt": "What will Nala do next?"
+      },
+      {
+        "id": "ENGFAL-G1-T4-03-09-Q6",
+        "format": "true_false",
+        "prompt": "Kiki is full."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-BOX-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "box",
+    "language": "en",
+    "title": "The big box",
+    "text": "A big box comes to Ethan's house. It has holes in the top. Something inside goes, \"Woof!\" Ethan smiles.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "0e53757b450b67db46af152a4415d07d147078c5ae5a4b59ca39dc8e49b83187",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q1",
+        "format": "choose_one",
+        "prompt": "What is in the box?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q2",
+        "format": "choose_one",
+        "prompt": "Why does the box have holes?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q3",
+        "format": "true_false",
+        "prompt": "The box is small."
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q1",
+        "format": "choose_one",
+        "prompt": "How does Ethan feel?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q2",
+        "format": "choose_one",
+        "prompt": "Where does the box go?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-PAPER-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "paper",
+    "language": "en",
+    "title": "The torn picture",
+    "text": "Daniel drew a lion for the classroom wall. In the night, the wind tore it. Daniel was sad. His friend Ayo said, \"Let's fix it!\" They used tape. Now the lion is on the wall again.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4b4d732c9a70221646d793928405595b49b557aa4644d2b171bfa4205ea38e68",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q1",
+        "format": "choose_one",
+        "prompt": "What did Daniel draw?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q2",
+        "format": "choose_one",
+        "prompt": "What tore the picture?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q3",
+        "format": "true_false",
+        "prompt": "Daniel was happy when it tore."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q4",
+        "format": "choose_one",
+        "prompt": "Where was the picture?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q5",
+        "format": "choose_one",
+        "prompt": "When did the wind tear it?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q1",
+        "format": "choose_one",
+        "prompt": "How did they fix it?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q2",
+        "format": "choose_one",
+        "prompt": "Who helped Daniel?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q4",
+        "format": "choose_one",
+        "prompt": "What did Ayo say?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q5",
+        "format": "choose_all",
+        "prompt": "Which things are in the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-QUEEN-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "queen",
+    "language": "en",
+    "title": "A strong queen",
+    "text": "Long ago, Amina became queen of a big city. She was brave and clever. Then she built strong walls to keep her people safe. Traders came to sell salt and cloth. Today, people still tell stories about her.",
+    "subtype": "historical_narrative",
+    "art": null,
+    "passageSha256": "84dbbebad1ab4e161b3037d1dac5d636f7ecf1e603ed675cc24c7b616d98d0c8",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q1",
+        "format": "choose_one",
+        "prompt": "Was Queen Amina a good leader?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q2",
+        "format": "choose_one",
+        "prompt": "What did traders sell?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q3",
+        "format": "true_false",
+        "prompt": "Amina was queen of a village."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "Was Amina's city a busy place?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q5",
+        "format": "true_false",
+        "prompt": "Amina lived a long time ago."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q1",
+        "format": "choose_one",
+        "prompt": "How was Queen Amina?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q2",
+        "format": "choose_one",
+        "prompt": "Do people remember Queen Amina?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-BULLY-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "bully",
+    "language": "en",
+    "title": "Speak up",
+    "text": "At break, Jabu laughed at Lindi's old shoes. Lindi looked down. Her friend Neo said, \"Stop it, Jabu. That is unkind.\" Jabu went quiet. Later he said sorry to Lindi.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "bdc34fadb1ccb888f94e967e89888b8564fcb9aa01fb1a0247e5861024cda9ec",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q1",
+        "format": "choose_one",
+        "prompt": "How did Lindi feel?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q2",
+        "format": "choose_one",
+        "prompt": "Why did Jabu go quiet?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q3",
+        "format": "true_false",
+        "prompt": "Neo is a good friend."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q4",
+        "format": "true_false",
+        "prompt": "Neo laughed at Lindi's shoes."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q5",
+        "format": "choose_one",
+        "prompt": "Why did Neo speak up?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q1",
+        "format": "choose_one",
+        "prompt": "Who stood up for Lindi?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q2",
+        "format": "word_bank",
+        "prompt": "Neo thinks laughing at Lindi is ___."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q8",
+        "format": "choose_one",
+        "prompt": "What could Lindi say to Neo?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-PLASTIC-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "plastic",
+    "language": "en",
+    "title": "Clean beach",
+    "text": "Hannah saw plastic bottles on the beach. \"The fish can get sick!\" she said. She made a short video. Her class watched it. On Saturday, they all came to clean the beach.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4b2c27f80f8845721132488c5687310d61e0540506683a28f503cbca671fc44a",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q1",
+        "format": "choose_one",
+        "prompt": "What was on the beach?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q2",
+        "format": "choose_one",
+        "prompt": "When did they clean the beach?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q3",
+        "format": "true_false",
+        "prompt": "Hannah's class watched the video."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q4",
+        "format": "choose_one",
+        "prompt": "What did Hannah say?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q5",
+        "format": "true_false",
+        "prompt": "Hannah saw the bottles at school."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q1",
+        "format": "choose_one",
+        "prompt": "What did Hannah make?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q2",
+        "format": "choose_one",
+        "prompt": "Who came to clean the beach?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q7",
+        "format": "choose_one",
+        "prompt": "Where did they clean?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-PARTY-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "party",
+    "language": "en",
+    "title": "A party for Gogo",
+    "text": "Today is Gogo's birthday. Lwazi and Nomsa make a card. Mom bakes a cake. Dad blows up red balloons. At six o'clock, Gogo comes home. \"Surprise!\" they shout. Gogo laughs. She blows out the candles.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5b65ddf3a3bf21d76bd87f7739c5fc12f3096a24f0c3d4fc7b8f1470b0455bf4",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "What will this story be about?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q5",
+        "format": "choose_one",
+        "prompt": "Whose birthday is it?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q6",
+        "format": "true_false",
+        "prompt": "Dad bakes the cake."
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q7",
+        "format": "choose_one",
+        "prompt": "Who makes a card?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-03-Q8",
+        "format": "choose_all",
+        "prompt": "What do they get ready?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q4",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q5",
+        "format": "choose_one",
+        "prompt": "What do they shout?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q6",
+        "format": "choose_one",
+        "prompt": "How does Gogo feel?"
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q7",
+        "format": "true_false",
+        "prompt": "Gogo comes home at six o'clock."
+      },
+      {
+        "id": "ENGFAL-G2-T1-04-04-Q8",
+        "format": "choose_one",
+        "prompt": "What colour are the balloons?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-KITE-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The stuck kite",
+    "text": "Leah's kite was stuck in a tall tree. She could not reach it. Leah was sad. Her friend Kayla had an idea. \"Let's ask Mr Nkosi for his long broom!\" Mr Nkosi came with the broom. He pushed the kite, and it fell down. \"Thank you!\" said the girls.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "f77d1fc6d5b0094eae4d5ed2945b092aecdaadfe6745a9bab8601e13e6effaf5",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q6",
+        "format": "choose_one",
+        "prompt": "Where was the kite?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q7",
+        "format": "choose_one",
+        "prompt": "Who had an idea?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-01-Q8",
+        "format": "true_false",
+        "prompt": "Mr Nkosi came with a ladder."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q6",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q7",
+        "format": "choose_one",
+        "prompt": "What did Mr Nkosi use?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-02-Q8",
+        "format": "true_false",
+        "prompt": "Leah and Kayla said thank you."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-STATUE-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "statue",
+    "language": "en",
+    "title": "The clay statue",
+    "text": "Mapula's class read a story about Mama Thandeka. In the story, she was a teacher long ago. She started the first school in her town. She taught many children to read. The class made a clay statue of her. They put flowers next to it.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "7e8eaee50909bb5c3440919e949c50d6fdd3060734906a8f59d9f974332a1b5a",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q6",
+        "format": "choose_one",
+        "prompt": "What did Mama Thandeka start?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q7",
+        "format": "choose_one",
+        "prompt": "Was Mama Thandeka helpful?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-03-Q8",
+        "format": "true_false",
+        "prompt": "People forgot Mama Thandeka."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q4",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q5",
+        "format": "choose_one",
+        "prompt": "What is next to the statue?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q6",
+        "format": "choose_one",
+        "prompt": "What was Mama Thandeka's job?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q7",
+        "format": "true_false",
+        "prompt": "The class made a clay statue."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-04-Q8",
+        "format": "choose_one",
+        "prompt": "Who made the statue?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-GLASSES-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "glasses",
+    "language": "en",
+    "title": "New glasses",
+    "text": "Emma has new glasses. At school, Tom laughed and said, \"Four eyes!\" Emma looked at the floor. Her friend Sam said, \"Stop it, Tom. Glasses help Emma to see.\" Tom's face went red. Later he said, \"Sorry, Emma. Your glasses are nice.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "6bcceb9c0bd3eed1e556d2172043c8a467af7249174e591ef20d2a4153c7239c",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q6",
+        "format": "choose_one",
+        "prompt": "Why did Tom's face go red?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q7",
+        "format": "choose_one",
+        "prompt": "Why does Emma wear glasses?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-05-Q8",
+        "format": "true_false",
+        "prompt": "Sam was unkind to Emma."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q4",
+        "format": "choose_one",
+        "prompt": "Who laughed at Emma?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q5",
+        "format": "choose_one",
+        "prompt": "What did Tom say last?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q6",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-06-Q7",
+        "format": "true_false",
+        "prompt": "Tom was sorry in the end."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G2-CORE-SONG-EN",
+    "source": "data/questions/engfal/grade2.json",
+    "key": "song",
+    "language": "en",
+    "title": "A song for Sunrise Home",
+    "text": "The Grade 2 class learned a new song. Mrs Khumalo used her phone to make a video of the song. She sent it to the old people at Sunrise Home. The old people watched it and clapped. Then they sent a video back. It said, \"Thank you, children!\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c3e0f44751f984c44d2add3a6547859ce1d6fba8c72693d1b8b23aa31a3919c4",
+    "questions": [
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q6",
+        "format": "choose_one",
+        "prompt": "Who made the video?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q7",
+        "format": "choose_one",
+        "prompt": "What did the class learn?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-07-Q8",
+        "format": "choose_one",
+        "prompt": "What did Mrs Khumalo use?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q4",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q5",
+        "format": "choose_one",
+        "prompt": "What did the old people do?"
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q6",
+        "format": "true_false",
+        "prompt": "The old people sent a letter."
+      },
+      {
+        "id": "ENGFAL-G2-T4-04-08-Q8",
+        "format": "choose_all",
+        "prompt": "Which ones are in the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-KITE-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The red kite",
+    "text": "Emily and her brother Oliver made a kite. They used paper, sticks and string. On Saturday the wind was strong. They ran to the hill near their house. Oliver held the string and Emily let go of the kite. Up, up it went! Then the string slipped out of Oliver's hand. The kite flew over the trees. Emily and Oliver ran after it. They found it in Mr Dube's garden. Mr Dube smiled and gave it back.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "31107b65534664f6ce7e7a5aba1afc52971ba17824a0845c624fd2e6a9ca8b21",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q1",
+        "format": "choose_one",
+        "prompt": "Who made the kite?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q2",
+        "format": "choose_one",
+        "prompt": "What did they use?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q3",
+        "format": "choose_one",
+        "prompt": "When was the wind strong?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q4",
+        "format": "choose_one",
+        "prompt": "Where did they fly the kite?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q5",
+        "format": "choose_one",
+        "prompt": "Why did the kite fly away?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q6",
+        "format": "choose_one",
+        "prompt": "Where did they find the kite?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q7",
+        "format": "choose_one",
+        "prompt": "What is Mr Dube like?"
+      },
+      {
+        "id": "ENGFAL-G3-T1-04-01-Q8",
+        "format": "order",
+        "prompt": "Put the story in order."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-STORM-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "storm",
+    "language": "en",
+    "title": "Dark clouds",
+    "text": "Grandpa Jacob looked at the sky. Big, dark clouds were coming over the mountain. The wind began to blow hard. \"Sophie, please help me,\" he said. \"Bring the washing inside, and I will close the windows.\" Sophie ran to the washing line. She took down the shirts and the sheets. Grandpa Jacob shut the windows and the door. Then they heard a loud bang of thunder.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4af005559cc381a87dfb4c2505e05a64cc0034a36dc4df2febab1839ad5c07f1",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q1",
+        "format": "choose_one",
+        "prompt": "What will most likely happen next?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q2",
+        "format": "choose_one",
+        "prompt": "Why bring the washing inside?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q3",
+        "format": "choose_one",
+        "prompt": "Who helped Grandpa Jacob?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q4",
+        "format": "choose_one",
+        "prompt": "What did Grandpa Jacob close?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q5",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q6",
+        "format": "choose_one",
+        "prompt": "Where were the clouds coming from?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q7",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-01-Q8",
+        "format": "choose_one",
+        "prompt": "Which title fits best?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-GARDEN-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "garden",
+    "language": "en",
+    "title": "Our school garden",
+    "text": "Alex and Jamie wanted to grow food at school. First, they dug the soil with a spade. Next, they planted carrot and tomato seeds in rows. Every morning they watered the seeds. After two weeks, small green leaves came up. After a few months, they picked big orange carrots and red tomatoes. They shared the food with their class. Everyone said it was the best soup ever!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4c249d6a9b613808fb58475d94130b3001093801f117158bb50218a7c5ac5c63",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q1",
+        "format": "choose_one",
+        "prompt": "Find a vegetable from the story."
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q2",
+        "format": "choose_one",
+        "prompt": "Which picture shows something they grew?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q3",
+        "format": "choose_one",
+        "prompt": "What did they do first?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q4",
+        "format": "choose_one",
+        "prompt": "When did they water the seeds?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q5",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q6",
+        "format": "order",
+        "prompt": "Put the steps in order."
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q7",
+        "format": "choose_one",
+        "prompt": "What did everyone say was best?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-02-Q8",
+        "format": "choose_one",
+        "prompt": "Which sentence sums up the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-PUPPY-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "puppy",
+    "language": "en",
+    "title": "The puppy at the gate",
+    "text": "Every day after school, Sello walked past an old house. A little brown puppy sat behind the gate. It looked thin, and its water bowl was always empty. One day Sello stopped. He filled the bowl from his water bottle. The puppy drank and drank. It wagged its tail and licked his hand. The next day, Sello came back with his gran. She knocked on the door of the old house.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "859dad2de775bd2eb14cd0038144f43ac686c15449e98026a87aedc5d0dd0781",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q1",
+        "format": "choose_one",
+        "prompt": "How did the puppy feel after?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q2",
+        "format": "choose_one",
+        "prompt": "Why did Sello fill the bowl?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q3",
+        "format": "choose_one",
+        "prompt": "What colour was the puppy?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q4",
+        "format": "choose_one",
+        "prompt": "Where did the puppy sit?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q5",
+        "format": "choose_one",
+        "prompt": "What will Gran most likely do?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q6",
+        "format": "choose_one",
+        "prompt": "What kind of boy is Sello?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q7",
+        "format": "choose_one",
+        "prompt": "Why was the puppy thin?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-03-Q8",
+        "format": "choose_one",
+        "prompt": "When did Sello pass the house?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-SPELLING-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "spelling",
+    "language": "en",
+    "title": "The spelling test",
+    "text": "Ella had a spelling test on Friday. On Monday she wrote the words on little cards. Every night she read the cards to her sister Lucy. Lucy covered each word, and Ella spelt it. On Wednesday, Ella still could not spell \"beautiful\". She wrote it five more times. On Friday, Ella sat down and took a deep breath. When the teacher gave back the tests, Ella smiled from ear to ear.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4c31273c7b412e3abf0669e3b427482c8c7be09cfd0e13b7130e1be1ed4931a1",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q1",
+        "format": "choose_one",
+        "prompt": "How did Ella's test go?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q2",
+        "format": "choose_one",
+        "prompt": "Which word was hard for Ella?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q3",
+        "format": "choose_one",
+        "prompt": "Who helped Ella?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q4",
+        "format": "choose_one",
+        "prompt": "Why did Ella breathe deeply?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q5",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q6",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q7",
+        "format": "choose_one",
+        "prompt": "What does the story teach us?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-04-Q8",
+        "format": "choose_one",
+        "prompt": "When was the test?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-NEWGIRL-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "newgirl",
+    "language": "en",
+    "title": "The new girl",
+    "text": "A new girl came to Grade 3. Her name was Priya. At break she sat on a bench and looked at her shoes. She did not eat her lunch. Zinhle saw her and walked over. \"Hi! Do you want to play hopscotch with us?\" she asked. Priya looked up and smiled a little. She stood up and put her lunch box in her bag.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "be5fcdf724fafe38440a836f6b25aa46441c1a7825b1eb72430afa85691cbba9",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q1",
+        "format": "choose_one",
+        "prompt": "How did Priya feel at first?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q2",
+        "format": "choose_one",
+        "prompt": "What will Priya most likely do?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q3",
+        "format": "choose_one",
+        "prompt": "Why did Zinhle walk over?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q4",
+        "format": "choose_one",
+        "prompt": "Where did Priya sit?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q5",
+        "format": "choose_one",
+        "prompt": "What kind of girl is Zinhle?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q6",
+        "format": "choose_one",
+        "prompt": "Why did Priya smile?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q7",
+        "format": "choose_one",
+        "prompt": "What grade is Priya in?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-05-Q8",
+        "format": "choose_one",
+        "prompt": "What game did Zinhle play?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-BAG-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "bag",
+    "language": "en",
+    "title": "The purple bag",
+    "text": "On the bus home, Jack saw a purple bag under a seat. Inside were a library book, a lunch box and a pencil case. On the book was a name: Lerato Mokoena, Grade 3B. \"That's the girl in the class next to mine!\" Jack said. The next morning, he went to Grade 3B. Lerato's eyes went wide. \"My bag! I looked everywhere for it!\" she cried. She said thank you again and again.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "6e48cc1882a608844fcfaa80697a42ca200819577597ab42068e2607d15c44d7",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q1",
+        "format": "choose_one",
+        "prompt": "Where did Jack find the bag?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q2",
+        "format": "choose_one",
+        "prompt": "How did Jack know the owner?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q3",
+        "format": "choose_one",
+        "prompt": "What colour was the bag?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q4",
+        "format": "choose_one",
+        "prompt": "How did Lerato feel?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q5",
+        "format": "choose_one",
+        "prompt": "What kind of boy is Jack?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q6",
+        "format": "choose_one",
+        "prompt": "Which class is Lerato in?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q7",
+        "format": "choose_one",
+        "prompt": "What was not in the bag?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-06-Q8",
+        "format": "choose_one",
+        "prompt": "When did Jack visit Grade 3B?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G3-CORE-STARS-EN",
+    "source": "data/questions/engfal/grade3.json",
+    "key": "stars",
+    "language": "en",
+    "title": "A night on the farm",
+    "text": "It was a warm night on the farm. Ethan and his sister Chloe lay on a blanket on the grass. Above them, the moon was big and round. Hundreds of stars twinkled. An owl hooted in the tall tree. Far away, a cow mooed. \"Look!\" said Chloe. \"A shooting star!\" Ethan closed his eyes and made a wish.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "865d1c9cc6ca3ad41e2858e520bad1fb4c762ced640c67d68c05d0feb90ad9a6",
+    "questions": [
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q1",
+        "format": "choose_one",
+        "prompt": "What was in the sky?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q2",
+        "format": "choose_one",
+        "prompt": "Which bird did they hear?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q3",
+        "format": "choose_one",
+        "prompt": "Which animal mooed?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q4",
+        "format": "choose_one",
+        "prompt": "Where were Ethan and Chloe?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q5",
+        "format": "choose_one",
+        "prompt": "When does the story happen?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q6",
+        "format": "choose_one",
+        "prompt": "What did Ethan do last?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q7",
+        "format": "choose_one",
+        "prompt": "What will they most likely do?"
+      },
+      {
+        "id": "ENGFAL-G3-T4-04-07-Q8",
+        "format": "choose_one",
+        "prompt": "Where was the owl?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T1-NOVELETTE-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-novelette",
+    "language": "en",
+    "title": "From 'Thabo and the Lost Goat'",
+    "text": "Thabo looked everywhere. The goat was not in the kraal. It was not near the river.\n\n\"Gogo will be so sad,\" he said. Gogo loved that little white goat.\n\nThen Thabo heard a sound: \"Meh-eh-eh!\" It came from the old mango tree.\n\nHe looked up. The goat was standing on a low branch, eating mango leaves!\n\nThabo laughed. \"You clever goat! How did you get up there?\"",
+    "subtype": "novel_extract",
+    "art": "g4-engfal-thabo-and-the-lost-goat-v01.webp",
+    "passageSha256": "1c553dc461649ffad20a7880138125c6a1227f3549f6e1199b223b93ff2194a0",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Who is the main character?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Where did Thabo find the goat?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "How did Thabo feel at the end?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "How did Thabo find out where the goat was?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Thabo looked in the kraal. Which dictionary meaning of 'kraal' fits the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T1-STORY-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The New Ball",
+    "text": "Grace got a new red ball for her birthday. She took it to school.\n\nAt break, she played alone. The other children watched her.\n\nThen Grace had an idea. She kicked the ball to Sam. Sam kicked it to Ayesha. Soon everyone was playing together.\n\n\"Sharing is more fun,\" Grace said with a big smile.",
+    "subtype": "short_narrative",
+    "art": "g4-engfal-the-new-ball-v01.webp",
+    "passageSha256": "9719ce55b9842790c8d653c71bf2d169cbfd3def0c489b08cdb16558ba67a87a",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What did Grace get for her birthday?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q2",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "What is the lesson of the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T3-MYTH-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-myth",
+    "language": "en",
+    "title": "Why the Sun and Moon Live in the Sky (a myth)",
+    "text": "Long ago, the Sun and the Moon lived on the earth. Their best friend was the Sea.\n\nOne day the Sun said, \"Sea, please visit our house.\" The Sea came with all the fish and crabs. The water rose higher and higher.\n\nThe Sun and the Moon climbed onto the roof. The water kept rising. At last they jumped up into the sky.\n\nAnd that is why the Sun and the Moon live in the sky today.",
+    "subtype": "myth",
+    "art": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp",
+    "passageSha256": "6a9ea07917b71c920794d0f4805ed9cab0d735367a84e96d6ee2ef013baf86e4",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Where did the Sun and the Moon live long ago?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q2",
+        "format": "order",
+        "prompt": "Put the events in order."
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Why is this story a myth?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T4-STORY-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-story",
+    "language": "en",
+    "title": "The Lost Shoe",
+    "text": "Emma had only one school shoe. The other one was gone!\n\nShe looked under her bed. She looked in the kitchen. She even looked in the dog's basket.\n\n\"Hurry, Emma! The taxi is coming!\" Mama called.\n\nThen Emma saw Bobo, the puppy, under the table. He was chewing something black.\n\n\"My shoe!\" Emma cried. Bobo wagged his tail. The shoe was wet, but it was not broken.\n\nThat night, Emma put both shoes on a high shelf.",
+    "subtype": "short_narrative",
+    "art": "g4-engfal-the-lost-shoe-v01.webp",
+    "passageSha256": "07f0ee0a83dde54c13429410dbbf62c48eb1ee6a11c09c2c63b7f73aad2395a5",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Who took Emma's shoe?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Where did Emma look first?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Why did Emma put her shoes on a high shelf?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T1-BUS-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-bus",
+    "language": "en",
+    "title": "A Seat on the Bus",
+    "text": "Every morning, Jack took the bus to school. He always sat in the front seat, next to the window. It was his favourite seat.\n\nOne cold morning, an old man climbed onto the bus. He held a walking stick, and his hands were shaking. All the seats were full.\n\nJack looked at his favourite seat. Then he stood up. \"Please sit here, Grandpa,\" he said.\n\nThe old man smiled. \"Thank you, my boy. You are very kind.\"\n\nJack stood for the whole trip. His legs were tired, but he felt warm inside.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "1876b0c0f4ec19fc99d616829868aa21c56d240972fe1b56cf7bf5831ca05166",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "'He felt warm inside.' What does this mean?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Which word best describes Jack?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Picture the end of the story in your mind. Which picture fits best?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "Look only at the title, 'A Seat on the Bus'. What will the story most likely be about?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T3-OWL-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t3-owl",
+    "language": "en",
+    "title": "Why Owl Sleeps in the Day (a myth)",
+    "text": "Long ago, all the birds woke up with the sun. Owl was the best singer, but she was also very proud.\n\nOne morning she said, \"My song is the best. All the other birds must be quiet when I sing!\"\n\nThe other birds were angry. They went to the Great Baobab Tree, the oldest and wisest tree in the land.\n\nThe Baobab Tree said, \"Owl, if you will not share the day, you must take the night.\"\n\nSo Owl flew into the dark. Her loud song became a soft \"hoo-hoo\".\n\nAnd that is why owls sleep in the day and hunt at night.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "db16c48ad5a63faef15e22a172cb912dc341e9b1ddda5da66e6f99b6f29d2c95",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "When does this myth take place?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "What is the moral (lesson) of this myth?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q6",
+        "format": "choose_all",
+        "prompt": "Choose ALL the events in the myth that could NOT happen in real life."
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Why were the other birds angry?"
+      },
+      {
+        "id": "ENGFAL-G4-T3-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "The myth says Owl was proud. Which sentence shows this?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G4-CORE-T4-STORM-EN",
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-storm",
+    "language": "en",
+    "title": "The Big Storm",
+    "text": "It was a hot afternoon in Mahikeng. Dark clouds rolled across the sky like angry grey elephants.\n\n\"A storm is coming!\" shouted Lucy. Her grandmother's washing was still on the line.\n\nLucy ran outside. The wind pulled at the sheets, and the first fat raindrops hit the ground. She grabbed the clothes one by one and pushed them into the basket.\n\nJust as she closed the door, the rain came down like a waterfall.\n\nLater her grandmother came home. She saw the dry washing folded on the table and smiled. \"You are my little helper,\" she said, and gave Lucy a big hug.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "f9fc074ce4a321092902cc01a4f336ca00f9d159c4d2a67f94555b46d3572b9e",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "'Dark clouds rolled across the sky like angry grey elephants.' What does this help you see?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Why did Lucy run outside?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "What is the setting of the story?"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q7",
+        "format": "order",
+        "prompt": "Retell the story. Put the events in order."
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q8",
+        "format": "best_explanation",
+        "prompt": "Why did Grandmother call Lucy her 'little helper'?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-NOVELLA-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-novella",
+    "language": "en",
+    "title": "From 'Zinzi and the Talking Drum'",
+    "text": "Zinzi found the old drum in Grandpa's shed. It was covered in dust.\n\nShe tapped it once. Boom! The sound filled the whole shed.\n\n\"Who woke me up?\" said a deep voice.\n\nZinzi jumped back. The voice was coming from the drum!\n\n\"I-I did,\" she whispered.\n\n\"Then you must help me,\" said the drum. \"I have lost my song. Without it, I cannot play at the village festival.\"\n\nZinzi took a deep breath. \"I will help you find it,\" she said.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "f090e0e4629b61dcfb54c49a6f4747fe088a53bd5939577b8957f190230dde64",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Where did Zinzi find the drum?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "How did Zinzi feel when the drum spoke?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What do you think will happen next?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-STORY-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Spelling Test",
+    "text": "Ethan was worried. Tomorrow was the big spelling test, and he found spelling hard.\n\nHis sister Sophie had an idea. She wrote each word on a small card. \"Let's play a game,\" she said.\n\nThey played the game after supper. Sophie showed a card, and Ethan spelt the word. When he got it right, he got a point.\n\nThe next day, Ethan wrote every word carefully. He got 18 out of 20!\n\n\"Thank you, Sophie,\" he said. \"Your game helped me a lot.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c21a741ff1cd856f17dc1ae6801f2a12d63d418c051fe15376b17d885962690a",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Why was Ethan worried?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q2",
+        "format": "order",
+        "prompt": "Put the events in the order they happened."
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Which word best describes Sophie?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T3-LEGEND-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-legend",
+    "language": "en",
+    "title": "The Legend of Naledi's Spring",
+    "text": "Long ago, there was no rain for three years. The rivers were empty and the cattle were thirsty.\n\nA girl called Naledi saw a small brown bird. Every morning it flew away to the hills and came back with wet feathers.\n\n\"That bird knows where to find water,\" Naledi thought. The next morning she followed it. She walked for a whole day over hot rocks.\n\nAt sunset the bird landed between two big rocks. There, under the ferns, was a spring of cool, clear water!\n\nNaledi led the people and their cattle to the spring, and the village was saved. People say the spring is still there, and they call it Naledi's Spring.",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "56d58867974c1b20db27d29f6761583799c4f46caba5b88ee8864aefe7a3aaee",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Who is the hero of the legend?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "What problem did the people have?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "How did Naledi know the bird could lead her to water?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T4-FABLE-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t4-fable",
+    "language": "en",
+    "title": "The Hare and the Tortoise",
+    "text": "Hare always laughed at Tortoise. \"You are so slow!\" he said.\n\n\"Let's have a race,\" said Tortoise.\n\nThe race began. Hare ran far ahead. \"I have lots of time,\" he thought, and he lay down under a tree to sleep.\n\nTortoise walked slowly, step by step. He did not stop once.\n\nWhen Hare woke up, he ran to the finish line. But Tortoise was already there!\n\nSlow and steady wins the race.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "012d213b28c4aa815bff1f2d761a9f52122537b4c294e79db42cd164e289372f",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Why did Hare lose the race?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "What is the moral of the story?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Which word describes Hare at the start?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-FARM-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-farm",
+    "language": "en",
+    "title": "From 'A Summer on Kloof Farm'",
+    "text": "Sipho had never been so far from the city. The farm road was long and dusty, and the bakkie bumped over every stone.\n\nWhen they arrived, Aunt Nomvula was waiting at the gate with a wide smile. Behind her, a small brown dog wagged its tail so hard that its whole body wiggled.\n\n\"This is Biscuit,\" said Aunt Nomvula. \"She will be your shadow while you are here.\"\n\nThat night, Sipho could not sleep. The farm was too quiet. There were no cars and no music, only the crickets. He pulled the blanket up to his chin and listened.\n\nThen something scratched at his door. Sipho held his breath.",
+    "subtype": "book_extract",
+    "art": null,
+    "passageSha256": "da5cbc253e805bbf033af66af5b69d7c2debee37258b4ec188c8b71c5707a461",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Aunt Nomvula says Biscuit 'will be your shadow'. What does she mean?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Why could Sipho not sleep on his first night?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q6",
+        "format": "best_explanation",
+        "prompt": "Something scratched at Sipho's door. It is most likely Biscuit. Which reason from the text best supports this?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "How did Aunt Nomvula feel when Sipho arrived?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T1-KITE-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t1-kite",
+    "language": "en",
+    "title": "The Torn Kite",
+    "text": "Chloe and her little brother Oliver made a kite from newspaper, sticks and string. It was red and yellow, with a long tail made of plastic bags.\n\nOn Saturday the wind was strong. The kite flew high above the soccer field. Oliver clapped his hands. \"It's touching the clouds!\" he shouted.\n\nSuddenly a gust of wind pulled the string out of Chloe's hands. The kite crashed into a thorn tree and tore.\n\nOliver started to cry. Chloe looked at the torn kite. Then she smiled. \"Don't worry,\" she said. \"We still have newspaper and glue. Tomorrow we will make a bigger one.\"\n\nOliver wiped his eyes. \"Can it have two tails?\" he asked.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "f166c0b9f205917ec015dd631e7889ea2ee13e24125efc877cf686fb58844688",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "What made the kite crash into the tree?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'A gust of wind pulled the string out of Chloe's hands.' What is a gust?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Where were Chloe and Oliver when they flew the kite?"
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q7",
+        "format": "order",
+        "prompt": "Put the events of the story in order."
+      },
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q8",
+        "format": "true_false",
+        "prompt": "True or false: After the kite tore, Chloe did not want to make another kite."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T3-HADEDA-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t3-hadeda",
+    "language": "en",
+    "title": "Why Hadeda Calls at Sunrise (a myth)",
+    "text": "Long, long ago, the Sun was lazy. Some mornings it slept until midday, and the world stayed cold and dark.\n\nThe animals held a meeting under the big marula tree. \"Who can wake the Sun?\" asked Elephant.\n\nLion roared, but the Sun did not move. Jackal howled, but the Sun only rolled over.\n\nThen a plain grey-brown bird stepped forward. \"Let me try,\" said Hadeda. The other animals laughed. \"You are too small and too plain,\" they said.\n\nHadeda flew up as high as she could and shouted, \"HA-HA-HADEDA!\" Her voice was so loud that the Sun sat up at once and began to shine.\n\nFrom that day, Hadeda calls loudly every morning at sunrise, so that the Sun never oversleeps again.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "1bfda83dd7b974a2515992138d51e0db900bb2156fbe5aee8d00448b81aa5039",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "What does this myth explain?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q5",
+        "format": "best_explanation",
+        "prompt": "Why did the other animals laugh at Hadeda?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'So that the Sun never oversleeps again.' What does 'oversleeps' mean?"
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q7",
+        "format": "order",
+        "prompt": "Put the events of the myth in order."
+      },
+      {
+        "id": "ENGFAL-G5-T3-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In the myth, the Sun woke up when Lion roared."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G5-CORE-T4-ROCK-EN",
+    "source": "data/questions/engfal/grade5.json",
+    "key": "t4-rock",
+    "language": "en",
+    "title": "The Legend of the Singing Rock",
+    "text": "Long ago, at the edge of a quiet valley, there was a huge grey rock. People said the rock could sing, but nobody had ever heard it.\n\nOne winter evening, a shepherd boy called Tumelo lost his way in a thick, white mist. The mist wrapped around him like a cold blanket, and he could not even see his own feet.\n\nThen he heard a low, sweet sound, like wind blowing over the top of a bottle. Step by step, he walked towards the sound until he came to the great rock. The wind was singing through a crack in the rock, and from there Tumelo knew the path home.\n\nSince that night, shepherds listen for the singing rock whenever the mist comes down. They say the rock looks after people who are lost.",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "6ab98b1c42321d9ea1b610263875c1111966e37a54d18a8b1f82fce2bad17885",
+    "questions": [
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "'The mist wrapped around him like a cold blanket.' What does this tell you about the mist?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Which words describe the setting when Tumelo got lost?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "What is the theme (big idea) of the legend?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Why do shepherds listen for the rock when the mist comes down?"
+      },
+      {
+        "id": "ENGFAL-G5-T4-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: The sound of the wind through the rock led Tumelo to the path home."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T1-NOVEL-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From 'The Secret Path' - Chapter 3",
+    "text": "Every day after school, Emily walked home the long way, around the hill. Her mother had told her to stay on the road, because the bush path was full of thorns and easy to get lost on.\n\nBut today it was very hot, and Emily was tired. The path was so much shorter.\n\nShe stood at the start of the path for a long time. Birds sang in the trees. Everything looked peaceful.\n\n\"Just this once,\" she said to herself, and she stepped onto the path.\n\nAfter a few minutes, she heard a loud rustle in the long grass next to the path. Emily stopped. Her heart was beating fast. Slowly, very slowly, she turned around...",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "7e06be2763bcda3c775779324bd9c16f86485dee64b190de71571be7d20fa3ff",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Why did Emily take the path through the bush?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "How does the writer make the end of the extract exciting?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What does 'Just this once' tell us about Emily?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G6-T1-02-02-W1",
+        "format": "written",
+        "prompt": "Why did Emily take the path through the bush? Give two reasons.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-W2",
+        "format": "written",
+        "prompt": "How does Emily feel at the end of the extract? Which words show this?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T1-STORY-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Phone",
+    "text": "Lwazi found a phone on the bench at the bus stop. It was a new, expensive phone.\n\n\"Finders keepers,\" said his friend Junior. \"Nobody will know.\"\n\nLwazi looked at the phone. The screen lit up: \"Mom calling.\"\n\nHe thought about his own mother, and how worried she would be if he lost something important.\n\nLwazi answered. \"Hello? I found this phone at the bus stop on Main Road.\"\n\nAn hour later, a girl and her mother came running to the bus stop. The girl hugged her phone. Her mother tried to give Lwazi R100, but he shook his head.\n\n\"I'm just glad you have it back,\" he said.",
+    "subtype": "short_narrative",
+    "art": "the-phone-v01.webp",
+    "passageSha256": "793c97fa4b7074a14c8f0836b4630296cd2f1a183ff3cd8518479a0a5f8289f9",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "What is Lwazi's problem in the story?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Which word best describes Lwazi?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Why did Lwazi think about his own mother?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G6-T1-02-04-W1",
+        "format": "written",
+        "prompt": "Lwazi did not take the R100. What does this tell you about him?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T2-STORY-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t2-story",
+    "language": "en",
+    "title": "Granny's Radio",
+    "text": "Granny's old radio stopped working on the day of the big soccer match. Granny loved soccer more than anything.\n\n\"Don't worry, Granny,\" said Ethan. He took the radio to his room. He opened the back and looked inside. A wire had come loose.\n\nEthan remembered what his science teacher had said about circuits. Carefully, he twisted the wire back into place and closed the radio.\n\nHe switched it on. Crackle... crackle... and then: \"GOAL!\"\n\nGranny jumped out of her chair. \"My grandson, the engineer!\" she laughed.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "602aa2bc69686ca0da8670809e1522bd54b46a5fc90bc71b97c576206eca907b",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "What was the problem with the radio?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "How did Ethan know how to fix it?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What does Granny mean by 'My grandson, the engineer!'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G6-T2-02-02-W1",
+        "format": "written",
+        "prompt": "How did Ethan fix the radio? How did he know what to do?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-W2",
+        "format": "type_short",
+        "prompt": "Why did Granny call Ethan \"the engineer\"?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T3-FABLE-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t3-fable",
+    "language": "en",
+    "title": "The Crow and the Water Jug (a fable)",
+    "text": "It was a hot summer day, and Crow was very thirsty. She flew for a long time looking for water.\n\nAt last she saw a tall jug in a garden. There was a little water at the bottom, but her beak could not reach it.\n\nCrow tried to push the jug over, but it was too heavy.\n\nThen she had an idea. She picked up a small stone and dropped it into the jug. Then another, and another. Slowly, the water rose higher and higher.\n\nAt last, Crow could drink. She drank until she was no longer thirsty.\n\nMoral: When you think carefully, you can solve a hard problem.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "d274b1a26bf5995312ac3a3dc71cde9a36420c768ab69cb25b63b209c4375bd1",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What was Crow's problem?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q2",
+        "format": "order",
+        "prompt": "Put the events of the fable in order."
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Why does this story count as a fable?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G6-T3-02-01-W1",
+        "format": "written",
+        "prompt": "How did Crow get the water to rise in the jug?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-W2",
+        "format": "written",
+        "prompt": "What is the moral of the fable? Do you agree with it? Give a reason.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T4-MYTH-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t4-myth",
+    "language": "en",
+    "title": "How the Tortoise Got Its Shell (a myth)",
+    "text": "Long ago, Tortoise had soft skin, like a frog. He was always cold at night and afraid of the eagles.\n\nOne day Lion, the king of the animals, called all the animals to a feast. Tortoise was so busy eating that he forgot to say thank you.\n\nWhen the other animals went home, Tortoise stayed behind to eat more. Lion said, \"Since you love staying where you are, you will carry your house on your back forever.\"\n\nFrom that day, Tortoise has had a hard shell. It keeps him safe from eagles, but he can never move fast.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "f179195ec3ea2655b3977620ca7e94ecc1e2ee8e92bdfac74e4b2939acf9ba9b",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What did Tortoise forget to do at the feast?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "What does this myth explain?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "How is the shell both good and bad for Tortoise?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G6-T4-02-01-W1",
+        "format": "written",
+        "prompt": "Why did Lion give Tortoise a shell?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-W2",
+        "format": "written",
+        "prompt": "Is the shell a punishment or a gift for Tortoise? Give a reason from the story.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T1-NOVEL-ROOM-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-novel-room",
+    "language": "en",
+    "title": "From 'Nandi and the Locked Room' - Chapter 5",
+    "text": "Nandi had lived in Gogo's house for a whole month, but she had never been inside the small room at the end of the passage. The door was always locked.\n\n\"What is in there, Gogo?\" she asked one evening.\n\nGogo just smiled. \"You will see on your birthday.\"\n\nThat night Nandi could not sleep. She imagined gold coins, a hidden map, or even a sleeping lion.\n\nOn the morning of her birthday, Gogo gave her a heavy old key. Nandi's hands trembled as she turned it in the lock. The door creaked open.\n\nInside, there was no treasure. There was a desk, a lamp and shelves full of books, from the floor to the ceiling. On the desk was a card: \"For my reader. This room is yours now.\"\n\nNandi gasped. It was better than treasure.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "5d0b0473092b1d8b36eb250d7e06b197248e9fd15c49ca488cc0943ac89b2ff4",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "'Nandi's hands trembled as she turned it in the lock.' What does 'trembled' mean here?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "What is the twist in this extract?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q6",
+        "format": "true_false",
+        "prompt": "True or false: Gogo told Nandi what was in the room before her birthday."
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "'Nandi gasped. It was better than treasure.' How does Nandi feel at the end?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Which sentence is the best summary of this extract?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T1-STORY-DRAWING-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t1-story-drawing",
+    "language": "en",
+    "title": "The New Boy",
+    "text": "Kagiso came to Baobab Bend Primary in the middle of the year. He spoke only a little English. At break he sat alone under the jacaranda tree and ate his bread slowly.\n\nWhen Kagiso read aloud in class, some children laughed. \"He sounds funny,\" whispered Tebogo.\n\nBut Chloe noticed that Kagiso drew beautiful pictures in the back of his exercise book. One day she sat down next to him. \"Can you teach me to draw a horse?\" she asked.\n\nKagiso smiled for the first time. He drew a horse with a long, flying mane, then a lion, and then Chloe's own face.\n\nBy the end of the term, half the class wanted drawing lessons. Even Tebogo asked for a picture of a soccer player.\n\n\"Everybody is good at something,\" said Chloe.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "9c6001209d0f4f4cbcbbbdd6a3ea13d407af87e3e46bb01f1cb4b0c6e22ee8d7",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "How does the writer show us that Chloe is kind?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "What is the main message of the story?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Where does most of the story take place?"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q7",
+        "format": "true_false",
+        "prompt": "True or false: At the end of the story, Tebogo still laughs at Kagiso."
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q8",
+        "format": "choose_one",
+        "prompt": "Chloe looks up 'mane' in a dictionary. Which meaning fits the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T2-STORY-RAIN-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t2-story-rain",
+    "language": "en",
+    "title": "Lindiwe and the Rain",
+    "text": "For three months there had been no rain in the village. The river was only a thin line of mud, and every day Lindiwe carried water from the tap near the school.\n\nOne morning she saw dark clouds over the mountains. \"Rain is coming,\" she told her little brother, Ayanda.\n\nHe laughed. \"You said that last week.\"\n\nLindiwe did not argue. She took every bucket, pot and basin she could find and put them in a row in the yard.\n\nThat afternoon the sky grew black. Big drops began to fall, then more and more, until the yard was full of the sound of rain drumming on metal.\n\nWhen the storm was over, every bucket and pot was full. Ayanda looked at the long row of water and grinned. \"Next time, I will help you,\" he said.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "7596f95f46ba4111d992c48e3c8ead1bf06fe4afe0485fa1a86cb1b7457209af",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Why did Lindiwe put the buckets and pots in the yard?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "'the sound of rain drumming on metal' - what does 'drumming' tell us?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q6",
+        "format": "true_false",
+        "prompt": "True or false: Ayanda believed Lindiwe when she first said rain was coming."
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "What is the message of this story?"
+      },
+      {
+        "id": "ENGFAL-G6-T2-02-02-Q8",
+        "format": "order",
+        "prompt": "Put the events of the story in order."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T3-FABLE-WEAVER-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t3-fable-weaver",
+    "language": "en",
+    "title": "Weaver and Sparrow (a fable)",
+    "text": "Weaver worked all day, weaving long pieces of grass into a strong, round nest. He tied every knot carefully.\n\nSparrow laughed at him. \"Why work so hard? I just push a few sticks into a bush. My nest was finished in one hour!\"\n\nWeaver did not answer. He kept on weaving.\n\nThat night a great wind blew across the veld. Sparrow's sticks flew away, one by one, and her eggs nearly fell to the ground. She had to cover them with her wings until morning.\n\nWeaver's nest swung in the wind, but it did not break. Inside, it stayed warm and safe.\n\nIn the morning, Sparrow asked quietly, \"Will you teach me to weave?\"\n\nMoral: Work done carefully lasts longer than work done quickly.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "3debecb597200cc4814b467f865ccb72aee252407e91f669aeed76d96c197df4",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Which words best describe Weaver?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Which picture would best show the middle of the fable?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q6",
+        "format": "true_false",
+        "prompt": "True or false: Sparrow's nest was finished before Weaver's nest."
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Which new ending would still match the moral of this fable?"
+      },
+      {
+        "id": "ENGFAL-G6-T3-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "What does Sparrow learn in this fable?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G6-CORE-T4-MYTH-FIREFLY-EN",
+    "source": "data/questions/engfal/grade6.json",
+    "key": "t4-myth-firefly",
+    "language": "en",
+    "title": "How Firefly Got Her Light (a myth)",
+    "text": "Long ago, when the world was new, Firefly was a plain brown beetle. Every night she flew home in the dark and bumped into trees.\n\nOne night, Moon saw Firefly crying on a leaf. \"Why the tears, little one?\" asked Moon.\n\n\"The night is so dark, and I always get lost,\" said Firefly.\n\nMoon felt sorry for her. Moon broke off a tiny piece of its own light and placed it on Firefly's tail. \"Keep this, and share it with others who are lost,\" said Moon.\n\nFrom that night on, Firefly has carried a little light. On summer nights you can still see fireflies flashing in the grass, as if they are showing each other the way home.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "b91772d2def4069c6199d41604c71609f8c8084192b665081d7ddd4e2b1c3b95",
+    "questions": [
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Which part of nature does this myth explain?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "What is Firefly's problem (the conflict) in the myth?"
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q6",
+        "format": "order",
+        "prompt": "Put the events of the myth in order."
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q7",
+        "format": "true_false",
+        "prompt": "True or false: Moon gave Firefly the light as a punishment."
+      },
+      {
+        "id": "ENGFAL-G6-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Who tells this story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-STORY-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The New Girl",
+    "text": "When Precious arrived at her new school in Kimberley, she did not know anyone. She sat alone at break and ate her sandwich quickly.\n\nOn the third day, a girl called Ruth sat down next to her. \"You can sit with us,\" Ruth said, pointing to a group under the tree.\n\nPrecious was nervous. What if they did not like her? But she picked up her bag and followed Ruth.\n\nThe girls were talking about a dance competition. \"I love dancing,\" Precious said quietly.\n\n\"Show us!\" said Ruth. Precious stood up and did a few steps. The girls clapped and cheered.\n\nBy the end of the term, Precious and her new friends had won first prize in the school dance competition.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "7cf025ee140c3fb8692ac4ca4aaabf4987f8024f07a3ebd656446f0b4a5034b4",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What is Precious's problem at the start of the story?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Where is the story set?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q3",
+        "format": "order",
+        "prompt": "Put the events of the plot in order."
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "What is the theme of the story?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T1-02-01-W1",
+        "format": "written",
+        "prompt": "Why did Precious sit alone at break during her first days?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-W2",
+        "format": "written",
+        "prompt": "How did Precious feel when Ruth invited her, and why?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-W3",
+        "format": "type_short",
+        "prompt": "What did Precious and her friends win at the end of the term?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-NOVEL-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From 'The Lion's Footprint' - Chapter 1",
+    "text": "I have lived on the edge of the Kruger Park all my life, but I had never seen a lion up close. Until that morning.\n\nI was walking to the water pump with two buckets, as I always did. The grass was wet with dew. Then I saw it: a huge footprint in the mud, as big as my hand.\n\nMy heart started to race. I looked around. Nothing moved.\n\nI knew what Baba always said: \"Never run from a lion.\" So I walked backwards, very slowly, all the way home. I did not fetch any water that day.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "e317a5eba138859a5593c6adb846c6c8b4827ff5289b333d74337408f228fd4f",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Who is telling the story?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "What did the narrator find?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Why did the narrator walk backwards slowly?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T1-02-03-W1",
+        "format": "written",
+        "prompt": "How big was the footprint, and how did the narrator feel when he saw it?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-03-W2",
+        "format": "written",
+        "prompt": "Why did the narrator walk backwards slowly instead of running?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-TAXI-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-taxi",
+    "language": "en",
+    "title": "The Taxi Ride",
+    "text": "Every morning, Mr Dube drives his taxi from Mamelodi to Pretoria. He leaves at six o'clock.\n\n\"I am the best driver in Gauteng,\" he tells his passengers with a laugh.\n\nOne rainy morning, an old woman got into the taxi. She was holding a box of eggs. \"Please drive slowly,\" she said. \"These are for my granddaughter's birthday cake.\"\n\nMr Dube drove more carefully than ever. When they arrived, not one egg was broken.\n\n\"You really are the best driver in Gauteng,\" the woman said, smiling.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "7fca7ec944969eb4d6a6be9b16da91d94cca40421e52988b73855e24ca6c0982",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Which sentence is a FACT?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Why did the woman ask Mr Dube to drive slowly?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "Why did the woman say he was 'the best driver' at the end?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T1-02-04-W1",
+        "format": "written",
+        "prompt": "“I am the best driver in Gauteng.” Is this a fact or an opinion? Give a reason.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-W2",
+        "format": "written",
+        "prompt": "Why did Mr Dube drive more carefully than ever that morning?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T2-NOVEL-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-novel",
+    "language": "en",
+    "title": "From 'Running Home' - Chapter 7",
+    "text": "The race had started badly. Emily tripped at the first corner and fell. By the time she got up, everyone was far ahead.\n\nHer knee was bleeding. She wanted to stop. Then she saw her younger brother, Oliver, at the side of the track. He was jumping up and down and shouting her name.\n\nEmily thought of the hours they had trained together on the dusty road behind their house. She gritted her teeth and ran.\n\nOne by one, she passed the other runners. At the last bend, only one girl was ahead. Emily pushed with everything she had left.\n\nShe did not win. She came second. But when Oliver ran to hug her, she felt like a champion.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "261a74a1988db27350eab941041f311febca72b1efeb33b150011e905aa95373",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What happened to Emily at the start of the race?"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "What does 'She gritted her teeth' show?"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Why did Emily feel like a champion even though she came second?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T2-02-03-W1",
+        "format": "written",
+        "prompt": "What made Emily decide to keep running after she fell?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-W2",
+        "format": "written",
+        "prompt": "Emily came second, but she “felt like a champion”. Explain why.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-FOLK-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-folk",
+    "language": "en",
+    "title": "Why the Hyena Laughs (a folktale)",
+    "text": "Long ago, Hyena had a beautiful voice. He sang every evening, and all the animals came to listen.\n\nBut Hyena became proud. \"My voice is the best in the land,\" he boasted. \"Nobody else should be allowed to sing.\"\n\nThe animals were sad. The birds stopped singing, and the forest became quiet.\n\nThe Rain Spirit heard this and was angry. \"Since you want to be the only one who makes a sound,\" she said, \"your sound will make everyone laugh at you.\"\n\nFrom that day, Hyena could not sing. He could only make a strange, giggling sound. And that is why, even today, we hear the hyena laugh at night.",
+    "subtype": "folktale",
+    "art": null,
+    "passageSha256": "5e0ebf72fbfbf4cd613ef385e4d7345aeb88aca008629a255bcf5b999b4a4c00",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What was Hyena's fault?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "What is the moral of the folktale?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "What does this folktale explain?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "What is the setting of the folktale 'Why the Hyena Laughs'?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-03-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In 'Why the Hyena Laughs', the conflict begins when Hyena says that nobody else should be allowed to sing."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T3-02-03-W1",
+        "format": "written",
+        "prompt": "Why was the Rain Spirit angry with Hyena?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-03-W2",
+        "format": "written",
+        "prompt": "What does this folktale explain, and what lesson does it teach?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-STORY-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story",
+    "language": "en",
+    "title": "The Old Bicycle",
+    "text": "Musa's father could not afford a new bicycle. Instead, he brought home an old, rusty one from the scrapyard.\n\nMusa was disappointed. His friends had shiny new bikes. \"I can't ride that,\" he said.\n\nHis father smiled. \"Let's fix it together.\"\n\nEvery Saturday for a month, they worked on the bicycle. They cleaned the rust, fixed the chain and painted it bright yellow.\n\nWhen it was finished, Musa rode it to school. His friends crowded around. \"Where did you buy it?\" they asked.\n\n\"We didn't buy it,\" Musa said proudly. \"My father and I built it.\"",
+    "subtype": "short_narrative",
+    "art": "the-old-bicycle-v02.webp",
+    "passageSha256": "723e7cd25ce7c31e0732b972ae6f0bf0783b56a6ef4bb7ccc36bca92fc570332",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "How did Musa feel when he first saw the old bicycle?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "How does Musa change during the story?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "What is the theme of 'The Old Bicycle'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-W1",
+        "format": "written",
+        "prompt": "How did Musa feel about the old bicycle at first, and at the end?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-STORY-KITE-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-story-kite",
+    "language": "en",
+    "title": "The Kite in the Thorn Tree",
+    "text": "Liam spent the whole weekend making a kite from newspaper, thin sticks and string. On Monday after school, he ran onto the sports field to fly it.\n\nThe wind was strong, and the kite rose higher and higher. Then a sudden gust tore the string from his hands. The kite sailed away and got stuck high in the branches of the big thorn tree near the gate.\n\nLiam's shoulders dropped. \"Two days of work, gone,\" he whispered.\n\nHis friends had loud ideas. \"Shake the tree!\" said Jack. \"Throw your shoe at it!\" said Arjun. But Liam knew that the thorns would tear the paper.\n\nLebo, a quiet girl from his class, had watched everything. Most days, nobody asked for her opinion. \"The caretaker has a long pole with a hook,\" she said softly. \"He uses it to clean the gutters.\"\n\nMr Ndlovu, the caretaker, brought the pole. Lebo showed him the kite's string, which was hanging between two branches. He hooked the string and gently pulled the kite down. It had only one small hole.\n\nThe next day, Liam flew his kite again. This time, he asked Lebo to hold the string.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "6c3b25515197296e62b386c71a28a4dc2a764ca2591deeee9c0f285622c56cb2",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "What is the main conflict (problem) in this story?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "What does Lebo's plan show about her character?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q7",
+        "format": "true_false",
+        "prompt": "True or false: Jack's and Arjun's ideas would probably have damaged the kite."
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Which sentence is the best summary of the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-NOVEL-RIVER-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-novel-river",
+    "language": "en",
+    "title": "From 'Across the Flooded River' - Chapter 3",
+    "text": "Nomsa stood at the edge of the river and stared. Yesterday it had been a gentle stream. Now, after a night of heavy rain, it was a brown, roaring monster.\n\nOn the other side, the school bus was waiting. Her first exam started at eight.\n\nHer grandfather put a hand on her shoulder. \"The water is too strong, my child. We will wait.\"\n\n\"But Mkhulu, if I miss this exam, I will have to write it next term!\" Nomsa cried.\n\nThe old man pointed downstream, to where an old wooden bridge crossed the river. It was a long walk, almost an hour. Nomsa looked at her watch. It was ten past seven.\n\nShe picked up her school bag. \"Then we must walk fast,\" she said.\n\nHer grandfather smiled and reached for his walking stick.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "3f9bda32393dddeed43aa3a34af4ff2c014d12e0a05d99608f185ef3e5d95112",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Which kind of narrator tells this extract?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "What will most probably happen next?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "The river is called 'a brown, roaring monster'. What does this show?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T1-STORY-MARKET-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t1-story-market",
+    "language": "en",
+    "title": "Saturday at the Market",
+    "text": "Every Saturday, Zanele helped her aunt, Auntie Thoko, at her fruit stall at the market. The stall stood under a faded green umbrella, between a man selling shoes and a woman selling hot vetkoek.\n\nOne Saturday, a woman in a red hat bought a bag of oranges for R20. She paid with a R100 note and rushed off before Zanele could give her the change.\n\nZanele held the R80 change in her hand. \"Auntie, what should I do?\"\n\n\"What do you think?\" asked Auntie Thoko.\n\nZanele looked at the crowd. She could still see the red hat moving between the stalls. She ran, weaving past baskets and boxes, until she caught up with the woman.\n\n\"Your change, ma'am,\" she panted.\n\nThe woman's eyes grew wide. \"You ran all this way for me? Thank you! Honesty like yours is rare.\"\n\nBack at the stall, Auntie Thoko said nothing. She just handed Zanele the biggest, sweetest mango on the table.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c6164811116fe311235b2b94b130fbba7faec8520d78315a2876619506f50baf",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Picture the setting in your mind. Which description matches it best?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "Why did Auntie Thoko give Zanele the best mango?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "'She ran, weaving past baskets and boxes.' What does 'weaving' mean here?"
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q7",
+        "format": "true_false",
+        "prompt": "True or false: 'Honesty like yours is rare' is an opinion."
+      },
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q8",
+        "format": "choose_all",
+        "prompt": "You are writing a summary of the story. Choose ALL the sentences that give main ideas, not small details."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T2-NOVEL-SPAZA-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t2-novel-spaza",
+    "language": "en",
+    "title": "From 'Gogo's Corner Shop' - Chapter 2",
+    "text": "The spaza shop on the corner was small, but everybody in the street needed it. Gogo Mabena had run it for twenty years. She knew who liked white bread and who liked brown, and who could only pay at the end of the month.\n\nThen, one morning, a huge new supermarket opened two streets away. It had bright lights, loud music and long rows of shelves.\n\nFor a week, the little shop was empty. Gogo sat on her wooden chair and stared at the door. Her grandson, Lwazi, could not bear to see her so sad.\n\n\"Gogo,\" he said, \"the supermarket sells everything. But it does not know anybody's name.\"\n\nThat afternoon, Lwazi painted a new sign: GOGO'S SHOP - WE KNOW YOUR NAME.\n\nSlowly, the neighbours started coming back.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "52d38ac8d5d1f90995ba37104b4a58dc88529ff4baff55331e98260e80097969",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "What is the setting (milieu) of this extract?"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "What is the main conflict in the extract?"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Which words show Gogo's sadness most strongly?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-FOLK-CHAMELEON-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-folk-chameleon",
+    "language": "en",
+    "title": "Why Chameleon Changes Colour (a folktale)",
+    "text": "Long ago, Chameleon was plain brown, and he was very shy. When the other animals met at the waterhole, he hid behind the rocks, because he did not want anyone to look at him.\n\nOne dry summer, a great fire swept across the veld. The animals ran in every direction. Little Chameleon was too slow to run.\n\nThen Sunbird flew down. \"Hold on to my feet,\" she said, and she carried him across the river to safety.\n\nChameleon wanted to thank her in a special way. But Sunbird sighed. \"My bright feathers make everyone stare at me. I wish I could hide sometimes.\"\n\nSo Chameleon shared his secret: how to keep still and quiet among the leaves. In return, Sunbird shared some of her colours with him.\n\nAnd that is why, even today, Chameleon can change his colours: sometimes to hide, and sometimes to shine.",
+    "subtype": "folktale",
+    "art": null,
+    "passageSha256": "b4bc0a4e864a70367320c51418eeddc095fba4d208f189c04fa7f821845d5c2d",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "What lesson does the folktale teach?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGFAL-G7-T3-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "What kind of story is 'Why Chameleon Changes Colour', and how can you tell?",
+        "reason": "Genre identification safeguard"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGFAL-G7-CORE-T3-STORY-SOLO-EN",
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-story-solo",
+    "language": "en",
+    "title": "The Solo",
+    "text": "Mila had the best voice in the school choir, but she was terrified of singing alone.\n\nWhen Mr Fortuin chose her for the solo at the spring concert, her hands went cold. \"Please choose someone else,\" she begged. But Mr Fortuin only said, \"I believe in you.\"\n\nFor two weeks, Mila practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.\n\nOn the night of the concert, the hall was full. Mila walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.\n\nShe closed her eyes and began to sing. Her voice was soft at first, then clear and strong.\n\nWhen the song ended, the hall was silent for a moment. Then everyone stood up and cheered.",
+    "subtype": "short_narrative",
+    "art": "the-solo-v02.webp",
+    "passageSha256": "47a02c0fe86f40367847b80fc289cb8d0fad2a6e53dd6b057197b839e88cfcde",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "What kind of conflict does Mila face?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "'Her knees were like jelly.' What does this simile tell us?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "What is Pieter's role in the story?"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q7",
+        "format": "order",
+        "prompt": "Put these events of the plot in order."
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-04-Q8",
+        "format": "true_false",
+        "prompt": "True or false: 'The Solo' is told by a first-person narrator."
+      }
+    ],
+    "held": []
+  }
+]

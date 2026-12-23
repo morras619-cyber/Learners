@@ -19,7 +19,7 @@
  */
 import type { Db } from "@/db/client";
 import { parentDiagnosis } from "@/diagnosis/report";
-import { journeyForParent } from "@/learning/engine/parent-words";
+import { journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
 import { parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain } from "@/learning/fractions-brain";
 import { todayInSA } from "@/lib/calendar";
@@ -49,9 +49,18 @@ export async function parentLearningInsights(
   const child = diagnosis.child;
   const rows = opts.teachingEngine ? await parentJourneys(db, parentId, childId) : [];
   const mixUps = await db.misconception.findMany({
-    where: { code: { in: rows.map((r) => r.mixUp) } },
+    where: { code: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
     select: { code: true, parentText: true, doTogether: true },
   });
+  // Decision 268: a skill-gap journey is described by its skill, never by a made-up mix-up.
+  const skillNames = new Map(
+    (
+      await db.diagnosticSkill.findMany({
+        where: { code: { in: rows.filter((r) => !r.mixUp).map((r) => r.skillCode) } },
+        select: { code: true, name: true },
+      })
+    ).map((k) => [k.code, k.name]),
+  );
   const today = todayInSA(opts.now);
   return {
     version: VERSION,
@@ -112,11 +121,17 @@ export async function parentLearningInsights(
       })),
     })),
     journeys: rows.map((r) => {
-      const m = mixUps.find((x) => x.code === r.mixUp);
+      const m = r.mixUp ? mixUps.find((x) => x.code === r.mixUp) : undefined;
       return {
         skillCode: r.skillCode,
+        /** "misconception" or "skill_gap" (no confirmed mix-up: `mixUp` is null). */
+        basis: r.basis,
         mixUp: r.mixUp,
-        mixUpText: m?.parentText ?? r.mixUp,
+        mixUpText: journeyFocusWords(
+          r.basis,
+          (skillNames.get(r.skillCode) ?? r.skillCode).toLowerCase(),
+          r.mixUp ? (m?.parentText ?? r.mixUp) : null,
+        ),
         doTogether: m?.doTogether ?? null,
         view: journeyForParent(r, child.nickname, today),
       };

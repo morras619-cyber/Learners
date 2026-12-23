@@ -1,0 +1,41 @@
+# IPS2.4 — Creative review and proposed illustration display policy
+
+Date: 14 December 2026
+Status: creative review complete; proposed policy and revised briefs await explicit founder approval. No generation, runtime display, assessment changes or artwork approval.
+
+## 1. Creative decision
+
+The prior IPS2.3 briefs remain unchanged and validated (run 49344100257: 10 briefs, 57 linked questions, five written-bank items, seven conditional concepts, three deferrals, zero approvals). They protect assessment but five isolated motifs and two empty environmental details are not the immersive storybook direction. Retain them as a possible future assessment-safe reference only. Do not create both a motif and a narrative banner for each story by default.
+
+The revised pilot-creative-review.json proposes one rich narrative composition for each of the ten original assignments. Prefer a single opening or early event rather than reveal the ending; The surprise deliberately keeps the party hidden. These designs are explicitly supported-reading-only, not safe for text-only comprehension evidence. Every actual output must still be reviewed for fidelity, suitability, original art style, crop, accessibility, spoilers and any visual clues. IPS2.1 and IPS2.2 standards remain unchanged. No automatic sharing, including the English/Afrikaans party pair.
+
+## 2. Two presentation contexts
+
+A. Illustrated reading / supported practice (Lees met prente / Illustrated reading): children enjoy the full story-specific banner and original unchanged text. Questions may be used for learning and feedback; their correctness is useful practice data, not proof of unaided reading comprehension. A clear, friendly bilingual explanation distinguishes learning with pictures from a check without picture help. Do not introduce another obligatory menu or disruptive switch without UX approval. Ordinary illustrated reading should feel like the approved app design, not an isolated laboratory.
+
+B. Independent reading assessment: original text, no rich banner or answer-bearing imagery, no hints or unsupported assessment aids. Do not present the same answer-exposed passage as new evidence merely because art is hidden. Use a fresh, appropriately matched text and question set where available. Existing check/retention rules remain in force; no automatic claim that a new passage is psychometrically equivalent. Evidence eligibility must be enforced on the server.
+
+A separate post-answer story illustration is not automatically safe: later questions or future checks may reuse the passage. If introduced, use the same supported-reading/exposure rules. Never award independent mastery on the basis of such assisted evidence. No timer automatically erases exposure. A child can still earn ordinary cosmetic practice rewards subject to the existing rules; the proposal does not modify XP or score display.
+
+## 3. Current code and critical blocker
+
+At the pinned source snapshot, mobile/LivePractice.js lines 430–435 sets allowStory/allowDrama from view.noHints === false && !view.help. Lines 400–415 sends answer plus hintShown (or separate help step). The existing presentation guard matches exact title/text/prompt/format in mobile/storyPresentation.cjs; mobile/readingPassage.cjs permits the current tap formats only. These are not a server-authorized illustration-support mode or persistent exposure records. Merely adding a rich image to the current reading tab could therefore result in an apparently independent answer. Do not use noHints=false, local hint state, or a client boolean as sufficient authorization; do not repurpose hintShown to silently mean artwork. Do not expand current 9-passage/43-tap allowlist now. Written-bank items are included in review but no new written renderer is implied.
+
+Before enabling rich artwork in any question flow, verify the actual backend evidence store and decision paths (not audited in this stage). Implement and test a server-authoritative supported-reading context and exposure/eligibility rule in a separately authorized integration milestone. Until then, rich assets can be reviewed offline only; no child-facing exposure. A standalone illustrated reader also requires an exposure rule if the same texts are used by independent assessment.
+
+## 4. Proposed safety contract
+
+- Default deny: independent, diagnostic, retention, no-hints, unknown mode, stale metadata, unavailable server, failed approval, invalid asset, changed source/questions or uncertain exposure mapping -> no rich image.
+- Before rendering a rich image, authorize exact child/family-scoped supported context, exact passage identity and fingerprint, asset fingerprint, policy version and exposure family. Persist exposure before display (conservative: exposure recorded even if render fails after authorization). If persistence fails, no display. Never trust client-only flags. Handle retry idempotently; resume/cross-device/cross-session must preserve eligibility. Minimize stored data; no images of children, no new personal identifiers, no raw text in per-child exposure rows; follow existing family isolation, deletion and export obligations. Specific schema is deferred until backend audit.
+- Mark answers to the exposed passage and known equivalent/adapted passages as supported/practice-only for independent evidence purposes, regardless of whether image remains visible. Keep normal instructional feedback. Never promote them to independent mastery, diagnosis, delayed retention or transfer evidence solely from such answers. Existing evidence must not be retroactively erased; retain provenance and assess future eligibility.
+- Scope exposure conservatively using exact IDs plus reviewed equivalence families; for example S02 The party/Die partytjie must share exposure handling even though artwork reuse is blocked. Similar titles are not identity. IPS1.9 discovery is not exhaustive; do not claim full semantic equivalence coverage. Pilot exposure-family review is required before release; use unrelated fresh texts for checks where uncertainty exists. If suitable unseen assessment material is unavailable, report insufficient independent evidence and defer the conclusion rather than fabricate evidence or punish a child.
+- A context switch, tab switch, app restart, language switch, device switch, passage repetition or time delay does not restore independence. Do not rely on display of the current question alone. Verify question-set fingerprint including tap and written payloads and full asset checksum. Any source, question, art, crop or policy change invalidates approval.
+- No runtime API for image generation, no new paid dependency, no external child data. Store actual art under approved asset mapping only after separate generation and review.
+
+## 5. Implementation acceptance scenarios (future, not executed)
+
+Test supported reading with a valid approved image, independent assessment with an approved image available, unknown mode, absent/changed asset, changed source/question payload, no network or failed persistence, retry after interrupted exposure, reread and subsequent question, sibling/family isolation, same child on another device, cross-language equivalents including S02, future retention and independent checks, unsupported written question rendering, no unseen alternative, unchanged normal marking/feedback and existing no-hint/help behavior, accessibility and fallback. Verify against actual server evidence and not only UI visibility. No child-facing release until these tests and device acceptance pass.
+
+## 6. Pilot and decision requested
+
+One proposed rich supported-reading banner per ten pilot passages; the prior seven conditional and three deferred assessment briefs remain as a separate record, not automatically generated. All ten revised scenes use the same 2:1 1440 x 720 WebP target and Learners 3D storybook style. Choices of composition, camera, background and selected story moment are proposals; no source fact is asserted where unspecified. The founder must approve the supported-reading versus independent-check policy and revised scene directions before any generation. Generation and actual asset approval are separate; UI/backend integration requires separate implementation authorization. No runtime or art changes in IPS2.4.

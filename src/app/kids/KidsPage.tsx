@@ -1,3 +1,4 @@
+import css from "./KidsPage.module.css";
 import type { ReactNode } from "react";
 import { KidsBackground } from "@/components/kids/ui";
 
@@ -6,7 +7,7 @@ export function KidsPage({ children, compact }: { children: ReactNode; compact?:
   return (
     <KidsBackground>
       <main
-        className={`mx-auto flex w-full max-w-md flex-1 flex-col items-center text-center text-zinc-900 ${
+        className={`${css.page} mx-auto flex w-full min-w-0 flex-1 flex-col items-center text-center text-zinc-900 ${
           compact ? "gap-3 p-4" : "gap-6 p-6"
         }`}
       >

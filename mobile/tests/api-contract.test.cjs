@@ -29,6 +29,22 @@ const cases = [
   ["answerPractice", [child, id, answer], "POST", "/practice/" + id + "/answer", child, answer],
   ["helpPractice", [child, id, help], "POST", "/practice/" + id + "/help", child, help],
   ["examplePractice", [child, id], "POST", "/practice/" + id + "/example", child, {}],
+  [
+    "boardPractice",
+    [child, id, { index: 0, marks: ["q1", "q2"], next: 0 }],
+    "POST",
+    "/practice/" + id + "/board",
+    child,
+    { index: 0, marks: ["q1", "q2"], next: 0 },
+  ],
+  ["next", [child], "GET", "/next", child],
+  ["welcome", [child], "GET", "/welcome", child],
+  ["welcomePicks", [child, { hard: [] }], "POST", "/welcome", child, { hard: [] }],
+  ["welcomeFirst", [child], "GET", "/welcome/first", child],
+  ["welcomeGame", [child], "GET", "/welcome/game", child],
+  ["welcomeDone", [child], "POST", "/welcome/done", child, {}],
+  ["pizza", [child, { op: "view", gameId: id }], "POST", "/pizza", child, { op: "view", gameId: id }],
+  ["startPuzzles", [child, id], "POST", "/practice/puzzles", child, { topicId: id }],
   ["topicSteps", [child, id], "GET", "/topics/" + id + "/steps", child],
   ["startCheckup", [child, id], "POST", "/checkups", child, { topicId: id }],
   [
@@ -42,6 +58,14 @@ const cases = [
   ["checkup", [child, id], "GET", "/checkups/" + id, child],
   ["answerCheckup", [child, id, unsure], "POST", "/checkups/" + id + "/answer", child, unsure],
   ["helpCheckup", [child, id, help], "POST", "/checkups/" + id + "/help", child, help],
+  [
+    "reasonCheckup",
+    [child, id, 2, "guessed"],
+    "POST",
+    "/checkups/" + id + "/reason",
+    child,
+    { index: 2, code: "guessed" },
+  ],
   ["lesson", [child, skill], "GET", "/lessons/" + skill + "?way=1", child],
   [
     "completeLesson",
@@ -63,6 +87,14 @@ const cases = [
     "/journeys/" + id + "/lesson-done",
     child,
     { explanation: 1 },
+  ],
+  [
+    "journeyScene",
+    [child, id, { frameId: "look-1", choiceId: null }],
+    "POST",
+    "/journeys/" + id + "/scene",
+    child,
+    { frameId: "look-1", choiceId: null },
   ],
 ];
 
@@ -89,7 +121,8 @@ for (const [name, args, method, path, token, body] of cases) {
       assert.equal(opts.signal.aborted, false);
       return { ok: true, status: 200, url, json: async () => reply };
     });
-    assert.deepEqual(await api[name](...args), reply);
+    // The Pizza Shop call keeps the status so the game can be told what happened.
+    assert.deepEqual(await api[name](...args), name === "pizza" ? { status: 200, body: reply } : reply);
     assert.equal(calls, 1);
   });
 }
@@ -199,4 +232,24 @@ test("lost write reply is not automatically resubmitted by transport", async () 
   });
   await assert.rejects(api.answerJourney(child, id, fraction), { message: "network_error" });
   assert.equal(calls, 1);
+});
+
+test("Pizza Shop call reports a refusal instead of throwing", async () => {
+  const api = createMobileApi(base, async (url) => ({
+    ok: false,
+    status: 409,
+    url,
+    json: async () => ({ error: "not_answered" }),
+  }));
+  assert.deepEqual(await api.pizza(child, { op: "served", gameId: id, slot: 0 }), {
+    status: 409,
+    body: { error: "request_failed" },
+  });
+  const offline = createMobileApi(base, async () => {
+    throw new Error("offline");
+  });
+  assert.deepEqual(await offline.pizza(child, { op: "start" }), {
+    status: 0,
+    body: { error: "network_error" },
+  });
 });

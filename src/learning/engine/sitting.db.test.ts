@@ -164,6 +164,8 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
   process.env.ALLOW_DRAFT_CONTENT = "true";
+  // Engine v4.3, the default (FD-0069). v4.4 and v4.5 have their own suites (sitting.v44,
+  // journey-basis, same-day), which switch them on.
   resetConfigForTests();
   await db.learnerProfile.deleteMany();
   await db.user.deleteMany();
@@ -171,6 +173,7 @@ beforeEach(async () => {
 afterEach(() => {
   delete process.env.TEACHING_ENGINE;
   delete process.env.ALLOW_DRAFT_CONTENT;
+  delete process.env.RETEACH_V44;
   resetConfigForTests();
 });
 afterAll(() => db.$disconnect());
@@ -238,6 +241,7 @@ describe("a teaching sitting", () => {
       finished: null,
       nextOn: dayToDate("2027-03-02"),
       memoryCheck: false,
+      howItWent: null,
     });
     const [card] = await journeyCards(db, kid, skill.topicId, NOW);
     expect(card).toMatchObject({ state: "wait", on: dayToDate("2027-03-02") });
@@ -566,5 +570,94 @@ describe("extra practice (founder decision after the I3 report)", () => {
       reason: "not_available",
     });
     expect(await sittingView(db, kid.id, r.sessionId)).toBeNull();
+  });
+});
+
+describe("two journeys on one skill (memory-check regression, 19 December 2026)", () => {
+  /** One sitting of a named journey, through the same server functions as `sit`. */
+  async function sitIn(learner: Learner, journeyId: string, now: Date) {
+    const r = await startSitting(db, learner, journeyId, now);
+    if (!r.ok) return r;
+    for (let guard = 0; guard < 300; guard++) {
+      const v = (await sittingView(db, learner.id, r.sessionId))!;
+      if (v.completed) return r;
+      if (v.lesson) {
+        await finishJourneyLesson(db, learner, r.sessionId, v.lesson, now);
+        continue;
+      }
+      if (v.help) {
+        await submitJourneyHelp(
+          db,
+          learner,
+          { sessionId: r.sessionId, index: v.index, step: v.help.step, gaveUp: true },
+          now,
+        );
+        continue;
+      }
+      const item = await itemOf(r.sessionId, v.index);
+      await submitJourneyAnswer(
+        db,
+        learner,
+        { sessionId: r.sessionId, index: v.index, answer: item.q.answer, notSure: false },
+        now,
+      );
+    }
+    throw new Error("sitting did not end");
+  }
+
+  it("a memory check due today is chosen before another journey that has waited longer", async () => {
+    const kid = await makeChild("two@example.com", "Two");
+    const skill = await checkup(kid.id, "FR6-MIXED", "MIXED_DROPS_WHOLE");
+    await checkup(kid.id, "FR6-MIXED", "MIXED_SUBTRACTS_BACKWARDS");
+    // Day 0: the card starts one journey per mix-up and today's sitting runs in one of them.
+    const first = await startSkillSitting(db, kid, skill.id, NOW);
+    expect(first.ok).toBe(true);
+    const rows = await db.skillJourney.findMany({
+      where: { learnerProfileId: kid.id, skillId: skill.id, open: true },
+    });
+    expect(rows).toHaveLength(2);
+    const firstPlan = await db.practiceSession.findUniqueOrThrow({
+      where: { id: (first as { sessionId: string }).sessionId },
+    });
+    const j1 = (firstPlan.plan as { journeyId: string }).journeyId;
+    const j2 = rows.find((r) => r.id !== j1)!.id;
+    await sitIn(kid, j1, NOW);
+    expect((await sitIn(kid, j2, NOW)).ok).toBe(true);
+
+    // Journey 1 alone, answered right every day, until it waits for its memory check.
+    let checkDay = -1;
+    for (let d = 1; d < 60 && checkDay < 0; d++) {
+      const r = await sitIn(kid, j1, at(d));
+      if (
+        !r.ok &&
+        r.reason === "wait" &&
+        r.on &&
+        r.on.getTime() > dayToDate("2027-03-01").getTime() + (d + 1) * 86_400_000
+      )
+        checkDay = Math.round((r.on.getTime() - dayToDate("2027-03-01").getTime()) / 86_400_000);
+    }
+    expect(checkDay).toBeGreaterThan(0);
+
+    // Journey 2 sat once, on day 0, and has waited ever since: without the memory check it is
+    // the journey the card would pick (the longest waiting one), and it is ready today.
+    const j2Row = await db.skillJourney.findUniqueOrThrow({ where: { id: j2 } });
+    const j1Row = await db.skillJourney.findUniqueOrThrow({ where: { id: j1 } });
+    expect(j2Row.updatedAt.getTime()).toBeLessThan(j1Row.updatedAt.getTime());
+    // Journey 1 carries its memory-check day; journey 2 has no date (ready any day).
+    expect(j1Row.nextDueOn).not.toBeNull();
+    expect(j2Row.nextDueOn).toBeNull();
+
+    // The check day: the card opens journey 1's memory check, not the older journey 2.
+    const r = await startSkillSitting(db, kid, skill.id, at(checkDay));
+    expect(r.ok).toBe(true);
+    const s = await db.practiceSession.findUniqueOrThrow({
+      where: { id: (r as { sessionId: string }).sessionId },
+    });
+    expect((s.plan as { journeyId: string }).journeyId).toBe(j1);
+    await sitIn(kid, j1, at(checkDay));
+    const done = await db.practiceSession.findUniqueOrThrow({ where: { id: s.id } });
+    expect(
+      (done.plan as unknown as { items: Item[] }).items.some((i) => i.purpose === "later-check"),
+    ).toBe(true);
   });
 });

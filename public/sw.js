@@ -1,10 +1,10 @@
 /*
- * Learners service worker (Stage 47): shows notifications from our own server only, and opens
+ * Wraggies service worker (Stage 47): shows notifications from our own server only, and opens
  * the app's page when one is tapped. It caches nothing, loads nothing from other sites and
  * tracks nothing.
  */
 self.addEventListener("push", (event) => {
-  let data = { title: "Learners", body: "", url: "/" };
+  let data = { title: "Wraggies", body: "", url: "/" };
   try {
     data = { ...data, ...event.data.json() };
   } catch {

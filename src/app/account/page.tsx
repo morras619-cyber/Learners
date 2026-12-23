@@ -20,7 +20,7 @@ import { EventLine } from "./calendar/EventLine";
 import { ReadyCard } from "./calendar/ReadyCard";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
 
-export const metadata: Metadata = { title: "Your account - Learners" };
+export const metadata: Metadata = { title: "Your account - Wraggies" };
 
 const CONSENT_NAMES: Record<string, string> = {
   terms_of_service: "Terms",
@@ -231,7 +231,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
           <SecondaryButton type="submit">Withdraw my consent and log out</SecondaryButton>
         </form>
         <p className="text-sm text-zinc-600">
-          You will not be able to use Learners, and your children will not be able to log in, until
+          You will not be able to use Wraggies, and your children will not be able to log in, until
           you agree again. To delete a child&apos;s data, open their Progress page.
         </p>
       </section>

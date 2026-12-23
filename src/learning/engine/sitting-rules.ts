@@ -13,8 +13,9 @@ import type { EngineEvent, Purpose } from "./types";
 import type { PackQuestion, SubjectPack } from "./pack";
 
 export type VisitToday =
-  /** The sitting can start: `visits` visit events (today) are added first. */
-  | { ok: true; visits: number }
+  /** The sitting can start: `visits` visit events (today) are added first. `memoryCheck`: it
+   * begins with a memory check (a later check's first question). */
+  | { ok: true; visits: number; memoryCheck: boolean }
   /** Not today. `on` is the first journey day a sitting is useful (tomorrow or a check date). */
   | { ok: false; on: number; why: "tomorrow" | "memory-check" | "finished" };
 
@@ -23,7 +24,7 @@ const MAX_VISITS = 3;
 
 /** Whether a sitting today (journey day `today`) is one the engine can use for its next step. */
 export function visitToday(
-  code: string,
+  code: string | null,
   rules: EngineRules,
   events: EngineEvent[],
   opts: JourneyOptions,
@@ -53,7 +54,8 @@ export function visitToday(
     visits++;
     pos = trial;
   }
-  return { ok: true, visits };
+  const memoryCheck = pos.next?.type === "ask" && pos.next.purpose === "later-check";
+  return { ok: true, visits, memoryCheck };
 }
 
 /** A stable whole number from a text (FNV-1a), for reproducible question choices. */
@@ -76,7 +78,7 @@ export const REUSE_AFTER_DAYS = 28;
 export const REUSABLE: readonly Purpose[] = ["practice", "extra-practice"];
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-type Key = { form: string; key: string };
+type Key = { form: string; key: string; purpose?: Purpose };
 
 /**
  * A fresh question if there is one. Otherwise, for teaching purposes only, a question the child

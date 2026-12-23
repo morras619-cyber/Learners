@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { messagesFor } from "@/i18n";
 import type { LessonScreen } from "@/diagnosis/import";
 import { Visual } from "@/components/kids/Visual";
@@ -14,7 +14,7 @@ import {
   SOFT_SHADOW,
 } from "@/components/kids/ui";
 import { ArrowRight, BookIcon, Check } from "@/components/kids/icons";
-import { finishLessonAction } from "../../checkup/actions";
+import { finishLessonAction, openLessonAction } from "../../checkup/actions";
 
 /**
  * One screen of the lesson at a time, so there is little to read on each: the helper "says"
@@ -40,6 +40,10 @@ export function LessonSteps({
   const m = messagesFor(language);
   const dx = m.dx.ui;
   const [i, setI] = useState(0);
+  // MIF1.2: the topic's lesson is recorded as opened (a teaching sitting records its own).
+  useEffect(() => {
+    if (!finishAction) void openLessonAction(skillId, explanation);
+  }, [finishAction, skillId, explanation]);
   const step = steps[i];
   const last = i === steps.length - 1;
   return (

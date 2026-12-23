@@ -188,7 +188,7 @@ function ChildFormFields({
           <label className="flex items-start gap-3 text-base">
             <input type="checkbox" name="consent" className="mt-1 size-6 shrink-0" />
             <span>
-              I am this child&apos;s parent or legal guardian, and I agree to Learners storing their
+              I am this child&apos;s parent or legal guardian, and I agree to Wraggies storing their
               nickname, grade, picture and practice results as described in the{" "}
               <Link href="/privacy" className="text-blue-700 underline" target="_blank">
                 Privacy Notice

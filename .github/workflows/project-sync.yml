@@ -1,0 +1,62 @@
+# Keeps the private project board "Wraggies Product Development" in step with issue labels.
+# Labels are the authoritative record (FD-0063, FD-0065); see docs/founder/project-board.md.
+#
+# Security:
+# - Triggers: label changes on issues (only people with triage access can label) and a manual
+#   run. Never pull requests, comments, pushes or schedules, so a fork or an outsider cannot
+#   start it.
+# - The built-in token gets no permissions. The project token lives only in the `project-sync`
+#   environment, which only `integration` may use (the default
+#   branch, which is where issue-triggered runs come from).
+# - The checkout keeps no credentials. Issue text is never read; the script uses label names
+#   only to pick an existing board option.
+name: Project board sync
+
+on:
+  issues:
+    types: [labeled, unlabeled]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "One issue number (leave empty to sync every issue)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Only report what would change"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  # Several labels added at once give several events; each run reads the issue's current labels,
+  # so only the newest run per issue needs to finish.
+  group: project-sync-${{ github.event.issue.number || inputs.issue || 'all' }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request == null && (
+        startsWith(github.event.label.name, 'status: ') ||
+        startsWith(github.event.label.name, 'owner: ') ||
+        startsWith(github.event.label.name, 'workstream: ') ||
+        startsWith(github.event.label.name, 'priority: ')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: project-sync
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/github
+          sparse-checkout-cone-mode: true
+      - name: Sync labels to board fields
+        env:
+          PROJECT_SYNC_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
+          PROJECT_OWNER: morras619-cyber
+          PROJECT_NUMBER: "1"
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: node scripts/github/project-sync.mjs

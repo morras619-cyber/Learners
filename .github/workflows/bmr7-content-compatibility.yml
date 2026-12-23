@@ -1,22 +1,16 @@
+# RETIRED 23 December 2026 (founder decision FD-0075, docs/decisions/register.md).
+# This workflow compared integration with the legacy learners-mobile-development branch. Once web
+# and phone app live in one tree there is no second branch to compare, and the legacy branch lacks
+# the approved Life Skills safety corrections (commits 32fcf35, 41d14bc, 72b0304), so the
+# comparison could only fail or, if the ledger were widened, approve stale content. Its coverage
+# moved to .github/workflows/oneapp-content-compatibility.yml (one pinned commit, real importer,
+# real phone and web routes); the old-to-new map is docs/mobile/oneapp-content-compatibility.md.
+# Kept, unchanged below the trigger, for reproducing historical runs by hand only: it no longer
+# runs on pushes or pull requests. The divergence ledger stays in docs/mobile/bmr7/ for audit.
 # Read-only git checkout and disposable local DB only. No hosted credentials or deployment.
-name: BMR7 content compatibility
+name: BMR7 content compatibility (retired, manual only)
 on:
-  push:
-    branches: [integration, learners-mobile-development]
-    paths:
-      - "data/**"
-      - "src/**"
-      - "prisma/**"
-      - "scripts/**"
-      - "mobile/**"
-      - "docs/mobile/bmr6/**"
-      - "docs/mobile/bmr7/**"
-      - "docs/mobile/reading-genre-audit/**"
-      - ".github/workflows/bmr7-content-compatibility.yml"
-      - "package.json"
-      - "package-lock.json"
-  pull_request:
-    branches: [integration, learners-mobile-development]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -58,7 +52,9 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-          cache-dependency-path: backend/package-lock.json
+          cache-dependency-path: |
+            backend/package-lock.json
+            mobile-source/mobile/package-lock.json
       - name: Record tested commit pair
         run: |
           printf "Backend: %s\nMobile: %s\n" "$(git -C backend rev-parse HEAD)" "$(git -C mobile-source rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -66,6 +62,9 @@ jobs:
         run: node --test mobile-source/docs/mobile/bmr7/check-content.test.cjs
       - name: Check exact question-bank divergence ledger
         run: node mobile-source/docs/mobile/bmr7/check-content.cjs backend mobile-source
+      - name: Install exact mobile dependencies
+        working-directory: mobile-source/mobile
+        run: npm ci --include=dev
       - name: Verify frozen reading classification and native presentation
         working-directory: mobile-source
         run: |

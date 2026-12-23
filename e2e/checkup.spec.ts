@@ -5,7 +5,14 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
-import { finishHelp, freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  finishHelp,
+  freshVisitor,
+  logIn,
+  signUpConfirmedParent,
+  uniqueEmail,
+  expectNotFound,
+} from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -96,7 +103,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await page.getByRole("button", { name: "Log out" }).click();
   await childLogsIn(page, "Musa", "1470");
   await page.goto(sessionUrl);
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
 
   // The parent: one check-up gives no labels.
   await freshVisitor(page);
@@ -136,8 +143,9 @@ test("the demo parent sees Thabo's progress over time, and Thabo his next step",
   await expect(
     skills.getByText(/Improved after practice: before \d+ of \d+ right/).first(),
   ).toBeVisible();
+  // MIF1.2: only his own work counts, so no "Strong" from answers on the lesson's own day.
   await expect(page.getByTestId("over-time")).toContainText(
-    /Equivalent fractions: Needs help \(\d+ \w+\) → Strong \(\d+ \w+\) → Learnt \(\d+ \w+\)/,
+    /Equivalent fractions: Needs help \(\d+ \w+\) → Still developing \(\d+ \w+\) → Learnt \(\d+ \w+\)/,
   );
   const next = page.getByTestId("work-on-next");
   await expect(next).toContainText("Adding and taking away fractions");
@@ -147,9 +155,9 @@ test("the demo parent sees Thabo's progress over time, and Thabo his next step",
   // The parent page never shows a percentage.
   await expect(page.getByRole("main")).not.toContainText("%");
 
-  // Stage 49b: what Learners knows, skill by skill, with activity, evidence and understanding
+  // Stage 49b: what Wraggies knows, skill by skill, with activity, evidence and understanding
   // kept apart (Grade 6 fractions only, an early version).
-  await page.getByRole("link", { name: /What Learners knows so far/ }).click();
+  await page.getByRole("link", { name: /What Wraggies knows so far/ }).click();
   await expect(page).toHaveURL(/\/learning$/);
   await expect(visible(page, "Prototype - content not yet teacher-reviewed")).toBeVisible();
   const first = page.getByTestId("brain-skill").first();

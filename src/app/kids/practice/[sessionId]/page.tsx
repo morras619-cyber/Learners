@@ -26,7 +26,7 @@ import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 
-export const metadata: Metadata = { title: "Practice - Learners" };
+export const metadata: Metadata = { title: "Practice - Wraggies" };
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner } = await requireChild();
@@ -77,7 +77,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       <ActivityHeader
         subject={topic?.subject.name}
         subjectCode={view.topic.subject.code}
-        closeHref={mixed ? subjectHref : `/kids/topics/${view.topic.id}`}
+        closeHref={
+          activity === "game_check"
+            ? "/kids/world/pizza"
+            : mixed
+              ? subjectHref
+              : `/kids/topics/${view.topic.id}`
+        }
         closeLabel={t.close}
       />
       {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
@@ -86,7 +92,12 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           data-testid="activity"
           className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
         >
-          {a[activity]}
+          {activity === "game_check"
+            ? // The Pizza Shop's check (founder, 18 December 2026); the word lists are frozen.
+              learner.language === "af"
+              ? "Pizzawinkel-toets"
+              : "Pizza Shop check"
+            : a[activity]}
         </p>
       )}
       {view.current ? (

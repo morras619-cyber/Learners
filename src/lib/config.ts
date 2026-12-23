@@ -9,6 +9,12 @@
  *  - In production, ALLOW_DRAFT_CONTENT=true makes the app refuse to start,
  *    unless ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND=yes is also set.
  *  - In production, the example AUTH_SECRET and non-https APP_URL are rejected.
+ *
+ * One application (founder directive, 22 December 2026): approved, finished features are ON by
+ * default in every environment, production included. Their switches stay only as operational
+ * kill switches (set to "false" to turn one off). Which content a child sees is decided by its
+ * approval status, never by a feature switch. Only genuine safeguards are refused in production:
+ * draft content, the research shadow engine, test-only utilities and in-memory email.
  */
 import { z } from "zod";
 
@@ -36,7 +42,10 @@ export type AppConfig = {
   smtp: { host: string; port: number; from: string; user?: string; pass?: string; secure: boolean };
   /** "smtp" sends real email (Mailpit locally); "memory" keeps emails in memory for tests. */
   mailTransport: "smtp" | "memory";
-  /** May learners see curriculum content that is not yet teacher-approved? */
+  /**
+   * May learners see content that is not yet approved (draft or in review)? Approved content
+   * (founder or teacher basis, founder decision 22 December 2026) is always shown.
+   */
   allowDraftContent: boolean;
   /**
    * Stage 47: notifications on the phone (standard web push). Our own key pair, made once with
@@ -53,11 +62,50 @@ export type AppConfig = {
   nextEngineShadow: boolean;
   /**
    * The shared teaching engine (src/learning/engine) as the decision-maker for skills that have
-   * a subject pack (today Grade 6 fractions only). Founder, 10 December 2026: on in development
-   * and preview, OFF in production; switching it on in production needs separate approval, so
-   * the app refuses to start with it true there.
+   * a subject pack. On by default everywhere, production included (founder directive,
+   * 22 December 2026); TEACHING_ENGINE=false is a kill switch.
    */
   teachingEngine: boolean;
+  /**
+   * Early help (src/learning/early-help.ts): a different teaching scene after three unsuccessful
+   * teaching sittings. On by default everywhere, production included (founder directive,
+   * 22 December 2026); EARLY_HELP=false is a kill switch.
+   */
+  earlyHelp: boolean;
+  /**
+   * The connected Pizza Shop game (phone route and website page). On by default everywhere,
+   * production included (founder directive, 22 December 2026); PIZZA_SHOP=false is a kill
+   * switch. Its game tables must exist: a database without the Pizza Shop migration must apply
+   * it first (docs/release/production-readiness.md) or set PIZZA_SHOP=false.
+   */
+  pizzaShop: boolean;
+  /**
+   * Engine v4.4, the one reteaching policy (founder decisions 268-270; docs/specs/reteach-policy.md),
+   * for NEW teaching journeys, including skill-gap journeys without a confirmed mix-up. OFF by
+   * default everywhere until its safeguards are corrected (FD-0069, 22 December 2026; issue #51):
+   * engine v4.3 is the stable default. Controlled synthetic testing only, never real children:
+   * RETEACH_V44=true can be set on the preview, development and test, and production refuses to
+   * start with it. It does not decide which content a child sees: that is the content's approval
+   * status. Journeys keep the rules they started with.
+   */
+  reteachV44: boolean;
+  /**
+   * Engine v4.5, teaching on the same day (founder, 22 December 2026; src/learning/engine/
+   * same-day-rules.ts on rc/brain): v4.4 plus same-skill check-up follow-ups, a journey the day a
+   * difficulty is observed, guided practice and another way on the same day, for NEW journeys.
+   * OFF by default everywhere until its safeguards are corrected (FD-0067, FD-0069; issue #51):
+   * not complete or commercially ready. Controlled synthetic testing only, never real children:
+   * TEACHING_V45=true can be set on the preview, development and test, and production refuses to
+   * start with it. Used only together with RETEACH_V44 (v4.5 builds on v4.4).
+   */
+  teachingV45: boolean;
+  /**
+   * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
+   * child's learning dates back a day, so the founder can walk a teaching journey's days in one
+   * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
+   * refuses to start with it in production or on Vercel.
+   */
+  previewDayShift: boolean;
 };
 
 export class ConfigError extends Error {
@@ -89,7 +137,7 @@ const envSchema = z.object({
   AUTH_SECRET: z.string().min(32, { error: "must be at least 32 characters" }),
   SMTP_HOST: z.string().min(1).default("localhost"),
   SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(1025),
-  MAIL_FROM: z.string().min(1).default("Learners <no-reply@localhost>"),
+  MAIL_FROM: z.string().min(1).default("Wraggies <no-reply@localhost>"),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_SECURE: booleanString.optional(),
@@ -97,6 +145,13 @@ const envSchema = z.object({
   ALLOW_DRAFT_CONTENT: booleanString.optional(),
   NEXT_ENGINE_SHADOW: booleanString.optional(),
   TEACHING_ENGINE: booleanString.optional(),
+  EARLY_HELP: booleanString.optional(),
+  PIZZA_SHOP: booleanString.optional(),
+  RETEACH_V44: booleanString.optional(),
+  TEACHING_V45: booleanString.optional(),
+  TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
+  VERCEL: z.string().optional(),
+  VERCEL_ENV: z.string().optional(),
   [DRAFT_OVERRIDE_VAR]: z.string().optional(),
   // Stage 47: web push keys (base64url). Both or neither.
   VAPID_PUBLIC_KEY: z
@@ -112,6 +167,15 @@ const envSchema = z.object({
 type Env = Record<string, string | undefined>;
 
 /** Pure function: turns an environment object into a checked config, or throws ConfigError. */
+/** Whether a database address is on this machine (localhost, 127.0.0.1 or ::1). */
+function localDb(url: string): boolean {
+  try {
+    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 export function parseConfig(env: Env): AppConfig {
   // Treat empty strings as "not set", so `FOO=` in a .env file behaves like a missing value.
   const cleaned: Env = Object.fromEntries(
@@ -156,7 +220,7 @@ export function parseConfig(env: Env): AppConfig {
   if (isProduction) {
     if (allowDraftContent && e[DRAFT_OVERRIDE_VAR] !== "yes") {
       problems.push(
-        `ALLOW_DRAFT_CONTENT is true in production. Learners would see content that no teacher has approved. ` +
+        `ALLOW_DRAFT_CONTENT is true in production. Learners would see draft content that nobody has approved. ` +
           `Set it to false, or, if you really mean it, also set ${DRAFT_OVERRIDE_VAR}=yes.`,
       );
     }
@@ -167,10 +231,23 @@ export function parseConfig(env: Env): AppConfig {
         "production yet; it may only run in development, test and preview with made-up data.",
     );
   }
-  if (isProduction && e.TEACHING_ENGINE) {
+  if (e.TEST_ENVIRONMENT && (isProduction || e.VERCEL || e.VERCEL_ENV)) {
     problems.push(
-      "TEACHING_ENGINE is true in production. The shared teaching engine is approved for " +
-        "development and preview only; production needs the founder's separate approval.",
+      "TEST_ENVIRONMENT=temporary in production or on Vercel. The preview's \"pretend a day has " +
+        'passed" control is for the temporary test environment only.',
+    );
+  }
+  // FD-0069: the newer engines are for controlled synthetic testing only, never real children.
+  if (isProduction && e.RETEACH_V44) {
+    problems.push(
+      "RETEACH_V44 is true in production. Engine v4.4 is for controlled synthetic testing only " +
+        "until its safeguards pass and the founder approves it (FD-0069, issue #51).",
+    );
+  }
+  if (isProduction && e.TEACHING_V45) {
+    problems.push(
+      "TEACHING_V45 is true in production. Engine v4.5 is for controlled synthetic testing only " +
+        "until its safeguards pass and the founder approves it (FD-0067, FD-0069, issue #51).",
     );
   }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
@@ -210,7 +287,17 @@ export function parseConfig(env: Env): AppConfig {
           }
         : null,
     nextEngineShadow: e.NEXT_ENGINE_SHADOW ?? !isProduction,
-    teachingEngine: e.TEACHING_ENGINE ?? !isProduction,
+    // Approved features: on unless switched off (founder directive, 22 December 2026).
+    teachingEngine: e.TEACHING_ENGINE ?? true,
+    earlyHelp: e.EARLY_HELP ?? true,
+    pizzaShop: e.PIZZA_SHOP ?? true,
+    // FD-0069: engine v4.3 is the stable default until issue #51 is resolved.
+    reteachV44: e.RETEACH_V44 ?? false,
+    // FD-0067, FD-0069: v4.5 off by default until issue #51 is resolved.
+    teachingV45: e.TEACHING_V45 ?? false,
+    // Defence in depth (review N1): also only against a database on this machine, never a
+    // hosted one, whatever else is set.
+    previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),
   };
 }
 

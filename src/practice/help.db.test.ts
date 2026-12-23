@@ -536,6 +536,11 @@ describe("help BEFORE the first answer: supported, never punished (Stage 49a fix
     expect(a).toMatchObject({ exampleShown: true, hintShown: false, isCorrect: false });
     // Supported: no drop for having asked for help.
     expect(await levelOf(id)).toBe(3);
+    // Nor does it count towards mastery (founder decision 1, 18 December 2026).
+    const m = await db.mastery.findFirstOrThrow({
+      where: { learnerProfileId: child.id, objectiveId: a.objectiveId },
+    });
+    expect(m).toMatchObject({ attemptsCount: 0, correctCount: 0 });
   });
 
   it("without help, the same wrong answer does lower the level (as before)", async () => {
@@ -578,6 +583,11 @@ describe("help BEFORE the first answer: supported, never punished (Stage 49a fix
       expect(r.ok && r.correct).toBe(true);
       const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
       expect(a).toMatchObject({ hintShown: true, isCorrect: true });
+      // Kept as learning activity, not counted as the child's own work.
+      const m = await db.mastery.findFirstOrThrow({
+        where: { learnerProfileId: child.id, objectiveId: a.objectiveId },
+      });
+      expect(m).toMatchObject({ attemptsCount: 0, correctCount: 0 });
       return;
     }
     throw new Error("no tap question with a hint came up");

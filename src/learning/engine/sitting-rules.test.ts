@@ -50,16 +50,24 @@ function until(stop: (p: Position, day: number) => boolean) {
 
 describe("a sitting today", () => {
   it("a new journey starts today with the start visit and the first lesson visit", () => {
-    expect(visitToday(CODE, rules, [], {}, 0)).toEqual({ ok: true, visits: 2 });
+    expect(visitToday(CODE, rules, [], {}, 0)).toEqual({ ok: true, visits: 2, memoryCheck: false });
     // A journey started some days ago and not yet begun starts on the day the child comes.
-    expect(visitToday(CODE, rules, [], {}, 3)).toEqual({ ok: true, visits: 2 });
+    expect(visitToday(CODE, rules, [], {}, 3)).toEqual({ ok: true, visits: 2, memoryCheck: false });
   });
 
   it("after the lesson and its questions, the next useful sitting is tomorrow (no extra sitting)", () => {
     const { events } = until((p) => p.trace.answers.length === 2 && p.next?.type === "visit");
     expect(visitToday(CODE, rules, events, {}, 0)).toEqual({ ok: false, on: 1, why: "tomorrow" });
-    expect(visitToday(CODE, rules, events, {}, 1)).toEqual({ ok: true, visits: 1 });
-    expect(visitToday(CODE, rules, events, {}, 4)).toEqual({ ok: true, visits: 1 });
+    expect(visitToday(CODE, rules, events, {}, 1)).toEqual({
+      ok: true,
+      visits: 1,
+      memoryCheck: false,
+    });
+    expect(visitToday(CODE, rules, events, {}, 4)).toEqual({
+      ok: true,
+      visits: 1,
+      memoryCheck: false,
+    });
   });
 
   it("while a memory check is not yet due, the child is told its day, which never moves", () => {
@@ -77,9 +85,17 @@ describe("a sitting today", () => {
       on: due,
       why: "memory-check",
     });
-    expect(visitToday(CODE, rules, events, {}, due)).toEqual({ ok: true, visits: 1 });
+    expect(visitToday(CODE, rules, events, {}, due)).toEqual({
+      ok: true,
+      visits: 1,
+      memoryCheck: true,
+    });
     // A late sitting is a catch-up, never refused.
-    expect(visitToday(CODE, rules, events, {}, due + 30)).toEqual({ ok: true, visits: 1 });
+    expect(visitToday(CODE, rules, events, {}, due + 30)).toEqual({
+      ok: true,
+      visits: 1,
+      memoryCheck: true,
+    });
   });
 
   it("a finished journey has no sitting", () => {

@@ -1,0 +1,39 @@
+[
+  {
+    "passageId": "ENGHL-G5-CORE-T1-BAOBAB-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-baobab",
+    "language": "en",
+    "title": "The Baobab Tree",
+    "text": "[Picture: a huge tree with a thick grey trunk. Its short, bare branches look like roots.]\n\nWhere does it grow?\nBaobab trees grow in hot, dry parts of Limpopo and in other parts of Africa.\n\nA thirsty giant\nThe trunk of a baobab is soft and spongy inside. In the rainy season it soaks up water and stores it for the long dry months. A big trunk can hold thousands of litres.\n\nFood and shelter\nElephants chew the bark to get water. Birds build nests in the branches, and bats visit the large white flowers at night. People make a drink from the dry fruit pulp, which is full of vitamin C.\n\nUpside-down tree\nIn winter the baobab has no leaves. Its bare branches look like roots sticking up into the sky, so some people call it the upside-down tree.",
+    "art": "baobab",
+    "headings": [
+      "Where does it grow?",
+      "A thirsty giant",
+      "Food and shelter",
+      "Upside-down tree"
+    ],
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Under which heading would you find out why elephants chew the bark?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-01-Q6",
+        "format": "best_explanation",
+        "prompt": "Why is the picture of the bare baobab a good choice for this text?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G5-T1-02-01-Q4",
+        "reason": "Prediction from title/headings/picture; separate delivery review"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-01-Q7",
+        "reason": "Animal grouping assessed; elephant illustration may cue answer"
+      }
+    ]
+  }
+]

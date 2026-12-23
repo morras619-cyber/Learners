@@ -1,0 +1,43 @@
+AGREE  S01-eq-and-ruler a EQ-001 expected: likely got: likely 
+AGREE  S01-eq-and-ruler a MEAS-001 expected: possible got: possible 
+AGREE  S02-sub-and-ruler a SUB-001 expected: likely got: likely 
+AGREE  S02-sub-and-ruler a PV-001 expected: not supported got: not supported open: isolated-error
+AGREE  S02-sub-and-ruler a MEAS-001 expected: possible got: possible 
+AGREE  S03-pv-mixed b PV-001 expected: not supported got: not supported open: isolated-error
+AGREE  S04-eq-mixed b EQ-001 expected: possible got: possible 
+AGREE  S05-dec-mixed b DEC-001 expected: not supported got: not supported open: guessing-on-choices,isolated-error
+DIFFER S06-language-g4 c LANG-001 expected: likely got: no conclusion open: reading-the-question,isolated-error
+DIFFER S06-language-g4 c WP-001 expected: not supported got: no conclusion open: LANG-001,reading-the-question,isolated-error
+DIFFER S07-language-g7 c LANG-001 expected: possible got: no conclusion open: reading-the-question,isolated-error
+AGREE  S07-language-g7 c OP-001 expected: not supported got: not supported open: LANG-001,WP-001,guessing-on-choices,reading-the-question,isolated-error
+AGREE  S08-sub-slip d SUB-001 expected: no conclusion got: no conclusion open: PV-001,isolated-error
+AGREE  S08-sub-slip d PV-001 expected: no conclusion got: no conclusion open: isolated-error
+AGREE  S09-ruler-repeat d MEAS-001 expected: no conclusion got: no conclusion open: isolated-error
+AGREE  S10-dec-slip d DEC-001 expected: no conclusion got: no conclusion open: isolated-error
+AGREE  S11-pv-under-sub e PV-001 expected: likely got: likely 
+DIFFER S11-pv-under-sub e SUB-001 expected: no conclusion got: possible open: PV-001
+AGREE  S12-counting-under-facts e CNT-001 expected: likely got: likely 
+AGREE  S12-counting-under-facts e FLU-001 expected: no conclusion got: no conclusion open: CNT-001,guessing-on-choices,reading-the-question,isolated-error
+AGREE  S13-wp-helped f WP-001 expected: possible got: possible 
+AGREE  S14-ruler-helped f MEAS-001 expected: likely got: likely 
+AGREE  S15-eq-recurs g EQ-001 expected: persistent got: persistent 
+AGREE  S16-sub-recurs g SUB-001 expected: persistent got: persistent 
+AGREE  S16-sub-recurs g PV-001 expected: not supported got: not supported open: isolated-error
+AGREE  S17-dec-wrong-after-teaching g DEC-001 expected: persistent got: persistent 
+DIFFER S18-ruler-resolved h MEAS-001 expected: resolved got: likely 
+AGREE  S19-eq-resolved h EQ-001 expected: resolved got: resolved 
+AGREE  S20-pv-not-yet-resolved h PV-001 expected: likely got: likely 
+AGREE  S21-g1-counting i CNT-001 expected: likely got: likely 
+AGREE  S22-g1-comparison i WP-001 expected: possible got: possible 
+AGREE  S23-g3-ruler i MEAS-001 expected: likely got: likely 
+AGREE  S24-g2-facts i FLU-001 expected: possible got: possible 
+AGREE  S24-g2-facts i CNT-001 expected: no conclusion got: no conclusion open: guessing-on-choices,reading-the-question,isolated-error
+
+--- scores ---
+exact stage agreement 29/34 (85%)
+targeted-teaching conclusions (likely/persistent): precision 11/12 (92%) recall 11/12 (92%) false positives 1
+appropriate uncertainty (expected no conclusion/possible, reader also open) 14/14 (100%)
+resolution accuracy 1/2 (50%) premature 'resolved' 0
+developmental: stillDeveloping matches 34/34 (100%) ; proposed questions above the child's grade 0
+efficiency: answers per case 4.7 ; 'possible' readings with a next separating question 1/7 (14%)
+by scenario: a 5/5; b 3/3; c 1/4; d 4/4; e 3/4; f 2/2; g 4/4; h 2/3; i 5/5

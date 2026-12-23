@@ -1,0 +1,1424 @@
+{
+  "catalogueVersion": "MIF2-catalogue-D3-1",
+  "concept": "Calculations with whole numbers, fractions and decimals, Grade 7 (demonstration D3)",
+  "status": "draft",
+  "verification": "ai-drafted-not-teacher-reviewed",
+  "note": "Founder priority D3 (22 December 2026), in the format of the D1 and D2 catalogues. Nothing here is read by the app, imported into a database or shown to anyone. Seven difficulties are registered; others were considered and are listed under notRegistered with the reason. OP-001 is the frozen r2 difficulty of the same ID (unchanged); this catalogue adds new questions to it. The only sources read for this catalogue are the DBE curriculum documents in docs/sources and the frozen r2 taxonomy; no study of South African Grade 7 calculation errors was available, so six of the seven entries are experimental hypotheses and one is curriculum-guided. Each 'underlying' line is an inferred cause; the response patterns are the only observations. Each difficulty also has a 'general' teaching step for when the cause is not known yet (founder decision 268). No teacher has reviewed anything here.",
+  "grade": 7,
+  "curriculum": [
+    {
+      "what": "Grade 7 whole numbers (Term 1)",
+      "ref": "2027 ATP Mathematics Grade 7 p.1; 2023/24 ATP Grade 7 p.1; CAPS SP 2011 printed pp.13, 41",
+      "quote": "Calculations using all operations with whole numbers; Use any strategy to perform and check written and mental calculations of whole numbers including: Long division; Adding, subtracting and multiplying in columns; Estimation; Rounding off and compensating; Using a calculator"
+    },
+    {
+      "what": "Range guidance for written methods",
+      "ref": "CAPS SP 2011 printed p.41",
+      "quote": "Adding, subtracting and multiplying in columns, and long division, should only be used to practice number facts and calculation techniques, and hence should be done with familiar and smaller number ranges."
+    },
+    {
+      "what": "Grade 7 common fractions (Term 1 in the ATP, Term 2 in CAPS: register D-01)",
+      "ref": "2027 ATP Grade 7 p.1; CAPS SP printed p.49",
+      "quote": "Multiplication common fractions, including mixed numbers, not limited to fractions where one denominator is a multiple of another; Convert mixed numbers to common fractions in order to perform calculations with them"
+    },
+    {
+      "what": "Grade 7 decimal fractions (Term 1 in the ATP, Term 2 in CAPS: register D-01)",
+      "ref": "2027 ATP Grade 7 p.1; CAPS SP printed p.52",
+      "quote": "Multiply decimal fractions to include: Decimal fractions to at least 3 decimal places by whole numbers; Decimal fractions to at least 2 decimal places by decimal fractions to at least 1 decimal place; Divide decimal fractions to include decimal fractions to at least 3 decimal places by whole numbers; Use knowledge of place value to estimate the number of decimal places in the result before performing calculations"
+    },
+    {
+      "what": "Not in Grade 7",
+      "ref": "CAPS SP printed p.19; numeric registry (decimals note)",
+      "quote": "Division of decimal fractions by decimal fractions is in the Grade 8 column, not Grade 7; dividing by a common fraction is not listed for Grade 7."
+    },
+    {
+      "what": "Afrikaans terms",
+      "ref": "KABV IF Wiskunde Gr 4-6 printed pp.15, 17, 18, 57, 71, 142",
+      "quote": "langdeling; optel, aftrek en vermenigvuldig in kolomme; gemengde getalle; desimale breuke; desimale plekke; res; kwosiënt; deler; bewerkinge in die hakies eerste. No KABV Senior Phase Mathematics file is in the project: Grade 7 terms are checked against the Intermediate Phase file only."
+    }
+  ],
+  "numericPolicy": {
+    "note": "What the existing curriculum authority (src/curriculum/numeric-registry.ts, resolveNumeric with academicYear 2027, grade 7) records for each skill these questions use. 'confirmed_no_bound' means coverage only: no Grade 7 ceiling is recorded, so the questions stay within the coverage sizes and CAPS SP printed p.41 ('familiar and smaller number ranges'). 'missing_evidence' means no question may use it; the affected candidates are under notRegistered (every question would be withheld). A test checks that these statuses still match the registry.",
+    "rows": [
+      {
+        "skill": "whole_numbers",
+        "operation": "multiplication",
+        "status": "confirmed_no_bound",
+        "usedBy": ["WN-001", "OP-001"]
+      },
+      {
+        "skill": "whole_numbers",
+        "operation": "division",
+        "status": "confirmed_no_bound",
+        "usedBy": ["WN-002"]
+      },
+      {
+        "skill": "whole_numbers",
+        "operation": "four_operations",
+        "status": "confirmed_no_bound",
+        "usedBy": ["WN-004"]
+      },
+      {
+        "skill": "whole_numbers",
+        "operation": "order_of_operations",
+        "status": "missing_evidence",
+        "usedBy": [],
+        "note": "No row of this name; WN-004 is read under four_operations (CAPS SP printed p.41). Teacher review."
+      },
+      {
+        "skill": "fractions",
+        "operation": "multiplication_any_denominators",
+        "status": "confirmed_no_bound",
+        "usedBy": ["FR-012"]
+      },
+      {
+        "skill": "decimals",
+        "operation": "multiply_decimal_by_decimal",
+        "status": "confirmed_no_bound",
+        "usedBy": ["DEC-008"]
+      },
+      {
+        "skill": "decimals",
+        "operation": "multiply_decimal_by_whole_number",
+        "status": "confirmed_no_bound",
+        "usedBy": ["OP-001"]
+      },
+      {
+        "skill": "decimals",
+        "operation": "divide_decimal_by_whole_number",
+        "status": "confirmed_no_bound",
+        "usedBy": ["WN-003"]
+      },
+      {
+        "skill": "decimals",
+        "operation": "divide_decimal_by_decimal",
+        "status": "missing_evidence",
+        "usedBy": [],
+        "note": "Grade 8 work: the 'dividing makes smaller' half of OP-001 is not asked."
+      },
+      {
+        "skill": "whole_numbers",
+        "operation": "integers",
+        "status": "missing_evidence",
+        "usedBy": [],
+        "note": "The registry has no integer skill for Grade 7: integer difficulties are not registered (notRegistered)."
+      },
+      {
+        "skill": "notation",
+        "operation": null,
+        "status": "missing_evidence",
+        "usedBy": [],
+        "note": "Grade 7 symbol expectations are not yet extracted (CRA6). As in D2 (Grade 6 notation is also not extracted), the ordinary symbols ×, ÷, brackets, the decimal comma and fraction glyphs are used; exponent notation is not (see notRegistered)."
+      }
+    ]
+  },
+  "crossCuttingEvidence": [
+    "An app sees only answers, not written working. For written methods (columns, long division) a question that asks for one step (a single row) shows more than the final answer.",
+    "An estimate question (no calculation) separates a gap in a written procedure from a gap in number sense: CAPS SP printed pp.41 and 52 ask Grade 7 learners to estimate and judge reasonableness.",
+    "Any correct method is accepted. Where a question names a method ('in columns'), a right answer by another method is still right."
+  ],
+  "observationsNotDifficulties": [
+    {
+      "what": "Using a calculator for every calculation",
+      "why": "CAPS SP printed p.41 allows calculators for 'big and unwieldy calculations' and for checking; the ATP p.1 says 'Calculator is only used to check the correctness of the answer'. A habit to discuss with teachers, not a mathematical difficulty."
+    }
+  ],
+  "notRegistered": [
+    {
+      "candidate": "Integer addition and subtraction sign errors (−3 − 5 = 2 or −2; 'two minuses make a plus' used for addition)",
+      "why": "Grade 7 work (ATP 2027 p.3, Term 2; CAPS printed p.67, Term 4: register D-02), but the numeric registry records no integer skill for Grade 7 (missing_evidence), so every question would be withheld and the difficulty could not be checked. Register once the curriculum authority records Grade 7 integers (open question for the curriculum authority work, CRA6)."
+    },
+    {
+      "candidate": "An exponent read as a multiplier (12² = 24; 1³ = 3)",
+      "why": "Named by CAPS SP printed p.43 ('12² = 12 x 12 and not 12 x 2'; '1³ means 1 x 1 x 1 and not 1 x 3'): a strong curriculum-guided candidate. Held back because Grade 7 symbol expectations are not yet extracted in the numeric registry (notation: missing_evidence) and exponent notation is new in Grade 7. Register with the integers once CRA6 records it."
+    },
+    {
+      "candidate": "'Dividing makes smaller' (6 ÷ 0,5 = 3)",
+      "why": "Dividing by a number below 1 is Grade 8 (CAPS SP printed p.19); the registry refuses decimal-by-decimal division for Grade 7."
+    },
+    {
+      "candidate": "Rounding decimals to 2 places",
+      "why": "Grade 7 (ATP p.1), but no evidence of a specific error pattern was found; carried from D2's list. Not registered without evidence."
+    },
+    {
+      "candidate": "Same-denominator multiplication keeps the denominator (⅖ × ⅗ = 6/5)",
+      "why": "No source found; overlaps FR-012 and the 'fraction-multiplication-not-secure' rival. Asked of teachers before registering."
+    }
+  ],
+  "libraryCheckNeeded": [
+    "Fischbein et al. 1985 (full text; read here only second-hand from r2)",
+    "Bell, Swan & Taylor 1981 (record only in r2)",
+    "Any South African study or DBE diagnostic report on Grade 7 calculation errors (none is in the project; DBE reports with scanned scripts fall under the decision on open question 266)",
+    "KABV SF Wiskunde Gr 7-9 (not in the project): Grade 7 Afrikaans terms checked only against KABV IF"
+  ],
+  "acceptNote": "As D2 (founder decision, 21 December 2026): a decimal answer is accepted with a comma or a point when it can be read only one way; every comma form has its point twin. Whole numbers are accepted with or without a space (7 222 or 7222), never with a comma or point. Mixed numbers are accepted as 3¾, 3 3/4 or 15/4. The app marks only exact accepted answers; anything else goes to the parent's marking guide.",
+  "difficulties": [
+    {
+      "id": "WN-001",
+      "r2": null,
+      "title": {
+        "en": "Column multiplication: the second row not moved one place (the tens digit used as ones)",
+        "af": "Vermenigvuldiging in kolomme: die tweede ry nie een plek geskuif nie (die tiene-syfer as ene gebruik)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Not named in CAPS SP or the ATP, and no study was read for this catalogue. Proposed from the structure of the column method that the ATP names ('multiplying in columns'). Experimental until a teacher or published learner work shows it in Grade 7.",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G7-T1-01-02"],
+      "underlying": "Inferred cause (not observed): in the column method the learner multiplies by the tens digit of the multiplier as if it were a ones digit, so the second partial product is ten times too small. The observed pattern is only the answer: the two rows added without the shift.",
+      "responsePatterns": [
+        {
+          "question": "314 × 23 (in columns)",
+          "typicalAnswer": "1 570 (942 + 628)"
+        },
+        {
+          "question": "243 × 32 (in columns)",
+          "typicalAnswer": "1 215 (486 + 729)"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "PV-001",
+          "kind": "conceptual",
+          "explanation": "whole-number place value is not secure, so the size of the answer is not judged either; a column-layout repair alone would not help",
+          "separatedBy": ["k3-wn-mult-estimate"]
+        },
+        {
+          "key": "fact-slip",
+          "kind": "slip",
+          "explanation": "a times-table or carrying slip in one row: the shift is right but a digit is wrong",
+          "separatedBy": ["k3-wn-mult-easy-facts"]
+        },
+        {
+          "key": "addition-slip",
+          "kind": "slip",
+          "explanation": "both partial products are right but they are added wrongly",
+          "separatedBy": ["k3-wn-mult-second-row"]
+        },
+        {
+          "key": "not-yet-taught",
+          "kind": "teaching",
+          "explanation": "the column method for 2-digit multipliers has not yet been taught this year (the learner may use another valid method)",
+          "separatedBy": [],
+          "separatedHow": "From the term and the teacher's record of what has been taught, and by accepting any correct method: the questions ask for the answer, not for the column layout."
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "why": "the value of a digit by its place (the 2 in 23 is 20)"
+        }
+      ],
+      "language": {
+        "en": "Low reading load. 'In columns' must be understood as the written method, not as a table.",
+        "af": "'In kolomme' (KABV IF printed p.15: 'optel, aftrek en vermenigvuldig in kolomme').",
+        "evidence": "None found for a language effect. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-wn-mult-cols",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out in columns: 314 × 23",
+          "af": "Werk uit in kolomme: 314 × 23",
+          "answer": "7 222",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, multiplication: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). 3-digit by 2-digit is used, following CAPS SP printed p.41: column methods 'should be done with familiar and smaller number ranges'.",
+          "predicts": {
+            "WN-001": "1 570",
+            "PV-001": "any",
+            "fact-slip": "a wrong answer close to 7 222",
+            "addition-slip": "a wrong answer close to 7 222",
+            "not-yet-taught": "any"
+          },
+          "accept": ["7222", "7 222"]
+        },
+        {
+          "id": "k3-wn-mult-easy-facts",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out in columns: 132 × 21",
+          "af": "Werk uit in kolomme: 132 × 21",
+          "answer": "2 772",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, multiplication: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). 3-digit by 2-digit is used, following CAPS SP printed p.41: column methods 'should be done with familiar and smaller number ranges'.",
+          "basis": "Only easy facts (× 1 and × 2) and no carrying: a facts or carrying slip has little room, but the missing shift still gives 132 + 264 = 396.",
+          "predicts": {
+            "WN-001": "396",
+            "PV-001": "any",
+            "fact-slip": "2 772",
+            "addition-slip": "2 772",
+            "not-yet-taught": "any"
+          },
+          "accept": ["2772", "2 772"]
+        },
+        {
+          "id": "k3-wn-mult-second-row",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "Thabo works out 243 × 32 in columns. His first row is 486 (that is 243 × 2). What is the full value his second row stands for?",
+          "af": "Thabo werk 243 × 32 in kolomme uit. Sy eerste ry is 486 (dit is 243 × 2). Wat is die volle waarde waarvoor sy tweede ry staan?",
+          "answer": "7 290 (243 × 30)",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, multiplication: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). 3-digit by 2-digit is used, following CAPS SP printed p.41: column methods 'should be done with familiar and smaller number ranges'.",
+          "basis": "Asks for the second partial product on its own, so an adding slip cannot hide it. Asks for the full value, because some classrooms shift the second row without writing the 0: a learner who writes 729 shifted one place may understand (audit, 22 December 2026). Teacher review.",
+          "predicts": {
+            "WN-001": "729",
+            "PV-001": "any",
+            "fact-slip": "a number close to 7 290",
+            "addition-slip": "7 290",
+            "not-yet-taught": "any"
+          },
+          "accept": ["7290", "7 290"]
+        },
+        {
+          "id": "k3-wn-mult-estimate",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Without working it out exactly: is 412 × 31 closer to 1 200, 12 000 or 120 000?",
+          "af": "Sonder om dit presies uit te werk: is 412 × 31 nader aan 1 200, 12 000 of 120 000?",
+          "answer": "12 000",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, multiplication: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). 3-digit by 2-digit is used, following CAPS SP printed p.41: column methods 'should be done with familiar and smaller number ranges'.",
+          "basis": "Hypothesis for teacher review: a learner whose only gap is the column layout can still estimate (400 × 30); a learner whose place value is not secure is expected to miss the size too.",
+          "predicts": {
+            "WN-001": "12 000",
+            "PV-001": "1 200 or 120 000",
+            "fact-slip": "12 000",
+            "addition-slip": "12 000",
+            "not-yet-taught": "12 000"
+          }
+        }
+      ],
+      "strengthens": [
+        "The unshifted answer on several new products, on different days, including ones with easy facts.",
+        "A right estimate together with an unshifted written answer (a layout gap, not a size gap)."
+      ],
+      "weakens": [
+        "Wrong answers that differ from the unshifted sum (points to slips).",
+        "A wrong estimate as well (points to place value, PV-001)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: estimate first (314 × 23 lies between 300 × 20 = 6 000 and 400 × 30 = 12 000), then work one row at a time and say what each row stands for ('314 times 3', 'then 314 times 20'), add, and compare with the estimate. This helps a slip, a layout gap and a place-value gap without deciding between them.",
+          "basis": "Founder decision 268 (22 December 2026): teach the demonstrated gap without a confirmed misconception. CAPS SP printed p.41: judge reasonableness by estimating.",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "Area model: split 23 into 20 and 3 and draw a rectangle 314 by 20 and 314 by 3. The bigger part (6 280) is the second row; it ends in 0 because it is 314 times 20. Then link each part to its row in the column layout.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Expanded partial products written in words and numbers, without columns: 314 × 3 = 942; 314 × 20 = 6 280; total 7 222. Then check with the inverse (7 222 ÷ 23 is about 300) or a calculator, as CAPS allows for checking (SP printed p.41). A different method: the learner reasons about what each product means instead of seeing a picture.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New 3-digit by 2-digit products in a form not used in teaching (written across, or in a short story), on a later day, with no help. Include one with easy facts, so a slip and the missing shift can be told apart.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: 'A printer prints 135 pages a minute. How many pages does it print in 24 minutes?' (3 240; the missing shift gives 135 × 4 + 135 × 2 = 810). The learner must choose to multiply and set it up alone.",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Senior Phase Grades 7-9, Mathematics. Printed pp.13, 41 (PDF pp.17, 45).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "none (curriculum document)",
+          "findingsRead": "Grade 7 revises 'Multiplication of at least whole 4-digit by 2-digit numbers'; column methods 'should only be used to practice number facts and calculation techniques, and hence should be done with familiar and smaller number ranges'; learners check answers by estimating and with inverse operations.",
+          "limitations": "A curriculum document, not a study of learners: it says what to teach and where to take care, not how often learners make this error."
+        }
+      ],
+      "limitations": [
+        "No research source and no South African learner work found for this pattern.",
+        "An app sees only the final answer, not the rows, unless the question asks for a row (k3-wn-mult-second-row).",
+        "Many learners use other valid methods; a right answer by any method is right."
+      ],
+      "doNotInfer": [
+        "One unshifted answer never establishes this difficulty.",
+        "A right answer by another method is not evidence of the column method, and need not be."
+      ]
+    },
+    {
+      "id": "WN-002",
+      "r2": null,
+      "title": {
+        "en": "Long division: a zero left out of the answer (203 written as 23)",
+        "af": "Langdeling: 'n nul uit die antwoord weggelaat (203 as 23 geskryf)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Not named in CAPS SP or the ATP, and no study was read for this catalogue. The ATP names long division for Grade 7 (p.1). Experimental until a teacher or published learner work shows it.",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G7-T1-01-02"],
+      "underlying": "Inferred cause (not observed): when a step of long division gives 'not enough to divide', the learner brings down the next digit without writing 0 in the answer, so a place disappears. The observed pattern is only an answer about ten times too small with the right non-zero digits.",
+      "responsePatterns": [
+        {
+          "question": "2 436 ÷ 12",
+          "typicalAnswer": "23"
+        },
+        {
+          "question": "4 545 ÷ 15",
+          "typicalAnswer": "33"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "PV-001",
+          "kind": "conceptual",
+          "explanation": "place value is not secure, so the size of a quotient is not judged at all",
+          "separatedBy": ["k3-wn-div-estimate"]
+        },
+        {
+          "key": "fact-slip",
+          "kind": "slip",
+          "explanation": "a multiplication fact or subtraction slip inside the division",
+          "separatedBy": ["k3-wn-div-easy"]
+        },
+        {
+          "key": "not-yet-taught",
+          "kind": "teaching",
+          "explanation": "long division has not yet been taught this year",
+          "separatedBy": [],
+          "separatedHow": "From the term and the teacher's record of teaching. Any correct method is accepted."
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "why": "a zero holds a place (203 is not 23)"
+        },
+        {
+          "id": "WN-001",
+          "why": "multiplying back to check a quotient"
+        }
+      ],
+      "language": {
+        "en": "Low reading load.",
+        "af": "'Langdeling' (KABV IF printed p.15); 'kwosiënt', 'deler' and 'res' (KABV IF printed pp.57, 142).",
+        "evidence": "None found for a language effect. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-wn-div-zero",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 2 436 ÷ 12",
+          "af": "Werk uit: 2 436 ÷ 12",
+          "answer": "203",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, division: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). Kept to 4-digit dividends and small or 2-digit divisors (CAPS SP printed p.41: long division 'with familiar and smaller number ranges').",
+          "predicts": {
+            "WN-002": "23",
+            "PV-001": "any",
+            "fact-slip": "a wrong answer that is not 23",
+            "not-yet-taught": "any"
+          },
+          "accept": ["203"]
+        },
+        {
+          "id": "k3-wn-div-easy",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 6 306 ÷ 3",
+          "af": "Werk uit: 6 306 ÷ 3",
+          "answer": "2 102",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, division: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). Kept to 4-digit dividends and small or 2-digit divisors (CAPS SP printed p.41: long division 'with familiar and smaller number ranges').",
+          "basis": "Only easy facts (6, 3 and 6 divided by 3), with a zero step in the middle: a fact slip has little room, a lost zero gives 212.",
+          "predicts": {
+            "WN-002": "212",
+            "PV-001": "any",
+            "fact-slip": "2 102",
+            "not-yet-taught": "any"
+          },
+          "accept": ["2102", "2 102"]
+        },
+        {
+          "id": "k3-wn-div-estimate",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Without working it out exactly: is 4 284 ÷ 21 about 20, about 200 or about 2 000?",
+          "af": "Sonder om dit presies uit te werk: is 4 284 ÷ 21 ongeveer 20, ongeveer 200 of ongeveer 2 000?",
+          "answer": "about 200",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, division: the numeric registry records coverage only ('at least whole 4-digit by 2-digit', CAPS SP printed p.41) and no bound (confirmed_no_bound). Kept to 4-digit dividends and small or 2-digit divisors (CAPS SP printed p.41: long division 'with familiar and smaller number ranges').",
+          "basis": "Hypothesis for teacher review: a learner who only loses the zero in the written steps can still estimate (4 000 ÷ 20 = 200).",
+          "predicts": {
+            "WN-002": "about 200",
+            "PV-001": "about 20 or about 2 000",
+            "fact-slip": "about 200",
+            "not-yet-taught": "about 200"
+          }
+        }
+      ],
+      "strengthens": [
+        "The same lost zero on several new divisions, on different days, while divisions with no zero step are right.",
+        "A right estimate together with the written answer ten times too small."
+      ],
+      "weakens": [
+        "Wrong digits, not only a missing zero (points to slips).",
+        "A wrong estimate as well (points to place value)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: estimate the answer first (2 400 ÷ 12 = 200), then divide, then multiply back (12 × 203 = 2 436). Any answer that disagrees with the estimate or the check is worked again. This helps a slip, a lost zero and a place-value gap without deciding between them.",
+          "basis": "Founder decision 268 (22 December 2026). CAPS SP printed p.41: check with inverse operations and estimation.",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "Chunking (repeated subtraction of easy multiples): from 2 436 take away 12 × 200 = 2 400, leaving 36; take away 12 × 3 = 36. The answer is 200 + 3 = 203. The zero cannot be lost because 200 is written as one chunk.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "The standard long-division layout with place-value headings (hundreds, tens, ones) above the answer, and a spoken rule for each step: 'How many 12s in 3 tens? None: write 0 in the tens place.' Then multiply back to check. A different method from chunking: place by place, not by easy multiples.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New 4-digit divisions with a zero step, written as a short story or as a missing-number sentence (12 × __ = 2 436), on a later day, with no help. Include divisions with no zero step.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: 'A farmer packs 3 240 eggs in trays of 30. How many trays does he fill?' (108; the lost zero gives 18).",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Senior Phase Grades 7-9, Mathematics. Printed pp.13, 41 (PDF pp.17, 45).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "none (curriculum document)",
+          "findingsRead": "Grade 7 revises 'Division of at least whole 4-digit by 2-digit numbers'; long division 'should be done with familiar and smaller number ranges'; learners check with inverse operations and estimation.",
+          "limitations": "A curriculum document, not a study of learners: it says what to teach and where to take care, not how often learners make this error."
+        }
+      ],
+      "limitations": [
+        "No research source and no South African learner work found.",
+        "The answer alone cannot show which step lost the zero."
+      ],
+      "doNotInfer": [
+        "One answer of 23 for 2 436 ÷ 12 never establishes this difficulty.",
+        "A right answer by chunking or a calculator check is not evidence about the long-division layout, and need not be."
+      ]
+    },
+    {
+      "id": "WN-003",
+      "r2": null,
+      "title": {
+        "en": "A remainder written as the decimal part (5 remainder 3 written as 5,3)",
+        "af": "'n Res as die desimale deel geskryf (5 res 3 as 5,3 geskryf)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Not named in CAPS SP or the ATP, and no study was read for this catalogue. Grade 7 is where whole-number division with remainders meets dividing decimals by whole numbers (ATP p.1), which is why it is proposed here. Experimental until a teacher or published learner work shows it.",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found. The decimal comma may make '5,3' look like a way of writing 'five, remainder three': a hypothesis for teachers.",
+      "curriculumObjectives": ["G7-T1-01-02", "G7-T1-04-07"],
+      "underlying": "Inferred cause (not observed): the learner reads the remainder as tenths, so the remainder is written after the comma instead of being divided by the divisor. The observed pattern is an answer whose decimal digits are the remainder.",
+      "responsePatterns": [
+        {
+          "question": "23 ÷ 4 as a decimal",
+          "typicalAnswer": "5,3"
+        },
+        {
+          "question": "R38 shared equally by 8",
+          "typicalAnswer": "R4,6"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "notation-only",
+          "kind": "procedural",
+          "explanation": "knows that the remainder is 3 out of 4 but uses the comma as a short way to write 'remainder' (a notation habit, not a size belief)",
+          "separatedBy": ["k3-wn-rem-which"]
+        },
+        {
+          "key": "truncation",
+          "kind": "procedural",
+          "explanation": "stops at the whole-number part and leaves the remainder out",
+          "separatedBy": ["k3-wn-rem-decimal"]
+        },
+        {
+          "key": "not-yet-taught",
+          "kind": "teaching",
+          "explanation": "dividing past the comma has not yet been taught",
+          "separatedBy": [],
+          "separatedHow": "From the term and the teacher's record: decimal division by whole numbers is in Grade 7 Term 1 (ATP p.1)."
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "DEC-006",
+          "why": "tenths and hundredths as places"
+        },
+        {
+          "id": "FR-001",
+          "why": "a remainder of 3 when dividing by 4 is 3 quarters"
+        }
+      ],
+      "language": {
+        "en": "'Remainder' must be known.",
+        "af": "'Res' (KABV IF printed pp.57, 64).",
+        "evidence": "None found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-wn-rem-decimal",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Write the answer to 23 ÷ 4 as a decimal fraction.",
+          "af": "Skryf die antwoord van 23 ÷ 4 as 'n desimale breuk.",
+          "answer": "5,75",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, dividing by a whole number: registry coverage only ('to at least 3 decimal places by whole numbers', CAPS SP printed p.52), confirmed_no_bound. Answer has 2 decimal places.",
+          "predicts": {
+            "WN-003": "5,3",
+            "notation-only": "5,3 or 5,75",
+            "truncation": "5",
+            "not-yet-taught": "any"
+          },
+          "accept": ["5,75", "5.75"]
+        },
+        {
+          "id": "k3-wn-rem-which",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "medium",
+          "en": "17 ÷ 5 is 3 remainder 2. Which number is equal to 17 ÷ 5? A: 3,2   B: 3⅖   C: 32",
+          "af": "17 ÷ 5 is 3 res 2. Watter getal is gelyk aan 17 ÷ 5? A: 3,2   B: 3⅖   C: 32",
+          "answer": "B",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, dividing by a whole number: registry coverage only ('to at least 3 decimal places by whole numbers', CAPS SP printed p.52), confirmed_no_bound. Answer is a mixed number (3⅖); no decimal places.",
+          "basis": "Asks about equal value, not about writing: a learner with only a notation habit is expected to choose B. Three options: one tap never establishes anything.",
+          "predicts": {
+            "WN-003": "A",
+            "notation-only": "B",
+            "truncation": "any",
+            "not-yet-taught": "any"
+          }
+        }
+      ],
+      "strengthens": [
+        "Remainder digits after the comma on several new divisions with different divisors, on different days.",
+        "Choosing 3,2 as equal to 17 ÷ 5 (a size belief, not only a writing habit)."
+      ],
+      "weakens": [
+        "Choosing 3⅖ as equal while still writing 3,2 (points to a notation habit).",
+        "Whole-number answers only (points to truncation)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: check every division answer by multiplying back (5,3 × 4 = 21,2, not 23), and say what is left over in words ('3 rand left for 4 people'). The check shows that something is wrong whatever the cause.",
+          "basis": "Founder decision 268 (22 December 2026). CAPS SP printed p.52: learners check their own answers.",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "Money sharing: R23 shared by 4 is R5 each with R3 left; R3 is 300 cents, shared by 4 is 75 cents, so each gets R5,75. The remainder is shared too; it is not the cents.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Fractions first, then equivalence: 5 remainder 3 when dividing by 4 is 5 and 3 quarters; 3 quarters is 75 hundredths (CAPS SP printed p.52: denominators that are factors of 100 become hundredths), so 5,75. A different method: number relationships instead of a money story.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New divisions with remainders and different divisors (2, 4, 5, 8), asked as 'write as a decimal' and as 'which is equal', on a later day, with no help. Include a divisor of 10, where the remainder really is the tenths digit (so a correct learner is not taught a new wrong rule).",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: '27 m of rope is cut into 4 equal pieces. How long is each piece?' (6,75 m; the remainder as the decimal part gives 6,3 m).",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Senior Phase Grades 7-9, Mathematics. Printed p.52 (PDF p.56).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "none (curriculum document)",
+          "findingsRead": "Grade 7 divides 'decimal fractions to at least 3 decimal places by whole numbers'; denominators that are factors of 100 can be converted to hundredths 'using what they know about equivalence'; learners should check their own answers.",
+          "limitations": "A curriculum document, not a study of learners: it says what to teach and where to take care, not how often learners make this error."
+        }
+      ],
+      "limitations": [
+        "No research source and no South African learner work found.",
+        "With a divisor of 10 the 'remainder as decimal' rule gives the right answer; such items cannot separate anything."
+      ],
+      "doNotInfer": [
+        "One answer of 5,3 never establishes this difficulty.",
+        "A right answer on a division by 10 is not evidence against it."
+      ]
+    },
+    {
+      "id": "WN-004",
+      "r2": null,
+      "title": {
+        "en": "Mixed operations worked strictly from left to right (18 + 6 × 4 = 96)",
+        "af": "Gemengde bewerkings streng van links na regs uitgewerk (18 + 6 × 4 = 96)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "CAPS SP printed p.44 names a related error with brackets and exponents ('(7 – 4)³ = 3³ and NOT 7³ – 4³') and says knowing the rules of operations is important; it does not name left-to-right working. CAPS IP printed p.69 prefers brackets so that learners 'do not have to learn rules such as BODMAS'. No study was read. Experimental, and the Grade 7 expectation for expressions without brackets needs a teacher's view.",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G7-T1-01-01"],
+      "underlying": "Inferred cause (not observed): the learner reads a calculation like a sentence and does each operation in the order written, so multiplication and division are not done before addition and subtraction. The observed pattern is the left-to-right answer.",
+      "responsePatterns": [
+        {
+          "question": "18 + 6 × 4",
+          "typicalAnswer": "96"
+        },
+        {
+          "question": "30 − 12 ÷ 3",
+          "typicalAnswer": "6"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "mnemonic-order",
+          "kind": "procedural",
+          "explanation": "a memorised order taken too literally (for example, always add before subtracting, or divide before multiplying): right on 18 + 6 × 4, wrong on 20 − 8 + 2",
+          "separatedBy": ["k3-wn-ops-add-sub"]
+        },
+        {
+          "key": "fact-slip",
+          "kind": "slip",
+          "explanation": "the order is right but a fact is wrong",
+          "separatedBy": ["k3-wn-ops-mixed"]
+        },
+        {
+          "key": "EQ-001",
+          "kind": "conceptual",
+          "explanation": "writes a running chain (18 + 6 = 24 × 4 = 96) because the equals sign is read as 'write the answer next'; the order may be a consequence",
+          "separatedBy": [],
+          "separatedHow": "Only visible in written working, which the app does not see: a teacher or parent looks at the learner's working, or the r2 EQ-001 probes are asked."
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "EQ-001",
+          "why": "the equals sign as 'the same value as'"
+        }
+      ],
+      "language": {
+        "en": "Low reading load; the symbols carry the meaning.",
+        "af": "'Bewerkings' and 'hakies' (KABV IF printed p.71: 'bewerkinge in die hakies eerste gedoen moet word').",
+        "evidence": "None found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-wn-ops-mixed",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 18 + 6 × 4",
+          "af": "Werk uit: 18 + 6 × 4",
+          "answer": "42",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, four operations: the numeric registry has no 'order_of_operations' row (missing_evidence for that name); the item is read under 'four_operations' ('Perform calculations using all four operations on whole numbers', CAPS SP printed p.41), which records coverage only (confirmed_no_bound). Numbers below 100.",
+          "predicts": {
+            "WN-004": "96",
+            "mnemonic-order": "42",
+            "fact-slip": "a wrong answer that is not 96",
+            "EQ-001": "any"
+          },
+          "accept": ["42"]
+        },
+        {
+          "id": "k3-wn-ops-add-sub",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 20 − 8 + 2",
+          "af": "Werk uit: 20 − 8 + 2",
+          "answer": "14",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, four operations: the numeric registry has no 'order_of_operations' row (missing_evidence for that name); the item is read under 'four_operations' ('Perform calculations using all four operations on whole numbers', CAPS SP printed p.41), which records coverage only (confirmed_no_bound). Numbers below 100.",
+          "basis": "Left to right is correct here, so the left-to-right reader is right and the literal 'add first' reader gives 20 − 10 = 10.",
+          "predicts": {
+            "WN-004": "14",
+            "mnemonic-order": "10",
+            "fact-slip": "14",
+            "EQ-001": "any"
+          },
+          "accept": ["14"]
+        },
+        {
+          "id": "k3-wn-ops-divide",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 30 − 12 ÷ 3",
+          "af": "Werk uit: 30 − 12 ÷ 3",
+          "answer": "26",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, four operations: the numeric registry has no 'order_of_operations' row (missing_evidence for that name); the item is read under 'four_operations' ('Perform calculations using all four operations on whole numbers', CAPS SP printed p.41), which records coverage only (confirmed_no_bound). Numbers below 100.",
+          "predicts": {
+            "WN-004": "6",
+            "mnemonic-order": "26",
+            "fact-slip": "a wrong answer that is not 6",
+            "EQ-001": "any"
+          },
+          "accept": ["26"]
+        },
+        {
+          "id": "k3-wn-ops-brackets",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Which has the same value as 15 + 8 × 6? A: (15 + 8) × 6   B: 15 + (8 × 6)",
+          "af": "Watter een het dieselfde waarde as 15 + 8 × 6? A: (15 + 8) × 6   B: 15 + (8 × 6)",
+          "answer": "B",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, four operations: the numeric registry has no 'order_of_operations' row (missing_evidence for that name); the item is read under 'four_operations' ('Perform calculations using all four operations on whole numbers', CAPS SP printed p.41), which records coverage only (confirmed_no_bound). Numbers below 100.",
+          "basis": "No calculation needed, so fact slips are removed. Two options: a guess is right half the time; read only with the other items.",
+          "predicts": {
+            "WN-004": "A",
+            "mnemonic-order": "B",
+            "fact-slip": "B",
+            "EQ-001": "any"
+          }
+        }
+      ],
+      "strengthens": [
+        "Left-to-right answers on several new mixed calculations, on different days, while left-to-right-correct items (20 − 8 + 2) are right."
+      ],
+      "weakens": [
+        "Right on 18 + 6 × 4 but wrong on 20 − 8 + 2 (points to a literal memorised order).",
+        "Random wrong answers (points to slips)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: rewrite each calculation with brackets around every multiplication or division before working it (CAPS IP printed p.69 recommends brackets for showing grouping), then work the brackets first. This helps the left-to-right reader and the literal-mnemonic reader alike.",
+          "basis": "Founder decision 268 (22 December 2026).",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "A story that gives the calculation its meaning: '18 rand in your pocket plus 6 packets at R4 each' is 18 + 24 = 42, not 24 × 4. The multiplication is one amount that belongs together, so it is worked out first.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Terms: underline each part joined by + or − (18 | 6 × 4) and work out each term as one number before adding or subtracting. Then compare a calculator that follows the order of operations with the learner's answer and explain the difference (CAPS SP printed p.41 uses calculators for checking). A structural method, not a story.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New mixed calculations on a later day, with no help, in a different form (missing-number or 'which is the same as' items), including ones where left to right happens to be right, so a swing to the opposite rule is seen.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: 'A taxi trip costs R12 to get in and R7 for each kilometre. Write one calculation for a 9 km trip and work it out.' (12 + 7 × 9 = 75; left to right gives 171.)",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Senior Phase Grades 7-9, Mathematics. Printed pp.41, 44 (PDF pp.45, 48).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "none (curriculum document)",
+          "findingsRead": "Grade 7 learners 'Perform calculations using all four operations on whole numbers' (p.41). For exponents: 'Knowing the rules of operations for calculations involving exponents, is important', with the example '(7 – 4)³ = 3³ and NOT 7³ – 4³' (p.44).",
+          "limitations": "A curriculum document, not a study of learners: it says what to teach and where to take care, not how often learners make this error."
+        }
+      ],
+      "limitations": [
+        "CAPS IP printed p.69 says that routine brackets mean learners 'do not have to learn rules such as BODMAS'; whether Grade 7 assesses calculations without brackets needs a teacher's view (teacher review).",
+        "No research source was read.",
+        "The app does not see written working, so EQ-001 cannot be told apart from the answers alone."
+      ],
+      "doNotInfer": [
+        "One answer of 96 never establishes this difficulty.",
+        "A right answer on 20 − 8 + 2 is not evidence of knowing the order of operations: left to right is right there."
+      ]
+    },
+    {
+      "id": "FR-012",
+      "r2": null,
+      "title": {
+        "en": "Mixed numbers multiplied part by part (wholes times wholes, fractions times fractions)",
+        "af": "Gemengde getalle deel vir deel vermenigvuldig (heles maal heles, breuke maal breuke)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "Not named in CAPS SP or the ATP, and no study was read for this catalogue. The ATP adds multiplying mixed numbers in Grade 7 (p.1). FR-012 is the next free number after FR-011 in the difficulty registry; it is not yet registered there. Experimental until a teacher or published learner work shows it.",
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G7-T1-03-03", "G7-T1-03-04"],
+      "underlying": "Inferred cause (not observed): the learner carries over the addition of mixed numbers (add the wholes, add the fractions) to multiplication, so the two cross parts (2 × ½ and ½ × 1 in 2½ × 1½) are left out. The observed pattern is the part-by-part answer.",
+      "responsePatterns": [
+        {
+          "question": "2½ × 1½",
+          "typicalAnswer": "2¼"
+        },
+        {
+          "question": "1¾ × 2½",
+          "typicalAnswer": "2⅜"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "fraction-multiplication-not-secure",
+          "kind": "conceptual",
+          "explanation": "multiplying two proper fractions is not yet secure either, so the mixed-number error is part of a wider gap",
+          "separatedBy": ["k3-fr-proper-times"]
+        },
+        {
+          "key": "FR-007",
+          "kind": "conceptual",
+          "explanation": "cannot rewrite a mixed number as a fraction (how many thirds in 2⅓), so the learner works with the parts",
+          "separatedBy": ["k3-fr-how-many-thirds"]
+        },
+        {
+          "key": "operation-slip",
+          "kind": "slip",
+          "explanation": "adds instead of multiplying (2½ + 1½ = 4)",
+          "separatedBy": ["k3-fr-mixed-times"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "FR-007",
+          "why": "mixed numbers and their fraction form"
+        },
+        {
+          "id": "FR-008",
+          "why": "a fraction of an amount as multiplication"
+        }
+      ],
+      "language": {
+        "en": "Mixed numbers must be displayed as one number (2½), never as '2 1/2', which can be misread as 21/2.",
+        "af": "'Gemengde getalle' (KABV IF printed p.17).",
+        "evidence": "None found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-fr-mixed-times",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 2½ × 1½",
+          "af": "Werk uit: 2½ × 1½",
+          "answer": "3¾",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 fractions, multiplication: registry coverage only ('Multiplication of common fractions, including mixed numbers', any denominators), confirmed_no_bound. Denominators 2 to 4.",
+          "predicts": {
+            "FR-012": "2¼",
+            "fraction-multiplication-not-secure": "any",
+            "FR-007": "any",
+            "operation-slip": "4"
+          },
+          "accept": ["3¾", "3 3/4", "15/4", "3,75", "3.75"]
+        },
+        {
+          "id": "k3-fr-proper-times",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: ⅔ × ¾",
+          "af": "Werk uit: ⅔ × ¾",
+          "answer": "½ (or 6/12)",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 fractions, multiplication: registry coverage only ('Multiplication of common fractions, including mixed numbers', any denominators), confirmed_no_bound. Denominators 2 to 4.",
+          "basis": "Proper fractions only: the part-by-part rule cannot go wrong here, so a wrong answer points to a wider gap.",
+          "predicts": {
+            "FR-012": "½",
+            "fraction-multiplication-not-secure": "wrong",
+            "FR-007": "½",
+            "operation-slip": "any"
+          },
+          "accept": ["½", "1/2", "6/12", "3/6", "2/4", "0,5", "0.5"]
+        },
+        {
+          "id": "k3-fr-how-many-thirds",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "medium",
+          "en": "How many thirds are there in 2⅓?",
+          "af": "Hoeveel derdes is daar in 2⅓?",
+          "answer": "7",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 fractions, multiplication: registry coverage only ('Multiplication of common fractions, including mixed numbers', any denominators), confirmed_no_bound. Denominators 2 to 4.",
+          "basis": "CAPS SP printed p.49: learners are not expected to know conversion rules, but should know from equivalence; this asks for the idea, not a rule.",
+          "predicts": {
+            "FR-012": "7",
+            "fraction-multiplication-not-secure": "any",
+            "FR-007": "wrong",
+            "operation-slip": "7"
+          },
+          "accept": ["7", "7 thirds", "7/3"]
+        }
+      ],
+      "strengthens": [
+        "Part-by-part answers on several new mixed-number products, on different days, while proper-fraction products and conversions are right."
+      ],
+      "weakens": [
+        "Wrong proper-fraction products too (a wider gap).",
+        "Cannot say how many thirds are in 2⅓ (points to FR-007)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: estimate first. 2½ × 1½ is more than 2½ × 1 = 2½, so an answer of 2¼ is too small. Then multiply as improper fractions (5/2 × 3/2) and compare with the estimate. This helps whatever the cause.",
+          "basis": "Founder decision 268 (22 December 2026).",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "Area model: a rectangle 2½ by 1½ split into four parts (2 × 1, 2 × ½, ½ × 1, ½ × ½). The learner sees that part by part counts only two of the four parts; adding all four gives 2 + 1 + ½ + ¼ = 3¾.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "Number reasoning without a picture: '1½ times something is the thing once and half of it again': 2½ + 1¼ = 3¾. Then the same with fractions by equivalence (2½ is 5 halves; 5 halves times 3 halves is 15 quarters). A different method: meaning of 'times' and equivalence, not an area picture. CAPS SP printed p.49: equivalence, not conversion rules.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New mixed-number products with different denominators, as a bare calculation and in a context, on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: 'A recipe uses 2¼ cups of flour. A baker makes 1½ times the recipe. How many cups of flour?' (3⅜; part by part gives 2⅛.)",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Senior Phase Grades 7-9, Mathematics. Printed p.49 (PDF p.53).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "none (curriculum document)",
+          "findingsRead": "Grade 7 adds 'Multiplication of common fractions'; 'It is not expected that learners know rules for simplifying fractions or for converting between mixed numbers and fraction forms. Learners should know from working with equivalence'.",
+          "limitations": "A curriculum document, not a study of learners: it says what to teach and where to take care, not how often learners make this error."
+        }
+      ],
+      "limitations": [
+        "No research source and no South African learner work found.",
+        "CAPS SP p.49 and the ATP word conversion differently (no rules expected; ATP 'Convert mixed numbers to common fractions'): teaching uses equivalence, which fits both.",
+        "FR-012 is not yet in the difficulty registry (data/curriculum/difficulties/maths-difficulty-registry.json)."
+      ],
+      "doNotInfer": [
+        "One part-by-part answer never establishes this difficulty.",
+        "A right answer with whole numbers and a simple fraction (2 × 1½) is not evidence against it."
+      ]
+    },
+    {
+      "id": "DEC-008",
+      "r2": null,
+      "title": {
+        "en": "Decimal multiplication: the comma placed as in addition (0,4 × 0,2 = 0,8)",
+        "af": "Vermenigvuldiging van desimale breuke: die komma geplaas soos by optel (0,4 × 0,2 = 0,8)"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "curriculum-guided",
+      "tierNote": "CAPS SP printed p.52 directs teaching at exactly this point (estimate 'how many decimal places', starting from 3 × 2, 0,3 × 2, 0,3 × 0,2) but does not name the error. No study was read. DEC-008 continues the D2 numbering (DEC-001 to DEC-007).",
+      "curriculumNamed": false,
+      "scope": "universal",
+      "scopeNote": "No country-specific evidence found.",
+      "curriculumObjectives": ["G7-T1-04-06", "G7-T1-04-08"],
+      "underlying": "Inferred cause (not observed): the learner uses the addition rule (line up the commas, keep the same number of decimal places) for multiplication, so a product of tenths is written in tenths. The observed pattern is a product ten (or more) times too big with the right digits.",
+      "responsePatterns": [
+        {
+          "question": "0,4 × 0,2",
+          "typicalAnswer": "0,8"
+        },
+        {
+          "question": "0,3 × 0,4",
+          "typicalAnswer": "1,2"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "comma-ignored",
+          "kind": "procedural",
+          "explanation": "multiplies the digits and leaves the comma out (8)",
+          "separatedBy": ["k3-dec-times-tenths"]
+        },
+        {
+          "key": "OP-001",
+          "kind": "conceptual",
+          "explanation": "believes multiplying always makes bigger, so a bigger product looks right; the comma rule may be a consequence",
+          "separatedBy": ["k3-dec-size-without"]
+        },
+        {
+          "key": "not-yet-taught",
+          "kind": "teaching",
+          "explanation": "decimal-by-decimal multiplication has not been taught yet (it is new in Grade 7)",
+          "separatedBy": [],
+          "separatedHow": "From the term and the teacher's record (ATP p.1, Term 1)."
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "DEC-006",
+          "why": "tenths and hundredths as places"
+        },
+        {
+          "id": "DEC-001",
+          "why": "decimal size"
+        }
+      ],
+      "language": {
+        "en": "Low reading load.",
+        "af": "'Desimale breuke' and 'desimale plekke' (KABV IF printed p.18).",
+        "evidence": "None found. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-dec-times-tenths",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 0,4 × 0,2",
+          "af": "Werk uit: 0,4 × 0,2",
+          "answer": "0,08",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, decimal by decimal: registry coverage only (first factor 'at least 2 decimal places', second 'at least 1 decimal place', CAPS SP printed p.52), confirmed_no_bound. Factors of 1 decimal place; product of 2 decimal places (no 3-place answers: the accept rules forbid answers that could read as a thousands separator).",
+          "predicts": {
+            "DEC-008": "0,8",
+            "comma-ignored": "8",
+            "OP-001": "any",
+            "not-yet-taught": "any"
+          },
+          "accept": ["0,08", "0.08"]
+        },
+        {
+          "id": "k3-dec-times-mixed",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "low",
+          "en": "Work out: 1,5 × 0,3",
+          "af": "Werk uit: 1,5 × 0,3",
+          "answer": "0,45",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, decimal by decimal: registry coverage only (first factor 'at least 2 decimal places', second 'at least 1 decimal place', CAPS SP printed p.52), confirmed_no_bound. Factors of 1 decimal place; product of 2 decimal places (no 3-place answers: the accept rules forbid answers that could read as a thousands separator).",
+          "predicts": {
+            "DEC-008": "4,5",
+            "comma-ignored": "45",
+            "OP-001": "any",
+            "not-yet-taught": "any"
+          },
+          "accept": ["0,45", "0.45"]
+        },
+        {
+          "id": "k3-dec-size-without",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Without working it out: is 0,5 × 0,6 smaller than 0,6 or bigger than 0,6?",
+          "af": "Sonder om dit uit te werk: is 0,5 × 0,6 kleiner as 0,6 of groter as 0,6?",
+          "answer": "smaller",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, decimal by decimal: registry coverage only (first factor 'at least 2 decimal places', second 'at least 1 decimal place', CAPS SP printed p.52), confirmed_no_bound. Factors of 1 decimal place; product of 2 decimal places (no 3-place answers: the accept rules forbid answers that could read as a thousands separator).",
+          "basis": "Hypothesis for teacher review: a learner with only the comma rule wrong can still say that half of 0,6 is smaller; a 'multiplying makes bigger' belief says bigger. Two options: read only with the other items.",
+          "predicts": {
+            "DEC-008": "smaller",
+            "comma-ignored": "any",
+            "OP-001": "bigger",
+            "not-yet-taught": "any"
+          }
+        }
+      ],
+      "strengthens": [
+        "Products written with the decimal places of one factor on several new items, on different days, while decimal times whole-number items (1,2 × 3) are right."
+      ],
+      "weakens": [
+        "No comma at all (points to comma-ignored).",
+        "'Bigger' on size questions without calculation (points to OP-001)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: estimate the size first (0,4 × 0,2 is less than 0,2, because it is part of 0,2), then calculate and check that the answer fits the estimate (CAPS SP printed p.52: 'estimate their answers before calculating'). This helps whatever the cause.",
+          "basis": "Founder decision 268 (22 December 2026).",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "Hundredths grid, part of a part: shade 0,2 of the grid (2 columns), then 0,4 of that shaded part; the overlap is 8 small squares out of 100, so 0,08.",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "A pattern from familiar numbers, as CAPS SP printed p.52 suggests (in the learner's own new numbers, not the CAPS example): 4 × 2 = 8; 0,4 × 2 = 0,8; 0,4 × 0,2 = 0,08; and the fraction form 4/10 × 2/10 = 8/100 (tenths times tenths are hundredths). A symbolic pattern method, not a picture.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New decimal products of different kinds (tenths times tenths, a whole number with tenths times tenths, a money amount times a decimal), on a later day, with no help. Include decimal times whole-number items, where the addition rule happens to be right.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: 'Fabric costs R12,50 for one metre. How much do 0,4 m cost?' (R5; the comma placed as in addition gives R50.)",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Department of Basic Education (2011). Curriculum and Assessment Policy Statement, Senior Phase Grades 7-9, Mathematics. Printed p.52 (PDF p.56).",
+          "doi": null,
+          "access": "full-text",
+          "participants": "none (curriculum document)",
+          "findingsRead": "'Learners should estimate their answers before calculating, especially with multiplication by decimal fractions. They should be able to judge the reasonableness of answers relating to how many decimal places'; 'Multiplication by decimal fractions should start with familiar numbers that learners can calculate by inspection'.",
+          "limitations": "A curriculum document, not a study of learners: it says what to teach and where to take care, not how often learners make this error."
+        }
+      ],
+      "limitations": [
+        "CAPS directs attention here but does not describe the error; no research source was read.",
+        "Products with three decimal places are not used as accepted answers (the accept rules forbid forms that could read as a thousands separator), so the Grade 7 range is only partly covered: teacher review."
+      ],
+      "doNotInfer": [
+        "One answer of 0,8 never establishes this difficulty.",
+        "A right answer on a decimal times whole-number item is not evidence against it."
+      ]
+    },
+    {
+      "id": "OP-001",
+      "r2": "OP-001",
+      "title": {
+        "en": "'Multiplying makes bigger' with a number below 1",
+        "af": "'Vermenigvuldig maak groter' met 'n getal kleiner as 1"
+      },
+      "status": "draft",
+      "teacherReview": "not-reviewed",
+      "evidenceTier": "experimental-hypothesis",
+      "tierNote": "The frozen r2 OP-001 rests on Fischbein et al. 1985 (abstract read by the r2 author, not read again for this catalogue; recorded here as second-hand). No South African study found. Only the multiplication half is asked: dividing by a number below 1 is not in the Grade 7 column (CAPS SP printed p.19; the numeric registry refuses decimal-by-decimal division).",
+      "scope": "universal",
+      "scopeNote": "Reported in Italian and British studies (as recorded in r2).",
+      "curriculumObjectives": ["G7-T1-03-03", "G7-T1-04-06"],
+      "underlying": "Inferred cause (not observed): the learner keeps the whole-number idea of multiplication as repeated addition, so a product is expected to be bigger than both numbers; with a number below 1 the learner predicts the wrong size or avoids multiplication. The observed pattern is a size prediction or an operation choice.",
+      "responsePatterns": [
+        {
+          "question": "Is 60 × 0,4 bigger or smaller than 60?",
+          "typicalAnswer": "bigger"
+        },
+        {
+          "question": "1 m of rope costs R30. Calculation for 0,6 m?",
+          "typicalAnswer": "30 ÷ 0,6"
+        }
+      ],
+      "competingExplanations": [
+        {
+          "key": "LANG-001",
+          "kind": "language",
+          "explanation": "the story is not understood, so any operation is tried (expected to miss the whole-number version of the story too)",
+          "separatedBy": ["k3-op-rope-whole", "k3-op-size-60"]
+        },
+        {
+          "key": "WP-001",
+          "kind": "language",
+          "explanation": "chooses the operation from words in the story rather than from a size belief",
+          "separatedBy": ["k3-op-size-60"]
+        }
+      ],
+      "prerequisites": [
+        {
+          "id": "DEC-001",
+          "why": "decimal size"
+        },
+        {
+          "id": "FR-008",
+          "why": "a fraction of an amount as multiplication"
+        }
+      ],
+      "language": {
+        "en": "The story items carry a high reading load; the size item is low.",
+        "af": "'Vermenigvuldig' (KABV IF printed p.18).",
+        "evidence": "None found for a language effect beyond LANG-001. Not assumed."
+      },
+      "questions": [
+        {
+          "id": "k3-op-size-60",
+          "grade": 7,
+          "form": "tap",
+          "languageLoad": "low",
+          "en": "Without working it out: is 60 × 0,4 bigger or smaller than 60?",
+          "af": "Sonder om dit uit te werk: is 60 × 0,4 groter of kleiner as 60?",
+          "answer": "smaller",
+          "purpose": "diagnostic",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, decimal by whole number: registry coverage only ('to at least 3 decimal places by whole numbers', CAPS SP printed p.52), confirmed_no_bound. One decimal place.",
+          "predicts": {
+            "OP-001": "bigger",
+            "LANG-001": "smaller",
+            "WP-001": "smaller"
+          }
+        },
+        {
+          "id": "k3-op-rope-part",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "high",
+          "en": "1 m of rope costs R30. How much does 0,6 m of the same rope cost? Write the calculation.",
+          "af": "1 m tou kos R30. Hoeveel kos 0,6 m van dieselfde tou? Skryf die berekening.",
+          "answer": "30 × 0,6 = 18 (R18)",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 decimals, decimal by whole number: registry coverage only, confirmed_no_bound. One decimal place.",
+          "basis": "Same story as k3-op-rope-whole with only the number changed (r2 OP-001-T1 design).",
+          "predicts": {
+            "OP-001": "a division (30 ÷ 0,6 or 0,6 ÷ 30)",
+            "LANG-001": "any",
+            "WP-001": "any"
+          },
+          "accept": [
+            "30 × 0,6",
+            "30 × 0.6",
+            "0,6 × 30",
+            "0.6 × 30",
+            "30 x 0,6",
+            "30 x 0.6",
+            "0,6 x 30",
+            "0.6 x 30",
+            "30 × 0,6 = 18",
+            "30 × 0.6 = 18",
+            "18",
+            "R18",
+            "0,6 × 30 = 18",
+            "0.6 × 30 = 18",
+            "R30 × 0,6",
+            "R30 × 0.6",
+            "30 × 0,6 = R18",
+            "30 × 0.6 = R18"
+          ]
+        },
+        {
+          "id": "k3-op-rope-whole",
+          "grade": 7,
+          "form": "constructed",
+          "languageLoad": "high",
+          "en": "1 m of rope costs R30. How much do 4 m of the same rope cost? Write the calculation.",
+          "af": "1 m tou kos R30. Hoeveel kos 4 m van dieselfde tou? Skryf die berekening.",
+          "answer": "30 × 4 = 120 (R120)",
+          "purpose": "distinguishing",
+          "draft": true,
+          "rangeNote": "Grade 7 whole numbers, multiplication: registry coverage only, confirmed_no_bound.",
+          "basis": "Whole-number version of the same story: OP-001 predicts it right, a reading difficulty predicts it wrong.",
+          "predicts": {
+            "OP-001": "correct",
+            "LANG-001": "wrong",
+            "WP-001": "correct"
+          },
+          "accept": [
+            "30 × 4",
+            "4 × 30",
+            "30 x 4",
+            "4 x 30",
+            "30 × 4 = 120",
+            "120",
+            "R120",
+            "4 × 30 = 120",
+            "4 × 30 = R120"
+          ]
+        }
+      ],
+      "strengthens": [
+        "Right operation in the whole-number story and wrong only when the number is below 1, on more than one story and day.",
+        "'Bigger' on size questions with a factor below 1, without any story."
+      ],
+      "weakens": [
+        "Wrong in the whole-number story too (points to reading, LANG-001).",
+        "'Smaller' on the size question while the story operation is wrong (points to keywords, WP-001)."
+      ],
+      "teaching": {
+        "general": {
+          "approach": "For when the cause is not known yet: keep the same story and change only the number (4 m, 2 m, 1 m, then 0,6 m), working out each price. The learner sees the price shrink as the length shrinks below 1 m, whether the gap is the size belief, the story or the words.",
+          "basis": "r2 OP-001-T1; founder decision 268 (22 December 2026).",
+          "validation": "proposed-not-tested"
+        },
+        "targeted": {
+          "approach": "Double number line: metres on one line, rand on the other (0 to 1 m matches R0 to R30). 0,6 m sits before 1 m, so its price sits before R30: R18. Multiplying by a number below 1 gives part of the amount.",
+          "basis": "r2 OP-001-T1 (Fischbein et al. 1985 and Bell, Swan & Taylor 1981, record only)",
+          "validation": "proposed-not-tested"
+        },
+        "alternative": {
+          "approach": "'Times as part of': read 60 × 0,4 as '4 tenths of 60', shade 4 of 10 equal parts of a bar of 60 (24), and compare × 1 (stays 60) and × 2 (doubles). The learner states a rule in their own words for when a product is smaller. A different method: meaning of the factor, not a story.",
+          "validation": "proposed-not-tested"
+        },
+        "independentCheck": {
+          "approach": "New size questions and new stories with factors below 1 (decimals and common fractions, for example ¾ × 48), with matching whole-number stories, on a later day, with no help.",
+          "validation": "proposed-not-tested"
+        },
+        "retentionCheck": {
+          "approach": "A fresh example of the same kind that the learner has not seen before (new numbers and a new context or picture), about three weeks later, with no teaching in between and no help.",
+          "validation": "proposed-not-tested"
+        },
+        "transferCheck": {
+          "approach": "Unfamiliar context: 'A tap fills 20 litres a minute. How much does it fill in 0,75 of a minute? Will the answer be more or less than 20 litres?' (15 litres, less.)",
+          "validation": "proposed-not-tested"
+        }
+      },
+      "sources": [
+        {
+          "citation": "Fischbein, E., Deri, M., Nello, M. S., & Marino, M. S. (1985). The role of implicit models in solving verbal problems in multiplication and division. Journal for Research in Mathematics Education, 16(1), 3-17.",
+          "doi": "10.5951/jresematheduc.16.1.0003",
+          "access": "second-hand",
+          "participants": "623 pupils, Grades 5, 7 and 9, Italy (as recorded in r2)",
+          "findingsRead": "As recorded in the r2 taxonomy from the abstract: operations stay attached to tacit models (repeated addition for multiplication) after teaching; numbers that break the model, such as a decimal operator, were a particular source of difficulty at all three grades.",
+          "limitations": "Second-hand for this catalogue (abstract read by the r2 author); Italian pupils in the 1980s; operation choice only."
+        }
+      ],
+      "limitations": [
+        "Only the multiplication half is asked: dividing by a number below 1 is not Grade 7 work.",
+        "The story items have a high reading load; read them only together with the low-load size item.",
+        "r2 OP-001 is frozen; this entry adds new questions and does not change it."
+      ],
+      "doNotInfer": [
+        "One 'bigger' answer never establishes this difficulty: it is a two-way choice.",
+        "A wrong operation in a story is not evidence of OP-001 unless the whole-number version is right."
+      ]
+    }
+  ]
+}

@@ -2,34 +2,33 @@
 
 @AGENTS.md
 
-## Learners standards charter (founder-approved 15 December 2026)
+`AGENTS.md` (imported above) holds the shared rules for every agent: the learning philosophy,
+standards, branches and workflow, protected material, curriculum content rules, children's data
+and POPIA, configuration, South Africa first, "flag, don't decide", the design standards and the
+charter. They bind Claude exactly as before; this file adds what is specific to Claude.
 
-Before planning, implementing, reviewing or declaring a milestone complete, read the
-[approved Learners Product and Educational Standards Charter](https://github.com/morras619-cyber/Learners/blob/learners-product-standards/docs/standards/learners-product-standards.md).
-The canonical document lives on the `learners-product-standards` branch; in a Git checkout,
-fetch that branch and read `docs/standards/learners-product-standards.md` there. Use the current
-founder-approved version, not an unapproved revision. Do not rely on memory or a summary.
-The charter supplements existing educational standards, project status and founder decisions.
-Flag any conflict. Approval of the charter is not approval of individual features, content,
-expenses, experimental activation, merges or deployment. Follow the charter's evidence,
-release gates and Definition of Done, and record any outstanding limitations.
+## Working with the founder
 
-CAPS-aligned learning app for South African learners, Grades 1-7. Parents pay and
-monitor; children practise. Solo founder, not a developer: explain decisions in plain
-language, keep code simple and conventional, never leave the app half-working.
-
-## Core principle (founder, 8 December 2026)
-
-Read `docs/learners-philosophy.md` before planning any stage. Learners works alongside teachers,
-never replaces them: it gives each child patient, adaptive, individual teaching, keeps trying a
-genuinely different way until the child understands independently, says "we don't know yet" when
-the evidence is thin, and calls in a parent or teacher when it cannot help enough. The benchmark
-is measurable learning, not how sophisticated the app looks.
+Solo founder, not a developer: explain decisions in plain language, keep code simple and
+conventional, never leave the app half-working. Use they/them for the founder. Bring the exact
+decision needed, once; do not ask again for ordinary implementation choices already covered.
 
 ## Project status
 
 Read `PROJECT_STATUS.md` at the start of every session: what is authoritative, what is
-experimental (never activate it without approval), protected baselines, and open decisions.
+experimental (never activate it without approval), protected baselines, and open decisions. The
+founder's view is `docs/founder/dashboard.md`; record every new founder decision in
+`docs/decisions/register.md`.
+
+## Current priority (founder, 18 December 2026)
+
+One guided Grade 6 fractions experience behind one Home button, reusing the existing Brain (no
+competing learner profile, evidence system or engine). Frozen: STB expansion, new games, new
+illustrations, advanced Homework Helper, unnecessary redesigns. Deterministic rules are not
+machine learning; no unvalidated predictions, no paid runtime AI; simulations are never proof
+of learning. Plan: `docs/specs/stage-49-learning-brain.md` section 21. The founder's priorities
+of 22 December 2026 are in `PROJECT_STATUS.md`; whether they replace this freeze list is open
+(decision register FD-0022): until the founder says so, ask before unfreezing anything.
 
 ## Specialist agents
 
@@ -48,72 +47,42 @@ Sixteen development-time agents live in `.claude/agents/` (founder, 9 December 2
 
 ## How we work
 
-- Build in **stages** (see README "Build stages"). Finish a stage, run all checks, report,
-  then **stop for approval**. Do not skip ahead.
+- Build in **stages** (the list is in `docs/archive/readme-history-2026-12-22.md`, "Build
+  stages"). Finish a stage, run all checks, report, then **stop for approval**. Do not skip
+  ahead.
 - End of each stage report: what was built, which tests ran and passed, what was uncertain,
   what to check by hand.
 - A failing test is fixed before moving on. Never skip or disable a test to get green.
-- `npm run ci` must pass before saying a stage is done.
+- `npm run ci` must pass before saying a stage is done. A successful **full** GitHub CI run on the
+  same commit counts the same as a local `npm run ci` (founder, 17 December 2026): the `CI`
+  workflow at level `full` with `ci-result` green. A light (documents-only) or skipped run does not
+  count. Database-version, migration and recovery rehearsals still run where their checklist says.
 
-## Stack
+## Verification levels (founder efficiency directive, 18 December 2026)
 
-Next.js (App Router, `src/`), TypeScript strict, Tailwind, PostgreSQL via Docker Compose,
-Prisma migrations, Zod for every input, Vitest (unit, `*.test.ts` next to the code),
-Playwright (e2e, `e2e/`). Read Next.js docs in `node_modules/next/dist/docs/` before using
-an API; this Next.js version differs from older ones (e.g. `proxy.ts` replaces middleware).
+Release-candidate deadline 31 December 2026. Verify by risk; when unsure, use the higher level.
 
-## Configuration
+- **Level 1, rapid:** graphics, layout, wording, single assets, preview configuration, docs.
+  Targeted checks plus the protected-boundary checks that apply (`scripts/build/*.test.ts`,
+  frozen and marking locks). No full database or browser suite for unrelated changes.
+- **Level 2, feature:** new components, feature improvements, Smart Teaching Board question
+  families, mobile and website integration, new teaching. Run the unit, integration, database and
+  platform tests the change actually touches.
+- **Level 3, full:** milestones, shared architecture, sign-in and authorisation, database and
+  schema, marking, mastery and learner evidence, curriculum imports, release candidates, promotion
+  into integration or main. The complete suite: full GitHub CI (`ci-result` green at level full).
+- Never run the full suite locally and then again on GitHub: one green full GitHub CI run on the
+  exact commit is enough. A light or Level 1 check never satisfies a full or release gate.
+- Don't block on GitHub Actions. Report the commit, checks done, checks outstanding, workflow
+  links and known failures, then carry on with safe work. Never call something verified before its
+  required checks have passed.
+- Founder preview requests come first: once the temporary environment passes its startup,
+  connection and safety checks, send the link straight away, marked development-only while other
+  checks are pending. Pending checks never authorise a deployment.
+- Batch related changes into one coherent push; don't rebuild unrelated parts.
 
-- Read settings only through `getConfig()` in `src/lib/config.ts`, never `process.env`.
-- Secrets only in env vars. `.env.example` documents every variable; `.env` is never committed.
-- `ALLOW_DRAFT_CONTENT`: true locally, defaults to false in production; the server refuses to
-  start in production with it true unless `ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND=yes`.
+## Research handovers
 
-## Curriculum content rules (non-negotiable)
-
-- **Never invent CAPS requirements.** Curriculum lives in the database, not in code.
-- Every topic/objective has a source reference: document name, version/year, page.
-- Status lifecycle: `draft` -> `in_review` -> `approved` -> `retired`. Everything starts `draft`.
-- Imports never reword objectives. Keep ATP page numbers.
-- Curriculum is versioned (e.g. "2026 ATP"); new versions import without code changes.
-- Any screen showing non-approved content shows `<PrototypeBanner />`
-  ("Prototype - content not yet teacher-reviewed").
-- Arithmetic questions come from templates where code computes the answer.
-- Where 2012 CAPS and 2026 ATP disagree (e.g. term placement), **flag it to the founder**.
-
-## Children's data and POPIA
-
-- Children have no email/password. Child profile = nickname, grade, avatar, PIN. Nothing else.
-  No surname, photo, ID, address, school, phone, or free-text fields for children.
-- Every stored field is listed with its purpose in `docs/data-inventory.md`. Update it with
-  every schema change.
-- Consent is recorded (who, when, notice version, which child) and can be withdrawn.
-- Parents can export and delete a child's data; delete really removes or anonymises.
-- No third-party analytics, trackers, external fonts or scripts. No public profiles,
-  leaderboards or child-to-child messaging.
-- Sensitive events go to `audit_log` (login, consent, export/delete, PIN reset, admin edits).
-- **Authorization is checked on the server for every query.** Scope every learner-data query
-  by the signed-in parent's family. Add a test that tries to read another family's data.
-- Never write our own password hashing or session crypto: use the auth library (argon2/bcrypt).
-- Mastery: never flag a child "struggling" from one session.
-- Rewards: XP only, small daily cap, cosmetic only. No purchasable currency, loot boxes, or
-  loss-based streaks.
-
-## South Africa first
-
-- Real users are South African. Before any real family data exists, the live app and database
-  must run on South African hosting. Until then only made-up data may be used on hosted links.
-- Keep the code portable: plain PostgreSQL and standard Next.js, no provider-only features.
-- Keep pages light: many families pay for mobile data.
-
-## Flag, don't decide
-
-Uncertain CAPS wording or pacing; anything needing a lawyer (consent, retention, children's
-privacy); any cost (hosting, email, paid services - prefer free tiers in development).
-
-## UI
-
-Mobile-first. Child screens: large touch targets (min 48px), big text, minimal reading.
-Font: Nunito Sans, stored in the project and served by our own server (founder decision,
-Stage 24; `src/app/fonts/`), with system fonts as fallback. Never load fonts from other sites.
-Brand colours and look: `docs/design/visual-direction.md`.
+The founder specifically requested that Claude see the WVLL research handover
+(`docs/specs/wraggies-virtual-learning-laboratory.md`) after usage limits reset. The rules for
+that work are in `AGENTS.md`, "Standards that apply to specific work".

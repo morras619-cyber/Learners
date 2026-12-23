@@ -14,7 +14,12 @@
  * child, and changes no conclusion.
  */
 import { getConfig, type AppConfig } from "@/lib/config";
-import { answerIndependence, understandSkill, type SkillHistory } from "../brain";
+import {
+  afterTeachingFlags,
+  answerIndependence,
+  understandSkill,
+  type SkillHistory,
+} from "../brain";
 import { mayRun } from "./capabilities";
 import { checkImprovement, learningOutcomes, type ImprovementCheck } from "./outcomes";
 import { PATTERN_RULES, readPattern, type ErrorPattern, type SkillAnswer } from "./patterns";
@@ -39,9 +44,13 @@ const DAY_MS = 24 * 3600_000;
 
 /** The child's own work, as the pattern reader reads it (same filter as the simulation). */
 function patternAnswers(h: SkillHistory, familiar: readonly boolean[], now: Date): SkillAnswer[] {
+  // MIF1.2: the same "after teaching" flags as the Brain, but only the child's own answers:
+  // the Brain's patterns also read answers straight after teaching, so after a same-day lesson
+  // the two can differ (and outcomes.ts, behaviour-locked, still reads the earlier rule).
+  const taught = afterTeachingFlags(h.answers, h);
   const own = h.answers
-    .map((a, i) => ({ a, f: familiar[i] ?? false }))
-    .filter(({ a, f }) => a.at <= now && answerIndependence(a, f).independent)
+    .map((a, i) => ({ a, f: familiar[i] ?? false, t: taught[i] }))
+    .filter(({ a, f, t }) => a.at <= now && answerIndependence(a, f, t).independent)
     .map(({ a }) => a);
   const first = own.length ? Math.min(...own.map((a) => a.at.getTime())) : 0;
   return own.map((a) => ({

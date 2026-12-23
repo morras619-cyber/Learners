@@ -35,7 +35,9 @@ import { RETIRED_FORMS } from "@/diagnosis/retired-forms";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.json";
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
-import { ENGINE_RULES } from "@/learning/engine/rules";
+import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
+import { ENGINE_RULES_V45 } from "@/learning/engine/same-day-rules";
+import type { Purpose } from "@/learning/engine/types";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { messagesFor } from "@/i18n";
 import {
@@ -150,20 +152,147 @@ function skillKinds(skillKey: string): CheckKinds {
 
 const G6_SKILLS = new Set(diagnostics.skills.map((s) => s.code).filter(isG6));
 
+/**
+ * Why a general skill-gap journey (decision 268: a demonstrated gap, no confirmed mix-up) cannot
+ * start for a skill, or null. The same needs as a mix-up's journey: a check kind, a Grade 6 story
+ * kind, and at least minForms question forms, from the skill's own kinds (g6-pool-3).
+ */
+export function skillGapBlocked(skillKey: string): string | null {
+  const k = gapKinds(skillKey);
+  if (!k.kinds.length) return `No Grade 6 check question for ${skillKey} yet.`;
+  if (!k.application.length) return `No Grade 6 story question for ${skillKey} yet.`;
+  const forms = new Set([...k.kinds, ...k.application].map((x) => x.form)).size;
+  if (forms < ENGINE_RULES.verify.minForms)
+    return `Only ${forms} question form for ${skillKey}: "can do it alone" needs ${ENGINE_RULES.verify.minForms}.`;
+  return null;
+}
+
+/**
+ * v4.4: the earlier skill to step back to: `prefer` (the weakest earlier skill the check-up
+ * shows below the threshold) when it is linked to this skill and has questions; otherwise the
+ * first linked earlier skill with questions.
+ */
+export function earlierSkillOf(skillKey: string, prefer?: string | null): string | null {
+  const skill = diagnostics.skills.find((s) => s.code === skillKey);
+  const linked = (skill?.earlier ?? []).filter((e) => skillKinds(e).kinds.length);
+  if (prefer && linked.includes(prefer)) return prefer;
+  return linked[0] ?? null;
+}
+
+/**
+ * v4.4: questions TAGGED for the transfer check (decisions 270 and 273: "genuinely unfamiliar in
+ * its mathematical application, not simply a different question ID"). DRAFT, for teacher
+ * review: each kind applies the skill in a different situation or representation from the
+ * skill's teaching and check questions, with the reason. Skill-gap journeys never teach or check
+ * with them (gapKinds), and a mix-up journey uses one only if its own questions never do. A
+ * skill with none has no transfer check yet ("not available yet", never "shown").
+ */
+export const TRANSFER_TAGS: Readonly<Record<string, readonly { form: string; note: string }[]>> = {
+  "FR6-COMPARE": [
+    {
+      form: "order-fractions",
+      note: "putting several fractions in order: comparing applied to a whole set, not one pair",
+    },
+  ],
+  "FR6-EQUIV": [
+    {
+      form: "equiv-same-amount",
+      note: "recognising the same amount in a situation, rather than making an equal fraction",
+    },
+  ],
+  "FR6-ADDSUB": [
+    // Not "difference-story": add-story already asks subtraction stories, so it is the same
+    // mathematics, not a new application (review, 22 Dec 2026).
+    {
+      form: "add-estimate",
+      note: "judging the size of a sum without working it out (reasoning, not the procedure)",
+    },
+  ],
+  "FR6-MIXED": [
+    { form: "mixed-compare", note: "comparing mixed numbers, rather than adding or subtracting" },
+  ],
+  "FR6-OF": [
+    { form: "of-compare", note: "comparing two fractions of amounts, rather than finding one" },
+  ],
+};
+const tagged = (skillKey: string) => new Set((TRANSFER_TAGS[skillKey] ?? []).map((t) => t.form));
+
+/** v4.4: a skill-gap journey's teaching and check kinds: the skill's own, minus the transfer
+ * tags (so the transfer check is always unfamiliar). */
+export function gapKinds(skillKey: string): CheckKinds {
+  const k = skillKinds(skillKey);
+  const t = tagged(skillKey);
+  return {
+    ...k,
+    kinds: k.kinds.filter((x) => !t.has(x.form)),
+    application: k.application.filter((x) => !t.has(x.form)),
+  };
+}
+
+/** v4.4: the transfer check's kinds: the skill's transfer-tagged kinds that this journey's own
+ * teaching and checks never use. None: "not available yet". */
+export function transferKinds(skillKey: string, code: string | null): CheckKinds {
+  const base = code ? mixUpKinds(code) : gapKinds(skillKey);
+  const used = new Set([...base.kinds, ...base.application].map((k) => k.form));
+  const t = tagged(skillKey);
+  const kinds = skillKinds(skillKey).kinds.filter(
+    (k) => t.has(k.form) && !used.has(k.form) && !(k.form in LEFT_OUT),
+  );
+  return { kinds, weakOnly: false, application: [] };
+}
+
+/** The kinds for one request: the purpose decides (earlier skill, transfer), then the basis. */
+function poolFor(
+  skill: string | undefined,
+  code: string | null,
+  purpose: Purpose,
+  stepBackSkill: string | null | undefined,
+): CheckKinds | undefined {
+  if (purpose === "earlier-check") {
+    if (!stepBackSkill) throw new Error("an earlier-skill question needs the earlier skill");
+    return skillKinds(stepBackSkill);
+  }
+  if (purpose === "transfer") {
+    if (!skill) throw new Error("a transfer question needs the journey's skill");
+    return transferKinds(skill, code);
+  }
+  if (code === null) {
+    if (!skill) throw new Error("a skill-gap question needs the journey's skill");
+    return gapKinds(skill);
+  }
+  return undefined; // the mix-up's own kinds (unchanged)
+}
+
+// The live check-up already identifies the mix-up, so the engine asks no entry questions.
+const RULES_V43 = { ...ENGINE_RULES, entryQuestions: 0 };
+const RULES_V44 = { ...ENGINE_RULES_V44, entryQuestions: 0 };
+const RULES_V45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
+
 export const grade6Fractions: SubjectPack = {
   key: "grade6-fractions",
   label: "Grade 6 common fractions (DRAFT skills, for teacher review)",
   grades: [6],
   poolVersion: POOL_VERSION,
-  // The live check-up already identifies the mix-up, so the engine asks no entry questions.
-  rules: { ...ENGINE_RULES, entryQuestions: 0 },
+  rules: RULES_V43,
+  draftRules: RULES_V44,
+  sameDayRules: RULES_V45,
+  ruleVersions: [RULES_V43, RULES_V44, RULES_V45],
+  earlierSkill: earlierSkillOf,
   covers: (skillKey) => G6_SKILLS.has(skillKey),
-  checkKinds: (skillKey, code) => (code ? mixUpKinds(code) : skillKinds(skillKey)),
+  checkKinds: (skillKey, code) => (code ? mixUpKinds(code) : gapKinds(skillKey)),
+  transferKinds,
   blocked: (skillKey, code) => {
     if (!G6_SKILLS.has(skillKey)) return `${skillKey} is not a Grade 6 fractions skill.`;
-    return mixUpBlocked(code);
+    return code === null ? skillGapBlocked(skillKey) : mixUpBlocked(code);
   },
-  choose: ({ language, ...rest }) => chooseQuestion({ ...rest, messages: messagesFor(language) }),
-  seenKey,
+  choose: ({ language, skill, stepBackSkill, ...rest }) =>
+    chooseQuestion({
+      ...rest,
+      pool: poolFor(skill, rest.code, rest.request.purpose, stepBackSkill),
+      messages: messagesFor(language),
+    }),
+  // Looked up when called: the questions module imports this one, so a copied value could be
+  // missing if the decimals pack loads first.
+  seenKey: (prompt, answer) => seenKey(prompt, answer),
   answer: (q, raw) => engineAnswer(q as ChosenQuestion, raw),
 };

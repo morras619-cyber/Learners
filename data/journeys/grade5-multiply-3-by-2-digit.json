@@ -1,0 +1,782 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade5-multiply-3-by-2-digit",
+    "label": "Grade 5 multiplying 3-digit by 2-digit numbers, skill gaps only (DRAFT, for teacher review)",
+    "grades": [5],
+    "poolVersion": "j5-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G5-T1-05",
+  "source": {
+    "document": "2026 Annual Teaching Plans: English Mathematics: Grade 5",
+    "year": "2026 ATP",
+    "file": "docs/sources/2026_ATP_Mathematics_Grade_5.pdf",
+    "labelNote": "The 2026 ATP itself (DBE Circular S19 of 2025, p.2); the curriculum version label is '2026 ATP'."
+  },
+  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 5 Term 1 'Whole numbers: multiplication' (2026 ATP Grade 5, Term 1, p.1: 'Multiplication of at least whole 3-digit by 2-digit numbers'; 'Use any two techniques to perform and check written and mental calculations'), with Grade 4 Term 1 multiplication of a 2-digit by a 1-digit number (2026 ATP Grade 4, p.1) as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. The biggest product is 999 × 99 = 98 901. No question points to a mix-up (decision 268). The earlier skill (2-digit multiplication, Grade 4) has its own lessons A and B, so the journey can step back to it. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "skills": [
+    {
+      "code": "MUL5-3BY2",
+      "kind": "target",
+      "gradeLabel": "Grade 5",
+      "name": "Multiplying a 3-digit by a 2-digit number",
+      "description": "Multiplies a 3-digit number by a 2-digit number (234 × 12) by breaking one of the numbers into place-value parts, and solves problems with multiplication.",
+      "childName": "Multiply big numbers",
+      "childNameAf": "Vermenigvuldig groot getalle",
+      "objectiveCodes": ["G5-T1-05-01", "G5-T1-05-02", "G5-T1-05-05"],
+      "earlier": ["MUL4-2BY1"],
+      "learnAfter": [],
+      "workOnNext": "Multiplying 3-digit by 2-digit numbers: break one number into parts. 234 × 12 = 234 × 10 + 234 × 2 = 2 340 + 468 = 2 808.",
+      "tryTogether": "Take a price from a shop slip (for example R234) and a number of items (12). Work out the cost as 10 items plus 2 items, then check another way.",
+      "source": {
+        "page": 1,
+        "quote": "Multiplication of at least whole 3-digit by 2-digit numbers"
+      },
+      "range": {
+        "max": 98901,
+        "basis": "2026 ATP Grade 5 Term 1 p.1: 'Multiplication of at least whole 3-digit by 2-digit numbers': the biggest product is 999 × 99 = 98 901."
+      },
+      "transfer": []
+    },
+    {
+      "code": "MUL4-2BY1",
+      "kind": "earlier",
+      "gradeLabel": "Grade 4 (multiplication, Term 1)",
+      "name": "Multiplying 2-digit numbers",
+      "description": "Knows the multiplication facts to 10 × 10, multiplies a 2-digit number by a 1-digit or 2-digit number (34 × 6, 34 × 26) by breaking it into tens and ones, and uses the distributive property.",
+      "childName": "Times tables and 2-digit numbers",
+      "childNameAf": "Maaltafels en 2-syfergetalle",
+      "objectiveCodes": ["G4-T1-05-02", "G4-T1-05-01", "G4-T1-05-03", "G4-T1-05-05", "G4-T1-02-03"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Multiplying a 2-digit number by a 1-digit number: 34 × 6 = 30 × 6 + 4 × 6 = 180 + 24 = 204.",
+      "tryTogether": "Count egg boxes or packs at home: 6 packs of 34. Work it out as 6 packs of 30 and 6 packs of 4.",
+      "source": {
+        "page": 1,
+        "quote": "Multiplication of at least a two-digit number by a one-digit number",
+        "document": "2026 Annual Teaching Plans: English Mathematics: Grade 4"
+      },
+      "range": {
+        "max": 9801,
+        "basis": "2026 ATP Grade 4 Term 1 p.1: 'Multiplication of at least a two-digit number by a one-digit number' and 'of at least a whole two-digit number by two-digit numbers' (99 × 99 = 9 801)."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g5-mult",
+      "skill": "MUL5-3BY2",
+      "category": "procedural",
+      "objectiveCode": "G5-T1-05-01",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 100,
+          "max": 999
+        },
+        "b": {
+          "min": 10,
+          "max": 99
+        }
+      },
+      "hint": {
+        "en": "Break the 2-digit number into tens and ones.",
+        "af": "Breek die 2-syfergetal op in tiene en ene."
+      },
+      "worked": "break-second"
+    },
+    {
+      "id": "j-g5-mult-2by2",
+      "skill": "MUL4-2BY1",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-03",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 10,
+          "max": 99
+        },
+        "b": {
+          "min": 10,
+          "max": 99
+        }
+      },
+      "hint": {
+        "en": "Break one number into tens and ones.",
+        "af": "Breek een getal op in tiene en ene."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g5-story",
+      "skill": "MUL5-3BY2",
+      "category": "application",
+      "objectiveCode": "G5-T1-05-05",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 99999,
+        "factorMax": 100
+      },
+      "hint": {
+        "en": "How many groups, and how many in each?",
+        "af": "Hoeveel groepe, en hoeveel in elkeen?"
+      },
+      "only": "two-digit-factors",
+      "use": "recheck",
+      "beyondLink": "Grade 5 problems with two numbers of 10 to 100 (products to 9 900); the question-template file's sample for this objective stops at 144."
+    },
+    {
+      "id": "j-g5-props",
+      "skill": "MUL4-2BY1",
+      "category": "conceptual",
+      "objectiveCode": "G4-T1-02-03",
+      "use": "recheck",
+      "template": "number-properties",
+      "params": {
+        "laws": ["distributive"],
+        "max": 99
+      },
+      "hint": {
+        "en": "Which one multiplies each part by the same number?",
+        "af": "Watter een vermenigvuldig elke deel met dieselfde getal?"
+      }
+    },
+    {
+      "id": "j-g5-mult-check",
+      "skill": "MUL5-3BY2",
+      "category": "procedural",
+      "objectiveCode": "G5-T1-05-01",
+      "use": "recheck",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 100,
+          "max": 999
+        },
+        "b": {
+          "min": 11,
+          "max": 19
+        }
+      },
+      "hint": {
+        "en": "Break the 2-digit number into tens and ones. Multiply each part, then add.",
+        "af": "Breek die 2-syfergetal op in tiene en ene. Vermenigvuldig elke deel en tel bymekaar."
+      },
+      "worked": "break-second"
+    },
+    {
+      "id": "j-g5-story-money",
+      "skill": "MUL5-3BY2",
+      "category": "application",
+      "objectiveCode": "G5-T1-05-05",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 99999,
+        "factorMax": 100,
+        "money": true
+      },
+      "hint": {
+        "en": "The same amount many times: multiply.",
+        "af": "Dieselfde bedrag baie keer: vermenigvuldig."
+      },
+      "only": "two-digit-factors",
+      "beyondLink": "Grade 5 problems with two numbers of 10 to 100 (products to 9 900); the question-template file's sample for this objective stops at 144."
+    },
+    {
+      "id": "j-g5-mult2by1",
+      "skill": "MUL4-2BY1",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-02",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 10,
+          "max": 99
+        },
+        "b": {
+          "min": 2,
+          "max": 9
+        }
+      },
+      "hint": {
+        "en": "Tens times the number, ones times the number, then add.",
+        "af": "Tiene maal die getal, ene maal die getal, tel dan bymekaar."
+      }
+    },
+    {
+      "id": "j-g5-tables",
+      "skill": "MUL4-2BY1",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-01",
+      "use": "recheck",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Use a fact you know, then add or take away one group.",
+        "af": "Gebruik 'n feit wat jy ken, tel dan een groep by of trek dit af."
+      }
+    },
+    {
+      "id": "j-g5-mult1by1",
+      "skill": "MUL4-2BY1",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-01",
+      "use": "recheck",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 2,
+          "max": 9
+        },
+        "b": {
+          "min": 1,
+          "max": 10
+        }
+      },
+      "hint": {
+        "en": "How many groups? How many in each?",
+        "af": "Hoeveel groepe? Hoeveel in elkeen?"
+      }
+    },
+    {
+      "id": "j-g5-multiples",
+      "skill": "MUL4-2BY1",
+      "category": "conceptual",
+      "objectiveCode": "G4-T1-05-05",
+      "use": "recheck",
+      "template": "multiple-of",
+      "params": {
+        "divisor": {
+          "min": 2,
+          "max": 9
+        },
+        "max": 100
+      },
+      "hint": {
+        "en": "Count in the number asked. Which one do you land on?",
+        "af": "Tel in spronge van die getal. Op watter een kom jy uit?"
+      }
+    }
+  ],
+  "lessonExamples": [
+    "234 × 10",
+    "234 × 2",
+    "2 340 + 468",
+    "234 × 12",
+    "153 × 20",
+    "153 × 4",
+    "3 060 + 612",
+    "153 × 24",
+    "200 × 12",
+    "30 × 12",
+    "4 × 12",
+    "2 400 + 360 + 48",
+    "100 × 24",
+    "50 × 24",
+    "3 × 24",
+    "2 400 + 1 200 + 72",
+    "30 × 6",
+    "4 × 6",
+    "180 + 24",
+    "34 × 6",
+    "34 × 10",
+    "340 − 34",
+    "34 × 9",
+    "250 + 25",
+    "25 × 11",
+    "34 × 10 − 34"
+  ],
+  "lessons": [
+    {
+      "skill": "MUL5-3BY2",
+      "explanation": 1,
+      "representation": "place-value parts of the 2-digit number in a chart",
+      "strategy": "break the 2-digit number into tens and ones, multiply by each part, then add the two answers",
+      "screens": [
+        {
+          "en": "Work out 234 × 12. Break 12 into 10 and 2.",
+          "af": "Bereken 234 × 12. Breek 12 op in 10 en 2.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [234, 12]
+          }
+        },
+        {
+          "en": "234 × 10 = 2 340.",
+          "af": "234 × 10 = 2 340.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [2340]
+          }
+        },
+        {
+          "en": "234 × 2 = 468.",
+          "af": "234 × 2 = 468.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [468]
+          }
+        },
+        {
+          "en": "Add the two parts: 2 340 + 468 = 2 808.",
+          "af": "Tel die twee dele bymekaar: 2 340 + 468 = 2 808.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [2340, 468]
+          }
+        },
+        {
+          "en": "So 234 × 12 = 2 808.",
+          "af": "Dus 234 × 12 = 2 808.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [2808]
+          }
+        },
+        {
+          "en": "Now 153 × 24. Break 24 into 20 and 4.",
+          "af": "Nou 153 × 24. Breek 24 op in 20 en 4.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [153, 24]
+          }
+        },
+        {
+          "en": "153 × 20 = 3 060. 153 × 4 = 612.",
+          "af": "153 × 20 = 3 060. 153 × 4 = 612.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3060, 612]
+          }
+        },
+        {
+          "en": "3 060 + 612 = 3 672. So 153 × 24 = 3 672.",
+          "af": "3 060 + 612 = 3 672. Dus 153 × 24 = 3 672.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [3672]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL5-3BY2",
+      "explanation": 2,
+      "representation": "a table with the 3-digit number split into hundreds, tens and ones",
+      "strategy": "break the 3-digit number into hundreds, tens and ones, multiply each part by the 2-digit number, then add the answers",
+      "screens": [
+        {
+          "en": "Another way: break 234 into 200 + 30 + 4. Work out 200 × 12, 30 × 12 and 4 × 12.",
+          "af": "Nog 'n manier: breek 234 op in 200 + 30 + 4. Bereken 200 × 12, 30 × 12 en 4 × 12.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["200 × 12", null],
+              ["+", "+"],
+              ["30 × 12", null],
+              ["+", "+"],
+              ["4 × 12", null]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["200 × 12", null],
+              ["+", "+"],
+              ["30 × 12", null],
+              ["+", "+"],
+              ["4 × 12", null]
+            ]
+          }
+        },
+        {
+          "en": "200 × 12 = 2 400. 30 × 12 = 360. 4 × 12 = 48.",
+          "af": "200 × 12 = 2 400. 30 × 12 = 360. 4 × 12 = 48.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["200 × 12", "2 400"],
+              ["+", "+"],
+              ["30 × 12", "360"],
+              ["+", "+"],
+              ["4 × 12", "48"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["200 × 12", "2 400"],
+              ["+", "+"],
+              ["30 × 12", "360"],
+              ["+", "+"],
+              ["4 × 12", "48"]
+            ]
+          }
+        },
+        {
+          "en": "Add the answers: 2 400 + 360 + 48 = 2 808. So 234 × 12 = 2 808, as before.",
+          "af": "Tel die antwoorde bymekaar: 2 400 + 360 + 48 = 2 808. Dus 234 × 12 = 2 808, soos tevore.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["200 × 12", "2 400"],
+              ["+", "+"],
+              ["30 × 12", "360"],
+              ["+", "+"],
+              ["4 × 12", "48"],
+              ["=", "="],
+              ["", "2 808"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["200 × 12", "2 400"],
+              ["+", "+"],
+              ["30 × 12", "360"],
+              ["+", "+"],
+              ["4 × 12", "48"],
+              ["=", "="],
+              ["", "2 808"]
+            ]
+          }
+        },
+        {
+          "en": "Now 153 × 24: work out 100 × 24, 50 × 24 and 3 × 24.",
+          "af": "Nou 153 × 24: bereken 100 × 24, 50 × 24 en 3 × 24.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["100 × 24", null],
+              ["+", "+"],
+              ["50 × 24", null],
+              ["+", "+"],
+              ["3 × 24", null]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["100 × 24", null],
+              ["+", "+"],
+              ["50 × 24", null],
+              ["+", "+"],
+              ["3 × 24", null]
+            ]
+          }
+        },
+        {
+          "en": "100 × 24 = 2 400. 50 × 24 = 1 200. 3 × 24 = 72.",
+          "af": "100 × 24 = 2 400. 50 × 24 = 1 200. 3 × 24 = 72.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["100 × 24", "2 400"],
+              ["+", "+"],
+              ["50 × 24", "1 200"],
+              ["+", "+"],
+              ["3 × 24", "72"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["100 × 24", "2 400"],
+              ["+", "+"],
+              ["50 × 24", "1 200"],
+              ["+", "+"],
+              ["3 × 24", "72"]
+            ]
+          }
+        },
+        {
+          "en": "2 400 + 1 200 + 72 = 3 672. So 153 × 24 = 3 672.",
+          "af": "2 400 + 1 200 + 72 = 3 672. Dus 153 × 24 = 3 672.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["100 × 24", "2 400"],
+              ["+", "+"],
+              ["50 × 24", "1 200"],
+              ["+", "+"],
+              ["3 × 24", "72"],
+              ["=", "="],
+              ["", "3 672"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["100 × 24", "2 400"],
+              ["+", "+"],
+              ["50 × 24", "1 200"],
+              ["+", "+"],
+              ["3 × 24", "72"],
+              ["=", "="],
+              ["", "3 672"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL4-2BY1",
+      "explanation": 1,
+      "representation": "place-value parts of the 2-digit number in a chart",
+      "strategy": "break the 2-digit number into tens and ones, multiply each part, then add",
+      "screens": [
+        {
+          "en": "Work out 34 × 6. Break 34 into 30 and 4.",
+          "af": "Bereken 34 × 6. Breek 34 op in 30 en 4.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [34]
+          }
+        },
+        {
+          "en": "30 × 6 = 180.",
+          "af": "30 × 6 = 180.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [180]
+          }
+        },
+        {
+          "en": "4 × 6 = 24.",
+          "af": "4 × 6 = 24.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [24]
+          }
+        },
+        {
+          "en": "Add the parts: 180 + 24 = 204.",
+          "af": "Tel die dele bymekaar: 180 + 24 = 204.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [180, 24]
+          }
+        },
+        {
+          "en": "So 34 × 6 = 204.",
+          "af": "Dus 34 × 6 = 204.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [204]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL4-2BY1",
+      "explanation": 2,
+      "representation": "a table that starts from times 10",
+      "strategy": "multiply by 10 first (a fact you know), then take away or add one more group",
+      "screens": [
+        {
+          "en": "Another way: 34 × 9. 9 is 1 less than 10, so start with 34 × 10.",
+          "af": "Nog 'n manier: 34 × 9. 9 is 1 minder as 10, dus begin met 34 × 10.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", null],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", null],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          }
+        },
+        {
+          "en": "34 × 10 = 340.",
+          "af": "34 × 10 = 340.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"]
+            ]
+          }
+        },
+        {
+          "en": "9 groups is one group less, so take away one 34: 340 − 34 = 306.",
+          "af": "9 groepe is een groep minder, dus trek een 34 af: 340 − 34 = 306.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          }
+        },
+        {
+          "en": "34 × 10 − 34 = 306. So 34 × 9 = 306.",
+          "af": "34 × 10 − 34 = 306. Dus 34 × 9 = 306.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["34 × 10", "340"],
+              ["−", "−"],
+              ["34", "34"],
+              ["=", "="],
+              ["", "306"]
+            ]
+          }
+        },
+        {
+          "en": "For 25 × 11, add one group: 250 + 25 = 275.",
+          "af": "Vir 25 × 11, tel een groep by: 250 + 25 = 275.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          }
+        },
+        {
+          "en": "25 × 10 = 250, so 25 × 11 = 275.",
+          "af": "25 × 10 = 250, dus 25 × 11 = 275.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Answer",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Antwoord",
+            "columns": [
+              ["25 × 10", "250"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "275"]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A breaks the 2-digit number (12 = 10 + 2); lesson B breaks the 3-digit number (234 = 200 + 30 + 4) in a table. Both use the distributive property: different enough, or should B be the column (long multiplication) method once the app has a picture for it (a later graphics item)?",
+    "Story questions (word-problem template, factorMax 100) multiply two numbers up to 100, not always a 3-digit by a 2-digit number. Acceptable as Grade 5 problems?",
+    "First-language reviewer to confirm all Afrikaans (the 2026 ATP for Grade 5 is in English).",
+    "Story questions are filed under 'Multiplication of at least whole 3-digit by 2-digit numbers' (p.1): the question-template file links 'Solve problems' (G5-T1-05-05) to products to 144 only. Right?",
+    "Story questions multiply two numbers of 10 to 100 (the template's limit), not a 3-digit by a 2-digit number: acceptable as Grade 5 problems, or should the story template be extended (review N10)?",
+    "Earlier-skill lessons (2-digit multiplication, added 22 December 2026): A break the 2-digit number into tens and ones (like Grade 5 lesson A), B times 10 and then one group less or more. Is A too close to the Grade 5 lesson A for a child who stepped back?",
+    "The step-back lessons for MUL4-2BY1 use pictures close to the target lessons (review N8): the app's lesson pictures offer few other kinds. Is a child who steps back taught a genuinely different way, or should a teacher suggest one?"
+  ]
+}

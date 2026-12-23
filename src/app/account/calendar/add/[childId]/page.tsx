@@ -12,7 +12,7 @@ import { requireParent } from "@/lib/session";
 import { createEventAction } from "../../actions";
 import { EventForm } from "../../EventForm";
 
-export const metadata: Metadata = { title: "Add to the calendar - Learners" };
+export const metadata: Metadata = { title: "Add to the calendar - Wraggies" };
 
 async function AddEvent({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();

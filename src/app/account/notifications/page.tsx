@@ -16,7 +16,7 @@ import {
   setDeviceNotifyAction,
 } from "./actions";
 
-export const metadata: Metadata = { title: "Notifications - Learners" };
+export const metadata: Metadata = { title: "Notifications - Wraggies" };
 
 const NOTICES: Record<string, { kind: "info" | "error"; text: string }> = {
   saved: { kind: "info", text: "Saved." },
@@ -54,7 +54,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Search> }) {
     <>
       {shown && <Alert kind={shown.kind}>{shown.text}</Alert>}
       <p className="text-base">
-        Learners can send short messages to your phone, free of charge. They never show your
+        Wraggies can send short messages to your phone, free of charge. They never show your
         child&apos;s name or anything you typed, and nothing is sent between 20:00 and 07:00.
       </p>
 
@@ -73,10 +73,10 @@ async function Panel({ searchParams }: { searchParams: Promise<Search> }) {
               turnOff: "Stop notifications on this phone",
               on: "This phone gets notifications.",
               blocked:
-                "Notifications are blocked for Learners on this phone. You can allow them in the browser's settings.",
+                "Notifications are blocked for Wraggies on this phone. You can allow them in the browser's settings.",
               unsupported: "This browser cannot get notifications.",
               iphone:
-                "On an iPhone: open Learners in Safari, tap Share, then 'Add to Home Screen', and open it from there.",
+                "On an iPhone: open Wraggies in Safari, tap Share, then 'Add to Home Screen', and open it from there.",
             }}
           />
         ) : (
@@ -85,7 +85,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Search> }) {
           </p>
         )}
         <p className="text-sm text-zinc-600">
-          On an iPhone, notifications work only after you add Learners to your home screen (in
+          On an iPhone, notifications work only after you add Wraggies to your home screen (in
           Safari: Share, then &apos;Add to Home Screen&apos;).
         </p>
         {settings.phones > 0 && (

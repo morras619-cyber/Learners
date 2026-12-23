@@ -1,20 +1,17 @@
+import { PopPressable as Pressable } from "./PopPressable";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { WRAGGIES } from "./brandTheme";
+import { GoldButton } from "./PremiumUI";
 import React, { useState, useRef, useEffect, useEffectEvent, useMemo } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  Pressable,
-  ScrollView,
-  Image,
-  ImageBackground,
-  StyleSheet,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, Text, TextInput, ScrollView, Image, StyleSheet } from "react-native";
+import PageScene from "./PageScene";
 import * as SecureStore from "expo-secure-store";
 import LiveLearner from "./LiveLearner";
+import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
+const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
 const storage = createDeviceStorage(SecureStore);
 export default function MobileAccess({
   onClose,
@@ -53,7 +50,16 @@ export default function MobileAccess({
     try {
       await fn(api);
     } catch (e) {
-      if (active.current) E(e.message);
+      if (active.current)
+        E(
+          e.message === "network_error" ||
+            e.message === "timeout" ||
+            e.message === "invalid_response" ||
+            e.message === "unexpected_redirect" ||
+            e.message === "request_failed"
+            ? connectionDiagnostic(e)
+            : e.message,
+        );
     } finally {
       running.current = false;
       if (active.current) B(false);
@@ -195,14 +201,13 @@ export default function MobileAccess({
     );
   }
   return (
-    <SafeAreaView style={s.safe}>
-      <ImageBackground source={require("./assets/adventure/landscape.webp")} style={{ flex: 1 }}>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
-          <View style={s.top}>
-            <Image source={buddies.lion} style={s.logo} />
-            <Text style={s.brand}>Learners</Text>
-            <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
-          </View>
+    <PageScene source={require("./assets/adventure/landscape.webp")}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
+        <View style={s.top}>
+          <ActionButton label={lang ? "AF" : "EN"} onPress={() => L(!lang)} disabled={busy} />
+        </View>
+        <View style={s.accountGroup}>
+          <BrandHero />
           <View style={s.card}>
             <Text style={s.title}>{t("Connect your account", "Koppel jou rekening")}</Text>
             {!api ? (
@@ -276,6 +281,7 @@ export default function MobileAccess({
                   disabled={busy || !/^\d{4}$/.test(pin)}
                 />
                 <ActionButton
+                  variant="teal"
                   label={t("Back", "Terug")}
                   onPress={() => {
                     P("");
@@ -294,11 +300,18 @@ export default function MobileAccess({
                         "Verkeerde PIN. Oorblywende pogings: ",
                       ) + error.split(":")[1]
                     : null) ||
+                  (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" &&
+                  /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(
+                    error,
+                  )
+                    ? error
+                    : null) ||
                   t("Could not connect. Please try again.", "Kon nie koppel nie. Probeer weer.")}
               </Text>
             )}
             {onClose && stage !== "profile" && stage !== "pin" && (
               <ActionButton
+                variant="teal"
                 label={t("Connection settings", "Verbindinginstellings")}
                 onPress={onClose}
                 disabled={busy}
@@ -311,43 +324,44 @@ export default function MobileAccess({
               )}
             </Text>
           </View>
-        </ScrollView>
-      </ImageBackground>
-    </SafeAreaView>
+        </View>
+      </ScrollView>
+    </PageScene>
   );
 }
-function ActionButton({ label, onPress, disabled }) {
+function ActionButton({ label, onPress, disabled, variant = "gold" }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={[s.button, disabled && { opacity: 0.5 }]}
-    >
-      <Text style={s.label}>{label}</Text>
-    </Pressable>
+    <GoldButton onPress={onPress} disabled={disabled} variant={variant} useGraphic={false}>
+      <Text style={[s.label, variant === "teal" && { color: "#FFF7E6" }]}>{label}</Text>
+    </GoldButton>
   );
 }
 const s = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#105B56" },
-  content: { padding: 18, gap: 24, width: "100%", maxWidth: 680, alignSelf: "center" },
-  top: { flexDirection: "row", alignItems: "center", gap: 10 },
+  content: { flexGrow: 1, padding: 18, width: "100%", maxWidth: 680, alignSelf: "center" },
+  accountGroup: { flexGrow: 1, justifyContent: "center", gap: 0, paddingVertical: 8 },
+  top: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   logo: { width: 58, height: 64, resizeMode: "contain" },
-  brand: { flex: 1, color: "white", fontSize: 26, fontFamily: "NunitoSans_800ExtraBold" },
   card: { backgroundColor: "#FFF7E6", padding: 20, borderRadius: 24, gap: 16 },
-  title: { fontSize: 25, color: "#193C38", fontFamily: "NunitoSans_800ExtraBold" },
+  title: { fontSize: 25, color: WRAGGIES.ink, fontFamily: DISPLAY_BOLD },
   body: { fontSize: 16, color: "#526D67" },
   input: {
     backgroundColor: "white",
     borderWidth: 1,
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     padding: 15,
     borderRadius: 12,
     fontSize: 20,
-    color: "#193C38",
+    color: WRAGGIES.ink,
   },
-  button: { backgroundColor: "#FFB84D", padding: 14, borderRadius: 14, alignItems: "center" },
-  label: { color: "#193C38", fontSize: 16, fontFamily: "NunitoSans_800ExtraBold" },
+  button: {
+    backgroundColor: WRAGGIES.gold,
+    borderColor: WRAGGIES.teal,
+    borderWidth: 1,
+    padding: 14,
+    borderRadius: 14,
+    alignItems: "center",
+  },
+  label: { color: WRAGGIES.ink, fontSize: 16, fontFamily: DISPLAY_SEMIBOLD },
   child: {
     flexDirection: "row",
     alignItems: "center",

@@ -1,7 +1,16 @@
-import { mascotExpression } from "./mascotAssets";
+import { usePageLayout } from "./PageScene";
+import { Board, BoardLabel, Strip, PrimaryAction } from "./FractionsUI";
+import { WRAGGIES } from "./brandTheme";
+import BuddyPortrait from "./BuddyPortrait";
 import React, { useState } from "react";
-import { View, Text, Pressable, StyleSheet, useWindowDimensions } from "react-native";
-import Mascot from "./Mascot";
+import {
+  ImageBackground,
+  View,
+  Text,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+} from "react-native";
 import FractionExplorer from "./FractionExplorer";
 const { getLesson, visualSupported } = require("./lessonPreview.cjs");
 export default function LessonScreen({ lang, buddy, onClose }) {
@@ -9,6 +18,8 @@ export default function LessonScreen({ lang, buddy, onClose }) {
     [index, I] = useState(0),
     [done, D] = useState(false);
   const { width, fontScale } = useWindowDimensions();
+  const { split, usable } = usePageLayout();
+  const paired = split && usable >= 700;
   const t = (en, af) => (lang ? af : en);
   const lesson = getLesson(lang, method),
     step = lesson.steps[index];
@@ -17,21 +28,58 @@ export default function LessonScreen({ lang, buddy, onClose }) {
     I(0);
     D(false);
   };
-  const button = (label, fn, secondary = false) => (
-    <Pressable accessibilityRole="button" onPress={fn} style={[s.button, secondary && s.secondary]}>
-      <Text style={s.label}>{label}</Text>
-    </Pressable>
-  );
+  const button = (label, fn, secondary = false) =>
+    !secondary ? (
+      <PrimaryAction label={label} onPress={fn} />
+    ) : (
+      <Pressable accessibilityRole="button" onPress={fn} style={[s.button, s.secondary]}>
+        <Text style={s.label}>{label}</Text>
+      </Pressable>
+    );
   return (
-    <View style={s.root}>
-      {button(t("Back to topic", "Terug na onderwerp"), onClose, true)}
-      <View style={s.board}>
-        <Text accessibilityRole="header" style={s.heading}>
-          {t("Fractions that are the same amount", "Breuke wat ewe veel is")}
-        </Text>
-        <Text style={s.white}>{t("Grade 6 • Mathematics", "Graad 6 • Wiskunde")}</Text>
+    <View
+      style={[
+        s.root,
+        paired && { maxWidth: 1050, flexDirection: "row", alignItems: "flex-start", gap: 10 },
+      ]}
+    >
+      <View style={paired && { width: "43%", borderRadius: 20, overflow: "hidden" }}>
+        <View style={s.board}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("Back to topic", "Terug na onderwerp")}
+            onPress={onClose}
+            style={s.back}
+          >
+            <Text style={s.heading}>←</Text>
+          </Pressable>
+          <View style={{ flex: 1 }}>
+            <Text style={s.white}>{t("Grade 6 • Mathematics", "Graad 6 • Wiskunde")}</Text>
+            <Text style={s.heading}>{t("Fractions", "Breuke")}</Text>
+          </View>
+          {!done && (
+            <Text style={s.white}>
+              {t("Step", "Stap")} {index + 1} / {lesson.steps.length}
+            </Text>
+          )}
+        </View>
+        <ImageBackground
+          source={require("./assets/adventure/academy.webp")}
+          imageStyle={{ width: "100%", height: "100%" }}
+          style={s.scene}
+        >
+          <BuddyPortrait
+            buddy={buddy}
+            excited={done}
+            gesture={done ? "happy" : undefined}
+            style={{ width: 102, height: 114 }}
+          />
+          <Text accessibilityRole="header" style={[s.bubble, s.label]}>
+            {t("Fractions that are the same amount", "Breuke wat ewe veel is")}
+          </Text>
+        </ImageBackground>
       </View>
-      <View style={s.panel}>
+      <View style={[s.panel, paired && { flex: 1, minWidth: 0, marginTop: 0 }]}>
         <Text style={s.small}>
           {t(
             "Lesson preview • no progress is recorded",
@@ -45,9 +93,9 @@ export default function LessonScreen({ lang, buddy, onClose }) {
               accessibilityRole="button"
               accessibilityState={{ selected: method === m }}
               onPress={() => change(m)}
-              style={[s.method, method === m && { backgroundColor: "#FFB84D" }]}
+              style={[s.method, method === m && { backgroundColor: WRAGGIES.teal }]}
             >
-              <Text style={s.label}>
+              <Text style={[s.label, method === m && s.white]}>
                 {m === 1
                   ? t("Fraction bars", "Breukstroke")
                   : t("Groups of dots", "Groepe kolletjies")}
@@ -74,9 +122,6 @@ export default function LessonScreen({ lang, buddy, onClose }) {
           </>
         ) : (
           <>
-            <Text style={s.small}>
-              {t("Step", "Stap")} {index + 1} / {lesson.steps.length}
-            </Text>
             <View
               accessibilityRole="progressbar"
               accessibilityValue={{ min: 0, max: lesson.steps.length, now: index + 1 }}
@@ -84,30 +129,8 @@ export default function LessonScreen({ lang, buddy, onClose }) {
             >
               <View style={[s.fill, { width: ((index + 1) / lesson.steps.length) * 100 + "%" }]} />
             </View>
-            <View
-              style={{
-                flexDirection: width < 340 || fontScale > 1.3 ? "column" : "row",
-                alignItems: "center",
-                gap: 10,
-              }}
-            >
-              <Mascot
-                source={mascotExpression(buddy, "neutral")}
-                style={{ width: 82, height: 105 }}
-              />
-              <View
-                style={[
-                  s.bubble,
-                  {
-                    flex: width < 340 || fontScale > 1.3 ? 0 : 1,
-                    width: width < 340 || fontScale > 1.3 ? "100%" : undefined,
-                  },
-                ]}
-              >
-                <Text style={s.body}>{step.text}</Text>
-              </View>
-            </View>
             {step.visual && <Visual visual={step.visual} lang={lang} />}
+            <Text style={s.body}>{step.text}</Text>
             {step.visual && (
               <FractionExplorer
                 key={method + ":" + index + ":" + lang}
@@ -140,28 +163,14 @@ function Visual({ visual: v, lang }) {
   return (
     <View style={s.visual}>
       {v.kind === "fractionStrips" ? (
-        v.strips.map((f, i) => (
-          <View
-            key={i}
-            accessible
-            accessibilityLabel={
-              lang
-                ? f.n + " uit " + f.d + " dele ingekleur"
-                : f.n + " of " + f.d + " parts coloured"
-            }
-            style={{ gap: 5 }}
-          >
-            <Text style={s.label}>{f.label || f.n + "/" + f.d}</Text>
-            <View style={s.strip}>
-              {Array.from({ length: f.d }, (_, j) => (
-                <View
-                  key={j}
-                  style={[s.part, { backgroundColor: j < f.n ? "#FFB84D" : "#E5EBE7" }]}
-                />
-              ))}
+        <Board>
+          {v.strips.map((f, i) => (
+            <View key={i} style={{ gap: 5 }}>
+              <Strip parts={f.d} filled={f.n} />
+              <BoardLabel>{f.label || f.n + "/" + f.d}</BoardLabel>
             </View>
-          </View>
-        ))
+          ))}
+        </Board>
       ) : (
         <View
           accessible
@@ -185,19 +194,42 @@ function Visual({ visual: v, lang }) {
   );
 }
 const s = StyleSheet.create({
-  root: { gap: 12, width: "100%", maxWidth: 760, alignSelf: "center" },
-  board: { backgroundColor: "#105B56", padding: 18, borderRadius: 20, gap: 5 },
-  heading: { fontSize: 25, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
+  root: { borderRadius: 20, overflow: "hidden", width: "100%", maxWidth: 760, alignSelf: "center" },
+  scene: { flexDirection: "row", alignItems: "center", gap: 6, padding: 10, paddingBottom: 22 },
+  back: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#28736d",
+  },
+  board: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: WRAGGIES.teal,
+    padding: 12,
+    flexWrap: "wrap",
+    gap: 5,
+  },
+  heading: { fontSize: 21, fontFamily: "NunitoSans_800ExtraBold", color: "white" },
   white: { color: "white", fontSize: 14 },
-  panel: { backgroundColor: "#FFF7E6", borderRadius: 20, padding: 14, gap: 14 },
+  panel: { marginTop: -22, backgroundColor: "#FFF7E6", borderRadius: 24, padding: 14, gap: 14 },
   small: { fontSize: 13, color: "#526D67" },
-  title: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: "#193C38" },
-  body: { fontSize: 17, lineHeight: 25, color: "#193C38", fontFamily: "NunitoSans_400Regular" },
-  bubble: { backgroundColor: "#FFE9BD", borderRadius: 18, padding: 14 },
+  title: { fontSize: 23, fontFamily: "NunitoSans_800ExtraBold", color: WRAGGIES.ink },
+  body: { fontSize: 17, lineHeight: 25, color: WRAGGIES.ink, fontFamily: "NunitoSans_400Regular" },
+  bubble: {
+    flex: 1,
+    backgroundColor: "#fffdf6",
+    borderBottomWidth: 4,
+    borderColor: "#dfc594",
+    borderRadius: 18,
+    padding: 14,
+  },
   label: {
     fontSize: 16,
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     textAlign: "center",
   },
   method: {
@@ -213,13 +245,11 @@ const s = StyleSheet.create({
     justifyContent: "center",
     padding: 14,
     borderRadius: 14,
-    backgroundColor: "#FFB84D",
+    backgroundColor: WRAGGIES.gold,
   },
   secondary: { backgroundColor: "#E4F1E8" },
   track: { height: 9, backgroundColor: "#DCE7E0", borderRadius: 9, overflow: "hidden" },
-  fill: { height: 9, backgroundColor: "#105B56" },
-  visual: { backgroundColor: "white", borderRadius: 16, padding: 16, gap: 14 },
-  strip: { flexDirection: "row", height: 42, gap: 2 },
-  part: { flex: 1, borderWidth: 1, borderColor: "#A4B6AC", borderRadius: 3 },
-  dot: { width: 24, height: 24, borderRadius: 12, backgroundColor: "#105B56" },
+  fill: { height: 9, backgroundColor: WRAGGIES.teal },
+  visual: { gap: 14 },
+  dot: { width: 24, height: 24, borderRadius: 12, backgroundColor: WRAGGIES.teal },
 });

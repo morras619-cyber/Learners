@@ -5,7 +5,7 @@ import { Page } from "@/components/ui";
 import { requireAdminRole } from "@/lib/session";
 import { TwoStepSetup } from "./TwoStepSetup";
 
-export const metadata: Metadata = { title: "Set up two-step login - Learners" };
+export const metadata: Metadata = { title: "Set up two-step login - Wraggies" };
 
 async function Setup() {
   const admin = await requireAdminRole();

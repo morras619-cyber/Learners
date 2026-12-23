@@ -2958,14 +2958,14 @@ The gap is shown as `___`.
 | Hint                  | What does each picture show?                                       | Wat wys elke prentjie?                                         |
 | Why (after answering) | Lightning bolt: electricity. Flame: catches fire. Skull: poison.   | Weerligstraal: elektrisiteit. Vlam: vat vlam. Doodskop: gif.   |
 
-### LS-G3-T3-01-05-Q3: True or false
+### LS-G3-T3-01-05-Q3v2: True or false
 
-|                       | English                                          | Afrikaans                                                 |
-| --------------------- | ------------------------------------------------ | --------------------------------------------------------- |
-| Question              | Warning signs are often yellow.                  | Waarskuwingstekens is dikwels geel.                       |
-| Answer                | True                                             | Waar                                                      |
-| Hint                  | Bright colours stand out.                        | Helder kleure staan uit.                                  |
-| Why (after answering) | Many warning signs are yellow so we notice them. | Baie waarskuwingstekens is geel sodat ons hulle raaksien. |
+|                       | English                                                                                            | Afrikaans                                                                                                   |
+| --------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question              | Road warning signs are often triangles.                                                            | Padwaarskuwingstekens is dikwels driehoeke.                                                                 |
+| Answer                | True                                                                                               | Waar                                                                                                        |
+| Hint                  | Think of the sign before a sharp bend.                                                             | Dink aan die teken voor 'n skerp draai.                                                                     |
+| Why (after answering) | In South Africa, road warning signs are triangles with a red border. They warn us of danger ahead. | In Suid-Afrika is padwaarskuwingstekens driehoeke met 'n rooi rand. Hulle waarsku ons teen gevaar voor ons. |
 
 ### LS-G3-T3-01-05-Q4: Choose one
 

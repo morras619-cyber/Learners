@@ -20,6 +20,7 @@ import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import {
   answeredResult,
+  boardHelp,
   practiceView,
   startPractice,
   submitAnswer,
@@ -87,6 +88,16 @@ const Help = z
   })
   .strict()
   .refine((h) => h.gaveUp === true || h.answer !== undefined);
+
+const Board = z
+  .object({
+    index: z.number().int().min(0).max(100),
+    /** Quantity ids from the question view, in any order. */
+    marks: z.array(z.string().min(1).max(20)).max(12),
+    /** "Next step" taps for a step that needs nothing new marked. */
+    next: z.number().int().min(0).max(5),
+  })
+  .strict();
 
 type Kind = "topic" | "quick" | "memory" | "mastery" | "puzzles";
 
@@ -372,4 +383,23 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   const example = await tutorExample(getDb(), auth.session.learner.id, sessionId);
   if (!example) return mobileJson({ error: "not_available" }, 404);
   return mobileJson({ version: VERSION, ...example });
+}
+
+/**
+ * POST practice/{sessionId}/board: the Smart Teaching Board's steps for the child's marks.
+ * A step is recorded as help on the server before it is sent (then the answer is supported).
+ */
+export async function mobileBoard(request: Request, ctx: Ctx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const input = Board.safeParse(await mobileBody(request));
+  if (!input.success) return invalid();
+  const result = await boardHelp(getDb(), auth.session.learner.id, { sessionId, ...input.data });
+  if (!result.ok) {
+    if (result.reason === "not_found") return notFound();
+    return mobileJson({ error: result.reason }, result.reason === "stale" ? 409 : 404);
+  }
+  return mobileJson({ version: VERSION, ...withoutOk(result) });
 }

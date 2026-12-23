@@ -4176,28 +4176,28 @@
       "answer": "true"
     },
     {
-      "id": "LS-G1-T2-04-04-Q3",
+      "id": "LS-G1-T2-04-04-Q3v2",
       "objective": "LS-G1-T2-04-04",
       "format": "choose_one",
       "en": {
-        "prompt": "How do we make water safe?",
+        "prompt": "How is water made safe?",
         "options": {
-          "a": "Boil it",
+          "a": "A grown-up boils it",
           "b": "Add sand",
           "c": "Add mud"
         },
-        "hint": "Heat kills germs.",
-        "why": "Boiling water kills germs and makes it safe."
+        "hint": "Heat kills germs. Boiling water is very hot.",
+        "why": "A grown-up boils the water to kill germs. Children do not boil water."
       },
       "af": {
-        "prompt": "Hoe maak ons water veilig?",
+        "prompt": "Hoe word water veilig gemaak?",
         "options": {
-          "a": "Kook dit",
+          "a": "'n Grootmens kook dit",
           "b": "Gooi sand in",
           "c": "Gooi modder in"
         },
-        "hint": "Hitte maak kieme dood.",
-        "why": "Om water te kook, maak kieme dood en maak dit veilig."
+        "hint": "Hitte maak kieme dood. Kookwater is baie warm.",
+        "why": "'n Grootmens kook die water om kieme dood te maak. Kinders kook nie water nie."
       },
       "answer": "a"
     },
@@ -4232,28 +4232,28 @@
       }
     },
     {
-      "id": "LS-G1-T2-04-04-Q5",
+      "id": "LS-G1-T2-04-04-Q5v2",
       "objective": "LS-G1-T2-04-04",
       "format": "order",
       "en": {
         "prompt": "Order the steps for safe water.",
         "options": {
-          "b": "Boil the water",
-          "c": "Let it cool",
-          "a": "Drink it"
+          "b": "A grown-up boils the water",
+          "c": "It cools down",
+          "a": "We drink it"
         },
-        "hint": "Hot water can burn us.",
-        "why": "We boil the water, let it cool, then drink it."
+        "hint": "A grown-up does the hot part.",
+        "why": "A grown-up boils the water. It cools down. Then we drink it."
       },
       "af": {
         "prompt": "Rangskik die stappe vir veilige drinkwater.",
         "options": {
-          "b": "Kook die water",
-          "c": "Laat dit afkoel",
-          "a": "Drink dit"
+          "b": "'n Grootmens kook die water",
+          "c": "Dit koel af",
+          "a": "Ons drink dit"
         },
-        "hint": "Warm water kan ons brand.",
-        "why": "Ons kook die water, laat dit afkoel en drink dit dan."
+        "hint": "'n Grootmens doen die warm deel.",
+        "why": "'n Grootmens kook die water. Dit koel af. Dan drink ons dit."
       },
       "answer": ["b", "c", "a"]
     },
@@ -10766,28 +10766,28 @@
       "answer": "true"
     },
     {
-      "id": "LS-G1-T4-03-04-Q3",
+      "id": "LS-G1-T4-03-04-Q3v2",
       "objective": "LS-G1-T4-03-04",
       "format": "choose_one",
       "en": {
         "prompt": "The water looks dirty. We...",
         "options": {
-          "a": "boil it first",
+          "a": "do not drink it, and tell a grown-up",
           "b": "drink it fast",
           "c": "add sugar"
         },
-        "hint": "Heat kills germs.",
-        "why": "We boil water first to make it safe."
+        "hint": "Dirty water can make us sick.",
+        "why": "Dirty water can have germs. We do not drink it. We tell a grown-up."
       },
       "af": {
         "prompt": "Die water lyk vuil. Ons...",
         "options": {
-          "a": "kook dit eers",
+          "a": "drink dit nie, en sê vir 'n grootmens",
           "b": "drink dit vinnig",
           "c": "gooi suiker in"
         },
-        "hint": "Hitte maak kieme dood.",
-        "why": "Ons kook water eers om dit veilig te maak."
+        "hint": "Vuil water kan ons siek maak.",
+        "why": "Vuil water kan kieme hê. Ons drink dit nie. Ons sê vir 'n grootmens."
       },
       "answer": "a"
     },
@@ -12898,5 +12898,22 @@
       "en": "Thinks something is a star because it is in the sky or comes out at night, not because it burns and gives light like the sun.",
       "af": "Dink iets is 'n ster omdat dit in die lug is of snags uitkom, en nie omdat dit brand en lig gee soos die son nie."
     }
-  }
+  },
+  "superseded": [
+    {
+      "id": "LS-G1-T4-03-04-Q3",
+      "by": "LS-G1-T4-03-04-Q3v2",
+      "why": "Child safety (audit CA3j-02): the key 'boil it first' taught a Grade 1 child to boil dirty water; the key is now 'do not drink it, and tell a grown-up'."
+    },
+    {
+      "id": "LS-G1-T2-04-04-Q3",
+      "by": "LS-G1-T2-04-04-Q3v2",
+      "why": "Child safety (audit CA3j-02): the key 'Boil it' told a Grade 1 child to boil water; CAPS p.31 'Making water safe to drink' is kept, and the key is now 'A grown-up boils it'."
+    },
+    {
+      "id": "LS-G1-T2-04-04-Q5",
+      "by": "LS-G1-T2-04-04-Q5v2",
+      "why": "Child safety (audit CA3j-02): the steps had a Grade 1 child boil the water; CAPS p.31 'Making water safe to drink' is kept, and a grown-up now boils it."
+    }
+  ]
 }

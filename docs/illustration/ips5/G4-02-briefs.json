@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "batchId": "G4-02",
+  "stage": "Grades 4–7 banner program",
+  "sourceSnapshot": "824dcd7fd8c015c2632dd8364784ff1f2b1af7bc",
+  "sourceBankGitBlobShas": {
+    "data/questions/afrhl/grade4.json": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+    "data/questions/afrfal/grade4.json": "6e7bd491c40e0ddc445e60b100f134b7a52e39e8",
+    "data/questions/enghl/grade4.json": "74201465d377ea8169cf784307e493da7ec6aaa2",
+    "data/questions/engfal/grade4.json": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad"
+  },
+  "approvalStatus": "pending-art-review",
+  "artDirection": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.",
+  "delivery": {
+    "width": 1440,
+    "height": 720,
+    "codec": "WEBP",
+    "maxBytes": 153600,
+    "ratio": "2:1",
+    "opaque": true
+  },
+  "entries": [
+    {
+      "priority": 1,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t4-verhaal",
+      "language": "af",
+      "title": "Die verlore sleutel",
+      "text": "Ouma Rosie kon haar huissleutel nêrens kry nie. Sy het in haar handsak gesoek, onder die mat en selfs in die suikerpot.\n\n\"Ek sal help soek,\" het haar kleinseun, Pieter, gesê. Hy het soos 'n speurder rondgeloop met 'n vergrootglas wat hy by die skool gemaak het.\n\nEers het hy in die kombuis gesoek, toe in die tuin. Daar, langs die blombedding, het iets in die son geblink. Dit was die sleutel! Ouma het dit laat val toe sy die rose natgegooi het.\n\n\"Jy is my held,\" het Ouma gesê en vir hom 'n stuk melktert gegee. Pieter het van oor tot oor geglimlag.",
+      "filename": "g4-afrhl-die-verlore-sleutel-v01.webp",
+      "inputFile": "g4-afrhl-die-verlore-sleutel-v01.png",
+      "exactContentSha256": "11d12d21efdc74d48f921ed19ac361b2c0e688adb531b77dd69471d794c8e21b",
+      "questionSetSha256": "d2e0e11a61c1a0a741374b74282ab5823292fc8939bb9daeb151994b6cb65b17",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T4-02-01-Q1",
+          "format": "match",
+          "prompt": "Som die verhaal op met die skryfraam. Pas elke vraag by sy antwoord."
+        },
+        {
+          "id": "AFRHL-G4-T4-02-01-Q2",
+          "format": "choose_one",
+          "prompt": "'Pieter het van oor tot oor geglimlag.' Wat beteken dit?"
+        },
+        {
+          "id": "AFRHL-G4-T4-02-01-Q3",
+          "format": "choose_one",
+          "prompt": "Hoe het die sleutel in die tuin beland?"
+        }
+      ],
+      "scene": "Pieter searches the kitchen with his handmade magnifying glass while Ouma Rosie looks in her handbag nearby; a cozy home interior, a garden visible only indistinctly through the window.",
+      "sourceFacts": ["Pieter", "Ouma Rosie", "magnifying glass", "handbag", "kitchen"],
+      "artisticChoices": [
+        "warm home, age-appropriate child, clothing and character appearances unspecified"
+      ],
+      "exclude": [
+        "visible key",
+        "flowerbed clue",
+        "watering roses",
+        "milk tart reward",
+        "wide celebratory grin"
+      ],
+      "reviewNote": "Keep the discovery, cause of the lost key and ending out of sight.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Pieter searches the kitchen with his handmade magnifying glass while Ouma Rosie looks in her handbag nearby; a cozy home interior, a garden visible only indistinctly through the window.\nRequired context: Pieter; Ouma Rosie; magnifying glass; handbag; kitchen.\nDesign choices: warm home, age-appropriate child, clothing and character appearances unspecified.\nExclude: visible key; flowerbed clue; watering roses; milk tart reward; wide celebratory grin.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 2,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-novelette2",
+      "language": "af",
+      "title": "Uit 'Lara en die nuwe skool' - Hoofstuk 1",
+      "text": "Dit was Maandagoggend, die eerste skooldag van die jaar. Lara het voor die hek van haar nuwe skool gestaan. Haar maag was vol skoenlappers. Sy het niemand hier geken nie, want haar gesin het eers in Desember na die dorp getrek.\n\nIn die klas het sy heel agter gaan sit. Toe die klok vir pouse lui, het sy alleen onder 'n boom gaan sit en haar toebroodjie uitgehaal.\n\n'n Meisie met twee lang vlegsels het nader gestap. \"Hallo, ek is Mieke,\" het sy gesê. \"Ek het gesien jy teken 'n perd agterop jou boek. Ek is ook mal oor perde. Kan ek by jou sit?\"\n\nLara het geglimlag en opgeskuif. Skielik was die skoenlappers weg.",
+      "filename": "g4-afrhl-lara-en-die-nuwe-skool-v01.webp",
+      "inputFile": "g4-afrhl-lara-en-die-nuwe-skool-v01.png",
+      "exactContentSha256": "4541ac8eec58a98c41e321bf8842e26ce52ce82aeb683d9433f5dbc35b0beeee",
+      "questionSetSha256": "2a7d0a6d4b31353e8a81366bc1e2e9ddf9a9e6a109c53fd73a30d6484068723e",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T1-02-02-Q4",
+          "format": "choose_one",
+          "prompt": "Hoe voel Lara toe sy voor die skoolhek staan?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-02-Q5",
+          "format": "match",
+          "prompt": "Gebruik die skryfraam. Pas elke vraag oor die uittreksel by die antwoord."
+        },
+        {
+          "id": "AFRHL-G4-T1-02-02-Q6",
+          "format": "order",
+          "prompt": "Rangskik die hoofgebeure in die volgorde waarin dit in die uittreksel gebeur."
+        },
+        {
+          "id": "AFRHL-G4-T1-02-02-Q7",
+          "format": "best_explanation",
+          "prompt": "Hoekom is die skoenlappers aan die einde weg?"
+        }
+      ],
+      "scene": "Lara stands near the entrance gate of her new school, holding her schoolbag, as other pupils arrive in the background. A restrained, thoughtful expression.",
+      "sourceFacts": ["Lara", "new school gate", "first school day"],
+      "artisticChoices": [
+        "school uniform, school architecture and character appearance unspecified"
+      ],
+      "exclude": [
+        "literal butterflies",
+        "Mieke",
+        "horse drawing",
+        "sandwich under tree",
+        "friendship resolution"
+      ],
+      "reviewNote": "Introduce the new-school setting without showing the later friendship or sequence.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Lara stands near the entrance gate of her new school, holding her schoolbag, as other pupils arrive in the background. A restrained, thoughtful expression.\nRequired context: Lara; new school gate; first school day.\nDesign choices: school uniform, school architecture and character appearance unspecified.\nExclude: literal butterflies; Mieke; horse drawing; sandwich under tree; friendship resolution.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 3,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-kortverhaal2",
+      "language": "af",
+      "title": "Oupa se vlieër",
+      "text": "Oupa Jakob en Ruan het die hele Saterdagoggend in die motorhuis gewerk. Hulle het twee dun latte vasgebind, rooi papier oor die raam gespan en 'n lang stert van lappies gemaak.\n\nDie middag het hulle na die oop veld agter die dorp gestap. Die wind het sterk gewaai. Ruan het gehardloop, en die vlieër het hoër en hoër geklim totdat dit net 'n rooi kolletjie teen die blou lug was.\n\nToe ruk die wind die tou uit Ruan se hande! Die vlieër het oor die veld gedwarrel en in 'n doringboom vasgehaak.\n\nRuan se gesig het betrek. Maar Oupa het net gelag. \"Kom ons haal die leer by die huis,\" het hy gesê. \"'n Goeie vlieër gee nie so maklik op nie, en ons ook nie.\"\n\n'n Halfuur later het die rooi kolletjie weer hoog bo die veld gedans.",
+      "filename": "g4-afrhl-oupa-se-vlieer-v01.webp",
+      "inputFile": "g4-afrhl-oupa-se-vlieer-v01.png",
+      "exactContentSha256": "5ff2fe8f49a06f0f7a31693767b5de5b87a5b89b2d1dec7398870086be72ea61",
+      "questionSetSha256": "2567a2778a780cd2d4b25c99aaac085483ebd144add73e43ef16f67c094e5e8f",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T1-02-03-Q4",
+          "format": "choose_one",
+          "prompt": "'Ruan se gesig het betrek.' Wat beteken 'betrek' hier?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-03-Q5",
+          "format": "choose_one",
+          "prompt": "Wat kan jy uit die storie aflei oor Oupa Jakob?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-03-Q6",
+          "format": "true_false",
+          "prompt": "Die vlieër het in die doringboom beland omdat Ruan die tou self gelos het."
+        },
+        {
+          "id": "AFRHL-G4-T1-02-03-Q7",
+          "format": "choose_one",
+          "prompt": "'... totdat dit net 'n rooi kolletjie teen die blou lug was.' Watter prentjie vorm jy in jou gedagtes?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-03-Q8",
+          "format": "choose_all",
+          "prompt": "Kies AL die dinge wat Oupa en Ruan gebruik het om die vlieër te maak."
+        }
+      ],
+      "scene": "Ruan and Oupa Jakob walking toward an open field outside town, carrying a red kite with a long tail. Frame the kite at ground level; avoid close-up of its construction materials.",
+      "sourceFacts": ["Ruan", "Oupa Jakob", "red kite", "open field outside town"],
+      "artisticChoices": ["rural town setting and clothing unspecified"],
+      "exclude": [
+        "yellow panels",
+        "kite high as a red dot",
+        "thorn tree trapping kite",
+        "ladder",
+        "materials displayed separately",
+        "sad reaction"
+      ],
+      "reviewNote": "Distinct from the AFRFAL Lwazi story; keep the causes, materials and recovery for the text.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Ruan and Oupa Jakob walking toward an open field outside town, carrying a red kite with a long tail. Frame the kite at ground level; avoid close-up of its construction materials.\nRequired context: Ruan; Oupa Jakob; red kite; open field outside town.\nDesign choices: rural town setting and clothing unspecified.\nExclude: yellow panels; kite high as a red dot; thorn tree trapping kite; ladder; materials displayed separately; sad reaction.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 4,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t3-mite",
+      "language": "af",
+      "title": "Hoekom die haas 'n gesplete lip het",
+      "text": "Lank, lank gelede het die Maan vir Haas 'n boodskap gegee. \"Gaan sê vir die diere: net soos ek elke maand weer groot word, sal die reën ook elke jaar weer kom.\"\n\nMaar Haas was haastig. Hy het nie mooi geluister nie. Hy het vir die diere gesê: \"Die Maan sê die reën sal nie weer kom nie.\"\n\nDie diere was bekommerd, en die Maan was baie teleurgesteld. Sy het met haar silwer vinger aan Haas se lip geraak. Toe het sy lip in twee gedeel. Daarom het die haas tot vandag toe 'n gesplete lip.\n\nMoraal: Luister mooi voordat jy praat.",
+      "filename": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.webp",
+      "inputFile": "g4-afrfal-hoekom-die-haas-n-gesplete-lip-het-v01.png",
+      "exactContentSha256": "ffbd7f48a097b6562578ad2f2ae2743a3051e4cb21391af9b05c473ee49a08c1",
+      "questionSetSha256": "b588a944f3dab81abd6ef536cc2a62e17a2dbe1fa250d428d739cecc78cf4d67",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q1",
+          "format": "choose_one",
+          "prompt": "Watter boodskap moes Haas vir die diere gee?"
+        },
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q2",
+          "format": "choose_one",
+          "prompt": "Wat is die moraal van die verhaal?"
+        },
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q3",
+          "format": "choose_all",
+          "prompt": "Kies AL die gebeure wat nie in die regte lewe kan gebeur nie (onrealisties)."
+        },
+        {
+          "id": "AFRFAL-G4-T3-02-01-Q4",
+          "format": "best_explanation",
+          "prompt": "Hoekom het Haas vir die diere 'n ander boodskap gegee as wat die Maan gesê het?"
+        }
+      ],
+      "scene": "An expressive hare in a softly moonlit African woodland clearing, with other animals in the far background. The moon is natural-looking and high above the trees.",
+      "sourceFacts": ["Haas", "Maan", "other animals"],
+      "artisticChoices": ["stylized woodland and animal species unspecified"],
+      "exclude": [
+        "moon speaking or with fingers",
+        "lip injury or transformation",
+        "rain message",
+        "explicit moral"
+      ],
+      "reviewNote": "Do not depict the punishment, message, or unrealistic acts being assessed.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: An expressive hare in a softly moonlit African woodland clearing, with other animals in the far background. The moon is natural-looking and high above the trees.\nRequired context: Haas; Maan; other animals.\nDesign choices: stylized woodland and animal species unspecified.\nExclude: moon speaking or with fingers; lip injury or transformation; rain message; explicit moral.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 5,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t4-kortverhaal",
+      "language": "af",
+      "title": "Die verlore tand",
+      "text": "Diya se tand was los. Sy het dit heeldag met haar tong gedruk.\n\nBy die skool het sy 'n appel geëet. Krak! Die tand het uitgeval, reg in die appel.\n\n\"My tand!\" het Diya geroep. Maar toe sy kyk, was dit weg. Die tand het van die appel af op die gras geval.\n\nDiya en haar maat Ayanda het op hul knieë gesoek. Die klok het gelui. Diya was hartseer.\n\nToe sien Ayanda iets wit tussen die gras blink. \"Hier is dit!\" het sy geskree.\n\nDaardie aand het Diya die tand onder haar kussing gesit. Sy het met 'n groot glimlag aan die slaap geraak.",
+      "filename": "g4-afrfal-die-verlore-tand-v01.webp",
+      "inputFile": "g4-afrfal-die-verlore-tand-v01.png",
+      "exactContentSha256": "4c7356c7786b6b8195ebe58d943b6fef85d76fcd744f4f78c26b220b97cef00f",
+      "questionSetSha256": "3ffc317de05769e295696c325866cbb867a74dbc1ddac9587737b24400eef0e7",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q1",
+          "format": "match",
+          "prompt": "Beantwoord die vrae oor die storie."
+        },
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q2",
+          "format": "choose_one",
+          "prompt": "'Krak!' Watter soort woord is dit?"
+        },
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q3",
+          "format": "choose_one",
+          "prompt": "Hoe voel Diya aan die einde van die storie?"
+        },
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q4",
+          "format": "best_explanation",
+          "prompt": "Hoekom het Diya die tand onder haar kussing gesit?"
+        }
+      ],
+      "scene": "Diya and Ayanda in a grassy school playground during break, with an apple in Diya's hand, before the tooth comes out. Neutral, friendly expressions.",
+      "sourceFacts": ["Diya", "Ayanda", "apple", "school grounds"],
+      "artisticChoices": ["school uniform and appearance unspecified"],
+      "exclude": [
+        "visible loose or fallen tooth",
+        "Ayanda finding tooth",
+        "pillow",
+        "ending smile"
+      ],
+      "reviewNote": "No discovery or ending; no direct visual clue to who finds the tooth.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Diya and Ayanda in a grassy school playground during break, with an apple in Diya's hand, before the tooth comes out. Neutral, friendly expressions.\nRequired context: Diya; Ayanda; apple; school grounds.\nDesign choices: school uniform and appearance unspecified.\nExclude: visible loose or fallen tooth; Ayanda finding tooth; pillow; ending smile.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 6,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-novelle2",
+      "language": "af",
+      "title": "Uit 'Ntombi se nuwe skool' - Hoofstuk 2",
+      "text": "Dit was Ntombi se eerste dag by haar nuwe skool. Pouse het sy alleen op 'n bankie gesit en haar toebroodjie geëet. Die ander kinders het op die speelgrond gespeel en gelag.\n\n'n Meisie met lang vlegsels het nader gekom. \"Hallo, ek is Annie,\" het sy gesê. \"Wil jy saam met ons touspring?\"\n\nNtombi het eers geskrik, maar toe geknik. Sy het die tou gevat en twintig keer gespring sonder om te struikel.\n\n\"Jy is goed!\" het Annie gelag. Toe die klok lui, het Ntombi en Annie hand aan hand klas toe gestap.",
+      "filename": "g4-afrfal-ntombi-se-nuwe-skool-v01.webp",
+      "inputFile": "g4-afrfal-ntombi-se-nuwe-skool-v01.png",
+      "exactContentSha256": "0edd2e615861db8fd7bbdcd8ecf3068b7542e1107f81ed7e961f345901126495",
+      "questionSetSha256": "41fa8039403960fefc2ee867a6c792510ae616d4190f1b5252818f59f53bc934",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T1-02-02-Q5",
+          "format": "choose_one",
+          "prompt": "Hoe voel Ntombi heel aan die begin van die uittreksel?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-02-Q6",
+          "format": "match",
+          "prompt": "Gebruik die skryfraam. Pas elke vraag by die antwoord."
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-02-Q7",
+          "format": "order",
+          "prompt": "Rangskik die hoofgebeure van die uittreksel."
+        }
+      ],
+      "scene": "Ntombi on a school bench holding a sandwich, with pupils playing in the distance. Compose her face in a calm, thoughtful way rather than exaggerating loneliness.",
+      "sourceFacts": ["Ntombi", "bench", "sandwich", "playground"],
+      "artisticChoices": ["school setting and clothing unspecified"],
+      "exclude": [
+        "Annie inviting her",
+        "jump rope performance",
+        "holding hands",
+        "number twenty",
+        "dramatic loneliness"
+      ],
+      "reviewNote": "Keep the friendship and sequence concealed.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Ntombi on a school bench holding a sandwich, with pupils playing in the distance. Compose her face in a calm, thoughtful way rather than exaggerating loneliness.\nRequired context: Ntombi; bench; sandwich; playground.\nDesign choices: school setting and clothing unspecified.\nExclude: Annie inviting her; jump rope performance; holding hands; number twenty; dramatic loneliness.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 7,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t3-myth",
+      "language": "en",
+      "title": "How the Zebra Got Its Stripes",
+      "text": "Long ago, when the world was new, all the animals were plain. Zebra was pure white, and he was very proud of his clean coat.\n\nOne hot day, Baboon guarded the only waterhole. He had made a big fire next to it. \"This water is mine!\" he shouted.\n\nZebra was thirsty. \"Let me drink!\" he said, and he kicked Baboon so hard that Baboon flew onto the rocks. But Zebra stumbled back through the fire. The flames burnt black lines all over his white coat.\n\nFrom that day on, Zebra has had black stripes. And Baboon still has a bare, red patch where he landed on the hot rocks.",
+      "filename": "g4-enghl-how-the-zebra-got-its-stripes-v01.webp",
+      "inputFile": "g4-enghl-how-the-zebra-got-its-stripes-v01.png",
+      "exactContentSha256": "988f01b9d530189ae8ecfc6ad0cb68c36e70c89caebb19a4b76aeaf0be95f35c",
+      "questionSetSha256": "26597cf9396b66fbcb7e58872df77a61f31f23e91f541644bd7e68920d932803",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T3-02-01-Q1",
+          "format": "choose_one",
+          "prompt": "What does this myth explain?"
+        },
+        {
+          "id": "ENGHL-G4-T3-02-01-Q2",
+          "format": "choose_one",
+          "prompt": "Where does most of the story happen?"
+        },
+        {
+          "id": "ENGHL-G4-T3-02-01-Q3",
+          "format": "true_false",
+          "prompt": "True or false: A zebra really got its stripes from walking through a fire."
+        },
+        {
+          "id": "ENGHL-G4-T3-02-01-Q8",
+          "format": "true_false",
+          "prompt": "True or false: In the myth, Baboon shared the waterhole with the other animals."
+        }
+      ],
+      "scene": "A beautiful African savanna with a white, unstriped Zebra walking across dry grass and Baboon in the distance. Use a warm, hot-day atmosphere before the confrontation.",
+      "sourceFacts": ["unstriped white Zebra", "Baboon", "hot day"],
+      "artisticChoices": ["savanna scenery and species details are illustrative choices"],
+      "exclude": [
+        "waterhole as focal point",
+        "fire",
+        "kicking",
+        "black stripes",
+        "injuries or red patch"
+      ],
+      "reviewNote": "Mythic pre-transformation scene; do not show the cause, location answer, fight or outcome.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: A beautiful African savanna with a white, unstriped Zebra walking across dry grass and Baboon in the distance. Use a warm, hot-day atmosphere before the confrontation.\nRequired context: unstriped white Zebra; Baboon; hot day.\nDesign choices: savanna scenery and species details are illustrative choices.\nExclude: waterhole as focal point; fire; kicking; black stripes; injuries or red patch.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 8,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t4-story",
+      "language": "en",
+      "title": "The New Girl",
+      "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nNaledi saw her. Naledi's friends were playing skipping, and they were laughing loudly. Naledi wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nNaledi walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class.",
+      "filename": "g4-enghl-the-new-girl-v01.webp",
+      "inputFile": "g4-enghl-the-new-girl-v01.png",
+      "exactContentSha256": "e00bd1aabc0b6bf34d01497195d158f258c7273e201200bfc2670ae19b95eccc",
+      "questionSetSha256": "1c595226af313e78adaa3683d68b3ca9416a9cc6e8dcefc93b1ebaf4fb9fde9a",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T4-02-01-Q1",
+          "format": "choose_one",
+          "prompt": "Why did Naledi go to talk to Amahle?"
+        },
+        {
+          "id": "ENGHL-G4-T4-02-01-Q2",
+          "format": "choose_one",
+          "prompt": "Where does the story happen?"
+        },
+        {
+          "id": "ENGHL-G4-T4-02-01-Q3",
+          "format": "best_explanation",
+          "prompt": "What is the message of the story?"
+        },
+        {
+          "id": "ENGHL-G4-T4-02-01-Q8",
+          "format": "true_false",
+          "prompt": "True or false: In 'The New Girl', Amahle sat alone at break for the whole week."
+        }
+      ],
+      "scene": "Amahle and Naledi in a schoolyard during break, with other pupils and a skipping rope in the distant background. Both girls are visible but not yet playing together.",
+      "sourceFacts": ["Amahle", "Naledi", "Grade 4 schoolyard", "skipping"],
+      "artisticChoices": ["school clothing and appearance unspecified"],
+      "exclude": [
+        "invitation to skip",
+        "Amahle winning or skipping fastest",
+        "explicit moral",
+        "exaggerated loneliness"
+      ],
+      "reviewNote": "The school setting is legitimate context; preserve the motive and ending.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Amahle and Naledi in a schoolyard during break, with other pupils and a skipping rope in the distant background. Both girls are visible but not yet playing together.\nRequired context: Amahle; Naledi; Grade 4 schoolyard; skipping.\nDesign choices: school clothing and appearance unspecified.\nExclude: invitation to skip; Amahle winning or skipping fastest; explicit moral; exaggerated loneliness.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 9,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t3-myth",
+      "language": "en",
+      "title": "Why the Sun and Moon Live in the Sky (a myth)",
+      "text": "Long ago, the Sun and the Moon lived on the earth. Their best friend was the Sea.\n\nOne day the Sun said, \"Sea, please visit our house.\" The Sea came with all the fish and crabs. The water rose higher and higher.\n\nThe Sun and the Moon climbed onto the roof. The water kept rising. At last they jumped up into the sky.\n\nAnd that is why the Sun and the Moon live in the sky today.",
+      "filename": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.webp",
+      "inputFile": "g4-engfal-why-the-sun-and-moon-live-in-the-sky-v01.png",
+      "exactContentSha256": "6a9ea07917b71c920794d0f4805ed9cab0d735367a84e96d6ee2ef013baf86e4",
+      "questionSetSha256": "780dd65d643fe08d2aff59caba3bba6c63d2059b821deaa38dfd13db896ccf37",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q1",
+          "format": "choose_one",
+          "prompt": "Where did the Sun and the Moon live long ago?"
+        },
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q2",
+          "format": "order",
+          "prompt": "Put the events in order."
+        },
+        {
+          "id": "ENGFAL-G4-T3-02-01-Q3",
+          "format": "best_explanation",
+          "prompt": "Why is this story a myth?"
+        }
+      ],
+      "scene": "A whimsical coastal landscape with a simple house near the sea, warm sunlight and a pale moon visible in the sky as a decorative motif; no characters performing the plot.",
+      "sourceFacts": ["house", "Sea", "Sun and Moon as mythic motifs"],
+      "artisticChoices": [
+        "coastal setting and house design unspecified; decorative celestial motifs rather than literal plot events"
+      ],
+      "exclude": [
+        "flooding",
+        "fish or crabs entering house",
+        "roof escape",
+        "jump into sky",
+        "personified sun and moon standing on earth"
+      ],
+      "reviewNote": "Use symbolic cover art, not a literal sequence or answer to where the characters originally lived.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: A whimsical coastal landscape with a simple house near the sea, warm sunlight and a pale moon visible in the sky as a decorative motif; no characters performing the plot.\nRequired context: house; Sea; Sun and Moon as mythic motifs.\nDesign choices: coastal setting and house design unspecified; decorative celestial motifs rather than literal plot events.\nExclude: flooding; fish or crabs entering house; roof escape; jump into sky; personified sun and moon standing on earth.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 10,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t4-story",
+      "language": "en",
+      "title": "The Lost Shoe",
+      "text": "Emma had only one school shoe. The other one was gone!\n\nShe looked under her bed. She looked in the kitchen. She even looked in the dog's basket.\n\n\"Hurry, Emma! The taxi is coming!\" Mama called.\n\nThen Emma saw Bobo, the puppy, under the table. He was chewing something black.\n\n\"My shoe!\" Emma cried. Bobo wagged his tail. The shoe was wet, but it was not broken.\n\nThat night, Emma put both shoes on a high shelf.",
+      "filename": "g4-engfal-the-lost-shoe-v01.webp",
+      "inputFile": "g4-engfal-the-lost-shoe-v01.png",
+      "exactContentSha256": "07f0ee0a83dde54c13429410dbbf62c48eb1ee6a11c09c2c63b7f73aad2395a5",
+      "questionSetSha256": "d4267e31996038f1a2e5ade4bfe40a4552b8f220a24580fed47f8021a01b85ae",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q1",
+          "format": "choose_one",
+          "prompt": "Who took Emma's shoe?"
+        },
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q2",
+          "format": "choose_one",
+          "prompt": "Where did Emma look first?"
+        },
+        {
+          "id": "ENGFAL-G4-T4-02-01-Q3",
+          "format": "best_explanation",
+          "prompt": "Why did Emma put her shoes on a high shelf?"
+        }
+      ],
+      "scene": "Emma searching her home before school, in a neutral hallway with schoolbag and one black school shoe in her hand. Keep the puppy and search locations outside the frame.",
+      "sourceFacts": ["Emma", "one school shoe", "home", "school morning"],
+      "artisticChoices": ["home decor and school clothing unspecified"],
+      "exclude": ["Bobo", "puppy chewing shoe", "bed", "dog basket", "high shelf", "wet shoe"],
+      "reviewNote": "Keep the first search location, culprit and prevention strategy for the reader.",
+      "prompt": "Use approved G4-01 Die verjaarsdagkoek visual style: polished expressive 3D animated cartoon, softly rounded faces, slightly oversized expressive eyes, warm vibrant colors, natural tactile materials, cinematic depth and lighting, not photorealistic. Grade 4 age-appropriate proportions. For animals use expressive natural anatomy. Authentic South African settings where supported; character appearance is an artistic choice, not inferred ethnicity from names. Wide true 2:1 landscape, full-bleed opaque, 8% horizontal and 10% vertical safe margins; no text, captions, logos, UI, watermarks, borders, panels, or extra story clues. Show a single scene; preserve source facts and avoid answer leakage. Share full exact passage and proposed scene with founder before generating, then obtain explicit visual approval of final bytes.\nScene: Emma searching her home before school, in a neutral hallway with schoolbag and one black school shoe in her hand. Keep the puppy and search locations outside the frame.\nRequired context: Emma; one school shoe; home; school morning.\nDesign choices: home decor and school clothing unspecified.\nExclude: Bobo; puppy chewing shoe; bed; dog basket; high shelf; wet shoe.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    }
+  ]
+}

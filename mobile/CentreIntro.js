@@ -1,0 +1,67 @@
+import React from "react";
+import { View, Text, Image, StyleSheet } from "react-native";
+import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
+import { usePageLayout } from "./PageScene";
+const art = {
+  homework: require("./assets/adventure/homework.webp"),
+  exams: require("./assets/adventure/exams.webp"),
+  world: require("./assets/adventure/world.webp"),
+  plan: require("./assets/adventure/plan.webp"),
+  club: require("./assets/adventure/club.webp"),
+  calendar: require("./assets/adventure/plan.webp"),
+};
+export default function CentreIntro({ centre, lang, children, calendar = false, live = false }) {
+  const { split, short } = usePageLayout();
+  const t = (a, b) => (lang ? b : a);
+  const key = calendar ? "calendar" : centre[0];
+  const panel = [s.card, split && s.column, short && { padding: 8, gap: 5 }];
+  return (
+    <View style={[s.stage, split && s.split]}>
+      <View style={panel}>
+        <Image
+          accessible={false}
+          source={art[key]}
+          style={[s.art, short && { height: 64 }]}
+          resizeMode="contain"
+        />
+        <Text accessibilityRole="header" style={[s.title, short && { fontSize: 22 }]}>
+          {calendar ? t("My calendar", "My kalender") : centre[lang ? 3 : 2]}
+        </Text>
+        {!calendar && <Text style={s.summary}>{centre[lang ? 5 : 4]}</Text>}
+      </View>
+      <View style={panel}>
+        {!(live && children) && (
+          <Text style={s.copy}>
+            {calendar
+              ? t("School calendar not connected yet.", "Skoolkalender nog nie gekoppel nie.")
+              : live
+                ? t("Not connected yet.", "Nog nie gekoppel nie.")
+                : t(
+                    "This centre is a preview. Its full functionality is not connected yet.",
+                    "Hierdie sentrum is ’n voorskou. Die volle funksies is nog nie gekoppel nie.",
+                  )}
+          </Text>
+        )}
+        {children}
+      </View>
+    </View>
+  );
+}
+const s = StyleSheet.create({
+  stage: { width: "100%", maxWidth: 980, alignSelf: "center", gap: 12 },
+  split: { flexDirection: "row", alignItems: "center" },
+  column: { flex: 1, minWidth: 0 },
+  card: {
+    borderRadius: 22,
+    backgroundColor: "#fff7e6",
+    borderColor: "#ffdda3",
+    borderWidth: 2,
+    borderBottomWidth: 4,
+    padding: 12,
+    gap: 8,
+  },
+  art: { height: 132, width: "100%" },
+  title: { color: "#075353", fontFamily: DISPLAY_BOLD, fontSize: 28, textAlign: "center" },
+  summary: { color: "#062C29", fontFamily: DISPLAY_SEMIBOLD, fontSize: 17, textAlign: "center" },
+  copy: { color: "#334d47", fontFamily: "NunitoSans_700Bold", fontSize: 15, textAlign: "center" },
+});

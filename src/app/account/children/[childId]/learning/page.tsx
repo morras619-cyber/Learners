@@ -14,17 +14,20 @@ import {
   type NextStep,
   type Pattern,
 } from "@/learning/brain";
-import { journeyForParent } from "@/learning/engine/parent-words";
+import { headsUpWords, journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
+import { parentHeadsUps } from "@/learning/engine/sitting";
 import { parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
+import { previewDayShiftOn } from "@/learning/engine/preview-day";
 import { EngineTestView } from "./EngineTestView";
+import { parentPretendDayPassedAction } from "./actions";
 import { JourneyBox, type JourneyBoxProps } from "./JourneyBox";
 
-export const metadata: Metadata = { title: "What Learners knows - Learners" };
+export const metadata: Metadata = { title: "What Wraggies knows - Wraggies" };
 
 /** The provisional levels (spec 4.6): early rules being checked with teachers. */
 const LEVEL: Record<Level, { label: string; style: string }> = {
@@ -73,7 +76,7 @@ function missingText(m: Missing): string {
     case "mix_up_to_grow_out_of":
       return "A likely mix-up to grow out of first (see the check-up report).";
     case "later_check":
-      return `A short check from ${date(m.from)}, with no lesson or hints in between.`;
+      return `A short check from ${date(m.from)}, with no lesson, hints or help in between.`;
     case "later_check_again":
       return `The last later check did not go well: practise, then another check from ${date(m.from)}.`;
     case "transfer_questions":
@@ -90,7 +93,7 @@ function nextText(n: NextStep, nickname: string): string {
     case "teach":
       return "Learn it first: a short lesson.";
     case "practise_alone":
-      return `Practise on their own (no hints), on new questions, so we can see what ${nickname} can do alone.`;
+      return `Practise on their own (no hints), on new questions, on a day without a lesson on it, so we can see what ${nickname} can do alone.`;
     case "check_later":
       return n.due
         ? "A short check now that some time has passed, to see if it stuck."
@@ -150,8 +153,9 @@ function Skill({
         </p>
         {sup.answers > 0 && (
           <p>
-            <strong>With help:</strong> right on {sup.right} of {sup.answers}. These show {nickname}{" "}
-            is learning; they do not count towards &quot;can do it alone&quot;.
+            <strong>With help or straight after teaching:</strong> right on {sup.right} of{" "}
+            {sup.answers}. These show {nickname} is learning; they do not count towards &quot;can do
+            it alone&quot;.
           </p>
         )}
       </div>
@@ -211,20 +215,27 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
   });
   // I4: the teaching journeys (only where the teaching engine runs: never in production).
   const rows = config.teachingEngine ? await parentJourneys(db, parent.userId, childId) : [];
+  // Early help (founder decision 1): a gentle note on hard journeys, never in production.
+  const headsUps = await parentHeadsUps(db, parent.userId, childId);
   const mixUps = await db.misconception.findMany({
-    where: { code: { in: rows.map((r) => r.mixUp) } },
+    where: { code: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
     select: { code: true, parentText: true, doTogether: true },
   });
   const today = todayInSA();
   const ended = (j: JourneyBoxProps) =>
     j.view.label === "Finished" || j.view.label === "Stopped early";
-  const journeysOf = (code: string): JourneyBoxProps[] =>
+  const journeysOf = (code: string, skillName: string): JourneyBoxProps[] =>
     rows
       .filter((r) => r.skillCode === code)
       .map((r) => {
-        const m = mixUps.find((x) => x.code === r.mixUp);
+        const m = r.mixUp ? mixUps.find((x) => x.code === r.mixUp) : undefined;
         return {
-          mixUpText: m?.parentText ?? r.mixUp,
+          // Decision 268: a skill-gap journey says the cause is not known yet (no mix-up named).
+          mixUpText: journeyFocusWords(
+            r.basis,
+            skillName.toLowerCase(),
+            r.mixUp ? (m?.parentText ?? r.mixUp) : null,
+          ),
           doTogether:
             m?.doTogether ?? "Work through a few examples together, away from the screen.",
           // A round stopped because the questions changed is not counted as a time taught.
@@ -233,55 +244,116 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
               (x) =>
                 x.skillCode === r.skillCode &&
                 x.mixUp === r.mixUp &&
+                x.basis === r.basis &&
                 x.episode < r.episode &&
                 !x.closedReason,
             ).length + 1,
           view: journeyForParent(r, child.nickname, today),
+          headsUp: (() => {
+            const h = headsUps.find((x) => x.journeyId === r.id);
+            return h ? headsUpWords(child.nickname, skillName, h.anotherWay, h.note) : null;
+          })(),
         };
       })
       // Open journeys first, then the finished or stopped ones.
       .sort((a, b) => Number(ended(a)) - Number(ended(b)));
+  // Skill-gap journeys on skills outside Grade 6 fractions (D1, D2, D3: DRAFT, for teacher
+  // review): shown in their own section with the skill's name, so no journey is hidden.
+  const shown = new Set(topics.flatMap((t) => t.skills.map((s) => s.code)));
+  const otherCodes = [...new Set(rows.map((r) => r.skillCode).filter((c) => !shown.has(c)))];
+  const otherSkills = otherCodes.length
+    ? await db.diagnosticSkill.findMany({
+        where: { code: { in: otherCodes } },
+        select: { code: true, name: true },
+        distinct: ["code"],
+      })
+    : [];
+  // "Pretend a day has passed" moves the learning dates back, but the engine's dated
+  // conclusions cannot move (append-only): say so rather than show dates as exact (B2). Shown
+  // next to the journeys: in their own section when there is one, otherwise at the top.
+  const previewNote = previewDayShiftOn() && rows.length > 0 && (
+    <p
+      className="rounded-lg border-2 border-dashed border-zinc-400 bg-zinc-50 p-3 text-base"
+      data-testid="preview-dates-note"
+    >
+      Test preview: dates are approximate after pretend days.
+    </p>
+  );
   return (
     <>
-      {topics.some((t) => t.showsDraft) && <PrototypeBanner />}
+      {(topics.some((t) => t.showsDraft) || otherSkills.length > 0) && <PrototypeBanner />}
       <h2 className="text-2xl font-bold">{child.nickname}</h2>
+      {otherSkills.length === 0 && previewNote}
       <p className="rounded-lg bg-sky-50 p-3 text-base">
-        An early version, for Grade 6 fractions only. We keep three things apart: what{" "}
-        {child.nickname} <strong>did</strong>, what the answers <strong>show</strong>, and what we
-        can fairly <strong>say</strong>. Lots of practice is not the same as understanding.
+        {otherSkills.length > 0
+          ? "An early version."
+          : "An early version, for Grade 6 fractions only."}{" "}
+        We keep three things apart: what {child.nickname} <strong>did</strong>, what the answers{" "}
+        <strong>show</strong>, and what we can fairly <strong>say</strong>. Lots of practice is not
+        the same as understanding.
       </p>
-      {topics.length === 0 ? (
-        <p className="text-base">This is only for Grade 6 fractions for now.</p>
-      ) : (
-        topics.map((t) => (
-          <section
-            key={t.topic.id}
-            className="flex flex-col gap-3"
-            aria-labelledby={`b-${t.topic.id}`}
-          >
-            <h2 id={`b-${t.topic.id}`} className="text-xl font-bold">
-              {t.topic.title}
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {t.skills.map((s) => (
-                <Skill
-                  key={s.skillId}
-                  s={s}
-                  nickname={child.nickname}
-                  journeys={journeysOf(s.code)}
-                />
+      {topics.length === 0
+        ? otherSkills.length === 0 && (
+            <p className="text-base">This is only for Grade 6 fractions for now.</p>
+          )
+        : topics.map((t) => (
+            <section
+              key={t.topic.id}
+              className="flex flex-col gap-3"
+              aria-labelledby={`b-${t.topic.id}`}
+            >
+              <h2 id={`b-${t.topic.id}`} className="text-xl font-bold">
+                {t.topic.title}
+              </h2>
+              <ul className="flex flex-col gap-3">
+                {t.skills.map((s) => (
+                  <Skill
+                    key={s.skillId}
+                    s={s}
+                    nickname={child.nickname}
+                    journeys={journeysOf(s.code, s.name)}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))}
+      {otherSkills.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="other-journeys">
+          <h2 id="other-journeys" className="text-xl font-bold">
+            Other teaching journeys
+          </h2>
+          {previewNote}
+          {otherSkills.map((k) => (
+            <div key={k.code} className="flex flex-col gap-2" data-testid="other-journey">
+              <h3 className="text-lg font-bold">{k.name}</h3>
+              {journeysOf(k.code, k.name).map((j, i) => (
+                <JourneyBox key={i} {...j} />
               ))}
-            </ul>
-          </section>
-        ))
+            </div>
+          ))}
+        </section>
+      )}
+      {previewDayShiftOn() && rows.length > 0 && (
+        <form action={parentPretendDayPassedAction.bind(null, child.id)}>
+          <button
+            type="submit"
+            className="min-h-12 w-full rounded-lg border-2 border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 font-bold text-zinc-700"
+          >
+            Test preview: pretend a day has passed for {child.nickname}
+          </button>
+        </form>
       )}
       <details className="rounded-lg border border-zinc-300 p-3 text-base">
         <summary className="min-h-12 cursor-pointer py-3 font-semibold">How we decide</summary>
         <ul className="flex list-disc flex-col gap-1 pl-6">
           <li>
             <strong>On their own</strong> means a first try, with no hint, no example and no help,
-            on a question {child.nickname} had not seen before. Everything else is &quot;with
-            help&quot;: kept, because it shows learning, but never counted as doing it alone.
+            on a question {child.nickname} had not seen before, and not straight after teaching: a
+            lesson (opened, even if not finished), hints practice or a guided lesson earlier that
+            day (or in the last {BRAIN_RULES.afterTeaching.withinHours} hours), or help earlier in
+            the same practice. Everything else is &quot;with help&quot;: kept, because it shows
+            learning, but never counted as doing it alone, and a right answer straight after
+            teaching never shows that a mix-up has gone.
           </li>
           <li>
             <strong>Getting it:</strong> right on {BRAIN_RULES.gettingIt.differentRight} different
@@ -296,8 +368,8 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
           <li>
             <strong>Remembers it:</strong> {BRAIN_RULES.remembers.passRight} of the first{" "}
             {BRAIN_RULES.remembers.questions} answers right at least{" "}
-            {BRAIN_RULES.remembers.afterDays} days later, with no lesson or hints in between. A
-            level can go down again if a later check does not go well.
+            {BRAIN_RULES.remembers.afterDays} days later, with no lesson, hints or help in between.
+            A level can go down again if a later check does not go well.
           </li>
           <li>
             One wrong answer, or one bad day, is never called a weakness. A pattern needs under half
@@ -324,7 +396,7 @@ export default function LearningPage({
   params,
 }: PageProps<"/account/children/[childId]/learning">) {
   return (
-    <Page title="What Learners knows">
+    <Page title="What Wraggies knows">
       <Suspense fallback={<p>Loading...</p>}>
         <Learning params={params} />
       </Suspense>

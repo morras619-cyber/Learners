@@ -13,11 +13,12 @@ export async function freshVisitor(page: Page) {
 export const uniqueEmail = (tag: string) =>
   `${tag}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
 
-/** Wait for an email to this address and return the first link in it. */
-export async function linkFromEmail(page: Page, to: string): Promise<string> {
+/** Wait for an email to this address (optionally with this subject) and return its first link. */
+export async function linkFromEmail(page: Page, to: string, subject?: string): Promise<string> {
+  const query = subject ? `to:"${to}" subject:"${subject}"` : `to:"${to}"`;
   for (let i = 0; i < 40; i++) {
     const res = await page.request.get(
-      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`,
+      `${MAILPIT}/api/v1/search?query=${encodeURIComponent(query)}`,
     );
     const { messages } = await res.json();
     if (messages?.length) {
@@ -73,4 +74,16 @@ export async function finishHelp(page: Page) {
   await expect(result.or(showAnswer).first()).toBeVisible();
   if (await showAnswer.isVisible()) await showAnswer.click();
   await expect(result).toBeVisible();
+}
+
+/**
+ * The "page not found" screen: the parent site's ErrorScreen or the children's KidsErrorScreen,
+ * in English or Afrikaans. Replaces the old default "404" heading (friendly error pages, 54b0ba2).
+ */
+export async function expectNotFound(page: Page) {
+  await expect(
+    page.getByRole("heading", {
+      name: /We can't find that page|Ons kan nie daardie bladsy kry nie/,
+    }),
+  ).toBeVisible();
 }

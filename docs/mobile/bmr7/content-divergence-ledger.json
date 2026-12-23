@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "baseline": {
+    "backend": "deafa91c026452cda92fc3e7401ca303fd82411a",
+    "mobile": "02df7761e1aa91719ddf3275e3a21fe3dd76c5e1"
+  },
+  "policy": "Historical exact-pair containment only. Not educational approval, not permission to overwrite canonical content. Remove resolved pairs after review; new/changed pairs fail.",
+  "backendOnlyPolicy": ["data/questions/marking-lock.json"],
+  "exceptions": [],
+  "retiredExceptions": {
+    "batch": "WUI3R-integration-reconciliation",
+    "date": "2026-12-17",
+    "reason": "The unified candidate has one question bank (integration, authoritative). Every historical pair resolved to integration; mobile snapshots were refreshed to it. Kept for history only; the checker ignores this field.",
+    "entries": [
+      {
+        "path": "data/questions/afrfal/grade7-written.json",
+        "backendBlob": "136a0be68d43d395f8e261a2f9aeebd8e8c6de70",
+        "mobileBlob": "8b8de7b73b999d9221b865bf01d2d92a553217e0",
+        "reason": "BMR3 reviewed reconciliation preserves backend-only content and marking. Mobile frozen source remains a historical snapshot."
+      },
+      {
+        "path": "data/questions/afrfal/grade7.json",
+        "backendBlob": "78ee7ed3a4f22c9d5447e488710369a28ccb8a57",
+        "mobileBlob": "c259da22728ec4bdc78c37ba58a36eb1b9a7a2dc",
+        "reason": "BMR3 reviewed reconciliation preserves backend-only content and marking. Mobile frozen source remains a historical snapshot."
+      },
+      {
+        "path": "data/questions/afrhl/grade6-written.json",
+        "backendBlob": "f1e82f21d8211eca0cf24bdccfdae778f5609972",
+        "mobileBlob": "23597b17abb6810b63c39d59242521d114ccba7a",
+        "reason": "BMR3 reviewed reconciliation preserves backend-only content and marking. Mobile frozen source remains a historical snapshot."
+      },
+      {
+        "path": "data/questions/ems/grade7-written.json",
+        "backendBlob": "5a9764324e4fb51f73928620d09dff83f59f67b0",
+        "mobileBlob": "2b9b1f9f0c8b9f2565db9a2910f8ecd910a2d13c",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/lo/grade7-written.json",
+        "backendBlob": "500723201b7132fd34114b36fc70ba7f6264b4df",
+        "mobileBlob": "db130d6fe699b1ee5259e2eeab44eadd4142baff",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ls/grade1.json",
+        "backendBlob": "c149ea5119f4662448cb9890be5d58b508070f9e",
+        "mobileBlob": "be50882de6025938db172de1330697ff298e6a47",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ls/grade3.json",
+        "backendBlob": "256b999c3f7b6413a756af8e86aab0752b4f8eb5",
+        "mobileBlob": "47b9df614bbd7d9b62112bc594d305b9f899886c",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ls/grade4.json",
+        "backendBlob": "6a28ef30120b3938b2be27027429754e3701a040",
+        "mobileBlob": "c30d94ea6fa50b77012dea1a563ff3c3adf7d374",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ns/grade7-written.json",
+        "backendBlob": "ad6abf8c7b82f628ea6a53a3d3b7865452927213",
+        "mobileBlob": "da97ca572049932208be4062adf0468505ed72da",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ns/grade7.json",
+        "backendBlob": "6efc4c94c5a3c9fb2e436451bf341785861aac90",
+        "mobileBlob": "dcb21c8422661637878e6a8c33374029a7fdb457",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/nst/grade5.json",
+        "backendBlob": "a60707550ce347c9fd94b22b0f03fd7cae4b8ddc",
+        "mobileBlob": "2f1658c77875f576426decc01f0c2debdea0860a",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/nst/grade6.json",
+        "backendBlob": "b0a54a19c4088e6d9532d63976b52f8aef5e473e",
+        "mobileBlob": "e19d5130605273afe57f9970a006ab4f14a6631a",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ssg/grade7-written.json",
+        "backendBlob": "fa8cbd086c33c2fa1ab65d56fdc1581ee152a39a",
+        "mobileBlob": "90324663d4a43302a8ffcae4b6acd9844032b079",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ssh/grade6.json",
+        "backendBlob": "8131751710536e203117e262753ef0d185de6626",
+        "mobileBlob": "cfb3c9877d65e75b12cb8f85710de7056f2049dd",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/ssh/grade7-written.json",
+        "backendBlob": "3979d2ee200ba29bca8c988c90bcb9f117a908a2",
+        "mobileBlob": "53e24a8672a60e856499aab752863384117b4bd0",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/tech/grade7-written.json",
+        "backendBlob": "c6a0d2fa82f3005d2fa08095056938cdc79617fb",
+        "mobileBlob": "fa070e65484800fab683e48712f1b33ba9ad1015",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      },
+      {
+        "path": "data/questions/tech/grade7.json",
+        "backendBlob": "0271e3b29d2238d9dd361dc7d34cf057e0806b1e",
+        "mobileBlob": "b0f38765db7a129bce8cd084eda96a758756fde4",
+        "reason": "Pre-existing non-language divergence; canonical backend retained, separate owner review required before any snapshot refresh."
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
  * Check-ups, the evidence rules and the parent report, against the test database with the
  * real curriculum and the Grade 6 fractions check-up content.
  */
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { DIAGNOSTIC_FILES, seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -27,6 +27,7 @@ import {
   readDiagnosticFile,
 } from "./import";
 import { parentDiagnosis, topicDiagnosis } from "./report";
+import { questionKey } from "@/learning/fractions-brain";
 import type { Prisma } from "@/generated/prisma/client";
 import { importQuestionTemplates, readTemplateFile } from "@/practice/import-templates";
 
@@ -34,6 +35,8 @@ const TEMPLATE_FILE = "data/curriculum/grade6_maths_question_templates.json";
 import { en } from "@/i18n/en";
 import { GENERATORS, isGeneratorKey } from "./generators";
 import { isRetiredForm } from "./retired-forms";
+import { resetConfigForTests } from "@/lib/config";
+import { SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
 
 const db = testDb();
 const DRAFTS = { allowDraftContent: true };
@@ -65,6 +68,8 @@ type Item = {
   category: string;
   followUp?: boolean;
   laterRecheck?: boolean;
+  sameSkill?: boolean;
+  forSkill?: string;
   q: { wrong: Record<string, string> };
 };
 async function items(sessionId: string): Promise<Item[]> {
@@ -127,7 +132,8 @@ afterAll(() => db.$disconnect());
 
 describe("check-up content", () => {
   it("is loaded as draft, linked to real ATP objectives, and loading again changes nothing", async () => {
-    expect(await db.diagnosticSkill.count()).toBe(10);
+    // The fractions content (the D2 decimals draft adds its own two skills, tested elsewhere).
+    expect(await db.diagnosticSkill.count({ where: { topic: { code: "G6-T2-05" } } })).toBe(10);
     expect(await db.diagnosticSkill.count({ where: { status: { not: "draft" } } })).toBe(0);
     expect(await db.diagnosticItem.count({ where: { status: { not: "draft" } } })).toBe(0);
     expect(await db.misconception.count({ where: { status: { not: "draft" } } })).toBe(0);
@@ -480,9 +486,12 @@ describe("re-checks: their own question forms, and a re-check a week later (Stag
     );
   const allRecheck = async () =>
     new Set(
-      (await db.diagnosticItem.findMany({ where: { use: "recheck" }, select: { id: true } })).map(
-        (i) => i.id,
-      ),
+      (
+        await db.diagnosticItem.findMany({
+          where: { use: "recheck", skill: { topic: { code: "G6-T2-05" } } },
+          select: { id: true },
+        })
+      ).map((i) => i.id),
     );
 
   /** A child who practised equivalent fractions on day 2 and passed the re-check on day 3. */
@@ -779,18 +788,52 @@ describe("evidence and the parent report", () => {
     expect((last as { feedback: unknown }).feedback).toBeNull();
 
     d = (await topicDiagnosis(db, L, fractionsId, at(day(3, 30))))!;
-    const equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
+    let equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
+    // MIF1.2 (founder, 20 December 2026): the "on my own" step came straight after the lesson,
+    // so it shows immediate recall; this report reads answers the way the learning page does.
+    // One re-check day alone is too little to show a change, so: no numbers, not strong yet.
+    expect(equiv.change).toBeNull();
+    expect(equiv.word).toBe("needs_help");
+    // She practises on her own on a day without a lesson (as the learning page advises).
+    const own = await startSkillSession(db, L, skillIds["FR6-EQUIV"], "independent", at(day(4)));
+    await play(child.id, (own as { sessionId: string }).sessionId, () => "right", day(4));
+    d = (await topicDiagnosis(db, L, fractionsId, at(day(4, 30))))!;
+    equiv = d.skills.find((s) => s.code === "FR6-EQUIV")!;
     expect(equiv.change).toMatchObject({ word: "improved", before: { right: 0 } });
     expect(equiv.change!.after.right).toBe(equiv.change!.after.answers);
-    // Strong after the retest, but not "learnt" until the re-check a week later.
+    // Strong after the retest and her own practice, but not "learnt" until the re-check a week later.
     expect(equiv.word).toBe("strong");
     expect(equiv.history.at(-1)).toMatchObject({ word: "strong" });
-    // "Practise with hints" never counts as evidence.
-    expect(equiv.evidence.answers).toBe(
-      await db.attempt.count({
-        where: { skillId: skillIds["FR6-EQUIV"], practiceSession: { kind: { not: "guided" } } },
-      }),
-    );
+    // "Practise with hints" never counts as evidence, nor does practice straight after the lesson,
+    // nor a question the child had already seen (questions are chosen at random, so a repeat can
+    // happen; the Brain counts a familiar question as not the child's own work).
+    const all = await db.attempt.findMany({
+      where: { learnerProfileId: child.id, diagnosticItemId: { not: null } },
+      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+      select: {
+        id: true,
+        skillId: true,
+        practiceSessionId: true,
+        shown: true,
+        answeredAt: true,
+        practiceSession: { select: { kind: true } },
+      },
+    });
+    const seenAt = new Map<string, number>();
+    let ownCount = 0;
+    for (const a of all) {
+      const key = questionKey(a.shown, a.id);
+      const familiar = (seenAt.get(key) ?? Infinity) < a.answeredAt.getTime();
+      if (!seenAt.has(key)) seenAt.set(key, a.answeredAt.getTime());
+      if (
+        a.skillId === skillIds["FR6-EQUIV"] &&
+        a.practiceSession?.kind !== "guided" &&
+        a.practiceSessionId !== iid &&
+        !familiar
+      )
+        ownCount++;
+    }
+    expect(equiv.evidence.answers).toBe(ownCount);
   });
 
   it("a parent sees only their own child's report", async () => {
@@ -802,8 +845,9 @@ describe("evidence and the parent report", () => {
     });
     await checkup(child.id, day(0), () => "right");
     const mine = await parentDiagnosis(db, parent.id, child.id, DRAFTS);
-    expect(mine.topics).toHaveLength(1);
-    expect(mine.topics[0].topic.code).toBe("G6-T2-05");
+    // Fractions, the Grade 6 adding and subtracting journey draft (G6-T1-02) and the D2 decimals
+    // draft (neither yet checked), in the year's order; no other family's topics.
+    expect(mine.topics.map((t) => t.topic.code)).toEqual(["G6-T1-02", "G6-T2-05", "G6-T2-06"]);
     await expect(parentDiagnosis(db, otherParent.id, child.id, DRAFTS)).rejects.toThrow(
       ChildNotFoundError,
     );
@@ -1003,6 +1047,12 @@ describe("the whole loop: once more, another way, a step back, a break (Stage 24
 
     await round(child, L, 4, 5, "right");
     d = await planFor(L, day(5, 30));
+    // MIF1.2: the "on my own" step came straight after the lesson (immediate recall), so one
+    // re-check day does not yet make it strong; practice on her own on another day does.
+    expect(equivAt(d).word).toBe("needs_help");
+    const own = await startSkillSession(db, L, skillIds["FR6-EQUIV"], "independent", at(day(6)));
+    await play(child.id, (own as { sessionId: string }).sessionId, () => "right", day(6));
+    d = await planFor(L, day(6, 30));
     expect(equivAt(d).word).toBe("strong");
     // The re-check a week later, mixed into practice on another skill: 3 of 3 right.
     const ind = await startSkillSession(db, L, skillIds["FR6-ADDSUB"], "independent", at(day(12)));
@@ -1024,5 +1074,81 @@ describe("the whole loop: once more, another way, a step back, a break (Stage 24
     expect((await planFor(L, day(7, 30))).resting).toEqual([]);
     await round(child, L, 8, 2);
     expect((await planFor(L, day(9, 30))).resting).toEqual(["Equivalent fractions"]);
+  });
+});
+
+/**
+ * Engine v4.5 check-ups, for controlled synthetic testing only: v4.4 and v4.5 are off by default
+ * until issue #51 is resolved (FD-0067, FD-0069), so these switch both on (v4.5 builds on v4.4).
+ * The default check-up (v4.3) is tested
+ * above. FD-0067 correction (f), review rows 3 and 4.
+ */
+describe("check-ups under engine v4.5 (RETEACH_V44 and TEACHING_V45 on)", () => {
+  beforeEach(() => {
+    process.env.RETEACH_V44 = "true";
+    process.env.TEACHING_V45 = "true";
+    resetConfigForTests();
+  });
+  afterEach(() => {
+    delete process.env.RETEACH_V44;
+    delete process.env.TEACHING_V45;
+    resetConfigForTests();
+  });
+
+  it("follows a mix-up straight away with another question on the SAME skill", async () => {
+    for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const child = await makeChild();
+      const r = (await startCheckup(db, learnerOf(child), fractionsId, {
+        ...DRAFTS,
+        rng: seededRng(seed),
+      })) as { sessionId: string };
+      const list = await items(r.sessionId);
+      const i = list.findIndex((x) => Object.values(x.q.wrong).some(Boolean));
+      expect(i).toBeGreaterThanOrEqual(0);
+      const code = Object.values(list[i].q.wrong).find(Boolean)!;
+      for (let k = 0; k < i; k++) {
+        const answer = await scriptedDxAnswer(db, r.sessionId, k, "right");
+        await submitDx(db, child.id, { sessionId: r.sessionId, index: k, answer }, DRAFTS);
+      }
+      const answer = await scriptedDxAnswer(db, r.sessionId, i, { misconception: code });
+      await submitDx(
+        db,
+        child.id,
+        { sessionId: r.sessionId, index: i, answer },
+        { ...DRAFTS, rng: seededRng(seed + 100) },
+      );
+      const after = await items(r.sessionId);
+      expect(after).toHaveLength(list.length + 1);
+      // Inserted straight after the answer, not at the end; every other question unchanged.
+      const added = after[i + 1];
+      expect(added).toMatchObject({
+        followUp: true,
+        sameSkill: true,
+        skillId: list[i].skillId,
+        skillCode: list[i].skillCode,
+        forSkill: list[i].skillId,
+      });
+      expect(added.itemId).not.toBe(list[i].itemId);
+      expect([...after.slice(0, i + 1), ...after.slice(i + 2)]).toEqual(list);
+      const stored = await db.attempt.findFirstOrThrow({
+        where: { questionIndex: i, learnerProfileId: child.id },
+      });
+      expect(stored.misconceptionCode).toBe(code);
+      await db.learnerProfile.deleteMany();
+    }
+  });
+
+  it("still checks the earlier-grade skill, and stops at the intermediate cap", async () => {
+    const child = await makeChild(); // Grade 6: the intermediate band
+    const id = await checkup(child.id, day(0), () => "notSure");
+    const list = await items(id);
+    const extra = list.filter((x) => x.followUp);
+    expect(extra.length).toBeGreaterThan(MAX_FOLLOW_UPS);
+    expect(extra.length).toBeLessThanOrEqual(SAME_DAY_V45.checkup.maxFollowUps.intermediate);
+    expect(extra.some((x) => x.sameSkill)).toBe(true);
+    // The FR5 (earlier-grade) probe still comes after the same-skill questions.
+    expect(
+      extra.filter((x) => !x.sameSkill && x.skillCode.startsWith("FR5-")).length,
+    ).toBeGreaterThan(0);
   });
 });

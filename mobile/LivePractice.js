@@ -1,11 +1,17 @@
-import { mascotExpression } from "./mascotAssets";
+import PracticeDesk from "./PracticeDesk";
+import { WRAGGIES } from "./brandTheme";
+import BuddyPortrait from "./BuddyPortrait";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import Mascot from "./Mascot";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
+import ReadingComprehension, { HintPill } from "./ReadingComprehension";
+import { newspaperReady } from "./assets/reading/newspaper";
+import { informationReady } from "./assets/reading/information";
+const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
 const { answerFor, supported } = require("./livePractice.cjs");
+const { readingLayout } = require("./readingPassage.cjs");
 
 function Button({
   label,
@@ -17,6 +23,15 @@ function Button({
   variant = "option",
   horizontal = false,
 }) {
+  if (variant === "guide") {
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={label}
+        disabled={disabled} onPress={onPress} style={[s.guide,disabled && s.disabled]}>
+        <Ionicons name="bulb-outline" size={24} color={WRAGGIES.teal} />
+        <Text style={s.guideLabel}>{label}</Text>
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       accessibilityRole="button"
@@ -35,6 +50,33 @@ function Button({
     >
       {emoji && <Text style={s.picture}>{emoji}</Text>}
       {!hideWord && <Text style={[s.label, variant === "primary" && s.primaryLabel]}>{label}</Text>}
+    </Pressable>
+  );
+}
+// A reading question's answer card: a neutral circle (one answer), box (several) or the
+// position chosen (ordering). Selection never shows whether the answer is right.
+function Choice({ soft, label, onPress, disabled, selected, mark, position }) {
+  return (
+    <Pressable
+      accessibilityRole={mark === "radio" ? "radio" : "checkbox"}
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled, checked: selected, selected }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.choice, selected && s.choiceSelected, soft && s.softChoice, disabled && s.disabled]}
+    >
+      <View
+        style={[
+          mark === "radio" ? s.radio : s.box,
+          selected && { borderColor: WRAGGIES.teal },
+          selected && mark !== "radio" && { backgroundColor: WRAGGIES.teal },
+        ]}
+      >
+        {selected && mark === "radio" && <View style={s.radioDot} />}
+        {selected && mark === "box" && <Ionicons name="checkmark" size={18} color="white" />}
+        {selected && mark === "number" && <Text style={s.position}>{position}</Text>}
+      </View>
+      <Text style={[s.choiceText, soft && s.softLabel]}>{label}</Text>
     </Pressable>
   );
 }
@@ -57,10 +99,10 @@ function Explanation({ value }) {
     </View>
   ) : null;
 }
-function Question({
+export function Question({
   question,
   help,
-  noHints,
+  noHints = true,
   busy,
   lang,
   onAnswer,
@@ -69,13 +111,25 @@ function Question({
   onHint,
   hidden,
   previouslyHinted,
+  reading,
+  readingMemory,
+  buddy,
+  showsDraft,
+  topic,
+  exampleSeen,
+  mathsDesk = false,
+  board,
+  onBoard,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
   const [text, setText] = useState("");
   const [pairs, setPairs] = useState({});
   const [hint, setHint] = useState(!!previouslyHinted && !noHints && !help);
+  const assisted = noHints === false;
+  const desk = assisted && mathsDesk && !reading;
   const tap = question.tap;
+  const focus = help?.step === "again" ? help.hint || true : hint ? tap?.hint : exampleSeen;
   const format = tap?.format;
   const multi = ["choose_all", "order", "build_word"].includes(format);
   const options =
@@ -97,15 +151,24 @@ function Question({
       </Text>
     );
   }
-  return (
-    <View style={[s.question, hidden && { display: "none" }]}>
-      {!!tap?.passage && (
+  const choiceMark =
+    format === "choose_all" ? "box" : ["order", "build_word"].includes(format) ? "number" : "radio";
+  const body = (
+    <View style={[s.question, desk && s.desk, reading ? s.readingQuestion : hidden && { display: "none" }]}>
+      {!reading && !!tap?.passage && (
         <>
           <Text style={s.label}>{tap.passage.title}</Text>
           <Text style={s.body}>{tap.passage.text}</Text>
         </>
       )}
-      <Text style={s.heading}>{question.prompt}</Text>
+      {assisted && mathsDesk ? (
+        <PracticeDesk
+          prompt={question.prompt} lang={lang} buddy={buddy} topic={topic}
+          maths compact={!!reading} disabled={busy}
+          hint={focus}
+          board={board || undefined} askBoard={onBoard}
+        />
+      ) : <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>}
       {tap?.picture && (
         <Text accessible accessibilityLabel={tap.picture.word} style={s.picture}>
           {tap.picture.emoji}
@@ -114,7 +177,11 @@ function Question({
       {question.visual && (
         <PracticeVisual visual={question.visual} description={question.visualText} lang={lang} />
       )}
-      {help?.step === "again" && !!help.hint && <Text style={s.body}>{help.hint}</Text>}
+      {assisted && help?.step === "again" && !!help.hint && (
+        <View style={reading ? s.hintPanel : undefined}>
+          <Text style={s.body}>{help.hint}</Text>
+        </View>
+      )}
       {question.type === "numeric" || format === "spell" ? (
         <TextInput
           accessibilityLabel={t("Your answer", "Jou antwoord")}
@@ -160,23 +227,40 @@ function Question({
                 .join(" · ")}
             </Text>
           )}
-          <View style={options.every((o) => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
-            {options.map((option) => (
-              <Button
-                key={option.key}
-                label={option.text}
-                emoji={option.emoji}
-                horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
-                hideWord={tap?.showWords === false}
-                selected={keys.includes(option.key)}
-                disabled={
-                  busy ||
-                  (help?.step === "again" &&
-                    (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
-                }
-                onPress={() => select(option.key)}
-              />
-            ))}
+          <View style={desk ? undefined : options.every((o) => /^[<>=]$/.test(o.text)) ? s.symbolRow : s.options}>
+            {options.map((option) =>
+              (reading || desk) && !option.emoji ? (
+                <Choice
+                  soft={desk}
+                  key={option.key}
+                  label={option.text}
+                  mark={choiceMark}
+                  position={keys.indexOf(option.key) + 1}
+                  selected={keys.includes(option.key)}
+                  disabled={
+                    busy ||
+                    (help?.step === "again" &&
+                      (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
+                  }
+                  onPress={() => select(option.key)}
+                />
+              ) : (
+                <Button
+                  key={option.key}
+                  label={option.text}
+                  emoji={option.emoji}
+                  horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
+                  hideWord={tap?.showWords === false}
+                  selected={keys.includes(option.key)}
+                  disabled={
+                    busy ||
+                    (help?.step === "again" &&
+                      (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
+                  }
+                  onPress={() => select(option.key)}
+                />
+              ),
+            )}
           </View>
         </>
       )}
@@ -190,32 +274,66 @@ function Question({
           }}
         />
       ) : null}
-      {!noHints && !help && !!tap?.hint && (
-        <Button
-          label={t("Hint", "Wenk")}
-          variant="link"
-          disabled={busy || hint}
-          onPress={async () => {
-            if (await onHint()) setHint(true);
-          }}
-        />
+      {!noHints &&
+        !help &&
+        !!tap?.hint &&
+        (reading ? (
+          <HintPill
+            label={t("Hint", "Wenk")}
+            disabled={busy || hint}
+            onPress={async () => {
+              if (await onHint()) setHint(true);
+            }}
+          />
+        ) : (
+          <Button
+            label={t("Hint", "Wenk")}
+            variant={desk ? "guide" : "link"}
+            disabled={busy || hint}
+            onPress={async () => {
+              if (await onHint()) setHint(true);
+            }}
+          />
+        ))}
+      {hint && !noHints && !help && !!tap?.hint && (
+        <View style={reading ? s.hintPanel : undefined}>
+          <Text style={s.body}>{tap.hint}</Text>
+        </View>
       )}
-      {hint && !noHints && !help && !!tap?.hint && <Text style={s.body}>{tap.hint}</Text>}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
         <Button
           label={t("Show me how", "Wys my hoe")}
-          variant="link"
+          variant={desk ? "guide" : "link"}
           disabled={busy}
           onPress={onExample}
         />
       )}
-      <Button
-        label={t("Check answer", "Kontroleer antwoord")}
-        variant="primary"
-        disabled={busy || encoded === null}
-        onPress={() => onAnswer(encoded, hint)}
-      />
-      {help && (
+      {desk ? (
+        <Pressable
+          accessibilityRole="button"
+          disabled={busy || encoded === null}
+          accessibilityState={{ disabled: busy || encoded === null }}
+          onPress={() => onAnswer(encoded, hint)}
+          style={({pressed}) => [s.check, (busy || encoded === null) && s.inactive, pressed && {opacity:0.8}]}
+        >
+          <Text style={[s.label,{color: busy || encoded === null ? WRAGGIES.teal : "white"}]}>
+            {t("Check answer","Kontroleer antwoord")}
+          </Text>
+        </Pressable>
+      ) : !reading && (
+        <Button
+          label={t("Check answer", "Kontroleer antwoord")}
+          variant="primary"
+          disabled={busy || encoded === null}
+          onPress={() => onAnswer(encoded, hint)}
+        />
+      )}
+      {desk && showsDraft && (
+        <Text style={s.notice}>
+          {t("Prototype - content not yet teacher-reviewed","Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie")}
+        </Text>
+      )}
+      {assisted && help && (
         <Button
           label={t("Show me the answer", "Wys my die antwoord")}
           variant="link"
@@ -225,20 +343,49 @@ function Question({
       )}
     </View>
   );
+  if (!reading) return body;
+  // Reading questions: the same question, answer and submit call, inside the two-view frame.
+  return (
+    <ReadingComprehension
+      lang={lang}
+      layout={reading}
+      showsDraft={showsDraft}
+      busy={busy}
+      hidden={hidden}
+      memory={readingMemory}
+      question={body}
+      confirmDisabled={encoded === null}
+      onConfirm={() => onAnswer(encoded, hint)}
+      buddy={buddy}
+    />
+  );
 }
-export default function LivePractice({ api, token, sessionId, lang, buddy, onClose, onExpired }) {
+export default function LivePractice({
+  api,
+  token,
+  sessionId,
+  entrySubject,
+  lang,
+  buddy,
+  onClose,
+  onExpired,
+  viewportHeight,
+}) {
   const t = (en, af) => (lang ? af : en);
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [example, setExample] = useState(null);
+  const [exampleSeen, setExampleSeen] = useState(false);
   const [exampleStep, setExampleStep] = useState(0);
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
   const [ready, setReady] = useState(false);
   const inFlight = useRef(false);
   const hinted = useRef(new Set());
+  // Reading questions: which tab and scroll positions, per question (kept across help steps).
+  const [readingMemory] = useState(() => new Map());
   const [visibleHints, setVisibleHints] = useState([]);
   const hintKey = "learners.practice.hints." + sessionId;
   const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
@@ -255,7 +402,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
         hinted.current = new Set([...hinted.current, ...indices]);
         setVisibleHints([...hinted.current]);
         // The server decides when a new topic needs an introductory example.
-        if (data.startWithTutor && !data.noHints && !data.help && !data.completed) {
+        if (data.startWithTutor && allowsPracticeHelp(data) && !data.help && !data.completed) {
           try {
             const intro = await api.examplePractice(token, sessionId);
             if (intro.version !== 1 || !Array.isArray(intro.steps) || !intro.steps.length)
@@ -263,6 +410,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
             if (live) {
               setExampleStep(0);
               setExample(intro);
+              setExampleSeen(true);
             }
           } catch (e) {
             // Some templates cannot produce a distinct example. The server explicitly
@@ -271,7 +419,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           }
         }
         if (!live) return;
-        setView(data);
+        setView({ ...data, noHints: !allowsPracticeHelp(data) });
         setReady(true);
       })
       .catch((e) => {
@@ -288,6 +436,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     setReady(false);
     setError("");
     setFeedback(null);
+    setExampleSeen(false);
     setExample(null);
     setRevision((n) => n + 1);
     setReload((n) => n + 1);
@@ -325,6 +474,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       setExample(null);
       setFeedback(result);
       if (result.help) {
+        setExampleSeen(false);
         setView((old) => ({ ...old, help: result.help }));
         setRevision((n) => n + 1);
       }
@@ -336,10 +486,39 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
         throw Error("invalid_response");
       setExampleStep(0);
       setExample(data);
+      setExampleSeen(true);
     });
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
+  const reading = question
+    ? readingLayout(question, {
+        allowDrama: view.noHints === false && !view.help,
+        allowStory: view.noHints === false && !view.help,
+        // Same normal-reading gate as approved illustrations, including help.
+        allowDiary: view.noHints === false,
+        allowPoetry: view.noHints === false && !view.help,
+        allowNewspaper: view.noHints === false && !view.help,
+        newspaperAssetsReady: newspaperReady,
+        allowInformation: view.noHints === false && !view.help,
+        allowInstructions: view.noHints === false && !view.help,
+        informationAssetsReady: informationReady,
+        // Normal reading includes pictures; existing no-hints challenges stay unchanged.
+        allowIllustration: view.noHints === false,
+      })
+    : null;
+  const readingKey = view ? view.index + (view.help?.step === "twin" ? ":twin" : "") : "";
+  if (reading && !readingMemory.has(readingKey)) readingMemory.set(readingKey, new Map());
+  // The reading frame draws its own title board and prototype notice.
+  const readingShown = ready && !!reading && !example && !(feedback && !feedback.help);
+  // Diary uses the teal reading header from the approved notebook mockup.
+  const illustrated = readingShown && (!!reading.illustration || reading.storyPlaceholder === true) && !reading.diary;
+  // LiveLearner is an outer ScrollView. Give the reading frame a bounded viewport so
+  // the inner passage/question scrolls, not the entire page and its progress/footer.
+  const readingHeight = readingShown && viewportHeight > 0 ? viewportHeight : undefined;
+  const mathsDesk = allowsPracticeTools(view, entrySubject);
+  const deskShown = ready && mathsDesk && !reading && !example &&
+    (!feedback || !!feedback.help) && (!view.completed || !!view.help) && !!question;
   const rememberHint = async () => {
-    if (inFlight.current || !ready || view.noHints || view.help) return false;
+    if (inFlight.current || !ready || view.noHints !== false || view.help) return false;
     inFlight.current = true;
     setBusy(true);
     try {
@@ -358,19 +537,33 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
     }
   };
   return (
-    <View style={s.root}>
-      <View style={s.progressHeader}>
+    <View
+      style={[
+        s.root,
+        deskShown && s.deskRoot,
+        readingShown && s.readingRoot,
+        readingHeight && { flex: 0, height: readingHeight },
+      ]}
+    >
+      <View
+        style={[
+          s.progressHeader,
+          readingShown && s.readingHeader,
+          deskShown && s.deskHeader,
+          illustrated && s.illustratedHeader,
+        ]}
+      >
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t("Leave practice", "Verlaat oefening")}
           disabled={busy}
           onPress={onClose}
-          style={s.close}
+          style={[s.close, readingShown && s.readingClose, illustrated && s.illustratedClose]}
         >
-          <Ionicons name="close" size={27} color="#105B56" />
+          <Ionicons name="close" size={27} color={deskShown ? "white" : WRAGGIES.teal} />
         </Pressable>
         <View
-          style={s.track}
+          style={[s.track, (readingShown || deskShown) && s.readingTrack, illustrated && s.illustratedTrack]}
           accessibilityRole="progressbar"
           accessibilityValue={{
             min: 0,
@@ -383,6 +576,8 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           <View
             style={[
               s.fill,
+              (readingShown || deskShown) && s.readingFill,
+              illustrated && s.illustratedFill,
               {
                 width:
                   (view
@@ -397,12 +592,16 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
             ]}
           />
         </View>
-        <Text style={s.counter}>
+        <Text
+          style={[s.counter, (readingShown || deskShown) && s.readingCounter, illustrated && s.illustratedCounter]}
+        >
           {view ? Math.min(view.index + 1, view.total) + "/" + view.total : "…"}
         </Text>
       </View>
-      <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
-      {view?.showsDraft && (
+      {!readingShown && !deskShown && (
+        <Text style={s.topic}>{view?.topic?.title || t("Practice", "Oefening")}</Text>
+      )}
+      {view?.showsDraft && !readingShown && !deskShown && (
         <Text style={s.notice}>
           {t(
             "Prototype - content not yet teacher-reviewed",
@@ -421,10 +620,10 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           <Button label={t("Reload round", "Herlaai rondte")} onPress={refresh} disabled={busy} />
         </View>
       )}
-      {!ready && !error && <ActivityIndicator color="#105B56" />}
+      {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}
       {ready && view.completed && !view.help && (
         <View style={s.card}>
-          <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
+          <BuddyPortrait buddy={buddy} excited style={s.mascot} />
           <Text style={s.heading}>
             {t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
           </Text>
@@ -434,12 +633,21 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
       )}
       {ready && (!view.completed || view.help) && (
         <>
-          {!example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
+          {view.noHints === false && !example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
           {example && (
             <View style={s.teaching}>
-              <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
-              <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
-              <Text style={s.heading}>{example.prompt}</Text>
+              {mathsDesk ? (
+                <PracticeDesk key={example.prompt} buddy={buddy} lang={lang}
+                  topic={t("Worked example", "Uitgewerkte voorbeeld")}
+                  prompt={example.prompt} maths hint />
+              ) : (
+                <>
+                  <BuddyPortrait buddy={buddy} style={s.mascot} />
+                  <Text style={s.topic}>{t("Worked example", "Uitgewerkte voorbeeld")}</Text>
+                  <Text style={s.heading}>{example.prompt}</Text>
+                </>
+              )}
+
               <View style={s.card}>
                 <Text style={s.body}>
                   {typeof example.steps[exampleStep] === "string"
@@ -467,13 +675,7 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
           )}
           {feedback && !feedback.help ? (
             <View style={s.card}>
-              <Mascot
-                source={mascotExpression(
-                  buddy,
-                  feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)
-                    ? "excited"
-                    : "neutral",
-                )}
+              <BuddyPortrait buddy={buddy} excited={feedback.correct === true || ["got_it", "twin_right"].includes(feedback.outcome)}
                 style={s.mascot}
               />
               <Text style={s.heading}>
@@ -494,11 +696,25 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
               key={revision}
               question={question}
               help={view.help}
-              noHints={view.noHints}
+              noHints={view.noHints !== false}
+              topic={view.topic?.title || t("Practice", "Oefening")}
+              mathsDesk={mathsDesk}
+              board={!view.help && question === view.current ? view.current.board : null}
+              onBoard={(marks, next) =>
+                api.boardPractice(token, sessionId, { index: view.index, marks, next }).then((r) => {
+                  if (r.version !== 1 || !Array.isArray(r.steps)) throw Error("invalid_response");
+                  return r;
+                })
+              }
+              exampleSeen={exampleSeen}
               busy={busy}
               lang={lang}
               hidden={!!example}
               previouslyHinted={visibleHints.includes(view.index)}
+              reading={reading}
+              readingMemory={reading ? readingMemory.get(readingKey) : undefined}
+              showsDraft={view.showsDraft}
+              buddy={buddy}
               onHint={rememberHint}
               onAnswer={submit}
               onExample={showExample}
@@ -511,13 +727,22 @@ export default function LivePractice({ api, token, sessionId, lang, buddy, onClo
   );
 }
 const s = StyleSheet.create({
+  guide:{minHeight:48,flexDirection:"row",alignItems:"center",gap:8},
+  guideLabel:{color:WRAGGIES.teal,fontSize:18,fontFamily:"NunitoSans_700Bold"},
+  deskRoot: {padding:0, gap:0, backgroundColor:"#fffaf2",flex:0,flexGrow:1},
+  deskHeader:{paddingHorizontal:12, backgroundColor:WRAGGIES.teal,minHeight:50},
+  desk:{paddingHorizontal:18,paddingTop:0, paddingBottom:12,gap:8,flex:0,flexGrow:1},
+  softChoice:{borderWidth:0,borderBottomWidth:1,borderRadius:0,borderBottomColor:"#dedbd2",backgroundColor:"transparent",paddingHorizontal:6,minHeight:54},
+  softLabel:{fontFamily:"NunitoSans_700Bold",fontSize:20,lineHeight:26},
+  check:{minHeight:52,backgroundColor:WRAGGIES.teal,borderRadius:15,justifyContent:"center",padding:10},
+  inactive:{backgroundColor:"#c4e1da"},
   root: { flex: 1, gap: 12, padding: 16 },
   progressHeader: { flexDirection: "row", alignItems: "center", gap: 12 },
   close: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   track: { flex: 1, height: 10, borderRadius: 6, backgroundColor: "#DCECE5", overflow: "hidden" },
-  fill: { height: 10, backgroundColor: "#105B56", borderRadius: 6 },
+  fill: { height: 10, backgroundColor: WRAGGIES.teal, borderRadius: 6 },
   counter: {
-    color: "#105B56",
+    color: WRAGGIES.teal,
     fontFamily: "NunitoSans_800ExtraBold",
     textAlign: "center",
     fontSize: 14,
@@ -535,17 +760,17 @@ const s = StyleSheet.create({
   card: { backgroundColor: "white", borderRadius: 18, padding: 14, gap: 10 },
   heading: {
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 23,
     textAlign: "center",
   },
   label: {
     fontFamily: "NunitoSans_800ExtraBold",
-    color: "#193C38",
+    color: WRAGGIES.ink,
     fontSize: 17,
     textAlign: "center",
   },
-  body: { fontFamily: "NunitoSans_400Regular", color: "#193C38", fontSize: 17, lineHeight: 24 },
+  body: { fontFamily: "NunitoSans_400Regular", color: WRAGGIES.ink, fontSize: 17, lineHeight: 24 },
   button: {
     backgroundColor: "white",
     borderWidth: 1,
@@ -558,20 +783,86 @@ const s = StyleSheet.create({
     flexShrink: 0,
   },
   horizontalButton: { flex: 1 },
-  primary: { backgroundColor: "#105B56", borderColor: "#105B56" },
+  primary: { backgroundColor: WRAGGIES.teal, borderColor: WRAGGIES.teal },
   primaryLabel: { color: "white" },
   link: { backgroundColor: "transparent", borderWidth: 0 },
-  selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: "#105B56" },
+  selected: { backgroundColor: "#B9E5D3", borderWidth: 2, borderColor: WRAGGIES.teal },
   disabled: { opacity: 0.5 },
   input: {
-    borderColor: "#105B56",
+    borderColor: WRAGGIES.teal,
     borderWidth: 1,
     borderRadius: 12,
     padding: 12,
     fontSize: 22,
-    color: "#193C38",
+    color: WRAGGIES.ink,
   },
   notice: { color: "#526D67", fontSize: 11, textAlign: "center" },
   picture: { fontSize: 48, textAlign: "center" },
   mascot: { alignSelf: "center", width: 90, height: 100 },
+  // The reading frame sets its own side margins (16, or 12 on narrow phones) and bottom space.
+  readingRoot: { padding: 0, gap: 0, minHeight: 0 },
+  illustratedHeader: { backgroundColor: "#FFF7E6", paddingVertical: 0 },
+  illustratedClose: { backgroundColor: "transparent" },
+  illustratedTrack: { backgroundColor: "#D0E7E1" },
+  illustratedFill: { backgroundColor: WRAGGIES.teal },
+  illustratedCounter: { color: WRAGGIES.teal },
+  readingHeader: { paddingHorizontal: 16, paddingVertical: 4, backgroundColor: WRAGGIES.teal },
+  readingClose: { backgroundColor: "#FFF7E6", borderRadius: 14 },
+  readingTrack: { backgroundColor: "#A9D0C9" },
+  readingFill: { backgroundColor: WRAGGIES.gold },
+  readingCounter: { color: "#FFF7E6" },
+  readingQuestion: { gap: 12 },
+  hintPanel: {
+    backgroundColor: "#E5F4EE",
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#B9DCCD",
+    padding: 12,
+  },
+  readingPrompt: {
+    fontFamily: "NunitoSans_800ExtraBold",
+    color: WRAGGIES.ink,
+    fontSize: 22,
+    lineHeight: 29,
+  },
+  choice: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    minHeight: 56,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: "#D9DED8",
+    backgroundColor: "white",
+  },
+  choiceSelected: { borderColor: WRAGGIES.teal, borderWidth: 2, backgroundColor: "#E5F4EE" },
+  choiceText: {
+    flex: 1,
+    fontFamily: "NunitoSans_400Regular",
+    color: WRAGGIES.ink,
+    fontSize: 17,
+    lineHeight: 23,
+  },
+  radio: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 2,
+    borderColor: "#7D8A86",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  radioDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: WRAGGIES.teal },
+  box: {
+    width: 26,
+    height: 26,
+    borderRadius: 7,
+    borderWidth: 2,
+    borderColor: "#7D8A86",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  position: { color: "white", fontFamily: "NunitoSans_800ExtraBold", fontSize: 14 },
 });

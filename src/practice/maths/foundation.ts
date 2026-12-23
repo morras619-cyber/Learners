@@ -62,7 +62,7 @@ export const FOUNDATION_TEMPLATES = {
         type: "numeric",
         prompt: `${sum} = □`,
         answer: total,
-        visual: { kind: "dots", rows: groups, cols: size },
+        // No dots before answering: counting them gives the total (picture-leaks.test.ts).
         workedStep: m.mq.groupsMake(f(groups), f(size), f(total)),
         facts: {
           kind: "steps",

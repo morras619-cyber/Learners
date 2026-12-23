@@ -28,7 +28,8 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
       // The app must know its own address so its "same site only" check accepts the browser.
-      env: { APP_URL: "http://localhost:3100" },
+      // PIZZA_SHOP: the connected Pizza Shop (e2e/pizza-shop.spec.ts), as in the test environment.
+      env: { APP_URL: "http://localhost:3100", PIZZA_SHOP: "true" },
     },
     {
       // I3: the same build with the teaching engine switched off, as in production. Tests of the

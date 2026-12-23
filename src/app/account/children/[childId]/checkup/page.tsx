@@ -12,7 +12,7 @@ import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Check-up - Learners" };
+export const metadata: Metadata = { title: "Check-up - Wraggies" };
 
 const WORD: Record<SkillWord, { label: string; style: string }> = {
   not_checked: { label: "Not checked yet", style: "bg-zinc-100 text-zinc-900" },
@@ -70,8 +70,61 @@ const STEP_STATUS = {
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-function Topic({ d, nickname }: { d: TopicDiagnosis; nickname: string }) {
+type ReportSkill = TopicDiagnosis["skills"][number];
+/** One skill of the check-up report. */
+function SkillItem({ s, nickname, grade }: { s: ReportSkill; nickname: string; grade: number }) {
+  return (
+    <li className="rounded-lg border border-zinc-300 p-3 text-base">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <strong>{s.name}</strong>
+        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${WORD[s.word].style}`}>
+          {WORD[s.word].label}
+        </span>
+      </div>
+      <p className="text-sm text-zinc-700">
+        {s.evidence.answers === 0
+          ? "No answers yet."
+          : `Based on ${plural(s.evidence.answers, "answer")} on ${plural(s.evidence.days, "day")}.`}
+        {s.word === "learnt" && " Checked again about a week later."}
+      </p>
+      {s.change && (
+        <p className="mt-1 text-sm">
+          {CHANGE[s.change.word]}: before {s.change.before.right} of {s.change.before.answers}{" "}
+          right, after {s.change.after.right} of {s.change.after.answers}.
+        </p>
+      )}
+      {s.earlier?.verdict === "starts_earlier" && (
+        <p className="mt-1 text-sm">
+          The gap seems to start earlier: {nickname} also found the earlier-grade skill hard (
+          {s.earlier.names.join(", ")}). The practice starts there.
+        </p>
+      )}
+      {s.earlier?.verdict === "earlier_fine" && (
+        <p className="mt-1 text-sm">
+          The earlier-grade skill ({s.earlier.names.join(", ")}) looks fine, so the difficulty is
+          with the Grade {grade} step itself.
+        </p>
+      )}
+    </li>
+  );
+}
+
+function Topic({
+  d,
+  nickname,
+  grade,
+  inJourney,
+}: {
+  d: TopicDiagnosis;
+  nickname: string;
+  grade: number;
+  /** Skills a teaching journey teaches: their old step list is not shown (it does not apply). */
+  inJourney: ReadonlySet<string>;
+}) {
+  const plans = d.plans.filter((p) => !inJourney.has(p.skillId));
   const targets = d.skills.filter((s) => s.kind === "target");
+  const unchecked = targets.filter((s) => s.word === "not_checked" && s.evidence.answers === 0);
+  const checked = targets.filter((s) => !unchecked.includes(s));
   const rank = (w: SkillWord) => Object.keys(WORD).indexOf(w);
   const progressed = targets
     .filter(
@@ -123,44 +176,26 @@ function Topic({ d, nickname }: { d: TopicDiagnosis; nickname: string }) {
         </p>
       )}
 
-      <ul className="flex flex-col gap-2" data-testid="skills">
-        {targets.map((s) => (
-          <li key={s.id} className="rounded-lg border border-zinc-300 p-3 text-base">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <strong>{s.name}</strong>
-              <span
-                className={`rounded-full px-3 py-1 text-sm font-semibold ${WORD[s.word].style}`}
-              >
-                {WORD[s.word].label}
-              </span>
-            </div>
-            <p className="text-sm text-zinc-700">
-              {s.evidence.answers === 0
-                ? "No answers yet."
-                : `Based on ${plural(s.evidence.answers, "answer")} on ${plural(s.evidence.days, "day")}.`}
-              {s.word === "learnt" && " Checked again about a week later."}
-            </p>
-            {s.change && (
-              <p className="mt-1 text-sm">
-                {CHANGE[s.change.word]}: before {s.change.before.right} of {s.change.before.answers}{" "}
-                right, after {s.change.after.right} of {s.change.after.answers}.
-              </p>
-            )}
-            {s.earlier?.verdict === "starts_earlier" && (
-              <p className="mt-1 text-sm">
-                The gap seems to start earlier: {nickname} also found the earlier-grade skill hard (
-                {s.earlier.names.join(", ")}). The practice starts there.
-              </p>
-            )}
-            {s.earlier?.verdict === "earlier_fine" && (
-              <p className="mt-1 text-sm">
-                The earlier-grade skill ({s.earlier.names.join(", ")}) looks fine, so the difficulty
-                is with the Grade 6 step itself.
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
+      {checked.length > 0 && (
+        <ul className="flex flex-col gap-2" data-testid="skills">
+          {checked.map((s) => (
+            <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} />
+          ))}
+        </ul>
+      )}
+      {unchecked.length > 0 && (
+        // Skills with no answers yet, folded away so the result shows first (review N5).
+        <details className="rounded-lg border border-zinc-300 p-3 text-base">
+          <summary className="min-h-12 cursor-pointer py-3 font-semibold">
+            Other skills ({unchecked.length}, not checked yet)
+          </summary>
+          <ul className="flex flex-col gap-2" data-testid="skills-unchecked">
+            {unchecked.map((s) => (
+              <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} />
+            ))}
+          </ul>
+        </details>
+      )}
 
       {d.workOnNext && (
         <div
@@ -234,10 +269,10 @@ function Topic({ d, nickname }: { d: TopicDiagnosis; nickname: string }) {
         </p>
       )}
 
-      {d.plans.length > 0 && (
+      {plans.length > 0 && (
         <div className="flex flex-col gap-2">
           <h3 className="text-lg font-bold">{nickname}&apos;s next steps</h3>
-          {d.plans.map((p) => (
+          {plans.map((p) => (
             <div key={p.skillId} className="rounded-lg border border-zinc-300 p-3 text-base">
               <strong>{p.name}</strong>
               <ol className="mt-1 list-decimal pl-6">
@@ -266,6 +301,18 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
     throw e;
   });
   const { child, topics } = data;
+  // Skills with a teaching journey (only where the teaching engine runs): the journey, shown on
+  // "What Learners knows", replaces the old step list for them, as on the child's topic page.
+  const inJourney = new Set(
+    getConfig().teachingEngine
+      ? (
+          await getDb().skillJourney.findMany({
+            where: { learnerProfileId: child.id },
+            select: { skillId: true },
+          })
+        ).map((r) => r.skillId)
+      : [],
+  );
   return (
     <>
       {topics.some((t) => t.showsDraft) && <PrototypeBanner />}
@@ -276,14 +323,22 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
           fractions.
         </p>
       ) : (
-        topics.map((d) => <Topic key={d.topic.id} d={d} nickname={child.nickname} />)
+        topics.map((d) => (
+          <Topic
+            key={d.topic.id}
+            d={d}
+            nickname={child.nickname}
+            grade={child.gradeNumber}
+            inJourney={inJourney}
+          />
+        ))
       )}
-      {topics.length > 0 && child.gradeNumber === 6 && (
+      {topics.length > 0 && (child.gradeNumber === 6 || inJourney.size > 0) && (
         <Link
           href={`/account/children/${child.id}/learning`}
           className="min-h-12 text-blue-700 underline"
         >
-          What Learners knows so far, skill by skill (early version)
+          What Wraggies knows so far, skill by skill (early version)
         </Link>
       )}
       <details className="rounded-lg border border-zinc-300 p-3 text-base">

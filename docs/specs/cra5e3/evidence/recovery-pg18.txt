@@ -1,0 +1,22 @@
+== 1. T0: database as built today, and its recovery-point dump
+NOTICE:  database "learners_cra5e3_live_test" does not exist, skipping
+NOTICE:  database "learners_cra5e3_recovered_test" does not exist, skipping
+server: 18.7; client: pg_dump (PostgreSQL) 18.7
+PASS  recovery point T0 dumped
+== 2. Live: release candidate applied, then learner activity after T0
+PASS  the release candidate did not change the shape of any learner table
+PASS  learner activity written after T0 (215 -> 225 attempts, plus updates)
+== 3. Recovery: restore T0 into a NEW database, then carry the live learner data across
+PASS  T0 restored into a new database
+PASS  live learner data exported (app schema, data only)
+PASS  live learner data carried into the restored database in one transaction (keys re-checked)
+PASS  the four curriculum-to-user keys are back and validated
+== 4. Checks
+PASS  every learner table is identical to the live database (rows and contents)
+PASS  attempts written after T0 are present
+PASS  curriculum is back at T0 (no release-candidate columns)
+PASS  curriculum question count equals T0 (23408)
+PASS  exactly one active curriculum version
+PASS  migration history is T0's (35)
+note: the live audit_log rows (including the backfill's) were carried too; they record what happened.
+ALL RECOVERY CHECKS PASSED

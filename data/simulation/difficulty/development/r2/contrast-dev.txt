@@ -1,0 +1,24 @@
+
+--- slip rate 0 (200 learners per profile, sets in random pairs) ---
+no difficulty: as designed 200/200; a different explanation at likely 0/200; no conclusion 200
+the mathematics: as designed 200/200; a different explanation at likely 0/200; no conclusion 200
+reading comprehension: as designed 200/200; a different explanation at likely 0/200; reading comprehension (likely) 200
+mathematical vocabulary: as designed 200/200; a different explanation at likely 0/200; mathematical vocabulary (likely) 200
+language of the story: as designed 200/200; a different explanation at likely 0/200; language of the story (likely) 200
+operation selection: as designed 200/200; a different explanation at likely 0/200; operation selection (likely) 200
+
+--- slip rate 0.05 (200 learners per profile, sets in random pairs) ---
+no difficulty: as designed 180/200; a different explanation at likely 0/200; no conclusion 180; reading comprehension (possible) 17; mathematical vocabulary (possible) 3
+the mathematics: as designed 196/200; a different explanation at likely 0/200; no conclusion 196; mathematical vocabulary (possible) 2; language of the story (possible) 1; reading comprehension (possible) 1
+reading comprehension: as designed 145/200; a different explanation at likely 1/200; reading comprehension (likely) 145; reading comprehension (possible) 39; no conclusion 13; mathematical vocabulary (possible) 2; mathematical vocabulary (likely) 1
+mathematical vocabulary: as designed 130/200; a different explanation at likely 3/200; mathematical vocabulary (likely) 130; mathematical vocabulary (possible) 33; no conclusion 28; reading comprehension (possible) 4; language of the story (possible) 2; language of the story (likely) 2; reading comprehension (likely) 1
+language of the story: as designed 113/200; a different explanation at likely 0/200; language of the story (likely) 113; language of the story (possible) 41; no conclusion 36; reading comprehension (possible) 6; mathematical vocabulary (possible) 4
+operation selection: as designed 113/200; a different explanation at likely 1/200; operation selection (likely) 113; no conclusion 46; operation selection (possible) 33; reading comprehension (possible) 3; mathematical vocabulary (possible) 2; language of the story (possible) 2; reading comprehension (likely) 1
+
+--- slip rate 0.1 (200 learners per profile, sets in random pairs) ---
+no difficulty: as designed 168/200; a different explanation at likely 0/200; no conclusion 168; reading comprehension (possible) 30; mathematical vocabulary (possible) 1; language of the story (possible) 1
+the mathematics: as designed 189/200; a different explanation at likely 0/200; no conclusion 189; language of the story (possible) 5; reading comprehension (possible) 5; mathematical vocabulary (possible) 1
+reading comprehension: as designed 105/200; a different explanation at likely 1/200; reading comprehension (likely) 105; reading comprehension (possible) 44; no conclusion 44; mathematical vocabulary (possible) 6; mathematical vocabulary (likely) 1
+mathematical vocabulary: as designed 93/200; a different explanation at likely 5/200; mathematical vocabulary (likely) 93; mathematical vocabulary (possible) 44; no conclusion 44; reading comprehension (possible) 7; language of the story (possible) 7; reading comprehension (likely) 3; language of the story (likely) 2
+language of the story: as designed 76/200; a different explanation at likely 2/200; language of the story (likely) 76; language of the story (possible) 60; no conclusion 42; mathematical vocabulary (possible) 13; reading comprehension (possible) 7; reading comprehension (likely) 2
+operation selection: as designed 74/200; a different explanation at likely 3/200; operation selection (likely) 74; no conclusion 63; operation selection (possible) 44; language of the story (possible) 6; reading comprehension (possible) 5; mathematical vocabulary (possible) 5; reading comprehension (likely) 2; mathematical vocabulary (likely) 1

@@ -18,7 +18,7 @@ import { getConfig } from "@/lib/config";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
 
-export const metadata: Metadata = { title: "Check-up - Learners" };
+export const metadata: Metadata = { title: "Check-up - Wraggies" };
 
 async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner } = await requireChild();

@@ -8,21 +8,28 @@ import { getConfig } from "@/lib/config";
 import { awardSticker } from "@/learning/stickers";
 import {
   completeLesson,
+  openLesson,
+  recordCheckupReason,
   startCheckup,
   submitDx,
   submitDxHelp,
   type DxAnswerResult,
   type DxHelpResult,
+  type ReasonResult,
 } from "@/diagnosis/checkup";
+import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
+import { checkupFocus } from "@/learning/tutor";
 
 /** Start (or carry on) today's check-up for a topic. */
 export async function startCheckupAction(topicId: string) {
   const { learner } = await requireChild();
-  const r = await startCheckup(getDb(), learner, String(topicId), {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  const db = getDb();
+  const allowDraftContent = getConfig().allowDraftContent;
+  // P0.1: today's check-up looks back at earlier skills when the tutor would (same function).
+  const focus = await checkupFocus(db, learner, String(topicId), { allowDraftContent });
+  const r = await startCheckup(db, learner, String(topicId), { allowDraftContent, focus });
   if (!r.ok) redirect(`/kids/topics/${encodeURIComponent(String(topicId))}`);
   redirect(`/kids/checkup/${r.sessionId}`);
 }
@@ -47,6 +54,27 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   if (!r.ok) redirect(`/kids/topics/${t}`);
   if (r.kind === "lesson") redirect(`/kids/lesson/${id}${r.explanation === 2 ? "?way=2" : ""}`);
   redirect(`/kids/checkup/${r.sessionId}`);
+}
+
+/**
+ * The child opened the topic's lesson (MIF1.2): recorded at once, so answers later that day
+ * count as straight after teaching even if the lesson is never finished.
+ */
+export async function openLessonAction(skillId: string, explanation: number) {
+  const { learner } = await requireChild();
+  if (!z.uuid().safeParse(skillId).success) return;
+  const db = getDb();
+  // A skill a teaching journey is teaching gets its lessons from the journey, which records them
+  // itself (as the phone refuses with "in_journey").
+  const skill = await db.diagnosticSkill.findUnique({
+    where: { id: skillId },
+    select: { topicId: true },
+  });
+  if (!skill || (await journeySkillIds(db, learner, skill.topicId)).has(skillId)) return;
+  await openLesson(db, learner, skillId, {
+    allowDraftContent: getConfig().allowDraftContent,
+    explanation: explanation === 2 ? 2 : 1,
+  });
 }
 
 /** The child read the lesson to the end. */
@@ -80,8 +108,8 @@ export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promis
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   const opts = { allowDraftContent: getConfig().allowDraftContent };
-  // submitDx checks the session belongs to THIS child.
-  const r = await submitDx(getDb(), learner.id, parsed.data, opts);
+  // submitDx checks the session belongs to THIS child. This screen can ask why (decision 271).
+  const r = await submitDx(getDb(), learner.id, parsed.data, { ...opts, offerReason: true });
   // Stage 49b: a finished skill session may earn the "Never gave up" sticker (a cosmetic
   // reward for persistence; the end screen shows it).
   if (r.ok && r.finished) await awardSticker(getDb(), learner, parsed.data.sessionId, opts);
@@ -105,4 +133,20 @@ export async function dxHelpAction(input: z.infer<typeof HelpInput>): Promise<Dx
   return submitDxHelp(getDb(), learner.id, parsed.data, {
     allowDraftContent: getConfig().allowDraftContent,
   });
+}
+
+const ReasonInput = z.object({
+  sessionId: z.string().max(64),
+  index: z.number().int().min(0).max(100),
+  // A code from the fixed list, or null for Skip. Never free text.
+  code: z.enum(Object.keys(REASON_IDEAS) as [ReasonCode, ...ReasonCode[]]).nullable(),
+});
+
+/** Founder decision 271: the reason a child chose for a check-up answer (observation only). */
+export async function dxReasonAction(input: z.infer<typeof ReasonInput>): Promise<ReasonResult> {
+  const { learner } = await requireChild();
+  const parsed = ReasonInput.safeParse(input);
+  if (!parsed.success) return { ok: false, reason: "bad_choice" };
+  // recordCheckupReason checks the check-up belongs to THIS child and asked this question.
+  return recordCheckupReason(getDb(), learner.id, parsed.data);
 }

@@ -13,7 +13,7 @@ import { canPracticeTest, checkOffer } from "@/exams/practice-test";
 import { KidsPage } from "../KidsPage";
 import { EventCard, whenWords } from "./EventCard";
 
-export const metadata: Metadata = { title: "My calendar - Learners" };
+export const metadata: Metadata = { title: "My calendar - Wraggies" };
 
 /** How many weeks ahead the child can page. */
 const WEEKS_AHEAD = 8;

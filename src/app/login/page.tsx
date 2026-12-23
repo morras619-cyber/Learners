@@ -3,12 +3,13 @@ import { Suspense } from "react";
 import { Alert, Page } from "@/components/ui";
 import { LoginForm } from "./LoginForm";
 
-export const metadata: Metadata = { title: "Log in - Learners" };
+export const metadata: Metadata = { title: "Log in - Wraggies" };
 
 const NOTICES: Record<string, string> = {
   verify_error: "That confirmation link has expired or was already used. Log in to get a new one.",
   withdrawn: "Your consent has been withdrawn and you have been logged out.",
   logged_out: "You have been logged out.",
+  password_reset: "Your new password is saved. Please log in with it.",
   account_deleted: "Your account and your children's data have been deleted.",
 };
 

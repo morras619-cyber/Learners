@@ -29,6 +29,33 @@ enum ContentStatus {
   @@schema("curriculum")
 }
 
+/// What KIND of approval content has (founder decision, 22 December 2026), kept apart from its
+/// status. "founder": the founder approved it for release-candidate integration (not a teacher
+/// review). "teacher": a teacher's review of it was recorded. One item can carry both, as
+/// separate records (a teacher may later review founder-approved content).
+enum ApprovalBasis {
+  founder
+  teacher
+
+  @@schema("curriculum")
+}
+
+/// The content tables that can carry an approval record.
+enum ApprovableContent {
+  topic
+  objective
+  question
+  topic_translation
+  objective_translation
+  prior_knowledge
+  diagnostic_skill
+  diagnostic_item
+  misconception
+  skill_lesson
+
+  @@schema("curriculum")
+}
+
 enum TopicKind {
   topic // teachable content; can have objectives and questions
   assessment // formal assessment task (shown in the term plan, not practised)
@@ -176,6 +203,27 @@ model TopicReference {
 
   @@index([topicId])
   @@map("topic_references")
+  @@schema("curriculum")
+}
+
+/// One approval of one content item (founder decision, 22 December 2026). The item's status
+/// says whether learners may see it; this says on what basis it was approved. Kept only while
+/// the item is approved (moving it out of "approved" removes its records; the audit log keeps the
+/// history). No personal data: approvedById is the admin who recorded it (no foreign key, like
+/// the audit log, so the record outlives the account).
+model ContentApproval {
+  id           String            @id @default(uuid()) @db.Uuid
+  contentType  ApprovableContent
+  contentId    String            @db.Uuid
+  basis        ApprovalBasis
+  approvedById String?           @db.Uuid
+  approvedAt   DateTime          @default(now())
+  /// Which decision or review this rests on, e.g. "Founder decision, 22 December 2026".
+  decision     String
+
+  @@unique([contentType, contentId, basis])
+  @@index([basis, contentType])
+  @@map("content_approvals")
   @@schema("curriculum")
 }
 
@@ -721,6 +769,12 @@ model LearnerProfile {
   homeLanguage      String    @default("en") // "en" or "af" (CHECK): Home Language subject; the other is First Additional Language
   artForms          String[]  @default([]) // Grade 7 only: the two Creative Arts subjects taken (CHECK); empty = not chosen
   missionsOn        Boolean   @default(true) // parent's switch: show "Today's adventure" (Stage 32)
+  /// The child's own welcome (founder, 18 December 2026). What the child SAYS, by tapping subject
+  /// cards: never evidence of what they can do (src/learning/welcome.ts). Subject codes, at most 3
+  /// each (CHECK), no free text.
+  saysEnjoys        String[]  @default([])
+  saysHard          String[]  @default([])
+  welcomedAt        DateTime? // the child finished the welcome; null = not yet
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
@@ -732,6 +786,7 @@ model LearnerProfile {
   stickers          Sticker[]
   mastery           Mastery[]
   xpEntries         XpLedger[]
+  gameSessions      GameSession[]
   learnerSessions   LearnerSession[]
   classTopics       ClassTopic[]
   calendarEvents    CalendarEvent[]
@@ -886,6 +941,7 @@ enum ActivityKind {
   memory // memory challenge: things practised 7 or more days ago, no hints
   mastery // mastery challenge: a whole topic at the ATP's own numbers, no hints
   puzzle // a set of Maths puzzles, made by code
+  game_check // Pizza Shop: the fresh, no-hints check after a game (founder, 18 December 2026)
 
   @@schema("app")
 }
@@ -1288,6 +1344,17 @@ enum JourneyPhase {
   @@schema("app")
 }
 
+/// Why a journey was started (founder decision 268, 22 December 2026). The observed difficulty
+/// (SkillJourney.observed) is kept apart from the inferred cause (SkillJourney.mixUp).
+enum JourneyBasis {
+  /// A mix-up the live check-up rated "likely" (decision B): teaching for that mix-up.
+  misconception
+  /// A demonstrated gap in the skill with no confirmed cause: general teaching. No mix-up code.
+  skill_gap
+
+  @@schema("app")
+}
+
 /// A child's journey through one skill with the shared teaching engine (src/learning/engine).
 /// The record IS the list of events (what happened in reply to each engine request): replaying
 /// it rebuilds the exact position, so learning resumes reliably between sessions and devices.
@@ -1303,7 +1370,20 @@ model SkillJourney {
   packKey           String // the subject pack, e.g. "grade6-fractions"
   rulesVersion      String // the engine rules the journey runs with, e.g. "v4.1"
   poolVersion       String // the pack's question pool, e.g. "g6-pool-2" (founder decision A)
-  mixUp             String // the mix-up the live check-up rated "likely" (decision B); one journey each (C)
+  /// misconception: started for a "likely" mix-up; skill_gap: a demonstrated gap, cause unknown.
+  basis             JourneyBasis    @default(misconception)
+  mixUp             String? // the mix-up the live check-up rated "likely" (decision B); null for skill_gap (never invented)
+  /// The key that names the journey's kind in the unique constraints (Postgres treats NULLs as
+  /// distinct, so the nullable mixUp cannot be used): the mix-up code for a misconception
+  /// journey, the literal "skill-gap" for a general one. NOT a misconception ID. A generated
+  /// column (never written by the app): COALESCE(mixUp, 'skill-gap').
+  focus             String          @default(dbgenerated("COALESCE(\"mixUp\", 'skill-gap'::text)"))
+  /// What was observed when the journey started (no cause inferred, no child free text): the
+  /// skill, its evidence state and counts, the evidence dates, the earlier-skill verdict, and for
+  /// a misconception journey the mix-up's sightings. Null for journeys started before 22 Dec 2026.
+  observed          Json?
+  /// v4.4: the earlier skill (code) a step back would teach, fixed at the start; null: none.
+  stepBackSkill     String?
   episode           Int             @default(1) // 2, 3...: the mix-up came back after a finished journey
   previousJourneyId String?         @unique @db.Uuid // the finished episode before this one
   previous          SkillJourney?   @relation("JourneyEpisodes", fields: [previousJourneyId], references: [id], onDelete: NoAction, onUpdate: NoAction)
@@ -1326,8 +1406,8 @@ model SkillJourney {
   decisions LearningDecision[]
   attempts  Attempt[]
 
-  @@unique([learnerProfileId, skillId, mixUp, episode])
-  @@unique([learnerProfileId, skillId, mixUp, open])
+  @@unique([learnerProfileId, skillId, focus, episode])
+  @@unique([learnerProfileId, skillId, focus, open])
   @@map("skill_journeys")
   @@schema("app")
 }
@@ -1351,6 +1431,14 @@ enum LearningDecisionKind {
   insufficient_recent_evidence
   copying_noticed
   parent_suggested
+  switched_method
+  stepped_back
+  step_back_not_needed
+  transfer_shown
+  transfer_not_shown
+  transfer_not_enough_evidence
+  transfer_not_available
+  ready_to_resume
 
   @@schema("app")
 }
@@ -1391,6 +1479,8 @@ enum XpReason {
   session_completed
   weak_topic_improved
   mission_completed
+  game_order // Pizza Shop: an order served after its maths was answered (founder, 18 December 2026)
+  game_bonus // Pizza Shop: double stars after a good independent check
 
   @@schema("app")
 }
@@ -1408,12 +1498,48 @@ model XpLedger {
   /// The daily mission's bonus (Stage 32). Unique: a mission can only ever have one bonus.
   dailyMissionId    String?          @unique @db.Uuid
   dailyMission      DailyMission?    @relation(fields: [dailyMissionId], references: [id], onDelete: Cascade)
+  /// Pizza Shop (founder, 18 December 2026): the game and which star in it ("order-3", "bonus").
+  /// Unique together, so a repeated or refreshed submission can never give the same stars twice.
+  gameSessionId     String?          @db.Uuid
+  gameSession       GameSession?     @relation(fields: [gameSessionId], references: [id], onDelete: Cascade)
+  gameSlot          String?
   amount            Int // > 0 (CHECK)
   reason            XpReason
   createdAt         DateTime         @default(now())
 
+  @@unique([gameSessionId, gameSlot])
   @@index([learnerProfileId, createdAt])
   @@map("xp_ledger")
+  @@schema("app")
+}
+
+/// One Pizza Shop game (founder, 18 December 2026; docs/specs/pizza-shop-ps3-ps7.md). The server
+/// made every maths card and keeps the answers here; the game only ever sees the questions. Playing
+/// is never mastery evidence: only the fresh check afterwards (`checkSessionId`) is marked by the
+/// ordinary practice engine. Removed with the child.
+model GameSession {
+  id               String         @id @default(uuid()) @db.Uuid
+  learnerProfileId String         @db.Uuid
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  game             String // "pizza"
+  grade            Int
+  term             Int
+  /// The maths topic the game was opened for (from the Brain, class topic or welcome), if any.
+  topicId          String?        @db.Uuid
+  /// The cards: question, choices, answer, hints and solution (server only).
+  orders           Json
+  /// Per order: tries, help steps seen, answered, served; and the difficulty level.
+  progress         Json
+  /// The independent check offered after the game, once started.
+  checkSessionId   String?        @unique @db.Uuid
+  /// The shop decoration the child chose (unlocked by total stars, nothing spent).
+  skin             String?
+  startedAt        DateTime       @default(now())
+  finishedAt       DateTime?
+  xp               XpLedger[]
+
+  @@index([learnerProfileId, startedAt])
+  @@map("game_sessions")
   @@schema("app")
 }
 

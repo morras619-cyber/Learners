@@ -29,6 +29,10 @@ import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 import { RULES, saDay, type Category } from "./evidence";
+import { getConfig } from "@/lib/config";
+import { bandOf, SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
+import { questionsLeftToday } from "@/learning/engine/daily-limit";
+import { BRAIN_RULES } from "@/learning/brain";
 import {
   freshForms,
   recentForms,
@@ -38,7 +42,6 @@ import {
 } from "./progression";
 import {
   GENERATORS,
-  generateDx,
   isGeneratorKey,
   markDx,
   type DxQuestion,
@@ -46,6 +49,16 @@ import {
 } from "./generators";
 import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
+import { shouldAskCheckupReason } from "@/learning/why";
+import { generateAny, isAnyGeneratorKey } from "./registry";
+import {
+  checkupReasonChoices,
+  planReasons,
+  reasonChoiceLabels,
+  reasonsShowable,
+  type ReasonChoice,
+} from "@/learning/checkup-reasons";
+import type { ReasonCode } from "@/learning/fractions-ideas";
 
 export const QUESTIONS_PER_SKILL = 2;
 export const MAX_FOLLOW_UPS = 4;
@@ -74,6 +87,10 @@ type PlanItem = {
   generatorKey: string;
   q: DxQuestion;
   followUp?: true;
+  /** v4.5: a follow-up on the SAME skill in another form (asked straight after the answer). */
+  sameSkill?: true;
+  /** v4.5: the target skill whose wrong answer this follow-up investigates. */
+  forSkill?: string;
   /** One of the questions mixed in about a week after the skill was learnt (Stage 24c). */
   laterRecheck?: true;
 };
@@ -91,6 +108,12 @@ type DxPlan = {
   reusedForms?: true;
   /** Stage 49a: the open help step after a wrong first answer (server only). */
   pending?: DxPending;
+  /**
+   * Founder decision 271: check-up questions after which "How did you choose your answer?" was
+   * asked, and the reasons chosen (codes from a fixed list, never free text). Observation only.
+   */
+  reasonAsks?: number[];
+  reasons?: { index: number; code: ReasonCode }[];
 };
 
 /**
@@ -170,7 +193,7 @@ export async function topicContent(db: Db, learner: Learner, topicId: string, al
     .map((s) => ({
       ...s,
       items: s.items.filter(
-        (i) => isGeneratorKey(i.generatorKey) && !isRetiredForm(i.generatorKey),
+        (i) => isAnyGeneratorKey(i.generatorKey) && !isRetiredForm(i.generatorKey),
       ),
     }))
     .filter((s) => s.items.length > 0);
@@ -208,7 +231,7 @@ function makeItem(
     objectiveId: item.objectiveId,
     category: item.category,
     generatorKey: item.generatorKey,
-    q: generateDx(item.generatorKey, item.params, rng, m),
+    q: generateAny(item.generatorKey, item.params, rng, m),
     ...(followUp && { followUp: true as const }),
     ...(laterRecheck && { laterRecheck: true as const }),
   };
@@ -247,11 +270,20 @@ export type StartResult =
   | { ok: false; reason: "not_available" | "done_today" | "not_unlocked" };
 
 /** Today's check-up for a topic (an unfinished one is carried on). */
+/** A "look back" check-up asks this many questions on each earlier skill (P0.1). */
+export const LOOK_BACK_QUESTIONS = 3;
+
+/**
+ * Today's check-up for a topic. `focus` (P0.1, the tutor's "look back": src/learning/tutor.ts
+ * lookBackSkills): instead of every skill, ask about the skills a struggling skill builds on,
+ * LOOK_BACK_QUESTIONS each, so the Brain can see where the trouble starts. The same check-up in
+ * every other way: no right or wrong shown, "not sure" allowed, follow-ups, one a day, evidence.
+ */
 export async function startCheckup(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: Opts,
+  opts: Opts & { focus?: readonly string[] },
 ): Promise<StartResult> {
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
@@ -263,29 +295,39 @@ export async function startCheckup(
 
   const language = toLanguage(learner.language);
   const m = messagesFor(language);
-  const targets = content.skills.filter((s) => s.kind === "target");
+  const focus = (opts.focus ?? [])
+    .map((id) => content.skills.find((s) => s.id === id))
+    .filter((s): s is (typeof content.skills)[number] => !!s && practiceItems(s).length > 0);
+  const targets = focus.length ? focus : content.skills.filter((s) => s.kind === "target");
+  const perSkill = focus.length ? LOOK_BACK_QUESTIONS : QUESTIONS_PER_SKILL;
   const count = await answeredCounts(
     db,
     learner.id,
     targets.map((s) => s.id),
   );
-  const rounds: PlanItem[][] = Array.from({ length: QUESTIONS_PER_SKILL }, () => []);
+  const rounds: PlanItem[][] = Array.from({ length: perSkill }, () => []);
   for (const skill of targets) {
     const ranked = rankItems(skill, practiceItems(skill), count, rng);
     // Different kinds of question for the same skill where possible.
     const chosen: ItemRow[] = [];
     for (const item of ranked) {
-      if (chosen.length === QUESTIONS_PER_SKILL) break;
+      if (chosen.length === perSkill) break;
       if (!chosen.some((c) => c.category === item.category)) chosen.push(item);
     }
     for (const item of ranked) {
-      if (chosen.length === QUESTIONS_PER_SKILL) break;
+      if (chosen.length === perSkill) break;
       if (!chosen.includes(item)) chosen.push(item);
     }
     chosen.forEach((item, i) => rounds[i].push(makeItem(skill, item, rng, m)));
   }
   const checkupItems = rounds.flatMap((r) => shuffle(rng, r));
   await mixInLaterRecheck(db, learner.id, content, checkupItems, rng, m, now);
+  // v4.5: the child's daily question limit counts check-up questions too (same-day-rules.ts).
+  const left = await questionsLeftToday(db, learner.id, now);
+  if (left !== null) {
+    if (left < 1) return { ok: false, reason: "done_today" };
+    if (checkupItems.length > left) checkupItems.length = left;
+  }
   const plan: DxPlan = {
     items: checkupItems,
     language,
@@ -373,6 +415,8 @@ export async function laterRecheckStatus(
   learnerId: string,
   skillIds: string[],
   now = new Date(),
+  /** When given, only these answers count (the report passes the child's own work). */
+  ownWork?: ReadonlySet<string>,
 ): Promise<LaterRecheck[]> {
   const passed = await db.practiceSession.findMany({
     where: {
@@ -390,7 +434,7 @@ export async function laterRecheckStatus(
     const last = passed.find((p) => p.skillId === id);
     if (!last) continue;
     const learntAt = last.completedAt!;
-    const later = await db.attempt.findMany({
+    const found = await db.attempt.findMany({
       where: {
         learnerProfileId: learnerId,
         skillId: id,
@@ -398,8 +442,9 @@ export async function laterRecheckStatus(
         answeredAt: { gt: learntAt },
       },
       orderBy: { answeredAt: "asc" },
-      select: { isCorrect: true, answeredAt: true },
+      select: { id: true, isCorrect: true, answeredAt: true },
     });
+    const later = ownWork ? found.filter((a) => ownWork.has(a.id)) : found;
     const right = later.filter((a) => a.isCorrect).length;
     const complete = later.length >= RULES.retention.questions;
     out.push({
@@ -477,9 +522,12 @@ export async function checkupStatus(db: Db, learnerId: string, topicId: string, 
   });
   const unfinished = sessions.find((s) => !s.completedAt);
   const finished = sessions.filter((s) => s.completedAt);
+  // v4.5: the child's daily question limit was reached (no new check-up today).
+  const left = unfinished ? null : await questionsLeftToday(db, learnerId, now);
   return {
     unfinishedId: unfinished?.id ?? null,
     doneToday: finished.some((s) => saDay(s.completedAt!) === saDay(now)),
+    dailyLimit: left !== null && left < 1,
     finishedCount: finished.length,
   };
 }
@@ -565,7 +613,84 @@ export async function startSkillSession(
   return { ok: true, sessionId: session.id };
 }
 
-/** The child read a lesson to the end. */
+/** A lesson of this skill the child opened today and has not finished (MIF1.2). */
+async function openLessonsToday(
+  db: Db,
+  learnerId: string,
+  skillId: string,
+  explanation: number,
+  now: Date,
+) {
+  return db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      skillId,
+      kind: "lesson",
+      completedAt: null,
+      // Reuse an opening only from the same South African day AND within the teaching window,
+      // so a second opening late at night is its own record (MIF1.2 review pass 3, F1).
+      startedAt: {
+        gte: new Date(
+          Math.max(
+            new Date(`${saDay(now)}T00:00:00+02:00`).getTime(),
+            now.getTime() - BRAIN_RULES.afterTeaching.withinHours * 3600_000,
+          ),
+        ),
+        lte: now,
+      },
+      // The explanation is kept apart, so reading "another way" never relabels the first one.
+      plan: { path: ["explanation"], equals: explanation },
+    },
+    orderBy: [{ startedAt: "asc" }, { id: "asc" }],
+    select: { id: true },
+  });
+}
+
+/**
+ * Two "opened" calls at the same moment (a retry, a double effect) can each create a row:
+ * keep the earliest and remove the others, so one opening is one record.
+ */
+async function keepOneOpen(db: Db, rows: { id: string }[]) {
+  if (rows.length > 1)
+    await db.practiceSession.deleteMany({ where: { id: { in: rows.slice(1).map((r) => r.id) } } });
+  return rows[0] ?? null;
+}
+
+/**
+ * The child opened a lesson (MIF1.2). Recorded at once, finished or not, so the Brain knows the
+ * answers that follow it came straight after teaching (src/learning/brain.ts,
+ * afterTeachingFlags). Opening the same explanation again the same day records nothing new;
+ * duplicates from retries are removed. Not a lesson "read": that needs completeLesson.
+ */
+export async function openLesson(
+  db: Db,
+  learner: Learner,
+  skillId: string,
+  opts: Opts & { explanation?: 1 | 2 },
+) {
+  const lesson = await lessonFor(db, learner, skillId, opts.allowDraftContent, opts.explanation);
+  if (!lesson) return false;
+  const now = opts.now ?? new Date();
+  const open = await openLessonsToday(db, learner.id, skillId, lesson.explanation, now);
+  if (open.length) {
+    await keepOneOpen(db, open);
+    return true;
+  }
+  await db.practiceSession.create({
+    data: {
+      learnerProfileId: learner.id,
+      topicId: lesson.topicId,
+      skillId,
+      kind: "lesson",
+      startedAt: now,
+      plan: { explanation: lesson.explanation },
+    },
+  });
+  await keepOneOpen(db, await openLessonsToday(db, learner.id, skillId, lesson.explanation, now));
+  return true;
+}
+
+/** The child read a lesson to the end (finishing the one opened today, if there is one). */
 export async function completeLesson(
   db: Db,
   learner: Learner,
@@ -575,6 +700,14 @@ export async function completeLesson(
   const lesson = await lessonFor(db, learner, skillId, opts.allowDraftContent, opts.explanation);
   if (!lesson) return false;
   const now = opts.now ?? new Date();
+  const opened = await keepOneOpen(
+    db,
+    await openLessonsToday(db, learner.id, skillId, lesson.explanation, now),
+  );
+  if (opened) {
+    await db.practiceSession.update({ where: { id: opened.id }, data: { completedAt: now } });
+    return true;
+  }
   await db.practiceSession.create({
     data: {
       learnerProfileId: learner.id,
@@ -772,6 +905,11 @@ export type DxAnswerResult =
        * answer or worked step yet (the child has not finished with this question).
        */
       help: DxHelpView | null;
+      /**
+       * Founder decision 271: check-ups only, on a few flagged questions, whether the answer was
+       * right or wrong: "How did you choose your answer?" with these choices (and Skip).
+       */
+      reasonAsk?: { choices: ReasonChoice[] } | null;
     }
   | {
       ok: false;
@@ -788,7 +926,13 @@ export async function submitDx(
     notSure?: boolean;
     hintShown?: boolean;
   },
-  opts: { allowDraftContent: boolean; now?: Date; rng?: Rng },
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    rng?: Rng;
+    /** Decision 271: the screen can ask "How did you choose your answer?" (the web check-up). */
+    offerReason?: boolean;
+  },
 ): Promise<DxAnswerResult> {
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
@@ -817,13 +961,103 @@ export async function submitDx(
   // first; only a script could skip it). Nothing more is recorded for the skipped help.
   plan.pending = undefined;
 
-  // Check-ups dig deeper after a wrong or "not sure" answer.
-  if (kind === "checkup" && !correct && !item.followUp && plan.followUps < MAX_FOLLOW_UPS) {
+  // v4.5 (same-day teaching, only where TEACHING_V45 is on): after a wrong or "not sure"
+  // answer on a target skill, the next question is another one on the SAME skill in a form not
+  // asked yet in this check-up (the observed skill stays the thread), up to the phase's limit.
+  // A right answer adds none: one slip is followed up once, and that is all.
+  let sameSkill: PlanItem | null = null;
+  // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
+  const v45 = kind === "checkup" && !correct && getConfig().reteachV44 && getConfig().teachingV45;
+  /** v4.5: the skill a follow-up investigates (its own, or the one whose answer led to it). */
+  const origin = item.forSkill ?? item.skillId;
+  let budget = plan.followUps < MAX_FOLLOW_UPS;
+  if (v45) {
+    // An adaptive budget per skill (same-skill follow-ups, then one earlier-skill or mix-up
+    // probe) within an overall cap, keeping one follow-up for each later target skill not yet
+    // followed up, so a weak skill asked later is never left with none (review, 22 Dec 2026).
+    const who = await db.learnerProfile.findUnique({
+      where: { id: learnerId },
+      select: { gradeNumber: true },
+    });
+    const C = SAME_DAY_V45.checkup;
+    const band = bandOf(who?.gradeNumber ?? 4);
+    const mine = plan.items.filter((i) => i.followUp && (i.forSkill ?? i.skillId) === origin);
+    // Skills already answered right in this check-up (and never wrong) need no reserve.
+    const answered = await db.attempt.findMany({
+      where: { practiceSessionId: s.id },
+      select: { skillId: true, isCorrect: true },
+    });
+    const allRight = (id: string) => {
+      const mineA = answered.filter((x) => x.skillId === id);
+      return mineA.length > 0 && mineA.every((x) => x.isCorrect);
+    };
+    const later = new Set(
+      plan.items
+        .slice(input.index + 1)
+        .filter((i) => !i.followUp && i.skillId !== origin)
+        .map((i) => i.skillId)
+        .filter((id) => !plan.items.some((f) => f.followUp && f.forSkill === id))
+        .filter((id) => !allRight(id)),
+    );
+    // ...and never past the daily question limit (this answer is not saved yet).
+    const left = await questionsLeftToday(db, learnerId, now);
+    const remaining = plan.items.length - input.index - 1;
+    budget =
+      mine.length < C.followUps[band] + 1 &&
+      plan.followUps + 1 + later.size <= C.maxFollowUps[band] &&
+      (left === null || left - 1 - remaining >= 1);
+    const done = mine.filter((i) => i.sameSkill).length;
+    const content =
+      budget && (!item.followUp || item.sameSkill) && done < C.followUps[band]
+        ? await contentFor(db, learnerId, s.topicId, opts.allowDraftContent)
+        : null;
+    const skill = content?.skills.find((k) => k.id === item.skillId && k.kind === "target");
+    if (skill) {
+      const asked = new Set(plan.items.filter((i) => i.skillId === skill.id).map((i) => i.itemId));
+      const fresh = practiceItems(skill).filter((i) => !asked.has(i.id));
+      // A mix-up was seen: first a same-skill question that can show it again.
+      const reveals = misconception
+        ? fresh.filter(
+            (i) =>
+              isGeneratorKey(i.generatorKey) &&
+              (GENERATORS[i.generatorKey].reveals as readonly string[]).includes(misconception),
+          )
+        : [];
+      // Otherwise another kind of question first (another representation of the same skill).
+      const other = fresh.filter((i) => i.category !== item.category);
+      const from = reveals.length ? reveals : other.length ? other : fresh;
+      const m = messagesFor(plan.language);
+      let made: PlanItem | null = null;
+      for (let tries = 0; tries < 30 && from.length; tries++) {
+        made = makeItem(skill, pick(rng, from), rng, m, true);
+        if (!reveals.length || Object.values(made.q.wrong).includes(misconception as never)) break;
+        made = null;
+      }
+      if (!made && from.length && !reveals.length)
+        made = makeItem(skill, pick(rng, from), rng, m, true);
+      if (made) {
+        if (reveals.length && misconception) plan.askedCodes.push(misconception);
+        sameSkill = { ...made, sameSkill: true, forSkill: origin };
+        plan.items.splice(input.index + 1, 0, sameSkill);
+        plan.followUps++;
+      }
+    }
+  }
+
+  // Check-ups dig deeper after a wrong or "not sure" answer. v4.5: also after the last
+  // same-skill follow-up (the mix-up or earlier-skill probe still comes).
+  if (
+    kind === "checkup" &&
+    !correct &&
+    !sameSkill &&
+    (!item.followUp || (v45 && item.sameSkill)) &&
+    budget
+  ) {
     const content = await contentFor(db, learnerId, s.topicId, opts.allowDraftContent);
     const next =
       content && followUpFor(content, plan, item, misconception, rng, messagesFor(plan.language));
     if (next) {
-      plan.items.push(next);
+      plan.items.push(v45 ? { ...next, forSkill: origin } : next);
       plan.followUps++;
     }
   }
@@ -855,6 +1089,30 @@ export async function submitDx(
       }
     }
   }
+  // Decision 271: maybe ask why, AFTER the answer is marked. Right or wrong is not an input.
+  const reasonCodes =
+    opts.offerReason && reasonsShowable(opts.allowDraftContent) ? checkupReasonChoices(item) : null;
+  const asks = planReasons(plan).reasonAsks;
+  const reasonAsk =
+    reasonCodes &&
+    shouldAskCheckupReason({
+      activity: kind,
+      flagged: true,
+      followUp: !!item.followUp,
+      laterRecheck: !!item.laterRecheck,
+      // The check-up's own questions only: a follow-up is added only after a wrong answer, so
+      // counting it would make asking depend on right or wrong (and so give away the mark).
+      laterSameSkill: plan.items
+        .slice(input.index + 1)
+        .some((i) => !i.followUp && i.skillId === item.skillId),
+      notSure: !!input.notSure,
+      askedThisSession: asks.length,
+      askedLastQuestion: asks.includes(input.index - 1),
+    }).ask
+      ? { choices: reasonChoiceLabels(reasonCodes, plan.language) }
+      : null;
+  if (reasonAsk) plan.reasonAsks = [...asks, input.index];
+
   const finished = input.index === plan.items.length - 1;
 
   try {
@@ -919,6 +1177,7 @@ export async function submitDx(
       ok: true,
       finished,
       help: null,
+      reasonAsk,
       feedback: showFeedback
         ? {
             correct,
@@ -942,6 +1201,43 @@ export async function submitDx(
     }
     throw e;
   }
+}
+
+export type ReasonResult =
+  | { ok: true }
+  | { ok: false; reason: "not_found" | "not_asked" | "already_given" | "bad_choice" | "busy" };
+
+/**
+ * Founder decision 271: the child chose a reason for a check-up answer (or Skip: `code` null,
+ * nothing is stored). Only THIS child's check-up, only a question the check-up asked about,
+ * once, and only one of the choices offered. Observation only: the answer, its mark and every
+ * piece of evidence stay exactly as they were.
+ */
+export async function recordCheckupReason(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; code: string | null },
+): Promise<ReasonResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s || s.kind !== "checkup") return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const { reasonAsks, reasons } = planReasons(plan);
+  if (!reasonAsks.includes(input.index) || input.index >= s._count.attempts) {
+    return { ok: false, reason: "not_asked" };
+  }
+  if (reasons.some((r) => r.index === input.index)) return { ok: false, reason: "already_given" };
+  if (input.code === null) return { ok: true };
+  const item = plan.items[input.index];
+  const offered = item ? checkupReasonChoices(item) : null;
+  const code = offered?.find((c) => c === input.code);
+  if (!code) return { ok: false, reason: "bad_choice" };
+  plan.reasons = [...reasons, { index: input.index, code }];
+  // Only if no answer was saved meanwhile (an answer rewrites the plan too).
+  const saved = await db.practiceSession.updateMany({
+    where: { id: s.id, learnerProfileId: learnerId, questionCount: s.questionCount },
+    data: { plan: asJson(plan) },
+  });
+  return saved.count === 1 ? { ok: true } : { ok: false, reason: "busy" };
 }
 
 /** The topic content this child may see (for follow-ups and twins). */
@@ -1228,4 +1524,23 @@ function scriptedFor(
     if (r.ok && !r.correct && !r.misconception) return t;
   }
   return "1/13";
+}
+
+/** Topics of the child's grade that have check-ups (visible content only). */
+export async function checkupTopicIds(db: Db, learner: Learner, allowDraftContent: boolean) {
+  const statuses = visibleStatuses(allowDraftContent);
+  const topics = await db.topic.findMany({
+    where: {
+      ...topicFilter({
+        gradeNumber: learner.gradeNumber,
+        allowDraftContent,
+        homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
+        artForms: learner.artForms,
+      }),
+      diagnosticSkills: { some: { kind: "target", status: { in: statuses } } },
+    },
+    orderBy: { sortOrder: "asc" },
+    select: { id: true },
+  });
+  return topics.map((t) => t.id);
 }

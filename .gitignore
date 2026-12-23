@@ -55,3 +55,5 @@ docs/sources/CAPS_*.pdf
 # Official DBE past papers, memos and diagnostic reports: kept locally for analysis only,
 # never committed (copyright stays with the DBE; Stage 31). docs/sources/past-papers.md lists them.
 docs/sources/past-papers/
+# Database backups (scripts/ops/backup.sh) hold personal data: never committed.
+/backups/

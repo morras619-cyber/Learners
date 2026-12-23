@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 /**
- * Home-screen icons for both apps: the Learners lion's head on brand teal (founder,
+ * Home-screen icons for both apps: the Wraggies lion's head on brand teal (founder,
  * 11 December 2026). The head sits inside the middle circle, so Android may round the
  * corners ("maskable") without cutting the lion.
  */

@@ -36,6 +36,7 @@ import { childProgress, familyOverview } from "@/dashboard/dashboard";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
+import { leakOf } from "@/practice/picture-leaks";
 import { scriptedAnswer, scriptedHelpAnswer, SESSION_LENGTH } from "@/practice/session";
 
 const db = testDb();
@@ -126,10 +127,44 @@ function keys(v: unknown, out = new Set<string>()): Set<string> {
 const SECRET_KEYS = ["answer", "mark", "facts", "correctAnswer", "workedStep", "tutor", "plan"];
 
 describe("phone practice: the website's engine, no answers before answering", () => {
+  it("pictures shown before answering never show the answer, and some are really checked", async () => {
+    // FD-0067 (f), review row 11: multiplication no longer shows pictures before answering (its
+    // dots counted out the answer, 3a315aa), so the round below could check none. This round is
+    // on a Grade 4 topic whose pictures ARE the question (graphs, tallies, pie charts), so the
+    // bank-wide rule (leakOf) is applied to real pictures, with each question's own template.
+    const { token } = await phoneChild(4);
+    const topic = await db.topic.findFirstOrThrow({ where: { code: "G4-T3-03" } });
+    const id = await start(token, topic.id);
+    let checked = 0;
+    for (let i = 0; i < SESSION_LENGTH; i++) {
+      const v = await view(token, id);
+      const right = await scriptedAnswer(db, id, i, true);
+      const first = await answer(token, id, { index: i, answer: right, timeTakenMs: 4000 });
+      expect(first.status).toBe(200);
+      if (!v.current.visual) continue;
+      expect(typeof v.current.visualText).toBe("string");
+      const attempt = await db.attempt.findFirstOrThrow({
+        where: { practiceSessionId: id, questionIndex: i },
+        select: { question: { select: { templateKey: true } } },
+      });
+      const shown = {
+        type: typeof first.body.correctAnswer === "number" ? "numeric" : "multiple_choice",
+        prompt: v.current.prompt,
+        answer: first.body.correctAnswer,
+        visual: v.current.visual,
+      };
+      expect(
+        leakOf(attempt.question?.templateKey ?? "", shown as never),
+        v.current.prompt,
+      ).toBeNull();
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it("a whole maths round: questions without answers, marking, levels, mastery, XP once", async () => {
     const { token, childId, parentId } = await phoneChild(4);
     const id = await start(token, multiplicationId);
-    let sawPicture = false;
 
     for (let i = 0; i < SESSION_LENGTH; i++) {
       const v = await view(token, id);
@@ -138,10 +173,7 @@ describe("phone practice: the website's engine, no answers before answering", ()
       // Unanswered: nothing that gives the answer away, anywhere in the reply.
       for (const k of SECRET_KEYS) expect(keys(v.current).has(k)).toBe(false);
       expect(v.help).toBeNull();
-      if (v.current.visual) {
-        sawPicture = true;
-        expect(typeof v.current.visualText).toBe("string");
-      }
+      if (v.current.visual) expect(typeof v.current.visualText).toBe("string");
 
       const right = await scriptedAnswer(db, id, i, true);
       const first = await answer(token, id, { index: i, answer: right, timeTakenMs: 4000 });
@@ -149,6 +181,17 @@ describe("phone practice: the website's engine, no answers before answering", ()
       expect(first.body).toMatchObject({ correct: true, replayed: false, help: null });
       expect(first.body.correctAnswer).toBeTruthy();
       expect(first.body.workedStep).toBeTruthy();
+      // The picture shown before answering never showed the answer (dots once counted out
+      // 4 × 3; src/practice/picture-leaks.test.ts, 22 December 2026).
+      if (v.current.visual) {
+        const shown = {
+          type: typeof first.body.correctAnswer === "number" ? "numeric" : "multiple_choice",
+          prompt: v.current.prompt,
+          answer: first.body.correctAnswer,
+          visual: v.current.visual,
+        };
+        expect(leakOf("multiply", shown as never), v.current.prompt).toBeNull();
+      }
       expect(Array.isArray(first.body.tutor)).toBe(true); // step-by-step teaching
 
       // The phone lost the reply and sends the same answer again: same result, nothing new.
@@ -163,8 +206,6 @@ describe("phone practice: the website's engine, no answers before answering", ()
       }
     }
 
-    // Multiplication starts with dot pictures at the easy levels.
-    expect(sawPicture).toBe(true);
     expect(await db.attempt.count({ where: { practiceSessionId: id } })).toBe(SESSION_LENGTH);
     const xp = await db.xpLedger.findMany({ where: { learnerProfileId: childId } });
     const xpAfter = xp.reduce((n, x) => n + x.amount, 0);
@@ -406,11 +447,14 @@ describe("phone practice: whose session it is", () => {
     expect(await db.attempt.count({ where: { practiceSessionId: id } })).toBe(0);
   });
 
-  it("is switched off in production", async () => {
+  it("works in production too (founder directive, 22 December 2026: one application)", async () => {
     const { token } = await phoneChild(4);
     state.production = true;
     try {
-      expect((await startRoute(post(token, { topicId: multiplicationId }))).status).toBe(404);
+      expect((await startRoute(post(token, { topicId: multiplicationId }))).status).toBe(201);
+      expect((await startRoute(post("x".repeat(43), { topicId: multiplicationId }))).status).toBe(
+        401,
+      );
     } finally {
       state.production = false;
     }

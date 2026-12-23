@@ -372,7 +372,7 @@ export function SubjectIcon({ code, className }: { code: string; className?: str
   return <Icon className={className} />;
 }
 
-/** The Learners lion's head on a small cream circle (founder, 11 December 2026). */
+/** The Wraggies lion's head on a small cream circle (founder, 11 December 2026). */
 export function LogoMark({ className = "h-9 w-9", light = false }: P & { light?: boolean }) {
   return (
     <span
@@ -402,7 +402,7 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
       <span
         className={`text-2xl font-black tracking-tight ${light ? "text-white" : "text-brand-teal"}`}
       >
-        Learners
+        Wraggies
       </span>
     </span>
   );
