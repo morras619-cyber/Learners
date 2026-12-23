@@ -923,3 +923,30 @@ they are next relied on.
   the existing conditions. Then One App consolidation, followed by targeted Educational Brain
   corrections.
 - Limitations: integration approval does not authorise real-child use or production release.
+
+### FD-0075 · One App content compatibility replaces the BMR7 cross-branch workflow
+
+- Date: 23 December 2026 · Category: release and verification · Status: Approved.
+- Context: the BMR7 workflow compared integration with the legacy `learners-mobile-development`
+  branch. It failed because integration carries the approved Life Skills safety corrections
+  (32fcf35, 41d14bc, 72b0304) that the legacy branch lacks, and its stand-in on the candidate
+  (`check-content.cjs . .`) compared the tree with itself.
+- Decision: replace it with one One App content compatibility workflow, under seven conditions:
+  1. Let the full CI checks on PR #53 finish before the candidate is modified.
+  2. Retire the dependency on `learners-mobile-development` once its remaining relevant safeguards
+     are accounted for.
+  3. Preserve all applicable BMR6/BMR7 verification: authoritative question banks, frozen reading
+     classifications, marking integrity, native presentation and connected reading verification.
+  4. Verify actual web and phone content consumption from the same pinned One App commit, not a
+     canonical file compared with itself.
+  5. Preserve all approved Life Skills safety corrections.
+  6. Do not weaken, bypass or remove required-full-ci.
+  7. Document the old-to-new verification coverage, review the replacement independently and rerun
+     the required checks on the final candidate commit.
+- Also: keep the historical divergence ledger for audit rather than deleting it.
+- Implementation: `.github/workflows/oneapp-content-compatibility.yml`,
+  `src/lib/oneapp-content-compatibility.db.test.ts` (also runs in required-full-ci), the old
+  workflow kept manual-only with a retirement note; coverage map in
+  `docs/mobile/oneapp-content-compatibility.md`.
+- Limitations: no production release and no additional educational engine activation authorised.
+  Final verification evidence is reported before merging.

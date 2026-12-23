@@ -65,10 +65,11 @@ jobs:
         run: |
           node docs/mobile/reading-genre-audit/rg2/verify.cjs
           node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
-      - name: BMR7 drift guard and question-bank ledger (backend and mobile share one tree)
-        run: |
-          node --test docs/mobile/bmr7/check-content.test.cjs
-          node docs/mobile/bmr7/check-content.cjs . .
+      # FD-0075 (23 December 2026): the old "check-content.cjs . ." step compared this tree with
+      # itself and proved nothing. The drift-guard unit tests stay; the real content check is the
+      # actual-consumption test below (also run by oneapp-content-compatibility.yml).
+      - name: BMR7 drift-guard unit tests
+        run: node --test docs/mobile/bmr7/check-content.test.cjs
       - name: Install exact mobile dependencies
         working-directory: mobile
         run: npm ci --include=dev
@@ -87,6 +88,8 @@ jobs:
         run: npm ci
       - name: Authoritative marking lock
         run: npx vitest run --project unit src/questions/marking-lock.test.ts
+      - name: Actual web and phone content consumption (seeded database, real routes)
+        run: npx vitest run --project db src/lib/oneapp-content-compatibility.db.test.ts
       - name: Connected reading against the candidate backend
         run: |
           cp docs/mobile/bmr6/connected-reading.db.test.ts.txt src/lib/bmr6-connected-reading.db.test.ts
