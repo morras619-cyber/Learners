@@ -1,0 +1,98 @@
+# FD-0075 (founder, 23 December 2026): One App content compatibility. Replaces the retired BMR7
+# cross-branch workflow (bmr7-content-compatibility.yml). Web and phone app are built from ONE
+# commit, so every check below runs on that one pinned commit and verifies what the phone app
+# bundles against what the backend really serves, not a file against itself.
+# Read-only checkout, a throwaway local database and an offline app bundle only.
+# No secrets, no Expo account, no hosted database, no deployment.
+# Coverage map: docs/mobile/oneapp-content-compatibility.md.
+name: One App content compatibility
+on:
+  pull_request:
+    branches: [integration, main]
+  push:
+    branches: [wraggies-unified-candidate, integration]
+    paths:
+      - "data/**"
+      - "src/**"
+      - "prisma/**"
+      - "scripts/**"
+      - "mobile/**"
+      - "docs/mobile/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vitest.config.*"
+      - ".github/workflows/oneapp-content-compatibility.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oneapp-content-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  oneapp-content-compatibility:
+    name: oneapp-content-compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: learners
+          POSTGRES_PASSWORD: learners_dev_password
+          POSTGRES_DB: learners_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U learners -d learners_test" --health-interval 2s --health-retries 30
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+      TEST_DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_test
+      APP_URL: http://localhost:3100
+      AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
+      ALLOW_DRAFT_CONTENT: "true"
+      BMR6_MOBILE_ROOT: ${{ github.workspace }}/mobile
+    steps:
+      # The event commit (the merge candidate for a pull request). Backend, content and phone app
+      # all come from this one checkout; nothing is fetched from another branch.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mobile/package-lock.json
+      - name: Record the one tested commit
+        run: echo "One App commit (backend, content and phone app) $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Reading registry integrity and frozen classification (RG2/RG2C)
+        run: |
+          node docs/mobile/reading-genre-audit/rg2/verify.cjs
+          node docs/mobile/reading-genre-audit/rg2/verify-freeze.cjs
+      - name: BMR7 drift-guard unit tests (comparison logic kept for audit)
+        run: node --test docs/mobile/bmr7/check-content.test.cjs
+      - name: Install exact mobile dependencies
+        working-directory: mobile
+        run: npm ci --include=dev
+      - name: Mobile lint
+        working-directory: mobile
+        run: npm run lint
+      - name: Mobile tests (native presentation)
+        working-directory: mobile
+        run: npm test
+      - name: Offline app bundle (no Expo account)
+        working-directory: mobile
+        run: |
+          npx expo export --platform ios --output-dir "$RUNNER_TEMP/dist-ios"
+          npx expo export --platform android --output-dir "$RUNNER_TEMP/dist-android"
+      - name: Install backend dependencies
+        run: npm ci
+      - name: Authoritative marking lock
+        run: npx vitest run --project unit src/questions/marking-lock.test.ts
+      - name: Actual web and phone content consumption (seeded database, real routes)
+        run: npx vitest run --project db src/lib/oneapp-content-compatibility.db.test.ts
+      - name: Connected reading replay (BMR6) against the seeded content
+        run: |
+          cp docs/mobile/bmr6/connected-reading.db.test.ts.txt src/lib/bmr6-connected-reading.db.test.ts
+          npx vitest run --project db src/lib/bmr6-connected-reading.db.test.ts
