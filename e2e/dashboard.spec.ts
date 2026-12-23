@@ -3,7 +3,7 @@
  * history from the seed). Another family cannot open Lindi's progress.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, signUpConfirmedParent, uniqueEmail, expectNotFound } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -66,7 +66,7 @@ test("another family cannot open a child's progress or edit page", async ({ page
   await signUpConfirmedParent(page, uniqueEmail("nosy"));
   for (const url of [progressUrl, `${progressUrl}/edit`]) {
     await page.goto(url);
-    await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+    await expectNotFound(page);
     await expect(page.getByText("Lindi")).toHaveCount(0);
   }
 });

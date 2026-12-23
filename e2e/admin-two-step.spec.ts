@@ -4,7 +4,14 @@
  */
 import { execSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
-import { freshVisitor, logIn, PASSWORD, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  freshVisitor,
+  logIn,
+  PASSWORD,
+  signUpConfirmedParent,
+  uniqueEmail,
+  expectNotFound,
+} from "./helpers";
 import { base32Decode, totp } from "./totp";
 
 test.beforeEach(({ page }) => freshVisitor(page));
@@ -60,5 +67,5 @@ test("a new admin sets up two-step login, then needs a code to log in", async ({
 test("parents cannot open the two-step set-up page", async ({ page }) => {
   await signUpConfirmedParent(page, uniqueEmail("notadmin"));
   await page.goto("/admin/two-step");
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
 });

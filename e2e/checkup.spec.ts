@@ -5,7 +5,14 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
-import { finishHelp, freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  finishHelp,
+  freshVisitor,
+  logIn,
+  signUpConfirmedParent,
+  uniqueEmail,
+  expectNotFound,
+} from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -96,7 +103,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await page.getByRole("button", { name: "Log out" }).click();
   await childLogsIn(page, "Musa", "1470");
   await page.goto(sessionUrl);
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
 
   // The parent: one check-up gives no labels.
   await freshVisitor(page);

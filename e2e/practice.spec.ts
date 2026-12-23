@@ -4,7 +4,13 @@
  */
 import { expect, test, type Page } from "@playwright/test";
 import { bigTargets, check } from "./a11y";
-import { finishHelp, freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  finishHelp,
+  freshVisitor,
+  signUpConfirmedParent,
+  uniqueEmail,
+  expectNotFound,
+} from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
@@ -220,7 +226,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await page.getByRole("button", { name: "Log out" }).click();
   await childLogsIn(page, "Ayanda", "1470");
   await page.goto(sessionUrl);
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
   await expect(page.getByText(/Question \d+ of 10/)).toHaveCount(0);
 });
 

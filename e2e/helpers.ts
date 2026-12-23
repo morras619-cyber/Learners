@@ -75,3 +75,15 @@ export async function finishHelp(page: Page) {
   if (await showAnswer.isVisible()) await showAnswer.click();
   await expect(result).toBeVisible();
 }
+
+/**
+ * The "page not found" screen: the parent site's ErrorScreen or the children's KidsErrorScreen,
+ * in English or Afrikaans. Replaces the old default "404" heading (friendly error pages, 54b0ba2).
+ */
+export async function expectNotFound(page: Page) {
+  await expect(
+    page.getByRole("heading", {
+      name: /We can't find that page|Ons kan nie daardie bladsy kry nie/,
+    }),
+  ).toBeVisible();
+}

@@ -101,7 +101,10 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
 
   // The end of today's sitting: XP, and when to come back.
   await expect(finished).toBeVisible();
-  await expect(visible(page, "Done for today. Well done!")).toBeVisible();
+  // Every answer above was "I'm not sure yet", so the sitting went "not yet": the honest ending
+  // (07d1fb3), never "Well done!".
+  await expect(visible(page, "Done for today. Thank you for trying!")).toBeVisible();
+  await expect(page.getByText("Done for today. Well done!")).toHaveCount(0);
   // Progress, never a mark.
   await expect(visible(page, /^You answered \d+ questions? today\.$/)).toBeVisible();
   await expect(visible(page, /^Next time: /)).toBeVisible();

@@ -20,7 +20,7 @@ test("forgot password: email link, new password, link works once", async ({ page
   await expect(page).toHaveURL(/\/forgot-password$/);
   await page.getByLabel("Email").fill(email);
   await page.getByRole("button", { name: "Send me a link" }).click();
-  await expect(page.getByText(/if there is a learners account for that address/i)).toBeVisible();
+  await expect(page.getByText(/if there is a wraggies account for that address/i)).toBeVisible();
 
   const link = await linkFromEmail(page, email, "Reset your Wraggies password");
   expect(link).toContain("/reset-password?token=");
@@ -50,7 +50,7 @@ test("the same answer whether or not the email has an account", async ({ page })
   await page.goto("/forgot-password");
   await page.getByLabel("Email").fill(uniqueEmail("nobody"));
   await page.getByRole("button", { name: "Send me a link" }).click();
-  await expect(page.getByText(/if there is a learners account for that address/i)).toBeVisible();
+  await expect(page.getByText(/if there is a wraggies account for that address/i)).toBeVisible();
 });
 
 test("a missing page shows the friendly page with status 404", async ({ page }) => {

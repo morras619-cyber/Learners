@@ -180,7 +180,7 @@ export async function CheckupPanel({
                       ) : (
                         <p
                           className={`flex min-h-16 items-center gap-3 text-lg font-bold ${
-                            s.status === "done" ? "text-zinc-700" : "text-zinc-500 opacity-70"
+                            s.status === "done" ? "text-zinc-700" : "text-zinc-600"
                           }`}
                         >
                           {tile}

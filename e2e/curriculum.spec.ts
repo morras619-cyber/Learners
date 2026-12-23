@@ -9,6 +9,7 @@ import {
   signUpConfirmedParent,
   uniqueEmail,
   logInAsDemoAdmin,
+  expectNotFound,
 } from "./helpers";
 
 // Next.js keeps earlier screens hidden in the page, so only look at what is visible.
@@ -137,7 +138,7 @@ test("a Grade 4 child browses Mathematics and Natural Sciences topics by term, w
   await page.getByText("For grown-ups: what this topic covers").click();
   await expect(page.getByText(/Groups common words into sound families/).first()).toBeVisible();
   await page.goto(grade4Topic);
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
 });
 
 test("a Grade 6 child sees Grade 6 Mathematics, History, Life Skills and English topics from the 2023/24 plans", async ({
@@ -367,7 +368,7 @@ test("a parent cannot open the admin area", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Admin area/ })).toHaveCount(0);
   // The page streams, so the HTTP code is not reliable; what matters is what is shown.
   await page.goto("/admin");
-  await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
+  await expectNotFound(page);
   await expect(page.getByText("Review progress")).toHaveCount(0);
   await expect(page.getByText(/G4-T1-/)).toHaveCount(0);
 });
