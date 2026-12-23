@@ -783,3 +783,30 @@ they are next relied on.
      educational behaviour has been independently reviewed, and the founder has approved
      activation.
 - Limitations: no weakening of tests, no expenditure, no public deployment.
+
+### FD-0070 · Regression checks must observe what they verify; #51 acceptance requirements
+
+- Date: 23 December 2026 · Category: education and testing · Status: Approved. Follows the
+  independent review of the FD-0067 safe corrections and the FD-0069 regression standard.
+- Decisions:
+  1. The independent review findings are accepted. The regression checks are tightened without
+     changing engine behaviour. Every finding of the review is addressed.
+  2. A check must not pass when the behaviour it claims to verify has never occurred. Honest
+     failures, existing tests and all frozen assessment safeguards are preserved.
+  3. If a corrected test fails under v4.3, the failure is documented and brought to the founder
+     before the engine is changed or the test is weakened.
+  4. Skill-gap teaching: the temporary restriction to mix-up teaching under v4.3 is accepted while
+     #51 is outstanding. Both teaching mechanisms remain mandatory for the long-term Educational
+     Brain. Restoring and validating skill-gap teaching is an explicit #51 acceptance requirement.
+     Skill gaps are never misclassified as mix-ups, and unavailable interventions are never counted
+     as delivered teaching.
+  5. Persistent unsuccessful teaching: the existing v4.3 behaviour is kept for the current
+     stabilisation work and is investigated and improved under #51. Teaching a child repeatedly for
+     about 17 days without meaningful improvement is not a standard to keep indefinitely. #51 must
+     distinguish ineffective teaching, incorrect diagnosis, missing prerequisites, supported versus
+     independent performance, appropriate rest, early parental notification and referral for
+     additional support. The Learning Science Research Programme (#52) informs these decisions. No
+     arbitrary new thresholds are introduced yet.
+  6. Before the candidate is pushed and the integration pull request opened: the database
+     verification, a clean unit-test rerun and an independent review are complete.
+- Limitations: no production deployment; v4.4 and v4.5 are not activated.
