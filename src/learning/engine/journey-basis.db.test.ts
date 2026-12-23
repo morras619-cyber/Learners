@@ -109,8 +109,9 @@ const gap = (learnerId: string, skill = "FR6-COMPARE") =>
 function withV44(on = true) {
   process.env.TEACHING_ENGINE = "true";
   process.env.ALLOW_DRAFT_CONTENT = "true";
-  // v4.4 is on by default (FD-0040); off here only for the explicit v4.3 test. v4.5 stays at
-  // its default (off, FD-0067).
+  // v4.3 is the default and v4.4 and v4.5 are off (FD-0069). This file switches v4.4 on for
+  // its tests (synthetic testing only), and off for the explicit v4.3 test. v4.5 stays at its
+  // default (off).
   process.env.RETEACH_V44 = on ? "true" : "false";
   resetConfigForTests();
 }
@@ -265,6 +266,7 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     await gap(childId);
     const off = await journeyStartCheck(db, childId, "FR6-COMPARE", null);
     expect(off.error).toBeInstanceOf(EngineOffError);
+    expect(off.error?.message).toMatch(/skill-gap teaching needs engine v4\.4/);
     await checkup(childId, "FR6-ADDSUB", {
       answers: 6,
       right: 0,
@@ -279,9 +281,9 @@ describe("skill-gap journeys: teaching without a confirmed mix-up (decision 268)
     process.env.RETEACH_V44 = "true";
     process.env.ALLOW_DRAFT_CONTENT = "false";
     resetConfigForTests();
-    expect((await journeyStartCheck(db, childId, "FR6-COMPARE", null)).error).toBeInstanceOf(
-      EngineOffError,
-    );
+    const drafts = await journeyStartCheck(db, childId, "FR6-COMPARE", null);
+    expect(drafts.error).toBeInstanceOf(EngineOffError);
+    expect(drafts.error?.message).toMatch(/not approved/);
   });
 });
 
