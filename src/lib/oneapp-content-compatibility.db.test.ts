@@ -203,7 +203,15 @@ const NOT_BANK_CONTENT: Record<string, string> = {
   "wraggies-dashboard-baseline.json": "visual approval record (file hashes, no learner text)",
   "storyReview.json": "historical review record read only by mobile tests, not required by the app",
   "dramaReview.json": "historical review record read only by mobile tests, not required by the app",
+  "assets/reading/newspaper/illustration-manifest.json":
+    "newspaper picture list (passage ids and titles, file names; no questions); leak-scanned",
+  "assets/mascots/inventory.json": "mascot picture list (file names and hashes); leak-scanned",
 };
+/** Bundled picture lists: not bank content, but scanned for answer keys like the rest. */
+const PICTURE_LISTS = [
+  "assets/reading/newspaper/illustration-manifest.json",
+  "assets/mascots/inventory.json",
+];
 
 /** Keys that would give an answer or the marking away (union of the existing no-leak rules). */
 const SECRET_KEYS = [
@@ -272,11 +280,15 @@ const cases: Case[] = REGISTRIES.flatMap(([genre, entries]) =>
 const fixtures: Fixture[] = FIXTURE_FILES.flatMap((f) => json<Fixture[]>(f));
 /** Questions a snapshot lists but the phone does not show with the new layout. */
 const heldCases = REGISTRIES.flatMap(([genre, entries]) =>
-  entries.flatMap((entry) =>
-    [...(entry.held || []), ...(entry.written || []), ...(entry.writtenQuestions || [])].map(
-      (q) => ({ genre, entry, q }),
-    ),
-  ),
+  entries.flatMap((entry) => [
+    ...(entry.held || []).map((q) => ({ genre, entry, q, written: false })),
+    ...[...(entry.written || []), ...(entry.writtenQuestions || [])].map((q) => ({
+      genre,
+      entry,
+      q,
+      written: true,
+    })),
+  ]),
 );
 
 // ---------------------------------------------------------------------------------------------
@@ -319,6 +331,7 @@ type BankQuestion = {
   id: string;
   format: string;
   passage?: string;
+  answer: string | string[];
   en: { prompt: string; options?: Record<string, string>; hint?: string };
   af: { prompt: string; options?: Record<string, string>; hint?: string };
 };
@@ -468,7 +481,9 @@ const optionText = (o: Option[]) =>
 
 describe("One App content compatibility (one commit: what the phone bundles = what is served)", () => {
   it("every JSON file the phone app carries is checked here or is not bank content", () => {
-    const files = readdirSync(MOBILE).filter((f) => f.endsWith(".json"));
+    const files = (readdirSync(MOBILE, { recursive: true }) as string[])
+      .filter((f) => f.endsWith(".json"))
+      .filter((f) => !/(^|\/)(node_modules|tests?|__tests__|dist|\.expo)\//.test(f));
     const unknown = files.filter((f) => !CHECKED_FILES.has(f) && !(f in NOT_BANK_CONTENT));
     expect(unknown, "classify new bundled JSON files in this test").toEqual([]);
     for (const f of CHECKED_FILES) expect(files, f).toContain(f);
@@ -477,7 +492,7 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
   });
 
   it("the bundle carries no answer keys, marking data or worked explanations", async () => {
-    const bundled = [...CHECKED_FILES].map((f) => json<unknown>(f));
+    const bundled = [...CHECKED_FILES, ...PICTURE_LISTS].map((f) => json<unknown>(f));
     const leaked = SECRET_KEYS.filter((k) => keys(bundled).has(k));
     expect(leaked, "secret keys in the phone bundle").toEqual([]);
     // No bank explanation ("why") of a bundled question appears anywhere in the bundle.
@@ -605,6 +620,10 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
       if (h.q.prompt !== undefined && prompt !== h.q.prompt)
         failures.push(where + ": stale prompt");
       const dispatch = HOLD_DISPATCH[h.genre];
+      // A held tap question whose genre has no hold-back check here would be checked for wording
+      // only; written questions never reach the tap renderer.
+      if ("written" in h && !h.written && !dispatch && !h.entry.source.endsWith("-written.json"))
+        failures.push(where + ": held, but this genre has no hold-back check in this test");
       if (dispatch && !h.entry.source.endsWith("-written.json")) {
         // What the server would really send for this held question (the real projection).
         const v = tapVariant(h.q.id, row.content, h.entry.language, Math.random);
@@ -681,6 +700,7 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
       lessons: { skill: string; language: string; explanation: number; steps: unknown[] }[];
     }>("lessonFixture.json");
     const failures: string[] = [];
+    expect(fixture.lessons.length).toBeGreaterThan(0);
     for (const l of fixture.lessons) {
       const stored = await db.skillLesson.findFirst({
         where: { skill: { code: l.skill }, language: l.language, explanation: l.explanation },
@@ -763,13 +783,47 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
           activity: "round",
           inOrder: true,
         }))!;
-        const right = await scriptedAnswer(db, sessionId, 0, true);
+        // The safe answer is worked out from the approved bank item, not from what the database
+        // stored: the bank's right option texts are found among the options the phone was shown.
+        const bankItem = lsBank.get(row.authoredKey!)!;
+        const shown = await (await phoneView(get(kid.token), params(sessionId))).json();
+        let safe: string;
+        if (bankItem.format === "true_false") safe = String(bankItem.answer);
+        else {
+          const keyFor = new Map<string, string>(
+            (shown.current.tap.options as Option[]).map((o) => [o.text, o.key]),
+          );
+          const want = [bankItem.answer].flat() as string[];
+          const served = want.map((k) => keyFor.get(bankItem.en.options![k]));
+          expect(served, id + ": the safe options are shown").not.toContain(undefined);
+          safe = served.join(",");
+        }
+        // The answer a child would most likely get wrong is marked wrong.
+        const wrong = await scriptedAnswer(db, sessionId, 0, false);
+        expect(wrong, id).not.toBe(safe);
         const res = await phoneAnswer(
-          post(kid.token, { index: 0, answer: right }),
+          post(kid.token, { index: 0, answer: safe }),
           params(sessionId),
         );
         expect(res.status, id).toBe(200);
-        expect(await res.json(), id).toMatchObject({ correct: true });
+        expect(await res.json(), id + ": the approved safe answer is marked right").toMatchObject({
+          correct: true,
+        });
+        // A second round on the same question: the wrong answer is marked wrong.
+        const again = (await createSession(db, learner, row.objective.topicId, [q], {
+          size: 1,
+          activity: "round",
+          inOrder: true,
+        }))!;
+        const wrongAgain = await scriptedAnswer(db, again, 0, false);
+        const res2 = await phoneAnswer(
+          post(kid.token, { index: 0, answer: wrongAgain }),
+          params(again),
+        );
+        expect(res2.status, id).toBe(200);
+        expect(await res2.json(), id + ": a wrong answer is marked wrong").toMatchObject({
+          correct: false,
+        });
       }
       expect(failures).toEqual([]);
     }, 120_000);

@@ -27,7 +27,8 @@ permissions:
   contents: read
 concurrency:
   group: oneapp-content-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel on integration or main, so every commit there is verified (as in ci.yml).
+  cancel-in-progress: ${{ github.ref != 'refs/heads/integration' && github.ref != 'refs/heads/main' }}
 jobs:
   oneapp-content-compatibility:
     name: oneapp-content-compatibility
@@ -65,7 +66,17 @@ jobs:
             package-lock.json
             mobile/package-lock.json
       - name: Record the one tested commit
-        run: echo "One App commit (backend, content and phone app) $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          {
+            echo "One App commit tested (backend, content and phone app): $(git rev-parse HEAD)"
+            if [ -n "$PR_HEAD" ]; then
+              echo "Pull request head: $PR_HEAD"
+              echo "Pull request base: $PR_BASE"
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Reading registry integrity and frozen classification (RG2/RG2C)
         run: |
           node docs/mobile/reading-genre-audit/rg2/verify.cjs
