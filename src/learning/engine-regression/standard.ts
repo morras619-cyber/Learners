@@ -24,7 +24,9 @@ import { resetConfigForTests } from "@/lib/config";
 import { createChild } from "@/lib/learners";
 import { fractionsBrain } from "@/learning/fractions-brain";
 import type { Level } from "@/learning/brain";
+import { earlierVerdict, type EvidenceAttempt } from "@/diagnosis/evidence";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
+import { repeatable, stableOrder } from "./__fixtures__/repeatable";
 import {
   syntheticChildren,
   type Child,
@@ -73,6 +75,9 @@ export const PERSONAS: Profile[] = [
       ADDS_TOPS_AND_BOTTOMS: null,
     },
   },
+  // A plain skill gap: wrong on comparing fractions, with no mix-up behind it (no wrong answer
+  // she gives is one a mix-up code names). Her journeys must never carry a mix-up (F10).
+  { name: "Ayo", gap: {}, noCode: ["FR6-COMPARE"] },
 ];
 
 /** The children a grown-up must be called in for (FD-0067 points 4, 5 and 7). */
@@ -134,12 +139,15 @@ export type Answer = {
   purpose: string | null;
   /** The journey plan said a hint or an example came before it (journey sittings only). */
   planHelped: boolean;
+  /** An extra-practice sitting (the "practice" line), not a teaching sitting. */
+  extra: boolean;
 };
 
 export type Journey = {
   id: string;
   skill: string;
   rulesVersion: string;
+  stepBackSkill: string | null;
   basis: string;
   mixUp: string | null;
   events: unknown;
@@ -156,8 +164,26 @@ export type Run = {
 };
 
 /** One engine version's month for every persona, drafts off, founder approval applied. */
-async function runVersion(env: Record<string, string>): Promise<Run> {
-  const db = testDb();
+/**
+ * The two fixed orders a run uses for rows the database may return in any order (ties included):
+ * every assertion must hold for both (F1: never rely on one lucky order).
+ */
+export const ORDERS = ["asc", "desc"] as const;
+export type Order = (typeof ORDERS)[number];
+
+async function runVersion(env: Record<string, string>, order: Order): Promise<Run> {
+  // Repeatable runs (F1): new record ids and Math.random come from a fixed seed, so the same
+  // engine gives the same month on any freshly reset database (see repeatable.ts).
+  const restore = repeatable(20270301);
+  try {
+    return await runVersionOnce(env, order);
+  } finally {
+    restore();
+  }
+}
+
+async function runVersionOnce(env: Record<string, string>, order: Order): Promise<Run> {
+  const db = stableOrder(testDb(), order);
   Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
   resetConfigForTests();
   await resetDb(db);
@@ -227,6 +253,7 @@ async function runVersion(env: Record<string, string>): Promise<Run> {
         id: j.id,
         skill: codes.get(j.skillId)!,
         rulesVersion: j.rulesVersion,
+        stepBackSkill: j.stepBackSkill,
         basis: j.basis,
         mixUp: j.mixUp,
         events: j.events,
@@ -260,6 +287,9 @@ async function runVersion(env: Record<string, string>): Promise<Run> {
                 }
               ).items?.[a.questionIndex]
             : undefined;
+        const extra =
+          a.practiceSession.kind === "journey" &&
+          (a.practiceSession.plan as { extra?: boolean } | null)?.extra === true;
         return {
           id: a.id,
           at: a.answeredAt,
@@ -272,6 +302,7 @@ async function runVersion(env: Record<string, string>): Promise<Run> {
           journeyId: a.skillJourneyId,
           purpose: item?.purpose ?? null,
           planHelped: !!(item?.hintBefore || item?.exampleShown),
+          extra,
         };
       }),
     );
@@ -315,16 +346,21 @@ async function runVersion(env: Record<string, string>): Promise<Run> {
 }
 
 /**
- * The earlier (prerequisite) skills of a skill for one child: the skill map's links, and every
- * skill the tutor looked back at for this child (Lerato's look-back finds FR6-EQUIV).
+ * The earlier (prerequisite) skills of a skill for one child: the skill map's links (`earlier`
+ * and `learnAfter`), the step-back skill of the child's journeys on it, and every skill the tutor
+ * looked back at for this child (Lerato's look-back finds FR6-EQUIV).
  */
-const earlierSkills = (log: string[], skill: string) =>
-  new Set([
-    ...(diagnostics.skills.find((k) => k.code === skill)?.earlier ?? []),
+const earlierSkillsOf = (log: string[], skill: string, journeys: Journey[]) => {
+  const k = diagnostics.skills.find((x) => x.code === skill);
+  return new Set([
+    ...(k?.earlier ?? []),
+    ...(k?.learnAfter ?? []),
+    ...journeys.filter((j) => j.skill === skill && j.stepBackSkill).map((j) => j.stepBackSkill!),
     ...lines(log, /look_back /).flatMap(
       (l) => /look_back ([A-Z0-9+-]+)\)/.exec(l)?.[1].split("+") ?? [],
     ),
   ]);
+};
 
 /** Referrals ("-> grown-up") in a log, with their skill and day. */
 const referrals = (log: string[]) =>
@@ -335,15 +371,27 @@ const referrals = (log: string[]) =>
  * every version.
  */
 export function engineStandardSuite(version: EngineVersion) {
+  for (const order of ORDERS) engineStandardOrder(version, order);
+}
+
+function engineStandardOrder(version: EngineVersion, order: Order) {
   const engine = ENGINE_VERSIONS.find((e) => e.version === version)!;
-  describe(`engine regression standard: ${version} (drafts off, founder approval applied)`, () => {
+  describe(`engine regression standard: ${version}, ties ${order} (drafts off, founder approval applied)`, () => {
     let run: Run;
     beforeAll(async () => {
-      run = await runVersion(engine.env);
+      run = await runVersion(engine.env, order);
       if (process.env.ENGINE_STANDARD_LOG) {
         const { appendFileSync } = await import("node:fs");
-        const out = [...run.logs].map(([name, log]) => `${version} ${name}\n  ${log.join("\n  ")}`);
+        const out = [...run.logs].map(
+          ([name, log]) => `${version} ${order} ${name}\n  ${log.join("\n  ")}`,
+        );
         appendFileSync(process.env.ENGINE_STANDARD_LOG, out.join("\n\n") + "\n\n");
+        if (process.env.ENGINE_STANDARD_DEBUG)
+          for (const [name, as] of run.answers)
+            appendFileSync(
+              process.env.ENGINE_STANDARD_DEBUG,
+              as.map((x) => `${order} ${name} ${JSON.stringify(x)}`).join("\n") + "\n",
+            );
       }
     }, 3_000_000);
     afterAll(() => {
@@ -352,6 +400,8 @@ export function engineStandardSuite(version: EngineVersion) {
       resetConfigForTests();
     });
     const log = (name: string) => run.logs.get(name)!;
+    const earlierSkills = (name: string, skill: string) =>
+      earlierSkillsOf(log(name), skill, run.journeys.get(name)!);
     /** A child's stored answers by id. */
     const answers_ = (name: string) => new Map(run.answers.get(name)!.map((a) => [a.id, a]));
     /** A journey's answers ("ask" events), in order: decision evidence indexes into these. */
@@ -407,61 +457,139 @@ export function engineStandardSuite(version: EngineVersion) {
       expect(works, "adding never worked alone").toBeGreaterThan(earlier);
     });
 
-    it("no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed", () => {
+    it("no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)", () => {
       const problems: string[] = [];
-      for (const name of LOOK_BACK) {
+      const applies: string[] = [];
+      const notApplicable: string[] = [];
+      for (const p of PERSONAS) {
+        const name = p.name;
         const l = log(name);
+        const answers = run.answers.get(name)!;
         // A child whose evidence shows a missing earlier idea must get a look-back: never
         // skipped silently.
-        if (!lines(l, /look_back/).length) problems.push(`${name}: no look-back`);
+        if (LOOK_BACK.includes(name) && !lines(l, /look_back/).length)
+          problems.push(`${name}: no look-back`);
         const first = referrals(l)[0];
         if (!first) {
           if (REFERRED.includes(name)) problems.push(`${name}: no grown-up was called in`);
+          notApplicable.push(`${name}: no grown-up called in`);
           continue;
         }
         const at = l.indexOf(first.line);
-        const why = `${name}: grown-up on day ${first.day}`;
-        // Teaching of an earlier (prerequisite) skill before the request for a grown-up.
-        const taught = l.findIndex(
-          (x) => /: (lesson|guided) FR\d-/.test(x) && skillOf(x) !== first.skill,
+        const to = timeOf(l, at);
+        const earlier = earlierSkills(name, first.skill);
+        // 3a applies when the evidence identified missing earlier knowledge: a look-back before
+        // the request, and an earlier skill that the approved rule (evidence.ts earlierVerdict)
+        // reads as "starts earlier" from the child's check-up answers alone before the request.
+        const gaps = [...earlier].filter(
+          (e) =>
+            earlierVerdict(
+              answers.filter(
+                (a) =>
+                  a.sessionKind === "checkup" &&
+                  a.skill === e &&
+                  !a.hint &&
+                  !a.example &&
+                  a.at.getTime() < to,
+              ) as unknown as EvidenceAttempt[],
+            ) === "starts_earlier",
         );
-        if (taught < 0 || taught > at) {
+        if (!lines(l.slice(0, at), /look_back/).length || !gaps.length) {
+          notApplicable.push(`${name}: no gap found in an earlier skill of ${first.skill}`);
+          continue;
+        }
+        applies.push(name);
+        const why = `${name}: grown-up on day ${first.day} (gap: ${gaps.join(", ")})`;
+        // Teaching of one of the skill's earlier skills before the request for a grown-up.
+        const taught = l.findIndex(
+          (x, i) => i < at && /: (lesson|guided) FR\d-/.test(x) && earlier.has(skillOf(x)!),
+        );
+        if (taught < 0) {
           problems.push(`${why} before the earlier idea was taught`);
           continue;
         }
-        const earlier = skillOf(l[taught])!;
+        const idea = skillOf(l[taught])!;
         // That earlier skill checked alone, after its teaching and before the request.
         const checked = l.findIndex(
-          (x, i) => i > taught && REASSESS.test(x) && skillOf(x) === earlier,
+          (x, i) => i > taught && i < at && REASSESS.test(x) && skillOf(x) === idea,
         );
-        if (checked < 0 || checked > at) {
-          problems.push(`${why} before the earlier idea (${earlier}) was checked alone`);
+        if (checked < 0) {
+          problems.push(`${why} before the earlier idea (${idea}) was checked alone`);
           continue;
         }
-        // Then the ORIGINAL skill reassessed alone (an independent or retest step, or a
-        // check-up answer on it), after that check and before the request. A lesson, guided
-        // practice or a teaching sitting does not count.
+        // Then the ORIGINAL skill reassessed alone, after that check and before the request:
+        // an independent or retest step, a check-up answer, or a journey answer whose purpose
+        // is a check ("check", "later-check") given with no hint, example or help before it.
+        // A lesson, guided practice or practice does not count.
         const from = timeOf(l, checked);
-        const to = timeOf(l, at);
+        const between = (a: Answer) => a.at.getTime() > from && a.at.getTime() < to;
         const steps = l
           .slice(checked + 1, at)
           .filter((x) => REASSESS.test(x) && skillOf(x) === first.skill);
-        const checkup = run.answers
-          .get(name)!
-          .filter(
-            (a) =>
-              a.sessionKind === "checkup" &&
-              a.skill === first.skill &&
-              a.at.getTime() > from &&
-              a.at.getTime() < to,
-          );
-        if (!steps.length && !checkup.length)
+        const alone = answers.filter(
+          (a) =>
+            a.skill === first.skill &&
+            between(a) &&
+            (a.sessionKind === "checkup" ||
+              (a.sessionKind === "journey" &&
+                !a.extra &&
+                (a.purpose === "check" || a.purpose === "later-check") &&
+                !a.hint &&
+                !a.example &&
+                !a.planHelped)),
+        );
+        if (!steps.length && !alone.length)
           problems.push(
-            `${why}: ${first.skill} was not reassessed between the check of ${earlier} (day ${dayOf(l[checked])}) and the referral`,
+            `${why}: ${first.skill} was not reassessed alone between the check of ${idea} (day ${dayOf(l[checked])}) and the referral`,
           );
       }
       expect(problems).toEqual([]);
+      // It happened: at least one child for whom 3a applies (the others are not applicable).
+      expect(
+        applies,
+        `3a applied to no child (not applicable: ${notApplicable.join("; ")})`,
+      ).not.toEqual([]);
     });
+
+    it("right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)", () => {
+      // The approved stop (tutor.ts practiceToday): after a practice with nothing right, no
+      // practice on that skill until a teaching sitting on it gets something right. Here that
+      // "something right" must be on the skill itself, never only on an earlier skill.
+      const problems: string[] = [];
+      let lifted = 0;
+      for (const p of PERSONAS) {
+        const l = log(p.name);
+        const answers = run.answers.get(p.name)!;
+        const practice = l.map((x, i) => ({ x, i })).filter(({ x }) => /: practice /.test(x));
+        for (const [n, z] of practice.entries()) {
+          if (!/: practice \S+ 0\//.test(z.x)) continue;
+          const skill = skillOf(z.x)!;
+          const next = practice.slice(n + 1).find(({ x }) => skillOf(x) === skill);
+          if (!next) continue;
+          lifted++;
+          const from = timeOf(l, z.i);
+          const until = timeOf(l, next.i);
+          const right = answers.filter(
+            (a) =>
+              a.sessionKind === "journey" &&
+              !a.extra &&
+              a.correct &&
+              a.at.getTime() > from &&
+              a.at.getTime() < until,
+          );
+          if (!right.some((a) => a.skill === skill))
+            problems.push(
+              `${p.name}: ${next.x} after ${z.x}; right in teaching between: ${
+                [...new Set(right.map((a) => a.skill))].join(", ") || "nothing"
+              }`,
+            );
+        }
+      }
+      expect(problems).toEqual([]);
+      // It happened: some practice with nothing right was followed by another on its skill.
+      expect(lifted, "the stop was never lifted in the run").toBeGreaterThan(0);
+    });
+
     it("the bad-day stop holds: never practice again straight after one with nothing right; one practice a day", () => {
       const problems: string[] = [];
       let badDays = 0;
@@ -537,16 +665,24 @@ export function engineStandardSuite(version: EngineVersion) {
 
     it("the parent's heads-up comes before, and separately from, every request for a grown-up", () => {
       const problems: string[] = [];
-      for (const name of REFERRED) {
+      let referred = 0;
+      for (const p of PERSONAS) {
+        const name = p.name;
         const l = log(name);
         const refs = referrals(l);
-        if (!refs.length) problems.push(`${name}: no grown-up was called in`);
-        let since = -1;
-        for (const r of refs) {
+        if (!refs.length && REFERRED.includes(name))
+          problems.push(`${name}: no grown-up was called in`);
+        for (const [n, r] of refs.entries()) {
+          referred++;
           const at = l.indexOf(r.line);
+          const since = refs
+            .slice(0, n)
+            .filter((x) => x.skill === r.skill)
+            .map((x) => l.indexOf(x.line))
+            .reduce((a, b) => Math.max(a, b), -1);
           if (/\(parent heads-up\)/.test(r.line))
             problems.push(`${name}: heads-up and referral at once: ${r.line}`);
-          // Its own heads-up: on the same skill, after any earlier referral, on an earlier day.
+          // Its own heads-up: same skill, after any earlier referral on it, on an earlier day.
           const heads = l
             .slice(since + 1, at)
             .filter(
@@ -554,10 +690,10 @@ export function engineStandardSuite(version: EngineVersion) {
             );
           if (!heads.length)
             problems.push(`${name}: referral on day ${r.day} without an earlier heads-up`);
-          since = at;
         }
       }
       expect(problems).toEqual([]);
+      expect(referred, "no referral in the run").toBeGreaterThan(0);
     });
 
     it("Sipho: no grown-up is called in, and he can do it alone by the end", () => {
@@ -617,7 +753,7 @@ export function engineStandardSuite(version: EngineVersion) {
       for (const p of PERSONAS)
         for (const j of run.journeys.get(p.name)!) {
           const asks = journeyAsks(j);
-          const earlier = earlierSkills(log(p.name), j.skill);
+          const earlier = earlierSkills(p.name, j.skill);
           for (const d of j.decisions.filter((x) => PROGRESS_KINDS.includes(x.kind)))
             for (const k of d.evidence) {
               const a = answers_(p.name).get(asks[k]?.attemptId ?? "");

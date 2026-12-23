@@ -48,7 +48,15 @@ export type Item = { skillCode: string; q: DxQuestion };
  * before it goes away: skill codes (a lesson finished) or teaching-scene difficulty IDs (that
  * scene done); null: it never goes away on the app's teaching alone. Right answers elsewhere.
  */
-export type Profile = { name: string; gap: Record<string, string[] | null> };
+export type Profile = {
+  name: string;
+  gap: Record<string, string[] | null>;
+  /**
+   * Skills the child gets wrong with NO mix-up behind it (a plain skill gap, never fixed): the
+   * wrong answer is one no mix-up code names. Engine regression standard, 23 December 2026.
+   */
+  noCode?: string[];
+};
 export type Child = Profile & {
   learner: Learner;
   taught: Set<string>;
@@ -76,12 +84,28 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
   const allowDraftContent = o.allowDraftContent ?? true;
   const opts = (now: Date) => ({ allowDraftContent, now, rng: seeded(now.getTime()) });
   function answerFor(c: Child, item: Item): string {
+    if (c.noCode?.includes(item.skillCode)) return codeFree(item.q);
     for (const [code, needs] of Object.entries(c.gap)) {
       if (needs && needs.every((k) => c.taught.has(k))) continue;
       const wrong = Object.entries(item.q.wrong).find(([, m]) => m === code)?.[0];
       if (wrong) return wrong;
     }
     return item.q.answer;
+  }
+
+  /** A wrong answer that no mix-up code names. */
+  function codeFree(q: DxQuestion): string {
+    const coded = (k: string) => !!(q.wrong as Record<string, string | undefined>)[k];
+    if (q.type === "multiple_choice") {
+      const keys = q.choices.map((x) => x.key).filter((k) => k !== q.answer);
+      // Every wrong choice names a mix-up: no code-free wrong answer exists, so the right one.
+      return keys.find((k) => !coded(k)) ?? q.answer;
+    }
+    const tries =
+      q.type === "numeric"
+        ? [1, 2, 3, 5, 7].map((d) => String(Number(q.answer) + d))
+        : ["1/97", "1/89", "1/83"];
+    return tries.find((t) => t !== q.answer && !coded(t)) ?? tries[0];
   }
 
   async function planItem(sessionId: string, index: number): Promise<Item> {

@@ -62,6 +62,7 @@ describe("P7 (v4.4): a second step back needs an approved second lesson", () => 
     // It happened: with everything approved the journey may start, with step back FR5-COMPARE.
     const ok = await journeyStartCheck(db, learner.id, "FR6-COMPARE", null);
     expect(ok.error?.message ?? null).toBeNull();
+    expect(ok.ok).toBe(true);
     const back = await skillRow(db, "FR5-COMPARE");
     const first = await db.skillLesson.count({
       where: { skillId: back.id, explanation: 1, status: "approved" },
@@ -132,5 +133,46 @@ describe("P9 (v4.5): a lesson-done replay only for a lesson that was read", () =
     const after = await db.skillJourney.findUniqueOrThrow({ where: { id: journey.id } });
     expect(after.eventCount, "the lesson was never read").toBe(eventsBefore);
     expect(body.replayed ?? false, "replayed: true for a lesson that was never read").toBe(false);
+  });
+
+  it("the normal app path does not reach that state: an unread lesson stays pending, and lesson-done then reads it", async () => {
+    engine({ RETEACH_V44: "true", TEACHING_V45: "true" });
+    const { parentId, childId, learner } = await makeFamily(db, "replay-path@example.com");
+    const { token: device } = await createFamilyDevice(db, parentId);
+    const login = await childLogin(db, device, childId, "1234");
+    if (!login.ok) throw new Error("login failed");
+    const now = new Date();
+    const skill = await checkupAnswers(db, learner.id, "FR6-ADDSUB", now, {
+      answers: 6,
+      right: 0,
+      days: 3,
+      code: "ADDS_TOPS_AND_BOTTOMS",
+    });
+    const r = await startSkillSitting(db, learner, skill.id, now);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect((await sittingView(db, learner.id, r.sessionId))!.lesson).not.toBeNull();
+    // The child leaves without reading and comes back later: the same sitting, lesson pending.
+    const later = new Date(now.getTime() + 2 * 3_600_000);
+    const again = await startSkillSitting(db, learner, skill.id, later);
+    expect(again).toEqual({ ok: true, sessionId: r.sessionId });
+    const view = (await sittingView(db, learner.id, r.sessionId))!;
+    expect(view.lesson, "the unread lesson is still pending").not.toBeNull();
+    const send = () =>
+      lessonDone(
+        new Request("https://example.test/api/mobile/v1/x", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            authorization: `Bearer ${login.sessionToken}`,
+          },
+          body: JSON.stringify({ explanation: view.lesson }),
+        }),
+        { params: Promise.resolve({ sessionId: r.sessionId }) },
+      );
+    // Without a scene the phone's lesson-done reads it (replayed: false); with a scene it is
+    // refused until the scene's last frame. Either way, never a replay of an unread lesson.
+    const first = (await (await send()).json()) as { replayed?: boolean; error?: string };
+    expect(first.replayed ?? false).toBe(false);
   });
 });

@@ -75,75 +75,120 @@ one run Marike was referred on day 6 instead of day 3. The v4.3 results did not 
 runs. A newer engine only passes the standard when every assertion passes on repeated runs. The
 engine owner should make the driver fully repeatable under #51.
 
-## Strengthened standard (23 December 2026): v4.3 fails three corrected checks
+## Strengthened standard (23 December 2026), second round: reproducible results
 
 The founder approved tightening the checks, tests only (23 December 2026): no check may pass when
-the behaviour it claims never happened. The standard now runs 45 days (past the rest), adds
-Lerato-B (FD-0067 point 3b) and Sipho's expected outcome, and requires each behaviour to occur.
-Engines were not changed. The earlier "10/10 under v4.3" was partly vacuous: the restart check
-ended on day 30, before the rest after the day-19 referral was over.
+the behaviour it claims never happened. After the independent review of 4a420c3 the standard was
+tightened again (F1 to F12, D) and made repeatable. Engines were not changed. The earlier
+"10/10 under v4.3" was partly vacuous: the restart check ended on day 30, before the rest after
+the day-19 referral was over.
 
-Commands: `npx vitest run --project db src/learning/engine-regression/default.db.test.ts` (v4.3,
-three runs, the same three failures each time) and `npm run test:engines` (v4.4, v4.5, two runs),
-with `TEST_DATABASE_URL` on `learners_test_oneapp`. Simulated children only.
+### F1: why results changed between runs and databases (#51 finding)
 
-| Approved behaviour (standard.ts)                                  | v4.3 (default)                      | v4.4                                                                                            | v4.5                                        |
-| ----------------------------------------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| runs the version under test                                       | pass                                | pass                                                                                            | pass                                        |
-| a skill gap is never recorded as a mix-up                         | pass                                | pass                                                                                            | pass                                        |
-| no answer before answering; no refused step                       | pass                                | pass                                                                                            | pass                                        |
-| earlier idea taught first (Lerato)                                | pass                                | **fail** (day 3 adding sitting)                                                                 | **fail** (grown-up on day 3)                |
-| no grown-up before earlier idea taught, checked, skill reassessed | **fail** (Lerato-B)                 | **fail** (Marike, Thando, Lerato-B)                                                             | **fail** (Lerato, Marike, Thando, Lerato-B) |
-| bad-day stop                                                      | **fail** (Lerato-B)                 | **fail** (Marike, Thando)                                                                       | **fail** (Marike, Lerato-B)                 |
-| 14-day rest across journey types                                  | pass                                | pass in the last run; failed in the first (Lerato-B: practice the same day, after the referral) | pass                                        |
-| no automatic restart after the rest                               | **fail** (Marike, Thando, Lerato-B) | **fail** (Marike, Thando, Lerato-B)                                                             | **fail** (Lerato, Marike, Thando, Lerato-B) |
-| heads-up before, and separate from, every referral                | pass                                | **fail** (Marike, Thando: none)                                                                 | **fail** (Marike, Thando: none)             |
-| Sipho: no grown-up, can do it alone by the end                    | pass                                | pass                                                                                            | pass                                        |
-| earlier success is not target progress (3b)                       | pass                                | pass in the last run (see note)                                                                 | pass                                        |
-| helped answers never become independent evidence (point 8)        | pass                                | pass                                                                                            | pass                                        |
-| 7/21-day memory checks                                            | pass                                | pass                                                                                            | pass                                        |
+Three sources, all outside the made-up children:
 
-### v4.3 failures, with the log evidence (for the founder; engine not changed, tests not loosened)
+1. **Record ids.** The engine seeds its question choice from the journey's id (sitting.ts
+   `seedOf(row.id …)`), and Prisma makes ids with `crypto.randomUUID()`.
+2. **Unordered and tied queries in engine code.** `startExtraPractice` takes the open journey
+   with the earliest `startedOn` and no tie-break. Lerato-B's two FR6-ADDSUB journeys (two
+   mix-ups) both started on 2 March, so the database picked either. `contextFor` (the journey's
+   earlier sittings) and the open-journey list in `startSkillSitting` have no `orderBy` at all.
+3. **The wall clock.** `pickJourney` orders open journeys by `updatedAt` (real time). Two
+   updates in the same millisecond tie.
 
-1. **No automatic restart (FD-0067 point 5). Marike and Thando.** Both are referred on day 19
-   (`day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)`), rest
-   days 19-32 (`rest (grown_up)`), and then on day 33, after a check-up (`day 33: check-up
-(memory_check) 10/14`), a new journey starts on the same skill: `day 33: teaching (teach)
-FR6-COMPARE 0/2`, then daily sittings at 0/2-0/3 to day 45, with a new heads-up on day 37.
-   **Lerato-B:** referred on FR6-ADDSUB on day 19, then the same skill is taught again on day 33 and
-   she is referred again the same day (`day 33: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up`).
-   In one earlier run she was taught again on day 34 and referred again on day 35. The old 30-day
-   run ended before day 33, so it could not see this.
-2. **Reassess the original skill before a grown-up (point 3a). Lerato-B.** The equivalent-fractions
-   lesson on day 5, guided 6/6 on day 6, `day 7: independent FR6-EQUIV 6/6`; then FR6-ADDSUB
-   teaching sittings and practice only (no independent step, retest or check-up answer on
-   FR6-ADDSUB) until `day 19: ... FR6-ADDSUB ... -> grown-up`. For Marike and Thando the check-ups
-   of days 11 and 18 included FR6-COMPARE answers, so they pass.
-3. **Bad-day stop. Lerato-B.** `practice FR6-ADDSUB 0/3` on 11 days in a row (days 8-18). She has
-   two open mix-up journeys on FR6-ADDSUB (ADDS_TOPS_AND_BOTTOMS and NO_COMMON_DENOMINATOR) and two
-   teaching sittings a day.
+**#51 finding:** the engine's choices depend on an order the database does not promise. Proposed
+outcome: **fix** (stable tie-breaks in engine code), after founder review.
 
-Lerato-B is a new made-up child (added for point 3b). Failures 2 and 3 are newly exposed by her;
-failure 1 is newly exposed by the longer run. Proposed outcome for each: **open-question** for the
-founder (#51). `default.db.test.ts` is in the db project, so `npm run ci` now fails on these three
-checks until the founder decides.
+**Test-kit fix** (`src/learning/engine-regression/__fixtures__/repeatable.ts`, test only):
 
-**Note on 3b under v4.4.** The first engines run reported 63 conclusions "resting on an earlier
-skill" (stepped back, step back not needed, grown-up called in). Those conclusions are about the
-earlier skill itself or are referrals, not claims of progress in the target skill, so the check
-was narrowed to progress claims (can do it alone, remembers, transfer, explanation worked, B
-helped) before the final run. A first version that counted every other skill also flagged Sipho's
-FR6-MIXED answers in his adding mix-up journey. FR6-MIXED is a related skill showing the same
-mix-up, not an earlier one. These were mistakes in the new check, not loosening of an approved one.
+- ids and `Math.random` come from a fixed seed;
+- the clock moves on one millisecond at each reading, so updates are never tied;
+- every query on the engine's models gets id as its last tie-break.
+
+The standard runs every version **twice**: ties broken by ascending id and by descending id.
+Every assertion must hold in both orders, so no result rests on one lucky order. In both orders
+Lerato-B's two journeys swap.
+
+**Repeatability check:**
+
+- Command: `npx vitest run --project db src/learning/engine-regression/default.db.test.ts`, run 3
+  times, each on a freshly reset and seeded `learners_test_oneapp`.
+- Result: the logs and the stored-answer dumps were byte-identical (log md5
+  ac1b86d75b91e4620b64a9ce2522ec21, answers md5 753c6838464e967e78aef2576a43a147).
+- Tests: 29 run, 21 passed, 8 failed, the same each time.
+
+### Results (ties ascending / descending; the final runs)
+
+Children: Sipho, Lerato, Marike, Thando, Lerato-B (FD-0067 3b), and Ayo (F10: a plain skill gap,
+wrong answers with no mix-up code, so the skill-gap check can fail).
+
+| Check                                                                      | v4.3 (asc / desc)                     | v4.4 (both orders)                           | v4.5 (both orders)              |
+| -------------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------- | ------------------------------- |
+| runs the version under test                                                | pass                                  | pass                                         | pass                            |
+| a skill gap is never recorded as a mix-up                                  | pass                                  | pass                                         | pass                            |
+| no answer before answering; no refused step                                | pass                                  | pass                                         | pass                            |
+| earlier idea taught first (Lerato)                                         | pass                                  | fail                                         | fail                            |
+| 3a: earlier idea taught, checked, original skill reassessed, then grown-up | **fail** (Lerato-B)                   | fail (Lerato-B)                              | fail (3a applied to no child)   |
+| 3b: right answers only on an earlier skill never lift the bad-day stop     | **fail (asc: never happened)** / pass | fail (Marike, Thando: lifted by FR5-COMPARE) | fail (Marike, Thando, Lerato-B) |
+| bad-day stop (at most one practice with nothing right)                     | pass / **fail** (Lerato-B)            | fail                                         | fail                            |
+| 14-day rest across journey types                                           | pass                                  | pass                                         | pass                            |
+| no automatic restart after the rest                                        | **fail** (Marike, Thando, Lerato-B)   | fail                                         | fail                            |
+| heads-up before every referral (every child with one, F7)                  | **fail** (Lerato-B)                   | fail (Marike, Thando, Lerato-B)              | fail (Lerato, Marike, Thando)   |
+| Sipho: no grown-up, can do it alone by the end                             | pass                                  | pass                                         | pass                            |
+| 3b: earlier success is not target progress                                 | pass                                  | pass                                         | pass                            |
+| point 8: helped answers never independent evidence                         | pass                                  | pass                                         | pass                            |
+| 7/21-day memory checks                                                     | pass                                  | pass                                         | pass                            |
+
+### v4.3 failures, with evidence and verdict (for the founder; engine not changed, tests not loosened)
+
+1. **No automatic restart: Marike and Thando. Genuine** (reviewer and this run agree).
+   - Both orders: referred on `day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up`.
+   - They rest on days 19-32 (`rest (grown_up)`).
+   - On day 33 come `check-up (memory_check) 10/14` and then `day 33: teaching (teach)
+FR6-COMPARE 0/2`, with daily sittings at 0/2-0/3 to day 45.
+2. **No automatic restart, and a second referral: Lerato-B. Founder question F6** (#51,
+   open-questions 300).
+   - Both orders: `day 33: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up`.
+   - The reviewer found that this second referral came from the journey for a mix-up she stopped
+     showing on day 6.
+3. **Heads-up before every referral: Lerato-B. Genuine, new with F7.**
+   - Her second referral on day 33 has no heads-up of its own after the first referral on day 19.
+4. **3a reassessment: Lerato-B. Genuine under the agreed definition.**
+   - Gap: FR5-EQUIV ("starts earlier" by the approved `earlierVerdict` rule).
+   - Taught FR6-EQUIV on day 5 and checked it alone with `day 7: independent FR6-EQUIV 6/6`.
+   - Between day 7 and the referral on day 19 there was no independent step, retest, check-up
+     answer, or journey answer with purpose `check` or `later-check` on FR6-ADDSUB, in either
+     order. Her FR6-ADDSUB answers in that time were practice (42 with a hint or example, 14
+     without) and extra practice.
+   - The reviewer's run saw reassessments alone on 15-19 March. That was another order: F4 now
+     counts them when they occur.
+5. **Bad-day stop: Lerato-B, descending order only. Founder question F5** (#51, open-questions
+   299). It also shows the order dependence (F1).
+   - Descending: `practice FR6-ADDSUB 0/3` on days 8-18. Ascending: 1/3 on the same days.
+   - Each new practice followed a teaching sitting with a right FR6-ADDSUB answer, mostly given
+     after a hint or example (the reviewer's point: hinted right answers lift the stop).
+6. **3b second half, ascending order: never happened. Test artefact, not an engine verdict.**
+   - In that order no practice with nothing right was followed by another practice on the same
+     skill, so the check had nothing to examine. It fails by the founder's rule.
+   - In descending order it is exercised and passes.
+   - Under v4.4 and v4.5 it is exercised and fails: the stop was lifted by right answers on
+     FR5-COMPARE or FR5-EQUIV only, the earlier skill (FD-0067 3b, second half).
+7. **Not reproduced: 14-day rest (Lerato-B practising at hour 2 of day 19, after the referral at
+   hour 1). Genuine in the reviewer's run.**
+   - Neither fixed order reaches it, so the rest check passes here.
+   - It depends on order (F1). The #51 engine fix for order dependence must cover it.
+
+All of these stay failing in the db project (`default.db.test.ts`), so `npm run ci` fails until
+the founder decides.
 
 ### Known defects found by the new db-level tests (engine-regression project)
 
-| Finding | Test                                                                                                                                         | v4.3     | v4.4     | v4.5     | Evidence                                                                                                                                                                          |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P6      | `pool-and-help.engine-regression.test.ts` "P6: a needed question kind with no approved item"                                                 | **fail** | n/a      | n/a      | journey offered (pool not empty); finishing the first lesson throws `No question record for FR6-ADDSUB add-sub.`, so the child is stuck                                           |
-| P8      | same file, "P8: a question retired while its help try is open"                                                                               | **fail** | n/a      | n/a      | the retired question is still shown, and an answer to it is marked (a help try is recorded)                                                                                       |
-| P7      | `step-back-and-replay.engine-regression.test.ts` "no skill-gap journey is offered while the step-back skill's explanation 2 is not approved" | n/a      | **fail** | n/a      | the journey is still offered                                                                                                                                                      |
-| P9      | same file, "answers replayed: true only after the lesson was really read"                                                                    | n/a      | n/a      | **fail** | `replayed: true` with no lesson-read event. The state is built in the database (lesson no longer pending, `taught` kept); no normal app path to it was found, so it may be latent |
+| Finding | Test                                                                                                                                         | v4.3     | v4.4     | v4.5     | Evidence                                                                                                                                                                                                                                                                                                 |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P6      | `pool-and-help.engine-regression.test.ts` "P6: a needed question kind with no approved item"                                                 | **fail** | n/a      | n/a      | journey offered (pool not empty); finishing the first lesson throws `No question record for FR6-ADDSUB add-sub.`, so the child is stuck. The test now also requires a driven sitting whenever the journey is offered, and counts an open journey whose sitting cannot start as stuck                     |
+| P8      | same file, "P8: a question retired while its help try is open"                                                                               | **fail** | n/a      | n/a      | the retired question is still shown; an answer to it is accepted (`{ ok: true, outcome: "got_it" }`, expected `{ ok: false, reason: "not_found" }`) and a help try is recorded                                                                                                                           |
+| P7      | `step-back-and-replay.engine-regression.test.ts` "no skill-gap journey is offered while the step-back skill's explanation 2 is not approved" | n/a      | **fail** | n/a      | the journey is still offered                                                                                                                                                                                                                                                                             |
+| P9      | same file, "answers replayed: true only after the lesson was really read"                                                                    | n/a      | n/a      | **fail** | `replayed: true` with no lesson-read event, in a state built in the database (lesson no longer pending, `taught` kept). The normal path (child leaves, comes back) does not reach it: "the normal app path does not reach that state" passes (the lesson stays pending and lesson-done reads it). Latent |
 
 They stay in the engine-regression project until fixed, so CI is not broken by a known defect.
 Proposed outcome: **fix** under #51, then move them to the db project.

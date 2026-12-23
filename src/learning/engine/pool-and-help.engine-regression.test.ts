@@ -77,6 +77,7 @@ describe("engine v4.3 (the default), drafts off: question pool and help tries", 
     try {
       const check = await journeyStartCheck(db, learner.id, "FR6-ADDSUB", MIX_UP);
       const stuck: string[] = [];
+      let driven = 0;
       const shown: string[] = [];
       if (check.ok) {
         // Offered: the child carries on every day, answering right, and must never be stuck.
@@ -87,10 +88,16 @@ describe("engine v4.3 (the default), drafts off: question pool and help tries", 
             where: { learnerProfileId: learner.id, open: true },
           });
           if (!r.ok) {
-            if (open && r.reason !== "wait") stuck.push(`day ${d + 1}: ${r.reason}`);
+            // Finished (or never made: then no sitting was driven, which fails below).
             if (!open) break;
+            // Open but its sitting cannot start: the child is stuck (a card that leads nowhere).
+            if (r.reason !== "wait") {
+              stuck.push(`day ${d + 1}: open, but the sitting cannot start (${r.reason})`);
+              break;
+            }
             continue;
           }
+          driven++;
           // A server error on the child's tap leaves the child stuck too.
           const why = await driveSitting(db, learner, r.sessionId, now, {
             answer: (q) => q.answer,
@@ -114,6 +121,8 @@ describe("engine v4.3 (the default), drafts off: question pool and help tries", 
         expect(await db.skillJourney.count({ where: { learnerProfileId: learner.id } })).toBe(0);
       }
       expect(stuck, "the child was left stuck").toEqual([]);
+      // It happened: when the journey is offered, at least one sitting was really driven.
+      if (check.ok) expect(driven, "offered, but no sitting was driven").toBeGreaterThan(0);
     } finally {
       await db.diagnosticItem.updateMany({
         where: { skillId: skill.id },
@@ -170,12 +179,17 @@ describe("engine v4.3 (the default), drafts off: question pool and help tries", 
         .soft(after?.current?.prompt ?? null, "the retired question is still shown")
         .not.toBe(q.prompt);
       const tries = await db.helpTry.count({ where: { learnerProfileId: learner.id } });
-      await submitJourneyHelp(
+      const res = await submitJourneyHelp(
         db,
         learner,
         { sessionId, index, step, answer: q.answer },
         new Date(NOW.getTime() + 20 * DAY),
       );
+      // Refused, as for any question the child can no longer be shown.
+      expect.soft(res, "an answer to the retired question was accepted").toEqual({
+        ok: false,
+        reason: "not_found",
+      });
       expect
         .soft(
           await db.helpTry.count({ where: { learnerProfileId: learner.id } }),
