@@ -891,5 +891,16 @@ they are next relied on.
      files during stabilisation.
   7. The independent round-5 review and the required checks are complete before the integration pull
      request is opened.
-- Limitations: approval to open the integration pull request is not approval to merge it or to deploy
-  to production.
+- Limitations: no production authorisation. Clarified the same day: the standing approval to merge
+  fully checked candidates into integration stands. This candidate may merge into integration once
+  the round-5 independent review is complete, the five mandatory #51 release blockers are preserved,
+  the security requirements are satisfied and required-full-ci is green. v4.4 and v4.5 restrictions
+  are unchanged.
+- Next priorities after the merge (founder): one consolidated, accessible Wraggies app. (1) The
+  permanent working preview (#12). (2) Reconcile the remaining approved app functionality and Astra's
+  approved assets. (3) A One App feature reconciliation register: every approved feature, source
+  branch, integration status, web and native availability, limitations and verification evidence,
+  separating "present in the repository" from "integrated, reachable through normal navigation and
+  independently verified". (4) The permanent preview link and phone steps. (5) Prepare the app for
+  ChatGPT's independent audit (#42). No new broad stabilisation round without a specific blocking
+  issue.
