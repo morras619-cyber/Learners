@@ -80,6 +80,25 @@ describe("test environment workflow", () => {
     expect(wf).toMatch(/DATABASE_URL: postgresql:\/\/learners:[^@]+@localhost:5432\//);
     expect(wf).toMatch(/TEST_ENVIRONMENT: temporary/);
   });
+  it("shared-preview mode (#15): off by default, no server or database in the run, address typed on the phone", () => {
+    expect(wf).toContain("SHARED_PREVIEW: ${{ inputs.backend == 'shared-preview' && '1' || '0' }}");
+    expect(wf).toMatch(/options: \["this-run", "shared-preview"\]\n\s+default: "this-run"/);
+    // Preview tools (the Preview connection screen) only in shared-preview mode.
+    expect(wf).toContain(
+      "EXPO_PUBLIC_PREVIEW_TOOLS: ${{ inputs.backend == 'shared-preview' && '1' || '0' }}",
+    );
+    // No server address is built in; the throwaway database, build and app steps are skipped.
+    expect(wf).toContain(
+      '[ "$SHARED_PREVIEW" = "1" ] || export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"',
+    );
+    for (const step of [
+      "Throwaway database in this runner",
+      "Start the app behind the password gate",
+      "Self-check through the public address",
+    ])
+      expect(wf).toMatch(new RegExp(`name: ${step}[^\\n]*\\n\\s+if: env\\.SHARED_PREVIEW != '1'`));
+    expect(wf).toContain("learners.preview.connection.v1");
+  });
   it("is the release candidate by default: founder approval applied, drafts off unless chosen", () => {
     // Founder decision, 22 December 2026: as a paying family would see it.
     expect(wf).toContain(
