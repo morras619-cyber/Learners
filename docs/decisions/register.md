@@ -839,3 +839,30 @@ they are next relied on.
   9. The integration pull request goes ahead only if the synthetic-only preview restrictions and the
      mandatory release blockers are preserved.
 - Limitations: no production authorisation.
+
+### FD-0072 · Every safeguard gets a genuine witness; where earlier-skill teaching is required
+
+- Date: 23 December 2026 · Category: education and testing · Status: Approved.
+- Context: the independent review of the round-3 checks found gate checks that could pass without
+  their behaviour occurring, passing parts of the moved checks lost from the CI gate, and a narrowed
+  scope for the FD-0067 3a check (round 4 handled the first two).
+- Decisions:
+  1. An important educational safeguard is never left untested because a failure is expected. Every
+     applicable check has a genuine behavioural witness.
+  2. Add a regression test showing that right answers on an earlier skill alone cannot lift an
+     applicable bad-day stop on the main skill, genuinely exercised in both tie orders. A resulting
+     v4.3 failure is reported to the founder before it moves to the release-blocker suite.
+  3. The passing parts of the moved checks are restored to the main regression set.
+  4. F7: teaching and reassessing an earlier skill before formal referral is required where the
+     evidence supports a relevant prerequisite gap. Mix-up (misconception) journeys do not get
+     unnecessary prerequisite teaching. They receive targeted teaching and meaningful reassessment of
+     the main skill before referral. All existing stopping and rest safeguards take precedence.
+  5. Kagiso stays as a synthetic regression scenario. His response pattern is educationally plausible.
+     Its deterministic nature is recorded as a simulation assumption, for review by a qualified teacher.
+  6. The premature referrals under v4.4 and v4.5 (a grown-up called in straight after a fully right
+     sitting, for Naledi and Kagiso) are recorded as #51 findings.
+  7. The release-blocker tests are mandatory before any production authorisation. For now they run
+     locally or manually. Any recurring GitHub Actions run is coordinated with #18 first.
+- Limitations: frozen files, marking rules, independence criteria and existing engine behaviour are
+  preserved. The synthetic-only preview restrictions are unchanged. No recurring CI expenditure and no
+  production authorisation.
