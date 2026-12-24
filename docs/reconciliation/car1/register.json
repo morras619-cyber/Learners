@@ -360,7 +360,7 @@
     "implementation": "implemented",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE3: LE3 lifecycle (continued difficulty) (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE3: LE3 lifecycle (continued difficulty) (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.15 (unresolved difficulties and retention carried across terms) (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-16",
@@ -648,7 +648,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "#38 is the one authoritative topic planner; LE2 section 5 makes the mascot invitation its presentation layer. No second recommendation engine. Filtering of unsafe, rested or blocked activities comes first (LE2.09). | LE3: LE3.01, LE3.04 (#38 one planner; FD-0064) (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "#38 is the one authoritative topic planner; LE2 section 5 makes the mascot invitation its presentation layer. No second recommendation engine. Filtering of unsafe, rested or blocked activities comes first (LE2.09). | LE3: LE3.01, LE3.04 (#38 one planner; FD-0064) (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.09, LE5.25, LE5-AC03 (one recommendation authority) (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-28",
@@ -864,7 +864,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "LE3: LE3.21, LE3-AC10 (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE3: LE3.21, LE3-AC10 (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.26, LE5-AC12 (educational impact not proven by software checks) (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-37",
@@ -1182,7 +1182,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE1 Exam Centre and LE2 section 6 (upcoming assessment): preparation uses the recorded date and confirmed scope only. | LE4: LE4 preparation journey (Stage 47 stays authoritative) (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE1 Exam Centre and LE2 section 6 (upcoming assessment): preparation uses the recorded date and confirmed scope only. | LE4: LE4 preparation journey (Stage 47 stays authoritative) (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.19, LE5.21, LE5-AC08 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-13",
@@ -2832,7 +2832,7 @@
     "spec": "Stage 8 (docs/archive/project-status-history-2026-12-22.md); stage-37 section 3.3 and flag 3 (crown kept); OQ 20",
     "approval": "Stage 8/37 approvals; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): retire Tamagotchi-style dress-up, including XP-funded clothing and accessory upgrades, on both platforms; prepare the website removal as a bounded change that safely preserves necessary historical data; ordinary mascot celebrations and encouraging feedback remain.",
     "superseded_by": "FD-0011 (21 Dec 2026: pet care, clothing bought with stars and accessory economies removed); what to retire is open (OQ 252); LE1 (six destinations), LE2 section 3 (retired rewards)",
-    "expected": "Unclear until the founder decides OQ 252: either XP-unlocked cosmetic hats and backgrounds on both platforms, or retired.",
+    "expected": "[Historical, rev. 1: unclear until the founder decides OQ 252.] Retired by founder decision, 24 December 2026: no XP-funded clothing or accessory upgrades on either platform; ordinary mascot celebrations and encouragement stay. The website removal is prepared as a bounded change that keeps necessary history (A-DRS-1).",
     "web": "built: src/app/kids/dress-up/ (page, actions), src/lib/outfits.ts, hats drawn on src/components/kids/Buddy.tsx; learner fields outfitHat, outfitBackground",
     "mobile": "missing: no outfit screen or hats; GET/PUT outfit route not built (handover row C27 'Sample only'); profile route returns outfitHat/outfitBackground but the app does not draw them",
     "lifecycle": "integrated (web)",
@@ -5341,7 +5341,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE4: LE4.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE4: LE4.11 (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.05, LE5.06, LE5-AC02 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-02",
@@ -5365,7 +5365,7 @@
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "LE2.04 and LE2.06: My Calendar includes study planning; upcoming assessments shown only when relevant and grounded; no empty test cards."
+    "le_reconciliation": "LE2.04 and LE2.06: My Calendar includes study planning; upcoming assessments shown only when relevant and grounded; no empty test cards.; LE5: LE5.01, LE5.02, LE5-AC11 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-03",
@@ -5389,7 +5389,7 @@
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "LE2.06 and LE2 section 6: no empty or misleading test card and no repeated calendar warning."
+    "le_reconciliation": "LE2.06 and LE2 section 6: no empty or misleading test card and no repeated calendar warning.; LE5: LE5.20, LE5.22 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-04",
@@ -5413,7 +5413,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE4: LE4.13 (Stage 31 plans; LE5 to specify) (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE4: LE4.13 (Stage 31 plans; LE5 to specify) (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.09 to LE5.13, LE5-AC03, LE5-AC04 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-05",
@@ -5437,7 +5437,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE4: LE4.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE4: LE4.11 (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.19, LE5-AC08 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-06",
@@ -5461,7 +5461,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE4: LE4.12 (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE4: LE4.12 (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.19, LE5.21, LE5-AC08 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-07",
@@ -5485,7 +5485,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.03, LE5-AC01 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-08",
@@ -5509,7 +5509,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.04, LE5.14, LE5-AC05 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-09",
@@ -5533,7 +5533,7 @@
     "implementation": "not implemented",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE1.07, LE2.13: holiday learning is voluntary; no compulsory mission."
+    "le_reconciliation": "LE1.07, LE2.13: holiday learning is voluntary; no compulsory mission.; LE5: LE5.18, LE5-AC07 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-10",
@@ -5557,7 +5557,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.16, LE5.17, LE5-AC06 (defer or alternative grade, idempotent retry, Grade 7 boundary, historical evidence) (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-01",
@@ -5677,7 +5677,7 @@
     "implementation": "integrated (web)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE1.07 and LE2 section 6: no compulsory daily mission; in holidays the primary required-learning card is hidden. The Stage 32 planner becomes a source for the one Brain-owned invitation (#38), not a separate home engine. Do not build a separate phone Stage 32 mission. | LE3: LE3.01 (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE1.07 and LE2 section 6: no compulsory daily mission; in holidays the primary required-learning card is hidden. The Stage 32 planner becomes a source for the one Brain-owned invitation (#38), not a separate home engine. Do not build a separate phone Stage 32 mission. | LE3: LE3.01 (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.18, LE5-AC07 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-06",
@@ -5901,12 +5901,12 @@
     "spec": "Stage 21/37 dress-up (src/lib/outfits.ts, /kids/dress-up); docs/product-strategy/10-clubhouse-and-rewards.md; Horizon tile 'My clubhouse'",
     "approval": "FD-0012 (cosmetic only); FD-0011 removed 'clothing bought with stars and accessory economies' and left XP dress-up as an open leftover (OQ 252); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): retire Tamagotchi-style dress-up, including XP-funded clothing and accessory upgrades, on both platforms; prepare the website removal as a bounded change that safely preserves necessary historical data; ordinary mascot celebrations and encouraging feedback remain.",
     "superseded_by": "FD-0011 (partially; what to retire is open); LE2.05 (as primary destination)",
-    "expected": "Founder to decide: either keep XP-unlocked hats/backgrounds as cosmetics in a clubhouse on both platforms, or retire them.",
+    "expected": "Founder to decide: either keep XP-unlocked hats/backgrounds as cosmetics in a clubhouse on both platforms, or retire them. [Founder decision 24 Dec 2026: dress-up retired on both platforms (A-DRS-1).]",
     "web": "built: src/app/kids/dress-up/page.tsx; Horizon 'My clubhouse' -> /kids/dress-up (Horizon.tsx:128-136)",
     "mobile": "missing: 'club' centre shows 'Not connected yet.' (mobile/CentreIntro.js:33-38 via LiveLearner.js:278); no outfit route in src/app/api/mobile/v1/",
     "lifecycle": "integrated (web)",
     "evidence": "handover row C27; OQ 252",
-    "gap": "Phone has no clubhouse; product decision outstanding.",
+    "gap": "Phone has no clubhouse; product decision outstanding. [Founder decision 24 Dec 2026: dress-up retired on both platforms (A-DRS-1).]",
     "missing_on_both": false,
     "dependencies": "OQ 252, FD-0011, FD-0047",
     "priority": "P3",
@@ -6013,7 +6013,7 @@
     "implementation": "integrated (web)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "LE4: LE4 My Exam Preparation (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE4: LE4 My Exam Preparation (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5.02, LE5.09, LE5.13 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-20",
@@ -6325,7 +6325,7 @@
     "implementation": "integrated (web)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.05, LE5.06, LE5.10, LE5-AC02 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "NAV-10",
@@ -6373,7 +6373,7 @@
     "implementation": "integrated (web, only where VAPID keys are set)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.20, LE5-AC09 (no new paid service) (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "NAV-12",
@@ -6493,7 +6493,7 @@
     "implementation": "integrated (web)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5-AC10 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "NAV-17",
@@ -7069,7 +7069,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE4: LE4-AC12 (school marks need consent; not approved) (PR #61 690a37e; candidate link, 24 Dec 2026)"
+    "le_reconciliation": "LE4: LE4-AC12 (school marks need consent; not approved) (PR #61 690a37e; candidate link, 24 Dec 2026); LE5: LE5-AC10 (consent and retention review) (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "SEC-04",
@@ -7093,7 +7093,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.23, LE5-AC10 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "SEC-05",
@@ -7165,7 +7165,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5.23, LE5-AC10 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "SEC-08",
@@ -7381,7 +7381,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE5: LE5-AC10 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "SEC-17",
@@ -7645,7 +7645,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "LE2 section 5, LE2.07, LE2.09"
+    "le_reconciliation": "LE2 section 5, LE2.07, LE2.09; LE5: LE5.25, LE5-AC03 (PR #61 7b64440; candidate link, 24 Dec 2026)"
   },
   {
     "id": "LEX-03",

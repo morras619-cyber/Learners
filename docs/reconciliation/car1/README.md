@@ -1,6 +1,8 @@
 # CAR1 — Comprehensive App Reconciliation: inventory and gap analysis
 
-**Issue:** #60. **Checked against:** `integration` fd0e580 (23 December 2026). **Revision 3**
+**Issue:** #60. **Checked against:** `integration` fd0e580 (23 December 2026). **Revision 3.1**
+(24 December 2026) applies the small errata from ChatGPT's third review (#42) and the LE5
+handover. **Revision 3**
 (24 December 2026) answers ChatGPT's seven remaining findings on revision 2, maps the
 founder-approved LE3 and LE4 directions (PR #61 at 690a37e), records the founder's decisions of
 24 December, and adds the bounded assignments ([assignments.md](assignments.md)). **Revision 2**
@@ -72,8 +74,10 @@ checking are different facts (ChatGPT finding 5):
 
 - **Approval** (`approval_status`): `proposed` (no approval found; 20 items, which must not be
   built until approved), `approved` (a founder decision or approved specification, cited), or
-  `approved; direction replaced in part by LE1/LE2`. The register lists 301 approved items and
-  20 proposed ones; earlier wording that called all 314 "previously approved" was wrong.
+  `approved; direction replaced in part by LE1/LE2`, or `approved; retired by founder decision`.
+  Current counts (revision 3): 299 approved, 2 retired, 1 replaced in part and 19 proposed.
+  [Historical, rev. 2: 301 approved and 20 proposed. Earlier wording that called all 314
+  "previously approved" was wrong.]
 - **Stage** (`lifecycle`), the highest stage reached, with evidence:
   - `proposed` / `approved`: not built.
   - `implemented`: code exists somewhere, possibly only on a side branch.
@@ -399,7 +403,9 @@ papers) are founder-approved product direction. They were mapped to existing CAR
 
 - LE3: 46 rows, in `le_reconciliation`;
 - LE4: 15 rows;
-- 80 rows now carry an LE link. No new rows were needed: every LE3 and LE4 direction matched
+- these are 61 links on 60 distinct rows, because one row carries both. (Revision 3's "61 rows"
+  counted links, not rows.)
+- 80 rows carried an LE link after revision 3. No new rows were needed: every LE3 and LE4 direction matched
   existing approved work or an existing gap.
 
 | LE  | Main CAR rows                                                                                                                                     | What it confirms or adds                                                                                                                                                                                                                                                                                                                                                            |
@@ -420,6 +426,40 @@ papers) are founder-approved product direction. They were mapped to existing CAR
 section and `le_reconciliation` links against the stable CAR IDs. The inventory is not
 restarted. Unapproved items stay out of build scope, and no final design or engine approval is
 implied.
+
+## LE5 handover (24 December 2026, PR #61 at 7b64440)
+
+LE5.01 to LE5.26 (Intelligent Academic Calendar and Personalised Study Planning) are
+founder-approved product direction. PR #61 now holds 108 LE requirements (LE1 to LE5). LE5 was
+mapped against the existing register, as **candidate links**: 24 rows, with no new rows and no
+restart of the inventory.
+
+| Area                           | CAR rows                               | LE5                                          |
+| ------------------------------ | -------------------------------------- | -------------------------------------------- |
+| Official calendar and terms    | CAL-07, CAL-08                         | LE5.03, LE5.04, LE5.14, AC01, AC05           |
+| Events and parent management   | CAL-01, NAV-09                         | LE5.05, LE5.06, LE5.10, AC02                 |
+| My Calendar and planning       | CAL-02, CAL-03, CAL-04, EXP-19         | LE5.01, LE5.02, LE5.09 to LE5.13, AC03, AC04 |
+| Exam preparation and readiness | CAL-05, CAL-06, ASM-12                 | LE5.19, LE5.21, AC08                         |
+| Holidays and rest              | CAL-09, EXP-05                         | LE5.18, AC07                                 |
+| Grade progression              | CAL-10                                 | LE5.16, LE5.17, AC06                         |
+| One recommendation authority   | EDI-27, LEX-02, EDI-15                 | LE5.15, LE5.25, AC03                         |
+| Reminders                      | NAV-11                                 | LE5.20, AC09                                 |
+| Privacy and isolation          | SEC-03, SEC-04, SEC-07, SEC-16, NAV-16 | LE5.23, AC10                                 |
+| Verification before release    | EDI-36                                 | LE5.26, AC12                                 |
+
+**What LE5 does not authorise:** no new planning algorithm beyond #38, no hosted 2027 import, no
+new paid reminder service and no school or location data. LE5's acceptance checks are proposed
+checks, not passed ones.
+
+**Three kinds of status are kept apart throughout this register:**
+
+1. **Approved direction:** an approved LE or FD says what should exist.
+2. **An opened assignment:** a bounded piece of work, started separately (`assignments.md`).
+3. **Completion and deployment:** what is built, on `integration`, and on the preview, each with
+   its evidence.
+
+A candidate link is a mapping for planning. It is not requirement-by-requirement traceability or
+proof that a requirement is met.
 
 ## Founder decisions recorded on 24 December 2026
 
@@ -446,7 +486,7 @@ implied.
 | 4   | RDG-03 id policy conflicts; containment vs correction           | Fix: policy checked (`docs/deployment-safety.md` sections 2, 3 and 9). Q6 changes the meaning of its correct option, so a correction is superseded with a new id; Q7 and Q8 wording may keep their ids. Containment (hold) is separate from the unapproved correction. |
 | 5   | Stale notes contradict LE1/LE2; ASM-22 D1R.3 source             | Fix: stale notes labelled historical with provenance kept (MAS-17, CUR-11, SEC-20, SEC-24, ITM-25, RDG-20, RDG-21, LNG-11 and others). D1R.3 was an unfinished Claude work item, never committed or approved; it is not a rule.                                        |
 | 6   | #51 gate sequence; SEC-24 belongs in Phase A                    | Fix: the gates are written out in order (specification → failing regression tests → bounded correction → independent cross-version re-verification → separate founder activation decision). SEC-24 is in Phase A as read-only verification.                            |
-| 7   | LE3 and LE4 now approved                                        | Fix: dated handover above; candidate links on 61 rows; conflicts listed; later LE milestones follow the same method.                                                                                                                                                   |
+| 7   | LE3 and LE4 now approved                                        | Fix: dated handover above; 61 candidate links on 60 rows; conflicts listed; later LE milestones follow the same method.                                                                                                                                                |
 
 ## Revision 2: ChatGPT's nine findings and what changed
 
@@ -524,11 +564,15 @@ are not asked again:
 3. **Human teacher review.** Kept as a release requirement, to be reconsidered before release
    (ASM-29, LNG-11). No recruitment or cost now.
 4. **The freezes.** To be reconsidered after the educational implementation plan.
-5. **The draft option-text rule** (`docs/deployment-safety.md` section 9): should changing a
-   draft option's text count as a marking change once the question has answers? This affects
-   corrections such as RDG-03 Q6.
-6. **Recording approvals.** Approvals not in the decision register, including LE1 to LE4, which
-   carry no FD number, wait for the founder.
+5. **[Settled 24 Dec 2026, after ChatGPT's third review] The semantic marking principle.** Once
+   previous answers exist, a change to what counts as correct, the meaning of options, accepted
+   alternatives, rubrics or assessment validity needs a new question id or version. Cosmetic
+   wording, spelling and punctuation follow the existing correction process. Historical answers
+   are never silently reinterpreted. A specification and safeguards go to independent review
+   before any marking rule changes.
+6. **[Settled 24 Dec 2026] Recording approvals.** LE1 to LE9 will be consolidated into the
+   decision register once the whole Learner Experience Programme is approved. Approved
+   specifications in PR #61 are not re-approved.
 
 Settled on 24 December 2026 (see the table above): the priorities, AI specialist review instead of
 paid teachers, the January grade prompt, dress-up retirement, the asset library approach,
