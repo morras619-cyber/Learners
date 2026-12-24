@@ -234,3 +234,22 @@ should be there. It needs to look like 1 solid platform and not differently."
 Every child page uses the Sketchbook parts: squared paper, ink-teal hand-drawn lines, taped
 lined notes for the main message, and pinned sticky notes for choices. A page may vary the
 layout, but choices are always sticky notes with the same pins, colours, tilt and tap wiggle.
+
+### Shared Sketchbook parts (24 December 2026)
+
+The founder approved the rollout order (24 December 2026): subject and topic pages first, then
+practice and questions, then lessons, check-ups and journeys, then the daily pages, then the
+child picker and PIN. Every converted page builds from one shared set, so the pages cannot drift
+apart:
+
+- `src/components/sketch/sketch.module.css`: squared paper, the page column, the dashed Back
+  button, the taped lined note, the ink buttons (`go`, `other`), plain paper cards, and the
+  pinned sticky-note grid (tilt, pin colours, colours, opening pin-on and tap wiggle).
+- `src/components/sketch/StickyNote.tsx`: a sticky note that wiggles on its pin when tapped and
+  then opens its page, submits its form or runs its action; with reduced motion it acts at once.
+- `src/components/sketch/SketchPage.tsx`: the page frame and Back button.
+
+Converted so far, behind the intelligent homepage switch: the home page, the subject page (topics
+as sticky notes, the class topic on a taped note) and the topic page (Start practice on a taped
+note, other ways to practise as sticky notes). Parent pages are not converted: that decision is
+open. With the switch off, every page is exactly as before.

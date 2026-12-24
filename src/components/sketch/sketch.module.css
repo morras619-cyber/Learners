@@ -1,0 +1,498 @@
+/*
+ * The shared Sketchbook parts (founder, 24 December 2026: "It needs to look like 1 solid
+ * platform"; docs/design/visual-direction.md): squared paper, the taped lined note, pinned
+ * sticky notes, and the ink buttons. Every child page that uses the Sketchbook look builds from
+ * these classes, so the pages cannot drift apart. Mobile first; every tap target is at least
+ * 48px; all movement sits inside prefers-reduced-motion: no-preference.
+ */
+.paper {
+  --ink: #105b56;
+  --ink-soft: #3f6f6b;
+  --paper: #fffdf6;
+  --grid: rgba(16, 91, 86, 0.07);
+  --amber: #ffb84d;
+  --highlight: #ffd99a;
+  --lavender: #8b80e8;
+  --coral: #e98270;
+  position: relative;
+  width: 100%;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.paper :focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+/* A page of the sketchbook: the frame for every child page in this look. */
+.page {
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 16px 32px;
+  text-align: left;
+}
+
+.page > * {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* The top line of a page: a dashed Back button and the page's own title. */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(28px, 8vw, 44px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.title svg,
+.titleIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.eyebrow svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* A section heading with the highlighter under it. */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.heading mark,
+.mark {
+  background: linear-gradient(transparent 55%, var(--highlight) 55%);
+  color: inherit;
+}
+
+/* The main message on a lined note with a red margin line and a strip of tape. */
+.taped {
+  position: relative;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgba(233, 130, 112, 0.7) 22px, transparent 24px),
+    repeating-linear-gradient(transparent 0 31px, rgba(16, 91, 86, 0.1) 31px 32px);
+  padding: 28px 18px 20px 36px;
+  box-shadow: 0 10px 24px rgba(16, 91, 86, 0.12);
+  transform: rotate(-0.6deg);
+}
+
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(139, 128, 232, 0.45);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b50c8;
+}
+
+.tapedLine {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 900;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+/* The ink buttons: "go" is the one main action, "other" an equal plain choice. */
+.go,
+.other {
+  display: inline-flex;
+  flex: 1 1 140px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 18px 14px 20px;
+  padding: 8px 16px;
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.go {
+  width: 100%;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 3px 4px 0 #0b3f3b;
+}
+
+.other {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* A plain paper card for quieter things (notes for grown-ups, a status line). */
+.card {
+  border: 2px solid rgba(16, 91, 86, 0.25);
+  border-radius: 10px 14px 10px 16px;
+  background: #fff;
+  padding: 12px 16px;
+}
+
+/* Pinned sticky notes. Put them in a .grid so each gets its tilt, pin colour and turn. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+  margin: 0;
+  padding: 10px 2px 6px;
+  list-style: none;
+}
+
+.note {
+  --tilt: -1.5deg;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 124px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 0;
+  border-radius: 2px;
+  padding: 22px 14px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(16, 91, 86, 0.13);
+  rotate: var(--tilt);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid > li:nth-child(even) .note {
+  --tilt: 1.5deg;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.grid > li:nth-child(3n + 2) .note::before {
+  background: var(--ink);
+}
+
+.grid > li:nth-child(3n) .note::before {
+  background: var(--amber);
+}
+
+/* A line icon drawn in ink. */
+.note > svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A coloured picture icon (subjects). */
+.noteIcon {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.noteIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.note strong {
+  margin-top: auto;
+  font-size: clamp(15px, 4.1vw, 18px);
+  font-weight: 900;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.note small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* A badge in the note's top right corner (a star, a pin). */
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.mint {
+  background: #bfe6df;
+}
+
+.amber {
+  background: #ffe2b0;
+}
+
+.lavender {
+  background: #ddd8fb;
+}
+
+.coral {
+  background: #f8d0c8;
+}
+
+.white {
+  background: #fff;
+}
+
+.yellow {
+  background: #fff1bf;
+}
+
+/* Shorter notes for lists of names (topics), so short names do not float in empty paper. */
+.short .note {
+  min-height: 92px;
+}
+
+/* A note that is marked (in class now): a ring of ink. */
+.marked {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding: 24px 32px 40px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .six {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Very narrow phones (320px). */
+@media (max-width: 360px) {
+  .back {
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taped {
+    animation: tape-down 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+
+  .note {
+    animation: pin-on 460ms cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+    transition:
+      translate 160ms ease,
+      scale 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .grid > li:nth-child(1) .note {
+    animation-delay: 120ms;
+  }
+
+  .grid > li:nth-child(2) .note {
+    animation-delay: 180ms;
+  }
+
+  .grid > li:nth-child(3) .note {
+    animation-delay: 240ms;
+  }
+
+  .grid > li:nth-child(4) .note {
+    animation-delay: 300ms;
+  }
+
+  .grid > li:nth-child(5) .note {
+    animation-delay: 360ms;
+  }
+
+  .grid > li:nth-child(6) .note {
+    animation-delay: 420ms;
+  }
+
+  .grid > li:nth-child(n + 7) .note {
+    animation-delay: 480ms;
+  }
+
+  .go,
+  .other,
+  .back {
+    transition:
+      translate 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .note:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 18px rgba(16, 91, 86, 0.18);
+  }
+
+  .go:hover,
+  .other:hover {
+    translate: 0 -2px;
+  }
+
+  .go:active {
+    translate: 3px 4px;
+    box-shadow: 0 0 0 #0b3f3b;
+  }
+
+  .other:active,
+  .back:active,
+  .note:active {
+    scale: 0.96;
+  }
+
+  /* Tapped: the note wiggles on its pin before its page opens. */
+  .note[data-tapped] {
+    animation: wiggle 300ms ease-in-out;
+  }
+
+  .note[data-tapped]::before {
+    animation: pin-pop 300ms ease-out;
+  }
+}
+
+@keyframes tape-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-3deg);
+  }
+}
+
+@keyframes pin-on {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+    scale: 1.08;
+    rotate: calc(var(--tilt) * -3);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    rotate: calc(var(--tilt) - 5deg);
+    scale: 1.06;
+  }
+
+  50% {
+    rotate: calc(var(--tilt) + 4deg);
+    scale: 1.06;
+  }
+
+  75% {
+    rotate: calc(var(--tilt) - 2deg);
+    scale: 1.03;
+  }
+}
+
+@keyframes pin-pop {
+  50% {
+    scale: 1.5;
+  }
+}

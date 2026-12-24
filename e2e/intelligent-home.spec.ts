@@ -110,6 +110,44 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/\/kids\/calendar/);
   });
 
+  test("subject and topic pages use the same sticky notes, and fit a 320px phone", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await childAtHome(page, "ihomesketch", "4");
+    await openSubject(page, /Mathematics/);
+    // Topics are pinned sticky notes, real links, in the same grid as the home page.
+    const topics = page.locator('main ul a[href^="/kids/topics/"]');
+    // The page streams in: wait for the notes before counting.
+    await expect(topics.first()).toBeVisible();
+    expect(await topics.count()).toBeGreaterThan(3);
+    await expect(page.getByRole("link", { name: /Back/ })).toBeVisible();
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 700 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(wide, `subject page ${width}px`).toBeLessThanOrEqual(width);
+      const box = (await topics.first().boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(48);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await topics.first().click();
+    await expect(page).toHaveURL(/\/kids\/topics\//);
+    // The topic page: Back to the subject, the main action on the taped note.
+    await expect(page.getByRole("link", { name: /Back/ })).toHaveAttribute(
+      "href",
+      /\/kids\/subjects\//,
+    );
+    await expect(page.getByRole("button", { name: /We're doing this in class/ })).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 568 });
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(wide, "topic page 320px").toBeLessThanOrEqual(320);
+    for (const b of await page.locator("main button, main a").all()) {
+      if (!(await b.isVisible())) continue;
+      const r = (await b.boundingBox())!;
+      expect(r.height, await b.innerText()).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   test("a class topic becomes the one invitation, opens that topic, and has an equal alternative", async ({
     page,
   }) => {

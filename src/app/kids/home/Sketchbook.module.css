@@ -4,35 +4,15 @@
  * Mobile first. Every tap target is at least 48px. No outside fonts or pictures.
  */
 .page {
-  --ink: #105b56;
-  --ink-soft: #3f6f6b;
-  --paper: #fffdf6;
-  --grid: rgba(16, 91, 86, 0.07);
-  --amber: #ffb84d;
-  --highlight: #ffd99a;
-  --lavender: #8b80e8;
-  --coral: #e98270;
-  position: relative;
   width: 100%;
   min-height: 100dvh;
   padding: 16px 16px 32px;
-  color: var(--ink);
   text-align: left;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
 }
 
 .page > * {
   max-width: 1100px;
   margin-inline: auto;
-}
-
-.page :focus-visible {
-  outline: 3px solid var(--lavender);
-  outline-offset: 3px;
 }
 
 .top {
@@ -217,150 +197,10 @@
   font-weight: 900;
 }
 
-/* The six destinations as pinned sticky notes. */
-.notes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 14px;
-  margin-bottom: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.note {
-  position: relative;
-  display: flex;
-  width: 100%;
-  min-height: 132px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  border: 0;
-  border-radius: 2px;
-  padding: 22px 14px 14px;
-  color: var(--ink);
-  text-align: left;
-  text-decoration: none;
-  box-shadow: 0 6px 12px rgba(16, 91, 86, 0.13);
-  rotate: var(--tilt);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  --tilt: -1.5deg;
-}
-
-.notes li:nth-child(even) .note {
-  --tilt: 1.5deg;
-}
-
-.note::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
-}
-
-.notes li:nth-child(3n + 2) .note::before {
-  background: var(--ink);
-}
-
-.notes li:nth-child(3n) .note::before {
-  background: var(--amber);
-}
-
-.note > svg {
-  width: 30px;
-  height: 30px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.note strong {
-  margin-top: auto;
-  font-size: clamp(15px, 4.1vw, 18px);
-  font-weight: 900;
-  line-height: 1.15;
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-
-.note small {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
-.mint {
-  background: #bfe6df;
-}
-
-.amber {
-  background: #ffe2b0;
-}
-
-.lavender {
-  background: #ddd8fb;
-}
-
-.coral {
-  background: #f8d0c8;
-}
-
-.paper {
-  background: #fff;
-}
-
-.yellow {
-  background: #fff1bf;
-}
-
-/* Movement (founder: "It should feel alive"). All of it sits inside no-preference, so a device
-   that asks for reduced motion gets a still page that works the same. Only transform-like
-   properties and opacity move, so it stays smooth on cheaper phones. */
 @media (prefers-reduced-motion: no-preference) {
   /* The page opens: the invitation is taped down, then the notes are pinned on one by one. */
   .invite {
     animation: tape-down 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
-  }
-
-  .note {
-    animation: pin-on 460ms cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
-    transition:
-      translate 160ms ease,
-      scale 160ms ease,
-      box-shadow 160ms ease;
-  }
-
-  .notes li:nth-child(1) .note {
-    animation-delay: 180ms;
-  }
-
-  .notes li:nth-child(2) .note {
-    animation-delay: 240ms;
-  }
-
-  .notes li:nth-child(3) .note {
-    animation-delay: 300ms;
-  }
-
-  .notes li:nth-child(4) .note {
-    animation-delay: 360ms;
-  }
-
-  .notes li:nth-child(5) .note {
-    animation-delay: 420ms;
-  }
-
-  .notes li:nth-child(6) .note {
-    animation-delay: 480ms;
   }
 
   /* The highlighter is drawn across the grade. */
@@ -395,11 +235,6 @@
       box-shadow 120ms ease;
   }
 
-  .note:hover {
-    translate: 0 -4px;
-    box-shadow: 0 12px 18px rgba(16, 91, 86, 0.18);
-  }
-
   .choices a:hover {
     translate: 0 -2px;
   }
@@ -410,18 +245,8 @@
     box-shadow: 0 0 0 #0b3f3b;
   }
 
-  .other:active,
-  .note:active {
+  .other:active {
     scale: 0.96;
-  }
-
-  /* Tapped: the note wiggles on its pin before the next page opens. */
-  .note[data-tapped] {
-    animation: wiggle 300ms ease-in-out;
-  }
-
-  .note[data-tapped]::before {
-    animation: pin-pop 300ms ease-out;
   }
 
   .notice[open],
@@ -434,15 +259,6 @@
   from {
     opacity: 0;
     transform: translateY(-24px) rotate(-3deg);
-  }
-}
-
-@keyframes pin-on {
-  from {
-    opacity: 0;
-    translate: 0 -18px;
-    scale: 1.08;
-    rotate: calc(var(--tilt) * -3);
   }
 }
 
@@ -485,29 +301,6 @@
 @keyframes nudge {
   50% {
     transform: translateX(4px);
-  }
-}
-
-@keyframes wiggle {
-  25% {
-    rotate: calc(var(--tilt) - 5deg);
-    scale: 1.06;
-  }
-
-  50% {
-    rotate: calc(var(--tilt) + 4deg);
-    scale: 1.06;
-  }
-
-  75% {
-    rotate: calc(var(--tilt) - 2deg);
-    scale: 1.03;
-  }
-}
-
-@keyframes pin-pop {
-  50% {
-    scale: 1.5;
   }
 }
 
@@ -568,73 +361,7 @@
   color: var(--ink);
 }
 
-.subjects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 14px;
-  margin: 0;
-  padding: 10px 2px 6px;
-  list-style: none;
-}
-
-.subjects .note {
-  min-height: 124px;
-}
-
-.subjects li:nth-child(even) .note {
-  --tilt: 1.5deg;
-}
-
-.subjects li:nth-child(3n + 2) .note::before {
-  background: var(--ink);
-}
-
-.subjects li:nth-child(3n) .note::before {
-  background: var(--amber);
-}
-
-.subjectIcon {
-  display: block;
-  width: 44px;
-  height: 44px;
-}
-
-.subjectIcon svg {
-  width: 100%;
-  height: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .subjects li:nth-child(2) .note {
-    animation-delay: 50ms;
-  }
-
-  .subjects li:nth-child(3) .note {
-    animation-delay: 100ms;
-  }
-
-  .subjects li:nth-child(4) .note {
-    animation-delay: 150ms;
-  }
-
-  .subjects li:nth-child(5) .note {
-    animation-delay: 200ms;
-  }
-
-  .subjects li:nth-child(6) .note {
-    animation-delay: 250ms;
-  }
-
-  .subjects li:nth-child(n + 7) .note {
-    animation-delay: 300ms;
-  }
-}
-
 @media (min-width: 600px) {
-  .subjects {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .sheet {
     width: min(720px, calc(100vw - 48px));
   }
@@ -681,10 +408,6 @@
 }
 
 @media (min-width: 600px) {
-  .notes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .logo {
     height: 64px;
   }
@@ -703,10 +426,6 @@
     grid-template-columns: 1fr 1.1fr;
     align-items: center;
     gap: 32px;
-  }
-
-  .notes {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

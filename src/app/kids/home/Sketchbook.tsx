@@ -16,8 +16,9 @@
  * Every movement is off for children whose device asks for reduced motion.
  */
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { StickyNote } from "@/components/sketch/StickyNote";
+import sk from "@/components/sketch/sketch.module.css";
 import css from "./Sketchbook.module.css";
 
 /**
@@ -87,44 +88,14 @@ const ICONS = [
   "M4 20h16M7 20V12M12 20V6M17 20v-9",
 ];
 
-const COLOURS = ["mint", "amber", "lavender", "coral", "paper", "yellow"] as const;
-
 /** The Learn & Practise note opens the subject list instead of leaving the page. */
 const SUBJECTS = "#subjects";
-/** Tap ids for the subject notes, apart from the six home notes. */
-const SUBJECT_TAP = 100;
-/** How long a tapped note wiggles before the next page opens. */
-const WIGGLE_MS = 280;
-
-const calm = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Sketchbook(p: SketchbookProps) {
-  const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const subjects = useRef<HTMLDialogElement>(null);
   const [notice, setNotice] = useState(0);
-  const [tapped, setTapped] = useState<number | null>(null);
   const [hop, setHop] = useState(0);
-  // A tapped note wiggles, then does its job. With reduced motion it acts at once.
-  const wiggle = (i: number, then: () => void) => {
-    if (calm()) return then();
-    setTapped(null);
-    requestAnimationFrame(() => setTapped(i));
-    window.setTimeout(then, WIGGLE_MS);
-  };
-  const follow = (i: number, href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    // A new tab or window opens as usual.
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    wiggle(i, () => {
-      // An open panel would stay open (and block the next page) while Next keeps this page
-      // alive in the background, so close it first.
-      subjects.current?.close();
-      dialog.current?.close();
-      router.push(href);
-    });
-  };
   const key = Object.hasOwn(SKETCH_WIDTH, p.avatar) ? p.avatar : "lion";
   const buddy = { src: `/sketch/${key}-idle.webp`, width: SKETCH_WIDTH[key] };
   // A same-page jump does not move keyboard focus by itself, so move it to the first note: a
@@ -135,7 +106,7 @@ export function Sketchbook(p: SketchbookProps) {
       : undefined;
 
   return (
-    <section id="dashboard" className={css.page} aria-label={p.homeName}>
+    <section id="dashboard" className={`${sk.paper} ${css.page}`} aria-label={p.homeName}>
       <header className={css.top}>
         <Image
           className={css.logo}
@@ -204,12 +175,16 @@ export function Sketchbook(p: SketchbookProps) {
       </div>
 
       <h2 className={css.pinned}>{p.pinned}</h2>
-      <ul className={css.notes}>
+      <ul className={`${sk.grid} ${sk.six}`}>
         {p.le2.labels.map((label, i) => {
           const link = p.le2.links[i];
-          const href = link === SUBJECTS ? null : link;
-          const isCalendar = href === "/kids/calendar";
+          const isCalendar = link === "/kids/calendar";
           const small = isCalendar ? p.calendar : p.le2.notes[i];
+          const common = {
+            index: i,
+            ...(i === 0 ? { id: "destinations" } : {}),
+            ...(isCalendar ? { data: { "board-calendar": "" } } : {}),
+          };
           const contents = (
             <>
               <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -219,33 +194,30 @@ export function Sketchbook(p: SketchbookProps) {
               <small aria-hidden="true">{small}</small>
             </>
           );
-          const common = {
-            className: `${css.note} ${css[COLOURS[i]]}`,
-            "data-tapped": tapped === i ? "" : undefined,
-            ...(i === 0 ? { id: "destinations" } : {}),
-            ...(isCalendar ? { "data-board-calendar": true } : {}),
-          };
           return (
             <li key={label}>
-              {href ? (
-                <a href={href} {...common} onClick={follow(i, href)}>
-                  {contents}
-                </a>
-              ) : (
-                <button
-                  type="button"
+              {link === SUBJECTS ? (
+                <StickyNote
                   {...common}
-                  {...(link === SUBJECTS ? { "aria-haspopup": "dialog" as const } : {})}
-                  onClick={() =>
-                    wiggle(i, () => {
-                      if (link === SUBJECTS) return subjects.current?.showModal();
-                      setNotice(i);
-                      dialog.current?.showModal();
-                    })
-                  }
+                  aria-haspopup="dialog"
+                  onPress={() => subjects.current?.showModal()}
                 >
                   {contents}
-                </button>
+                </StickyNote>
+              ) : link ? (
+                <StickyNote {...common} href={link}>
+                  {contents}
+                </StickyNote>
+              ) : (
+                <StickyNote
+                  {...common}
+                  onPress={() => {
+                    setNotice(i);
+                    dialog.current?.showModal();
+                  }}
+                >
+                  {contents}
+                </StickyNote>
               )}
             </li>
           );
@@ -264,28 +236,19 @@ export function Sketchbook(p: SketchbookProps) {
         {p.subjects.length === 0 ? (
           <p>{p.noSubjects}</p>
         ) : (
-          <ul className={css.subjects}>
-            {p.subjects.map((s, i) => {
-              const href = `/kids/subjects/${s.code}`;
-              const at = SUBJECT_TAP + i;
-              return (
-                <li key={s.code}>
-                  {/* The same pinned sticky notes as the home page (founder: one platform,
-                      one look). */}
-                  <a
-                    href={href}
-                    className={`${css.note} ${css[COLOURS[i % COLOURS.length]]}`}
-                    data-tapped={tapped === at ? "" : undefined}
-                    onClick={follow(at, href)}
-                  >
-                    <span className={css.subjectIcon} aria-hidden="true">
-                      {s.icon}
-                    </span>
-                    <strong>{s.name}</strong>
-                  </a>
-                </li>
-              );
-            })}
+          <ul className={sk.grid}>
+            {/* The same pinned sticky notes as the home page (founder: one platform, one
+                look). */}
+            {p.subjects.map((s, i) => (
+              <li key={s.code}>
+                <StickyNote index={i} href={`/kids/subjects/${s.code}`}>
+                  <span className={sk.noteIcon} aria-hidden="true">
+                    {s.icon}
+                  </span>
+                  <strong>{s.name}</strong>
+                </StickyNote>
+              </li>
+            ))}
           </ul>
         )}
       </dialog>
