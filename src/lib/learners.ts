@@ -76,7 +76,7 @@ export type ChildDetails = Omit<
  * The art forms to store: only for Grade 7 (other grades store none). Not given: keep what was
  * saved, or none (then the child sees all four until the parent chooses).
  */
-const artFormsToStore = (gradeNumber: number, given?: string[], saved: string[] = []) =>
+export const artFormsToStore = (gradeNumber: number, given?: string[], saved: string[] = []) =>
   gradeNumber !== ART_FORMS_GRADE ? [] : [...(given ?? saved)].sort();
 
 const childSelect = {

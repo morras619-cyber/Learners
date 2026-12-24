@@ -288,7 +288,7 @@ Notes:
 Audit actions so far: sign-up, email confirmed, log in, failed log in (reason only, no email
 or password), log out, password reset asked for (the account's ID and whether an email was
 sent; nothing when the email has no account) and password reset done, consent given, consent withdrawn; child added, child details changed
-(field names only, never the values), PIN reset, child log in, wrong PIN, profile locked, child
+(field names only, never the values), January grade question answered (the school year only, never the grades or the choice; A-CAL-2) or "ask me later" (the school year and the date and time to ask again), PIN reset, child log in, wrong PIN, profile locked, child
 log out; family device set up, family device removed; admin granted / removed, content status changed
 (item code, old and new status); child's data downloaded, child deleted, whole account deleted;
 a draft question replaced by a corrected one (`content.question_superseded`: old and new

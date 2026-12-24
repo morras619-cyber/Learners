@@ -14,11 +14,13 @@ import { getConfig } from "@/lib/config";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
+import { gradeYearQuestions } from "@/lib/grade-year";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
 import { EventLine } from "./calendar/EventLine";
 import { ReadyCard } from "./calendar/ReadyCard";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
+import { GradeYearCard } from "./children/GradeYearCard";
 
 export const metadata: Metadata = { title: "Your account - Wraggies" };
 
@@ -33,6 +35,15 @@ const NOTICES: Record<string, string> = {
   child_updated: "Changes saved.",
   child_deleted: "The child's profile and all their data have been deleted.",
   device_removed: "Phone removed. Children can no longer log in on it.",
+  grade_year_saved: "Thank you. The grade is saved.",
+  grade_year_unchanged:
+    "This was already answered, or the grade has changed since. Nothing was changed. You can check the grade on the child's edit page.",
+  grade_year_finished: "Thank you. The profile stays as it is until you change or delete it.",
+  grade_year_later:
+    "We will ask again in about a week. You can also change the grade any time on the child's edit page.",
+  grade_year_closed:
+    "This question is no longer open. You can change a grade on the child's edit page.",
+  grade_year_invalid: "Please choose a grade.",
 };
 
 const formatDate = (d: Date) =>
@@ -46,13 +57,15 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   if (error) redirect("/login?notice=verify_error");
   const parent = await requireParent();
   const db = getDb();
-  const [children, devices, consents, calendar, ready] = await Promise.all([
+  const [children, devices, consents, calendar, ready, gradeQuestions] = await Promise.all([
     familyOverview(db, parent.userId),
     listDevices(db, parent.userId),
     listAccountConsents(db, parent.userId),
     familyCalendar(db, parent.userId, { days: 8 }),
     // Stage 47: "Ready for Friday?" for every test in the next two weeks.
     upcomingReady(db, parent.userId, { allowDraftContent: getConfig().allowDraftContent }),
+    // A-CAL-2: the January grade question; a grade never changes without the parent's answer.
+    gradeYearQuestions(db, parent.userId),
   ]);
   const now = new Date();
 
@@ -77,6 +90,19 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
           {ready.cards.map((card) => (
             <ReadyCard key={card.eventId} card={card} today={calendar.today} />
           ))}
+        </section>
+      )}
+
+      {gradeQuestions.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="grade-year">
+          <h2 id="grade-year" className="text-xl font-bold">
+            New school year
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {gradeQuestions.map((q) => (
+              <GradeYearCard key={q.childId} q={q} />
+            ))}
+          </ul>
         </section>
       )}
 
