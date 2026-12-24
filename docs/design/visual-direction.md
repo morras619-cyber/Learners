@@ -209,9 +209,17 @@ design canvas "Wraggies home page: three new concepts" (page "Sketchbook with ou
   buddies, more poses and the logo follow from the Astra brief (same style, transparent, same size).
 - **Choose my buddy:** tapping the buddy, or the "Choose my buddy" button, opens a new
   "Choose my buddy" page. Buddies are unlocked with XP there (founder decision, option b).
-- **Dress-up is retired** (founder): hats and backgrounds go, with the links to them from the
-  home, mission and practice screens. What happens to items already earned, and the XP price of
-  each buddy (XP only, small, cosmetic), are to be proposed to the founder before building.
+- **Dress-up is retired; XP unlocks buddies only** (founder, 24 December 2026): "Hats get removed.
+  XP only works for unlocking more buddies." Hats and backgrounds go, with the links to them from
+  the home, mission and practice screens. Buddies have different XP prices, and some cost much
+  more than others. Rewards stay cosmetic, with the small daily XP cap and nothing to buy with
+  money.
+- **Buddy stories** (founder, later): on "Choose my buddy", tapping a buddy shows a short text story
+  about it before the child chooses. Stories are child-facing content, so they are written in
+  English and Afrikaans and reviewed like other content.
+- **Order of work** (founder agreed): first the child home page in the new look, behind its off
+  switch; then the "Choose my buddy" page.
+- **Rights:** the founder owns the rights to the new art (24 December 2026; open question 133).
 - **Still open:** web copies of the sketch art must meet the real-art rule (see-through, at most
-  30 KB; the first lion web copy is about 43 KB and needs resizing); picture rights for the new
-  art (open question 133); the order in which pages move to the new look.
+  30 KB; the first lion web copy is about 43 KB and needs resizing); the XP price of each buddy,
+  and what children who already use a buddy keep, to be proposed to the founder before building.
