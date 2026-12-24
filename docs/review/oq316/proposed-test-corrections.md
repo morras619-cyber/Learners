@@ -1,8 +1,10 @@
 # OQ 316: two checks that may be wrong, for independent ChatGPT review
 
-24 December 2026. **Status:** proposal (open question 324). Nothing here is in force yet:
+24 December 2026. **Outcome (later the same day):** ChatGPT's review (#51 comment 8031223811) found that both original assertions overreached the approved rules. It accepted corrections with amendments, and the founder approved them. The amended corrections are in `src/learning/engine-regression/corrected-checks.ts`, with control cases in `corrected-checks.test.ts`. `standard.ts` runs them, and the two exceptions were removed from the known-defect list. The proposal code that this note describes (`proposed-corrections.ts` and its test) was replaced. It stays in git history. **Verified locally on 24 December 2026:** the gate and its guard passed 122 of 122, and the known-defect file still fails exactly its 5 confirmed defects (21 of 21 cases). Below is the proposal as it was sent for review.
 
-- The two original checks in `src/learning/engine-regression/standard.ts` run unchanged and keep failing.
+**Status at the time:** proposal (open question 324). Nothing here was in force yet:
+
+- The two original checks in `src/learning/engine-regression/standard.ts` ran unchanged and kept failing.
 - Their failure evidence is kept in this folder.
 - No approved rule changes: the 7-day and 21-day memory checks, the independent-evidence requirements and the stopping safeguards stay exactly as approved (founder, 24 December 2026).
 

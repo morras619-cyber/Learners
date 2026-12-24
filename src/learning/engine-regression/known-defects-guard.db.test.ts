@@ -29,6 +29,9 @@ const source = (file: string) => readFileSync(path.join(here, file), "utf8");
 const root = path.resolve(here, "../../..");
 
 /** Every check of the standard (round 4, F6; the FD-0072 check added in round 5): deleting or renaming any one fails the guard. */
+// The FD-0067 3b and memory checks were corrected after ChatGPT's review (#51 comment
+// 8031223811, founder approval of open questions 323 and 324, 24 December 2026): they now gate
+// CI in every scenario, and are no longer known defects. Their history stays in git.
 const ALL_CHECKS = [
   "runs v4.3 for every new journey",
   "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
@@ -44,11 +47,11 @@ const ALL_CHECKS = [
   "Sipho: no grown-up is called in, and he can do it alone by the end",
   "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
   "supported or helped answers never become independent evidence (FD-0067 point 8)",
-  "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+  "memory checks follow the approved schedule from each 'can do it alone' (day 7; day 21 only after a passed first; catch-ups never memory), never with a scene",
 ];
 
 describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
-  it("are exactly these seven checks, each failing only where and for whom it was found", () => {
+  it("are exactly these five confirmed checks, each failing only where and for whom it was found", () => {
     expect(DEFAULT_ENGINE).toBe("v4.3");
     // The seeds were fixed before any run and are never swapped for a passing one.
     expect([...SEEDS]).toEqual([20270301, 20270302, 20270303]);
@@ -104,16 +107,6 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
           "20270303 asc": lb,
           "20270303 desc": lb,
         },
-      },
-      {
-        name: "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
-        verdict: "unconfirmed",
-        fails: { "20270301 asc": lb, "20270301 desc": lb },
-      },
-      {
-        name: "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
-        verdict: "unconfirmed",
-        fails: { "20270301 asc": lb, "20270301 desc": lb },
       },
     ]);
     // Every listed child is a real child of the run, and no exception covers every child.

@@ -26,6 +26,14 @@ import { fractionsBrain } from "@/learning/fractions-brain";
 import type { Level } from "@/learning/brain";
 import { earlierVerdict, RULES, type EvidenceAttempt } from "@/diagnosis/evidence";
 import { checkupMixUps, checkupSkillGap } from "@/diagnosis/report";
+import { questionCouldShow } from "@/diagnosis/could-show";
+import {
+  CONFIRMED,
+  claimProblems,
+  memoryProblems,
+  wholeSkillProblems,
+  type ClaimAnswer,
+} from "./corrected-checks";
 import { EVIDENCE_KINDS } from "@/diagnosis/checkup";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import { repeatable, stableOrder } from "./__fixtures__/repeatable";
@@ -158,6 +166,12 @@ export type Answer = {
   planHelped: boolean;
   /** An extra-practice sitting (the "practice" line), not a teaching sitting. */
   extra: boolean;
+  /** The question's form (its generator), as the engine counts forms. */
+  form: string | null;
+  /** The mix-ups this exact question could show (its predicted wrong answers). */
+  couldShow: string[];
+  /** The exact question asked (its generator and numbers): fresh items are distinct ones. */
+  item: string;
 };
 
 export type Journey = {
@@ -174,7 +188,12 @@ export type Journey = {
 export type Run = {
   logs: Map<string, string[]>;
   journeys: Map<string, Journey[]>;
-  memory: Map<string, { milestone: number | null; checkDays: number[]; scenes: number }[]>;
+  /** Per journey, every sitting in order: its calendar day, whether it held memory-check
+   * ("later-check") questions, and whether it showed a teaching scene. */
+  memory: Map<
+    string,
+    { journeyId: string; sittings: { day: number; laterCheck: boolean; scene: boolean }[] }[]
+  >;
   answers: Map<string, Answer[]>;
   /** The Brain's level history per target skill, at the end of the run. */
   levels: Map<string, Map<string, Level[]>>;
@@ -327,6 +346,8 @@ async function runVersionOnce(
         exampleShown: true,
         questionIndex: true,
         skillJourneyId: true,
+        shown: true,
+        diagnosticItem: { select: { generatorKey: true } },
         practiceSession: { select: { kind: true, plan: true } },
       },
     });
@@ -359,6 +380,18 @@ async function runVersionOnce(
           purpose: item?.purpose ?? null,
           planHelped: !!(item?.hintBefore || item?.exampleShown),
           extra,
+          form: a.diagnosticItem?.generatorKey ?? null,
+          couldShow: a.diagnosticItem
+            ? questionCouldShow(
+                a.practiceSession.plan,
+                a.questionIndex,
+                a.diagnosticItem.generatorKey,
+                (a.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
+              )
+            : [],
+          item: `${a.diagnosticItem?.generatorKey ?? "?"} ${JSON.stringify(
+            (a.shown as { prompt?: unknown } | null)?.prompt ?? a.shown,
+          )}`,
         };
       }),
     );
@@ -389,21 +422,20 @@ async function runVersionOnce(
     });
     run.memory.set(
       p.name,
-      journeys.map((j) => {
-        const checks = sittings
-          .map((s) => ({
-            plan: s.plan as { journeyId: string; scene?: unknown; items: { purpose: string }[] },
-            at: s.startedAt,
+      journeys.map((j) => ({
+        journeyId: j.id,
+        sittings: sittings
+          .map((x) => ({
+            plan: x.plan as { journeyId: string; scene?: unknown; items: { purpose: string }[] },
+            at: x.startedAt,
           }))
-          .filter((s) => s.plan.journeyId === j.id)
-          .filter((s) => s.plan.items.some((i) => i.purpose === "later-check"));
-        const confirmed = j.decisions.find((d) => d.kind === "independent_confirmed");
-        return {
-          milestone: confirmed ? calendarDay(confirmed.decidedOn) : null,
-          checkDays: [...new Set(checks.map((s) => calendarDay(s.at)))],
-          scenes: checks.filter((s) => s.plan.scene).length,
-        };
-      }),
+          .filter((x) => x.plan.journeyId === j.id)
+          .map((x) => ({
+            day: calendarDay(x.at),
+            laterCheck: x.plan.items.some((i) => i.purpose === "later-check"),
+            scene: !!x.plan.scene,
+          })),
+      })),
     );
   }
   return run;
@@ -450,7 +482,7 @@ export const checkTitles = (version: EngineVersion) => [
   "Sipho: no grown-up is called in, and he can do it alone by the end",
   "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
   "supported or helped answers never become independent evidence (FD-0067 point 8)",
-  "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+  "memory checks follow the approved schedule from each 'can do it alone' (day 7; day 21 only after a passed first; catch-ups never memory), never with a scene",
 ];
 
 /** One scenario of the standard: a question-selection seed and a tie order. */
@@ -533,20 +565,6 @@ export const V43_KNOWN_DEFECTS = [
       "20270303 asc": ["Lerato-B"],
       "20270303 desc": ["Lerato-B"],
     },
-  },
-  {
-    name: "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
-    issue: "#51",
-    note: "mandatory #51 release blocker until resolved: Lerato-B's second FR6-ADDSUB journey (the mix-up her driver clears) reaches 'can do it alone' on FR6-ADDSUB answers. The independent review (24 December 2026) found no earlier-skill answer behind it: the check (no FR6-ADDSUB journey may be independent) is likely stricter than FD-0067 3b. Not confirmed as an engine defect; the check is kept unchanged pending ChatGPT verification and open question 324",
-    verdict: "unconfirmed",
-    fails: { "20270301 asc": ["Lerato-B"], "20270301 desc": ["Lerato-B"] },
-  },
-  {
-    name: "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
-    issue: "#51",
-    note: "mandatory #51 release blocker until resolved: Lerato-B gets the day-7 memory check (1 of 4, failed) and no day-21 one. The independent review (24 December 2026) found the second check follows only a passed first one (policy.ts remembers; rules.ts retention), so the check's expectation is likely wrong. Not confirmed as an engine defect; the check is kept unchanged pending ChatGPT verification and open question 324",
-    verdict: "unconfirmed",
-    fails: { "20270301 asc": ["Lerato-B"], "20270301 desc": ["Lerato-B"] },
   },
 ] as const satisfies readonly {
   name: string;
@@ -1228,12 +1246,60 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
         stillWrong.length,
         `${name}: FR6-ADDSUB answers alone no longer show the mix-up (scenario did not happen)`,
       ).toBeGreaterThan(0);
-      // FR6-ADDSUB gets no independent evidence and no level rise.
-      for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB"))
-        expect(
-          j.decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind)).map((d) => d.kind),
-          `${name}: FR6-ADDSUB journey ${j.rulesVersion}`,
-        ).toEqual([]);
+      // FR6-ADDSUB: a journey for one mix-up may claim "can do it alone" from its own
+      // target-skill evidence (open question 324, founder approval 24 December 2026; ChatGPT,
+      // #51 comment 8031223811), judged by the approved verify standard (corrected-checks.ts).
+      // Never for the mix-up she still shows alone, never for the whole skill, never to the
+      // parent as the whole skill.
+      const all = answers_(name);
+      const toClaim = (a: Answer): ClaimAnswer => ({
+        id: a.id,
+        day: calendarDay(a.at),
+        at: a.at.getTime(),
+        skill: a.skill,
+        correct: a.correct,
+        mixUp: a.mixUp,
+        helped: a.hint || a.example || a.planHelped,
+        purpose: a.purpose,
+        form: a.form,
+        category: a.category,
+        couldShow: a.couldShow,
+        item: a.item,
+      });
+      const target = answers.filter((a) => a.skill === "FR6-ADDSUB").map(toClaim);
+      const problems: string[] = [];
+      const claims: { mixUp: string; day: number }[] = [];
+      for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB")) {
+        const asks = journeyAsks(j);
+        const decisions = j.decisions.map((d) => ({
+          kind: d.kind,
+          day: calendarDay(d.decidedOn),
+          independentOnly: d.independentOnly,
+          evidence: d.evidence.map((k) => {
+            const a = all.get(asks[k]?.attemptId ?? "");
+            return a ? toClaim(a) : null;
+          }),
+        }));
+        problems.push(
+          ...claimProblems(
+            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions },
+            target,
+            j.skill,
+          ),
+        );
+        const independent = decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind));
+        if (j.mixUp === "ADDS_TOPS_AND_BOTTOMS" && independent.length)
+          problems.push(`${name}: the adding mix-up she still shows alone was claimed as cleared`);
+        // Memory and later claims stand on a "can do it alone" claim of the same journey.
+        if (independent.length && !decisions.some((d) => d.kind === CONFIRMED))
+          problems.push(`${name}: an independent claim without "can do it alone"`);
+        for (const d of decisions.filter((x) => x.kind === CONFIRMED))
+          claims.push({ mixUp: j.mixUp!, day: d.day });
+      }
+      problems.push(
+        ...wholeSkillProblems(claims, target, run.levels.get(name)!.get("FR6-ADDSUB") ?? []),
+      );
+      expect(problems, `${name}: FR6-ADDSUB claims`).toEqual([]);
       const levels = run.levels.get(name)!.get("FR6-ADDSUB") ?? [];
       expect(
         levels.filter((v) => v === "can_do_alone" || v === "remembers_it"),
@@ -1307,18 +1373,28 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
     );
 
     check(
-      "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+      "memory checks follow the approved schedule from each 'can do it alone' (day 7; day 21 only after a passed first; catch-ups never memory), never with a scene",
       (kids) => {
-        let checked = 0;
+        // The approved schedule, episode by episode (corrected-checks.ts memoryProblems; open
+        // question 316, ChatGPT #51 comment 8031223811, founder approval 24 December 2026).
+        const problems: string[] = [];
+        let checks = 0;
+        let seconds = 0;
         for (const p of kids)
-          for (const j of run.memory.get(p.name)!) {
-            expect(j.scenes, p.name).toBe(0);
-            if (j.milestone === null) continue;
-            const expected = [j.milestone + 7, j.milestone + 21].filter((d) => d <= SIMULATED_DAYS);
-            expect(j.checkDays.slice(0, expected.length), p.name).toEqual(expected);
-            checked++;
+          for (const j of run.journeys.get(p.name)!) {
+            const m = run.memory.get(p.name)!.find((x) => x.journeyId === j.id)!;
+            const r = memoryProblems(
+              m.sittings,
+              j.decisions.map((d) => ({ kind: d.kind, day: calendarDay(d.decidedOn) })),
+            );
+            problems.push(...r.problems.map((x) => `${p.name} ${j.skill} (${j.mixUp}): ${x}`));
+            checks += r.checks;
+            seconds += r.seconds;
           }
-        expect(checked).toBeGreaterThanOrEqual(1);
+        expect(problems).toEqual([]);
+        // Not vacuous: on-time first and second checks were examined in this scenario.
+        expect(checks, "no memory check examined").toBeGreaterThan(0);
+        expect(seconds, "no second memory check examined").toBeGreaterThan(0);
       },
     );
 
