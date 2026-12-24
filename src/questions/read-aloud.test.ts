@@ -14,7 +14,7 @@ import {
   type ReadLanguage,
   type RecordedClip,
 } from "./read-aloud";
-import { clipIdFor, textHash } from "./read-aloud-ids";
+import { clipIdFor, fileSha256, textHash, verifyRecorded } from "./read-aloud-ids";
 
 const require = createRequire(import.meta.url);
 
@@ -106,7 +106,13 @@ describe("playback safety", () => {
   const withClip = (lang: ReadLanguage, text: string, r: Partial<RecordedClip>) => {
     const map = RECORDED[lang] as Map<string, RecordedClip>;
     const clip = clipIdFor(lang, text)!;
-    map.set(text, { clip, textHash: textHash(text), approved: true, ...r });
+    map.set(text, {
+      clip,
+      textHash: textHash(text),
+      approved: true,
+      approvedTextHash: textHash(text),
+      ...r,
+    });
     return () => map.delete(text);
   };
 
@@ -152,11 +158,88 @@ describe("playback safety", () => {
     expect(uses[0]).toMatch(/text=\{prompt\}/);
   });
 
-  it("every recorded clip is approved for its current words and correctly named", () => {
-    for (const lang of ["en", "af"] as const)
-      for (const [text, r] of RECORDED[lang]) {
-        expect(r.clip, text).toBe(clipIdFor(lang, text));
-        expect(r.textHash, text).toBe(textHash(text));
-      }
+  it("never plays a clip whose approval was for other words (stale approval)", () => {
+    const undo = withClip("en", "Make the word.", { approvedTextHash: textHash("Make a word.") });
+    try {
+      expect(clipUrl("en", "Make the word.")).toBeNull();
+    } finally {
+      undo();
+    }
+    const undo2 = withClip("en", "Make the word.", { approvedTextHash: undefined });
+    try {
+      expect(clipUrl("en", "Make the word.")).toBeNull();
+    } finally {
+      undo2();
+    }
   });
+});
+
+describe("the recordings registry check (verifyRecorded)", () => {
+  const audio = (language: ReadLanguage, clip: string) => {
+    const file = join("public/audio", language, `${clip}.mp3`);
+    return existsSync(file) ? new Uint8Array(readFileSync(file)) : null;
+  };
+
+  it("the real registry passes it, with its recordings on disk", () => {
+    expect(verifyRecorded(RECORDED, audio)).toEqual([]);
+  });
+
+  // A fixture registry, so the check is never vacuous while no clip is recorded yet.
+  const text = "Make the word.";
+  const bytes = new Uint8Array([1, 2, 3]);
+  const good: RecordedClip = {
+    clip: clipIdFor("en", text)!,
+    textHash: textHash(text),
+    approved: true,
+    approvedTextHash: textHash(text),
+    fileSha256: fileSha256(bytes),
+  };
+  const registry = (r: Partial<RecordedClip>, t = text) => ({
+    en: new Map([[t, { ...good, ...r }]]),
+    af: new Map<string, RecordedClip>(),
+  });
+  const disk = (b: Uint8Array | null) => () => b;
+
+  it("passes a correct entry", () => {
+    expect(verifyRecorded(registry({}), disk(bytes))).toEqual([]);
+  });
+
+  const bad: [string, ReturnType<typeof registry>, Uint8Array | null, RegExp][] = [
+    [
+      "a wrong id in the same language",
+      registry({ clip: clipIdFor("en", "Make a word.")! }),
+      bytes,
+      /is not its id/,
+    ],
+    ["another language's id", registry({ clip: clipIdFor("af", text)! }), bytes, /is not its id/],
+    [
+      "a wrong text fingerprint",
+      registry({ textHash: textHash("Make a word.") }),
+      bytes,
+      /textHash/,
+    ],
+    [
+      "an approval for other words (stale)",
+      registry({ approvedTextHash: textHash("Make a word.") }),
+      bytes,
+      /stale/,
+    ],
+    ["a missing recording", registry({}), null, /missing/],
+    ["a changed recording", registry({}), new Uint8Array([9, 9]), /not the approved one/],
+    [
+      "no recording fingerprint",
+      registry({ fileSha256: undefined }),
+      bytes,
+      /not the approved one/,
+    ],
+    ["text not stored exactly", registry({}, " Make the word."), bytes, /exact read text/],
+  ];
+  for (const [what, reg, b, why] of bad)
+    it(`catches ${what}`, () => {
+      const problems = verifyRecorded(reg, disk(b));
+      expect(
+        problems.some((p) => why.test(p)),
+        problems.join(" | "),
+      ).toBe(true);
+    });
 });
