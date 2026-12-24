@@ -11,6 +11,26 @@ homepage first, from the approved LE2 specification and the existing approved as
 wooden board (`mission.webp`), the home scene and the mascots. Astra's final graphics, layout
 and animation come later. There are no new illustrations, games or edits to protected files.
 
+## The Sketchbook look (switch on, founder approval 24 December 2026)
+
+With the switch on, the home uses the approved Sketchbook look (`docs/design/visual-direction.md`)
+in place of the Horizon scene: `src/app/kids/home/Sketchbook.tsx`. It shows the same planner board
+and the same six destinations as below; only the look is new.
+
+- The Wraggies logo (the Afrikaans "Nou verstaan ek!" logo, `public/sketch/wraggies-logo.webp`).
+- The child's own hand-drawn buddy with its name tag (`public/sketch/<animal>-idle.webp`, 384px
+  tall, at most 30 KB, see-through; originals by Astra in `docs/design/mascot/sketchbook/`).
+  Only the child's own buddy appears.
+- "Hi <name>!", "Today's page is ready." and the grade.
+- The invitation on a taped, lined note, with an equally clear "Something else".
+- The six destinations as pinned sticky notes, each with one small line ("Coming soon" on the
+  ones not built yet; the calendar shows "Coming up" or "Don't forget").
+- A short "Prototype" word beside the logo whose accessible name is the full notice; the full
+  notice is also shown below the scene.
+- Not yet: "Choose my buddy" (its own page, a later stage) and the hand-drawn logo.
+
+With the switch off, the Horizon home is unchanged.
+
 ## What the child sees (switch on)
 
 1. **One invitation on the wooden board.** The Unified Recommendation Planner

@@ -151,6 +151,10 @@ test.describe("switch on", () => {
         await page.goto("/kids/home");
         const choices = page.locator("[data-board-choices] > a");
         await expect(choices).toHaveCount(2);
+        // The page streams in: measure only once the board and its buttons are shown.
+        await expect(page.locator("[data-board]")).toBeVisible();
+        await expect(page.locator("[data-board-calendar]")).toBeVisible();
+        for (const a of await choices.all()) await expect(a).toBeVisible();
         const at = `${width}x${height}`;
         // The wooden board itself, and the My calendar link just below it.
         const board = (await page.locator("[data-board]").boundingBox())!;

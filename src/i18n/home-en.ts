@@ -44,6 +44,19 @@ export type HomeMessages = {
   /** Not shown now (founder decision 5: one invitation). Kept until the founder decides how a
    *  parent-requested daily mission is reached on this home (open question in the spec). */
   todaysAdventure: string;
+  /** The Sketchbook look (founder approval, 24 December 2026). */
+  sketch: {
+    /** Short word beside the logo; the full notice is its accessible name. */
+    prototype: string;
+    homeName: string;
+    logoAlt: string;
+    /** After "Hi <name>!", before the grade. */
+    ready: string;
+    pinned: string;
+    /** One small line under each destination, in board order. `soon` replaces it on a
+     *  destination that is not built yet; the calendar shows its own line. */
+    notes: { learn: string; world: string; soon: string };
+  };
 };
 
 export const homeEn: HomeMessages = {
@@ -99,4 +112,12 @@ export const homeEn: HomeMessages = {
   },
   choose: "Choose",
   todaysAdventure: "Today's adventure",
+  sketch: {
+    prototype: "Prototype",
+    homeName: "Home",
+    logoAlt: "Wraggies: Nou verstaan ek!",
+    ready: "Today's page is ready.",
+    pinned: "Pinned to my page",
+    notes: { learn: "Every subject", world: "Play and learn", soon: "Coming soon" },
+  },
 };

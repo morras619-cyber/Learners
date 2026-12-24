@@ -20,6 +20,7 @@ import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
 import { totalXp } from "@/practice/session";
 import { Horizon } from "./Horizon";
+import { Sketchbook } from "./Sketchbook";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
@@ -118,31 +119,52 @@ async function ChildHome() {
 
   return (
     <div lang={htmlLang(learner.language)} className="contents">
-      <Horizon
-        af={toLanguage(learner.language) === "af"}
-        avatar={learner.avatarKey}
-        greeting={t.hi(learner.nickname)}
-        grade={t.grade(learner.gradeNumber)}
-        {...(!intelligent
-          ? missionBoard(mission, showMission, m, greeting(t))
-          : // Founder decision 5 (#38 comment 8037029768): the parent's daily-mission setting
-            // also governs the board's invitation. Missions off (null) = the honest plain
-            // choice, never a suggestion the parent switched off.
-            mission === null
+      {intelligent ? (
+        // The Sketchbook look (founder approval, 24 December 2026), with the same planner
+        // board and destinations as before. Founder decision 5 (#38 comment 8037029768): the
+        // parent's daily-mission setting also governs the invitation. Missions off (null) =
+        // the honest plain choice, never a suggestion the parent switched off.
+        <Sketchbook
+          avatar={learner.avatarKey}
+          buddyName={buddyName(m, learner.avatarKey)}
+          greeting={t.hi(learner.nickname)}
+          ready={h.sketch.ready}
+          grade={t.grade(learner.gradeNumber)}
+          {...(mission === null
             ? boardFor(null, null, h)
             : await homeBoard(getDb(), deviceId, learner, h, {
                 allowDraftContent: getConfig().allowDraftContent,
               }))}
-        calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
-        warning={showsDraft && m.prototype}
-        pizzaShop={getConfig().pizzaShop}
-        le2={intelligent ? destinations(h, getConfig().pizzaShop) : undefined}
-        account={
-          <form action={switchChildAction}>
-            <button type="submit">{t.logOut}</button>
-          </form>
-        }
-      />
+          calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
+          warning={showsDraft && m.prototype}
+          prototype={h.sketch.prototype}
+          homeName={h.sketch.homeName}
+          logoAlt={h.sketch.logoAlt}
+          pinned={h.sketch.pinned}
+          le2={destinations(h, getConfig().pizzaShop)}
+          account={
+            <form action={switchChildAction}>
+              <button type="submit">{t.logOut}</button>
+            </form>
+          }
+        />
+      ) : (
+        <Horizon
+          af={toLanguage(learner.language) === "af"}
+          avatar={learner.avatarKey}
+          greeting={t.hi(learner.nickname)}
+          grade={t.grade(learner.gradeNumber)}
+          {...missionBoard(mission, showMission, m, greeting(t))}
+          calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
+          warning={showsDraft && m.prototype}
+          pizzaShop={getConfig().pizzaShop}
+          account={
+            <form action={switchChildAction}>
+              <button type="submit">{t.logOut}</button>
+            </form>
+          }
+        />
+      )}
       {/* Everything below the Horizon scene. The scene already holds the greeting, grade,
           mission, calendar, clubhouse (dress-up) and Log out, so they are not repeated here. */}
       <div
@@ -327,16 +349,13 @@ async function ChildHome() {
  */
 function destinations(h: HomeMessages, pizzaShop: boolean) {
   const d = h.destinations;
+  const n = h.sketch.notes;
+  const world = pizzaShop ? "/kids/world/pizza" : null;
   return {
     labels: [d.learn, d.exams, d.homework, d.world, d.calendar, d.progress],
-    links: [
-      "#subjects",
-      null,
-      null,
-      pizzaShop ? "/kids/world/pizza" : null,
-      "/kids/calendar",
-      null,
-    ],
+    links: ["#subjects", null, null, world, "/kids/calendar", null],
+    // The calendar note shows its own line (Coming up / Don't forget) instead of "".
+    notes: [n.learn, n.soon, n.soon, world ? n.world : n.soon, "", n.soon],
     somethingElse: { label: h.somethingElse.short, name: h.somethingElse.name },
     notReady: h.notReady,
     close: h.close,
@@ -484,4 +503,10 @@ export default function KidsHomePage() {
       </Suspense>
     </main>
   );
+}
+
+/** The buddy's name from the catalogue (Lion, Zebra, ...), or nothing for an unknown key. */
+function buddyName(m: ReturnType<typeof messagesFor>, key: string) {
+  const names = m.names as Record<string, string>;
+  return Object.hasOwn(names, key) ? names[key] : "";
 }

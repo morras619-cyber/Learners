@@ -54,4 +54,12 @@ export const homeAf: HomeMessages = {
   },
   choose: "Kies",
   todaysAdventure: "Vandag se avontuur",
+  sketch: {
+    prototype: "Prototipe",
+    homeName: "Tuis",
+    logoAlt: "Wraggies: Nou verstaan ek!",
+    ready: "Vandag se bladsy is gereed.",
+    pinned: "Vasgespeld op my bladsy",
+    notes: { learn: "Elke vak", world: "Speel en leer", soon: "Kom binnekort" },
+  },
 };
