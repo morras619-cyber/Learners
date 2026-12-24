@@ -155,6 +155,21 @@ export async function tutorNextStep(
     select: { topicId: true },
   });
   const topicId = started?.topicId ?? topics[0].topicId;
+  return tutorStepInTopic(db, learner, topicId, { ...opts, now });
+}
+
+/**
+ * The tutor's next step inside one topic: the same loop as tutorNextStep, for a topic chosen
+ * elsewhere (the recommendation planner, src/learning/planner, asks the existing Brain this way
+ * rather than repeating its rules). The caller must only pass a topic the child may see.
+ */
+export async function tutorStepInTopic(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  opts: { allowDraftContent: boolean; now?: Date },
+): Promise<TutorStep> {
+  const now = opts.now ?? new Date();
   const d = await topicDiagnosis(db, learner, topicId, {
     allowDraftContent: opts.allowDraftContent,
     now,
