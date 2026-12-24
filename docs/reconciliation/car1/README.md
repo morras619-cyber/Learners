@@ -1,11 +1,14 @@
 # CAR1 — Comprehensive App Reconciliation: inventory and gap analysis
 
-**Issue:** #60. **Checked against:** `integration` fd0e580 (23 December 2026). **Revision 2**
+**Issue:** #60. **Checked against:** `integration` fd0e580 (23 December 2026). **Revision 3**
+(24 December 2026) answers ChatGPT's seven remaining findings on revision 2, maps the
+founder-approved LE3 and LE4 directions (PR #61 at 690a37e), records the founder's decisions of
+24 December, and adds the bounded assignments ([assignments.md](assignments.md)). **Revision 2**
 (24 December 2026) addresses ChatGPT's first independent evidence review (#42, nine findings)
 and reconciles the founder-approved LE1 and LE2 directions (PR #61 at c83c118). **Status:**
-inventory and gap analysis only, submitted for a second independent review. **No corrective
-work starts** until ChatGPT has reviewed this revision and the founder has approved the
-priorities.
+inventory, gap analysis and prepared assignments. The founder approved the roadmap order on
+24 December 2026. Revision 3 is submitted for independent review before PR #62 is merged. **No
+corrective work starts** until it has been reviewed and each assignment is opened.
 
 ## What this is
 
@@ -14,11 +17,12 @@ unified app does today: the website (`src/`), the phone app (`mobile/`) and thei
 (`src/app/api/mobile/v1/`). It records missing features on both platforms, not only the
 differences between them.
 
-| File                            | Contents                                                           |
-| ------------------------------- | ------------------------------------------------------------------ |
-| [README.md](README.md)          | Method, summary, key findings, founder questions, proposed roadmap |
-| [register.md](register.md)      | One short table per area, 321 items                                |
-| `register.csv`, `register.json` | The full record for every item: all 22 fields                      |
+| File                             | Contents                                                                         |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| [README.md](README.md)           | Method, summary, key findings, founder questions, proposed roadmap               |
+| [assignments.md](assignments.md) | Bounded implementation assignments in the approved order (prepared, not started) |
+| [register.md](register.md)       | One short table per area, 321 items                                              |
+| `register.csv`, `register.json`  | The full record for every item: all 22 fields                                    |
 
 ## The baseline
 
@@ -76,7 +80,8 @@ checking are different facts (ChatGPT finding 5):
   - `integrated`: on `integration`, and either reachable through normal navigation or
     deliberately behind a switch. The row says which.
   - `verified`: an **independent, current-build** check of the item's function, with the record
-    and its exact scope cited. Only one item meets this (RDG-01).
+    and its exact scope cited. **No item meets this** (revision 3 moved RDG-01's historical
+    data-scope check out of this stage).
 - **Verification evidence** (`verification`), a list that can hold several kinds, none of which
   is counted as another:
   - `automated checks`: unit, database or browser tests, guards, fingerprints, preflight runs.
@@ -84,7 +89,11 @@ checking are different facts (ChatGPT finding 5):
     that existed then (often the legacy branch build), not the current unified build.
   - `current-build founder device check, partial`: #15 on f884b37, which covered one practice,
     one check-up and one teaching sitting, not every format or rule.
-  - `independent review`: ChatGPT or a canary-trusted reviewer, with its scope.
+  - `independent review`: ChatGPT or a canary-trusted reviewer, with its scope and date.
+    A historical review of data is not a current-build check.
+  - `AI specialist review`: a validated specialist AI agent, cross-checked by ChatGPT
+    (`docs/review/ai-specialist-review-validation.md`). It is never human teacher
+    verification.
   - Teacher review and measured educational outcomes: **none recorded anywhere.**
 
   Tests alone never count as verified. Visual or asset approval is not integration
@@ -117,7 +126,7 @@ checking are different facts (ChatGPT finding 5):
 | MAS Mascot teachers and poses                    | 27      | 1      | 7      | 7               | 0                                  | 1                                   |
 | GFX Graphics and visual standards                | 28      | 0      | 5      | 5               | 0                                  | 1                                   |
 | RSP Responsive layout                            | 11      | 0      | 2      | 0               | 0                                  | 0                                   |
-| RDG Reading content and genre templates          | 26      | 3      | 4      | 6               | 1                                  | 5                                   |
+| RDG Reading content and genre templates          | 26      | 3      | 4      | 6               | 0                                  | 5                                   |
 | CUR Curriculum and content bank                  | 29      | 2      | 8      | 6               | 0                                  | 0                                   |
 | CAL Calendars, study plans, exam preparation     | 10      | 0      | 6      | 3               | 0                                  | 0                                   |
 | EXP Pizza Shop and other experiences             | 23      | 0      | 10     | 6               | 0                                  | 0                                   |
@@ -125,31 +134,36 @@ checking are different facts (ChatGPT finding 5):
 | LNG English and Afrikaans                        | 16      | 2      | 2      | 5               | 0                                  | 0                                   |
 | SEC Security, privacy, child protection          | 25      | 5      | 5      | 3               | 0                                  | 0                                   |
 | LEX Learner experience (LE1/LE2, new in rev. 2)  | 7       | 1      | 3      | 5               | 0                                  | 0                                   |
-| **Total**                                        | **321** | **44** | **95** | **87**          | **1**                              | **12**                              |
+| **Total**                                        | **321** | **44** | **95** | **87**          | **0**                              | **12**                              |
 
-- **By approval:** 298 approved, 3 approved with their direction replaced in part by LE1/LE2
-  (EXP-05, EXP-15, MAS-20), and 20 proposed.
-- **By stage:** 20 proposed, 51 approved but not built, 32 implemented (4 only on side branches),
-  217 integrated and 1 verified.
+- **By approval:**
+  - 299 approved;
+  - 2 approved, then retired by the founder on 24 December 2026 (dress-up: MAS-20, EXP-15);
+  - 1 approved with its direction replaced in part by LE1/LE2 (EXP-05);
+  - 19 proposed. CAL-10, the January grade prompt, was approved on 24 December.
+- **By stage:** 19 proposed, 52 approved but not built, 32 implemented (4 only on side branches),
+  218 integrated and 0 verified.
 - **By priority:** 44 P1, 95 P2, 131 P3 and 51 P4.
 - **Revision 1 said** 314 items, 36 P1, 99 P2, 82 missing on both, and 21 verified.
 - **Why the totals changed:**
   - Seven LE rows were added (LEX-01 to LEX-07).
-  - Twenty "verified" entries were reclassified (finding 5).
-  - Eleven rows were raised to P1: CUR-11, CUR-21, SEC-20, NAV-03, SEC-24, ITM-25, LNG-14,
-    ASM-29, LNG-11, EDI-36 and LEX-02.
-  - 176 rows now name automated checks as evidence. That is coverage, not verification.
+  - The 21 "verified" entries were reclassified: 20 in revision 2, and RDG-01 in revision 3.
+  - Seven existing rows moved from P2 to P1: EDI-36, ASM-29, CUR-21, NAV-03, LNG-11, SEC-20 and
+    SEC-24. The new LEX-02 is also P1, making net +8. CUR-11, ITM-25 and LNG-14 were already P1
+    in revision 1; revision 2's "eleven rows raised" was wrong.
+  - 176 rows name automated checks as evidence. That is coverage, not verification.
 
 **What "verified" rests on now.**
 
-- RDG-01 is the only item with an independent check: ChatGPT's RG2B review and the RG2C
-  recomputation of 15 December. That check covers the passage inventory and the frozen genre
-  registry only, not presentation, wording or current-build behaviour.
+- No item has an independent check on the current build.
+- RDG-01 keeps its historical independent check: ChatGPT's RG2B review and the RG2C recomputation
+  of 15 December. That check covered 847 frozen records and 3,867 questions. It did not cover the
+  11 later additions, the presentation, the wording or current-build behaviour.
 - **Twelve items have historical or partial founder checks** (ASM-01, ASM-10, ASM-13, ASM-15,
-  EDI-10, MAS-01, GFX-05, RDG-04, RDG-05, RDG-06, RDG-17 and RDG-22). Each check is kept with
-  its date and the build it ran on.
-- CUR-09's re-check was an AI subject specialist with no canary run, not a teacher, so it is
-  recorded as such.
+  EDI-10, MAS-01, GFX-05, RDG-04, RDG-05, RDG-06, RDG-17 and RDG-22), each kept with its date
+  and the build it ran on.
+- CUR-09's re-check was an AI subject specialist with no canary run, so it is recorded as AI
+  review.
 - No item has been reviewed by a teacher, and no educational outcome has been measured.
 
 ## Key findings
@@ -314,6 +328,14 @@ checking are different facts (ChatGPT finding 5):
   - 24 maths objectives in Grades 4 to 7 have no question type yet (#30).
   - Written answers for Grades 4 to 5 are paused (CUR-12 to CUR-18).
 
+- **Preview content status (corrected in revision 3).** The founder approved content version
+  fdc06fd7 for the preview on 23 December. It was imported on fe6c572, the read-only preflight
+  confirmed it (run 51449440834), and the founder signed in (#12;
+  `deploy/database-approval.json`). That proves which version is on the preview. It does not show
+  that each question's status is approved there: preview rows stay draft unless the
+  founder-approval run has been applied, which is not recorded. Production is null (CUR-01,
+  CUR-07, CUR-20).
+
 ### 8. Pizza Shop (P2)
 
 - The switch is on by default and the route is reachable from the "Wraggies World" tile. But
@@ -368,6 +390,63 @@ Seven approved LE directions had no earlier row and were added:
 
 All seven are approved direction; none is authorised for implementation. LE3 to LE9 are being
 written in parallel and will be reconciled the same way, using the stable CAR IDs.
+
+## LE3 and LE4 handover (24 December 2026, PR #61 at 690a37e)
+
+LE3.01 to LE3.22 (Learning and Practice Centre) and LE4.01 to LE4.26 (Exam Centre and practice
+papers) are founder-approved product direction. They were mapped to existing CAR IDs as
+**candidate links**, not completion claims:
+
+- LE3: 46 rows, in `le_reconciliation`;
+- LE4: 15 rows;
+- 80 rows now carry an LE link. No new rows were needed: every LE3 and LE4 direction matched
+  existing approved work or an existing gap.
+
+| LE  | Main CAR rows                                                                                                                                     | What it confirms or adds                                                                                                                                                                                                                                                                                                                                                            |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LE3 | EDI-01/04/05/09/12/13/15/18/27/36; ASM-15/16/21/22/29; ITM-02 to ITM-25; MAS-06 to 11, MAS-17; GFX-06/09/17; LNG-14; EXP-05 to 07, EXP-09; NAV-04 | #38 serves both the invitation and manual subject choice. The chosen mascot teaches on both platforms, through the "I show you / we do it together / you try / independent check" phases. Approved interactive objects (ITM-12 to ITM-15) are the means of participation. Blocked teaching cannot be bypassed (LE3-AC06). No mathematics thresholds are copied into other subjects. |
+| LE4 | ASM-05 to 08, ASM-11/12/28/29; CAL-01, CAL-04 to 06; EXP-18/19; SEC-03                                                                            | Five functions on existing Stage 31/46/47/48 infrastructure; no new engine. The 20-question cap, the gentle clock, Stage 47 readiness and the paused Grades 4 to 5 written answers stay. Supported paper mode must be separate from the existing independent tests.                                                                                                                 |
+
+**Conflicts LE4 raises, to settle before its assignments:**
+
+- A supported paper mode alongside the existing no-hints tests: a design point, with independent
+  tests unchanged.
+- Duration data: settled on 24 December. Display to parents only, consistent with FD-0031; never
+  evidence.
+- Grades 4 to 5 written answers stay paused.
+- Old readiness logic is to be reconciled with the independent-evidence rules through review.
+
+**How later LE milestones are handled.** LE5 to LE9 will be mapped the same way: a dated handover
+section and `le_reconciliation` links against the stable CAR IDs. The inventory is not
+restarted. Unapproved items stay out of build scope, and no final design or engine approval is
+implied.
+
+## Founder decisions recorded on 24 December 2026
+
+| Decision                                                                                                                                                                                                             | Rows                           | Assignment       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------- |
+| Roadmap and priority order approved                                                                                                                                                                                  | all                            | assignments.md   |
+| No paid teachers now. Use validated specialist AI agents, with ChatGPT reviewing method and findings. AI review is never human verification; the human-review requirement is kept for reconsideration before release | ASM-29, LNG-11, EDI-36         | A-REV-1, A-REV-2 |
+| 2027: source verification and local rehearsal approved; hosted imports and database changes need separate approval                                                                                                   | CAL-07, CAL-08, CUR-05         | A-CAL-1          |
+| Parent-confirmed January grade-progression prompt; a grade never changes automatically                                                                                                                               | CAL-10                         | A-CAL-2          |
+| Teaching audio: feasibility research, voice comparisons, storage and cost analysis under #63; no expenditure                                                                                                         | ITM-25, RDG-20, RDG-21, LNG-14 | A-AUD-1          |
+| The freezes on new illustrations, teaching-board expansion and new games are retained, to be reconsidered after the educational implementation plan                                                                  | ITM-10, RDG-13, EXP-13         | none             |
+| Dress-up retired on both platforms. The website removal is prepared as a bounded change that keeps the necessary history; celebrations and encouragement stay                                                        | MAS-20, EXP-15                 | A-DRS-1          |
+| Preserve all approved assets in a consolidated, version-controlled library; verify ownership, storage, access and deployment first                                                                                   | GFX-18                         | A-AST-1          |
+| Accurate academic-year and curriculum-source labels, verified against the official documents before database changes                                                                                                 | CUR-03                         | A-CAL-3          |
+| Keep the gentle exam clock; duration for parents only where consistent with FD-0031; speed never influences any educational decision                                                                                 | ASM-28                         | A-SAF-7          |
+
+## Revision 3: ChatGPT's seven remaining findings
+
+| #   | Finding (short)                                                 | Outcome                                                                                                                                                                                                                                                                |
+| --- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | RDG-01's check is historical and data-scope only                | Fix: RDG-01 moved to `integrated`, with its historical independent check kept and scoped. Current-build verified total is 0.                                                                                                                                           |
+| 2   | Stale hosted status in CUR-20, CUR-07 and CUR-01; stale PR body | Fix: rows corrected from `deploy/database-approval.json` and the #12 closeout. The content version imported is kept separate from row-level status. PR body updated.                                                                                                   |
+| 3   | "Eleven rows raised" is wrong                                   | Fix: seven P2→P1 rows plus the new LEX-02; net +8.                                                                                                                                                                                                                     |
+| 4   | RDG-03 id policy conflicts; containment vs correction           | Fix: policy checked (`docs/deployment-safety.md` sections 2, 3 and 9). Q6 changes the meaning of its correct option, so a correction is superseded with a new id; Q7 and Q8 wording may keep their ids. Containment (hold) is separate from the unapproved correction. |
+| 5   | Stale notes contradict LE1/LE2; ASM-22 D1R.3 source             | Fix: stale notes labelled historical with provenance kept (MAS-17, CUR-11, SEC-20, SEC-24, ITM-25, RDG-20, RDG-21, LNG-11 and others). D1R.3 was an unfinished Claude work item, never committed or approved; it is not a rule.                                        |
+| 6   | #51 gate sequence; SEC-24 belongs in Phase A                    | Fix: the gates are written out in order (specification → failing regression tests → bounded correction → independent cross-version re-verification → separate founder activation decision). SEC-24 is in Phase A as read-only verification.                            |
+| 7   | LE3 and LE4 now approved                                        | Fix: dated handover above; candidate links on 61 rows; conflicts listed; later LE milestones follow the same method.                                                                                                                                                   |
 
 ## Revision 2: ChatGPT's nine findings and what changed
 
@@ -437,32 +516,30 @@ are not asked again:
 | 14 Diversity rule record (ASM-22)         | A record-keeping task for Claude, not a founder decision.                                                                        |
 | 1 Phone parent area                       | Deferred to LE8 (parent experience), which ChatGPT and the founder are drafting; not asked now.                                  |
 
-**Still open (founder):**
+**Still open (founder), after the decisions of 24 December 2026:**
 
-1. **Implementation priorities.** Approve, change or reorder the roadmap below, after ChatGPT's
-   review of this revision.
-2. **The 2027 curriculum and calendar (needed early January).** When the read-only verification
-   is done, should the revised 2027 plans and term dates be imported to the preview? Should
-   parents get a January "move up a grade?" prompt? (CUR-05, CAL-08, CAL-10, #20)
-3. **Teacher and fluent-Afrikaans reviewers (release dependency).** How they are found, and at
-   what cost (OQ 45). (ASM-29, LNG-11)
-4. **Teaching-audio voice, storage and cost (OQ 214).** Planning can start under #63 without
-   this; recording cannot.
-5. **The 18 December freezes.** Do the freezes on new illustrations, teaching-board expansion and
-   new games still apply now that LE7 (Wraggies World) is being planned? (#22; blocks ITM-10,
-   RDG-13 and EXP world items.)
-6. **Website dress-up.** Remove the existing XP hats and backgrounds from the website under
-   FD-0011? Removal needs a schema change, data inventory and export updates. (MAS-20, OQ 252)
-7. **Astra's 58.7 MB library.** Import it into this public repository, or keep it on Astra's
-   branches and link to it? (#19, GFX-18)
-8. **Smaller wording questions:** keep or rename the "2026 ATP" label (CUR-03, OQ 278); show
-   practice-test time to parents for display only, given FD-0031 (ASM-28).
-9. **Recording approvals.** The approvals listed above that are not in the decision register
-   wait for the founder to add them. LE1 and LE2 deliberately carry no FD number.
+1. **Hosted 2027 import.** After A-CAL-1's source verification and local rehearsal, approve (or
+   not) importing the 2027 term dates and revised plans to the preview (CUR-05, CAL-08).
+2. **Teaching-audio voice and cost (OQ 214).** After A-AUD-1's research under #63.
+3. **Human teacher review.** Kept as a release requirement, to be reconsidered before release
+   (ASM-29, LNG-11). No recruitment or cost now.
+4. **The freezes.** To be reconsidered after the educational implementation plan.
+5. **The draft option-text rule** (`docs/deployment-safety.md` section 9): should changing a
+   draft option's text count as a marking change once the question has answers? This affects
+   corrections such as RDG-03 Q6.
+6. **Recording approvals.** Approvals not in the decision register, including LE1 to LE4, which
+   carry no FD number, wait for the founder.
 
-## Proposed roadmap (revision 2: for ChatGPT review and founder approval)
+Settled on 24 December 2026 (see the table above): the priorities, AI specialist review instead of
+paid teachers, the January grade prompt, dress-up retirement, the asset library approach,
+curriculum labels, exam timing, the freezes for now, and #63 research. Settled earlier by LE1, LE2
+and existing rules: one teacher, one home flow, the held lesson, the sample learner, and the
+ASM-22 record.
 
-This revision follows ChatGPT's recommended order. It is a proposal, not clearance.
+## Roadmap (approved by the founder on 24 December 2026)
+
+This follows ChatGPT's recommended order, and the founder approved it on 24 December 2026. Each
+assignment still needs to be opened before work starts; see [assignments.md](assignments.md).
 
 - **Order:** containment and accuracy first; then the #51 behaviour specification and its
   independent review. Two read-only tracks run in parallel. Safe skill-gap teaching comes back
@@ -475,8 +552,12 @@ This revision follows ChatGPT's recommended order. It is a proposal, not clearan
   - production isolation;
   - no spending;
   - no real-child use.
-- **Approval:** every item needs the founder's priority approval before work starts. The 20
-  `proposed` items are not built until approved.
+- **Approval:** the 19 `proposed` items are not built until approved. Holding defective or held
+  content is containment under existing rules, not a new feature, so "proposed" never blocks
+  it.
+
+**Approved by the founder on 24 December 2026, in this order.** The bounded assignments are in
+[assignments.md](assignments.md).
 
 **Phase A: containment and accuracy (Claude; no new features):**
 
@@ -485,6 +566,9 @@ This revision follows ChatGPT's recommended order. It is a proposal, not clearan
 - Put the RDG-03 questions on hold, pending review.
 - Separate dev-only fixtures, so store builds have no sample learner, local marking or answer
   data (SEC-20, NAV-03).
+- Preview isolation: read-only verification and containment of the synthetic-only preview
+  (SEC-24). Record the evidence of what protects it; make no claim about Vercel settings without
+  evidence, and no hosting change.
 - Extend the picture-answer guard (ASM-04, #25).
 - Correct the out-of-date status documents (documentation only).
 
@@ -501,12 +585,17 @@ This revision follows ChatGPT's recommended order. It is a proposal, not clearan
 
 **Phase B: the educational core:**
 
-1. Write the #51 behaviour specification (post-rest behaviour, intervention choice).
-2. ChatGPT reviews it independently under #52 and #43 before any code.
-3. Then the cross-version regression standard (EDI-24).
-4. Then, only after those gates and an explicit founder decision, restore safe skill-gap teaching
-   so the D1 to D3 journeys can start (EDI-13).
-5. Same-day teaching (#6) and transfer checks follow under the same gates.
+1. The founder approves the #51 behaviour specification, after ChatGPT's independent review
+   (#52, #43).
+2. Regression tests are written that actually reproduce each recorded failure (EDI-24,
+   cross-version).
+3. A bounded correction of all five mandatory blockers follows.
+4. Independent cross-version re-verification.
+5. A separate founder activation decision, for example to restore skill-gap teaching so the D1
+   to D3 journeys can start (EDI-13).
+
+Nothing is activated by writing a specification or tests alone. Same-day teaching (#6) and
+transfer checks follow under the same gates.
 
 **Phase C: one recommendation authority and the LE2 home:**
 
@@ -557,7 +646,8 @@ This revision follows ChatGPT's recommended order. It is a proposal, not clearan
   - review the revised roadmap order;
   - continue the omission review.
 
-  CAR1 and #42 are not closed by this revision.
+  CAR1 and #42 are not closed by this revision. Revision 3 is submitted for independent review
+  before PR #62 is merged. #42's broader educational, source and omission audit stays open.
 
 - **LE3 to LE9** are being written by ChatGPT and the founder in parallel. Each one will be
   reconciled against the stable CAR IDs, in the way LE1 and LE2 were.
@@ -570,5 +660,5 @@ This revision follows ChatGPT's recommended order. It is a proposal, not clearan
 
 No application code, content, schema, status, switch, workflow, test or hosted setting was
 changed in either revision. No engine was activated. Production, Neon and Vercel were not
-touched. The only files are the four in this folder. LE1 and LE2 stay in PR #61; they were read,
+touched. The only files are the five in this folder and `docs/review/ai-specialist-review-validation.md` (a proposed process, added in revision 3). LE1 and LE2 stay in PR #61; they were read,
 not copied or changed.

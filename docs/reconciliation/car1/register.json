@@ -21,7 +21,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.01, LE3.03 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-02",
@@ -93,7 +93,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.07, LE3.08 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-05",
@@ -117,7 +117,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.08 (never invent a misconception) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-06",
@@ -213,7 +213,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "As EXP-06 and EXP-07: one Brain-owned entry, presented as the mascot invitation on both platforms."
+    "le_reconciliation": "As EXP-06 and EXP-07: one Brain-owned entry, presented as the mascot invitation on both platforms. | LE3: LE3.01 (invitation hand-off) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-10",
@@ -288,7 +288,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 lifecycle (same-day teaching stays off until #51) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-13",
@@ -312,7 +312,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.20, LE3-AC06 (blocked teaching cannot be bypassed) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-14",
@@ -360,7 +360,7 @@
     "implementation": "implemented",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 lifecycle (continued difficulty) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-16",
@@ -432,7 +432,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 lifecycle (stopping, post-rest) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-19",
@@ -648,7 +648,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "#38 is the one authoritative topic planner; LE2 section 5 makes the mascot invitation its presentation layer. No second recommendation engine. Filtering of unsafe, rested or blocked activities comes first (LE2.09)."
+    "le_reconciliation": "#38 is the one authoritative topic planner; LE2 section 5 makes the mascot invitation its presentation layer. No second recommendation engine. Filtering of unsafe, rested or blocked activities comes first (LE2.09). | LE3: LE3.01, LE3.04 (#38 one planner; FD-0064) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-28",
@@ -864,7 +864,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.21, LE3-AC10 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EDI-37",
@@ -1011,7 +1011,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.18 (written answers; Grades 4-5 stay paused) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-06",
@@ -1035,7 +1035,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.08, LE4.18 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-07",
@@ -1059,7 +1059,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.02, LE4.10 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-08",
@@ -1083,7 +1083,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.14 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-09",
@@ -1158,7 +1158,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.17 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-12",
@@ -1182,7 +1182,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE1 Exam Centre and LE2 section 6 (upcoming assessment): preparation uses the recorded date and confirmed scope only."
+    "le_reconciliation": "LE1 Exam Centre and LE2 section 6 (upcoming assessment): preparation uses the recorded date and confirmed scope only. | LE4: LE4 preparation journey (Stage 47 stays authoritative) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-13",
@@ -1261,7 +1261,7 @@
       "current-build founder device check, partial (#15 sittings only; does not test every independence rule)"
     ],
     "verification_note": "Reclassified in revision 2 after ChatGPT review #42 finding 5.",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.12 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-16",
@@ -1285,7 +1285,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.13 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-17",
@@ -1405,7 +1405,7 @@
     "implementation": "implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.13 (transfer) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-22",
@@ -1424,12 +1424,12 @@
     "priority": "P2",
     "owner": "Founder, Claude",
     "issues": "#30",
-    "notes": "Founder: please point to the D1R.3 record (possibly in the private research repository); not found here, so not treated as approved.",
+    "notes": "[Historical, rev. 1: Founder: please point to the D1R.3 record (possibly in the private research repository); not found here, so not treated as approved.] Revision 3: source resolved. \"D1R.3 assessment diversity rule (no single multiple-choice answer resolves)\" was an unfinished Claude work item from the D1 refinement round (21 Dec 2026), never committed and never approved. It is not a rule. The authoritative diversity rules are the ones in src/diagnosis/evidence.ts listed above.",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.07 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-23",
@@ -1555,7 +1555,7 @@
     "id": "ASM-28",
     "title": "No response time as evidence",
     "spec": "docs/decisions/register.md FD-0031 (OQ 259)",
-    "approval": "FD-0031 (21 Dec 2026): 'no response-time data ... speed is never evidence'",
+    "approval": "FD-0031 (21 Dec 2026): 'no response-time data ... speed is never evidence'; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): keep the gentle examination clock; duration may be shown to parents only where consistent with FD-0031; speed never influences diagnosis, mastery, readiness or recommendations.",
     "superseded_by": "",
     "expected": "No learning conclusion uses how fast a child answers; questions that relied on speed are replaced.",
     "web": "partial: diagnosis/Brain store no response time; practice tests store and show time taken to the parent (Stage 31d decision; OQ 71)",
@@ -1568,18 +1568,18 @@
     "priority": "P3",
     "owner": "Founder",
     "issues": "none",
-    "notes": "Question for the founder, not a defect claim.",
+    "notes": "[Historical, rev. 1: Question for the founder, not a defect claim.] Revision 3: settled by the founder (24 Dec 2026). Implementation check: confirm no response time feeds evidence, readiness or recommendations (test).",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.20 (gentle clock; speed never evidence) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ASM-29",
     "title": "Teacher review of assessment numbers and question bank",
     "spec": "docs/open-questions.md OQ 70 (practice test length and shares), OQ 287 (v4.5 numbers); stage-49 spec 4.6 ('first guesses ... calibrated through the pilot and the teacher review')",
-    "approval": "FD-0004 (founder approval, AI review and teacher review stay distinct); FD-0034 (founder approval of content, teacher review separate)",
+    "approval": "FD-0004 (founder approval, AI review and teacher review stay distinct); FD-0034 (founder approval of content, teacher review separate); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): AI specialist review (founder, 24 Dec 2026): use the validated specialist AI agents (curriculum-researcher, content-auditor, subject-specialist, assessment-specialist, language-accessibility incl. Afrikaans) under docs/review/ai-specialist-review-validation.md, with ChatGPT reviewing method and findings. AI specialist review is not human teacher verification and is never reported as such. The human-review release requirement is retained for reconsideration before release; no recruitment or cost now.",
     "superseded_by": "",
     "expected": "A South African teacher reviews level thresholds, test shapes, memos and check-up items; until then screens with non-approved content show the prototype banner.",
     "web": "partial: prototype banner (<PrototypeBanner />) where content is not teacher-reviewed",
@@ -1588,16 +1588,16 @@
     "evidence": "docs/open-questions.md OQ 70, 287; issue #26",
     "gap": "No teacher review of any assessment rule, memo or threshold is recorded (missing on both).",
     "missing_on_both": true,
-    "dependencies": "#26, #29, #34; explicit release dependency (teacher review and educational verification planning)",
+    "dependencies": "#26, #29, #34; explicit release dependency (teacher review and educational verification planning); AI specialist validation process (canary set 2, blind and cross-checked reviews)",
     "priority": "P1",
     "owner": "Founder",
     "issues": "#26",
-    "notes": "Teacher recruitment/cost is a founder decision; no expenditure authorised. Revision 2: raised to P1 release dependency (ChatGPT #42 finding 9).",
+    "notes": "Teacher recruitment/cost is a founder decision; no expenditure authorised. Revision 2: raised to P1 release dependency (ChatGPT #42 finding 9). Revision 3: AI specialist review (founder, 24 Dec 2026): use the validated specialist AI agents (curriculum-researcher, content-auditor, subject-specialist, assessment-specialist, language-accessibility incl. Afrikaans) under docs/review/ai-specialist-review-validation.md, with ChatGPT reviewing method and findings. AI specialist review is not human teacher verification and is never reported as such. The human-review release requirement is retained for reconsideration before release; no recruitment or cost now.",
     "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3-AC07 (PR #61 690a37e; candidate link, 24 Dec 2026) | LE4: LE4.24 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-01",
@@ -1645,7 +1645,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.09 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-03",
@@ -1693,7 +1693,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.09 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-05",
@@ -1789,7 +1789,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.09 (Practice Desk) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-09",
@@ -1813,13 +1813,13 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.09 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-10",
     "title": "Smart Teaching Board later milestones (STB-2 13 families, STB-3 stacked fractions, STB-4 board after a wrong answer, STB-5 web board, STB-6 48 multi-step families)",
     "spec": "docs/specs/wraggies-smart-teaching-board.md section 10 'Decisions 2 to 7: order of work'",
-    "approval": "Founder 18 Dec 2026 (section 10 order of work)",
+    "approval": "Founder 18 Dec 2026 (section 10 order of work); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): the 18 Dec freezes on new illustrations, teaching-board expansion and new games are retained, to be reconsidered after the educational implementation plan.",
     "superseded_by": "Possibly frozen by FD-0022 ('STB expansion' on the freeze list); whether the freeze still applies is open (#22)",
     "expected": "Board coverage extended family by family with EN/AF steps, exact arithmetic, safe fallback and coverage reports; stacked fractions in Astra's board; help-ladder board after a wrong answer; website board on Astra's desk.",
     "web": "missing: none of STB-2..STB-6 built",
@@ -1832,7 +1832,7 @@
     "priority": "P3",
     "owner": "Founder, Claude",
     "issues": "#22",
-    "notes": "Founder must say whether FD-0022's 'STB expansion' freeze still applies before any STB-2 work.",
+    "notes": "[Historical, rev. 1: Founder must say whether FD-0022's 'STB expansion' freeze still applies before any STB-2 work.] Revision 3: freeze retained (founder, 24 Dec 2026).",
     "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
@@ -1861,7 +1861,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.10 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-12",
@@ -1885,7 +1885,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-13",
@@ -1909,7 +1909,7 @@
     "implementation": "not implemented",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-14",
@@ -1933,7 +1933,7 @@
     "implementation": "implemented",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-15",
@@ -1957,7 +1957,7 @@
     "implementation": "implemented",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-16",
@@ -1981,7 +1981,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.20 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-17",
@@ -2005,7 +2005,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.20 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-18",
@@ -2029,7 +2029,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.20 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-19",
@@ -2077,7 +2077,7 @@
     "implementation": "implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.16 (adaptive volume stays off) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-21",
@@ -2173,13 +2173,13 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 I show you / We do it / You try (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-25",
     "title": "Teaching audio (FD-0026): mandatory for Foundation Phase teaching before release, available across Grades 1-7",
     "spec": "docs/standards/read-aloud-audio.md; docs/standards/read-aloud-voice-investigation.md; child-centred rule 9",
-    "approval": "FD-0026 ('read-aloud is mandatory for Foundation Phase teaching before release and should be available in Grades 1-7')",
+    "approval": "FD-0026 ('read-aloud is mandatory for Foundation Phase teaching before release and should be available in Grades 1-7'); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): feasibility research, English and Afrikaans voice comparisons, storage estimates and cost analysis under #63; no expenditure or procurement.",
     "superseded_by": "",
     "expected": "Every teaching line can be heard in EN and AF from approved recordings tied to the exact line version; the teal read-aloud button in the bubble (G2).",
     "web": "missing: ReadToMe (src/components/kids/ReadToMe.tsx) is only in practice questions and shows nothing until a recording exists; not in lessons",
@@ -2192,12 +2192,12 @@
     "priority": "P1",
     "owner": "Founder, Claude",
     "issues": "#63",
-    "notes": "Release blocker by FD-0026 for Foundation Phase; no GitHub issue found for it - recommend one (CAR1 does not create issues). Overlaps the reading/accessibility domain. Revision 2: scopes separated; one tracked work item (ChatGPT #42 finding 6).",
+    "notes": "Release blocker by FD-0026 for Foundation Phase; [Historical, rev. 1: no GitHub issue found for it - recommend one (CAR1 does not create issues).] Overlaps the reading/accessibility domain. Revision 2: scopes separated; one tracked work item (ChatGPT #42 finding 6). Revision 3: tracked in #63.",
     "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.19 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "ITM-26",
@@ -2512,7 +2512,7 @@
     "implementation": "integrated (phone, behind the switch; masters in docs)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 interactive teaching (chosen mascot teaches) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-07",
@@ -2536,7 +2536,7 @@
     "implementation": "implemented (full map only in review player)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-08",
@@ -2560,7 +2560,7 @@
     "implementation": "implemented (review player only)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-09",
@@ -2584,7 +2584,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-10",
@@ -2608,7 +2608,7 @@
     "implementation": "integrated (behind switch; PROJECT_STATUS.md:84)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-11",
@@ -2632,7 +2632,7 @@
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-12",
@@ -2760,7 +2760,7 @@
     "spec": "docs/design/mascot/placement-spec.md; docs/design/visual-direction.md:136-156",
     "approval": "Founder decision 11 Dec 2026 (lion replaces the teal code-drawn mascot as logo, grown-up mascot and guide)",
     "superseded_by": "Possibly in part by the G1 visual standard (21 Dec 2026): 'The learner-selected approved mascot is the personal teacher'; FD-0010 brand Wraggies",
-    "expected": "Lion head as logo and guide in helper bubbles and 'Show me how'; full lion on 'Who is learning?' and the parents' front page; one lion per screen.",
+    "expected": "Lion head as logo and guide in helper bubbles and 'Show me how'; full lion on 'Who is learning?' and the parents' front page; one lion per screen. [Superseded for teaching screens by G1 and LE2.21: the chosen mascot teaches; the lion stays the brand mark.]",
     "web": "built: public/mascot/lion-head-192.webp, lion-full-256.webp, lion-full-384.webp used in src/components/kids/icons.tsx:387 (LogoMark), src/components/kids/ui.tsx:354 (HelperBubble/Mascot), src/components/kids/Tutor.tsx:397 and :426 (one-lion rule), src/app/page.tsx:12, src/components/ErrorScreen.tsx:33",
     "mobile": "n/a or missing: the phone uses the Wraggies wordmark/hero logo (mobile/BrandLogo.js) and the child's own buddy speaks; no lion guide",
     "lifecycle": "integrated (web)",
@@ -2771,12 +2771,12 @@
     "priority": "P3",
     "owner": "Founder",
     "issues": "#4, #31 (icon from the lion artwork)",
-    "notes": "Founder question: on child teaching screens, should the website's lion guide be replaced by the child's own buddy (as on the phone and per the G1 standard), keeping the lion only for logo and grown-up screens?",
+    "notes": "[Historical, rev. 1: Founder question: on child teaching screens, should the website's lion guide be replaced by the child's own buddy (as on the phone and per the G1 standard), keeping the lion only for logo and grown-up screens?]",
     "approval_status": "approved",
     "implementation": "integrated (web)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE2.21: the invitation comes from the child's chosen approved mascot. Together with G1 (\"the learner-selected approved mascot is the personal teacher\") this settles the direction: the lion stays the brand mark; the chosen mascot is the teacher. Check the roster against the original G3 library asset IDs, not prose names."
+    "le_reconciliation": "LE2.21: the invitation comes from the child's chosen approved mascot. Together with G1 (\"the learner-selected approved mascot is the personal teacher\") this settles the direction: the lion stays the brand mark; the chosen mascot is the teacher. Check the roster against the original G3 library asset IDs, not prose names. | LE3: LE3 (chosen mascot teaches on both platforms) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "MAS-18",
@@ -2830,7 +2830,7 @@
     "id": "MAS-20",
     "title": "Dress-up: XP hats and backgrounds worn by the buddy",
     "spec": "Stage 8 (docs/archive/project-status-history-2026-12-22.md); stage-37 section 3.3 and flag 3 (crown kept); OQ 20",
-    "approval": "Stage 8/37 approvals",
+    "approval": "Stage 8/37 approvals; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): retire Tamagotchi-style dress-up, including XP-funded clothing and accessory upgrades, on both platforms; prepare the website removal as a bounded change that safely preserves necessary historical data; ordinary mascot celebrations and encouraging feedback remain.",
     "superseded_by": "FD-0011 (21 Dec 2026: pet care, clothing bought with stars and accessory economies removed); what to retire is open (OQ 252); LE1 (six destinations), LE2 section 3 (retired rewards)",
     "expected": "Unclear until the founder decides OQ 252: either XP-unlocked cosmetic hats and backgrounds on both platforms, or retired.",
     "web": "built: src/app/kids/dress-up/ (page, actions), src/lib/outfits.ts, hats drawn on src/components/kids/Buddy.tsx; learner fields outfitHat, outfitBackground",
@@ -2843,8 +2843,8 @@
     "priority": "P3",
     "owner": "Founder",
     "issues": "none",
-    "notes": "Founder decision needed first (OQ 252). Pizza Shop decorations are the other leftover (Pizza domain).",
-    "approval_status": "approved; direction replaced in part by LE1/LE2",
+    "notes": "[Historical, rev. 1: Founder decision needed first (OQ 252).] Pizza Shop decorations are the other leftover (Pizza domain). Revision 3: retirement decided; bounded assignment A-DRS-1 (preparation only).",
+    "approval_status": "approved; retired by founder decision 24 Dec 2026",
     "implementation": "integrated (web)",
     "verification": [],
     "verification_note": "",
@@ -3163,7 +3163,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE2 section 3: \"Learn & Practise\" is the proposed label replacing Practice Centre; the approved PC1 artwork stays authoritative until a design approval replaces it."
+    "le_reconciliation": "LE2 section 3: \"Learn & Practise\" is the proposed label replacing Practice Centre; the approved PC1 artwork stays authoritative until a design approval replaces it. | LE3: LE3 (Learn & Practise) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "GFX-07",
@@ -3235,7 +3235,7 @@
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.15 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "GFX-10",
@@ -3427,13 +3427,13 @@
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.09 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "GFX-18",
     "title": "One asset library: A1.1-A1.11 motion films, A1.15 review files and G4.1 base-ten reference",
     "spec": "Issue #19; astra/19-approved-library:docs/design/asset-review-19/README.md + inventory.tsv",
-    "approval": "Founder approvals of A1.1-A1.15 motion and G4.1 recorded in wraggies-v3-mobile commits 8e8d5de..f17472b; Astra approval list bbe4fc2",
+    "approval": "Founder approvals of A1.1-A1.15 motion and G4.1 recorded in wraggies-v3-mobile commits 8e8d5de..f17472b; Astra approval list bbe4fc2; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): preserve all approved assets and prepare a consolidated, version-controlled asset library; verify ownership, storage, access and deployment implications before moving files or archiving branches.",
     "expected": "Approved references preserved in the repository (outside app bundles) with fingerprints; app reuses the 60 poses already present.",
     "web": "n/a: reference material, not runtime",
     "mobile": "branch-only: 131 paths / 58,730,591 bytes absent from integration (A1.1-A1.11, part of A1.15 incl. Class.mp4 and Review.html, all 27 G4.1 files; confirmed by git diff origin/wraggies-v3-mobile vs origin/integration); A1.12 and part of A1.15 present in docs/design/intelligent-teaching/",
@@ -3444,7 +3444,7 @@
     "priority": "P2",
     "owner": "Claude",
     "issues": "#19, #50",
-    "notes": "Repo is public and 58 MB; consider Git LFS cost (none on free tier?) — flag cost before importing; keep outside Metro bundles.",
+    "notes": "Repo is public and 58 MB; consider Git LFS cost (none on free tier?) — flag cost before importing; keep outside Metro bundles. Revision 3: bounded assignment A-AST-1 (verification and plan only; no file moves).",
     "superseded_by": "",
     "missing_on_both": false,
     "approval_status": "approved",
@@ -3966,7 +3966,7 @@
     "expected": "Every reading passage in the four language subjects has one stable ID, a reviewed primary genre or subtype, and source and question fingerprints. The freeze can only change through a new record.",
     "web": "n/a: the registry is a data and verification asset. The web does not use genre metadata (src/questions/formats.ts PassageBlock is only {title,text})",
     "mobile": "built: 847 frozen records plus 11 additions = 858, matching the 858 passages now in data/questions/{enghl,engfal,afrhl,afrfal} (counted 23 Dec). Verifiers in docs/mobile/reading-genre-audit/rg2/verify.cjs and verify-freeze.cjs",
-    "lifecycle": "verified",
+    "lifecycle": "integrated",
     "evidence": "RG2C-report.md (independent SHA-256 recomputation: 847 passages, 3867 questions, 0 errors); ChatGPT independent review records in rg2/RG2B-*.md; oneapp-content-compatibility.yml step 'Reading registry integrity and frozen classification (RG2/RG2C)'",
     "gap": "None found in coverage. The registry is still runtimeEligible:false by design, so templates route by exact snapshot allowlists, not by the registry. reading-genre-registry.yml only triggers on the retired learners-mobile-development branch. The One App workflow covers it.",
     "missing_on_both": false,
@@ -3979,9 +3979,9 @@
     "implementation": "integrated",
     "verification": [
       "automated checks",
-      "independent review: ChatGPT RG2B review and RG2C SHA-256 recomputation, 15 Dec 2026. Scope: the passage inventory and frozen genre registry (847 passages, 3,867 questions) only; not presentation, wording quality or current-build behaviour"
+      "historical independent review (data scope only): ChatGPT RG2B review and RG2C SHA-256 recomputation, 15 Dec 2026, of 847 frozen records and 3,867 questions; excludes the 11 later additions, presentation, wording and current-build behaviour"
     ],
-    "verification_note": "Reclassified in revision 2 after ChatGPT review #42 finding 5.",
+    "verification_note": "Revision 3 (ChatGPT #42 rev-2 finding 1): downgraded from verified; current-build independent verification total is now 0.",
     "le_reconciliation": ""
   },
   {
@@ -4014,18 +4014,18 @@
     "spec": "docs/integration/wui4/reading-review-r0.md section 'Wording corrections (recorded for review, not applied)'",
     "approval": "Recorded for review only. Applying them needs approval, and the Afrikaans proposals need the language reviewer. Approval to apply not found",
     "superseded_by": "",
-    "expected": "AFRFAL-G7-T1-02-01-Q6 option a and explanation, Q7 (T3-02-01) explanation and hint, and Q8 (T3-02-02) explanation and hint are corrected without changing IDs or answer keys. Fingerprints are then re-recorded and the marking lock re-run.",
+    "expected": "Containment: the defective question is held so no child sees it (existing hold mechanism; authoritative safety action, not a new feature). Correction, separately approved: under docs/deployment-safety.md section 2 and 3, wording-only changes to a draft question (prompt, hint, explanation) keep the id; a change to what the correct option means is treated as a semantic change and gets a new id (v2) with a superseded entry, because option text counts as wording today but that rule is an open founder question (section 9). Q6 changes the meaning of the correct option, so it is superseded; Q7 and Q8 (explanation and hint only) may keep their ids. Fingerprints, the marking lock and the populated-database import tests run afterwards.",
     "web": "partial: data/questions/afrfal/grade7.json still serves the uncorrected Q6. Its correct option says the narrator calls the characters 'sy', which ChatGPT found the passage never does. Checked 23 Dec",
     "mobile": "partial: the same bank is served through /api/mobile/v1, so the phone has the same defect",
     "lifecycle": "proposed",
     "evidence": "reading-review-r0.md table; data/approval/hold-list.json has 8 holds and none for these IDs; not mentioned in docs/open-questions.md or docs/release/readiness.md",
-    "gap": "AFRFAL-G7-T1-02-01-Q6: the correct option and its \"why\" say the narrator calls the characters \"sy\"; the passage never does (confirmed by ChatGPT #42). R0 (docs/integration/wui4/reading-review-r0.md) records three proposed corrections, not approvals. Recommendation: put the affected questions on the hold list pending a fluent Afrikaans reviewer and founder approval of the wording; any correction gets a new id under the marking lock (the published id's marking never changes) and the reading fingerprints are updated through the approved content process.",
+    "gap": "AFRFAL-G7-T1-02-01-Q6: the correct option and its \"why\" say the narrator calls the characters \"sy\"; the passage never does (confirmed by ChatGPT #42). R0 (docs/integration/wui4/reading-review-r0.md) proposed same-id wording for all three; that is allowed for draft wording but does not fit Q6, whose correct option changes meaning. R0 wording is unreviewed and is not applied. Phase A containment: hold Q6 (and Q7/Q8 if the AI language review finds them misleading). Correction: AI specialist (language-accessibility, Afrikaans) review, then founder approval of the wording.",
     "missing_on_both": true,
     "dependencies": "Afrikaans language reviewer; marking lock (src/questions/marking-lock.ts); RG2 fingerprint reconciliation docs/integration/wui3r/reconcile-rg2.cjs",
     "priority": "P1",
     "owner": "Founder, ChatGPT, Claude",
     "issues": "#7 (curriculum and content quality, umbrella); no specific issue",
-    "notes": "Founder decision needed: hold Q6 (and possibly Q7/Q8) or approve the drafted wording. I did not re-read the full passage independently. The claim rests on the ChatGPT R0 finding. Revision 2: hold recommended (ChatGPT #42 finding 3).",
+    "notes": "[Historical, rev. 1: Founder decision needed: hold Q6 (and possibly Q7/Q8) or approve the drafted wording.] I did not re-read the full passage independently. The claim rests on the ChatGPT R0 finding. Revision 2: hold recommended (ChatGPT #42 finding 3). Revision 3: marking-lock policy checked; containment separated from correction (ChatGPT #42 rev-2 finding 4).",
     "approval_status": "proposed",
     "implementation": "not implemented",
     "verification": [],
@@ -4276,7 +4276,7 @@
     "id": "RDG-13",
     "title": "Story and passage illustrations: approved, registered and present",
     "spec": "docs/illustration/ips1-ips5; docs/mobile/integration/21-story-illustrations-ips43.md; 23-illustration-batch-importer.md; SS-short-story-rollout.md (1440x720 WebP contract)",
-    "approval": "Ten IPS3 per-story approvals (docs/illustration/ips3/*-approval.json). G4-01 and G4-02 batches imported via illustration-inbox/G4-0{1,2}-{A,B}.zip. Ayanda portrait via D4-AYANDA-01.zip. The founder cancelled exposure tracking on 14 Dec (21-…md)",
+    "approval": "Ten IPS3 per-story approvals (docs/illustration/ips3/*-approval.json). G4-01 and G4-02 batches imported via illustration-inbox/G4-0{1,2}-{A,B}.zip. Ayanda portrait via D4-AYANDA-01.zip. The founder cancelled exposure tracking on 14 Dec (21-…md); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): the 18 Dec freezes on new illustrations, teaching-board expansion and new games are retained, to be reconsidered after the educational implementation plan.",
     "superseded_by": "IPS4.3a exposure policy superseded by founder decision 14 Dec 2026 (21-story-illustrations-ips43.md)",
     "expected": "Only individually approved, source-faithful, non-answer-revealing art, matched by exact passage and question fingerprints. Missing art shows a neutral placeholder and is never replaced by an unrelated picture.",
     "web": "missing: no story or passage illustrations rendered on web, and public/ has no reading assets",
@@ -4289,7 +4289,7 @@
     "priority": "P3",
     "owner": "Astra, Founder",
     "issues": "#22, #19, #25",
-    "notes": "Founder: does FD-0022's freeze on new illustrations still block P2-01, G4-03 and the newspaper and information art? The two approved P2-01 images (Die rooi bal, Zoë se ballon) are not in the repo as runtime assets.",
+    "notes": "Founder: does FD-0022's freeze on new illustrations still block P2-01, G4-03 and the newspaper and information art? The two approved P2-01 images (Die rooi bal, Zoë se ballon) are not in the repo as runtime assets. Revision 3: freeze on new illustrations retained (founder, 24 Dec 2026); the earlier question is answered.",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": [
@@ -4463,7 +4463,7 @@
     "priority": "P1",
     "owner": "Founder, Claude",
     "issues": "#63",
-    "notes": "P1 because FD-0026 makes Foundation Phase read-aloud a release requirement (readiness.md row 24 'Not started'). The voice and cost decision is the founder's, and no expenditure is authorised. No dedicated GitHub issue exists for read-aloud. Revision 2: scopes separated; one tracked work item (ChatGPT #42 finding 6).",
+    "notes": "P1 because FD-0026 makes Foundation Phase read-aloud a release requirement (readiness.md row 24 'Not started'). The voice and cost decision is the founder's, and no expenditure is authorised. [Historical, rev. 1: No dedicated GitHub issue exists for read-aloud.] Revision 2: scopes separated; one tracked work item (ChatGPT #42 finding 6). Revision 3: tracked in #63.",
     "approval_status": "approved",
     "implementation": "implemented",
     "verification": [],
@@ -4487,7 +4487,7 @@
     "priority": "P1",
     "owner": "Founder",
     "issues": "#63",
-    "notes": "Release blocker by FD-0026. Recommend a GitHub issue under #8/#6. Not created here. Revision 2: scopes separated; one tracked work item (ChatGPT #42 finding 6).",
+    "notes": "Release blocker by FD-0026. [Historical, rev. 1: Recommend a GitHub issue under #8/#6. Not created here.] Revision 2: scopes separated; one tracked work item (ChatGPT #42 finding 6). Revision 3: tracked in #63.",
     "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
@@ -4628,13 +4628,13 @@
     "mobile": "built: live subjects/terms/topics from the same server (src/app/api/mobile/v1/subjects, topics; mobile/LiveLearningCentre.js:220-430, mobileApi.cjs subjects/subject/topic)",
     "lifecycle": "integrated",
     "evidence": "src/curriculum/topic-maps.db.test.ts; src/lib/mobile-curriculum.db.test.ts (grades 1-7, both Home Languages, Terms 1-4, drafts on/off, other family); audit docs/review/curriculum-audit/00-founder-summary.md (6,625 objectives, AI-checked only)",
-    "gap": "Content is still status draft in every hosted database; founder approval (FD-0034) applied only on local/release-candidate databases (docs/release/readiness.md row 11). No teacher review of any objective. Not 'verified'.",
+    "gap": "No teacher review of any objective. deploy/database-approval.json at fd0e580: approved.preview = fdc06fd7 (founder approval, 23 Dec 2026); verified.preview records the import on integration fe6c572, read-only preflight run 51449440834 and the founder's sign-in with the test family (#12 closeout, issuecomment-8011640910); production null. This proves which content version was imported to the preview, not the row-level status of each question: preview rows remain draft unless the founder-approval run has been applied there, which is not recorded. Not verified.",
     "missing_on_both": false,
     "dependencies": "CUR-07, CUR-12, #12",
     "priority": "P2",
     "owner": "Claude, Founder",
     "issues": "#7",
-    "notes": "Phone screens no longer depend on mobile/learningPreview.cjs for curriculum eligibility, but that Grade 6 fixture file still ships in the app bundle (handover doc 14 section 4 row 'Phone screens use these routes' is out of date).",
+    "notes": "Phone screens no longer depend on mobile/learningPreview.cjs for curriculum eligibility, but that Grade 6 fixture file still ships in the app bundle (handover doc 14 section 4 row 'Phone screens use these routes' is out of date). Revision 3: hosted status corrected (ChatGPT #42 rev-2 finding 2).",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": ["automated checks"],
@@ -4669,7 +4669,7 @@
     "id": "CUR-03",
     "title": "Curriculum version label '2026 ATP' (real source year per document)",
     "spec": "docs/specs/curriculum-versioning.md 'Problem'; reports/2027-curriculum-reconciliation/00-founder-summary.md section 2 ('Rename in versioning work (17)'); docs/review/curriculum-audit/00-founder-summary.md finding 1",
-    "approval": "FD-0036 ('Correct the curriculum source labels using the verified source documents'); OQ 278 resolved 22 Dec 2026 says the '2026 ATP' label 'stands'",
+    "approval": "FD-0036 ('Correct the curriculum source labels using the verified source documents'); OQ 278 resolved 22 Dec 2026 says the '2026 ATP' label 'stands'; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): use accurate academic-year and curriculum-source labels, verified against the official documents before any database change.",
     "superseded_by": "",
     "expected": "Parents see a label that follows the academic year only after approval ('2027 CAPS/KABV'); reviewers see each document's real year (2011 CAPS, 2021, 2023/24, 2026 ATP).",
     "web": "partial: src/db/seed.ts:155 ACTIVE_VERSION = \"2026 ATP\" for content built from 2011, 2021, 2023/24 and 2026 documents; journey files carry source.labelNote (data/journeys/*.json)",
@@ -4682,7 +4682,7 @@
     "priority": "P3",
     "owner": "Founder, Claude",
     "issues": "#28",
-    "notes": "Founder question: is the database label to stay '2026 ATP' (OQ 278) or be renamed as the CRA2027 audit proposes? Renaming touches the database and needs the migration route.",
+    "notes": "[Historical, rev. 1: Founder question: is the database label to stay '2026 ATP' (OQ 278) or be renamed as the CRA2027 audit proposes?] Renaming touches the database and needs the migration route.",
     "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
@@ -4717,7 +4717,7 @@
     "id": "CUR-05",
     "title": "2027 curriculum reconciliation (DBE Circular S19 of 2026: revised ATPs Maths Gr 6-7, Social Sciences Gr 4-7)",
     "spec": "docs/specs/2027-curriculum-reconciliation-audit.md (CRA2027, commissioned 16 Dec 2026); reports/2027-curriculum-reconciliation/00-founder-summary.md (CRA4B closeout)",
-    "approval": "Audit commissioned by the founder 16 Dec 2026; 'implementation NOT authorized by this brief' (spec line 3); CRA4B stops at founder approval before CRA5 (report 00 section 7)",
+    "approval": "Audit commissioned by the founder 16 Dec 2026; 'implementation NOT authorized by this brief' (spec line 3); CRA4B stops at founder approval before CRA5 (report 00 section 7); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): source verification and local rehearsal approved; hosted import needs separate approval.",
     "superseded_by": "",
     "expected": "Before 2027 lessons start (term 1 starts 2027-01-13, src/lib/school-calendar-data.ts:138), Gr 6-7 Maths and Gr 4-7 SS follow the 2027 ATP sequence and assessment, without erasing CAPS requirements; other subjects on retained plans.",
     "web": "missing: active content is the legacy version; 2027 ATPs only in docs/sources/2027/ and draft registry records",
@@ -4772,13 +4772,13 @@
     "mobile": "built: phone receives only server-filtered content and shows the prototype banner when showsDraft (mobile/LiveLearningCentre.js:279-283)",
     "lifecycle": "integrated",
     "evidence": "commit b567026; hold-list.json: 5 holds (FR6-EQUIV/simplify, FR6-MIXED/mixed-to-improper, FR6-MIXED/improper-to-mixed, skill_lesson FR6-EQUIV/2, FR6-MIXED/2, all 'fixed-awaiting-recheck'), 3 fixCandidates, 5 notInDatabase entries",
-    "gap": "Founder approval not applied to the permanent preview database; families on the preview see draft content with the prototype banner. Five Grade 6 fractions holds await re-check.",
+    "gap": "Founder approval (ContentApproval rows) is recorded on local and release-candidate databases only. deploy/database-approval.json at fd0e580: approved.preview = fdc06fd7 (founder approval, 23 Dec 2026); verified.preview records the import on integration fe6c572, read-only preflight run 51449440834 and the founder's sign-in with the test family (#12 closeout, issuecomment-8011640910); production null. This proves which content version was imported to the preview, not the row-level status of each question: preview rows remain draft unless the founder-approval run has been applied there, which is not recorded. Five Grade 6 fractions holds await re-check.",
     "missing_on_both": false,
     "dependencies": "#12, CUR-08, CUR-10",
     "priority": "P2",
     "owner": "Founder, Claude",
     "issues": "#7, #12 (closed)",
-    "notes": "Applying to a hosted database needs its approved route (docs/deployment-safety.md). Keep the five holds (FD-0037 fractions part in force).",
+    "notes": "Applying to a hosted database needs its approved route (docs/deployment-safety.md). Keep the five holds (FD-0037 fractions part in force). Revision 3: hosted status corrected (ChatGPT #42 rev-2 finding 2).",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": [],
@@ -4868,7 +4868,7 @@
     "superseded_by": "",
     "expected": "No held content reaches a child on any platform.",
     "web": "n/a: web uses the server, which keeps it draft",
-    "mobile": "partial: mobile/lessonFixture.json (5 FR6-EQUIV entries incl. explanation 2) loaded by mobile/lessonPreview.cjs; OQ 306 says reachable without the preview flag",
+    "mobile": "partial: mobile/lessonFixture.json (four FR6-EQUIV entries, explanations 1 and 2 in en and af) loaded by mobile/lessonPreview.cjs; reachable from the sample learner without preview tools (mobile/LearningCentre.js:124-127)",
     "lifecycle": "implemented",
     "evidence": "OQ 306; OQ 307(a) phone JS modules and Expo bundle are not scanned for answer/held text",
     "gap": "mobile/lessonFixture.json holds four lessons for FR6-EQUIV (explanations 1 and 2, English and Afrikaans). Explanation 2 is FR6-EQUIV/2 on data/approval/hold-list.json (key FR6-EQUIV/2, status fixed-awaiting-recheck). mobile/lessonPreview.cjs getLesson(lang, method) can select it; LessonScreen is opened from LearningCentre \"Learn equivalent fractions\" on the sample-fractions topic (mobile/LearningCentre.js:124-127), which the sample learner reaches without EXPO_PUBLIC_PREVIEW_TOOLS. Required: remove held material from every child-facing bundle (not hide it), keep review fixtures isolated from store builds, and add positive and sabotage tests over the exported store bundle (JS and JSON) for held content, real answer keys and superseded questions, including against an already-populated database. Frozen sources unchanged; held content is never released by implication.",
@@ -4877,7 +4877,7 @@
     "priority": "P1",
     "owner": "Founder, Claude",
     "issues": "none",
-    "notes": "Safety: contradicts FD-0037 on the phone. Small fix once the founder picks an option. Revision 2: fixture count corrected to four; reachability traced (ChatGPT #42 finding 2).",
+    "notes": "Safety: contradicts FD-0037 on the phone. [Historical, rev. 1: Small fix once the founder picks an option.] Revision 2: fixture count corrected to four; reachability traced (ChatGPT #42 finding 2). Revision 3: no founder option needed; the existing hold rule (FD-0037) settles it. Phase A containment.",
     "approval_status": "approved",
     "implementation": "implemented",
     "verification": [],
@@ -5087,13 +5087,13 @@
     "mobile": "n/a: phone reads the server; bundled JSON covered by CUR-21",
     "lifecycle": "integrated",
     "evidence": "PR #57 body: read-only preflight run 51443213229, 39 migrations, 0 new questions, fingerprint fdc06fd7; src/db/content-version.db.test.ts",
-    "gap": "verified.preview stays null until the founder confirms sign-in (PR #57); production refused/null.",
+    "gap": "None for the preview fingerprint record. deploy/database-approval.json at fd0e580: approved.preview = fdc06fd7 (founder approval, 23 Dec 2026); verified.preview records the import on integration fe6c572, read-only preflight run 51449440834 and the founder's sign-in with the test family (#12 closeout, issuecomment-8011640910); production null. This proves which content version was imported to the preview, not the row-level status of each question: preview rows remain draft unless the founder-approval run has been applied there, which is not recorded. Production is refused and null.",
     "missing_on_both": false,
     "dependencies": "#12",
     "priority": "P4",
     "owner": "Founder",
     "issues": "#12 (closed)",
-    "notes": "",
+    "notes": "Revision 3: hosted status corrected (ChatGPT #42 rev-2 finding 2).",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": [
@@ -5341,7 +5341,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-02",
@@ -5413,7 +5413,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.13 (Stage 31 plans; LE5 to specify) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-05",
@@ -5437,7 +5437,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.11 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-06",
@@ -5461,7 +5461,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4.12 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "CAL-07",
@@ -5491,7 +5491,7 @@
     "id": "CAL-08",
     "title": "Term used by Today's Mission and topic recommendations",
     "spec": "src/missions/mission.ts:136-139 termOf; OQ 75; FD-0064 (pacing and 'second refinement'); reports/2027-curriculum-reconciliation/15-downstream-dependency-trace.md",
-    "approval": "FD-0064 (official term is a default recommendation, not a hard restriction); OQ 75 open",
+    "approval": "FD-0064 (official term is a default recommendation, not a hard restriction); OQ 75 open; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): source verification and local rehearsal approved; hosted imports and database changes need separate approval.",
     "superseded_by": "",
     "expected": "Automatic 'Something new' follows the real school term (from CAL-07) as a default only; holidays offer no new content; class topic choice wins; nobody is called ahead or behind.",
     "web": "partial: termOf = Math.ceil(month/3) (Jan-Mar term 1 ... Oct-Dec term 4) on integration; real-calendar wiring only on origin/learners-cra5a-academic-calendar (mission.ts uses termForDay, allowsNewContent)",
@@ -5539,12 +5539,12 @@
     "id": "CAL-10",
     "title": "Year-end grade change and the new school year",
     "spec": "docs/specs/holiday-missions.md section 4 question 1",
-    "approval": "approval not found (proposal: ask the parent in January; no automatic grade change)",
+    "approval": "approval not found (proposal: ask the parent in January; no automatic grade change); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): introduce a parent-confirmed January grade-progression prompt; never change a grade automatically.",
     "superseded_by": "",
     "expected": "At the new school year the parent is prompted to move the child up a grade; nothing changes automatically; learning evidence carries over.",
     "web": "missing: no prompt found (grep 'next grade', 'new school year' in src)",
     "mobile": "missing",
-    "lifecycle": "proposed",
+    "lifecycle": "approved",
     "evidence": "Term 1 2027 starts 2027-01-13 (school-calendar-data.ts:138)",
     "gap": "Children will stay in their 2026 grade after 13 January unless the parent edits the profile; nothing reminds the parent. Grade transition is parent-confirmed only; never automatic.",
     "missing_on_both": true,
@@ -5552,8 +5552,8 @@
     "priority": "P2",
     "owner": "Founder, Claude",
     "issues": "none",
-    "notes": "Time-sensitive (about three weeks). Founder decision first.",
-    "approval_status": "proposed",
+    "notes": "Time-sensitive (about three weeks). [Historical, rev. 1: Founder decision first.] Revision 3: approved; bounded assignment A-CAL-2.",
+    "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
@@ -5677,7 +5677,7 @@
     "implementation": "integrated (web)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE1.07 and LE2 section 6: no compulsory daily mission; in holidays the primary required-learning card is hidden. The Stage 32 planner becomes a source for the one Brain-owned invitation (#38), not a separate home engine. Do not build a separate phone Stage 32 mission."
+    "le_reconciliation": "LE1.07 and LE2 section 6: no compulsory daily mission; in holidays the primary required-learning card is hidden. The Stage 32 planner becomes a source for the one Brain-owned invitation (#38), not a separate home engine. Do not build a separate phone Stage 32 mission. | LE3: LE3.01 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-06",
@@ -5701,7 +5701,7 @@
     "implementation": "integrated (phone)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE2.02, LE2.07, LE2.21: the tutor one-button next step is reconciled into the personal mascot invitation, chosen by the shared Brain through #38. One presentation on both platforms (LE2.14)."
+    "le_reconciliation": "LE2.02, LE2.07, LE2.21: the tutor one-button next step is reconciled into the personal mascot invitation, chosen by the shared Brain through #38. One presentation on both platforms (LE2.14). | LE3: LE3.01 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-07",
@@ -5725,7 +5725,7 @@
     "implementation": "integrated (phone)",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": "LE1.02 and LE1 First login: welcoming, no lengthy compulsory diagnostic; subject choice and help-me-choose. The existing welcome (W1-W3) is the starting point; LE2.14 requires it on both platforms. Grades 1-3 still wait for read-aloud (FD-0026)."
+    "le_reconciliation": "LE1.02 and LE1 First login: welcoming, no lengthy compulsory diagnostic; subject choice and help-me-choose. The existing welcome (W1-W3) is the starting point; LE2.14 requires it on both platforms. Grades 1-3 still wait for read-aloud (FD-0026). | LE3: LE3.01 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-08",
@@ -5773,7 +5773,7 @@
     "implementation": "integrated (web)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.05 (Challenge me) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-10",
@@ -5851,7 +5851,7 @@
     "id": "EXP-13",
     "title": "Wraggies World beyond Pizza Shop (WW1-WW10, other games)",
     "spec": "docs/specs/wraggies-world.md; docs/product-strategy/09-learners-world.md",
-    "approval": "'Founder-endorsed strategic direction; proposed development specification. No live rollout or new implementation authorized' (wraggies-world.md status, 16 Dec 2026)",
+    "approval": "'Founder-endorsed strategic direction; proposed development specification. No live rollout or new implementation authorized' (wraggies-world.md status, 16 Dec 2026); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): the 18 Dec freezes on new illustrations, teaching-board expansion and new games are retained, to be reconsidered after the educational implementation plan.",
     "superseded_by": "18 Dec 2026 founder freeze on new educational games (project-status-history 'Frozen meanwhile')",
     "expected": "Voluntary exploration where the concept is necessary to gameplay; personal growing world; further games only after approval.",
     "web": "missing (World tile opens Pizza Shop only)",
@@ -5864,7 +5864,7 @@
     "priority": "P4",
     "owner": "Founder",
     "issues": "#22",
-    "notes": "",
+    "notes": "Revision 3: freeze on new games retained (founder, 24 Dec 2026).",
     "approval_status": "proposed",
     "implementation": "not implemented",
     "verification": [],
@@ -5899,7 +5899,7 @@
     "id": "EXP-15",
     "title": "Dress-up cosmetics / My clubhouse",
     "spec": "Stage 21/37 dress-up (src/lib/outfits.ts, /kids/dress-up); docs/product-strategy/10-clubhouse-and-rewards.md; Horizon tile 'My clubhouse'",
-    "approval": "FD-0012 (cosmetic only); FD-0011 removed 'clothing bought with stars and accessory economies' and left XP dress-up as an open leftover (OQ 252)",
+    "approval": "FD-0012 (cosmetic only); FD-0011 removed 'clothing bought with stars and accessory economies' and left XP dress-up as an open leftover (OQ 252); Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): retire Tamagotchi-style dress-up, including XP-funded clothing and accessory upgrades, on both platforms; prepare the website removal as a bounded change that safely preserves necessary historical data; ordinary mascot celebrations and encouraging feedback remain.",
     "superseded_by": "FD-0011 (partially; what to retire is open); LE2.05 (as primary destination)",
     "expected": "Founder to decide: either keep XP-unlocked hats/backgrounds as cosmetics in a clubhouse on both platforms, or retire them.",
     "web": "built: src/app/kids/dress-up/page.tsx; Horizon 'My clubhouse' -> /kids/dress-up (Horizon.tsx:128-136)",
@@ -5913,7 +5913,7 @@
     "owner": "Founder (decision), Claude",
     "issues": "none",
     "notes": "No loot boxes, purchasable currency or loss streaks found in code (none implemented).",
-    "approval_status": "approved; direction replaced in part by LE1/LE2",
+    "approval_status": "approved; retired by founder decision 24 Dec 2026",
     "implementation": "integrated (web)",
     "verification": [],
     "verification_note": "",
@@ -5989,7 +5989,7 @@
     "implementation": "integrated (web, without an Exam Centre entry)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": "LE1 Exam Centre: practice papers, realistic CAPS/ATP-aligned mock exams, scope-aware revision; no claim to predict school questions."
+    "le_reconciliation": "LE1 Exam Centre: practice papers, realistic CAPS/ATP-aligned mock exams, scope-aware revision; no claim to predict school questions. | LE4: LE4.01, LE4.02 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-19",
@@ -6013,7 +6013,7 @@
     "implementation": "integrated (web)",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4 My Exam Preparation (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "EXP-20",
@@ -6205,7 +6205,7 @@
     "implementation": "integrated",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.02, LE3.04 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "NAV-05",
@@ -6859,7 +6859,7 @@
     "id": "LNG-11",
     "title": "Fluent Afrikaans teacher review of all child wording (screens, questions, tutor, missions, check-ups)",
     "spec": "docs/open-questions.md OQ 22, 38, 45, 76, 80; src/i18n/af.ts:4-7",
-    "approval": "Requirement recorded in OQ 22 (teacher checklist 7j-7m); FD-0034 superseded teacher review as a release gate but FD-0004 keeps it a distinct record",
+    "approval": "Requirement recorded in OQ 22 (teacher checklist 7j-7m); FD-0034 superseded teacher review as a release gate but FD-0004 keeps it a distinct record; Founder decision 24 Dec 2026 (chat, CAR1 roadmap approval): AI specialist review (founder, 24 Dec 2026): use the validated specialist AI agents (curriculum-researcher, content-auditor, subject-specialist, assessment-specialist, language-accessibility incl. Afrikaans) under docs/review/ai-specialist-review-validation.md, with ChatGPT reviewing method and findings. AI specialist review is not human teacher verification and is never reported as such. The human-review release requirement is retained for reconsideration before release; no recruitment or cost now.",
     "superseded_by": "",
     "expected": "Every Afrikaans child-facing line (web catalogue, ~1,620 Grade 1-3 Afrikaans questions per OQ 80, phone-only lines) is checked by a fluent Afrikaans teacher and recorded.",
     "web": "missing: no teacher review recorded",
@@ -6868,11 +6868,11 @@
     "evidence": "language-accessibility reviewer agent canary 11/12 (docs/review/agent-canaries/results.md:9) is an internal tool, not a teacher",
     "gap": "No GitHub issue tracks the general Afrikaans teacher review (only #29 for seven Life Skills items and #26 for engine numbers/ideas). Cost decision (OQ 45).",
     "missing_on_both": true,
-    "dependencies": "OQ 45 (cost), #7; explicit release dependency (teacher review and educational verification planning)",
+    "dependencies": "OQ 45 (cost), #7; explicit release dependency (teacher review and educational verification planning); AI specialist validation process (canary set 2, blind and cross-checked reviews)",
     "priority": "P1",
     "owner": "Founder",
     "issues": "#7 (partly), #26 (other scope)",
-    "notes": "Question for the founder: open a dedicated issue, or fold into #7? Not created here. Revision 2: raised to P1 release dependency (ChatGPT #42 finding 9).",
+    "notes": "[Historical, rev. 1: Question for the founder: open a dedicated issue, or fold into #7? Not created here.] Revision 2: raised to P1 release dependency (ChatGPT #42 finding 9). Revision 3: AI specialist review (founder, 24 Dec 2026): use the validated specialist AI agents (curriculum-researcher, content-auditor, subject-specialist, assessment-specialist, language-accessibility incl. Afrikaans) under docs/review/ai-specialist-review-validation.md, with ChatGPT reviewing method and findings. AI specialist review is not human teacher verification and is never reported as such. The human-review release requirement is retained for reconsideration before release; no recruitment or cost now.",
     "approval_status": "approved",
     "implementation": "not implemented",
     "verification": [],
@@ -6949,7 +6949,7 @@
     "implementation": "not implemented",
     "verification": [],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE3: LE3.19 (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "LNG-15",
@@ -7069,7 +7069,7 @@
     "implementation": "integrated",
     "verification": ["automated checks"],
     "verification_note": "",
-    "le_reconciliation": ""
+    "le_reconciliation": "LE4: LE4-AC12 (school marks need consent; not approved) (PR #61 690a37e; candidate link, 24 Dec 2026)"
   },
   {
     "id": "SEC-04",
@@ -7472,7 +7472,7 @@
     "priority": "P1",
     "owner": "Claude, Founder",
     "issues": "none",
-    "notes": "Founder question: keep the signed-out sample practice (clearly labelled 'Sample learner') or remove it? Removal is corrective work, not done in CAR1. Revision 2: raised to P1 release gate (ChatGPT #42 finding 4).",
+    "notes": "[Historical, rev. 1: Founder question: keep the signed-out sample practice (clearly labelled 'Sample learner') or remove it?] Removal is corrective work, not done in CAR1. Revision 2: raised to P1 release gate (ChatGPT #42 finding 4). Revision 3: settled by handover rule 1.2; release gate.",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": ["automated checks"],
@@ -7568,7 +7568,7 @@
     "priority": "P1",
     "owner": "Founder, Claude",
     "issues": "none",
-    "notes": "Question for the founder: is Vercel Authentication on the integration preview confirmed to block public sign-up? Not verifiable from the repository. Revision 2: raised to P1 release gate (ChatGPT #42 finding 4).",
+    "notes": "[Historical, rev. 1: Question for the founder: is Vercel Authentication on the integration preview confirmed to block public sign-up? Not verifiable from the repository.] Revision 2: raised to P1 release gate (ChatGPT #42 finding 4). Revision 3: moved to Phase A as a read-only verification and containment item: record evidence of what protects the preview (no claim about Vercel settings without evidence; no hosting change). Synthetic-only use continues.",
     "approval_status": "approved",
     "implementation": "integrated",
     "verification": ["automated checks"],
