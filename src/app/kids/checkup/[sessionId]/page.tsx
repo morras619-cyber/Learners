@@ -17,6 +17,15 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { getConfig } from "@/lib/config";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
+import { SketchPage } from "@/components/sketch/SketchPage";
+import {
+  ModeTag,
+  SketchActivityTop,
+  SketchFinish,
+  type StepTone,
+} from "@/components/sketch/Teaching";
+import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Check-up - Wraggies" };
 
@@ -82,67 +91,114 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
     ? await getDb().sticker.count({ where: { learnerProfileId: learner.id } })
     : 0;
 
-  return (
-    <div lang={htmlLang(learner.language)} className="contents">
-      <ActivityHeader
-        subject={topic?.subject.name}
-        subjectCode={view.topic.subject.code}
-        closeHref={topicHref}
-        closeLabel={m.kids.close}
-      />
-      {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <h1 className="text-brand-teal w-full text-left text-lg leading-snug font-extrabold">
-        {heading}
-        {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
-      </h1>
-      {view.current ? (
-        <DxCard
-          key={view.index}
-          sessionId={view.sessionId}
-          kind={view.kind}
-          index={view.index}
-          total={view.total}
-          question={view.current}
-          language={learner.language}
-          grade={learner.gradeNumber}
-          xp={xp}
-          help={view.help}
-        />
-      ) : (
-        <FinishCard
-          title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
-          lines={[
-            retestLine ?? dx.checkupFinished,
-            ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-            ...(view.kind === "checkup" ? [dx.checkupThanks] : []),
-          ]}
-          earnedLabel={m.kids.youEarned}
-          xpEarned={view.xpEarned}
-          buddy={<Buddy {...buddy} mood="happy" size="md" />}
-        >
-          {sticker && (
-            <NeverGaveUpSticker
-              name={m.sticker.name}
-              earned={m.sticker.earned}
-              why={m.sticker.why[sticker.reason]}
-              count={m.sticker.count(stickers)}
+  const card = view.current ? (
+    <DxCard
+      key={view.index}
+      sessionId={view.sessionId}
+      kind={view.kind}
+      index={view.index}
+      total={view.total}
+      question={view.current}
+      language={learner.language}
+      grade={learner.gradeNumber}
+      xp={xp}
+      help={view.help}
+    />
+  ) : null;
+  const finishLines = [
+    retestLine ?? dx.checkupFinished,
+    ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+    ...(view.kind === "checkup" ? [dx.checkupThanks] : []),
+  ];
+  const stickerNote = sticker && (
+    <NeverGaveUpSticker
+      name={m.sticker.name}
+      earned={m.sticker.earned}
+      why={m.sticker.why[sticker.reason]}
+      count={m.sticker.count(stickers)}
+    />
+  );
+
+  // The calm Sketchbook look with the intelligent homepage switch (founder, 24 December 2026).
+  // Looks only: the questions, help and marking are the same. "Practise with hints" carries the
+  // "with help" tag; the check-up, "on my own" and "show what you learnt" the "on my own" tag.
+  if (getConfig().intelligentHome) {
+    const tone: StepTone = view.kind === "guided" ? "help" : "alone";
+    return (
+      <SketchPage calm>
+        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />}>
+          <div lang={htmlLang(learner.language)} className="contents">
+            {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+            <SketchActivityTop
+              closeHref={topicHref}
+              closeLabel={m.kids.close}
+              subjectName={topic?.subject.name}
+              subjectCode={view.topic.subject.code}
             />
-          )}
-          <Link href={topicHref} className={BTN_PRIMARY}>
-            {dx.nextSteps}
-          </Link>
-        </FinishCard>
-      )}
-    </div>
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+              <ModeTag tone={tone} testId="step-kind" mode={view.kind}>
+                {heading}
+                {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
+              </ModeTag>
+              {card ?? (
+                <SketchFinish
+                  title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
+                  lines={finishLines}
+                  earnedLabel={m.kids.youEarned}
+                  xpEarned={view.xpEarned}
+                  buddy={<Buddy {...buddy} mood="happy" size="md" />}
+                >
+                  {stickerNote}
+                  <Link href={topicHref} className={sk.go}>
+                    {dx.nextSteps}
+                  </Link>
+                </SketchFinish>
+              )}
+            </div>
+          </div>
+        </CalmSketchLook>
+      </SketchPage>
+    );
+  }
+
+  return (
+    <KidsPage compact>
+      <div lang={htmlLang(learner.language)} className="contents">
+        <ActivityHeader
+          subject={topic?.subject.name}
+          subjectCode={view.topic.subject.code}
+          closeHref={topicHref}
+          closeLabel={m.kids.close}
+        />
+        {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+        <h1 className="text-brand-teal w-full text-left text-lg leading-snug font-extrabold">
+          {heading}
+          {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
+        </h1>
+        {card ?? (
+          <FinishCard
+            title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
+            lines={finishLines}
+            earnedLabel={m.kids.youEarned}
+            xpEarned={view.xpEarned}
+            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+          >
+            {stickerNote}
+            <Link href={topicHref} className={BTN_PRIMARY}>
+              {dx.nextSteps}
+            </Link>
+          </FinishCard>
+        )}
+      </div>
+    </KidsPage>
   );
 }
 
 export default function CheckupPage({ params }: PageProps<"/kids/checkup/[sessionId]">) {
+  // The frame (calm Sketchbook or the old one) is chosen per request, inside the stream.
   return (
-    <KidsPage compact>
-      <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <Checkup params={params} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+      <Checkup params={params} />
+    </Suspense>
   );
 }

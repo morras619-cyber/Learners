@@ -275,6 +275,41 @@ So question screens use the **calm** Sketchbook parts (`sk.calm`, `question`, `a
 
 Hubs and menus (home, subjects, topics) keep the full Sketchbook, with tilt and tap wiggle.
 
+### Teaching screens: lessons, check-ups and journeys (24 December 2026, for founder review)
+
+Founder brief (24 December 2026): the design must support teaching, not only change the look;
+room for pictures and interactive teaching; the child's buddy as a friendly teacher; no
+unintended clues in diagnostic or independent questions; supported and independent learning
+clearly told apart; approved teaching and evidence rules unchanged; phones, tablets and
+computers in both languages. The redesign changes **looks only**: no Educational Brain
+decision, evidence or marking rule was touched (the screens show what the server already
+decides).
+
+- **The buddy teaches.** In a lesson each step is a speech bubble from the child's own buddy
+  (`.teacher`, `.speech`). In check-up and journey questions the buddy sits beside the question
+  on the question note, calm (no animation, no mood change while answering).
+- **Pictures get the room.** A step's picture sits on its own squared board (`.board`). On a
+  phone it fills the width; on a computer (1024px and wider) words and picture sit side by side
+  (`.lessonWide`, 5:7), so the picture is never squeezed.
+- **Help and on-my-own are told apart by a tag** (`ModeTag`, `.tag`), with words and an icon,
+  never colour alone:
+  - _With help_ (bulb, dashed lavender border): worked example, hint, try-first.
+  - _On my own_ (pencil, solid border): the check-up, lesson check, questions alone, memory
+    check.
+  - _Extra practice_ (star, amber): extra practice, never evidence.
+    The tag words are the screen's existing approved wording; the mapping is in
+    `TONE` in `src/app/kids/journey/[sessionId]/page.tsx`. Note: a check-up step called "Practise
+    on my own" may still offer help after a wrong answer (existing rule); its tag follows its
+    own words.
+- **No clues.** Every answer note in a question looks exactly alike (same colour, border,
+  weight, size, shadow); nothing tilts or moves; "not sure" never shows right or wrong in an
+  on-my-own question. A browser test compares the computed style of every answer note.
+- **The end of a sitting** is one taped note: buddy, honest message, progress (never a mark),
+  XP, and one way on.
+
+Open for the founder: the three tag colours and icons, and whether the buddy should also appear
+in the "on my own" questions or stay only in lessons and help steps.
+
 ### Parent Centre: future visual direction (founder, 24 December 2026)
 
 > "Regarding the parent pages: do not apply the full Sketchbook design to them. The Parent

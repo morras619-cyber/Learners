@@ -18,6 +18,10 @@ export type QuestionLook = {
   input: string;
   question: string;
   questionText: string;
+  /** A teaching picture's board. */
+  board: string;
+  /** The child's own buddy beside the question (check-ups and journeys). */
+  teacher?: ReactNode;
 };
 
 const CALM: QuestionLook = {
@@ -29,6 +33,7 @@ const CALM: QuestionLook = {
   input: sk.answerInput,
   question: sk.question,
   questionText: sk.questionText,
+  board: sk.board,
 };
 
 const Look = createContext<QuestionLook | null>(null);
@@ -38,6 +43,12 @@ export function useQuestionLook() {
   return useContext(Look);
 }
 
-export function CalmSketchLook({ children }: { children: ReactNode }) {
-  return <Look.Provider value={CALM}>{children}</Look.Provider>;
+export function CalmSketchLook({
+  children,
+  teacher,
+}: {
+  children: ReactNode;
+  teacher?: ReactNode;
+}) {
+  return <Look.Provider value={teacher ? { ...CALM, teacher } : CALM}>{children}</Look.Provider>;
 }

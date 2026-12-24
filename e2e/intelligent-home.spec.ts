@@ -6,7 +6,8 @@
  * approved LE2 destinations (unbuilt ones say so honestly), no XP line, no clubhouse tile, and
  * the invitation opens the topic's own page. Switch off: the home is exactly as before.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = false) {
@@ -29,6 +30,49 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home/);
   return email;
+}
+
+/**
+ * No unintended clue in a question to answer on my own: every answer note looks exactly alike
+ * (colour, border, weight, size, shadow), nothing moves or tilts, and every target is big enough.
+ */
+async function expectNoClues(page: Page) {
+  const notes: Locator = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
+  const n = await notes.count();
+  if (n === 0) {
+    // A typed answer: the number keys alike instead.
+    const keys = page.getByTestId("number-pad").filter({ visible: true }).getByRole("button");
+    expect(await keys.count(), "an answer area to check").toBeGreaterThan(0);
+    return;
+  }
+  const looks = await notes.evaluateAll((els) =>
+    els.map((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        look: [
+          cs.backgroundColor,
+          cs.backgroundImage,
+          cs.borderColor,
+          cs.borderWidth,
+          cs.color,
+          cs.fontWeight,
+          cs.fontSize,
+          cs.boxShadow,
+          cs.opacity,
+          cs.textDecorationLine,
+        ].join("|"),
+        still: cs.transform === "none" && (cs.rotate === "none" || cs.rotate === "0deg"),
+        moving: cs.animationName !== "none",
+        height: el.getBoundingClientRect().height,
+      };
+    }),
+  );
+  expect(new Set(looks.map((l) => l.look)).size, "answer notes look alike").toBe(1);
+  for (const l of looks) {
+    expect(l.still, "no tilt").toBe(true);
+    expect(l.moving, "no animation").toBe(false);
+    expect(l.height).toBeGreaterThanOrEqual(48);
+  }
 }
 
 /** The Sketchbook home is the whole page: subjects open from the Learn & Practise note. */
@@ -237,6 +281,117 @@ test.describe("switch on", () => {
       expect(h).toBeLessThan(100);
     }
   });
+
+  test("teaching: the child's buddy teaches the lesson, then checks on my own carry no clues", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const email = await childAtHome(page, "sk3journey", "6");
+    execFileSync("npx", ["tsx", "e2e/seed-journey.ts", email, "Lindi"], { stdio: "inherit" });
+    await openSubject(page, /Mathematics/);
+    await page
+      .getByRole("link", { name: "COMMON FRACTIONS" })
+      .filter({ visible: true })
+      .first()
+      .click();
+    const cards = page.getByTestId("journey-cards").filter({ visible: true });
+    await cards.getByRole("button", { name: /Let's learn this/ }).click();
+    await expect(page).toHaveURL(/\/kids\/lesson\/.+\?journey=/);
+
+    // The lesson: the child's own buddy beside each step, the picture on a big board.
+    const step = page.getByTestId("lesson-step").filter({ visible: true });
+    await expect(step).toBeVisible();
+    const teacher = await step.evaluate((el) => {
+      const buddy = el.previousElementSibling;
+      return !!buddy && buddy.querySelector("img, svg") !== null;
+    });
+    expect(teacher, "the buddy explains the step").toBe(true);
+    for (const width of [390, 320, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(wide, `lesson ${width}px`).toBeLessThanOrEqual(width);
+    }
+    // Steps that have a picture: room for it, and beside the words on a computer.
+    let sawBoard = false;
+    for (let i = 0; i < 10; i++) {
+      const board = page.getByTestId("lesson-board").filter({ visible: true });
+      if (await board.count()) {
+        sawBoard = true;
+        await page.setViewportSize({ width: 390, height: 800 });
+        const phone = (await board.boundingBox())!;
+        expect(phone.width, "picture board fills the phone").toBeGreaterThanOrEqual(330);
+        await page.setViewportSize({ width: 1280, height: 800 });
+        const [b, w] = [(await board.boundingBox())!, (await step.boundingBox())!];
+        expect(b.x, "picture beside the words on a computer").toBeGreaterThan(w.x + w.width - 1);
+        expect(b.width).toBeGreaterThanOrEqual(480);
+        await page.setViewportSize({ width: 390, height: 800 });
+      }
+      const done = page.getByRole("button", { name: "I've got it!" });
+      if (await done.isVisible()) break;
+      await page.getByRole("button", { name: /^Next/ }).click();
+    }
+    test.info().annotations.push({ type: "lesson picture", description: String(sawBoard) });
+    const done = page.getByRole("button", { name: "I've got it!" });
+    expect((await done.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    await done.click();
+    await expect(page).toHaveURL(/\/kids\/journey\//);
+
+    // After the lesson: "on my own", and it looks it. No hint, no marks.
+    const mode = page.getByTestId("journey-mode").filter({ visible: true });
+    await expect(mode).toHaveText("Now try a few on your own, to show what you've learnt.");
+    await expect(mode).toHaveAttribute("data-tone", "alone");
+    await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);
+    await expectNoClues(page);
+    const finished = page.getByRole("link", { name: "Back to the topic" });
+    for (let i = 0; i < 6; i++) {
+      const notSure = page.getByRole("button", { name: "I'm not sure yet" });
+      await expect(notSure.or(finished)).toBeVisible();
+      if (await finished.isVisible()) break;
+      await notSure.click();
+      await expect(page.locator("[data-result=right], [data-result=wrong]")).toHaveCount(0);
+      await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+    }
+    await expect(finished).toBeVisible();
+    const h = (await finished.boundingBox())!.height;
+    expect(h).toBeGreaterThanOrEqual(48);
+    expect(h).toBeLessThan(100);
+    await finished.click();
+
+    // Extra practice is its own kind, never "on my own".
+    await page
+      .getByTestId("journey-cards")
+      .filter({ visible: true })
+      .getByRole("button", { name: "Practise more" })
+      .click();
+    await expect(mode).toHaveAttribute("data-tone", "extra");
+  });
+
+  for (const af of [false, true])
+    test(`a check-up: "on my own", identical answer notes, fits a 320px phone (${af ? "AF" : "EN"})`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await childAtHome(page, af ? "sk3dxaf" : "sk3dx", "6", af);
+      await openSubject(page, af ? /Wiskunde/ : /Mathematics/);
+      await page
+        .getByRole("link", { name: af ? /BREUKE/i : "COMMON FRACTIONS" })
+        .filter({ visible: true })
+        .first()
+        .click();
+      await page
+        .getByRole("button", { name: af ? "Begin die toets-jouself" : "Start the check-up" })
+        .click();
+      await expect(page).toHaveURL(/\/kids\/checkup\//);
+      const kind = page.getByTestId("step-kind").filter({ visible: true });
+      await expect(kind).toHaveAttribute("data-tone", "alone");
+      await expect(kind).toHaveAttribute("data-mode", "checkup");
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 700 });
+        const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(wide, `check-up ${width}px`).toBeLessThanOrEqual(width);
+        await expectNoClues(page);
+      }
+    });
 
   test("a class topic becomes the one invitation, opens that topic, and has an equal alternative", async ({
     page,

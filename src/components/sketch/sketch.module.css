@@ -649,3 +649,129 @@
     scale: 0.97;
   }
 }
+
+/* ---------------------------------------------------------------------------------------
+   Teaching screens: lessons, check-ups and teaching journeys (founder, 24 December 2026).
+   Calm like the question screens. The child's own buddy is the teacher, pictures get a
+   large board, and "with help" and "on my own" always look different.
+   --------------------------------------------------------------------------------------- */
+
+/* The buddy explains a step in a speech note beside it. */
+.teacher {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.teacher > :first-child {
+  flex: none;
+}
+
+.speech {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  border: 2px solid rgba(16, 91, 86, 0.2);
+  border-radius: 18px 22px 18px 6px;
+  background: #fff;
+  padding: 16px 18px;
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1b2540;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  box-shadow: 0 6px 16px rgba(16, 91, 86, 0.08);
+}
+
+/* The little tail pointing at the buddy. */
+.speech::before {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 2px solid rgba(16, 91, 86, 0.2);
+  border-left: 2px solid rgba(16, 91, 86, 0.2);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+/* A big plain board for a teaching picture or interactive model: room to see and touch. */
+.board {
+  width: 100%;
+  border: 2px solid rgba(16, 91, 86, 0.2);
+  border-radius: 12px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(16, 91, 86, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 91, 86, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: clamp(12px, 3vw, 24px);
+  overflow-x: auto;
+}
+
+/* A lesson step: stacked on phones and tablets; explanation beside a big picture on computers. */
+.lesson {
+  display: grid;
+  width: 100%;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .lessonWide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* What kind of step this is. "With help" (dashed lavender, a bulb) and "on my own"
+   (solid ink, a pencil) never look alike, so a child always knows which one it is. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 6px 12px 6px 10px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tag svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.tagHelp {
+  border: 2px dashed #8b80e8;
+  background: #efedfd;
+  color: #3d3480;
+}
+
+.tagAlone {
+  border: 2px solid var(--ink);
+  background: #e3f4ef;
+  color: var(--ink);
+}
+
+.tagExtra {
+  border: 2px solid #f2c14e;
+  background: #fff4d9;
+  color: #5c4300;
+}
+
+/* A worked example: help, so it is dashed lavender like the "with help" tag. */
+.example {
+  width: 100%;
+  border: 2px dashed #8b80e8;
+  border-radius: 12px;
+  background: #f6f4ff;
+  padding: 16px;
+  text-align: left;
+  color: #1b2540;
+}
