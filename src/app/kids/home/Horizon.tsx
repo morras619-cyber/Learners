@@ -151,12 +151,18 @@ export function Horizon({
     "/kids/study",
     "/kids/dress-up",
   ];
-  const item = (index: number, contents: ReactNode) => {
+  const item = (index: number, contents: ReactNode, isFirstTile = false) => {
     const href = links[index];
+    // A-PLN-2: the first destination tile is the target of "Something else" and "Choose"
+    // (never set with the switch off, and only on the tile, not the bottom menu).
+    const anchor = le2 && isFirstTile ? { id: "destinations" } : {};
     return href ? (
-      <a href={href}>{contents}</a>
+      <a href={href} {...anchor}>
+        {contents}
+      </a>
     ) : (
       <button
+        {...anchor}
         type="button"
         onClick={() => {
           setNotice(index);
@@ -167,6 +173,12 @@ export function Horizon({
       </button>
     );
   };
+  // A same-page jump does not move keyboard focus by itself, so move it to the first
+  // destination: a screen reader then announces a real choice.
+  const toDestinations = (href: string) =>
+    href === "#destinations"
+      ? () => requestAnimationFrame(() => document.getElementById("destinations")?.focus())
+      : undefined;
   const [face, blink] = Object.hasOwn(faces, avatar)
     ? faces[avatar as keyof typeof faces]
     : faces.rhino;
@@ -300,8 +312,8 @@ export function Horizon({
               >
                 <strong>{title}</strong>
                 <span>{mission}</span>
-                <p className={css.choices}>
-                  <a href={target} className={css.go}>
+                <p className={css.choices} data-board-choices>
+                  <a href={target} className={css.go} onClick={toDestinations(target)}>
                     <Image alt="" src={gold} sizes="60vw" fill />
                     <span>
                       {action} <span aria-hidden="true">→</span>
@@ -310,6 +322,7 @@ export function Horizon({
                   {target !== "#destinations" && (
                     <a
                       href="#destinations"
+                      onClick={toDestinations("#destinations")}
                       className={css.other}
                       aria-label={le2.somethingElse.name}
                     >
@@ -354,12 +367,7 @@ export function Horizon({
             const lines = labels[i].length * size * 0.56 > box.width * 0.9 ? 2 : 1;
             const label = lines * size * 1.05 + 8;
             return (
-              <div
-                key={destinations[i]}
-                style={{ ...box, fontSize: size }}
-                className={css.tile}
-                {...(le2 && i === 0 && { id: "destinations", tabIndex: -1 })}
-              >
+              <div key={destinations[i]} style={{ ...box, fontSize: size }} className={css.tile}>
                 {item(
                   i,
                   <>
@@ -372,6 +380,7 @@ export function Horizon({
                     />
                     <span>{labels[i]}</span>
                   </>,
+                  i === 0,
                 )}
               </div>
             );

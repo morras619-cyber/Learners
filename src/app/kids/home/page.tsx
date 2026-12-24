@@ -48,7 +48,7 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
-import { homeBoard } from "@/learning/planner/home";
+import { boardFor, homeBoard } from "@/learning/planner/home";
 
 export const metadata: Metadata = { title: "Your subjects - Wraggies" };
 
@@ -75,7 +75,8 @@ async function ChildHome() {
   const intelligent = getConfig().intelligentHome;
   const h = homeMessagesFor(learner.language);
   const t = m.kids;
-  const xp = await totalXp(getDb(), learner.id);
+  // The intelligent homepage shows no XP line (#60 roadmap), so it does not read it.
+  const xp = intelligent ? 0 : await totalXp(getDb(), learner.id);
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const { subjects, showsDraft } = await subjectsForGrade(getDb(), opts);
   const inClass = await classTopicsForLearner(getDb(), learner.id, opts);
@@ -122,11 +123,16 @@ async function ChildHome() {
         avatar={learner.avatarKey}
         greeting={t.hi(learner.nickname)}
         grade={t.grade(learner.gradeNumber)}
-        {...(intelligent
-          ? await homeBoard(getDb(), deviceId, learner, h, {
-              allowDraftContent: getConfig().allowDraftContent,
-            })
-          : missionBoard(mission, showMission, m, greeting(t)))}
+        {...(!intelligent
+          ? missionBoard(mission, showMission, m, greeting(t))
+          : // Founder decision 5 (#38 comment 8037029768): the parent's daily-mission setting
+            // also governs the board's invitation. Missions off (null) = the honest plain
+            // choice, never a suggestion the parent switched off.
+            mission === null
+            ? boardFor(null, null, h)
+            : await homeBoard(getDb(), deviceId, learner, h, {
+                allowDraftContent: getConfig().allowDraftContent,
+              }))}
         calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
         warning={showsDraft && m.prototype}
         pizzaShop={getConfig().pizzaShop}
@@ -163,21 +169,8 @@ async function ChildHome() {
             approval 24 December 2026): no prominent XP line. XP itself is unchanged. */}
         {!intelligent && <XpCard xp={xp} m={m} />}
 
-        {intelligent && showMission && (
-          <Link href="/kids/mission" className={cardClass("yellow")}>
-            <IconTile tone="yellow">
-              <StarIcon className="h-9 w-9" />
-            </IconTile>
-            <span className="flex-1">
-              {h.todaysAdventure}
-              <span className="block text-base font-semibold text-zinc-600">
-                {missionBoard(mission, showMission, m, "").mission}
-              </span>
-            </span>
-            <Chevron className="h-6 w-6 text-zinc-400" />
-          </Link>
-        )}
-
+        {/* Founder decision 5: one invitation only. No second "Today's adventure" card with
+            the switch on; the mission page itself stays reachable at /kids/mission. */}
         {study && (intelligent || !showMission) && (
           <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
             <IconTile tone="yellow">

@@ -7,13 +7,15 @@
  * the invitation opens the topic's own page. Switch off: the home is exactly as before.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
-async function childAtHome(page: Page, tag: string) {
-  await signUpConfirmedParent(page, uniqueEmail(tag));
+async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = false) {
+  const email = uniqueEmail(tag);
+  await signUpConfirmedParent(page, email);
   await page.getByRole("link", { name: "Add a child" }).click();
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
-  await page.getByLabel("Grade", { exact: true }).selectOption("6");
+  await page.getByLabel("Grade", { exact: true }).selectOption(grade);
+  if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
   await page.locator("label", { hasText: "Elephant" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");
@@ -23,9 +25,10 @@ async function childAtHome(page: Page, tag: string) {
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
   await expect(page).toHaveURL(/\/kids$/);
   await page.getByRole("link", { name: /Lindi/ }).click();
-  await expect(page.getByRole("heading", { name: "Hi Lindi!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^(Hi|Hallo) Lindi!$/ })).toBeVisible();
   for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home/);
+  return email;
 }
 
 test.describe("switch on", () => {
@@ -58,20 +61,108 @@ test.describe("switch on", () => {
     await expect(page.getByText("This part isn't ready yet.")).toBeVisible();
     await page.getByRole("button", { name: "Close" }).click();
 
-    // The board: either an invitation with "Something else", or the plain choice.
-    const other = home.getByRole("link", { name: "Something else: see all choices" });
-    if (await other.count()) {
-      await other.click();
-      await expect(page).toHaveURL(/#destinations$/);
-      const invite = home.locator('a[href^="/kids/topics/"]').first();
-      await invite.click();
-      await expect(page).toHaveURL(/\/kids\/topics\//);
-      await expect(page.getByRole("heading").first()).toBeVisible();
-    } else {
-      await home.getByRole("link", { name: "Choose" }).click();
-      await expect(page).toHaveURL(/#destinations$/);
-    }
+    // Founder decision 5: one invitation, no second "Today's adventure" card.
+    await expect(page.getByText("Today's adventure")).toHaveCount(0);
   });
+
+  test("a class topic becomes the one invitation, opens that topic, and has an equal alternative", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihomeclass", "4");
+    await page
+      .getByRole("link", { name: /Mathematics/ })
+      .first()
+      .click();
+    await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+    await expect(page).toHaveURL(/\/kids\/topics\//);
+    const topicPath = new URL(page.url()).pathname;
+    await page.getByRole("button", { name: /We're doing this in class/ }).click();
+    await expect(page.getByText("In class now")).toBeVisible();
+    await page.goto("/kids/home");
+    const home = page.getByRole("region", { name: "Home" });
+    const invite = home.locator(`a[href="${topicPath}"]`);
+    await expect(invite).toHaveCount(1);
+    await expect(home.getByText(/whole numbers: multiplication/i).first()).toBeVisible();
+    await expect(page.getByText("Today's adventure")).toHaveCount(0);
+    const other = home.getByRole("link", { name: "Something else: see all choices" });
+    await other.click();
+    await expect(page).toHaveURL(/#destinations$/);
+    await expect(page.locator("#destinations")).toBeFocused();
+    await invite.click();
+    await expect(page).toHaveURL(new RegExp(`${topicPath}$`));
+    await expect(page.getByRole("heading").first()).toBeVisible();
+  });
+
+  test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const email = await childAtHome(page, "ihomeoptout", "4");
+    await page
+      .getByRole("link", { name: /Mathematics/ })
+      .first()
+      .click();
+    await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+    await page.getByRole("button", { name: /We're doing this in class/ }).click();
+    await page.goto("/kids/home");
+    const home = page.getByRole("region", { name: "Home" });
+    await expect(home.locator('a[href^="/kids/topics/"]')).toHaveCount(1);
+
+    await logIn(page, email);
+    await page.getByRole("link", { name: /Lindi/ }).first().click();
+    await page.getByRole("button", { name: "Turn daily missions off" }).click();
+    await expect(page.getByRole("button", { name: "Turn daily missions on" })).toBeVisible();
+
+    // The child is still signed in on this device.
+    await page.goto("/kids/home");
+    await expect(home.locator('a[href^="/kids/topics/"]')).toHaveCount(0);
+    await expect(home.getByRole("link", { name: "Something else: see all choices" })).toHaveCount(
+      0,
+    );
+    await home.getByRole("link", { name: "Choose" }).click();
+    await expect(page).toHaveURL(/#destinations$/);
+    await expect(page.locator("#destinations")).toBeFocused();
+    // Direct routes stay: the class topic still opens from Learn & Practise.
+    await expect(page.getByText("Today's adventure")).toHaveCount(0);
+  });
+
+  for (const afrikaans of [false, true])
+    test(`board buttons are at least 48px and stay on the board (${afrikaans ? "AF" : "EN"})`, async ({
+      page,
+    }) => {
+      test.setTimeout(90_000);
+      await childAtHome(page, afrikaans ? "ihomeaf" : "ihomeen", "4", afrikaans);
+      await page
+        .getByRole("link", { name: /Mathematics|Wiskunde/ })
+        .first()
+        .click();
+      const href = await page.locator('a[href^="/kids/topics/"]').first().getAttribute("href");
+      await page.goto(href!);
+      await page
+        .getByRole("button", { name: /We're doing this in class|Ons doen dit in die klas/ })
+        .click();
+      for (const [width, height] of [
+        [390, 844],
+        [320, 568],
+        [568, 320],
+      ]) {
+        await page.setViewportSize({ width, height });
+        await page.goto("/kids/home");
+        const choices = page.locator("[data-board-choices] > a");
+        await expect(choices).toHaveCount(2);
+        const board = (await page.locator("[data-board-choices]").boundingBox())!;
+        for (const a of await choices.all()) {
+          const box = (await a.boundingBox())!;
+          expect(box.height, `${width}x${height}`).toBeGreaterThanOrEqual(48);
+          expect(box.width, `${width}x${height}`).toBeGreaterThanOrEqual(48);
+          expect(box.x).toBeGreaterThanOrEqual(board.x - 1);
+          expect(box.x + box.width).toBeLessThanOrEqual(board.x + board.width + 1);
+          // The words fit inside their button (no clipped text).
+          const fits = await a.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+          expect(fits, `${width}x${height} text fits`).toBe(true);
+        }
+      }
+    });
 
   test("My Calendar opens the child's calendar", async ({ page }) => {
     await childAtHome(page, "ihomecal");

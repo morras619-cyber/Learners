@@ -3,7 +3,8 @@
 Status: **built behind an off switch, not yet independently verified or approved.**
 Switch: `INTELLIGENT_HOME` (read through `getConfig().intelligentHome`). It is off by default
 everywhere, and the server refuses to start in production with it on. With it off, the child's
-home is unchanged.
+home renders exactly as before. That rests on reading the code (every change is behind the
+switch) and on one browser test of the existing labels and XP line; there is no pixel comparison.
 
 Scope (founder, 24 December 2026, following ChatGPT on #38, comment 8035585317): a functional
 homepage first, from the approved LE2 specification and the existing approved assets: the
@@ -51,10 +52,16 @@ works today was removed:
 
 - **Clubhouse** (`/kids/dress-up`): the page is kept and reachable. The new home simply has no
   tile for it (retirement item; My Progress replaces it once My Progress really works).
-- **Today's adventure** (the old daily mission): when the parent has it switched on, a small
-  card on the new home still links to `/kids/mission`, so the parent's choice is respected. The
-  old mission and its separate recommendation logic are retired only after the planner has been
-  verified as its successor (retirement item; it is not retired here).
+- **Today's adventure** (the old daily mission). Founder decision 5 (24 December 2026, #38
+  comment 8037029768): with the switch on there is **one** invitation, the board's. There is no
+  second "Today's adventure" card. The parent's daily-mission setting still governs: with
+  missions **off**, the board shows the plain choice ("Choose") and no suggestion, so the
+  parent's opt-out is never silently overridden. With missions on, the board shows the planner's
+  invitation, or the plain choice when nothing fits. The mission page itself (`/kids/mission`),
+  its history and the parent's mission page are kept. The old mission logic stays until its
+  successor is verified (retirement item; it is not retired here).
+- **Hero list**: with the switch on, the board's invitation replaces the old "next step" hero,
+  so the "more next steps" list shows every step instead of skipping the first.
 - **Study plan**: its card shows on the new home whatever the mission setting is.
 
 ## Phone
@@ -74,14 +81,30 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
 - `src/learning/planner/home.test.ts` checks every purpose and situation in EN and AF; that the
   targets are only a topic page or `#destinations`; that no internal values or difficulty words
   appear; that EN and AF have the same keys; and the six approved names.
-- `src/learning/planner/home.db.test.ts` checks a real board; that another family's phone never
-  reads the child (plain board); that an unknown phone gets the plain board; that the board
-  writes nothing; and the query count.
+- `src/learning/planner/home.db.test.ts`, with fixed made-up fixtures:
+  - a marked class topic becomes the invitation, opening exactly `/kids/topics/<that id>` and
+    naming the topic;
+  - with drafts off (the production setting) a draft topic is never invited;
+  - a topic from another grade is never invited, even when written straight to the table;
+  - a new child's board opens only a topic that child may see, or gives the plain choice;
+  - another family's phone never reads the child, and an unknown phone gets the plain board;
+  - the board makes no create, update, delete, raw-write or transaction call, also when the
+    Brain is consulted for a real invitation;
+  - the query count.
 - `src/lib/config.test.ts` checks that the switch is off by default and refused in production.
 - `e2e/intelligent-home.spec.ts`, against a third test server with the switch on (port 3102),
-  checks the six destinations, that there is no XP and no clubhouse, the unready notice,
-  "Something else" and the invitation, and My Calendar. Against the default server it checks
-  that the home is unchanged.
+  checks:
+  - the six destinations, no XP, no clubhouse, no "Today's adventure", the unready notice;
+  - a fresh child with nothing to suggest gets "Choose" (no "Something else"), which moves
+    focus to the first destination;
+  - a class topic the child marks becomes the one invitation, opens that topic's page, and has
+    an equal "Something else" that moves focus to the destinations;
+  - a parent who turns daily missions off gets no invitation;
+  - the two board buttons are at least 48 by 48 pixels, stay on the board and do not clip their
+    words, at 390x844, 320x568 and 568x320, in English and Afrikaans;
+  - My Calendar.
+
+  Against the default server it checks the existing labels and the XP line.
 
 ## Open items (not decided here)
 
@@ -96,13 +119,30 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
   - the arrow is hidden from screen readers.
     This is AI-checked only. **All of the Afrikaans needs a first-language reviewer, and the
     Foundation Phase reading load needs a teacher.**
-- **For the founder:** the "Wraggies World" apostrophe ("Wraggies' World"?). Whether Grades 1-3
-  should see an "Exam Centre" tile.
+- **Decided by the founder (24 December 2026, #38 comment 8037029768):**
+  - "Wraggies World" has no apostrophe (as in LE2/LE7). The Afrikaans label awaits the
+    language review.
+  - Exam Centre stays one of the six destinations for Grades 1-3. Its future page must offer
+    only age-appropriate, low-pressure revision and approved eligible activities within the
+    real CAPS assessment scope (LE4). Until it exists the tile says honestly that it is not
+    ready.
+  - One invitation only (see "Today's adventure" above).
+  - The old 17 December layout stash is left untouched: not published, not deleted.
+  - The payload guard (approved): the existing build check `scripts/build/check-trace-size.mjs`
+    now also refuses a build when the committed or the staged copy of
+    `mobile/pizzaShopPreviewPayload.json` is not the small placeholder. It never reads the
+    working file, which a build legitimately fills. No new workflow; Pizza Shop is unchanged.
+- **Two separate cards remain for review:** the study-plan card shows beside the board when the
+  parent has a study plan. That is the parent's own plan, not a second recommendation, but
+  reviewers may judge otherwise.
+- **The My Progress tile reuses the clubhouse picture** until Astra supplies its own.
+- **71 database calls** for the board (see above): there is no agreed latency budget yet.
 - **An Afrikaans child can see an English topic name** when no Afrikaans name exists (the
   existing `browse.ts` fallback). Open question: what should the board show then?
 - **The board has no "Read to me" yet** for weak readers (Foundation Phase).
 - **The My Calendar tile duplicates the calendar strip** (NAV-02). Astra will settle the layout.
-- **In a short landscape window the board hides its second line.** Astra will settle the layout.
+- **Layout in a short landscape window** is now covered by the bounding-box test above.
+  Astra will settle the final layout.
 - **A My Progress page and icon** are needed (LE2.05).
 - **An Exam Centre list page** is needed (LE4).
 - **Phone parity** (see above).

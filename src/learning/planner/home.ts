@@ -78,8 +78,9 @@ export async function homeBoard(
   opts: { allowDraftContent: boolean; now?: Date },
 ): Promise<Board> {
   try {
-    const device = await db.familyDevice.findUnique({
-      where: { id: deviceId },
+    // Defence in depth: requireChild already turns away an unlinked phone.
+    const device = await db.familyDevice.findFirst({
+      where: { id: deviceId, revokedAt: null },
       select: { userId: true },
     });
     if (!device) return boardFor(null, null, m);
