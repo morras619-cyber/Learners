@@ -8,7 +8,7 @@
  *
  * Clip ids (correction for #63, 24 December 2026): a clip belongs to one language and one exact
  * text, so different words never share a recording. The id is the same scheme as the teaching
- * audio manifest (review/teaching/audio-manifest.cjs): `<language>-<first 16 hex of SHA-256 of
+ * audio manifest (the maintainer-only audio manifest builder, see docs/standards/read-aloud-audio.md): `<language>-<first 16 hex of SHA-256 of
  * "<language>\n<text>">`, worked out at build time by `clipIdFor()` in read-aloud-ids.ts. This
  * file runs in the child's browser, so it never hashes: it looks a recording up by its exact text.
  */

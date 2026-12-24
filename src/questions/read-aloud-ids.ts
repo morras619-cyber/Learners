@@ -1,6 +1,6 @@
 /**
  * Build-time clip ids for "Read to me" (server and scripts only: uses node:crypto). Same scheme
- * as the teaching audio manifest (review/teaching/audio-manifest.cjs), so one sentence in one
+ * as the teaching audio manifest (the maintainer-only audio manifest builder, see docs/standards/read-aloud-audio.md), so one sentence in one
  * language has one recording across questions and teaching, and different words never share one.
  */
 import { createHash } from "node:crypto";
