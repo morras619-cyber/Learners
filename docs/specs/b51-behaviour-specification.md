@@ -1,7 +1,13 @@
 # #51 behaviour specification: rest, intervention choice and calling in a grown-up (A-B51-1)
 
-**Draft, revision 5, 24 December 2026. For ChatGPT's independent review and the founder's
-approval.**
+**Draft, revision 6.2, 24 December 2026. For ChatGPT's independent review and the founder's
+approval.** Revision 6 adds section 0, the founder's direction of 24 December 2026: Wraggies does
+the teaching, and parental help is the exception. Sections 1-6 are revision 5, unchanged except
+where section 0 says it replaces something, and those replacements wait for approval.
+Revision 6.1 fixes the independent review of revision 6 (assessment specialist, AI-checked: FAIL
+on 3 blocking and 6 should-fix findings, all addressed below; see "Review of revision 6" at the
+end of section 0). In section 0, "spec Q" numbers are this spec's open questions and "OQ"
+numbers are rows of `docs/open-questions.md`.
 
 - **Nothing here is built, switched on or changed.**
 - v4.3 stays the default. v4.4 and v4.5 stay off and are refused in production (FD-0069).
@@ -59,6 +65,343 @@ approval.**
 - A-B51-3: a bounded correction.
 - A-B51-4: independent re-verification.
 - A-B51-5: a separate founder decision on activation.
+
+## 0. Wraggies does the teaching; parental help is the exception (revision 6)
+
+**Sources:**
+
+- The founder's directive of 24 December 2026, "Wraggies must reduce the educational burden on
+  parents".
+- ChatGPT's operational reading and acceptance cases on issue #51 (comment 8027002290), which
+  the founder approved at the product-goal level.
+- `docs/learners-philosophy.md`.
+
+The founder's two sentences that govern this section:
+
+> "When a child struggles, Wraggies must actively attempt to find a solution rather than simply
+> transferring the responsibility to the parent."
+
+> "We must distinguish between stopping ineffective, repetitive teaching and stopping educational
+> support altogether."
+
+**Status:**
+
+- This section proposes behaviour. Nothing in it is built.
+- **Every existing safeguard and regression test stays in force** until its approved
+  replacement is implemented and verified (founder, 24 December 2026). This includes blocker 6
+  (the 14-day rest) and its failing evidence.
+- No new number is set. Where a behaviour needs one, section 0.6 lists it as an open question.
+- Existing approved numbers are reused only where their meaning carries over, and each is named.
+
+### 0.1 Principles (what changes in the Brain's stance)
+
+1. **Wraggies owns the teaching.** None of these, on its own, is a reason to ask a parent to
+   teach:
+   - a wrong answer;
+   - an unsuccessful practice;
+   - a failed explanation;
+   - elapsed time;
+   - reaching the end of a fixed cycle.
+2. **When teaching does not work, investigate before deciding.** The Brain records the likely
+   cause (0.3), with the evidence for it. It then picks a response that fits that cause.
+3. **Stop the thing that is not working, not all support.**
+   - What stops: the same method repeated without progress, pressure on a bad day, and false
+     mastery.
+   - What continues: a genuinely different approved method, and a voluntary, low-pressure way
+     back in.
+4. **A different method is a different (basis, focus) pair** (section 2). It is never just a new
+   picture or a new diagnosis label.
+5. **Honest limits.**
+   - When Wraggies has no suitable approved teaching for the cause, it says so.
+   - It never claims teaching was given when none was (B6, FD-0070.4).
+6. **Parents are kept informed, and asked to act only by exception (0.5).**
+   - Asking for help is not delayed just to keep referral numbers low.
+   - Missed referrals are tested as well as unnecessary ones (0.7).
+7. **Independent evidence is unchanged.**
+   - The `independence.ts` rule, `verify`, the 7- and 21-day memory checks, marking and mastery
+     stay as they are.
+   - Guided success guides the teaching. It is never "can do it alone".
+
+### 0.2 The restrictive rules: what each becomes
+
+Each row keeps the safeguard's purpose. The mechanism changes only where the purpose can be met
+without denying help. Every proposed change needs approval and stays inactive until A-B51-3
+builds it and A-B51-4 verifies it.
+
+| Today (code)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Purpose kept                                                               | Proposed behaviour                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Reuses                                                                                                                                                                                                                | Gap                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Extra practice is 3 questions** (`ENGINE_RULES.extraPractice.questions`, decision D). Never evidence.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Short, low-pressure practice.                                              | 3 stays the size of **one block**, not a cap. After a productive block, the child may choose another one. **What counts as "productive" has no source yet** (spec Q20): `EARLY_HELP`'s "unsuccessful" deliberately leaves out extra-practice sittings, so it is not reused. After a block with nothing right, B2 applies first: no further block on that skill until B2's condition is met. After any other unproductive block, the next block is not more of the same: it gives **more help** (extra practice's existing help after a wrong try, or a different method or topic, 0.4). Until spec Q15 is answered, an unproductive block also **ends practice for the rest of that day, on every skill** (the frustration safeguard at child level). The child can always stop. Extra practice is still never evidence.                                                                                                                                                                                                                                                                                        | Extra practice's own help after a wrong try (decision D); B2.                                                                                                                                                         | The sitting cannot offer "another block" yet (G4). The productive-block rule (spec Q20). How many blocks a day (spec Q15).                                                                           |
+| **One practice a day** (`practiceToday`'s `doneToday`, row 7).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | No grinding, no repetition on a bad day.                                   | The daily cap on **practice** becomes "**no more of an unproductive method**": the child may practise again the same day while practice stays productive (row 1). **This amends B2's first rule and the wording of blocker 2** ("one practice a day"), and only with approval. B2's other rules (the stop after nothing right, lifted only by an independent right answer on that skill) and B3 stay exactly as specified. Teaching sittings follow the engine's own schedule, unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | B2 and B3.                                                                                                                                                                                                            | Row 7 and the blocker 2 wording change only with approval. Its run-wide bad-day limit stays (spec Q6). New test: the number of unproductive blocks in a row in one day (at most one until spec Q15). |
+| **14-day rest after a referral, on all teaching for the skill** (`RULES.rounds.pauseDays`, `grownUpPause`, B4).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | No restart of the cycle that failed, and no pressure.                      | The rest applies to **the referred (basis, focus) pair** for 14 days (the existing number), and to that pair's automatic restart afterwards (B5, row 9 replacement). **Every route that starts a sitting must check it: journey sittings and practice (the practice branch of `tutor.ts` and `startExtraPractice` in `sitting.ts`).** Today the practice route never reads `grownUpPause`, and that is the cause of blocker 6. During those days: (a) the child may take the optional reassessment (B5 point 4) when they choose. It is a child-chosen, low-pressure way back in, never pushed. (b) A different method may start only after an investigation (0.3) and B6's evidence conditions, never by resuming a journey that was open at the referral (B5). (c) A voluntary break is always available, and other topics continue. Memory checks follow the founder's answer to OQ 323. **(a) and (b) amend B4, B5 point 4 ("after the rest") and the row 9 replacement ("no teaching sitting during the rest"). The amended wording is in 0.2a. Without approval, (a) and (b) are dropped and B4 stands.** | B4 and B5 (reassessment, `independent` or `retest` sessions); B6; the decision log.                                                                                                                                   | Needs the founder's approval because it changes B4. Blocker 6 stays a blocker until then (spec Q14). G6: the per-pair rest, checked on every route.                                                  |
+| **Fixed cycles** (`RULES.rounds`: go back after 2, pause after 3; v4.3: explanation A twice, then B, `policy.ts`; v4.4: A, then B, then a step back, then pause and tell the parent).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Something different is tried, and the same thing is not repeated for ever. | After an unsuccessful cycle, the **next method is chosen by the cause found** (0.3), not by its place in a fixed order. The same pair is never repeated. Pausing is not a step in the sequence: it happens only when 0.5's conditions hold.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | The A and B explanations; B1's earlier-skill check (`RULES.earlier`, the tutor's look-back check-up); early help's "another way" scene (`changeExplanationAfter`); the v4.4 reteach policy (inactive) as a reference. | The cause-to-method choice does not exist yet (0.4, gap G1). Approved alternative content is thin (G2).                                                                                              |
+| **Automatic parental referral.** v4.3 has four routes (`policy.ts`): **(i)** from practice day 12 (`progress.earliestDay`), when the child cannot manage even with hints or the checks alone stay flat; **(ii)** at the end of the teaching window (`window`, 21 practice days), "no clear progress". Reaching the six-week cap (`calendarCapDays`) is **not** a referral: it gives "insufficient recent evidence" (an approved rule, `rules.ts`); **(iii)** question 107, still not remembered after revision and support (founder decision); **(iv)** v4.4 only (off): "pause and tell the parent" after A, B and the step back. There is also `RULES.rounds.pauseAfter`, and the heads-up after 5 unsuccessful sittings on 2 days. | Real difficulties are not hidden from adults, and help comes in time.      | **(i)** becomes a **mandatory review point**: the Brain must record causes (0.3) and a chosen response. It refers only under R3 (0.5). **(ii) is kept**, and under G1 its window is counted **from the first teaching cycle on the skill, never restarted for a new pair** (today `teachDaily` starts a new window with every re-teach, `policy.ts`). Only then is it an upper limit that an untried method cannot postpone. This counting is a founder decision (spec Q21). The six-week cap stays "insufficient recent evidence", never a referral. **(iii) is kept unchanged** (an approved founder decision; changed only if the founder decides). **(iv)** is replaced by R1 for v4.4 and v4.5. The heads-up (B7) becomes the **parent update** (0.5). It says no action is needed only when no request condition holds.                                                                                                                                                                                                                                                                                   | B11's decision log; B7; early help's heads-up and its withdrawal rule; the parent wording module.                                                                                                                     | The referral conditions (0.5) and the update wording. A missed-referral test defined independently of R1-R3 (0.7).                                                                                   |
+
+### 0.2a Amended wording, if the founder approves 0.2 row 3
+
+These replace the current text only on approval. Until then the current text and its tests stand.
+
+- **B4 rule:** "From the referral until 14 days later, no sitting of any kind uses the referred
+  (basis, focus) pair, on any route (journey, practice or lesson). Other pairs on the skill may
+  start only as in B5 (b), and never by resuming a journey that was open at the referral."
+- **B5 point 4:** "offered after the rest" becomes "available from the referral, at the child's
+  choice, and offered (never pushed) after the rest".
+- **Row 9 replacement, first two "still forbidden" items:** "any sitting using the referred pair
+  during the rest", and "any teaching sitting on the skill before a reassessment outcome of
+  'still not shown', or an investigation (0.3) that records a cause a different pair addresses".
+- **New test (blocker 6 witness):** Lerato-B's second FR6-ADDSUB journey, open at her referral,
+  gets no journey sitting and **no practice** during the 14 days, in every scenario.
+
+### 0.3 Investigating why teaching did not work (extends B11)
+
+At every review point, the decision log records each cause that the evidence supports, and the
+evidence ids behind it. A review point is: the end of an unsuccessful cycle; the day-12 point;
+before any referral.
+
+B11's list grows to:
+
+| Cause                                 | Evidence that supports it (existing rules only)                    | Response it allows                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| The same method tried again and again | the cycle history: repeated pair, explanations used                | a different pair (B6)                                                                                  |
+| A possibly wrong diagnosis            | B9                                                                 | re-assess; no teaching on the old mix-up                                                               |
+| A missing earlier skill               | B1's check alone on the earlier skill (`RULES.earlier`)            | teach the earlier skill first, then reassess the main skill                                            |
+| A competing mix-up                    | a second "likely" mix-up on the same skill (`RULES.misconception`) | teach the one the evidence ranks first; never two at once                                              |
+| Success with help but not alone       | `independence.ts`: right answers with support, few right alone     | fade help (lighter rung) and give an independent check; never mastery                                  |
+| A language or instruction barrier     | **none today** (G3)                                                | recorded only as a hypothesis in the decision log; **never shown to a parent**                         |
+| An unsuitable representation          | **none today** (G3)                                                | recorded only as a hypothesis, unless the next method uses another representation **and** another pair |
+| Not enough evidence yet               | too few answers or days by the existing rules                      | gather more evidence; no conclusion                                                                    |
+| No approved teaching for this cause   | the content lookup (B6's "not available")                          | the honest-limit path (0.5)                                                                            |
+
+Rules:
+
+- A hypothesis is never reported as a finding.
+- A cause with no evidence id is not recorded.
+- "A language barrier" or "an unsuitable representation" may be written only as a hypothesis
+  in the decision log until an approved probe exists (G3). It never appears in parent wording:
+  a reading or language judgement is sensitive (`presentation-profiles.ts`: "never shown to a
+  parent as a reading judgement"). At most, update item 3 names the action, for example "trying
+  simpler wording".
+- Two or more causes may be recorded together.
+- The response is chosen from the strongest cause the evidence supports. Each review point gets
+  a decision log entry. That needs no new session kind and no second evidence system.
+
+### 0.4 Teaching mechanisms: reused, and the real gaps
+
+**Already built (reused, not rebuilt):**
+
+| Mechanism the founder named            | Existing                                                                                                                                         | Live in v4.3?                                                                                                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reconsider the diagnosis               | B9; `src/diagnosis/evidence.ts` (grown out); the check-up                                                                                        | partly: grown-out exists; "no longer shown" is open question 13                                                                                                     |
+| Find missing foundations               | the tutor's look-back check-up; `RULES.earlier`; v4.4's step back                                                                                | look-back yes; step back is v4.4 only (off)                                                                                                                         |
+| Simplify the explanation / another way | lesson explanations A and B; early help's "another way" scene; the MTL lessons                                                                   | yes: v4.3 teaches A twice, then B; the scene is live                                                                                                                |
+| Smaller steps                          | the MTL lesson steps; the help ladder rungs                                                                                                      | ladder yes; dedicated "smaller steps" lessons: G2                                                                                                                   |
+| Another method or representation       | the MTL lessons and TeachingScene; `presentation-profiles.ts`; the MIF3 strategy library                                                         | scenes yes. `presentation-profiles.ts` is not read by the app yet. The strategy library depends on frozen MIF2 r2, so **it is not used to choose for a real child** |
+| Language and terminology               | Read to me (prompts only, no clips recorded); the KABV word list; the grade reading defaults                                                     | no probe: G3                                                                                                                                                        |
+| Guided practice, then less help        | the help ladder (higher rungs mean less help); `practice.lowestRung`; `perSessionLightest`; `intervention-record.ts` (modes, withdrawal of help) | ladder yes. `intervention-record.ts` is rules only: the app does not read it and no record exists yet                                                               |
+| Check independent understanding        | `independence.ts`; `verify` (5+ fresh, 2+ days, 2+ kinds); the memory checks; v4.4's transfer check                                              | yes (transfer check v4.4)                                                                                                                                           |
+
+**Real gaps. Each is built only after approval, as part of A-B51-3:**
+
+- **G1. Choosing the next method by cause.**
+  - A pure function: (causes, the pairs already used, available approved content) gives the next
+    method, or "not available".
+  - It lives in the engine policy, beside B6.
+  - It has no new numbers.
+- **G2. Approved alternative teaching.**
+  - Most alternatives are drafts. With drafts off, many skills have one method only.
+  - That is a content gap, not an engine gap. It is reported per skill, as "not available", and
+    never hidden.
+  - This is where honest limits will mostly come from at first.
+- **G3. Probes for language and representation.**
+  - There is no approved way yet to tell "doesn't understand the words" from "doesn't understand
+    the idea". An example would be the same item with simpler wording, or read aloud.
+  - Until one exists, these causes are hypotheses only.
+  - Building probes is content work, outside this revision (open question 17).
+- **G4. Practice blocks** (0.2, row 1): "another block?" in the sitting.
+- **G5. The parent update** (0.5): its fields, its words (EN and AF), and the no-action default.
+- **Rows 1 and 2 stay inactive until spec Q20 defines "productive".** Until then the
+  one-practice-a-day rule (row 7) stands.
+- **G6. Per-pair rest** in `grownUpPause`, checked by every route that starts a sitting, practice
+  included (0.2, row 3).
+- **G7. A voluntary stop.** The child can end any sitting at any time.
+  - Answers already given stay as recorded, marked by the existing rules.
+  - The stop itself changes nothing: levels, evidence, XP, notes and what is offered next stay
+    the same.
+- **G8. Meaningful participation** (ChatGPT). Every guided step asks the child to act, not only
+  to watch: tap, build, choose, or choose an explanation (never free
+  text: children have no free-text fields). This reuses the TeachingScene actions and the help
+  ladder; a step with nothing for the child to do is reported in review.
+
+### 0.5 Parent updates, and the rare request for help
+
+**The parent update** replaces the heads-up's role as the main message. It appears on the
+parent's learning page only: no email or push (that would be a new service). It says, in plain
+words:
+
+1. what the child is learning;
+2. where the child finds it hard (findings only, never hypotheses as fact);
+3. what Wraggies is doing to help (the method chosen at the last review point, or "we are
+   gathering more evidence");
+4. whether the child's work **alone** has changed since the first guided session. This is what
+   the existing measure (`RULES.change`) compares; it does not measure the latest method. Or
+   "too early to tell";
+5. **"Nothing for you to do."** This is shown only when no request condition holds. It is never
+   shown while R1, R2, R3 or route (ii) or (iii) applies: no false reassurance.
+
+It never names a frozen or draft diagnosis. Its wording goes through the language and
+parent-experience reviews first.
+
+**A request for human help** (the formal referral) happens only when one of these holds, each
+recorded with evidence (0.3):
+
+- **(R1) Exhausted.** No approved method is left for the cause found. Every eligible pair has
+  been tried, each with a reassessment, and there is still no independent progress. Wraggies
+  says this honestly.
+- **(R2) Beyond Wraggies.** The evidence points to a need Wraggies cannot meet safely. **R2 stays
+  inactive** until spec Q18 is answered. After that, each R2 case needs evidence ids, like every
+  other cause.
+- **The existing window-end route (ii) and question 107 (iii)** stay as they are (0.2, row 5).
+  They are the upper limit: an untried method never postpones them.
+- **(R3) Persistent difficulty under the existing day-12 trigger (i), after investigation.**
+  - Day 12 is reached without enough progress (the existing rule).
+  - The review point found no cause that a different available method could address.
+  - This keeps help timely: it **must not** be postponed just because more of the same is
+    available.
+
+**Every request:**
+
+- says what Wraggies tried and found;
+- asks for one specific, manageable thing (for example, "a short chat with the teacher about
+  adding fractions");
+- never asks the parent to teach the lesson;
+- never blocks the child's other learning;
+- never waits for the parent's reply (B5 point 6);
+- is preceded, on an earlier day, by its own update showing the difficulty (update item 2), as
+  B7 requires. An update that only says "nothing for you to do" does not count;
+- is not repeated as a nag.
+
+B5 point 3's reminder ("invites the parent to look at the skill with the child") conflicts with
+"never asks the parent to teach". It is reconciled under spec Q2: recommendation, it becomes an
+update (items 1-5), with the request only if a condition holds.
+
+### 0.6 Open questions added by revision 6 (founder and ChatGPT)
+
+14. **(spec Q14) Blocker 6 and the per-pair rest.**
+    - Under 0.2 row 3, practice on the same skill from a different pair during the 14 days could
+      become allowed. Lerato-B's other open FR6-ADDSUB journey is one example.
+    - Rev 5 B5 closes journeys that were open at the referral.
+    - Recommendation:
+      - keep that closing rule;
+      - let a different pair start during the 14 days only through 0.3 and B6, never by
+        resuming a journey that was open before;
+      - blocker 6 stays until this is approved and verified.
+15. **(spec Q15) Practice blocks a day.**
+    - Is a daily limit on blocks needed, beyond productivity and the bad-day stop?
+    - Recommendation: no fixed number now. Measure it in the regression personas, and ask #52
+      for evidence before setting one.
+16. **(spec Q16) Day 12 as a review point (R3).**
+    - Is the existing 12-day trigger the right moment for the mandatory review?
+    - Recommendation: yes for this correction. FD-0070.5 ("about 17 days is too long") stays open
+      for #52.
+17. **(spec Q17) Language and representation probes (G3).** Should a small approved probe set be authored?
+    For example, the same item with simpler wording, in Grades 4-7 maths first. Content work;
+    founder decision.
+18. **(spec Q18) R2's list.** Which needs count as "beyond Wraggies"? For example: wellbeing signs, a
+    suspected reading or learning difficulty, or long absence. This needs care with children's
+    privacy and with wording. Founder decision, with ChatGPT and a lawyer where it touches
+    sensitive information.
+19. **(spec Q19) Where it is built.** The same as spec Q7. Recommendation: behind a new off switch,
+    so v4.3 stays exactly as approved until A-B51-5.
+20. **(spec Q20) What is a "productive" practice block?** No existing rule covers extra practice.
+    Candidates use existing counts only, for example "at least half right at the first try, out
+    of 2 or more answers". Founder decision, with #52.
+21. **(spec Q21) The upper limit when methods remain.** Route (ii), the window end, stays the
+    limit for this correction. **Founder decision:** under G1, is the 21-practice-day window
+    counted from the first cycle on the skill (recommended, so new methods cannot postpone help
+    indefinitely), or restarted per pair as `teachDaily` does today? Trade-off: counting from
+    the first cycle can give a pair started late in the window only a few days before route (ii)
+    refers. That is a referral before the new method was fairly tried, and the measures do not
+    count it as unnecessary. No number is set for this; it goes to #52. If the founder chooses
+    "restart per pair", AC8b and the missed-referral measure must be redefined before A-B51-2. Whether help should come earlier when several delivered pairs
+    show no independent progress joins FD-0070.5 ("about 17 days is too long") for #52.
+
+### 0.7 Acceptance cases added by revision 6 (ChatGPT, #51 comment 8027002290)
+
+Each case is a synthetic regression persona, run in every scenario of the standard: 3 seeds × 2
+tie orders, drafts off and on. Each must **observe** its behaviour. A case that cannot be
+reached is reported as "not observable", never as a pass.
+
+| #    | Case                                                                 | Observed when                                                                                                                                                                    |
+| ---- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1  | A genuinely different approved method helps, with no parent involved | after the second pair, "can do it alone" is reached by the full `verify` standard (5+ fresh answers, 2+ days, 2+ kinds), and no referral or request happens                      |
+| AC2  | An earlier-skill gap is taught, then the main skill is reassessed    | B1's order, then an independent main-skill check                                                                                                                                 |
+| AC3  | A repeated failure leads to reconsideration, not repetition          | a review point is logged with causes, and the next pair is the one G1 chooses from the logged cause (not just any different pair)                                                |
+| AC4  | Success with help leads to less help and a check, not mastery        | a lighter rung, then an independent check; no milestone from supported answers                                                                                                   |
+| AC5  | Unclear evidence leads to investigation                              | "not enough evidence yet" is recorded, more evidence is gathered, and nothing is concluded                                                                                       |
+| AC6  | No method available gives an honest limit                            | "not available" is recorded, there is no teaching session row and no parent claim for the unavailable method, and the update names what is missing                               |
+| AC7  | The child can stop or rest, and use other topics                     | a voluntary stop (G7) mid-sitting keeps the answers given, changes no levels, evidence, XP or notes, and other topics are offered                                                |
+| AC8  | Human help is still requested when it is needed                      | an R1 or R3 persona is referred in every scenario                                                                                                                                |
+| AC8b | Untried methods never postpone help for ever                         | a persona with several untried pairs and no independent progress is referred by route (ii) by the end of the window counted from its first cycle on the skill, in every scenario |
+| AC8c | A child who stops coming back is not referred                        | a persona that reaches the six-week cap gets "insufficient recent evidence" and no referral or request                                                                           |
+| AC9  | No false reassurance                                                 | "Nothing for you to do" never appears while R1, R2, R3, (ii) or (iii) holds                                                                                                      |
+| AC10 | The child takes part                                                 | every guided step in the personas' sittings has a child action (G8)                                                                                                              |
+
+**Measures reported together:**
+
+- unnecessary referrals: a referral by (i)/R3 when a different available method fitted the
+  recorded cause. R2, (ii) and (iii) referrals are never counted as unnecessary;
+- missed referrals, **defined independently of R1-R3**: by the end of the `window` counted
+  from the first cycle on the skill, there is no independent progress across 2 or more delivered
+  pairs, or across the only available one, and no request was made. A run that ends at the
+  six-week cap is "not enough evidence yet", never a missed referral;
+- independent improvement;
+- the interventions actually delivered.
+
+A lower referral rate on its own is not success. These are synthetic results, not evidence of
+real learning.
+
+### 0.8 Order of work after approval
+
+1. **A-B51-2: failing tests.**
+   - AC1-AC10 (with AC8b and AC8c), and the changed rows of 0.2.
+   - The existing tests stay. A test is replaced only when its approved replacement is in.
+2. **A-B51-3: build.**
+   - G1, G4, G5, G6, G7 and G8, behind the off switch (spec Q19).
+   - G2 content is tracked per skill as "not available". G3 waits for open question 17.
+3. **A-B51-4: verification.**
+   - Every scenario.
+   - The assessment specialist and ChatGPT.
+4. **A-B51-5: the founder's activation decision.**
+
+### Review of revision 6 (assessment specialist, read-only, AI-checked)
+
+Verdict on revision 6: FAIL. It had 3 blocking findings, 6 should-fix findings and 5 notes. All
+14 are addressed in 6.1:
+
+1. All four referral routes are now listed; (ii) and (iii) are kept.
+2. Missed referrals are defined independently of R1-R3, and AC8b and spec Q21 are added.
+3. The per-pair rest is now checked on every route, practice included. 0.2a gives the amended
+   wording for B4, B5 and row 9, plus a blocker 6 witness.
+4. After an unproductive block the child gets more help. B2 comes first.
+5. "Productive" is now spec Q20, and is not reused from `EARLY_HELP`.
+6. The amendment to B2 and blocker 2 is stated. A same-day stop applies at child level.
+7. The "Live" cells are corrected.
+8. Hypotheses are never shown to a parent, and R2 stays inactive.
+9. AC1, AC3, AC6 and AC7 are tightened, and the unnecessary-referral measure excludes R2.
+10. B7 needs an update showing the difficulty.
+11. B5 point 3 is reconciled under spec Q2.
+12. The numbering is prefixed (spec Q, OQ).
+13. Update item 4 is restated.
+14. AC9 (no false reassurance) and G8/AC10 (participation) are added.
+
+Re-review of 6.1: FAIL. It resolved 12 of the 14 findings and partly resolved 2, and found 2 new
+blocking issues and 3 should-fix issues. Revision 6.2 fixes all of them:
+
+- **N1:** the six-week cap is never a referral or a missed referral. AC8c is added.
+- **N2:** under G1 the window is counted from the first cycle on the skill (spec Q21). AC8b uses
+  that count.
+- **S1:** section 0.8 is updated.
+- **S2:** no free text.
+- **S3:** rows 1 and 2 stay inactive until spec Q20.
 
 ## 1. What does not change
 
