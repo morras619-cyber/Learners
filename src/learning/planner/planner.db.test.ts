@@ -368,21 +368,21 @@ describe("review fixes on the database", () => {
     );
     const p = plan(await plannerFacts(db, parentId, child.id, opts), "home");
     expect(p.showsTestCard).toBe(true);
-    expect(p.pending).toContain("test_topic_without_brain_advice");
+    expect(p.pending).toContain("test_topic_not_led");
   });
 
   it("the shadow reads the stored mission the child sees, and gives a reason for any difference", async () => {
     const { parentId, child } = await family("stored@example.com");
     const before = await shadowCompare(db, parentId, child.id, opts);
     expect(["built", "none"]).toContain(before.missionSource);
-    if (before.agreesWithTutor) expect(before.differenceFromTutor).toBeNull();
-    else expect(before.differenceFromTutor).not.toBeNull();
+    // The reason for a difference is pinned in review-fixes.test.ts (differenceFrom).
     const topic = await practiceTopicIn(child, "MATH");
     await db.dailyMission.create({
       data: {
         learnerProfileId: child.id,
         day: new Date("2027-03-01T00:00:00Z"),
         steps: [
+          { kind: "study", topic: { id: "done" }, swaps: 0, swappedAway: [], doneBy: "book" },
           { kind: "remember", topic: { id: topic!.id }, swaps: 0, swappedAway: [], doneBy: null },
         ],
       },

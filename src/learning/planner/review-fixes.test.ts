@@ -7,6 +7,7 @@ import type { TutorStep } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { plan } from "./plan";
 import type { BrainAdvice, PlannerFacts } from "./types";
+import { differenceFrom, firstOpenStep } from "./shadow";
 import { adultView, childView } from "./view";
 
 const facts = (brain: BrainAdvice[], over: Partial<PlannerFacts> = {}): PlannerFacts => ({
@@ -38,11 +39,49 @@ describe("a rested skill keeps the approved #51 rest, whatever v4.3 itself offer
     }
   });
 
-  it("a due memory check on the rested skill is withheld and recorded as open question 323", () => {
-    const step: TutorStep = { kind: "journey", topicId: "t", skillId: "S", why: "memory_check" };
-    const p = plan(facts([...rest, v43(step)]), "home");
-    expect(p.primary).toBeNull();
-    expect(p.pending).toContain("oq323_memory_check_during_rest");
+  it("a due memory check stays voluntarily available during the rest (open question 323, approved)", () => {
+    const check: TutorStep = { kind: "journey", topicId: "t", skillId: "S", why: "memory_check" };
+    const practice: TutorStep = {
+      kind: "practice",
+      topicId: "t",
+      skillId: "S",
+      why: "until",
+      on: null,
+    };
+    const p = plan(facts([...rest, v43(check), v43(practice)]), "home");
+    expect(p.primary).toMatchObject({ skillId: "S", purpose: "retention_check" });
+    // Practice on the resting skill stays withheld; only the memory check gets through.
+    expect(p.excluded.length).toBeGreaterThan(0);
+    for (const e of p.excluded) {
+      expect(e.why).toBe("resting");
+      expect(e.candidate.purpose).not.toBe("retention_check");
+    }
+    expect(childView(p).invitation).toMatchObject({ continues: false });
+  });
+
+  it("the stored mission is compared from the step the child sees (the first not yet done)", () => {
+    const steps = [
+      { kind: "remember", topic: { id: "a" }, doneBy: "book" },
+      { kind: "study", topic: { id: "b" }, doneBy: null },
+    ];
+    expect(firstOpenStep(steps)).toEqual({ kind: "study", topicId: "b" });
+    expect(firstOpenStep([{ kind: "study", topic: { id: "a" }, doneBy: "x" }])).toBeNull();
+  });
+
+  it("a difference from the tutor carries the rule that chose and why the tutor's step was left out", () => {
+    const practice: TutorStep = {
+      kind: "practice",
+      topicId: "t",
+      skillId: "S",
+      why: "until",
+      on: null,
+    };
+    const p = plan(facts([...rest, v43(practice)]), "home");
+    expect(differenceFrom(p, { topicId: "t" })).toEqual({
+      chosenBy: null,
+      tutorStepExcluded: "resting",
+    });
+    expect(differenceFrom(p, null)).toBeNull();
   });
 
   it("another skill on the same topic goes on; calendar test practice on the topic stays withheld", () => {
@@ -218,7 +257,7 @@ describe("conflicts, duplicates and inputs", () => {
   it("a recorded test on a topic the Brain said nothing about is offered as today and recorded", () => {
     const p = plan(facts([], { assessments: [{ ...test, topicId: "z" }] }), "home");
     expect(p.showsTestCard).toBe(true);
-    expect(p.pending).toContain("test_topic_without_brain_advice");
+    expect(p.pending).toContain("test_topic_not_led");
     // A hold there (the adapter now asks the Brain about test topics) still wins.
     const held = plan(
       facts(pausedHolds({ ...topic, topicId: "z" }, ["q"]), {
@@ -268,6 +307,19 @@ describe("child and adult views keep audit and adult data off the child's screen
     const json = JSON.stringify(childView(p));
     expect(json).not.toContain("secret reason");
     expect(childView(p).invitation).toMatchObject({ kind: "checkup", continues: true });
+  });
+
+  it("the child view has exactly the approved keys (a new key must be added here on purpose)", () => {
+    const view = childView(p);
+    expect(Object.keys(view).sort()).toEqual([
+      "choices",
+      "invitation",
+      "showsTestCard",
+      "situation",
+    ]);
+    const allowed = ["continues", "kind", "purpose", "subjectCode", "testDay", "topicId"];
+    for (const a of [view.invitation, ...view.choices])
+      for (const k of Object.keys(a ?? {})) expect(allowed).toContain(k);
   });
 
   it("the adult view carries only what the Brain addressed to adults", () => {

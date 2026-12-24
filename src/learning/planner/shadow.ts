@@ -29,8 +29,8 @@ export type ShadowReport = {
   agreesWithTutor: boolean;
   /** True when the planner's mission invitation is on the same topic as the mission's first step. */
   agreesWithMission: boolean;
-  /** The same, comparing the kind of activity too. */
-  /** Mission steps name their kinds differently (keep_strong, remember, ...): topic only there. */
+  /** The same, comparing the kind of activity too (only with the tutor: mission steps name
+   * their kinds differently, such as keep_strong or remember). */
   sameKindAsTutor: boolean;
   /** Where the mission came from: the stored row the child sees, or a fresh build. */
   missionSource: "stored" | "built" | "none";
@@ -43,6 +43,25 @@ export type ShadowReport = {
    * wired; FD-0064 behaviour 8 is proved only by per-screen comparisons. */
   surfacesAgree: boolean;
 };
+
+/** The stored mission step the child sees next: the first one not yet done. */
+type OpenStep = { kind: string; topic: { id: string }; doneBy: string | null };
+
+export function firstOpenStep(steps: OpenStep[]): { kind: string; topicId: string } | null {
+  const s = steps.find((x) => x.doneBy === null);
+  return s ? { kind: s.kind, topicId: s.topic.id } : null;
+}
+
+/** Why a plan's invitation differs from another recommender's (null when on the same topic). */
+export function differenceFrom(p: Plan, other: { topicId: string } | null) {
+  if (sameTopic(p, other)) return null;
+  const excluded = other
+    ? p.excluded.find(
+        (e) => e.candidate.topicId === other.topicId && e.candidate.source.startsWith("brain:"),
+      )
+    : undefined;
+  return { chosenBy: p.chosenBy, tutorStepExcluded: excluded?.why ?? null };
+}
 
 const sameTopic = (p: Plan, other: { topicId: string } | null) =>
   (p.primary?.topicId ?? null) === (other?.topicId ?? null);
@@ -72,17 +91,15 @@ export async function shadowCompare(
     },
     select: { steps: true },
   });
-  const storedFirst = stored ? (stored.steps as unknown as StoredStep[])[0] : undefined;
-  const first =
-    storedFirst ??
-    (stored ? undefined : makeMission(await missionFacts(db, child, { ...opts, now })).steps[0]);
-  const mission = first ? { kind: first.kind, topicId: first.topic.id } : null;
+  const built = stored
+    ? null
+    : makeMission(await missionFacts(db, child, { ...opts, now })).steps[0];
+  const mission = stored
+    ? firstOpenStep(stored.steps as unknown as StoredStep[])
+    : built
+      ? { kind: built.kind, topicId: built.topic.id }
+      : null;
   const agreesWithTutor = sameTopic(plans.home, tutor);
-  const excludedTutorStep = tutor
-    ? plans.home.excluded.find(
-        (e) => e.candidate.topicId === tutor.topicId && e.candidate.source.startsWith("brain:"),
-      )
-    : undefined;
   const key = (p: Plan) => (p.primary ? `${p.primary.kind}|${p.primary.topicId}` : "none");
   return {
     plans,
@@ -92,10 +109,8 @@ export async function shadowCompare(
     agreesWithMission: sameTopic(plans.mission, mission),
     sameKindAsTutor:
       agreesWithTutor && (plans.home.primary?.kind ?? null) === (tutor?.kind ?? null),
-    missionSource: stored ? "stored" : first ? "built" : "none",
-    differenceFromTutor: agreesWithTutor
-      ? null
-      : { chosenBy: plans.home.chosenBy, tutorStepExcluded: excludedTutorStep?.why ?? null },
+    missionSource: stored ? "stored" : built ? "built" : "none",
+    differenceFromTutor: differenceFrom(plans.home, tutor),
     surfacesAgree: new Set(Object.values(plans).map(key)).size === 1,
   };
 }

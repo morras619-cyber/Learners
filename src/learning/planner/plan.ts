@@ -157,6 +157,9 @@ function blocks(h: Held, c: Candidate): boolean {
   if (h.topicId !== c.topicId) return false;
   if (c.source === "calendar") return true;
   if (h.skillId !== undefined && h.skillId !== c.skillId) return false;
+  // Open question 323 (approved, 24 December 2026): a memory check the Brain says is due stays
+  // voluntarily available during any rest. It is offered like everything else, never pushed.
+  if (h.why === "resting" && c.purpose === "retention_check") return false;
   if (h.why !== "method_restricted") return true;
   // A method restriction naming no method blocks the skill (the safe reading).
   if (h.strategy === undefined && h.interventionId === undefined) return true;
@@ -360,19 +363,11 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   if (excluded.some((e) => e.why === "resting" || e.why === "method_restricted"))
     pending.push("b51_policy");
   if (
-    excluded.some(
-      (e) =>
-        (e.why === "resting" || e.why === "method_restricted") &&
-        e.candidate.purpose === "retention_check",
-    )
-  )
-    pending.push("oq323_memory_check_during_rest");
-  if (
     facts.assessments.some(
       (a) => inScope(a.subjectCode) && !facts.brain.some((b) => b.topicId === a.topicId),
     )
   )
-    pending.push("test_topic_without_brain_advice");
+    pending.push("test_topic_not_led");
   if (facts.dayKind === "unknown") pending.push("holiday_calendar_inactive");
   if (completed) pending.push("next_topic_after_completion");
   // No required invitation on a school holiday; every eligible choice stays open (voluntary).

@@ -47,16 +47,15 @@ stopped, unavailable), that the topic is done, or that it does not lead the topi
 
 ## Recorded, not decided (`pending`)
 
-| Pending                           | Why                                                                                                                                                                                                                                                              |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `holiday_calendar_inactive`       | The holiday rule (no required invitation) is built and unit-tested, but the school calendar stays inactive on the candidate (`cra-inactive.test.ts`), so the adapter gives "unknown".                                                                            |
-| `assessment_vs_other_order`       | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                                                      |
-| `between_class_topics_order`      | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                                                                |
-| `b51_policy`                      | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. Meanwhile the approved rest holds (a skill rests 14 days, whatever the journey type), and calendar practice for a test is withheld on any held topic or skill.       |
-| `next_topic_after_completion`     | FD-0064 behaviour 4 (move on to the next topic in sequence once a topic is done) is not built yet. A finished topic only ends in "completed".                                                                                                                    |
-| `oq323_memory_check_during_rest`  | Open question 323: may a due memory check run while the skill rests? v4.3 lets it through (before its pause step). The planner withholds it, because eligibility is not established.                                                                             |
-| `test_topic_without_brain_advice` | A recorded test on a topic the Brain gave no advice on (v4.3 does not lead it). The adapter asks the Brain about every test topic, so a hold there is always honoured. With no advice at all, test practice is offered as today and this is recorded for review. |
-| `brain_priority_not_comparable`   | A later Brain gave ranks that do not compare (only some ranked, different scopes, or not a finite number). Its own list order is kept.                                                                                                                           |
+| Pending                         | Why                                                                                                                                                                                                                                                                                          |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `holiday_calendar_inactive`     | The holiday rule (no required invitation) is built and unit-tested, but the school calendar stays inactive on the candidate (`cra-inactive.test.ts`), so the adapter gives "unknown".                                                                                                        |
+| `assessment_vs_other_order`     | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                                                                                  |
+| `between_class_topics_order`    | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                                                                                            |
+| `b51_policy`                    | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. Meanwhile the approved rest holds (a skill rests 14 days, whatever the journey type), and calendar practice for a test is withheld on any held topic or skill.                                   |
+| `next_topic_after_completion`   | FD-0064 behaviour 4 (move on to the next topic in sequence once a topic is done) is not built yet. A finished topic only ends in "completed".                                                                                                                                                |
+| `test_topic_not_led`            | A recorded test on a topic the Brain offers no activity for in the planner (v4.3 does not lead it). The adapter asks the Brain about every test topic and keeps only its holds there, so a hold is always honoured. Test practice is then offered as today, and this is recorded for review. |
+| `brain_priority_not_comparable` | A later Brain gave ranks that do not compare (only some ranked, different scopes, or not a finite number). Its own list order is kept.                                                                                                                                                       |
 
 No new threshold, time window or educational rule was added. The test-soon window is the existing
 `RULES.testSoonDays` of Today's Mission.
@@ -141,7 +140,10 @@ Both had findings, and `git status` was clean after each. Resolved:
   journey during the rest is a confirmed #51 release blocker ("the skill rests 14 days, whatever
   the journey type"). The founder's 24 December decision keeps the current #51 restrictions. So
   the planner withholds them, and the shadow reports the difference with its reason. A due
-  memory check during a rest is open question 323: withheld and recorded.
+  memory check during a rest is not held back: open question 323 was approved on 24 December
+  2026 ("a memory check that falls due stays voluntarily available during any rest when
+  valid"). The planner offers it like any invitation, never pushed. (Corrected in the third
+  round: the second round had wrongly treated 323 as still open.)
 - **Conflicts** are recorded only against the Brain's own first choice by comparable priority,
   including when the class topic is one the Brain does not lead.
 - **Test topics are asked of the Brain**, so no hold is missed. "No advice" is recorded, never
@@ -166,13 +168,22 @@ Open questions, recorded and not decided:
    shadow labels it.
 3. Before a non-v4.3 Brain is plugged in: a Zod check of its advice at the adapter.
 
+Carried into A-PLN-2 (third round, 24 December 2026):
+
+- The child view carries the situation (for example "difficulty"). It is for choosing wording,
+  and is never shown as a label. Each situation's child wording needs a language review, plus a
+  test that no situation value appears as visible text (the "never struggling" rule).
+- The query-count measurement includes a family with several recorded tests on topics the tutor
+  does not lead (each one asks the Brain once).
+
 ## Shadow comparison
 
 `shadowCompare` (`shadow.ts`) runs the planner beside:
 
 - `tutorNextStep` (the phone's next-step button; the web home's hero is compared in A-PLN-2);
-- the first step of Today's Mission: the stored row for today when there is one, read only,
-  otherwise what the pure `makeMission` would build. `todaysMission` itself is never called,
+- the step of Today's Mission the child sees next: the first step not yet done in the stored row
+  for today when there is one (read only), otherwise the first step the pure `makeMission`
+  would build. `todaysMission` itself is never called,
   because it stores a mission.
 
 It reports agreement on topic and on activity kind with the tutor, the mission's source, and for

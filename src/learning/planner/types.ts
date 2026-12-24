@@ -152,8 +152,8 @@ export type BrainAdvice = {
          * v4.3's grown-up pause is such a skill hold. v4.3 itself still offers practice and a
          * second open journey on a resting skill: that is a confirmed #51 release blocker ("the
          * skill rests 14 days, whatever the journey type"), so the planner keeps the approved
-         * rest and the shadow records the difference. Whether a due memory check may run during a
-         * rest is open question 323: it is withheld (eligibility not established) and recorded.
+         * rest and the shadow records the difference. A memory check the Brain says is due stays
+         * voluntarily available during any rest (open question 323, approved 24 December 2026).
          *
          * "method_restricted" (a later Brain, #51 revised policy, not active): one teaching method
          * failed, so only that method (strategy or intervention) is blocked, not the whole skill.
@@ -282,11 +282,9 @@ export type Pending =
   /** #51 revision 6.3 (not approved): what happens while and after the Brain rests a skill.
    * Practice for a test stays withheld on a held topic (approved, 24 December 2026). */
   | "b51_policy"
-  /** Open question 323: whether a due memory check may run while the skill rests. Withheld. */
-  | "oq323_memory_check_during_rest"
-  /** A recorded test on a topic the Brain gave no advice on (v4.3 does not lead it): practice
-   * is offered as today, and this is recorded for review. */
-  | "test_topic_without_brain_advice"
+  /** A recorded test on a topic the Brain offers no activity for in the planner (v4.3 does not
+   * lead it; only its holds there are read): practice is offered as today, recorded for review. */
+  | "test_topic_not_led"
   /** The Brain gave priorities that cannot be compared (different scopes, or only some ranked):
    * its own list order is kept. */
   | "brain_priority_not_comparable";
