@@ -53,4 +53,13 @@ function supported(question) {
     ["choose_all", "order", "match", "spell", "build_word"].includes(tap.format)
   );
 }
-module.exports = { answerFor, supported };
+/**
+ * Whether an option's word is hidden: only when the question hides picture words
+ * (showWords: false) AND the option has a picture to show instead. A word-only option (letters,
+ * words to read) always shows its word, or the button would be blank (A-SAF-5, 24 Dec 2026).
+ */
+function optionWordHidden(tap, option) {
+  return tap?.showWords === false && Boolean(option?.emoji);
+}
+
+module.exports = { answerFor, supported, optionWordHidden };

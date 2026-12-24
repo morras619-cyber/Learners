@@ -10,7 +10,7 @@ import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
-const { answerFor, supported } = require("./livePractice.cjs");
+const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 
 function Button({
@@ -199,7 +199,7 @@ export function Question({
         options.map((option) => (
           <View key={option.key} style={s.card}>
             {option.emoji && <Text style={s.picture}>{option.emoji}</Text>}
-            {tap.showWords !== false && <Text style={s.label}>{option.text}</Text>}
+            {!optionWordHidden(tap, option) && <Text style={s.label}>{option.text}</Text>}
             {(tap.targets || []).map((target) => (
               <Button
                 key={target.key}
@@ -222,7 +222,7 @@ export function Question({
               {keys
                 .map((k) => {
                   const option = options.find((o) => o.key === k);
-                  return tap?.showWords === false ? option?.emoji : option?.text;
+                  return optionWordHidden(tap, option) ? option.emoji : option?.text;
                 })
                 .join(" · ")}
             </Text>
@@ -250,7 +250,7 @@ export function Question({
                   label={option.text}
                   emoji={option.emoji}
                   horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
-                  hideWord={tap?.showWords === false}
+                  hideWord={optionWordHidden(tap, option)}
                   selected={keys.includes(option.key)}
                   disabled={
                     busy ||

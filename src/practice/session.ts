@@ -16,6 +16,7 @@ import { independence } from "@/learning/independence";
 import { independentAnswer } from "@/learning/independent-answer";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { isPictureWord, pictureName, PICTURES } from "@/questions/pictures";
+import { pictureWordGivesAnswer } from "@/questions/picture-word-leak";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
@@ -430,6 +431,7 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
   }
   if (q.format === "build_word" && spelt()) options = [...options].reverse();
   const picture = q.picture && isPictureWord(q.picture) ? q.picture : null;
+  const wordLanguage = (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en");
   return {
     type: "tap",
     prompt: block.prompt,
@@ -447,11 +449,9 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
         picture: {
           emoji: PICTURES[picture],
           // Its name in the question's language (the checks make sure it has one).
-          word:
-            pictureName(
-              picture,
-              (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en"),
-            ) ?? picture,
+          word: pictureName(picture, wordLanguage) ?? picture,
+          // A-SAF-5: never print the picture's name when that name is a right answer.
+          ...(pictureWordGivesAnswer(q, wordLanguage) && { wordHidden: true }),
         },
       }),
       ...(q.showWords === false && { showWords: false }),

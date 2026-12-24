@@ -339,7 +339,13 @@ export function QuestionCard(props: Props) {
           <span aria-hidden className="text-8xl leading-none">
             {q.tap.picture.emoji}
           </span>
-          <span className={q.tap.showWords === false ? "sr-only" : "text-2xl font-extrabold"}>
+          <span
+            className={
+              q.tap.showWords === false || q.tap.picture.wordHidden
+                ? "sr-only"
+                : "text-2xl font-extrabold"
+            }
+          >
             {q.tap.picture.word}
           </span>
         </p>

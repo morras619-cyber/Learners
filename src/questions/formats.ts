@@ -656,7 +656,8 @@ export type TapView = {
   /** In the order shown (shuffled, except true/false). Grades 1-3: a picture (emoji) too. */
   options: { key: string; text: string; emoji?: string }[];
   /** Grades 1-3: the big picture above the question. */
-  picture?: { emoji: string; word: string };
+  /** wordHidden: the name is a right answer, so it is not printed (A-SAF-5). */
+  picture?: { emoji: string; word: string; wordHidden?: boolean };
   /** Grades 1-3: false hides the words under the pictures (screen readers still say them). */
   showWords?: boolean;
   /** The language the question is written in (a language subject's own; for "Read to me"). */
