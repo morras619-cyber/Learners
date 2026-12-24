@@ -1027,3 +1027,20 @@ they are next relied on.
 - Limitations: no merge, deployment or activation. No need to repeat the whole local CI run now;
   full CI on the exact final candidate before integration remains mandatory, including the
   tracked skip and real Brain-hold coverage. All release gates and switches remain in force.
+
+### FD-0080 · Sketchbook step 5 approved; priorities move to what Wraggies does for children
+
+- Date: 24 December 2026 · Category: visual approval; product direction · Status: In force.
+- Decision (founder, verbatim): "i approve the screenshots. I recommend that you prioritise:
+  Completing A-B51-2 and OQ316. Starting A-B51-3 — the actual Educational Brain improvements.
+  Reconciling the redesigned learner experience with our outstanding LE1–LE9 functional
+  requirements. Integrating the verified work into one application. I would avoid starting another
+  major redesign assignment immediately. We have made substantial progress with the appearance of
+  Wraggies. Now we need to concentrate on what Wraggies can actually do for children."
+- Visual: the child picker and PIN screenshots (commit 959a40e on `a-pln-1-planner`, behind
+  `INTELLIGENT_HOME`, off by default). Looks only; PIN rules unchanged.
+- Priority order: (1) finish A-B51-2 and the OQ316 closeout; (2) start A-B51-3; (3) reconcile the
+  learner experience with LE1–LE9 (the queued follow-ups on #67); (4) integrate verified work into
+  one application through the candidate → integration route. No new major redesign assignment now.
+- Limitations: no merge to main, deployment or activation. Full CI on the exact final candidate
+  before integration remains mandatory. All review, activation and release gates remain in force.

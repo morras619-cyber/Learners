@@ -349,7 +349,7 @@ Behind the same switch, with looks only. The events, plans, tests and marking ar
   - There are no hints and no right-or-wrong until the end.
   - The gentle clock never ends the test (LE4.20).
 
-### Child picker and PIN (SK-5, 24 December 2026, for founder review)
+### Child picker and PIN (SK-5, 24 December 2026, approved by the founder, FD-0080)
 
 With `INTELLIGENT_HOME` on, the child picker and the PIN screen use the Sketchbook paper. With it off, they
 are exactly as before.
