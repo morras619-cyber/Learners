@@ -46,6 +46,17 @@ export function schoolYearNow(now = new Date()) {
 /** Midnight on 1 January of the school year, South African time (UTC+2, no daylight saving). */
 const yearStart = (year: number) => new Date(Date.UTC(year - 1, 11, 31, 22));
 
+/**
+ * The child's data-processing consent is in force (not withdrawn). A child whose consent was
+ * withdrawn is never asked, and an answer for them is refused (open question 322, founder
+ * approval 24 December 2026; the same rule as `loginableChild` in family-device.ts).
+ */
+const consentInForce = (parentId: string) => ({
+  consentRecords: {
+    some: { type: "child_data_processing" as const, withdrawnAt: null, userId: parentId },
+  },
+});
+
 export type GradeYearQuestion = {
   childId: string;
   nickname: string;
@@ -62,7 +73,8 @@ const yearOf = (r: Row) => (r.metadata as { year?: unknown } | null)?.year;
 /**
  * The children this parent should be asked about now. Only their own children; none outside the
  * asking months; never a child added this school year (the parent chose that grade already);
- * never twice in a year; not for LATER_DAYS after "ask me later".
+ * never a child whose consent was withdrawn; never twice in a year; not for LATER_DAYS after
+ * "ask me later".
  */
 export async function gradeYearQuestions(
   db: Db,
@@ -72,7 +84,11 @@ export async function gradeYearQuestions(
   const { year, asking } = schoolYearNow(now);
   if (!asking) return [];
   const children = await db.learnerProfile.findMany({
-    where: { guardianLinks: { some: { userId: parentId } }, createdAt: { lt: yearStart(year) } },
+    where: {
+      guardianLinks: { some: { userId: parentId } },
+      createdAt: { lt: yearStart(year) },
+      ...consentInForce(parentId),
+    },
     select: { id: true, nickname: true, gradeNumber: true },
     orderBy: [{ createdAt: "asc" }, { id: "asc" }],
   });
@@ -157,7 +173,8 @@ async function lockChild(tx: Db, childId: string) {
 
 /**
  * Apply the parent's answer. Only their own child (another family's child is "not found"); only
- * for this school year while the question is open; at most once a year; and only from the grade
+ * for this school year while the question is open; never for a child whose consent was
+ * withdrawn; at most once a year; and only from the grade
  * the question was asked about, so a retried or stale answer changes nothing.
  */
 export async function answerGradeYear(
@@ -188,6 +205,11 @@ export async function answerGradeYear(
     });
     // A child added this school year is not asked (the parent has just chosen the grade).
     if (fresh.createdAt >= yearStart(year)) throw new GradeYearClosedError();
+    // Nor is a child whose consent was withdrawn: the answer is refused on the server too.
+    const consented = await tx.learnerProfile.count({
+      where: { id: child.id, ...consentInForce(parentId) },
+    });
+    if (consented === 0) throw new GradeYearClosedError();
     if (
       answered.some((r) => (r.metadata as { year?: unknown } | null)?.year === year) ||
       fresh.gradeNumber !== answer.from

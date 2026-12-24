@@ -345,3 +345,51 @@ describe("review follow-ups", () => {
     expect(await later()).toBe(1);
   });
 });
+
+describe("consent withdrawn (open question 322, founder approval 24 December 2026)", () => {
+  const withdraw = (childId: string) =>
+    db.consentRecord.updateMany({
+      where: { learnerProfileId: childId, type: "child_data_processing", withdrawnAt: null },
+      data: { withdrawnAt: new Date("2026-12-01T08:00:00Z") },
+    });
+
+  it("is not asked, while the family's other child still is", async () => {
+    const { parentId, childId } = await family("cw1@example.com", 4, "Lindi");
+    const other = await createChild(db, parentId, {
+      nickname: "Sipho",
+      gradeNumber: 5,
+      avatarKey: "lion",
+      pin: "1234",
+      consent: true,
+    });
+    await db.learnerProfile.update({
+      where: { id: other.id },
+      data: { createdAt: new Date("2026-03-01T08:00:00Z") },
+    });
+    // Positive control: both asked before the withdrawal.
+    expect((await gradeYearQuestions(db, parentId, JAN)).map((q) => q.childId).sort()).toEqual(
+      [childId, other.id].sort(),
+    );
+    await withdraw(childId);
+    expect((await gradeYearQuestions(db, parentId, JAN)).map((q) => q.childId)).toEqual([other.id]);
+  });
+
+  it("refuses an answer on the server and never changes the grade", async () => {
+    const { parentId, childId } = await family("cw2@example.com", 4);
+    await withdraw(childId);
+    await expect(
+      answerGradeYear(db, parentId, childId, { choice: "next", year: 2027, from: 4 }, JAN),
+    ).rejects.toBeInstanceOf(GradeYearClosedError);
+    expect(await gradeOf(childId)).toBe(4);
+    expect(await answeredRows(childId)).toHaveLength(0);
+  });
+
+  it("'ask me later' writes nothing for that child", async () => {
+    const { parentId, childId } = await family("cw3@example.com", 4);
+    await withdraw(childId);
+    await gradeYearLater(db, parentId, childId, JAN);
+    expect(
+      await db.auditLog.count({ where: { targetId: childId, action: "learner.grade_year_later" } }),
+    ).toBe(0);
+  });
+});

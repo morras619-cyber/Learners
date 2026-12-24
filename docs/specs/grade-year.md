@@ -46,13 +46,18 @@ information, and audit rows outlive a deleted child). "Ask me later" is one row
 (`learner.grade_year_later`) holding the year and the date and time to ask again; repeated taps
 write nothing more. A child added this school year cannot be answered for. The audit log is append-only. `docs/data-inventory.md` lists both.
 
-## Open questions for the founder
+## Founder decisions (open question 322, 24 December 2026)
 
-1. **The window.** January to March, with "ask me later" for 7 days. Is that right? Schools open
-   in mid-January (2027 calendar).
-2. **Afrikaans.** Parent screens are in English today, so the card is English only. If parent
-   screens get Afrikaans, this card needs an Afrikaans version and a language review.
-3. **Withdrawn consent.** A child whose consent was withdrawn is still asked about today. Should
-   they be left out?
-4. **Notification.** Should the January question also be sent as a phone notification, for
-   parents who have notifications on? It is not sent today.
+The founder approved ChatGPT's recommendations (#20 comment 8032006001):
+
+1. **The window.** January to March, with "ask me later" for 7 days: approved.
+2. **Withdrawn consent.** A child whose consent was withdrawn is left out. Built: the card does
+   not show them, and the server refuses an answer or an "ask me later" for them
+   (`grade-year.ts`, the same consent rule as child log-in; tests in `grade-year.db.test.ts`).
+3. **Notification.** There is no phone notification for now.
+4. **Unchanged:** a grade never advances by itself. The parent's choice, the Grade 7 boundary
+   and past learning evidence are kept as described above. No hosted change or production
+   release is authorised by this decision.
+
+Still open: **Afrikaans.** Parent screens are in English today, so the card is English only. If
+parent screens get Afrikaans, this card needs an Afrikaans version and a language review.
