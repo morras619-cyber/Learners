@@ -60,7 +60,9 @@ export function fromAdvice(
     source: `brain:${a.brain}`,
     // A later Brain's qualifiers, carried unchanged; the planner computes none of them.
     ...(a.evidence ? { evidence: a.evidence } : {}),
-    ...(a.priority ? { priority: a.priority } : {}),
+    ...(a.advice === "activity" && a.priority && Number.isFinite(a.priority.rank)
+      ? { priority: a.priority }
+      : {}),
     ...(a.provenance ? { provenance: a.provenance } : {}),
   };
   const skill = "skillId" in a && a.skillId ? { skillId: a.skillId } : {};
@@ -119,6 +121,8 @@ export function fromAdvice(
           subjectCode: a.subjectCode,
           ...skill,
           brain: a.brain,
+          ...(a.provenance ? { provenance: a.provenance } : {}),
+          ...(a.evidence ? { evidence: a.evidence } : {}),
         },
         ...unsure,
       };
@@ -190,7 +194,9 @@ function brainOrder(eligible: Candidate[]): {
   return { ordered, byPriority: true, notComparable: false };
 }
 
-const key = (c: Candidate) => `${c.kind}|${c.topicId}|${c.skillId ?? ""}`;
+/** Same activity: kind, topic, skill AND method, so two genuinely different ways both stay. */
+const key = (c: Candidate) =>
+  `${c.kind}|${c.topicId}|${c.skillId ?? ""}|${c.strategy ?? ""}|${c.intervention?.id ?? ""}`;
 
 /**
  * Step 2: safety and eligibility, first and in a fixed order. Each candidate is removed for the
@@ -268,7 +274,8 @@ function choose(input: Candidate[]) {
           ? "brain_priority"
           : "brain_order";
   // An approved context rule put before what the Brain itself ranked first: recorded, not silent.
-  const top = eligible[0];
+  // Compared only with the Brain's own first choice by comparable priority (never another item).
+  const top = byPriority ? eligible.find((c) => c.source.startsWith("brain:")) : undefined;
   const conflicts: Plan["conflicts"] =
     primary &&
     top &&
@@ -312,6 +319,8 @@ function situationOf(
 
 /** The plan for one surface. `subjectCode` scopes the "subject" surface to the child's choice. */
 export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string): Plan {
+  if (surface === "subject" && !subjectCode)
+    throw new Error('plan(): the "subject" surface needs the chosen subject');
   const inScope = (code: string) => surface !== "subject" || code === subjectCode;
   const candidates: Candidate[] = [];
   const excluded: Excluded[] = [];
@@ -350,6 +359,20 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   const pending: Pending[] = [];
   if (excluded.some((e) => e.why === "resting" || e.why === "method_restricted"))
     pending.push("b51_policy");
+  if (
+    excluded.some(
+      (e) =>
+        (e.why === "resting" || e.why === "method_restricted") &&
+        e.candidate.purpose === "retention_check",
+    )
+  )
+    pending.push("oq323_memory_check_during_rest");
+  if (
+    facts.assessments.some(
+      (a) => inScope(a.subjectCode) && !facts.brain.some((b) => b.topicId === a.topicId),
+    )
+  )
+    pending.push("test_topic_without_brain_advice");
   if (facts.dayKind === "unknown") pending.push("holiday_calendar_inactive");
   if (completed) pending.push("next_topic_after_completion");
   // No required invitation on a school holiday; every eligible choice stays open (voluntary).

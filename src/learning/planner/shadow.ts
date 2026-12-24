@@ -3,18 +3,21 @@
  * where they agree and differ. It changes nothing: it writes no row, starts no activity and is
  * called by no screen. Today's behaviour stays authoritative until a separate, approved switch.
  *
- * Compared: the home tutor button (tutorNextStep) and the first step of Today's Mission, built
- * with the existing pure mission maker from its read-only facts (todaysMission itself is not
- * called, because it stores the day's mission).
+ * Compared: the phone's tutor button (tutorNextStep) and the first step of Today's Mission: the
+ * stored mission for the day when the child already has one (read only), otherwise the one the
+ * existing pure mission maker would build (todaysMission itself is not called: it stores it).
+ * Every disagreement carries its reason, so it can be traced to an approved rule or a recorded
+ * defect, never relabelled after the fact.
  */
 import type { Db } from "@/db/client";
 import { getChild } from "@/lib/learners";
-import { missionFacts } from "@/missions/mission";
+import { dayToDate, todayInSA } from "@/lib/calendar";
+import { missionFacts, type StoredStep } from "@/missions/mission";
 import { makeMission } from "@/missions/plan";
 import { tutorNextStep } from "../tutor";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
-import type { Plan } from "./types";
+import type { ChosenBy, Exclusion, Plan } from "./types";
 
 export type ShadowReport = {
   plans: Record<"home" | "welcome" | "mission", Plan>;
@@ -26,7 +29,18 @@ export type ShadowReport = {
   agreesWithTutor: boolean;
   /** True when the planner's mission invitation is on the same topic as the mission's first step. */
   agreesWithMission: boolean;
-  /** True when the planner gives the same invitation on every surface (FD-0064 behaviour 8). */
+  /** The same, comparing the kind of activity too. */
+  /** Mission steps name their kinds differently (keep_strong, remember, ...): topic only there. */
+  sameKindAsTutor: boolean;
+  /** Where the mission came from: the stored row the child sees, or a fresh build. */
+  missionSource: "stored" | "built" | "none";
+  /**
+   * Why the home invitation differs from the tutor button (null when they agree): the planner's
+   * approved rule, and the reason the tutor's own step was left out, when it was.
+   */
+  differenceFromTutor: { chosenBy: ChosenBy | null; tutorStepExcluded: Exclusion | null } | null;
+  /** Determinism check: one plan for every surface. True by construction until screens are
+   * wired; FD-0064 behaviour 8 is proved only by per-screen comparisons. */
   surfacesAgree: boolean;
 };
 
@@ -52,15 +66,36 @@ export async function shadowCompare(
     step.kind === "none" || step.kind === "rest"
       ? null
       : { kind: step.kind, topicId: step.topicId };
-  const first = makeMission(await missionFacts(db, child, { ...opts, now })).steps[0];
+  const stored = await db.dailyMission.findUnique({
+    where: {
+      learnerProfileId_day: { learnerProfileId: child.id, day: dayToDate(todayInSA(now)) },
+    },
+    select: { steps: true },
+  });
+  const storedFirst = stored ? (stored.steps as unknown as StoredStep[])[0] : undefined;
+  const first =
+    storedFirst ??
+    (stored ? undefined : makeMission(await missionFacts(db, child, { ...opts, now })).steps[0]);
   const mission = first ? { kind: first.kind, topicId: first.topic.id } : null;
+  const agreesWithTutor = sameTopic(plans.home, tutor);
+  const excludedTutorStep = tutor
+    ? plans.home.excluded.find(
+        (e) => e.candidate.topicId === tutor.topicId && e.candidate.source.startsWith("brain:"),
+      )
+    : undefined;
   const key = (p: Plan) => (p.primary ? `${p.primary.kind}|${p.primary.topicId}` : "none");
   return {
     plans,
     tutor,
     mission,
-    agreesWithTutor: sameTopic(plans.home, tutor),
+    agreesWithTutor,
     agreesWithMission: sameTopic(plans.mission, mission),
+    sameKindAsTutor:
+      agreesWithTutor && (plans.home.primary?.kind ?? null) === (tutor?.kind ?? null),
+    missionSource: stored ? "stored" : first ? "built" : "none",
+    differenceFromTutor: agreesWithTutor
+      ? null
+      : { chosenBy: plans.home.chosenBy, tutorStepExcluded: excludedTutorStep?.why ?? null },
     surfacesAgree: new Set(Object.values(plans).map(key)).size === 1,
   };
 }

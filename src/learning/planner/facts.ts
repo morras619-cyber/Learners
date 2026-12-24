@@ -94,6 +94,18 @@ export async function plannerFacts(
       }),
     );
 
+  // A recorded test on a topic not asked about above: ask the Brain too, so a hold there is never
+  // missed ("no advice" is not permission). Only its holds are kept: the planner adds no new
+  // learning topics from the calendar beyond the test practice itself.
+  for (const t of testTopics.values()) {
+    if (byId.has(t.id)) continue;
+    const paused: string[] = [];
+    const step = await tutorStepInTopic(db, child, t.id, { ...opts, now, pausedOut: paused });
+    const topic = { topicId: t.id, subjectCode: t.subject.code, approved: t.status === "approved" };
+    const advice = adviceFromTutor({ ...topic, hasPractice: false }, step);
+    brain.push(...pausedHolds(topic, paused), ...(advice.advice === "hold" ? [advice] : []));
+  }
+
   const answered = await db.attempt.count({ where: { learnerProfileId: child.id }, take: 1 });
   return {
     today,

@@ -4,6 +4,8 @@
  * tests show it passes the Brain's decisions through and keeps the approved FD-0064 rules.
  */
 import { describe, expect, it } from "vitest";
+import type { TutorStep } from "../tutor";
+import { adviceFromTutor } from "./brain-v43";
 import { plan } from "./plan";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
@@ -40,19 +42,20 @@ describe("#38 scenarios (synthetic Brain advice)", () => {
     expect(all.primary).toBeNull();
   });
 
-  it("missing prerequisite (within the topic): the Brain's look-back is passed through as diagnosis", () => {
-    const p = plan(
-      facts([
-        t("a", {
-          advice: "activity",
-          kind: "checkup",
-          purpose: "diagnose",
-          detail: { kind: "checkup", why: "look_back", skillIds: ["earlier"] },
-        }),
-      ]),
-      "home",
+  it("missing prerequisite (within the topic): the v4.3 look-back step becomes diagnosis, launched as the Brain said", () => {
+    const step: TutorStep = {
+      kind: "checkup",
+      topicId: "a",
+      resume: false,
+      why: "look_back",
+      skillIds: ["earlier"],
+    };
+    const advice = adviceFromTutor(
+      { topicId: "a", subjectCode: "MATH", approved: true, hasPractice: true },
+      step,
     );
-    expect(p.primary).toMatchObject({ purpose: "diagnose", detail: { why: "look_back" } });
+    const p = plan(facts([advice]), "home");
+    expect(p.primary).toMatchObject({ kind: "checkup", purpose: "diagnose", detail: step });
   });
 
   it("several overdue retention checks never block classroom learning", () => {
@@ -96,7 +99,7 @@ describe("#38 scenarios (synthetic Brain advice)", () => {
     expect([p.primary, ...p.alternatives].map((c) => c?.subjectCode)).toEqual(["ENG_HL"]);
   });
 
-  it("the four surfaces share one answer for the same facts", () => {
+  it("determinism check: the surfaces share one answer for the same facts (not FD-0064 behaviour 8)", () => {
     const f = facts([
       retention("a"),
       t("b", { advice: "activity", kind: "checkup", purpose: "diagnose" }),

@@ -78,12 +78,14 @@ export type Purpose =
 export type EvidenceState = "sufficient" | "insufficient" | "uncertain";
 
 /**
- * A priority the Brain sets, with its scope and reason. Ranks compare only within the same scope
- * (one topic, one subject, or across all). Absent is "no priority given", not zero.
+ * A priority the Brain sets, with its scope and reason. A LOWER rank comes first (0 before 1); it
+ * must be a finite number. Ranks compare only within the same scope (one topic, one subject, or
+ * across all). Absent is "no priority given", not zero. Only on activities.
  */
 export type BrainPriority = { rank: number; scope: "topic" | "subject" | "all"; reason: string };
 
-/** A versioned teaching intervention from the Brain's approved library. */
+/** A versioned teaching intervention from the Brain's approved library. A method restriction
+ * matches the intervention by id, so it covers every version of it (the safe reading). */
 export type InterventionRef = { id: string; version: string };
 
 /**
@@ -105,7 +107,6 @@ export type Provenance = {
 /** Fields any later Brain may add to its advice; the planner carries them unchanged. */
 type BrainQualifiers = {
   evidence?: EvidenceState;
-  priority?: BrainPriority;
   provenance?: Provenance;
 };
 
@@ -136,13 +137,23 @@ export type BrainAdvice = {
         intervention?: InterventionRef;
         /** The Brain's own eligibility statement (see Eligibility). */
         eligibility?: Eligibility;
+        /** The Brain's own priority (see BrainPriority). */
+        priority?: BrainPriority;
       }
     | {
         /**
-         * The Brain holds this topic (no skillId) or one skill. The planner may not get round a hold:
-         * a topic hold blocks everything on the topic, a skill hold that skill only. A recorded test
-         * never bypasses a hold: practice for a test on a held topic is withheld (founder approval,
-         * 24 December 2026), unless the Brain itself offers that activity.
+         * The Brain holds this topic (no skillId) or one skill. The planner may not get round a hold,
+         * and a hold beats EVERY activity in its scope, the Brain's own included: a topic hold
+         * blocks everything on the topic, a skill hold that skill only. A recorded test never
+         * bypasses a hold: calendar practice for a test on a held topic or skill is withheld
+         * (founder approval, 24 December 2026). Only an activity outside the held scope (for
+         * example a test practice the Brain offers on the topic while one skill rests) goes on.
+         *
+         * v4.3's grown-up pause is such a skill hold. v4.3 itself still offers practice and a
+         * second open journey on a resting skill: that is a confirmed #51 release blocker ("the
+         * skill rests 14 days, whatever the journey type"), so the planner keeps the approved
+         * rest and the shadow records the difference. Whether a due memory check may run during a
+         * rest is open question 323: it is withheld (eligibility not established) and recorded.
          *
          * "method_restricted" (a later Brain, #51 revised policy, not active): one teaching method
          * failed, so only that method (strategy or intervention) is blocked, not the whole skill.
@@ -271,6 +282,11 @@ export type Pending =
   /** #51 revision 6.3 (not approved): what happens while and after the Brain rests a skill.
    * Practice for a test stays withheld on a held topic (approved, 24 December 2026). */
   | "b51_policy"
+  /** Open question 323: whether a due memory check may run while the skill rests. Withheld. */
+  | "oq323_memory_check_during_rest"
+  /** A recorded test on a topic the Brain gave no advice on (v4.3 does not lead it): practice
+   * is offered as today, and this is recorded for review. */
+  | "test_topic_without_brain_advice"
   /** The Brain gave priorities that cannot be compared (different scopes, or only some ranked):
    * its own list order is kept. */
   | "brain_priority_not_comparable";
@@ -311,6 +327,9 @@ export type ForAdults = {
   subjectCode: string;
   skillId?: string;
   brain: string;
+  /** The rule and evidence kind behind it, so it can be traced (never raw evidence). */
+  provenance?: Provenance;
+  evidence?: EvidenceState;
 };
 
 export type Plan = {

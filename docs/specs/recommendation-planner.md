@@ -47,13 +47,16 @@ stopped, unavailable), that the topic is done, or that it does not lead the topi
 
 ## Recorded, not decided (`pending`)
 
-| Pending                       | Why                                                                                                                                                                                                                           |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `holiday_calendar_inactive`   | The holiday rule (no required invitation) is built and unit-tested, but the school calendar stays inactive on the candidate (`cra-inactive.test.ts`), so the adapter gives "unknown".                                         |
-| `assessment_vs_other_order`   | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                   |
-| `between_class_topics_order`  | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                             |
-| `b51_policy`                  | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. The planner only honours the hold. Until this is decided, test preparation is also blocked on a topic the Brain rests as a whole. |
-| `next_topic_after_completion` | FD-0064 behaviour 4 (move on to the next topic in sequence once a topic is done) is not built yet. A finished topic only ends in "completed".                                                                                 |
+| Pending                           | Why                                                                                                                                                                                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `holiday_calendar_inactive`       | The holiday rule (no required invitation) is built and unit-tested, but the school calendar stays inactive on the candidate (`cra-inactive.test.ts`), so the adapter gives "unknown".                                                                            |
+| `assessment_vs_other_order`       | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                                                      |
+| `between_class_topics_order`      | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                                                                |
+| `b51_policy`                      | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. Meanwhile the approved rest holds (a skill rests 14 days, whatever the journey type), and calendar practice for a test is withheld on any held topic or skill.       |
+| `next_topic_after_completion`     | FD-0064 behaviour 4 (move on to the next topic in sequence once a topic is done) is not built yet. A finished topic only ends in "completed".                                                                                                                    |
+| `oq323_memory_check_during_rest`  | Open question 323: may a due memory check run while the skill rests? v4.3 lets it through (before its pause step). The planner withholds it, because eligibility is not established.                                                                             |
+| `test_topic_without_brain_advice` | A recorded test on a topic the Brain gave no advice on (v4.3 does not lead it). The adapter asks the Brain about every test topic, so a hold there is always honoured. With no advice at all, test practice is offered as today and this is recorded for review. |
+| `brain_priority_not_comparable`   | A later Brain gave ranks that do not compare (only some ranked, different scopes, or not a finite number). Its own list order is kept.                                                                                                                           |
 
 No new threshold, time window or educational rule was added. The test-soon window is the existing
 `RULES.testSoonDays` of Today's Mission.
@@ -127,26 +130,76 @@ takes priority over a topic the child started before, when that topic has no unf
 Unfinished learning, outstanding difficulties, scheduled retention checks and historical evidence
 are all kept. Continuing is offered, and the child is never forced to resume.
 
+## Second review round (24 December 2026)
+
+The assessment review gave FAIL and the architecture review gave PASS as a shadow foundation.
+Both had findings, and `git status` was clean after each. Resolved:
+
+- **A rested skill keeps the approved rest.** The reviews disagreed. The assessment review
+  wanted the planner to let through what v4.3 still offers on a resting skill. The architecture
+  review asked for a decision. The record settles it: v4.3 offering practice and a second open
+  journey during the rest is a confirmed #51 release blocker ("the skill rests 14 days, whatever
+  the journey type"). The founder's 24 December decision keeps the current #51 restrictions. So
+  the planner withholds them, and the shadow reports the difference with its reason. A due
+  memory check during a rest is open question 323: withheld and recorded.
+- **Conflicts** are recorded only against the Brain's own first choice by comparable priority,
+  including when the class topic is one the Brain does not lead.
+- **Test topics are asked of the Brain**, so no hold is missed. "No advice" is recorded, never
+  read as permission.
+- **Child and adult views** (`view.ts`). Screens receive only `childView`: kind, purpose,
+  subject, topic, whether it continues, and the test day. Exclusions, conflicts, pending items,
+  uncertainty, provenance, reasons and launch detail stay on the server. Parents see only what
+  the Brain addressed to adults.
+- **Two different methods** for one skill are no longer merged as duplicates.
+- **Ranks** must be finite numbers, and lower comes first. Priority exists only on activities.
+- **The subject surface** needs the chosen subject.
+- **Adult recommendations** keep their rule and evidence kind.
+- **The shadow** reads the stored mission the child sees (read only), compares activity kind with
+  the tutor, and gives a reason for every difference from the tutor.
+
+Open questions, recorded and not decided:
+
+1. Until #51 is approved, should a `method_restricted` hold act as a full skill hold? v4.3 never
+   produces one, and a test guards that.
+2. When the tutor's first topic has nothing due today, the planner moves on to the next topic in
+   the tutor's own order, while the phone's tutor button shows nothing. Is that intended? The
+   shadow labels it.
+3. Before a non-v4.3 Brain is plugged in: a Zod check of its advice at the adapter.
+
+## Shadow comparison
+
+`shadowCompare` (`shadow.ts`) runs the planner beside:
+
+- `tutorNextStep` (the phone's next-step button; the web home's hero is compared in A-PLN-2);
+- the first step of Today's Mission: the stored row for today when there is one, read only,
+  otherwise what the pure `makeMission` would build. `todaysMission` itself is never called,
+  because it stores a mission.
+
+It reports agreement on topic and on activity kind with the tutor, the mission's source, and for
+every difference the approved rule that chose the invitation and why the tutor's own step was
+left out. A test checks that it writes nothing. `surfacesAgree` is a determinism check: one plan
+serves every surface until the screens are wired.
+
 ## #38 verification scenarios
 
-| Scenario                                                                          | Where                |
-| --------------------------------------------------------------------------------- | -------------------- |
-| rapid progress through a term                                                     | `scenarios.test.ts`  |
-| a school covering earlier-term content                                            | `planner.db.test.ts` |
-| a school covering later-term content                                              | `planner.db.test.ts` |
-| different pacing between subjects                                                 | `planner.db.test.ts` |
-| transitions between terms (selection kept)                                        | `planner.db.test.ts` |
-| returning to automatic                                                            | both                 |
-| learning ahead (within the grade only)                                            | `planner.db.test.ts` |
-| missing prerequisite (within the topic, as #38 scopes it)                         | `scenarios.test.ts`  |
-| several overdue retention checks                                                  | `scenarios.test.ts`  |
-| parent changes the class topic                                                    | `planner.db.test.ts` |
-| child chooses another subject                                                     | both                 |
-| older mastery against newer independent evidence (mastery never changes the plan) | `planner.db.test.ts` |
-| return after a long absence                                                       | `planner.db.test.ts` |
-| drafts off                                                                        | `planner.db.test.ts` |
-| another family refused                                                            | `planner.db.test.ts` |
-| the four surfaces agree (one plan; screens not wired yet)                         | both                 |
+| Scenario                                                                                                                                                                                                   | Where                |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| rapid progress through a term (partial: moving to the next topic is FD-0064 behaviour 4, still pending)                                                                                                    | `scenarios.test.ts`  |
+| a school covering earlier-term content                                                                                                                                                                     | `planner.db.test.ts` |
+| a school covering later-term content                                                                                                                                                                       | `planner.db.test.ts` |
+| different pacing between subjects                                                                                                                                                                          | `planner.db.test.ts` |
+| transitions between terms (selection kept)                                                                                                                                                                 | `planner.db.test.ts` |
+| returning to automatic                                                                                                                                                                                     | both                 |
+| learning ahead (within the grade only)                                                                                                                                                                     | `planner.db.test.ts` |
+| missing prerequisite within the topic, as #38 scopes it (a real v4.3 look-back step)                                                                                                                       | `scenarios.test.ts`  |
+| several overdue retention checks                                                                                                                                                                           | `scenarios.test.ts`  |
+| parent changes the class topic                                                                                                                                                                             | `planner.db.test.ts` |
+| child chooses another subject                                                                                                                                                                              | both                 |
+| older mastery values never change the plan (the planner reads no mastery); a child with newer independent evidence that contradicts mastery still needs a fixture, and Today's Mission still reads mastery | `planner.db.test.ts` |
+| return after a long absence                                                                                                                                                                                | `planner.db.test.ts` |
+| drafts off                                                                                                                                                                                                 | `planner.db.test.ts` |
+| another family refused                                                                                                                                                                                     | `planner.db.test.ts` |
+| determinism: one plan for every surface. FD-0064 behaviour 8 is proved only per screen, once wired                                                                                                         | both                 |
 
 All families are made up. Scenarios that are the Brain's own behaviour use synthetic advice,
 because the planner adds no rule to them.
