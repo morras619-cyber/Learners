@@ -1,0 +1,3738 @@
+v4.3 asc 20270301 Sipho
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 2/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 2/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: rest (today)
+  day 9: rest (today)
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 12/12
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: teaching (memory_check) FR6-ADDSUB 4/4
+  day 14: practice FR6-ADDSUB 3/3
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (well_done)
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270301 Lerato
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: lesson FR6-ADDSUB (explanation 1, first)
+  day 2: guided FR6-ADDSUB 1/6
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: lesson FR6-EQUIV (explanation 1, first)
+  day 3: guided FR6-EQUIV 6/6
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: independent FR6-EQUIV 6/6
+  day 4: independent FR6-ADDSUB 6/6
+  day 5: retest FR6-ADDSUB 5/5
+  day 5: check-up (more_evidence) 12/12
+  day 5: rest (well_done)
+  day 6: rest (well_done)
+  day 7: rest (well_done)
+  day 8: rest (well_done)
+  day 9: rest (well_done)
+  day 10: rest (well_done)
+  day 11: rest (well_done)
+  day 12: rest (well_done)
+  day 13: check-up (memory_check) 15/15
+  day 13: rest (well_done)
+  day 14: rest (well_done)
+  day 15: rest (well_done)
+  day 16: rest (well_done)
+  day 17: rest (well_done)
+  day 18: rest (well_done)
+  day 19: rest (well_done)
+  day 20: check-up (memory_check) 12/12
+  day 20: rest (well_done)
+  day 21: rest (well_done)
+  day 22: rest (well_done)
+  day 23: rest (well_done)
+  day 24: rest (well_done)
+  day 25: rest (well_done)
+  day 26: rest (well_done)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (well_done)
+  day 28: rest (well_done)
+  day 29: rest (well_done)
+  day 30: rest (well_done)
+  day 31: rest (well_done)
+  day 32: rest (well_done)
+  day 33: rest (well_done)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270301 Marike
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 asc 20270301 Thando
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 asc 20270301 Lerato-B
+  day 1: check-up (discover) 9/15
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 10/14
+  day 2: teaching (teach) FR6-ADDSUB 0/2
+  day 2: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: check-up (look_back FR5-ADDSUB) 0/1
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: lesson FR6-EQUIV (explanation 1, first)
+  day 6: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 6: guided FR6-EQUIV 6/6
+  day 7: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 7: independent FR6-EQUIV 6/6
+  day 8: teaching (next_sitting) FR6-ADDSUB 2/3
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 8: practice FR6-ADDSUB 1/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 1/3 (parent heads-up)
+  day 9: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 9: practice FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 10: practice FR6-ADDSUB 1/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 2/5
+  day 11: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 11: practice FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 12: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 12: practice FR6-ADDSUB 1/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 3/4 (parent heads-up withdrawn)
+  day 13: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 13: practice FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 14: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 14: practice FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 15: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 15: practice FR6-ADDSUB 2/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 3/4
+  day 16: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 16: practice FR6-ADDSUB 2/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 17: practice FR6-ADDSUB 2/3
+  day 17: check-up (more_evidence) 11/13
+  day 18: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 18: practice FR6-ADDSUB 1/3
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: teaching (memory_check) FR6-ADDSUB 1/4
+  day 23: practice FR6-ADDSUB 2/3
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: check-up (memory_check) 10/14
+  day 25: rest (grown_up)
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: check-up (memory_check) 11/14
+  day 32: rest (grown_up)
+  day 33: teaching (teach) FR6-ADDSUB 3/4
+  day 33: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 33: practice FR6-ADDSUB 1/3
+  day 34: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 34: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 34: practice FR6-ADDSUB 1/3
+  day 35: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 35: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 35: practice FR6-ADDSUB 1/3
+  day 36: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 36: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 36: practice FR6-ADDSUB 1/3
+  day 37: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 37: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 37: practice FR6-ADDSUB 1/3
+  day 38: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 38: teaching (next_sitting) FR6-ADDSUB 3/4
+  day 38: practice FR6-ADDSUB 1/3
+  day 39: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 39: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 39: practice FR6-ADDSUB 1/3
+  day 40: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 40: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 40: practice FR6-ADDSUB 1/3
+  day 41: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 41: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 41: practice FR6-ADDSUB 1/3
+  day 42: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 42: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 42: practice FR6-ADDSUB 2/3
+  day 43: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 43: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 43: practice FR6-ADDSUB 1/3
+  day 44: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 44: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 44: practice FR6-ADDSUB 1/3
+  day 45: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 45: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 45: practice FR6-ADDSUB 1/3
+
+v4.3 asc 20270301 Ayo
+  day 1: check-up (discover) 11/13
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/13
+  day 3: lesson FR6-COMPARE (explanation 1, first)
+  day 3: guided FR6-COMPARE 0/6
+  day 4: independent FR6-COMPARE 0/6
+  day 4: rest (today)
+  day 5: retest FR6-COMPARE 0/5
+  day 5: lesson FR6-COMPARE (explanation 2, another_way)
+  day 5: guided FR6-COMPARE 0/6
+  day 6: independent FR6-COMPARE 0/6
+  day 6: rest (today)
+  day 7: retest FR6-COMPARE 0/5
+  day 7: lesson FR6-COMPARE (explanation 2, another_way)
+  day 7: guided FR6-COMPARE 0/6
+  day 8: independent FR6-COMPARE 0/6
+  day 8: rest (today)
+  day 9: retest FR6-COMPARE 0/5
+  day 9: rest (today)
+  day 10: check-up (memory_check) 11/13
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: check-up (memory_check) 11/13
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: lesson FR6-COMPARE (explanation 2, another_way)
+  day 23: guided FR6-COMPARE 0/6
+  day 23: independent FR6-COMPARE 0/6
+  day 24: retest FR6-COMPARE 0/5
+  day 24: check-up (memory_check) 11/13
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: check-up (memory_check) 11/13
+  day 32: rest (today)
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: lesson FR6-COMPARE (explanation 2, another_way)
+  day 38: guided FR6-COMPARE 0/6
+  day 38: independent FR6-COMPARE 0/6
+  day 39: retest FR6-COMPARE 0/5
+  day 39: check-up (memory_check) 11/13
+  day 39: rest (today)
+  day 40: rest (today)
+  day 41: rest (today)
+  day 42: rest (today)
+  day 43: rest (today)
+  day 44: rest (today)
+  day 45: rest (today)
+
+v4.3 asc 20270301 Naledi
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 2/2
+  day 5: guided FR6-EQUIV 6/6
+  day 5: independent FR6-EQUIV 6/6
+  day 6: teaching (next_sitting) FR6-COMPARE 2/2
+  day 6: retest FR6-EQUIV 5/5
+  day 6: practice FR6-COMPARE 3/3
+  day 7: teaching (next_sitting) FR6-COMPARE 2/2
+  day 7: practice FR6-COMPARE 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 4/4
+  day 8: practice FR6-COMPARE 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 4/4
+  day 9: practice FR6-COMPARE 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 4/4
+  day 10: practice FR6-COMPARE 3/3
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 15/15
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: teaching (memory_check) FR6-COMPARE 4/4
+  day 17: practice FR6-COMPARE 3/3
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: teaching (memory_check) FR6-COMPARE 4/4 -> alone
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: rest (today)
+  day 39: rest (today)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270301 Kagiso
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 0/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 8: practice FR6-ADDSUB 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-ADDSUB 3/3
+  day 9: practice FR6-ADDSUB 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-ADDSUB 5/5 (parent note: better with help)
+  day 10: practice FR6-ADDSUB 3/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-ADDSUB 4/4 (parent heads-up withdrawn)
+  day 11: practice FR6-ADDSUB 3/3
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 12: practice FR6-ADDSUB 3/3
+  day 12: check-up (memory_check) 12/12
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: teaching (memory_check) FR6-ADDSUB 4/4
+  day 19: practice FR6-ADDSUB 3/3
+  day 19: check-up (memory_check) 12/12
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 33: rest (today)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270301 Sipho
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 2/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 2/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: rest (today)
+  day 9: rest (today)
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 12/12
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: teaching (memory_check) FR6-ADDSUB 4/4
+  day 14: practice FR6-ADDSUB 3/3
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (well_done)
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270301 Lerato
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: lesson FR6-ADDSUB (explanation 1, first)
+  day 2: guided FR6-ADDSUB 1/6
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: lesson FR6-EQUIV (explanation 1, first)
+  day 3: guided FR6-EQUIV 6/6
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: independent FR6-EQUIV 6/6
+  day 4: independent FR6-ADDSUB 6/6
+  day 5: retest FR6-ADDSUB 5/5
+  day 5: check-up (more_evidence) 12/12
+  day 5: rest (well_done)
+  day 6: rest (well_done)
+  day 7: rest (well_done)
+  day 8: rest (well_done)
+  day 9: rest (well_done)
+  day 10: rest (well_done)
+  day 11: rest (well_done)
+  day 12: rest (well_done)
+  day 13: check-up (memory_check) 15/15
+  day 13: rest (well_done)
+  day 14: rest (well_done)
+  day 15: rest (well_done)
+  day 16: rest (well_done)
+  day 17: rest (well_done)
+  day 18: rest (well_done)
+  day 19: rest (well_done)
+  day 20: check-up (memory_check) 12/12
+  day 20: rest (well_done)
+  day 21: rest (well_done)
+  day 22: rest (well_done)
+  day 23: rest (well_done)
+  day 24: rest (well_done)
+  day 25: rest (well_done)
+  day 26: rest (well_done)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (well_done)
+  day 28: rest (well_done)
+  day 29: rest (well_done)
+  day 30: rest (well_done)
+  day 31: rest (well_done)
+  day 32: rest (well_done)
+  day 33: rest (well_done)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270301 Marike
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 desc 20270301 Thando
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 desc 20270301 Lerato-B
+  day 1: check-up (discover) 9/15
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 10/14
+  day 2: teaching (teach) FR6-ADDSUB 0/2
+  day 2: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: check-up (look_back FR5-ADDSUB) 0/1
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: lesson FR6-EQUIV (explanation 1, first)
+  day 6: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 6: guided FR6-EQUIV 6/6
+  day 7: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 7: independent FR6-EQUIV 6/6
+  day 8: teaching (next_sitting) FR6-ADDSUB 2/3
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 8: practice FR6-ADDSUB 0/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 1/3 (parent heads-up)
+  day 9: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 9: practice FR6-ADDSUB 0/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 10: practice FR6-ADDSUB 0/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 2/5
+  day 11: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 11: practice FR6-ADDSUB 0/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 12: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 12: practice FR6-ADDSUB 0/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 3/4 (parent heads-up withdrawn)
+  day 13: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 13: practice FR6-ADDSUB 0/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 14: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 14: practice FR6-ADDSUB 0/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 15: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 15: practice FR6-ADDSUB 0/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 3/4
+  day 16: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 16: practice FR6-ADDSUB 0/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 17: check-up (more_evidence) 10/15
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: teaching (memory_check) FR6-ADDSUB 1/4
+  day 23: practice FR6-ADDSUB 1/3
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: check-up (memory_check) 10/14
+  day 25: rest (grown_up)
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: check-up (memory_check) 11/14
+  day 32: rest (grown_up)
+  day 33: teaching (teach) FR6-ADDSUB 3/4
+  day 33: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 33: practice FR6-ADDSUB 2/3
+  day 34: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 34: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 34: practice FR6-ADDSUB 2/3
+  day 35: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 35: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 35: practice FR6-ADDSUB 1/3
+  day 36: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 36: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 36: practice FR6-ADDSUB 1/3
+  day 37: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 37: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 37: practice FR6-ADDSUB 1/3
+  day 38: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 38: teaching (next_sitting) FR6-ADDSUB 3/4
+  day 38: practice FR6-ADDSUB 1/3
+  day 39: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 39: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 39: practice FR6-ADDSUB 1/3
+  day 40: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 40: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 40: practice FR6-ADDSUB 1/3
+  day 41: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 41: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 41: practice FR6-ADDSUB 1/3
+  day 42: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 42: teaching (next_sitting) FR6-ADDSUB 2/4
+  day 42: practice FR6-ADDSUB 1/3
+  day 43: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 43: teaching (next_sitting) FR6-ADDSUB 1/4
+  day 43: practice FR6-ADDSUB 1/3
+  day 44: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 44: teaching (next_sitting) FR6-ADDSUB 1/4 -> grown-up
+  day 44: practice FR6-ADDSUB 0/3
+  day 45: check-up (memory_check) 11/13
+  day 45: rest (grown_up)
+
+v4.3 desc 20270301 Ayo
+  day 1: check-up (discover) 11/13
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/13
+  day 3: lesson FR6-COMPARE (explanation 1, first)
+  day 3: guided FR6-COMPARE 0/6
+  day 4: independent FR6-COMPARE 0/6
+  day 4: rest (today)
+  day 5: retest FR6-COMPARE 0/5
+  day 5: lesson FR6-COMPARE (explanation 2, another_way)
+  day 5: guided FR6-COMPARE 0/6
+  day 6: independent FR6-COMPARE 0/6
+  day 6: rest (today)
+  day 7: retest FR6-COMPARE 0/5
+  day 7: lesson FR6-COMPARE (explanation 2, another_way)
+  day 7: guided FR6-COMPARE 0/6
+  day 8: independent FR6-COMPARE 0/6
+  day 8: rest (today)
+  day 9: retest FR6-COMPARE 0/5
+  day 9: rest (today)
+  day 10: check-up (memory_check) 11/13
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: check-up (memory_check) 11/13
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: lesson FR6-COMPARE (explanation 2, another_way)
+  day 23: guided FR6-COMPARE 0/6
+  day 23: independent FR6-COMPARE 0/6
+  day 24: retest FR6-COMPARE 0/5
+  day 24: check-up (memory_check) 11/13
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: check-up (memory_check) 11/13
+  day 32: rest (today)
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: lesson FR6-COMPARE (explanation 2, another_way)
+  day 38: guided FR6-COMPARE 0/6
+  day 38: independent FR6-COMPARE 0/6
+  day 39: retest FR6-COMPARE 0/5
+  day 39: check-up (memory_check) 11/13
+  day 39: rest (today)
+  day 40: rest (today)
+  day 41: rest (today)
+  day 42: rest (today)
+  day 43: rest (today)
+  day 44: rest (today)
+  day 45: rest (today)
+
+v4.3 desc 20270301 Naledi
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 2/2
+  day 5: guided FR6-EQUIV 6/6
+  day 5: independent FR6-EQUIV 6/6
+  day 6: teaching (next_sitting) FR6-COMPARE 2/2
+  day 6: retest FR6-EQUIV 5/5
+  day 6: practice FR6-COMPARE 3/3
+  day 7: teaching (next_sitting) FR6-COMPARE 2/2
+  day 7: practice FR6-COMPARE 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 4/4
+  day 8: practice FR6-COMPARE 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 4/4
+  day 9: practice FR6-COMPARE 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 4/4
+  day 10: practice FR6-COMPARE 3/3
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 15/15
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: teaching (memory_check) FR6-COMPARE 4/4
+  day 17: practice FR6-COMPARE 3/3
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: teaching (memory_check) FR6-COMPARE 4/4 -> alone
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: rest (today)
+  day 39: rest (today)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270301 Kagiso
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 0/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 8: practice FR6-ADDSUB 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-ADDSUB 3/3
+  day 9: practice FR6-ADDSUB 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-ADDSUB 5/5 (parent note: better with help)
+  day 10: practice FR6-ADDSUB 3/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-ADDSUB 4/4 (parent heads-up withdrawn)
+  day 11: practice FR6-ADDSUB 3/3
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 12: practice FR6-ADDSUB 3/3
+  day 12: check-up (memory_check) 12/12
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: teaching (memory_check) FR6-ADDSUB 4/4
+  day 19: practice FR6-ADDSUB 3/3
+  day 19: check-up (memory_check) 12/12
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 33: rest (today)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270302 Sipho
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 2/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 2/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: rest (today)
+  day 9: rest (today)
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 12/12
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: teaching (memory_check) FR6-ADDSUB 4/4
+  day 14: practice FR6-ADDSUB 3/3
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (well_done)
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270302 Lerato
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: lesson FR6-ADDSUB (explanation 1, first)
+  day 2: guided FR6-ADDSUB 1/6
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: lesson FR6-EQUIV (explanation 1, first)
+  day 3: guided FR6-EQUIV 6/6
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: independent FR6-EQUIV 6/6
+  day 4: independent FR6-ADDSUB 6/6
+  day 5: retest FR6-ADDSUB 5/5
+  day 5: check-up (more_evidence) 12/12
+  day 5: rest (well_done)
+  day 6: rest (well_done)
+  day 7: rest (well_done)
+  day 8: rest (well_done)
+  day 9: rest (well_done)
+  day 10: rest (well_done)
+  day 11: rest (well_done)
+  day 12: rest (well_done)
+  day 13: check-up (memory_check) 15/15
+  day 13: rest (well_done)
+  day 14: rest (well_done)
+  day 15: rest (well_done)
+  day 16: rest (well_done)
+  day 17: rest (well_done)
+  day 18: rest (well_done)
+  day 19: rest (well_done)
+  day 20: check-up (memory_check) 12/12
+  day 20: rest (well_done)
+  day 21: rest (well_done)
+  day 22: rest (well_done)
+  day 23: rest (well_done)
+  day 24: rest (well_done)
+  day 25: rest (well_done)
+  day 26: rest (well_done)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (well_done)
+  day 28: rest (well_done)
+  day 29: rest (well_done)
+  day 30: rest (well_done)
+  day 31: rest (well_done)
+  day 32: rest (well_done)
+  day 33: rest (well_done)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270302 Marike
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 asc 20270302 Thando
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 asc 20270302 Lerato-B
+  day 1: check-up (discover) 9/15
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 10/14
+  day 2: teaching (teach) FR6-ADDSUB 0/2
+  day 2: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: check-up (look_back FR5-ADDSUB) 0/1
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: lesson FR6-EQUIV (explanation 1, first)
+  day 6: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 6: guided FR6-EQUIV 6/6
+  day 7: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 7: independent FR6-EQUIV 6/6
+  day 8: teaching (next_sitting) FR6-ADDSUB 1/3 (parent heads-up)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 8: practice FR6-ADDSUB 2/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 9: practice FR6-ADDSUB 2/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 10: practice FR6-ADDSUB 1/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 2/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 11: practice FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 12: practice FR6-ADDSUB 1/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 13: practice FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 14: practice FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 15: practice FR6-ADDSUB 2/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 16: practice FR6-ADDSUB 1/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 17: practice FR6-ADDSUB 1/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 18: practice FR6-ADDSUB 1/3
+  day 19: teaching (next_sitting) FR6-ADDSUB 1/3 -> grown-up (parent heads-up withdrawn)
+  day 19: check-up (more_evidence) 9/14
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: rest (grown_up)
+  day 27: check-up (memory_check) 11/13
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up (parent heads-up withdrawn)
+  day 33: rest (grown_up)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (grown_up)
+  day 35: rest (grown_up)
+  day 36: rest (grown_up)
+  day 37: rest (grown_up)
+  day 38: rest (grown_up)
+  day 39: rest (grown_up)
+  day 40: rest (grown_up)
+  day 41: check-up (memory_check) 11/13
+  day 41: rest (grown_up)
+  day 42: rest (grown_up)
+  day 43: rest (grown_up)
+  day 44: rest (grown_up)
+  day 45: rest (grown_up)
+
+v4.3 asc 20270302 Ayo
+  day 1: check-up (discover) 11/13
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/13
+  day 3: lesson FR6-COMPARE (explanation 1, first)
+  day 3: guided FR6-COMPARE 0/6
+  day 4: independent FR6-COMPARE 0/6
+  day 4: rest (today)
+  day 5: retest FR6-COMPARE 0/5
+  day 5: lesson FR6-COMPARE (explanation 2, another_way)
+  day 5: guided FR6-COMPARE 0/6
+  day 6: independent FR6-COMPARE 0/6
+  day 6: rest (today)
+  day 7: retest FR6-COMPARE 0/5
+  day 7: lesson FR6-COMPARE (explanation 2, another_way)
+  day 7: guided FR6-COMPARE 0/6
+  day 8: independent FR6-COMPARE 0/6
+  day 8: rest (today)
+  day 9: retest FR6-COMPARE 0/5
+  day 9: rest (today)
+  day 10: check-up (memory_check) 11/13
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: check-up (memory_check) 11/13
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: lesson FR6-COMPARE (explanation 2, another_way)
+  day 23: guided FR6-COMPARE 0/6
+  day 23: independent FR6-COMPARE 0/6
+  day 24: retest FR6-COMPARE 0/5
+  day 24: check-up (memory_check) 11/13
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: check-up (memory_check) 11/13
+  day 32: rest (today)
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: lesson FR6-COMPARE (explanation 2, another_way)
+  day 38: guided FR6-COMPARE 0/6
+  day 38: independent FR6-COMPARE 0/6
+  day 39: retest FR6-COMPARE 0/5
+  day 39: check-up (memory_check) 11/13
+  day 39: rest (today)
+  day 40: rest (today)
+  day 41: rest (today)
+  day 42: rest (today)
+  day 43: rest (today)
+  day 44: rest (today)
+  day 45: rest (today)
+
+v4.3 asc 20270302 Naledi
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 2/2
+  day 5: guided FR6-EQUIV 6/6
+  day 5: independent FR6-EQUIV 6/6
+  day 6: teaching (next_sitting) FR6-COMPARE 2/2
+  day 6: retest FR6-EQUIV 5/5
+  day 6: practice FR6-COMPARE 3/3
+  day 7: teaching (next_sitting) FR6-COMPARE 2/2
+  day 7: practice FR6-COMPARE 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 4/4
+  day 8: practice FR6-COMPARE 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 4/4
+  day 9: practice FR6-COMPARE 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 4/4
+  day 10: practice FR6-COMPARE 3/3
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 15/15
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: teaching (memory_check) FR6-COMPARE 4/4
+  day 17: practice FR6-COMPARE 3/3
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: teaching (memory_check) FR6-COMPARE 4/4 -> alone
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: rest (today)
+  day 39: rest (today)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270302 Kagiso
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 0/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 8: practice FR6-ADDSUB 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-ADDSUB 3/3
+  day 9: practice FR6-ADDSUB 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-ADDSUB 5/5 (parent note: better with help)
+  day 10: practice FR6-ADDSUB 3/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-ADDSUB 4/4 (parent heads-up withdrawn)
+  day 11: practice FR6-ADDSUB 3/3
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 12: practice FR6-ADDSUB 3/3
+  day 12: check-up (memory_check) 12/12
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: teaching (memory_check) FR6-ADDSUB 4/4
+  day 19: practice FR6-ADDSUB 3/3
+  day 19: check-up (memory_check) 12/12
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 33: rest (today)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270302 Sipho
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 2/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 2/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: rest (today)
+  day 9: rest (today)
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 12/12
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: teaching (memory_check) FR6-ADDSUB 4/4
+  day 14: practice FR6-ADDSUB 3/3
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (well_done)
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270302 Lerato
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: lesson FR6-ADDSUB (explanation 1, first)
+  day 2: guided FR6-ADDSUB 1/6
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: lesson FR6-EQUIV (explanation 1, first)
+  day 3: guided FR6-EQUIV 6/6
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: independent FR6-EQUIV 6/6
+  day 4: independent FR6-ADDSUB 6/6
+  day 5: retest FR6-ADDSUB 5/5
+  day 5: check-up (more_evidence) 12/12
+  day 5: rest (well_done)
+  day 6: rest (well_done)
+  day 7: rest (well_done)
+  day 8: rest (well_done)
+  day 9: rest (well_done)
+  day 10: rest (well_done)
+  day 11: rest (well_done)
+  day 12: rest (well_done)
+  day 13: check-up (memory_check) 15/15
+  day 13: rest (well_done)
+  day 14: rest (well_done)
+  day 15: rest (well_done)
+  day 16: rest (well_done)
+  day 17: rest (well_done)
+  day 18: rest (well_done)
+  day 19: rest (well_done)
+  day 20: check-up (memory_check) 12/12
+  day 20: rest (well_done)
+  day 21: rest (well_done)
+  day 22: rest (well_done)
+  day 23: rest (well_done)
+  day 24: rest (well_done)
+  day 25: rest (well_done)
+  day 26: rest (well_done)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (well_done)
+  day 28: rest (well_done)
+  day 29: rest (well_done)
+  day 30: rest (well_done)
+  day 31: rest (well_done)
+  day 32: rest (well_done)
+  day 33: rest (well_done)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270302 Marike
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 desc 20270302 Thando
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 desc 20270302 Lerato-B
+  day 1: check-up (discover) 9/15
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 10/14
+  day 2: teaching (teach) FR6-ADDSUB 0/2
+  day 2: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: check-up (look_back FR5-ADDSUB) 0/1
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: lesson FR6-EQUIV (explanation 1, first)
+  day 6: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 6: guided FR6-EQUIV 6/6
+  day 7: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 7: independent FR6-EQUIV 6/6
+  day 8: teaching (next_sitting) FR6-ADDSUB 1/3 (parent heads-up)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 8: practice FR6-ADDSUB 0/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 9: practice FR6-ADDSUB 0/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 10: practice FR6-ADDSUB 0/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 2/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 11: practice FR6-ADDSUB 0/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 12: practice FR6-ADDSUB 0/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 13: practice FR6-ADDSUB 0/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 14: practice FR6-ADDSUB 0/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 15: practice FR6-ADDSUB 0/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 16: practice FR6-ADDSUB 0/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 17: practice FR6-ADDSUB 0/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 18: practice FR6-ADDSUB 0/3
+  day 19: teaching (next_sitting) FR6-ADDSUB 1/3 -> grown-up (parent heads-up withdrawn)
+  day 19: check-up (more_evidence) 9/14
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: rest (grown_up)
+  day 27: check-up (memory_check) 11/13
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up (parent heads-up withdrawn)
+  day 33: rest (grown_up)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (grown_up)
+  day 35: rest (grown_up)
+  day 36: rest (grown_up)
+  day 37: rest (grown_up)
+  day 38: rest (grown_up)
+  day 39: rest (grown_up)
+  day 40: rest (grown_up)
+  day 41: check-up (memory_check) 11/13
+  day 41: rest (grown_up)
+  day 42: rest (grown_up)
+  day 43: rest (grown_up)
+  day 44: rest (grown_up)
+  day 45: rest (grown_up)
+
+v4.3 desc 20270302 Ayo
+  day 1: check-up (discover) 11/13
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/13
+  day 3: lesson FR6-COMPARE (explanation 1, first)
+  day 3: guided FR6-COMPARE 0/6
+  day 4: independent FR6-COMPARE 0/6
+  day 4: rest (today)
+  day 5: retest FR6-COMPARE 0/5
+  day 5: lesson FR6-COMPARE (explanation 2, another_way)
+  day 5: guided FR6-COMPARE 0/6
+  day 6: independent FR6-COMPARE 0/6
+  day 6: rest (today)
+  day 7: retest FR6-COMPARE 0/5
+  day 7: lesson FR6-COMPARE (explanation 2, another_way)
+  day 7: guided FR6-COMPARE 0/6
+  day 8: independent FR6-COMPARE 0/6
+  day 8: rest (today)
+  day 9: retest FR6-COMPARE 0/5
+  day 9: rest (today)
+  day 10: check-up (memory_check) 11/13
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: check-up (memory_check) 11/13
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: lesson FR6-COMPARE (explanation 2, another_way)
+  day 23: guided FR6-COMPARE 0/6
+  day 23: independent FR6-COMPARE 0/6
+  day 24: retest FR6-COMPARE 0/5
+  day 24: check-up (memory_check) 11/13
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: check-up (memory_check) 11/13
+  day 32: rest (today)
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: lesson FR6-COMPARE (explanation 2, another_way)
+  day 38: guided FR6-COMPARE 0/6
+  day 38: independent FR6-COMPARE 0/6
+  day 39: retest FR6-COMPARE 0/5
+  day 39: check-up (memory_check) 11/13
+  day 39: rest (today)
+  day 40: rest (today)
+  day 41: rest (today)
+  day 42: rest (today)
+  day 43: rest (today)
+  day 44: rest (today)
+  day 45: rest (today)
+
+v4.3 desc 20270302 Naledi
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 2/2
+  day 5: guided FR6-EQUIV 6/6
+  day 5: independent FR6-EQUIV 6/6
+  day 6: teaching (next_sitting) FR6-COMPARE 2/2
+  day 6: retest FR6-EQUIV 5/5
+  day 6: practice FR6-COMPARE 3/3
+  day 7: teaching (next_sitting) FR6-COMPARE 2/2
+  day 7: practice FR6-COMPARE 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 4/4
+  day 8: practice FR6-COMPARE 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 4/4
+  day 9: practice FR6-COMPARE 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 4/4
+  day 10: practice FR6-COMPARE 3/3
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 15/15
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: teaching (memory_check) FR6-COMPARE 4/4
+  day 17: practice FR6-COMPARE 3/3
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: teaching (memory_check) FR6-COMPARE 4/4 -> alone
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: rest (today)
+  day 39: rest (today)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270302 Kagiso
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 0/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 8: practice FR6-ADDSUB 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-ADDSUB 3/3
+  day 9: practice FR6-ADDSUB 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-ADDSUB 5/5 (parent note: better with help)
+  day 10: practice FR6-ADDSUB 3/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-ADDSUB 4/4 (parent heads-up withdrawn)
+  day 11: practice FR6-ADDSUB 3/3
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 12: practice FR6-ADDSUB 3/3
+  day 12: check-up (memory_check) 12/12
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: teaching (memory_check) FR6-ADDSUB 4/4
+  day 19: practice FR6-ADDSUB 3/3
+  day 19: check-up (memory_check) 12/12
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 33: rest (today)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270303 Sipho
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 2/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 2/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: rest (today)
+  day 9: rest (today)
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 12/12
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: teaching (memory_check) FR6-ADDSUB 4/4
+  day 14: practice FR6-ADDSUB 3/3
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (well_done)
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270303 Lerato
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: lesson FR6-ADDSUB (explanation 1, first)
+  day 2: guided FR6-ADDSUB 1/6
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: lesson FR6-EQUIV (explanation 1, first)
+  day 3: guided FR6-EQUIV 6/6
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: independent FR6-EQUIV 6/6
+  day 4: independent FR6-ADDSUB 6/6
+  day 5: retest FR6-ADDSUB 5/5
+  day 5: check-up (more_evidence) 12/12
+  day 5: rest (well_done)
+  day 6: rest (well_done)
+  day 7: rest (well_done)
+  day 8: rest (well_done)
+  day 9: rest (well_done)
+  day 10: rest (well_done)
+  day 11: rest (well_done)
+  day 12: rest (well_done)
+  day 13: check-up (memory_check) 15/15
+  day 13: rest (well_done)
+  day 14: rest (well_done)
+  day 15: rest (well_done)
+  day 16: rest (well_done)
+  day 17: rest (well_done)
+  day 18: rest (well_done)
+  day 19: rest (well_done)
+  day 20: check-up (memory_check) 12/12
+  day 20: rest (well_done)
+  day 21: rest (well_done)
+  day 22: rest (well_done)
+  day 23: rest (well_done)
+  day 24: rest (well_done)
+  day 25: rest (well_done)
+  day 26: rest (well_done)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (well_done)
+  day 28: rest (well_done)
+  day 29: rest (well_done)
+  day 30: rest (well_done)
+  day 31: rest (well_done)
+  day 32: rest (well_done)
+  day 33: rest (well_done)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270303 Marike
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 asc 20270303 Thando
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 asc 20270303 Lerato-B
+  day 1: check-up (discover) 9/15
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 10/14
+  day 2: teaching (teach) FR6-ADDSUB 0/2
+  day 2: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: check-up (look_back FR5-ADDSUB) 0/1
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: lesson FR6-EQUIV (explanation 1, first)
+  day 6: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 6: guided FR6-EQUIV 6/6
+  day 7: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 7: independent FR6-EQUIV 6/6
+  day 8: teaching (next_sitting) FR6-ADDSUB 1/3 (parent heads-up)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 8: practice FR6-ADDSUB 1/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 9: practice FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 10: practice FR6-ADDSUB 1/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 11: practice FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 12: practice FR6-ADDSUB 2/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 13: practice FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 14: practice FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 15: practice FR6-ADDSUB 1/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 16: practice FR6-ADDSUB 1/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 17: practice FR6-ADDSUB 2/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 2/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 18: practice FR6-ADDSUB 1/3
+  day 19: teaching (next_sitting) FR6-ADDSUB 2/3 (parent note: better with help)
+  day 19: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: practice FR6-ADDSUB 2/3
+  day 20: check-up (more_evidence) 11/14
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: rest (grown_up)
+  day 27: check-up (memory_check) 12/13
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: rest (grown_up)
+  day 34: teaching (teach) FR6-ADDSUB 2/3
+  day 34: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 34: practice FR6-ADDSUB 2/3
+  day 35: teaching (next_sitting) FR6-ADDSUB 1/3 (parent note: heads-up again)
+  day 35: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 35: practice FR6-ADDSUB 1/3
+  day 36: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 36: teaching (next_sitting) FR6-ADDSUB 2/5 -> grown-up (parent heads-up withdrawn)
+  day 36: practice FR6-ADDSUB 0/3
+  day 37: check-up (memory_check) 12/14
+  day 37: rest (grown_up)
+  day 38: rest (grown_up)
+  day 39: rest (grown_up)
+  day 40: rest (grown_up)
+  day 41: rest (grown_up)
+  day 42: rest (grown_up)
+  day 43: rest (grown_up)
+  day 44: check-up (memory_check) 11/13
+  day 44: rest (grown_up)
+  day 45: rest (grown_up)
+
+v4.3 asc 20270303 Ayo
+  day 1: check-up (discover) 11/13
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/13
+  day 3: lesson FR6-COMPARE (explanation 1, first)
+  day 3: guided FR6-COMPARE 0/6
+  day 4: independent FR6-COMPARE 0/6
+  day 4: rest (today)
+  day 5: retest FR6-COMPARE 0/5
+  day 5: lesson FR6-COMPARE (explanation 2, another_way)
+  day 5: guided FR6-COMPARE 0/6
+  day 6: independent FR6-COMPARE 0/6
+  day 6: rest (today)
+  day 7: retest FR6-COMPARE 0/5
+  day 7: lesson FR6-COMPARE (explanation 2, another_way)
+  day 7: guided FR6-COMPARE 0/6
+  day 8: independent FR6-COMPARE 0/6
+  day 8: rest (today)
+  day 9: retest FR6-COMPARE 0/5
+  day 9: rest (today)
+  day 10: check-up (memory_check) 11/13
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: check-up (memory_check) 11/13
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: lesson FR6-COMPARE (explanation 2, another_way)
+  day 23: guided FR6-COMPARE 0/6
+  day 23: independent FR6-COMPARE 0/6
+  day 24: retest FR6-COMPARE 0/5
+  day 24: check-up (memory_check) 11/13
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: check-up (memory_check) 11/13
+  day 32: rest (today)
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: lesson FR6-COMPARE (explanation 2, another_way)
+  day 38: guided FR6-COMPARE 0/6
+  day 38: independent FR6-COMPARE 0/6
+  day 39: retest FR6-COMPARE 0/5
+  day 39: check-up (memory_check) 11/13
+  day 39: rest (today)
+  day 40: rest (today)
+  day 41: rest (today)
+  day 42: rest (today)
+  day 43: rest (today)
+  day 44: rest (today)
+  day 45: rest (today)
+
+v4.3 asc 20270303 Naledi
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 2/2
+  day 5: guided FR6-EQUIV 6/6
+  day 5: independent FR6-EQUIV 6/6
+  day 6: teaching (next_sitting) FR6-COMPARE 2/2
+  day 6: retest FR6-EQUIV 5/5
+  day 6: practice FR6-COMPARE 3/3
+  day 7: teaching (next_sitting) FR6-COMPARE 2/2
+  day 7: practice FR6-COMPARE 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 4/4
+  day 8: practice FR6-COMPARE 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 4/4
+  day 9: practice FR6-COMPARE 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 4/4
+  day 10: practice FR6-COMPARE 3/3
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 15/15
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: teaching (memory_check) FR6-COMPARE 4/4
+  day 17: practice FR6-COMPARE 3/3
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: teaching (memory_check) FR6-COMPARE 4/4 -> alone
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: rest (today)
+  day 39: rest (today)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 asc 20270303 Kagiso
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 0/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 8: practice FR6-ADDSUB 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-ADDSUB 3/3
+  day 9: practice FR6-ADDSUB 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-ADDSUB 5/5 (parent note: better with help)
+  day 10: practice FR6-ADDSUB 3/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-ADDSUB 4/4 (parent heads-up withdrawn)
+  day 11: practice FR6-ADDSUB 3/3
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 12: practice FR6-ADDSUB 3/3
+  day 12: check-up (memory_check) 12/12
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: teaching (memory_check) FR6-ADDSUB 4/4
+  day 19: practice FR6-ADDSUB 3/3
+  day 19: check-up (memory_check) 12/12
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 33: rest (today)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270303 Sipho
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 2/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 2/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: rest (today)
+  day 9: rest (today)
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 12/12
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: teaching (memory_check) FR6-ADDSUB 4/4
+  day 14: practice FR6-ADDSUB 3/3
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (well_done)
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270303 Lerato
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: lesson FR6-ADDSUB (explanation 1, first)
+  day 2: guided FR6-ADDSUB 1/6
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: lesson FR6-EQUIV (explanation 1, first)
+  day 3: guided FR6-EQUIV 6/6
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: independent FR6-EQUIV 6/6
+  day 4: independent FR6-ADDSUB 6/6
+  day 5: retest FR6-ADDSUB 5/5
+  day 5: check-up (more_evidence) 12/12
+  day 5: rest (well_done)
+  day 6: rest (well_done)
+  day 7: rest (well_done)
+  day 8: rest (well_done)
+  day 9: rest (well_done)
+  day 10: rest (well_done)
+  day 11: rest (well_done)
+  day 12: rest (well_done)
+  day 13: check-up (memory_check) 15/15
+  day 13: rest (well_done)
+  day 14: rest (well_done)
+  day 15: rest (well_done)
+  day 16: rest (well_done)
+  day 17: rest (well_done)
+  day 18: rest (well_done)
+  day 19: rest (well_done)
+  day 20: check-up (memory_check) 12/12
+  day 20: rest (well_done)
+  day 21: rest (well_done)
+  day 22: rest (well_done)
+  day 23: rest (well_done)
+  day 24: rest (well_done)
+  day 25: rest (well_done)
+  day 26: rest (well_done)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (well_done)
+  day 28: rest (well_done)
+  day 29: rest (well_done)
+  day 30: rest (well_done)
+  day 31: rest (well_done)
+  day 32: rest (well_done)
+  day 33: rest (well_done)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270303 Marike
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 desc 20270303 Thando
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 0/2
+  day 5: guided FR6-EQUIV 4/6
+  day 5: independent FR6-EQUIV 4/6
+  day 6: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 6: retest FR6-EQUIV 5/5
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-COMPARE 0/2
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 0/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 0/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 0/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-COMPARE 0/3
+  day 11: check-up (memory_check) 11/13
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-COMPARE 0/3
+  day 12: rest (today)
+  day 13: teaching (next_sitting) FR6-COMPARE 0/3
+  day 13: rest (today)
+  day 14: teaching (next_sitting) FR6-COMPARE 0/3
+  day 14: rest (today)
+  day 15: teaching (next_sitting) FR6-COMPARE 0/3
+  day 15: rest (today)
+  day 16: teaching (next_sitting) FR6-COMPARE 0/3
+  day 16: rest (today)
+  day 17: teaching (next_sitting) FR6-COMPARE 0/3
+  day 17: rest (today)
+  day 18: teaching (next_sitting) FR6-COMPARE 0/3
+  day 18: check-up (memory_check) 13/17
+  day 18: rest (today)
+  day 19: teaching (next_sitting) FR6-COMPARE 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: rest (grown_up)
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: check-up (memory_check) 11/14
+  day 26: rest (grown_up)
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: check-up (memory_check) 10/14
+  day 33: teaching (teach) FR6-COMPARE 0/2
+  day 33: rest (today)
+  day 34: teaching (next_sitting) FR6-COMPARE 0/2
+  day 34: rest (today)
+  day 35: teaching (next_sitting) FR6-COMPARE 0/2
+  day 35: rest (today)
+  day 36: teaching (next_sitting) FR6-COMPARE 0/2
+  day 36: rest (today)
+  day 37: teaching (next_sitting) FR6-COMPARE 0/2 (parent heads-up)
+  day 37: rest (today)
+  day 38: teaching (next_sitting) FR6-COMPARE 0/2
+  day 38: rest (today)
+  day 39: teaching (next_sitting) FR6-COMPARE 0/3
+  day 39: rest (today)
+  day 40: teaching (next_sitting) FR6-COMPARE 0/3
+  day 40: check-up (memory_check) 11/14
+  day 40: rest (today)
+  day 41: teaching (next_sitting) FR6-COMPARE 0/3
+  day 41: rest (today)
+  day 42: teaching (next_sitting) FR6-COMPARE 0/3
+  day 42: rest (today)
+  day 43: teaching (next_sitting) FR6-COMPARE 0/3
+  day 43: rest (today)
+  day 44: teaching (next_sitting) FR6-COMPARE 0/3
+  day 44: rest (today)
+  day 45: teaching (next_sitting) FR6-COMPARE 0/3
+  day 45: rest (today)
+
+v4.3 desc 20270303 Lerato-B
+  day 1: check-up (discover) 9/15
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 10/14
+  day 2: teaching (teach) FR6-ADDSUB 0/2
+  day 2: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: check-up (look_back FR6-EQUIV+FR5-ADDSUB) 3/5
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 3: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: check-up (look_back FR5-ADDSUB) 0/1
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: lesson FR6-EQUIV (explanation 1, first)
+  day 6: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 6: guided FR6-EQUIV 6/6
+  day 7: teaching (next_sitting) FR6-ADDSUB 1/2
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 7: independent FR6-EQUIV 6/6
+  day 8: teaching (next_sitting) FR6-ADDSUB 1/3 (parent heads-up)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 8: practice FR6-ADDSUB 0/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 9: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 9: practice FR6-ADDSUB 0/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 10: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 10: practice FR6-ADDSUB 0/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 11: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 11: practice FR6-ADDSUB 0/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 12: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 12: practice FR6-ADDSUB 0/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 13: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 13: practice FR6-ADDSUB 0/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 14: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 14: practice FR6-ADDSUB 0/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 15: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 15: practice FR6-ADDSUB 0/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 16: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 16: practice FR6-ADDSUB 0/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 1/3
+  day 17: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 17: practice FR6-ADDSUB 0/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 2/3
+  day 18: teaching (next_sitting) FR6-ADDSUB 0/3
+  day 18: practice FR6-ADDSUB 0/3
+  day 19: teaching (next_sitting) FR6-ADDSUB 2/3 (parent note: better with help)
+  day 19: teaching (next_sitting) FR6-ADDSUB 0/3 -> grown-up (parent heads-up withdrawn)
+  day 19: practice FR6-ADDSUB 1/3
+  day 20: check-up (more_evidence) 11/14
+  day 20: rest (grown_up)
+  day 21: rest (grown_up)
+  day 22: rest (grown_up)
+  day 23: rest (grown_up)
+  day 24: rest (grown_up)
+  day 25: rest (grown_up)
+  day 26: rest (grown_up)
+  day 27: check-up (memory_check) 12/13
+  day 27: rest (grown_up)
+  day 28: rest (grown_up)
+  day 29: rest (grown_up)
+  day 30: rest (grown_up)
+  day 31: rest (grown_up)
+  day 32: rest (grown_up)
+  day 33: rest (grown_up)
+  day 34: teaching (teach) FR6-ADDSUB 2/3
+  day 34: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 34: practice FR6-ADDSUB 2/3
+  day 35: teaching (next_sitting) FR6-ADDSUB 1/3 (parent note: heads-up again)
+  day 35: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 35: practice FR6-ADDSUB 1/3
+  day 36: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 36: teaching (next_sitting) FR6-ADDSUB 2/5 -> grown-up (parent heads-up withdrawn)
+  day 36: practice FR6-ADDSUB 0/3
+  day 37: check-up (memory_check) 12/14
+  day 37: rest (grown_up)
+  day 38: rest (grown_up)
+  day 39: rest (grown_up)
+  day 40: rest (grown_up)
+  day 41: rest (grown_up)
+  day 42: rest (grown_up)
+  day 43: rest (grown_up)
+  day 44: check-up (memory_check) 11/13
+  day 44: rest (grown_up)
+  day 45: rest (grown_up)
+
+v4.3 desc 20270303 Ayo
+  day 1: check-up (discover) 11/13
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 11/13
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/13
+  day 3: lesson FR6-COMPARE (explanation 1, first)
+  day 3: guided FR6-COMPARE 0/6
+  day 4: independent FR6-COMPARE 0/6
+  day 4: rest (today)
+  day 5: retest FR6-COMPARE 0/5
+  day 5: lesson FR6-COMPARE (explanation 2, another_way)
+  day 5: guided FR6-COMPARE 0/6
+  day 6: independent FR6-COMPARE 0/6
+  day 6: rest (today)
+  day 7: retest FR6-COMPARE 0/5
+  day 7: lesson FR6-COMPARE (explanation 2, another_way)
+  day 7: guided FR6-COMPARE 0/6
+  day 8: independent FR6-COMPARE 0/6
+  day 8: rest (today)
+  day 9: retest FR6-COMPARE 0/5
+  day 9: rest (today)
+  day 10: check-up (memory_check) 11/13
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: check-up (memory_check) 11/13
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: lesson FR6-COMPARE (explanation 2, another_way)
+  day 23: guided FR6-COMPARE 0/6
+  day 23: independent FR6-COMPARE 0/6
+  day 24: retest FR6-COMPARE 0/5
+  day 24: check-up (memory_check) 11/13
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: check-up (memory_check) 11/13
+  day 32: rest (today)
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: lesson FR6-COMPARE (explanation 2, another_way)
+  day 38: guided FR6-COMPARE 0/6
+  day 38: independent FR6-COMPARE 0/6
+  day 39: retest FR6-COMPARE 0/5
+  day 39: check-up (memory_check) 11/13
+  day 39: rest (today)
+  day 40: rest (today)
+  day 41: rest (today)
+  day 42: rest (today)
+  day 43: rest (today)
+  day 44: rest (today)
+  day 45: rest (today)
+
+v4.3 desc 20270303 Naledi
+  day 1: check-up (discover) 11/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/14
+  day 2: teaching (teach) FR6-COMPARE 0/2
+  day 2: practice FR6-COMPARE 0/3
+  day 3: check-up (look_back FR5-COMPARE) 2/3
+  day 3: teaching (next_sitting) FR6-COMPARE 0/2
+  day 3: rest (today)
+  day 4: teaching (next_sitting) FR6-COMPARE 0/2
+  day 4: check-up (more_evidence) 11/14
+  day 4: lesson FR6-EQUIV (explanation 1, first)
+  day 5: teaching (next_sitting) FR6-COMPARE 2/2
+  day 5: guided FR6-EQUIV 6/6
+  day 5: independent FR6-EQUIV 6/6
+  day 6: teaching (next_sitting) FR6-COMPARE 2/2
+  day 6: retest FR6-EQUIV 5/5
+  day 6: practice FR6-COMPARE 3/3
+  day 7: teaching (next_sitting) FR6-COMPARE 2/2
+  day 7: practice FR6-COMPARE 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-COMPARE 4/4
+  day 8: practice FR6-COMPARE 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-COMPARE 4/4
+  day 9: practice FR6-COMPARE 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-COMPARE 4/4
+  day 10: practice FR6-COMPARE 3/3
+  day 10: rest (today)
+  day 11: rest (today)
+  day 12: check-up (memory_check) 15/15
+  day 12: rest (today)
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: teaching (memory_check) FR6-COMPARE 4/4
+  day 17: practice FR6-COMPARE 3/3
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: check-up (memory_check) 12/12
+  day 19: rest (today)
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: check-up (memory_check) 12/12
+  day 26: rest (today)
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: teaching (memory_check) FR6-COMPARE 4/4 -> alone
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: check-up (memory_check) 12/12
+  day 33: rest (today)
+  day 34: rest (today)
+  day 35: rest (today)
+  day 36: rest (today)
+  day 37: rest (today)
+  day 38: rest (today)
+  day 39: rest (today)
+  day 40: check-up (memory_check) 12/12
+  day 40: rest (well_done)
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+
+v4.3 desc 20270303 Kagiso
+  day 1: check-up (discover) 10/14
+  day 1: rest (today)
+  day 2: check-up (more_evidence) 12/12
+  day 2: rest (today)
+  day 3: check-up (more_evidence) 11/14
+  day 3: teaching (teach) FR6-ADDSUB 0/2
+  day 3: practice FR6-ADDSUB 3/3
+  day 4: check-up (look_back FR5-ADDSUB+FR5-EQUIV) 3/3
+  day 4: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 4: practice FR6-ADDSUB 3/3
+  day 5: check-up (look_back FR5-EQUIV) 2/2
+  day 5: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 5: practice FR6-ADDSUB 3/3
+  day 6: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 6: practice FR6-ADDSUB 3/3
+  day 6: rest (today)
+  day 7: teaching (next_sitting) FR6-ADDSUB 0/2 (parent heads-up)
+  day 7: practice FR6-ADDSUB 3/3
+  day 7: rest (today)
+  day 8: teaching (next_sitting) FR6-ADDSUB 0/2
+  day 8: practice FR6-ADDSUB 3/3
+  day 8: rest (today)
+  day 9: teaching (next_sitting) FR6-ADDSUB 3/3
+  day 9: practice FR6-ADDSUB 3/3
+  day 9: rest (today)
+  day 10: teaching (next_sitting) FR6-ADDSUB 5/5 (parent note: better with help)
+  day 10: practice FR6-ADDSUB 3/3
+  day 10: rest (today)
+  day 11: teaching (next_sitting) FR6-ADDSUB 4/4 (parent heads-up withdrawn)
+  day 11: practice FR6-ADDSUB 3/3
+  day 11: rest (today)
+  day 12: teaching (next_sitting) FR6-ADDSUB 4/4
+  day 12: practice FR6-ADDSUB 3/3
+  day 12: check-up (memory_check) 12/12
+  day 13: rest (today)
+  day 14: rest (today)
+  day 15: rest (today)
+  day 16: rest (today)
+  day 17: rest (today)
+  day 18: rest (today)
+  day 19: teaching (memory_check) FR6-ADDSUB 4/4
+  day 19: practice FR6-ADDSUB 3/3
+  day 19: check-up (memory_check) 12/12
+  day 20: rest (today)
+  day 21: rest (today)
+  day 22: rest (today)
+  day 23: rest (today)
+  day 24: rest (today)
+  day 25: rest (today)
+  day 26: rest (today)
+  day 27: check-up (memory_check) 12/12
+  day 27: rest (today)
+  day 28: rest (today)
+  day 29: rest (today)
+  day 30: rest (today)
+  day 31: rest (today)
+  day 32: rest (today)
+  day 33: teaching (memory_check) FR6-ADDSUB 4/4 -> alone
+  day 33: rest (today)
+  day 34: check-up (memory_check) 12/12
+  day 34: rest (well_done)
+  day 35: rest (well_done)
+  day 36: rest (well_done)
+  day 37: rest (well_done)
+  day 38: rest (well_done)
+  day 39: rest (well_done)
+  day 40: rest (well_done)
+  day 41: check-up (memory_check) 12/12
+  day 41: rest (well_done)
+  day 42: rest (well_done)
+  day 43: rest (well_done)
+  day 44: rest (well_done)
+  day 45: rest (well_done)
+

@@ -545,7 +545,7 @@ decision register (ITM-32, RDG-25, CUR-15 and others), include:
 - G1/G2/G3/G4.1;
 - Early Help;
 - the Teaching Board app icon;
-- the 7- and 14-day memory-check windows;
+- the memory checks due 7 and 21 days after "can do it alone", with windows of 7 and 14 days (src/learning/engine/rules.ts `retention`; ChatGPT review, 24 December 2026: the window lengths, not the check days);
 - most of the 34 curriculum-audit decisions;
 - the native Pizza Shop rebuild (founder, 23 December 2026).
 

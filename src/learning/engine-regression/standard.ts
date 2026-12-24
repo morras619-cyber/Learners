@@ -193,18 +193,39 @@ export type Run = {
 export const ORDERS = ["asc", "desc"] as const;
 export type Order = (typeof ORDERS)[number];
 
-async function runVersion(env: Record<string, string>, order: Order): Promise<Run> {
+/**
+ * The question-selection scenarios (founder condition 6, open question 316, 24 December 2026).
+ * The engine seeds each journey's question choice from the journey's record id, and the test kit
+ * makes ids from this seed (repeatable.ts). Each seed is one fixed, repeatable selection; every
+ * check runs under each, so the standard cannot pass by one favourable selection. The seeds were
+ * fixed before any run with them: the original seed and the next two integers. None was chosen
+ * for its result, and none may be swapped for a more favourable one.
+ */
+export const SEEDS = [20270301, 20270302, 20270303] as const;
+export type Seed = (typeof SEEDS)[number];
+
+export async function runVersion(
+  env: Record<string, string>,
+  order: Order,
+  seed: Seed,
+  setupNoise = 0,
+): Promise<Run> {
   // Repeatable runs (F1): new record ids and Math.random come from a fixed seed, so the same
   // engine gives the same month on any freshly reset database (see repeatable.ts).
-  const restore = repeatable(20270301);
+  const restore = repeatable(seed);
   try {
-    return await runVersionOnce(env, order);
+    return await runVersionOnce(env, order, restore.restart, setupNoise);
   } finally {
     restore();
   }
 }
 
-async function runVersionOnce(env: Record<string, string>, order: Order): Promise<Run> {
+async function runVersionOnce(
+  env: Record<string, string>,
+  order: Order,
+  afterSetup: () => void,
+  setupNoise: number,
+): Promise<Run> {
   const db = stableOrder(testDb(), order);
   Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
   resetConfigForTests();
@@ -214,6 +235,14 @@ async function runVersionOnce(env: Record<string, string>, order: Order): Promis
     TEST_ENVIRONMENT: "temporary",
     DATABASE_URL: process.env.TEST_DATABASE_URL,
   });
+  // Unrelated rows written during setup (the independence check only): the month must not
+  // change, whatever else setup wrote (founder condition 1, open question 316).
+  for (let i = 0; i < setupNoise; i++)
+    await db.auditLog.create({
+      data: { actorType: "system", action: "test.setup_noise", metadata: { i } },
+    });
+  // The month must not depend on how many rows setup wrote (content held or approved).
+  afterSetup();
   const { live } = syntheticChildren(db, START, { allowDraftContent: false });
   const run: Run = {
     logs: new Map(),
@@ -424,36 +453,124 @@ export const checkTitles = (version: EngineVersion) => [
   "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
 ];
 
+/** One scenario of the standard: a question-selection seed and a tie order. */
+export type Scenario = `${Seed} ${Order}`;
+export const SCENARIOS: readonly Scenario[] = SEEDS.flatMap((seed) =>
+  ORDERS.map((order) => `${seed} ${order}` as Scenario),
+);
+
 /**
  * The checks the DEFAULT engine (v4.3) genuinely fails today (founder, Option A, 23 December
- * 2026; docs/review/engine-comparison-2026-12-22.md). They run unchanged, in both tie orders, in
- * the engine-regression project (default-known-defects.engine-regression.test.ts), outside the
- * CI gate; every other check gates CI in the db project. Each is a mandatory #51 release
- * blocker. The guard test (known-defects-guard.db.test.ts) pins this exact list: changing it
- * means changing the guard, in review.
+ * 2026; open question 316, Option A, 24 December 2026; docs/review/oq316/). Each is a mandatory
+ * #51 release blocker. An exception is as narrow as the evidence: `fails` names the scenarios
+ * (seed and tie order) where the check fails, and in each the children it fails for.
+ *
+ * - The known-defect file (default-known-defects.engine-regression.test.ts, outside the CI gate)
+ *   runs each listed check UNCHANGED, for every child, in exactly those scenarios; they are
+ *   expected to fail until #51 fixes them.
+ * - The CI gate runs every check in every other scenario unchanged, and in a listed scenario
+ *   runs the same check for every child except the listed ones (a "v4.3 baseline" variant), so
+ *   the other children stay covered.
+ *
+ * The guard test (known-defects-guard.db.test.ts) pins this exact list: changing it means
+ * changing the guard, in review.
  */
 export const V43_KNOWN_DEFECTS = [
   {
     name: "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
     issue: "#51",
-    note: "mandatory #51 release blocker: Lerato-B is referred before the original skill is reassessed after the earlier idea (both tie orders)",
+    note: "mandatory #51 release blocker: Lerato-B is referred before the original skill is reassessed after the earlier idea",
+    verdict: "confirmed",
+    fails: {
+      "20270302 asc": ["Lerato-B"],
+      "20270302 desc": ["Lerato-B"],
+      "20270303 asc": ["Lerato-B"],
+      "20270303 desc": ["Lerato-B"],
+    },
   },
   {
     name: "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
     issue: "#51",
-    note: "mandatory #51 release blocker: Lerato-B (ties desc) practises again and again with nothing right, days 8-18 (F5)",
+    note: "mandatory #51 release blocker: Lerato-B (ties desc) practises again and again with nothing right (F5): practiceToday lifts the stop on right answers from any sitting on the skill, including her other journey's; which journey supplies practice depends on row order",
+    verdict: "confirmed",
+    fails: {
+      "20270301 desc": ["Lerato-B"],
+      "20270302 desc": ["Lerato-B"],
+      "20270303 desc": ["Lerato-B"],
+    },
+  },
+  {
+    name: "after a grown-up is called in, the skill rests 14 days, whatever the journey type",
+    issue: "#51",
+    note: "mandatory #51 release blocker: Lerato-B practises the skill during the 14-day rest: the practice route (tutor.ts practice branch, sitting.ts startExtraPractice) ignores grownUpPause, and her second open FR6-ADDSUB journey keeps offering it. A due memory check also bypasses the rest (tutor.ts, before grownUpPause): whether the rest should hold memory checks is open question 323 (OQ 316, independent review 24 December 2026)",
+    verdict: "confirmed",
+    fails: {
+      "20270301 asc": ["Lerato-B"],
+      "20270301 desc": ["Lerato-B"],
+      "20270303 asc": ["Lerato-B"],
+      "20270303 desc": ["Lerato-B"],
+    },
   },
   {
     name: "no automatic restart of the same unsuccessful cycle after the rest",
     issue: "#51",
-    note: "mandatory #51 release blocker: Marike, Thando and Lerato-B restart the same cycle on day 33, after the rest, and are referred again (F6)",
+    note: "mandatory #51 release blocker: Marike, Thando and Lerato-B restart the same cycle after the rest (F6)",
+    verdict: "confirmed",
+    fails: Object.fromEntries(
+      ["20270301", "20270302", "20270303"].flatMap((seed) =>
+        ["asc", "desc"].map((order) => [`${seed} ${order}`, ["Marike", "Thando", "Lerato-B"]]),
+      ),
+    ) as Partial<Record<Scenario, readonly string[]>>,
   },
   {
     name: "the parent's heads-up comes before, and separately from, every request for a grown-up",
     issue: "#51",
-    note: "mandatory #51 release blocker: Lerato-B's second referral (day 33) has no heads-up of its own",
+    note: "mandatory #51 release blocker: Lerato-B's second referral has no heads-up of its own",
+    verdict: "confirmed",
+    fails: {
+      "20270302 asc": ["Lerato-B"],
+      "20270302 desc": ["Lerato-B"],
+      "20270303 asc": ["Lerato-B"],
+      "20270303 desc": ["Lerato-B"],
+    },
   },
-] as const;
+  {
+    name: "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
+    issue: "#51",
+    note: "mandatory #51 release blocker until resolved: Lerato-B's second FR6-ADDSUB journey (the mix-up her driver clears) reaches 'can do it alone' on FR6-ADDSUB answers. The independent review (24 December 2026) found no earlier-skill answer behind it: the check (no FR6-ADDSUB journey may be independent) is likely stricter than FD-0067 3b. Not confirmed as an engine defect; the check is kept unchanged pending ChatGPT verification and open question 324",
+    verdict: "unconfirmed",
+    fails: { "20270301 asc": ["Lerato-B"], "20270301 desc": ["Lerato-B"] },
+  },
+  {
+    name: "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+    issue: "#51",
+    note: "mandatory #51 release blocker until resolved: Lerato-B gets the day-7 memory check (1 of 4, failed) and no day-21 one. The independent review (24 December 2026) found the second check follows only a passed first one (policy.ts remembers; rules.ts retention), so the check's expectation is likely wrong. Not confirmed as an engine defect; the check is kept unchanged pending ChatGPT verification and open question 324",
+    verdict: "unconfirmed",
+    fails: { "20270301 asc": ["Lerato-B"], "20270301 desc": ["Lerato-B"] },
+  },
+] as const satisfies readonly {
+  name: string;
+  issue: string;
+  note: string;
+  /**
+   * "confirmed": an independent review found a genuine engine defect. "unconfirmed": the check
+   * still fails and is kept unchanged, but the review found it may be stricter than the rule.
+   */
+  verdict: "confirmed" | "unconfirmed";
+  fails: Partial<Record<Scenario, readonly string[]>>;
+}[];
+
+/** The children a known defect fails for in one scenario (none: the check gates CI unchanged). */
+export const knownDefectChildren = (name: string, scenario: Scenario): readonly string[] =>
+  (
+    V43_KNOWN_DEFECTS.find((d) => d.name === name)?.fails as
+      Partial<Record<Scenario, readonly string[]>> | undefined
+  )?.[scenario] ?? [];
+
+/** The title of a known defect's gate variant in one scenario (every child except the listed). */
+export const baselineVariantTitle = (name: string, children: readonly string[]) =>
+  `v4.3 baseline: ${name}, for every child except ${children.join(", ")} (a known defect for them in this scenario)`;
+
 export const V43_KNOWN_DEFECT_NAMES: readonly string[] = V43_KNOWN_DEFECTS.map((d) => d.name);
 
 /**
@@ -502,6 +619,12 @@ export const BAD_DAY_DEFECT_CHILDREN: Record<Order, readonly string[]> = {
 export type Selection = {
   only?: readonly string[];
   except?: readonly string[];
+  /**
+   * Under the default engine: "gate" runs every check, except that a known defect runs, in its
+   * listed scenarios, for the other children only; "known" runs only the known defects, unchanged,
+   * in their listed scenarios.
+   */
+  knownDefects?: "gate" | "known";
   /** Also run V43_BASELINE_CHECKS (the gate under the default engine). */
   baseline?: boolean;
 };
@@ -512,9 +635,12 @@ export function engineStandardSuite(version: EngineVersion, select: Selection = 
     (n) => !titles.includes(n),
   );
   if (unknown.length) throw new Error(`not checks of the standard: ${unknown.join(" | ")}`);
-  if (select.baseline && version !== DEFAULT_ENGINE)
-    throw new Error("the v4.3 baseline checks run under the default engine only");
-  for (const order of ORDERS) engineStandardOrder(version, order, select);
+  if ((select.baseline || select.knownDefects) && version !== DEFAULT_ENGINE)
+    throw new Error(
+      "the v4.3 baseline and known-defect selections run under the default engine only",
+    );
+  for (const seed of SEEDS)
+    for (const order of ORDERS) engineStandardOrder(version, order, seed, select);
 }
 
 /** The checks a selection runs (the guard test reads this). */
@@ -523,13 +649,25 @@ export const selectedChecks = (version: EngineVersion, select: Selection = {}) =
     (t) => (!select.only || select.only.includes(t)) && !select.except?.includes(t),
   );
 
-function engineStandardOrder(version: EngineVersion, order: Order, select: Selection) {
+function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, select: Selection) {
   const registered: string[] = [];
   const chosen = selectedChecks(version, select);
-  /** One check: always listed (so the list cannot drift), run only when selected. */
-  const check = (title: string, fn: () => void) => {
+  const scenario: Scenario = `${seed} ${order}`;
+  /**
+   * One check: always listed (so the list cannot drift), run only when selected. `fn` checks the
+   * children it is given; a full run gives it every child (`full`), the gate's variant for a
+   * known defect every child but the ones it fails for.
+   */
+  const check = (title: string, fn: (kids: readonly Profile[], full: boolean) => void) => {
     registered.push(title);
-    if (chosen.includes(title)) it(title, fn);
+    if (!chosen.includes(title)) return;
+    const known = knownDefectChildren(title, scenario);
+    if (select.knownDefects === "known") {
+      if (known.length) it(title, () => fn(PERSONAS, true));
+    } else if (select.knownDefects === "gate" && known.length) {
+      const others = PERSONAS.filter((p) => !known.includes(p.name));
+      it(baselineVariantTitle(title, known), () => fn(others, false));
+    } else it(title, () => fn(PERSONAS, true));
   };
   const baselineRegistered: string[] = [];
   /** A gate-only baseline check (V43_BASELINE_CHECKS): run only with `baseline: true`. */
@@ -538,14 +676,14 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
     if (select.baseline) it(title, fn);
   };
   const engine = ENGINE_VERSIONS.find((e) => e.version === version)!;
-  describe(`engine regression standard: ${version}, ties ${order} (drafts off, founder approval applied)`, () => {
+  describe(`engine regression standard: ${version}, ties ${order}, selection seed ${seed} (drafts off, founder approval applied)`, () => {
     let run: Run;
     beforeAll(async () => {
-      run = await runVersion(engine.env, order);
+      run = await runVersion(engine.env, order, seed);
       if (process.env.ENGINE_STANDARD_LOG) {
         const { appendFileSync } = await import("node:fs");
         const out = [...run.logs].map(
-          ([name, log]) => `${version} ${order} ${name}\n  ${log.join("\n  ")}`,
+          ([name, log]) => `${version} ${order} ${seed} ${name}\n  ${log.join("\n  ")}`,
         );
         appendFileSync(process.env.ENGINE_STANDARD_LOG, out.join("\n\n") + "\n\n");
         if (process.env.ENGINE_STANDARD_DEBUG)
@@ -570,9 +708,9 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
     const journeyAsks = (j: Journey) =>
       (j.events as { type: string; attemptId?: string }[]).filter((e) => e.type === "ask");
 
-    check(`runs ${version} for every new journey`, () => {
+    check(`runs ${version} for every new journey`, (kids) => {
       let journeys = 0;
-      for (const p of PERSONAS)
+      for (const p of kids)
         for (const j of run.journeys.get(p.name)!) {
           expect(j.rulesVersion, p.name).toBe(version);
           journeys++;
@@ -583,9 +721,9 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
 
     check(
       "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
-      () => {
+      (kids) => {
         let checked = 0;
-        for (const p of PERSONAS)
+        for (const p of kids)
           for (const j of run.journeys.get(p.name)!) {
             checked++;
             expect(j.basis, `${p.name} ${j.skill}`).toBe(j.mixUp ? "misconception" : "skill_gap");
@@ -638,8 +776,8 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
 
     check(
       "no answer before answering, and no refused step (the driver checks every screen)",
-      () => {
-        for (const p of PERSONAS) {
+      (kids) => {
+        for (const p of kids) {
           expect(lines(log(p.name), /refused/), p.name).toEqual([]);
           // It happened: every child was taught or practised, so screens were really checked.
           expect(lines(log(p.name), SITTING).length, `${p.name}: no sitting`).toBeGreaterThan(0);
@@ -671,11 +809,11 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
 
     check(
       "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
-      () => {
+      (kids, full) => {
         const problems: string[] = [];
         const applies: string[] = [];
         const notApplicable: string[] = [];
-        for (const p of PERSONAS) {
+        for (const p of kids) {
           const name = p.name;
           const l = log(name);
           const answers = run.answers.get(name)!;
@@ -759,16 +897,20 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
         }
         expect(problems).toEqual([]);
         // It happened: at least one child for whom 3a applies (the others are not applicable).
-        expect(
-          applies,
-          `3a applied to no child (not applicable: ${notApplicable.join("; ")})`,
-        ).not.toEqual([]);
+        // Every full run asserts it. The gate's variant that leaves out the children the check
+        // fails for (a known defect) does not: there the only child it applies to is left out,
+        // and the variant checks that no other child is referred too early.
+        if (full)
+          expect(
+            applies,
+            `3a applied to no child (not applicable: ${notApplicable.join("; ")})`,
+          ).not.toEqual([]);
       },
     );
 
     check(
       "a mix-up journey with no earlier-skill gap gets targeted teaching and a meaningful reassessment of the main skill alone before any grown-up is called in (FD-0072)",
-      () => {
+      (kids) => {
         // FD-0072 (founder, 23 December 2026, the F7 ruling): earlier-skill teaching is required
         // only where the evidence supports a prerequisite gap (the 3a check). A mix-up journey
         // with no such gap needs no prerequisite teaching, but before any referral it needs
@@ -782,7 +924,7 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
         const examined: string[] = [];
         const examinedNames = new Set<string>();
         const notApplicable: string[] = [];
-        for (const p of PERSONAS) {
+        for (const p of kids) {
           const name = p.name;
           const l = log(name);
           const answers = run.answers.get(name)!;
@@ -881,51 +1023,54 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
       },
     );
 
-    check("right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)", () => {
-      // The approved stop (tutor.ts practiceToday): after a practice with nothing right, no
-      // practice on that skill until a teaching sitting on it gets something right. Here that
-      // "something right" must be on the skill itself, never only on an earlier skill.
-      const problems: string[] = [];
-      let lifted = 0;
-      for (const p of PERSONAS) {
-        const l = log(p.name);
-        const answers = run.answers.get(p.name)!;
-        const practice = l.map((x, i) => ({ x, i })).filter(({ x }) => /: practice /.test(x));
-        for (const [n, z] of practice.entries()) {
-          if (!/: practice \S+ 0\//.test(z.x)) continue;
-          const skill = skillOf(z.x)!;
-          const next = practice.slice(n + 1).find(({ x }) => skillOf(x) === skill);
-          if (!next) continue;
-          lifted++;
-          const from = timeOf(l, z.i);
-          const until = timeOf(l, next.i);
-          const right = answers.filter(
-            (a) =>
-              a.sessionKind === "journey" &&
-              !a.extra &&
-              a.correct &&
-              a.at.getTime() > from &&
-              a.at.getTime() < until,
-          );
-          if (!right.some((a) => a.skill === skill))
-            problems.push(
-              `${p.name}: ${next.x} after ${z.x}; right in teaching between: ${
-                [...new Set(right.map((a) => a.skill))].join(", ") || "nothing"
-              }`,
+    check(
+      "right answers only on an earlier skill never lift the bad-day stop (FD-0067 3b)",
+      (kids) => {
+        // The approved stop (tutor.ts practiceToday): after a practice with nothing right, no
+        // practice on that skill until a teaching sitting on it gets something right. Here that
+        // "something right" must be on the skill itself, never only on an earlier skill.
+        const problems: string[] = [];
+        let lifted = 0;
+        for (const p of kids) {
+          const l = log(p.name);
+          const answers = run.answers.get(p.name)!;
+          const practice = l.map((x, i) => ({ x, i })).filter(({ x }) => /: practice /.test(x));
+          for (const [n, z] of practice.entries()) {
+            if (!/: practice \S+ 0\//.test(z.x)) continue;
+            const skill = skillOf(z.x)!;
+            const next = practice.slice(n + 1).find(({ x }) => skillOf(x) === skill);
+            if (!next) continue;
+            lifted++;
+            const from = timeOf(l, z.i);
+            const until = timeOf(l, next.i);
+            const right = answers.filter(
+              (a) =>
+                a.sessionKind === "journey" &&
+                !a.extra &&
+                a.correct &&
+                a.at.getTime() > from &&
+                a.at.getTime() < until,
             );
+            if (!right.some((a) => a.skill === skill))
+              problems.push(
+                `${p.name}: ${next.x} after ${z.x}; right in teaching between: ${
+                  [...new Set(right.map((a) => a.skill))].join(", ") || "nothing"
+                }`,
+              );
+          }
         }
-      }
-      expect(problems).toEqual([]);
-      // It happened: some practice with nothing right was followed by another on its skill.
-      expect(lifted, "the stop was never lifted in the run").toBeGreaterThan(0);
-    });
+        expect(problems).toEqual([]);
+        // It happened: some practice with nothing right was followed by another on its skill.
+        expect(lifted, "the stop was never lifted in the run").toBeGreaterThan(0);
+      },
+    );
 
     check(
       "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
-      () => {
+      (kids) => {
         const problems: string[] = [];
         let badDays = 0;
-        for (const p of PERSONAS) {
+        for (const p of kids) {
           const l = log(p.name);
           const practiceDays = lines(l, /: practice /).map(dayOf);
           if (new Set(practiceDays).size !== practiceDays.length)
@@ -945,9 +1090,9 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
 
     check(
       `after a grown-up is called in, the skill rests ${REST_DAYS} days, whatever the journey type`,
-      () => {
+      (kids) => {
         const problems: string[] = [];
-        for (const p of PERSONAS) {
+        for (const p of kids) {
           const l = log(p.name);
           const refs = referrals(l);
           // It happened: the children who need a grown-up were referred, so the rest was tested.
@@ -967,9 +1112,9 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
       },
     );
 
-    check("no automatic restart of the same unsuccessful cycle after the rest", () => {
+    check("no automatic restart of the same unsuccessful cycle after the rest", (kids) => {
       const problems: string[] = [];
-      for (const p of PERSONAS) {
+      for (const p of kids) {
         const l = log(p.name);
         const all = referrals(l);
         if (!all.length) {
@@ -1001,10 +1146,10 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
 
     check(
       "the parent's heads-up comes before, and separately from, every request for a grown-up",
-      () => {
+      (kids) => {
         const problems: string[] = [];
         let referred = 0;
-        for (const p of PERSONAS) {
+        for (const p of kids) {
           const name = p.name;
           const l = log(name);
           const refs = referrals(l);
@@ -1052,107 +1197,120 @@ function engineStandardOrder(version: EngineVersion, order: Order, select: Selec
 
     check(
       "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
-      () => {
+      (kids) => {
         const name = "Lerato-B";
-        const l = log(name);
-        const answers = run.answers.get(name)!;
-        // The scenario: she passes FR6-EQUIV alone (a full-marks independent step or retest) ...
-        const passed = l.findIndex((x) => /: (independent|retest) FR6-EQUIV (\d+)\/\2\b/.test(x));
-        expect(passed, `${name}: never passed FR6-EQUIV alone`).toBeGreaterThanOrEqual(0);
-        // ... while, after that, her FR6-ADDSUB answers given alone still show the adding mix-up.
-        const from = timeOf(l, passed);
-        const stillWrong = answers.filter(
-          (a) =>
-            a.skill === "FR6-ADDSUB" &&
-            a.at.getTime() > from &&
-            !a.hint &&
-            !a.example &&
-            !a.planHelped &&
-            a.mixUp === "ADDS_TOPS_AND_BOTTOMS",
-        );
+        // Her scenario runs whenever she is checked (always, except in the gate's variant for a
+        // scenario where this check is a known defect for her: there it runs unchanged in the
+        // known-defect file). The last part, for every checked child, runs either way.
+        if (kids.some((k) => k.name === name)) leratoB(name);
+        lastPart(kids);
+      },
+    );
+    // (The two parts of the check above, in order.)
+    function leratoB(name: string) {
+      const l = log(name);
+      const answers = run.answers.get(name)!;
+      // The scenario: she passes FR6-EQUIV alone (a full-marks independent step or retest) ...
+      const passed = l.findIndex((x) => /: (independent|retest) FR6-EQUIV (\d+)\/\2\b/.test(x));
+      expect(passed, `${name}: never passed FR6-EQUIV alone`).toBeGreaterThanOrEqual(0);
+      // ... while, after that, her FR6-ADDSUB answers given alone still show the adding mix-up.
+      const from = timeOf(l, passed);
+      const stillWrong = answers.filter(
+        (a) =>
+          a.skill === "FR6-ADDSUB" &&
+          a.at.getTime() > from &&
+          !a.hint &&
+          !a.example &&
+          !a.planHelped &&
+          a.mixUp === "ADDS_TOPS_AND_BOTTOMS",
+      );
+      expect(
+        stillWrong.length,
+        `${name}: FR6-ADDSUB answers alone no longer show the mix-up (scenario did not happen)`,
+      ).toBeGreaterThan(0);
+      // FR6-ADDSUB gets no independent evidence and no level rise.
+      for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB"))
         expect(
-          stillWrong.length,
-          `${name}: FR6-ADDSUB answers alone no longer show the mix-up (scenario did not happen)`,
-        ).toBeGreaterThan(0);
-        // FR6-ADDSUB gets no independent evidence and no level rise.
-        for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB"))
-          expect(
-            j.decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind)).map((d) => d.kind),
-            `${name}: FR6-ADDSUB journey ${j.rulesVersion}`,
-          ).toEqual([]);
-        const levels = run.levels.get(name)!.get("FR6-ADDSUB") ?? [];
-        expect(
-          levels.filter((v) => v === "can_do_alone" || v === "remembers_it"),
-          `${name}: FR6-ADDSUB level rose`,
+          j.decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind)).map((d) => d.kind),
+          `${name}: FR6-ADDSUB journey ${j.rulesVersion}`,
         ).toEqual([]);
-        // And no conclusion that claims progress in a journey's skill, for any child, ever rests on
-        // an answer on an earlier skill. (Conclusions about the earlier skill itself, such as
-        // "stepped back" or "step back not needed", and referrals may cite those answers.)
-        // (A mix-up journey may use questions of a related skill that show the same mix-up, such as
-        // FR6-MIXED for adding: those are not an easier prerequisite.)
-        const elsewhere: string[] = [];
-        for (const p of PERSONAS)
+      const levels = run.levels.get(name)!.get("FR6-ADDSUB") ?? [];
+      expect(
+        levels.filter((v) => v === "can_do_alone" || v === "remembers_it"),
+        `${name}: FR6-ADDSUB level rose`,
+      ).toEqual([]);
+    }
+    function lastPart(kids: readonly Profile[]) {
+      // And no conclusion that claims progress in a journey's skill, for any child, ever rests on
+      // an answer on an earlier skill. (Conclusions about the earlier skill itself, such as
+      // "stepped back" or "step back not needed", and referrals may cite those answers.)
+      // (A mix-up journey may use questions of a related skill that show the same mix-up, such as
+      // FR6-MIXED for adding: those are not an easier prerequisite.)
+      const elsewhere: string[] = [];
+      for (const p of kids)
+        for (const j of run.journeys.get(p.name)!) {
+          const asks = journeyAsks(j);
+          const earlier = earlierSkills(p.name, j.skill);
+          for (const d of j.decisions.filter((x) => PROGRESS_KINDS.includes(x.kind)))
+            for (const k of d.evidence) {
+              const a = answers_(p.name).get(asks[k]?.attemptId ?? "");
+              if (a?.skill && earlier.has(a.skill))
+                elsewhere.push(`${p.name}: ${d.kind} on ${j.skill} rests on a ${a.skill} answer`);
+            }
+        }
+      expect(elsewhere).toEqual([]);
+    }
+
+    check(
+      "supported or helped answers never become independent evidence (FD-0067 point 8)",
+      (kids) => {
+        const problems: string[] = [];
+        let claims = 0;
+        /** Journeys with an independence claim that also hold a helped answer (round 4, F1). */
+        let withHelped = 0;
+        for (const p of kids)
           for (const j of run.journeys.get(p.name)!) {
             const asks = journeyAsks(j);
-            const earlier = earlierSkills(p.name, j.skill);
-            for (const d of j.decisions.filter((x) => PROGRESS_KINDS.includes(x.kind)))
+            if (
+              j.decisions.some((x) => INDEPENDENT_KINDS.includes(x.kind)) &&
+              run.answers
+                .get(p.name)!
+                .some((a) => a.journeyId === j.id && (a.hint || a.example || a.planHelped))
+            )
+              withHelped++;
+            for (const d of j.decisions.filter((x) => INDEPENDENT_KINDS.includes(x.kind))) {
+              claims++;
+              const why = `${p.name} ${j.skill} ${d.kind}`;
+              if (!d.independentOnly || !d.evidence.length)
+                problems.push(`${why}: not recorded as independent-only`);
               for (const k of d.evidence) {
-                const a = answers_(p.name).get(asks[k]?.attemptId ?? "");
-                if (a?.skill && earlier.has(a.skill))
-                  elsewhere.push(`${p.name}: ${d.kind} on ${j.skill} rests on a ${a.skill} answer`);
+                const id = asks[k]?.attemptId;
+                const a = id ? answers_(p.name).get(id) : undefined;
+                if (!a) {
+                  problems.push(`${why}: evidence answer ${k} has no stored answer`);
+                  continue;
+                }
+                if (a.hint || a.example || a.planHelped)
+                  problems.push(`${why}: rests on a helped answer (${a.id})`);
+                if (a.purpose === "after-explain")
+                  problems.push(`${why}: rests on an answer straight after teaching (${a.id})`);
               }
+            }
           }
-        expect(elsewhere).toEqual([]);
+        expect(problems).toEqual([]);
+        // At least one claim was examined (Sipho can do it alone), so this test checks something.
+        expect(claims).toBeGreaterThan(0);
+        // It happened (round 4, F1): a journey that claims "can do it alone" also holds hinted,
+        // example or planned-help answers (Kagiso), so helped answers could have leaked in.
+        expect(withHelped, "no journey with a claim holds a helped answer").toBeGreaterThan(0);
       },
     );
 
-    check("supported or helped answers never become independent evidence (FD-0067 point 8)", () => {
-      const problems: string[] = [];
-      let claims = 0;
-      /** Journeys with an independence claim that also hold a helped answer (round 4, F1). */
-      let withHelped = 0;
-      for (const p of PERSONAS)
-        for (const j of run.journeys.get(p.name)!) {
-          const asks = journeyAsks(j);
-          if (
-            j.decisions.some((x) => INDEPENDENT_KINDS.includes(x.kind)) &&
-            run.answers
-              .get(p.name)!
-              .some((a) => a.journeyId === j.id && (a.hint || a.example || a.planHelped))
-          )
-            withHelped++;
-          for (const d of j.decisions.filter((x) => INDEPENDENT_KINDS.includes(x.kind))) {
-            claims++;
-            const why = `${p.name} ${j.skill} ${d.kind}`;
-            if (!d.independentOnly || !d.evidence.length)
-              problems.push(`${why}: not recorded as independent-only`);
-            for (const k of d.evidence) {
-              const id = asks[k]?.attemptId;
-              const a = id ? answers_(p.name).get(id) : undefined;
-              if (!a) {
-                problems.push(`${why}: evidence answer ${k} has no stored answer`);
-                continue;
-              }
-              if (a.hint || a.example || a.planHelped)
-                problems.push(`${why}: rests on a helped answer (${a.id})`);
-              if (a.purpose === "after-explain")
-                problems.push(`${why}: rests on an answer straight after teaching (${a.id})`);
-            }
-          }
-        }
-      expect(problems).toEqual([]);
-      // At least one claim was examined (Sipho can do it alone), so this test checks something.
-      expect(claims).toBeGreaterThan(0);
-      // It happened (round 4, F1): a journey that claims "can do it alone" also holds hinted,
-      // example or planned-help answers (Kagiso), so helped answers could have leaked in.
-      expect(withHelped, "no journey with a claim holds a helped answer").toBeGreaterThan(0);
-    });
-
     check(
       "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
-      () => {
+      (kids) => {
         let checked = 0;
-        for (const p of PERSONAS)
+        for (const p of kids)
           for (const j of run.memory.get(p.name)!) {
             expect(j.scenes, p.name).toBe(0);
             if (j.milestone === null) continue;

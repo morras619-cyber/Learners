@@ -51,15 +51,18 @@ the runs repeatable; it does **not** resolve the engine behaviour:
 2. same-day journey order depends on missing or tied database ordering and on the wall clock
    (`startExtraPractice`, `contextFor`, `startSkillSitting`, `pickJourney`).
 
-## The five mandatory #51 release blockers (founder, Option A, FD-0073 and FD-0074, 23 December 2026)
+## The mandatory #51 release blockers (founder, Option A, FD-0073 and FD-0074, 23 December 2026; blocker 6, open question 316, 24 December 2026)
 
-| #   | Blocker (test name or file)                                                                                                                                                                                                                                                                     | Where it runs                                                           | Fails under v4.3 in                                                                                         | Cause (where known)                                                                                                                                                  |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)                                                                                                                                                                             | `default-known-defects.engine-regression.test.ts` (`V43_KNOWN_DEFECTS`) | both orders (Lerato-B)                                                                                      | she is referred on day 19 without FR6-ADDSUB being reassessed alone after the FR6-EQUIV check on day 7                                                               |
-| 2   | the bad-day stop holds: never practice again straight after one with nothing right; one practice a day                                                                                                                                                                                          | the same                                                                | descending order only (Lerato-B, days 8-18)                                                                 | the stop is lifted by right answers given after a hint or an example in a teaching sitting (F5, row 299)                                                             |
-| 3   | no automatic restart of the same unsuccessful cycle after the rest                                                                                                                                                                                                                              | the same                                                                | both orders (Marike, Thando, Lerato-B)                                                                      | after the 14-day rest, the same teaching cycle starts again on day 33; Lerato-B is referred again (F6, row 300)                                                      |
-| 4   | the parent's heads-up comes before, and separately from, every request for a grown-up                                                                                                                                                                                                           | the same                                                                | both orders (Lerato-B)                                                                                      | her second referral (day 33) has no heads-up of its own                                                                                                              |
-| 5   | success on any skill other than the main skill never lifts the bad-day stop on the main skill (test: "right answers on the earlier skill alone never lift the bad-day stop on the main skill", `src/learning/engine/bad-day-earlier-skill.engine-regression.test.ts`, `V43_KNOWN_DEFECT_FILES`) | that file, both tie orders                                              | both orders (constructed sitting); also reachable on the normal path through a same-level skill (see below) | tutor.ts `practiceToday` (line 329) lifts the stop on the sitting's `correctCount`, whatever the skill of each right answer. Confirmed by a fresh independent review |
+Which scenarios and children each of blockers 1-4 and 6 fails for, after the open question 316 rig fix, is in the known-defect table below; the day numbers here are from seed 20270301.
+
+| #   | Blocker (test name or file)                                                                                                                                                                                                                                                                     | Where it runs                                                           | Fails under v4.3 in                                                                                         | Cause (where known)                                                                                                                                                                                      |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)                                                                                                                                                                             | `default-known-defects.engine-regression.test.ts` (`V43_KNOWN_DEFECTS`) | both orders (Lerato-B)                                                                                      | she is referred on day 19 without FR6-ADDSUB being reassessed alone after the FR6-EQUIV check on day 7                                                                                                   |
+| 2   | the bad-day stop holds: never practice again straight after one with nothing right; one practice a day                                                                                                                                                                                          | the same                                                                | descending order only (Lerato-B, days 8-18)                                                                 | the stop is lifted by right answers given after a hint or an example in a teaching sitting (F5, row 299)                                                                                                 |
+| 3   | no automatic restart of the same unsuccessful cycle after the rest                                                                                                                                                                                                                              | the same                                                                | both orders (Marike, Thando, Lerato-B)                                                                      | after the 14-day rest, the same teaching cycle starts again on day 33; Lerato-B is referred again (F6, row 300)                                                                                          |
+| 4   | the parent's heads-up comes before, and separately from, every request for a grown-up                                                                                                                                                                                                           | the same                                                                | both orders (Lerato-B)                                                                                      | her second referral (day 33) has no heads-up of its own                                                                                                                                                  |
+| 5   | success on any skill other than the main skill never lifts the bad-day stop on the main skill (test: "right answers on the earlier skill alone never lift the bad-day stop on the main skill", `src/learning/engine/bad-day-earlier-skill.engine-regression.test.ts`, `V43_KNOWN_DEFECT_FILES`) | that file, both tie orders                                              | both orders (constructed sitting); also reachable on the normal path through a same-level skill (see below) | tutor.ts `practiceToday` (line 329) lifts the stop on the sitting's `correctCount`, whatever the skill of each right answer. Confirmed by a fresh independent review                                     |
+| 6   | after a grown-up is called in, the skill rests 14 days, whatever the journey type                                                                                                                                                                                                               | `default-known-defects.engine-regression.test.ts` (`V43_KNOWN_DEFECTS`) | seeds 20270301 and 20270303, both orders (Lerato-B)                                                         | practice during the rest: the practice route ignores `grownUpPause` while a second journey on the skill is open (independent review, 24 December 2026). Memory checks during the rest: open question 323 |
 
 - **Blocker 5 in full (FD-0073, FD-0074):**
   - **Earlier-skill case.** It is latent on v4.3's normal path: v4.3 never puts FR5 questions into
@@ -84,48 +87,65 @@ the runs repeatable; it does **not** resolve the engine behaviour:
   - Even independent success on the main skill respects the approved stopping, rest and
     reassessment rules.
 - **A green main check is not educational release readiness.** `npm run ci` and the db project
-  being green does not mean the engine is ready. All five mandatory blockers must be resolved and
+  being green does not mean the engine is ready. All mandatory blockers must be resolved and
   independently verified before the affected teaching engine is authorised for release. They run
   in the engine-regression project (`npm run test:engines`), locally or by hand, until a
   recurring run is agreed under #18.
 - The P6 and P8 known defects (v4.3), and P7 and P9 (v4.4, v4.5), stay recorded separately under
   #51 (docs/review/engine-comparison-2026-12-22.md).
 
-### Known-defect checks of the standard (blockers 1-4)
+### Known-defect checks of the standard (open question 316, Option A, 24 December 2026)
 
-These checks of the standard genuinely fail under the default engine, v4.3. Each is a
-**mandatory #51 release blocker**. They are listed by test name in one constant,
-`V43_KNOWN_DEFECTS` in `standard.ts`, and run unchanged (same assertions, both tie orders) in
-`src/learning/engine-regression/default-known-defects.engine-regression.test.ts`
-(`npm run test:engines`), where they fail until #51 fixes them (the bad-day stop fails in the descending tie order only; its ascending run passes). Every other check
-runs under v4.3 in the db project (`default.db.test.ts`) and gates `npm run ci`.
+**Three question-selection scenarios (founder condition 6).**
 
-| Check (test name)                                                                                                   | Who fails under v4.3                           | Founder question |
-| ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------- |
-| no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a) | Lerato-B (both orders)                         | -                |
-| the bad-day stop holds: never practice again straight after one with nothing right; one practice a day              | Lerato-B (descending order)                    | F5 (row 299)     |
-| no automatic restart of the same unsuccessful cycle after the rest                                                  | Marike, Thando, Lerato-B (both orders, day 33) | F6 (row 300)     |
-| the parent's heads-up comes before, and separately from, every request for a grown-up                               | Lerato-B (day 33, both orders)                 | F6 (row 300)     |
+- After the set-up, the test kit restarts its record ids, random numbers and clock (`restore.restart()` in `repeatable.ts`). So unrelated set-up rows, such as content approvals, no longer decide which questions the engine asks (founder condition 1).
+- Every check then runs under three fixed selection seeds (`SEEDS`: 20270301, 20270302, 20270303), each in both tie orders: six scenarios.
+- The seeds were fixed before any run: the original seed and the next two integers. None may be swapped for a more favourable one.
 
-**Gate-only v4.3 baseline checks (round 4, F3).** The gate also runs, under v4.3 only, the parts
-of the known-defect checks that v4.3 passes in both tie orders (`V43_BASELINE_CHECKS`): Marike's
-and Thando's heads-up before their first referral; at most one practice a day for every child;
-and a look-back for every child whose evidence shows a missing earlier idea (Lerato, Marike,
-Thando, Lerato-B, Naledi). Round 5 (N2) adds "at most one practice with nothing right" for every
-child except those in `BAD_DAY_DEFECT_CHILDREN` for that tie order. Only Lerato-B is excluded,
-and only in the descending order, where the known-defect check fails for her (closeout F6). Her
-ascending run stays covered: she has no practice with nothing right there. The four known-defect
-checks are unchanged.
+**Narrow exceptions (founder condition 4).** `V43_KNOWN_DEFECTS` in `standard.ts` lists each check v4.3 fails, with the exact scenarios (`fails`) and, in each, the children it fails for.
 
-The guard `src/learning/engine-regression/known-defects-guard.db.test.ts` (db project) asserts
-that the list is exactly these four names, that each carries "#51" and "mandatory #51 release
-blocker", that each is a real check, that the gate runs every other check, and that the
-known-defect file runs every listed check. It also pins the full list of the 15 checks, the four
-baseline checks and the one baseline exclusion, so deleting any gate check fails it. And it checks that the vitest
-configuration's include patterns put the known-defect file in the engine-regression project and
-the gate in the db project. The suite itself throws if a check is added without
-being listed in `checkTitles`, so a selection by name can never miss one. A known defect leaves
-the list only when it passes, in review; it is never skipped, loosened or dropped.
+- **In the gate** (`default.db.test.ts`, `npm run ci`), every check runs in every scenario.
+  - A known defect runs unchanged in the scenarios where it passes.
+  - In a scenario where it fails, it runs for every child except the listed ones. That is the "v4.3 baseline: …, for every child except …" variant, so the other children stay covered.
+- **In the known-defect file** (`default-known-defects.engine-regression.test.ts`, `npm run test:engines`, outside the gate), each known defect runs unchanged, for every child, in exactly its listed scenarios.
+  - It is expected to fail until #51 fixes it. Its results are reported separately.
+
+**A green CI never means the Educational Brain is fully verified (founder condition 5).**
+
+| Check (test name)                                                                                                   | Scenarios and children it fails for under v4.3     | Independent review (24 December 2026)                                                                                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a) | seeds 20270302 and 20270303, both orders: Lerato-B | confirmed (release blocker 1)                                                                                                                                                                                                                                                        |
+| the bad-day stop holds: never practice again straight after one with nothing right; one practice a day              | every seed, descending order: Lerato-B             | confirmed (blocker 2). `practiceToday` lifts the stop on right answers from any sitting on the skill, including her other journey's; which journey supplies practice depends on row order                                                                                            |
+| after a grown-up is called in, the skill rests 14 days, whatever the journey type                                   | seeds 20270301 and 20270303, both orders: Lerato-B | confirmed, new (blocker 6). The practice route (tutor.ts practice branch, sitting.ts `startExtraPractice`) ignores `grownUpPause`, and her second open FR6-ADDSUB journey keeps offering practice. A due memory check also bypasses the rest: whether it should is open question 323 |
+| no automatic restart of the same unsuccessful cycle after the rest                                                  | every scenario: Marike, Thando, Lerato-B           | confirmed (blocker 3)                                                                                                                                                                                                                                                                |
+| the parent's heads-up comes before, and separately from, every request for a grown-up                               | seeds 20270302 and 20270303, both orders: Lerato-B | confirmed (blocker 4)                                                                                                                                                                                                                                                                |
+| success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)                   | seed 20270301, both orders: Lerato-B               | **not confirmed**: the check is likely stricter than 3b. Kept unchanged pending ChatGPT review (open question 324; docs/review/oq316/proposed-test-corrections.md)                                                                                                                   |
+| memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene                    | seed 20270301, both orders: Lerato-B               | **not confirmed**: the check requires a second check after a failed first one, which no approved rule asks for. Kept unchanged pending ChatGPT review (open question 324)                                                                                                            |
+
+All but one of the failures involve Lerato-B's two open mix-up journeys on FR6-ADDSUB. The exception is the restart, which fails for Marike and Thando too. The evidence for every scenario is in `docs/review/oq316/`.
+
+**Gate-only v4.3 baseline checks (round 4, F3; round 5, N2).** These are unchanged:
+
+- `V43_BASELINE_CHECKS`: Marike's and Thando's heads-up before their first referral;
+- at most one practice a day for every child;
+- a look-back for every child whose evidence shows a missing earlier idea;
+- at most one practice with nothing right for every child except `BAD_DAY_DEFECT_CHILDREN` (Lerato-B, descending order only).
+
+**The guard** `src/learning/engine-regression/known-defects-guard.db.test.ts` (db project) pins:
+
+- the seven checks, their verdicts, and the exact scenarios and children of each exception;
+- that no exception covers every child;
+- the three seeds and six scenarios;
+- the 15 checks, the four baseline checks and the one baseline exclusion;
+- the exact suite calls in both files;
+- the vitest projects.
+
+A known defect leaves the list in review, by one of two routes:
+
+- it passes; or
+- ChatGPT confirms its check is wrong and the approved correction replaces it.
+
+It is never skipped or loosened. The history stays on GitHub (#51).
 
 Every version gets the same set-up, the way a paying family would see the app:
 

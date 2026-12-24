@@ -24,6 +24,12 @@
  * starts at a fixed time and moves on one millisecond at every reading: later readings are
  * always later, so the engine sees the same order of updates, never a tie. Dates made from a
  * value (the simulated days) are unchanged.
+ *
+ * `restart()` (24 December 2026) starts the ids, Math.random and the clock again from a fixed
+ * point once setup is done. Without it, every id the engine made depended on how many rows setup
+ * wrote: holding three reading questions (A-SAF-3) meant three fewer approval audit rows, which
+ * moved every later id and changed Lerato-B's month although no engine or fractions content
+ * changed. Ids made after a restart stay unique: their counter starts far above any setup's.
  */
 import { vi } from "vitest";
 import type { Db } from "@/db/client";
@@ -32,8 +38,8 @@ import { seeded } from "../../../../scripts/test-environment/synthetic-child";
 type Uuid = `${string}-${string}-${string}-${string}-${string}`;
 
 export function repeatable(seed: number) {
-  const rng = seeded(seed);
   const hex = () => Math.floor(rng() * 16).toString(16);
+  let rng = seeded(seed);
   let n = 0;
   const uuid = vi.spyOn(globalThis.crypto, "randomUUID").mockImplementation(() => {
     n++;
@@ -43,7 +49,8 @@ export function repeatable(seed: number) {
     const s = h.join("") + n.toString(16).padStart(12, "0");
     return `${s.slice(0, 8)}-${s.slice(8, 12)}-${s.slice(12, 16)}-${s.slice(16, 20)}-${s.slice(20)}` as Uuid;
   });
-  const random = vi.spyOn(Math, "random").mockImplementation(seeded(seed + 1));
+  let mathRandom = seeded(seed + 1);
+  const random = vi.spyOn(Math, "random").mockImplementation(() => mathRandom());
   const RealDate = Date;
   let t = RealDate.UTC(2026, 11, 23);
   class TickingDate extends RealDate {
@@ -59,11 +66,20 @@ export function repeatable(seed: number) {
     }
   }
   globalThis.Date = TickingDate as unknown as DateConstructor;
-  return () => {
+  const restore = () => {
     globalThis.Date = RealDate;
     uuid.mockRestore();
     random.mockRestore();
   };
+  /** Start again from a fixed point, whatever setup wrote (see above). */
+  const restart = () => {
+    if (n >= 2 ** 40) throw new Error("repeatable: setup made too many ids to restart safely");
+    rng = seeded(seed + 2);
+    mathRandom = seeded(seed + 3);
+    n = 2 ** 40;
+    t = RealDate.UTC(2026, 11, 24);
+  };
+  return Object.assign(restore, { restart });
 }
 
 /** Learner-data and content models the engine reads; every one has an `id`. */
