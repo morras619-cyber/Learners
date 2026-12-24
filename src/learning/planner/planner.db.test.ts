@@ -168,6 +168,17 @@ describe("A-PLN-1 planner on the database (shadow only)", () => {
     expect(offered(p).every((c) => c.approved)).toBe(true);
   });
 
+  it("follows the tutor's own topic order: the first Brain topic is the tutor's topic", async () => {
+    const { parentId, child } = await family("order@example.com");
+    const first = async () => (await plannerFacts(db, parentId, child.id, opts)).brain[0]?.topicId;
+    const tutorTopic = async () =>
+      ((await tutorNextStep(db, child, opts)) as { topicId?: string }).topicId;
+    expect(await first()).toBe(await tutorTopic());
+    const step = await tutorNextStep(db, child, opts);
+    await startCheckup(db, child, (step as { topicId: string }).topicId, opts);
+    expect(await first()).toBe(await tutorTopic());
+  });
+
   it("another family's child is refused", async () => {
     const a = await family("a@example.com");
     const b = await family("b@example.com");
@@ -194,6 +205,11 @@ describe("A-PLN-1 planner on the database (shadow only)", () => {
       journeys: await db.skillJourney.count(),
       decisions: await db.learningDecision.count(),
       audit: await db.auditLog.count(),
+      studyDays: await db.studyDay.count(),
+      classTopics: await db.classTopic.count(),
+      mastery: await db.mastery.count(),
+      stickers: await db.sticker.count(),
+      profiles: await db.learnerProfile.findMany({ orderBy: { id: "asc" } }),
     });
     const before = await count();
     await shadowCompare(db, parentId, child.id, opts);

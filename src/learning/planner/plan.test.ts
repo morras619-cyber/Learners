@@ -143,15 +143,37 @@ describe("LE2-AC01: each homepage situation", () => {
     expect(p.primary).toBeNull();
   });
 
-  it("stopping safeguard: done for today means rest, with the reason recorded", () => {
+  it("nothing due today is not a safeguard: it holds nothing and blocks no test preparation", () => {
     const p = plan(
       facts({
         brain: [topic(MATH_FR, "MATH", { kind: "rest", topicId: MATH_FR, on: null, why: "today" })],
       }),
       "home",
     );
+    expect(p.situation).toBe("nothing_due");
+    expect(p.excluded).toEqual([]);
+    const withTest = plan(
+      facts({
+        brain: [topic(MATH_FR, "MATH", { kind: "rest", topicId: MATH_FR, on: null, why: "today" })],
+        assessments: [{ topicId: MATH_FR, subjectCode: "MATH", day: "2027-03-12", approved: true }],
+      }),
+      "home",
+    );
+    expect(withTest.showsTestCard).toBe(true);
+    expect(withTest.situation).toBe("upcoming_assessment");
+  });
+
+  it("stopping safeguard: a grown-up rest holds the topic, with the reason recorded", () => {
+    const p = plan(
+      facts({
+        brain: [
+          topic(MATH_FR, "MATH", { kind: "rest", topicId: MATH_FR, on: null, why: "grown_up" }),
+        ],
+      }),
+      "home",
+    );
     expect(p.situation).toBe("safeguard_rest");
-    expect(p.excluded.map((e) => e.why)).toEqual(["stopped"]);
+    expect(p.excluded.map((e) => e.why)).toEqual(["resting"]);
   });
 
   it("school holiday: no required invitation, voluntary choices stay open", () => {
@@ -426,7 +448,7 @@ describe("FD-0064 behaviours", () => {
     );
     expect(p.primary?.topicId).toBe(ENG_READ);
     expect(p.alternatives[0]).toMatchObject({ purpose: "test_preparation" });
-    expect(p.pending).toContain("assessment_vs_classroom_order");
+    expect(p.pending).toContain("assessment_vs_other_order");
   });
 
   it("no ahead/behind labels: a plan carries no such words", () => {

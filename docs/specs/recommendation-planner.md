@@ -47,15 +47,50 @@ stopped, unavailable), that the topic is done, or that it does not lead the topi
 
 ## Recorded, not decided (`pending`)
 
-| Pending                         | Why                                                                                                                                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `holiday_calendar_inactive`     | The holiday rule (no required invitation) is built and unit-tested, but the school calendar stays inactive on the candidate (`cra-inactive.test.ts`), so the adapter gives "unknown". |
-| `assessment_vs_classroom_order` | No approved order between a recorded test and a different class topic. The class topic leads (FD-0064 behaviour 1), and the test stays the first choice.                              |
-| `between_class_topics_order`    | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                     |
-| `b51_policy`                    | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. The planner only honours the hold.                                                        |
+| Pending                       | Why                                                                                                                                                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `holiday_calendar_inactive`   | The holiday rule (no required invitation) is built and unit-tested, but the school calendar stays inactive on the candidate (`cra-inactive.test.ts`), so the adapter gives "unknown".                                         |
+| `assessment_vs_other_order`   | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                   |
+| `between_class_topics_order`  | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                             |
+| `b51_policy`                  | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. The planner only honours the hold. Until this is decided, test preparation is also blocked on a topic the Brain rests as a whole. |
+| `next_topic_after_completion` | FD-0064 behaviour 4 (move on to the next topic in sequence once a topic is done) is not built yet. A finished topic only ends in "completed".                                                                                 |
 
 No new threshold, time window or educational rule was added. The test-soon window is the existing
 `RULES.testSoonDays` of Today's Mission.
+
+## Review fixes (24 December 2026)
+
+Both reviews were read-only, and `git status` was clean after each. The assessment-specialist gave
+FAIL with seven findings; the software-architect gave PASS as a shadow foundation, with two
+medium-high findings. Fixed:
+
+- **The planner follows the tutor's own topic order.** The started topic comes first, as the
+  founder's day-one rule requires. `tutorTopicOrder` in `tutor.ts` is now the single source:
+  `tutorNextStep` takes its first topic, and the planner reads the whole list.
+- **Memory checks keep their place.** The planner no longer puts retention checks after other work.
+  Only a class topic or open work goes before them.
+- **"Nothing due today" is not a safeguard.** A v4.3 `rest: today` holds nothing and blocks no
+  test preparation. Only a grown-up rest is a hold.
+- **Two kinds of memory check are kept apart.** The weekly filler check-up is `diagnose`. Only
+  the fixed milestone check on a journey is `retention_check`.
+- **Skill-level holds.** Skills resting after grown-up help are carried as skill holds, read with
+  the tutor's own `grownUpPause`. A skill hold blocks that skill only; a topic hold blocks the
+  whole topic. Limit: v4.3 reports pauses only when it reaches its pause step that day.
+- **No restart.** Open work on a skill also blocks a new topic-level check-up on that topic.
+- **Launch detail.** The Brain's own step is carried untouched (`detail`), so a screen never has
+  to ask the tutor a second time.
+- **Test coverage.** The "writes nothing" test covers more tables. The translation test covers
+  every step kind.
+
+## Open questions for the founder
+
+1. Should test preparation for a recorded test run on a topic the Brain is resting after asking
+   a grown-up to help? It is blocked for now and recorded under `b51_policy`.
+2. Future Brain fields, to decide now and activate later:
+   - a hold reason for "call in a parent or teacher";
+   - the Brain's own "we don't know yet" signal (today `noEvidenceYet` comes from whether any
+     answer exists);
+   - an optional Brain-set rank across topics, with no threshold.
 
 ## Shadow comparison
 
@@ -65,15 +100,20 @@ No new threshold, time window or educational rule was added. The test-soon windo
 - the first step of Today's Mission, built from `missionFacts` with the pure `makeMission`.
   `todaysMission` itself is not called, because it stores a mission.
 
-It reports agreement, and a test checks that it writes nothing.
+It reports agreement, and a test checks that it writes nothing. `surfacesAgree` is true by
+construction today, because the surfaces share one plan. Agreement across the real screens
+(FD-0064 behaviour 8) still has to be proved when each screen is wired.
 
 ## Not yet covered
 
 - Every #38 database scenario that needs more than the seeded curriculum offers today (rapid
   progress through a term, missing prerequisite, older mastery against newer evidence, return
   after a long absence).
+- The next topic after completion (see `pending`).
 - Wiring to any screen.
-- Today's Mission moving to the independent-evidence record (it still reads mastery at
+- Today's Mission moving to the independent-evidence record (it still reads mastery in
   `missionFacts`).
+- Query count and time for a Grade 7 child with many topics, which must be measured before
+  activation.
 
 Each of these is a separate step, and none is activated here.

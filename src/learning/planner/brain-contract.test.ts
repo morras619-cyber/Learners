@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { adviceFromTutor } from "./brain-v43";
+import type { TutorStep } from "../tutor";
+import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { plan } from "./plan";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
@@ -102,8 +103,9 @@ describe("the v4.3 translation is complete and adds nothing", () => {
       { purpose: "diagnose" },
     ],
     [
+      // The weekly check-up is not the fixed milestone memory check: diagnosis, not retention.
       { kind: "checkup", topicId: "t", resume: false, why: "memory_check" },
-      { purpose: "retention_check" },
+      { purpose: "diagnose" },
     ],
     [
       { kind: "checkup", topicId: "t", resume: false, why: "look_back", skillIds: ["a"] },
@@ -143,11 +145,129 @@ describe("the v4.3 translation is complete and adds nothing", () => {
       { kind: "rest", topicId: "t", on: null, why: "grown_up" },
       { advice: "hold", why: "resting" },
     ],
+    [{ kind: "rest", topicId: "t", on: null, why: "today" }, { advice: "nothing_due" }],
     [
-      { kind: "rest", topicId: "t", on: null, why: "today" },
-      { advice: "hold", why: "stopped" },
+      { kind: "step", topicId: "t", skillId: "s", step: "guided", explanation: 1, why: "first" },
+      { purpose: "teach" },
+    ],
+    [
+      {
+        kind: "step",
+        topicId: "t",
+        skillId: "s",
+        step: "independent",
+        explanation: 1,
+        why: "first",
+      },
+      { purpose: "independent_check" },
     ],
   ] as const)("%j", (step, expected) => {
     expect(adviceFromTutor(t, step as never)).toMatchObject({ ...expected, brain: "v4.3" });
+  });
+});
+
+describe("review fixes (assessment and architecture reviews, 24 December 2026)", () => {
+  const act = (over: Partial<BrainAdvice> & { topicId: string }): BrainAdvice =>
+    ({
+      subjectCode: "MATH",
+      approved: true,
+      brain: "later-test",
+      advice: "activity",
+      kind: "checkup",
+      purpose: "diagnose",
+      ...over,
+    }) as BrainAdvice;
+
+  it("with no class topic, a retention check the Brain lists first stays the invitation", () => {
+    const p = plan(
+      facts([
+        act({ topicId: "a", kind: "journey", skillId: "s1", purpose: "retention_check" }),
+        act({ topicId: "b" }),
+      ]),
+      "home",
+    );
+    expect(p.primary).toMatchObject({ topicId: "a", purpose: "retention_check" });
+  });
+
+  it("a skill hold blocks that skill only; a topic hold blocks the whole topic", () => {
+    const skillHold = plan(
+      facts([
+        {
+          topicId: "t",
+          subjectCode: "MATH",
+          approved: true,
+          brain: "later-test",
+          advice: "hold",
+          why: "resting",
+          skillId: "x",
+        },
+        act({ topicId: "t" }),
+        act({ topicId: "t", kind: "journey", skillId: "x", purpose: "teach" }),
+      ]),
+      "home",
+    );
+    expect(skillHold.primary).toMatchObject({ topicId: "t", kind: "checkup" });
+    expect(skillHold.excluded.map((e) => e.why)).toEqual(["resting", "resting"]);
+    expect(skillHold.pending).toContain("b51_policy");
+  });
+
+  it("open work on a skill blocks a new topic-level check-up on the same topic (no restart)", () => {
+    const p = plan(
+      facts([
+        act({ topicId: "t", kind: "journey", skillId: "s1", purpose: "resume", open: true }),
+        act({ topicId: "t", kind: "checkup", purpose: "diagnose" }),
+      ]),
+      "home",
+    );
+    expect(p.excluded.map((e) => e.why)).toEqual(["would_interrupt"]);
+  });
+
+  it("a recorded test competing with any other learning is recorded as an undecided order", () => {
+    const p = plan(
+      facts([act({ topicId: "a" })], {
+        assessments: [{ topicId: "b", subjectCode: "MATH", day: "2027-03-11", approved: true }],
+      }),
+      "home",
+    );
+    expect(p.pending).toContain("assessment_vs_other_order");
+  });
+
+  it("a finished topic records the next-topic rule as not built yet", () => {
+    const p = plan(
+      facts([{ topicId: "t", subjectCode: "MATH", approved: true, brain: "v4.3", advice: "done" }]),
+      "home",
+    );
+    expect(p.situation).toBe("completed");
+    expect(p.pending).toContain("next_topic_after_completion");
+  });
+
+  it("the Brain's launch detail reaches the candidate unchanged (the planner never reads it)", () => {
+    const detail = { anything: ["a later Brain's own shape"] };
+    const p = plan(facts([act({ topicId: "t", detail })]), "home");
+    expect(p.primary?.detail).toBe(detail);
+    const step: TutorStep = {
+      kind: "checkup",
+      topicId: "t",
+      resume: false,
+      why: "look_back",
+      skillIds: ["a"],
+    };
+    expect(
+      adviceFromTutor(
+        { topicId: "t", subjectCode: "MATH", approved: true, hasPractice: true },
+        step,
+      ),
+    ).toMatchObject({ detail: step });
+  });
+
+  it("paused skills become skill holds", () => {
+    expect(
+      pausedHolds({ topicId: "t", subjectCode: "MATH", approved: true }, ["x", "y"]).map((h) =>
+        h.advice === "hold" ? [h.skillId, h.why] : null,
+      ),
+    ).toEqual([
+      ["x", "resting"],
+      ["y", "resting"],
+    ]);
   });
 });

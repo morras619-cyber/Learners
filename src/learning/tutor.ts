@@ -128,19 +128,25 @@ export async function tutorNextStep(
   opts: { allowDraftContent: boolean; now?: Date },
 ): Promise<TutorStep> {
   const now = opts.now ?? new Date();
+  const order = await tutorTopicOrder(db, learner, opts.allowDraftContent);
+  if (!order.length) return { kind: "none" };
+  return tutorStepInTopic(db, learner, order[0].topicId, { ...opts, now });
+}
+
+/**
+ * The tutor's topics in the order it takes them. The started topic comes first, then the rest in
+ * the look-at order. tutorNextStep takes the first one. The recommendation planner reads the
+ * whole list, so both follow one order with no copy of the rule.
+ */
+export async function tutorTopicOrder(db: Db, learner: Learner, allowDraftContent: boolean) {
   // Where to look first: a subject the child says feels hard (src/learning/welcome.ts). What the
   // child says only orders the topics; the answers decide everything below.
   const says = await db.learnerProfile.findUnique({
     where: { id: learner.id },
     select: { saysHard: true },
   });
-  const topics = await checkupTopicsToLookAt(
-    db,
-    learner,
-    opts.allowDraftContent,
-    says?.saysHard ?? [],
-  );
-  if (!topics.length) return { kind: "none" };
+  const topics = await checkupTopicsToLookAt(db, learner, allowDraftContent, says?.saysHard ?? []);
+  if (!topics.length) return [];
   // Stay with a topic the child has already started (a check-up answered or begun): an observed
   // difficulty is followed up and taught there, never left for a first check-up in another topic
   // (founder, day-one intervention; 22 December 2026). A child who has started none begins with
@@ -154,8 +160,11 @@ export async function tutorNextStep(
     orderBy: { startedAt: "desc" },
     select: { topicId: true },
   });
-  const topicId = started?.topicId ?? topics[0].topicId;
-  return tutorStepInTopic(db, learner, topicId, { ...opts, now });
+  const first = started?.topicId ?? topics[0].topicId;
+  return [
+    ...topics.filter((t) => t.topicId === first),
+    ...topics.filter((t) => t.topicId !== first),
+  ];
 }
 
 /**
@@ -167,7 +176,12 @@ export async function tutorStepInTopic(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    /** Read-only extra for the planner: filled with the skills resting after grown-up help. */
+    pausedOut?: string[];
+  },
 ): Promise<TutorStep> {
   const now = opts.now ?? new Date();
   const d = await topicDiagnosis(db, learner, topicId, {
@@ -194,6 +208,7 @@ export async function tutorStepInTopic(
     return { kind: "checkup", topicId, resume: false, why: "look_back", skillIds: back };
 
   const paused = await grownUpPause(db, learner.id, d, now);
+  opts.pausedOut?.push(...paused);
   const candidates: TutorStep[] = [];
   for (const c of cards) {
     if (c.state === "ready" && !paused.has(c.skillId))

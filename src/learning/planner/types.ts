@@ -52,7 +52,8 @@ export type Purpose =
   | "diagnose"
   /** Teach for a difficulty the Brain's evidence supports (any intervention or strategy). */
   | "teach"
-  /** A check the child does alone, after teaching. */
+  /** A check the child does alone, after teaching. A PURPOSE only, never evidence: whether its
+   * answers count is decided by the Brain (independence.ts), not by this label. */
   | "independent_check"
   /** A memory (retention) check that the Brain says is due. */
   | "retention_check"
@@ -84,13 +85,19 @@ export type BrainAdvice = {
       strategy?: string;
       /** Open work that must not be restarted or interrupted. */
       open?: boolean;
+      /** What the screen needs to launch it, in the Brain's own shape. Never read by the planner,
+       * only carried to the candidate, so a later Brain needs no planner change. */
+      detail?: unknown;
     }
   | {
-      /** The Brain holds this topic or skill. The planner may not get round a hold. */
+      /** The Brain holds this topic (no skillId) or one skill. The planner may not get round a
+       * hold: a topic hold blocks everything on the topic, a skill hold that skill only. */
       advice: "hold";
       why: "resting" | "stopped" | "unavailable";
       skillId?: string;
     }
+  /** Nothing is due in this topic today (not a safeguard): blocks nothing. */
+  | { advice: "nothing_due" }
   /** Nothing is needed: everything here is going well (celebrate and stop). */
   | { advice: "done" }
   /** The Brain does not lead this topic (v4.3 leads only some topics). */
@@ -105,6 +112,8 @@ export type Candidate = {
   topicId: string;
   skillId?: string;
   strategy?: string;
+  /** Launch details from the Brain, carried untouched (see BrainAdvice). */
+  detail?: unknown;
   /** The child's class topic in its subject (FD-0064: it leads). */
   classTopic: boolean;
   /** Where it came from: "brain:<version>", "calendar" or "class_topic". */
@@ -170,11 +179,14 @@ export type PlannerFacts = {
 export type Pending =
   /** The school-holiday rule exists here but the school calendar is not switched on yet. */
   | "holiday_calendar_inactive"
-  /** LE2 section 5 / LE5: no approved order between a recorded test and the classroom topic. */
-  | "assessment_vs_classroom_order"
+  /** LE2 section 5 / LE5: no approved order between a recorded test and other learning. */
+  | "assessment_vs_other_order"
+  /** FD-0064 behaviour 4: the next topic in sequence after a topic is done is not built yet. */
+  | "next_topic_after_completion"
   /** No approved order between classroom topics of different subjects. */
   | "between_class_topics_order"
-  /** #51 revision 6.3 (not approved): what happens while and after the Brain rests a skill. */
+  /** #51 revision 6.3 (not approved): what happens while and after the Brain rests a skill,
+   * including whether test preparation may run on a resting topic (blocked until decided). */
   | "b51_policy";
 
 /** The home-screen situation (LE2 section 6). */
@@ -186,6 +198,7 @@ export type Situation =
   | "upcoming_assessment"
   | "brain_next"
   | "completed"
+  | "nothing_due"
   | "safeguard_rest"
   | "holiday"
   | "unavailable";

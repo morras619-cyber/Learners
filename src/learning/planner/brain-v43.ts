@@ -9,7 +9,32 @@ import type { BrainAdvice } from "./types";
 
 export const V43 = "v4.3";
 
+/** The tutor's answer for one topic, with the tutor's own step kept as launch detail. */
 export function adviceFromTutor(
+  topic: { topicId: string; subjectCode: string; approved: boolean; hasPractice: boolean },
+  step: TutorStep,
+): BrainAdvice {
+  const a = translate(topic, step);
+  return a.advice === "activity" ? { ...a, detail: step } : a;
+}
+
+/** Skills the tutor rests after asking a grown-up to help, as skill holds (a pure read). */
+export function pausedHolds(
+  topic: { topicId: string; subjectCode: string; approved: boolean },
+  paused: readonly string[],
+): BrainAdvice[] {
+  return paused.map((skillId) => ({
+    topicId: topic.topicId,
+    subjectCode: topic.subjectCode,
+    approved: topic.approved,
+    brain: V43,
+    advice: "hold" as const,
+    why: "resting" as const,
+    skillId,
+  }));
+}
+
+function translate(
   topic: { topicId: string; subjectCode: string; approved: boolean; hasPractice: boolean },
   step: TutorStep,
 ): BrainAdvice {
@@ -29,7 +54,9 @@ export function adviceFromTutor(
         ...base,
         advice: "activity",
         kind: "checkup",
-        purpose: step.why === "memory_check" ? "retention_check" : "diagnose",
+        // A check-up "memory_check" is the weekly filler check-up, not the fixed milestone check
+        // (teaching may have come between): it is diagnosis, not a retention check.
+        purpose: "diagnose",
       };
     case "journey":
       return {
@@ -67,6 +94,8 @@ export function adviceFromTutor(
       };
     case "rest":
       if (step.why === "well_done") return { ...base, advice: "done" };
-      return { ...base, advice: "hold", why: step.why === "grown_up" ? "resting" : "stopped" };
+      // "today": nothing is due here today. That is not a safeguard and holds nothing.
+      if (step.why === "today") return { ...base, advice: "nothing_due" };
+      return { ...base, advice: "hold", why: "resting" };
   }
 }

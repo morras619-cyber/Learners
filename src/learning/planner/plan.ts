@@ -32,7 +32,7 @@ const HOLIDAY_KINDS = new Set(["school_holiday", "public_holiday", "special_scho
 export function fromAdvice(
   a: BrainAdvice,
   classTopics: Record<string, string>,
-): { candidate?: Candidate; excluded?: Excluded; completed?: boolean } {
+): { candidate?: Candidate; excluded?: Excluded; completed?: boolean; nothingDue?: boolean } {
   const base = {
     subjectCode: a.subjectCode,
     topicId: a.topicId,
@@ -50,6 +50,7 @@ export function fromAdvice(
           ...(a.skillId ? { skillId: a.skillId } : {}),
           ...(a.strategy ? { strategy: a.strategy } : {}),
           ...(a.open ? { inProgress: true } : {}),
+          ...(a.detail !== undefined ? { detail: a.detail } : {}),
         },
       };
     case "hold":
@@ -66,6 +67,8 @@ export function fromAdvice(
       };
     case "done":
       return { completed: true };
+    case "nothing_due":
+      return { nothingDue: true };
     case "not_led": {
       // The Brain does not lead this topic. The class topic still leads, with ordinary practice
       // (as the welcome already does), when practice questions exist.
@@ -102,7 +105,8 @@ export function filterCandidates(
     const hold = held.find(
       (h) =>
         h.topicId === c.topicId &&
-        (h.skillId === undefined || c.skillId === undefined || h.skillId === c.skillId),
+        // A topic hold blocks everything on the topic; a skill hold blocks that skill only.
+        (h.skillId === undefined || h.skillId === c.skillId),
     );
     let why: Exclusion | null = null;
     if (!subjects.has(c.subjectCode)) why = "not_eligible";
@@ -112,7 +116,11 @@ export function filterCandidates(
       // A new start on the same topic as open work would replace it: no automatic restart.
       !c.inProgress &&
       (c.kind === "checkup" || c.kind === "journey") &&
-      open.some((o) => o.topicId === c.topicId && (o.skillId ?? c.skillId) === c.skillId)
+      open.some(
+        (o) =>
+          o.topicId === c.topicId &&
+          (o.skillId === undefined || c.skillId === undefined || o.skillId === c.skillId),
+      )
     )
       why = "would_interrupt";
     else if (seen.has(key(c))) why = "duplicate";
@@ -131,7 +139,8 @@ export function filterCandidates(
  *    everything else stay as direct choices);
  *  - otherwise the class topic leads, even from another term;
  *  - retention checks and difficulties are kept as choices, and never block classroom learning;
- *  - with no class topic, the Brain's own order stands (no new universal order is frozen).
+ *  - with no class topic, the Brain's own order stands, retention checks included (no new
+ *    universal order is frozen).
  * Two undecided orders are recorded, not invented.
  */
 function choose(eligible: Candidate[]) {
@@ -141,14 +150,11 @@ function choose(eligible: Candidate[]) {
   if (new Set(classOnes.map((c) => c.subjectCode)).size > 1)
     pending.push("between_class_topics_order");
   const tests = eligible.filter((c) => c.purpose === "test_preparation");
-  if (tests.length > 0 && classOnes.some((c) => !tests.some((t) => t.topicId === c.topicId)))
-    pending.push("assessment_vs_classroom_order");
-  const primary =
-    open ??
-    classOnes[0] ??
-    eligible.find((c) => c.purpose !== "retention_check") ??
-    eligible[0] ??
-    null;
+  // Whenever a recorded test competes with any other learning, the order is not decided.
+  if (tests.length > 0 && eligible.some((c) => c.purpose !== "test_preparation"))
+    pending.push("assessment_vs_other_order");
+  // Retention checks keep their place in the Brain's order; only a class topic goes before them.
+  const primary = open ?? classOnes[0] ?? eligible[0] ?? null;
   const rest = eligible.filter((c) => c !== primary);
   // Class topics first, then the Brain's order: voluntary choices, never a queue to clear.
   const alternatives = [...rest.filter((c) => c.classTopic), ...rest.filter((c) => !c.classTopic)];
@@ -167,12 +173,14 @@ function situationOf(
   facts: PlannerFacts,
   excluded: Excluded[],
   completed: boolean,
+  nothingDue: boolean,
   holiday: boolean,
 ): Situation {
   if (holiday) return "holiday";
   if (!primary) {
     if (excluded.some((e) => e.why === "resting" || e.why === "stopped")) return "safeguard_rest";
     if (completed) return "completed";
+    if (nothingDue) return "nothing_due";
     return "unavailable";
   }
   if (facts.noEvidenceYet) return "first_login";
@@ -186,6 +194,7 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   const excluded: Excluded[] = [];
   const held: { topicId: string; skillId?: string; why: Exclusion }[] = [];
   let completed = false;
+  let nothingDue = false;
   for (const a of facts.brain) {
     if (!inScope(a.subjectCode)) continue;
     const r = fromAdvice(a, facts.classTopics);
@@ -200,6 +209,7 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
         });
     }
     completed ||= r.completed === true;
+    nothingDue ||= r.nothingDue === true;
   }
   for (const a of facts.assessments) {
     if (!inScope(a.subjectCode)) continue;
@@ -220,6 +230,7 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   const pending: Pending[] = [];
   if (excluded.some((e) => e.why === "resting")) pending.push("b51_policy");
   if (facts.dayKind === "unknown") pending.push("holiday_calendar_inactive");
+  if (completed) pending.push("next_topic_after_completion");
   // No required invitation on a school holiday; every eligible choice stays open (voluntary).
   const holiday = HOLIDAY_KINDS.has(facts.dayKind) && surface !== "subject";
 
@@ -229,7 +240,7 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   return {
     version: PLAN_VERSION,
     surface,
-    situation: situationOf(primary, facts, excluded, completed, holiday),
+    situation: situationOf(primary, facts, excluded, completed, nothingDue, holiday),
     primary,
     alternatives: holiday ? filtered.eligible : chosen.alternatives,
     excluded,

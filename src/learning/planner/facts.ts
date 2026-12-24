@@ -11,9 +11,8 @@ import { classTopicIds } from "@/lib/class-topics";
 import { getChild } from "@/lib/learners";
 import { RULES as MISSION_RULES } from "@/missions/plan";
 import { hasPracticeQuestions } from "@/practice/session";
-import { tutorStepInTopic } from "../tutor";
-import { checkupTopicsToLookAt } from "../welcome";
-import { adviceFromTutor } from "./brain-v43";
+import { tutorStepInTopic, tutorTopicOrder } from "../tutor";
+import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
 export type FactsOpts = { allowDraftContent: boolean; now?: Date };
@@ -32,7 +31,8 @@ export async function plannerFacts(
 
   // Class topics, kept only where the child may see them (grade, HL/FAL, drafts, art forms).
   const marked = await classTopicIds(db, child.id);
-  const checkups = await checkupTopicsToLookAt(db, child, opts.allowDraftContent, child.saysHard);
+  // The tutor's own topic order (the started topic first), so the planner follows the same rule.
+  const checkups = await tutorTopicOrder(db, child, opts.allowDraftContent);
   const ids = [...new Set([...checkups.map((c) => c.topicId), ...marked.values()])];
   const visible = await db.topic.findMany({
     where: { id: { in: ids }, ...topicFilter(options) },
@@ -47,28 +47,21 @@ export async function plannerFacts(
     if (t) classTopics[code] = id;
   }
 
-  // The Brain's own order: check-up topics (class topics first, then what the child says feels
-  // hard), then marked class topics the Brain does not lead yet.
+  // The Brain's own order: the tutor's topics (started topic first, then class topics, then what
+  // the child says feels hard), then marked class topics the Brain does not lead yet.
   const brain: BrainAdvice[] = [];
   for (const id of ids) {
     const t = byId.get(id);
     if (!t) continue;
-    const step = await tutorStepInTopic(db, child, id, { ...opts, now });
+    const paused: string[] = [];
+    const step = await tutorStepInTopic(db, child, id, { ...opts, now, pausedOut: paused });
     const hasPractice =
       step.kind === "none"
         ? await hasPracticeQuestions(db, child, id, opts.allowDraftContent)
         : false;
-    brain.push(
-      adviceFromTutor(
-        {
-          topicId: id,
-          subjectCode: t.subject.code,
-          approved: t.status === "approved",
-          hasPractice,
-        },
-        step,
-      ),
-    );
+    const topic = { topicId: id, subjectCode: t.subject.code, approved: t.status === "approved" };
+    // Skills resting after grown-up help stay held even when the tutor offers another skill here.
+    brain.push(...pausedHolds(topic, paused), adviceFromTutor({ ...topic, hasPractice }, step));
   }
 
   // Recorded tests and exams with recorded topics, in the existing "test soon" window.
