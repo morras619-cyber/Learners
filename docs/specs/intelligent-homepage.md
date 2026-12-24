@@ -29,7 +29,8 @@ and the same six destinations as below; only the look is new.
   notice is also shown below the scene.
 - The whole home (founder, 24 December 2026: "We have the main page and that's it"): nothing of
   the old page is shown below it. The subject list opens from the Learn & Practise note as a
-  sketchbook panel, each subject a real link.
+  sketchbook panel, each subject a real link, shown as the same pinned sticky notes as the
+  home (founder, 24 December 2026: "It needs to look like 1 solid platform").
 - Movement (founder: "It should feel alive"): the invitation is taped down and the notes are
   pinned on as the page opens, a tapped note wiggles on its pin before its page opens, the
   buddy breathes and hops when tapped, the highlighter draws across the grade, and the Start

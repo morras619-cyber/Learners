@@ -91,6 +91,8 @@ const COLOURS = ["mint", "amber", "lavender", "coral", "paper", "yellow"] as con
 
 /** The Learn & Practise note opens the subject list instead of leaving the page. */
 const SUBJECTS = "#subjects";
+/** Tap ids for the subject notes, apart from the six home notes. */
+const SUBJECT_TAP = 100;
 /** How long a tapped note wiggles before the next page opens. */
 const WIGGLE_MS = 280;
 
@@ -115,7 +117,13 @@ export function Sketchbook(p: SketchbookProps) {
     // A new tab or window opens as usual.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    wiggle(i, () => router.push(href));
+    wiggle(i, () => {
+      // An open panel would stay open (and block the next page) while Next keeps this page
+      // alive in the background, so close it first.
+      subjects.current?.close();
+      dialog.current?.close();
+      router.push(href);
+    });
   };
   const key = Object.hasOwn(SKETCH_WIDTH, p.avatar) ? p.avatar : "lion";
   const buddy = { src: `/sketch/${key}-idle.webp`, width: SKETCH_WIDTH[key] };
@@ -257,14 +265,27 @@ export function Sketchbook(p: SketchbookProps) {
           <p>{p.noSubjects}</p>
         ) : (
           <ul className={css.subjects}>
-            {p.subjects.map((s) => (
-              <li key={s.code}>
-                <a href={`/kids/subjects/${s.code}`}>
-                  {s.icon}
-                  <span>{s.name}</span>
-                </a>
-              </li>
-            ))}
+            {p.subjects.map((s, i) => {
+              const href = `/kids/subjects/${s.code}`;
+              const at = SUBJECT_TAP + i;
+              return (
+                <li key={s.code}>
+                  {/* The same pinned sticky notes as the home page (founder: one platform,
+                      one look). */}
+                  <a
+                    href={href}
+                    className={`${css.note} ${css[COLOURS[i % COLOURS.length]]}`}
+                    data-tapped={tapped === at ? "" : undefined}
+                    onClick={follow(at, href)}
+                  >
+                    <span className={css.subjectIcon} aria-hidden="true">
+                      {s.icon}
+                    </span>
+                    <strong>{s.name}</strong>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         )}
       </dialog>

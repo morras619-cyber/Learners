@@ -273,7 +273,7 @@
   background: var(--amber);
 }
 
-.note svg {
+.note > svg {
   width: 30px;
   height: 30px;
   fill: none;
@@ -571,48 +571,72 @@
 .subjects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 22px 14px;
   margin: 0;
-  padding: 0;
+  padding: 10px 2px 6px;
   list-style: none;
 }
 
-.subjects a {
-  display: flex;
-  height: 100%;
-  min-height: 120px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 2px solid var(--ink);
-  border-radius: 12px 16px 12px 18px;
-  background: #fff;
-  padding: 12px 8px;
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
-  text-decoration: none;
-  overflow-wrap: break-word;
-  hyphens: auto;
-  color: var(--ink);
-  box-shadow: 2px 3px 0 rgba(16, 91, 86, 0.25);
+.subjects .note {
+  min-height: 124px;
 }
 
-.subjects span {
-  min-width: 0;
-  max-width: 100%;
+.subjects li:nth-child(even) .note {
+  --tilt: 1.5deg;
+}
+
+.subjects li:nth-child(3n + 2) .note::before {
+  background: var(--ink);
+}
+
+.subjects li:nth-child(3n) .note::before {
+  background: var(--amber);
+}
+
+.subjectIcon {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.subjectIcon svg {
+  width: 100%;
+  height: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .subjects a {
-    transition: translate 120ms ease;
+  .subjects li:nth-child(2) .note {
+    animation-delay: 50ms;
   }
 
-  .subjects a:active {
-    translate: 2px 3px;
-    box-shadow: 0 0 0 transparent;
+  .subjects li:nth-child(3) .note {
+    animation-delay: 100ms;
+  }
+
+  .subjects li:nth-child(4) .note {
+    animation-delay: 150ms;
+  }
+
+  .subjects li:nth-child(5) .note {
+    animation-delay: 200ms;
+  }
+
+  .subjects li:nth-child(6) .note {
+    animation-delay: 250ms;
+  }
+
+  .subjects li:nth-child(n + 7) .note {
+    animation-delay: 300ms;
+  }
+}
+
+@media (min-width: 600px) {
+  .subjects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sheet {
+    width: min(720px, calc(100vw - 48px));
   }
 }
 

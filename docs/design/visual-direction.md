@@ -224,3 +224,13 @@ design canvas "Wraggies home page: three new concepts" (page "Sketchbook with ou
 - **Still open:** web copies of the sketch art must meet the real-art rule (see-through, at most
   30 KB; the first lion web copy is about 43 KB and needs resizing); the XP price of each buddy,
   and what children who already use a buddy keep, to be proposed to the founder before building.
+
+### One platform, one look (founder, 24 December 2026)
+
+"The whole platform should look the same overall. It doesn't help to have different graphical
+looks in other sections. Yes, we can perhaps make it look a bit different, but the sticky notes
+should be there. It needs to look like 1 solid platform and not differently."
+
+Every child page uses the Sketchbook parts: squared paper, ink-teal hand-drawn lines, taped
+lined notes for the main message, and pinned sticky notes for choices. A page may vary the
+layout, but choices are always sticky notes with the same pins, colours, tilt and tap wiggle.
