@@ -89,6 +89,7 @@
   position: relative;
   flex: none;
   margin: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .buddy img {
@@ -241,12 +242,14 @@
   text-align: left;
   text-decoration: none;
   box-shadow: 0 6px 12px rgba(16, 91, 86, 0.13);
-  transform: rotate(-1.5deg);
+  rotate: var(--tilt);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  --tilt: -1.5deg;
 }
 
 .notes li:nth-child(even) .note {
-  transform: rotate(1.5deg);
+  --tilt: 1.5deg;
 }
 
 .note::before {
@@ -319,16 +322,302 @@
   background: #fff1bf;
 }
 
+/* Movement (founder: "It should feel alive"). All of it sits inside no-preference, so a device
+   that asks for reduced motion gets a still page that works the same. Only transform-like
+   properties and opacity move, so it stays smooth on cheaper phones. */
 @media (prefers-reduced-motion: no-preference) {
-  .note,
-  .choices a {
-    transition: translate 120ms ease;
+  /* The page opens: the invitation is taped down, then the notes are pinned on one by one. */
+  .invite {
+    animation: tape-down 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
   }
 
-  .note:hover,
+  .note {
+    animation: pin-on 460ms cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+    transition:
+      translate 160ms ease,
+      scale 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .notes li:nth-child(1) .note {
+    animation-delay: 180ms;
+  }
+
+  .notes li:nth-child(2) .note {
+    animation-delay: 240ms;
+  }
+
+  .notes li:nth-child(3) .note {
+    animation-delay: 300ms;
+  }
+
+  .notes li:nth-child(4) .note {
+    animation-delay: 360ms;
+  }
+
+  .notes li:nth-child(5) .note {
+    animation-delay: 420ms;
+  }
+
+  .notes li:nth-child(6) .note {
+    animation-delay: 480ms;
+  }
+
+  /* The highlighter is drawn across the grade. */
+  .hello mark {
+    background-repeat: no-repeat;
+    animation: highlight 700ms 300ms ease-out backwards;
+  }
+
+  /* The buddy breathes, and hops when tapped. */
+  .buddy img {
+    transform-origin: 50% 100%;
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+
+  .buddy[data-hop="a"] img {
+    animation: hop-a 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .buddy[data-hop="b"] img {
+    animation: hop-b 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  /* The Start arrow keeps nudging forward. */
+  .go span {
+    display: inline-block;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+
+  .choices a {
+    transition:
+      translate 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .note:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 18px rgba(16, 91, 86, 0.18);
+  }
+
   .choices a:hover {
     translate: 0 -2px;
   }
+
+  /* Pressed: the button sinks into its shadow; the note is pushed down. */
+  .go:active {
+    translate: 3px 4px;
+    box-shadow: 0 0 0 #0b3f3b;
+  }
+
+  .other:active,
+  .note:active {
+    scale: 0.96;
+  }
+
+  /* Tapped: the note wiggles on its pin before the next page opens. */
+  .note[data-tapped] {
+    animation: wiggle 300ms ease-in-out;
+  }
+
+  .note[data-tapped]::before {
+    animation: pin-pop 300ms ease-out;
+  }
+
+  .notice[open],
+  .sheet[open] {
+    animation: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+
+@keyframes tape-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-3deg);
+  }
+}
+
+@keyframes pin-on {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+    scale: 1.08;
+    rotate: calc(var(--tilt) * -3);
+  }
+}
+
+@keyframes highlight {
+  from {
+    background-size: 0% 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.025) translateY(-2px);
+  }
+}
+
+@keyframes hop-a {
+  40% {
+    transform: translateY(-18px) rotate(-6deg);
+  }
+
+  70% {
+    transform: translateY(0) scaleY(0.94);
+  }
+}
+
+@keyframes hop-b {
+  40% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+
+  70% {
+    transform: translateY(0) scaleY(0.94);
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    rotate: calc(var(--tilt) - 5deg);
+    scale: 1.06;
+  }
+
+  50% {
+    rotate: calc(var(--tilt) + 4deg);
+    scale: 1.06;
+  }
+
+  75% {
+    rotate: calc(var(--tilt) - 2deg);
+    scale: 1.03;
+  }
+}
+
+@keyframes pin-pop {
+  50% {
+    scale: 1.5;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* The subject list, opened from Learn & Practise: a page torn from the sketchbook. */
+.sheet {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  padding: 16px;
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgba(16, 91, 86, 0.35);
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.sheet p {
+  font-size: 18px;
+}
+
+.sheetTop button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subjects a {
+  display: flex;
+  height: 100%;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 12px 16px 12px 18px;
+  background: #fff;
+  padding: 12px 8px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  color: var(--ink);
+  box-shadow: 2px 3px 0 rgba(16, 91, 86, 0.25);
+}
+
+.subjects span {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .subjects a {
+    transition: translate 120ms ease;
+  }
+
+  .subjects a:active {
+    translate: 2px 3px;
+    box-shadow: 0 0 0 transparent;
+  }
+}
+
+.foot {
+  margin-top: 28px;
 }
 
 .notice {

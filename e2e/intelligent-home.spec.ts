@@ -31,6 +31,14 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   return email;
 }
 
+/** The Sketchbook home is the whole page: subjects open from the Learn & Practise note. */
+async function openSubject(page: Page, name: RegExp) {
+  // The first note (Learn & Practise / Leer en oefen) opens the subject list.
+  await page.locator("#destinations").click();
+  await page.getByRole("dialog").getByRole("link", { name }).first().click();
+  await expect(page).toHaveURL(/\/kids\/subjects\//);
+}
+
 test.describe("switch on", () => {
   test.use({ baseURL: "http://localhost:3102" });
   test.beforeEach(({ page }) => freshVisitor(page));
@@ -63,16 +71,50 @@ test.describe("switch on", () => {
 
     // Founder decision 5: one invitation, no second "Today's adventure" card.
     await expect(page.getByText("Today's adventure")).toHaveCount(0);
+
+    // Founder, 24 December 2026: the Sketchbook is the whole home. Nothing of the old page
+    // is left below it (subject grid, quick challenge, sound button).
+    await expect(page.locator("#profile")).toHaveCount(0);
+    await expect(page.getByText("Quick challenge")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Sound/ })).toHaveCount(0);
+    // The full prototype notice is still on the page, at its foot.
+    await expect(home.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
+  });
+
+  test("Learn & Practise opens every subject for the grade, each a real link", async ({ page }) => {
+    await childAtHome(page, "ihomesubj", "4");
+    await page.getByRole("button", { name: "Learn & Practise", exact: true }).click();
+    const sheet = page.getByRole("dialog", { name: "What would you like to learn?" });
+    await expect(sheet).toBeVisible();
+    for (const name of [/Mathematics/, /Natural Sciences/, /Life Skills/])
+      await expect(sheet.getByRole("link", { name }).first()).toBeVisible();
+    for (const a of await sheet.getByRole("link").all())
+      expect(await a.getAttribute("href")).toMatch(/^\/kids\/subjects\/[A-Z0-9_]+$/);
+    await sheet.getByRole("button", { name: "Close" }).click();
+    await expect(sheet).toBeHidden();
+    await openSubject(page, /Mathematics/);
+  });
+
+  test("a tapped note wiggles, then opens; with reduced motion it opens at once", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihomemove");
+    const calendar = page.locator("[data-board-calendar]");
+    await calendar.click();
+    await expect(calendar).toHaveAttribute("data-tapped", "");
+    await expect(page).toHaveURL(/\/kids\/calendar/);
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/kids/home");
+    await page.locator("[data-board-calendar]").click();
+    await expect(page).toHaveURL(/\/kids\/calendar/);
   });
 
   test("a class topic becomes the one invitation, opens that topic, and has an equal alternative", async ({
     page,
   }) => {
     await childAtHome(page, "ihomeclass", "4");
-    await page
-      .getByRole("link", { name: /Mathematics/ })
-      .first()
-      .click();
+    await openSubject(page, /Mathematics/);
     await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
     await expect(page).toHaveURL(/\/kids\/topics\//);
     const topicPath = new URL(page.url()).pathname;
@@ -100,10 +142,7 @@ test.describe("switch on", () => {
   }) => {
     test.setTimeout(90_000);
     const email = await childAtHome(page, "ihomeoptout", "4");
-    await page
-      .getByRole("link", { name: /Mathematics/ })
-      .first()
-      .click();
+    await openSubject(page, /Mathematics/);
     await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
     await page.getByRole("button", { name: /We're doing this in class/ }).click();
     await page.goto("/kids/home");
@@ -133,10 +172,7 @@ test.describe("switch on", () => {
     }) => {
       test.setTimeout(90_000);
       await childAtHome(page, afrikaans ? "ihomeaf" : "ihomeen", "4", afrikaans);
-      await page
-        .getByRole("link", { name: /Mathematics|Wiskunde/ })
-        .first()
-        .click();
+      await openSubject(page, /Mathematics|Wiskunde/);
       const href = await page.locator('a[href^="/kids/topics/"]').first().getAttribute("href");
       await page.goto(href!);
       await page

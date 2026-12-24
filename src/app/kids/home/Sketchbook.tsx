@@ -9,9 +9,15 @@
  * greeting, the one invitation on a taped note with an equally clear "Something else", and the
  * six destinations as pinned sticky notes. The words and links come from the same planner board
  * and destination list as before (A-PLN-2); only the look is new.
+ *
+ * Founder, 24 December 2026: this page is the whole home ("We have the main page and that's
+ * it"), so the subject list lives behind the Learn & Practise note, and the page should feel
+ * alive: notes wiggle when tapped, pin on as the page opens, and the buddy breathes and hops.
+ * Every movement is off for children whose device asks for reduced motion.
  */
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import css from "./Sketchbook.module.css";
 
 /**
@@ -53,6 +59,13 @@ export type SketchbookProps = {
   homeName: string;
   logoAlt: string;
   pinned: string;
+  /** The child's subjects, opened from the Learn & Practise note. */
+  subjects: { code: string; name: string; icon: ReactNode }[];
+  subjectsTitle: string;
+  /** Shown in the subject list when the grade has none yet. */
+  noSubjects: string;
+  /** The full "Prototype - content not yet teacher-reviewed" banner, at the foot of the page. */
+  banner?: ReactNode;
   le2: {
     labels: string[];
     links: (string | null)[];
@@ -76,9 +89,34 @@ const ICONS = [
 
 const COLOURS = ["mint", "amber", "lavender", "coral", "paper", "yellow"] as const;
 
+/** The Learn & Practise note opens the subject list instead of leaving the page. */
+const SUBJECTS = "#subjects";
+/** How long a tapped note wiggles before the next page opens. */
+const WIGGLE_MS = 280;
+
+const calm = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export function Sketchbook(p: SketchbookProps) {
+  const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
+  const subjects = useRef<HTMLDialogElement>(null);
   const [notice, setNotice] = useState(0);
+  const [tapped, setTapped] = useState<number | null>(null);
+  const [hop, setHop] = useState(0);
+  // A tapped note wiggles, then does its job. With reduced motion it acts at once.
+  const wiggle = (i: number, then: () => void) => {
+    if (calm()) return then();
+    setTapped(null);
+    requestAnimationFrame(() => setTapped(i));
+    window.setTimeout(then, WIGGLE_MS);
+  };
+  const follow = (i: number, href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    // A new tab or window opens as usual.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    wiggle(i, () => router.push(href));
+  };
   const key = Object.hasOwn(SKETCH_WIDTH, p.avatar) ? p.avatar : "lion";
   const buddy = { src: `/sketch/${key}-idle.webp`, width: SKETCH_WIDTH[key] };
   // A same-page jump does not move keyboard focus by itself, so move it to the first note: a
@@ -112,7 +150,12 @@ export function Sketchbook(p: SketchbookProps) {
 
       <div className={css.lead}>
         <div className={css.hello}>
-          <figure className={css.buddy}>
+          {/* A tap on the buddy makes it hop: just for fun, so it is not a button. */}
+          <figure
+            className={css.buddy}
+            data-hop={hop % 2 === 1 ? "a" : hop > 0 ? "b" : undefined}
+            onClick={() => setHop((n) => n + 1)}
+          >
             <Image
               src={buddy.src}
               alt=""
@@ -155,7 +198,8 @@ export function Sketchbook(p: SketchbookProps) {
       <h2 className={css.pinned}>{p.pinned}</h2>
       <ul className={css.notes}>
         {p.le2.labels.map((label, i) => {
-          const href = p.le2.links[i];
+          const link = p.le2.links[i];
+          const href = link === SUBJECTS ? null : link;
           const isCalendar = href === "/kids/calendar";
           const small = isCalendar ? p.calendar : p.le2.notes[i];
           const contents = (
@@ -169,23 +213,28 @@ export function Sketchbook(p: SketchbookProps) {
           );
           const common = {
             className: `${css.note} ${css[COLOURS[i]]}`,
+            "data-tapped": tapped === i ? "" : undefined,
             ...(i === 0 ? { id: "destinations" } : {}),
             ...(isCalendar ? { "data-board-calendar": true } : {}),
           };
           return (
             <li key={label}>
               {href ? (
-                <a href={href} {...common}>
+                <a href={href} {...common} onClick={follow(i, href)}>
                   {contents}
                 </a>
               ) : (
                 <button
                   type="button"
                   {...common}
-                  onClick={() => {
-                    setNotice(i);
-                    dialog.current?.showModal();
-                  }}
+                  {...(link === SUBJECTS ? { "aria-haspopup": "dialog" as const } : {})}
+                  onClick={() =>
+                    wiggle(i, () => {
+                      if (link === SUBJECTS) return subjects.current?.showModal();
+                      setNotice(i);
+                      dialog.current?.showModal();
+                    })
+                  }
                 >
                   {contents}
                 </button>
@@ -194,6 +243,33 @@ export function Sketchbook(p: SketchbookProps) {
           );
         })}
       </ul>
+
+      <dialog className={css.sheet} ref={subjects} aria-labelledby="sketch-subjects">
+        <div className={css.sheetTop}>
+          <h2 id="sketch-subjects">{p.subjectsTitle}</h2>
+          <form method="dialog">
+            <button aria-label={p.le2.close}>
+              <span aria-hidden="true">✕</span>
+            </button>
+          </form>
+        </div>
+        {p.subjects.length === 0 ? (
+          <p>{p.noSubjects}</p>
+        ) : (
+          <ul className={css.subjects}>
+            {p.subjects.map((s) => (
+              <li key={s.code}>
+                <a href={`/kids/subjects/${s.code}`}>
+                  {s.icon}
+                  <span>{s.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </dialog>
+
+      {p.banner && <footer className={css.foot}>{p.banner}</footer>}
 
       <dialog className={css.notice} ref={dialog} aria-labelledby="sketch-notice">
         <h2 id="sketch-notice">{p.le2.labels[notice]}</h2>

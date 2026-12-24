@@ -27,7 +27,19 @@ and the same six destinations as below; only the look is new.
   ones not built yet; the calendar shows "Coming up" or "Don't forget").
 - A short "Prototype" word beside the logo whose accessible name is the full notice; the full
   notice is also shown below the scene.
+- The whole home (founder, 24 December 2026: "We have the main page and that's it"): nothing of
+  the old page is shown below it. The subject list opens from the Learn & Practise note as a
+  sketchbook panel, each subject a real link.
+- Movement (founder: "It should feel alive"): the invitation is taped down and the notes are
+  pinned on as the page opens, a tapped note wiggles on its pin before its page opens, the
+  buddy breathes and hops when tapped, the highlighter draws across the grade, and the Start
+  arrow nudges. All of it is off when the device asks for reduced motion; the page then works
+  the same, at once.
 - Not yet: "Choose my buddy" (its own page, a later stage) and the hand-drawn logo.
+- Open items, no longer on the switched-on home: the button that lets a child allow daily
+  reminders on this phone, the sound on/off button, the quick challenge, the teaching-journey
+  cards and Today's session card. Each needs a place in the Sketchbook pages before the
+  switch is turned on for families.
 
 With the switch off, the Horizon home is unchanged.
 
