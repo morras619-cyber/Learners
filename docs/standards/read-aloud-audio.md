@@ -34,8 +34,18 @@ Builder: `review/teaching/audio-manifest.cjs` (maintainer-only, like `d1-build.c
 manifest is stable, that identical lines share one clip, and that a changed or unapproved clip
 never plays.
 
-**D1 today:** 182 lines (91 in each language), 144 distinct clips (72 per language), about 400
-seconds of audio in total (estimate).
+**Counts (corrected 24 December 2026, from the builder; the earlier figures of 182 lines and
+144 clips were out of date):** D1 has 254 lines (127 in each language) and 166 distinct clips (83
+per language), about 426 seconds of distinct audio. D2 has 194 lines and 178 clips (89 per
+language), about 512 seconds. D3 is not in the builder yet. These are teaching lines only. The
+Stage 35-40 question clips are counted separately (`docs/review/read-aloud-clips.md`).
+
+**One key scheme (24 December 2026, #63):** question clips now use this manifest's clip id, which
+is built from the language and the exact words (`src/questions/read-aloud-ids.ts`). The old
+question ids were simple slugs that dropped accents and punctuation and were cut at 60
+characters. Under them, 36 English and 77 Afrikaans ids were shared by different texts (for
+example "Môre"/"more" and "I ran. I fell."/"I ran I fell."), and 58 texts with no words got an
+empty id. Under the new scheme, texts with no words get no clip at all.
 
 ## 3. Rules
 

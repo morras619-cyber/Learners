@@ -27,7 +27,7 @@ import {
   storedContent,
 } from "./import";
 import { PICTURES, PICTURES_AF, pictureName } from "./pictures";
-import { clipId, clipUrl, readWithChildNote } from "./read-aloud";
+import { clipUrl, readWithChildNote } from "./read-aloud";
 import { questionSheet, sheetPath } from "./review-sheet";
 
 const block = (options?: Record<string, string>, extra: object = {}) => ({
@@ -700,12 +700,6 @@ describe("Grades 1-3: pictures and make the word (Stage 35)", () => {
 });
 
 describe("Read to me (Stage 35): hidden until a recording exists", () => {
-  it("clip ids are short and plain", () => {
-    expect(clipId("Which one starts with b?")).toBe("which-one-starts-with-b");
-    expect(clipId("Wat begin met ê?")).toBe("wat-begin-met-e");
-    expect(clipId("x".repeat(80))).toHaveLength(60);
-  });
-
   it("asks the parent to read along with a Grade 1 FAL child only (Stages 36 and 40)", () => {
     expect(readWithChildNote(1, "af", "Lwazi")).toMatch(/Lwazi is just starting to learn English/);
     expect(readWithChildNote(1, "en", "Lwazi")).toMatch(

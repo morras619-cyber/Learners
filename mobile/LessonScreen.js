@@ -12,16 +12,19 @@ import {
   useWindowDimensions,
 } from "react-native";
 import FractionExplorer from "./FractionExplorer";
-const { getLesson, visualSupported } = require("./lessonPreview.cjs");
+const { getLesson, methods, visualSupported } = require("./lessonPreview.cjs");
 export default function LessonScreen({ lang, buddy, onClose }) {
-  const [method, M] = useState(1),
+  // Start on the first explanation this build carries (a held one is not shipped; A-SAF-1).
+  const [method, M] = useState(() => methods(lang)[0]),
     [index, I] = useState(0),
     [done, D] = useState(false);
   const { width, fontScale } = useWindowDimensions();
   const { split, usable } = usePageLayout();
   const paired = split && usable >= 700;
   const t = (en, af) => (lang ? af : en);
-  const lesson = getLesson(lang, method),
+  const offered = methods(lang),
+    other = offered.find((m) => m !== method);
+  const lesson = getLesson(lang, offered.includes(method) ? method : offered[0]),
     step = lesson.steps[index];
   const change = (m) => {
     M(m);
@@ -86,23 +89,25 @@ export default function LessonScreen({ lang, buddy, onClose }) {
             "Lesvoorskou • geen vordering word aangeteken nie",
           )}
         </Text>
-        <View style={{ flexDirection: width < 340 || fontScale > 1.3 ? "column" : "row", gap: 8 }}>
-          {[1, 2].map((m) => (
-            <Pressable
-              key={m}
-              accessibilityRole="button"
-              accessibilityState={{ selected: method === m }}
-              onPress={() => change(m)}
-              style={[s.method, method === m && { backgroundColor: WRAGGIES.teal }]}
-            >
-              <Text style={[s.label, method === m && s.white]}>
-                {m === 1
-                  ? t("Fraction bars", "Breukstroke")
-                  : t("Groups of dots", "Groepe kolletjies")}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
+        {offered.length > 1 && (
+          <View style={{ flexDirection: width < 340 || fontScale > 1.3 ? "column" : "row", gap: 8 }}>
+            {offered.map((m) => (
+              <Pressable
+                key={m}
+                accessibilityRole="button"
+                accessibilityState={{ selected: method === m }}
+                onPress={() => change(m)}
+                style={[s.method, method === m && { backgroundColor: WRAGGIES.teal }]}
+              >
+                <Text style={[s.label, method === m && s.white]}>
+                  {m === 1
+                    ? t("Fraction bars", "Breukstroke")
+                    : t("Groups of dots", "Groepe kolletjies")}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
         {done ? (
           <>
             <Text style={s.title}>{t("Lesson finished!", "Les voltooi!")}</Text>
@@ -113,11 +118,12 @@ export default function LessonScreen({ lang, buddy, onClose }) {
               )}
             </Text>
             {button(t("Read again", "Lees weer"), () => change(method))}
-            {button(
-              t("Try another explanation", "Probeer ’n ander verduideliking"),
-              () => change(method === 1 ? 2 : 1),
-              true,
-            )}
+            {other !== undefined &&
+              button(
+                t("Try another explanation", "Probeer ’n ander verduideliking"),
+                () => change(other),
+                true,
+              )}
             {button(t("Back to topic", "Terug na onderwerp"), onClose, true)}
           </>
         ) : (
