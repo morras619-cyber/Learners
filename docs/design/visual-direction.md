@@ -184,3 +184,34 @@ the 12-animal list above.
   is ever missing.
 - **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat
   positions may change); picture rights for the ten (open question 133).
+
+## The Sketchbook look is the new standard (founder, 24 December 2026)
+
+The founder chose concept "D · Sketchbook" from the homepage concepts and approved it as
+**the standard style for every page**: "This is approved. This is the standard style we would need
+across every page. This is definitely our new look." Concepts and the approved page are on the
+design canvas "Wraggies home page: three new concepts" (page "Sketchbook with our buddies").
+
+- **The page is the child's own sketchbook:** cream squared paper (`#FFFDF6` with a faint teal grid),
+  hand-drawn dark-teal ink lines, coloured sticky notes held by pins or washi tape, yellow
+  highlighter under key words, buttons with a slightly uneven hand-drawn shape and a solid offset
+  shadow. Colours stay the brand palette above, plus highlighter `#FFD99A` and mint `#BFE6DF`.
+  Font stays Nunito Sans.
+- **Home page layout:** the Wraggies logo top left; the child's own buddy beside "Hi <name>!"
+  with a name tag; one invitation on a lined, taped note ("Let's find out together", Start and an
+  equally clear Something else); the six destinations as pinned sticky notes. Only the child's own
+  buddy appears on the home page.
+- **Logo:** keep the Afrikaans "Wraggies · Nou verstaan ek!" logo (founder). A hand-drawn version
+  in the same style is requested from Astra.
+- **Buddies:** redrawn in the sketch style: felt-tip outline, textured crayon-like fills, transparent
+  background. The approved model is the sketch lion, original at
+  `docs/design/mascot/sketchbook/lion-idle-original.png` (1024 x 1536, see-through). The other nine
+  buddies, more poses and the logo follow from the Astra brief (same style, transparent, same size).
+- **Choose my buddy:** tapping the buddy, or the "Choose my buddy" button, opens a new
+  "Choose my buddy" page. Buddies are unlocked with XP there (founder decision, option b).
+- **Dress-up is retired** (founder): hats and backgrounds go, with the links to them from the
+  home, mission and practice screens. What happens to items already earned, and the XP price of
+  each buddy (XP only, small, cosmetic), are to be proposed to the founder before building.
+- **Still open:** web copies of the sketch art must meet the real-art rule (see-through, at most
+  30 KB; the first lion web copy is about 43 KB and needs resizing); picture rights for the new
+  art (open question 133); the order in which pages move to the new look.
