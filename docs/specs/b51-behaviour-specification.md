@@ -525,8 +525,8 @@ Nothing automatically sends the problem to a parent because a date arrived.
 - **Not all methods need to be tried.** The review decides "appropriate remains" from the cause
   and the evidence, not by counting.
 - The window and the six-week cap are unchanged:
-  - spec Q21 still decides how the window is counted (from the first cycle on the skill is
-    recommended), so that it stays a checkpoint that an untried method cannot postpone;
+  - spec Q21 still decides how the window is counted. D6 as recorded in 0.9.11 (confirmed by the founder, 24 December 2026): from the first cycle in the current unresolved episode, never reset merely by changing method, so that it stays a
+    checkpoint that an untried method cannot postpone;
   - the six-week cap stays "insufficient recent evidence". It is never a request.
 
 **Question 107, amended wording (for founder approval).**
@@ -789,6 +789,57 @@ ends as a fix, a test, a teacher-review line or an open question.
 | N3 R1 is a proposed rule                         | "R1" in 0.9.2 means the proposed R1 route.                                                                                                                                                                                                                                                                        |
 | N6 parent wording names the mix-up               | Teacher-review line: confirm the FR6 mix-up wording is approved.                                                                                                                                                                                                                                                  |
 | Revision 5 items still partly covered            | Carried as the A-B51-2 test list, not restarted as research: the B2-B4 lift tests, B5's reassessment before a different intervention and no unlimited alternation, B5 Q3 offer details, B8/B9/B11 fields, the B10 "Today" tables, research Q6, Q8 and Q10.                                                        |
+
+#### 0.9.11 Decisions recorded (24 December 2026)
+
+**D1-D6 and the implementation clarifications.** The direction below is copied read-only from
+ChatGPT's review in [#51 comment 8037734868](https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8037734868).
+On 24 December 2026 the founder confirmed it: "I also explicitly confirm my founder approval of
+revision 6.3, decisions D1–D6, and ChatGPT's implementation clarifications:
+https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8037734868". The decision
+register entry is FD-0076. The clarifications are approved acceptance rules. This is not
+execution, teacher validation, open question 316 clearance, PR 65 merge approval or engine
+activation; A-B51-4 independent verification and A-B51-5 founder activation stay mandatory.
+The "decisions requested" table in 0.9.8 is kept as it was asked.
+
+> **D1 A — approved strategy identity and failed episode:** recommend. Key by child, relevant target and reviewed substantive strategy identity; merely changing focus/label/ID/version cannot evade protection for the same unresolved difficulty. Do not require a brand-new strategy when approved scaffolding genuinely adapts it. Register actual approved delivered lessons/strategies, not the look-back diagnostic itself; verify drafts-off availability. Abandoned/not-delivered/insufficient-evidence episodes are not established failed teaching. Fresh relevant evidence and verified improvement, not closure or elapsed time, establish a new episode. Preserve the effective previously successful method for genuinely new recurrence.
+
+> **D2 A — review checkpoints, including Q107:** recommend. Define (c) as a formal qualified-support request when persistent difficulty is sufficiently established, appropriate in-app support genuinely unavailable/exhausted or unsuitable, and the independently labelled case warrants human assistance. An honest capability limitation alone is not a diagnosis or automatic referral; distinguish information from request. (d) remains inactive until the separate safe scope is approved; necessary human assistance must not be delayed to avoid referral counts or satisfy an artificial wait. No automatic referral solely on dates/counts/absence, no request that parents teach, no parent response gate. Clear outcome precedence: independently established need for human support takes precedence over continuing; insufficient evidence means gather where eligible or honestly state limitation, never infer persistent failure; appropriate intervention or current meaningful improvement -> continue, unless human need is established; sufficient persistent difficulty with no appropriate remaining support -> (c). Evaluate current trajectory at each checkpoint, not an indefinitely positive cumulative baseline comparison. When no longer improving, reassess without forcing repeated practice. Keep current approved measures and do not invent new thresholds; if evidence cannot discriminate, mark uncertainty and isolate that decision path. Record both unnecessary and missed requests against independent labels on every route; a mere informational update cannot satisfy a labelled required request. Six-week absence cap alone never refers, but does not erase a previously evidenced outstanding need. Q107 parent-revision wording changes with the policy.
+
+> **D3 A — no mandatory whole-skill 14-day lock:** recommend replacing with durable failed-intervention protection and optional re-entry, all routes. Explicitly approve replacement row 8/9 and blocker 6 acceptance semantics, not deleting a failing test to pass CI. Different approved teaching after investigation; optional fresh target reassessment without pressure; no stale parallel journey resume; preserve historical evidence/closure reasons. Extra practice is not automatically a different method: ensure it cannot replay the failed intervention, defeat B2/B3 or simply repeat unproductive activity under a new route. OQ323 valid voluntary memory checks stay available; no forced check, preserve windows and no-scene rules. Until tested/approved activation, current rest and stop safeguards remain. No new 14-day boundary policy needed for A; historical controls preserved.
+
+> **D4 — approve direction, amend P-a and keep G4 off in slice 1:** P-a currently permits all wrong uncoded answers or no meaningful progress if every item answered/help did not rise/no repeated code. Apply precedence voluntary stop, zero-right B2, repeated errors, then positive observed task-specific productive performance with appropriate support; unclear -> P-e. Include all-right no-help positive, all wrong/no-code, correct only after escalating assistance, ambiguous, repeated errors, partial progress, stop and other-topic controls. Do not treat supported success as independent evidence. No new numerical cap or threshold. Keep existing one-practice-per-day rule and run-wide test until separately approved, verified replacement; G4 not necessary to start the first slice.
+
+> **D5 — approve parent information principles:** actual delivered vs intended, concise evidence-accurate awareness/qualified request, no unsupported diagnosis, no default reassurance, withdrawn consent respected. Existing B7 earlier-day awareness for ordinary referral stays; urgent exceptional path remains inactive pending separate decision. Use existing parent learning page, not new notification service. Preserve no-pressure opt-out, historic evidence, and adult-only sensitive details.
+
+> **D6 — count checkpoint window from first cycle in the current unresolved episode:** recommend, never reset it merely by changing method. A checkpoint is not a referral deadline. Record subsequent review at existing meaningful intervention/checkpoint events so an old positive result or endless untried alternatives cannot indefinitely postpone warranted help. A genuinely new episode after verified progress has its own anchor. Preserve the existing six-week absence/insufficient-evidence semantics.
+
+> **Execution boundary:** approve only the first Grade 6 fractions slice (G1/G1a/G5/G6/G7/G8), six blockers, prior P6–P9 and one-day needs-help witness, behind a new off switch (spec Q7/Q19). No new schema/hosted changes without separate approval. Resolve Q2 as awareness, Q3 as optional non-modal topic-page offer with eligible independent target checks only (ordinary retention remains separate), Q4/Q5 via D1/D3, Q11 supported fully-right sitting prompts reconsideration not mastery, Q9 reuse decision log where suitable. Q6/Q10 bad-day lift eligibility and Q13 diagnostic corroboration remain separately bounded, no weakened test or invented threshold; preserve current approved behaviour until explicit replacement. Q12 needs approved drafts-off skill-gap content/witness before claiming that capability; G2/G3/G4 and R2 remain held where not approved. Old B5 pair-ban/14-day witness, row 7 practice cap, old AC8b/AC9 and referral scoring text must not be implemented contrary to the approved clarifications; explicitly list changed assertions vs unchanged historical evidence in A-B51-2. Retain non-vacuous tests on each affected version/seed/order, passing controls, every server start route, >40 sessions/retries/concurrency, withdrawal, fresh discriminating evidence and actual child action. Do not mark unavailable paths as pass. No mandatory new research or broad audit for this start; unresolved parameters hold only dependent features, not the bounded engineering work. Continue other eligible assignments without interruption.
+
+**D6 wording.** D6 above counts the window "from first cycle in the current unresolved
+episode". The 0.9.8 table and earlier text in this spec say "from the first cycle on the skill"
+(spec Q21, the 0.7 missed-referral measure and N2). With the founder's confirmation, those mentions read as D6: the first cycle in the current unresolved episode, never reset by changing
+method; a new episode after verified progress has its own anchor. Checked against the A-B51-2 changed-assertions list
+(`docs/specs/b51-a2-changed-assertions.md`): row 4 (D4) and row 6 (D2 and D6) already use this
+wording.
+
+**Founder decision on participation (24 December 2026), given directly by the founder,
+verbatim:**
+
+> No. Tapping 'lesson read' must not count as meaningful educational participation, successful
+> teaching or evidence of understanding. Distinguish between: Acknowledgement or content
+> exposure. Meaningful active participation. Supported understanding. Independent understanding.
+> Meaningful participation requires a relevant cognitive or interactive action connected to the
+> educational objective. Children may still read or listen to explanations without being forced
+> to interact on every screen. Never infer understanding, successful teaching or mastery from
+> navigation, acknowledgement buttons or time spent on a screen. Apply this decision to A-B51-2
+> and A-B51-3, preserving our existing independent evidence requirements.
+
+How A-B51-2 applies it (G8): participation is counted only from answers to questions on the
+objective, or from choices the child made where a teaching scene asked for one. A lesson read,
+a scene shown or moved through without a choice, navigation and time are exposure. Neither
+exposure nor participation is ever supported or independent understanding: those stay with the
+existing evidence rules (`src/learning/independence.ts`, `RULES.verify`), unchanged.
 
 ## 1. What does not change
 
@@ -1154,6 +1205,14 @@ question 11.
   - Kagiso, day 3, `FR6-ADDSUB 3/3 -> grown-up`;
   - in the first-round run, Lerato, Marike and Thando were also referred on day 3 after a 3/3
     sitting.
+- The counts above are the sitting's `correctCount`, over every skill. Read per skill (A-B51-2,
+  seed 20270301, simulated; the latest completed sitting of the journey with answers on the
+  main skill):
+  - v4.3: passes;
+  - v4.4: Naledi, day 6, FR6-COMPARE 1/1; Kagiso, day 7, FR6-ADDSUB 1/1 (mix-up journey) and
+    day 30, 3/3 (skill-gap journey);
+  - v4.5: Kagiso, day 3, FR6-ADDSUB 3/3; Naledi's day-3 case did not reproduce.
+  - Which sitting is "the preceding sitting" is open question 330.
 
 **Test:** every referral's preceding sitting is examined, reading answers per skill, not the
 sitting's `correctCount` (which counts every skill). At least one referral is examined.

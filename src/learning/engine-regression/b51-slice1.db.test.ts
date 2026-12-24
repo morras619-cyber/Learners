@@ -1,0 +1,235 @@
+/**
+ * A-B51-2, slice 1 (issue #51): the CI gate and its guard.
+ *
+ * The gate runs every slice check under the default engine (v4.3), both tie orders, drafts off,
+ * founder approval applied. A known defect (SLICE_KNOWN_DEFECTS) runs here for every child
+ * except the ones it fails for; it runs unchanged, for every child, in
+ * b51-slice1.engine-regression.test.ts, where it is expected to fail until A-B51-3 fixes it.
+ *
+ * The guard makes sure the lists of known defects cannot quietly grow, shrink or lose their #51
+ * reference, and that the known-defect files still run them unchanged. Simulated children only.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  B51_ROUTE_KNOWN_DEFECTS,
+  SLICE_CHECK_TITLES,
+  GATE_EXAMINED_TODAY,
+  GATE_OBSERVES_NOTHING_TODAY,
+  SLICE_KNOWN_DEFECTS,
+  SLICE_SCENARIOS,
+  SLICE_SEED,
+  sliceSuite,
+} from "./b51-slice1";
+import { DEFAULT_ENGINE, ORDERS, PERSONAS } from "./standard";
+
+for (const order of ORDERS) sliceSuite(DEFAULT_ENGINE, order, { knownDefects: "gate" });
+
+const here = path.dirname(new URL(import.meta.url).pathname);
+const root = path.resolve(here, "../../..");
+const source = (file: string) => readFileSync(path.join(here, file), "utf8");
+
+describe("A-B51-2 guard: the slice's checks and known defects", () => {
+  it("the slice has exactly these checks, on seed 20270301, every version and tie order", () => {
+    expect(SLICE_SEED).toBe(20270301);
+    expect([...SLICE_SCENARIOS]).toEqual([
+      "v4.3 asc",
+      "v4.3 desc",
+      "v4.4 asc",
+      "v4.4 desc",
+      "v4.5 asc",
+      "v4.5 desc",
+    ]);
+    expect(SLICE_CHECK_TITLES).toEqual([
+      "D1/G6: a failed intervention is never delivered again for the same child and target while the difficulty is open, whatever the journey id",
+      "D3: no journey that was open when a grown-up was asked for resumes teaching on that skill (a due memory check stays available)",
+      "D3: extra practice never replays an intervention (no lesson or scene in it)",
+      "one-day witness: no request for a grown-up on the first day a difficulty on the skill was observed",
+      "B8/Q11: no request for a grown-up straight after a sitting whose answers on the main skill were all right",
+      "G8: every completed teaching or practice sitting holds a child action",
+      "D5/AC9: the parent page never says 'Nothing for you to do now' for a journey whose heads-up it shows",
+      "parent words: the learning page never uses a banned word (standards section 5)",
+    ]);
+  });
+
+  it("the known defects are exactly these, each failing only where and for whom it was found", () => {
+    expect(
+      SLICE_KNOWN_DEFECTS.map((d) => ({
+        title: d.title,
+        fails: d.fails,
+        notObservable: d.notObservable ?? [],
+      })),
+    ).toEqual(PINNED_SLICE_DEFECTS);
+    // Every listed defect carries its verdict (G8 is a measure whose defect status is open
+    // question 329; the others are confirmed against an approved decision).
+    expect(SLICE_KNOWN_DEFECTS.map((d) => d.verdict)).toEqual([
+      "confirmed",
+      "confirmed",
+      "confirmed",
+      "measured",
+      "confirmed",
+    ]);
+    // The gate variants that observe nothing today (D1, D3, D5), pinned and named in titles.
+    expect(GATE_EXAMINED_TODAY).toEqual([]);
+    expect(GATE_OBSERVES_NOTHING_TODAY).toEqual([
+      SLICE_CHECK_TITLES[0],
+      SLICE_CHECK_TITLES[1],
+      SLICE_CHECK_TITLES[6],
+    ]);
+    const names = PERSONAS.map((p) => p.name);
+    for (const d of SLICE_KNOWN_DEFECTS) {
+      expect(d.issue).toBe("#51");
+      expect(d.note).toContain("A-B51-2");
+      expect(SLICE_CHECK_TITLES).toContain(d.title);
+      for (const kids of Object.values(d.fails)) {
+        for (const k of kids!) expect(names).toContain(k);
+        // No exception covers every child: the others stay covered in the gate.
+        expect(kids!.length).toBeLessThan(names.length);
+      }
+    }
+  });
+
+  it("the route tests that fail today are exactly these, in the engine-regression project", () => {
+    expect(B51_ROUTE_KNOWN_DEFECTS.map((d) => d.test)).toEqual(PINNED_ROUTE_DEFECTS);
+    for (const d of B51_ROUTE_KNOWN_DEFECTS) {
+      expect(d.issue).toBe("#51");
+      expect(d.note).toContain("A-B51-2");
+      expect(existsSync(path.join(root, d.file))).toBe(true);
+    }
+  });
+
+  it("the known-defect file runs the known defects unchanged, and the gate names no check to leave out", () => {
+    const known = source("b51-slice1.engine-regression.test.ts");
+    expect(known).toContain(
+      'for (const order of ORDERS) sliceSuite(DEFAULT_ENGINE, order, { knownDefects: "known" });',
+    );
+    expect(known).toContain(
+      "if (e.version !== DEFAULT_ENGINE) for (const order of ORDERS) sliceSuite(e.version, order);",
+    );
+    expect(known.match(/sliceSuite\(/g)).toHaveLength(2);
+    // The gate's own code (this file up to the guard): one call, naming no check to leave out.
+    const gate = source("b51-slice1.db.test.ts");
+    const code = gate.slice(0, gate.indexOf("const here"));
+    expect(code.match(/sliceSuite\(/g)).toHaveLength(1);
+    expect(code).toContain(
+      'for (const order of ORDERS) sliceSuite(DEFAULT_ENGINE, order, { knownDefects: "gate" });',
+    );
+    expect(code).not.toMatch(/except:|only:|\.skip|\.todo/);
+  });
+
+  it("the known-defect files are in the engine-regression project, the gate in the db project", () => {
+    const config = readFileSync(path.join(root, "vitest.config.mts"), "utf8");
+    const include = (name: string) => {
+      const block = new RegExp(`name: "${name}",\\s*include: \\[([^\\]]*)\\]`).exec(config);
+      expect(block, `no include for the ${name} project`).not.toBeNull();
+      return [...block![1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    };
+    const rel = (file: string) => path.relative(root, path.join(here, file));
+    const matches = (file: string, globs: string[]) => globs.some((g) => path.matchesGlob(file, g));
+    for (const f of [
+      rel("b51-slice1.engine-regression.test.ts"),
+      ...B51_ROUTE_KNOWN_DEFECTS.map((d) => d.file),
+    ]) {
+      expect(matches(f, include("engine-regression")), f).toBe(true);
+      expect(matches(f, include("db")), f).toBe(false);
+    }
+    expect(matches(rel("b51-slice1.db.test.ts"), include("db"))).toBe(true);
+  });
+});
+
+/** The pinned lists (changing either means changing this guard, in review). */
+const all = (kids: string[]) => ({
+  "v4.3 asc": kids,
+  "v4.3 desc": kids,
+  "v4.4 asc": kids,
+  "v4.4 desc": kids,
+});
+const PINNED_SLICE_DEFECTS = [
+  {
+    title:
+      "D1/G6: a failed intervention is never delivered again for the same child and target while the difficulty is open, whatever the journey id",
+    fails: {
+      ...all(["Marike", "Thando", "Lerato-B"]),
+      "v4.5 asc": ["Lerato", "Marike", "Thando", "Naledi"],
+      "v4.5 desc": ["Lerato", "Marike", "Thando", "Naledi"],
+    },
+    notObservable: [],
+  },
+  {
+    title:
+      "D3: no journey that was open when a grown-up was asked for resumes teaching on that skill (a due memory check stays available)",
+    fails: {
+      ...all(["Lerato-B"]),
+      "v4.5 asc": ["Marike", "Lerato-B"],
+      "v4.5 desc": ["Marike", "Lerato-B"],
+    },
+    notObservable: [],
+  },
+  {
+    title:
+      "B8/Q11: no request for a grown-up straight after a sitting whose answers on the main skill were all right",
+    fails: {
+      "v4.4 asc": ["Naledi", "Kagiso"],
+      "v4.4 desc": ["Naledi", "Kagiso"],
+      "v4.5 asc": ["Kagiso"],
+      "v4.5 desc": ["Kagiso"],
+    },
+    notObservable: [],
+  },
+  {
+    title: "G8: every completed teaching or practice sitting holds a child action",
+    fails: {
+      "v4.3 asc": ["Lerato-B"],
+      "v4.3 desc": ["Lerato-B"],
+      "v4.4 asc": ["Marike", "Thando", "Lerato-B", "Naledi"],
+      "v4.4 desc": ["Marike", "Thando", "Lerato-B", "Naledi"],
+      "v4.5 asc": ["Lerato-B"],
+      "v4.5 desc": ["Lerato-B"],
+    },
+    notObservable: [],
+  },
+  {
+    title:
+      "D5/AC9: the parent page never says 'Nothing for you to do now' for a journey whose heads-up it shows",
+    fails: {
+      "v4.3 asc": ["Marike", "Thando", "Lerato-B"],
+      "v4.3 desc": ["Marike", "Thando", "Lerato-B"],
+      "v4.5 asc": ["Lerato-B"],
+      "v4.5 desc": ["Lerato-B"],
+    },
+    notObservable: ["v4.4 asc", "v4.4 desc"],
+  },
+];
+const PINNED_ROUTE_DEFECTS = [
+  "A-B51-2 B2 persistence: engine v4.3 (the default), ties asc, drafts off > the bad-day stop still holds after more than 40 later sittings on other skills",
+  "A-B51-2 B2 persistence: engine v4.3 (the default), ties desc, drafts off > the bad-day stop still holds after more than 40 later sittings on other skills",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+];
