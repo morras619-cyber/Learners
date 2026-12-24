@@ -122,21 +122,10 @@ their next day, and v4.3 itself allows practice then (`practice: until`). Within
 rules stay inside the Brain's sittings. Holds, drafts, unavailable content and eligibility
 restrictions are all still enforced at skill, method or topic level.
 
-One question is still open: a marked class topic leads over a started topic that has no open
-work. This balances FD-0064 behaviour 1 with the day-one rule. Open work is never interrupted and
-never forced.
-
-## Shadow comparison
-
-`shadowCompare` (`shadow.ts`) runs the planner beside:
-
-- `tutorNextStep`;
-- the first step of Today's Mission, built from `missionFacts` with the pure `makeMission`.
-  `todaysMission` itself is not called, because it stores a mission.
-
-It reports agreement, and a test checks that it writes nothing. `surfacesAgree` is true by
-construction today, because the surfaces share one plan. Agreement across the real screens
-(FD-0064 behaviour 8) still has to be proved when each screen is wired.
+**Class topic and started topics (founder approval, 24 December 2026).** The current class topic
+takes priority over a topic the child started before, when that topic has no unfinished work.
+Unfinished learning, outstanding difficulties, scheduled retention checks and historical evidence
+are all kept. Continuing is offered, and the child is never forced to resume.
 
 ## #38 verification scenarios
 
