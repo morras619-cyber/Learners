@@ -335,7 +335,8 @@ no information about any child. The only personal link is the reviewer's user ID
 
 ### Approval records (`curriculum.content_approvals`, founder decision 22 December 2026)
 
-Local migration `20270525090000_content_approval`; not in any hosted database yet. No information
+Migration `20270525090000_content_approval`; on the preview database since #12 (39 migrations,
+preflight run 51449440834); the founder approval run itself is not recorded there. No information
 about any child, so nothing here is in a family's data download or deleted with a child.
 
 | Field          | Purpose                                                                                                                       |

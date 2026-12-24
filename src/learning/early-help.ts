@@ -1,6 +1,7 @@
 /**
  * EARLY HELP (founder, 19 December 2026: "Eighteen unsuccessful learning days is too long").
- * A PROPOSAL under evaluation, beside the approved engine. It never changes the engine's
+ * Live: on by default everywhere (FD-0040, 22 December 2026; `EARLY_HELP=false` switches it off),
+ * beside the approved engine. It never changes the engine's
  * decisions, its evidence or its formal referral (still after 12 practice days without enough
  * progress, src/learning/engine/rules.ts), and it never tells a parent anything by itself.
  *

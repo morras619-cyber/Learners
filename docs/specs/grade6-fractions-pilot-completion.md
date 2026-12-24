@@ -1,7 +1,14 @@
 # Grade 6 fractions pilot: completion record
 
 **Status:** complete in the synthetic testing environment only (founder approval, 20 December
-2026). It is **not** released: nothing here is active in production, and all content is draft.
+2026).
+
+> **Status correction, 24 December 2026 (A-SAF-6).** Early Help and the teaching engine are now
+> on by default everywhere, production included (FD-0040, founder directive 22 December 2026),
+> with `EARLY_HELP=false` and `TEACHING_ENGINE=false` as kill switches. Draft content is still
+> refused in production. The safeguard statements below describe the pilot as it was completed.
+
+At completion it was **not** released: nothing here is active in production, and all content is draft.
 Two release requirements remain mandatory (section 5).
 
 Branch `wraggies-unified-candidate`, verified at commit `cb8f06f` (code at `21e106e`).

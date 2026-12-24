@@ -42,7 +42,7 @@ what is protected, and what comes next. Last updated: 22 December 2026.
 | Question generators                          | `src/diagnosis/generators*.ts`                   |
 | Help, then try again                         | `src/learning/independence.ts`                   |
 | Teaching engine (`TEACHING_ENGINE`)          | `src/learning/engine/` (on everywhere)           |
-| One reteach policy (engine v4.4)             | `docs/specs/reteach-policy.md`                   |
+| Reteach policy (v4.3 default; v4.4 off)      | `docs/specs/reteach-policy.md` (FD-0069)         |
 | Founder approval of content                  | `docs/specs/founder-approval.md`, hold list      |
 | Teaching journeys (data-driven)              | `data/journeys/`, `src/learning/journeys/`       |
 | Phone app backend (same server as the site)  | `src/app/api/mobile/v1/`, `mobile/mobileApi.cjs` |
@@ -66,8 +66,8 @@ Teaching scenes run wherever the engine runs (draft scenes only where drafts are
 phone API no longer answers 404 in production. The Pizza Shop stays out of store builds until its
 webview dependency and real payload are packaged and tested. Kept
 refused in production: draft content, the next-engine shadow, `TEST_ENVIRONMENT` and the day
-shift (also on Vercel), in-memory email. Launch steps and the four migrations not yet on any
-hosted database: [production readiness](docs/release/production-readiness.md). Nothing deployed.
+shift (also on Vercel), in-memory email. Launch steps and migrations: [production readiness](docs/release/production-readiness.md) (the
+preview has all 39; there is no production database).
 
 ## Experimental or inactive (never activate without approval)
 
