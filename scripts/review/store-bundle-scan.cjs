@@ -10,6 +10,9 @@
 //   4. a real answer key: a question-bank id followed, before the next id, by a marking field
 //      (answer, mixUps, accept, points, model, marks). Phone reading entries carry the id, format
 //      and prompt only; the server marks.
+//   5. development-only code (A-SAF-2, CAR1 SEC-20 and NAV-03): the sample learner, its local
+//      marking and its made-up answer data. With the bundle's source map (`--source-maps`) every
+//      bundled module is checked against DEV_ONLY; without one the text markers below still apply.
 // The rules come from the hold list and the banks, so a new hold is covered without editing this.
 //
 // Usage: node scripts/review/store-bundle-scan.cjs <bundle.js> [more bundles...]
@@ -105,9 +108,52 @@ function idPattern(ids) {
 const MARKING =
   /[{,\s"'](answers?|mixUps|accept|points|pointsEn|model|marks|why|correct)["']?\s*:\s*["'`[{\d]/;
 
+// Phone files that only the sample learner and preview tools use (mobile/, relative paths).
+const DEV_ONLY = [
+  "App.js",
+  "QuestionScreen.js",
+  "questionPreview.cjs",
+  "sampleQuestions.cjs",
+  "sampleMissions.cjs",
+  "LearningCentre.js",
+  "LessonScreen.js",
+  "lessonPreview.cjs",
+  "lessonFixture.json",
+  "DiaryPreviewLauncher.js",
+  "PizzaShopPreview.js",
+  "PreviewConnection.js",
+  "previewTransport.cjs",
+  "learningPreview.cjs",
+  "pizzaBridge.cjs",
+  "pizzaShopPreviewPayload.json",
+];
+const DEV_ONLY_PATTERN = /PreviewFixtures\.json$/;
+// Text that exists only in development-only files (the sample learner's id).
+const DEV_ONLY_TEXT = ["demo-learner-1"];
+
+/** Bundled app modules (mobile-relative) from a Metro source map, sectioned or plain. */
+function mapModules(map) {
+  const sources = map.sources || (map.sections || []).flatMap((s) => s.map.sources || []);
+  return [
+    ...new Set(
+      sources
+        .filter((s) => !s.includes("node_modules"))
+        .map((s) => s.replace(/^.*\/mobile\//, "").replace(/^\//, "")),
+    ),
+  ];
+}
+
+function scanModules(modules) {
+  return modules
+    .filter((m) => DEV_ONLY.includes(m) || DEV_ONLY_PATTERN.test(m))
+    .map((m) => `development-only module ${m}`);
+}
+
 function scanBundle(raw, rules) {
   const findings = [];
   const text = decodeEscapes(raw);
+  for (const t of DEV_ONLY_TEXT)
+    if (text.includes(t)) findings.push(`development-only text "${t}"`);
   for (const s of rules.heldSteps)
     if (text.includes(s.text)) findings.push(`held lesson ${s.lesson}: "${s.text.slice(0, 60)}"`);
   const held = idPattern(rules.heldQuestions);
@@ -131,10 +177,19 @@ function scanBundle(raw, rules) {
   return [...new Set(findings)];
 }
 
-module.exports = { buildRules, scanBundle, decodeEscapes, MIN_STEP };
+module.exports = {
+  buildRules,
+  scanBundle,
+  scanModules,
+  mapModules,
+  decodeEscapes,
+  DEV_ONLY,
+  MIN_STEP,
+};
 
 if (require.main === module) {
-  const files = process.argv.slice(2);
+  const requireMap = process.argv.includes("--require-map");
+  const files = process.argv.slice(2).filter((a) => a !== "--require-map");
   if (files.length === 0) {
     console.error("usage: node scripts/review/store-bundle-scan.cjs <bundle.js> [...]");
     process.exit(2);
@@ -152,6 +207,18 @@ if (require.main === module) {
       process.exit(2);
     }
     const found = scanBundle(text, rules);
+    const mapFile = f + ".map";
+    if (fs.existsSync(mapFile)) {
+      const modules = mapModules(readJson(mapFile));
+      if (!modules.includes("index.js")) {
+        console.error(`${mapFile}: does not list the app's index.js; not this app's map`);
+        process.exit(2);
+      }
+      found.push(...scanModules(modules));
+    } else if (requireMap) {
+      console.error(`${f}: no source map (${mapFile}); export with --source-maps`);
+      process.exit(2);
+    }
     console.log(`${f}: ${found.length === 0 ? "clean" : found.length + " finding(s)"}`);
     for (const x of found) console.log("  " + x);
     bad += found.length;

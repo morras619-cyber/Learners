@@ -86,14 +86,26 @@ jobs:
           npx expo export --platform android --output-dir "$RUNNER_TEMP/dist-android"
       # A-SAF-1 (CAR1 CUR-11, open question 307(a)): scan the store-build JavaScript itself (preview
       # tools off, readable text) for held lessons, held or superseded questions and answer keys.
-      - name: Store bundle has no held content, superseded questions or answer keys
+      # A-SAF-2 (CAR1 SEC-20, NAV-03): with the source maps it also refuses any development-only
+      # module (the sample learner, its local marking and answer data) and the sample learner's id.
+      - name: Store bundle has no held content, sample learner, superseded questions or answer keys
         working-directory: mobile
         env:
           EXPO_PUBLIC_PREVIEW_TOOLS: "0"
         run: |
-          npx expo export --platform android --no-bytecode --output-dir "$RUNNER_TEMP/scan-android"
-          npx expo export --platform ios --no-bytecode --output-dir "$RUNNER_TEMP/scan-ios"
-          node ../scripts/review/store-bundle-scan.cjs "$RUNNER_TEMP"/scan-android/_expo/static/js/android/*.js "$RUNNER_TEMP"/scan-ios/_expo/static/js/ios/*.js
+          npx expo export --platform android --no-bytecode --source-maps --output-dir "$RUNNER_TEMP/scan-android"
+          npx expo export --platform ios --no-bytecode --source-maps --output-dir "$RUNNER_TEMP/scan-ios"
+          node ../scripts/review/store-bundle-scan.cjs --require-map "$RUNNER_TEMP"/scan-android/_expo/static/js/android/*.js "$RUNNER_TEMP"/scan-ios/_expo/static/js/ios/*.js
+      # A-SAF-2 review finding 6: the sample learner and preview tools now build only with preview
+      # tools on, so build that app too (Pizza Shop's web view is installed only here, as in
+      # test-environment.yml), and a broken preview import fails here, not on the founder's phone.
+      - name: Preview app (preview tools on) still builds
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_PREVIEW_TOOLS: "1"
+        run: |
+          npx expo install react-native-webview --npm
+          npx expo export --platform android --output-dir "$RUNNER_TEMP/preview-android"
       - name: Install backend dependencies
         run: npm ci
       - name: Authoritative marking lock

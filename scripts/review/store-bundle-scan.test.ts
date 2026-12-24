@@ -19,9 +19,12 @@ const { buildRules, scanBundle } = require("./store-bundle-scan.cjs") as {
 };
 
 const rules = buildRules();
-// A stand-in for the bundle: what the phone ships today, as text.
+const { DEV_ONLY: devOnly } = require("./store-bundle-scan.cjs") as { DEV_ONLY: string[] };
+// A stand-in for the store bundle: the phone's files as text, without the development-only files
+// a store build leaves out (A-SAF-2; the source-map check proves they are absent).
 const mobileText = readdirSync("mobile")
   .filter((f) => /\.(js|cjs|json)$/.test(f) && !/^(package|package-lock|app|eas)\.json$/.test(f))
+  .filter((f) => !devOnly.includes(f) && !/PreviewFixtures\.json$/.test(f))
   .map((f) => readFileSync(join("mobile", f), "utf8"))
   .join("\n");
 
@@ -112,5 +115,44 @@ describe("store bundle scan", () => {
     expect(scanBundle(`{answer:"a",id:"${id}",prompt:"x"}`, rules)).toHaveLength(1);
     // Ordinary words in a prompt are not keys.
     expect(scanBundle(`{id:"${id}",prompt:"Explain why: the model answer is"}`, rules)).toEqual([]);
+  });
+});
+
+// A-SAF-2 (CAR1 SEC-20, NAV-03): development-only code never reaches a store bundle.
+describe("store bundle scan: development-only code", () => {
+  const { scanModules, mapModules, DEV_ONLY } = require("./store-bundle-scan.cjs") as {
+    scanModules: (m: string[]) => string[];
+    mapModules: (map: unknown) => string[];
+    DEV_ONLY: string[];
+  };
+
+  it("lists the sample learner, its local marking and its answer data", () => {
+    for (const f of ["App.js", "QuestionScreen.js", "questionPreview.cjs", "sampleQuestions.cjs"])
+      expect(DEV_ONLY).toContain(f);
+    expect(DEV_ONLY).toContain("sampleMissions.cjs");
+  });
+
+  it("reads Metro's sectioned source map and refuses every development-only module", () => {
+    const map = {
+      sections: [
+        { map: { sources: ["/repo/mobile/index.js", "/repo/mobile/StoreApp.js"] } },
+        { map: { sources: ["/repo/mobile/node_modules/react/index.js"] } },
+      ],
+    };
+    expect(mapModules(map)).toEqual(["index.js", "StoreApp.js"]);
+    // The form Metro really writes: root-relative paths (review finding 7).
+    expect(mapModules({ sections: [{ map: { sources: ["/index.js", "/App.js"] } }] })).toEqual([
+      "index.js",
+      "App.js",
+    ]);
+    expect(scanModules(mapModules(map))).toEqual([]);
+    for (const f of [...DEV_ONLY, "diaryPreviewFixtures.json"])
+      expect(scanModules(["index.js", f])).toEqual([`development-only module ${f}`]);
+  });
+
+  it("finds the sample learner's id in bundle text", () => {
+    expect(scanBundle('const profileId="demo-learner-1";', rules)).toEqual([
+      'development-only text "demo-learner-1"',
+    ]);
   });
 });
