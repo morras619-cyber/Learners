@@ -1,34 +1,77 @@
 /**
  * "Read to me" (Stage 35, founder decision 7 December 2026: recordings later). A Grades 1-3
- * question can be read aloud from a recording of a real person, made for this app and served by
- * our own server from public/audio/<language>/<clip>.mp3. No phone voice and no outside service.
+ * question can be read aloud from a recording made for this app and served by our own server
+ * from public/audio/<language>/<clip>.mp3. No phone voice and no outside service.
  *
- * Until a recording exists the button is not shown at all. When clips are recorded, add their
- * ids to RECORDED (the list of clips to record is in docs/specs/stage-35-grade1-3-english-hl.md).
+ * Until an approved recording exists for the exact words, the button is not shown at all. The
+ * list of clips to record is docs/review/read-aloud-clips.md.
+ *
+ * Clip ids (correction for #63, 24 December 2026): a clip belongs to one language and one exact
+ * text, so different words never share a recording. The id is the same scheme as the teaching
+ * audio manifest (review/teaching/audio-manifest.cjs): `<language>-<first 16 hex of SHA-256 of
+ * "<language>\n<text>">`, worked out at build time by `clipIdFor()` in read-aloud-ids.ts. This
+ * file runs in the child's browser, so it never hashes: it looks a recording up by its exact text.
  */
 
-/** The clip id of a text: lower case, letters and digits joined by "-", at most 60 characters. */
-export function clipId(text: string): string {
-  return text
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60)
-    .replace(/-+$/, "");
+export type ReadLanguage = "en" | "af";
+
+/** One recording: its id, the fingerprint of the words it was made for, and its approval. */
+export interface RecordedClip {
+  clip: string;
+  textHash: string;
+  /** A person (the founder, or a human reviewer) has listened and approved it for these words. */
+  approved: boolean;
 }
 
-/** Recorded clips, by language: none yet. */
-export const RECORDED: Record<"en" | "af", ReadonlySet<string>> = {
-  en: new Set<string>(),
-  af: new Set<string>(),
+/**
+ * Recorded clips, by language and exact text: none yet. Each entry is checked by the tests
+ * against `clipIdFor()` and the SHA-256 of its text, so a stale or mislabelled clip fails CI.
+ */
+export const RECORDED: Record<ReadLanguage, ReadonlyMap<string, RecordedClip>> = {
+  en: new Map(),
+  af: new Map(),
 };
 
-/** Where a text's recording is, or null when it has not been recorded (no button then). */
-export function clipUrl(language: "en" | "af", text: string): string | null {
-  const id = clipId(text);
-  return id && RECORDED[language].has(id) ? `/audio/${language}/${id}.mp3` : null;
+/** The parts of a question the app may read aloud. */
+export type ReadPart = "prompt" | "option" | "hint" | "why" | "passage";
+
+/**
+ * Whether a part may ever be read aloud (founder, 24 December 2026: audio must never reveal an
+ * answer, give an unintended clue or invalidate independent evidence). Only the instruction is
+ * read today. Options are never read: for spelling, punctuation, phonics and reading items the
+ * way an option is spoken would give the answer away. Hints, explanations and passages wait for
+ * Phase 2 and a per-item-type review, and are never read during an independent check.
+ */
+export function mayReadAloud(part: ReadPart): boolean {
+  return part === "prompt";
+}
+
+/** The text exactly as it is looked up: Unicode-normalised, outer spaces removed. */
+export function readText(text: string): string {
+  return text.normalize("NFC").trim();
+}
+
+/** A text worth reading: it has at least one letter or digit (not "!", "■" or "• • •"). */
+export function hasWords(text: string): boolean {
+  return /[\p{L}\p{N}]/u.test(text);
+}
+
+/**
+ * Where a part's recording is, or null (no button then): the part may be read, the text has
+ * words, an exact-text recording exists in that language, and it is approved.
+ */
+export function clipUrl(
+  language: ReadLanguage,
+  text: string,
+  part: ReadPart = "prompt",
+): string | null {
+  if (!mayReadAloud(part)) return null;
+  const words = readText(text);
+  if (!hasWords(words)) return null;
+  const r = RECORDED[language].get(words);
+  if (!r || r.approved !== true || !/^(en|af)-[0-9a-f]{16}$/.test(r.clip)) return null;
+  if (!r.clip.startsWith(`${language}-`)) return null;
+  return `/audio/${language}/${r.clip}.mp3`;
 }
 
 /**
@@ -38,7 +81,7 @@ export function clipUrl(language: "en" | "af", text: string): string | null {
  */
 export function readWithChildNote(
   grade: number,
-  homeLanguage: "en" | "af",
+  homeLanguage: ReadLanguage,
   nickname: string,
 ): string | null {
   const fal = homeLanguage === "en" ? "af" : "en";

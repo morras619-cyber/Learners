@@ -9,7 +9,10 @@ English First Additional Language comes first (founder decision, Stage 36): thos
 are only starting to learn English, so sound helps them most.
 
 Each clip is one short MP3 served by our own server at `/audio/en/<id>.mp3`. The id comes from
-`clipId()` in `src/questions/read-aloud.ts`.
+`clipIdFor()` in `src/questions/read-aloud-ids.ts` and depends on the language and the exact words,
+so different words never share a recording (corrected 24 December 2026, #63). Only the
+instruction is ever read aloud. Answer options are never read, because the way an option is
+spoken could give away a spelling, punctuation, phonics or reading answer.
 
 ## 1. Picture-words used in English FAL (126)
 
