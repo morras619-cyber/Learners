@@ -388,3 +388,27 @@ describe("time and pace", () => {
     expect(makeMission(input({ inClass: [af] })).steps[0].topic.title).toBe("Heelgetalle: deling");
   });
 });
+
+describe("pace (A-SAF-7, open question 318)", () => {
+  // Pinned as it is today, not as it should be: the founder decides (open question 318).
+  it("decides how many steps fit, so it can change which topics are offered and which is first", () => {
+    const day = (secondsPerQuestion: number) =>
+      kinds(
+        input({
+          minutes: 10,
+          planToday: [test("e1", 3, ["T1"])],
+          testSubjects: ["MATH"],
+          fixTopics: [ref("F1")],
+          nextNew: [ref("N1")],
+          secondsPerQuestion,
+        }),
+      );
+    const quick = day(30);
+    const slow = day(120);
+    expect(quick).not.toEqual(slow);
+    expect(quick[0]).not.toEqual(slow[0]);
+    // A slow child at 10 minutes loses Get ready before the test.
+    expect(quick.some((k) => k.startsWith("get_ready:"))).toBe(true);
+    expect(slow.some((k) => k.startsWith("get_ready:"))).toBe(false);
+  });
+});
