@@ -348,3 +348,17 @@ Behind the same switch, with looks only. The events, plans, tests and marking ar
   - The answer buttons look alike.
   - There are no hints and no right-or-wrong until the end.
   - The gentle clock never ends the test (LE4.20).
+
+### Child picker and PIN (SK-5, 24 December 2026, for founder review)
+
+With `INTELLIGENT_HOME` on, the child picker and the PIN screen use the Sketchbook paper. With it off, they
+are exactly as before.
+
+- **Picker:** each child is a pinned sticky note (colour by position) showing their animal and nickname.
+  The heading, the parent log-in link and the link-a-new-code link are unchanged.
+- **PIN screen:** a dashed "Not Lindi? Go back" link at the top, the child's animal in an inked circle, the
+  greeting, four inked dots, and keys in the shared `key` style. The delete key is shaded.
+- **Looks only.** The PIN check, the wrong-PIN wording (role=alert), the attempt limits and lock-out, the
+  key labels for screen readers and the "no device" flow are unchanged. No new wording.
+- Checked at 320, 390, 768 and 1280 px in English and Afrikaans. Every target is at least 48 px and nothing
+  scrolls sideways (`e2e/intelligent-home.spec.ts`, SK-5 test).

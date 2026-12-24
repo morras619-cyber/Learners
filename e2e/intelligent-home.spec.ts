@@ -627,6 +627,73 @@ test.describe("switch on", () => {
     await expectQuietBuddy(page);
   });
 
+  test("the child picker and PIN in the Sketchbook look; the PIN rules are unchanged (SK-5)", async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    await signUpConfirmedParent(page, uniqueEmail("ihomesk5"));
+    // Two children: one English, one Afrikaans, so both PIN screens are seen.
+    for (const [name, af, animal] of [
+      ["Lindi", false, "Elephant"],
+      ["Pieter", true, "Zebra"],
+    ] as const) {
+      await page.goto("/account/children/new");
+      await page.getByLabel("Nickname", { exact: true }).fill(name);
+      await page.getByLabel("Grade", { exact: true }).selectOption("4");
+      if (af) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+      await page.locator("label", { hasText: animal }).click();
+      await page.getByLabel("PIN (4 numbers)").fill("2580");
+      await page.getByLabel("Type the PIN again").fill("2580");
+      await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+      await page.getByRole("button", { name: "Add child" }).click();
+      await expect(page).toHaveURL(/notice=child_added/);
+    }
+    await page.goto("/account");
+    await page.getByRole("button", { name: "Set up this device for my children" }).click();
+    await expect(page).toHaveURL(/\/kids$/);
+
+    // The picker: one pinned note per child, in both languages, at phone widths.
+    const picker = page.getByTestId("child-picker");
+    await expect(page.getByRole("heading", { name: "Who is learning?", level: 1 })).toBeVisible();
+    await expect(picker.getByRole("link")).toHaveCount(2);
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const wide = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(wide, `the picker fits ${width} px`).toBe(false);
+      for (const note of await picker.getByRole("link").all()) {
+        const box = await note.boundingBox();
+        expect(box!.height).toBeGreaterThanOrEqual(48);
+      }
+    }
+
+    // Afrikaans PIN screen: a wrong PIN is still refused with the same words, then "not you" goes back.
+    await picker.getByRole("link", { name: /Pieter/ }).click();
+    await expect(page.getByRole("heading", { name: "Hallo Pieter!", level: 1 })).toBeVisible();
+    for (const key of await page.getByRole("button").all()) {
+      const box = await key.boundingBox();
+      if (box) expect(box.height).toBeGreaterThanOrEqual(48);
+    }
+    for (const d of "1111") await page.getByRole("button", { name: d, exact: true }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Nie heeltemal nie" })).toHaveText(
+      "Nie heeltemal nie. Probeer weer.",
+    );
+    await expect(page).toHaveURL(/\/kids\/[0-9a-f-]+$/);
+    await page.getByRole("link", { name: /Pieter/ }).click();
+    await expect(page).toHaveURL(/\/kids$/);
+
+    // English PIN screen: the right PIN opens the child's home.
+    await page.getByTestId("child-picker").getByRole("link", { name: /Lindi/ }).click();
+    await expect(page.getByRole("heading", { name: "Hi Lindi!", level: 1 })).toBeVisible();
+    const wide = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(wide, "the PIN screen fits 390 px").toBe(false);
+    for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
+    await expect(page).toHaveURL(/\/kids\/home/);
+  });
+
   test("My Calendar opens the child's calendar", async ({ page }) => {
     await childAtHome(page, "ihomecal");
     await page
