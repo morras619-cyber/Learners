@@ -25,6 +25,7 @@ import {
   StatusRow,
 } from "@/components/kids/ui";
 import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
+import { useQuestionLook } from "@/components/sketch/QuestionLook";
 
 type Props = {
   sessionId: string;
@@ -79,6 +80,7 @@ export function NumberPad({
   deleteLabel: string;
 }) {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0"];
+  const look = useQuestionLook();
   return (
     <div className="grid w-full grid-cols-3 gap-2" data-testid="number-pad">
       {keys.map((k) => (
@@ -87,9 +89,15 @@ export function NumberPad({
           type="button"
           onClick={() => onKey(k)}
           aria-label={k === "delete" ? deleteLabel : k}
-          className={`flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
-            k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
-          }`}
+          className={
+            look
+              ? k === "delete"
+                ? look.keyDelete
+                : look.key
+              : `flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
+                  k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
+                }`
+          }
         >
           {k === "delete" ? <Backspace className="h-8 w-8" /> : k}
         </button>
@@ -102,6 +110,7 @@ export function QuestionCard(props: Props) {
   const { sessionId, index, total, buddy, startWithTutor } = props;
   const m = messagesFor(props.language);
   const t = m.kids;
+  const look = useQuestionLook();
   const own: Shown = {
     type: props.type,
     prompt: props.prompt,
@@ -310,18 +319,31 @@ export function QuestionCard(props: Props) {
         </article>
       )}
 
-      <HelperBubble
-        big
-        testId="prompt"
-        character={
-          <div className="relative">
+      {look ? (
+        // Calm Sketchbook: the question on a plain paper note, the buddy beside it.
+        <div className={look.question}>
+          <p className={look.questionText} data-testid="prompt">
+            {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
+          </p>
+          {/* Calm: the buddy's happy face is the praise; no burst of stars over the question. */}
+          <div className="shrink-0">
             <Buddy {...buddy} mood={mood} size="sm" />
-            {(feedback?.correct || doneRight) && <StarBurst />}
           </div>
-        }
-      >
-        {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
-      </HelperBubble>
+        </div>
+      ) : (
+        <HelperBubble
+          big
+          testId="prompt"
+          character={
+            <div className="relative">
+              <Buddy {...buddy} mood={mood} size="sm" />
+              {(feedback?.correct || doneRight) && <StarBurst />}
+            </div>
+          }
+        >
+          {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
+        </HelperBubble>
+      )}
 
       {q.tap && (
         <ReadToMe
@@ -452,11 +474,20 @@ export function QuestionCard(props: Props) {
             maxLength={12}
             autoFocus
             placeholder="?"
-            className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
+            className={
+              look?.input ??
+              "ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
+            }
           />
           <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
-          <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_CHECK}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+          <button
+            type="submit"
+            disabled={pending || typed.trim() === ""}
+            className={look?.check ?? BTN_CHECK}
+          >
+            <span
+              className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+            >
               <Check className="h-6 w-6" />
             </span>
             {t.checkAnswer}
@@ -479,7 +510,7 @@ export function QuestionCard(props: Props) {
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(String(i))}
-                className={`${CHOICE} text-3xl ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look?.choice ?? CHOICE} text-3xl ${tried ? "line-through opacity-40" : ""}`}
               >
                 <FractionText text={c} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -556,7 +587,7 @@ export function QuestionCard(props: Props) {
             type="button"
             autoFocus={!lesson}
             onClick={() => router.refresh()}
-            className={BTN_PRIMARY}
+            className={look?.next ?? BTN_PRIMARY}
           >
             {done.finished ? t.seeResults : t.next}
           </button>
@@ -615,7 +646,7 @@ export function QuestionCard(props: Props) {
             type="button"
             autoFocus={!lesson}
             onClick={() => router.refresh()}
-            className={BTN_PRIMARY}
+            className={look?.next ?? BTN_PRIMARY}
           >
             {feedback.finished ? t.seeResults : t.next}
           </button>

@@ -25,6 +25,10 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
+import { SubjectIcon, StarIcon } from "@/components/kids/icons";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
+import { SketchClose, SketchPage } from "@/components/sketch/SketchPage";
+import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Practice - Wraggies" };
 
@@ -72,97 +76,160 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           ? null
           : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
 
-  return (
-    <div lang={htmlLang(learner.language)} className="contents">
-      <ActivityHeader
-        subject={topic?.subject.name}
-        subjectCode={view.topic.subject.code}
-        closeHref={
-          activity === "game_check"
-            ? "/kids/world/pizza"
-            : mixed
-              ? subjectHref
-              : `/kids/topics/${view.topic.id}`
-        }
-        closeLabel={t.close}
-      />
-      {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      {activity !== "round" && view.current && (
+  const closeHref =
+    activity === "game_check"
+      ? "/kids/world/pizza"
+      : mixed
+        ? subjectHref
+        : `/kids/topics/${view.topic.id}`;
+  // The calm Sketchbook look (founder, 24 December 2026) with the intelligent homepage switch:
+  // the same question, answers and marking, on quiet paper with nothing moving.
+  const sketch = getConfig().intelligentHome;
+  const primary = sketch ? sk.go : BTN_PRIMARY;
+  const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
+  const finishLines = [
+    // Stage 49a: answers put right after help, apart from the first-try score.
+    ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+    ...(view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
+  ];
+  const finishActions = (
+    <>
+      <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
+      {inMission && (
+        <Link href={`/kids/mission?after=${view.sessionId}`} className={primary}>
+          {m.mission.backToAdventure}
+        </Link>
+      )}
+      {passed && (
         <p
-          data-testid="activity"
-          className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
+          data-testid="mastery-star"
+          className="flex items-center gap-2 text-2xl font-extrabold text-[#8a4b00]"
         >
-          {activity === "game_check"
-            ? // The Pizza Shop's check (founder, 18 December 2026); the word lists are frozen.
-              learner.language === "af"
-              ? "Pizzawinkel-toets"
-              : "Pizza Shop check"
-            : a[activity]}
+          <span aria-hidden className="text-4xl text-[#ffc83d]">
+            ★
+          </span>
+          {a.starLabel}
         </p>
       )}
-      {view.current ? (
-        <QuestionCard
-          key={view.index}
-          sessionId={view.sessionId}
-          index={view.index}
-          total={view.total}
-          type={view.current.type}
-          prompt={view.current.prompt}
-          tap={view.current.tap}
-          choices={view.current.choices}
-          visual={view.current.visual}
-          level={view.current.level}
-          buddy={buddy}
-          language={learner.language}
-          startWithTutor={view.startWithTutor}
-          noHints={view.noHints}
-          grade={learner.gradeNumber}
-          help={view.help}
-        />
-      ) : (
-        <FinishCard
-          title={finishTitle}
-          heading={t.youGot(view.correctCount, view.total)}
-          lines={[
-            // Stage 49a: answers put right after help, apart from the first-try score.
-            ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-            ...(view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
-          ]}
-          earnedLabel={t.youEarned}
-          xpEarned={view.xpEarned}
-          buddy={<Buddy {...buddy} mood="happy" size="md" />}
-        >
-          <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
-          {inMission && (
-            <Link href={`/kids/mission?after=${view.sessionId}`} className={BTN_PRIMARY}>
-              {m.mission.backToAdventure}
-            </Link>
-          )}
-          {passed && (
-            <p
-              data-testid="mastery-star"
-              className="flex items-center gap-2 text-2xl font-extrabold text-[#8a4b00]"
-            >
-              <span aria-hidden className="text-4xl text-[#ffc83d]">
-                ★
-              </span>
-              {a.starLabel}
-            </p>
-          )}
-          {again && (
-            <form action={again.action} className="w-full">
-              <button type="submit" className={inMission ? BTN_QUIET : BTN_PRIMARY}>
-                {again.label}
-              </button>
-            </form>
-          )}
-          <Link href={subjectHref} className={again ? BTN_QUIET : BTN_PRIMARY}>
-            {mixed ? a.backToSubject : t.chooseAnotherTopic}
-          </Link>
-          <SoundToggle language={learner.language} />
-        </FinishCard>
+      {again && (
+        <form action={again.action} className="w-full">
+          <button type="submit" className={inMission ? quiet : primary}>
+            {again.label}
+          </button>
+        </form>
       )}
-    </div>
+      <Link href={subjectHref} className={again ? quiet : primary}>
+        {mixed ? a.backToSubject : t.chooseAnotherTopic}
+      </Link>
+      <SoundToggle language={learner.language} />
+    </>
+  );
+  const question = view.current && (
+    <QuestionCard
+      key={view.index}
+      sessionId={view.sessionId}
+      index={view.index}
+      total={view.total}
+      type={view.current.type}
+      prompt={view.current.prompt}
+      tap={view.current.tap}
+      choices={view.current.choices}
+      visual={view.current.visual}
+      level={view.current.level}
+      buddy={buddy}
+      language={learner.language}
+      startWithTutor={view.startWithTutor}
+      noHints={view.noHints}
+      grade={learner.gradeNumber}
+      help={view.help}
+    />
+  );
+  const activityLabel = activity !== "round" && view.current && (
+    <p
+      data-testid="activity"
+      className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
+    >
+      {activity === "game_check"
+        ? // The Pizza Shop's check (founder, 18 December 2026); the word lists are frozen.
+          learner.language === "af"
+          ? "Pizzawinkel-toets"
+          : "Pizza Shop check"
+        : a[activity]}
+    </p>
+  );
+  if (sketch)
+    return (
+      <SketchPage calm>
+        <CalmSketchLook>
+          <div lang={htmlLang(learner.language)} className="contents">
+            {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+            <div className={sk.top}>
+              <SketchClose href={closeHref} label={t.close} />
+              {topic && (
+                <p className={sk.eyebrow}>
+                  <SubjectIcon code={view.topic.subject.code} className="h-7 w-7" />
+                  {topic.subject.name}
+                </p>
+              )}
+            </div>
+            <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4">
+              {activityLabel}
+              {question ?? (
+                // The end of the round on a taped note: the score, the XP, what next.
+                <section
+                  className={`${sk.taped} flex w-full flex-col items-center gap-3 text-center`}
+                >
+                  <Buddy {...buddy} mood="happy" size="md" />
+                  <p className="text-3xl font-black">{finishTitle}</p>
+                  <h1 className="text-2xl font-extrabold text-[#1b2540]">
+                    {t.youGot(view.correctCount, view.total)}
+                  </h1>
+                  {finishLines.map((l) => (
+                    <p key={l} className="text-xl font-semibold text-zinc-700">
+                      {l}
+                    </p>
+                  ))}
+                  {view.xpEarned > 0 && (
+                    <p className="flex flex-col items-center gap-1">
+                      <span className="text-lg font-semibold text-zinc-600">{t.youEarned}</span>
+                      <span className={`${sk.mark} flex items-center gap-2 text-3xl font-black`}>
+                        <StarIcon className="h-8 w-8" />+{view.xpEarned} XP
+                      </span>
+                    </p>
+                  )}
+                  <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>
+                </section>
+              )}
+            </div>
+          </div>
+        </CalmSketchLook>
+      </SketchPage>
+    );
+  return (
+    <KidsPage compact>
+      <div lang={htmlLang(learner.language)} className="contents">
+        <ActivityHeader
+          subject={topic?.subject.name}
+          subjectCode={view.topic.subject.code}
+          closeHref={closeHref}
+          closeLabel={t.close}
+        />
+        {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+        {activityLabel}
+        {question ?? (
+          <FinishCard
+            title={finishTitle}
+            heading={t.youGot(view.correctCount, view.total)}
+            lines={finishLines}
+            earnedLabel={t.youEarned}
+            xpEarned={view.xpEarned}
+            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+          >
+            {finishActions}
+          </FinishCard>
+        )}
+      </div>
+    </KidsPage>
   );
 }
 
@@ -198,11 +265,11 @@ async function Unlocks({
 }
 
 export default function PracticePage({ params }: PageProps<"/kids/practice/[sessionId]">) {
+  // The frame (calm Sketchbook or the old one) is chosen per request, inside the streamed
+  // part, so the prebuilt page shell never depends on the switch.
   return (
-    <KidsPage compact>
-      <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <Practice params={params} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+      <Practice params={params} />
+    </Suspense>
   );
 }

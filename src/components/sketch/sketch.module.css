@@ -39,6 +39,8 @@
   gap: 20px;
   padding: 16px 16px 32px;
   text-align: left;
+  /* A tilted note's corner must never make the page scroll sideways. */
+  overflow-x: clip;
 }
 
 .page > * {
@@ -176,7 +178,9 @@
 .go,
 .other {
   display: inline-flex;
-  flex: 1 1 140px;
+  /* Basis auto, not a fixed size: in a column a fixed basis would become a tall height. */
+  flex: 1 1 auto;
+  min-width: min(140px, 100%);
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -494,5 +498,154 @@
 @keyframes pin-pop {
   50% {
     scale: 1.5;
+  }
+}
+
+/*
+ * Calm Sketchbook, for practice, teaching and assessment screens (founder, 24 December 2026:
+ * "calm, focused, accessible and educationally effective"). The same paper, ink and sticky
+ * notes, but no tilt, no opening animation, no wiggle and fainter squares: nothing moves or
+ * competes with the question. Answers respond at once.
+ */
+.calm {
+  --grid: rgba(16, 91, 86, 0.045);
+}
+
+/* The question on a plain paper note with a strip of tape (no movement). */
+.question {
+  position: relative;
+  display: flex;
+  width: 100%;
+  margin-top: 12px;
+  align-items: flex-end;
+  gap: 8px;
+  border-radius: 4px;
+  background: #fff;
+  padding: 22px 16px 16px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(16, 91, 86, 0.1);
+}
+
+.question::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: rgba(139, 128, 232, 0.35);
+}
+
+.questionText {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(22px, 5.6vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  color: #1b2540;
+}
+
+/* An answer: a flat sticky note in one soft colour (colour never means anything here). The
+   screen sets the text size, which depends on the answer's length. */
+.answer {
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  border: 0;
+  border-radius: 3px;
+  background: #fff1bf;
+  padding: 18px 12px 12px;
+  font-family: inherit;
+  font-weight: 800;
+  color: #1b2540;
+  box-shadow: 0 3px 8px rgba(16, 91, 86, 0.14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+/* The number keys and the typed answer: plain paper with an ink edge. */
+.key {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(16, 91, 86, 0.35);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  color: #1b2540;
+}
+
+.keyDelete {
+  background: #f4f1e6;
+}
+
+.answerInput {
+  width: 100%;
+  min-height: 64px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #1b2540;
+  outline: none;
+}
+
+.answerInput::placeholder {
+  color: #c9c4b4;
+}
+
+.check {
+  composes: go;
+  min-height: 60px;
+  font-size: 22px;
+}
+
+.check:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The close button at the top of a question screen. */
+.close {
+  composes: back;
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer,
+  .key {
+    transition:
+      scale 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .answer:active:not(:disabled),
+  .key:active {
+    scale: 0.97;
   }
 }

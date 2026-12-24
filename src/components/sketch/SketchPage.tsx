@@ -8,9 +8,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import sk from "./sketch.module.css";
 
-export function SketchPage({ children }: { children: ReactNode }) {
+export function SketchPage({ children, calm }: { children: ReactNode; calm?: boolean }) {
   return (
-    <div className={`${sk.paper} flex w-full flex-1 flex-col`}>
+    <div className={`${sk.paper} ${calm ? sk.calm : ""} flex w-full flex-1 flex-col`}>
       <main className={sk.page}>{children}</main>
     </div>
   );
@@ -21,6 +21,15 @@ export function SketchBack({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} className={sk.back}>
       <span aria-hidden="true">←</span> {label}
+    </Link>
+  );
+}
+
+/** The ✕ at the top of a question screen: leave and come back later. */
+export function SketchClose({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} className={sk.close} aria-label={label}>
+      <span aria-hidden="true">✕</span>
     </Link>
   );
 }

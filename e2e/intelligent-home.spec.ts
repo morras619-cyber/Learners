@@ -148,6 +148,96 @@ test.describe("switch on", () => {
     }
   });
 
+  test("practice is calm: the question on paper, still sticky-note answers that respond at once", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await childAtHome(page, "ihomecalm", "4");
+    await openSubject(page, /Mathematics/);
+    await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
+    await page.getByRole("button", { name: "Start practice" }).click();
+    await expect(page).toHaveURL(/\/kids\/practice\//);
+    // The first question on a new topic opens with a worked example.
+    const tutor = page.getByRole("dialog", { name: "Let's learn!" });
+    await expect(tutor).toBeVisible();
+    await tutor.getByRole("button", { name: "Close" }).click();
+    await expect(tutor).toBeHidden();
+
+    const prompt = page.getByTestId("prompt").filter({ visible: true });
+    await expect(prompt).toBeVisible();
+    // Close goes back to the topic.
+    await expect(page.getByRole("link", { name: "Close" })).toHaveAttribute(
+      "href",
+      /\/kids\/topics\//,
+    );
+    const choices = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
+    await expect(choices.first()).toBeVisible();
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 700 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(wide, `practice ${width}px`).toBeLessThanOrEqual(width);
+      for (const c of await choices.all()) {
+        const box = (await c.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(48);
+        // Nothing tilts or moves on its own around the question.
+        const still = await c.evaluate((el) => {
+          const cs = getComputedStyle(el);
+          return { rotate: cs.rotate, transform: cs.transform, animation: cs.animationName };
+        });
+        expect(still.rotate === "none" || still.rotate === "0deg").toBe(true);
+        expect(still.transform).toBe("none");
+        expect(still.animation).toBe("none");
+      }
+    }
+    // A tap answers at once: feedback (or help for another try) follows, with no delay.
+    await choices.first().click();
+    await expect(
+      page
+        .getByRole("status")
+        .filter({ visible: true })
+        .or(page.getByTestId("help-again").filter({ visible: true }))
+        .first(),
+    ).toBeVisible();
+
+    // Play the round to its end: the score on a taped note, then what to do next.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const another = page.getByRole("link", { name: "Choose another topic" });
+    for (let step = 0; step < 80 && !(await another.isVisible()); step++) {
+      const next = page.getByRole("button", { name: /^(Next|See my results)/ }).filter({
+        visible: true,
+      });
+      const fresh = page.locator('[data-testid="choices"] button:not([data-tried]):visible');
+      const box = page.getByLabel("Your answer").filter({ visible: true });
+      const show = page.getByTestId("show-answer").filter({ visible: true });
+      const tutorOpen = page.getByRole("dialog", { name: "Let's learn!" });
+      if (await tutorOpen.isVisible())
+        await tutorOpen.getByRole("button", { name: "Close" }).click();
+      else if (await next.count()) await next.first().click();
+      else if (await box.count()) {
+        await box.fill("12");
+        await page.getByRole("button", { name: "Check" }).filter({ visible: true }).click();
+      } else if (await show.count()) await show.click();
+      else if (await fresh.count()) await fresh.first().click();
+      await page.waitForTimeout(250);
+    }
+    await expect(another).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(wide, "finish 390px").toBeLessThanOrEqual(390);
+    // Ink buttons stay button-sized, never stretched into tall blocks.
+    for (const b of [
+      another,
+      page
+        .getByRole("button", { name: "Practise again" })
+        .or(page.getByRole("link", { name: "Practise again" }))
+        .filter({ visible: true }),
+    ]) {
+      const h = (await b.boundingBox())!.height;
+      expect(h).toBeGreaterThanOrEqual(48);
+      expect(h).toBeLessThan(100);
+    }
+  });
+
   test("a class topic becomes the one invitation, opens that topic, and has an equal alternative", async ({
     page,
   }) => {

@@ -253,3 +253,35 @@ Converted so far, behind the intelligent homepage switch: the home page, the sub
 as sticky notes, the class topic on a taped note) and the topic page (Start practice on a taped
 note, other ways to practise as sticky notes). Parent pages are not converted: that decision is
 open. With the switch off, every page is exactly as before.
+
+### Calm Sketchbook for practice, teaching and assessment (founder, 24 December 2026)
+
+> "The Sketchbook design is our official learner-facing visual standard. However, adapt its
+> visual complexity to the purpose of each screen. Practice, teaching and assessment screens
+> must remain calm, focused, accessible and educationally effective. Avoid unnecessary
+> decorations, distracting animations or visual clutter around questions and teaching content.
+> Continue using shared design components across phones, tablets and computers."
+
+So question screens use the **calm** Sketchbook parts (`sk.calm`, `question`, `answer`, `key`,
+`answerInput`, `check` in `src/components/sketch/sketch.module.css`, switched on by
+`<CalmSketchLook>` in `src/components/sketch/QuestionLook.tsx`):
+
+- fainter squares; the question on a plain paper note with a strip of tape;
+- answers as flat sticky notes in one soft colour: no tilt, no opening animation, no wiggle,
+  and they answer at once (a colour never carries a meaning);
+- the only movement is a small press on a tapped answer or key, and only when the device
+  allows motion;
+- teaching panels (hints, worked steps, "show me how") keep their plain cards for now.
+
+Hubs and menus (home, subjects, topics) keep the full Sketchbook, with tilt and tap wiggle.
+
+### Parent Centre: future visual direction (founder, 24 December 2026)
+
+> "Regarding the parent pages: do not apply the full Sketchbook design to them. The Parent
+> Centre should have a premium, modern, professional and graph-first design, retaining the
+> Wraggies brand identity but tailored specifically to adults. Do not start redesigning the
+> Parent Centre yet. Record this as its future visual direction."
+
+Recorded only: no parent page changes until the founder starts that work. When it starts: the
+Wraggies colours, logo and font; clean adult layouts led by clear graphs of what the child can
+do alone, what is improving and what needs teaching; no sticky notes, tilt or squared paper.
