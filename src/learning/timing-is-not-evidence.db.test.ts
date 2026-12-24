@@ -56,10 +56,27 @@ const TIME_PATHS = [
   /^reports\.\d+\.(?:\w+\.\d+\.)*timeTakenMs$/,
   /^mission\.secondsPerQuestion$/,
 ];
+/**
+ * Lists the database returns in no set order (no ORDER BY): the Brain's sessions. Updating a
+ * row can change the order the rows come back in, and the Brain only counts them, takes the
+ * latest time or checks whether any teaching came before an answer, so the order means nothing.
+ * They are compared sorted by start time and kind; every other list keeps its order.
+ */
+const UNORDERED_PATHS = [/^brain\.(?:\w+\.)*sessions$/];
+const sortedPaths = new Set<string>();
 const stripped = new Set<string>();
 function withoutTime(value: unknown, path = ""): unknown {
   const at = (k: string | number) => (path ? `${path}.${k}` : String(k));
-  if (Array.isArray(value)) return value.map((v, i) => withoutTime(v, at(i)));
+  if (Array.isArray(value)) {
+    const out = value.map((v, i) => withoutTime(v, at(i)));
+    if (!UNORDERED_PATHS.some((r) => r.test(path))) return out;
+    sortedPaths.add(path.replace(/\.\d+\./g, ".N."));
+    const key = (v: unknown) => {
+      const o = v as { startedAt?: string; kind?: string };
+      return `${o.startedAt}|${o.kind}`;
+    };
+    return [...out].sort((x, y) => (key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : 0));
+  }
   if (value instanceof Date) return value.toISOString();
   if (value && typeof value === "object") {
     return Object.fromEntries(
@@ -219,6 +236,8 @@ describe("speed is never evidence (FD-0031, A-SAF-7)", () => {
       ]),
     );
     expect([...stripped].some((p) => p.endsWith("minutesTaken"))).toBe(true);
+    // The one list compared without its order is really there (see UNORDERED_PATHS).
+    expect(sortedPaths.size).toBeGreaterThan(0);
   });
 
   it("very fast answers change no educational output", async () => {
