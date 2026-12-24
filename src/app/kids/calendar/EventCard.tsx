@@ -10,6 +10,7 @@ import {
   TargetIcon,
 } from "@/components/kids/icons";
 import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
+import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
 import { DONE_KINDS, daysBetween, type EventKind, type Occurrence } from "@/lib/calendar";
 import { startCheckAction, startTestAction } from "../test/actions";
@@ -49,6 +50,7 @@ export function EventCard({
   back,
   canTest = false,
   check = null,
+  sketch = false,
 }: {
   event: Occurrence;
   m: Messages;
@@ -59,6 +61,8 @@ export function EventCard({
   canTest?: boolean;
   /** Stage 47: the "Where are we?" check is offered (continueId: one already started). */
   check?: { continueId: string | null } | null;
+  /** The Sketchbook look (intelligent homepage switch): looks only, the same actions. */
+  sketch?: boolean;
 }) {
   const c = m.calendar;
   const Icon = ICONS[event.kind];
@@ -66,7 +70,13 @@ export function EventCard({
   const time = [event.startTime, event.endTime].filter(Boolean).join(" - ");
   return (
     <div
-      className={`flex w-full flex-col gap-2 rounded-[24px] bg-white px-4 py-3 text-left ring-1 ring-black/5 ${SOFT_SHADOW} ${event.done ? "opacity-70" : ""}`}
+      className={
+        sketch
+          ? `${sk.event} w-full text-left`
+          : `flex w-full flex-col gap-2 rounded-[24px] bg-white px-4 py-3 text-left ring-1 ring-black/5 ${SOFT_SHADOW} ${event.done ? "opacity-70" : ""}`
+      }
+      data-tone={sketch ? TONES[event.kind] : undefined}
+      data-done={sketch && event.done ? "" : undefined}
     >
       <div className="flex items-center gap-3">
         <IconTile tone={TONES[event.kind]}>
@@ -93,11 +103,15 @@ export function EventCard({
           <button
             type="submit"
             aria-pressed={event.done}
-            className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] text-xl font-extrabold transition active:scale-[0.99] ${
-              event.done
-                ? "text-brand-teal bg-[#e3f6f3]"
-                : "bg-gradient-to-b from-[#3cc152] to-[#21a03a] text-white"
-            }`}
+            className={
+              sketch
+                ? `${event.done ? sk.other : sk.go} w-full`
+                : `flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] text-xl font-extrabold transition active:scale-[0.99] ${
+                    event.done
+                      ? "text-brand-teal bg-[#e3f6f3]"
+                      : "bg-gradient-to-b from-[#3cc152] to-[#21a03a] text-white"
+                  }`
+            }
           >
             {event.done ? (
               <>
@@ -110,12 +124,16 @@ export function EventCard({
           {event.done && <span className="sr-only">{c.notDone}</span>}
         </form>
       )}
-      {check && <CheckButton eventId={event.id} check={check} m={m} />}
+      {check && <CheckButton eventId={event.id} check={check} m={m} sketch={sketch} />}
       {canTest && (
         <form action={startTestAction.bind(null, event.id)}>
           <button
             type="submit"
-            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] bg-[#efedfd] text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/50 transition active:scale-[0.99]"
+            className={
+              sketch
+                ? `${sk.other} w-full`
+                : "flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] bg-[#efedfd] text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/50 transition active:scale-[0.99]"
+            }
           >
             <PencilIcon className="h-6 w-6" /> {m.test.start}
           </button>
@@ -130,16 +148,22 @@ export function CheckButton({
   eventId,
   check,
   m,
+  sketch = false,
 }: {
   eventId: string;
   check: { continueId: string | null };
   m: Messages;
+  sketch?: boolean;
 }) {
   return (
     <form action={startCheckAction.bind(null, eventId)}>
       <button
         type="submit"
-        className="flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-3 text-xl font-extrabold text-white transition active:scale-[0.99]"
+        className={
+          sketch
+            ? `${sk.go} w-full`
+            : "flex min-h-14 w-full items-center justify-center gap-2 rounded-[18px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-3 text-xl font-extrabold text-white transition active:scale-[0.99]"
+        }
       >
         <TargetIcon className="h-6 w-6" />{" "}
         {check.continueId ? m.test.checkContinue : m.test.checkStart}

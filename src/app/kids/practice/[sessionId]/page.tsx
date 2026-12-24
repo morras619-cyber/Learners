@@ -49,7 +49,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const topic = await topicForLearner(getDb(), view.topic.id, opts);
   // A finished round that did a step of today's adventure leads back to it.
-  const inMission = !view.current && (await roundInMission(getDb(), learner.id, view.sessionId));
+  // With the intelligent homepage there is no mission screen to go back to: the board leads.
+  const inMission =
+    !view.current &&
+    !getConfig().intelligentHome &&
+    (await roundInMission(getDb(), learner.id, view.sessionId));
   const a = m.activity;
   const activity = view.activity;
   // Quick and memory challenges can mix topics: they belong to the subject.

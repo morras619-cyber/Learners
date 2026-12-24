@@ -43,7 +43,7 @@ import { displayTitle } from "@/components/kids/title";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { EventCard, whenWords } from "../calendar/EventCard";
 import { todaysSession } from "@/lib/study";
-import { todaysMission, type MissionView } from "@/missions/mission";
+import { missionsOn, todaysMission, type MissionView } from "@/missions/mission";
 import { journeyCards, type JourneyCard } from "@/learning/engine/sitting";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
@@ -106,10 +106,16 @@ async function ChildHome() {
   const { session: study, rounds } = await todaysSession(getDb(), learner, {
     allowDraftContent: getConfig().allowDraftContent,
   });
-  // Today's adventure (Stage 32); with missions off (null), Today's session as before.
-  const mission = await todaysMission(getDb(), learner, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  // Today's adventure (Stage 32); with missions off (null), Today's session as before. With the
+  // intelligent homepage the board is the one invitation (LE2.02, LE2.12; spec decision 5), so
+  // no mission is planned or stored: a parent never sees a mission the child was not offered.
+  // The parent's daily-mission setting is still read, because it governs the invitation.
+  const missionsAllowed = intelligent ? await missionsOn(getDb(), learner.id) : false;
+  const mission = intelligent
+    ? null
+    : await todaysMission(getDb(), learner, {
+        allowDraftContent: getConfig().allowDraftContent,
+      });
   const showMission = mission !== null && mission.steps.length > 0;
   const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
   // Stage 47: the parent switched on the daily reminder for this phone; the child allows it.
@@ -122,7 +128,7 @@ async function ChildHome() {
       {intelligent ? (
         // The Sketchbook look (founder approval, 24 December 2026), with the same planner
         // board and destinations as before. Founder decision 5 (#38 comment 8037029768): the
-        // parent's daily-mission setting also governs the invitation. Missions off (null) =
+        // parent's daily-mission setting also governs the invitation. Missions off =
         // the honest plain choice, never a suggestion the parent switched off.
         <Sketchbook
           avatar={learner.avatarKey}
@@ -130,7 +136,7 @@ async function ChildHome() {
           greeting={t.hi(learner.nickname)}
           ready={h.sketch.ready}
           grade={t.grade(learner.gradeNumber)}
-          {...(mission === null
+          {...(!missionsAllowed
             ? boardFor(null, null, h)
             : await homeBoard(getDb(), deviceId, learner, h, {
                 allowDraftContent: getConfig().allowDraftContent,

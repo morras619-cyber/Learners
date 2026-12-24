@@ -781,3 +781,54 @@
 .quiet :global(.star-pop) {
   animation: none !important;
 }
+
+/*
+ * A dated event in My Calendar (SK-4): a plain paper card with a coloured edge for its kind.
+ * Recorded school dates are cards; suggested study is a taped note, so the two stay distinct
+ * (LE5 section 2).
+ */
+.event {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left-width: 8px;
+}
+
+.event[data-tone="yellow"] {
+  border-left-color: #f2c94c;
+}
+
+.event[data-tone="lavender"] {
+  border-left-color: #8b80e8;
+}
+
+.event[data-tone="mint"] {
+  border-left-color: #4fbf9f;
+}
+
+.event[data-tone="coral"] {
+  border-left-color: #e98270;
+}
+
+.event[data-done] {
+  opacity: 0.7;
+}
+
+.dayHead {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: rgba(16, 91, 86, 0.75);
+}
+
+.dayHead[data-today] {
+  color: var(--ink);
+}
+
+.free {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(16, 91, 86, 0.6);
+}

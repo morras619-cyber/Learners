@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Check } from "@/components/kids/icons";
@@ -14,11 +14,16 @@ import {
   HelperBubble,
   SOFT_SHADOW,
 } from "@/components/kids/ui";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
+import { SketchPage } from "@/components/sketch/SketchPage";
+import { ModeTag, SketchActivityTop, SketchFinish } from "@/components/sketch/Teaching";
+import sk from "@/components/sketch/sketch.module.css";
 import { getDb } from "@/db/client";
 import { testResult, testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startTestAction } from "../actions";
@@ -136,26 +141,66 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const language = toLanguage(learner.language);
+  const buddy = {
+    avatarKey: learner.avatarKey,
+    hat: learner.outfitHat,
+    background: learner.outfitBackground,
+  };
+  // The calm Sketchbook look with the intelligent homepage switch (FD-0077, LE4.19): a formal
+  // sitting stays calm and structured, the buddy still and neutral beside each question, with
+  // no hints and nothing that changes with the answer. Looks only: the questions, the gentle
+  // clock, what is sent and how it is marked are the same.
+  const sketch = getConfig().intelligentHome;
+  const Fin = sketch ? SketchFinish : FinishCard;
+  const primary = sketch ? sk.go : BTN_PRIMARY;
+  const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
+  const frame = (children: ReactNode) =>
+    sketch ? (
+      <SketchPage calm>
+        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />} tone="alone">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">{children}</div>
+        </CalmSketchLook>
+      </SketchPage>
+    ) : (
+      <KidsPage compact>{children}</KidsPage>
+    );
   const header = (
     <>
-      <ActivityHeader
-        subject={view.title ?? m.test.title}
-        subjectCode={view.subjectCode}
-        closeHref="/kids/calendar"
-        closeLabel={m.kids.close}
-      />
+      {sketch ? (
+        <SketchActivityTop
+          closeHref="/kids/calendar"
+          closeLabel={m.kids.close}
+          subjectName={view.title ?? m.test.title}
+          subjectCode={view.subjectCode ?? undefined}
+        />
+      ) : (
+        <ActivityHeader
+          subject={view.title ?? m.test.title}
+          subjectCode={view.subjectCode}
+          closeHref="/kids/calendar"
+          closeLabel={m.kids.close}
+        />
+      )}
       {/* Every practice test: the test shape and questions are not teacher-reviewed yet. */}
       <PrototypeBanner language={language} />
     </>
   );
 
   if (!view.completed && view.current) {
-    return (
+    const intro = view.kind === "check" ? m.test.checkIntro : m.test.noHints;
+    return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
         <h1 className="sr-only">{m.test.title}</h1>
-        {view.index === 0 && (
-          <HelperBubble>{view.kind === "check" ? m.test.checkIntro : m.test.noHints}</HelperBubble>
+        {sketch ? (
+          <>
+            <ModeTag tone="alone" testId="step-kind" mode={view.kind}>
+              {view.kind === "check" ? m.test.checkTitle : m.test.title}
+            </ModeTag>
+            {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
+          </>
+        ) : (
+          view.index === 0 && <HelperBubble>{intro}</HelperBubble>
         )}
         {/* Stage 47: the "Where are we?" check has no clock. */}
         {view.kind !== "check" && (
@@ -179,23 +224,18 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           language={learner.language}
           grade={learner.gradeNumber}
         />
-      </div>
+      </div>,
     );
   }
 
   const r = await testResult(db, learner.id, testId);
   if (!r) notFound();
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
   if (r.kind === "check") {
     // Stage 47: no score for the "Where are we?" check; it only shapes the study plan.
-    return (
+    return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
-        <FinishCard
+        <Fin
           title={m.test.checkTitle}
           heading={m.test.checkDone}
           lines={[
@@ -207,20 +247,20 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           buddy={<Buddy {...buddy} mood="happy" size="md" />}
         >
           {null}
-        </FinishCard>
-        <Link href="/kids/study" className={BTN_PRIMARY}>
+        </Fin>
+        <Link href="/kids/study" className={primary}>
           {m.study.title}
         </Link>
-        <Link href="/kids/calendar" className={BTN_QUIET}>
+        <Link href="/kids/calendar" className={quiet}>
           {m.calendar.open}
         </Link>
-      </div>
+      </div>,
     );
   }
-  return (
+  return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {header}
-      <FinishCard
+      <Fin
         title={m.test.done}
         heading={
           r.marksTotal > waitingMarks(r)
@@ -242,28 +282,28 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             </ul>
           </div>
         )}
-      </FinishCard>
+      </Fin>
       <Review r={r} m={m} />
       {r.eventId && (
         <form action={startTestAction.bind(null, r.eventId)} className="w-full">
-          <button type="submit" className={BTN_PRIMARY}>
+          <button type="submit" className={primary}>
             {m.test.again}
           </button>
         </form>
       )}
-      <Link href="/kids/calendar" className={BTN_QUIET}>
+      <Link href="/kids/calendar" className={quiet}>
         {m.calendar.open}
       </Link>
-    </div>
+    </div>,
   );
 }
 
 export default function TestPage({ params }: PageProps<"/kids/test/[testId]">) {
+  // The frame (the Sketchbook look or the old one) is chosen per request, inside the streamed
+  // part, so the prebuilt page shell never depends on the switch.
   return (
-    <KidsPage compact>
-      <Suspense fallback={<p className="text-xl">...</p>}>
-        <Test params={params} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+      <Test params={params} />
+    </Suspense>
   );
 }

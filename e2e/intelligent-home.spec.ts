@@ -520,6 +520,113 @@ test.describe("switch on", () => {
       }
     });
 
+  test("calendar, study and a practice test: one plan, recorded dates apart, a calm sitting (SK-4)", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const email = uniqueEmail("ihomesk4");
+    await signUpConfirmedParent(page, email);
+    await page.goto("/account/children/new");
+    await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
+    await page.getByLabel("Grade", { exact: true }).selectOption("5");
+    await page.locator("label", { hasText: "Elephant" }).click();
+    await page.getByLabel("PIN (4 numbers)").fill("2580");
+    await page.getByLabel("Type the PIN again").fill("2580");
+    await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+    await page.getByRole("button", { name: "Add child" }).click();
+    await expect(page).toHaveURL(/notice=child_added/);
+    // A maths test in 5 days, with one Term 1 topic (a recorded school date).
+    const inDays = (n: number) => {
+      const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Africa/Johannesburg",
+      }).format(new Date());
+      return new Date(Date.parse(`${today}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+    };
+    const field = (label: string) =>
+      page.getByLabel(label, { exact: true }).filter({ visible: true });
+    await page.goto("/account/calendar");
+    await page.getByRole("link", { name: "Add for Lindi" }).click();
+    await field("Short name").fill("Maths test");
+    await field("Date").fill(inDays(5));
+    await field("Subject").selectOption({ label: "Mathematics" });
+    await page.getByText("Term 1", { exact: true }).click();
+    await page.getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: "Add to the calendar" }).click();
+    await expect(page.getByText("Added to the calendar.")).toBeVisible();
+    await page.goto("/account");
+    await page.getByRole("button", { name: "Set up this device for my children" }).click();
+    await expect(page).toHaveURL(/\/kids$/);
+    await page.getByRole("link", { name: /Lindi/ }).click();
+    await expect(page.getByRole("heading", { name: "Hi Lindi!" })).toBeVisible();
+    for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
+    await expect(page).toHaveURL(/\/kids\/home/);
+
+    // One invitation (LE2.02): the tutor's mission list is not a second set of recommendations.
+    await page.goto("/kids/mission");
+    await expect(page).toHaveURL(/\/kids\/home$/);
+
+    // My Calendar in the Sketchbook look: the recorded test is a paper card with its actions.
+    await page.goto("/kids/calendar");
+    await expect(page.getByRole("heading", { name: "My calendar", level: 1 })).toBeVisible();
+    await expect(page.getByText("Maths test").filter({ visible: true }).first()).toBeVisible();
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 800 });
+      const wide = await page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+      expect(wide, `calendar fits ${width}px`).toBe(false);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    // Today's study, when there is one, opens the study session (LE5.02).
+    const study = page.getByTestId("calendar-study");
+    if (await study.isVisible()) {
+      await expect(study.getByRole("link")).toHaveAttribute("href", "/kids/study");
+    }
+    await page.goto("/kids/study");
+    await expect(page.getByRole("link", { name: /My calendar/ })).toHaveAttribute(
+      "href",
+      "/kids/calendar",
+    );
+
+    // A practice test: calm and structured, on my own, no hints, a still and neutral buddy.
+    await page.goto("/kids/calendar");
+    await page
+      .getByRole("button", { name: "Try a practice test" })
+      .filter({ visible: true })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/kids\/test\//);
+    await expect(page.getByTestId("step-kind").filter({ visible: true })).toHaveAttribute(
+      "data-tone",
+      "alone",
+    );
+    await expect(page.getByText(/no hints/).filter({ visible: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Hint$/ })).toHaveCount(0);
+    await expect(page.getByText(/of about \d+ minutes/).filter({ visible: true })).toBeVisible();
+    for (let i = 0; i < 2; i++) {
+      await expectNoClues(page);
+      await expect(page.locator("[data-result]").filter({ visible: true })).toHaveCount(0);
+      const pad = page.getByTestId("number-pad").filter({ visible: true });
+      if (await pad.isVisible()) {
+        await pad.getByRole("button", { name: "1", exact: true }).click();
+        await page
+          .getByRole("button", { name: /^(Next|Finish)$/ })
+          .filter({ visible: true })
+          .click();
+      } else {
+        await page
+          .getByTestId("choices")
+          .filter({ visible: true })
+          .getByRole("button")
+          .first()
+          .click();
+      }
+      await expect(page.getByText(new RegExp(`^Question ${i + 2} of \\d+$`))).toBeVisible();
+    }
+    // After an answer the buddy has still not reacted: nothing says right or wrong.
+    await expectQuietBuddy(page);
+  });
+
   test("My Calendar opens the child's calendar", async ({ page }) => {
     await childAtHome(page, "ihomecal");
     await page

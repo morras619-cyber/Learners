@@ -166,10 +166,17 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
     ready.
   - One invitation only (see "Today's adventure" above).
   - The old 17 December layout stash is left untouched: not published, not deleted.
-- **Open: a way back to the mission page.** With the switch on, a child with daily missions on
-  cannot open `/kids/mission` from the home (see "Today's adventure" above). The founder decides
-  whether the board's invitation is enough, or whether the mission page needs a link (for
-  example from Learn & Practise) before the switch goes on anywhere.
+- **The mission page under the switch (SK-4, 24 December 2026; for founder confirmation).**
+  With the switch on, `/kids/mission` and its actions send the child to the home, and the home
+  no longer plans or stores a mission. The board is the one invitation (LE2.02, LE2.12, FD-0077:
+  no duplicate recommendations). Practice no longer offers "back to your adventure". Mission
+  records already stored and the parent's mission pages are unchanged. Switch off: unchanged.
+  See `docs/reconciliation/car1/sk-4-le-reconciliation.md`.
+- **My Calendar holds today's study (SK-4, LE5.02).** With the switch on, My Calendar shows
+  today's study session as a taped note, apart from the recorded school dates, and the study
+  page's Back returns to My Calendar. A practice test is not offered while the Brain holds one of
+  its topics (planner decision 1). The readiness check keeps its Stage 47 eligibility (open
+  question 331).
   - The payload guard (approved): the existing build check `scripts/build/check-trace-size.mjs`
     now also refuses a build when the committed or the staged copy of
     `mobile/pizzaShopPreviewPayload.json` is not the small placeholder. It never reads the

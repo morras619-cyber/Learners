@@ -326,3 +326,25 @@ no help tag.
 Recorded only: no parent page changes until the founder starts that work. When it starts: the
 Wraggies colours, logo and font; clean adult layouts led by clear graphs of what the child can
 do alone, what is improving and what needs teaching; no sticky notes, tilt or squared paper.
+
+### Calendar, study and practice tests (SK-4, 24 December 2026, for founder review)
+
+Behind the same switch, with looks only. The events, plans, tests and marking are unchanged.
+
+- **My Calendar.**
+  - Each recorded school date is a paper card with a coloured edge for its kind: test (yellow),
+    homework (lavender), project (mint) or event (coral). A ticked item fades slightly.
+  - Day headings are hand-written labels, and today is underlined.
+  - Today's suggested study is a taped note, so it never looks like a school date (LE5
+    section 2).
+- **Study.**
+  - The buddy's words become plain paper notes.
+  - Topics to practise are sticky notes; school-book revision is a plain card.
+  - Back returns to My Calendar, where the study plan lives (LE5.02).
+- **Practice tests and the "Where are we?" check.**
+  - They use the calm question look: the question on plain paper, an "on my own" tag, and the
+    child's own buddy, small, still and neutral, which does not react to answers (FD-0077,
+    LE4.19).
+  - The answer buttons look alike.
+  - There are no hints and no right-or-wrong until the end.
+  - The gentle clock never ends the test (LE4.20).
