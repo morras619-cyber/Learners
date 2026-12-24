@@ -84,6 +84,16 @@ jobs:
         run: |
           npx expo export --platform ios --output-dir "$RUNNER_TEMP/dist-ios"
           npx expo export --platform android --output-dir "$RUNNER_TEMP/dist-android"
+      # A-SAF-1 (CAR1 CUR-11, open question 307(a)): scan the store-build JavaScript itself (preview
+      # tools off, readable text) for held lessons, held or superseded questions and answer keys.
+      - name: Store bundle has no held content, superseded questions or answer keys
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_PREVIEW_TOOLS: "0"
+        run: |
+          npx expo export --platform android --no-bytecode --output-dir "$RUNNER_TEMP/scan-android"
+          npx expo export --platform ios --no-bytecode --output-dir "$RUNNER_TEMP/scan-ios"
+          node ../scripts/review/store-bundle-scan.cjs "$RUNNER_TEMP"/scan-android/_expo/static/js/android/*.js "$RUNNER_TEMP"/scan-ios/_expo/static/js/ios/*.js
       - name: Install backend dependencies
         run: npm ci
       - name: Authoritative marking lock
