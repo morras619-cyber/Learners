@@ -47,6 +47,7 @@ In candidate, Integrated, Founder-tested, Ready for release, Held, Blocked. No p
 | 25  | Phone app in the stores         | Founder       | Implemented    | In candidate | In development | FD-0044/0048                                                       | Blocked: no store accounts or spending                                                               | Founder decisions in release checklist                                 |
 | 26  | South African hosting           | Founder       | Not started    | Not started  | Not started    | FD-0050                                                            | Blocked: before any real family                                                                      | Hosting decision; lawyer                                               |
 | 27  | Public release (`main`)         | Founder       | Not started    | Not started  | Not started    | FD-0009                                                            | Blocked: needs release authorisation                                                                 | Everything above                                                       |
+| 28  | Preview isolation (SEC-24)      | Founder       | Not started    | Not started  | Not started    | None (related: FD-0071 synthetic-only rule)                        | Relies on Vercel Authentication, not verified                                                        | Founder check; in-app controls (see 28)                                |
 
 ## Evidence per row
 
@@ -89,3 +90,4 @@ In candidate, Integrated, Founder-tested, Ready for release, Held, Blocked. No p
 25. `mobile/app.json`, `mobile/eas.json`; `docs/mobile/release-checklist.md`.
 26. `docs/decisions/hosting-and-email.md`; `AGENTS.md` "South Africa first".
 27. Directive section 4: nothing goes to `main` without founder release authorisation.
+28. `docs/release/preview-isolation-evidence.md` (A-SAF-4). No control in the app's code stops a real family; the demo login is public; Vercel Authentication is documented but not founder-verified. Evidence noted 24 December 2026.
