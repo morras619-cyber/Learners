@@ -100,6 +100,15 @@ export type AppConfig = {
    */
   teachingV45: boolean;
   /**
+   * The intelligent homepage (A-PLN-2, #38; docs/specs/intelligent-homepage.md): one invitation
+   * from the shared recommendation planner on the wooden board, and the six approved LE2
+   * destinations. OFF by default everywhere until it is independently verified and the founder
+   * approves it (founder, 24 December 2026). Off, the child home is exactly as before. Made-up
+   * children only: INTELLIGENT_HOME=true can be set locally and on the preview, and production
+   * refuses to start with it.
+   */
+  intelligentHome: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -149,6 +158,7 @@ const envSchema = z.object({
   PIZZA_SHOP: booleanString.optional(),
   RETEACH_V44: booleanString.optional(),
   TEACHING_V45: booleanString.optional(),
+  INTELLIGENT_HOME: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -250,6 +260,12 @@ export function parseConfig(env: Env): AppConfig {
         "until its safeguards pass and the founder approves it (FD-0067, FD-0069, issue #51).",
     );
   }
+  if (isProduction && e.INTELLIGENT_HOME) {
+    problems.push(
+      "INTELLIGENT_HOME is true in production. The intelligent homepage stays off until it is " +
+        "independently verified and the founder approves it (A-PLN-2, issue #38).",
+    );
+  }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
@@ -295,6 +311,8 @@ export function parseConfig(env: Env): AppConfig {
     reteachV44: e.RETEACH_V44 ?? false,
     // FD-0067, FD-0069: v4.5 off by default until issue #51 is resolved.
     teachingV45: e.TEACHING_V45 ?? false,
+    // A-PLN-2 (#38): off until verified and approved.
+    intelligentHome: e.INTELLIGENT_HOME ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

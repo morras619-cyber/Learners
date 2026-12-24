@@ -188,6 +188,18 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     expect(parseConfig({ ...prod, [name]: "false" })[key]).toBe(false);
   });
 
+  it("INTELLIGENT_HOME is off everywhere by default and refused in production (A-PLN-2)", () => {
+    for (const env of [
+      { ...base, APP_ENV: "development" },
+      { ...base, APP_ENV: "test" },
+      preview,
+      prod,
+    ])
+      expect(parseConfig(env).intelligentHome).toBe(false);
+    expect(parseConfig({ ...preview, INTELLIGENT_HOME: "true" }).intelligentHome).toBe(true);
+    expect(() => parseConfig({ ...prod, INTELLIGENT_HOME: "true" })).toThrow(/INTELLIGENT_HOME/);
+  });
+
   // FD-0069: engines v4.4 and v4.5 are off by default (v4.3 is the stable default) and refused
   // in production; config.reteach.test.ts holds their full checks.
   it.each([

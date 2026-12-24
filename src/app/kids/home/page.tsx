@@ -46,6 +46,9 @@ import { todaysMission, type MissionView } from "@/missions/mission";
 import { journeyCards, type JourneyCard } from "@/learning/engine/sitting";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
+import { homeMessagesFor } from "@/i18n/home";
+import type { HomeMessages } from "@/i18n/home-en";
+import { homeBoard } from "@/learning/planner/home";
 
 export const metadata: Metadata = { title: "Your subjects - Wraggies" };
 
@@ -65,8 +68,12 @@ type Learner = Awaited<ReturnType<typeof requireChild>>["learner"];
 type Item = { topicId: string; title: string; subjectName: string; subjectCode: string };
 
 async function ChildHome() {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const m = messagesFor(learner.language);
+  // A-PLN-2 (#38): the intelligent homepage, off unless INTELLIGENT_HOME is set (never in
+  // production). Off, every line below behaves exactly as before.
+  const intelligent = getConfig().intelligentHome;
+  const h = homeMessagesFor(learner.language);
   const t = m.kids;
   const xp = await totalXp(getDb(), learner.id);
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
@@ -77,15 +84,18 @@ async function ChildHome() {
   // need not remember which topic page to open. Empty when the TEACHING_ENGINE switch is off.
   const journeys = await activeJourneys(learner);
   // The one big "carry on" card: a check-up topic with a next step, else a topic from class.
-  const hero: Item | undefined =
-    nextSteps[0] ??
-    (inClass[0] && {
-      topicId: inClass[0].topicId,
-      title: inClass[0].title,
-      subjectName: inClass[0].subjectName,
-      subjectCode: inClass[0].subjectCode,
-    });
-  const moreSteps = nextSteps.slice(1);
+  // With the intelligent homepage, the board gives the one invitation, so this card is not
+  // shown; its topic stays in the lists below (direct choice is never lost).
+  const hero: Item | undefined = intelligent
+    ? undefined
+    : (nextSteps[0] ??
+      (inClass[0] && {
+        topicId: inClass[0].topicId,
+        title: inClass[0].title,
+        subjectName: inClass[0].subjectName,
+        subjectCode: inClass[0].subjectCode,
+      }));
+  const moreSteps = intelligent ? nextSteps : nextSteps.slice(1);
   const moreInClass = inClass.filter((c) => c.topicId !== hero?.topicId);
   // The calendar: reminders that are due, else what is on in the next 3 days (at most 3).
   const today = todayInSA();
@@ -112,10 +122,15 @@ async function ChildHome() {
         avatar={learner.avatarKey}
         greeting={t.hi(learner.nickname)}
         grade={t.grade(learner.gradeNumber)}
-        {...missionBoard(mission, showMission, m, greeting(t))}
+        {...(intelligent
+          ? await homeBoard(getDb(), deviceId, learner, h, {
+              allowDraftContent: getConfig().allowDraftContent,
+            })
+          : missionBoard(mission, showMission, m, greeting(t)))}
         calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
         warning={showsDraft && m.prototype}
         pizzaShop={getConfig().pizzaShop}
+        le2={intelligent ? destinations(h, getConfig().pizzaShop) : undefined}
         account={
           <form action={switchChildAction}>
             <button type="submit">{t.logOut}</button>
@@ -144,9 +159,26 @@ async function ChildHome() {
           </div>
         )}
 
-        <XpCard xp={xp} m={m} />
+        {/* Retired from the intelligent homepage (ChatGPT #60 recommendation, founder roadmap
+            approval 24 December 2026): no prominent XP line. XP itself is unchanged. */}
+        {!intelligent && <XpCard xp={xp} m={m} />}
 
-        {study && !showMission && (
+        {intelligent && showMission && (
+          <Link href="/kids/mission" className={cardClass("yellow")}>
+            <IconTile tone="yellow">
+              <StarIcon className="h-9 w-9" />
+            </IconTile>
+            <span className="flex-1">
+              {h.todaysAdventure}
+              <span className="block text-base font-semibold text-zinc-600">
+                {missionBoard(mission, showMission, m, "").mission}
+              </span>
+            </span>
+            <Chevron className="h-6 w-6 text-zinc-400" />
+          </Link>
+        )}
+
+        {study && (intelligent || !showMission) && (
           <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
             <IconTile tone="yellow">
               {study.done ? (
@@ -292,6 +324,29 @@ async function ChildHome() {
       </div>
     </div>
   );
+}
+
+/**
+ * The six LE2 destinations for the intelligent homepage, in the board's tile order, mapped to
+ * the routes that exist today (docs/specs/intelligent-homepage.md). null: not built yet, so the
+ * tile shows an honest notice instead of a dead link or a pretend screen.
+ */
+function destinations(h: HomeMessages, pizzaShop: boolean) {
+  const d = h.destinations;
+  return {
+    labels: [d.learn, d.exams, d.homework, d.world, d.calendar, d.progress],
+    links: [
+      "#subjects",
+      null,
+      null,
+      pizzaShop ? "/kids/world/pizza" : null,
+      "/kids/calendar",
+      null,
+    ],
+    somethingElse: { label: h.somethingElse.short, name: h.somethingElse.name },
+    notReady: h.notReady,
+    close: h.close,
+  };
 }
 
 /**

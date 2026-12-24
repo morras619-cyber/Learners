@@ -65,6 +65,19 @@ type Props = {
   account: ReactNode;
   warning: string | false;
   pizzaShop?: boolean;
+  /**
+   * The intelligent homepage (A-PLN-2, INTELLIGENT_HOME; off by default). Absent, the scene is
+   * exactly as before. Present: the six LE2 destinations with their own words and links (null =
+   * not built yet: an honest notice, never a dead link), and an equally clear alternative to the
+   * invitation that only moves to the destinations.
+   */
+  le2?: {
+    labels: string[];
+    links: (string | null)[];
+    somethingElse: { label: string; name: string };
+    notReady: string;
+    close: string;
+  };
 };
 function NavIcon({ path }: { path: string }) {
   return (
@@ -94,6 +107,7 @@ export function Horizon({
   account,
   warning,
   pizzaShop,
+  le2,
 }: Props) {
   const stage = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -109,25 +123,27 @@ export function Horizon({
   }, []);
   const t = (en: string, afrikaans: string) => (af ? afrikaans : en);
   // Soft hyphens mark where the Afrikaans compounds may break on narrow tiles.
-  const labels = af
-    ? [
-        "Oefen\u00adsentrum",
-        "Eksamen\u00adsentrum",
-        "Huiswerk\u00adhulp",
-        "Wraggies-wêreld",
-        "Studie\u00adplan",
-        "My klubhuis",
-      ]
-    : [
-        "Practice Centre",
-        "Exam Centre",
-        "Homework Helper",
-        "Wraggies World",
-        "Study plan",
-        "My clubhouse",
-      ];
+  const labels =
+    le2?.labels ??
+    (af
+      ? [
+          "Oefen\u00adsentrum",
+          "Eksamen\u00adsentrum",
+          "Huiswerk\u00adhulp",
+          "Wraggies-wêreld",
+          "Studie\u00adplan",
+          "My klubhuis",
+        ]
+      : [
+          "Practice Centre",
+          "Exam Centre",
+          "Homework Helper",
+          "Wraggies World",
+          "Study plan",
+          "My clubhouse",
+        ]);
   // Wraggies World opens the Pizza Shop where it is switched on (test environment).
-  const links = [
+  const links = le2?.links ?? [
     "#subjects",
     null,
     null,
@@ -263,30 +279,72 @@ export function Horizon({
               {t("Prototype", "Prototipe")}
             </div>
           )}
-          <a className={css.mission} href={target} style={g.mission}>
-            <Image
-              loading="eager"
-              alt=""
-              src={board}
-              sizes="(orientation: portrait) 100vw, 45vw"
-              fill
-            />
-            <div
-              className={short ? css.short : undefined}
-              style={{
-                fontSize: short
-                  ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
-                  : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
-              }}
-            >
-              <strong>{title}</strong>
-              <span>{mission}</span>
-              <b>
-                <Image alt="" src={gold} sizes="60vw" fill />
-                <span>{action} →</span>
-              </b>
+          {le2 ? (
+            // A-PLN-2: the same wooden board, with two choices side by side: the invitation and
+            // an equally clear "something else" that only moves to the six destinations.
+            <div className={`${css.mission} ${css.invite}`} style={g.mission}>
+              <Image
+                loading="eager"
+                alt=""
+                src={board}
+                sizes="(orientation: portrait) 100vw, 45vw"
+                fill
+              />
+              <div
+                className={short ? css.short : undefined}
+                style={{
+                  fontSize: short
+                    ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
+                    : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
+                }}
+              >
+                <strong>{title}</strong>
+                <span>{mission}</span>
+                <p className={css.choices}>
+                  <a href={target} className={css.go}>
+                    <Image alt="" src={gold} sizes="60vw" fill />
+                    <span>
+                      {action} <span aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                  {target !== "#destinations" && (
+                    <a
+                      href="#destinations"
+                      className={css.other}
+                      aria-label={le2.somethingElse.name}
+                    >
+                      {le2.somethingElse.label}
+                    </a>
+                  )}
+                </p>
+              </div>
             </div>
-          </a>
+          ) : (
+            <a className={css.mission} href={target} style={g.mission}>
+              <Image
+                loading="eager"
+                alt=""
+                src={board}
+                sizes="(orientation: portrait) 100vw, 45vw"
+                fill
+              />
+              <div
+                className={short ? css.short : undefined}
+                style={{
+                  fontSize: short
+                    ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
+                    : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
+                }}
+              >
+                <strong>{title}</strong>
+                <span>{mission}</span>
+                <b>
+                  <Image alt="" src={gold} sizes="60vw" fill />
+                  <span>{action} →</span>
+                </b>
+              </div>
+            </a>
+          )}
           {g.tiles.map((box, i) => {
             const size = Math.max(
               14,
@@ -296,7 +354,12 @@ export function Horizon({
             const lines = labels[i].length * size * 0.56 > box.width * 0.9 ? 2 : 1;
             const label = lines * size * 1.05 + 8;
             return (
-              <div key={destinations[i]} style={{ ...box, fontSize: size }} className={css.tile}>
+              <div
+                key={destinations[i]}
+                style={{ ...box, fontSize: size }}
+                className={css.tile}
+                {...(le2 && i === 0 && { id: "destinations", tabIndex: -1 })}
+              >
                 {item(
                   i,
                   <>
@@ -372,9 +435,9 @@ export function Horizon({
           <dialog className={css.notice} ref={dialog} aria-labelledby="centre-name">
             <Image alt="" src={icons[notice]} width={164} />
             <h2 id="centre-name">{labels[notice]}</h2>
-            <p>{t("Not connected yet.", "Nog nie gekoppel nie.")}</p>
+            <p>{le2?.notReady ?? t("Not connected yet.", "Nog nie gekoppel nie.")}</p>
             <form method="dialog">
-              <button>{t("Close", "Sluit")}</button>
+              <button>{le2?.close ?? t("Close", "Sluit")}</button>
             </form>
           </dialog>
         </>

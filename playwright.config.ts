@@ -40,5 +40,14 @@ export default defineConfig({
       timeout: 120_000,
       env: { APP_URL: "http://localhost:3101", TEACHING_ENGINE: "false" },
     },
+    {
+      // A-PLN-2 (#38): the same build with the intelligent homepage switched on (off by default
+      // everywhere, refused in production). e2e/intelligent-home.spec.ts runs against it.
+      command: "npm run start -- -p 3102",
+      url: "http://localhost:3102/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      env: { APP_URL: "http://localhost:3102", INTELLIGENT_HOME: "true", PIZZA_SHOP: "true" },
+    },
   ],
 });

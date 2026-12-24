@@ -214,6 +214,47 @@
 .mission b span {
   position: relative;
 }
+/* A-PLN-2 (INTELLIGENT_HOME only): the invitation and "something else", side by side. */
+.choices {
+  display: flex;
+  gap: 4%;
+  height: 40%;
+  margin: 0;
+}
+.choices > a {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-size: 0.89em;
+  text-align: center;
+  line-height: 1.05;
+}
+.go {
+  flex-grow: 1.4;
+  color: #062c29;
+}
+.go span {
+  position: relative;
+}
+.other {
+  border: 2px solid #ffda83;
+  border-radius: 999px;
+  color: #fff7e6;
+  font-weight: 700;
+}
+.invite:hover {
+  filter: none;
+  box-shadow: none;
+}
+.choices > a:hover,
+.choices > a:focus-visible {
+  filter: brightness(1.06);
+  outline: 2px solid #ffd481;
+  outline-offset: 1px;
+  border-radius: 16px;
+}
 .tile > a,
 .tile > button {
   display: flex;
