@@ -55,6 +55,19 @@ async function practiceTopicIn(
   return null;
 }
 
+/** A practice topic in a subject from the FIRST term that has one. */
+async function firstTermTopicIn(
+  learner: Awaited<ReturnType<typeof family>>["child"],
+  code: string,
+) {
+  const data = await topicsForSubject(db, code, learnerOptions(learner, true));
+  for (const term of data?.terms ?? [])
+    for (const t of term.topics)
+      if (await hasPracticeQuestions(db, learner, t.id, true))
+        return { id: t.id, term: term.number };
+  return null;
+}
+
 /** A practice topic in the first subject other than Maths that has one (made-up child). */
 async function otherSubjectTopic(learner: Awaited<ReturnType<typeof family>>["child"]) {
   const { subjects } = await subjectsForGrade(db, learnerOptions(learner, true));
@@ -214,5 +227,120 @@ describe("A-PLN-1 planner on the database (shadow only)", () => {
     const before = await count();
     await shadowCompare(db, parentId, child.id, opts);
     expect(await count()).toEqual(before);
+  });
+});
+
+describe("#38 verification scenarios on the database (synthetic families, shadow only)", () => {
+  const facts = (parentId: string, childId: string, now = NOW) =>
+    plannerFacts(db, parentId, childId, { allowDraftContent: true, now });
+  const homeOf = async (parentId: string, childId: string, now = NOW) =>
+    plan(await facts(parentId, childId, now), "home");
+
+  it("a school covering earlier-term content: an early-term class topic leads later in the year", async () => {
+    const { parentId, child } = await family("earlier@example.com");
+    const early = await firstTermTopicIn(child, "MATH");
+    const late = await practiceTopicIn(child, "MATH");
+    expect(early!.term).toBeLessThan(late!.term);
+    await setClassTopic(db, child.id, early!.id, learnerOptions(child, true));
+    const p = await homeOf(parentId, child.id, new Date("2027-09-01T08:00:00Z"));
+    expect(p.primary).toMatchObject({ topicId: early!.id, classTopic: true });
+    expect(p.chosenBy).toBe("class_topic");
+  });
+
+  it("a school covering later-term content (learning ahead in the grade): the later topic leads", async () => {
+    const { parentId, child } = await family("later@example.com");
+    const late = await practiceTopicIn(child, "MATH");
+    await setClassTopic(db, child.id, late!.id, learnerOptions(child, true));
+    const p = await homeOf(parentId, child.id); // 1 March: term 1
+    expect(p.primary).toMatchObject({ topicId: late!.id, classTopic: true });
+  });
+
+  it("learning ahead never reaches another grade's topics", async () => {
+    const { parentId, child } = await family("ahead@example.com");
+    const older = await family("older@example.com", 7);
+    const g7 = await practiceTopicIn(older.child, "MATH");
+    expect(await setClassTopic(db, child.id, g7!.id, learnerOptions(child, true))).toBe(false);
+    const p = await homeOf(parentId, child.id);
+    expect(offered(p).some((c) => c.topicId === g7!.id)).toBe(false);
+  });
+
+  it("different pacing between subjects: both class topics are offered, their order is recorded", async () => {
+    const { parentId, child } = await family("pacing@example.com");
+    const maths = await firstTermTopicIn(child, "MATH");
+    const other = await otherSubjectTopic(child);
+    await setClassTopic(db, child.id, maths!.id, learnerOptions(child, true));
+    await setClassTopic(db, child.id, other!.id, learnerOptions(child, true));
+    const p = await homeOf(parentId, child.id);
+    const ids = offered(p)
+      .filter((c) => c.classTopic)
+      .map((c) => c.topicId);
+    expect(ids).toEqual(expect.arrayContaining([maths!.id, other!.id]));
+    expect(p.pending).toContain("between_class_topics_order");
+  });
+
+  it("a transition between terms keeps the selection", async () => {
+    const { parentId, child } = await family("terms@example.com");
+    const topic = await firstTermTopicIn(child, "MATH");
+    await setClassTopic(db, child.id, topic!.id, learnerOptions(child, true));
+    for (const now of [NOW, new Date("2027-04-20T08:00:00Z"), new Date("2027-07-25T08:00:00Z")]) {
+      const f = await facts(parentId, child.id, now);
+      expect(f.classTopics.MATH).toBe(topic!.id);
+      expect(plan(f, "home").primary).toMatchObject({ topicId: topic!.id });
+    }
+  });
+
+  it("the parent changes the class topic: the new one leads, the old one is no longer a class topic", async () => {
+    const { parentId, child } = await family("change@example.com");
+    const a = await firstTermTopicIn(child, "MATH");
+    const b = await practiceTopicIn(child, "MATH");
+    await setClassTopic(db, child.id, a!.id, learnerOptions(child, true));
+    await setClassTopic(db, child.id, b!.id, learnerOptions(child, true));
+    const p = await homeOf(parentId, child.id);
+    expect(p.primary).toMatchObject({ topicId: b!.id, classTopic: true });
+    expect(
+      offered(p)
+        .filter((c) => c.topicId === a!.id)
+        .every((c) => !c.classTopic),
+    ).toBe(true);
+  });
+
+  it("older mastery values never change the plan (the planner reads only the Brain)", async () => {
+    const { parentId, child } = await family("mastery@example.com");
+    const before = await homeOf(parentId, child.id);
+    const objectives = await db.objective.findMany({
+      where: { topicId: before.primary!.topicId },
+      select: { id: true },
+    });
+    expect(objectives.length).toBeGreaterThan(0);
+    await db.mastery.createMany({
+      data: objectives.map((o) => ({
+        learnerProfileId: child.id,
+        objectiveId: o.id,
+        level: "strong" as const,
+        attemptsCount: 20,
+        correctCount: 20,
+      })),
+    });
+    expect(await homeOf(parentId, child.id)).toEqual(before);
+  });
+
+  it("return after a long absence: open work is still offered, never forced, as the tutor says", async () => {
+    const { parentId, child } = await family("absence@example.com");
+    const first = await tutorNextStep(db, child, opts);
+    await startCheckup(db, child, (first as { topicId: string }).topicId, opts);
+    const later = new Date("2027-09-01T08:00:00Z");
+    const r = await shadowCompare(db, parentId, child.id, { allowDraftContent: true, now: later });
+    expect(r.agreesWithTutor).toBe(true);
+    expect(r.plans.home.primary).toMatchObject({ purpose: "resume", inProgress: true });
+  });
+
+  it("the four surfaces agree on one plan with a class topic marked", async () => {
+    const { parentId, child } = await family("surfaces@example.com");
+    const topic = await otherSubjectTopic(child);
+    await setClassTopic(db, child.id, topic!.id, learnerOptions(child, true));
+    const r = await shadowCompare(db, parentId, child.id, opts);
+    expect(r.surfacesAgree).toBe(true);
+    const primaries = (["home", "welcome", "mission"] as const).map((s) => r.plans[s].primary);
+    expect(new Set(primaries.map((c) => c?.topicId)).size).toBe(1);
   });
 });

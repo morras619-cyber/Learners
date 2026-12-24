@@ -12,7 +12,9 @@ import {
   PLAN_VERSION,
   type BrainAdvice,
   type Candidate,
+  type ChosenBy,
   type Exclusion,
+  type ForAdults,
   type Pending,
   type Plan,
   type PlannerFacts,
@@ -21,6 +23,15 @@ import {
 } from "./types";
 
 type Excluded = Plan["excluded"][number];
+
+/** What the Brain holds: a topic, a skill, or one teaching method on a skill. */
+export type Held = {
+  topicId: string;
+  skillId?: string;
+  why: Exclusion;
+  strategy?: string;
+  interventionId?: string;
+};
 
 /** School holidays: no required invitation (LE1.07, LE5 section 8). Weekends are not holidays. */
 const HOLIDAY_KINDS = new Set(["school_holiday", "public_holiday", "special_school_holiday"]);
@@ -32,39 +43,87 @@ const HOLIDAY_KINDS = new Set(["school_holiday", "public_holiday", "special_scho
 export function fromAdvice(
   a: BrainAdvice,
   classTopics: Record<string, string>,
-): { candidate?: Candidate; excluded?: Excluded; completed?: boolean; nothingDue?: boolean } {
+): {
+  candidate?: Candidate;
+  excluded?: Excluded;
+  held?: Held;
+  completed?: boolean;
+  nothingDue?: boolean;
+  forAdults?: ForAdults;
+  uncertain?: { topicId: string; skillId?: string };
+} {
   const base = {
     subjectCode: a.subjectCode,
     topicId: a.topicId,
     approved: a.approved,
     classTopic: classTopics[a.subjectCode] === a.topicId,
     source: `brain:${a.brain}`,
+    // A later Brain's qualifiers, carried unchanged; the planner computes none of them.
+    ...(a.evidence ? { evidence: a.evidence } : {}),
+    ...(a.priority ? { priority: a.priority } : {}),
+    ...(a.provenance ? { provenance: a.provenance } : {}),
   };
+  const skill = "skillId" in a && a.skillId ? { skillId: a.skillId } : {};
+  const unsure =
+    a.evidence === "insufficient" || a.evidence === "uncertain"
+      ? { uncertain: { topicId: a.topicId, ...skill } }
+      : {};
   switch (a.advice) {
-    case "activity":
-      return {
-        candidate: {
-          ...base,
-          kind: a.kind,
-          purpose: a.purpose,
-          ...(a.skillId ? { skillId: a.skillId } : {}),
-          ...(a.strategy ? { strategy: a.strategy } : {}),
-          ...(a.open ? { inProgress: true } : {}),
-          ...(a.detail !== undefined ? { detail: a.detail } : {}),
-        },
+    case "activity": {
+      const candidate: Candidate = {
+        ...base,
+        kind: a.kind,
+        purpose: a.purpose,
+        ...skill,
+        ...(a.strategy ? { strategy: a.strategy } : {}),
+        ...(a.open ? { inProgress: true } : {}),
+        ...(a.detail !== undefined ? { detail: a.detail } : {}),
+        ...(a.intervention ? { intervention: a.intervention } : {}),
       };
-    case "hold":
+      // "unknown" is never read as allowed: withheld, and the alternatives stay.
+      if (a.eligibility === "restricted")
+        return { excluded: { candidate, why: "restricted" }, ...unsure };
+      if (a.eligibility === "unknown")
+        return { excluded: { candidate, why: "eligibility_unknown" }, ...unsure };
+      return { candidate, ...unsure };
+    }
+    case "hold": {
+      const candidate: Candidate = {
+        ...base,
+        kind: "journey",
+        purpose: "teach",
+        ...skill,
+        ...(a.strategy ? { strategy: a.strategy } : {}),
+        ...(a.intervention ? { intervention: a.intervention } : {}),
+      };
       return {
-        excluded: {
-          candidate: {
-            ...base,
-            kind: "journey",
-            purpose: "teach",
-            ...(a.skillId ? { skillId: a.skillId } : {}),
-          },
+        excluded: { candidate, why: a.why },
+        held: {
+          topicId: a.topicId,
+          ...skill,
           why: a.why,
+          ...(a.strategy ? { strategy: a.strategy } : {}),
+          ...(a.intervention ? { interventionId: a.intervention.id } : {}),
         },
+        ...unsure,
       };
+    }
+    case "human_support":
+    case "parent_update":
+      return {
+        forAdults: {
+          kind: a.advice === "human_support" ? "qualified_support" : "information",
+          ...(a.advice === "human_support" ? { who: a.who } : {}),
+          reason: a.reason,
+          topicId: a.topicId,
+          subjectCode: a.subjectCode,
+          ...skill,
+          brain: a.brain,
+        },
+        ...unsure,
+      };
+    case "insufficient_evidence":
+      return { uncertain: { topicId: a.topicId, ...skill } };
     case "done":
       return { completed: true };
     case "nothing_due":
@@ -84,6 +143,53 @@ export function fromAdvice(
   }
 }
 
+/**
+ * Whether a hold blocks a candidate. A topic hold blocks everything on the topic; a skill hold that
+ * skill only; a method restriction that method only (a later Brain). A recorded test never bypasses
+ * a hold: practice for a test on a held topic is withheld whatever was held, because the test
+ * covers the whole topic and the Brain has not said it is allowed (founder approval, 24 Dec 2026).
+ */
+function blocks(h: Held, c: Candidate): boolean {
+  if (h.topicId !== c.topicId) return false;
+  if (c.source === "calendar") return true;
+  if (h.skillId !== undefined && h.skillId !== c.skillId) return false;
+  if (h.why !== "method_restricted") return true;
+  // A method restriction naming no method blocks the skill (the safe reading).
+  if (h.strategy === undefined && h.interventionId === undefined) return true;
+  return (
+    (h.strategy !== undefined && h.strategy === c.strategy) ||
+    (h.interventionId !== undefined && h.interventionId === c.intervention?.id)
+  );
+}
+
+/**
+ * The Brain's own priorities, used only where they compare: every Brain candidate ranked, in one
+ * scope (one topic, one subject, or all). Otherwise the Brain's list order stands and, when some
+ * priorities were given, that is recorded. Candidates from the calendar or the class topic keep
+ * their places. No weight or threshold is added here.
+ */
+function brainOrder(eligible: Candidate[]): {
+  ordered: Candidate[];
+  byPriority: boolean;
+  notComparable: boolean;
+} {
+  const fromBrain = eligible.filter((c) => c.source.startsWith("brain:"));
+  const ranked = fromBrain.filter((c) => c.priority);
+  if (ranked.length === 0) return { ordered: eligible, byPriority: false, notComparable: false };
+  const scopes = new Set(ranked.map((c) => c.priority!.scope));
+  const scope = [...scopes][0];
+  const same =
+    scope === "all" ||
+    (scope === "subject" && new Set(ranked.map((c) => c.subjectCode)).size === 1) ||
+    (scope === "topic" && new Set(ranked.map((c) => c.topicId)).size === 1);
+  if (ranked.length !== fromBrain.length || scopes.size !== 1 || !same)
+    return { ordered: eligible, byPriority: false, notComparable: true };
+  const sorted = [...fromBrain].sort((x, y) => x.priority!.rank - y.priority!.rank);
+  let i = 0;
+  const ordered = eligible.map((c) => (c.source.startsWith("brain:") ? sorted[i++] : c));
+  return { ordered, byPriority: true, notComparable: false };
+}
+
 const key = (c: Candidate) => `${c.kind}|${c.topicId}|${c.skillId ?? ""}`;
 
 /**
@@ -94,7 +200,7 @@ const key = (c: Candidate) => `${c.kind}|${c.topicId}|${c.skillId ?? ""}`;
 export function filterCandidates(
   candidates: Candidate[],
   facts: Pick<PlannerFacts, "subjects" | "allowDraftContent">,
-  held: { topicId: string; skillId?: string; why: Exclusion }[] = [],
+  held: Held[] = [],
 ): { eligible: Candidate[]; excluded: Excluded[] } {
   const subjects = new Set(facts.subjects);
   const open = candidates.filter((c) => c.inProgress);
@@ -102,12 +208,7 @@ export function filterCandidates(
   const eligible: Candidate[] = [];
   const excluded: Excluded[] = [];
   for (const c of candidates) {
-    const hold = held.find(
-      (h) =>
-        h.topicId === c.topicId &&
-        // A topic hold blocks everything on the topic; a skill hold blocks that skill only.
-        (h.skillId === undefined || h.skillId === c.skillId),
-    );
+    const hold = held.find((h) => blocks(h, c));
     let why: Exclusion | null = null;
     if (!subjects.has(c.subjectCode)) why = "not_eligible";
     else if (!c.approved && !facts.allowDraftContent) why = "not_approved";
@@ -143,8 +244,10 @@ export function filterCandidates(
  *    universal order is frozen).
  * Two undecided orders are recorded, not invented.
  */
-function choose(eligible: Candidate[]) {
+function choose(input: Candidate[]) {
   const pending: Pending[] = [];
+  const { ordered: eligible, byPriority, notComparable } = brainOrder(input);
+  if (notComparable) pending.push("brain_priority_not_comparable");
   const open = eligible.find((c) => c.inProgress);
   const classOnes = eligible.filter((c) => c.classTopic);
   if (new Set(classOnes.map((c) => c.subjectCode)).size > 1)
@@ -155,10 +258,29 @@ function choose(eligible: Candidate[]) {
     pending.push("assessment_vs_other_order");
   // Retention checks keep their place in the Brain's order; only a class topic goes before them.
   const primary = open ?? classOnes[0] ?? eligible[0] ?? null;
+  const chosenBy: ChosenBy | null = !primary
+    ? null
+    : primary === open
+      ? "open_work"
+      : primary === classOnes[0]
+        ? "class_topic"
+        : byPriority
+          ? "brain_priority"
+          : "brain_order";
+  // An approved context rule put before what the Brain itself ranked first: recorded, not silent.
+  const top = eligible[0];
+  const conflicts: Plan["conflicts"] =
+    primary &&
+    top &&
+    top !== primary &&
+    top.priority &&
+    (chosenBy === "open_work" || chosenBy === "class_topic")
+      ? [{ rule: chosenBy, over: top }]
+      : [];
   const rest = eligible.filter((c) => c !== primary);
   // Class topics first, then the Brain's order: voluntary choices, never a queue to clear.
   const alternatives = [...rest.filter((c) => c.classTopic), ...rest.filter((c) => !c.classTopic)];
-  return { primary, alternatives, pending };
+  return { primary, alternatives, pending, chosenBy, conflicts };
 }
 
 const SITUATION: Partial<Record<Candidate["purpose"], Situation>> = {
@@ -178,7 +300,8 @@ function situationOf(
 ): Situation {
   if (holiday) return "holiday";
   if (!primary) {
-    if (excluded.some((e) => e.why === "resting" || e.why === "stopped")) return "safeguard_rest";
+    if (excluded.some((e) => ["resting", "stopped", "method_restricted"].includes(e.why)))
+      return "safeguard_rest";
     if (completed) return "completed";
     if (nothingDue) return "nothing_due";
     return "unavailable";
@@ -192,22 +315,19 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   const inScope = (code: string) => surface !== "subject" || code === subjectCode;
   const candidates: Candidate[] = [];
   const excluded: Excluded[] = [];
-  const held: { topicId: string; skillId?: string; why: Exclusion }[] = [];
+  const held: Held[] = [];
+  const forAdults: ForAdults[] = [];
+  const uncertain: Plan["uncertain"] = [];
   let completed = false;
   let nothingDue = false;
   for (const a of facts.brain) {
     if (!inScope(a.subjectCode)) continue;
     const r = fromAdvice(a, facts.classTopics);
     if (r.candidate) candidates.push(r.candidate);
-    if (r.excluded) {
-      excluded.push(r.excluded);
-      if (a.advice === "hold")
-        held.push({
-          topicId: a.topicId,
-          skillId: r.excluded.candidate.skillId,
-          why: r.excluded.why,
-        });
-    }
+    if (r.excluded) excluded.push(r.excluded);
+    if (r.held) held.push(r.held);
+    if (r.forAdults) forAdults.push(r.forAdults);
+    if (r.uncertain) uncertain.push(r.uncertain);
     completed ||= r.completed === true;
     nothingDue ||= r.nothingDue === true;
   }
@@ -228,7 +348,8 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
   excluded.push(...filtered.excluded);
 
   const pending: Pending[] = [];
-  if (excluded.some((e) => e.why === "resting")) pending.push("b51_policy");
+  if (excluded.some((e) => e.why === "resting" || e.why === "method_restricted"))
+    pending.push("b51_policy");
   if (facts.dayKind === "unknown") pending.push("holiday_calendar_inactive");
   if (completed) pending.push("next_topic_after_completion");
   // No required invitation on a school holiday; every eligible choice stays open (voluntary).
@@ -246,5 +367,9 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
     excluded,
     pending: [...new Set(pending)],
     showsTestCard: filtered.eligible.some((c) => c.purpose === "test_preparation"),
+    chosenBy: holiday ? null : chosen.chosenBy,
+    conflicts: holiday ? [] : chosen.conflicts,
+    forAdults,
+    uncertain,
   };
 }

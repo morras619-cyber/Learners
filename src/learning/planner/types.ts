@@ -66,6 +66,49 @@ export type Purpose =
   /** Neutral exploration when evidence is thin (LE2: no unsupported inference). */
   | "explore";
 
+/**
+ * Optional capabilities a later, approved Brain may report (founder approval, 24 December 2026,
+ * ChatGPT recommendation on #38). Every field is optional: ABSENT means "the Brain did not say",
+ * never "allowed", "zero" or "certain". The v4.3 adapter fills only what v4.3 can establish. None
+ * of these carries a threshold, a referral criterion or a ranking weight: they are the Brain's
+ * own conclusions, which the planner carries, honours or records, and never computes.
+ */
+
+/** How sure the Brain is about the evidence behind this advice ("we don't know yet"). */
+export type EvidenceState = "sufficient" | "insufficient" | "uncertain";
+
+/**
+ * A priority the Brain sets, with its scope and reason. Ranks compare only within the same scope
+ * (one topic, one subject, or across all). Absent is "no priority given", not zero.
+ */
+export type BrainPriority = { rank: number; scope: "topic" | "subject" | "all"; reason: string };
+
+/** A versioned teaching intervention from the Brain's approved library. */
+export type InterventionRef = { id: string; version: string };
+
+/**
+ * Whether the Brain allows this activity now. "unknown" is never read as allowed: the planner
+ * withholds the activity and offers eligible alternatives. Absent: the Brain offered it itself.
+ */
+export type Eligibility = "allowed" | "restricted" | "unknown";
+
+/**
+ * Where the advice came from: the approved rule it applies and the kind of evidence behind it.
+ * Never raw answers, scores or internal record ids (privacy; LE2: no sensitive evidence shown).
+ * Used so that every shadow difference can be traced to an approved rule.
+ */
+export type Provenance = {
+  rule: string;
+  basis?: "independent" | "supported" | "schedule" | "choice" | "none";
+};
+
+/** Fields any later Brain may add to its advice; the planner carries them unchanged. */
+type BrainQualifiers = {
+  evidence?: EvidenceState;
+  priority?: BrainPriority;
+  provenance?: Provenance;
+};
+
 /** One piece of advice from the Brain for one topic. */
 export type BrainAdvice = {
   topicId: string;
@@ -74,35 +117,64 @@ export type BrainAdvice = {
   approved: boolean;
   /** Which Brain gave it (for example "v4.3"), for the audit and the shadow comparison. */
   brain: string;
-} & (
-  | {
-      /** An activity the Brain recommends. */
-      advice: "activity";
-      kind: ActivityKind;
-      purpose: Purpose;
-      skillId?: string;
-      /** The Brain's own teaching strategy or explanation, passed through untouched. */
-      strategy?: string;
-      /** Open work that must not be restarted or interrupted. */
-      open?: boolean;
-      /** What the screen needs to launch it, in the Brain's own shape. Never read by the planner,
-       * only carried to the candidate, so a later Brain needs no planner change. */
-      detail?: unknown;
-    }
-  | {
-      /** The Brain holds this topic (no skillId) or one skill. The planner may not get round a
-       * hold: a topic hold blocks everything on the topic, a skill hold that skill only. */
-      advice: "hold";
-      why: "resting" | "stopped" | "unavailable";
-      skillId?: string;
-    }
-  /** Nothing is due in this topic today (not a safeguard): blocks nothing. */
-  | { advice: "nothing_due" }
-  /** Nothing is needed: everything here is going well (celebrate and stop). */
-  | { advice: "done" }
-  /** The Brain does not lead this topic (v4.3 leads only some topics). */
-  | { advice: "not_led"; hasPractice: boolean }
-);
+} & BrainQualifiers &
+  (
+    | {
+        /** An activity the Brain recommends. */
+        advice: "activity";
+        kind: ActivityKind;
+        purpose: Purpose;
+        skillId?: string;
+        /** The Brain's own teaching strategy or explanation, passed through untouched. */
+        strategy?: string;
+        /** Open work that must not be restarted or interrupted. */
+        open?: boolean;
+        /** What the screen needs to launch it, in the Brain's own shape. Never read by the planner,
+         * only carried to the candidate, so a later Brain needs no planner change. */
+        detail?: unknown;
+        /** The intervention this teaching uses, versioned (a later Brain). */
+        intervention?: InterventionRef;
+        /** The Brain's own eligibility statement (see Eligibility). */
+        eligibility?: Eligibility;
+      }
+    | {
+        /**
+         * The Brain holds this topic (no skillId) or one skill. The planner may not get round a hold:
+         * a topic hold blocks everything on the topic, a skill hold that skill only. A recorded test
+         * never bypasses a hold: practice for a test on a held topic is withheld (founder approval,
+         * 24 December 2026), unless the Brain itself offers that activity.
+         *
+         * "method_restricted" (a later Brain, #51 revised policy, not active): one teaching method
+         * failed, so only that method (strategy or intervention) is blocked, not the whole skill.
+         */
+        advice: "hold";
+        why: "resting" | "stopped" | "unavailable" | "method_restricted";
+        skillId?: string;
+        strategy?: string;
+        intervention?: InterventionRef;
+      }
+    | {
+        /**
+         * A QUALIFIED recommendation that a parent or teacher gives support (a later Brain). It is
+         * for adults only: never a child-facing action, never the invitation. Distinct from an
+         * informational parent update. The Brain decides when; the planner adds no criterion.
+         */
+        advice: "human_support";
+        who: "parent" | "teacher" | "parent_or_teacher";
+        reason: string;
+        skillId?: string;
+      }
+    /** Information for the parent only (no action asked of them, nothing shown to the child). */
+    | { advice: "parent_update"; reason: string; skillId?: string }
+    /** The Brain cannot tell yet (too little evidence): recorded, never turned into a conclusion. */
+    | { advice: "insufficient_evidence"; skillId?: string }
+    /** Nothing is due in this topic today (not a safeguard): blocks nothing. */
+    | { advice: "nothing_due" }
+    /** Nothing is needed: everything here is going well (celebrate and stop). */
+    | { advice: "done" }
+    /** The Brain does not lead this topic (v4.3 leads only some topics). */
+    | { advice: "not_led"; hasPractice: boolean }
+  );
 
 /** One activity the planner could recommend. */
 export type Candidate = {
@@ -124,6 +196,11 @@ export type Candidate = {
   inProgress?: boolean;
   /** Recorded test day for test_preparation ("YYYY-MM-DD"). */
   testDay?: string;
+  /** A later Brain's qualifiers, carried unchanged (see BrainQualifiers). */
+  intervention?: InterventionRef;
+  evidence?: EvidenceState;
+  priority?: BrainPriority;
+  provenance?: Provenance;
 };
 
 /** Why a candidate was removed before ranking. Every removal is recorded (auditable). */
@@ -136,8 +213,14 @@ export type Exclusion =
   | "unavailable"
   /** The Brain rests the skill (for example after a grown-up was asked to help). */
   | "resting"
-  /** A stopping safeguard holds (for example done for today). */
+  /** A stopping safeguard holds. */
   | "stopped"
+  /** The Brain blocks this teaching method only (a later Brain). */
+  | "method_restricted"
+  /** The Brain says this activity is not allowed now. */
+  | "restricted"
+  /** The Brain does not know whether it is allowed: withheld, never assumed allowed. */
+  | "eligibility_unknown"
   /** It would restart or replace open work on the same topic (LE2: no automatic restart). */
   | "would_interrupt"
   /** The same activity was already offered: no duplicate launch. */
@@ -185,9 +268,12 @@ export type Pending =
   | "next_topic_after_completion"
   /** No approved order between classroom topics of different subjects. */
   | "between_class_topics_order"
-  /** #51 revision 6.3 (not approved): what happens while and after the Brain rests a skill,
-   * including whether test preparation may run on a resting topic (blocked until decided). */
-  | "b51_policy";
+  /** #51 revision 6.3 (not approved): what happens while and after the Brain rests a skill.
+   * Practice for a test stays withheld on a held topic (approved, 24 December 2026). */
+  | "b51_policy"
+  /** The Brain gave priorities that cannot be compared (different scopes, or only some ranked):
+   * its own list order is kept. */
+  | "brain_priority_not_comparable";
 
 /** The home-screen situation (LE2 section 6). */
 export type Situation =
@@ -205,6 +291,28 @@ export type Situation =
 
 export const PLAN_VERSION = "pln-1" as const;
 
+/** Why the primary was chosen: always an approved rule, so shadow differences are traceable. */
+export type ChosenBy =
+  /** FD-0064: open work is not interrupted (offered, never forced). */
+  | "open_work"
+  /** FD-0064: the class topic leads. */
+  | "class_topic"
+  /** The Brain's own priority (a later Brain, comparable ranks only). */
+  | "brain_priority"
+  /** The Brain's own order. */
+  | "brain_order";
+
+/** Something for adults only (never shown to the child, never the invitation). */
+export type ForAdults = {
+  kind: "qualified_support" | "information";
+  who?: "parent" | "teacher" | "parent_or_teacher";
+  reason: string;
+  topicId: string;
+  subjectCode: string;
+  skillId?: string;
+  brain: string;
+};
+
 export type Plan = {
   /** Bump when the selection rules change (LE2: auditable selection version). */
   version: typeof PLAN_VERSION;
@@ -220,4 +328,15 @@ export type Plan = {
   pending: Pending[];
   /** Whether a test card shows. Never an empty or invented one. */
   showsTestCard: boolean;
+  /** The approved rule that chose the primary (null when there is none). */
+  chosenBy: ChosenBy | null;
+  /**
+   * Where an approved context rule (open work, class topic) was put before an activity the Brain
+   * itself ranked higher. Recorded explicitly, never a silent override of the Brain.
+   */
+  conflicts: { rule: "open_work" | "class_topic"; over: Candidate }[];
+  /** Adult-only recommendations and information from the Brain. */
+  forAdults: ForAdults[];
+  /** Topics or skills where the Brain says it does not know yet. */
+  uncertain: { topicId: string; skillId?: string }[];
 };

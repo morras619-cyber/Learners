@@ -271,3 +271,77 @@ describe("review fixes (assessment and architecture reviews, 24 December 2026)",
     ]);
   });
 });
+
+describe("re-check follow-ups (24 December 2026)", () => {
+  const hold = (skillId?: string): BrainAdvice => ({
+    topicId: "t",
+    subjectCode: "MATH",
+    approved: true,
+    brain: "v4.3",
+    advice: "hold",
+    why: "resting",
+    ...(skillId ? { skillId } : {}),
+  });
+  const test = { topicId: "t", subjectCode: "MATH", day: "2027-03-11", approved: true };
+  const act = (topicId: string, over: Record<string, unknown> = {}): BrainAdvice =>
+    ({
+      topicId,
+      subjectCode: "MATH",
+      approved: true,
+      brain: "v4.3",
+      advice: "activity",
+      kind: "checkup",
+      purpose: "diagnose",
+      ...over,
+    }) as BrainAdvice;
+
+  it("approved: a test date never bypasses a hold, on a skill or on the whole topic", () => {
+    for (const h of [hold("x"), hold()]) {
+      const p = plan(facts([h, act("t")], { assessments: [test] }), "home");
+      expect(p.showsTestCard).toBe(false);
+      expect(p.excluded.map((e) => [e.why, e.candidate.source])).toContainEqual([
+        "resting",
+        "calendar",
+      ]);
+      // A skill hold leaves the topic's other work eligible; a topic hold blocks it too.
+      if (h.advice === "hold" && h.skillId) expect(p.primary).toMatchObject({ kind: "checkup" });
+      else expect(p.primary).toBeNull();
+      expect(p.pending).toContain("b51_policy");
+    }
+  });
+
+  it("approved: a test on another topic is not blocked by a hold elsewhere", () => {
+    const p = plan(facts([hold()], { assessments: [{ ...test, topicId: "other" }] }), "home");
+    expect(p.showsTestCard).toBe(true);
+  });
+
+  it("approved: practice for a test on a held topic runs only when the Brain itself offers it", () => {
+    const p = plan(
+      facts(
+        [
+          hold("x"),
+          act("t", {
+            kind: "test_preparation",
+            purpose: "test_preparation",
+            eligibility: "allowed",
+          }),
+        ],
+        {
+          assessments: [test],
+        },
+      ),
+      "home",
+    );
+    expect(p.showsTestCard).toBe(true);
+    expect(p.primary).toMatchObject({ source: "brain:v4.3", purpose: "test_preparation" });
+  });
+
+  it("a grown-up rest with paused skills records one topic hold and one hold per skill", () => {
+    const p = plan(facts([hold("x"), hold("y"), hold()]), "home");
+    expect(p.excluded.map((e) => [e.why, e.candidate.skillId ?? null])).toEqual([
+      ["resting", "x"],
+      ["resting", "y"],
+      ["resting", null],
+    ]);
+  });
+});

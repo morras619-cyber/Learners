@@ -189,6 +189,9 @@ export async function tutorStepInTopic(
     now,
   });
   if (!d) return { kind: "none" };
+  // For the planner only: the skills resting after grown-up help, read before any early return so
+  // the record is complete. Filling it never changes the step returned below.
+  if (opts.pausedOut) opts.pausedOut.push(...(await grownUpPause(db, learner.id, d, now)));
   if (d.checkups.unfinished) return { kind: "checkup", topicId, resume: true, why: "carry_on" };
 
   const cards = await journeyCards(db, learner, topicId, now);
@@ -208,7 +211,6 @@ export async function tutorStepInTopic(
     return { kind: "checkup", topicId, resume: false, why: "look_back", skillIds: back };
 
   const paused = await grownUpPause(db, learner.id, d, now);
-  opts.pausedOut?.push(...paused);
   const candidates: TutorStep[] = [];
   for (const c of cards) {
     if (c.state === "ready" && !paused.has(c.skillId))

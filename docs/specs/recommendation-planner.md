@@ -75,22 +75,56 @@ medium-high findings. Fixed:
   the fixed milestone check on a journey is `retention_check`.
 - **Skill-level holds.** Skills resting after grown-up help are carried as skill holds, read with
   the tutor's own `grownUpPause`. A skill hold blocks that skill only; a topic hold blocks the
-  whole topic. Limit: v4.3 reports pauses only when it reaches its pause step that day.
+  whole topic. Limit: They are read before any early step, so the record is complete.
 - **No restart.** Open work on a skill also blocks a new topic-level check-up on that topic.
 - **Launch detail.** The Brain's own step is carried untouched (`detail`), so a screen never has
   to ask the tutor a second time.
 - **Test coverage.** The "writes nothing" test covers more tables. The translation test covers
   every step kind.
 
-## Open questions for the founder
+## Founder decisions (24 December 2026)
 
-1. Should test preparation for a recorded test run on a topic the Brain is resting after asking
-   a grown-up to help? It is blocked for now and recorded under `b51_policy`.
-2. Future Brain fields, to decide now and activate later:
-   - a hold reason for "call in a parent or teacher";
-   - the Brain's own "we don't know yet" signal (today `noEvidenceYet` comes from whether any
-     answer exists);
-   - an optional Brain-set rank across topics, with no threshold.
+The founder approved ChatGPT's recommendations on both questions (#38, comment 8035155922).
+
+1. **Exam preparation and holds.** A test date never bypasses a hold. Practice for a recorded test
+   is withheld on any topic the Brain holds, whether the hold is on one skill or the whole topic,
+   because the test covers the whole topic and the Brain has not said it is allowed. Eligible
+   alternatives stay offered. It runs on a held topic only when the Brain itself offers it. The
+   planner never infers permission from urgency. The revised #51 policy, which would separate a
+   failed-method restriction from a whole skill or topic lock, has its place in the contract
+   (`method_restricted`) but is activated only with #51.
+2. **The neutral Brain contract** now has optional, typed room for a later Brain. Absent always
+   means "not said", never allowed, zero or certain. The v4.3 adapter fills none of these fields,
+   because v4.3 cannot establish them.
+
+   | Field                                | Meaning                                              | What the planner does                                                                                                                                              |
+   | ------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | `evidence` / `insufficient_evidence` | the Brain's own "we don't know yet"                  | carries it and lists it in `uncertain`; draws no conclusion                                                                                                        |
+   | `priority` (rank, scope, reason)     | the Brain's own priority                             | orders the Brain's activities only when every one is ranked in one comparable scope; otherwise keeps the Brain's order and records `brain_priority_not_comparable` |
+   | `intervention` (id, version)         | versioned teaching intervention                      | carries it                                                                                                                                                         |
+   | `eligibility`                        | allowed, restricted or unknown                       | restricted and unknown are withheld, never assumed allowed                                                                                                         |
+   | hold `method_restricted`             | one failed method only                               | blocks that method; with no method named it blocks the skill                                                                                                       |
+   | `human_support`                      | a qualified parent or teacher support recommendation | adults only (`forAdults`), never the child's invitation                                                                                                            |
+   | `parent_update`                      | information for the parent                           | adults only, kept separate from support                                                                                                                            |
+   | `provenance` (rule, basis)           | the approved rule and kind of evidence               | carried so shadow differences trace to approved rules; never raw answers or record ids                                                                             |
+
+   Each plan also says which approved rule chose the invitation (`chosenBy`: open work, class topic,
+   Brain priority or Brain order). Where open work or a class topic goes before an activity the
+   Brain ranked higher, that is recorded in `conflicts`, not silently overridden. Launch `detail`
+   stays opaque, and a screen revalidates it on the server before it starts anything.
+
+   No threshold, referral criterion, ranking weight or policy was added. These capabilities are
+   shown working with a synthetic later-Brain adapter in tests (`future-brain.test.ts`). They do
+   not pretend such a Brain exists.
+
+"Nothing due today" (v4.3 `rest: today`) is not a stop. In v4.3 it means journeys are waiting for
+their next day, and v4.3 itself allows practice then (`practice: until`). Within-sitting stopping
+rules stay inside the Brain's sittings. Holds, drafts, unavailable content and eligibility
+restrictions are all still enforced at skill, method or topic level.
+
+One question is still open: a marked class topic leads over a started topic that has no open
+work. This balances FD-0064 behaviour 1 with the day-one rule. Open work is never interrupted and
+never forced.
 
 ## Shadow comparison
 
@@ -104,13 +138,34 @@ It reports agreement, and a test checks that it writes nothing. `surfacesAgree` 
 construction today, because the surfaces share one plan. Agreement across the real screens
 (FD-0064 behaviour 8) still has to be proved when each screen is wired.
 
+## #38 verification scenarios
+
+| Scenario                                                                          | Where                |
+| --------------------------------------------------------------------------------- | -------------------- |
+| rapid progress through a term                                                     | `scenarios.test.ts`  |
+| a school covering earlier-term content                                            | `planner.db.test.ts` |
+| a school covering later-term content                                              | `planner.db.test.ts` |
+| different pacing between subjects                                                 | `planner.db.test.ts` |
+| transitions between terms (selection kept)                                        | `planner.db.test.ts` |
+| returning to automatic                                                            | both                 |
+| learning ahead (within the grade only)                                            | `planner.db.test.ts` |
+| missing prerequisite (within the topic, as #38 scopes it)                         | `scenarios.test.ts`  |
+| several overdue retention checks                                                  | `scenarios.test.ts`  |
+| parent changes the class topic                                                    | `planner.db.test.ts` |
+| child chooses another subject                                                     | both                 |
+| older mastery against newer independent evidence (mastery never changes the plan) | `planner.db.test.ts` |
+| return after a long absence                                                       | `planner.db.test.ts` |
+| drafts off                                                                        | `planner.db.test.ts` |
+| another family refused                                                            | `planner.db.test.ts` |
+| the four surfaces agree (one plan; screens not wired yet)                         | both                 |
+
+All families are made up. Scenarios that are the Brain's own behaviour use synthetic advice,
+because the planner adds no rule to them.
+
 ## Not yet covered
 
-- Every #38 database scenario that needs more than the seeded curriculum offers today (rapid
-  progress through a term, missing prerequisite, older mastery against newer evidence, return
-  after a long absence).
 - The next topic after completion (see `pending`).
-- Wiring to any screen.
+- Wiring to any screen (A-PLN-2 and later).
 - Today's Mission moving to the independent-evidence record (it still reads mastery in
   `missionFacts`).
 - Query count and time for a Grade 7 child with many topics, which must be measured before
