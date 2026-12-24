@@ -1,7 +1,10 @@
 # #51 behaviour specification: rest, intervention choice and calling in a grown-up (A-B51-1)
 
-**Draft, revision 6.2, 24 December 2026. For ChatGPT's independent review and the founder's
-approval.** Revision 6 adds section 0, the founder's direction of 24 December 2026: Wraggies does
+**Draft, revision 6.3, 24 December 2026. For ChatGPT's independent review and the founder's
+approval.** Revision 6.3 (section 0.9) makes the targeted amendments of ChatGPT's review of 6.2
+(#51 comment 8031223811) and resolves the findings of its review of revision 5: method
+identity, review checkpoints instead of deadlines, practice blocks, the rest, parent
+information, and bounded gaps. Where 0.9 differs from 0.1-0.8, 0.9 governs. Revision 6 adds section 0, the founder's direction of 24 December 2026: Wraggies does
 the teaching, and parental help is the exception. Sections 1-6 are revision 5, unchanged except
 where section 0 says it replaces something, and those replacements wait for approval.
 Revision 6.1 fixes the independent review of revision 6 (assessment specialist, AI-checked: FAIL
@@ -50,7 +53,7 @@ numbers are rows of `docs/open-questions.md`.
   - FD-0072 (points 1, 4, 6: genuine witnesses, F7, premature referrals);
   - FD-0073 and FD-0074.
 - Issue #51.
-- The five mandatory release blockers and rows 1-14: `docs/standards/engine-regression-standard.md`.
+- The six mandatory release blockers (five confirmed known defects plus blocker 5's own test) and rows 1-14: `docs/standards/engine-regression-standard.md`.
 - The recorded results per version and tie order: `docs/review/engine-comparison-2026-12-22.md`.
 - The code read for "Today":
   - `src/learning/tutor.ts` (`practiceToday`, `grownUpPause`);
@@ -330,20 +333,20 @@ Each case is a synthetic regression persona, run in every scenario of the standa
 tie orders, drafts off and on. Each must **observe** its behaviour. A case that cannot be
 reached is reported as "not observable", never as a pass.
 
-| #    | Case                                                                 | Observed when                                                                                                                                                                    |
-| ---- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AC1  | A genuinely different approved method helps, with no parent involved | after the second pair, "can do it alone" is reached by the full `verify` standard (5+ fresh answers, 2+ days, 2+ kinds), and no referral or request happens                      |
-| AC2  | An earlier-skill gap is taught, then the main skill is reassessed    | B1's order, then an independent main-skill check                                                                                                                                 |
-| AC3  | A repeated failure leads to reconsideration, not repetition          | a review point is logged with causes, and the next pair is the one G1 chooses from the logged cause (not just any different pair)                                                |
-| AC4  | Success with help leads to less help and a check, not mastery        | a lighter rung, then an independent check; no milestone from supported answers                                                                                                   |
-| AC5  | Unclear evidence leads to investigation                              | "not enough evidence yet" is recorded, more evidence is gathered, and nothing is concluded                                                                                       |
-| AC6  | No method available gives an honest limit                            | "not available" is recorded, there is no teaching session row and no parent claim for the unavailable method, and the update names what is missing                               |
-| AC7  | The child can stop or rest, and use other topics                     | a voluntary stop (G7) mid-sitting keeps the answers given, changes no levels, evidence, XP or notes, and other topics are offered                                                |
-| AC8  | Human help is still requested when it is needed                      | an R1 or R3 persona is referred in every scenario                                                                                                                                |
-| AC8b | Untried methods never postpone help for ever                         | a persona with several untried pairs and no independent progress is referred by route (ii) by the end of the window counted from its first cycle on the skill, in every scenario |
-| AC8c | A child who stops coming back is not referred                        | a persona that reaches the six-week cap gets "insufficient recent evidence" and no referral or request                                                                           |
-| AC9  | No false reassurance                                                 | "Nothing for you to do" never appears while R1, R2, R3, (ii) or (iii) holds                                                                                                      |
-| AC10 | The child takes part                                                 | every guided step in the personas' sittings has a child action (G8)                                                                                                              |
+| #    | Case                                                                 | Observed when                                                                                                                                               |
+| ---- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC1  | A genuinely different approved method helps, with no parent involved | after the second pair, "can do it alone" is reached by the full `verify` standard (5+ fresh answers, 2+ days, 2+ kinds), and no referral or request happens |
+| AC2  | An earlier-skill gap is taught, then the main skill is reassessed    | B1's order, then an independent main-skill check                                                                                                            |
+| AC3  | A repeated failure leads to reconsideration, not repetition          | a review point is logged with causes, and the next pair is the one G1 chooses from the logged cause (not just any different pair)                           |
+| AC4  | Success with help leads to less help and a check, not mastery        | a lighter rung, then an independent check; no milestone from supported answers                                                                              |
+| AC5  | Unclear evidence leads to investigation                              | "not enough evidence yet" is recorded, more evidence is gathered, and nothing is concluded                                                                  |
+| AC6  | No method available gives an honest limit                            | "not available" is recorded, there is no teaching session row and no parent claim for the unavailable method, and the update names what is missing          |
+| AC7  | The child can stop or rest, and use other topics                     | a voluntary stop (G7) mid-sitting keeps the answers given, changes no levels, evidence, XP or notes, and other topics are offered                           |
+| AC8  | Human help is still requested when it is needed                      | outcome (c) or (d) of the review leads to a request (amended by 0.9.10, review X2)                                                                          |
+| AC8b | Untried methods never postpone help for ever                         | at window end the checkpoint review is logged; no request while the label says an appropriate intervention remains (amended by 0.9.10, review X2)           |
+| AC8c | A child who stops coming back is not referred                        | a persona that reaches the six-week cap gets "insufficient recent evidence" and no referral or request                                                      |
+| AC9  | No false reassurance                                                 | "Nothing for you to do" never appears while R1, R2, R3, (ii) or (iii) holds                                                                                 |
+| AC10 | The child takes part                                                 | every guided step in the personas' sittings has a child action (G8)                                                                                         |
 
 **Measures reported together:**
 
@@ -402,6 +405,390 @@ blocking issues and 3 should-fix issues. Revision 6.2 fixes all of them:
 - **S1:** section 0.8 is updated.
 - **S2:** no free text.
 - **S3:** rows 1 and 2 stay inactive until spec Q20.
+
+### 0.9 Revision 6.3: targeted amendments (ChatGPT, #51 comment 8031223811)
+
+**Sources:**
+
+- ChatGPT's focused review of revision 6.2 (#51 comment 8031223811).
+- ChatGPT's review of revision 5 (#51 comment 8025093551), whose findings 0.9.7 resolves.
+- The founder's message of 24 December 2026: "our priority is helping children overcome their
+  difficulties independently, not automatically referring them to their parents after
+  predetermined deadlines."
+- The founder's approval of open questions 323 and 324, as ChatGPT recommended (24 December 2026).
+
+**Status.**
+
+- This is a targeted revision, not a restart.
+- Where 0.9 differs from sections 0.1-0.8, 0.9 governs. Sections 1-6 (revision 5) stand except
+  where 0.9 names them.
+- Nothing is built, and no rule changes, until the founder approves the decisions in 0.9.8.
+- All six confirmed #51 release blockers stay in force until their approved replacements are
+  built and verified. That includes blocker 6, the 14-day rest, and its failing evidence.
+- v4.3 stays the default. v4.4 and v4.5 stay inactive.
+- The MTL/Brain evidence authority, `independence.ts`, `verify`, the 7- and 21-day memory
+  checks, marking and mastery are unchanged.
+- **No new number is set anywhere in 0.9.**
+
+#### 0.9.1 What counts as "a different method" (replaces 0.1 point 4 and the (basis, focus) pair)
+
+Revision 5 and 6 used the (basis, focus) pair as the method. ChatGPT found it inadequate both
+ways:
+
+- a genuinely different strategy can address the same mix-up;
+- a new label or picture with the same strategy is not a new method.
+
+**Proposed identity.** An intervention is identified by its **approved instructional strategy
+and that strategy's version**, as recorded in a versioned register of approved strategies.
+
+- Each approved lesson, explanation or scene names its strategy and version.
+- A new picture, a new diagnosis label or a new journey id with the same strategy and version
+  is **the same intervention**.
+- A change counts as a different intervention only when the register records it as an approved
+  substantive adaptation, for example smaller steps or a different representation. Each such
+  entry is reviewed before use.
+
+**The failed episode.** An unsuccessful episode is recorded as: the intervention (strategy and
+version), the target (skill and focus), the dates, the evidence ids, and whether it was
+**actually delivered**.
+
+- Delivered means a teaching session row whose steps the child really did. Steps the child only
+  saw, or did not reach, do not count.
+- An episode the child stopped before delivery is "not delivered". It is never "failed".
+- A delivered episode is **failed** when its teaching cycle ends with no progress by the
+  existing `RULES.change` measure on independent answers (review S1). One answer never makes an
+  episode failed.
+- A version change that is not recorded as a substantive adaptation is the same intervention
+  (review N5).
+
+**Rules:**
+
+1. **No automatic retry** of an intervention that failed for this target, while that difficulty
+   is open. The difficulty stays open until independent progress on it is confirmed by
+   `RULES.verify`. **Closing a journey never ends the protection**: a journey closed at a
+   referral, at window end or for any other recorded reason, and the same history under a new
+   journey id, keep the failed intervention ineligible (review X1).
+2. **Evidence-supported adaptation is allowed.** A substantively adapted version (see above)
+   may follow, when the investigation (0.3) records a cause that the adaptation addresses.
+3. **Later recurrence is allowed.** The same strategy may be used again:
+   - in a later, genuinely new episode, after independent progress was confirmed and the
+     difficulty came back (the ordinary recurrence policy, unchanged); or
+   - for a different target.
+     This replaces revision 5's permanent pair ban, which ChatGPT said not to adopt.
+4. **Revision 5's controls stay**:
+   - journeys still open at a referral close with a recorded reason (this does not lift rule 1);
+   - actual delivery and an independent reassessment before any claim of progress;
+   - every server route that starts a sitting checks the rule;
+   - concurrent starts, and the more-than-40-sessions case.
+
+**Gap G1a (new): the strategy register.**
+
+- It does not exist yet.
+- For the first vertical slice (0.9.6), it lists only the approved Grade 6 fractions content
+  that exists today: explanations A and B, the "another way" scene, and the earlier-skill
+  look-back. Each entry has a strategy id and version 1.
+- Everything else is "not available". It is never invented.
+
+#### 0.9.2 Review checkpoints, not deadlines (amends 0.2 row 5, 0.5 and spec Q21)
+
+R1, R3 (day 12), the window end (route ii) and question 107 (route iii) **remain mandatory**. They
+become **review and awareness checkpoints. They are not unconditional referral criteria.**
+Nothing automatically sends the problem to a parent because a date arrived.
+
+**At each checkpoint, and before any request, a bounded review records:**
+
+1. the interventions actually delivered, with evidence ids;
+2. the child's independent evidence since the first guided session (the existing measures);
+3. the child's own choices: stops, declines and voluntary breaks;
+4. whether an appropriate approved intervention genuinely remains. Under 0.9.1 that means one
+   that has not failed for this target, that fits the recorded cause, and that is available
+   with drafts off;
+5. whether qualified human help is needed. Only R2's approved list can say so, and R2 stays
+   inactive (spec Q18).
+
+**The review has four outcomes:**
+
+| Outcome               | When                                                                                                                                 | What happens                                                                                                                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| (a) Continue          | an appropriate intervention remains, or the child is improving by `RULES.change` on independent answers (partial improvement counts) | Wraggies teaches on with it. The parent gets an awareness update (0.9.5). There is no request.                                                                                                                                                               |
+| (b) Gather evidence   | the evidence is too thin to decide (existing sufficiency rules)                                                                      | more evidence, no conclusion; "we don't know yet" in the update. There is no request.                                                                                                                                                                        |
+| (c) Honest limitation | no appropriate approved intervention remains, and independent progress has not come                                                  | The update says so truthfully. It suggests **one specific qualified-support step**, for example "a short chat with the teacher about adding fractions". It is never a teaching task for the parent. The child's other learning and voluntary practice go on. |
+| (d) Urgent human help | R2's approved list, once it exists                                                                                                   | never delayed by any checkpoint, window or count                                                                                                                                                                                                             |
+
+- A formal request happens only on outcome (d), or on (c) once the founder decides under D2 that
+  (c) counts as a referral (review S9). Until then (c) is a truthful limitation with one
+  qualified-support suggestion, kept apart from a formal referral.
+- **When the child is improving but no approved intervention remains** (review X3): outcome
+  (a), by continued practice and later checks, with the same awareness update. It becomes (c)
+  at the next checkpoint where `RULES.change` no longer shows improvement. So each labelled
+  scenario has exactly one correct outcome.
+- **Not all methods need to be tried.** The review decides "appropriate remains" from the cause
+  and the evidence, not by counting.
+- The window and the six-week cap are unchanged:
+  - spec Q21 still decides how the window is counted (from the first cycle on the skill is
+    recommended), so that it stays a checkpoint that an untried method cannot postpone;
+  - the six-week cap stays "insufficient recent evidence". It is never a request.
+
+**Question 107, amended wording (for founder approval).**
+
+- Today (rules.ts, `forgottenTwice: "revise"`; founder decision of 10 December 2026): "when a
+  child forgets a concept twice, revise and re-teach first, check alone again, and suggest a
+  parent only if the child still cannot do it after that revision and support."
+- Proposed: "When a child forgets a concept twice, revise and re-teach first, then check alone.
+  If it is still not remembered, that is a review checkpoint (0.9.2). Wraggies continues with any
+  appropriate retention support not yet delivered. It makes a request only on an honest
+  limitation (outcome c)."
+- Referral eligibility under question 107 changes only with this approval.
+
+**This needs an explicit founder decision (0.9.8, D2).** It replaces fixed referral rules. Until
+it is approved, built and verified, today's routes and their tests stand.
+
+**Measures (replaces 0.7's two referral measures).**
+
+- Unnecessary and missed referrals are scored against **independently labelled scenarios**.
+  - The labels are written from each persona's definition, before any engine run, by an author
+    who is not the implementer.
+  - Each label says whether, at each checkpoint, an appropriate intervention remained, whether
+    the child was improving, and whether human help was needed.
+- They are scored across all routes: journey, practice, lesson, and web and mobile.
+- The scenarios must include:
+  - a method started late in the window;
+  - no appropriate method;
+  - partial improvement;
+  - withdrawal: the child stops coming, or declines.
+- An **unnecessary referral** is a request where the label says an appropriate intervention
+  remained, or the child was improving (including improving with none left, by the rule above).
+- A **missed referral** is no honest limitation or request where the label says none remained,
+  or human help was needed.
+- The six-week cap is never a missed referral.
+- A lower referral rate on its own is never success.
+
+#### 0.9.3 Practice blocks (amends 0.2 rows 1 and 2)
+
+Three questions stay the size of one block. A block is "productive" only by **purpose-specific,
+observable** evidence from the block itself:
+
+- guided performance (right at the first try, or right after the lightest help);
+- support that decreases across the block;
+- participation (answers given, not skipped);
+- repeated errors (the same mix-up shown again after help);
+- a voluntary stop.
+
+**Decision cases.** These are defined and tested before multi-block practice is enabled. Founder
+decision D4. They use no new numbers.
+
+| Case               | Observable in the block                                                              | Next                                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P-a productive     | every question answered; the help needed did not rise; no repeated mix-up after help | another block is offered, at the child's choice                                                                                                                         |
+| P-b same error     | the same mix-up shown again after help                                               | **that method on that target stops for the day only**. It records no failed episode (0.9.1). A different appropriate intervention, another skill or a break is offered. |
+| P-c nothing right  | no right answer                                                                      | B2, unchanged: no further block on that skill until B2's condition is met. Other skills stay open.                                                                      |
+| P-d voluntary stop | the child stops                                                                      | the **sitting ends**, respected. Other topics stay offered the same day. Nothing is inferred from it (G7).                                                              |
+| P-e unclear        | anything else                                                                        | no more of the same; more help, or another topic                                                                                                                        |
+
+- **Revision 6.2's interim rule is withdrawn.** That rule was "an unproductive block ends
+  practice for the rest of the day, on every skill". A same-method or same-target stop (P-b,
+  P-c) is now distinct from a child-wide voluntary break (P-d).
+- There is no new global cap.
+- Until the cases are approved and tested, rows 1 and 2 stay inactive, and one practice a day
+  (row 7) stands.
+
+#### 0.9.4 The rest (amends 0.2 row 3 and 0.2a; records open question 323)
+
+**Proposed:** replace the whole-skill lock with two protections:
+
+1. **Failed-intervention protection.** The intervention that failed for this target is not used
+   again while the difficulty is open (0.9.1 rule 1).
+   - The key is child + skill + focus + strategy and version, **never a journey id**. So a new
+     journey id, or a parallel journey, cannot get round it.
+   - It holds on every route.
+2. **Child-chosen, low-pressure re-entry.**
+   - The optional reassessment is available from the referral, at the child's choice, and never
+     pushed (B5 point 4, as amended in 0.2a).
+   - A different appropriate intervention may follow the review (0.9.2 outcome a).
+
+**If the founder keeps 14 days** (option B in D3), it is labelled an **interim method cooldown**:
+
+- it applies to the failed intervention on that target, with the same key, so no new-id or
+  parallel-journey loophole;
+- other interventions, other skills and the voluntary reassessment stay open.
+
+**Memory checks during any rest (open question 323, approved 24 December 2026).**
+
+- An independent memory check that falls due stays **voluntarily available** when it is valid:
+  no scene, no pressure, no help or feedback (the existing rule).
+- If the child declines or does not come, the existing windows, catch-up and "insufficient
+  recent evidence" rules apply.
+- Nothing is fabricated, and nothing is penalised.
+- Today a due check runs before the rest is read (tutor.ts). That stays, and it is offered, not
+  pushed.
+
+**Blocker 6** (practice on the skill during the rest) stays a blocker until the approved
+replacement is built and verified.
+
+- Under option A its witness changes to two parts:
+  - no sitting of any kind uses the failed intervention on that target, on any route;
+  - no journey that was open at the referral resumes.
+- The witness changes only with the founder's approval of D3, as the guard requires.
+
+#### 0.9.5 Parent information (amends 0.5)
+
+The update keeps its items 1-4, with these amendments:
+
+- **Delivered and intended are kept apart.**
+  - "What Wraggies did" lists only delivered interventions (0.9.1).
+  - "What Wraggies will try next" is labelled as intended.
+- **"Nothing for you to do" is not used as a default.**
+  - When the evidence is uncertain, the update says "we don't know yet" and what Wraggies will
+    do.
+  - When a decision needs the parent, the update says so plainly.
+  - This prevents false reassurance (AC9).
+- **Consent is respected.** No update is made for a child whose consent was withdrawn (the
+  existing consent rules).
+- **Early awareness is distinct from a formal request.** An update showing the difficulty is
+  awareness only. A request comes only on 0.9.2 outcome (c) or (d).
+- **Safeguarding.**
+  - An urgent safeguarding need never waits for a checkpoint.
+  - Wraggies does no wellbeing profiling and no medical or learning-difficulty diagnosis, and
+    never infers a diagnosis from language or speed (review N4).
+- **R2 stays inactive.** Until spec Q18 is answered, outcome (c) is the explicit honest
+  limitation path.
+- **Language and representation probes (G3)** need approved content and a privacy review before
+  any use.
+- Hypotheses are never shown to a parent (unchanged, 0.3).
+
+**Tests:**
+
+- observable child actions in every guided step (G8);
+- approved alternative content with drafts off;
+- end-to-end web and mobile routes;
+- parent-claim tests: no claim of a delivered intervention that was not delivered; never
+  "mastered" (standards section 5); never a whole-skill claim while relevant contrary evidence
+  remains;
+- a **non-vacuous drafts-off witness** for each case.
+
+#### 0.9.6 Gaps G1-G8 as bounded work, and the first vertical slice
+
+Content authoring is not a prerequisite for the first slice. Content gaps are reported per skill
+as "not available".
+
+| Gap                                   | Bounded assignment                                                                                 | In slice 1?        |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------ |
+| G1a strategy register                 | existing approved Grade 6 fractions content only (0.9.1)                                           | yes                |
+| G1 next-intervention choice           | pure function: (causes, failed episodes, register) gives an intervention or "not available"        | yes                |
+| G2 alternative content                | tracked per skill as "not available"; authored later through the content gates                     | no (reported only) |
+| G3 language and representation probes | waits for spec Q17, approved content and a privacy review                                          | no                 |
+| G4 practice blocks                    | waits for the decision cases (0.9.3, D4)                                                           | no                 |
+| G5 parent update                      | fields and EN wording first (parent screens are English); review by language and parent-experience | yes                |
+| G6 failed-intervention protection     | the key in 0.9.4, on every route                                                                   | yes                |
+| G7 voluntary stop                     | the existing stop, with no side effects                                                            | yes                |
+| G8 participation                      | measured in the slice personas                                                                     | yes (measured)     |
+
+- Slice 1 covers the Grade 6 fractions regression personas, with the checkpoint review (0.9.2)
+  behind the off switch (spec Q19).
+- The work order follows 0.8:
+  - A-B51-2: failing tests;
+  - A-B51-3: build;
+  - A-B51-4: verification across versions;
+  - A-B51-5: the activation decision.
+
+#### 0.9.7 Revision 5 findings (ChatGPT, comment 8025093551): how each is resolved
+
+| Finding                                 | Resolution                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| B1 precedence (with B1b and B6)         | When a likely mix-up and a supported earlier-skill gap both exist, **B1 comes first**. It is satisfied only by: earlier-skill teaching actually delivered, an independent check on the earlier skill, and a meaningful reassessment of the main skill alone. A checkbox, or a single guessed or assisted answer, is not enough. An unavailable earlier lesson or item kind is **logged as "not available"**, with no teaching recorded and no credit given. That fixes B6's contradiction. Persistent inability on the earlier skill goes to a checkpoint review (0.9.2), not to forced repetition or an early referral. FD-0073.5 (Ayo's check-up evidence) is kept.                                                                  |
+| B2-B4 persistence                       | A-B51-2 adds tests for: more than 40 later unrelated sessions; identical timestamps; completed and unfinished sittings; retries and concurrent starts; every route (practice, home page, planner, extra practice, server start), not only a hidden card; a restart of the process; the 14-day boundary just before, at and after the end (today `grownUpPause` uses elapsed time, not calendar days: spec Q8 must document which, with no change to memory rules); and a parallel journey.                                                                                                                                                                                                                                             |
+| B5 identity, episodes, closure          | 0.9.1. The closing reason keeps the history. It never says "completed", "mastered" or "stopped early" falsely. There is no stale resume. Retries are idempotent.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| B5 Q3, verify                           | A reassessment counts only when it is fresh, eligible, independent target-skill evidence under the existing contract, never because of its session name. "Insufficient" and "not available" are distinct from "still not shown". A single wrong answer never starts a new intervention. `RULES.some` is evidence sufficiency, not mastery.                                                                                                                                                                                                                                                                                                                                                                                             |
+| B8, B9 (fresh discriminating evidence)  | A fully right sitting, even a supported one, is a reason to **reassess before** any automatic referral. It is never independence. A historical "likely" is not current evidence, and the absence of a code is not resolution. Before Wraggies repeats teaching on a diagnosis, or refers on it, it needs **current corroboration from fresh discriminating independent questions** (questions that could show the mix-up). Contradictory evidence, or no opportunity to see it, leads to uncertainty and reconsideration (outcome b). spec Q13's criterion is evaluated on pre-registered cases first (positive, negative, ambiguous, no opportunity, other error, guess or help), with no new threshold. `grown_out_of` is unchanged. |
+| B10 reproducible tests                  | Done in open question 316: deterministic setup (ids, random numbers and the clock restart), 3 fixed seeds × 2 tie orders, narrow exceptions, and the corrected 3b and memory checks (0.9.9). Two fixed orders do not prove complete stability; this is stated in the standard.                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| P6 required kind absent                 | No journey that cannot progress is offered. It is logged "not available". Witness, negative and positive control, drafts off.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| P7 unapproved step-back explanation     | Never shown with drafts off. Witness and controls.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| P8 retired question in an open help try | Refused or reselected, with no credit. Witness and controls.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| P9 lesson replay without actual reading | Not counted as delivered. The normal-path control is kept.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+- No "not observable" case is ever a pass. A missing capability is reported apart from a test
+  defect, and stays a gate.
+- Existing tests stay. Row 9 is replaced only on the founder's explicit approval, after showing
+  that the old test fails and the new one means exactly the agreed behaviour. Its negative
+  sabotage cases are:
+  - the same failed episode;
+  - a new label with the same method;
+  - an early restart;
+  - an automatic restart;
+  - an invalid reassessment;
+  - an unannounced second referral.
+    Its positive cases are a voluntary reassessment and a genuinely different method.
+
+#### 0.9.8 Founder decisions requested
+
+| #   | Decision                                                                                     | Options                                                                                                                                                                                  | Recommendation |
+| --- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| D1  | What counts as a different method (0.9.1)                                                    | (A) a versioned approved strategy, plus the failed-episode rule; (B) keep the (basis, focus) pair                                                                                        | A              |
+| D2  | Fixed referral routes become review checkpoints (0.9.2), with question 107's amended wording | (A) checkpoints with outcomes (a)-(d); a request only on (c) or (d); (B) keep today's routes                                                                                             | A              |
+| D3  | The rest (0.9.4)                                                                             | (A) failed-intervention protection and child-chosen re-entry, with no whole-skill lock; (B) keep 14 days as an interim method cooldown on the failed intervention; (C) keep today's rule | A              |
+| D4  | Practice decision cases (0.9.3)                                                              | approve the table, or amend it                                                                                                                                                           | approve        |
+| D5  | Parent update principles (0.9.5)                                                             | approve, or amend                                                                                                                                                                        | approve        |
+| D6  | spec Q21, the window count                                                                   | from the first cycle on the skill, or restarted per method                                                                                                                               | first cycle    |
+
+Already decided (24 December 2026):
+
+- **Open question 323:** a due memory check stays voluntarily available during any rest.
+- **Open question 324:** misconception-specific improvement is allowed with sufficient evidence.
+  It never becomes whole-skill independence, and never a parent "mastered" claim while relevant
+  contrary evidence remains. This is not a blanket exception to other #51 safeguards.
+
+#### 0.9.9 The two disputed regression tests: corrected and verified
+
+- ChatGPT confirmed both original assertions overreached the approved rules (comment
+  8031223811), and the founder accepted the corrections.
+- They are replaced by corrected integrated assertions (`corrected-checks.ts`, with 39 control
+  cases). These run in the CI gate in all six scenarios, and their two unconfirmed exceptions
+  are removed from the known-defect list.
+- Verified locally on 24 December 2026: the gate and its guard passed 122 of 122, and the
+  known-defect file still fails exactly its 5 confirmed defects (21 of 21 cases). Open question
+  316 is recorded as resolved. GitHub CI on the pushed commit and PR #65's gates still apply.
+- The history stays in git and on #51.
+- **FD-0067 3b.** The global last part is kept. The scenario and witness checks are kept.
+  - Lerato-B's FR6-ADDSUB claim for the mix-up she cleared now has to meet the approved verify
+    standard: linked, fresh, unhelped "check" answers on FR6-ADDSUB, at least 5 items, 2 days
+    and 2 forms, a story question, no answer showing the mix-up, at least one question that
+    could show it, and no contradicting answer alone during the evidence.
+  - The mix-up she still shows can never be claimed.
+  - The skill's level never rises while another mix-up is still shown alone.
+  - The parent's wording names the mix-up, never the whole skill.
+- **Memory checks.** The approved schedule is checked episode by episode: the first due and
+  second due days, no early check, a second check only after a passed first, a new schedule
+  after a new milestone, catch-ups never counted as memory, and no scenes.
+  - It is non-vacuous: on-time first and second checks are examined in every scenario.
+- **The six confirmed blockers are unchanged.**
+
+#### 0.9.10 Independent review of revision 6.3 (AI-checked, 24 December 2026)
+
+A read-only assessment reviewer checked 0.9 against both ChatGPT reviews. Its verdict was
+**fail**, with 3 blocking findings. Those are now fixed in the text above. Every other finding
+ends as a fix, a test, a teacher-review line or an open question.
+
+| Finding                                          | Outcome                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| X1 a closed journey re-allowed the failed method | Fixed in 0.9.1 rule 1. Test (A-B51-2): v4.4 Marike. Explanation A fails, she is referred, the journey closes, and she returns after 14 days. No sitting uses A v1 on that target. The same holds under a new journey id.                                                                                          |
+| X2 AC8 and AC8b were deadline referrals          | Fixed in 0.7. Test: a persona with 2 untried approved strategies reaches window end. Expected: a logged review, outcome (a), an awareness update, no request.                                                                                                                                                     |
+| X3 partial improvement with nothing left         | Fixed by the precedence rule in 0.9.2. Test: a labelled persona improving by `RULES.change`, with every strategy delivered, gets exactly one outcome, scored correct.                                                                                                                                             |
+| S1 "failed" undefined                            | Fixed in 0.9.1. Test: flat independent answers after delivery are recorded as failed; stopping before delivery is recorded as not delivered.                                                                                                                                                                      |
+| S2 P-a excluded the all-right child              | Fixed in 0.9.3. Test: 3 of 3 right first time gives P-a.                                                                                                                                                                                                                                                          |
+| S3 P-b on one answer; P-d scope                  | Fixed in 0.9.3. Tests: after P-b, a later-day sitting with the same strategy is allowed and no failed episode is logged; after P-d, other topics are still offered that day.                                                                                                                                      |
+| S4 urgent help waited a day under B7             | Outcome (d) is exempt from B7's earlier-day update. Open question under spec Q18. R2 is inactive, so there is no test until R2 exists.                                                                                                                                                                            |
+| S5 the parent-facing Q107 reason                 | Added to D2: the "regular revision with a parent" reasons in policy.ts change together with the rule. Test: under D2, no parent note contains "revision with a parent".                                                                                                                                           |
+| S6 extra practice and the strategy key           | Extra practice on the target is not the failed intervention. It stays voluntarily available (blocker 6, open question 323). The witness checks the strategy id of every teaching sitting. Test: Lerato-B, seed 20270301: extra practice on FR6-ADDSUB is allowed during protection, and strategy A v1 is refused. |
+| S7 "mastered"                                    | Fixed in 0.9.5.                                                                                                                                                                                                                                                                                                   |
+| S8 G1a listed a check-up as a strategy           | The register lists the earlier-skill lesson, not the look-back check. Teacher-review line: are explanations A and B and the FR6-ADDSUB scene approved, with drafts off?                                                                                                                                           |
+| S9 the limitation merged with the request        | Fixed in 0.9.2: (c) is not a formal referral until D2 is decided. Whether (c) starts B4, B7 and blocker 6 is part of D2.                                                                                                                                                                                          |
+| S10 new per-child records                        | Before any migration, G1a and G6 add the failed-episode and register fields to `docs/data-inventory.md`, with export, delete and a privacy review.                                                                                                                                                                |
+| S11 section 1 contradicts D2                     | Once D2 is approved, 0.9 overrides section 1's line that the formal referral's existing trigger does not change.                                                                                                                                                                                                  |
+| S13 spec Q18's examples                          | Q18 is to be reworded as "a need named by an adult or on the approved list, never inferred by the app". Open question (lawyer).                                                                                                                                                                                   |
+| N1, N2, N4, N5                                   | Fixed (the cited approvals, six blockers, no diagnosis from language or speed, version changes).                                                                                                                                                                                                                  |
+| N3 R1 is a proposed rule                         | "R1" in 0.9.2 means the proposed R1 route.                                                                                                                                                                                                                                                                        |
+| N6 parent wording names the mix-up               | Teacher-review line: confirm the FR6 mix-up wording is approved.                                                                                                                                                                                                                                                  |
+| Revision 5 items still partly covered            | Carried as the A-B51-2 test list, not restarted as research: the B2-B4 lift tests, B5's reassessment before a different intervention and no unlimited alternation, B5 Q3 offer details, B8/B9/B11 fields, the B10 "Today" tables, research Q6, Q8 and Q10.                                                        |
 
 ## 1. What does not change
 
