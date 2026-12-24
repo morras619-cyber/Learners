@@ -41,7 +41,8 @@ export type HomeMessages = {
   >;
   /** The button when there is no invitation: it opens Learn & Practise. */
   choose: string;
-  /** The card that keeps Today's adventure reachable (parent's choice, unchanged). */
+  /** Not shown now (founder decision 5: one invitation). Kept until the founder decides how a
+   *  parent-requested daily mission is reached on this home (open question in the spec). */
   todaysAdventure: string;
 };
 

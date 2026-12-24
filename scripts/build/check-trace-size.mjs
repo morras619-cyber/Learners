@@ -66,11 +66,13 @@ for (const [where, spec] of [
   ["committed", `HEAD:${PAYLOAD}`],
   ["staged", `:${PAYLOAD}`],
 ]) {
-  const blob = execFileSync("git", ["show", spec], { encoding: "utf8" }).trim();
+  // Size first, so a large wrong copy fails with this message rather than overflowing a buffer.
+  const size = Number(execFileSync("git", ["cat-file", "-s", spec], { encoding: "utf8" }).trim());
+  const blob = size <= 64 ? execFileSync("git", ["show", spec], { encoding: "utf8" }).trim() : "";
   if (blob !== PAYLOAD_STUB)
     problems.push(
-      `${PAYLOAD}: the ${where} copy is not the placeholder ${PAYLOAD_STUB} (${blob.length} bytes). ` +
-        `Restore it with: git checkout HEAD -- ${PAYLOAD}`,
+      `${PAYLOAD}: the ${where} copy is not the placeholder ${PAYLOAD_STUB} (${size} bytes). ` +
+        `Write ${PAYLOAD_STUB} into it, then git add it (and amend the commit if it was committed).`,
     );
 }
 

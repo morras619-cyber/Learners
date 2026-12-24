@@ -214,11 +214,33 @@
 .mission b span {
   position: relative;
 }
-/* A-PLN-2 (INTELLIGENT_HOME only): the invitation and "something else", side by side. */
+/* A-PLN-2 (INTELLIGENT_HOME only): the invitation and "something else", side by side.
+   The words use more of the board so two 48px buttons and the title fit even on a short
+   landscape phone (568x320), where the board is only about 72px tall. */
+.invite > div {
+  inset: 5% 5% 5% 31%;
+}
+.invite > div.roomy {
+  inset: 10% 8% 14% 31%;
+}
+/* A long topic line shows at most two lines here (the full words stay for screen readers and
+   on the topic page), so it cannot push the buttons off the board on a 320px-wide phone. */
+.invite > div > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* One line for the title, cut with an ellipsis rather than spilling off the board. */
+.invite strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .choices {
   display: flex;
   gap: 4%;
-  height: 40%;
+  flex: none;
+  min-height: 48px;
   margin: 0;
 }
 .choices > a {

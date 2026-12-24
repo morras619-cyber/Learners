@@ -294,7 +294,7 @@ export function Horizon({
           {le2 ? (
             // A-PLN-2: the same wooden board, with two choices side by side: the invitation and
             // an equally clear "something else" that only moves to the six destinations.
-            <div className={`${css.mission} ${css.invite}`} style={g.mission}>
+            <div className={`${css.mission} ${css.invite}`} style={g.mission} data-board>
               <Image
                 loading="eager"
                 alt=""
@@ -303,15 +303,13 @@ export function Horizon({
                 fill
               />
               <div
-                className={short ? css.short : undefined}
-                style={{
-                  fontSize: short
-                    ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
-                    : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
-                }}
+                className={short ? css.short : g.mission.height >= ROOMY ? css.roomy : undefined}
+                style={{ fontSize: boardFont(g.mission, short) }}
               >
                 <strong>{title}</strong>
-                <span>{mission}</span>
+                {/* Only as many lines of the topic as fit above the 48px buttons; the full words
+                    stay for screen readers (and the topic page shows the whole name). */}
+                <span style={{ WebkitLineClamp: boardLines(g.mission, short) }}>{mission}</span>
                 <p className={css.choices} data-board-choices>
                   <a href={target} className={css.go} onClick={toDestinations(target)}>
                     <Image alt="" src={gold} sizes="60vw" fill />
@@ -388,6 +386,7 @@ export function Horizon({
           <Link
             prefetch={false}
             href="/kids/calendar"
+            data-board-calendar
             className={css.calendar}
             style={{
               ...g.calendar,
@@ -453,4 +452,22 @@ export function Horizon({
       )}
     </section>
   );
+}
+
+/** The words' size on the wooden board (the same rule as the existing board). */
+function boardFont(box: { width: number; height: number }, short: boolean) {
+  return short
+    ? Math.max(12, Math.min(box.height * 0.17, box.width * 0.06))
+    : Math.max(14, Math.min(box.height * 0.14, box.width * 0.044));
+}
+
+/** A-PLN-2: a board at least this tall keeps its words clear of the wooden frame (.roomy). */
+const ROOMY = 150;
+
+/** A-PLN-2: how many lines of the topic fit between the one-line title and the 48px buttons. */
+function boardLines(box: { width: number; height: number }, short: boolean) {
+  const font = boardFont(box, short);
+  const inside = box.height >= ROOMY ? 0.76 : 0.9; // the CSS insets: .roomy, or 5% top and bottom
+  const words = box.height * inside - font * 1.2 - 48 - 4;
+  return Math.max(1, Math.min(2, Math.floor(words / (Math.max(14, font * 0.8) * 1.1))));
 }

@@ -28,8 +28,9 @@ and animation come later. There are no new illustrations, games or edits to prot
 4. **When there is nothing to suggest** (first visit, all done, a rest, a holiday, or the
    planner is unavailable), the board says so plainly and offers the six destinations. It never
    shows a pretend action.
-5. **Direct choices stay.** The subject list, the class-topic hero list, the calendar strip and
-   the study-plan card are all still on the page.
+5. **Direct choices stay.** The subject list, the class topics and next steps (as lists; the
+   big "carry on" card is not shown, because the board gives the one invitation), the calendar
+   reminders and the study-plan card are still on the page.
 6. **No XP line and no clubhouse tile** (legacy retirement, founder roadmap approval on #60,
    24 December 2026). The clubhouse page itself still exists and nothing was deleted.
 
@@ -50,15 +51,19 @@ The rest of the page is still built.
 An unready destination is a button with an honest notice, never a dead link (CAR1). Nothing that
 works today was removed:
 
-- **Clubhouse** (`/kids/dress-up`): the page is kept and reachable. The new home simply has no
-  tile for it (retirement item; My Progress replaces it once My Progress really works).
+- **Clubhouse** (`/kids/dress-up`): the page still exists, but the new home has no tile for it.
+  A child can still open it from the end of a practice session and from the mission page. The
+  founder has since decided to retire dress-up (24 December 2026, `docs/design/visual-direction.md`);
+  that removal is a later stage, not part of A-PLN-2.
 - **Today's adventure** (the old daily mission). Founder decision 5 (24 December 2026, #38
   comment 8037029768): with the switch on there is **one** invitation, the board's. There is no
   second "Today's adventure" card. The parent's daily-mission setting still governs: with
   missions **off**, the board shows the plain choice ("Choose") and no suggestion, so the
   parent's opt-out is never silently overridden. With missions on, the board shows the planner's
   invitation, or the plain choice when nothing fits. The mission page itself (`/kids/mission`),
-  its history and the parent's mission page are kept. The old mission logic stays until its
+  its history and the parent's mission page are kept, but with the switch on **the home has no
+  link to the mission page**: a child reaches it only from the end of a practice session that
+  belongs to a mission. Whether it needs another way in is an open item below. The old mission logic stays until its
   successor is verified (retirement item; it is not retired here).
 - **Hero list**: with the switch on, the board's invitation replaces the old "next step" hero,
   so the "more next steps" list shows every step instead of skipping the first.
@@ -128,6 +133,10 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
     ready.
   - One invitation only (see "Today's adventure" above).
   - The old 17 December layout stash is left untouched: not published, not deleted.
+- **Open: a way back to the mission page.** With the switch on, a child with daily missions on
+  cannot open `/kids/mission` from the home (see "Today's adventure" above). The founder decides
+  whether the board's invitation is enough, or whether the mission page needs a link (for
+  example from Learn & Practise) before the switch goes on anywhere.
   - The payload guard (approved): the existing build check `scripts/build/check-trace-size.mjs`
     now also refuses a build when the committed or the staged copy of
     `mobile/pizzaShopPreviewPayload.json` is not the small placeholder. It never reads the

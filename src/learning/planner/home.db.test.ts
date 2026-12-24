@@ -142,7 +142,9 @@ describe("the intelligent homepage board", () => {
       "approved",
     );
     const b = await homeBoard(db, deviceId, child, homeEn, { ...opts, allowDraftContent: false });
+    // Nothing to suggest (missions on): the honest plain choice, never an invented invitation.
     expect(b.target).toBe(DESTINATIONS_ANCHOR);
+    expect(b.action).toBe(homeEn.choose);
   });
 
   it("a topic from another grade is never invited, even if one were marked", async () => {
@@ -157,6 +159,10 @@ describe("the intelligent homepage board", () => {
     });
     const b = await homeBoard(db, deviceId, child, homeEn, opts);
     expect(b.target).not.toBe(`/kids/topics/${other.id}`);
+    // Whatever is shown instead is the plain choice or a topic this Grade 4 child may see.
+    if (b.target === DESTINATIONS_ANCHOR) return expect(b.action).toBe(homeEn.choose);
+    const id = b.target.replace("/kids/topics/", "");
+    expect(await topicForLearner(db, id, learnerOptions(child, true))).not.toBeNull();
   });
 
   it("the board writes nothing, also when the Brain is consulted for a real invitation", async () => {
@@ -182,6 +188,15 @@ describe("the intelligent homepage board", () => {
       target: DESTINATIONS_ANCHOR,
     });
     expect(error).toHaveBeenCalled();
+  });
+
+  it("a removed (revoked) phone gives the plain board, even with a class topic marked", async () => {
+    const { child, deviceId } = await family("revoked@example.com");
+    const topic = await practiceTopic(child, "MATH");
+    await setClassTopic(db, child.id, topic.id, learnerOptions(child, true));
+    await db.familyDevice.update({ where: { id: deviceId }, data: { revokedAt: new Date() } });
+    const b = await homeBoard(db, deviceId, child, homeEn, opts);
+    expect(b.target).toBe(DESTINATIONS_ANCHOR);
   });
 
   it("an unknown phone gives the plain board", async () => {

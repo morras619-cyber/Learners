@@ -170,7 +170,8 @@ async function ChildHome() {
         {!intelligent && <XpCard xp={xp} m={m} />}
 
         {/* Founder decision 5: one invitation only. No second "Today's adventure" card with
-            the switch on; the mission page itself stays reachable at /kids/mission. */}
+            the switch on. The mission page still exists, but this home has no link to it (open item
+            in docs/specs/intelligent-homepage.md). */}
         {study && (intelligent || !showMission) && (
           <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
             <IconTile tone="yellow">

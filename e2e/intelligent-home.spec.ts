@@ -80,7 +80,7 @@ test.describe("switch on", () => {
     await expect(page.getByText("In class now")).toBeVisible();
     await page.goto("/kids/home");
     const home = page.getByRole("region", { name: "Home" });
-    const invite = home.locator(`a[href="${topicPath}"]`);
+    const invite = home.locator(`[data-board-choices] a[href="${topicPath}"]`);
     await expect(invite).toHaveCount(1);
     await expect(home.getByText(/whole numbers: multiplication/i).first()).toBeVisible();
     await expect(page.getByText("Today's adventure")).toHaveCount(0);
@@ -90,7 +90,9 @@ test.describe("switch on", () => {
     await expect(page.locator("#destinations")).toBeFocused();
     await invite.click();
     await expect(page).toHaveURL(new RegExp(`${topicPath}$`));
-    await expect(page.getByRole("heading").first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /whole numbers: multiplication/i }).first(),
+    ).toBeVisible();
   });
 
   test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
@@ -122,7 +124,6 @@ test.describe("switch on", () => {
     await home.getByRole("link", { name: "Choose" }).click();
     await expect(page).toHaveURL(/#destinations$/);
     await expect(page.locator("#destinations")).toBeFocused();
-    // Direct routes stay: the class topic still opens from Learn & Practise.
     await expect(page.getByText("Today's adventure")).toHaveCount(0);
   });
 
@@ -150,13 +151,28 @@ test.describe("switch on", () => {
         await page.goto("/kids/home");
         const choices = page.locator("[data-board-choices] > a");
         await expect(choices).toHaveCount(2);
-        const board = (await page.locator("[data-board-choices]").boundingBox())!;
+        const at = `${width}x${height}`;
+        // The wooden board itself, and the My calendar link just below it.
+        const board = (await page.locator("[data-board]").boundingBox())!;
+        const calendar = (await page.locator("[data-board-calendar]").boundingBox())!;
         for (const a of await choices.all()) {
           const box = (await a.boundingBox())!;
-          expect(box.height, `${width}x${height}`).toBeGreaterThanOrEqual(48);
-          expect(box.width, `${width}x${height}`).toBeGreaterThanOrEqual(48);
-          expect(box.x).toBeGreaterThanOrEqual(board.x - 1);
-          expect(box.x + box.width).toBeLessThanOrEqual(board.x + board.width + 1);
+          expect(box.height, at).toBeGreaterThanOrEqual(48);
+          expect(box.width, at).toBeGreaterThanOrEqual(48);
+          // All four edges inside the board.
+          expect(box.x, `${at} left`).toBeGreaterThanOrEqual(board.x - 1);
+          expect(box.y, `${at} top`).toBeGreaterThanOrEqual(board.y - 1);
+          expect(box.x + box.width, `${at} right`).toBeLessThanOrEqual(board.x + board.width + 1);
+          expect(box.y + box.height, `${at} bottom`).toBeLessThanOrEqual(
+            board.y + board.height + 1,
+          );
+          // Never over the calendar link.
+          const apart =
+            box.x + box.width <= calendar.x ||
+            calendar.x + calendar.width <= box.x ||
+            box.y + box.height <= calendar.y ||
+            calendar.y + calendar.height <= box.y;
+          expect(apart, `${at} clear of My calendar`).toBe(true);
           // The words fit inside their button (no clipped text).
           const fits = await a.evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
           expect(fits, `${width}x${height} text fits`).toBe(true);

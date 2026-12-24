@@ -219,7 +219,8 @@ design canvas "Wraggies home page: three new concepts" (page "Sketchbook with ou
   English and Afrikaans and reviewed like other content.
 - **Order of work** (founder agreed): first the child home page in the new look, behind its off
   switch; then the "Choose my buddy" page.
-- **Rights:** the founder owns the rights to the new art (24 December 2026; open question 133).
+- **Rights:** the founder owns the rights to the new art, which Astra created (24 December 2026;
+  open question 133; the tool-terms question in row 72 still applies).
 - **Still open:** web copies of the sketch art must meet the real-art rule (see-through, at most
   30 KB; the first lion web copy is about 43 KB and needs resizing); the XP price of each buddy,
   and what children who already use a buddy keep, to be proposed to the founder before building.
