@@ -5,13 +5,22 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  journeyFocusWords,
+  journeyForParent,
+  type ParentJourneyInput,
+} from "@/learning/engine/parent-words";
+import {
   claimProblems,
   memoryProblems,
+  parentClaimProblems,
   wholeSkillProblems,
   type ClaimAnswer,
+  type ClaimDecision,
   type ClaimJourney,
   type MemoryDecision,
   type MemorySitting,
+  type ParentClaimJourney,
+  type ParentClaimView,
 } from "./corrected-checks";
 
 const T = "FR6-ADDSUB";
@@ -21,7 +30,8 @@ const ATB = "ADDS_TOPS_AND_BOTTOMS";
 let n = 0;
 const answer = (o: Partial<ClaimAnswer> & { day: number }): ClaimAnswer => ({
   id: `a${++n}`,
-  at: o.day * 100 + n,
+  // Within a day, answers keep the order they are made in (n stays far below 100 000).
+  at: o.day * 100_000 + n,
   skill: T,
   correct: true,
   mixUp: null,
@@ -62,12 +72,19 @@ const journey = (
   decisions: [{ kind: "independent_confirmed", day: 16, independentOnly: true, evidence }],
   ...o,
 });
-const claim = (j: ClaimJourney, others: ClaimAnswer[] = []) =>
-  claimProblems(
-    j,
-    [...j.decisions.flatMap((d) => d.evidence.filter((a) => a !== null)), ...others],
-    "Adding fractions",
-  );
+/** The check, with every answer as both target-skill answer and earlier exposure. */
+const claim = (j: ClaimJourney, others: ClaimAnswer[] = []) => {
+  const all = [
+    ...new Set([...j.decisions.flatMap((d) => d.evidence.filter((a) => a !== null)), ...others]),
+  ];
+  return claimProblems(j, all, all);
+};
+const confirmed = (evidence: (ClaimAnswer | null)[], day = 16): ClaimDecision => ({
+  kind: "independent_confirmed",
+  day,
+  independentOnly: true,
+  evidence,
+});
 
 describe("FD-0067 3b corrected: a mix-up journey's 'can do it alone' claim", () => {
   it("positive: Lerato-B's real claim meets the verify standard, with the competing mix-up still shown", () => {
@@ -149,9 +166,76 @@ describe("FD-0067 3b corrected: a mix-up journey's 'can do it alone' claim", () 
     // A helped answer showing it is not contradictory evidence about the child alone.
     expect(claim(journey(b), [{ ...against, helped: true }])).toEqual([]);
   });
+
+  // OQ316 closeout (ChatGPT #51 comment 8041233068, item 1): time, episode, freshness, form.
+  it("negative: future evidence (an answer from a day after the decision)", () => {
+    const b = block();
+    const later = answer({ day: 17, form: "add-sub" });
+    const p = claim(journey([...b, later])).join("\n");
+    expect(p).toMatch(/day 17, after the decision \(future evidence\)/);
+  });
+  it("negative: evidence from before the previous decision (an earlier verify episode)", () => {
+    const b = block();
+    // A conclusion on day 15, resting on an answer after her day-14 checks: those two belong
+    // to an earlier stretch, not to the verify block that ends in the day-16 claim.
+    const prior = answer({ day: 15, purpose: "after-explain" });
+    const j = journey(b, {
+      decisions: [
+        { kind: "explanation_worked", day: 15, independentOnly: true, evidence: [prior] },
+        confirmed(b),
+      ],
+    });
+    expect(claim(j).join("\n")).toMatch(/before the previous decision.*not this verify episode/);
+  });
+  it("negative: evidence reused from an earlier decision (a stale earlier block)", () => {
+    const b = block();
+    const check = answer({ day: 23, purpose: "later-check" });
+    const j = journey(b, {
+      decisions: [
+        confirmed(b),
+        { kind: "forgotten", day: 23, independentOnly: true, evidence: [check] },
+        confirmed(b, 30),
+      ],
+    });
+    const p = claim(j).join("\n");
+    expect(p).toMatch(/day 30: evidence an earlier decision already used/);
+    expect(p).toMatch(/day 30: evidence from day 14, before the previous decision/);
+  });
+  it("negative: an evidence question the child met before (not fresh), though unique in the block", () => {
+    const b = block();
+    const seenEarlier = answer({ day: 5, purpose: "practice", item: b[3].item });
+    const p = claim(journey(b), [seenEarlier]).join("\n");
+    expect(p).toMatch(/seen before \(day 5\), not fresh/);
+    expect(p).not.toMatch(/repeated item/);
+    // The same question met only AFTER the evidence answer does not make it stale.
+    expect(claim(journey(b), [{ ...seenEarlier, day: 20, at: 20 * 100_000 }])).toEqual([]);
+  });
+  it("negative: a null form never counts as the second form", () => {
+    const b = block().map((a, i) => ({ ...a, form: i === 1 ? null : "add-sub" }));
+    const p = claim(journey(b)).join("\n");
+    expect(p).toMatch(/no stored form/);
+    expect(p).toMatch(/1 form\(s\), fewer than 2/);
+  });
+  it("negative: the mix-up shown alone on the decision day, before the last evidence answer", () => {
+    const b = block();
+    const against = answer({ day: 16, correct: false, mixUp: NCD, purpose: "practice" });
+    const p = claim(journey(b), [{ ...against, at: b[5].at - 1 }]).join("\n");
+    expect(p).toMatch(/shown alone during the evidence, before the decision \(day 16\)/);
+  });
+  it("ambiguous: the mix-up shown alone later on the decision day is reported as a tie, never passed", () => {
+    const b = block();
+    const against = answer({ day: 16, correct: false, mixUp: NCD, purpose: "practice" });
+    expect(against.at).toBeGreaterThan(b[5].at);
+    expect(claim(journey(b), [against]).join("\n")).toMatch(/ambiguous tie/);
+  });
+  it("positive: a later recurrence (a later day) is not retroactive: the claim stands", () => {
+    const b = block();
+    const later = answer({ day: 17, correct: false, mixUp: NCD, purpose: "practice" });
+    expect(claim(journey(b), [later])).toEqual([]);
+  });
 });
 
-describe("FD-0067 3b corrected: never a whole-skill or parent overclaim", () => {
+describe("FD-0067 3b corrected: never a whole-skill overclaim", () => {
   const claims = [{ mixUp: NCD, day: 16 }];
   const competing = [answer({ day: 20, correct: false, mixUp: ATB, purpose: "practice" })];
   it("positive: the skill stays 'getting it' while another mix-up is still shown alone", () => {
@@ -168,6 +252,151 @@ describe("FD-0067 3b corrected: never a whole-skill or parent overclaim", () => 
   });
 });
 
+// The parent side, through the REAL parent wording (journeyFocusWords, journeyForParent), as
+// the parent projection (mobile-parent-insights.ts) builds it. OQ316 closeout, item 2.
+describe("FD-0067 3b corrected: the parent reads the claim for its mix-up only", () => {
+  const WORDS = "Adds fractions without first making the bottom numbers the same.";
+  const ATB_WORDS = "Adds the top numbers and the bottom numbers.";
+  const words = new Map([
+    [NCD, { parentText: WORDS, status: "approved" }],
+    [ATB, { parentText: ATB_WORDS, status: "approved" }],
+  ]);
+  const START = new Date(Date.UTC(2027, 2, 2));
+  const on = (day: number) => new Date(START.getTime() + day * 86_400_000);
+  const decision = (kind: ParentJourneyInput["decisions"][number]["kind"], day: number) => ({
+    kind,
+    decidedOn: on(day),
+    evidence: [0, 1, 2, 3, 4, 5],
+    note: "",
+    laterCheck: null,
+    mixUpShown: null,
+    practiceSessions: null,
+    day,
+  });
+  const input = (o: Partial<ParentJourneyInput>): ParentJourneyInput => ({
+    mixUp: NCD,
+    basis: "misconception",
+    episode: 1,
+    phase: "waiting_for_later_check",
+    startedOn: START,
+    nextDueOn: null,
+    finished: false,
+    decisions: [decision("independent_confirmed", 14)],
+    answers: [12, 12, 13, 13, 14, 14].map((day) => ({ day, correct: true, helped: false })),
+    observations: [],
+    ...o,
+  });
+  /** One journey as the projection gives it: the stored mix-up's words, the real view. */
+  const shown = (i: ParentJourneyInput, text?: string): ParentClaimJourney => ({
+    basis: i.basis ?? "misconception",
+    mixUp: i.mixUp,
+    mixUpText:
+      text ??
+      journeyFocusWords(
+        i.basis,
+        "adding fractions",
+        i.mixUp ? words.get(i.mixUp)!.parentText : null,
+      ),
+    view: journeyForParent(i, "Lerato", "2027-04-01"),
+  });
+  const real = (): ParentClaimView => ({
+    journeys: [shown(input({})), shown(input({ mixUp: ATB, phase: "practising", decisions: [] }))],
+    level: "getting_it",
+    words,
+  });
+  const witness = (v: ParentClaimView) => parentClaimProblems(v, NCD, [ATB]);
+
+  it("positive: Lerato-B's claim reaches the parent in the mix-up's approved words, the skill stays 'getting it'", () => {
+    const v = real();
+    expect(v.journeys[0].mixUpText).toBe(WORDS);
+    expect(v.journeys[0].view.timeline.map((t) => t.text).join(" ")).toMatch(/without help/);
+    expect(witness(v)).toEqual([]);
+  });
+  const sabotage: [string, (v: ParentClaimView) => ParentClaimView, RegExp][] = [
+    [
+      "the raw code instead of words (the projection's fallback when the words are missing)",
+      (v) => ({ ...v, journeys: [shown(input({}), NCD), v.journeys[1]] }),
+      /raw code/,
+    ],
+    [
+      "whole-skill words for the claim",
+      (v) => ({
+        ...v,
+        journeys: [
+          shown(input({}), journeyFocusWords("skill_gap", "adding fractions", null)),
+          v.journeys[1],
+        ],
+      }),
+      /whole-skill words/,
+    ],
+    [
+      "words that are not yet approved",
+      (v) => ({ ...v, words: new Map([...words, [NCD, { parentText: WORDS, status: "draft" }]]) }),
+      /draft, not approved/,
+    ],
+    [
+      "the whole skill's level 'can do it alone'",
+      (v) => ({ ...v, level: "can_do_alone" }),
+      /level can_do_alone/,
+    ],
+    [
+      "the whole skill's level 'remembers it'",
+      (v) => ({ ...v, level: "remembers_it" }),
+      /level remembers_it/,
+    ],
+    [
+      "the mix-up still shown alone is also claimed as done without help",
+      (v) => ({ ...v, journeys: [v.journeys[0], shown(input({ mixUp: ATB }))] }),
+      /"without help" for ADDS_TOPS_AND_BOTTOMS/,
+    ],
+    [
+      "a whole-skill (skill gap) journey claims 'without help'",
+      (v) => ({
+        ...v,
+        journeys: [...v.journeys, shown(input({ basis: "skill_gap", mixUp: null }))],
+      }),
+      /"without help" for the whole skill/,
+    ],
+    [
+      "a parent line calls the skill mastered",
+      (v) => ({
+        ...v,
+        journeys: [
+          {
+            ...v.journeys[0],
+            view: { ...v.journeys[0].view, status: "Lerato has mastered this." },
+          },
+          v.journeys[1],
+        ],
+      }),
+      /overclaim/,
+    ],
+    [
+      "the claim never reaches the parent (a vacuous witness)",
+      (v) => ({ ...v, journeys: [shown(input({ decisions: [] })), v.journeys[1]] }),
+      /shows no "can do it alone"/,
+    ],
+  ];
+  for (const [what, make, re] of sabotage)
+    it(`negative (sabotage): ${what}`, () => {
+      expect(witness(make(real())).join("\n")).toMatch(re);
+    });
+  it("no stored claim (some selection seeds): positive with no 'without help', negative with one", () => {
+    const none: ParentClaimView = {
+      ...real(),
+      journeys: [shown(input({ decisions: [] })), real().journeys[1]],
+    };
+    expect(parentClaimProblems(none, null, [ATB])).toEqual([]);
+    expect(parentClaimProblems(real(), null, [ATB]).join("\n")).toMatch(/with no stored claim/);
+    expect(parentClaimProblems({ ...none, level: "can_do_alone" }, null, [ATB]).join("\n")).toMatch(
+      /level can_do_alone/,
+    );
+  });
+  it("positive: with no competing mix-up still shown, the skill's level may rise", () => {
+    expect(parentClaimProblems({ ...real(), level: "can_do_alone" }, NCD, [])).toEqual([]);
+  });
+});
+
 const days = (
   from: number,
   to: number,
@@ -175,13 +404,22 @@ const days = (
   scene: number[] = [],
 ): MemorySitting[] =>
   Array.from({ length: to - from + 1 }, (_, i) => from + i).map((day) => ({
+    id: `s${day}`,
     day,
     laterCheck: checks.includes(day),
     scene: scene.includes(day),
+    completed: true,
   }));
-const dec = (...xs: [string, number][]): MemoryDecision[] =>
-  xs.map(([kind, day]) => ({ kind, day }));
 const C = "independent_confirmed";
+/** Decisions in stored order; a check decision rests on its own day's sitting unless given. */
+const dec = (...xs: ([string, number] | [string, number, string[]])[]): MemoryDecision[] =>
+  xs.map(([kind, day, sittings]) => ({
+    kind,
+    day,
+    sittings:
+      sittings ?? (kind === C || kind === "insufficient_recent_evidence" ? [] : [`s${day}`]),
+  }));
+const none = { onTimeFirsts: 0, onTimeSeconds: 0 };
 
 describe("memory checks corrected: the approved schedule, episode by episode", () => {
   it("positive: passed first on day M+7, second on day M+21 (Sipho-like)", () => {
@@ -189,14 +427,21 @@ describe("memory checks corrected: the approved schedule, episode by episode", (
       days(2, 45, [23, 37]),
       dec([C, 16], ["remembered", 23], ["remembered", 37]),
     );
-    expect(r).toEqual({ problems: [], checks: 2, seconds: 1, failed: 0 });
+    expect(r).toEqual({
+      problems: [],
+      checks: 2,
+      seconds: 1,
+      onTimeFirsts: 1,
+      onTimeSeconds: 1,
+      failed: 0,
+    });
   });
   it("positive: Lerato-B's real record: a failed first check, then no second check", () => {
     const r = memoryProblems(
       days(2, 45, [23]),
       dec([C, 16], ["not_shown_while_practising", 23], ["practise_again", 23]),
     );
-    expect(r).toEqual({ problems: [], checks: 1, seconds: 0, failed: 1 });
+    expect(r).toEqual({ ...none, problems: [], checks: 1, seconds: 0, onTimeFirsts: 1, failed: 1 });
   });
   it("positive: a failed first check, a new 'can do it alone', and its own new schedule", () => {
     const r = memoryProblems(
@@ -220,6 +465,46 @@ describe("memory checks corrected: the approved schedule, episode by episode", (
     );
     expect(r.problems).toEqual([]);
     expect(r.seconds).toBe(1);
+    // The catch-up is a check, never an on-time (memory) witness; the second was on time.
+    expect([r.onTimeFirsts, r.onTimeSeconds]).toEqual([0, 1]);
+  });
+  it("on-time witness: a late second check counts as a second, never as an on-time one", () => {
+    // Second due day 37, on time to day 51; away from day 38 to day 52.
+    const s = [...days(2, 37, [23, 37]).slice(0, -1), ...days(53, 60, [53])];
+    const r = memoryProblems(
+      s,
+      dec(
+        [C, 16],
+        ["remembered", 23],
+        ["insufficient_recent_evidence", 53],
+        ["late_check_passed", 53],
+      ),
+    );
+    expect(r.problems).toEqual([]);
+    expect([r.seconds, r.onTimeFirsts, r.onTimeSeconds]).toEqual([1, 1, 0]);
+  });
+  it("positive: a check continued later the same day, its evidence in both sittings", () => {
+    const s = days(2, 45, [23, 37]);
+    s.splice(22, 0, { id: "s23b", day: 23, laterCheck: true, scene: false, completed: true });
+    const r = memoryProblems(
+      s,
+      dec([C, 16], ["remembered", 23, ["s23", "s23b"]], ["remembered", 37]),
+    );
+    expect(r.problems).toEqual([]);
+  });
+  it("positive: a pending check, then a finished same-day extra sitting at the end of the record, is not bypassed", () => {
+    // policy.ts memoryCheck: a same-day sitting while the follow-up is pending is practice.
+    const s = [...days(2, 23, [23]), { ...days(23, 23)[0], id: "s23x", laterCheck: false }];
+    const r = memoryProblems(s, dec([C, 16]));
+    expect(r.problems).toEqual([]);
+    expect([r.checks, r.seconds, r.failed]).toEqual([1, 0, 0]);
+  });
+  it("positive: an unfinished end of record: a check still due is open, no outcome made up", () => {
+    const r = memoryProblems(days(2, 23, [23]), dec([C, 16]));
+    expect(r).toEqual({ ...none, problems: [], checks: 1, seconds: 0, failed: 0 });
+    // A later sitting the child left unfinished does not bypass it either.
+    const s = [...days(2, 23, [23]), { ...days(24, 24)[0], completed: false }];
+    expect(memoryProblems(s, dec([C, 16])).problems).toEqual([]);
   });
   it("positive: follow-up questions at the next day's sitting decide the check", () => {
     const r = memoryProblems(
@@ -315,6 +600,47 @@ describe("memory checks corrected: the approved schedule, episode by episode", (
       days(2, 45, [23, 37], [23]),
       dec([C, 16], ["remembered", 23], ["remembered", 37]),
       /scene/,
+    ],
+    // OQ316 closeout (ChatGPT #51 comment 8041233068, item 3): sittings, not days.
+    [
+      "an extra, separate memory-check sitting on the check's own day",
+      (() => {
+        const s = days(2, 45, [23, 37]);
+        s.splice(22, 0, { id: "s23b", day: 23, laterCheck: true, scene: false, completed: true });
+        return s;
+      })(),
+      dec([C, 16], ["remembered", 23], ["remembered", 37]),
+      /day 23: a memory check with none due/,
+    ],
+    [
+      "a check decision with no resolved sitting (a broken evidence link)",
+      days(2, 45, [23, 37]),
+      dec([C, 16], ["remembered", 23, []], ["remembered", 37]),
+      /remembered on day 23 rests on no resolved sitting/,
+    ],
+    [
+      "a check decision resting on answers from another sitting",
+      days(2, 45, [23, 37]),
+      dec([C, 16], ["remembered", 23, ["s20"]], ["remembered", 37]),
+      /rests on answers from another sitting \(day 20\)/,
+    ],
+    [
+      "a prior episode taking a decision stored after the next milestone",
+      days(2, 30, [23, 24]),
+      dec([C, 16], [C, 24], ["forgotten", 24]),
+      /first check: undecided at the sitting on day 23, yet a later sitting \(day 24\) was finished: the due check was bypassed[\s\S]*day 24: forgotten with no check due/,
+    ],
+    [
+      "a later finished ordinary sitting silently bypassing the due check (no decision)",
+      days(2, 45, [23]),
+      dec([C, 16]),
+      /undecided at the sitting on day 23, yet a later sitting \(day 24\) was finished: the due check was bypassed/,
+    ],
+    [
+      "a later finished ordinary sitting bypassing a pending follow-up (left unfinished)",
+      days(2, 45, [23, 24]).map((x) => (x.day === 24 ? { ...x, completed: false } : x)),
+      dec([C, 16]),
+      /undecided at the sitting on day 23, yet a later sitting \(day 25\) was finished: the due check was bypassed/,
     ],
     [
       "a stale schedule: a new milestone while the first check was due",
