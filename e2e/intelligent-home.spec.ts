@@ -68,11 +68,25 @@ async function expectNoClues(page: Page) {
     }),
   );
   expect(new Set(looks.map((l) => l.look)).size, "answer notes look alike").toBe(1);
+  await expectQuietBuddy(page);
   for (const l of looks) {
     expect(l.still, "no tilt").toBe(true);
     expect(l.moving, "no animation").toBe(false);
     expect(l.height).toBeGreaterThanOrEqual(48);
   }
+}
+
+/** FD-0077: the buddy beside a question is neutral and still: no mood, no movement. */
+async function expectQuietBuddy(page: Page) {
+  const buddy = page.getByTestId("question-buddy").filter({ visible: true });
+  await expect(buddy).toHaveCount(1);
+  await expect(buddy.locator("[data-mood]")).toHaveAttribute("data-mood", "idle");
+  const moving = await buddy.evaluate(
+    (el) =>
+      [el, ...el.querySelectorAll("*")].filter((e) => getComputedStyle(e).animationName !== "none")
+        .length,
+  );
+  expect(moving, "the buddy beside the question does not move").toBe(0);
 }
 
 /** The Sketchbook home is the whole page: subjects open from the Learn & Practise note. */
@@ -385,6 +399,9 @@ test.describe("switch on", () => {
       const kind = page.getByTestId("step-kind").filter({ visible: true });
       await expect(kind).toHaveAttribute("data-tone", "alone");
       await expect(kind).toHaveAttribute("data-mode", "checkup");
+      // A formal check: no hint, no help offered before answering.
+      await expect(page.getByRole("button", { name: /^(Hint|Wenk)$/ })).toHaveCount(0);
+      await expect(page.getByTestId("now-supported")).toHaveCount(0);
       for (const width of [390, 320]) {
         await page.setViewportSize({ width, height: 700 });
         const wide = await page.evaluate(() => document.documentElement.scrollWidth);

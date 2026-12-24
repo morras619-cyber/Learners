@@ -126,7 +126,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
     const tone: StepTone = view.kind === "guided" ? "help" : "alone";
     return (
       <SketchPage calm>
-        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />}>
+        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />} tone={tone}>
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
             <SketchActivityTop

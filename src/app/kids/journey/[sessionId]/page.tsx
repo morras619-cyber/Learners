@@ -143,7 +143,10 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   if (getConfig().intelligentHome)
     return (
       <SketchPage calm>
-        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />}>
+        <CalmSketchLook
+          teacher={<Buddy {...buddy} size="sm" />}
+          tone={view.mode ? TONE[view.mode] : undefined}
+        >
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={language} />}
             <SketchActivityTop

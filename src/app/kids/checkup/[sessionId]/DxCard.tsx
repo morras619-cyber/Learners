@@ -17,6 +17,9 @@ import type {
 import { dxAnswerAction, dxHelpAction, dxReasonAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
+import { ModeTag } from "@/components/sketch/Teaching";
+import { showsSupported } from "@/components/sketch/supported";
+import { homeMessagesFor } from "@/i18n/home";
 import {
   BTN_CHECK,
   BTN_PRIMARY,
@@ -285,6 +288,13 @@ export function DxCard({
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
   const helpRight = helpDone?.outcome === "got_it" || helpDone?.outcome === "twin_right";
+  // FD-0077: an "on my own" step that gave a hint or help says so: this answer is now supported.
+  // Looks only; what is recorded is decided on the server (hintShown, the help steps).
+  const supported = showsSupported(look?.tone, {
+    hint: showHint,
+    help: help !== null,
+    helpEnded: helpDone !== null,
+  });
   const canSend =
     question.type === "fraction"
       ? values.top !== "" || values.bottom !== "" || values.whole !== ""
@@ -306,6 +316,11 @@ export function DxCard({
           label={t.progress}
           xp={xp}
         />
+      )}
+      {supported && (
+        <ModeTag tone="help" testId="now-supported">
+          {homeMessagesFor(language).withHelpNow}
+        </ModeTag>
       )}
 
       {/* Stage 49a: before a twin, the first question explained. */}

@@ -57,6 +57,8 @@ export type HomeMessages = {
      *  destination that is not built yet; the calendar shows its own line. */
     notes: { learn: string; world: string; soon: string };
   };
+  /** FD-0077: an "on my own" question after a hint or help: the answer is now supported. */
+  withHelpNow: string;
 };
 
 export const homeEn: HomeMessages = {
@@ -120,4 +122,5 @@ export const homeEn: HomeMessages = {
     pinned: "Pinned to my page",
     notes: { learn: "Every subject", world: "Play and learn", soon: "Coming soon" },
   },
+  withHelpNow: "You had help with this one",
 };

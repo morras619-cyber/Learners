@@ -7,6 +7,7 @@
  */
 import { createContext, useContext, type ReactNode } from "react";
 import sk from "./sketch.module.css";
+import type { StepTone } from "./Teaching";
 
 export type QuestionLook = {
   choice: string;
@@ -22,6 +23,8 @@ export type QuestionLook = {
   board: string;
   /** The child's own buddy beside the question (check-ups and journeys). */
   teacher?: ReactNode;
+  /** What kind of step this is; "alone" steps say so honestly once help is given (FD-0077). */
+  tone?: StepTone;
 };
 
 const CALM: QuestionLook = {
@@ -46,9 +49,17 @@ export function useQuestionLook() {
 export function CalmSketchLook({
   children,
   teacher,
+  tone,
 }: {
   children: ReactNode;
+  /** Shown still and neutral: no mood change or movement while answering (FD-0077). */
   teacher?: ReactNode;
+  tone?: StepTone;
 }) {
-  return <Look.Provider value={teacher ? { ...CALM, teacher } : CALM}>{children}</Look.Provider>;
+  const quiet = teacher ? (
+    <div className={sk.quiet} data-testid="question-buddy">
+      {teacher}
+    </div>
+  ) : undefined;
+  return <Look.Provider value={{ ...CALM, teacher: quiet, tone }}>{children}</Look.Provider>;
 }

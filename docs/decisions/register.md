@@ -950,3 +950,41 @@ they are next relied on.
   `docs/mobile/oneapp-content-compatibility.md`.
 - Limitations: no production release and no additional educational engine activation authorised.
   Final verification evidence is reported before merging.
+
+### FD-0076 · #51 revision 6.3, decisions D1–D6 and ChatGPT's implementation clarifications approved
+
+- Date: 24 December 2026 · Category: educational content; implementation · Status: In force.
+- Decision (founder, verbatim): "I also explicitly confirm my founder approval of revision 6.3,
+  decisions D1–D6, and ChatGPT's implementation clarifications:
+  https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8037734868"
+- What it covers: spec revision 6.3 (commit b47482b, `docs/specs/b51-behaviour-specification.md`
+  section 0.9); decisions D1 A, D2 A, D3 A, D4 (amended P-a, G4 off in slice 1), D5, D6; and the
+  clarifications in the linked comment, which are the acceptance rules for A-B51-2 and A-B51-3
+  (execution boundary, Q2/Q3/Q4/Q5/Q9/Q11 resolutions, "do not mark unavailable paths as pass").
+- Also in force (founder, 24 December 2026): tapping "lesson read" never counts as
+  participation, teaching or understanding; exposure, active participation, supported
+  understanding and independent understanding stay separate.
+- Founder direction with it: "Continue A-B51-2, A-B51-3 and the scheduled OQ316 corrections
+  without unnecessary delays. Correct the non-vacuous test findings before accepting the
+  regression suite. No additional comprehensive audit or specification revision is required. All
+  existing activation and integration approval gates remain in force."
+- Limitations: only the first Grade 6 fractions slice, behind a new off switch. v4.3 stays the
+  default; v4.4 and v4.5 stay off. A-B51-4 independent verification and A-B51-5 founder activation
+  remain mandatory. No schema or hosted change, production use, real-child data or spending
+  without separate approval.
+
+### FD-0077 · Teaching screens: learning tags, quiet buddy, honest support, calm assessments
+
+- Date: 24 December 2026 · Category: product direction; implementation · Status: In force.
+- Decision (founder, verbatim): "Retain the three learning tags, with clear wording, accessible
+  colours and recognisable icons. Keep the child's personal mascot beside independent questions,
+  but neutral and quiet, without reactions or gestures that could provide clues. If help is
+  provided during an 'On my own' activity, the interface must accurately reflect that the answer
+  is now supported. Preserve our approved independence rules. Keep formal assessments calm,
+  structured and free from unintended assistance. Ensure the calendar, study and mission features
+  work coherently with our Unified Recommendation Planner, without introducing duplicate learning
+  recommendations."
+- Context: Sketchbook rollout step 3 approved the same day (commit d661cc0); step 4 (calendar,
+  study, tests, missions) authorised. Design detail: `docs/design/visual-direction.md`, "Teaching
+  screens".
+- Limitations: looks only; no Educational Brain decision, evidence or marking rule changes.

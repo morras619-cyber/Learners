@@ -62,4 +62,5 @@ export const homeAf: HomeMessages = {
     pinned: "Vasgespeld op my bladsy",
     notes: { learn: "Elke vak", world: "Speel en leer", soon: "Kom binnekort" },
   },
+  withHelpNow: "Jy het hulp met hierdie een gekry",
 };

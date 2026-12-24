@@ -775,3 +775,9 @@
   text-align: left;
   color: #1b2540;
 }
+
+/* FD-0077: the buddy beside a question stays still and neutral (no bob, no reactions). */
+.quiet :global([class*="buddy-"]),
+.quiet :global(.star-pop) {
+  animation: none !important;
+}

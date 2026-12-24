@@ -307,8 +307,14 @@ decides).
 - **The end of a sitting** is one taped note: buddy, honest message, progress (never a mark),
   XP, and one way on.
 
-Open for the founder: the three tag colours and icons, and whether the buddy should also appear
-in the "on my own" questions or stay only in lessons and help steps.
+Founder decisions (24 December 2026, FD-0077): keep the three tags, with clear wording,
+accessible colours and recognisable icons. The buddy stays beside "on my own" questions, neutral
+and still (`.quiet`: idle face, no bob, no reactions; checked by a browser test). If an "on my
+own" question gives a hint or help, a "with help" tag appears at once ("You had help with this
+one" / "Jy het hulp met hierdie een gekry"; `showsSupported` in
+`src/components/sketch/supported.ts`); the approved independence rules on the server are
+unchanged. Formal assessments (the check-up) stay calm, offer no hint before answering, and have
+no help tag.
 
 ### Parent Centre: future visual direction (founder, 24 December 2026)
 
