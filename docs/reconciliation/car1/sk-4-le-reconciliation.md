@@ -77,9 +77,9 @@ says which kind of change it is.
   - No hold reason reaches the child.
   - **No second rest rule:** because the check asks the Brain, a later approved Brain (A-B51-3
     behind its switch, then A-B51-5 activation) changes what is held here without any edit to
-    this file. That must be confirmed when A-B51-3 is reconciled (open item O3).
+    this file. That must be confirmed when A-B51-3 is reconciled (O3, required by FD-0079).
 - **Not changed, deliberately:** the Stage 47 "Where are we?" check keeps its approved
-  eligibility (LE5 section 4 keeps it authoritative). Open item O1.
+  eligibility (LE5 section 4 keeps it authoritative). O1, kept by FD-0079.
 - **G2, functional.** `/kids/mission` and its three actions send the child to the home, because
   the board is the one invitation. Mission records and the parent mission pages are unchanged.
 - **G3, functional.** The home no longer plans or stores a mission while the switch is on.
@@ -142,27 +142,26 @@ files are not changed. `dx-freeze` stays intact.
 Nothing is merged, deployed or activated. The branch is pushed for review. The switch stays off
 everywhere.
 
-## Open items
+## Open items (resolved by the founder, FD-0079, 24 December 2026)
 
-- **O1 (open question 331 a).** Should the "Where are we?" readiness check also wait while a test topic is held?
-  - It is an independent assessment, not practice, and LE5 section 4 keeps its Stage 47
-    eligibility. It is therefore unchanged.
-  - Proposed safe option: unchanged until the #51 rest behaviour (A-B51-3) is reconciled.
-- **O2 (331 b).** The home study card and the calendar study note both lead to the same session. Is that
-  duplication acceptable, or should the home card go once My Calendar holds the plan (LE2.04)?
-- **O3 (331 c).** When A-B51-3 changes rest behaviour, confirm with a test that the test-practice hold
-  follows the new Brain unchanged, so there are no conflicting rest rules.
+- **O1 (open question 331 a).** The "Where are we?" readiness check keeps its Stage 47
+  eligibility until A-B51-3 reconciles the rest rules. No blanket new rest rule.
+- **O2 (331 b).** The separate home study card goes once My Calendar gives full, usable access to
+  the study plan (Q7-b). A relevant study activity may still be the one Brain-owned invitation.
+- **O3 (331 c).** Required before integration of the replacement: a real referred-journey witness
+  (Q7-a) and verification after A-B51-3 that calendar, study and test start follow the improved
+  Brain with no conflicting rule. Current safeguards stay until then.
 
 ## Outstanding functionality recorded in the queue (not started; dependency order kept)
 
 These are added to [assignments.md](assignments.md) as candidate assignments, not opened:
 
-| Candidate | Requirement                                                                                     | Queue (LEC1) | Depends on                                                   |
-| --------- | ----------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------ |
-| Q7-a      | Database test with a real referred journey for the test-practice hold                           | Q7           | none                                                         |
-| Q7-b      | Study planning fully inside My Calendar (LE5.02): one place, `/kids/study` reached from it only | Q7           | Founder answer to open question 331 (b); CAR1 reconciliation |
-| Q7-c      | Holiday handling: no compulsory study or mission in verified holidays (LE5.18, CAL-09)          | Q1, Q7       | A-CAL-1 verified term dates (CAL-08)                         |
-| Q7-d      | Missed-session replanning without backlog (LE5.13)                                              | Q7           | Reconciliation of the Stage 31c planner with #38             |
-| Q6-a      | Exam Centre list page: preparation without a calendar event (LE4.12, EXP-18)                    | Q6           | Blueprint review (draft), A-REV-2                            |
-| Q6-b      | Mobile parity for calendar, study and practice tests (CAL-01–06, NAV-08–10)                     | Q6, Q7       | Native parent area (LE8)                                     |
-| Q6-c      | Readiness and practice-test results reconciled with independent evidence (LE4.21, LE5.21)       | Q6           | A-SAF-7 timing proof, A-B51-4                                |
+| Candidate | Requirement                                                                                     | Queue (LEC1) | Depends on                                                              |
+| --------- | ----------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------- |
+| Q7-a      | Database test with a real referred journey for the test-practice hold                           | Q7           | none                                                                    |
+| Q7-b      | Study planning fully inside My Calendar (LE5.02): one place, `/kids/study` reached from it only | Q7           | My Calendar gives full study-plan access (FD-0079, open question 331 b) |
+| Q7-c      | Holiday handling: no compulsory study or mission in verified holidays (LE5.18, CAL-09)          | Q1, Q7       | A-CAL-1 verified term dates (CAL-08)                                    |
+| Q7-d      | Missed-session replanning without backlog (LE5.13)                                              | Q7           | Reconciliation of the Stage 31c planner with #38                        |
+| Q6-a      | Exam Centre list page: preparation without a calendar event (LE4.12, EXP-18)                    | Q6           | Blueprint review (draft), A-REV-2                                       |
+| Q6-b      | Mobile parity for calendar, study and practice tests (CAL-01–06, NAV-08–10)                     | Q6, Q7       | Native parent area (LE8)                                                |
+| Q6-c      | Readiness and practice-test results reconciled with independent evidence (LE4.21, LE5.21)       | Q6           | A-SAF-7 timing proof, A-B51-4                                           |

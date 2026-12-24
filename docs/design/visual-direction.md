@@ -327,7 +327,7 @@ Recorded only: no parent page changes until the founder starts that work. When i
 Wraggies colours, logo and font; clean adult layouts led by clear graphs of what the child can
 do alone, what is improving and what needs teaching; no sticky notes, tilt or squared paper.
 
-### Calendar, study and practice tests (SK-4, 24 December 2026, for founder review)
+### Calendar, study and practice tests (SK-4, 24 December 2026, approved by the founder, FD-0079)
 
 Behind the same switch, with looks only. The events, plans, tests and marking are unchanged.
 

@@ -126,12 +126,12 @@ These come from the LE2, LE4 and LE5 reconciliation of step 4
 ([sk-4-le-reconciliation.md](sk-4-le-reconciliation.md)). They keep the LEC1 dependency order,
 and each starts only when it is opened.
 
-| Candidate | Requirement                                                                               | LEC1 queue | Depends on                                                   |
-| --------- | ----------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------ |
-| Q7-a      | A database test with a real referred journey for the test-practice hold                   | Q7         | none                                                         |
-| Q7-b      | Study planning fully inside My Calendar (LE5.02)                                          | Q7         | Founder answer to open question 331 (b); CAR1 reconciliation |
-| Q7-c      | Holidays: no compulsory study or mission in verified holidays (LE5.18, CAL-09)            | Q1, Q7     | A-CAL-1 verified term dates (CAL-08)                         |
-| Q7-d      | Missed-session replanning without a backlog (LE5.13)                                      | Q7         | Stage 31c planner reconciled with #38                        |
-| Q6-a      | An Exam Centre list page: preparation without a calendar event (LE4.12, EXP-18)           | Q6         | Blueprint review, A-REV-2                                    |
-| Q6-b      | Phone parity for the calendar, study and practice tests (CAL-01 to CAL-06)                | Q6, Q7     | Native parent area (LE8)                                     |
-| Q6-c      | Readiness and practice-test results reconciled with independent evidence (LE4.21, LE5.21) | Q6         | A-SAF-7 timing proof, A-B51-4                                |
+| Candidate | Requirement                                                                               | LEC1 queue | Depends on                                                              |
+| --------- | ----------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| Q7-a      | A database test with a real referred journey for the test-practice hold                   | Q7         | none                                                                    |
+| Q7-b      | Study planning fully inside My Calendar (LE5.02)                                          | Q7         | My Calendar gives full study-plan access (FD-0079, open question 331 b) |
+| Q7-c      | Holidays: no compulsory study or mission in verified holidays (LE5.18, CAL-09)            | Q1, Q7     | A-CAL-1 verified term dates (CAL-08)                                    |
+| Q7-d      | Missed-session replanning without a backlog (LE5.13)                                      | Q7         | Stage 31c planner reconciled with #38                                   |
+| Q6-a      | An Exam Centre list page: preparation without a calendar event (LE4.12, EXP-18)           | Q6         | Blueprint review, A-REV-2                                               |
+| Q6-b      | Phone parity for the calendar, study and practice tests (CAL-01 to CAL-06)                | Q6, Q7     | Native parent area (LE8)                                                |
+| Q6-c      | Readiness and practice-test results reconciled with independent evidence (LE4.21, LE5.21) | Q6         | A-SAF-7 timing proof, A-B51-4                                           |

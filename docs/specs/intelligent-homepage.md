@@ -166,7 +166,7 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
     ready.
   - One invitation only (see "Today's adventure" above).
   - The old 17 December layout stash is left untouched: not published, not deleted.
-- **The mission page under the switch (SK-4, 24 December 2026; for founder confirmation).**
+- **The mission page under the switch (SK-4, 24 December 2026; approved by the founder, FD-0079).**
   With the switch on, `/kids/mission` and its actions send the child to the home, and the home
   no longer plans or stores a mission. The board is the one invitation (LE2.02, LE2.12, FD-0077:
   no duplicate recommendations). Practice no longer offers "back to your adventure". Mission

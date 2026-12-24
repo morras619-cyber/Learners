@@ -108,3 +108,25 @@ in `scripts/github/project-sync.test.ts`.
 5. **Every 90 days:** generate a new token the same way, replace the secret, and delete the old
    token (Settings → Developer settings → Tokens (classic) → Delete). If a token may have leaked,
    delete it at once; the sync simply stops until a new one is saved.
+
+## Tracking procedure (founder, 24 December 2026; permanent, for Claude, ChatGPT and Astra)
+
+The private board **Wraggies Product Development** is the single authoritative project dashboard.
+Every assignment is traceable on it to its authority: LE1–LE9 and the LEC1 handover, the research
+programmes (LSR, ERC) and the research-informed priorities, the Brain milestones, the Sketchbook
+rollout, outstanding functional requirements, independent reviews, founder approvals, and the
+integration and release requirements.
+
+- **One issue per assignment.** Reuse an existing issue; open a bounded new one only where an
+  assignment is untracked. Each issue states status, owner, priority, dependencies, the
+  authoritative specification reference, outstanding requirements and the next action.
+- **Labels follow actual progress**, so the automatic sync stays correct. A feature is never
+  marked Integrated or complete because its documentation, visual redesign or preliminary tests
+  are finished. Integrated still means every "done when" requirement is met and verified in the
+  unified app (rules above).
+- **Confidential research stays private.** Research content and private repository links go on
+  the private board only (draft items, which the founder adds). Public issues use non-sensitive
+  references, such as a document identifier, and never quote it.
+- **When:** at each stage checkpoint, and whenever a status, owner, dependency or next action
+  changes, with a short evidence comment on the issue. No separate audit is needed to keep it
+  current.

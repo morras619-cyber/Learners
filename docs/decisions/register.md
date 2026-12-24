@@ -988,3 +988,42 @@ they are next relied on.
   study, tests, missions) authorised. Design detail: `docs/design/visual-direction.md`, "Teaching
   screens".
 - Limitations: looks only; no Educational Brain decision, evidence or marking rule changes.
+
+### FD-0079 · Sketchbook step 4: screenshots, visual design and functional decisions approved
+
+- Date: 24 December 2026 · Category: visual approval; product direction · Status: In force.
+- Decision (founder, verbatim, recorded on #38 comment 8047029271): "The screenshots are
+  approved. Commit." Then (founder, 24 December 2026): "I approve the step 4 screenshots, visual
+  design and ChatGPT's functional recommendations, including OQ331(a–c)."
+- Visual: the calendar, study and practice-test screenshots and the step 4 visual design
+  (commit 2b185f1 on `a-pln-1-planner`, behind `INTELLIGENT_HOME`, off by default).
+- Functional (the founder's own summary, with the recommendations on #38 comment 8047029271):
+  - **Mission page:** with the switch on, the old missions page redirects to the new homepage.
+    Valid direct activity access, historical evidence and the parent's missions setting are kept;
+    one optional Brain-owned invitation, no parallel recommendation list. Switch-off unchanged.
+  - **Open question 331 (a):** the existing Stage 47 readiness eligibility is kept until it is
+    reconciled with A-B51-3 (and voluntary, low-pressure independent reassessment). No blanket
+    new rest rule and no automatic override of existing eligibility or safety.
+  - **Open question 331 (b):** the separate homepage study card is removed once My Calendar gives
+    full, usable access to the study plan (queued as Q7-b). A relevant study activity may still be
+    the one primary Brain-owned invitation. No dead links and no duplicate planner.
+  - **Open question 331 (c):** verification is required that calendar, study and practice-test
+    start follow the improved Brain without conflicting educational rules: a real referred-journey
+    witness (Q7-a) and integration verification after A-B51-3. An adapter alone is not proof;
+    current safeguards stay until a verified replacement.
+  - The seven queued follow-ups (Q7-a to Q7-d, Q6-a to Q6-c) stay tracked with their
+    dependencies (#67); held scope is not started as part of SK-5.
+- ChatGPT's check of commit 2b185f1 was a source and document review, not an independent test
+  run or a screenshot inspection.
+- Verification record: the combined unit and db run had 6,998 passed and 1 failed. The failure
+  was `src/curriculum/release-candidate-d1-d3.db.test.ts` ("the replaced Life Skills
+  originals ..."), a 30-second timeout under machine load in a file SK-4 does not touch; rerun
+  alone it passed 10/10. The combined run is therefore not recorded as all green. Build,
+  trace-size and e2e then passed: 86 passed and 1 skipped (`e2e/journey-preview.spec.ts`, which
+  runs only with the temporary test environment's switches). No browser test yet creates a real
+  Brain hold (Q7-a).
+- Next: SK-5 (child picker and PIN) is authorised (founder, 24 December 2026), while the
+  Educational Brain assignments continue independently.
+- Limitations: no merge, deployment or activation. No need to repeat the whole local CI run now;
+  full CI on the exact final candidate before integration remains mandatory, including the
+  tracked skip and real Brain-hold coverage. All release gates and switches remain in force.
