@@ -51,7 +51,12 @@ function homeView(d) {
       childOk(c) &&
       whole(c.grade) &&
       (c.lastActive === null || day(c.lastActive?.day)) &&
-      (c.learning === null || (you(c.learning?.youCan) && Array.isArray(c.learning.groups))),
+      (c.learning === null ||
+        (you(c.learning?.youCan) &&
+          Array.isArray(c.learning.groups) &&
+          c.learning.groups.every((g) => GROUPS.includes(g?.group) && whole(g.count)) &&
+          Array.isArray(c.learning.alsoAsked) &&
+          c.learning.alsoAsked.every(alsoOk))),
   );
   each(d.coming, card);
   each(d.reminders, event);
@@ -111,7 +116,7 @@ function periodView(d) {
 }
 function lessonsView(d) {
   must(d?.version === 1 && childOk(d.child));
-  each(d.lessons, (b) => text(b?.about) && text(b.label) && Array.isArray(b.timeline));
+  each(d.lessons, (b) => text(b?.about) && typeof b.mixUp === "boolean" && text(b.label) && Array.isArray(b.timeline));
   return d;
 }
 function testsView(d) {
@@ -199,13 +204,27 @@ function youLink(y, childId, w) {
   if (y.kind === "asked")
     return { text: w.progress.you.askedLink, to: "lessons", params: { childId } };
   if (y.kind === "check_answers")
-    return { text: w.progress.you.checkLink, to: "tests", params: { childId } };
+    return { text: w.own.seeAnswers, to: "tests", params: { childId } };
   return null;
 }
 
-/** The one calm line under a child's name on the family home. */
-const childLine = (c, w) =>
-  c.learning ? youText(c.learning.youCan, c.nickname, w) : w.progress.unavailable;
+/** Under a child's name on the family home: one calm line, or every request. */
+const childLines = (c, w) =>
+  c.learning
+    ? [c.learning.youCan, ...c.learning.alsoAsked].map((y) => youText(y, c.nickname, w))
+    : [w.progress.unavailable];
+/** The child's one small bar there: how many topics stand where. Null when nothing is known. */
+function childBar(c, w) {
+  const parts = (c.learning?.groups ?? []).filter((g) => g.count > 0);
+  const total = parts.reduce((n, g) => n + g.count, 0);
+  return total === 0
+    ? null
+    : {
+        name: `${total} ${w.progress.counted}`,
+        parts,
+        inWords: parts.map((g) => `${w.progress.group[g.group]}: ${g.count}`).join(" · "),
+      };
+}
 
 // ─── The pictures (as ProgressOverview.tsx) ───
 
@@ -400,7 +419,8 @@ module.exports = {
   youText,
   asksParent,
   youLink,
-  childLine,
+  childLines,
+  childBar,
   testResults,
   testNotes,
   stepsOf,

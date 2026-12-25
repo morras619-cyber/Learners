@@ -27,13 +27,24 @@ describe("the mix-ups in a parent's words", () => {
     }
   });
 
-  it("changes only that one sentence, also inside a longer text", () => {
+  it.each(bank.misconceptions)("$code: true of a finished one, and no cause claimed", (m) => {
+    for (const text of [mixUpForParent(m.parentText), MIX_UPS_AF[m.code].parentText])
+      expect(text).not.toMatch(
+        /still hard|nog moeilik|because it is|omdat dit|the difficulty is|die moeilike deel is/i,
+      );
+  });
+
+  it("changes only those three sentences, also inside a longer text", () => {
     const changed = bank.misconceptions.filter(
       (m) => mixUpForParent(m.parentText) !== m.parentText,
     );
-    expect(changed.map((m) => m.code)).toEqual(["MIXED_CONVERSION"]);
-    expect(mixUpForParent(`At first it was this: ${changed[0].parentText} The rest.`)).toMatch(
-      /^At first it was this: It is still hard to count .* The rest\.$/,
+    expect(changed.map((m) => m.code)).toEqual([
+      "MIXED_SUBTRACTS_BACKWARDS",
+      "MIXED_CONVERSION",
+      "WRONG_OPERATION",
+    ]);
+    expect(mixUpForParent(`At first it was this: ${changed[1].parentText} The rest.`)).toMatch(
+      /^At first it was this: Mixes up how many parts .* The rest\.$/,
     );
   });
 });

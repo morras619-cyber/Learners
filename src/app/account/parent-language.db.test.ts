@@ -277,7 +277,7 @@ it("the check-up report never says 'struggles', also for the one mix-up the bank
   });
   switchTo(true);
   const html = await PAGES.checkup();
-  expect(html).toContain("It is still hard to count how many parts are in a mixed number");
+  expect(html).toContain("Mixes up how many parts are in a mixed number");
   expect(html).not.toMatch(/struggl/i);
   switchTo(true, "af");
   expect(await PAGES.checkup()).not.toMatch(/struggl|sukkel/i);

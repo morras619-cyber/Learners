@@ -136,7 +136,7 @@ const LESSONS = [
 const FAMILY = [
   { id: "sample-neo", nickname: "Neo", avatarKey: "lion", grade: 6 },
   { id: "sample-lwazi", nickname: "Lwazi", avatarKey: "elephant", grade: 6 },
-  { id: "sample-zanele", nickname: "Zanele", avatarKey: "rabbit", grade: 3 },
+  { id: "sample-zanele", nickname: "Zanele", avatarKey: "rabbit", grade: 3, locked: true },
 ];
 const EVENTS = [
   ["ev1", "sample-neo", "homework", ["Maths page 12", "Wiskunde bladsy 12"], 1, null, 0, false],
@@ -350,7 +350,7 @@ function sampleParent() {
       showsDraft: true,
       children: FAMILY.map((c) => ({
         ...c,
-        locked: false,
+        locked: c.locked === true,
         lastActive: isNeo(c)
           ? { day: "2027-03-02", time: "16:40" }
           : isLwazi(c)
@@ -362,6 +362,7 @@ function sampleParent() {
             count: work(c, w).filter((x) => x.group === group).length,
           })),
           youCan: homeLine(c, w),
+          alsoAsked: alsoAsked(c, w).map(({ kind, title }) => ({ kind, title })),
         },
       })),
       coming: [readyCard(w)],
@@ -445,6 +446,7 @@ function sampleParent() {
         lessons: isLwazi(c)
           ? HARD.map(([, about, together]) => ({
                 about: w(about),
+                mixUp: false,
                 status: w(hardStatus),
                 episode: 1,
                 label: "Waiting",

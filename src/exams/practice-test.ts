@@ -1074,6 +1074,9 @@ export async function practiceTestsForParent(
 /** Topics where fewer than this share of answers were right are suggested to work on next. */
 const WORK_ON_BELOW = 0.6;
 
+/** A mistake whose question has no explanation in this language: never its code. */
+const OTHER_MISTAKE = { en: "Another kind of mistake", af: "'n Ander soort fout" };
+
 /** One practice test in detail: marks per topic, mix-ups, time, what to work on next. */
 export async function practiceTestReport(
   db: Db,
@@ -1124,7 +1127,7 @@ export async function practiceTestReport(
   for (const a of answers) {
     if (!a.misconceptionCode) continue;
     const text =
-      plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? a.misconceptionCode;
+      plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? OTHER_MISTAKE[language];
     mixUps.set(text, (mixUps.get(text) ?? 0) + 1);
   }
   const minutesTaken = t.completedAt

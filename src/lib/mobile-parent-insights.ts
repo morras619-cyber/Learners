@@ -19,7 +19,11 @@
  */
 import type { Db } from "@/db/client";
 import { parentDiagnosis } from "@/diagnosis/report";
-import { journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
+import {
+  MIX_UP_UNKNOWN,
+  journeyFocusWords,
+  journeyForParent,
+} from "@/learning/engine/parent-words";
 import { parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain } from "@/learning/fractions-brain";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
@@ -135,7 +139,7 @@ export async function parentLearningInsights(
         mixUpText: journeyFocusWords(
           r.basis,
           (skillNames.get(r.skillCode) ?? r.skillCode).toLowerCase(),
-          r.mixUp ? mixUpForParent(m?.parentText ?? r.mixUp) : null,
+          r.mixUp ? mixUpForParent(m?.parentText ?? MIX_UP_UNKNOWN) : null,
         ),
         doTogether: m?.doTogether ?? null,
         view: journeyForParent(r, child.nickname, today),

@@ -24,8 +24,9 @@ export const pageWordsAf: PageWords = {
   },
 
   journey: {
-    heading: (episode, what) =>
-      `${episode > 1 ? `Ons werk weer hieraan (keer ${episode})` : "Ons werk hieraan"}: ${what}`,
+    // The Afrikaans mix-ups begin with "Die verwarring is ..." themselves.
+    heading: (episode, what, mixUp) =>
+      `${episode > 1 ? `Ons werk weer hieraan (keer ${episode})` : "Ons werk hieraan"}${mixUp ? "." : ":"} ${what}`,
     label: {
       Learning: "Leer",
       Practising: "Oefen",

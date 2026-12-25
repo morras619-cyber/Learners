@@ -127,7 +127,13 @@ for (const [lang, code] of LANGS) {
     const open = async (after) => {
       const calls = [];
       let asked = 0;
-      const next = (n, more) => ({ version: 1, next: n, skillName: null, showsDraft: false, ...more });
+      const next = (n, more) => ({
+        version: 1,
+        next: n,
+        skillName: null,
+        showsDraft: false,
+        ...more,
+      });
       const api = {
         // The first activity can no longer be opened (done today), so the card shows what follows.
         next: async () =>
@@ -160,7 +166,9 @@ for (const [lang, code] of LANGS) {
       );
       return { app, calls };
     };
-    const done = await open([{ kind: "practice", topicId: "t1", skillId: "s1", why: "until", on: ON }]);
+    const done = await open([
+      { kind: "practice", topicId: "t1", skillId: "s1", why: "until", on: ON },
+    ]);
     await done.app.tap(MORE[lang]);
     assert.deepEqual(done.calls, [["extra", "s1"]]);
     await done.app.close();

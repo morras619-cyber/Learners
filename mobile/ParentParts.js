@@ -26,6 +26,8 @@ const C = {
   ink: "#18181B",
   soft: "#3F3F46",
   line: "#D4D4D8",
+  /** Not there yet, or not known: a dashed line, as on the website. */
+  open: "#71717A",
   link: "#1D4ED8",
   teal: WRAGGIES.teal,
   green: "#15803D",
@@ -40,7 +42,7 @@ const TILE = {
     color: C.ink,
     borderWidth: 2,
     borderStyle: "dashed",
-    borderColor: "#71717A",
+    borderColor: C.open,
   },
 };
 /** A picture whose words stand next to it. */
@@ -510,11 +512,11 @@ export const s = StyleSheet.create({
   stopRow: { flexDirection: "row", alignItems: "center", width: "100%" },
   track: { flex: 1, height: 4 },
   trackSeen: { backgroundColor: C.green },
-  trackOpen: { backgroundColor: C.line },
+  trackOpen: { height: 0, borderTopWidth: 2, borderStyle: "dashed", borderColor: C.open },
   stop: { width: 26, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center" },
   stopSeen: { backgroundColor: C.green },
   stopFirst: { borderWidth: 2, borderColor: C.green, backgroundColor: "#FFFFFF" },
-  stopOpen: { borderWidth: 2, borderColor: C.line, backgroundColor: "#FFFFFF" },
+  stopOpen: { borderWidth: 2, borderStyle: "dashed", borderColor: C.open, backgroundColor: "#FFFFFF" },
   stopText: { color: "#FFFFFF", fontFamily: "NunitoSans_700Bold", fontSize: 14 },
   bar: { flexDirection: "row", gap: 2, marginTop: 4 },
   answers: { flexDirection: "row", height: 16, gap: 2, marginTop: 4 },

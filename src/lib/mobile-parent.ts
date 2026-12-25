@@ -165,6 +165,10 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
             p.youCan.kind === "asked"
               ? named({ kind: p.youCan.kind, title: p.youCan.title })
               : named(p.youCan),
+          /** Every other request, the same short way. */
+          alsoAsked: p.alsoAsked.map((y) =>
+            named(y.kind === "asked" ? { kind: y.kind, title: y.title } : y),
+          ),
         },
       };
     }),
@@ -290,6 +294,8 @@ export const parentLessons = (db: Db, parentId: string, childId: string, o: Mobi
       const { view, update, headsUp } = b;
       return {
         about: b.mixUpText,
+        /** `about` names a mix-up; without one it says what is practised. */
+        mixUp: !b.noMixUp,
         episode: b.episode,
         label: view.label,
         status: view.status,

@@ -469,3 +469,24 @@ Math.max(44, logoH * 0.8),
 // after
 Math.max(48, logoH * 0.8),
 ```
+
+## More for question 430 (a parent's sign-in on the phone)
+
+To be decided and built with the sign-in, for the security review:
+
+- **Token lifetime and storage.** A short-lived parent token, kept in the phone's secure storage or only in memory, never in ordinary storage. Recommendation: in memory, about 15 minutes, and sign in again after that.
+- **Taking it back.** Every parent token on every phone stops at once when the password is reset, when consent is withdrawn (for that child's data) and when the account is deleted. Each needs its own test.
+- **Failed sign-ins.** A failed parent sign-in on the phone is written to `audit_log`, as a successful one is, without the e-mail address or password that was typed.
+
+## More for question 432 (first-language Afrikaans reader)
+
+Please check these in the parent pages (website and phone say the same):
+
+- "self gewys" and "alleen gewys" are both used for "shown alone". Which one everywhere?
+- "Geen vaardigheid nuut self gewys nie": is it natural Afrikaans?
+- "'n Blaaskans is reg" and "Dit is reg so" (for "A break is fine" and "That is fine").
+- "Toets" for "Checking" (a teaching session's label): could a parent read it as a school test?
+- "Die verwarring is om te ...": the way most mix-ups begin. Three were reworded on 25 December 2026: how many parts are in a mixed number, taking away mixed numbers, and the wrong operation in a word sum.
+- New on the phone: "Sien watter antwoorde", "'n Ander soort fout", and the child's topic page: "Daar is nog nie 'n les oor hierdie onderwerp nie.", "Hier is niks meer vir vandag beplan nie.", "Jy kan dit oefen as jy wil.", "Jy kan 'n ander onderwerp kies.", "Daardie een is nie nou oop nie. Hier is wat jy kan doen."
+
+Later: school-term dates on the phone's calendar (LE8.33).

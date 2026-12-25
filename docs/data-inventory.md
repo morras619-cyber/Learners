@@ -84,6 +84,22 @@ together for everyone (rate-limit key `app:linkcode:tries`, no IP), and codes ma
 (`app:linkcode:<parent ID>`). The child's data download lists the linked phones that show the
 child (dates only).
 
+The app on the phone keeps two things in the phone's own secure storage (Keychain or Keystore, this
+phone only, readable only while it is unlocked). A preview build for testers also keeps its preview
+key there.
+
+- `learners.device.v1`: the random token of the linked phone and the address of our server. Why: the
+  child signs in with a PIN without linking the phone again. How long: until the parent
+  removes the phone or the account is deleted; the app deletes it the next time the server refuses it.
+  It has no end date of its own (the website's cookie has 180 days).
+- `learners.practice.hints.v1`: for each unfinished practice its random ID and the number of the
+  question the child took a hint on, never the question or an answer. Why: after closing the app the
+  answer is still counted as "with a hint". How long: a practice's part goes when it is finished; the
+  whole entry goes when the child signs out or the phone is unlinked. When a child's session simply
+  ends (2 hours) it stays until then, so an unfinished question is still counted honestly.
+
+The child's session token is kept in memory only.
+
 ## Phone notifications (Stage 47)
 
 Sent with standard web push: the phone's own browser gives us a delivery address at Google,

@@ -14,6 +14,10 @@ const { CHALLENGES, finishTitle, isChallenge } = require("./challengeWords.cjs")
 const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 const { offeredStep } = require("./tutorFlow.cjs");
+const { createHintStorage } = require("./hintStorage.cjs");
+const hints = createHintStorage(SecureStore);
+/** Best effort: a hint that could not be removed never holds the child up. */
+const forgetHints = (sessionId) => hints.finish(sessionId).catch(() => {});
 
 function Button({
   label,
@@ -430,19 +434,15 @@ export default function LivePractice({
   // Reading questions: which tab and scroll positions, per question (kept across help steps).
   const [readingMemory] = useState(() => new Map());
   const [visibleHints, setVisibleHints] = useState([]);
-  const hintKey = "learners.practice.hints." + sessionId;
-  const storageOptions = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
   const expired = useEffectEvent(() => onExpired());
   useEffect(() => {
     let live = true;
-    Promise.all([api.practice(token, sessionId), SecureStore.getItemAsync(hintKey)])
+    Promise.all([api.practice(token, sessionId), hints.load(sessionId)])
       .then(async ([data, saved]) => {
         if (!live) return;
         if (data.version !== 1 || data.sessionId !== sessionId) throw Error("invalid_response");
-        const indices = saved ? JSON.parse(saved) : [];
-        if (!Array.isArray(indices) || indices.some((i) => !Number.isInteger(i) || i < 0))
-          throw Error("invalid_hint_state");
-        hinted.current = new Set([...hinted.current, ...indices]);
+        if (data.completed) await forgetHints(sessionId);
+        hinted.current = new Set([...hinted.current, ...saved]);
         setVisibleHints([...hinted.current]);
         // The server decides when a new topic needs an introductory example.
         if (data.startWithTutor && allowsPracticeHelp(data) && !data.help && !data.completed) {
@@ -471,7 +471,7 @@ export default function LivePractice({
     return () => {
       live = false;
     };
-  }, [api, token, sessionId, reload, hintKey]);
+  }, [api, token, sessionId, reload]);
   useEffect(() => {
     if (error === "unauthorized") expired();
   }, [error]);
@@ -514,6 +514,7 @@ export default function LivePractice({
             hintShown: hinted.current.has(view.index),
           });
       if (result.version !== 1) throw Error("invalid_response");
+      if (result.finished && !result.help) await forgetHints(sessionId);
       setExample(null);
       setFeedback(result);
       if (result.help) {
@@ -566,7 +567,7 @@ export default function LivePractice({
     setBusy(true);
     try {
       const next = new Set([...hinted.current, view.index]);
-      await SecureStore.setItemAsync(hintKey, JSON.stringify([...next]), storageOptions);
+      await hints.save(sessionId, view.index);
       hinted.current = next;
       setVisibleHints([...next]);
       return true;

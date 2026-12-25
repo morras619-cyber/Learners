@@ -494,7 +494,7 @@ The same session view and answer routes serve the check-up and the three practic
 }
 ```
 
-- `checkup`: `doneToday: true` means no button until tomorrow ("Done for today"); `unfinished: true` means "Carry on"; `firstTime: true` shows the short introduction.
+- `checkup`: `doneToday: true` means no button until tomorrow ("Done for today"); `unfinished: true` means "Carry on"; `firstTime: true` shows the short introduction. `dailyLimit: true` (absent otherwise): enough questions for today, so the topic page offers no check-up, journey or step until tomorrow.
 - `steps`: what the website's topic panel lists under "Next steps". `status` is `done`, `next` (the only one with a button), `later` or `tomorrow` ("show what you learnt" never on the day of practising). `why` is `once_more`, `another_way`, `fell_back`, `go_back` or `null`; `whyText` is the website's kind sentence for it, already in the child's language (show it as a note). `explanation: 2` means the lesson button reads "Learn it another way".
 - The child never sees a label such as "needs help", a score or the parent's findings: those are parent-only (tested: no `findings`, `evidence`, `overall` or `parentText` in any child reply).
 - Next steps appear only after enough check-up evidence over more than one day: one session never decides (the rule "never flag a child from one session").
@@ -702,6 +702,8 @@ Codes such as `overall`, `word` and `level` are worded on the phone exactly as t
 ### Parent area (LE8.01; built, **switched off, and no way in from the phone**)
 
 `GET` routes to read only, under `/api/mobile/v1/parent/` (they record nothing; `home` and `calendar`, like the website's calendar, also remove the family's own calendar events, study days and missions that are past their keeping time): `home`, `calendar?weeks=4|12`, `events/{eventId}/ready`, and for one child `children/{childId}/` + `progress?subject=&period=all|month|week`, `week?week=YYYY-MM-DD`, `month?month=YYYY-MM`, `lessons`, `tests`, `tests/{testId}`. All take `?language=en|af`. Every reply has `version: 1`; its exact shape is checked by `CHECKS` in `mobile/parentView.cjs`, and the figures come from the website's own functions (`src/lib/mobile-parent.ts`).
+
+On `home` each child's `learning` has `groups` (how many topics stand where), `youCan` and `alsoAsked` (every further request, without how the teaching stands). In `lessons`, `mixUp: true` means that `about` names a mix-up; otherwise it says what is practised.
 
 - `404 not_available` unless `MOBILE_PARENT_AREA` **and** `INTELLIGENT_HOME` are on. Both are off by default and refused in production.
 - Only the website's own parent sign-in counts, with current consent (`403 consent_needed` without it). Any `Authorization` header is refused with 401, so a child's session or a linked phone's token can never open these routes.

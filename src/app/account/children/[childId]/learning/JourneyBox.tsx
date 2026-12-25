@@ -63,6 +63,7 @@ function UpdateSection({ u }: { u: ParentUpdate }) {
 
 export function JourneyBox({
   mixUpText,
+  noMixUp,
   doTogether,
   episode,
   view,
@@ -75,7 +76,7 @@ export function JourneyBox({
   const w = pageWords(language).journey;
   return (
     <div className="rounded-lg border-2 border-sky-600 p-3" data-testid="journey">
-      <h4 className="font-bold">{w.heading(episode, mixUpText)}</h4>
+      <h4 className="font-bold">{w.heading(episode, mixUpText, !noMixUp)}</h4>
       {headsUp && (
         <div className="mt-2 rounded-lg bg-sky-50 p-3" data-testid="journey-heads-up">
           <p className="font-bold">{headsUp.title}</p>

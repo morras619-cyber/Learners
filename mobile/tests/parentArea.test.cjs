@@ -467,6 +467,78 @@ test("every request is said, with how the teaching stands and one link", async (
   await app.close();
 });
 
+test("the family home: every request, one small bar, and all of it for a screen reader", async () => {
+  for (const [lang, w] of WORDS.entries()) {
+    const app = await open();
+    if (lang) await app.tap(WORDS[0].own.otherLanguage);
+    const of = (name) => app.buttons().map(app.nameOf).find((n) => n.startsWith(w.progress.open(name)));
+    const [breuke, vergelyk] = lang
+      ? ["Breuke deel", "Breuke vergelyk"]
+      : ["Dividing fractions", "Comparing fractions"];
+    for (const x of [breuke, vergelyk]) {
+      const ask = w.progress.you.asked("Lwazi", x);
+      assert.ok(app.text().includes(ask), ask);
+      assert.ok(of("Lwazi").includes(ask.replace(/\.$/, "")), of("Lwazi"));
+    }
+    const bars = app.all().filter((n) => n.props?.testID === "child-bar");
+    assert.equal(bars.length, 1, "none for a child with nothing counted");
+    const alone = `${w.progress.group.alone}: `;
+    assert.ok(app.text().includes(alone) && of("Neo").includes(alone));
+    assert.ok(of("Neo").includes(w.progress.counted));
+    // The locked child: said on the card and in its name, with the grade and the last activity.
+    const zanele = of("Zanele");
+    assert.ok(app.text().includes(w.own.locked));
+    assert.ok(zanele.includes(w.own.locked.replace(/\.$/, "")), zanele);
+    assert.ok(zanele.includes(w.parent.grade(3)));
+    assert.ok(zanele.includes(`${w.parent.home.lastActive}: ${w.parent.home.notYet}`));
+    assert.ok(!of("Neo").includes(w.own.locked.slice(0, 12)));
+    assert.doesNotMatch(zanele, /\.\.|undefined|null|false/);
+    await app.close();
+  }
+});
+
+test("written answers: the button promises to show which, because marking is on the website", async () => {
+  for (const [lang, w] of WORDS.entries()) {
+    const app = await open();
+    if (lang) await app.tap(WORDS[0].own.otherLanguage);
+    await app.tap(w.progress.open("Neo"));
+    assert.ok(!app.text().includes(w.progress.you.checkLink));
+    await app.tap(["See which answers", "Sien watter antwoorde"][lang]);
+    assert.ok(app.text().includes(w.parent.tests.title));
+    await app.close();
+  }
+});
+
+test("a step not there yet is dashed and dark enough to see, never only another colour", async () => {
+  const contrast = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+  };
+  const app = await open();
+  await app.tap(WORDS[0].progress.open("Neo"));
+  const row = app.all().find((n) => n.props?.accessibilityLabel?.startsWith("Adding fractions: "));
+  const all = (n) => [n, ...(n.children ?? []).flatMap(all)];
+  const dashed = all(row)
+    .map((n) => flatten(n.props?.style ?? {}))
+    .filter((x) => x.borderStyle === "dashed");
+  assert.ok(dashed.length >= 3, "the stop and the line to it");
+  for (const x of dashed) assert.ok(contrast(x.borderColor) >= 3, x.borderColor);
+  await app.close();
+});
+
+test("teaching about a mix-up says so; the made-up family's names what is practised", () => {
+  const { heading } = WORDS[0].box.journey;
+  assert.equal(heading(1, "Thinks 1/8 is more.", true), "Teaching. The mix-up: Thinks 1/8 is more.");
+  assert.equal(heading(1, "dividing", false), "Teaching: dividing");
+  assert.equal(
+    WORDS[1].box.journey.heading(2, "Die verwarring is om op te tel.", true),
+    "Ons werk weer hieraan (keer 2). Die verwarring is om op te tel.",
+  );
+});
+
 test("choosing a subject, a period and another child changes the page, and back goes back", async () => {
   const w = WORDS[0];
   let closed = 0;

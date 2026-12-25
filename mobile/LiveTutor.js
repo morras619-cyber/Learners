@@ -11,6 +11,8 @@ const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 
 /** Something changed since a button was drawn: it cannot be opened now. */
 const CHANGED = ["done_today", "wait", "not_next", "in_journey", "lesson_first"];
+/** One chosen step may also be gone altogether: then the page that offered it says so. */
+const GONE = [...CHANGED, "not_available", "not_found"];
 
 /**
  * The guided learning adventure behind the Home screen's one button. It asks the server what
@@ -20,7 +22,7 @@ const CHANGED = ["done_today", "wait", "not_next", "in_journey", "lesson_first"]
  * as it happens, so closing the app and coming back carries on where the child left off.
  *
  * With `step` (one step the planner offered on another page) it opens that step only, and closes
- * when the child is done with it.
+ * when the child is done with it: `onClose("changed")` when it could not be opened any more.
  */
 export default function LiveTutor({
   api,
@@ -82,8 +84,8 @@ export default function LiveTutor({
         else onClose();
       } catch (e) {
         // Something changed since the button was drawn (done for today, wait): ask again.
-        if (step && CHANGED.includes(e.message)) onClose();
-        else if (CHANGED.includes(e.message)) setNext(null);
+        if (step && GONE.includes(e.message)) onClose("changed");
+        else if (!step && CHANGED.includes(e.message)) setNext(null);
         else fail(e);
       } finally {
         lock.current = false;

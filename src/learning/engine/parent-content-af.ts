@@ -92,13 +92,13 @@ export const MIX_UPS_AF: Readonly<Record<string, MixUpAf>> = {
   },
   MIXED_SUBTRACTS_BACKWARDS: {
     parentText:
-      "Wanneer gemengde getalle soos 3 1/4 - 1 3/4 afgetrek word, is die verwarring om 1/4 van 3/4 af te trek omdat dit makliker is, in plaas daarvan om 'n heel in kwarte op te breek.",
+      "Wanneer gemengde getalle soos 3 1/4 - 1 3/4 afgetrek word, is die verwarring om 1/4 van 3/4 af te trek, in plaas daarvan om 'n heel in kwarte op te breek.",
     doTogether:
       "Trek af met regte goed: 3 heel toebroodjies en 'n kwart, eet 1 en drie kwarte. Julle moet eers 'n heel toebroodjie in kwarte sny. Laat u kind die snywerk doen.",
   },
   MIXED_CONVERSION: {
     parentText:
-      "Dit is nog moeilik om te tel hoeveel dele in 'n gemengde getal is (byvoorbeeld hoeveel kwarte in 2 3/4 is).",
+      "Die verwarring is oor hoeveel dele in 'n gemengde getal is (byvoorbeeld hoeveel kwarte in 2 3/4 is).",
     doTogether:
       "Tel kwarte hardop met 'n horlosie of opgesnyde papier: 'een kwart, twee kwarte, ... vier kwarte is een heel'. Tel dan tot 2 3/4.",
   },
@@ -158,7 +158,7 @@ export const MIX_UPS_AF: Readonly<Record<string, MixUpAf>> = {
   },
   WRONG_OPERATION: {
     parentText:
-      "Die verwarring is om op te tel wanneer die storie aftrek nodig het, of andersom. Die breukwerk self is dalk reg: die moeilike deel is om die storie te lees.",
+      "Die verwarring is om op te tel wanneer die storie aftrek nodig het, of andersom. Die breukwerk self is dalk reg: dalk is dit die lees van die storie wat moeilik is.",
     doTogether:
       "Speel 'n kort storie met regte voorwerpe uit ('daar was koek, die gesin het van dit geëet'). Vra: sal daar aan die einde meer of minder wees?",
   },

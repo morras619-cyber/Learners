@@ -126,11 +126,24 @@ export function Home({ d }) {
           ? `${v.recentDay(c.lastActive.day, d.today, w, lang)}, ${c.lastActive.time}`
           : h.notYet;
         const asks = v.asksParent(c.learning?.youCan);
+        const lines = v.childLines(c, w);
+        const bar = v.childBar(c, w);
+        const about = `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`;
         return (
           <Pressable
             key={c.id}
             accessibilityRole="button"
-            accessibilityLabel={`${w.progress.open(c.nickname)}. ${v.childLine(c, w)}`}
+            // The label is read instead of what is inside, so it says all of it.
+            accessibilityLabel={[
+              w.progress.open(c.nickname),
+              c.locked && w.own.locked,
+              about,
+              bar && `${bar.name}: ${bar.inWords}`,
+              ...lines,
+            ]
+              .filter(Boolean)
+              .map((x) => x.replace(/\.$/, ""))
+              .join(". ")}
             onPress={() => open("progress", { childId: c.id })}
             style={({ pressed }) => [s.card, asks && s.urgent, pressed && s.pressed]}
           >
@@ -140,13 +153,19 @@ export function Home({ d }) {
                 <T kind="h3" accessibilityRole="text">
                   {c.nickname}
                 </T>
-                <T kind="small">
-                  {w.parent.grade(c.grade)} · {h.lastActive}: {last}
-                </T>
+                <T kind="small">{about}</T>
               </View>
               <T style={s.arrow}>›</T>
             </View>
-            <T>{v.childLine(c, w)}</T>
+            {bar && (
+              <View testID="child-bar">
+                <StatusBar bar={bar} />
+                <T kind="small">{bar.inWords}</T>
+              </View>
+            )}
+            {lines.map((x) => (
+              <T key={x}>{x}</T>
+            ))}
             {c.locked && <T kind="strong">{w.own.locked}</T>}
           </Pressable>
         );
@@ -544,7 +563,7 @@ export function Lessons({ d }) {
       <T kind="h2">{d.child.nickname}</T>
       {d.lessons.length === 0 && <T>{w.own.helpNone}</T>}
       {d.lessons.map((b, i) => (
-        <Card key={i} title={j.heading(b.episode, b.about)}>
+        <Card key={i} title={j.heading(b.episode, b.about, b.mixUp)}>
           {b.headsUp && (
             <View style={s.quiet}>
               <T kind="strong">{b.headsUp.title}</T>

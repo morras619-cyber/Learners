@@ -14,7 +14,11 @@ const { studyInCalendar } = require("./model.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
 const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
+const { createHintStorage } = require("./hintStorage.cjs");
 const storage = createDeviceStorage(SecureStore);
+const hints = createHintStorage(SecureStore);
+/** Nothing of one child stays on the phone for the next. Never a reason not to sign out. */
+const forgetHints = () => hints.clear().catch(() => {});
 export default function MobileAccess({
   onClose,
   base = process.env.EXPO_PUBLIC_LEARNERS_API_URL,
@@ -76,6 +80,7 @@ export default function MobileAccess({
     H(null);
     P("");
     S("restore");
+    await forgetHints();
     await storage.clear();
     S("link");
   };
@@ -176,6 +181,7 @@ export default function MobileAccess({
       F(null);
       P("");
       S("restore");
+      await forgetHints();
       try {
         if (token) await api.logout(token);
       } catch (e) {
