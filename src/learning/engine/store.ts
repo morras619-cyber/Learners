@@ -658,8 +658,10 @@ export async function journeyStartCheck(
     );
   const blocked = pack.blocked(skillCode, mixUp);
   if (blocked) return no(new EngineOffError(blocked));
+  // A skill code is unique only within a curriculum version, so look in the active one (FD-0093):
+  // a newer version that is not active yet must never be chosen.
   const skill = await db.diagnosticSkill.findFirst({
-    where: { code: skillCode },
+    where: { code: skillCode, curriculumVersion: { isActive: true } },
     orderBy: { createdAt: "desc" },
     select: { id: true, topicId: true },
   });

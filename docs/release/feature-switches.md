@@ -1,0 +1,42 @@
+# Feature switches
+
+The one register of feature switches (FD-0090, section 6). Owner of every switch: Claude, unless
+named. All are read in `src/lib/config.ts`; a test (`src/lib/feature-switches.test.ts`) fails when a
+switch is missing here. "Off is safe" means: the released behaviour is unchanged, no new table or
+column is needed, and the feature's pages and phone routes refuse a direct visit.
+
+## Off by default (being built or verified)
+
+| Switch             | Purpose                                                                                                                                                                                          | Default        | Where it may be on                                                   | Needs              | Verification so far                                                                                         | To activate for made-up children | Still blocks release                                                                                              | End of the switch                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- | -------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `INTELLIGENT_HOME` | The new learner screens (LE1 to LE9): home, subjects, My Calendar, Exam Centre, practice tests, My Progress, Homework Helper, Wraggies World, and the parent's progress, week and learning pages | Off everywhere | Local, test, preview. Production refuses to start                    | Nothing            | Unit, database, phone and browser tests on and off; nine simulated families end to end; independent reviews | Founder says yes for the preview | Phone parity, Afrikaans by a first-language reader, teacher wording, device check, accessibility on a real device | Becomes the only home; the old home is removed                                      |
+| `B51_SLICE1`       | The improved Brain for new Grade 6 fractions journeys (rules `v4.3-b51`, issue #51)                                                                                                              | Off everywhere | Local, test, preview. Production refuses; refused with `RETEACH_V44` | Teaching engine on | Regression rig on three seeds, eight learners, nine families, five independent reviews                      | A-B51-5: founder activation      | Teacher review (OQ348 and others), transfer check, two results that cannot be observed                            | Becomes the default rules; v4.3 stays only to replay old journeys                   |
+| `B51_TRANSFER`     | Also asks whether the child can use the skill in a new kind of question                                                                                                                          | Off everywhere | As above; refused without `B51_SLICE1`                               | `B51_SLICE1`       | Unit and database tests, independent review                                                                 | After `B51_SLICE1`               | Content: question kinds kept only for transfer; teacher review (OQ357)                                            | Folded into `B51_SLICE1`                                                            |
+| `RETEACH_V44`      | Older attempt at one reteaching policy                                                                                                                                                           | Off everywhere | Preview, local, test. Production refuses                             | Teaching engine    | Known safeguard failures, pinned                                                                            | Not recommended                  | Issue #51                                                                                                         | Retire (consolidation proposal: v4.3-b51 is the only future line; founder decision) |
+| `TEACHING_V45`     | Older attempt at teaching on the same day                                                                                                                                                        | Off everywhere | As above, only with `RETEACH_V44`                                    | `RETEACH_V44`      | Known safeguard failures, pinned                                                                            | Not recommended                  | Issue #51                                                                                                         | Same-day teaching is rebuilt on v4.3-b51, then retire                               |
+
+## On by default (approved features; the switch only turns them off)
+
+| Switch            | Purpose                                                     | Default                                  | End of the switch                            |
+| ----------------- | ----------------------------------------------------------- | ---------------------------------------- | -------------------------------------------- |
+| `TEACHING_ENGINE` | The teaching engine, rules v4.3                             | On everywhere                            | Keep as an emergency stop                    |
+| `EARLY_HELP`      | Another teaching scene after three sittings without success | On everywhere                            | Keep as an emergency stop                    |
+| `PIZZA_SHOP`      | The Pizza Shop game                                         | On everywhere; not in store phone builds | Keep until the store build includes it (#41) |
+
+## Safeguards and test tools (never features)
+
+| Switch                | Purpose                                                       | Default                                                                                 |
+| --------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `ALLOW_DRAFT_CONTENT` | Shows content that is not approved, with the banner           | On locally and on the preview; production refuses it without a second, explicit setting |
+| `NEXT_ENGINE_SHADOW`  | Research comparison in the labelled "Test view" only          | On outside production; production refuses it                                            |
+| `TEST_ENVIRONMENT`    | "Pretend a day has passed" for the temporary test environment | Unset; refused in production and on Vercel                                              |
+
+## Phone app build settings
+
+| Setting                     | Purpose                                          | Default                                             |
+| --------------------------- | ------------------------------------------------ | --------------------------------------------------- |
+| `EXPO_PUBLIC_PREVIEW_TOOLS` | Sample learner and test tools in a private build | Off; a store build starts at sign-in                |
+| `EXPO_PUBLIC_PIZZA_SHOP`    | The game inside the phone app                    | Off in store builds (#41)                           |
+| `EXPO_PUBLIC_LIVING_MASCOT` | Animated teachers                                | Off in store builds until the founder's phone check |
+
+The phone app has no copy of the server switches: it asks the server, so both always agree.

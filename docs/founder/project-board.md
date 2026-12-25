@@ -152,3 +152,12 @@ ci`, the whole db project, or the engine-regression project) at once.
   again; a re-review checks only the fixes and anything they touch.
 - **Blocking only blocks what it affects.** A finding blocks only the work that depends on it;
   unrelated approved work continues.
+
+## One application (founder, 25 December 2026; permanent, FD-0090)
+
+- At each meaningful milestone, the issue shows: status, owner, commits and pull requests,
+  verification evidence, dependencies, blockers, next action, and any decision for the founder.
+- Safely merged but switched off is **not** Integrated: say "merged, off" in the comment and keep the
+  label In Review until every "done when" is met.
+- An approved decision never keeps the Founder Approval label.
+- Every open branch has a row in `docs/release/branches.md`.

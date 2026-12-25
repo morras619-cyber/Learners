@@ -24,6 +24,11 @@ what is protected, and what comes next. Last updated: 22 December 2026.
   `src/learning/next/outcomes.lock.test.ts`. An intended change needs a founder decision, then a
   deliberate snapshot update.
 - No external AI, APIs or API keys in the product or the simulations.
+- **One application (FD-0090, 25 December 2026, permanent):** integrate verified work into
+  `integration` at each milestone; see the
+  [directive](docs/founder/directives/2026-12-25-one-application.md), the
+  [switch register](docs/release/feature-switches.md) and the
+  [branch register](docs/release/branches.md).
 - Work on short-lived branches from `integration`; no merge to `main`, deployment or production
   change without approval. Merging verified work into `integration` is covered by the standing
   approval of 22 December 2026 (`docs/deployment-safety.md`, approval list item 8).

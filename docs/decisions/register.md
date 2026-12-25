@@ -198,13 +198,13 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0022 · Grade 6 fractions priority and freeze list
 
-- Date: 18 December 2026 · Category: product direction · Status: Partly superseded
+- Date: 18 December 2026 · Category: product direction · Status: Superseded by FD-0092
 - Decision (summary): one guided Grade 6 fractions experience behind one Home button, reusing
   the Brain; frozen: STB expansion, new games, new illustrations, advanced Homework Helper,
   unnecessary redesigns.
 - Source: [archived project status](../archive/project-status-history-2026-12-22.md), "Earlier".
 - Superseded by: the pilot was declared complete (FD-0023) and the priorities of FD-0041 list
-  Grades 1-7 expansion and Homework Helper. Which freezes still apply: open (dashboard).
+  Grades 1-7 expansion and Homework Helper. Which freezes still apply: decided in FD-0092.
 
 ## Educational decisions
 
@@ -1239,3 +1239,47 @@ they are next relied on.
   still needs a first-language review. Source: the same comment.
 - Decision: "Can do alone", "Getting there", "Needs more teaching", "We don't know yet". A child who
   has not been assessed is never called struggling, and no group implies mastery without evidence.
+
+### FD-0090 · One application, continuous integration and proportionate approval (permanent)
+
+- Date: 25 December 2026 · Category: governance · Status: Approved, permanent, in force.
+- Source: the founder in the development chat. Full words, and what they replace:
+  [directive](../founder/directives/2026-12-25-one-application.md).
+- Decision: one app, one `integration` branch, one permanent preview, one dashboard. Finished and
+  verified work goes to `integration` at each milestone, switched off where needed. Integration,
+  controlled testing with made-up children, and commercial release are three separate steps.
+  Routine work needs no new approval; section 5 of the directive lists what still does.
+- Registers: [feature switches](../release/feature-switches.md), [branches](../release/branches.md).
+- Unchanged: all educational, privacy, legal, spending, database and release safeguards.
+
+### FD-0091 · One consolidated integration pull request
+
+- Date: 25 December 2026 · Category: integration · Status: Approved approach; the merge waits for
+  the checks and for approval of the exact hosted content version.
+- Source: the founder in the development chat (second part of the same record).
+- Decision: `night-2-candidate`, which contains all of pull request #65, goes to `integration` as one
+  pull request. `deploy/database-approval.json` is not changed, and the hosted database is not
+  updated, before the founder approves the exact content version. The curriculum migrations of
+  issue #20 stay separate and may be rehearsed only on a local database.
+
+### FD-0092 · The 18 December freeze list is replaced by the current roadmap
+
+- Date: 25 December 2026 · Category: product direction · Status: Approved, in force. Supersedes the
+  freeze list of FD-0022.
+- Source: issue #22, comment 8066655564, written up by ChatGPT from the repository owner's account,
+  quoting the founder: "Great. I approve".
+- Decision: teaching-bank expansion resumes within the approved priorities; new games stay paused
+  (finish the existing Pizza Shop); illustrations where approved teaching needs them; typed homework
+  help may proceed, photo interpretation stays held; the Sketchbook rollout may proceed, other
+  redesigns stay out; Grades 1 to 7 and LE1 to LE9 continue. No new scope, spending or activation.
+
+### FD-0093 · Curriculum verification structure: prepare and rehearse locally only
+
+- Date: 25 December 2026 · Category: curriculum, database · Status: Approved for preparation and
+  local rehearsal; any hosted change needs a separate founder approval.
+- Source: issue #20, comment 8066542924, written up by ChatGPT from the repository owner's account,
+  quoting the founder: "Yes I agree. Its approved".
+- Decision: the two curriculum migrations with their seed changes and tests, protection against
+  activating an unapproved curriculum, and the active-version filter in `store.ts`. Rehearsals on
+  throwaway local databases. The migrations stay out of `integration`, because an approved build
+  there applies every migration it finds.
