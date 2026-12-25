@@ -26,6 +26,9 @@ import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { resetConfigForTests } from "@/lib/config";
+import { drive } from "@/learning/engine/replay";
+import type { EngineEvent, EngineRequest } from "@/learning/engine/types";
+import { packFor } from "@/learning/packs";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
 import { seededRng } from "@/practice/numbers";
 import { giveAccountConsent } from "@/lib/consent";
@@ -235,5 +238,103 @@ describe("My Progress", () => {
     await expect(ProgressPage().props.children.type()).rejects.toMatchObject({
       digest: expect.stringContaining("404"),
     });
+  });
+});
+
+/** A teaching journey on a skill the Grade 6 fractions Brain does not know, stored as the app does. */
+async function taughtJourney(
+  learnerId: string,
+  how: { right: boolean; open?: boolean; upTo?: number },
+) {
+  const pack = packFor("FUN7-RULE")!;
+  let today = -1;
+  let n = 0;
+  const respond = (req: EngineRequest): EngineEvent => {
+    if (req.type === "visit") {
+      today = Math.max(today + 1, req.notBefore ?? 0);
+      return { type: "visit", day: today };
+    }
+    if (req.type === "session") return { type: "session" };
+    if (req.type === "help-again") return { type: "help-again", correct: how.right };
+    return {
+      type: "ask",
+      answer: {
+        correct: how.right,
+        notSure: false,
+        misconception: null,
+        form: `f${n % 3}`,
+        category: req.kind === "application" || n++ % 2 === 0 ? "application" : "procedural",
+      },
+    };
+  };
+  const events = drive(null, pack.rules, respond).events.slice(0, how.upTo);
+  const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FUN7-RULE" } });
+  const finishedAt = new Date(Date.now() - day);
+  await db.skillJourney.create({
+    data: {
+      learnerProfileId: learnerId,
+      skillId: skill.id,
+      packKey: pack.key,
+      rulesVersion: pack.rules.version,
+      poolVersion: pack.poolVersion,
+      basis: "skill_gap",
+      episode: 1,
+      startedOn: new Date(finishedAt.getTime() - (today + 1) * day),
+      open: how.open ? true : null,
+      finishedAt: how.open ? null : finishedAt,
+      phase: how.open ? "starting" : "finished",
+      events: events as never,
+      eventCount: events.length,
+    },
+  });
+  return skill;
+}
+
+describe("a skill that Wraggies taught step by step (family journey, 25 December 2026)", () => {
+  it("finished and still known later: on my own; a wrong check-up answer since: still learning", async () => {
+    const { childId } = await child(7);
+    const skill = await taughtJourney(childId, { right: true });
+    let html = await page();
+    expect(states(html)).toEqual(["alone"]);
+    expect(html).toContain(skill.childName);
+
+    const objective = await db.objective.findFirstOrThrow({ where: { topicId: skill.topicId } });
+    const s = await db.practiceSession.create({
+      data: { learnerProfileId: childId, topicId: skill.topicId, kind: "checkup" },
+    });
+    await db.attempt.create({
+      data: {
+        practiceSessionId: s.id,
+        learnerProfileId: childId,
+        skillId: skill.id,
+        objectiveId: objective.id,
+        questionIndex: 0,
+        shown: { prompt: "?" },
+        answerGiven: "1",
+        isCorrect: false,
+      },
+    });
+    html = await page();
+    expect(states(html)).toEqual(["learning"]);
+  });
+
+  it("still being taught, or a grown-up was asked: learning, never on my own", async () => {
+    const one = await child(7);
+    await taughtJourney(one.childId, { right: true, open: true, upTo: 4 });
+    expect(states(await page())).toEqual(["learning"]);
+    const two = await child(7);
+    await taughtJourney(two.childId, { right: false });
+    expect(states(await page())).toEqual(["learning"]);
+  });
+
+  it("another child's lessons never show, and with teaching off nothing is said of them", async () => {
+    const one = await child(7);
+    await taughtJourney(one.childId, { right: true });
+    await child(7);
+    expect(states(await page())).toEqual([]);
+    state.learner = one.learner;
+    vi.stubEnv("TEACHING_ENGINE", "false");
+    resetConfigForTests();
+    expect(states(await page())).toEqual([]);
   });
 });

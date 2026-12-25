@@ -26,7 +26,7 @@ import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import type { FractionsSkillBrain } from "@/learning/fractions-brain";
+import { ACTIVITY_KINDS, answerUses, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
 import { plan } from "@/learning/planner/plan";
 import type { Purpose, Situation } from "@/learning/planner/types";
@@ -251,6 +251,53 @@ async function sittingAnswers(db: Db, childId: string) {
 }
 
 /**
+ * Check-up and skill-practice answers on skills whose Brain does not give them already
+ * (`counted`): without them the parent read "84 of 84 right alone" of a child whose check-up
+ * answers were wrong. Which were the child's own work is the Brain's one rule (answerUses).
+ */
+async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string>) {
+  const attempts = await db.attempt.findMany({
+    where: {
+      learnerProfileId: childId,
+      skillId: { not: null },
+      category: { not: null },
+      diagnosticItemId: { not: null },
+      practiceSession: { kind: { in: [...ACTIVITY_KINDS] } },
+    },
+    orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+    select: {
+      id: true,
+      answeredAt: true,
+      isCorrect: true,
+      skill: { select: { id: true, code: true, topicId: true } },
+      helpTries: { where: { gaveUp: false }, select: { answeredAt: true, isCorrect: true } },
+    },
+  });
+  const mine = attempts.flatMap((a) =>
+    a.skill && !counted.has(a.skill.id) ? [{ ...a, skill: a.skill }] : [],
+  );
+  const uses = new Map(
+    (
+      await Promise.all(
+        [...new Set(mine.map((a) => a.skill.topicId))].map((t) => answerUses(db, childId, t)),
+      )
+    ).flatMap((m) => [...m]),
+  );
+  return mine.flatMap((a) => {
+    const about = { skill: a.skill.code, topicId: a.skill.topicId };
+    return [
+      {
+        ...about,
+        at: a.answeredAt,
+        correct: a.isCorrect,
+        own: uses.get(a.id) === "independent",
+      },
+      ...a.helpTries.map((t) => ({ ...about, at: t.answeredAt, correct: t.isCorrect, own: false })),
+    ];
+  });
+}
+
+/**
  * The lessons on one skill, newest first, each with its own record. A day of teaching is one
  * lesson; answers after the next day of teaching belong to that one.
  */
@@ -338,15 +385,21 @@ export async function parentProgress(
     practiceTestsForParent(db, parentId, childId, o.language),
   ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
-  const [practice, sittings, repeated] = await Promise.all([
+  const inBrain = new Set(
+    progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
+  );
+  const [practice, inJourneys, inChecks, repeated] = await Promise.all([
     practiceAnswers(db, child.id, topicIds),
     sittingAnswers(db, child.id),
+    checkAnswers(db, child.id, inBrain),
     repeatedInTests(
       db,
       child.id,
       tested.tests.map((t) => t.id),
     ),
   ]);
+
+  const sittings = [...inJourneys, ...inChecks];
 
   // Names in the PARENT's language (the child's own language chooses only what counts).
   const nextTopic = planned.kind === "offer" ? planned.topicId : null;
@@ -390,7 +443,7 @@ export async function parentProgress(
   const subjects = progress.subjects.flatMap((s): ParentSubject[] => {
     const items = s.items.map((x) => ({
       id: x.id,
-      title: x.skill ? skillName(x.skill) : topicName(x.topicId),
+      title: x.skill || x.taught ? skillName((x.skill ?? x.taught)!) : topicName(x.topicId),
       group: x.needsTeaching ? ("needs" as const) : x.state,
       ...(x.skill?.understanding.laterCheck?.passed === false && {
         notYetLater: x.skill.understanding.laterCheck.day,
@@ -402,7 +455,9 @@ export async function parentProgress(
         }),
       answers: x.skill
         ? [...answersOf(x.skill), ...sittings.filter((a) => a.skill === x.skill?.code)]
-        : practice.filter((p) => p.topicId === x.topicId),
+        : x.taught
+          ? sittings.filter((a) => a.skill === x.taught?.code)
+          : practice.filter((p) => p.topicId === x.topicId),
     }));
     items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
     const answers = [

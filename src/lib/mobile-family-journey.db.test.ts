@@ -849,7 +849,16 @@ describe("Pieter, Grade 6, in Afrikaans: right only with help", () => {
 
   it("his right answers with help are counted with help, and nothing says he can do it", async () => {
     const { progress } = readOn(Pieter, LAST_DAY).en;
-    expect(progress.answers.helped.right).toBe(onSkill(Pieter, "help").length);
+    // Beside those, only a check-up answer that was not new work (a question met before).
+    const helpedRight = progress.answers.helped.right;
+    const withHelp = onSkill(Pieter, "help").length;
+    expect(helpedRight).toBeGreaterThanOrEqual(withHelp);
+    expect(helpedRight - withHelp).toBeLessThanOrEqual(
+      Pieter.answered.filter((a) => a.where === "checkup" && a.right).length,
+    );
+    // His wrong check-up answers on decimals count too: never "all of them right alone".
+    const { own } = progress.answers;
+    expect(own.of - own.right).toBeGreaterThanOrEqual(3);
     const title = progress.youCan.title;
     expect(title).toBe("Comparing decimals and their place value");
     const items = progress.subjects.flatMap((s: Reply) => s.items);
@@ -859,12 +868,12 @@ describe("Pieter, Grade 6, in Afrikaans: right only with help", () => {
     expect(alone).not.toContain(title);
     expect(progress.improved.map((x: Reply) => x.title)).not.toContain(title);
     // His own page neither.
-    const own = seen.ownPieter.subjects.flatMap((x: Reply) => x.items);
+    const mine = seen.ownPieter.subjects.flatMap((x: Reply) => x.items);
     const { childNameAf } = await db.diagnosticSkill.findUniqueOrThrow({
       where: { id: Pieter.skillId },
     });
     expect(childNameAf).toMatch(/\S/);
-    const says = own.filter((i: Reply) => i.state === "alone").map((i: Reply) => i.title);
+    const says = mine.filter((i: Reply) => i.state === "alone").map((i: Reply) => i.title);
     expect(says.length).toBeGreaterThan(0);
     expect(says).not.toContain(childNameAf);
   });
@@ -900,6 +909,25 @@ describe("Naledi, Grade 7: learns, forgets, and learns again", () => {
     for (const day of PARENT_READS_ON)
       expect(saidOn(Naledi, day, "en")).not.toContain("still there at the later checks");
   });
+});
+
+it("nobody's own 'My progress' is empty after six weeks, and it says what the lessons showed", async () => {
+  const skills = await db.diagnosticSkill.findMany({
+    where: { id: { in: KIDS.map((k) => k.skillId) } },
+    select: { id: true, childName: true, childNameAf: true },
+  });
+  const state = (k: Kid) => {
+    expect(seen[`own${k.name}`].none, k.name).toBeNull();
+    const items = seen[`own${k.name}`].subjects.flatMap((s: Reply) => s.items);
+    const s = skills.find((x) => x.id === k.skillId)!;
+    const item = items.find((i: Reply) => i.id === k.skillId);
+    expect(item?.title, k.name).toBe(k.language === "af" ? s.childNameAf : s.childName);
+    return item.state;
+  };
+  // Finished, and still known at the last check.
+  expect(state(Thabo)).toBe("alone");
+  // Not finished yet, or a grown-up was asked.
+  for (const k of [Lwazi, Pieter, Naledi]) expect(state(k), k.name).toBe("learning");
 });
 
 it("the words that claim 'alone' are found where they belong, in both languages", () => {

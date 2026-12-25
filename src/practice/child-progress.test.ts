@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { skillState } from "./child-progress";
+import { skillState } from "./brain-states";
 
 const brain = (level: string, pattern = "none", questionsAnswered = 9) =>
   skillState({ activity: { questionsAnswered }, understanding: { level, pattern } } as never);
