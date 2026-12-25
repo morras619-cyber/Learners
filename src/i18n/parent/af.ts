@@ -188,6 +188,12 @@ export const parentAf: ParentWords = {
     intro:
       "Toetse, projekte, huiswerk, sport en skoolgeleenthede, sodat niemand vergeet nie. U kinders sien hul eie op hul tuisblad en kan huiswerk en projekte as klaar merk.",
     addChildFirst: "Voeg eers 'n kind by.",
+    schoolDates: "Skooldatums",
+    term: (n, from, to) => `Kwartaal ${n}: ${from} tot ${to}.`,
+    holiday: "Skoolvakansie.",
+    back: (n, day) => `Kwartaal ${n} begin op ${day}.`,
+    official:
+      "Dit is die amptelike datums vir staatskole. 'n Onafhanklike skool se datums kan verskil. Die klas kan ook voor of agter die kwartaal wees.",
     addFor: (n) => `Voeg by vir ${n}`,
     planFor: (n) => `Studieplan vir ${n}`,
     reminders: "Herinnerings",

@@ -26,7 +26,7 @@ import { deviceMayNotify } from "@/lib/push";
 import { todaysSession } from "@/lib/study";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { getConfig } from "@/lib/config";
-import { activeDayKind, isHoliday } from "@/lib/day-kind";
+import { activeDayKind, activeSchoolPeriod, isHoliday } from "@/lib/day-kind";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "../study/StudySession";
@@ -95,6 +95,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   // phone (it was on the old home page). Gone once the phone has said yes.
   const pushKey = sketch ? getConfig().push?.publicKey : undefined;
   const mayNotify = pushKey ? await deviceMayNotify(db, deviceId) : null;
+  const period = sketch ? activeSchoolPeriod(monday === thisMonday ? today : monday) : null;
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
   const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
   const quiet = sketch ? sk.other : BTN_QUIET;
@@ -166,6 +167,14 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         <h2 id="week" className={h2}>
           {heading(monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)))}
         </h2>
+        {period && (
+          <p className={sk.free} data-testid="school-period">
+            {period.kind === "term" ? cp.term(period.term) : cp.schoolHoliday}
+            {period.kind === "holiday" &&
+              period.next &&
+              `. ${cp.back(period.next.term, formatDay(period.next.start, lang))}`}
+          </p>
+        )}
         <ol className="flex flex-col gap-3">
           {Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => {
             const onDay = days.filter((e) => e.day === day);
