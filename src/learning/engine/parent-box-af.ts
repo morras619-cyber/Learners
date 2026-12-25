@@ -9,7 +9,12 @@
  * Afrikaans one, never raw English.
  */
 import type { ParentUpdate } from "./b51/parent-update";
-import { parentUpdateWords, type DeliveredKind } from "./b51/parent-update-words";
+import {
+  parentUpdateWords,
+  reconsideredWords,
+  type DeliveredKind,
+} from "./b51/parent-update-words";
+import { mixUpAtRequest } from "./b51/review";
 import type { ParentJourneyBox } from "./parent-boxes";
 import { DO_TOGETHER_AF, MIX_UPS_AF, MIX_UP_UNKNOWN_AF, skillNameAf } from "./parent-content-af";
 import {
@@ -98,6 +103,16 @@ export function boxInAfrikaans(
     row.mixUp ? (mixUp?.parentText ?? MIX_UP_UNKNOWN_AF) : null,
     "af",
   );
+  // Question 300, as in parent-boxes.ts: a request about a mix-up that no longer shows says so.
+  const asked = box.b51 && row.decisions.findLast((d) => d.kind === "parent_suggested");
+  const changed = asked ? mixUpAtRequest(asked.note) : null;
+  const finding = changed
+    ? reconsideredWords(
+        mixUpText,
+        changed.now && (MIX_UPS_AF[changed.now]?.parentText ?? MIX_UP_UNKNOWN_AF),
+        "af",
+      )
+    : mixUpText;
   const view = journeyForParent(row, o.child, o.today, "af");
   // The projection withheld the request (consent withdrawn): it stays withheld here.
   const withheld = view.parentAsked !== null && box.view.parentAsked === null;
@@ -109,7 +124,7 @@ export function boxInAfrikaans(
       ? { ...view, parentAsked: null, next: PARENT_WORDS_AF.journey.closedAtRequest.next }
       : view,
     headsUp: box.headsUp ? headsUpAf(box.headsUp, o.child, o.skill, nameAf) : null,
-    ...(box.update && { update: updateAf(box.update, o.child, nameAf, mixUpText) }),
+    ...(box.update && { update: updateAf(box.update, o.child, nameAf, finding) }),
     ...(box.b51 && { b51: box.b51 }),
     ...(box.closedAtRequest && { closedAtRequest: box.closedAtRequest }),
   };
