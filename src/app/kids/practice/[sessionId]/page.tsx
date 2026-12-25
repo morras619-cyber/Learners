@@ -31,6 +31,7 @@ import { messagesFor, type Messages } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
+import { justStarted } from "@/practice/just-started";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { displayTitle } from "@/components/kids/title";
 import { SubjectIcon } from "@/components/kids/icons";
@@ -184,6 +185,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       <SoundToggle language={learner.language} />
     </>
   );
+  const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
   const question = view.current && (
     <QuestionCard
       key={view.index}
@@ -202,6 +204,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       noHints={view.noHints}
       grade={learner.gradeNumber}
       help={view.help}
+      justStarted={fresh}
     />
   );
   const activityLabel = activity !== "round" && view.current && (

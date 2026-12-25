@@ -24,7 +24,7 @@ import {
   type Taught,
 } from "@/dashboard/parent-progress";
 import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-week";
-import { filterProgress, readFilter } from "@/dashboard/progress-filter";
+import { filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceTestReport, practiceTestsForParent } from "@/exams/practice-test";
@@ -71,15 +71,22 @@ const childOf = (p: ParentProgress) => ({
   grade: p.child.grade,
 });
 const improvedOf = (xs: readonly Improved[]) =>
-  xs.map((x) => ({ title: displayTitle(x.title), day: x.day, level: x.level }));
+  xs.map(({ title, day, level, aloneOn }) => ({
+    title: displayTitle(title),
+    day,
+    level,
+    aloneOn,
+  }));
 const lessonsOf = (xs: readonly Taught[]) =>
-  xs.map(({ title, record: r }) => ({
+  xs.map(({ title, record: r, mixed }) => ({
     title: displayTitle(title),
     day: saDay(r.taughtAt),
     before: { right: r.before.right, of: r.before.answers },
     after: { right: r.anotherDay.right, of: r.anotherDay.answers },
     verdict: r.verdict,
     stillRight: r.later?.passed === true,
+    /** The answers since the lesson do not bear "better" out. */
+    mixed: mixed === true,
   }));
 const journeysOf = (p: ParentProgress, onlyOpen = false) =>
   p.journeys
@@ -153,7 +160,15 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
             group,
             count: items.filter((x) => x.group === group).length,
           })),
-          youCan: named(p.youCan),
+          // One short line for each child: how the teaching stands is told on the child's page.
+          youCan:
+            p.youCan.kind === "asked"
+              ? named({ kind: p.youCan.kind, title: p.youCan.title })
+              : named(p.youCan),
+          /** Every other request, the same short way. */
+          alsoAsked: p.alsoAsked.map((y) =>
+            named(y.kind === "asked" ? { kind: y.kind, title: y.title } : y),
+          ),
         },
       };
     }),
@@ -192,7 +207,10 @@ export const parentChildProgress = (
       family: family.map(({ id, nickname, avatarKey }) => ({ id, nickname, avatarKey })),
       filter,
       /** Every subject with work in it, whatever is chosen: the choices of the filter. */
-      choices: all.subjects.map(({ code, name }) => ({ code, name })),
+      choices: subjectsWorked(all),
+      /** Before the filter: was anything practised, and is any skill followed in steps shown alone? */
+      practised: all.subjects.length > 0,
+      aloneBefore: all.subjects.some((s) => s.items.some((x) => x.steps && x.group === "alone")),
       tests: p.tests.map(({ at, ...t }) => ({ ...t, day: saDay(at) })),
       improved: improvedOf(p.improved),
       subjects: p.subjects.map((s) => ({
@@ -203,12 +221,16 @@ export const parentChildProgress = (
           id: x.id,
           title: displayTitle(x.title),
           group: x.group,
+          steps: x.steps === true,
+          slippedSince: x.slippedSince ?? null,
+          notYetLater: x.notYetLater ?? null,
           answers: tally(x.answers),
         })),
       })),
       answers: tally(p.subjects.flatMap((s) => s.answers)),
       next: named(p.next),
       youCan: named(p.youCan),
+      alsoAsked: p.alsoAsked.map(named),
       coming: tests.cards.map(readyOf),
       lessons: lessonsOf(p.lessons.slice(0, 5)),
       journeys: journeysOf(p),
@@ -244,6 +266,7 @@ const periodOf = (d: ParentWeek) => {
     // About now, so an earlier week or month leaves them out.
     next: now ? named(d.p.next) : null,
     youCan: now ? named(d.p.youCan) : null,
+    alsoAsked: now ? d.p.alsoAsked.map(named) : [],
   };
 };
 export const parentWeekPage = (
@@ -271,6 +294,8 @@ export const parentLessons = (db: Db, parentId: string, childId: string, o: Mobi
       const { view, update, headsUp } = b;
       return {
         about: b.mixUpText,
+        /** `about` names a mix-up; without one it says what is practised. */
+        mixUp: !b.noMixUp,
         episode: b.episode,
         label: view.label,
         status: view.status,

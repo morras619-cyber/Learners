@@ -275,7 +275,7 @@ export default function LiveCheckup({
 export const s = StyleSheet.create({
   root: { padding: 18, gap: 18, flex: 1, backgroundColor: "#FFF7E6" },
   top: { flexDirection: "row", alignItems: "center", gap: 16 },
-  close: { minWidth: 44, minHeight: 44, justifyContent: "center", alignItems: "center" },
+  close: { minWidth: 48, minHeight: 48, justifyContent: "center", alignItems: "center" },
   stack: { gap: 14 },
   card: { backgroundColor: "white", padding: 20, borderRadius: 22, gap: 16 },
   heading: {
@@ -323,7 +323,7 @@ export const s = StyleSheet.create({
   keys: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
   key: {
     width: "29%",
-    minHeight: 46,
+    minHeight: 48,
     padding: 10,
     backgroundColor: "white",
     borderRadius: 12,

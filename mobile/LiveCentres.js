@@ -412,7 +412,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         const round = await api.startPractice(token, topicId);
         if (round?.version !== 1 || typeof round.sessionId !== "string")
           throw Error("invalid_response");
-        setOpen({ sessionId: round.sessionId, subjectCode });
+        setOpen({ sessionId: round.sessionId, fresh: round.resumed === false, subjectCode });
       }),
     tick: (eventId, done) =>
       run(async () => {
@@ -463,6 +463,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         api={api}
         token={token}
         sessionId={open.sessionId}
+        fresh={open.fresh}
         entrySubject={open.subjectCode}
         lang={lang}
         buddy={buddy}

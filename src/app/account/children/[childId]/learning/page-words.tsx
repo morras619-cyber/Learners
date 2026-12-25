@@ -27,8 +27,9 @@ const pageWordsEn = {
     }),
 
   journey: {
-    heading: (episode: number, what: string) =>
-      `${episode > 1 ? `Teaching again (time ${episode})` : "Teaching"}: ${what}`,
+    /** `mixUp`: `what` names a mix-up. Without one it says what is practised. */
+    heading: (episode: number, what: string, mixUp: boolean) =>
+      `${episode > 1 ? `Teaching again (time ${episode})` : "Teaching"}${mixUp ? ". The mix-up" : ""}: ${what}`,
     label: {
       Learning: "Learning",
       Practising: "Practising",

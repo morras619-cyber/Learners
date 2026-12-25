@@ -495,6 +495,9 @@ export function decisionWords(
   }
 }
 
+/** For a mix-up without words of its own (parent-content-af.ts has the Afrikaans): never its code. */
+export const MIX_UP_UNKNOWN = "A mix-up in this work (we have no description of it yet).";
+
 /**
  * Decision 268: what a journey is about, for the parent, in English and Afrikaans. A journey
  * for a "likely" mix-up names it (`mixUpText`, the parent wording of that mix-up); a skill-gap

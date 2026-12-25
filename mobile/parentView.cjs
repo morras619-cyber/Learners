@@ -9,7 +9,7 @@ const { dayWords } = require("./planView.cjs");
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const GROUPS = ["alone", "learning", "needs", "unknown"];
 /** Each group reads without colour, as on the website (ProgressParts.tsx). */
-const SIGN = { alone: "✓", learning: "↗", needs: "✎", unknown: "?" };
+const SIGN = { alone: "✓", learning: "•••", needs: "✎", unknown: "?" };
 const LEVELS = ["not_enough_evidence", "getting_it", "can_do_alone", "remembers_it"];
 const YOU = ["asked", "check_answers", "try_together", "chat", "nothing"];
 const NEXT = ["offer", "none", "off", "unavailable"];
@@ -28,15 +28,19 @@ const tally = (t) => count(t?.own) && count(t.helped);
 const you = (y) =>
   YOU.includes(y?.kind) &&
   (!["asked", "try_together"].includes(y.kind) || text(y.title)) &&
-  (y.kind !== "check_answers" || whole(y.count));
+  (y.kind !== "check_answers" || whole(y.count)) &&
+  (y.status === undefined || typeof y.status === "string");
+/** More requests after the first one: only real ones. */
+const alsoOk = (y) => you(y) && asksParent(y);
+const dayOrNone = (v) => v === null || day(v);
 const next = (n) => NEXT.includes(n?.kind) && (n.kind !== "offer" || text(n.title));
 const childOk = (c) => text(c?.id) && text(c.nickname);
 const card = (c) =>
   text(c?.eventId) && text(c.title) && day(c.day) && whole(c.ready) && Array.isArray(c.topics);
 const event = (e) => text(e?.id) && day(e.day) && text(e.kind) && text(e.title) && childOk(e.child);
-const gain = (x) => text(x?.title) && day(x.day) && LEVELS.includes(x.level);
+const gain = (x) => text(x?.title) && day(x.day) && LEVELS.includes(x.level) && dayOrNone(x.aloneOn);
 const lesson = (l) =>
-  text(l?.title) && day(l.day) && count(l.before) && count(l.after) && text(l.verdict);
+  text(l?.title) && day(l.day) && count(l.before) && count(l.after) && text(l.verdict) && typeof l.mixed === "boolean";
 const journey = (j) => text(j?.title) && text(j.label) && typeof j.status === "string";
 
 function homeView(d) {
@@ -47,7 +51,12 @@ function homeView(d) {
       childOk(c) &&
       whole(c.grade) &&
       (c.lastActive === null || day(c.lastActive?.day)) &&
-      (c.learning === null || (you(c.learning?.youCan) && Array.isArray(c.learning.groups))),
+      (c.learning === null ||
+        (you(c.learning?.youCan) &&
+          Array.isArray(c.learning.groups) &&
+          c.learning.groups.every((g) => GROUPS.includes(g?.group) && whole(g.count)) &&
+          Array.isArray(c.learning.alsoAsked) &&
+          c.learning.alsoAsked.every(alsoOk))),
   );
   each(d.coming, card);
   each(d.reminders, event);
@@ -64,6 +73,7 @@ function progressView(d) {
       day(t.day) &&
       whole(t.marks) &&
       whole(t.waiting) &&
+      whole(t.metBefore) &&
       t.of > 0 &&
       t.marks <= t.of,
   );
@@ -74,12 +84,22 @@ function progressView(d) {
       text(s?.code) &&
       text(s.name) &&
       Array.isArray(s.items) &&
-      s.items.every((x) => text(x?.id) && GROUPS.includes(x.group) && tally(x.answers)),
+      s.items.every(
+        (x) =>
+          text(x?.id) &&
+          GROUPS.includes(x.group) &&
+          tally(x.answers) &&
+          typeof x.steps === "boolean" &&
+          dayOrNone(x.slippedSince) &&
+          dayOrNone(x.notYetLater),
+      ),
   );
   each(d.coming, card);
   each(d.lessons, lesson);
   each(d.journeys, journey);
   must(tally(d.answers) && next(d.next) && you(d.youCan));
+  must(typeof d.practised === "boolean" && typeof d.aloneBefore === "boolean");
+  each(d.alsoAsked, alsoOk);
   return d;
 }
 function periodView(d) {
@@ -91,11 +111,12 @@ function periodView(d) {
   each(d.lessons, lesson);
   each(d.journeys, journey);
   must((d.next === null || next(d.next)) && (d.youCan === null || you(d.youCan)));
+  each(d.alsoAsked, alsoOk);
   return d;
 }
 function lessonsView(d) {
   must(d?.version === 1 && childOk(d.child));
-  each(d.lessons, (b) => text(b?.about) && text(b.label) && Array.isArray(b.timeline));
+  each(d.lessons, (b) => text(b?.about) && typeof b.mixUp === "boolean" && text(b.label) && Array.isArray(b.timeline));
   return d;
 }
 function testsView(d) {
@@ -159,8 +180,13 @@ function comingDay(d, today, w) {
 
 function nextText(n, nickname, w, lang) {
   const p = w.progress;
-  if (n.kind === "offer")
-    return `${p.offer[n.purpose](nickname, n.title, n.testDay ? shortDay(n.testDay, lang) : null)} ${p.choice(nickname)}`;
+  if (n.kind === "offer") {
+    const says =
+      n.purpose === "diagnose" && n.allAlone
+        ? p.checkUp(n.title)
+        : p.offer[n.purpose](nickname, n.title, n.testDay ? shortDay(n.testDay, lang) : null);
+    return `${says} ${p.choice(nickname)}`;
+  }
   if (n.kind === "none") return (p.none[n.situation] ?? p.noneOther)(nickname);
   return n.kind === "off" ? p.off(nickname) : p.unavailable;
 }
@@ -178,50 +204,124 @@ function youLink(y, childId, w) {
   if (y.kind === "asked")
     return { text: w.progress.you.askedLink, to: "lessons", params: { childId } };
   if (y.kind === "check_answers")
-    return { text: w.progress.you.checkLink, to: "tests", params: { childId } };
+    return { text: w.own.seeAnswers, to: "tests", params: { childId } };
   return null;
 }
 
-/** The one calm line under a child's name on the family home. */
-const childLine = (c, w) =>
-  c.learning ? youText(c.learning.youCan, c.nickname, w) : w.progress.unavailable;
+/** Under a child's name on the family home: one calm line, or every request. */
+const childLines = (c, w) =>
+  c.learning
+    ? [c.learning.youCan, ...c.learning.alsoAsked].map((y) => youText(y, c.nickname, w))
+    : [w.progress.unavailable];
+/** The child's one small bar there: how many topics stand where. Null when nothing is known. */
+function childBar(c, w) {
+  const parts = (c.learning?.groups ?? []).filter((g) => g.count > 0);
+  const total = parts.reduce((n, g) => n + g.count, 0);
+  return total === 0
+    ? null
+    : {
+        name: `${total} ${w.progress.counted}`,
+        parts,
+        inWords: parts.map((g) => `${w.progress.group[g.group]}: ${g.count}`).join(" · "),
+      };
+}
 
 // ─── The pictures (as ProgressOverview.tsx) ───
 
 const TESTS = 5;
-const TEST_SUBJECTS = 2;
 const NAMED = 3;
 
 /**
- * The finished practice tests as separate columns, by subject, the subject tested last first.
- * Never joined, averaged or compared. A test with answers still to check has no final mark, so it
- * is only counted. `hidden`: there are more than fit.
+ * The finished practice tests as separate columns, for the subject tested last. Never joined,
+ * averaged or compared. A test with answers still to check has no final mark, so it is only
+ * counted. `hidden`: there are more than fit. `others`: the names of the other tested subjects.
  */
-function testColumns(tests) {
+function testResults(tests) {
   const final = tests.filter((t) => t.waiting === 0);
-  const codes = [...new Set(final.map((t) => t.subject).reverse())];
-  const subjects = codes.slice(0, TEST_SUBJECTS).map((code) => {
-    const mine = final.filter((t) => t.subject === code).slice(-TESTS);
-    return { code, name: mine[0].subjectName, tests: mine };
-  });
-  const shown = subjects.reduce((n, s) => n + s.tests.length, 0);
+  const shown = final.filter((t) => t.subject === final.at(-1).subject).slice(-TESTS);
   return {
-    subjects,
-    several: final.length > 1,
+    name: shown[0]?.subjectName ?? null,
+    shown,
+    met: shown.reduce((n, t) => n + t.metBefore, 0),
     waiting: tests.length - final.length,
-    hidden: final.length > shown,
+    others: [...new Set(tests.map((t) => t.subjectName))].filter((x) => x !== shown[0]?.subjectName),
+    hidden: final.length > shown.length,
   };
 }
+/** What stands under the columns, in one line. */
+const testNotes = (r, w) =>
+  [
+    r.shown.length > 1 && w.overview.different,
+    r.met > 0 && w.overview.met(r.met),
+    r.waiting > 0 && w.overview.waiting(r.waiting),
+    r.shown.length > 0 && r.others.length > 0 && w.overview.alsoTested(r.others.join(", ")),
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-/** One skill on its three steps: which are seen, and where the day is written. */
+/** One skill on its three steps: which are seen, each with its own day (none when not known). */
 const stepsOf = (x) => {
   const later = x.level === "remembers_it";
   return [
     { id: "before", seen: false, day: null },
-    { id: "now", seen: true, day: later ? null : x.day },
+    { id: "now", seen: true, day: x.aloneOn },
     { id: "later", seen: later, day: later ? x.day : null },
   ];
 };
+/** The same steps in words. */
+function stepsText(x, nickname, w, lang) {
+  const say = (day, level) => w.progress.improved(nickname, x.title, shortDay(day, lang), level);
+  const later = x.level === "remembers_it" && x.aloneOn;
+  return `${later ? `${say(x.aloneOn, "can_do_alone")} ` : ""}${say(x.day, x.level)}`;
+}
+
+/**
+ * "What we have seen": skills now shown alone, what went back or was not all right later (never
+ * cut short), or the answers of a child not followed step by step. `empty`: heading and note when
+ * there is nothing to list. A child who can do a skill alone never reads "no skill shown alone
+ * yet", whatever the filter: `aloneBefore` comes from everything so far.
+ */
+function seen(d, w, lang) {
+  const o = w.overview;
+  const items = d.subjects.flatMap((s) => s.items);
+  const steps = items.some((x) => x.steps);
+  const answered = d.answers.own.of + d.answers.helped.of > 0;
+  const shown = d.improved.slice(0, NAMED);
+  const again = items.flatMap((x) => [
+    ...(x.slippedSince ? [o.slipped(x.title, shortDay(x.slippedSince, lang))] : []),
+    ...(x.notYetLater ? [o.againSays(x.title, shortDay(x.notYetLater, lang))] : []),
+  ]);
+  const { subject, period } = d.filter;
+  const none = subject || period !== "all" ? w.filter.improvedNone : w.progress.improvedNone;
+  const empty = !steps
+    ? [o.noChange, none]
+    : d.aloneBefore
+      ? [o.noneNew, period === "all" ? o.noneNewNote : o.noneNewPeriod]
+      : [o.noneAlone, o.noneAloneNote];
+  return {
+    about: steps ? o.stepsFor : answered ? o.noSteps : null,
+    shown,
+    more: d.improved.length - shown.length,
+    again,
+    answers: !steps && answered,
+    empty: shown.length + again.length === 0 && (steps || !answered) ? empty : null,
+    overTime: d.subjects.length > 0 || d.tests.length > 0,
+  };
+}
+/** What stands where there is no topic to show. */
+function nothingText(d, w) {
+  const n = d.child.nickname;
+  if (d.subjects.length > 0 || (!d.practised && d.choices.length > 0)) return w.progress.noItems;
+  return d.practised ? w.filter.nothing(n) : w.progress.nothingYet(n);
+}
+
+/** Every request, the first one first; one link after the last of the same kind. */
+const asks = (d, w) =>
+  [d.youCan, ...d.alsoAsked].map((y, i, all) => ({
+    text: youText(y, d.child.nickname, w),
+    status: y.kind === "asked" && y.status ? y.status : null,
+    link: all[i + 1]?.kind === y.kind ? null : youLink(y, d.child.id, w),
+  }));
 
 const split = (items) =>
   GROUPS.map((group) => ({ group, items: items.filter((x) => x.group === group) })).filter(
@@ -233,9 +333,11 @@ function statusNow(subjects) {
   const items = withItems.flatMap((s) => s.items);
   return {
     total: items.length,
+    skills: items.some((x) => x.steps),
     bars: withItems.map((s) => ({
       code: s.code,
       name: s.name,
+      practised: s.practised,
       parts: split(s.items).map((g) => ({ group: g.group, count: g.items.length })),
     })),
     groups: split(items).map((g) => ({
@@ -317,9 +419,15 @@ module.exports = {
   youText,
   asksParent,
   youLink,
-  childLine,
-  testColumns,
+  childLines,
+  childBar,
+  testResults,
+  testNotes,
   stepsOf,
+  stepsText,
+  seen,
+  nothingText,
+  asks,
   statusNow,
   answerBars,
   readyLine,

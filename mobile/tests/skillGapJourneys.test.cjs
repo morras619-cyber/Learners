@@ -215,11 +215,34 @@ test("finish words are the website's own (journey-en.ts and journey-af.ts)", () 
     const src = read(f);
     for (const k of ["goodTry", "notYetDone", "sittingDone", "extraDone"])
       assert.ok(src.includes(JSON.stringify(WORDS[i][k])), `${f} ${k}`);
+    for (const w of Object.values(WORDS[i].card)) assert.ok(src.includes(JSON.stringify(w)), w);
     const d = "DAY";
     for (const k of ["improvedAlone", "anotherWayOn"]) {
       const text = WORDS[i][k](d).replace(d, "${date}");
       assert.ok(src.replace(/\s+/g, " ").includes(text), `${f} ${k}: ${text}`);
     }
+  }
+});
+
+test("the topic page's step words are the website's own (dx-en.ts and dx-af.ts)", () => {
+  const { WORDS } = require("../tutorFlow.cjs");
+  for (const [i, f] of [
+    [0, "src/i18n/dx-en.ts"],
+    [1, "src/i18n/dx-af.ts"],
+  ]) {
+    const src = read(f);
+    const { steps } = WORDS[i];
+    for (const [k, name] of Object.entries({
+      title: "nextSteps",
+      lesson: "stepLesson",
+      otherWay: "learnOtherWay",
+      guided: "stepGuided",
+      independent: "stepIndependent",
+      retest: "stepRetest",
+      tomorrow: "stepRetestTomorrow",
+    }))
+      assert.ok(src.includes(`${name}: ${JSON.stringify(steps[k])}`), `${f} ${k}`);
+    assert.equal(Object.keys(steps).length, 7);
   }
 });
 

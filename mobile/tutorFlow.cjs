@@ -180,6 +180,35 @@ function tutorWords(data, lang) {
 /** The website's words for a teaching sitting and the help ladder (see the files named above). */
 const WORDS = [
   {
+    card: {
+      title: "Let's learn this together",
+      start: "Let's learn this",
+      resume: "Carry on",
+      ready: "Today's learning",
+      practiseMore: "Practise more",
+      waitTomorrow: "Done for today. Come back tomorrow.",
+      "earlier-first": "First, something that helps with this one.",
+      "daily-limit": "That's a lot of learning today. Well done! Let's carry on tomorrow.",
+      rest: "Have a rest after the lesson. You can practise a bit later.",
+    },
+    steps: {
+      title: "My next steps",
+      lesson: "Learn it",
+      otherWay: "Learn it another way",
+      guided: "Practise with hints",
+      independent: "Practise on my own",
+      retest: "Show what you learnt",
+      tomorrow: "Show what you learnt (tomorrow)",
+    },
+    // New lines, only on the phone (language review).
+    topic: {
+      none: "There is no lesson on this topic yet.",
+      nothingNow: "There is nothing more planned here today.",
+      practise: "You can practise it if you like.",
+      choose: "You can choose another topic.",
+      chooseButton: "Choose another topic",
+      changed: "That one is not open just now. Here is what you can do.",
+    },
     mode: {
       "lesson-check": "Now try a few on your own, to show what you've learnt.",
       example: "Look at the example first. Then try one like it.",
@@ -217,6 +246,34 @@ const WORDS = [
     notYetDone: "Done for today. Thank you for trying!",
   },
   {
+    card: {
+      title: "Kom ons leer dit saam",
+      start: "Kom ons leer dit",
+      resume: "Gaan aan",
+      ready: "Vandag se leerwerk",
+      practiseMore: "Oefen nog",
+      waitTomorrow: "Klaar vir vandag. Kom môre terug.",
+      "earlier-first": "Eers iets wat hiermee help.",
+      "daily-limit": "Dis baie leer vir vandag. Mooi so! Kom ons gaan môre verder.",
+      rest: "Rus 'n bietjie ná die les. Jy kan later oefen.",
+    },
+    steps: {
+      title: "My volgende stappe",
+      lesson: "Leer dit",
+      otherWay: "Leer dit op 'n ander manier",
+      guided: "Oefen met wenke",
+      independent: "Oefen op my eie",
+      retest: "Wys wat jy geleer het",
+      tomorrow: "Wys wat jy geleer het (môre)",
+    },
+    topic: {
+      none: "Daar is nog nie 'n les oor hierdie onderwerp nie.",
+      nothingNow: "Hier is niks meer vir vandag beplan nie.",
+      practise: "Jy kan dit oefen as jy wil.",
+      choose: "Jy kan 'n ander onderwerp kies.",
+      chooseButton: "Kies 'n ander onderwerp",
+      changed: "Daardie een is nie nou oop nie. Hier is wat jy kan doen.",
+    },
     mode: {
       "lesson-check": "Probeer nou self 'n paar, om te wys wat jy geleer het.",
       example: "Kyk eers na die voorbeeld. Probeer dan 'n soortgelyke een.",
@@ -254,6 +311,93 @@ const WORDS = [
     notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",
   },
 ];
+
+/**
+ * One guided-journey card of a topic (GET topics/{id}/steps, `journeys`), as the website's
+ * JourneyCardItem.tsx: a short line, and the one thing the child can do now (`action`: its words
+ * and the step LiveTutor opens), or null. "Practise more" only after today's sitting, and never
+ * where the server says `stopped`.
+ */
+function journeyCard(c, topicId, lang) {
+  if (!c || !id(c.skillId) || typeof c.name !== "string" || !c.name) return null;
+  const w = WORDS[lang ? 1 : 0];
+  const wait = c.state === "wait";
+  const ended = { alone: w.finishedAlone, "grown-up": w.finishedGrownUp };
+  const line = wait
+    ? c.pause
+      ? (w.card[c.pause] ?? null)
+      : !c.on
+        ? null
+        : c.memoryCheck
+          ? w.memoryOn(dayText(c.on, lang))
+          : w.card.waitTomorrow
+    : c.state === "finished"
+      ? (ended[c.finished] ?? w.finishedNotYet)
+      : null;
+  const step = { topicId, skillId: c.skillId };
+  const action = ["start", "resume", "ready"].includes(c.state)
+    ? { label: w.card[c.state], step: { kind: "journey", ...step } }
+    : wait && !c.stopped && !c.pause
+      ? { label: w.card.practiseMore, step: { kind: "practice", ...step } }
+      : null;
+  return { skillId: c.skillId, name: c.name, line, action };
+}
+
+/**
+ * One skill's next steps (GET topics/{id}/steps, `steps`), as the website's CheckupPanel.tsx: the
+ * one step that is open now (`action`), or a line that says when. The server decides what is open
+ * and checks it again at the tap.
+ */
+function stepCard(p, topicId, lang) {
+  if (!p || !id(p.skillId) || typeof p.name !== "string" || !p.name) return null;
+  if (!Array.isArray(p.steps)) return null;
+  const w = WORDS[lang ? 1 : 0];
+  const open = p.steps.find((s) => s.status === "next" && STEPS.includes(s.kind));
+  const explanation = p.explanation === 2 ? 2 : 1;
+  return {
+    skillId: p.skillId,
+    name: p.name,
+    why: typeof p.whyText === "string" && p.whyText ? p.whyText : null,
+    line: open
+      ? null
+      : p.steps.some((s) => s.status === "tomorrow")
+        ? w.steps.tomorrow
+        : w.finishedNotYet,
+    action: open
+      ? {
+          label: open.kind === "lesson" && explanation === 2 ? w.steps.otherWay : w.steps[open.kind],
+          step: { kind: "step", topicId, skillId: p.skillId, step: open.kind, explanation },
+        }
+      : null,
+  };
+}
+
+/**
+ * Everything personal on one topic's page. `data`: the checked reply, or null where the server has
+ * nothing for this topic. `other`: what to say when nothing here can be opened now, with one other
+ * thing to do ("practise" or "choose"); null when there is something to open. At the daily limit
+ * nothing more is offered; after a stop today, the topic itself is not suggested again.
+ */
+function topicWork(data, topicId, lang, canPractise) {
+  const w = WORDS[lang ? 1 : 0];
+  const limit = data?.checkup.dailyLimit === true;
+  const rested = (c) => (limit && c ? { ...c, action: null } : c);
+  const journeys = (data?.journeys ?? []).map((c) => rested(journeyCard(c, topicId, lang)));
+  const steps = (data?.steps ?? []).map((p) => rested(stepCard(p, topicId, lang)));
+  const cards = [...journeys, ...steps].filter(Boolean);
+  const canOpen = cards.some((c) => c.action) || (!!data && !data.checkup.doneToday);
+  const stopped = (data?.journeys ?? []).some((c) => c?.stopped);
+  const how = canPractise && !stopped ? "practise" : "choose";
+  return {
+    limit: limit ? w.card["daily-limit"] : null,
+    journeys: journeys.filter(Boolean),
+    steps: steps.filter(Boolean),
+    other:
+      canOpen || limit
+        ? null
+        : { how, text: `${data ? w.topic.nothingNow : w.topic.none} ${w.topic[how]}` },
+  };
+}
 
 /**
  * A day that did not go well yet (review B6): "Good try!" and no celebration, exactly as the
@@ -376,6 +520,9 @@ async function leaveSitting(view, stop) {
 }
 
 module.exports = {
+  journeyCard,
+  stepCard,
+  topicWork,
   offeredStep,
   leaveSitting,
   tutorNext,

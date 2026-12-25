@@ -82,8 +82,11 @@ const Answer = z
     // A number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word (as the website).
     answer: z.string().max(50),
     timeTakenMs: z.number().min(0).max(86_400_000).optional(),
-    /** The child opened the question's hint before answering (makes the answer supported). */
-    hintShown: z.boolean().optional(),
+    /**
+     * The child opened the question's hint before answering (makes the answer supported). Not told means
+     * we do not know, so it counts as supported: never more independent than the evidence.
+     */
+    hintShown: z.boolean().default(true),
   })
   .strict();
 

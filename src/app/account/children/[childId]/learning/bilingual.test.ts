@@ -40,6 +40,7 @@ import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { ENGLISH, englishIn, numbersOf, partsOf, textsOf } from "./bilingual-check";
 import type { JourneyBoxProps } from "./JourneyBox";
 import { LearningView, type LearningViewProps } from "./LearningView";
+import { pageWords } from "./page-words";
 
 const CHILD = "Lwazi";
 const TODAY = "2027-05-20";
@@ -500,9 +501,16 @@ describe("the rest of the page: every level, missing step and next step", () => 
 describe("English content from the database has Afrikaans here", () => {
   it("a mix-up never reads as an instruction to do it wrong (no sentence starts with a verb)", () => {
     for (const [code, m] of Object.entries(MIX_UPS_AF))
-      expect(m.parentText, code).toMatch(
-        /^(Die verwarring is om|Om |Wanneer |Dit is nog |Die eerste )/,
-      );
+      expect(m.parentText, code).toMatch(/^(Die verwarring is (om|oor) |Om |Wanneer |Die eerste )/);
+  });
+
+  it("the heading says it is a mix-up; without one it says what is practised", () => {
+    const words = { en: pageWords("en").journey, af: pageWords("af").journey };
+    expect(words.en.heading(1, "Adds.", true)).toBe("Teaching. The mix-up: Adds.");
+    expect(words.en.heading(2, "Adds.", true)).toBe("Teaching again (time 2). The mix-up: Adds.");
+    expect(words.en.heading(1, "Practising.", false)).toBe("Teaching: Practising.");
+    const { af } = box(MIX, row({}));
+    expect(af).toContain(`Ons werk hieraan. ${MIX_UPS_AF[MIX].parentText}`);
   });
 
   it("every mix-up: what it is and what to try together, with the same numbers", () => {

@@ -9,10 +9,12 @@ import { Pressable, View } from "react-native";
 import {
   AnswerBars,
   Answers,
+  BarKey,
   Bullets,
   Card,
   Columns,
   Fold,
+  ForAll,
   Go,
   Menu,
   Sign,
@@ -41,7 +43,6 @@ const FACES = {
   panda: "🐼",
   rhino: "🦏",
 };
-const NAMED = 3;
 const row = { flexDirection: "row", alignItems: "center", gap: 10 };
 const Face = ({ of, size = 32 }) => (
   <T
@@ -55,11 +56,12 @@ const Face = ({ of, size = 32 }) => (
 );
 
 /** Each coming test leads to its own "Ready for the test?" screen. */
-function Coming({ cards, title }) {
+function Coming({ cards, title, children }) {
   const { w, lang, open } = useParent();
   const o = w.overview;
   return (
     <Card title={title}>
+      {children}
       {cards.map((c) => {
         const when = (c.kind === "exam" ? o.exam : o.test)(v.shortDay(c.day, lang));
         return (
@@ -124,11 +126,24 @@ export function Home({ d }) {
           ? `${v.recentDay(c.lastActive.day, d.today, w, lang)}, ${c.lastActive.time}`
           : h.notYet;
         const asks = v.asksParent(c.learning?.youCan);
+        const lines = v.childLines(c, w);
+        const bar = v.childBar(c, w);
+        const about = `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`;
         return (
           <Pressable
             key={c.id}
             accessibilityRole="button"
-            accessibilityLabel={`${w.progress.open(c.nickname)}. ${v.childLine(c, w)}`}
+            // The label is read instead of what is inside, so it says all of it.
+            accessibilityLabel={[
+              w.progress.open(c.nickname),
+              c.locked && w.own.locked,
+              about,
+              bar && `${bar.name}: ${bar.inWords}`,
+              ...lines,
+            ]
+              .filter(Boolean)
+              .map((x) => x.replace(/\.$/, ""))
+              .join(". ")}
             onPress={() => open("progress", { childId: c.id })}
             style={({ pressed }) => [s.card, asks && s.urgent, pressed && s.pressed]}
           >
@@ -138,13 +153,19 @@ export function Home({ d }) {
                 <T kind="h3" accessibilityRole="text">
                   {c.nickname}
                 </T>
-                <T kind="small">
-                  {w.parent.grade(c.grade)} · {h.lastActive}: {last}
-                </T>
+                <T kind="small">{about}</T>
               </View>
               <T style={s.arrow}>›</T>
             </View>
-            <T>{v.childLine(c, w)}</T>
+            {bar && (
+              <View testID="child-bar">
+                <StatusBar bar={bar} />
+                <T kind="small">{bar.inWords}</T>
+              </View>
+            )}
+            {lines.map((x) => (
+              <T key={x}>{x}</T>
+            ))}
             {c.locked && <T kind="strong">{w.own.locked}</T>}
           </Pressable>
         );
@@ -213,58 +234,45 @@ function Choices({ d }) {
   );
 }
 
-function Improvement({ d, none }) {
-  const { w, open } = useParent();
+/** What was seen (as SeenChart in the website's ProgressOverview.tsx). */
+function Seen({ d, onAll }) {
+  const { w, lang } = useParent();
   const o = w.overview;
-  const childId = d.child.id;
-  const tests = v.testColumns(d.tests);
-  const shown = d.improved.slice(0, NAMED);
+  const x = v.seen(d, w, lang);
   return (
     <Card title={o.chart} testID="msg-improved">
-      {d.tests.length > 0 && (
+      {x.about && <T kind="small">{x.about}</T>}
+      {x.shown.length > 0 && (
         <>
-          <T kind="h3">{o.tests}</T>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 28, rowGap: 12 }}>
-            {tests.subjects.map((x) => (
-              <View key={x.code}>
-                <T>{x.name}</T>
-                <View style={{ flexDirection: "row", gap: 4 }}>
-                  {x.tests.map((t) => (
-                    <TestColumn
-                      key={t.id}
-                      t={t}
-                      onPress={() => open("test", { childId, testId: t.id })}
-                    />
-                  ))}
-                </View>
-              </View>
-            ))}
-          </View>
-          {tests.several && <T kind="small">{o.different}</T>}
-          {tests.waiting > 0 && <T kind="small">{o.waiting(tests.waiting)}</T>}
-          {tests.hidden && (
-            <Go plain label={o.allTests} onPress={() => open("tests", { childId })} />
-          )}
-        </>
-      )}
-      {shown.length > 0 ? (
-        <>
-          {d.tests.length > 0 && <T kind="h3">{o.skills}</T>}
+          <T kind="h3">{o.skills}</T>
           <StepHeads />
-          {shown.map((x) => (
-            <StepsRow key={`${x.title}-${x.day}`} x={x} nickname={d.child.nickname} />
+          {x.shown.map((g) => (
+            <StepsRow key={`${g.title}-${g.day}`} x={g} nickname={d.child.nickname} />
           ))}
         </>
-      ) : (
-        <View style={[s.quiet, { alignItems: "center" }]}>
-          <T kind="h3" accessibilityRole="text">
-            {o.noChange}
-          </T>
-          <T style={{ textAlign: "center" }}>{none}</T>
+      )}
+      {x.more > 0 && <Go plain label={o.moreAlone(x.more)} onPress={onAll} />}
+      {x.again.length > 0 && (
+        <View testID="look-again" style={{ gap: 4 }}>
+          <T kind="h3">{o.again}</T>
+          <Bullets items={x.again} />
         </View>
       )}
-      {d.improved.length > NAMED && <T>{o.more(d.improved.length - NAMED)}</T>}
-      {(d.choices.length > 0 || d.tests.length > 0) && (
+      {x.answers && (
+        <>
+          <AnswerBars answers={d.answers} />
+          <BarKey />
+        </>
+      )}
+      {x.empty && (
+        <View style={[s.quiet, { alignItems: "center" }]}>
+          <T kind="h3" accessibilityRole="text" style={{ textAlign: "center" }}>
+            {x.empty[0]}
+          </T>
+          <T style={{ textAlign: "center" }}>{x.empty[1]}</T>
+        </View>
+      )}
+      {x.overTime && (
         <Fold label={o.overTimeTitle}>
           <T kind="small">{o.overTime}</T>
         </Fold>
@@ -273,35 +281,68 @@ function Improvement({ d, none }) {
   );
 }
 
-function StatusNow({ d, nothing, note }) {
+/** The practice tests stand in their own card: they are no sign of getting better or worse. */
+function TestResults({ d }) {
+  const { w, open } = useParent();
+  const o = w.overview;
+  const childId = d.child.id;
+  const r = v.testResults(d.tests);
+  const notes = v.testNotes(r, w);
+  return (
+    <Card title={o.tests} testID="tests-chart">
+      {r.shown.length > 0 && (
+        <>
+          <T kind="h3">{r.name}</T>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
+            {r.shown.map((t) => (
+              <TestColumn key={t.id} t={t} onPress={() => open("test", { childId, testId: t.id })} />
+            ))}
+          </View>
+        </>
+      )}
+      {notes ? <T kind="small">{notes}</T> : null}
+      {r.hidden && <Go plain label={o.allTests} onPress={() => open("tests", { childId })} />}
+    </Card>
+  );
+}
+
+function StatusNow({ d, onAll }) {
   const { w } = useParent();
   const o = w.overview;
   const st = v.statusNow(d.subjects);
+  const soFar = d.filter.period === "all";
   return (
     <Card title={o.now} testID="status-now">
       {st.total === 0 ? (
-        <T>{d.subjects.length > 0 ? w.progress.noItems : nothing}</T>
+        <T>{v.nothingText(d, w)}</T>
       ) : (
         <>
-          <T kind="small">{o.counted(st.total)}</T>
+          {st.skills && <T kind="small">{o.bySkill}</T>}
           {st.bars.map((bar) => (
-            <StatusBar key={bar.code} bar={bar} />
+            <StatusBar key={bar.code} bar={bar} soFar={soFar} />
           ))}
           {st.groups.map((g) => (
-            <View key={g.group} accessible style={[row, { alignItems: "flex-start" }]}>
+            <View key={g.group} style={[row, { alignItems: "flex-start" }]}>
               <Sign group={g.group} />
               <View style={{ flex: 1, minWidth: 0 }}>
-                <T>
-                  {w.progress.group[g.group]}: <T kind="strong">{g.count}</T>
-                </T>
-                <T kind="small">
-                  {g.group === "unknown" ? o.few : g.names.join(" · ")}
-                  {g.more > 0 ? ` ${o.more(g.more)}` : ""}
-                </T>
+                <View accessible>
+                  <T>
+                    {w.progress.group[g.group]}: <T kind="strong">{g.count}</T>
+                  </T>
+                  <T kind="small">{g.group === "unknown" ? o.few : g.names.join(" · ")}</T>
+                </View>
+                {g.more > 0 && (
+                  <Go
+                    plain
+                    label={o.more(g.more)}
+                    name={o.moreOf(g.more, w.progress.group[g.group])}
+                    onPress={onAll}
+                  />
+                )}
               </View>
             </View>
           ))}
-          {note ? <T kind="small">{note}</T> : null}
+          {!soFar && <T kind="small">{w.filter.now}</T>}
         </>
       )}
     </Card>
@@ -310,38 +351,32 @@ function StatusNow({ d, nothing, note }) {
 
 /** One look tells where things stand; the rest is a tap away. */
 export function Dashboard({ d }) {
-  const { w, open } = useParent();
+  const { w, wide, open } = useParent();
   const { subject, period } = d.filter;
-  const filtered = subject !== null || period !== "all";
   const urgent = v.asksParent(d.youCan);
   const childId = d.child.id;
-  const nothing = d.choices.length === 0 ? w.progress.nothingYet : w.filter.nothing;
+  const onAll = () => open("details", { childId, subject, period });
+  const status = <StatusNow key="status" d={d} onAll={onAll} />;
+  const next = <WhatNext key="next" d={d} withYou={!urgent} />;
+  const seen = <Seen key="seen" d={d} onAll={onAll} />;
+  const rest = [
+    d.tests.length > 0 && <TestResults key="tests" d={d} />,
+    d.coming.length > 0 && (
+      <Coming key="coming" cards={d.coming.slice(0, 2)} title={w.overview.coming}>
+        <ForAll d={d} />
+      </Coming>
+    ),
+  ].filter(Boolean);
+  // On a phone the next step comes straight after the first picture; on a tablet the two pictures
+  // stand side by side and it follows them.
   return (
     <>
       <Choices d={d} />
       {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
-      {urgent && <WhatYouCanDo youCan={d.youCan} child={d.child} />}
-      <Columns>
-        <Improvement
-          key="improvement"
-          d={d}
-          none={filtered ? w.filter.improvedNone : w.progress.improvedNone}
-        />
-        <StatusNow
-          key="status"
-          d={d}
-          nothing={nothing(d.child.nickname)}
-          note={period === "all" ? null : w.filter.now}
-        />
-      </Columns>
-      <Columns>
-        <WhatNext key="next" next={d.next} nickname={d.child.nickname} />
-        {!urgent && <WhatYouCanDo key="you" youCan={d.youCan} child={d.child} />}
-        {d.coming.length > 0 && (
-          <Coming key="coming" cards={d.coming.slice(0, 2)} title={w.overview.coming} />
-        )}
-      </Columns>
-      <Go label={w.overview.detail} onPress={() => open("details", { childId, subject, period })} />
+      {urgent && <WhatYouCanDo d={d} />}
+      <Columns>{wide ? [status, seen] : [status, next, seen]}</Columns>
+      {(wide || rest.length > 0) && <Columns>{wide ? [next, ...rest] : rest}</Columns>}
+      <Go label={w.overview.detail} onPress={onAll} />
       <Go label={w.progress.week.link} onPress={() => open("week", { childId })} />
       <Go label={w.period.month.link} onPress={() => open("month", { childId })} />
       <Go label={w.parent.tests.title} onPress={() => open("tests", { childId })} />
@@ -349,8 +384,27 @@ export function Dashboard({ d }) {
   );
 }
 
+/** Each skill now shown alone, in a sentence. */
+function ShownAlone({ d, none }) {
+  const { w, lang } = useParent();
+  const p = w.progress;
+  return (
+    <Card title={p.improvedTitle}>
+      {d.improved.length === 0 ? (
+        <T>{none}</T>
+      ) : (
+        <Bullets
+          items={d.improved.map((x) =>
+            p.improved(d.child.nickname, x.title, v.shortDay(x.day, lang), x.level),
+          )}
+        />
+      )}
+    </Card>
+  );
+}
+
 function Topic({ x, nickname }) {
-  const { w } = useParent();
+  const { w, lang } = useParent();
   const [open, setOpen] = React.useState(false);
   const p = w.progress;
   return (
@@ -372,6 +426,8 @@ function Topic({ x, nickname }) {
       {open && (
         <View style={{ gap: 8, paddingBottom: 12 }}>
           <T>{p.groupMeans[x.group](nickname)}</T>
+          {x.slippedSince && <T>{p.slipped(v.shortDay(x.slippedSince, lang))}</T>}
+          {x.notYetLater && <T>{p.notYetLater(v.shortDay(x.notYetLater, lang))}</T>}
           <AnswerBars answers={x.answers} />
         </View>
       )}
@@ -390,7 +446,7 @@ export function Details({ d }) {
     <>
       <Choices d={d} />
       <T kind="h2">{p.subjects}</T>
-      {d.choices.length === 0 && <T>{p.nothingYet(n)}</T>}
+      {!d.practised && <T>{v.nothingText(d, w)}</T>}
       {period !== "all" && (
         <T kind="small">{d.subjects.length > 0 ? w.filter.now : w.filter.nothing(n)}</T>
       )}
@@ -408,6 +464,7 @@ export function Details({ d }) {
       ))}
       {d.subjects.length > 0 && <T kind="small">{p.practisedOnly}</T>}
       {d.subjects.length > 0 && <Answers answers={d.answers} />}
+      {d.improved.length > 0 && <ShownAlone d={d} />}
       <Teaching
         lessons={d.lessons}
         journeys={d.journeys}
@@ -445,17 +502,7 @@ export function Period({ d }) {
       ) : (
         <>
           <Columns>
-            <Card key="improved" title={p.improvedTitle}>
-              {d.improved.length === 0 ? (
-                <T>{words.improvedNone}</T>
-              ) : (
-                <Bullets
-                  items={d.improved.map((x) =>
-                    p.improved(n, x.title, v.shortDay(x.day, lang), x.level),
-                  )}
-                />
-              )}
-            </Card>
+            <ShownAlone key="improved" d={d} none={words.improvedNone} />
             <Answers key="answers" answers={d.answers} />
           </Columns>
           {d.topics.length > 0 && (
@@ -487,8 +534,8 @@ export function Period({ d }) {
       )}
       {d.next && d.youCan && (
         <Columns>
-          <WhatNext key="next" next={d.next} nickname={n} />
-          <WhatYouCanDo key="you" youCan={d.youCan} child={d.child} />
+          <WhatNext key="next" d={d} />
+          <WhatYouCanDo key="you" d={d} />
         </Columns>
       )}
       <Go
@@ -516,7 +563,7 @@ export function Lessons({ d }) {
       <T kind="h2">{d.child.nickname}</T>
       {d.lessons.length === 0 && <T>{w.own.helpNone}</T>}
       {d.lessons.map((b, i) => (
-        <Card key={i} title={j.heading(b.episode, b.about)}>
+        <Card key={i} title={j.heading(b.episode, b.about, b.mixUp)}>
           {b.headsUp && (
             <View style={s.quiet}>
               <T kind="strong">{b.headsUp.title}</T>

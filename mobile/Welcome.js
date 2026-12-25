@@ -76,7 +76,12 @@ export default function Welcome({
           first.kind === "checkup"
             ? await api.startCheckup(token, first.topicId)
             : await api.startPractice(token, first.topicId);
-        setOpen({ kind: first.kind, topicId: first.topicId, sessionId: r.sessionId });
+        setOpen({
+          kind: first.kind,
+          topicId: first.topicId,
+          sessionId: r.sessionId,
+          fresh: r.resumed === false,
+        });
       } catch (e) {
         // Already answered today (a welcome cut short): on to the game.
         if (["done_today", "not_found", "nothing_to_practise"].includes(e?.message))
@@ -99,7 +104,13 @@ export default function Welcome({
         if (e?.message === "unauthorized") throw e;
         r = await api.startPractice(token, topicId);
       }
-      setOpen({ kind: "practice", topicId, sessionId: r.sessionId, game: true });
+      setOpen({
+        kind: "practice",
+        topicId,
+        sessionId: r.sessionId,
+        fresh: r.resumed === false,
+        game: true,
+      });
     });
 
   const finish = () =>
@@ -133,6 +144,7 @@ export default function Welcome({
         api={api}
         token={token}
         sessionId={open.sessionId}
+        fresh={open.fresh}
         lang={lang}
         buddy={buddy}
         onExpired={onExpired}

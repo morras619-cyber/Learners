@@ -34,6 +34,7 @@ class Value {
 const window = { width: 390, height: 844, fontScale: 1 };
 const backButton = new Set();
 /** The phone's safe storage. */
+/** What the phone's secure storage holds. */
 const stored = new Map();
 const native = {
   View: host("View"),
@@ -263,4 +264,4 @@ async function render(element) {
     },
   };
 }
-module.exports = { React, loadScreen, render, window, flatten: native.StyleSheet.flatten };
+module.exports = { React, loadScreen, render, stored, window, flatten: native.StyleSheet.flatten };
