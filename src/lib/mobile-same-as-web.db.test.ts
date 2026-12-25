@@ -538,6 +538,7 @@ describe("the Homework Helper on the phone", () => {
 
   it("version 2: more kinds, the forms, a fresh sum and the repeat; an older app is refused kindly", async () => {
     const kid = await child(7);
+    const six = await child(6);
     const before = await kept();
     const h = homeworkMessagesFor("en");
     const page = await json(homeworkGet(get(kid.token)));
@@ -563,9 +564,12 @@ describe("the Homework Helper on the phone", () => {
       shown: "3 + 4 × 2",
       answer: "whole",
     });
+    // Grade 7 has no topic of its own with word sums, so none is named there.
+    const repeated = { do: "answer", sum: story, answer: "÷ 23", tries: 0, version: 2, missed: 2 };
+    expect(await json(ask(kid, repeated))).toMatchObject({ status: "wrong", repeat: null });
     const said: unknown[] = [];
     const v2 = async (body: object) => {
-      const r = await json(ask(kid, { ...body, version: 2 }));
+      const r = await json(ask(six, { ...body, version: 2 }));
       said.push(r);
       return r;
     };
