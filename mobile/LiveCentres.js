@@ -3,18 +3,30 @@ import { ActivityIndicator, Text, View } from "react-native";
 import { Action, s } from "./LiveCheckup";
 import LivePractice from "./LivePractice";
 import LiveTest from "./LiveTest";
+import LiveTutor from "./LiveTutor";
+import LiveHomework from "./LiveHomework";
 const { WORDS } = require("./planWords.cjs");
 const {
   calendarView,
   examsView,
   examSubjectView,
+  progressView,
   whenWords,
   dayWords,
   toggle,
 } = require("./planView.cjs");
+const { homeworkView } = require("./homeworkView.cjs");
 
-/** The centres that have a live page. The others keep their "Not connected yet." card. */
-export const LIVE_CENTRES = ["calendar", "plan", "exams"];
+/** How each centre with a live page asks for it ("club" is My Progress). The others keep their
+ * "Not connected yet." card, and so do these where the server says it is switched off. */
+const LOAD = {
+  calendar: (api, token, week) => api.calendar(token, week).then(calendarView),
+  plan: (api, token, week) => api.calendar(token, week).then(calendarView),
+  exams: (api, token) => api.exams(token).then(examsView),
+  club: (api, token) => api.progress(token).then(progressView),
+  homework: (api, token) => api.homework(token).then(homeworkView),
+};
+export const LIVE_CENTRES = Object.keys(LOAD);
 
 /** Today's session from the one study plan: topics to practise, a test or the quick check. */
 function Study({ data, w, busy, act }) {
@@ -233,6 +245,42 @@ function Exams({ data, w, busy, act }) {
   );
 }
 
+/** The sign beside the words is only a picture; the words always say it (as on the website). */
+const SIGN = { alone: "★", learning: "✎", unknown: "?" };
+
+/** My Progress: what the child can do alone, is learning, and what we do not know. Never a score. */
+function Progress({ data, w, busy, act, refused }) {
+  return (
+    <>
+      {!!data.none && <Text style={s.label}>{data.none}</Text>}
+      {refused && (
+        <Text accessibilityLiveRegion="polite" style={s.label}>
+          {w.exams.notNow}
+        </Text>
+      )}
+      {data.subjects.map((subject) => (
+        <View key={subject.code} style={s.card}>
+          <Heading>{subject.name}</Heading>
+          {subject.items.map((x) => (
+            <View key={x.id} style={s.stack}>
+              <Text style={s.label}>{x.title}</Text>
+              <Text style={s.body} accessibilityLabel={x.says}>
+                {SIGN[x.state]} {x.says}
+              </Text>
+              <Action
+                label={`${w.exams.practise}: ${x.title}`}
+                disabled={busy}
+                onPress={() => act.practise(x.topicId, subject.code)}
+              />
+            </View>
+          ))}
+          {!!subject.note && <Text style={s.body}>{subject.note}</Text>}
+        </View>
+      ))}
+    </>
+  );
+}
+
 /** One subject: tick topics for a practice test, or practise one of them. Always the child's choice. */
 function ExamSubject({ data, w, busy, act, refused }) {
   const e = w.exams;
@@ -283,7 +331,7 @@ function ExamSubject({ data, w, busy, act, refused }) {
 }
 
 /**
- * The live page of My Calendar, My Plan or the Exam Centre. The server plans, chooses and marks;
+ * The live page of My Calendar, My Plan, the Exam Centre, My Progress or the Homework Helper. The server plans, chooses and marks;
  * this only shows its reply and sends the child's taps. `intro` wraps the lists in the centre's
  * own card; with nothing inside, that card says "Not connected yet." (the feature is switched off).
  */
@@ -306,7 +354,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
   });
   useEffect(() => {
     let live = true;
-    (page === "exams" ? api.exams(token).then(examsView) : api.calendar(token, week).then(calendarView))
+    LOAD[page](api, token, week)
       .then((next) => {
         if (live) setData(next);
       })
@@ -390,6 +438,19 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         lang={lang}
         onClose={close}
         onAgain={page === "exams" ? act.again : undefined}
+        onNext={(step) => setOpen({ step })}
+        onExpired={onExpired}
+      />
+    );
+  if (open?.step)
+    return (
+      <LiveTutor
+        api={api}
+        token={token}
+        lang={lang}
+        buddy={buddy}
+        step={open.step}
+        onClose={close}
         onExpired={onExpired}
       />
     );
@@ -404,6 +465,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         lang={lang}
         buddy={buddy}
         onClose={close}
+        onNext={(step) => setOpen({ step })}
         onExpired={onExpired}
       />
     );
@@ -429,7 +491,14 @@ export default function LiveCentre({ page, connection, lang, intro }) {
               )}
             </Text>
           )}
-          {page !== "exams" ? (
+          {page === "homework" ? (
+            <LiveHomework
+              {...{ data, api, token, lang, busy, run, refused }}
+              onPractise={act.practise}
+            />
+          ) : page === "club" ? (
+            <Progress data={data} w={w} busy={busy} act={act} refused={refused} />
+          ) : page !== "exams" ? (
             <Calendar
               data={data}
               plan={page === "plan"}

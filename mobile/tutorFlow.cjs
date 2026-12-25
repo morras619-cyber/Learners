@@ -30,6 +30,21 @@ function tutorNext(data) {
   return data;
 }
 
+/**
+ * One step the planner offers at the end of a round, after a test or on a subject page, in the
+ * website's words: { title, line, action, step }. Null when none is offered, or when the phone
+ * cannot read it: it is only ever an offer, so the page simply leaves it out.
+ */
+function offeredStep(o) {
+  if (!o || !boardOk(o) || ["none", "rest"].includes(o.step?.kind)) return null;
+  try {
+    tutorNext({ version: 1, next: o.step, skillName: null, showsDraft: false, board: o });
+    return o;
+  } catch {
+    return null;
+  }
+}
+
 /** A South African day ("2027-03-04" or an ISO time) in the child's language. */
 function dayText(value, lang) {
   if (typeof value !== "string" || !value) return "";
@@ -361,6 +376,7 @@ async function leaveSitting(view, stop) {
 }
 
 module.exports = {
+  offeredStep,
   leaveSitting,
   tutorNext,
   tutorWords,

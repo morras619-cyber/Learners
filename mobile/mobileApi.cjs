@@ -135,6 +135,10 @@ function createMobileApi(base, fetcher = fetch) {
     examSubject: (token, code) => call("/exams/" + encodeURIComponent(code), token),
     startChosenTest: (token, body) => call("/exams", token, body),
     startTest: (token, eventId, kind = "full") => call("/tests", token, { eventId, kind }),
+    // My Progress and the Homework Helper (LE2.14, LE6.27).
+    progress: (token) => call("/progress", token),
+    homework: (token) => call("/homework", token),
+    askHomework: (token, body) => call("/homework", token, body),
     test: (token, id) => call("/tests/" + encodeURIComponent(id), token),
     answerTest: (token, id, body) =>
       call("/tests/" + encodeURIComponent(id) + "/answer", token, body),

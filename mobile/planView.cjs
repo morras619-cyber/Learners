@@ -60,6 +60,15 @@ function resultView(data, testId) {
   if (data.kind === "check") return data;
   if (!Number.isInteger(data.marksAwarded) || !Number.isInteger(data.marksTotal)) bad();
   list(data.answers, (a) => Number.isInteger(a?.index) && typeof a.prompt === "string");
+  if (data.after) list(data.after.lines, text);
+  return data;
+}
+const STATES = ["alone", "learning", "unknown"];
+function progressView(data) {
+  if (data?.version !== 1) bad();
+  list(data.subjects, (x) => text(x?.code) && text(x.name) && Array.isArray(x.items));
+  for (const x of data.subjects)
+    list(x.items, (i) => text(i?.id) && text(i.topicId) && STATES.includes(i.state) && text(i.says));
   return data;
 }
 /** Marks still waiting for a grown-up; said apart, never counted as wrong (as the website). */
@@ -99,6 +108,7 @@ module.exports = {
   testView,
   resultView,
   waitingMarks,
+  progressView,
   whenWords,
   dayWords,
   toggle,

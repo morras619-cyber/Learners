@@ -44,13 +44,14 @@ const centres = [
     "Organiseer jou leertyd.",
     "#E2EFF9",
   ],
+  // My Progress (LE2.14) in place of the clubhouse. The id stays "club": the home's layout uses it.
   [
     "club",
-    "🏡",
-    "My clubhouse",
-    "My klubhuis",
-    "Make your own learning space.",
-    "Maak jou eie leerplek.",
+    "⭐",
+    "My Progress",
+    "My vordering",
+    "What I can do",
+    "Wat ek kan doen",
     "#F5E8D5",
   ],
 ];

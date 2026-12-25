@@ -13,6 +13,7 @@ const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs"
 const { CHALLENGES, finishTitle, isChallenge } = require("./challengeWords.cjs");
 const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
+const { offeredStep } = require("./tutorFlow.cjs");
 
 function Button({
   label,
@@ -362,6 +363,44 @@ export function Question({
     />
   );
 }
+/**
+ * The end of a round. With the server's own words (`end`, LE1.06): what was worked on, that this
+ * is a good place to stop, and at most one step from the planner, said last. `onNext` is given
+ * only where the child is free to stop, so the welcome and the Pizza Shop carry on as before.
+ */
+function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
+  const t = (en, af) => (lang ? af : en);
+  const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;
+  const next = end && offeredStep(end.next);
+  return (
+    <View style={s.card}>
+      <BuddyPortrait buddy={buddy} excited style={s.mascot} />
+      <Text style={s.heading}>
+        {finishTitle(view, lang) || t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
+      </Text>
+      {(end?.lines || []).map((line) => (
+        <Text key={line} style={s.body}>
+          {line}
+        </Text>
+      ))}
+      {(!end || view.xpEarned > 0) && <Text style={s.label}>{view.xpEarned} XP</Text>}
+      {end ? (
+        <>
+          <Text style={s.label}>{end.goodStop}</Text>
+          <Button variant="primary" label={end.stop} onPress={onStop} />
+        </>
+      ) : (
+        <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
+      )}
+      {next && (
+        <>
+          <Text style={s.body}>{next.line}</Text>
+          <Button label={next.action} onPress={() => onNext(next.step)} />
+        </>
+      )}
+    </View>
+  );
+}
 export default function LivePractice({
   api,
   token,
@@ -370,6 +409,8 @@ export default function LivePractice({
   lang,
   buddy,
   onClose,
+  onStop = onClose,
+  onNext,
   onExpired,
   viewportHeight,
 }) {
@@ -627,15 +668,7 @@ export default function LivePractice({
       )}
       {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}
       {ready && view.completed && !view.help && (
-        <View style={s.card}>
-          <BuddyPortrait buddy={buddy} excited style={s.mascot} />
-          <Text style={s.heading}>
-            {finishTitle(view, lang) ||
-              t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
-          </Text>
-          <Text style={s.label}>{view.xpEarned} XP</Text>
-          <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
-        </View>
+        <RoundEnd {...{ view, lang, buddy, onClose, onStop, onNext }} />
       )}
       {ready && (!view.completed || view.help) && (
         <>

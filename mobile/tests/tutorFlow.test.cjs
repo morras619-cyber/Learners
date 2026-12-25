@@ -1,5 +1,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const { tutorNext, tutorWords, sessionView, leaveSitting, endLines } = require("../tutorFlow.cjs");
 
 // Made-up replies in the shape of GET /api/mobile/v1/next (src/lib/mobile-tutor.ts).
@@ -195,4 +197,30 @@ test("closing a sitting stops it for today only where the server says so", async
     }),
     /network/,
   );
+});
+
+test("an offered step is shown only when the phone can open it; otherwise it is left out", () => {
+  const { offeredStep } = require("../tutorFlow.cjs");
+  const offer = (step) => ({ title: "Let's learn", line: "Learn about it", action: "Start", step });
+  const good = [
+    { kind: "topic", topicId: "t", subjectCode: "ENGHL" },
+    { kind: "checkup", topicId: "t", resume: false },
+    { kind: "journey", topicId: "t", skillId: "s" },
+    { kind: "step", topicId: "t", skillId: "s", step: "lesson", explanation: 1 },
+    { kind: "practice", topicId: "t", skillId: "s" },
+  ];
+  for (const step of good) assert.equal(offeredStep(offer(step)).step, step);
+  const wrong = [undefined, { kind: "none" }, { kind: "rest", topicId: "t" }, { kind: "exam" }];
+  for (const step of [...wrong, { kind: "journey", topicId: "t" }])
+    assert.equal(offeredStep(offer(step)), null);
+  assert.equal(offeredStep(null), null);
+  assert.equal(offeredStep({ step: good[0] }), null);
+});
+
+test("the calm end is only where the child is free to stop: not in the welcome", () => {
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  assert.match(read("LivePractice.js"), /const end = onNext &&/);
+  assert.doesNotMatch(read("Welcome.js"), /onNext/);
+  for (const f of ["LiveTutor.js", "LiveCentres.js", "LiveLearningCentre.js"])
+    assert.match(read(f), /onNext=/);
 });

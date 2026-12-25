@@ -18,7 +18,7 @@
 1. PC1 Practice Centre subject selector (first implementation in progress; pending device approval): premium wooden title, subject-first illustrated tiles, unfinished sessions below with real progress bars; see PC1 approval record. Preserve the draft warning.
 2. PC2 Subject overview and term selection, PC3 topic lists and activity selection.
 3. PC4 lesson, practice, check-up, feedback and results; preserve all approved reading genre layouts and pedagogical behaviour.
-4. Other centres: exam, homework helper, world, study plan, clubhouse and calendar. Style empty/unconnected states honestly; do not imply missing functionality is implemented.
+4. Other centres: exam, homework helper, world, study plan, My Progress and calendar. Style empty/unconnected states honestly; do not imply missing functionality is implemented.
 5. Account/access/settings and cross-screen consistency audit. Preserve secure connection and existing account flow.
 
 Approve each page before moving to the next. The approved home remains frozen as the visual reference. This record covers the mobile app; no production deployment or website redesign is implied.
