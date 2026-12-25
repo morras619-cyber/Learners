@@ -11,6 +11,8 @@ import { KidsPage } from "../../KidsPage";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { homeMessagesFor } from "@/i18n/home";
+import { subjectInvitation } from "@/learning/planner/home";
 import { BackButton, cardClass, IconTile, TopBar } from "@/components/kids/ui";
 import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { displayTitle } from "@/components/kids/title";
@@ -26,7 +28,7 @@ const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-
 export const metadata: Metadata = { title: "Topics - Wraggies" };
 
 async function Topics({ params }: { params: Promise<{ code: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const { code } = await params;
   const m = messagesFor(learner.language);
   const t = m.kids;
@@ -49,7 +51,19 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   );
   // The Sketchbook look (founder, 24 December 2026: one platform, one look), with the
   // intelligent homepage switch. The same choices and links; topics are pinned sticky notes.
-  if (getConfig().intelligentHome)
+  if (getConfig().intelligentHome) {
+    // LE1, LE3: the shared planner's one invitation inside the subject the child chose, with the
+    // same Brain, rests and rules as the board at home. Null: the page simply leaves it out.
+    const invitation = await subjectInvitation(
+      getDb(),
+      deviceId,
+      learner,
+      data.subject.code,
+      homeMessagesFor(learner.language),
+      { allowDraftContent: getConfig().allowDraftContent },
+    );
+    // The class topic keeps its own card, unless the invitation already opens that topic.
+    const classCard = inClass && invitation?.target !== `/kids/topics/${inClass.id}`;
     return (
       <SketchPage>
         <div lang={htmlLang(learner.language)} className="contents">
@@ -63,8 +77,25 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
             </span>
             {data.subject.name}
           </h1>
-          {inClass && (
-            <section className={sk.taped}>
+          {invitation && (
+            <section
+              className={sk.taped}
+              aria-labelledby="invitation"
+              data-testid="subject-invitation"
+            >
+              <h2 id="invitation" className={sk.kicker}>
+                {invitation.title}
+              </h2>
+              <p className={sk.tapedLine}>{invitation.mission}</p>
+              <p className={sk.choices}>
+                <Link href={invitation.target} className={sk.go}>
+                  {invitation.action} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            </section>
+          )}
+          {classCard && (
+            <section className={sk.taped} data-testid="in-class">
               <h2 className={sk.kicker}>{t.inClassNow}</h2>
               <p className={sk.tapedLine}>{displayTitle(inClass.title)}</p>
               <p className={sk.choices}>
@@ -142,6 +173,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
         </div>
       </SketchPage>
     );
+  }
   return (
     <KidsPage>
       <div lang={htmlLang(learner.language)} className="contents">

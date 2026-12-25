@@ -203,6 +203,11 @@ test.describe("switch on", () => {
     test.setTimeout(90_000);
     await childAtHome(page, "ihomesketch", "4");
     await openSubject(page, /Mathematics/);
+    // LE1, LE3: one invitation in this subject, from the shared planner; it opens a topic.
+    await expect(page.getByTestId("subject-invitation").getByRole("link")).toHaveAttribute(
+      "href",
+      /\/kids\/topics\//,
+    );
     // Topics are pinned sticky notes, real links, in the same grid as the home page.
     const topics = page.locator('main ul a[href^="/kids/topics/"]');
     // The page streams in: wait for the notes before counting.

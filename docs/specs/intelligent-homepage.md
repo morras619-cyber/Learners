@@ -196,6 +196,9 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
 - **The My Calendar tile duplicates the calendar strip** (NAV-02). Astra will settle the layout.
 - **Layout in a short landscape window** is now covered by the bounding-box test above.
   Astra will settle the final layout.
+- **The subject page shows the planner's invitation** (24 to 25 December 2026): one step in the
+  subject the child chose, by the same Brain, rests and rules as the board. The class topic is not
+  shown twice, and every topic stays a direct choice.
 - **A My Progress page and icon** are needed (LE2.05).
 - **The Exam Centre's test patterns are drafts** (`data/exams/blueprints.json`): the page and
   every practice test carry the prototype banner until a teacher has reviewed them.
