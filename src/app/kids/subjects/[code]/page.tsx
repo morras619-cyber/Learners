@@ -21,6 +21,7 @@ import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import { masteryStars, subjectOffers } from "@/practice/activities";
+import { restedOpts } from "../../practice/rested-opts";
 import { startMemoryAction, startQuickAction } from "../../practice/actions";
 
 const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-brand-coral"];
@@ -41,9 +42,12 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   const marked = (await classTopicIds(getDb(), learner.id)).get(data.subject.code);
   const allTopics = data.terms.flatMap((term) => term.topics);
   const inClass = allTopics.find((x) => x.id === marked);
-  const offers = await subjectOffers(getDb(), learner, data.subject.code, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  const offers = await subjectOffers(
+    getDb(),
+    learner,
+    data.subject.code,
+    await restedOpts(learner, { subjects: [data.subject.code] }),
+  );
   const stars = await masteryStars(
     getDb(),
     learner.id,

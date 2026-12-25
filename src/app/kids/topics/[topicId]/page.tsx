@@ -30,6 +30,7 @@ import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { topicOffers } from "@/practice/activities";
+import { restedOpts } from "../../practice/rested-opts";
 import { startMasteryAction, startPuzzlesAction } from "../../practice/actions";
 
 export const metadata: Metadata = { title: "Topic - Wraggies" };
@@ -47,7 +48,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
   const hasCheckup = !!(await topicContent(getDb(), learner, topic.id, allowDraftContent));
   const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
-  const offers = await topicOffers(getDb(), learner, topic.id, { allowDraftContent });
+  const offers = await topicOffers(getDb(), learner, topic.id, await restedOpts(learner, topic.id));
   const grownUps = (
     <details
       className={
