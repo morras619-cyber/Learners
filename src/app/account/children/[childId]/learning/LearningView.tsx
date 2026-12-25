@@ -113,6 +113,7 @@ function Skill({
             })}
           </p>
         )}
+        {journeys.length > 0 && <p>{w.skill.notCounted}</p>}
       </div>
 
       <div className="rounded-lg bg-zinc-50 p-3" data-testid="evidence">
@@ -160,9 +161,13 @@ function Skill({
         )}
       </div>
 
-      <p className="rounded-lg border-2 border-teal-600 p-3" data-testid="next">
-        <strong>{w.skill.next}</strong> {nextText(s.next, nickname, w)}
-      </p>
+      {/* A teaching journey says its own next step (JourneyBox). Two next steps for one skill
+          contradicted each other: "no new lessons for now" beside "teach it another way". */}
+      {journeys.length === 0 && (
+        <p className="rounded-lg border-2 border-teal-600 p-3" data-testid="next">
+          <strong>{w.skill.next}</strong> {nextText(s.next, nickname, w)}
+        </p>
+      )}
       <EngineTestView s={s} />
     </li>
   );

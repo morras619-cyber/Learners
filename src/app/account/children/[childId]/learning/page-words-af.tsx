@@ -95,6 +95,7 @@ export const pageWordsAf: PageWords = {
   skill: {
     did: (n) => `1. Wat ${n} gedoen het`,
     nothingYet: "Nog niks oor hierdie vaardigheid nie.",
+    notCounted: "Vrae in lesse waarin ons saam leer, word nie hier getel nie.",
     activity: (a) =>
       `${plural(a.questions, "vraag", "vrae")} beantwoord, op ${dae(a.days)}` +
       (a.lessons > 0 ? `; ${plural(a.lessons, "les", "lesse")} gelees` : "") +

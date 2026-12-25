@@ -283,6 +283,27 @@ describe("How it is going", () => {
     expect(await html(f.childId, f.parentId)).toContain('data-testid="taught-journey"');
   });
 
+  it("answers in a teaching journey are counted, helped apart from alone (LE9 walk-through)", async () => {
+    const f = await family();
+    const other = await family("Sipho");
+    const { skillId } = await referredJourney(db, f.childId, NOW);
+    await sitting(f.childId, skillId, 1);
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    const all = tally(p.subjects.flatMap((x) => x.answers));
+    // Guided practice, a hint first, a repeat, and the try after help: help. One was all their own.
+    expect(all).toEqual({ own: { right: 1, of: 1 }, helped: { right: 3, of: 4 } });
+    const item = p.subjects.flatMap((x) => x.items).find((x) => tally(x.answers).helped.of > 0);
+    if (item) expect(tally(item.answers)).toEqual(all);
+    expect(await html(f.childId, f.parentId)).not.toContain("With help:</strong> no answers yet");
+    // The week: a child who only did teaching sittings did practise.
+    const w = await parentWeek(db, f.parentId, f.childId, opts());
+    expect(tally(w.answers)).toEqual(all);
+    expect(await week(f.childId, f.parentId, "en")).not.toContain("did not practise");
+    // Never another child's.
+    const o = await parentProgress(db, other.parentId, other.childId, opts());
+    expect(o.subjects.flatMap((x) => x.answers)).toEqual([]);
+  });
+
   it("what comes next is the planner's; the parent's own switch is respected", async () => {
     const f = await family();
     const p = await parentProgress(db, f.parentId, f.childId, opts());
@@ -291,6 +312,62 @@ describe("How it is going", () => {
     expect((await parentProgress(db, f.parentId, f.childId, opts())).next).toEqual({ kind: "off" });
   });
 });
+
+/** One teaching sitting: guided, hinted, repeated and wholly own questions, and one help try. */
+async function sitting(childId: string, skillId: string, daysAgo: number) {
+  const at = new Date(NOW.getTime() - daysAgo * DAY);
+  const skill = await db.diagnosticSkill.findUniqueOrThrow({ where: { id: skillId } });
+  const journey = await db.skillJourney.findFirstOrThrow({ where: { learnerProfileId: childId } });
+  const item = await db.diagnosticItem.findFirstOrThrow({ where: { skillId } });
+  const items = [
+    { purpose: "practice" },
+    { purpose: "check", hintBefore: true },
+    { purpose: "check", repeat: true },
+    { purpose: "check" },
+  ];
+  const s = await db.practiceSession.create({
+    data: {
+      learnerProfileId: childId,
+      topicId: skill.topicId,
+      skillId,
+      kind: "journey",
+      startedAt: at,
+      completedAt: at,
+      plan: { journeyId: journey.id, items },
+    },
+  });
+  for (const [i] of items.entries()) {
+    const a = await db.attempt.create({
+      data: {
+        practiceSessionId: s.id,
+        learnerProfileId: childId,
+        skillId,
+        skillJourneyId: journey.id,
+        diagnosticItemId: item.id,
+        objectiveId: item.objectiveId,
+        questionIndex: i,
+        shown: { prompt: `Sitting ${i}` },
+        answerGiven: "1",
+        isCorrect: i !== 0,
+        hintShown: false,
+        timeTakenMs: 20_000,
+        answeredAt: new Date(at.getTime() + i * 1000),
+      },
+    });
+    if (i === 0)
+      await db.helpTry.create({
+        data: {
+          attemptId: a.id,
+          learnerProfileId: childId,
+          step: "again",
+          help: "hint",
+          answerGiven: "2",
+          isCorrect: true,
+          answeredAt: new Date(at.getTime() + 500),
+        },
+      });
+  }
+}
 
 describe("The week", () => {
   it("only that week's work; an earlier week is not mixed in and asks nothing", async () => {

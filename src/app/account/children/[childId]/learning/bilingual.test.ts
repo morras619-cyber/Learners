@@ -327,6 +327,32 @@ describe.each([
   });
 });
 
+describe("a skill with a teaching journey speaks with one voice (LE9 walk-through)", () => {
+  const r = row({
+    phase: "finished",
+    finished: true,
+    decisions: [decision("switched_method"), decision("parent_suggested", ASK)],
+  });
+  const teach = brain("getting_it", [], { step: "teach" });
+  it.each(["en", "af"] as const)("no second 'next', and what is not counted is said: %s", (l) => {
+    const b = englishBox(r, { b51: true, done: DONE });
+    const boxed =
+      l === "en" ? b : boxInAfrikaans(b, r, { child: CHILD, skill: SKILL, today: TODAY });
+    const html = page(l, { skill: teach, journeys: [boxed] });
+    expect(html).not.toContain('data-testid="next"');
+    expect(html).toContain(
+      l === "en"
+        ? "Questions in teaching sittings are not counted here."
+        : "Vrae in lesse waarin ons saam leer, word nie hier getel nie.",
+    );
+  });
+  it("without a journey the page keeps its own next step, and no such line", () => {
+    const html = page("en", { skill: teach, journeys: [] });
+    expect(html).toContain('data-testid="next"');
+    expect(html).not.toContain("teaching sittings");
+  });
+});
+
 describe("consent withdrawn (v4.3-b51)", () => {
   it("the request, the update and the heads-up stay hidden in Afrikaans too", () => {
     const r = row({

@@ -22,6 +22,7 @@ import { saDay } from "@/diagnosis/evidence";
 import { practiceAnswers } from "@/exams/own-work";
 import { answersToCheck } from "@/exams/practice-test";
 import { classifyAnswers, type Level } from "@/learning/brain";
+import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
@@ -111,6 +112,45 @@ const answersOf = (s: FractionsSkillBrain): Answer[] => [
 ];
 
 /**
+ * The answers of a child's teaching sittings. The Brain leaves them to the journey's own account,
+ * so without this the page said "with help: no answers yet" of a child taught for weeks. Which of
+ * them were the child's own work is the engine's one rule (own-work.ts). Call after getChild.
+ */
+async function sittingAnswers(db: Db, childId: string) {
+  const attempts = await db.attempt.findMany({
+    where: { learnerProfileId: childId, practiceSession: { kind: "journey" } },
+    orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+    select: {
+      answeredAt: true,
+      isCorrect: true,
+      hintShown: true,
+      shown: true,
+      questionIndex: true,
+      skill: { select: { code: true, topicId: true } },
+      practiceSession: { select: { plan: true } },
+      helpTries: {
+        where: { gaveUp: false },
+        select: { answeredAt: true, isCorrect: true },
+      },
+    },
+  });
+  return attempts.flatMap((a) => {
+    if (!a.skill) return [];
+    const about = { skill: a.skill.code, topicId: a.skill.topicId };
+    const own = ownWork((a.practiceSession.plan ?? {}) as unknown as SittingPlan, a);
+    return [
+      { ...about, at: a.answeredAt, correct: a.isCorrect, own },
+      ...a.helpTries.map((t) => ({
+        ...about,
+        at: t.answeredAt,
+        correct: t.isCorrect,
+        own: false,
+      })),
+    ];
+  });
+}
+
+/**
  * The lessons on one skill, newest first, each with its own record. A day of teaching is one
  * lesson; answers after the next day of teaching belong to that one.
  */
@@ -193,7 +233,10 @@ export async function parentProgress(
     whatNext(db, parentId, childId, { ...drafts, now }),
   ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
-  const practice = await practiceAnswers(db, child.id, topicIds);
+  const [practice, sittings] = await Promise.all([
+    practiceAnswers(db, child.id, topicIds),
+    sittingAnswers(db, child.id),
+  ]);
 
   // Names in the PARENT's language (the child's own language chooses only what counts).
   const nextTopic = planned.kind === "offer" ? planned.topicId : null;
@@ -239,12 +282,15 @@ export async function parentProgress(
       id: x.id,
       title: x.skill ? skillName(x.skill) : topicName(x.topicId),
       group: x.needsTeaching ? ("needs" as const) : x.state,
-      answers: x.skill ? answersOf(x.skill) : practice.filter((p) => p.topicId === x.topicId),
+      answers: x.skill
+        ? [...answersOf(x.skill), ...sittings.filter((a) => a.skill === x.skill?.code)]
+        : practice.filter((p) => p.topicId === x.topicId),
     }));
     items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
     const answers = [
       ...practice.filter((p) => s.topicIds.includes(p.topicId)),
       ...s.items.flatMap((x) => (x.skill ? answersOf(x.skill) : [])),
+      ...sittings.filter((a) => s.topicIds.includes(a.topicId)),
     ];
     if (items.length === 0 && answers.length === 0) return [];
     const n = subjectNames.find((x) => x.code === s.code);

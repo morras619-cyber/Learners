@@ -99,6 +99,7 @@ const pageWordsEn = {
   skill: {
     did: (n: string) => `1. What ${n} did`,
     nothingYet: "Nothing on this skill yet.",
+    notCounted: "Questions in teaching sittings are not counted here.",
     activity: (a: {
       questions: number;
       days: number;

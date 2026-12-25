@@ -29,11 +29,14 @@ import { resetConfigForTests } from "@/lib/config";
 import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { startSkillSitting, stopJourneySitting } from "@/learning/engine/sitting";
 import { tutorNextStep } from "@/learning/tutor";
+import { syntheticChildren, type Child } from "../../../scripts/test-environment/synthetic-child";
 import {
-  syntheticChildren,
-  type Child,
-  type Profile,
-} from "../../../scripts/test-environment/synthetic-child";
+  KINDS,
+  MIX,
+  SKILL,
+  type Kind,
+  type Met,
+} from "../../../scripts/test-environment/simulated-learners";
 import { repeatable, stableOrder } from "./__fixtures__/repeatable";
 import { decode } from "./b51-d3-d5";
 import { deliveredOf } from "./b51-slice1";
@@ -43,8 +46,6 @@ import { ENGINE_VERSIONS, SEEDS } from "./standard";
 const START = new Date("2027-03-01T07:00:00Z");
 const SEED = Number(process.env.B51_DEMO_SEED ?? SEEDS[0]);
 const DAYS = 60;
-const SKILL = "FR6-ADDSUB";
-const MIX = "ADDS_TOPS_AND_BOTTOMS";
 const dayOf = (d: Date) => daysBetween(todayInSA(START), todayInSA(d)) + 1;
 
 type Got = {
@@ -70,111 +71,6 @@ type Story = {
   stops: { day: number; ok: boolean; eventsBefore: number; eventsAfter: number; xp: number }[];
 };
 
-/** What the driver tells a child's rule about the teaching that really reached it. */
-type Met = {
-  /** The first day explanation A, or B, reached the child (read or taken part in). */
-  a: number | null;
-  b: number | null;
-  /** The last day any teaching of the journey reached the child. */
-  taught: number;
-  practised: number;
-  /** The last day the child worked on the skill and still knew it. */
-  last: number;
-  /** The day the child lost it again (null: has it). */
-  lost: number | null;
-};
-type Kind = {
-  name: string;
-  about: string;
-  profile: (met: Met) => Omit<Profile, "name">;
-  /** The days on which the child starts a teaching sitting and then chooses to stop. */
-  stopsOn?: number[];
-};
-
-const onSkill = (skill: string | undefined) => skill === SKILL || skill === "FR6-MIXED";
-
-const KINDS: Kind[] = [
-  {
-    name: "Zinzi",
-    about: "improves at once, after a genuinely different explanation",
-    profile: (m) => ({ gap: {}, behave: (x) => (onSkill(x.skill) && m.b === null ? MIX : null) }),
-  },
-  {
-    name: "Bongi",
-    about: "improves gradually: more and more answers right with each day's practice",
-    profile: (m) => ({
-      gap: {},
-      behave: (x) => {
-        if (!onSkill(x.skill)) return null;
-        m.practised++;
-        if (m.a === null) return MIX;
-        const share = Math.min(1, (x.day - m.a) / 14);
-        return ((m.practised * 7) % 10) / 10 < share ? "right" : MIX;
-      },
-    }),
-  },
-  {
-    name: "Marike",
-    about: "keeps struggling whatever is taught",
-    profile: () => ({ gap: {}, behave: (x) => (onSkill(x.skill) ? MIX : null) }),
-  },
-  {
-    name: "Lerato",
-    about: "is missing an earlier idea; once it is taught, the later skill can be learnt",
-    profile: () => ({
-      gap: {
-        EQUIV_CHANGES_ONE_PART: ["FR6-EQUIV"],
-        NO_COMMON_DENOMINATOR: ["FR6-EQUIV", "FR6-ADDSUB"],
-      },
-    }),
-  },
-  {
-    name: "Fikile",
-    about: "understands, then forgets after days without practice (no mix-up behind it)",
-    profile: (m) => ({
-      gap: {},
-      behave: (x) => {
-        if (!onSkill(x.skill)) return null;
-        if (m.a === null) return MIX;
-        // Four days without it is enough to lose it, once; teaching it again brings it back.
-        if (m.lost === null && m.last > 0 && x.day - m.last >= 4) m.lost = x.day;
-        const gone = m.lost !== null && m.taught <= m.lost;
-        if (!gone) m.last = m.lost === null ? x.day : 0;
-        return gone ? "plain" : "right";
-      },
-    }),
-  },
-  {
-    name: "Hanna",
-    about: "succeeds only when a hint or an example comes first",
-    profile: () => ({
-      gap: {},
-      takesHints: true,
-      behave: (x) =>
-        !onSkill(x.skill) ? null : x.item.hintBefore || x.item.exampleShown ? "right" : MIX,
-    }),
-  },
-  {
-    name: "Sam",
-    about: "chooses to stop on two days, comes back, and learns",
-    profile: (m) => ({ gap: {}, behave: (x) => (onSkill(x.skill) && m.b === null ? MIX : null) }),
-    stopsOn: [4, 6],
-  },
-  {
-    name: "Rudi",
-    about: "gets over a mix-up, and the same mix-up truly comes back later",
-    profile: (m) => ({
-      gap: {},
-      behave: (x) => {
-        if (!onSkill(x.skill)) return null;
-        if (m.a === null) return MIX;
-        if (m.b !== null) return "right";
-        // Two weeks on, the old mix-up is back, and stays until the other explanation is given.
-        return x.day >= m.a + 13 ? MIX : "right";
-      },
-    }),
-  },
-];
 const ONLY = process.env.B51_LEARNERS?.split(",");
 
 describe.each(KINDS.filter((k) => !ONLY || ONLY.includes(k.name)))(
