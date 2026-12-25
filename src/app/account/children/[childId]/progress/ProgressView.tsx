@@ -129,7 +129,13 @@ export function ProgressView({
           all={details}
         />
         <div className={place(0)}>{boxes[0].box}</div>
-        <SeenChart p={p} none={filtered ? fw.improvedNone : w.improvedNone} all={details} />
+        <SeenChart
+          p={p}
+          before={all}
+          period={filter.period !== "all"}
+          none={filtered ? fw.improvedNone : w.improvedNone}
+          all={details}
+        />
         {boxes.slice(1).map(({ key, box }, i) => (
           <div key={key} className={place(i + 1)}>
             {box}

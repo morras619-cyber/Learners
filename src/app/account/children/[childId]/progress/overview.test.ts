@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { ParentProgress } from "@/dashboard/parent-progress";
+import { filterProgress } from "@/dashboard/progress-filter";
 import { SeenChart, StatusNow, TestResults } from "./ProgressOverview";
 
 vi.mock("server-only", () => ({}));
@@ -137,6 +138,41 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     expect(html).toContain("No skill newly shown alone");
     expect(html).not.toContain("No skill shown alone yet");
     expect(html).toContain("Fractions are counted skill by skill.");
+  });
+
+  it("nor when this week held only another, weaker skill (through the real filter)", () => {
+    const worked = (day: string) => [
+      { at: new Date(`${day}T08:00:00Z`), correct: true, own: true },
+    ];
+    const items = [
+      { ...item("Halves", "alone"), steps: true, answers: worked("2026-12-01") },
+      { ...item("Mixed", "learning"), steps: true, answers: worked("2026-12-23") },
+    ];
+    const before = {
+      language: "en",
+      child: { id: "c", nickname: "Thabo" },
+      subjects: [{ code: "MATH", name: "Maths", items, answers: items.flatMap((x) => x.answers) }],
+      improved: [
+        {
+          subject: "MATH",
+          title: "Halves",
+          day: "2026-12-01",
+          level: "can_do_alone",
+          aloneOn: null,
+        },
+      ],
+      lessons: [],
+      tests: [],
+      journeys: [],
+    } as unknown as ParentProgress;
+    const p = filterProgress(before, { subject: null, period: "week" }, "2026-12-25");
+    expect(p.subjects[0].items.map((x) => x.title)).toEqual(["Mixed"]);
+    const html = renderToStaticMarkup(
+      createElement(SeenChart, { p, before, period: true, none: "Too early.", all: "/all" }),
+    );
+    expect(html).toContain("No skill newly shown alone");
+    expect(html).toContain("Choose “All so far” to see what was shown alone before.");
+    expect(html).not.toContain("No skill shown alone yet");
   });
 
   it("says it when a skill shown alone went back, and gives 'getting there' no rising arrow", () => {

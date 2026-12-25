@@ -22,6 +22,7 @@ const EN = {
   /** Some skill is shown alone already, only not newly in this choice. */
   noneNew: "No skill newly shown alone",
   noneNewNote: "What was shown alone before is under “Can do alone”.",
+  noneNewPeriod: "Choose “All so far” to see what was shown alone before.",
   bySkill: "Fractions are counted skill by skill.",
   overTimeTitle: "Why is there no line over time?",
   overTime:
@@ -75,6 +76,7 @@ const AF: OverviewWords = {
   slipped: (x, day) => `${x}: op ${day} self gewys, maar nie in die jongste antwoorde nie.`,
   noneNew: "Geen vaardigheid nuut self gewys nie",
   noneNewNote: "Wat voorheen self gewys is, staan onder “Kan dit alleen doen”.",
+  noneNewPeriod: "Kies “Alles tot nou” om te sien wat voorheen self gewys is.",
   bySkill: "Breuke word vaardigheid vir vaardigheid getel.",
   overTimeTitle: "Hoekom is daar nie 'n grafieklyn nie?",
   overTime:

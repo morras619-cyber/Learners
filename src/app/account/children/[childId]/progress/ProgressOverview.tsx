@@ -176,9 +176,15 @@ export function SeenChart({
   p,
   none,
   all,
+  before = p,
+  period = false,
 }: {
   p: ParentProgress;
   none: string;
+  /** Before the filter: a period leaves out skills shown alone earlier. */
+  before?: ParentProgress;
+  /** Only a period is shown, not everything so far. */
+  period?: boolean;
   /** The details page, where every skill is listed. */
   all: string;
 }) {
@@ -191,8 +197,8 @@ export function SeenChart({
   // A child who can do a skill alone never reads "no skill shown alone yet", whatever the period.
   const [nothing, note] = !steps
     ? [o.noChange, none]
-    : items.some((x) => x.steps && x.group === "alone")
-      ? [o.noneNew, o.noneNewNote]
+    : before.subjects.some((s) => s.items.some((x) => x.steps && x.group === "alone"))
+      ? [o.noneNew, period ? o.noneNewPeriod : o.noneNewNote]
       : [o.noneAlone, o.noneAloneNote];
   // What is not all right is never cut short.
   const again = items.flatMap((x) => [
