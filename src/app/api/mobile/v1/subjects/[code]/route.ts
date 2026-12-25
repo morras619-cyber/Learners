@@ -17,6 +17,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/mobile/v1/su
     auth.session.learner,
     code.data,
     getConfig().allowDraftContent,
+    auth.session.deviceId,
   );
   return body ? mobileJson(body) : mobileJson({ error: "not_found" }, 404);
 }

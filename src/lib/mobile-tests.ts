@@ -15,8 +15,11 @@
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import type { Db } from "@/db/client";
-import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
+import { displayTitle } from "@/components/kids/title";
 import { describe as describeVisual } from "@/components/kids/Visual";
+import { topicsAfterTest } from "@/exams/after-test";
+import { repeatedInTests } from "@/exams/own-work";
 import {
   checkOffer,
   sameStoredTestAnswer,
@@ -26,12 +29,16 @@ import {
   testView,
 } from "@/exams/practice-test";
 import { messagesFor } from "@/i18n";
+import { afterTestMessagesFor } from "@/i18n/after-test";
+import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { addDays, childCalendar, todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
+import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { practiceWithheld, testOffer } from "@/lib/test-offers";
+import { XP_DAILY_CAP } from "@/practice/xp";
 
 const VERSION = 1;
 const invalid = () => mobileJson({ error: "invalid_request" }, 400);
@@ -240,8 +247,10 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
       showsDraft: r.showsDraft,
     });
   }
+  const after = await afterTest(auth.session, r);
   return mobileJson({
     version: VERSION,
+    ...(after && { after }),
     id: r.id,
     subjectCode: r.subjectCode,
     title: r.title,
@@ -270,4 +279,57 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
       writtenFormat: a.written?.format ?? null,
     })),
   });
+}
+
+/**
+ * What a finished practice test says and leads to (LE4.16, LE4.17, LE4.23), in the website's own
+ * words and order (its result page): the marks, what went well, questions met before, topics the
+ * test could not ask, and the planner's one next step. Facts only, never a verdict on the child.
+ * Null with the intelligent homepage switch off: the phone then shows the result as before.
+ */
+async function afterTest(
+  session: { deviceId: string; learner: MobileLearner },
+  r: NonNullable<Awaited<ReturnType<typeof testResult>>>,
+) {
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) return null;
+  const db = getDb();
+  const { learner } = session;
+  const m = messagesFor(learner.language);
+  const w = afterTestMessagesFor(learner.language);
+  const went = topicsAfterTest(r.answers);
+  const [next, titles, met] = await Promise.all([
+    phoneSubjectStep(db, session, r.subjectCode, { topicIds: r.topicIds, notYetIds: went.notYet }),
+    topicTitles(db, r.topicIds, learnerOptions(learner, allowDraftContent)),
+    repeatedInTests(db, learner.id, [r.id]).then((x) => x.get(r.id)!.size),
+  ]);
+  const names = (ids: string[]) => ids.flatMap((id) => displayTitle(titles.get(id) ?? "") || []);
+  const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
+  const notAsked = names(r.missingTopicIds);
+  // Marks still waiting for a grown-up are said apart, never counted as wrong.
+  const waiting = r.answers.reduce((s, a) => s + (a.markedBy === "waiting" ? a.marks : 0), 0);
+  const before = r.previous;
+  const nextTopicId = next && "topicId" in next.step ? next.step.topicId : null;
+  const nextOn = went.notYet.find((id) => id === nextTopicId);
+  return {
+    score: r.marksTotal > waiting ? m.test.outOf(r.marksAwarded, r.marksTotal - waiting) : null,
+    lines: [
+      ...(waiting > 0 ? [m.test.waitingMarks(waiting)] : []),
+      ...(before && waiting === 0
+        ? [
+            before.marksTotal === r.marksTotal && r.marksAwarded > before.marksAwarded
+              ? m.test.upFrom(before.marksAwarded)
+              : m.test.lastTime(before.marksAwarded, before.marksTotal),
+          ]
+        : []),
+      ...(r.xpEarned === 0 ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
+      good.length === 0
+        ? w.finished
+        : `${went.allRight.length > 0 ? w.allRight : w.someRight} ${good.join("; ")}`,
+      ...(met > 0 ? [w.metBefore(met)] : []),
+      ...(notAsked.length > 0 ? [`${w.notAsked} ${notAsked.join("; ")}. ${w.useBook}`] : []),
+    ],
+    notYet: nextOn ? w.notYet(displayTitle(titles.get(nextOn) ?? "")) : null,
+    next: next && { ...next, title: examCentreMessagesFor(learner.language).next },
+  };
 }

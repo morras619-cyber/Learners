@@ -1,6 +1,8 @@
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from ".";
+import { homeworkMessagesFor } from "./homework";
+import { childProgressMessagesFor } from "./child-progress";
 import { calendarPlanMessagesFor } from "./calendar-plan";
 import { examCentreMessagesFor } from "./exam-centre";
 
@@ -10,6 +12,10 @@ const { WORDS } = createRequire(import.meta.url)("../../mobile/planWords.cjs") a
 
 const { CHALLENGES } = createRequire(import.meta.url)("../../mobile/challengeWords.cjs") as {
   CHALLENGES: Record<string, unknown>[];
+};
+
+const { centres } = createRequire(import.meta.url)("../../mobile/model.cjs") as {
+  centres: string[][];
 };
 
 /** Every phone word must be the website's word; functions are compared by what they say. */
@@ -50,5 +56,15 @@ describe("the phone says what the website says (calendar, study, Exam Centre, te
     same(CHALLENGES[i], web, "activity");
     const phone = CHALLENGES[i].memoryDone as (n: number) => string;
     for (const n of [0, 1, 6]) expect(phone(n)).toBe(web.memoryDone(n));
+  });
+
+  it.each([
+    [0, "en"],
+    [1, "af"],
+  ])("the home's My Progress and Homework Helper, language %i (%s)", (i, language) => {
+    const tile = (id: string) => centres.find((c) => c[0] === id)!;
+    const progress = childProgressMessagesFor(language);
+    expect([tile("club")[2 + i], tile("club")[4 + i]]).toEqual([progress.title, progress.note]);
+    expect(tile("homework")[2 + i]).toBe(homeworkMessagesFor(language).title);
   });
 });

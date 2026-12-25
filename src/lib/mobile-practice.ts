@@ -42,7 +42,13 @@ import { challengeRests } from "@/learning/planner/practice-rests";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
+import { displayTitle } from "@/components/kids/title";
 import { messagesFor } from "@/i18n";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
+import type { MobileLearner } from "@/lib/mobile-curriculum";
+import { phoneSubjectStep } from "@/lib/mobile-tutor";
+import { topicsWorkedOn } from "@/practice/session-end";
+import { XP_DAILY_CAP } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 
 const VERSION = 1;
@@ -307,12 +313,53 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   const view = await practiceView(getDb(), auth.session.learner.id, sessionId);
   if (!view) return notFound();
   const language = auth.session.learner.language;
+  const end = view.completed && !view.help ? await roundEnd(auth.session, view) : null;
   return mobileJson({
     version: VERSION,
     ...view,
     current: withVisualText(view.current, language),
     help: withTwinText(view.help, language),
+    ...(end && { end }),
   });
+}
+
+/**
+ * The calm end of a round (LE1.06), in the website's own words (its practice page): what was
+ * worked on, that this is a good place to stop, and at most the planner's one step, said last.
+ * Null with the intelligent homepage switch off: the phone then ends a round as before.
+ */
+async function roundEnd(
+  session: { deviceId: string; learner: MobileLearner },
+  view: NonNullable<Awaited<ReturnType<typeof practiceView>>>,
+) {
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) return null;
+  const db = getDb();
+  const { learner } = session;
+  const m = messagesFor(learner.language);
+  const w = sessionEndMessagesFor(learner.language);
+  const worked = await topicsWorkedOn(
+    db,
+    learner.id,
+    view.sessionId,
+    learnerOptions(learner, allowDraftContent),
+  );
+  const next = await phoneSubjectStep(db, session, view.topic.subject.code, {
+    topicIds: worked.map((t) => t.id),
+  });
+  return {
+    lines: [
+      m.kids.youGot(view.correctCount, view.total),
+      ...(worked.length > 0
+        ? [`${w.workedOn} ${worked.map((t) => displayTitle(t.title)).join("; ")}`]
+        : []),
+      ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+      ...(view.xpEarned > 0 ? [] : [m.kids.dailyCapReached(XP_DAILY_CAP)]),
+    ],
+    goodStop: w.goodStop,
+    stop: w.stop,
+    next: next && { ...next, line: `${w.ifMore} ${next.line}` },
+  };
 }
 
 /** POST practice/{sessionId}/answer. */

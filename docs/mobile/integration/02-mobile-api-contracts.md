@@ -427,6 +427,25 @@ The website's own calendar, study plan and Exam Centre for the phone. **Only wit
 - With the switch on, `GET tests` and `POST tests` follow the same rests (`canPractise: false`, `openTestId: null`, 404 `not_available`). The "Where are we?" check keeps its own rule.
 - `days[].holiday` is always `false` until the founder allows the app to read verified dates (`src/lib/day-kind.ts`).
 
+### The same endings, My Progress and Homework Helper as the website (LE2.14, LE4.26, LE6.27)
+
+Only with the intelligent homepage switch; with it off, no new field is sent and the new routes
+answer 404 `not_available`. Every sentence comes ready in the child's language, from the website's
+own word files. A **step** is `{title, line, action, step}`: the planner's one offer, where `step`
+is what to open (`checkup`, `journey`, `step`, `practice` or `topic`, as in `next`), never why.
+
+- `GET tests/{testId}/result` adds `after: {score, lines[], notYet, next}`: the marks, what went
+  well, questions met before, topics not asked, and one step or null.
+- `GET practice/{sessionId}` adds, once the round is over, `end: {lines[], goodStop, stop, next}`.
+- `GET subjects/{code}` adds `invitation` (a step) when the planner has one in this subject.
+- `POST welcome/done`: `tomorrow` asks what `GET next` asks (the planner; the tutor when off).
+- `GET progress`: `{none, subjects: [{code, name, items: [{id, topicId, title, state, says}],
+note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score.
+- `GET homework`: `{words, signs, maxLength, showsDraft}`. Also needs draft content allowed.
+- `POST homework`: `{do: "read", sum}`, `{do: "example", sum}` or `{do: "answer", sum, answer,
+tries}`. `{ok: false, say}` when it cannot help now. The right answer is never sent, and nothing is
+  stored.
+
 ### Check-ups, next steps and lessons (built 13 December 2026, Priority 2; session token)
 
 Source: `src/lib/mobile-checkups.ts`; tests: `src/lib/mobile-p2.db.test.ts` (real phone sessions through the real route files, made-up families only). Each route calls the website's own diagnosis engine (`src/diagnosis/checkup.ts`, `src/diagnosis/report.ts`, as `src/app/kids/checkup/actions.ts` and the child's topic, check-up and lesson pages use it): the same question choice, follow-up questions, marking, mix-up detection, help ladder, evidence rules, step order, stickers and XP. The phone marks nothing and decides nothing. Today only Grade 6 Common Fractions has a check-up; every other topic answers 404 `not_available` (the topic page simply shows no check-up). The content is a draft: `showsDraft` is `true`, so show the prototype banner, and with drafts switched off (the production rule) none of it is offered (tested).
