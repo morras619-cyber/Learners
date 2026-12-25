@@ -347,11 +347,25 @@ export async function journeyCards(
     }
   }
 
+  // A finished journey on an earlier idea that another journey now waits for (FD-0067 3a): the
+  // "go back a step" plan teaches it again, so its old finished card must not take that step's
+  // place (review S2). Only "v4.3-b51" journeys wait like this.
+  const finishedOnly = [...bucket].filter(
+    ([, b]) => b.finished.length && !b.open.length && !b.offers.length,
+  );
+  const goBackTo = new Set<string>();
+  if (finishedOnly.length) {
+    const { waitingForEarlier } = await import("./b51/earlier-first");
+    for (const teach of (await waitingForEarlier(db, learner.id, skills, now)).values())
+      for (const t of teach) goBackTo.add(t.id);
+  }
+
   const today = todayInSA(now);
   const cards: JourneyCard[] = [];
   for (const s of skills) {
     const b = bucket.get(s.id);
     if (!b) continue;
+    if (goBackTo.has(s.id) && finishedOnly.some(([id]) => id === s.id)) continue;
     const base = {
       skillId: s.id,
       skillCode: s.code,
@@ -365,7 +379,18 @@ export async function journeyCards(
     // A memory check that is due comes before a new journey on the same skill: its day never
     // moves, and starting something new first would count as practice before it.
     const memoryDue = states.some((x) => x.state === "ready" && x.memoryCheck);
-    if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
+    // G7: the child stopped on this skill today: another journey on the same skill, or a new one,
+    // is not a way round that. Nothing on it is offered before tomorrow.
+    const stopped = states.find((x) => x.stopped);
+    if (stopped)
+      cards.push({
+        ...base,
+        state: "wait",
+        on: dayToDate(stopped.on ?? today),
+        memoryCheck: stopped.memoryCheck,
+        stopped: true as const,
+      });
+    else if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
     else if (memoryDue) cards.push({ ...base, state: "ready", memoryCheck: true });
     else if (b.offers.length)
       // v4.5: a new journey's first sitting also keeps to the daily question limit.
@@ -388,7 +413,6 @@ export async function journeyCards(
         on: dayToDate(soonest.on ?? today),
         memoryCheck: soonest.memoryCheck,
         ...(soonest.pause && { pause: soonest.pause }),
-        ...(states.some((x) => x.stopped) && { stopped: true as const }),
       });
     } else if (b.finished.length) {
       // historyOf: a finished journey from an older question pool is still history to show.
@@ -556,6 +580,8 @@ export async function startSkillSitting(
     (c) => c.skillId === skillId,
   );
   if (!card || card.state === "finished") return { ok: false, reason: "not_available" };
+  // G7: stopped on this skill today: no other journey on it starts today either.
+  if (card.stopped) return { ok: false, reason: "wait", on: card.on ?? undefined };
   if (card.state === "start") {
     // Every offered mix-up on this skill gets its own journey (decision C); none is combined.
     const findings = await checkupMixUps(db, learner.id, skill.topicId);

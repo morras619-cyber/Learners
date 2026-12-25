@@ -43,6 +43,7 @@ export default function LiveSession({
   const lock = useRef(false);
   const alive = useRef(false);
   const expired = useEffectEvent(() => onExpired());
+  const finished = useEffectEvent(() => onFinish());
   const read = (id) => (journey ? api.journey(token, id) : api.checkup(token, id));
 
   useEffect(() => {
@@ -52,6 +53,8 @@ export default function LiveSession({
       .then((data) => {
         if (!live) return;
         const v = sessionView(data, sessionId, source);
+        // Already stopped for today, here or on another screen: nothing to show, so leave.
+        if (v.stopped) return finished();
         setView(v);
         setHelp(v.help);
         setResult(null);
@@ -174,7 +177,9 @@ export default function LiveSession({
         frameId,
         choiceId: choiceId ?? null,
       });
-      setView(sessionView(data, sessionId, source));
+      const v = sessionView(data, sessionId, source);
+      if (v.stopped) return onFinish();
+      setView(v);
     });
   if (view.scene && !view.completed)
     return (

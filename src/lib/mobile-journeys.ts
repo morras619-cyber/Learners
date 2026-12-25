@@ -364,6 +364,8 @@ export async function mobileJourneyLessonDone(request: Request, ctx: Ctx) {
   const learner = auth.session.learner;
   const before = await sittingView(db, learner.id, sessionId);
   if (!before) return notFound();
+  // Stopped today (G7): its lesson is hidden, which is not the same as read.
+  if (before.stopped) return refused("not_available");
   if (!before.lesson) {
     // Already read (a lost reply). v4.4: after a lesson the engine always asks its "after the
     // lesson" questions in the same sitting, so those show the lesson was read here. v4.5 marks

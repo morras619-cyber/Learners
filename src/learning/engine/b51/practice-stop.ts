@@ -24,11 +24,29 @@ export async function practiceStopped(
   now: Date,
 ): Promise<Set<string>> {
   if (!skillIds.length) return new Set();
-  const sittings = await db.practiceSession.findMany({
+  // Most children never have one: look for a finished practice with nothing right first, and read
+  // the whole history only for those skills.
+  const empty = await db.practiceSession.findMany({
     where: {
       learnerProfileId: learnerId,
       kind: "journey",
       skillId: { in: [...skillIds] },
+      startedAt: { lte: now },
+      completedAt: { not: null },
+      plan: { path: ["extra"], equals: true },
+      // Something was wrong in it; whether nothing was right is read below.
+      attempts: { some: { isCorrect: false } },
+    },
+    select: { skillId: true },
+    distinct: ["skillId"],
+  });
+  const maybe = empty.flatMap((s) => s.skillId ?? []);
+  if (!maybe.length) return new Set();
+  const sittings = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "journey",
+      skillId: { in: maybe },
       startedAt: { lte: now },
       completedAt: { not: null },
     },
@@ -49,7 +67,7 @@ export async function practiceStopped(
     },
   });
   const out = new Set<string>();
-  for (const skillId of new Set(skillIds)) {
+  for (const skillId of new Set(maybe)) {
     /** When the latest practice with nothing right on the skill ended. */
     let stoppedAt = -Infinity;
     /** The latest answer on the skill that was right and the child's own, in a teaching sitting. */
