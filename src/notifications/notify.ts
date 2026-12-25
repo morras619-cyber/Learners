@@ -7,7 +7,7 @@
  * - At the parent's chosen time (default 17:30): calendar reminders (the days the parent chose),
  *   "Ready for Friday?" two days before a test, and "Help tonight" on study days.
  * Children's phones (only when the parent switched it on for that phone): at most one
- * "Time for today's adventure!" a day, at the phone's time (14:00-18:30, never after 19:00),
+ * reminder a day (src/i18n/reminder.ts), at the phone's time (14:00-18:30, never after 19:00),
  * only on a study day. Never a score, never "you missed", never a streak.
  *
  * Lock screens show no nickname and nothing the family typed (no event titles): subject names,
@@ -18,6 +18,7 @@ import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
 import { upcomingReady } from "@/exams/ready";
 import { dayName } from "@/exams/readiness";
+import { reminderWords } from "@/i18n/reminder";
 import { addDays, familyCalendar, todayInSA, weekdayOf } from "@/lib/calendar";
 import { hasCurrentConsent } from "@/lib/consent";
 import { DEFAULT_SETTINGS } from "@/lib/push";
@@ -68,7 +69,13 @@ type Due = {
 };
 
 /** `dayKindOf`: holidays are not switched on yet (src/lib/day-kind.ts); tests pass them. */
-type NotifyOpts = { allowDraftContent: boolean; now?: Date; dayKindOf?: DayKindOf };
+type NotifyOpts = {
+  allowDraftContent: boolean;
+  /** The intelligent homepage has no "today's adventure": the child's reminder says so truly. */
+  intelligentHome?: boolean;
+  now?: Date;
+  dayKindOf?: DayKindOf;
+};
 
 /** What each parent should get now. */
 async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]> {
@@ -212,7 +219,7 @@ async function dueForChildPhones(db: Db, now: Date, opts: NotifyOpts): Promise<D
       });
       const plan = await planFor(db, c, { ...opts, forParent: false, now });
       const planned = plan.plan.some((x) => x.day === today && x.kind !== "test_day");
-      // Never "today's adventure" in a school holiday, unless a study day is planned (LE5.18).
+      // Never a reminder in a school holiday, unless a study day is planned (LE5.18).
       const holiday = isHoliday((opts.dayKindOf ?? activeDayKind)(today));
       if (
         planned ||
@@ -228,9 +235,11 @@ async function dueForChildPhones(db: Db, now: Date, opts: NotifyOpts): Promise<D
       owner: { familyDeviceId: d.id },
       kind: "child_adventure",
       ref: today,
-      payload: af
-        ? { title: "Wraggies Kids", body: "Tyd vir vandag se avontuur!", url: "/kids" }
-        : { title: "Wraggies Kids", body: "Time for today's adventure!", url: "/kids" },
+      payload: {
+        title: "Wraggies Kids",
+        body: reminderWords(af ? "af" : "en", opts.intelligentHome ?? false),
+        url: "/kids",
+      },
     });
   }
   return out;

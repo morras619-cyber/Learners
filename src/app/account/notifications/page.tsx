@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PushButton } from "@/components/PushButton";
 import { Alert, Button, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { reminderWords } from "@/i18n/reminder";
 import { getConfig } from "@/lib/config";
 import { listDevices } from "@/lib/family-device";
 import { notificationSettings } from "@/lib/push";
@@ -139,9 +140,10 @@ async function Panel({ searchParams }: { searchParams: Promise<Search> }) {
           Children&apos;s phones
         </h2>
         <p className="text-base">
-          You can let a child&apos;s own phone show one friendly reminder on study days: &quot;Time
-          for today&apos;s adventure!&quot;. Never a score, never &quot;you missed&quot;, never
-          after 19:00. After you switch it on, your child taps &quot;Allow&quot; on their phone.
+          You can let a child&apos;s own phone show one friendly reminder on study days: &quot;
+          {reminderWords("en", getConfig().intelligentHome)}&quot;. Never a score, never &quot;you
+          missed&quot;, never after 19:00. After you switch it on, your child taps &quot;Allow&quot;
+          on their phone.
         </p>
         {devices.length === 0 ? (
           <p className="text-base text-zinc-700">

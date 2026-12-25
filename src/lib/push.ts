@@ -110,7 +110,7 @@ export async function removeParentPhones(db: Db, parentId: string, endpoint?: st
   return count;
 }
 
-/** The parent switches "Time for today's adventure!" on or off for one of their child phones. */
+/** The parent switches the daily reminder on or off for one of their child phones. */
 export async function setDeviceNotify(
   db: Db,
   parentId: string,
