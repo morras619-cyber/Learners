@@ -8,6 +8,11 @@
  *   - a right answer with a hint, an example or planned help, or straight after teaching;
  *   - a right answer on any other skill, an easier earlier one included;
  *   - time, or how many other sittings came after (nothing is read "newest first, up to 40").
+ * And it comes back (founder, 25 December 2026: "respect the stopping safeguard after an
+ * unproductive sitting"): once a child has had such a practice, a later completed teaching sitting
+ * with nothing right on the skill, not even with help, stops practice again until the next right
+ * answer alone. Two journeys on one skill showed why: a right answer in the first lifted the stop
+ * just before the second went with nothing right, and practice followed straight after it.
  *
  * Teaching itself is never held back by this: it is how the child gets out of the stop.
  * Whether a check-up or re-test on the skill may lift it too is question 10 of the specification
@@ -68,22 +73,28 @@ export async function practiceStopped(
   });
   const out = new Set<string>();
   for (const skillId of new Set(maybe)) {
-    /** When the latest practice with nothing right on the skill ended. */
-    let stoppedAt = -Infinity;
+    /** When the first practice with nothing right on the skill ended: no stop before it. */
+    let firstStop = Infinity;
+    /** When each finished sitting (practice or teaching) with nothing right on the skill ended. */
+    const nothingRight: number[] = [];
     /** The latest answer on the skill that was right and the child's own, in a teaching sitting. */
     let aloneAt = -Infinity;
     for (const s of sittings) {
       const plan = (s.plan ?? {}) as SittingPlan;
       const own = s.attempts.filter((a) => a.skillId === skillId);
-      if (plan.extra) {
-        if (s.skillId === skillId && own.length && !own.some((a) => a.isCorrect))
-          stoppedAt = Math.max(stoppedAt, s.completedAt!.getTime());
-      } else {
+      if (s.skillId === skillId && own.length && !own.some((a) => a.isCorrect)) {
+        const ended = s.completedAt!.getTime();
+        nothingRight.push(ended);
+        if (plan.extra) firstStop = Math.min(firstStop, ended);
+      }
+      if (!plan.extra) {
         for (const a of own)
           if (a.isCorrect && ownWork(plan, a)) aloneAt = Math.max(aloneAt, a.answeredAt.getTime());
       }
     }
-    if (stoppedAt > -Infinity && aloneAt <= stoppedAt) out.add(skillId);
+    if (firstStop === Infinity) continue;
+    const stoppedAt = Math.max(...nothingRight.filter((t) => t >= firstStop));
+    if (aloneAt <= stoppedAt) out.add(skillId);
   }
   return out;
 }

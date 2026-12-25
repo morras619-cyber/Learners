@@ -218,6 +218,58 @@ describe("A-B51-4 review: a request is not shown in the older form once consent 
   });
 });
 
+describe("question 300: the request never rests on a mix-up the child stopped showing", () => {
+  const NEWER = "NO_COMMON_DENOMINATOR";
+  /** Shows this mix-up where the question can; otherwise another wrong choice, never one that
+   * shows the first mix-up; with no other choice listed, the right answer. */
+  const showing = (code: string) => (q: { answer: string; wrong: Record<string, unknown> }) => {
+    const wrong = Object.entries(q.wrong).map(([k, v]) => ({ k, v: JSON.stringify(v) }));
+    return (
+      wrong.find((w) => w.v.includes(`"${code}"`)) ??
+      wrong.find((w) => !w.v.includes(`"${MIX}"`)) ?? { k: q.answer }
+    ).k;
+  };
+  /** Through real sittings, day by day, until the request; the mix-up shown can change. */
+  async function untilAsked(email: string, nickname: string, changes: boolean) {
+    const k = await withJourney(email, nickname);
+    const row = () =>
+      db.learningDecision.findFirst({
+        where: { learnerProfileId: k.childId, kind: "parent_suggested" },
+      });
+    let day = NOW;
+    let sessionId = k.sessionId;
+    for (let n = 0; n < 60 && !(await row()); n++) {
+      const code = changes && n >= 1 ? NEWER : MIX;
+      expect(
+        await driveSitting(db, k.learner, sessionId, day, { answer: showing(code) }),
+      ).toBeNull();
+      day = new Date(day.getTime() + 86_400_000);
+      const s = await startSkillSitting(db, k.learner, k.skill.id, day);
+      if (!s.ok) break;
+      sessionId = s.sessionId;
+    }
+    const asked = await row();
+    expect(asked, "the request must happen").not.toBeNull();
+    const [box] = await boxes(k);
+    expect(box.update?.request).toBeTruthy();
+    return { note: asked!.note, page: decode(html(box)) };
+  }
+
+  it("the mix-up changed: the parent's page says what the newer answers show", async () => {
+    const r = await untilAsked("changed@example.com", "Vusi", true);
+    expect(r.note).toContain(`the answers show ${NEWER}, not ${MIX}`);
+    expect(r.page).toContain("At first it was this:");
+    expect(r.page).toContain("The newer answers show something else:");
+  });
+
+  it("control: the same mix-up all along is named as before", async () => {
+    const r = await untilAsked("same@example.com", "Wena", false);
+    expect(r.note).not.toContain("since the last explanation");
+    expect(r.page).not.toContain("At first it was this:");
+    expect(r.page).not.toContain("newer answers");
+  });
+});
+
 describe("D5: early warnings need standing consent (founder, 25 December 2026)", () => {
   it("a heads-up is on the rendered page while consent stands, and gone once it is withdrawn", async () => {
     const k = await withJourney("early@example.com", "Fay");
