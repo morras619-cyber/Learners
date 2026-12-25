@@ -12,7 +12,7 @@ import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
 import type { HomeMessages } from "@/i18n/home-en";
-import { plannerFacts } from "./facts";
+import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
 import type { Situation } from "./types";
 import { childView, type ChildView } from "./view";
@@ -75,7 +75,7 @@ export async function homeBoard(
   deviceId: string,
   child: Child,
   m: HomeMessages,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: FactsOpts,
 ): Promise<Board> {
   try {
     // Defence in depth: requireChild already turns away an unlinked phone.

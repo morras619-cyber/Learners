@@ -103,6 +103,30 @@ export function dayKind(day: string): DayKind {
   return termForDay(day) === null ? "school_holiday" : "instructional";
 }
 
+/**
+ * The kind of day from verified dates only (#67 Q7-c): "unknown" unless the year, and the record
+ * the answer rests on, are checked against the gazette ("approved"). A date still to be checked
+ * is never presented as official and never changes what the app asks of a child. A Saturday or
+ * Sunday between terms is part of the school holiday.
+ */
+export function verifiedDayKind(
+  day: string,
+  calendars: readonly SchoolCalendarYear[] = SCHOOL_CALENDARS,
+): DayKind {
+  assertCalendarDay(day);
+  const cal = calendars.find((c) => c.year === Number(day.slice(0, 4)));
+  if (cal?.status !== "approved") return "unknown";
+  const listed = [
+    ...cal.publicHolidays.map((d) => ({ ...d, kind: "public_holiday" as const })),
+    ...cal.specialSchoolHolidays.map((d) => ({ ...d, kind: "special_school_holiday" as const })),
+    ...cal.administrativeDays.map((d) => ({ ...d, kind: "administrative" as const })),
+  ].filter((d) => d.day === day);
+  if (listed.length > 0)
+    return listed.every((d) => d.status === "approved") ? listed[0].kind : "unknown";
+  if (!cal.terms.some((t) => day >= t.start && day <= t.end)) return "school_holiday";
+  return isoWeekday(day) >= 6 ? "weekend" : "instructional";
+}
+
 /** Everything the app needs to know about one day. */
 export function dayInfo(day: string): DayInfo {
   const kind = dayKind(day);

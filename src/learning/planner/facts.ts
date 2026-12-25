@@ -8,6 +8,7 @@ import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicFilter } from "@/curriculum/browse";
 import { TOPIC_KINDS, addDays, childCalendar, todayInSA } from "@/lib/calendar";
 import { classTopicIds } from "@/lib/class-topics";
+import { activeDayKind, type DayKindOf } from "@/lib/day-kind";
 import { getChild } from "@/lib/learners";
 import { RULES as MISSION_RULES } from "@/missions/plan";
 import { hasPracticeQuestions } from "@/practice/session";
@@ -15,7 +16,12 @@ import { tutorStepInTopic, tutorTopicOrder } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
-export type FactsOpts = { allowDraftContent: boolean; now?: Date };
+export type FactsOpts = {
+  allowDraftContent: boolean;
+  now?: Date;
+  /** The kind of day; not switched on yet (src/lib/day-kind.ts), so "unknown" unless a test says. */
+  dayKindOf?: DayKindOf;
+};
 
 export async function plannerFacts(
   db: Db,
@@ -109,8 +115,7 @@ export async function plannerFacts(
   const answered = await db.attempt.count({ where: { learnerProfileId: child.id }, take: 1 });
   return {
     today,
-    // The school calendar stays inactive on the candidate (cra-inactive.test.ts): not read here.
-    dayKind: "unknown",
+    dayKind: (opts.dayKindOf ?? activeDayKind)(today),
     allowDraftContent: opts.allowDraftContent,
     subjects: subjects.map((s) => s.code),
     classTopics,

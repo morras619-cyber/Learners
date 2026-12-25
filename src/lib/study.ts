@@ -23,6 +23,7 @@ import {
   todayInSA,
 } from "./calendar";
 import { getConfig } from "./config";
+import { activeDayKind, isHoliday, type DayKindOf } from "./day-kind";
 import { getChild } from "./learners";
 import {
   DEFAULT_AVAILABILITY,
@@ -117,12 +118,11 @@ export async function setStudyDay(
 
 // ─── The plan ───
 
+/** `dayKindOf`: holidays are not switched on yet (day-kind.ts); tests pass the verified dates. */
+export type PlanOpts = { allowDraftContent: boolean; now?: Date; dayKindOf?: DayKindOf };
+
 /** Worked out for one child, with English names (parent) or the child's language (child). */
-export async function planFor(
-  db: Db,
-  learner: Learner,
-  opts: { allowDraftContent: boolean; forParent: boolean; now?: Date },
-) {
+export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forParent: boolean }) {
   const today = todayInSA(opts.now);
   const options = {
     ...learnerOptions(learner, opts.allowDraftContent),
@@ -220,11 +220,15 @@ export async function planFor(
   );
   const daysWith = (c: string) =>
     new Set(changes.filter((x) => x.change === c).map((x) => dateToDay(x.day)));
+  const dayKindOf = opts.dayKindOf ?? activeDayKind;
+  const holidays = new Set<string>();
+  for (let d = today; d <= last; d = addDays(d, 1)) if (isHoliday(dayKindOf(d))) holidays.add(d);
   const plan = makePlan({
     today,
     tests,
     availability,
     busyDays,
+    holidays,
     skipped: daysWith("skip"),
     extra: daysWith("extra"),
   });
@@ -236,6 +240,7 @@ export async function planFor(
     skipped: [...daysWith("skip")].sort(),
     extra: [...daysWith("extra")].sort(),
     busyDays,
+    holidays,
     showsDraft,
     rounds: roundsFor(availability.minutes),
   };
@@ -321,11 +326,7 @@ async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
 /** Start of a South African day as a moment in time (South Africa has no summer time). */
 
 /** Today's session for a child: what to do, and how much is done. */
-export async function todaysSession(
-  db: Db,
-  learner: Learner,
-  opts: { allowDraftContent: boolean; now?: Date },
-) {
+export async function todaysSession(db: Db, learner: Learner, opts: PlanOpts) {
   const data = await planFor(db, learner, { ...opts, forParent: false });
   const day = data.plan.find((d) => d.day === data.today);
   if (!day) return { ...data, session: null };
@@ -353,11 +354,7 @@ export async function todaysSession(
 export type SessionView = PlanDay & { roundsDone: number; bookOnly: boolean; done: boolean };
 
 /** The child taps "I did it" on a day with only school-book revision. Today only. */
-export async function markBookDayDone(
-  db: Db,
-  learner: Learner,
-  opts: { allowDraftContent: boolean; now?: Date },
-) {
+export async function markBookDayDone(db: Db, learner: Learner, opts: PlanOpts) {
   const { session, today } = await todaysSession(db, learner, opts);
   if (!session?.bookOnly) return false;
   await db.studyDay.upsert({
@@ -379,7 +376,7 @@ export async function studyPlanForParent(
   db: Db,
   parentId: string,
   childId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: PlanOpts,
 ) {
   const child = await getChild(db, parentId, childId);
   return { child, ...(await planFor(db, child, { ...opts, forParent: true })) };

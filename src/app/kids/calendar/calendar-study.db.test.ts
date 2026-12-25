@@ -18,6 +18,15 @@ vi.mock("@/lib/child-session", async (importOriginal) => ({
   requireChild: async () => ({ learner: state.learner, deviceId: "none" }),
 }));
 
+const holidays = vi.hoisted(() => ({ on: false }));
+vi.mock("@/lib/day-kind", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/day-kind")>();
+  return {
+    ...real,
+    activeDayKind: (day: string) => (holidays.on ? "school_holiday" : real.activeDayKind(day)),
+  };
+});
+
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { displayTitle } from "@/components/kids/title";
@@ -202,5 +211,24 @@ describe("switch off: exactly as before", () => {
     const html = await calendar();
     expect(html).not.toContain("calendar-study");
     expect(html).not.toContain("suggested-study");
+  });
+});
+
+describe("holidays in My Calendar (Q7-c)", () => {
+  afterEach(() => {
+    holidays.on = false;
+  });
+  it("a known holiday is named and no study is asked for; unknown dates are never called one", async () => {
+    switchTo(true);
+    const f = await child();
+    await testIn(f, 6);
+    expect(await calendar()).not.toContain('data-testid="holiday"');
+    holidays.on = true;
+    const html = await calendar();
+    expect(html).toContain('data-testid="holiday"');
+    expect(html).not.toContain('data-testid="calendar-study"');
+    expect(html).not.toContain('data-testid="suggested-study"');
+    // The recorded test itself stays.
+    expect(html).toContain("Big test");
   });
 });

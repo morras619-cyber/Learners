@@ -15,6 +15,7 @@ import { addDays, childCalendar, formatDay, mondayOf, todayInSA } from "@/lib/ca
 import { requireChild } from "@/lib/child-session";
 import { todaysSession } from "@/lib/study";
 import { getConfig } from "@/lib/config";
+import { activeDayKind, isHoliday } from "@/lib/day-kind";
 import { canPracticeTest, checkOffer } from "@/exams/practice-test";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
 import { KidsPage } from "../KidsPage";
@@ -191,6 +192,11 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                   {day === today ? `${c.today} · ` : ""}
                   {formatDay(day, lang)}
                 </h3>
+                {sketch && isHoliday(activeDayKind(day)) && (
+                  <p className={sk.free} data-testid="holiday">
+                    {cp.holiday}
+                  </p>
+                )}
                 {plannedHere.map((d) => (
                   <p key={d.test.eventId} className={sk.suggested} data-testid="suggested-study">
                     <span>

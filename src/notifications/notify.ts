@@ -21,6 +21,7 @@ import { dayName } from "@/exams/readiness";
 import { addDays, familyCalendar, todayInSA, weekdayOf } from "@/lib/calendar";
 import { hasCurrentConsent } from "@/lib/consent";
 import { DEFAULT_SETTINGS } from "@/lib/push";
+import { activeDayKind, isHoliday, type DayKindOf } from "@/lib/day-kind";
 import { availabilityFor, planFor } from "@/lib/study";
 
 export const QUIET = { from: "20:00", until: "07:00" } as const;
@@ -66,12 +67,11 @@ type Due = {
   payload: Payload;
 };
 
+/** `dayKindOf`: holidays are not switched on yet (src/lib/day-kind.ts); tests pass them. */
+type NotifyOpts = { allowDraftContent: boolean; now?: Date; dayKindOf?: DayKindOf };
+
 /** What each parent should get now. */
-async function dueForParents(
-  db: Db,
-  now: Date,
-  opts: { allowDraftContent: boolean },
-): Promise<Due[]> {
+async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]> {
   const time = timeInSA(now);
   if (isQuiet(time)) return [];
   const today = todayInSA(now);
@@ -166,13 +166,7 @@ async function dueForParents(
 }
 
 /** The tests with a study session planned today, for the parent's children. */
-async function studyToday(
-  db: Db,
-  parentId: string,
-  today: string,
-  opts: { allowDraftContent: boolean },
-  now: Date,
-) {
+async function studyToday(db: Db, parentId: string, today: string, opts: NotifyOpts, now: Date) {
   const children = await db.learnerProfile.findMany({
     where: { guardianLinks: { some: { userId: parentId } } },
   });
@@ -187,11 +181,7 @@ async function studyToday(
 }
 
 /** What children's phones should get now. */
-async function dueForChildPhones(
-  db: Db,
-  now: Date,
-  opts: { allowDraftContent: boolean },
-): Promise<Due[]> {
+async function dueForChildPhones(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]> {
   const time = timeInSA(now);
   if (isQuiet(time) || time >= CHILD_LATEST) return [];
   const today = todayInSA(now);
@@ -222,7 +212,12 @@ async function dueForChildPhones(
       });
       const plan = await planFor(db, c, { ...opts, forParent: false, now });
       const planned = plan.plan.some((x) => x.day === today && x.kind !== "test_day");
-      if (planned || (availability.weekdays.includes(weekdayOf(today)) && skipped === 0)) {
+      // Never "today's adventure" in a school holiday, unless a study day is planned (LE5.18).
+      const holiday = isHoliday((opts.dayKindOf ?? activeDayKind)(today));
+      if (
+        planned ||
+        (!holiday && availability.weekdays.includes(weekdayOf(today)) && skipped === 0)
+      ) {
         study = true;
         break;
       }
@@ -245,11 +240,7 @@ async function dueForChildPhones(
  * Work out what is due, record it (so it is never sent twice) and send it to every phone of its
  * owner. Addresses that no longer work are forgotten. Returns what happened, for the log.
  */
-export async function runNotifications(
-  db: Db,
-  send: Sender,
-  opts: { allowDraftContent: boolean; now?: Date },
-) {
+export async function runNotifications(db: Db, send: Sender, opts: NotifyOpts) {
   const now = opts.now ?? new Date();
   await db.notificationSent.deleteMany({
     where: { sentAt: { lt: new Date(now.getTime() - KEEP_SENT_DAYS * 86_400_000) } },

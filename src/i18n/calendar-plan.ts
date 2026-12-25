@@ -5,6 +5,8 @@
 const en = {
   suggested: "Suggested study",
   goOver: "Go over all the topics",
+  /** Only on a verified date (src/lib/day-kind.ts); never a guess. */
+  holiday: "Holiday",
   /** Always the same words: the app never says that a day was missed, or how many. */
   missedDay: "Missed a day? No problem. The plan changes by itself.",
 };
@@ -12,6 +14,7 @@ export type CalendarPlanMessages = typeof en;
 const af: CalendarPlanMessages = {
   suggested: "Voorgestelde studie",
   goOver: "Gaan deur al die onderwerpe",
+  holiday: "Vakansie",
   missedDay: "’n Dag gemis? Geen probleem nie. Die plan verander vanself.",
 };
 export const calendarPlanMessagesFor = (language: string): CalendarPlanMessages =>

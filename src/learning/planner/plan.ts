@@ -10,6 +10,7 @@
  */
 import {
   PLAN_VERSION,
+  isHoliday,
   type BrainAdvice,
   type Candidate,
   type ChosenBy,
@@ -32,9 +33,6 @@ export type Held = {
   strategy?: string;
   interventionId?: string;
 };
-
-/** School holidays: no required invitation (LE1.07, LE5 section 8). Weekends are not holidays. */
-const HOLIDAY_KINDS = new Set(["school_holiday", "public_holiday", "special_school_holiday"]);
 
 /**
  * Step 1: Brain advice as a candidate. A hold or a missing activity becomes an exclusion with its
@@ -370,8 +368,8 @@ export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string
     pending.push("test_topic_not_led");
   if (facts.dayKind === "unknown") pending.push("holiday_calendar_inactive");
   if (completed) pending.push("next_topic_after_completion");
-  // No required invitation on a school holiday; every eligible choice stays open (voluntary).
-  const holiday = HOLIDAY_KINDS.has(facts.dayKind) && surface !== "subject";
+  // No required invitation on a school holiday (LE1.07, LE5 section 8); every eligible choice stays open (voluntary).
+  const holiday = isHoliday(facts.dayKind) && surface !== "subject";
 
   const chosen = choose(filtered.eligible);
   pending.push(...chosen.pending);

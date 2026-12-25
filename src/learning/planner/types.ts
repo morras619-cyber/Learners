@@ -246,14 +246,22 @@ export type DayKind =
   | "school_holiday"
   | "unknown";
 
+const HOLIDAYS: ReadonlySet<DayKind> = new Set([
+  "school_holiday",
+  "public_holiday",
+  "special_school_holiday",
+]);
+/** School and public holidays. An ordinary weekend or an administration day is not one. */
+export const isHoliday = (kind: DayKind) => HOLIDAYS.has(kind);
+
 /** The facts the planner needs. Gathered read-only by facts.ts; pure functions use only these. */
 export type PlannerFacts = {
   /** "YYYY-MM-DD" in South Africa. */
   today: string;
   /**
    * The verified school calendar's day kind. The school calendar stays inactive on the candidate
-   * (src/curriculum/cra-inactive.test.ts), so the database adapter always gives "unknown" and the
-   * planner records the holiday rule as pending activation; tests pass other kinds directly.
+   * (src/curriculum/cra-inactive.test.ts), so the database adapter gives "unknown" (src/lib/day-kind.ts) and
+   * the planner records the holiday rule as pending activation; tests pass other kinds directly.
    */
   dayKind: DayKind;
   allowDraftContent: boolean;

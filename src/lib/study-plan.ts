@@ -6,7 +6,8 @@
  *   (PLAN_DAYS) to the day before it.
  * - Study days: the child's usual study weekdays, minus days with sport or other events (unless
  *   the parent says those days are fine), minus days the parent skipped, plus extra days the
- *   parent added. Never on a test's own day.
+ *   parent added. Never on a test's own day, nor in a school holiday (LE5.18) unless the parent
+ *   added that day.
  * - Each test has a review day: all its topics, with the practice test (the "dress rehearsal",
  *   Stage 31d), two days before the test where possible (Stage 47), else its last study day.
  *   On the test's own day only an optional short warm-up.
@@ -72,6 +73,8 @@ export type PlanInput = {
   availability: Availability;
   /** Days with sport, school events or "other" on the calendar. */
   busyDays: Set<string>;
+  /** School and public holidays (verified dates only): no study is asked for on them. */
+  holidays?: Set<string>;
   skipped: Set<string>;
   extra: Set<string>;
 };
@@ -113,6 +116,7 @@ export function makePlan(input: PlanInput): PlanDay[] {
   for (let d = today; d < last; d = addDays(d, 1)) {
     if (testDays.has(d) || input.skipped.has(d)) continue;
     const usual =
+      !input.holidays?.has(d) &&
       availability.weekdays.includes(weekdayOf(d)) &&
       !(availability.busyDaysOff && input.busyDays.has(d));
     if (usual || input.extra.has(d)) free.push(d);
