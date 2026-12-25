@@ -7,6 +7,8 @@ import React, { useEffect, useEffectEvent, useState } from "react";
 import { Image, ImageBackground, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Mascot from "./Mascot";
+import ChallengeCard from "./ChallengeCard";
+const { CHALLENGES } = require("./challengeWords.cjs");
 const { subjectArtKey } = require("./subjectCarousel.cjs");
 const { termArt, resumeForSubject } = require("./subjectOverview.cjs");
 
@@ -43,6 +45,10 @@ export default function SubjectOverview({
   token,
   onOpen,
   onExpired,
+  challenges = [],
+  onChallenge,
+  starting,
+  startError,
 }) {
   const { width, fontScale } = useWindowDimensions();
   const { split, short, usable } = usePageLayout();
@@ -189,6 +195,28 @@ export default function SubjectOverview({
               <Text style={s.continueDetail}>{resume.topic.title}</Text>
             </View>
           </Pressable>
+        )}
+        {challenges.length > 0 && (
+          <>
+            <Text accessibilityRole="header" style={s.section}>
+              {CHALLENGES[lang].moreWays}
+            </Text>
+            {challenges.map((kind) => (
+              <ChallengeCard
+                key={kind}
+                kind={kind}
+                title={CHALLENGES[lang][kind]}
+                about={CHALLENGES[lang][kind + "About"]}
+                disabled={starting}
+                onPress={() => onChallenge(kind)}
+              />
+            ))}
+          </>
+        )}
+        {startError && (
+          <Text accessibilityRole="alert" style={s.intro}>
+            {t("Could not open the round. Try again.", "Kon nie die rondte oopmaak nie. Probeer weer.")}
+          </Text>
         )}
       </View>
     </View>

@@ -12,6 +12,8 @@ import LivePractice from "./LivePractice";
 import LiveCheckup from "./LiveCheckup";
 import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
+import ChallengeCard from "./ChallengeCard";
+const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
   english: require("./assets/subjects/english.webp"),
@@ -160,6 +162,32 @@ export default function LiveLearningCentre({
       setStarting(false);
     }
   };
+  // Quick, memory and mastery challenges (#67 gap 13): the server decides again at the tap. When
+  // one is no longer offered (a topic rests, or it was done today) the page simply reloads.
+  const startChallenge = async (kind) => {
+    if (startLock.current) return;
+    startLock.current = true;
+    setStarting(true);
+    setStartError(false);
+    try {
+      const round = await (kind === "quick"
+        ? api.startQuick(token, subject)
+        : kind === "memory"
+          ? api.startMemory(token, subject)
+          : api.startMastery(token, topic));
+      if (round.version !== 1 || typeof round.sessionId !== "string")
+        throw Error("invalid_response");
+      openSession(round.sessionId);
+    } catch (e) {
+      if (e.message === "unauthorized") onExpired();
+      else if (e.message === "not_available") R((n) => n + 1);
+      else setStartError(true);
+    } finally {
+      startLock.current = false;
+      setStarting(false);
+    }
+  };
+  const w = CHALLENGES[lang];
   const startDiagnostic = async () => {
     if (startLock.current || !currentDiagnostic || currentDiagnostic.checkup.doneToday) return;
     startLock.current = true;
@@ -233,6 +261,10 @@ export default function LiveLearningCentre({
         token={token}
         onOpen={openSession}
         onExpired={onExpired}
+        challenges={subjectChallenges(data)}
+        onChallenge={startChallenge}
+        starting={starting}
+        startError={startError}
       />
     );
   const { split } = layout;
@@ -396,6 +428,18 @@ export default function LiveLearningCentre({
                         : t("Start practice", "Begin oefening")}
                     </Text>
                   </Pressable>
+                )}
+                {masteryState(data) === "ready" && (
+                  <ChallengeCard
+                    kind="mastery"
+                    title={w.mastery}
+                    about={w.masteryAbout}
+                    disabled={starting}
+                    onPress={() => startChallenge("mastery")}
+                  />
+                )}
+                {masteryState(data) === "tomorrow" && (
+                  <Text style={s.body}>{w.masteryTomorrow}</Text>
                 )}
                 {startError && (
                   <Text accessibilityRole="alert" style={s.body}>

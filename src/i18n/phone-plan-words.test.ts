@@ -8,6 +8,10 @@ const { WORDS } = createRequire(import.meta.url)("../../mobile/planWords.cjs") a
   WORDS: Record<string, unknown>[];
 };
 
+const { CHALLENGES } = createRequire(import.meta.url)("../../mobile/challengeWords.cjs") as {
+  CHALLENGES: Record<string, unknown>[];
+};
+
 /** Every phone word must be the website's word; functions are compared by what they say. */
 function same(phone: unknown, web: unknown, where: string) {
   if (typeof phone === "function") {
@@ -36,5 +40,15 @@ describe("the phone says what the website says (calendar, study, Exam Centre, te
     same(plan, calendarPlanMessagesFor(language), "plan");
     same(test, m.test, "test");
     same(exams, examCentreMessagesFor(language), "exams");
+  });
+
+  it.each([
+    [0, "en"],
+    [1, "af"],
+  ])("challenges, language %i (%s)", (i, language) => {
+    const web = messagesFor(language).activity;
+    same(CHALLENGES[i], web, "activity");
+    const phone = CHALLENGES[i].memoryDone as (n: number) => string;
+    for (const n of [0, 1, 6]) expect(phone(n)).toBe(web.memoryDone(n));
   });
 });

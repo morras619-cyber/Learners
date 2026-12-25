@@ -38,6 +38,7 @@ import {
   startQuick,
 } from "@/practice/activities";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { restingTopics } from "@/learning/planner/practice-rests";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
@@ -158,9 +159,14 @@ export function mobileStart(kind: Kind) {
     const auth = await mobileLearner(request);
     if (!auth.ok) return auth.response;
     const learner = auth.session.learner;
-    const opts = { allowDraftContent: getConfig().allowDraftContent };
+    const { allowDraftContent, intelligentHome } = getConfig();
+    const opts = { allowDraftContent };
     const raw = await mobileBody(request);
     const db = getDb();
+    // #67 gap 13: with the intelligent homepage switch, a challenge never asks about a topic the
+    // Brain rests today (the same rests as practice tests, planner decision 1, #38).
+    const awake = async (on: Parameters<typeof restingTopics>[2]) =>
+      intelligentHome ? { ...opts, resting: await restingTopics(db, learner, on, opts) } : opts;
     let sessionId: string | null = null;
     let match: Parameters<typeof untouchedStart>[3];
     let begin: () => Promise<string | null>;
@@ -175,18 +181,20 @@ export function mobileStart(kind: Kind) {
       if (!input.success) return invalid();
       const code = input.data.subjectCode;
       match = { subjectCode: code };
-      begin = () =>
-        kind === "quick"
-          ? startQuick(db, learner, code, opts)
-          : startMemory(db, learner, { subjectCode: code }, opts);
+      begin = async () => {
+        const rested = await awake({ subjectCode: code });
+        return kind === "quick"
+          ? startQuick(db, learner, code, rested)
+          : startMemory(db, learner, { subjectCode: code }, rested);
+      };
     } else {
       const input = TopicOnly.safeParse(raw);
       if (!input.success) return invalid();
       const { topicId } = input.data;
       match = { topicId };
-      begin = () =>
+      begin = async () =>
         kind === "mastery"
-          ? startMastery(db, learner, topicId, opts)
+          ? startMastery(db, learner, topicId, await awake({ topicId }))
           : startPuzzles(db, learner, topicId, opts);
     }
     // The same start sent again after a lost reply: the round it already made.

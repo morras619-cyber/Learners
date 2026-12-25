@@ -745,6 +745,26 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/\/kids\/home/);
   });
 
+  test("a parent opens how it is going and the week, in English and Afrikaans (#67 gap 15)", async ({
+    page,
+  }) => {
+    const email = await childAtHome(page, "parent-progress");
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/account/);
+    await page.locator('a[href$="/progress"]').first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
+    await expect(page.getByTestId("msg-next")).toBeVisible();
+    // A brand-new child: nothing is claimed, and nothing alarming is said.
+    await expect(page.locator("main")).not.toContainText(/struggl|weak|behind|fail/i);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    await page.getByTestId("page-language").getByRole("link", { name: "Afrikaans" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Hoe dit gaan" })).toBeVisible();
+    await page.getByRole("link", { name: "Sien die week" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Een week" })).toBeVisible();
+  });
+
   test("My Calendar opens the child's calendar", async ({ page }) => {
     await childAtHome(page, "ihomecal");
     await page
