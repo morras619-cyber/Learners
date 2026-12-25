@@ -303,6 +303,56 @@ describe("Grade 3: any number times 2, 3, 4, 5 or 10, and shared by them, up to 
   });
 });
 
+describe("round tens: never a number broken up into itself", () => {
+  const same = /(\d[\d ]*) (?:into|in) \1(?![\d ]*\+|\d)|: (\d[\d ]*) = \2$/;
+  it("words", () => {
+    const start = (t: string, g: number, m: typeof en) => {
+      const s = support(sumOf(t, g), g);
+      return s.ok ? flat(startHint(sumOf(t, g), s.family, m).say) : "";
+    };
+    expect(start("20 × 5", 3, en)).toBe("20 is 2 tens. How many tens is 2 tens × 5?");
+    expect(start("20 × 5", 3, af)).toBe("20 is 2 tiene. Hoeveel tiene is 2 tiene × 5?");
+    expect(start("2 × 50", 3, en)).toBe("50 is 5 tens. How many tens is 5 tens × 2?");
+    expect(start("100 × 7", 4, en)).toBe("100 is 1 hundred. How many hundreds is 1 hundred × 7?");
+    expect(start("20 × 30", 4, en)).toBe("Start with 2 × 3. Then put back the zeros you left out.");
+    expect(start("34 × 20", 4, en)).toBe("Break 34 into 30 + 4.");
+    expect(start("#story-groups:20:5:altogether", 3, en)).toContain("2 tens × 5");
+    expect("Break 20 into 20.").toMatch(same);
+    expect("Add the pieces: 100 = 100").toMatch(same);
+  });
+  for (const grade of [3, 4, 5])
+    it(`every × and ÷ with a round ten (Grade ${grade})`, () => {
+      let helped = 0;
+      const others = Array.from({ length: 100 }, (_, i) => i + 1);
+      for (let ten = 10; ten <= 100; ten += 10)
+        for (const n of others)
+          for (const t of [
+            `${ten} × ${n}`,
+            `${n} × ${ten}`,
+            `${ten * n} ÷ ${n}`,
+            `${ten * n} ÷ ${ten}`,
+          ]) {
+            const sum = sumOf(t, grade);
+            const s = support(sum, grade);
+            if (!s.ok) continue;
+            helped++;
+            const answer = String(ten * n);
+            for (const m of [en, af]) {
+              const hint = flat(startHint(sum, s.family, m).say);
+              expect(hint, t).not.toMatch(same);
+              if (t.includes("×") && n > 1)
+                expect<string[]>(
+                  hint.replace(/ (?=\d{3})/g, "").match(/\d+/g) ?? [],
+                  t,
+                ).not.toContain(answer);
+              const ex = workedExample(sum, s.family, grade, seededRng(helped), m);
+              for (const x of ex.steps) expect(flat(x.say), `${t}: ${ex.prompt}`).not.toMatch(same);
+            }
+          }
+      expect(helped).toBeGreaterThan(20);
+    }, 60_000);
+});
+
 describe("a comparing example is never the child's own pair, turned round or written another way", () => {
   it.each([
     ["1/2", "1/4", 4],
