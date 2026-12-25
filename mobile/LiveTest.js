@@ -125,6 +125,7 @@ export default function LiveTest({
   api,
   token,
   testId,
+  subjects,
   lang,
   onClose,
   onAgain,
@@ -192,15 +193,19 @@ export default function LiveTest({
   const check = view?.kind === "check";
   // A practice exam (LE4.02) goes by its own name, while it is asked and in its result.
   const exam = result?.exam ?? view?.exam;
+  const subject = exam && subjects?.find((s) => s.code === view.subjectCode)?.name;
   const last = view && view.index === view.total - 1;
   const submitLabel = last ? w.finish : w.next;
   return (
     <View style={s.root}>
       <View style={s.top}>
         <Action label={t("Back", "Terug")} onPress={onClose} disabled={busy} />
-        <Text accessibilityRole="header" style={[s.heading, { flex: 1 }]}>
-          {check ? w.checkTitle : (exam?.title ?? w.title)}
-        </Text>
+        <View style={{ flex: 1 }}>
+          {!!subject && <Text style={s.label}>{subject}</Text>}
+          <Text accessibilityRole="header" style={s.heading}>
+            {check ? w.checkTitle : (exam?.title ?? w.title)}
+          </Text>
+        </View>
       </View>
       {view?.showsDraft && (
         <Text style={s.notice}>
@@ -256,7 +261,7 @@ export default function LiveTest({
             <>
               {result.onPaper?.length > 0 && (
                 <View style={s.card}>
-                  <Text style={s.label}>{w.onPaper}</Text>
+                  <Text style={s.label}>{result.exam ? x.onPaper : w.onPaper}</Text>
                   {result.onPaper.map((line) => (
                     <Text key={line} style={s.body}>
                       {line}
@@ -278,12 +283,15 @@ export default function LiveTest({
         <>
           {view.index === 0 && (
             <Text style={s.body}>
-              {check ? w.checkIntro : `${w.noHints} ${study.minutes(view.minutes)}.`}
+              {check ? w.checkIntro : `${exam ? x.noHints : w.noHints} ${study.minutes(view.minutes)}.`}
             </Text>
           )}
           {!!exam?.section && Number.isInteger(exam.marks) && (
             <Text style={s.label}>
-              {exam.section} · {w.worth(exam.marks)}
+              {/* A written question says its own marks. */}
+              {view.current.type === "written"
+                ? exam.section
+                : `${exam.section} · ${w.worth(exam.marks)}`}
             </Text>
           )}
           <Text style={s.body}>

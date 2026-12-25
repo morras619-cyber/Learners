@@ -185,7 +185,7 @@ const Heading = ({ children }) => (
   </Text>
 );
 
-function Exams({ data, w, busy, act }) {
+function Exams({ data, w, lang, busy, act }) {
   const e = w.exams;
   return (
     <>
@@ -244,7 +244,7 @@ function Exams({ data, w, busy, act }) {
           {data.done.map((x) => (
             <Action
               key={x.testId}
-              label={testName(x, w)}
+              label={`${testName(x, w)} · ${dayWords(x.day, lang)}`}
               disabled={busy}
               onPress={() => act.open(x.testId)}
             />
@@ -320,12 +320,13 @@ function PracticeExams({ data, w, busy, act }) {
  * in it and what is left out, in the server's words, before anything starts. Looking stores
  * nothing, and "Not now" is always there. Without a `page` the server has no such exam now.
  */
-function ExamStart({ exam, w, busy, act }) {
+function ExamStart({ exam, subjectName, w, busy, act }) {
   const x = w.exam;
   const { code, term, title, page } = exam;
   const paper = page?.paper;
   return (
     <View style={s.card}>
+      {!!subjectName && <Text style={s.label}>{subjectName}</Text>}
       <Heading>{page?.title ?? title}</Heading>
       {!page && (
         <>
@@ -376,6 +377,16 @@ function ExamStart({ exam, w, busy, act }) {
               {line}
             </Text>
           ))}
+          {paper.tips?.length > 0 && (
+            <View accessibilityRole="list" style={{ gap: 6 }}>
+              {paper.tips.map((tip) => (
+                <Text key={tip} style={[s.body, { textAlign: "left" }]}>
+                  {"•  "}
+                  {tip}
+                </Text>
+              ))}
+            </View>
+          )}
           <Action
             primary={!page.carryOn}
             label={x.open}
@@ -390,9 +401,8 @@ function ExamStart({ exam, w, busy, act }) {
 }
 
 /** One subject: tick topics for a practice test, or practise one of them. Always the child's choice. */
-function ExamSubject({ data, w, busy, act, refused }) {
+function ExamSubject({ data, chosen, setChosen, w, busy, act, refused }) {
   const e = w.exams;
-  const [chosen, setChosen] = useState([]);
   const topics = data.terms.flatMap((term) => term.topics);
   return (
     <View style={s.card}>
@@ -449,6 +459,8 @@ export default function LiveCentre({ page, connection, lang, intro }) {
   const w = WORDS[lang ? 1 : 0];
   const [data, setData] = useState(null);
   const [subject, setSubject] = useState(null);
+  // The ticked topics of that subject: they stay while the child looks at a practice exam.
+  const [ticked, setTicked] = useState([]);
   // The practice exam whose start page is open: { code, term, title, page }.
   const [exam, setExam] = useState(null);
   const [week, setWeek] = useState(null);
@@ -541,7 +553,11 @@ export default function LiveCentre({ page, connection, lang, intro }) {
       setExam(null);
       if (subject?.subject.code !== code) act.subject(code);
     },
-    subject: (code) => run(async () => setSubject(examSubjectView(await api.examSubject(token, code)))),
+    subject: (code) =>
+      run(async () => {
+        setSubject(examSubjectView(await api.examSubject(token, code)));
+        setTicked([]);
+      }),
     practise: (topicId, subjectCode) =>
       run(async () => {
         const round = await api.startPractice(token, topicId);
@@ -566,6 +582,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
       setExam(null);
       setSubject(null);
     }
+    setTicked([]);
     setOpen(null);
     refresh();
   };
@@ -577,6 +594,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         api={api}
         token={token}
         testId={open.testId}
+        subjects={data?.subjects}
         lang={lang}
         onClose={close}
         onAgain={page === "exams" ? act.again : undefined}
@@ -658,7 +676,13 @@ export default function LiveCentre({ page, connection, lang, intro }) {
                 disabled={busy}
                 onPress={() => act.leaveExam(exam.code)}
               />
-              <ExamStart exam={exam} w={w} busy={busy} act={act} />
+              <ExamStart
+                exam={exam}
+                subjectName={data.subjects?.find((x) => x.code === exam.code)?.name}
+                w={w}
+                busy={busy}
+                act={act}
+              />
             </>
           ) : subject ? (
             <>
@@ -674,6 +698,8 @@ export default function LiveCentre({ page, connection, lang, intro }) {
               <ExamSubject
                 key={subject.subject.code}
                 data={subject}
+                chosen={ticked}
+                setChosen={setTicked}
                 w={w}
                 busy={busy}
                 act={act}
@@ -681,7 +707,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
               />
             </>
           ) : (
-            <Exams data={data} w={w} busy={busy} act={act} />
+            <Exams data={data} w={w} lang={lang} busy={busy} act={act} />
           )}
         </>
       )}

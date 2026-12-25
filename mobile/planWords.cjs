@@ -98,6 +98,9 @@ const WORDS = [
       onlyIfYouWant: "Only if you want to. It is longer than a test on one topic.",
       questions: (n) => (n === 1 ? "1 question" : `${n} questions`),
       parts: "In this paper",
+      noHints: "There are no hints. You see your marks at the end.",
+      onPaper:
+        "The draft pattern we follow also has parts on paper. They are not in this practice exam:",
       open: "Open the practice exam",
       startNew: "Or open a new one",
       notNow: "Not now",
@@ -203,6 +206,9 @@ const WORDS = [
       onlyIfYouWant: "Net as jy wil. Dit is langer as ’n toets oor een onderwerp.",
       questions: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
       parts: "In hierdie vraestel",
+      noHints: "Daar is geen wenke nie. Jy sien jou punte aan die einde.",
+      onPaper:
+        "Die konsep-patroon wat ons volg, het ook dele op papier. Hulle is nie in hierdie oefeneksamen nie:",
       open: "Maak die oefeneksamen oop",
       startNew: "Of maak ’n nuwe een oop",
       notNow: "Nie nou nie",

@@ -61,6 +61,8 @@ function examStartView(data, code, term) {
     if (![paper?.questions, paper?.marks, paper?.minutes].every(count)) bad();
     list(paper.sections, (s) => text(s?.title) && count(s.questions) && count(s.marks));
     list(paper.lines, text);
+    // An older server sends these among the lines.
+    if (paper.tips !== undefined) list(paper.tips, text);
   }
   if (!carryOn && !paper) bad();
   return data;
