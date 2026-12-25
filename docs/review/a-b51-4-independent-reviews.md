@@ -145,3 +145,15 @@ random journeys each. No request while an earlier idea was open (0 of 9,883; 72 
 
 - **T1 (fix before acceptance), corrected.** The same fault as P1, found independently.
 - **T2, corrected.** The recorded journeys now hold two with a review set aside.
+
+## Technical confirmation (57e78de, 25 December 2026): ACCEPT
+
+For the bounded slice, behind its off switch. T1 and T2 are closed. In 20,000 random journeys, 0
+requests rested on a last check 7 or more days old (43 on a4ce415), 0 came while an earlier idea was
+open, and none ended without an ending. No child was locked out in 3,000 random chains. v4.3, v4.4
+and v4.5 behaved the same in 6,000 random journeys each.
+
+- One more change, found by this review and recorded here: the note of a question 107 request now
+  says "why is not known yet, and no teaching approved for that is left to try here" when the cause
+  is unknown. It changes no decision.
+- Children who practise every 9 days or less: question 360, to be answered before activation.
