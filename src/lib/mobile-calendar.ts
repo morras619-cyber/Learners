@@ -279,9 +279,13 @@ export async function mobileExamStart(request: Request, ctx: ExamCtx) {
       minutes: paper.minutes,
       sections: paper.sections,
       lines: [
+        ...(paper.notEveryTopic ? [x.notEveryTopic] : []),
         ...(paper.metBefore > 0 ? [x.metBefore(paper.metBefore)] : []),
         ...(paper.missingSections.length > 0
           ? [`${x.missing} ${paper.missingSections.join("; ")}.`]
+          : []),
+        ...(paper.missingTopics.length > 0
+          ? [`${x.missingTopics} ${paper.missingTopics.map(displayTitle).join("; ")}.`]
           : []),
         ...(paper.otherTermSections.length > 0
           ? [`${x.otherTerms} ${paper.otherTermSections.join("; ")}.`]

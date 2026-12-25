@@ -111,6 +111,8 @@ export type ExamPaper = {
   missingSections: Text[];
   /** Parts of the pattern whose work is not in these terms (June maths without measurement). */
   otherTermSections: Text[];
+  /** Topics of these terms that have questions but are not asked in this paper (for the parent). */
+  notAskedTopicIds: string[];
   /** The Brain rests something in this paper, so it was left out. Never said why. */
   leftOut: boolean;
 };
@@ -663,8 +665,9 @@ export async function childPracticeTests(db: Db, learnerId: string, now = new Da
     answered: t._count.answers,
     total: readPlan(t.plan).items.length,
     topicIds: topicIdsOf(readPlan(t.plan)),
-    /** A practice exam: the term of its paper. */
+    /** A practice exam: the term of its paper, and which pattern it follows. */
     examTerm: readPlan(t.plan).paper?.term ?? null,
+    blueprintId: readPlan(t.plan).blueprint?.id ?? null,
     /** The skills it would still ask. */
     leftObjectiveIds: readPlan(t.plan)
       .items.slice(t._count.answers)
@@ -1096,7 +1099,13 @@ export async function practiceTestReport(
   if (!t) return null;
   const plan = readPlan(t.plan);
   const answers = await answersOf(db, t.id);
-  const topicIds = [...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds])];
+  const topicIds = [
+    ...new Set([
+      ...plan.items.map((i) => i.topicId),
+      ...plan.missingTopicIds,
+      ...(plan.paper?.notAskedTopicIds ?? []),
+    ]),
+  ];
   const names = await namesForParent(db, topicIds, opts);
   const titles = new Map(
     (
@@ -1155,6 +1164,7 @@ export async function practiceTestReport(
           covers: plan.paper.covers,
           schoolMarks: plan.paper.schoolMarks,
           leftOut: plan.paper.leftOut,
+          notAsked: plan.paper.notAskedTopicIds.map((id) => titles.get(id) ?? ""),
           missingSections: plan.paper.missingSections.map((x) => x[language]),
           otherTermSections: plan.paper.otherTermSections.map((x) => x[language]),
           sections: plan.paper.sections.map((s) => {
@@ -1183,7 +1193,8 @@ export async function practiceTestReport(
       (p) =>
         p.answered >= 2 && p.marksChecked > 0 && p.marksAwarded / p.marksChecked < WORK_ON_BELOW,
     ),
-    mixUps: [...mixUps.entries()].map(([text, count]) => ({ text, count })),
+    // Nor "kinds of mistakes": one wrong tap in a practice exam says nothing about the child.
+    mixUps: plan.paper ? [] : [...mixUps.entries()].map(([text, count]) => ({ text, count })),
     onPaper: plan.onPaper.map((x) => x[language]),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
     /** Answers to questions the child had met before (own-work.ts): the marks stay as they are. */

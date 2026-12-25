@@ -11,12 +11,13 @@ const en = {
       : term === 4
         ? "End-of-year practice exam"
         : `Term ${term} practice exam`,
+  /** Where the questions come from. Never "covers": a short paper cannot ask every topic. */
   covers: (terms: readonly number[]) =>
     terms.length === 4
-      ? "The whole year's work"
+      ? "Questions from the whole year's work"
       : terms.length === 1
-        ? `Term ${terms[0]}'s work`
-        : `The work of Terms ${terms.slice(0, -1).join(", ")} and ${terms.at(-1)}`,
+        ? `Questions from the work of Term ${terms[0]}`
+        : `Questions from the work of Terms ${terms.slice(0, -1).join(", ")} and ${terms.at(-1)}`,
   heading: "Practice exam",
   onlyIfYouWant: "Only if you want to. It is longer than a test on one topic.",
   questions: (n: number) => (n === 1 ? "1 question" : `${n} questions`),
@@ -33,7 +34,9 @@ const en = {
       ? "You have seen 1 of these questions before. We do not have enough new ones yet."
       : `You have seen ${n} of these questions before. We do not have enough new ones yet.`,
   leftOut: "Some work is left out for now.",
+  notEveryTopic: "Not every topic is in this paper.",
   missing: "We have no questions yet for:",
+  missingTopics: "These topics have no questions in the app yet:",
   otherTerms: "Not in this work:",
   open: "Open the practice exam",
   carryOn: (n: number, of: number) => `Carry on: ${n} of ${of} answered`,
@@ -44,7 +47,6 @@ const en = {
   another: "Another practice exam",
   parent: {
     about: "This practice exam",
-    covers: (work: string) => `It covers: ${work}.`,
     shorter: (marks: number, of: number) =>
       `It has ${marks} marks. The draft school pattern it follows has ${of}.`,
     notTheSchools:
@@ -54,13 +56,15 @@ const en = {
     sections: "Marks per part",
     ofSchool: (n: number) => `(${n} in the pattern)`,
     otherTerms: "Parts of the pattern whose work is not in these terms:",
+    notAsked: "Topics of these terms that were not asked in this paper:",
+    missingTopics: "These topics have no questions in the app yet (revise from the school book):",
     missing: "Parts with no questions in the app yet:",
     leftOut: "Some work was left out because Wraggies is letting it rest for now.",
     thinking: "Kinds of thinking (draft)",
     thinkingNote:
       "The app worked these out from the kind of question. No teacher has checked them yet.",
-    wanted: (marks: number, of: number, percent: number) =>
-      `${marks} of ${of} marks (the pattern asks for about ${percent}%)`,
+    wanted: (marks: number, of: number, wanted: number) =>
+      `${marks} of ${of} marks (the pattern asks for about ${wanted} of ${of})`,
     notPlaced: (marks: number, of: number) => `Not sorted yet: ${marks} of ${of} marks`,
   },
 };
@@ -74,10 +78,10 @@ const af: PracticeExamMessages = {
         : `Kwartaal ${term}-oefeneksamen`,
   covers: (terms) =>
     terms.length === 4
-      ? "Die hele jaar se werk"
+      ? "Vrae uit die hele jaar se werk"
       : terms.length === 1
-        ? `Kwartaal ${terms[0]} se werk`
-        : `Die werk van kwartaal ${terms.slice(0, -1).join(", ")} en ${terms.at(-1)}`,
+        ? `Vrae uit die werk van kwartaal ${terms[0]}`
+        : `Vrae uit die werk van kwartaal ${terms.slice(0, -1).join(", ")} en ${terms.at(-1)}`,
   heading: "Oefeneksamen",
   onlyIfYouWant: "Net as jy wil. Dit is langer as ’n toets oor een onderwerp.",
   questions: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
@@ -94,7 +98,9 @@ const af: PracticeExamMessages = {
       ? "Jy het 1 van hierdie vrae al gesien. Ons het nog nie genoeg nuwes nie."
       : `Jy het ${n} van hierdie vrae al gesien. Ons het nog nie genoeg nuwes nie.`,
   leftOut: "’n Deel van die werk is vir eers uitgelaat.",
+  notEveryTopic: "Nie elke onderwerp is in hierdie vraestel nie.",
   missing: "Ons het nog geen vrae vir:",
+  missingTopics: "Hierdie onderwerpe het nog geen vrae in die toep nie:",
   otherTerms: "Nie deel van hierdie werk nie:",
   open: "Maak die oefeneksamen oop",
   carryOn: (n, of) => `Gaan aan: ${n} van ${of} beantwoord`,
@@ -105,7 +111,6 @@ const af: PracticeExamMessages = {
   another: "Nog ’n oefeneksamen",
   parent: {
     about: "Hierdie oefeneksamen",
-    covers: (work) => `Dit dek: ${work}.`,
     shorter: (marks, of) =>
       `Dit het ${marks} punte. Die konsep-skoolpatroon wat dit volg, het ${of}.`,
     notTheSchools:
@@ -115,13 +120,16 @@ const af: PracticeExamMessages = {
     sections: "Punte per deel",
     ofSchool: (n) => `(${n} in die patroon)`,
     otherTerms: "Dele van die patroon waarvan die werk nie in hierdie kwartale is nie:",
+    notAsked: "Onderwerpe van hierdie kwartale wat nie in hierdie vraestel gevra is nie:",
+    missingTopics:
+      "Hierdie onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
     missing: "Dele waarvoor die toep nog geen vrae het nie:",
     leftOut: "’n Deel van die werk is uitgelaat omdat Wraggies dit vir eers laat rus.",
     thinking: "Soorte denke (konsep)",
     thinkingNote:
       "Die toep het dit volgens die soort vraag uitgewerk. Geen onderwyser het dit al nagegaan nie.",
-    wanted: (marks, of, percent) =>
-      `${marks} van ${of} punte (die patroon vra omtrent ${percent}%)`,
+    wanted: (marks, of, wanted) =>
+      `${marks} van ${of} punte (die patroon vra omtrent ${wanted} van ${of})`,
     notPlaced: (marks, of) => `Nog nie ingedeel nie: ${marks} van ${of} punte`,
   },
 };

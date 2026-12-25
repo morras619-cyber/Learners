@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
+import { displayTitle } from "@/components/kids/title";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
@@ -82,7 +83,9 @@ async function Start({ params }: Props) {
                   x.minutes(paper.minutes),
                 ].join(" · ")}
               </p>
-              <p>{x.covers(exam.covers)}.</p>
+              <p>
+                {x.covers(exam.covers)}. {paper.notEveryTopic && x.notEveryTopic}
+              </p>
               {paper.sections.length > 1 && (
                 <>
                   <h2 className="font-bold">{x.parts}</h2>
@@ -101,6 +104,11 @@ async function Start({ params }: Props) {
               {paper.missingSections.length > 0 && (
                 <p>
                   {x.missing} {paper.missingSections.join("; ")}.
+                </p>
+              )}
+              {paper.missingTopics.length > 0 && (
+                <p data-testid="missing-topics">
+                  {x.missingTopics} {paper.missingTopics.map(displayTitle).join("; ")}.
                 </p>
               )}
               {paper.otherTermSections.length > 0 && (

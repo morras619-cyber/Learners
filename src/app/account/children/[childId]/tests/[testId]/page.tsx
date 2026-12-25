@@ -201,12 +201,23 @@ async function Report({
             {x.parent.about}
           </h2>
           <p>
-            {x.parent.covers(x.covers(exam.covers))}{" "}
+            {x.covers(exam.covers)}.{" "}
+            {exam.notAsked.length + r.missingTopics.length > 0 && x.notEveryTopic}{" "}
             {exam.schoolMarks > paperMarks && x.parent.shorter(paperMarks, exam.schoolMarks)}
           </p>
           <p>
             {x.parent.notTheSchools} {x.parent.notCompared}
           </p>
+          {exam.notAsked.length > 0 && (
+            <div data-testid="not-asked">
+              <p>{x.parent.notAsked}</p>
+              <ul className="list-disc pl-5">
+                {exam.notAsked.map((title) => (
+                  <li key={title}>{title}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {exam.leftOut && <p>{x.parent.leftOut}</p>}
           {exam.otherTermSections.length > 0 && (
             <p>
@@ -237,7 +248,7 @@ async function Report({
               <ul className="list-disc pl-5">
                 {thinking.levels.map((l) => (
                   <li key={l.label.en}>
-                    {l.label[language]}: {x.parent.wanted(l.marks, thinking.total, l.wantedPercent)}
+                    {l.label[language]}: {x.parent.wanted(l.marks, thinking.total, l.wantedMarks)}
                   </li>
                 ))}
                 {thinking.notPlaced > 0 && (
@@ -329,7 +340,7 @@ async function Report({
           )}
           {r.missingTopics.length > 0 && (
             <>
-              <p className="text-base">{t.noQuestions}</p>
+              <p className="text-base">{exam ? x.parent.missingTopics : t.noQuestions}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.missingTopics.map((x) => (
                   <li key={x}>{x}</li>
