@@ -103,7 +103,7 @@ export function ProgressTop({
       {p.showsDraft && <PrototypeBanner language={p.language} />}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         {others && family.length > PILLS ? (
-          <nav aria-label={o.children} data-testid="child-switch" className="flex">
+          <nav aria-label={o.children} data-testid="child-switch" className="flex items-center gap-3">
             <Menu
               label={o.child}
               options={family.map((c) => ({
@@ -113,6 +113,7 @@ export function ProgressTop({
                 on: c.id === p.child.id,
               }))}
             />
+            <span className="text-base text-zinc-700">{o.grade(p.child.grade)}</span>
           </nav>
         ) : others ? (
           <nav aria-label={o.children} data-testid="child-switch" className="flex flex-wrap gap-2">
@@ -142,9 +143,6 @@ export function ProgressTop({
             {me && face(me.avatarKey)} <strong>{p.child.nickname}</strong>
             <span className="text-base text-zinc-700">{o.grade(p.child.grade)}</span>
           </p>
-        )}
-        {others && family.length > PILLS && (
-          <p className="text-base text-zinc-700">{o.grade(p.child.grade)}</p>
         )}
         <LanguageLinks language={p.language} href={at(p.child.id, filter)} />
       </div>
