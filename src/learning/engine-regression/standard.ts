@@ -1316,6 +1316,7 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
         skill: a.skill,
         correct: a.correct,
         mixUp: a.mixUp,
+        notSure: a.notSure,
         helped: a.hint || a.example || a.planHelped,
         purpose: a.purpose,
         form: a.form,
@@ -1339,9 +1340,15 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
             return a ? toClaim(a) : null;
           }),
         }));
+        // The journey's own stored question order (FD-0081): where a verify block starts and
+        // ends, read from the record, never from answer times.
+        const asked = asks.map((e) => {
+          const a = all.get(e.attemptId ?? "");
+          return a ? toClaim(a) : null;
+        });
         problems.push(
           ...claimProblems(
-            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions },
+            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions, asked },
             target,
             exposures,
           ),

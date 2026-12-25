@@ -40,6 +40,8 @@ export type ClaimAnswer = {
   correct: boolean;
   /** The mix-up the answer showed (wrong answers only). */
   mixUp: string | null;
+  /** The child said "I'm not sure" (stored `notSure`: not right, no mix-up code). */
+  notSure: boolean;
   /** A hint, an example or planned help came before it. */
   helped: boolean;
   /** The journey plan's purpose for the question ("check" in a verify block). */
@@ -74,6 +76,13 @@ export type ClaimJourney = {
   mixUp: string | null;
   /** Every stored decision of the journey, in stored order (`seq`). */
   decisions: readonly ClaimDecision[];
+  /**
+   * Every answer the journey asked, in its stored order (its "ask" events, the order decision
+   * evidence indexes into); null where the link to the stored answer is missing. The verify
+   * blocks are runs of its "check" answers. Absent: the stored order is unknown, so a claim
+   * resting on a wrong answer cannot be placed in a block (FD-0081: never assumed).
+   */
+  asked?: readonly (ClaimAnswer | null)[];
 };
 
 /** "Can do it alone" (the verify standard's decision). */
@@ -90,7 +99,9 @@ const byTime = (a: ClaimAnswer, b: ClaimAnswer) => a.at - b.at || (a.id < b.id ?
  * - the journey is for one named mix-up (basis "misconception"), so the claim is
  *   misconception-specific, never a whole-skill one (the parent side is `parentClaimProblems`);
  * - the decision is independent-only, and every evidence index links to a stored answer;
- * - every linked answer is on the target skill, right, unhelped, from a verify block ("check");
+ * - every linked answer is on the target skill, unhelped, from a verify block ("check"), and right,
+ *   except on the one approved slip-then-clean path (`slipThenCleanProblems`, FD-0081), where the
+ *   wrong answer stays wrong and earns no credit;
  * - the evidence is prior: no answer from a later day than the decision;
  * - it is the current verify episode's own: answered after every answer the journey's previous
  *   decision rests on, on or after that decision's day, and never an answer an earlier decision
@@ -101,7 +112,7 @@ const byTime = (a: ClaimAnswer, b: ClaimAnswer) => a.at - b.at || (a.id < b.id ?
  *   days and `verify.minForms` known forms (a missing form never counts as a form), with a story
  *   (application) question right;
  * - it is discriminating: no evidence answer shows the mix-up, and at least one evidence
- *   question could have shown it (a right answer to a question that cannot show the mix-up is
+ *   question answered right could have shown it (a right answer to a question that cannot show the mix-up is
  *   no evidence about it; the absence of a mix-up code alone is never proof of clearance);
  * - nothing contradicts it before the decision: no unhelped answer on the target skill shows the
  *   mix-up from the first evidence answer up to the decision. An answer on the decision day after
@@ -129,7 +140,6 @@ export function claimProblems(
     const ev = d.evidence.filter((a): a is ClaimAnswer => a !== null).sort(byTime);
     for (const a of ev) {
       if (a.skill !== j.skill) problems.push(`${where}: evidence on ${a.skill}, not ${j.skill}`);
-      if (!a.correct) problems.push(`${where}: a wrong answer as evidence`);
       if (a.helped) problems.push(`${where}: a helped answer as evidence`);
       if (a.purpose !== "check") problems.push(`${where}: a ${a.purpose} answer as evidence`);
       if (a.mixUp === j.mixUp) problems.push(`${where}: evidence shows the mix-up`);
@@ -153,6 +163,13 @@ export function claimProblems(
     );
     if (ev.some((a) => usedBefore.has(a.id)))
       problems.push(`${where}: evidence an earlier decision already used`);
+
+    // A wrong answer: only the approved slip-then-clean path (FD-0081), never by count alone.
+    if (ev.some((a) => !a.correct))
+      for (const why of slipThenCleanProblems(j, ev, usedBefore, verify))
+        problems.push(
+          `${where}: a wrong answer as evidence, not the approved slip-then-clean path: ${why}`,
+        );
 
     // Fresh: never met before anywhere in the child's record, and no repeat within the block.
     const items = new Set(ev.map((a) => a.item));
@@ -183,7 +200,8 @@ export function claimProblems(
       problems.push(`${where}: ${forms} form(s), fewer than ${verify.minForms}`);
     if (!ev.some((a) => a.category === "application" && a.correct))
       problems.push(`${where}: no story question right`);
-    if (!ev.some((a) => a.couldShow.includes(j.mixUp!)))
+    // Only a right answer is evidence about the mix-up: a wrong one never earns credit.
+    if (!ev.some((a) => a.correct && a.couldShow.includes(j.mixUp!)))
       problems.push(`${where}: no evidence question could show the mix-up (not discriminating)`);
 
     // Nothing contradicts it before the decision (an answer later that day: an ambiguous tie).
@@ -203,6 +221,105 @@ export function claimProblems(
         // A later day: a recurrence after the claim, not retroactive (no problem here).
       }
     }
+  }
+  return problems;
+}
+
+/**
+ * FD-0081 (open question 332): why a claim's evidence holding a wrong answer is NOT the one
+ * approved route for it, the slip-then-clean extension of policy.ts `teachDaily` (v4.3, lines
+ * 626 and 705-747; numbers from rules.ts `verify`, line 51). [] when it is that route.
+ *
+ * The policy: a block is a run of consecutive check answers, `need` long (first `firstBlock`,
+ * lines 626, 715; then `growBy` more after each failed block, which restarts the block after the
+ * last check answer, lines 743-746). A block with exactly one wrong answer,
+ * no answer showing the journey's mix-up and the wrong answer not "not sure" is extended by
+ * `extendBy` (lines 740-741); the extended block (`need + extendBy`, the same start, line 717) is
+ * verified when its first `need` answers hold exactly that one wrong answer and every extension
+ * answer is right (lines 724-727), no answer shows the mix-up and the spread holds (lines 719-723,
+ * 728). Its evidence is that whole extended block (line 735), the wrong answer included. A failed
+ * extension is never extended again (line 740: `extending === 0`).
+ *
+ * What the record shows, and what it is read from (never assumed):
+ * - the block's order: the journey's own stored question order (`asked`), never answer times;
+ *   no stored order, an evidence answer outside it, or a missing link inside the block is
+ *   reported as unknown provenance;
+ * - one block: the evidence is a run of the journey's check answers with none skipped (a
+ *   skipped wrong answer would be a second wrong answer in the block);
+ * - its size: `need + extendBy`, with `need` an approved block size (`firstBlock` plus whole
+ *   `growBy` steps); anything else is not this path (an incomplete extension included);
+ * - exactly one wrong answer, within the first `need`, unhelped, not "not sure", and no answer
+ *   in the block showing the mix-up;
+ * - a grown block (`need` above `firstBlock`): the episode (after every answer an earlier
+ *   decision used) holds at least the check answers of the failed blocks before it. This is a
+ *   necessary condition only: where the policy's teaching stretch began is not stored, so a
+ *   grown block cut one answer short can look like a first block (a known limit).
+ *
+ * Days, forms and the story question are judged over the whole block, as the policy does (lines
+ * 720-723; `claimProblems`); the discriminating check counts right answers only.
+ *
+ * No intent is read into the wrong answer: "slip" is the policy's name for the route, not a
+ * claim about why the child got it wrong.
+ */
+function slipThenCleanProblems(
+  j: ClaimJourney,
+  ev: readonly ClaimAnswer[],
+  usedBefore: ReadonlySet<string>,
+  verify: typeof ENGINE_RULES.verify,
+): string[] {
+  if (!j.asked) return ["the journey's stored question order is missing (provenance unknown)"];
+  const asked = j.asked;
+  const pos = new Map<string, number>();
+  for (const [k, a] of asked.entries()) if (a) pos.set(a.id, k);
+  const at = ev.map((a) => pos.get(a.id));
+  if (at.some((k) => k === undefined))
+    return ["an evidence answer is not one of the journey's asked answers (provenance unknown)"];
+  const isCheck = (a: ClaimAnswer | null) => a !== null && a.purpose === "check";
+  if (ev.some((a) => !isCheck(a)))
+    return ["an evidence answer is not one of the journey's check answers (provenance unknown)"];
+  const first = Math.min(...(at as number[]));
+  const last = Math.max(...(at as number[]));
+  const span = asked.slice(first, last + 1);
+  if (span.some((a) => a === null))
+    return ["a missing answer link inside the block (provenance unknown)"];
+  const ids = new Set(ev.map((a) => a.id));
+  const skipped = span.filter((a) => isCheck(a) && !ids.has(a!.id)).length;
+  if (skipped)
+    return [
+      `the evidence skips ${skipped} of the journey's check answer(s) inside it (not one block)`,
+    ];
+  const blk = [...ev].sort((a, b) => pos.get(a.id)! - pos.get(b.id)!);
+  const need = blk.length - verify.extendBy;
+  if (need < verify.firstBlock || (need - verify.firstBlock) % verify.growBy !== 0)
+    return [
+      `${blk.length} answers is not a block of ${verify.firstBlock} (or one grown by ${verify.growBy} after each failed block) plus an extension of ${verify.extendBy}`,
+    ];
+  const problems: string[] = [];
+  const wrong = blk.filter((a) => !a.correct);
+  if (wrong.length !== 1)
+    problems.push(`${wrong.length} wrong answers in the block: an extension follows exactly one`);
+  if (blk.slice(need).some((a) => !a.correct))
+    problems.push(
+      `a wrong answer in the extension (answers ${need + 1} to ${blk.length}): every extension answer must be right`,
+    );
+  if (blk.some((a) => a.mixUp === j.mixUp))
+    problems.push("the block shows the mix-up: no extension");
+  if (blk.slice(0, need).some((a) => !a.correct && a.notSure))
+    problems.push('the wrong answer was "not sure": no extension');
+  if (wrong.some((a) => a.helped)) problems.push("the wrong answer was helped: no extension");
+  if (need > verify.firstBlock) {
+    let before = 0;
+    for (let s = verify.firstBlock; s < need; s += verify.growBy) before += s;
+    const start =
+      Math.max(
+        -1,
+        ...[...asked.entries()].flatMap(([k, a]) => (a && usedBefore.has(a.id) ? [k] : [])),
+      ) + 1;
+    const found = asked.slice(start, first).filter(isCheck).length;
+    if (found < before)
+      problems.push(
+        `a grown block of ${need} needs ${before} earlier check answers in this episode, found ${found} (provenance unknown)`,
+      );
   }
   return problems;
 }

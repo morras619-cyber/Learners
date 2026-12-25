@@ -35,6 +35,7 @@ const answer = (o: Partial<ClaimAnswer> & { day: number }): ClaimAnswer => ({
   skill: T,
   correct: true,
   mixUp: null,
+  notSure: false,
   helped: false,
   purpose: "check",
   form: "add-sub",
@@ -232,6 +233,185 @@ describe("FD-0067 3b corrected: a mix-up journey's 'can do it alone' claim", () 
     const b = block();
     const later = answer({ day: 17, correct: false, mixUp: NCD, purpose: "practice" });
     expect(claim(journey(b), [later])).toEqual([]);
+  });
+});
+
+// FD-0081 (open question 332): the one approved route for a wrong answer in the evidence, the
+// slip-then-clean extension of policy.ts `teachDaily` (lines 715-747; rules.ts verify: firstBlock
+// 5, growBy 1, extendBy 4). Simulated records only: these test the checker's logic, not learning.
+describe("FD-0081: the checker accepts the approved slip-then-clean path, nothing more", () => {
+  const V = { firstBlock: 5, growBy: 1, extendBy: 4, minDays: 2, minForms: 2 } as const;
+  /**
+   * A journey's record: `before` earlier check answers (a failed block), then the claimed block
+   * of `size` check answers, two a day from day 20, each day after a helped practice answer. The
+   * story questions are the 4th and 8th of the block. `wrong` gives block positions answered
+   * wrong (no mix-up unless `slip` says otherwise); `skip` drops block positions from the
+   * evidence, though the child answered them.
+   */
+  const record = (
+    o: {
+      size?: number;
+      before?: number;
+      wrong?: number[];
+      slip?: Partial<ClaimAnswer>;
+      skip?: number[];
+      /** What the block's right answers could show (default: the journey's mix-up). */
+      rightCouldShow?: string[];
+    } = {},
+  ) => {
+    const size = o.size ?? V.firstBlock + V.extendBy;
+    const before = o.before ?? 0;
+    const wrong = o.wrong ?? [2];
+    const asked: ClaimAnswer[] = [];
+    const block: ClaimAnswer[] = [];
+    let day = 20;
+    for (let k = 0; k < before + size; k++) {
+      if (k % 2 === 0) {
+        if (k) day++;
+        asked.push(answer({ day, purpose: "practice", helped: true }));
+      }
+      const p = k - before;
+      const bad = p >= 0 ? wrong.includes(p) : p === -1 || p === -2;
+      const c = answer({
+        day,
+        form: k % 2 ? "add-concept" : "add-sub",
+        category: p >= 0 && p % 4 === 3 ? "application" : "procedural",
+        ...(p >= 0 && !bad && o.rightCouldShow ? { couldShow: o.rightCouldShow } : {}),
+        ...(bad ? { correct: false, ...(p >= 0 ? o.slip : {}) } : {}),
+      });
+      asked.push(c);
+      if (p >= 0) block.push(c);
+    }
+    const evidence = block.filter((_, p) => !(o.skip ?? []).includes(p));
+    const j = journey(evidence, { decisions: [confirmed(evidence, day)], asked });
+    return { j, asked, evidence, where: `${T} (${NCD}) day ${day}` };
+  };
+  const run = (r: ReturnType<typeof record>, others: ClaimAnswer[] = []) =>
+    claim(r.j, [...r.asked, ...others]);
+  const NOT = "a wrong answer as evidence, not the approved slip-then-clean path";
+
+  it("positive: one wrong answer in the first block of 5, then 4 more right (exactly extendBy)", () => {
+    const r = record();
+    expect(r.evidence).toHaveLength(V.firstBlock + V.extendBy);
+    expect(run(r)).toEqual([]);
+    // The wrong answer stays wrong in the evidence trail: it is never turned into a right one.
+    expect(r.evidence.filter((a) => !a.correct)).toHaveLength(1);
+  });
+  it("positive: the wrong answer as the last of the first block (the block boundary)", () => {
+    expect(run(record({ wrong: [V.firstBlock - 1] }))).toEqual([]);
+  });
+  it("positive: the wrong answer shows a different mix-up (the policy reads only the journey's own)", () => {
+    expect(run(record({ slip: { mixUp: ATB } }))).toEqual([]);
+  });
+  it("positive: a grown block of 6 after a failed block of 5, then 4 more right", () => {
+    expect(run(record({ before: V.firstBlock, size: 6 + V.extendBy, wrong: [5] }))).toEqual([]);
+  });
+  it("negative: the extension one short of extendBy (5 + 3)", () => {
+    const r = record({ size: V.firstBlock + V.extendBy - 1 });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: 8 answers is not a block of 5 (or one grown by 1 after each failed block) plus an extension of 4`,
+    ]);
+  });
+  it("negative: a grown block's extension one short (6 + 3) puts its wrong answer in the extension", () => {
+    const r = record({ before: V.firstBlock, size: 6 + V.extendBy - 1, wrong: [5] });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: a wrong answer in the extension (answers 6 to 9): every extension answer must be right`,
+    ]);
+  });
+  it("negative: one answer beyond the extension, with no failed block before it, is not a grown block", () => {
+    const r = record({ size: V.firstBlock + V.extendBy + 1 });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: a grown block of 6 needs 5 earlier check answers in this episode, found 0 (provenance unknown)`,
+    ]);
+  });
+  it("negative: a grown block one earlier check answer short of the failed block (boundary)", () => {
+    const r = record({ before: V.firstBlock - 1, size: 6 + V.extendBy, wrong: [5] });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: a grown block of 6 needs 5 earlier check answers in this episode, found 4 (provenance unknown)`,
+    ]);
+  });
+  it("positive: a block grown twice (7 + 4) after failed blocks of 5 and 6", () => {
+    expect(run(record({ before: V.firstBlock + 6, size: 7 + V.extendBy, wrong: [0] }))).toEqual([]);
+  });
+  it("negative: a wrong answer inside the extension", () => {
+    const r = record({ wrong: [6] });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: a wrong answer in the extension (answers 6 to 9): every extension answer must be right`,
+    ]);
+  });
+  it("negative: two wrong answers in the block", () => {
+    const r = record({ wrong: [1, 2] });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: 2 wrong answers in the block: an extension follows exactly one`,
+    ]);
+  });
+  it("negative: a second wrong answer left out of the evidence (the block skips it)", () => {
+    // Ten check answers, two wrong; the evidence drops the second wrong one, so by count it
+    // looks like one slip. It is not one block.
+    const r = record({ size: 10, wrong: [2, 5], skip: [5] });
+    expect(run(r)).toEqual([
+      `${r.where}: ${NOT}: the evidence skips 1 of the journey's check answer(s) inside it (not one block)`,
+    ]);
+  });
+  it("negative: the target mix-up shown in the block (the wrong answer repeats it)", () => {
+    const r = record({ slip: { mixUp: NCD } });
+    const p = run(r);
+    expect(p).toContain(`${r.where}: evidence shows the mix-up`);
+    expect(p).toContain(`${r.where}: ${NOT}: the block shows the mix-up: no extension`);
+    expect(p).toContain(
+      `${r.where}: the mix-up was shown alone during the evidence, before the decision (day 21)`,
+    );
+    expect(p).toHaveLength(3);
+  });
+  it('negative: the wrong answer marked "not sure"', () => {
+    const r = record({ slip: { notSure: true } });
+    expect(run(r)).toEqual([`${r.where}: ${NOT}: the wrong answer was "not sure": no extension`]);
+  });
+  it("negative: a helped wrong answer", () => {
+    const r = record({ slip: { helped: true } });
+    expect(run(r)).toEqual([
+      `${r.where}: a helped answer as evidence`,
+      `${r.where}: ${NOT}: the wrong answer was helped: no extension`,
+    ]);
+  });
+  it("negative: unknown provenance (no stored question order)", () => {
+    const r = record();
+    expect(claim({ ...r.j, asked: undefined }, r.asked)).toEqual([
+      `${r.where}: ${NOT}: the journey's stored question order is missing (provenance unknown)`,
+    ]);
+  });
+  it("negative: unknown provenance (an evidence answer not in the journey's order)", () => {
+    const r = record();
+    const asked = r.asked.filter((a) => a.id !== r.evidence[0].id);
+    expect(claim({ ...r.j, asked }, r.asked)).toEqual([
+      `${r.where}: ${NOT}: an evidence answer is not one of the journey's asked answers (provenance unknown)`,
+    ]);
+  });
+  it("negative: unknown provenance (a missing answer link inside the block)", () => {
+    const r = record();
+    const k = r.asked.indexOf(r.evidence[3]) + 1;
+    const asked = [...r.asked.slice(0, k), null, ...r.asked.slice(k)];
+    expect(claim({ ...r.j, asked }, r.asked)).toEqual([
+      `${r.where}: ${NOT}: a missing answer link inside the block (provenance unknown)`,
+    ]);
+  });
+  it("negative: ineligible provenance (the wrong answer was not a check answer)", () => {
+    const r = record({ slip: { purpose: "practice" } });
+    expect(run(r)).toEqual([
+      `${r.where}: a practice answer as evidence`,
+      `${r.where}: ${NOT}: an evidence answer is not one of the journey's check answers (provenance unknown)`,
+    ]);
+  });
+  it("negative: only the wrong answer's question could show the mix-up (no credit for it)", () => {
+    const r = record({ rightCouldShow: ["WRONG_OPERATION"] });
+    expect(r.evidence.find((a) => !a.correct)!.couldShow).toEqual([NCD]);
+    expect(run(r)).toEqual([
+      `${r.where}: no evidence question could show the mix-up (not discriminating)`,
+    ]);
+  });
+  it("the all-correct route is unchanged: a full block needs no stored order", () => {
+    const r = record({ wrong: [] });
+    expect(claim({ ...r.j, asked: undefined }, r.asked)).toEqual([]);
   });
 });
 
