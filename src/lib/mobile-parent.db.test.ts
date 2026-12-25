@@ -5,7 +5,17 @@
  * website's parent sign-in, without consent, and for every child or phone token.
  */
 import { createRequire } from "node:module";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 const state = vi.hoisted(() => ({
   db: undefined as unknown,
@@ -57,6 +67,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
 import { scriptedTestAnswer, startChosenTest, submitTestAnswer } from "@/exams/practice-test";
+import { startExam } from "@/exams/practice-exam";
 import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { createEvent, todayInSA } from "@/lib/calendar";
@@ -65,6 +76,7 @@ import { CHILD_COOKIE, DEVICE_COOKIE } from "@/lib/child-session";
 import { getConfig, resetConfigForTests } from "@/lib/config";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { parentLearningInsights } from "@/lib/mobile-parent-insights";
+import { getChild } from "@/lib/learners";
 import { memoryOutbox } from "@/lib/mail";
 import { seededRng } from "@/practice/numbers";
 import {
@@ -198,8 +210,9 @@ const KEYS: Record<string, string | string[]> = {
   tests: "child tests today version",
   "tests.child": "id nickname",
   "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
-  test: "answers child completed day id language marks metBefore minutes minutesTaken missingTopics mixUps of onPaper perTopic shapedLike showsDraft subjectName time title today total version workOnNext",
+  test: "answers child completed day exam id language marks metBefore minutes minutesTaken missingTopics mixUps of onPaper perTopic shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
+  "test.exam": "about lines",
   "test.perTopic[]": "id marks notAnswered of title",
   "test.mixUps[]": "count text",
   "test.answers[]":
@@ -490,6 +503,36 @@ describe("what the parent reads", () => {
       "test.mixUps[]",
     ])
       expect([...seen], at).toContain(at);
+  });
+
+  it("a practice exam is named and explained as on the website, never as an ordinary test", async () => {
+    const f = await family("Neo");
+    vi.stubEnv("INTELLIGENT_HOME", "true");
+    resetConfigForTests();
+    onTestFinished(() => {
+      vi.unstubAllEnvs();
+      resetConfigForTests();
+    });
+    const learner = await getChild(db, f.parentId, f.childId);
+    const id = await startExam(db, learner, "MATH", 2, { allowDraftContent: true });
+    if (!id) throw new Error("no practice exam");
+    for (const [language, name, warns] of [
+      ["en", "June practice exam", "should not be compared"],
+      ["af", "Junie-oefeneksamen", "moenie hul punte vergelyk"],
+    ] as const) {
+      const o = opts(language);
+      const { tests } = (await parentTests(db, f.parentId, f.childId, o))!;
+      expect(tests.find((t) => t.id === id)?.title).toBe(name);
+      expect(tests.filter((t) => t.id !== id).map((t) => t.title)).not.toContain(name);
+      const r = (await parentTestReport(db, f.parentId, f.childId, id, o))!;
+      const sent = JSON.parse(JSON.stringify(r));
+      expect(() => CHECKS.test(sent)).not.toThrow();
+      pinned(sent, "test");
+      expect(r.title).toBe(name);
+      expect(r.exam!.lines.join(" ")).toContain(warns);
+      expect(r.exam!.lines.join(" ")).not.toMatch(FORBIDDEN);
+      expect((await parentTestReport(db, f.parentId, f.childId, f.testId, o))?.exam).toBeNull();
+    }
   });
 
   it("the figures are the website's own: one source", async () => {

@@ -29,6 +29,7 @@ import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceTestReport, practiceTestsForParent } from "@/exams/practice-test";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { familyCalendar, todayInSA } from "@/lib/calendar";
@@ -358,7 +359,10 @@ export const parentTests = (db: Db, parentId: string, childId: string, o: Mobile
       tests: tests.map((t) => ({
         id: t.id,
         kind: t.kind,
-        title: t.calendarEvent?.title ?? t.subject.name,
+        title:
+          t.examTerm !== null
+            ? practiceExamMessagesFor(o.language).name(t.examTerm)
+            : (t.calendarEvent?.title ?? t.subject.name),
         subjectName: t.subject.name,
         day: saDay(t.startedAt),
         time: timeOf(t.startedAt),
@@ -388,6 +392,8 @@ export const parentTestReport = (
     });
     if (!r) return null;
     const { test } = r;
+    const x = practiceExamMessagesFor(language);
+    const paperMarks = r.asked.reduce((sum, a) => sum + a.marks, 0);
     return {
       version: VERSION,
       language,
@@ -396,7 +402,7 @@ export const parentTestReport = (
       showsDraft: true,
       child: { id: r.child.id, nickname: r.child.nickname },
       id: test.id,
-      title: test.eventTitle ?? test.subjectName,
+      title: r.exam ? x.name(r.exam.term) : (test.eventTitle ?? test.subjectName),
       subjectName: test.subjectName,
       shapedLike: test.blueprintTitle,
       day: saDay(test.startedAt),
@@ -419,6 +425,28 @@ export const parentTestReport = (
       mixUps: r.mixUps,
       onPaper: r.onPaper,
       missingTopics: r.missingTopics,
+      /** A practice exam (LE4.09): the website's own words on what it is and is not. */
+      exam: !r.exam
+        ? null
+        : {
+            about: x.parent.about,
+            lines: [
+              [
+                `${x.covers(r.exam.covers)}.`,
+                r.exam.notAsked.length + r.missingTopics.length > 0 && x.notEveryTopic,
+                r.exam.schoolMarks > paperMarks && x.parent.shorter(paperMarks, r.exam.schoolMarks),
+              ]
+                .filter(Boolean)
+                .join(" "),
+              `${x.parent.notTheSchools} ${x.parent.notCompared}`,
+              r.exam.notAsked.length > 0 && `${x.parent.notAsked} ${r.exam.notAsked.join("; ")}.`,
+              r.exam.leftOut && x.parent.leftOut,
+              r.exam.otherTermSections.length > 0 &&
+                `${x.parent.otherTerms} ${r.exam.otherTermSections.join("; ")}.`,
+              r.exam.missingSections.length > 0 &&
+                `${x.parent.missing} ${r.exam.missingSections.join("; ")}.`,
+            ].filter((line): line is string => !!line),
+          },
       answers: r.answers.map((a) => ({
         index: a.index,
         prompt: a.prompt,

@@ -720,6 +720,13 @@ export function TestReport({ d }) {
         <T kind="small">{r.guide}</T>
         {d.metBefore > 0 && <T kind="small">{r.metBefore(d.metBefore, n)}</T>}
       </Card>
+      {d.exam ? (
+        <Card title={d.exam.about}>
+          {d.exam.lines.map((line) => (
+            <T key={line}>{line}</T>
+          ))}
+        </Card>
+      ) : null}
       {list(
         r.perTopic,
         d.perTopic.map(

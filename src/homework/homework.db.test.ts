@@ -202,9 +202,51 @@ describe("the Homework Helper (LE6)", () => {
       expect(await readSumAction("24 + 13")).toMatchObject({ ok: true });
     }
     await db.practiceTest.create({
-      data: { learnerProfileId: childId, subjectId: topic.subjectId, minutes: 20, plan: {} },
+      data: {
+        learnerProfileId: childId,
+        subjectId: topic.subjectId,
+        minutes: 20,
+        plan: { items: [], missingTopicIds: [] },
+      },
     });
     expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "check_open" });
+  }, 60_000);
+
+  it("a check the Brain holds, which the child cannot see, does not block help; its own sums do", async () => {
+    const { childId } = await child();
+    const skill = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR6-ADDSUB" },
+      select: { topicId: true, topic: { select: { subjectId: true } } },
+    });
+    const asks = (topicId: string) => ({
+      items: [{ topicId, prompt: "24 + 13 = ?", choices: [] }],
+      missingTopicIds: [],
+    });
+    const plan = asks(skill.topicId);
+    const mine = { learnerProfileId: childId, plan };
+    const s = await db.practiceSession.create({
+      data: { ...mine, topicId: skill.topicId, kind: "practice", activity: "game_check" },
+    });
+    expect(await readSumAction("31 + 25")).toEqual({ ok: false, why: "check_open" });
+    await referredJourney(db, childId, new Date());
+    expect(await readSumAction("31 + 25")).toMatchObject({ ok: true });
+    // It is still open in the background: its own question gets no help here.
+    expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "in_practice" });
+
+    // A practice test on the resting topic waits in the same way; one on another topic blocks.
+    await db.practiceSession.delete({ where: { id: s.id } });
+    const { subjectId } = skill.topic;
+    const t = await db.practiceTest.create({ data: { ...mine, subjectId, minutes: 20 } });
+    expect(await readSumAction("31 + 25")).toMatchObject({ ok: true });
+    expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "in_practice" });
+    const other = await db.topic.findFirstOrThrow({
+      where: { id: { not: skill.topicId }, subjectId, diagnosticSkills: { none: {} } },
+    });
+    await db.practiceTest.update({
+      where: { id: t.id },
+      data: { plan: asks(other.id) },
+    });
+    expect(await readSumAction("31 + 25")).toEqual({ ok: false, why: "check_open" });
   }, 60_000);
 
   it("another child's open check-up does not stop this child", async () => {

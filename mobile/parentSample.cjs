@@ -591,6 +591,7 @@ function sampleParent() {
         mixUps: [],
         onPaper: [],
         missingTopics: [],
+        exam: null,
         answers,
       };
     },
