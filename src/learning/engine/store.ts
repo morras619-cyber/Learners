@@ -79,6 +79,9 @@ export const StoreOnlyEvent = z.discriminatedUnion("type", [
     limitations: z.array(z.string().max(200)).max(10),
     reasons: z.array(z.string().max(300)).max(20),
     improving: z.boolean().optional(),
+    // D6 (start review only): learning days the target's current unresolved chain used before
+    // this journey; the teaching window counts on from there (policy.ts windowUsed).
+    windowUsed: z.number().int().min(0).max(1_000).optional(),
   }),
   // A-B51-3 (D3, "v4.3-b51" only): another journey on this skill recorded a request for help
   // while this one waited for a memory check. The due check stays available (OQ323); then this
@@ -249,6 +252,15 @@ export const QUESTIONS_CHANGED = "questions_changed";
  */
 export const CLOSED_AT_REQUEST = "closed_at_request";
 const CLOSED_EVENT = { type: "closed", reason: CLOSED_AT_REQUEST } as const;
+/** The decisions that conclude a memory check (D3 closes a marked journey only after one). */
+const CHECK_DECISIONS: readonly DecisionKind[] = [
+  "remembered",
+  "forgotten",
+  "late-check-passed",
+  "late-check-failed",
+  "alone-while-practising",
+  "not-shown-while-practising",
+];
 
 /** Why a journey was closed unfinished: the column, or a D3 closure in its record. */
 export function closedReasonOf(row: { closedReason: string | null; events: unknown }) {
@@ -328,8 +340,18 @@ export const optionsOf = (row: JourneyRow, rules: EngineRules): JourneyOptions =
   ...(sameDayOf(rules) && { band: bandOf(packByKey(row.packKey)?.grades[0] ?? 4) }),
   // A-B51-3: the explanations excluded for this target, from the start review (written once,
   // at creation: replay always rebuilds the same).
-  ...(b51Of(rules) && { exclude: startExclusions(row.events) }),
+  ...(b51Of(rules) && {
+    exclude: startExclusions(row.events),
+    windowUsed: startWindowUsed(row.events),
+  }),
 });
+
+/** D6: the learning days the start review of a "v4.3-b51" journey says the chain used before. */
+function startWindowUsed(events: unknown): number {
+  const first = Array.isArray(events) ? StoreOnlyEvent.safeParse(events[0]) : null;
+  if (!first?.success || first.data.type !== "review" || first.data.point !== "start") return 0;
+  return first.data.windowUsed ?? 0;
+}
 
 /** The explanations (A, B) the start review of a "v4.3-b51" journey excluded. */
 function startExclusions(events: unknown): ("A" | "B")[] {
@@ -800,11 +822,19 @@ export async function appendEventsIn(
   // A-B51-3 (D3, OQ323): a journey marked at another journey's request keeps only its due
   // memory check: once that check's questions are answered, it closes instead of teaching again
   // (whatever the engine would ask next: another day, or a lesson).
+  // Review B3 (OQ323): it closes only once the memory check has CONCLUDED, i.e. the engine
+  // recorded a check decision after the marker. An inconclusive first try asks for follow-up
+  // questions at a later sitting (a "later-check" visit): the journey stays open for them.
+  const mark = before.findIndex((e) => e.type === "closing");
   const closing =
     !pos.outcome &&
-    before.some((e) => e.type === "closing") &&
+    mark >= 0 &&
     fresh.some((e) => e.type === "ask") &&
-    !(next?.type === "ask" && next.purpose === "later-check");
+    pos.trace.decisions
+      .slice(
+        replay(row.mixUp, rules, engineEventsOf(before.slice(0, mark)), o).trace.decisions.length,
+      )
+      .some((d) => CHECK_DECISIONS.includes(d.kind));
   const { count } = await tx.skillJourney.updateMany({
     where: { id: row.id, eventCount: expectedCount },
     data: closing
@@ -835,7 +865,9 @@ export async function appendEventsIn(
   // was open at it resumes teaching (no stale parallel resume).
   if (b51Of(rules) && pos.outcome?.referred) await closeOthersAtRequest(tx, row, now);
   const saved = closing ? [...events, CLOSED_EVENT] : events;
-  return { ...pos, events: saved, eventCount: saved.length };
+  // Review B4: a journey closed here asks for nothing more (the sitting ends; no lesson or
+  // guided sitting is set up from the engine's old request).
+  return { ...pos, ...(closing && { next: null }), events: saved, eventCount: saved.length };
 }
 
 /**
@@ -983,9 +1015,18 @@ const closedAtRequest = (now: Date) => ({
  * A-B51-3 (D3; spec 0.9.4; OQ323): another journey on the same skill recorded a request for
  * help. Every other journey on the skill still open closes "closed_at_request" (its
  * history kept), except one waiting for a memory check: that check stays voluntarily available
- * (no pressure), marked so the journey closes once the check's sitting ends.
+ * (no pressure), marked so the journey closes once the check has concluded.
+ *
+ * Review N3: a journey that changed at the same moment (another sitting's answer) is re-read and
+ * tried again, never a reason to roll back the child's referring answer. Review N11: a journey
+ * closed here has its open sittings ended too (no XP: the child did not finish them).
+ * Exported for its tests only.
  */
-async function closeOthersAtRequest(tx: Pick<Db, "skillJourney">, row: JourneyRow, now: Date) {
+export async function closeOthersAtRequest(
+  tx: Pick<Db, "skillJourney" | "practiceSession">,
+  row: JourneyRow,
+  now: Date,
+) {
   const others = await tx.skillJourney.findMany({
     where: {
       learnerProfileId: row.learnerProfileId,
@@ -993,30 +1034,74 @@ async function closeOthersAtRequest(tx: Pick<Db, "skillJourney">, row: JourneyRo
       open: true,
       id: { not: row.id },
     },
+    select: { id: true },
   });
-  for (const o of others) {
-    const events = StoredEvents.parse(o.events);
-    // Waiting for a memory check, or part-way through one.
-    const next = historyOf(o)?.next;
-    const waiting =
-      o.phase === "waiting_for_later_check" ||
-      (next?.type === "ask" && next.purpose === "later-check");
-    if (waiting && events.some((e) => e.type === "closing")) continue;
-    const { count } = await tx.skillJourney.updateMany({
-      where: { id: o.id, eventCount: o.eventCount },
-      data: waiting
-        ? {
-            events: [...events, { type: "closing", reason: CLOSED_AT_REQUEST }] as object[],
-            eventCount: events.length + 1,
-          }
-        : {
-            events: [...events, CLOSED_EVENT] as object[],
-            eventCount: events.length + 1,
-            ...closedAtRequest(now),
-          },
-    });
-    if (count !== 1) throw new JourneyChangedError();
-  }
+  for (const { id } of others)
+    for (let attempt = 0; ; attempt++) {
+      const o = await tx.skillJourney.findFirst({
+        where: { id, learnerProfileId: row.learnerProfileId, open: true },
+      });
+      if (!o) break; // finished or closed meanwhile: nothing to close
+      const r = await closeOneAtRequest(tx, o, now);
+      if (r !== "changed") break;
+      if (attempt >= CLOSE_RETRIES) throw new JourneyChangedError();
+    }
+}
+/** How often a journey that keeps changing is re-read before giving up (then the whole answer
+ * is retried by the sitting, as for any concurrent change). */
+const CLOSE_RETRIES = 3;
+
+async function closeOneAtRequest(
+  tx: Pick<Db, "skillJourney" | "practiceSession">,
+  o: JourneyRow & { phase: string; eventCount: number },
+  now: Date,
+): Promise<"done" | "changed"> {
+  const events = StoredEvents.parse(o.events);
+  // Waiting for a memory check, or part-way through one.
+  const next = historyOf(o)?.next;
+  const waiting =
+    o.phase === "waiting_for_later_check" ||
+    (next?.type === "ask" && next.purpose === "later-check");
+  if (waiting && events.some((e) => e.type === "closing")) return "done";
+  const { count } = await tx.skillJourney.updateMany({
+    where: { id: o.id, eventCount: o.eventCount },
+    data: waiting
+      ? {
+          events: [...events, { type: "closing", reason: CLOSED_AT_REQUEST }] as object[],
+          eventCount: events.length + 1,
+        }
+      : {
+          events: [...events, CLOSED_EVENT] as object[],
+          eventCount: events.length + 1,
+          ...closedAtRequest(now),
+        },
+  });
+  if (count !== 1) return "changed";
+  if (!waiting) await endOpenSittings(tx, o, now);
+  return "done";
+}
+
+/** A closed journey's sittings still open end now: completed, with no XP and no events. */
+async function endOpenSittings(
+  tx: Pick<Db, "practiceSession">,
+  o: { id: string; learnerProfileId: string; skillId: string },
+  now: Date,
+) {
+  const open = await tx.practiceSession.findMany({
+    where: {
+      learnerProfileId: o.learnerProfileId,
+      kind: "journey",
+      skillId: o.skillId,
+      completedAt: null,
+    },
+    select: { id: true, plan: true },
+  });
+  const mine = open.filter((x) => (x.plan as { journeyId?: string } | null)?.journeyId === o.id);
+  if (!mine.length) return;
+  await tx.practiceSession.updateMany({
+    where: { id: { in: mine.map((x) => x.id) }, completedAt: null },
+    data: { completedAt: now },
+  });
 }
 
 /** Writes the conclusions not yet stored (the trace always rebuilds the same list, in order). */
@@ -1119,7 +1204,19 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
   });
   return rows.map((r) => {
     const pos = historyOf(r);
+    // A-B51-3 (G5): what the parent update reads, only on a "v4.3-b51" journey (every other
+    // journey's row is exactly as before).
+    const pack = packByKey(r.packKey);
+    const R = pack && rulesOf(pack, r.rulesVersion);
+    const b51 = R && b51Of(R)?.parentUpdate && pos;
     return {
+      ...(b51 && {
+        b51: {
+          skillId: r.skillId,
+          reviews: pos.trace.reviews ?? [],
+          next: pos.next,
+        },
+      }),
       id: r.id,
       skillCode: r.skill.code,
       /** Decision 268: why the journey started; the mix-up is null for a skill gap. */

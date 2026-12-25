@@ -22,6 +22,7 @@ import {
   V43_KNOWN_DEFECT_FILES,
   V43_KNOWN_DEFECT_NAMES,
   V43_KNOWN_DEFECTS,
+  LERATO_B_CLAIMS,
 } from "./standard";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -55,6 +56,16 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
     expect(DEFAULT_ENGINE).toBe("v4.3");
     // The seeds were fixed before any run and are never swapped for a passing one.
     expect([...SEEDS]).toEqual([20270301, 20270302, 20270303]);
+    // Where Lerato-B makes her claim under v4.3 (OQ316 closeout, B1): an observed fact, pinned
+    // here so any edit to it is a guard change in review.
+    expect(LERATO_B_CLAIMS).toEqual({
+      "20270301 asc": true,
+      "20270301 desc": true,
+      "20270302 asc": false,
+      "20270302 desc": false,
+      "20270303 asc": false,
+      "20270303 desc": false,
+    });
     expect([...SCENARIOS]).toEqual([
       "20270301 asc",
       "20270301 desc",

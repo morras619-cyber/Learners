@@ -16,10 +16,18 @@
 import type { Db } from "@/db/client";
 import type { StoreOnlyEvent } from "../store";
 import { chooseNext, type Cause } from "./choose";
-import { failedStrategies } from "./delivery";
+import { currentChain, failedStrategies, windowUsedIn } from "./delivery";
 import { contentFor, targetHistory } from "./history";
 import { reviewCheckpoint } from "./review";
 import { EXPLANATION_A, EXPLANATION_B, availableStrategies } from "./strategies";
+
+/** The fixed codes a start review may record as honest limitations (review N10). */
+export const START_LIMITATION = {
+  /** The gap may start earlier; the earlier-skill lesson is not in v4.3-b51. */
+  earlierLesson: "earlier-lesson-not-available",
+  /** Part of the child's history on the skill could not be read (never a pass). */
+  historyNotObservable: "history-not-observable",
+} as const;
 
 export type StartReview =
   { ok: true; event: Extract<StoreOnlyEvent, { type: "review" }> } | { ok: false; why: string };
@@ -70,10 +78,15 @@ export async function b51StartReview(
       chosen: choice.strategy,
       // Only strategies that FAILED for this target are excluded at the start.
       excluded: choice.excluded.filter((s) => failed.includes(s)),
-      limitations: [...choice.limitations, ...history.notObservable]
-        .slice(0, 10)
-        .map((x) => x.slice(0, 200)),
+      // Review N10: fixed codes only (docs/data-inventory.md), never dynamic text such as an
+      // error message.
+      limitations: [
+        ...(choice.limitations.length ? [START_LIMITATION.earlierLesson] : []),
+        ...(history.notObservable.length ? [START_LIMITATION.historyNotObservable] : []),
+      ],
       reasons: [...choice.reasons, ...review.reasons].slice(0, 20).map((x) => x.slice(0, 300)),
+      // D6: the window counts on from the current unresolved chain's first cycle.
+      windowUsed: Math.min(1_000, windowUsedIn(currentChain(history.episodes, target))),
     },
   };
 }

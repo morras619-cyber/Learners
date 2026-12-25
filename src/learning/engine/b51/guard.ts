@@ -12,6 +12,7 @@
  * difficulty is still open (F12, for teacher review). An offer is a route defect even if the
  * child never reads it (OQ328), so the guard runs before anything is shown.
  */
+import { z } from "zod";
 import type { Db } from "@/db/client";
 import { getConfig } from "@/lib/config";
 import { packFor } from "@/learning/packs";
@@ -31,6 +32,10 @@ export async function allowedExplanations(
   learnerId: string,
   skillId: string,
 ): Promise<Set<1 | 2> | null> {
+  // Switch off: no query at all, so every route behaves exactly as before (review B1).
+  if (!getConfig().b51Slice1) return null;
+  // Not an id: not guarded here; the route's own lookup (lessonFor) rejects it as before.
+  if (!z.uuid().safeParse(skillId).success) return null;
   const skill = await db.diagnosticSkill.findUnique({
     where: { id: skillId },
     select: { code: true },
@@ -79,4 +84,32 @@ export async function anotherWayFailed(
   const { failed } = await failedOnSkill(db, learnerId, row.skillId);
   const focus = row.focus ?? row.mixUp ?? "skill-gap";
   return failed.some((f) => f.focus === focus && f.strategy === ANOTHER_WAY);
+}
+
+/**
+ * Review item B2 (OQ328: an offer is a route defect even if nothing is delivered): the child's
+ * planned steps for a topic, as the web panel (CheckupPanel.tsx) AND the phone's topic steps
+ * (mobile-checkups.ts childTopicSteps) show them, with the lesson step guarded. One function for
+ * both, so the two can never differ:
+ *   - the requested explanation failed and the other has not: the step is labelled and opens as
+ *     the other explanation;
+ *   - both failed: the lesson step is dropped (nothing to click);
+ *   - switch off, or a skill outside the slice: the plans exactly as given, with no query.
+ */
+export async function guardPlans<
+  P extends { skillId: string; explanation: 1 | 2; steps: readonly { kind: string }[] },
+>(db: Db, learnerId: string, plans: readonly P[]): Promise<P[]> {
+  if (!getConfig().b51Slice1) return [...plans];
+  const out: P[] = [];
+  for (const p of plans) {
+    if (!p.steps.some((s) => s.kind === "lesson")) {
+      out.push(p);
+      continue;
+    }
+    const way = await lessonWay(db, learnerId, p.skillId, p.explanation);
+    if (way === p.explanation) out.push(p);
+    else if (way === null) out.push({ ...p, steps: p.steps.filter((s) => s.kind !== "lesson") });
+    else out.push({ ...p, explanation: way });
+  }
+  return out;
 }

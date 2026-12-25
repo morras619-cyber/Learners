@@ -24,7 +24,13 @@ vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
 });
+// The web topic panel's form actions import the child's session (server-only); never called here.
+vi.mock("server-only", () => ({}));
 
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CheckupPanel } from "@/app/kids/checkup/CheckupPanel";
+import { GET as topicStepsRoute } from "@/app/api/mobile/v1/topics/[topicId]/steps/route";
 import { GET as lessonRoute } from "@/app/api/mobile/v1/lessons/[skillId]/route";
 import { POST as lessonDoneRoute } from "@/app/api/mobile/v1/lessons/[skillId]/complete/route";
 import { seedCurriculum } from "@/db/seed";
@@ -37,12 +43,18 @@ import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { ChildNotFoundError } from "@/lib/learners";
 import { grade6Fractions } from "@/learning/packs/grade6-fractions";
 import { tutorNextStep } from "@/learning/tutor";
-import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
+import {
+  checkupAnswers,
+  makeFamily,
+  planItems,
+  skillRow,
+} from "@/learning/engine/__fixtures__/journeys";
 import { drive, replay } from "../replay";
-import { journeyCards, startSitting } from "../sitting";
+import { journeyCards, sittingView, startSitting, submitJourneyAnswer } from "../sitting";
 import {
   CLOSED_AT_REQUEST,
   appendEvents,
+  closeOthersAtRequest,
   closedReasonOf,
   parentJourneys,
   positionOf,
@@ -67,7 +79,13 @@ const V43 = grade6Fractions.rules;
 const BANNED = /stopped early|completed|mastered/i;
 
 /** A made-up child who comes when asked; `right` decides every answer. */
-function madeUpChild(right: (req: Extract<EngineRequest, { type: "ask" }>) => boolean) {
+function madeUpChild(
+  right: (req: Extract<EngineRequest, { type: "ask" }>) => boolean,
+  /** The kinds of question alternate, as real items vary. Without it every answer is
+   * "procedural" until the checks alone: too few kinds for RULES.some (outcome b, no request). */
+  varied = false,
+) {
+  let n = 0;
   const c = {
     day: -1,
     respond(req: EngineRequest): EngineEvent {
@@ -85,13 +103,17 @@ function madeUpChild(right: (req: Extract<EngineRequest, { type: "ask" }>) => bo
           notSure: false,
           misconception: ok ? null : C1,
           form: `f${req.day % 3}`,
-          category: req.kind === "application" ? "application" : "procedural",
+          category:
+            req.kind === "application" || (varied && n++ % 2 === 0) ? "application" : "procedural",
         },
       };
     },
   };
   return c;
 }
+/** The child whose journey asks for a grown-up: every answer wrong, in two kinds of question
+ * (enough evidence for outcome c; spec 0.9.2). */
+const askingChild = () => madeUpChild(() => false, true);
 
 /** Where the engine first asks for lesson B. */
 function beforeLessonB(events: EngineEvent[]) {
@@ -302,6 +324,78 @@ describe("lessons outside a journey (web and phone)", () => {
   });
 });
 
+describe("the planned lesson step is never OFFERED for a failed explanation (review B2; OQ328)", () => {
+  /** The web topic panel, as the child's topic page renders it. */
+  const panel = async (learner: Parameters<typeof CheckupPanel>[0]["learner"], topicId: string) =>
+    renderToStaticMarkup(createElement("div", null, await CheckupPanel({ learner, topicId })));
+  /** The phone's topic steps for one skill (GET topics/{topicId}/steps). */
+  const phoneSteps = async (token: string, topicId: string, skillId: string) => {
+    const r = await topicStepsRoute(
+      new Request(`https://example.test/api/mobile/v1/topics/${topicId}/steps`, {
+        headers: { authorization: `Bearer ${token}` },
+      }),
+      { params: Promise.resolve({ topicId }) },
+    );
+    expect(r.status).toBe(200);
+    const body = (await r.json()) as {
+      steps: { skillId: string; explanation: 1 | 2; steps: { kind: string; status: string }[] }[];
+    };
+    return body.steps.find((p) => p.skillId === skillId)!;
+  };
+  const LESSON = /Learn it(?! another way)/g;
+  const OTHER = /Learn it another way/g;
+
+  it("only A failed: labelled and opened as explanation 2; both failed: no lesson step; switch off: as before", async () => {
+    const fa = await makeFamily(db, "plan-a@example.com", "Ana");
+    const fb = await makeFamily(db, "plan-ab@example.com", "Ben");
+    const fc = await makeFamily(db, "plan-none@example.com", "Cai");
+    const skill = await storeEpisode1(fa.childId, true);
+    await storeEpisode1(fb.childId, false);
+    for (const f of [fa, fb, fc])
+      await checkupAnswers(db, f.childId, SKILL, new Date(), {
+        answers: 6,
+        right: 0,
+        days: 3,
+        code: C1,
+      });
+    // The teaching engine off: no journey card replaces the steps.
+    set({ TEACHING_ENGINE: "false", ALLOW_DRAFT_CONTENT: "true", B51_SLICE1: "true" });
+    const plain = await topicDiagnosis(db, fc.learner, skill.topicId, { allowDraftContent: true });
+    const planned = plain!.plans.find((p) => p.skillId === skill.id)!;
+    expect(planned.explanation).toBe(1);
+    expect(planned.steps.find((s) => s.kind === "lesson")?.status).toBe("next");
+
+    // Control (nothing failed): explanation 1, labelled "Learn it".
+    expect((await panel(fc.learner, skill.topicId)).match(LESSON)?.length).toBeGreaterThan(0);
+    const c = await phoneSteps(await phone(fc.parentId, fc.childId), skill.topicId, skill.id);
+    expect(c.explanation).toBe(1);
+    expect(c.steps.map((x) => x.kind)).toContain("lesson");
+
+    // Only A failed: the same step, labelled and opened as explanation 2.
+    const webA = await panel(fa.learner, skill.topicId);
+    expect(webA.match(OTHER)?.length).toBeGreaterThan(0);
+    expect(webA.match(LESSON)).toBeNull();
+    const a = await phoneSteps(await phone(fa.parentId, fa.childId), skill.topicId, skill.id);
+    expect(a.explanation).toBe(2);
+    expect(a.steps.map((x) => x.kind)).toContain("lesson");
+
+    // Both failed: no lesson step at all, on the web or the phone.
+    const webB = await panel(fb.learner, skill.topicId);
+    expect(webB.match(LESSON)).toBeNull();
+    expect(webB.match(OTHER)).toBeNull();
+    const b = await phoneSteps(await phone(fb.parentId, fb.childId), skill.topicId, skill.id);
+    expect(b.steps.map((x) => x.kind)).not.toContain("lesson");
+    expect(b.steps.length).toBeGreaterThan(0);
+
+    // The switch off: the plan exactly as before, for the child whose A and B failed.
+    set({ TEACHING_ENGINE: "false", ALLOW_DRAFT_CONTENT: "true" });
+    expect((await panel(fb.learner, skill.topicId)).match(LESSON)?.length).toBeGreaterThan(0);
+    const off = await phoneSteps(await phone(fb.parentId, fb.childId), skill.topicId, skill.id);
+    expect(off.explanation).toBe(1);
+    expect(off.steps.map((x) => x.kind)).toContain("lesson");
+  });
+});
+
 describe("the tutor under v4.3-b51", () => {
   it("offers no failed teaching, and the only-A child is offered the journey (B)", async () => {
     const fb = await makeFamily(db, "tutor-ab@example.com", "Ben");
@@ -361,12 +455,7 @@ describe("D3: no stale resume after a request on the skill", () => {
     const before = await db.skillJourney.findUniqueOrThrow({ where: { id: other.id } });
     expect(before.open).toBe(true);
 
-    const r = await advance(
-      f.childId,
-      asking.id,
-      madeUpChild(() => false),
-      () => false,
-    );
+    const r = await advance(f.childId, asking.id, askingChild(), () => false);
     expect(positionOf(r).outcome?.referred).toBeTruthy();
     const closed = await db.skillJourney.findUniqueOrThrow({ where: { id: other.id } });
     expect(closed).toMatchObject({ open: null, phase: "finished", nextDueOn: null });
@@ -403,12 +492,7 @@ describe("D3: no stale resume after a request on the skill", () => {
     expect(ready.phase).toBe("waiting_for_later_check");
 
     const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
-    const r = await advance(
-      f.childId,
-      asking.id,
-      madeUpChild(() => false),
-      () => false,
-    );
+    const r = await advance(f.childId, asking.id, askingChild(), () => false);
     expect(positionOf(r).outcome?.referred).toBeTruthy();
 
     // Still open, marked: the memory check stays available.
@@ -442,5 +526,179 @@ describe("D3: no stale resume after a request on the skill", () => {
       reason: "not_available",
     });
     expect(JSON.stringify(await wordsFor(f, waiting.id, due))).not.toMatch(BANNED);
+  });
+});
+
+// ─── Review items B3, B4, N3, N11 and the tutor's switch-off control ───
+
+type Q = { answer: string; wrong: Record<string, unknown>; choices?: { key: string }[] };
+/** A wrong answer that does not show the mix-up `not`: an uncoded wrong choice, else one coded
+ * with another mix-up, else (a typed question) an unlisted wrong answer. */
+const wrongWithout = (q: Q, not: string) =>
+  q.choices?.find((c) => c.key !== q.answer && !(c.key in q.wrong))?.key ??
+  Object.entries(q.wrong).find(([, v]) => v !== not)?.[0] ??
+  `${q.answer}9`;
+
+/** Answers a sitting through the app (submitJourneyAnswer), each answer from `pick`. */
+async function answerSitting(
+  learner: Awaited<ReturnType<typeof makeFamily>>["learner"],
+  sessionId: string,
+  now: Date,
+  pick: (q: Q, n: number) => string,
+) {
+  let n = 0;
+  for (let guard = 0; guard < 40; guard++) {
+    const v = await sittingView(db, learner.id, sessionId);
+    if (!v || v.completed) return v;
+    if (v.lesson || v.scene || v.help) throw new Error("a memory-check sitting teaches nothing");
+    const item = (await planItems(db, sessionId))[v.index];
+    const r = await submitJourneyAnswer(
+      db,
+      learner,
+      { sessionId, index: v.index, answer: pick(item.q as Q, n++) },
+      now,
+    );
+    if (!r.ok) throw new Error(`refused: ${r.reason}`);
+  }
+  throw new Error("the sitting did not end");
+}
+
+describe("D3 closure waits for the memory check to conclude, then ends cleanly (review B3, B4)", () => {
+  it("inconclusive first questions: the follow-up questions still come; then it closes, with no date", async () => {
+    const f = await makeFamily(db, "d3-b3@example.com", "Ivy");
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C1 });
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C2 });
+    const waiting = await startJourney(db, f.childId, SKILL, C2, NOW);
+    const ready = await advance(
+      f.childId,
+      waiting.id,
+      madeUpChild(() => true),
+      waitingForCheck,
+    );
+    expect(ready.phase).toBe("waiting_for_later_check");
+    const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
+    await advance(f.childId, asking.id, askingChild(), () => false);
+    const marked = await db.skillJourney.findUniqueOrThrow({ where: { id: waiting.id } });
+    expect((marked.events as { type: string }[]).some((e) => e.type === "closing")).toBe(true);
+
+    // The due day: 2 of 4 right, no mix-up of this journey: inconclusive.
+    const due = new Date(marked.nextDueOn!.getTime() + 8 * 3_600_000);
+    const s1 = await startSitting(db, f.learner, waiting.id, due);
+    expect(s1.ok).toBe(true);
+    const v1 = await answerSitting(f.learner, s1.ok ? s1.sessionId : "", due, (q, n) =>
+      n < 2 ? q.answer : wrongWithout(q, C2),
+    );
+    expect(v1?.completed).toBe(true);
+    const mid = await db.skillJourney.findUniqueOrThrow({ where: { id: waiting.id } });
+    // B3: still open, for the follow-up questions (before the fix it closed here).
+    expect(mid.open).toBe(true);
+    expect(closedReasonOf(mid)).toBeNull();
+    expect(positionOf(mid).next).toMatchObject({ type: "visit", reason: "later-check" });
+
+    // The next day: the follow-up questions, all right. The check concludes; then it closes.
+    const next = new Date(due.getTime() + DAY);
+    const s2 = await startSitting(db, f.learner, waiting.id, next);
+    expect(s2.ok).toBe(true);
+    const sessionId = s2.ok ? s2.sessionId : "";
+    const v2 = await answerSitting(f.learner, sessionId, next, (q) => q.answer);
+    const end = await db.skillJourney.findUniqueOrThrow({ where: { id: waiting.id } });
+    expect(end).toMatchObject({ open: null, phase: "finished", nextDueOn: null });
+    expect(closedReasonOf(end)).toBe(CLOSED_AT_REQUEST);
+    const kinds = (
+      await db.learningDecision.findMany({
+        where: { journeyId: waiting.id },
+        orderBy: { seq: "asc" },
+      })
+    ).map((d) => d.kind);
+    expect(kinds.some((k) => /remembered|alone_while_practising/.test(k))).toBe(true);
+    // B4: the sitting ended (nothing thrown, no lesson or guided sitting set up), with no date.
+    expect(v2?.completed).toBe(true);
+    expect(v2?.lesson).toBeNull();
+    expect(v2?.end).toMatchObject({ finished: null, nextOn: null, memoryCheck: false });
+    expect(
+      await db.practiceSession.count({
+        where: { learnerProfileId: f.childId, kind: "journey", completedAt: null },
+      }),
+    ).toBe(0);
+  });
+});
+
+describe("D3 closes the closed journey's open sittings (review N11)", () => {
+  it("an open sitting of the journey closed at the request ends, with no XP", async () => {
+    const f = await makeFamily(db, "d3-n11@example.com", "Jo");
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C1 });
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C2 });
+    const other = await startJourney(db, f.childId, SKILL, C2, NOW);
+    const open = await startSitting(db, f.learner, other.id, NOW);
+    expect(open.ok).toBe(true);
+    const sessionId = open.ok ? open.sessionId : "";
+    const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
+    await advance(f.childId, asking.id, askingChild(), () => false);
+    expect(
+      closedReasonOf(await db.skillJourney.findUniqueOrThrow({ where: { id: other.id } })),
+    ).toBe(CLOSED_AT_REQUEST);
+    const s = await db.practiceSession.findUniqueOrThrow({
+      where: { id: sessionId },
+      include: { xpEntries: true },
+    });
+    expect(s.completedAt).not.toBeNull();
+    expect(s.xpEntries).toEqual([]);
+  });
+});
+
+describe("D3 retries a journey that changed at the same moment (review N3)", () => {
+  it("the other journey is re-read and closed; nothing is thrown, its new event is kept", async () => {
+    const f = await makeFamily(db, "d3-n3@example.com", "Kai");
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C1 });
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C2 });
+    const other = await startJourney(db, f.childId, SKILL, C2, NOW);
+    const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
+    // The first close attempt on `other` finds it changed by a concurrent append (an "elsewhere"
+    // practice note, as the store adds one).
+    let raced = false;
+    const racing = new Proxy(db, {
+      get: (target, key, receiver) =>
+        key === "skillJourney"
+          ? new Proxy(db.skillJourney, {
+              get: (t, k, r) =>
+                k === "updateMany"
+                  ? async (args: Parameters<typeof db.skillJourney.updateMany>[0]) => {
+                      if (!raced && args.where?.id === other.id) {
+                        raced = true;
+                        const o = await db.skillJourney.findUniqueOrThrow({
+                          where: { id: other.id },
+                        });
+                        await db.skillJourney.update({
+                          where: { id: other.id },
+                          data: {
+                            events: [...(o.events as object[]), { type: "elsewhere", day: 0 }],
+                            eventCount: o.eventCount + 1,
+                          },
+                        });
+                      }
+                      return t.updateMany(args);
+                    }
+                  : Reflect.get(t, k, r),
+            })
+          : Reflect.get(target, key, receiver),
+    }) as typeof db;
+    const row = await db.skillJourney.findUniqueOrThrow({ where: { id: asking.id } });
+    await closeOthersAtRequest(racing, row, NOW);
+    expect(raced).toBe(true);
+    const closed = await db.skillJourney.findUniqueOrThrow({ where: { id: other.id } });
+    expect(closedReasonOf(closed)).toBe(CLOSED_AT_REQUEST);
+    expect((closed.events as { type: string }[]).map((e) => e.type)).toContain("elsewhere");
+  });
+});
+
+describe("the tutor with the switch off (control)", () => {
+  it("v4.3 as before: the same history is taught again on the skill after its rest", async () => {
+    const fb = await makeFamily(db, "tutor-off@example.com", "Lee");
+    const skill = await storeEpisode1(fb.childId, false);
+    await checkupAnswers(db, fb.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C1 });
+    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true" });
+    const s = await tutorNextStep(db, fb.learner, { allowDraftContent: true, now: NOW });
+    expect(s, JSON.stringify(s)).toMatchObject({ skillId: skill.id });
+    expect(["journey", "step"]).toContain(s.kind);
   });
 });

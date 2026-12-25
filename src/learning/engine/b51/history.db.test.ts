@@ -22,6 +22,8 @@ import { grade6Fractions } from "@/learning/packs/grade6-fractions";
 import { drive } from "../replay";
 import type { EngineEvent, EngineRequest } from "../types";
 import type { StoredEvent } from "../store";
+import { deliveredOf } from "@/learning/engine-regression/b51-slice1";
+import { anotherWayFailed } from "./guard";
 import { contentFor, failedOnSkill, familyTargetHistory, targetHistory } from "./history";
 import { ANOTHER_WAY, EXPLANATION_A, EXPLANATION_B } from "./strategies";
 
@@ -261,6 +263,69 @@ describe("targetHistory: deliveries and failed strategies", () => {
   });
 });
 
+describe("levels agree with the A-B51-2 oracle's reader (deliveredOf, read-only)", () => {
+  /** Strategy and level of each delivery, in a stable order, from both readers. */
+  const mine = async (childId: string, skillId: string) =>
+    (await targetHistory(db, childId, skillId)).episodes
+      .flatMap((e) => e.deliveries.map((d) => `${d.strategy} ${d.level}`))
+      .sort();
+  const theirs = async (journeyId: string) => {
+    const row = await db.skillJourney.findUniqueOrThrow({ where: { id: journeyId } });
+    const r = await deliveredOf(db, row);
+    expect(r.unreplayed).toBe(0);
+    return r.delivered.map((d) => `${d.strategy} ${d.level}`).sort();
+  };
+
+  it("linked answers, unlinked answers, a sitting left part-way, scenes with and without a choice, a lesson offered", async () => {
+    const levels = new Set<string>();
+    // Lessons read with answers linked: participation; a scene finished with a choice.
+    const a = await makeFamily("o1@example.com", "Ola");
+    const ja = await storeJourney(a.childId, { episode: 1, link: true });
+    await sceneSitting(a.childId, ja, 10, true);
+    // No answer linked: exposure; a scene with no choice.
+    const b = await makeFamily("o2@example.com", "Pim");
+    const jb = await storeJourney(b.childId, { episode: 1, link: false });
+    await sceneSitting(b.childId, jb, 10, false);
+    // The sitting a lesson was read in left part-way (answers in it, never completed): exposure.
+    const c = await makeFamily("o3@example.com", "Rae");
+    const jc = await storeJourney(c.childId, { episode: 1, link: true });
+    const firstRead = (await db.skillJourney.findUniqueOrThrow({ where: { id: jc.journey.id } }))
+      .events as StoredEvent[];
+    const at = firstRead.findIndex((e) => e.type === "session");
+    const answer = firstRead.slice(at).find((e) => e.type === "ask" && !!e.attemptId);
+    const attempt = await db.attempt.findUniqueOrThrow({
+      where: { id: (answer as { attemptId: string }).attemptId },
+    });
+    await db.practiceSession.update({
+      where: { id: attempt.practiceSessionId },
+      data: { completedAt: null },
+    });
+    // A lesson asked for, not read: offered.
+    const d = await makeFamily("o4@example.com", "Sol");
+    const all = drive(MIX, RULES, wrongChild()).events;
+    const jd = await storeJourney(d.childId, {
+      episode: 1,
+      link: true,
+      cut: all.findIndex((ev) => ev.type === "session"),
+    });
+    for (const [kid, j] of [
+      [a, ja],
+      [b, jb],
+      [c, jc],
+      [d, jd],
+    ] as const) {
+      const m = await mine(kid.childId, j.skill.id);
+      expect(m.length).toBeGreaterThan(0);
+      expect(m).toEqual(await theirs(j.journey.id));
+      for (const x of m) levels.add(x.split(" ")[1]);
+    }
+    // Part-way: the first lesson is exposure on both sides, the later ones participation.
+    expect(await mine(c.childId, jc.skill.id)).toContain(`${EXPLANATION_A} exposure`);
+    // Never vacuous: every level was compared.
+    expect([...levels].sort()).toEqual(["exposure", "offered", "participation"]);
+  });
+});
+
 describe("scoping (CLAUDE.md: every learner-data query is scoped)", () => {
   it("never reads another child's journeys, and another family reads as not found", async () => {
     const a = await makeFamily("p1@example.com", "Ana");
@@ -307,5 +372,27 @@ describe("contentFor: the sittings' own content filters", () => {
     // Every scene is a draft today (scenes.ts): none is released with drafts off.
     expect(off?.anotherScene).toBe(false);
     expect(await contentFor(db, "00000000-0000-4000-8000-000000000000", skill.id, MIX)).toBeNull();
+  });
+});
+
+describe("anotherWayFailed: early help's guard (review N5)", () => {
+  it('failed for this focus: no "another way"; failed for another focus: still allowed', async () => {
+    const { childId } = await makeFamily("aw@example.com", "Tia");
+    const j = await storeJourney(childId, { episode: 1, link: true });
+    await sceneSitting(childId, j, 10, true);
+    const { failed } = await failedOnSkill(db, childId, j.skill.id);
+    expect(failed.map((f) => f.strategy)).toContain(ANOTHER_WAY);
+    expect(await anotherWayFailed(db, childId, { skillId: j.skill.id, mixUp: MIX })).toBe(true);
+    expect(
+      await anotherWayFailed(db, childId, { skillId: j.skill.id, mixUp: "NO_COMMON_DENOMINATOR" }),
+    ).toBe(false);
+    expect(await anotherWayFailed(db, childId, { skillId: j.skill.id, mixUp: null })).toBe(false);
+    // Exposure only (a scene with no choice) never fails it.
+    const other = await makeFamily("aw2@example.com", "Uma");
+    const k = await storeJourney(other.childId, { episode: 1, link: true });
+    await sceneSitting(other.childId, k, 10, false);
+    expect(await anotherWayFailed(db, other.childId, { skillId: k.skill.id, mixUp: MIX })).toBe(
+      false,
+    );
   });
 });

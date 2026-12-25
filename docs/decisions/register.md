@@ -1004,3 +1004,38 @@ they are next relied on.
   `docs/specs/b51-behaviour-specification.md` 0.9.12, open questions 325-330 marked resolved.
   The optional parent-child activity is a separate future item, tracked on the private
   dashboard (to be added there as its own item). It is not in slice 1, and A-B51-3 does not build it.
+
+### FD-0081 · OQ332: the checker accepts the approved slip-then-clean path, nothing more
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved (direction); implementation in progress.
+- Source: the founder approved ChatGPT's recommendation, recorded on #51 (comment 8050242035), and
+  confirmed it in the overnight work instructions of 25 December 2026.
+- Decision: correct the mismatch between `corrected-checks.ts` and the existing approved verify
+  rule in `policy.ts` (firstBlock 5, growBy 1, extendBy 4, minDays 2, minForms 2). An extension is
+  allowed only after exactly one wrong answer in the current eligible block, with no target
+  misconception in that block and the wrong answer not marked "not sure"; every extension answer
+  must be right. The checker accepts only that exact path with a complete fresh independent
+  extension.
+- Not changed: the engine's evidence requirements and thresholds. No new threshold. The wrong
+  answer stays wrong and in the evidence trail, with no mastery credit. A repeated
+  misconception, "not sure", a helped answer, an incomplete or wrong extension, more than one
+  wrong answer, or unknown provenance never passes. Where the records cannot show the needed
+  provenance, the checker reports "insufficient" rather than assume it.
+- Tests: a genuine positive control and negative controls for each excluded case, including the
+  exact extension boundary and a wrong answer inside the extension. v4.3 seed pins, known-defect
+  guards and unrelated assertions stay as they are.
+- Limitations: no merge, deployment, activation or engine change; ChatGPT reviews the result.
+
+### FD-0082 · OQ333: reliable order of answers and decisions (approved direction)
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved direction; bounded
+  design follow-up, not a blocker for A-B51-2 or A-B51-3.
+- Source: #51 comment 8050242035, approved by the founder.
+- Decision: educational decisions need a durable, unambiguous order against the answers they
+  rest on, distinct from calendar day, replay time and record ids, consistent across routes,
+  retries, concurrent submissions and resumed sessions. Legacy ambiguous records are never given
+  a made-up order. Until a replacement is verified, the two simulated tie orders and the cautious
+  ambiguity handling stay required.
+- Next: first inspect whether existing storage can support it. If a schema change is needed,
+  present a bounded proposal (migration, backfill, compatibility, tests) for review under the
+  existing migration and approval rules. Not approval for a hosted migration or broad rewrite.

@@ -31,9 +31,10 @@ import {
 } from "../store";
 import { anotherWayReleased } from "../sitting";
 import {
-  deliveryLevel,
   failedStrategies,
   journeyWalk,
+  lessonLevel,
+  sceneLevel,
   type EpisodeDelivery,
   type FailedStrategy,
   type FailurePoint,
@@ -226,7 +227,7 @@ export async function targetHistory(
         strategy: l.strategy,
         day: l.day,
         order: at,
-        level: deliveryLevel({ reached: true, sitting: sitting ? factsOf(sitting) : null }),
+        level: lessonLevel(sitting ? factsOf(sitting) : null),
         sessionId: sitting?.id ?? null,
       });
     }
@@ -246,7 +247,7 @@ export async function targetHistory(
         strategy: ANOTHER_WAY,
         day,
         order: orderOfSitting(s, day),
-        level: deliveryLevel({ reached: !!plan.scene.done, sitting: factsOf(s) }),
+        level: sceneLevel({ done: !!plan.scene.done, choices: factsOf(s).sceneChoices }),
         sessionId: s.id,
       });
     }
@@ -255,6 +256,11 @@ export async function targetHistory(
       ...walk.decisions
         .filter((x) => x.kind === "parent-suggested")
         .map((x) => ({ kind: "request" as const, day: x.day, order: rawAt(x.order) })),
+      // The engine's own checkpoint review: (c) is "not improving on sufficient evidence, nothing
+      // appropriate left" (its request is the decision above, at the same point).
+      ...walk.reviews
+        .filter((r) => r.outcome === "c")
+        .map((r) => ({ kind: "not-improving-review" as const, day: r.day, order: rawAt(r.order) })),
       // A review recorded "not improving" on sufficient evidence (never outcome b).
       ...reviews
         .filter((r) => r.improving === false && r.outcome !== "b")
@@ -271,6 +277,7 @@ export async function targetHistory(
       deliveries: deliveries.sort((a, b) => a.order - b.order),
       failurePoints,
       confirmed,
+      learningDays: walk.learningDays,
     });
   }
   return { learnerId, skillId, skillCode, episodes, notObservable };

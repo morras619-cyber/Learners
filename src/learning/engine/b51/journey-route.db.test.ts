@@ -13,6 +13,7 @@
  * These tests show the rules hold; they say nothing about whether real children learn better.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { Prisma } from "@/generated/prisma/client";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -325,5 +326,123 @@ describe("scoping (CLAUDE.md: every learner-data query is scoped)", () => {
     );
     const own = await parentJourneys(db, b.parentId, b.childId);
     expect(own.map((j) => j.id)).toContain(jb.id);
+  });
+});
+
+// ─── Review items N1, N4, N5 (the P2002 catch), N10 and the device refusal ───
+
+/**
+ * The database with one change: before its first journey create, `before` runs (for example a
+ * competing start inserting the open journey between the check and the create).
+ */
+function dbWithCreateHook(before: (args: { data: Record<string, unknown> }) => Promise<void>) {
+  let done = false;
+  const journeys = new Proxy(db.skillJourney, {
+    get(target, key, receiver) {
+      if (key !== "create") return Reflect.get(target, key, receiver);
+      return async (args: { data: Record<string, unknown> }) => {
+        if (!done) {
+          done = true;
+          await before(args);
+        }
+        return target.create(args as Parameters<typeof target.create>[0]);
+      };
+    },
+  });
+  return new Proxy(db, {
+    get: (target, key, receiver) =>
+      key === "skillJourney" ? journeys : Reflect.get(target, key, receiver),
+  }) as typeof db;
+}
+/** A competing start: the same journey, created first (as a second request would). */
+const competing = async (args: { data: Record<string, unknown> }) => {
+  await db.skillJourney.create({
+    data: args.data as Parameters<typeof db.skillJourney.create>[0]["data"],
+  });
+};
+
+describe("the concurrent-start catch, deterministically (review N1, N4, N5)", () => {
+  it("N1: an open journey inserted between the check and the create is returned", async () => {
+    const { childId } = await makeFamily(db, "p2002@example.com", "Dee");
+    await freshEvidence(childId);
+    const j = await startJourney(dbWithCreateHook(competing), childId, SKILL, MIX, NOW);
+    const open = await db.skillJourney.findMany({
+      where: { learnerProfileId: childId, open: true },
+    });
+    expect(open.map((x) => x.id)).toEqual([j.id]);
+  });
+
+  it("N4: a P2002 with no open journey to return is thrown, never hidden", async () => {
+    const { childId } = await makeFamily(db, "p2002-none@example.com", "Eli");
+    await freshEvidence(childId);
+    const err = new Prisma.PrismaClientKnownRequestError("unique", {
+      code: "P2002",
+      clientVersion: "test",
+    });
+    const failing = new Proxy(db, {
+      get: (target, key, receiver) =>
+        key === "skillJourney"
+          ? new Proxy(db.skillJourney, {
+              get: (t, k, r) => (k === "create" ? () => Promise.reject(err) : Reflect.get(t, k, r)),
+            })
+          : Reflect.get(target, key, receiver),
+    }) as typeof db;
+    await expect(startJourney(failing, childId, SKILL, MIX, NOW)).rejects.toBe(err);
+  });
+
+  it("N5: under v4.3 (switch off) there is no catch: the competing start's error is thrown", async () => {
+    set({ TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true" });
+    const { childId } = await makeFamily(db, "p2002-v43@example.com", "Fay");
+    await freshEvidence(childId);
+    await expect(
+      startJourney(dbWithCreateHook(competing), childId, SKILL, MIX, NOW),
+    ).rejects.toMatchObject({ code: "P2002" });
+  });
+});
+
+describe("the start review stores fixed codes only (review N10)", () => {
+  it("history that cannot be read is recorded as a fixed code, never its error text", async () => {
+    const { childId } = await makeFamily(db, "n10@example.com", "Gus");
+    const skill = await skillRow(db, SKILL);
+    // An old finished journey on rules this pack no longer knows: NOT OBSERVABLE to the reader.
+    await db.skillJourney.create({
+      data: {
+        learnerProfileId: childId,
+        skillId: skill.id,
+        packKey: grade6Fractions.key,
+        rulesVersion: "v0-unknown",
+        poolVersion: grade6Fractions.poolVersion,
+        basis: "misconception",
+        mixUp: MIX,
+        episode: 1,
+        startedOn: START,
+        open: null,
+        finishedAt: new Date(START.getTime() + 30 * DAY),
+        phase: "finished",
+      },
+    });
+    expect((await targetHistory(db, childId, skill.id)).notObservable).not.toEqual([]);
+    await freshEvidence(childId);
+    const j = await startJourney(db, childId, SKILL, MIX, NOW);
+    const [review] = j.events as StoreOnlyEvent[];
+    expect(review).toMatchObject({ type: "review", limitations: ["history-not-observable"] });
+    expect(JSON.stringify(review)).not.toMatch(/NOT OBSERVABLE|v0-unknown/);
+  });
+});
+
+describe("a device can never write store-only events", () => {
+  it('"closing" and "closed" are refused like a review', async () => {
+    const { childId } = await makeFamily(db, "dev@example.com", "Hal");
+    await freshEvidence(childId);
+    const j = await startJourney(db, childId, SKILL, MIX, NOW);
+    for (const ev of [
+      { type: "closing", reason: "closed_at_request" },
+      { type: "closed", reason: "closed_at_request" },
+    ])
+      await expect(
+        appendEvents(db, childId, j.id, j.eventCount, [ev as unknown as StoredEvent]),
+      ).rejects.toBeInstanceOf(AnswerOwnershipError);
+    const after = await db.skillJourney.findUniqueOrThrow({ where: { id: j.id } });
+    expect(after.eventCount).toBe(j.eventCount);
   });
 });

@@ -7,6 +7,7 @@ import type { Learner } from "@/diagnosis/checkup";
 import { topicDiagnosis, type SkillPlan, type StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
 import { journeyCards } from "@/learning/engine/sitting";
+import { guardPlans } from "@/learning/engine/b51/guard";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
 import {
@@ -57,7 +58,12 @@ export async function CheckupPanel({
   // the four steps. Empty when the TEACHING_ENGINE switch is off: everything stays as it was.
   const cards = await journeyCards(getDb(), learner, topicId);
   const inJourney = new Set(cards.map((c) => c.skillId));
-  const plans = d.plans.filter((p) => !inJourney.has(p.skillId));
+  // A-B51-3 (review B2; off unless B51_SLICE1): never a lesson step for a failed explanation.
+  const plans = await guardPlans(
+    getDb(),
+    learner.id,
+    d.plans.filter((p) => !inJourney.has(p.skillId)),
+  );
   const stepLabel = (kind: StepKind, status: string, explanation: 1 | 2) =>
     kind === "lesson"
       ? explanation === 2

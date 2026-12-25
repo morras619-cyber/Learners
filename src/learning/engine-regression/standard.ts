@@ -23,6 +23,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { resetConfigForTests } from "@/lib/config";
 import { createChild } from "@/lib/learners";
 import { fractionsBrain } from "@/learning/fractions-brain";
+import { parentLearningInsights } from "@/lib/mobile-parent-insights";
 import type { Level } from "@/learning/brain";
 import { earlierVerdict, RULES, type EvidenceAttempt } from "@/diagnosis/evidence";
 import { checkupMixUps, checkupSkillGap } from "@/diagnosis/report";
@@ -31,8 +32,11 @@ import {
   CONFIRMED,
   claimProblems,
   memoryProblems,
+  parentClaimProblems,
   wholeSkillProblems,
   type ClaimAnswer,
+  type MemorySitting,
+  type ParentClaimView,
 } from "./corrected-checks";
 import { EVIDENCE_KINDS } from "@/diagnosis/checkup";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
@@ -172,6 +176,8 @@ export type Answer = {
   couldShow: string[];
   /** The exact question asked (its generator and numbers): fresh items are distinct ones. */
   item: string;
+  /** The sitting (practice session record) it was answered in. */
+  sitting: string;
 };
 
 export type Journey = {
@@ -190,10 +196,7 @@ export type Run = {
   journeys: Map<string, Journey[]>;
   /** Per journey, every sitting in order: its calendar day, whether it held memory-check
    * ("later-check") questions, and whether it showed a teaching scene. */
-  memory: Map<
-    string,
-    { journeyId: string; sittings: { day: number; laterCheck: boolean; scene: boolean }[] }[]
-  >;
+  memory: Map<string, { journeyId: string; sittings: MemorySitting[] }[]>;
   answers: Map<string, Answer[]>;
   /** The Brain's level history per target skill, at the end of the run. */
   levels: Map<string, Map<string, Level[]>>;
@@ -202,6 +205,12 @@ export type Run = {
    * "likely" on the topic, and the FR6-COMPARE observation (`checkupSkillGap`).
    */
   observed: Map<string, { likely: string[]; compareState: string; compareLikely: string[] }>;
+  /**
+   * FR6-ADDSUB as the REAL parent projection shows it at the end of the run (parentLearningInsights,
+   * the family-scoped door the parent pages' facts come from): read after every child's month,
+   * so reading it cannot change any month (OQ316 closeout, ChatGPT #51 comment 8041233068, item 2).
+   */
+  parent: Map<string, ParentClaimView>;
 };
 
 /** One engine version's month for every persona, drafts off, founder approval applied. */
@@ -270,7 +279,10 @@ async function runVersionOnce(
     answers: new Map(),
     levels: new Map(),
     observed: new Map(),
+    parent: new Map(),
   };
+  /** Each child's parent and record ids, for the parent projection after every month. */
+  const families: { name: string; parentId: string; childId: string }[] = [];
   const codes = new Map(
     (await db.diagnosticSkill.findMany({ select: { id: true, code: true } })).map((k) => [
       k.id,
@@ -314,6 +326,7 @@ async function runVersionOnce(
       parentId: parent.id,
     };
     run.logs.set(p.name, await live(c, SIMULATED_DAYS));
+    families.push({ name: p.name, parentId: parent.id, childId: child.id });
     const journeys = await db.skillJourney.findMany({
       where: { learnerProfileId: learner.id },
       include: { decisions: { orderBy: { seq: "asc" } } },
@@ -347,6 +360,7 @@ async function runVersionOnce(
         questionIndex: true,
         skillJourneyId: true,
         shown: true,
+        practiceSessionId: true,
         diagnosticItem: { select: { generatorKey: true } },
         practiceSession: { select: { kind: true, plan: true } },
       },
@@ -392,6 +406,7 @@ async function runVersionOnce(
           item: `${a.diagnosticItem?.generatorKey ?? "?"} ${JSON.stringify(
             (a.shown as { prompt?: unknown } | null)?.prompt ?? a.shown,
           )}`,
+          sitting: a.practiceSessionId,
         };
       }),
     );
@@ -418,7 +433,7 @@ async function runVersionOnce(
     );
     const sittings = await db.practiceSession.findMany({
       where: { learnerProfileId: learner.id, kind: "journey" },
-      orderBy: { startedAt: "asc" },
+      orderBy: [{ startedAt: "asc" }, { id: "asc" }],
     });
     run.memory.set(
       p.name,
@@ -428,15 +443,42 @@ async function runVersionOnce(
           .map((x) => ({
             plan: x.plan as { journeyId: string; scene?: unknown; items: { purpose: string }[] },
             at: x.startedAt,
+            id: x.id,
+            completed: x.completedAt !== null,
           }))
           .filter((x) => x.plan.journeyId === j.id)
           .map((x) => ({
+            id: x.id,
             day: calendarDay(x.at),
             laterCheck: x.plan.items.some((i) => i.purpose === "later-check"),
             scene: !!x.plan.scene,
+            completed: x.completed,
           })),
       })),
     );
+  }
+  // The real parent projection, read only now: every month is already over.
+  const words = new Map(
+    (
+      await db.misconception.findMany({ select: { code: true, parentText: true, status: true } })
+    ).map((m) => [m.code, { parentText: m.parentText, status: m.status as string }]),
+  );
+  const end = new Date(START.getTime() + SIMULATED_DAYS * 86_400_000);
+  for (const f of families) {
+    const v = await parentLearningInsights(db, f.parentId, f.childId, {
+      allowDraftContent: false,
+      teachingEngine: true,
+      now: end,
+    });
+    if (!v) throw new Error(`the parent projection did not find ${f.name}`);
+    const skill = v.learningBrain
+      .flatMap((t) => t.skills)
+      .find((k) => codes.get(k.skillId) === "FR6-ADDSUB");
+    run.parent.set(f.name, {
+      journeys: v.journeys.filter((j) => j.skillCode === "FR6-ADDSUB"),
+      level: skill?.understanding.level ?? null,
+      words,
+    });
   }
   return run;
 }
@@ -577,6 +619,21 @@ export const V43_KNOWN_DEFECTS = [
   verdict: "confirmed" | "unconfirmed";
   fails: Partial<Record<Scenario, readonly string[]>>;
 }[];
+
+/**
+ * The scenarios in which Lerato-B's FR6-ADDSUB journey makes a "can do it alone" claim under the
+ * DEFAULT engine (v4.3; applied to no other version), as observed (OQ316 closeout round 2, B1): seed 20270301 in both tie orders, not seeds 20270302 or
+ * 20270303. The parent witness runs in claim mode exactly there and in no-claim mode elsewhere.
+ * Observed facts, not targets: a change here needs review, like the known-defect list.
+ */
+export const LERATO_B_CLAIMS: Record<Scenario, boolean> = {
+  "20270301 asc": true,
+  "20270301 desc": true,
+  "20270302 asc": false,
+  "20270302 desc": false,
+  "20270303 asc": false,
+  "20270303 desc": false,
+};
 
 /** The children a known defect fails for in one scenario (none: the check gates CI unchanged). */
 export const knownDefectChildren = (name: string, scenario: Scenario): readonly string[] =>
@@ -1259,6 +1316,7 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
         skill: a.skill,
         correct: a.correct,
         mixUp: a.mixUp,
+        notSure: a.notSure,
         helped: a.hint || a.example || a.planHelped,
         purpose: a.purpose,
         form: a.form,
@@ -1267,6 +1325,8 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
         item: a.item,
       });
       const target = answers.filter((a) => a.skill === "FR6-ADDSUB").map(toClaim);
+      // Every answer she gave, on any skill: a fresh check question repeats none of them.
+      const exposures = answers.map(toClaim);
       const problems: string[] = [];
       const claims: { mixUp: string; day: number }[] = [];
       for (const j of run.journeys.get(name)!.filter((x) => x.skill === "FR6-ADDSUB")) {
@@ -1280,11 +1340,17 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
             return a ? toClaim(a) : null;
           }),
         }));
+        // The journey's own stored question order (FD-0081): where a verify block starts and
+        // ends, read from the record, never from answer times.
+        const asked = asks.map((e) => {
+          const a = all.get(e.attemptId ?? "");
+          return a ? toClaim(a) : null;
+        });
         problems.push(
           ...claimProblems(
-            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions },
+            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions, asked },
             target,
-            j.skill,
+            exposures,
           ),
         );
         const independent = decisions.filter((d) => INDEPENDENT_KINDS.includes(d.kind));
@@ -1299,6 +1365,48 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
       problems.push(
         ...wholeSkillProblems(claims, target, run.levels.get(name)!.get("FR6-ADDSUB") ?? []),
       );
+      // The parent side, from the REAL parent projection (OQ316 closeout, ChatGPT #51 comment
+      // 8041233068, item 2): every claim reaches the parent naming its own mix-up in its
+      // approved words, and nothing calls the whole skill done alone while another mix-up is
+      // still shown alone after it.
+      // Mix-ups other than `mixUp` shown alone on or after `day` (any day for no claim).
+      const shownAlone = (mixUp: string | null, day: number) => [
+        ...new Set(
+          target.flatMap((a) =>
+            !a.helped && a.mixUp !== null && a.mixUp !== mixUp && a.day >= day ? [a.mixUp] : [],
+          ),
+        ),
+      ];
+      for (const c of claims) {
+        const stillShown = shownAlone(c.mixUp, c.day);
+        expect(stillShown.length, `${name}: no competing mix-up after the claim`).toBeGreaterThan(
+          0,
+        );
+        problems.push(...parentClaimProblems(run.parent.get(name)!, c.mixUp, stillShown));
+      }
+      // Which scenarios make her claim is an observed, pinned fact (OQ316 closeout round 2, B1;
+      // observed in the 24 December 2026 runs): the claim-mode witness must run somewhere, and a
+      // scenario losing (or gaining) the claim fails here rather than silently changing mode.
+      // The pin was observed under the default engine (v4.3) only, so it binds only there
+      // (round 3, R1): no approved rule says whether v4.4 or v4.5 makes the claim. Under those
+      // versions a claim is neither required nor forbidden, and when one is made every check
+      // above (verify standard, whole-skill and parent witness) still applies to it in full.
+      if (version === DEFAULT_ENGINE)
+        expect(claims.length > 0, `${name}: makes a "can do it alone" claim (pinned)`).toBe(
+          LERATO_B_CLAIMS[scenario],
+        );
+      // Neither half of the parent witness may be vacuous (round 2, N1).
+      expect(
+        run.parent.get(name)!.level,
+        `${name}: the parent view has no FR6-ADDSUB level`,
+      ).not.toBeNull();
+      expect(
+        run.parent.get(name)!.journeys.length,
+        `${name}: no FR6-ADDSUB journey in the parent view`,
+      ).toBeGreaterThan(0);
+      // In a selection where she makes no claim, the real view must not show one either.
+      if (!claims.length)
+        problems.push(...parentClaimProblems(run.parent.get(name)!, null, shownAlone(null, 0)));
       expect(problems, `${name}: FR6-ADDSUB claims`).toEqual([]);
       const levels = run.levels.get(name)!.get("FR6-ADDSUB") ?? [];
       expect(
@@ -1380,21 +1488,42 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
         const problems: string[] = [];
         let checks = 0;
         let seconds = 0;
+        let onTimeFirsts = 0;
+        let onTimeSeconds = 0;
         for (const p of kids)
           for (const j of run.journeys.get(p.name)!) {
             const m = run.memory.get(p.name)!.find((x) => x.journeyId === j.id)!;
+            const asks = journeyAsks(j);
             const r = memoryProblems(
               m.sittings,
-              j.decisions.map((d) => ({ kind: d.kind, day: calendarDay(d.decidedOn) })),
+              j.decisions.map((d) => ({
+                kind: d.kind,
+                day: calendarDay(d.decidedOn),
+                // The sittings its evidence was answered in (sitting identity, not the day).
+                sittings: [
+                  ...new Set(
+                    d.evidence.flatMap((k) => {
+                      const a = answers_(p.name).get(asks[k]?.attemptId ?? "");
+                      return a ? [a.sitting] : [];
+                    }),
+                  ),
+                ],
+              })),
             );
             problems.push(...r.problems.map((x) => `${p.name} ${j.skill} (${j.mixUp}): ${x}`));
             checks += r.checks;
             seconds += r.seconds;
+            onTimeFirsts += r.onTimeFirsts;
+            onTimeSeconds += r.onTimeSeconds;
           }
         expect(problems).toEqual([]);
-        // Not vacuous: on-time first and second checks were examined in this scenario.
+        // Not vacuous: checks and second checks were examined in this scenario ...
         expect(checks, "no memory check examined").toBeGreaterThan(0);
         expect(seconds, "no second memory check examined").toBeGreaterThan(0);
+        // ... and among them an on-time first and an on-time second check were decided (the
+        // counts above also hold catch-ups; ChatGPT #51 comment 8041233068, item 3).
+        expect(onTimeFirsts, "no on-time first memory check decided").toBeGreaterThan(0);
+        expect(onTimeSeconds, "no on-time second memory check decided").toBeGreaterThan(0);
       },
     );
 

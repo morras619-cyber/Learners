@@ -5,9 +5,11 @@
  * hidden by shared code.
  *
  * Where the two differ by design it is stated, not hidden:
- *   - levels (FD-0078 OQ328): this oracle revision counts every lesson read and every scene
- *     finished as delivered; the slice counts only participation. So the cases compared here
- *     are deliveries with participation. Exposure-only cases are tested in delivery.test.ts.
+ *   - levels (FD-0078 OQ328): both keep offered, exposure and participation apart, and both
+ *     fail a strategy only from a participation delivery; a later re-offer at ANY level is a
+ *     defect in both. The lesson rule ("participation only when its sitting was completed and
+ *     held participation") lives inside the oracle's database reader (deliveredOf), so it is
+ *     compared in the db tests (history.db.test.ts); the scene rule is compared here.
  *   - the oracle never fails a strategy in an episode that reached "can do it alone"; the slice
  *     preserves the strategies delivered up to it and could fail one first given after it. The
  *     compared fixtures give no new strategy after a milestone.
@@ -23,13 +25,21 @@ import {
   failedInterventionProblems,
   lessonDeliveries,
   participationOf as oParticipationOf,
+  sceneDeliveries,
+  type DeliveryLevel as ODeliveryLevel,
   type SliceChild,
   type SliceJourney,
 } from "@/learning/engine-regression/b51-slice1-checks";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "../rules";
 import { drive } from "../replay";
 import type { EngineEvent, EngineRequest } from "../types";
-import { failedStrategies, journeyWalk, participationOf, type TargetEpisode } from "./delivery";
+import {
+  failedStrategies,
+  journeyWalk,
+  participationOf,
+  sceneLevel,
+  type TargetEpisode,
+} from "./delivery";
 import { ENGINE_RULES_V43_B51 } from "./rules";
 import { ANOTHER_WAY, EXPLANATION_A, EXPLANATION_B, earlierLesson } from "./strategies";
 
@@ -66,6 +76,27 @@ describe("participation agrees with the oracle (founder decision, 24 December 20
           expect(participationOf({ objectiveAnswers, sceneChoices: scene?.choices ?? 0 })).toBe(
             oParticipationOf({ objectiveAnswers, scene }),
           );
+  });
+
+  it("scene levels: offered, exposure and participation, on every combination", () => {
+    for (const done of [false, true])
+      for (const choices of [0, 1, 2]) {
+        const steps = Array.from({ length: 4 }, (_, k) => ({
+          frameId: `f${k}`,
+          choiceId: k < choices ? `c${k}` : null,
+        }));
+        const [theirs] = sceneDeliveries(
+          [
+            {
+              journeyId: "j",
+              day: 3,
+              scene: { why: "another-way", difficultyId: "D", steps, done },
+            },
+          ],
+          "j",
+        );
+        expect(sceneLevel({ done, choices })).toBe(theirs.level);
+      }
   });
 });
 
@@ -109,8 +140,18 @@ describe("lessons read agree with the oracle's replay", () => {
             const part = events.slice(0, cut);
             const mine = journeyWalk("MIX", v.rules, v.opts, part, v.back);
             const theirs = lessonDeliveries("MIX", v.rules, v.opts, part, v.back, (d) => d);
-            expect(mine.lessons.map((l) => ({ strategy: l.strategy, day: l.day }))).toEqual(
-              theirs.delivered,
+            // A lesson read is exposure on both sides until its sitting is read; the lesson the
+            // engine is asking for now is offered.
+            expect([
+              ...mine.lessons.map((l) => ({
+                strategy: l.strategy,
+                day: l.day,
+                level: "exposure" as const,
+              })),
+              ...(mine.offered ? [{ ...mine.offered, level: "offered" as const }] : []),
+            ]).toEqual(theirs.delivered);
+            expect([...mine.lessons.map((l) => l.order), ...(mine.offered ? [-1] : [])]).toEqual(
+              theirs.eventIndex,
             );
             expect(mine.unreplayed).toBe(theirs.unreplayed);
             compared += mine.lessons.length;
@@ -121,10 +162,12 @@ describe("lessons read agree with the oracle's replay", () => {
   });
 });
 
-describe("failed strategies agree with the oracle's D1 check (participation deliveries)", () => {
+describe("failed strategies agree with the oracle's D1 check (levels kept apart)", () => {
   const STRATS = [O_A, O_B, O_ANOTHER_WAY];
-  /** A random child: up to 3 episodes on one target; each may end in a request; deliveries are
-   * all with participation; an episode that reached can-do-it-alone gets no new strategy after. */
+  const LEVELS: readonly ODeliveryLevel[] = ["offered", "exposure", "participation"];
+  /** A random child: up to 3 episodes on one target; each may end in a request; deliveries have
+   * random levels (only participation can fail; a re-offer at any level is flagged); an episode
+   * that reached can-do-it-alone gets no new strategy after. */
   function makeKid(seed: number): { kid: SliceChild; episodes: TargetEpisode[] } {
     const r = rng(seed);
     const n = 1 + Math.floor(r() * 3);
@@ -138,6 +181,7 @@ describe("failed strategies agree with the oracle's D1 check (participation deli
       const dels = Array.from({ length: Math.floor(r() * 4) }, () => ({
         strategy: STRATS[Math.floor(r() * STRATS.length)],
         day: start + Math.floor(r() * len),
+        level: LEVELS[Math.floor(r() * LEVELS.length)],
       }))
         // After a milestone, only a strategy already given before it (revision).
         .filter(
@@ -159,6 +203,7 @@ describe("failed strategies agree with the oracle's D1 check (participation deli
         closedReason: null,
         referredAt: referred ? end : null,
         referredDay: referred ? end : null,
+        requestUnfinished: false,
         confirmedDays: confirmedDay === null ? [] : [confirmedDay],
         delivered: dels,
         unreplayed: 0,
@@ -172,7 +217,6 @@ describe("failed strategies agree with the oracle's D1 check (participation deli
         deliveries: dels.map((d, k) => ({
           ...d,
           order: d.day * 100 + k,
-          level: "participation",
           sessionId: null,
         })),
         confirmed:
@@ -217,11 +261,16 @@ describe("failed strategies agree with the oracle's D1 check (participation deli
 
   it("on 400 random children, both name exactly the same re-deliveries", () => {
     let flagged = 0;
+    let lowFlagged = 0;
+    let spared = 0;
     for (let seed = 1; seed <= 400; seed++) {
       const { kid, episodes } = makeKid(seed);
       const oracle = failedInterventionProblems([kid])
         .problems.map((p) => {
-          const m = /: (\S+) delivered again on day (\d+) \(journey episode (\d+)\)/.exec(p)!;
+          const m =
+            /: (\S+) (?:offered|delivered \(\w+\)) again on day (\d+) \(journey episode (\d+)\)/.exec(
+              p,
+            )!;
           return `${kid.name} episode ${m[3]} ${m[1]} day ${m[2]}`;
         })
         .sort();
@@ -230,8 +279,26 @@ describe("failed strategies agree with the oracle's D1 check (participation deli
         ...new Set(oracle),
       ]);
       flagged += oracle.length;
+      // Levels kept apart, observed: a re-offer below participation is flagged ...
+      lowFlagged += failedInterventionProblems([kid]).problems.filter((p) =>
+        / offered again| delivered \((offered|exposure)\) again/.test(p),
+      ).length;
+      // ... and a strategy an earlier asked-for episode gave only below participation is not
+      // failed: its later delivery is passed by both.
+      for (const later of kid.journeys)
+        for (const d of later.delivered) {
+          const earlier = kid.journeys.filter(
+            (e) => e.episode < later.episode && e.referredDay !== null && !e.confirmedDays.length,
+          );
+          const given = earlier.flatMap((e) =>
+            e.delivered.filter((x) => x.strategy === d.strategy),
+          );
+          if (given.length && given.every((x) => x.level !== "participation")) spared++;
+        }
     }
     // Never vacuous: both flagged re-deliveries, and both passed others.
     expect(flagged).toBeGreaterThan(20);
+    expect(lowFlagged).toBeGreaterThan(0);
+    expect(spared).toBeGreaterThan(0);
   });
 });

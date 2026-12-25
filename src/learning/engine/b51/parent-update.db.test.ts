@@ -1,0 +1,148 @@
+/**
+ * A-B51-3 step 9 (G5; F2): the parent update through the one shared parent projection
+ * (parentJourneyBoxes), in the database, with made-up children only. B51_SLICE1 on unless said.
+ *   - "What Wraggies did" follows the child's own actions: a lesson offered, or read without an
+ *     answer, is not listed; once the child answered after it, it is (OQ328);
+ *   - the page box shows the update and never "Nothing for you to do now" (OQ327);
+ *   - another family's child is not found; with consent withdrawn there is no update;
+ *   - switch off: the box is built and rendered exactly as before (control).
+ * Whether the words help a real parent is NOT OBSERVABLE here (parent-experience review).
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { JourneyBox } from "@/app/account/children/[childId]/learning/JourneyBox";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { resetConfigForTests } from "@/lib/config";
+import { withdrawAccountConsent } from "@/lib/consent";
+import { ChildNotFoundError } from "@/lib/learners";
+import { todayInSA } from "@/lib/calendar";
+import {
+  checkupAnswers,
+  driveSitting,
+  makeFamily,
+  skillRow,
+} from "@/learning/engine/__fixtures__/journeys";
+import { parentJourneyBoxes } from "../parent-boxes";
+import { finishJourneyLesson, sittingView, startSkillSitting } from "../sitting";
+
+const db = testDb();
+const SKILL = "FR6-ADDSUB";
+const MIX = "ADDS_TOPS_AND_BOTTOMS";
+const NOW = new Date("2027-06-01T08:00:00Z");
+const NOTHING = "Nothing for you to do now.";
+
+function set(on: Record<string, string>) {
+  for (const k of ["TEACHING_ENGINE", "ALLOW_DRAFT_CONTENT", "B51_SLICE1"]) delete process.env[k];
+  Object.assign(process.env, on);
+  resetConfigForTests();
+}
+const ON = { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true", B51_SLICE1: "true" };
+const OFF = { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "true" };
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+beforeEach(async () => {
+  await db.learnerProfile.deleteMany();
+  await db.user.deleteMany();
+  set(ON);
+});
+afterEach(() => set({}));
+afterAll(() => db.$disconnect());
+
+async function withJourney(email: string, nickname: string) {
+  const f = await makeFamily(db, email, nickname);
+  await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: MIX });
+  const skill = await skillRow(db, SKILL);
+  const s = await startSkillSitting(db, f.learner, skill.id, NOW);
+  if (!s.ok) throw new Error("no sitting");
+  return { ...f, skill, sessionId: s.sessionId, nickname };
+}
+const boxes = async (k: {
+  parentId: string;
+  childId: string;
+  nickname: string;
+  skill: { code: string; name: string };
+}) =>
+  (
+    await parentJourneyBoxes(db, k.parentId, k.childId, k.nickname, todayInSA(NOW), {
+      teachingEngine: true,
+    })
+  ).boxesOf(k.skill.code, k.skill.name);
+const html = (b: Awaited<ReturnType<typeof boxes>>[number]) =>
+  renderToStaticMarkup(createElement(JourneyBox, b));
+
+describe("G5: what Wraggies did follows the child's own actions (OQ328)", () => {
+  it("offered, then read without an answer: nothing listed; answered after it: listed", async () => {
+    const k = await withJourney("did@example.com", "Ana");
+    const v = await sittingView(db, k.childId, k.sessionId, NOW);
+    expect(v?.lesson, "the first sitting starts with a lesson").toBe(1);
+
+    const [offered] = await boxes(k);
+    expect(offered.update?.did.items).toEqual(["Nothing Ana has taken part in yet on this."]);
+    expect(offered.update?.next).toMatchObject({ planned: true, intended: "lesson-A" });
+
+    // The lesson read (the "I've read it" tap): exposure only, still nothing claimed.
+    expect(await finishJourneyLesson(db, k.learner, k.sessionId, 1, NOW)).toBeTruthy();
+    const [read] = await boxes(k);
+    expect(read.update?.did.items).toEqual(["Nothing Ana has taken part in yet on this."]);
+
+    // The child answers the sitting's questions: participation.
+    expect(
+      await driveSitting(db, k.learner, k.sessionId, NOW, { answer: (q) => q.answer }),
+    ).toBeNull();
+    const [answered] = await boxes(k);
+    expect(answered.update?.did.items).toEqual([
+      "A first explanation, and Ana answered questions after it.",
+    ]);
+    const page = html(answered);
+    expect(page).toContain('data-testid="journey-update"');
+    expect(page).not.toContain(NOTHING);
+    expect(page).not.toContain("Try together");
+    expect(answered.update?.noActionLine).toBe(false);
+  });
+});
+
+describe("G5: scoping and consent (CLAUDE.md; spec 0.9.5)", () => {
+  it("another family's parent cannot read the child's boxes", async () => {
+    const k = await withJourney("own@example.com", "Ben");
+    const other = await makeFamily(db, "other@example.com", "Cai");
+    await expect(
+      parentJourneyBoxes(db, other.parentId, k.childId, "Ben", todayInSA(NOW), {
+        teachingEngine: true,
+      }),
+    ).rejects.toBeInstanceOf(ChildNotFoundError);
+  });
+
+  it("with the parent's consent withdrawn there is no update (the box is as before)", async () => {
+    const k = await withJourney("withdrawn@example.com", "Dee");
+    expect((await boxes(k))[0].update).toBeDefined();
+    await withdrawAccountConsent(db, k.parentId);
+    const [b] = await boxes(k);
+    expect("update" in b).toBe(false);
+  });
+});
+
+describe("G5 with the switch off (control)", () => {
+  it("a v4.3 journey's box has no update and still renders as before", async () => {
+    set(OFF);
+    const k = await withJourney("off@example.com", "Eli");
+    const [b] = await boxes(k);
+    expect(Object.keys(b).sort()).toEqual([
+      "doTogether",
+      "episode",
+      "headsUp",
+      "mixUpText",
+      "view",
+    ]);
+    const page = html(b);
+    expect(page).not.toContain("journey-update");
+    expect(page).toContain(NOTHING);
+  });
+});

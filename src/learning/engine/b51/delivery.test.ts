@@ -9,12 +9,13 @@ import type { EngineEvent, EngineRequest } from "../types";
 import {
   currentChain,
   deliveredIn,
-  deliveryLevel,
   failedKey,
   failedStrategies,
   hasFailed,
   journeyWalk,
+  lessonLevel,
   participationOf,
+  sceneLevel,
   type EpisodeDelivery,
   type TargetEpisode,
 } from "./delivery";
@@ -41,31 +42,38 @@ describe("participation is never exposure (founder decision, 24 December 2026; O
       secondsOnScreen: 3600,
     };
     expect(participationOf(exposure)).toBe("exposure");
-    expect(deliveryLevel({ reached: true, sitting: exposure })).toBe("exposure");
+    expect(lessonLevel(exposure)).toBe("exposure");
+    expect(sceneLevel({ done: true, choices: exposure.sceneChoices })).toBe("exposure");
   });
 });
 
-describe("deliveryLevel (OQ328)", () => {
+describe("lessonLevel and sceneLevel (OQ328; as the A-B51-2 oracle reads them)", () => {
   const done = (objectiveAnswers: number, sceneChoices = 0, completed = true) => ({
     completed,
     objectiveAnswers,
     sceneChoices,
   });
-  it("not reached (lesson not read, scene not finished): offered, whatever happened", () => {
-    expect(deliveryLevel({ reached: false, sitting: done(5, 3) })).toBe("offered");
-    expect(deliveryLevel({ reached: false, sitting: null })).toBe("offered");
+  it("a lesson read in an unknown sitting: exposure (never an over-claimed delivery)", () => {
+    expect(lessonLevel(null)).toBe("exposure");
   });
-  it("reached, sitting unknown: exposure (never an over-claimed delivery)", () => {
-    expect(deliveryLevel({ reached: true, sitting: null })).toBe("exposure");
+  it("a lesson read with answers on the objective in a finished sitting: participation", () => {
+    expect(lessonLevel(done(2))).toBe("participation");
+    expect(lessonLevel(done(0, 1))).toBe("participation");
   });
-  it("reached with answers on the objective in a finished sitting: participation", () => {
-    expect(deliveryLevel({ reached: true, sitting: done(2) })).toBe("participation");
+  it("a lesson read in a sitting stopped part-way is not over-claimed, choices or not", () => {
+    expect(lessonLevel(done(2, 0, false))).toBe("exposure");
+    expect(lessonLevel(done(0, 1, false))).toBe("exposure");
   });
-  it("answers in a sitting stopped part-way are not over-claimed", () => {
-    expect(deliveryLevel({ reached: true, sitting: done(2, 0, false) })).toBe("exposure");
+  it("a lesson read in a finished sitting with no action on the objective: exposure", () => {
+    expect(lessonLevel(done(0))).toBe("exposure");
   });
-  it("a choice the scene asked for is participation", () => {
-    expect(deliveryLevel({ reached: true, sitting: done(0, 1, false) })).toBe("participation");
+  it("a scene not finished: offered, whatever happened", () => {
+    expect(sceneLevel({ done: false, choices: 3 })).toBe("offered");
+    expect(sceneLevel({ done: false, choices: 0 })).toBe("offered");
+  });
+  it("a scene finished: participation only with a choice it asked for", () => {
+    expect(sceneLevel({ done: true, choices: 1 })).toBe("participation");
+    expect(sceneLevel({ done: true, choices: 0 })).toBe("exposure");
   });
 });
 
@@ -123,12 +131,19 @@ describe("journeyWalk", () => {
     expect(w.unreplayed).toBe(1);
   });
 
-  it("v4.3-b51 replays exactly as v4.3 (no behaviour yet)", () => {
+  it("v4.3-b51 reads its checkpoint reviews and learning days from the record", () => {
     const b51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
-    const a = drive("MIX", app, wrongChild());
-    const b = drive("MIX", b51, wrongChild());
-    expect(b.events).toEqual(a.events);
-    expect(b.trace.decisions).toEqual(a.trace.decisions);
+    const { events, trace } = drive("MIX", b51, wrongChild());
+    const w = journeyWalk("MIX", b51, {}, events, null);
+    expect(w.reviews.map((r) => r.point)).toEqual((trace.reviews ?? []).map((r) => r.point));
+    expect(w.reviews.length).toBeGreaterThan(0);
+    expect(w.learningDays).toBe(
+      new Set(events.flatMap((e) => (e.type === "visit" ? [e.day] : []))).size,
+    );
+    // v4.3 records none.
+    expect(
+      journeyWalk("MIX", app, {}, drive("MIX", app, wrongChild()).events, null).reviews,
+    ).toEqual([]);
   });
 });
 
@@ -271,5 +286,57 @@ describe("currentChain and deliveredIn (D6 anchor)", () => {
     expect(chain.map((e) => e.episode)).toEqual([2, 3]);
     // Only participation is delivered.
     expect(deliveredIn(chain)).toEqual([EXPLANATION_B]);
+  });
+});
+
+// ─── G8: exposure falsely credited (FD-0078 OQ329; A-B51-3 test requirement, spec 0.9.12) ───
+
+describe("exposure falsely credited (OQ329: never as delivered, failed or a closed cycle)", () => {
+  const b51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
+
+  it("the engine does not close a teaching round on a lesson read alone", () => {
+    // Drive a v4.3-b51 journey to its first lesson, and answer it with the read only.
+    const { events } = drive("MIX", b51, wrongChild());
+    const read = events.findIndex((e) => e.type === "session");
+    expect(read).toBeGreaterThanOrEqual(0);
+    const upToRead = journeyWalk("MIX", b51, {}, events.slice(0, read + 1), null);
+    const beforeRead = journeyWalk("MIX", b51, {}, events.slice(0, read), null);
+    // The lesson was read (exposure) ...
+    expect(upToRead.lessons.map((l) => l.strategy)).toEqual([EXPLANATION_A]);
+    // ... and no decision came from the read: no round closed, nothing worked or failed.
+    expect(upToRead.decisions).toEqual(beforeRead.decisions);
+    // The round waits for answers on its objective: a new visit with no answer is refused.
+    expect(() =>
+      journeyWalk("MIX", b51, {}, [...events.slice(0, read + 1), { type: "visit", day: 50 }], null),
+    ).toThrow(/expected an answer/);
+  });
+
+  it("a lesson read with no answer in a finished sitting, or in a sitting left, is exposure", () => {
+    const readOnly = { completed: true, objectiveAnswers: 0, sceneChoices: 0, lessonRead: true };
+    expect(lessonLevel(readOnly)).toBe("exposure");
+    expect(lessonLevel({ ...readOnly, completed: false, objectiveAnswers: 3 })).toBe("exposure");
+    expect(sceneLevel({ done: true, choices: 0 })).toBe("exposure");
+  });
+
+  it("exposure is never delivered or failed, even in an episode ended by a request", () => {
+    const e1 = ep({
+      episode: 1,
+      deliveries: [
+        del(EXPLANATION_A, 1, "exposure"),
+        del(EXPLANATION_B, 2, "exposure"),
+        del(ANOTHER_WAY, 3, "offered"),
+      ],
+      failurePoints: [request(9)],
+    });
+    expect(failedStrategies(KID, [e1])).toEqual([]);
+    expect(deliveredIn([e1])).toEqual([]);
+    // Control: the same episode with participation fails all that was delivered.
+    const e2 = ep({
+      episode: 1,
+      deliveries: [del(EXPLANATION_A, 1), del(EXPLANATION_B, 2)],
+      failurePoints: [request(9)],
+    });
+    expect(strategiesOf([e2])).toEqual([EXPLANATION_A, EXPLANATION_B].sort());
+    expect(deliveredIn([e2])).toEqual([EXPLANATION_A, EXPLANATION_B]);
   });
 });

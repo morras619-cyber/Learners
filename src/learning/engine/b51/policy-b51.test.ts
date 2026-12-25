@@ -95,3 +95,193 @@ describe("A-B51-3: excluded explanations and F13", () => {
     expect(y.trace.decisions).toEqual(x.trace.decisions);
   });
 });
+
+// ─── A-B51-3 step 6: checkpoint reviews (D2, D6; spec 0.9.2), "v4.3-b51" only ───
+
+type Ask = Extract<EngineRequest, { type: "ask" }>;
+/** A made-up child who comes every day; `right` decides each answer; the kinds of question
+ * alternate, as real items vary, unless `oneKind` (then every answer is "procedural": too few
+ * kinds for RULES.some). */
+function kid(right: (req: Ask, n: number) => boolean, oneKind = false) {
+  let day = 0;
+  let started = false;
+  let n = 0;
+  return (req: EngineRequest): EngineEvent => {
+    if (req.type === "visit") {
+      if (started) day = Math.max(day + 1, req.notBefore ?? 0);
+      started = true;
+      return { type: "visit", day };
+    }
+    if (req.type === "session") return { type: "session" };
+    if (req.type === "help-again") return { type: "help-again", correct: false };
+    const ok = right(req, n++);
+    return {
+      type: "ask",
+      answer: {
+        correct: ok,
+        notSure: false,
+        misconception: ok ? null : "MIX",
+        form: `f${req.day % 3}`,
+        category:
+          !oneKind && (req.kind === "application" || n % 2 === 0) ? "application" : "procedural",
+      },
+    };
+  };
+}
+const kinds = (t: { decisions: { kind: string }[] }) => t.decisions.map((d) => d.kind);
+/** Records the lessons the engine asked for while `respond` answers it. */
+function recording(respond: (req: EngineRequest) => EngineEvent) {
+  const lessons: string[] = [];
+  return {
+    lessons,
+    respond: (req: EngineRequest) => {
+      if (req.type === "session" && req.kind === "lesson") lessons.push(req.method);
+      return respond(req);
+    },
+  };
+}
+
+describe("checkpoint reviews (D2): where v4.3-b51 must equal v4.3", () => {
+  it("nothing left, not improving, enough evidence: (c) at day 12, the same request as v4.3", () => {
+    const x = drive(
+      "MIX",
+      V43,
+      kid(() => false),
+    );
+    const y = drive(
+      "MIX",
+      B51,
+      kid(() => false),
+    );
+    expect(kinds(x.trace)).toContain("parent-suggested");
+    expect(y.events).toEqual(x.events);
+    expect(y.trace.decisions).toEqual(x.trace.decisions);
+    expect(y.outcome).toEqual(x.outcome);
+    expect(y.trace.reviews?.map((r) => [r.point, r.outcome, r.sufficient])).toEqual([
+      ["day-12", "c", true],
+    ]);
+    // v4.3 records no review at all.
+    expect(x.trace.reviews).toBeUndefined();
+  });
+
+  it("partial improvement at the window end: no request on either (v4.3's own measures)", () => {
+    // Alternating right and wrong checks: at the low share, never flat.
+    const right = (req: Ask, n: number) => req.purpose !== "check" || n % 2 === 0;
+    const x = drive("MIX", V43, kid(right));
+    const y = drive("MIX", B51, kid(right));
+    expect(kinds(x.trace)).not.toContain("parent-suggested");
+    expect(kinds(y.trace)).not.toContain("parent-suggested");
+    expect(kinds(y.trace)).toEqual(kinds(x.trace));
+  });
+});
+
+describe("checkpoint reviews (D2): where v4.3-b51 differs, and why", () => {
+  it("too little evidence (one kind of question): (b) at day 12 and the window end, no request", () => {
+    const x = drive(
+      "MIX",
+      V43,
+      kid(() => false, true),
+    );
+    const y = drive(
+      "MIX",
+      B51,
+      kid(() => false, true),
+    );
+    expect(kinds(x.trace)).toContain("parent-suggested");
+    expect(kinds(y.trace)).not.toContain("parent-suggested");
+    expect(y.outcome.referred).toBeNull();
+    expect(y.trace.reviews?.map((r) => [r.point, r.outcome])).toEqual([
+      ["day-12", "b"],
+      ["window-end", "b"],
+    ]);
+    const last = y.trace.decisions.at(-1)!;
+    expect(last.kind).toBe("not-yet-confirmed");
+    expect(last.note).toMatch(/not enough evidence/);
+  });
+
+  it("an explanation left (A worked at first, B never given): (a) gives B, never a request at day 12", () => {
+    // Right after lesson A, wrong at every check alone.
+    const right = (req: Ask) => req.purpose === "after-explain";
+    const rx = recording(kid(right));
+    const ry = recording(kid(right));
+    const x = drive("MIX", V43, rx.respond);
+    const y = drive("MIX", B51, ry.respond);
+    expect(rx.lessons).toEqual(["A"]);
+    expect(x.trace.decisions.find((d) => d.kind === "parent-suggested")).toBeDefined();
+    const r12 = y.trace.reviews?.find((r) => r.point === "day-12");
+    expect(r12).toMatchObject({ outcome: "a", chosen: "B", remaining: ["B"], improving: false });
+    expect(ry.lessons).toEqual(["A", "B"]);
+    // The request, if any, comes only at a later review that found nothing left.
+    const request = y.trace.decisions.find((d) => d.kind === "parent-suggested");
+    if (request) {
+      const c = y.trace.reviews!.find((r) => r.outcome === "c")!;
+      expect(c.remaining).toEqual([]);
+      expect(c.day).toBe(request.day);
+    }
+  });
+
+  it("A excluded at the start: only B; with nothing left and enough evidence, (c)", () => {
+    const r = recording(kid(() => false));
+    const y = drive("MIX", B51, r.respond, 50_000, { exclude: ["A"] });
+    expect(r.lessons).toEqual(["B"]);
+    // Every answer wrong, even with hints, in two kinds over many days: not thin evidence.
+    expect(y.trace.reviews?.[0], JSON.stringify(y.trace.reviews)).toMatchObject({
+      point: "day-12",
+      outcome: "c",
+      sufficient: true,
+      remaining: [],
+    });
+    expect(kinds(y.trace)).toContain("parent-suggested");
+  });
+
+  it("D6: the window counts on from the chain; the six-week cap is unchanged", () => {
+    const short = drive(
+      "MIX",
+      B51,
+      kid(() => false, true),
+      50_000,
+      { windowUsed: 1_000 },
+    );
+    const full = drive(
+      "MIX",
+      B51,
+      kid(() => false, true),
+      50_000,
+      { windowUsed: 0 },
+    );
+    const days = (e: EngineEvent[]) =>
+      new Set(e.flatMap((x) => (x.type === "visit" ? [x.day] : []))).size;
+    expect(days(short.events)).toBeLessThan(days(full.events));
+    // Window used up: no day-12 review is reached; the window end reviews at once.
+    expect(short.trace.reviews?.map((r) => r.point)).toEqual(["window-end"]);
+    // v4.3 ignores it.
+    const a = drive(
+      "MIX",
+      V43,
+      kid(() => false),
+      50_000,
+      { windowUsed: 1_000 },
+    );
+    const b = drive(
+      "MIX",
+      V43,
+      kid(() => false),
+    );
+    expect(a.events).toEqual(b.events);
+  });
+
+  it("question 107: the request never asks a parent to revise or teach (F6)", () => {
+    // Right everywhere except every memory check: verified, forgotten, revised, forgotten again.
+    const right = (req: Ask) => req.purpose !== "later-check";
+    const x = drive("MIX", V43, kid(right));
+    const y = drive("MIX", B51, kid(right));
+    const xr = x.trace.decisions.find((d) => d.kind === "parent-suggested");
+    expect(xr?.note).toMatch(/with a parent/);
+    const q = y.trace.reviews?.find((r) => r.point === "q107");
+    expect(q).toBeDefined();
+    const yr = y.trace.decisions.find((d) => d.kind === "parent-suggested");
+    if (q!.outcome === "c") expect(yr?.note).toMatch(/review q107/);
+    else expect(yr).toBeUndefined();
+    for (const d of y.trace.decisions) expect(d.note).not.toMatch(/parent/);
+  });
+});

@@ -24,7 +24,7 @@
  * strategy that had already led to "can do it alone" in the episode is preserved (D1: "preserve
  * the effective previously successful method").
  */
-import { journey, newTrace, type JourneyOptions } from "../policy";
+import { journey, newTrace, type B51Review, type JourneyOptions } from "../policy";
 import type { EngineRules } from "../rules";
 import type { DecisionKind, EngineEvent } from "../types";
 import { strategyOfMethod, strategyOfStepBack, type Strategy } from "./strategies";
@@ -58,21 +58,27 @@ export const participationOf = (
   s.objectiveAnswers > 0 || s.sceneChoices > 0 ? "participation" : "exposure";
 
 /**
- * How far one strategy reached the child. `reached`: the lesson was read, or the scene finished.
- * `sitting`: the sitting it was reached in, or null when that sitting cannot be found (then it
- * stays exposure: never an over-claimed delivery, so never an over-claimed failure).
+ * How far a LESSON read in a journey reached the child (exactly as the A-B51-2 oracle reads it,
+ * b51-slice1.ts deliveredOf). A lesson the engine asked for and the child did not read is
+ * "offered" (journeyWalk's `offered`). A lesson read is "exposure"; it is "participation" only
+ * when the sitting it was read in was COMPLETED and held participation (participationOf). An
+ * unknown sitting (null) stays exposure: never an over-claimed delivery, so never an
+ * over-claimed failure.
  */
-export function deliveryLevel(d: {
-  reached: boolean;
-  sitting: SittingFacts | null;
-}): DeliveryLevel {
-  if (!d.reached) return "offered";
-  const s = d.sitting;
-  if (!s) return "exposure";
-  // A choice the scene asked for is an action in itself; answers count from a sitting that was
-  // finished (a sitting stopped part-way is never over-claimed).
-  if (s.sceneChoices > 0 || (s.completed && s.objectiveAnswers > 0)) return "participation";
-  return "exposure";
+export function lessonLevel(sitting: SittingFacts | null): Exclude<DeliveryLevel, "offered"> {
+  if (!sitting || !sitting.completed) return "exposure";
+  return participationOf(sitting);
+}
+
+/**
+ * How far an "another way" SCENE reached the child (exactly as the oracle's sceneDeliveries):
+ * not finished is "offered"; finished with no choice the scene asked for is "exposure"; finished
+ * with at least one such choice is "participation". Moving through frames, answers elsewhere in
+ * the sitting and time on screen never make a scene participation.
+ */
+export function sceneLevel(scene: { done: boolean; choices: number }): DeliveryLevel {
+  if (!scene.done) return "offered";
+  return scene.choices > 0 ? "participation" : "exposure";
 }
 
 /** A position in one journey's record: its journey day and event index (order within it). */
@@ -95,6 +101,10 @@ export function journeyWalk(
   /** The lesson the engine is asking for now, not yet read (offered). */
   offered: { strategy: Strategy; day: number } | null;
   decisions: { kind: DecisionKind; day: number; order: number }[];
+  /** A-B51-3 (D2): the engine's checkpoint reviews, each with the event index it came at. */
+  reviews: (B51Review & { order: number })[];
+  /** D6: the journey's learning days (distinct visit days). */
+  learningDays: number;
   unreplayed: number;
 } {
   const trace = newTrace();
@@ -110,9 +120,12 @@ export function journeyWalk(
       : req.kind === "step-back"
         ? strategyOfStepBack(stepBackSkill, req.n ?? 1)
         : null;
+  const reviews: (B51Review & { order: number })[] = [];
+  const visitDays = new Set<number>();
   const noteDecisions = (order: number) => {
     for (const d of trace.decisions.slice(decisions.length))
       decisions.push({ kind: d.kind, day: d.day, order });
+    for (const r of (trace.reviews ?? []).slice(reviews.length)) reviews.push({ ...r, order });
   };
   noteDecisions(-1);
   for (const [i, ev] of events.entries()) {
@@ -125,7 +138,10 @@ export function journeyWalk(
       continue;
     }
     const req = step.value;
-    if (ev.type === "visit") day = ev.day;
+    if (ev.type === "visit") {
+      day = ev.day;
+      visitDays.add(ev.day);
+    }
     if (req.type === "session" && ev.type === "session") {
       const strategy = lessonOf(req);
       if (strategy) lessons.push({ strategy, day, order: i });
@@ -138,6 +154,8 @@ export function journeyWalk(
     lessons,
     offered: pending ? { strategy: pending, day } : null,
     decisions,
+    reviews,
+    learningDays: visitDays.size,
     unreplayed,
   };
 }
@@ -167,6 +185,8 @@ export type TargetEpisode = {
   failurePoints: FailurePoint[];
   /** Each "can do it alone" (independent_confirmed, RULES.verify) in it. */
   confirmed: At[];
+  /** D6: the journey's learning days (distinct visit days), when read from its record. */
+  learningDays?: number;
 };
 
 /** The failed key: child + skill + focus + strategy. Never a journey id. */
@@ -243,6 +263,13 @@ export function currentChain(
   const lastResolved = mine.findLastIndex((e) => e.confirmed.length > 0);
   return mine.slice(lastResolved + 1);
 }
+
+/**
+ * D6: the learning days the target's current unresolved chain already used (every episode in
+ * it): a new journey in the same chain counts its window on from there.
+ */
+export const windowUsedIn = (chain: readonly TargetEpisode[]): number =>
+  chain.reduce((n, e) => n + (e.learningDays ?? 0), 0);
 
 /** Strategies delivered with participation in the target's current chain (register order kept
  * by the caller). Offered and exposure are not delivered. */
