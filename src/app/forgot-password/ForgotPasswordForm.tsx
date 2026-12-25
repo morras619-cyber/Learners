@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
 import { authClient } from "@/lib/auth-client";
@@ -8,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 const SERVER_PROBLEM = "Something went wrong on our side. Please try again later.";
 
 export function ForgotPasswordForm() {
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -29,6 +31,8 @@ export function ForgotPasswordForm() {
       if (error.status === 429)
         return setError("Too many tries. Please wait a minute and try again.");
       if (!error.status || error.status >= 500) return setError(SERVER_PROBLEM);
+      // Opened at another address: the log-in page says so and links to the right one.
+      if (error.code === "INVALID_ORIGIN") return router.replace("/login?notice=other_address");
       return setError("Please check your email address.");
     }
     setSent(true);
