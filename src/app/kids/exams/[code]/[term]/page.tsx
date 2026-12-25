@@ -123,6 +123,7 @@ async function Start({ params }: Props) {
                 </p>
               )}
               {paper.schoolMarks > paper.marks && <p>{x.shorter(paper.schoolMarks)}</p>}
+              <p>{x.onlyPractice}</p>
               <p>{x.notTheRealOne}</p>
             </section>
             <ul className="flex w-full list-disc flex-col gap-1 pl-6 text-left text-lg font-bold">

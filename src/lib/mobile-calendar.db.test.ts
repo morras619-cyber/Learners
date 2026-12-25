@@ -234,7 +234,15 @@ describe("the phone's Exam Centre", () => {
     const after = await json(examsRoute(get(kid.token)));
     expect(after).toMatchObject({ carryOn: [], done: [{ testId }] });
     // No mark in the list.
-    expect(Object.keys(after.done[0]).sort()).toEqual(["day", "subjectName", "testId", "title"]);
+    expect(Object.keys(after.done[0]).sort()).toEqual([
+      "day",
+      "examTerm",
+      "subjectName",
+      "testId",
+      "title",
+    ]);
+    // Not a practice exam.
+    expect(after.done[0].examTerm).toBeNull();
     const again = await startRoute(post(kid.token, { againTestId: testId }));
     expect(again.status).toBe(201);
     expect((await again.json()).testId).not.toBe(testId);
@@ -369,7 +377,28 @@ describe("the practice exam on the phone (LE4.02)", () => {
     expect(said.paper.lines).toContain(
       "Your school's exam can be different. Ask your teacher what it is about.",
     );
+    expect(said.paper.lines).toContain(
+      "This is only practice. It does not tell you what will be in your school's exam.",
+    );
     expect(said.paper.lines).toContain("Not every topic is in this paper.");
+    // Nothing else is sent: no question and no answer.
+    expect(Object.keys(said).sort()).toEqual([
+      "carryOn",
+      "covers",
+      "paper",
+      "showsDraft",
+      "subjectCode",
+      "term",
+      "title",
+      "version",
+    ]);
+    expect(Object.keys(said.paper).sort()).toEqual([
+      "lines",
+      "marks",
+      "minutes",
+      "questions",
+      "sections",
+    ]);
     expect(said).toMatchObject({ showsDraft: true, carryOn: null });
     expect(await db.practiceTest.count()).toBe(0);
   });
@@ -406,6 +435,7 @@ describe("the practice exam on the phone (LE4.02)", () => {
         expect((await json(exam(kid, "MATH", "4"))).carryOn).toMatchObject({ testId, answered: 1 });
         const centre = await json(examsRoute(get(kid.token)));
         expect(centre.carryOn[0].title).toBe("End-of-year practice exam");
+        expect(centre.carryOn[0].examTerm).toBe(4);
       }
       const answer = await scriptedTestAnswer(db, testId, i, true);
       await submitTestAnswer(db, kid.id, { testId, index: i, answer });
@@ -414,6 +444,8 @@ describe("the practice exam on the phone (LE4.02)", () => {
       exam: { term: 4, title: "End-of-year practice exam" },
       previous: null,
     });
+    const { done } = await json(examsRoute(get(kid.token)));
+    expect(done).toMatchObject([{ testId, title: "End-of-year practice exam", examTerm: 4 }]);
     const again = await startRoute(post(kid.token, { againTestId: testId }));
     expect(again.status).toBe(201);
     const next = (await again.json()).testId;
@@ -422,7 +454,24 @@ describe("the practice exam on the phone (LE4.02)", () => {
     // Not another child's.
     const other = await phoneChild();
     expect(await test(other, next).view()).toEqual({ error: "not_found" });
+    expect((await json(exam(other, "MATH", "4"))).carryOn).toBeNull();
     expect((await startRoute(post(other.token, { againTestId: testId }))).status).toBe(404);
+  });
+
+  it("says it all in Afrikaans to a child who uses Afrikaans", async () => {
+    const kid = await phoneChild();
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { language: "af" } });
+    const subject = await json(subjectRoute(get(kid.token), code("MATH")));
+    expect(subject.exams[1]).toEqual({
+      term: 4,
+      title: "Jaareinde-oefeneksamen",
+      line: "Vrae uit die hele jaar se werk",
+    });
+    const said = await json(exam(kid, "MATH", "4"));
+    expect(said.title).toBe("Jaareinde-oefeneksamen");
+    expect(said.paper.lines).toContain(
+      "Dit is net oefening. Dit sê nie vir jou wat in jou skool se eksamen gaan wees nie.",
+    );
   });
 
   it("an ordinary practice test has none of the new fields", async () => {

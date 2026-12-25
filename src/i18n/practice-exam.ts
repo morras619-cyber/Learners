@@ -24,6 +24,8 @@ const en = {
   marks: (n: number) => (n === 1 ? "1 mark" : `${n} marks`),
   minutes: (n: number) => `About ${n} minutes`,
   shorter: (of: number) => `The pattern we follow has ${of} marks. This one is shorter.`,
+  /** Honest about what it is not: never the school's paper, never a prediction. */
+  onlyPractice: "This is only practice. It does not tell you what will be in your school's exam.",
   notTheRealOne: "Your school's exam can be different. Ask your teacher what it is about.",
   takeYourTime: "Take your time. The clock never stops you.",
   saved: "Every answer is saved. You can stop and come back.",
@@ -45,6 +47,10 @@ const en = {
   none: "This practice exam is not here now. You can still choose topics.",
   chooseTopics: "Choose topics",
   another: "Another practice exam",
+  /** The phone's Exam Centre: a subject, or a grade (1 to 3), with no practice exam. */
+  noneForSubject: "There is no practice exam for this subject now. You can still choose topics.",
+  noneForGrade:
+    "There are no practice exams for your grade. You can practise your subjects in the Practice Centre.",
   parent: {
     about: "This practice exam",
     shorter: (marks: number, of: number) =>
@@ -88,6 +94,8 @@ const af: PracticeExamMessages = {
   marks: (n) => (n === 1 ? "1 punt" : `${n} punte`),
   minutes: (n) => `Omtrent ${n} minute`,
   shorter: (of) => `Die patroon wat ons volg, het ${of} punte. Hierdie een is korter.`,
+  onlyPractice:
+    "Dit is net oefening. Dit sê nie vir jou wat in jou skool se eksamen gaan wees nie.",
   notTheRealOne: "Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
   takeYourTime: "Vat jou tyd. Die horlosie keer jou nooit nie.",
   saved: "Elke antwoord word gestoor. Jy kan ophou en later terugkom.",
@@ -109,6 +117,10 @@ const af: PracticeExamMessages = {
   none: "Hierdie oefeneksamen is nie nou hier nie. Jy kan steeds onderwerpe kies.",
   chooseTopics: "Kies onderwerpe",
   another: "Nog ’n oefeneksamen",
+  noneForSubject:
+    "Daar is nie nou ’n oefeneksamen vir hierdie vak nie. Jy kan steeds onderwerpe kies.",
+  noneForGrade:
+    "Daar is geen oefeneksamens vir jou graad nie. Jy kan jou vakke in die Oefensentrum oefen.",
   parent: {
     about: "Hierdie oefeneksamen",
     shorter: (marks, of) =>

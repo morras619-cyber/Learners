@@ -196,6 +196,7 @@ export async function mobileExams(request: Request) {
     carryOn: data.carryOn.map((t) => ({
       testId: t.id,
       title: titleOf(t),
+      examTerm: t.examTerm,
       subjectName: subjectName(t.subjectCode),
       answered: t.answered,
       total: t.total,
@@ -204,6 +205,7 @@ export async function mobileExams(request: Request) {
     done: data.done.map((t) => ({
       testId: t.id,
       title: titleOf(t),
+      examTerm: t.examTerm,
       subjectName: subjectName(t.subjectCode),
       day: t.day,
     })),
@@ -295,6 +297,7 @@ export async function mobileExamStart(request: Request, ctx: ExamCtx) {
           ? [`${messagesFor(learner.language).test.onPaper} ${paper.onPaper.join("; ")}.`]
           : []),
         ...(paper.schoolMarks > paper.marks ? [x.shorter(paper.schoolMarks)] : []),
+        x.onlyPractice,
         x.notTheRealOne,
         x.takeYourTime,
         x.saved,
