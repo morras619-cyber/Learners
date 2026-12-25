@@ -87,7 +87,7 @@ const af: HomeworkMessages = {
     empty: "Tik eers jou som.",
     not_maths: "Ek kan net ’n som lees, soos 24 + 13. Kyk weer daarna.",
     answer_typed: "Los die antwoord uit. Tik net die som.",
-    one_step_only: "Ek kan met een stap op ’n slag help. Watter stap kom eerste? Tik daardie een.",
+    one_step_only: "Ek kan met één stap op ’n slag help. Watter stap kom eerste? Tik daardie een.",
     slash: "Is dit ’n breuk of ’n deelsom? Gebruik ÷ om te deel, of tik die hele breuksom.",
     comma:
       "Ek weet nie of daardie komma vir duisende of ’n desimaal is nie. Gebruik ’n spasie vir duisende.",

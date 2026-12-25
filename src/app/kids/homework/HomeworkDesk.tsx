@@ -399,8 +399,8 @@ export function HomeworkDesk({
               )}
               <div className="grid grid-cols-2 gap-2">
                 {field(0, h.answer)}
-                {/* From Grade 4 sharing may leave something over (as with typed sums). */}
-                {chosen === "÷" && grade >= 4 && field(1, h.leftOver)}
+                {/* Sharing may leave something over: the box is there for every sharing sum. */}
+                {chosen === "÷" && field(1, h.leftOver)}
               </div>
             </>
           ) : read.answer === "integer" ? (

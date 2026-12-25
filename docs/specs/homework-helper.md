@@ -37,7 +37,7 @@ Each kind is offered from the first grade whose own question links already teach
 (`data/curriculum/gradeN_maths_question_templates.json`; a test compares every number). Four kinds
 start earlier, because CAPS Foundation Phase Mathematics (2011) has them earlier: the missing number
 with −, × and ÷ (p.22: □ with + and − from Grade 1, × from 2, ÷ from 3) and "How many more?" (p.105,
-Grade 1). In Grades 1 to 3 the numbers and tables stay inside the grade's own. Anything else gets an honest message: a later grade, too big, too many steps, a part missing, or "I can't help with
+Grade 1). In Grades 1 to 3 the numbers and tables stay inside the grade's own. Grade 3 multiplies by and shares by 2, 3, 4, 5 and 10 up to 100 (p.22), and its sharing word sums may leave something over (p.79). Anything else gets an honest message: a later grade, too big, too many steps, a part missing, or "I can't help with
 this kind of sum yet". Every answer is worked out exactly by code; a sum whose answer has more than
 9 digits is refused at the start.
 

@@ -13,7 +13,7 @@ import { decimal, power, shortDecimal, signed } from "@/practice/maths/kit";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { explain, type Step } from "@/practice/tutor";
 import type { TutorLine } from "@/practice/template-kit";
-import { FAMILIES, storySum, support, YOUNG_LIMIT, type Family } from "./families";
+import { FAMILIES, storySum, storySupport, support, YOUNG_LIMIT, type Family } from "./families";
 import { solve, startHint, workedExample, type AnswerKind, type Exact } from "./help";
 import {
   isMore,
@@ -320,6 +320,11 @@ function make(s: Exclude<More, { kind: "story" }>, grade: number, rng: Rng, late
 
 const same = (a: Exact, b: Exact) => JSON.stringify(a) === JSON.stringify(b);
 const plain = (s: More) => showMore(s, "en").replace(/[\s\u00a0]/g, "");
+/** Two pairs to compare with the same two values, whichever comes first: 1/2, 1/4 and 1/4, 2/4. */
+const samePair = (x: Of<"compare">, y: Of<"compare">) => {
+  const eq = (a: Amount, b: Amount) => signBetween(a, b) === "=";
+  return (eq(x.a, y.a) && eq(x.b, y.b)) || (eq(x.a, y.b) && eq(x.b, y.a));
+};
 
 /** Other numbers for the same kind, in the grade's range, and never with the child's own answer. */
 function otherNumbers(
@@ -331,6 +336,7 @@ function otherNumbers(
   for (let i = 0; i < 6000; i++) {
     const s = make(own, grade, rng, i > 3000) as More | null;
     if (!s || plain(s) === plain(own)) continue;
+    if (s.kind === "compare" && own.kind === "compare" && samePair(s, own)) continue;
     const ok = support(s, grade);
     if (!ok.ok || ok.family !== family) continue;
     // The child may do these numbers next (freshSum), so they must be numbers we can read.
@@ -616,7 +622,7 @@ function storyExample(
 ): { prompt: string; steps: Step[]; sum: More } {
   const k = homeworkKindsFor(languageOf(m));
   const inner = storySum(s);
-  const fits = support(inner, grade);
+  const fits = storySupport(s, grade);
   if (!fits.ok) throw new Error("homework: no example for this story");
   for (let i = 0; ; i++) {
     const ex = workedExample(inner, fits.family, grade, rng, m);
@@ -630,7 +636,7 @@ function storyExample(
     const things = pick(rng, m.mq.storyThings);
     const [x, y] = [f(a), f(b)];
     const { sign, find } = STORY[s.story];
-    const left = sign === "÷" && grade >= 4 ? ` ${k.anyLeft}` : "";
+    const left = sign === "÷" ? ` ${k.anyLeft}` : "";
     const prompt = {
       join: () => m.mq.storyAdd(who, x, y, things),
       take: () => m.mq.storySub(who, x, y, things),
