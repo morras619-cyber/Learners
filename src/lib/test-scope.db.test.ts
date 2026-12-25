@@ -8,6 +8,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 const state = vi.hoisted(() => ({ db: undefined as unknown, parentId: "" }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };

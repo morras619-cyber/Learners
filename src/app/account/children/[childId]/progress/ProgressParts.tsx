@@ -168,14 +168,26 @@ export function Item({
   );
 }
 
-function Message({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Message({
+  id,
+  title,
+  children,
+  idPrefix = "",
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+  /** Where one page has the message more than once (one for each child). */
+  idPrefix?: string;
+}) {
+  const headingId = `${idPrefix}msg-${id}`;
   return (
     <section
-      aria-labelledby={`msg-${id}`}
+      aria-labelledby={headingId}
       data-testid={`msg-${id}`}
       className="rounded-lg border-2 border-zinc-300 p-3"
     >
-      <h3 id={`msg-${id}`} className="text-lg font-bold">
+      <h3 id={headingId} className="text-lg font-bold">
         {title}
       </h3>
       {children}
@@ -222,7 +234,7 @@ export function WhatNext({ p }: { p: ParentProgress }) {
   );
 }
 
-export function WhatYouCanDo({ p }: { p: ParentProgress }) {
+export function WhatYouCanDo({ p, idPrefix }: { p: ParentProgress; idPrefix?: string }) {
   const w = progressWords(p.language);
   const base = `/account/children/${p.child.id}`;
   const you = "title" in p.youCan ? { ...p.youCan, title: displayTitle(p.youCan.title) } : p.youCan;
@@ -233,7 +245,7 @@ export function WhatYouCanDo({ p }: { p: ParentProgress }) {
         ? { href: `${base}/tests`, text: w.you.checkLink }
         : null;
   return (
-    <Message id="you" title={w.youTitle}>
+    <Message id="you" idPrefix={idPrefix} title={w.youTitle}>
       <p className="text-base">{youText(you, p.child.nickname, w)}</p>
       {link && (
         <Link

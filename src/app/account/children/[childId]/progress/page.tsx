@@ -5,19 +5,20 @@ import { Page } from "@/components/ui";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { readFilter } from "@/dashboard/progress-filter";
 import { getDb } from "@/db/client";
-import { htmlLang, toLanguage } from "@/i18n/languages";
+import { htmlLang } from "@/i18n/languages";
 import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { ProgressView } from "./ProgressView";
 import { progressWords } from "./progress-words";
 
 type Props = PageProps<"/account/children/[childId]/progress">;
 
-/** `?lang=af` shows the page in Afrikaans, as on "What Wraggies knows" (OQ346). Not stored. */
+/** `?lang=af` shows the page in Afrikaans, as on "What Wraggies knows" (OQ346); else the kept choice. */
 const languageOf = async (searchParams: Props["searchParams"]) =>
-  toLanguage((await searchParams).lang);
+  parentLanguage((await searchParams).lang);
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   return { title: `${progressWords(await languageOf(searchParams)).title} - Wraggies` };

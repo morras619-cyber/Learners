@@ -1,0 +1,239 @@
+/**
+ * LE8.25, with a real database and made-up families: the parent's own pages in the language the
+ * parent chose, remembered in one cookie. With INTELLIGENT_HOME off the cookie changes nothing.
+ */
+import type { ReactElement, ReactNode } from "react";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({
+  db: undefined as unknown,
+  parentId: "",
+  cookies: new Map<string, string>(),
+  set: [] as { name: string; value: string; httpOnly?: boolean; path?: string }[],
+}));
+vi.mock("server-only", () => ({}));
+vi.mock("@/db/client", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/db/client")>();
+  return { ...real, getDb: () => state.db };
+});
+vi.mock("@/lib/session", () => ({
+  requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
+}));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (name: string) =>
+      state.cookies.has(name) ? { name, value: state.cookies.get(name)! } : undefined,
+    set: (name: string, value: string, o: object) => state.set.push({ name, value, ...o }),
+  }),
+}));
+
+import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import { learnerOptions } from "@/curriculum/browse";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { parentWords } from "@/i18n/parent";
+import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { addDays, createEvent, eventFormChoices, todayInSA } from "@/lib/calendar";
+import { setClassTopic } from "@/lib/class-topics";
+import { resetConfigForTests } from "@/lib/config";
+import { getChild } from "@/lib/learners";
+import { PARENT_LANGUAGE_COOKIE, parentLanguage, parentPageOr } from "@/lib/parent-language";
+import AddEventPage from "./calendar/add/[childId]/page";
+import EditEventPage from "./calendar/event/[eventId]/page";
+import ReadyPage from "./calendar/event/[eventId]/ready/page";
+import CalendarPage from "./calendar/page";
+import StudyPlanPage from "./calendar/plan/[childId]/page";
+import ClassPage from "./children/[childId]/class/page";
+import { englishIn, partsOf, textsOf } from "./children/[childId]/learning/bilingual-check";
+import ChildPage from "./children/[childId]/page";
+import ProgressPage from "./children/[childId]/progress/page";
+import TestsPage from "./children/[childId]/tests/page";
+import { setParentLanguageAction } from "./language-action";
+import NotificationsPage from "./notifications/page";
+import AccountPage from "./page";
+
+const db = testDb();
+state.db = db;
+function switchTo(on: boolean, language?: "en" | "af") {
+  vi.stubEnv("INTELLIGENT_HOME", String(on));
+  vi.stubEnv("TEACHING_ENGINE", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", "true");
+  resetConfigForTests();
+  state.cookies.clear();
+  if (language) state.cookies.set(PARENT_LANGUAGE_COOKIE, language);
+}
+
+let f: { parentId: string; childId: string };
+let eventId = "";
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+  switchTo(true);
+  f = await makeFamily(db, "taal@example.test", "Neo");
+  state.parentId = f.parentId;
+  const { subjects } = await eventFormChoices(db, f.parentId, f.childId, true);
+  const maths = subjects.find((s) => s.code === "MATH")!;
+  const topics = maths.terms.flatMap((t) => t.topics).slice(0, 2);
+  await setClassTopic(
+    db,
+    f.childId,
+    topics[0].id,
+    learnerOptions(await getChild(db, f.parentId, f.childId), true),
+  );
+  await createEvent(
+    db,
+    f.parentId,
+    f.childId,
+    {
+      kind: "test",
+      title: "Toets A",
+      date: addDays(todayInSA(), 5),
+      subjectCode: "MATH",
+      topicIds: topics.map((t) => t.id),
+      reminderDaysBefore: 7,
+    },
+    { allowDraftContent: true },
+  );
+  eventId = (await db.calendarEvent.findFirstOrThrow({ where: { learnerProfileId: f.childId } }))
+    .id;
+}, 600_000);
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+/** The part of a page that waits for the request (the first child of <Page>). */
+const inside = (page: ReactNode) => {
+  const c = (page as ReactElement<{ children: ReactNode }>).props.children;
+  return renderPage(Array.isArray(c) ? c[0] : c);
+};
+const props = (extra: Record<string, string> = {}) =>
+  ({
+    params: Promise.resolve({ childId: f.childId, eventId }),
+    searchParams: Promise.resolve(extra),
+  }) as never;
+const PAGES: Record<string, () => Promise<string>> = {
+  home: () => inside(AccountPage(props())),
+  child: () => inside(ChildPage(props())),
+  calendar: () => inside(CalendarPage(props())),
+  add: () => inside(AddEventPage(props())),
+  edit: () => inside(EditEventPage(props())),
+  ready: () => inside(ReadyPage(props())),
+  plan: () => inside(StudyPlanPage(props())),
+  tests: () => inside(TestsPage(props())),
+  class: () => inside(ClassPage(props())),
+  notifications: () => inside(NotificationsPage(props())),
+  progress: () => renderPage(ProgressPage(props())),
+};
+/** The page without what stays English on purpose: consent, privacy and the national patterns. */
+const own = (html: string) => {
+  const parts = html.split(
+    /(<div lang="en-ZA"[^]*?<\/section><\/div>|<span lang="en-ZA">.*?<\/span>)/,
+  );
+  return parts.filter((_, i) => i % 2 === 0).join("");
+};
+
+describe("The parent's own pages in the parent's language", () => {
+  it.each(Object.keys(PAGES))("%s: English by default, all in Afrikaans once chosen", async (p) => {
+    switchTo(true);
+    const en = await PAGES[p]();
+    switchTo(true, "af");
+    const af = await PAGES[p]();
+    expect(af).toContain('lang="af-ZA"');
+    // The same page: the same marked parts, links and fields, in the other language.
+    expect(partsOf(af)).toEqual(partsOf(en));
+    const fields = (h: string) => [...h.matchAll(/ name="(\w+)"/g)].map((m) => m[1]);
+    expect(fields(af)).toEqual(fields(en));
+    // Not this page's own text: the curriculum's names (some have no Afrikaans name, and language
+    // subjects keep their own), "Sport" (the same word) and the phone's own English button.
+    const names = [
+      ...(await db.topic.findMany({ select: { title: true } })).map((t) => t.title),
+      ...(await db.subject.findMany({ select: { name: true } })).map((x) => x.name),
+      "Add to Home Screen",
+    ];
+    const leaks = englishIn(own(af), own(en), [
+      "Neo",
+      "Toets A",
+      "p@example.test",
+      "Afrikaans",
+      "Sport",
+    ]);
+    expect(
+      leaks.filter((x) => !names.some((n) => x.includes(n)) && /[a-z]/i.test(x)).join("\n"),
+    ).toBe("");
+  });
+
+  it.each(Object.keys(PAGES).filter((p) => p !== "progress"))(
+    "%s: with the switch off the cookie changes nothing",
+    async (p) => {
+      switchTo(false);
+      const before = await PAGES[p]();
+      switchTo(false, "af");
+      expect(await PAGES[p]()).toBe(before);
+      expect(before).not.toContain('data-testid="page-language"');
+      expect(before).not.toContain("af-ZA");
+    },
+  );
+
+  it("consent, privacy and deletion stay English, are read out so, and say why", async () => {
+    switchTo(true, "af");
+    const home = await PAGES.home();
+    const note = parentWords("af").englishOnly!;
+    expect(textsOf(home)).toContain(note);
+    expect(home).toMatch(/<div lang="en-ZA"[^]*What you agreed to/);
+    expect(textsOf(await PAGES.child())).toContain(note);
+    switchTo(true);
+    expect(textsOf(await PAGES.home())).not.toContain(note);
+  });
+});
+
+describe("Keeping the choice", () => {
+  const choose = (language: string, back: string) => {
+    const form = new FormData();
+    form.set("language", language);
+    form.set("back", back);
+    return setParentLanguageAction(form).catch((e: { digest?: string }) => e.digest);
+  };
+
+  it("one cookie with 'en' or 'af', and back to the same page", async () => {
+    switchTo(true);
+    state.set = [];
+    expect(await choose("af", "/account/calendar?weeks=12&lang=en")).toContain(
+      ";/account/calendar?weeks=12;",
+    );
+    expect(await choose("<script>", "/account")).toContain(";/account;");
+    expect(state.set.map((c) => [c.name, c.value, c.httpOnly])).toEqual([
+      [PARENT_LANGUAGE_COOKIE, "af", true],
+      [PARENT_LANGUAGE_COOKIE, "en", true],
+    ]);
+  });
+
+  it("never leads away from the parent's own pages", () => {
+    for (const bad of [
+      "https://evil.example/account",
+      "//evil.example",
+      "/account/../kids",
+      "/accounts",
+      "/account\\evil",
+      "/kids",
+      "",
+      null,
+    ])
+      expect(parentPageOr(bad)).toBe("/account");
+    expect(parentPageOr("/account/children/x/progress?subject=MATH&lang=af")).toBe(
+      "/account/children/x/progress?subject=MATH",
+    );
+  });
+
+  it("a page's own ?lang wins; a strange cookie is English; switched off, only ?lang works", async () => {
+    switchTo(true, "af");
+    expect(await parentLanguage()).toBe("af");
+    expect(await parentLanguage("en")).toBe("en");
+    state.cookies.set(PARENT_LANGUAGE_COOKIE, "xx");
+    expect(await parentLanguage()).toBe("en");
+    switchTo(false, "af");
+    expect(await parentLanguage()).toBe("en");
+    expect(await parentLanguage("af")).toBe("af");
+  });
+});

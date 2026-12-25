@@ -10,6 +10,7 @@
  */
 import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
+import { namesForParent } from "@/curriculum/browse";
 import { getChild } from "@/lib/learners";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
 
@@ -114,7 +115,13 @@ export async function familyOverview(db: Db, parentId: string, now?: Date) {
 }
 
 /** One child's progress page. Throws ChildNotFoundError unless it is this parent's child. */
-export async function childProgress(db: Db, parentId: string, childId: string) {
+export async function childProgress(
+  db: Db,
+  parentId: string,
+  childId: string,
+  /** Names in the parent's language: used for "recent activity" (LE8.25). */
+  opts: { language?: "en" | "af"; allowDraftContent: boolean } = { allowDraftContent: false },
+) {
   const child = await getChild(db, parentId, childId);
 
   const [mastery, sessions] = await Promise.all([
@@ -154,7 +161,14 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
         completedAt: true,
         questionCount: true,
         correctCount: true,
-        topic: { select: { title: true, status: true, subject: { select: { name: true } } } },
+        topic: {
+          select: {
+            id: true,
+            title: true,
+            status: true,
+            subject: { select: { code: true, name: true } },
+          },
+        },
       },
     }),
   ]);
@@ -226,13 +240,18 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
       sessions: m.sessionsCount,
     }));
 
+  const names = await namesForParent(
+    db,
+    sessions.map((s) => s.topic.id),
+    opts,
+  );
   const recent = sessions.map((s) => ({
     id: s.id,
     at: s.startedAt,
     kind: s.kind,
     activity: s.activity,
-    topicTitle: s.topic.title,
-    subject: s.topic.subject.name,
+    topicTitle: names.topics.get(s.topic.id) ?? s.topic.title,
+    subject: names.subjects.get(s.topic.subject.code) ?? s.topic.subject.name,
     finished: s.completedAt !== null,
     answered: s.questionCount,
     correct: s.correctCount,

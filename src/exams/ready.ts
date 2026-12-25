@@ -9,6 +9,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { addDays, dateToDay } from "@/lib/calendar";
 import { getChild, listChildren } from "@/lib/learners";
+import type { Language } from "@/i18n/languages";
 import { planFor } from "@/lib/study";
 import { helpTonight, helpTopic } from "./help-tonight";
 import { ownProgress, repeatedInTests } from "./own-work";
@@ -136,7 +137,13 @@ const withBrain = (r: Readiness, held: boolean): Readiness =>
 export type ReadyCard = Awaited<ReturnType<typeof cardsFromPlan>>[number];
 
 /** The cards for some of a child's tests, from the child's study plan. */
-async function cardsFromPlan(db: Db, child: Child, data: PlanData, eventIds: string[]) {
+async function cardsFromPlan(
+  db: Db,
+  child: Child,
+  data: PlanData,
+  eventIds: string[],
+  language?: Language,
+) {
   const tests = data.tests.filter((t) => eventIds.includes(t.eventId));
   const topicIds = [...new Set(tests.flatMap((t) => t.topics.map((x) => x.id)))];
   const [mastery, practice] = await Promise.all([
@@ -182,7 +189,14 @@ async function cardsFromPlan(db: Db, child: Child, data: PlanData, eventIds: str
       subjectName: t.subject.name,
       child: { id: child.id, nickname: child.nickname },
       topics,
-      sentence: planSentence({ today: data.today, testDay: t.day, topics, sessions, rehearsal }),
+      sentence: planSentence({
+        today: data.today,
+        testDay: t.day,
+        topics,
+        sessions,
+        rehearsal,
+        language,
+      }),
       shortOfDays: t.day > data.today && shortOfDays(topics, sessions),
       rehearsal,
       check: marks?.check ?? null,
@@ -197,7 +211,7 @@ export async function readyForTest(
   db: Db,
   parentId: string,
   eventId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: { allowDraftContent: boolean; now?: Date; language?: Language },
 ) {
   if (!z.uuid().safeParse(eventId).success) throw new ReadyNotFoundError();
   const event = await db.calendarEvent.findFirst({
@@ -211,7 +225,7 @@ export async function readyForTest(
   if (!event) throw new ReadyNotFoundError();
   const child = await getChild(db, parentId, event.learnerProfileId);
   const data = await planFor(db, child, { ...opts, forParent: true });
-  const [card] = await cardsFromPlan(db, child, data, [event.id]);
+  const [card] = await cardsFromPlan(db, child, data, [event.id], opts.language);
   // "Help tonight" (Stage 47c): for the topic needing most work, or the next one planned.
   const nextPlanned =
     data.plan.find((d) => d.test.eventId === event.id && d.day >= data.today && d.kind === "study")
@@ -236,7 +250,7 @@ export async function readyForTest(
 export async function upcomingReady(
   db: Db,
   parentId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: { allowDraftContent: boolean; now?: Date; language?: Language },
 ) {
   const children = await listChildren(db, parentId);
   const cards: ReadyCard[] = [];
@@ -247,7 +261,7 @@ export async function upcomingReady(
     const ids = data.tests.filter((t) => t.day <= until).map((t) => t.eventId);
     if (ids.length === 0) continue;
     showsDraft ||= data.showsDraft;
-    cards.push(...(await cardsFromPlan(db, child, data, ids)));
+    cards.push(...(await cardsFromPlan(db, child, data, ids, opts.language)));
   }
   cards.sort((a, b) => a.day.localeCompare(b.day) || a.title.localeCompare(b.title));
   return { cards, showsDraft };

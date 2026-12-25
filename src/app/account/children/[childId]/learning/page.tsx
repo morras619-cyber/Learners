@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Page } from "@/components/ui";
 import { getDb } from "@/db/client";
-import { htmlLang, toLanguage } from "@/i18n/languages";
+import { htmlLang } from "@/i18n/languages";
 import { previewDayShiftOn } from "@/learning/engine/preview-day";
 import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { parentPretendDayPassedAction } from "./actions";
 import { learningPageData } from "./learning-data";
@@ -16,9 +17,9 @@ import { pageWords } from "./page-words";
 
 type Props = PageProps<"/account/children/[childId]/learning">;
 
-/** OQ346: `?lang=af` shows the page in Afrikaans; anything else is English. Nothing is stored. */
+/** OQ346: `?lang=af` shows the page in Afrikaans; otherwise the parent's kept choice. */
 const languageOf = async (searchParams: Props["searchParams"]) =>
-  toLanguage((await searchParams).lang);
+  parentLanguage((await searchParams).lang);
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   return { title: `${pageWords(await languageOf(searchParams)).title} - Wraggies` };

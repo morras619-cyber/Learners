@@ -225,7 +225,7 @@ const AF: ProgressWords = {
     askedLink: "Sien hoe u kan help",
     check: (n, count) =>
       `Net u kan ${s(count, "geskrewe antwoord", "geskrewe antwoorde")} van ${n} nagaan.`,
-    checkLink: "Gaan die antwoorde na (nog net in Engels)",
+    checkLink: "Gaan die antwoorde na",
     together: (n, x) =>
       `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}. 'n Paar minute is genoeg. U hoef nie.`,
     chat: (n) => `As u wil, vra ${n} om u te vertel van iets nuuts wat hulle geleer het.`,

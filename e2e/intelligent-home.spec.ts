@@ -553,8 +553,8 @@ test.describe("switch on", () => {
 
     await logIn(page, email);
     await page.getByRole("link", { name: /Lindi/ }).first().click();
-    await page.getByRole("button", { name: "Turn daily missions off" }).click();
-    await expect(page.getByRole("button", { name: "Turn daily missions on" })).toBeVisible();
+    await page.getByRole("button", { name: "Turn suggestions off" }).click();
+    await expect(page.getByRole("button", { name: "Turn suggestions on" })).toBeVisible();
 
     // The child is still signed in on this device.
     await page.goto("/kids/home");
@@ -848,10 +848,22 @@ test.describe("switch on", () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(0);
-    await page.getByTestId("page-language").getByRole("link", { name: "Afrikaans" }).click();
+    // LE8.25: a button, because the choice is kept for all the parent's pages.
+    await page.getByRole("button", { name: "Afrikaans" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Hoe dit gaan" })).toBeVisible();
     await page.getByRole("link", { name: "Sien die week" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Een week" })).toBeVisible();
+    await page.goto("/account");
+    await expect(page.getByRole("heading", { level: 1, name: "U rekening" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "U kinders" })).toBeVisible();
+    await page.goto("/account/calendar");
+    await expect(page.getByRole("heading", { level: 1, name: "Kalender" })).toBeVisible();
+    await page.getByRole("link", { name: "Voeg by vir Lindi" }).click();
+    await expect(page.getByLabel("Wat is dit?")).toBeVisible();
+    // And back to English, on the page the parent is on.
+    await page.goto("/account");
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Your account" })).toBeVisible();
   });
 
   test("My Calendar opens the child's calendar", async ({ page }) => {

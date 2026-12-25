@@ -2,26 +2,29 @@
 
 import { useActionState } from "react";
 import { Alert, Button } from "@/components/ui";
+import type { Language } from "@/i18n/languages";
+import { inWords, parentWords } from "@/i18n/parent";
 import type { StudyTimesState } from "./actions";
-
-const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 export function StudyTimesForm({
   action,
   initial,
+  language = "en",
 }: {
   action: (prev: StudyTimesState, form: FormData) => Promise<StudyTimesState>;
   initial: { weekdays: number[]; minutes: number; busyDaysOff: boolean };
+  language?: Language;
 }) {
+  const t = parentWords(language).plan;
   const [state, formAction, pending] = useActionState(action, undefined);
   return (
     // Drawn again after saving, so the boxes show what is stored.
     <form action={formAction} className="flex flex-col gap-3" key={JSON.stringify(state ?? null)}>
-      {state?.saved && <Alert kind="info">Study times saved. The plan has been updated.</Alert>}
-      {state?.error && <Alert kind="error">{state.error}</Alert>}
+      {state?.saved && <Alert kind="info">{t.saved}</Alert>}
+      {state?.error && <Alert kind="error">{inWords(state.error, language)}</Alert>}
       <fieldset className="flex flex-col">
-        <legend className="text-base font-semibold">Days your child can usually study</legend>
-        {DAYS.map((name, i) => (
+        <legend className="text-base font-semibold">{t.whichDays}</legend>
+        {t.days.map((name, i) => (
           <label key={name} className="flex min-h-12 items-center gap-3 text-base">
             <input
               type="checkbox"
@@ -36,7 +39,7 @@ export function StudyTimesForm({
       </fieldset>
       <div className="flex flex-col gap-1">
         <label htmlFor="study-minutes" className="text-base font-semibold">
-          How long each session
+          {t.howLong}
         </label>
         <select
           id="study-minutes"
@@ -46,7 +49,7 @@ export function StudyTimesForm({
         >
           {[10, 15, 20, 25].map((m) => (
             <option key={m} value={m}>
-              About {m} minutes
+              {t.minutes(m)}
             </option>
           ))}
         </select>
@@ -58,10 +61,10 @@ export function StudyTimesForm({
           defaultChecked={initial.busyDaysOff}
           className="h-6 w-6"
         />
-        No studying on days with sport or other events
+        {t.busy}
       </label>
       <Button type="submit" disabled={pending}>
-        Save study times
+        {t.saveTimes}
       </Button>
     </form>
   );

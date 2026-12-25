@@ -10,6 +10,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 const state = vi.hoisted(() => ({ db: undefined as unknown, parentId: "", email: "" }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
@@ -457,7 +458,9 @@ describe("One subject and one period (LE8.37)", () => {
     const both = await open(f.childId, { subject: "MATH", period: "week", lang: "af" });
     expect(own(both.replace(/ van /g, " of "))).toBe(`${2 * parts} of ${5 * parts}`);
     expect(both).toContain(`href="${base}?subject=MATH&amp;period=month&amp;lang=af"`);
-    expect(both).toContain(`href="${base}?subject=MATH&amp;period=week"`); // English, same choice
+    // The other language, with the same choice (kept for every parent page: LE8.25).
+    expect(both).toContain(`name="back" value="${base}?subject=MATH&amp;period=week"`);
+    expect(both).toContain('name="language" value="en"');
     expect(words(both)).not.toMatch(FORBIDDEN);
     expect(
       englishIn(both, await open(f.childId, { subject: "MATH", period: "week" }), ["Neo"]),
@@ -539,6 +542,12 @@ describe("The switch", () => {
     const account = await renderToAccount();
     expect(account).toContain(`href="/account/children/${f.childId}/progress"`);
     expect(account).toContain('data-testid="group-picture"');
+    // LE8.05: one thing the parent can do, in the same words as on "How it is going".
+    const you = (html: string) =>
+      html.split('data-testid="msg-you"')[1]?.match(/<p[^>]*>(.*?)<\/p>/)?.[1];
+    expect(you(account)).toBeTruthy();
+    expect(you(account)).toBe(you(await renderPage(ProgressPage(props(f.childId)))));
+    expect(account.match(/data-testid="msg-you"/g)).toHaveLength(1);
     const child = await childPage(f.childId);
     expect(child).toContain(`href="/account/children/${f.childId}/week"`);
     expect(child).not.toContain("What do these labels mean?");
@@ -553,7 +562,9 @@ describe("The switch", () => {
       await expect(renderPage(page)).rejects.toMatchObject({
         digest: expect.stringContaining("404"),
       });
-    expect(await renderToAccount()).not.toContain("/progress");
+    const account = await renderToAccount();
+    expect(account).not.toContain("/progress");
+    expect(account).not.toContain('data-testid="msg-you"');
     const child = await childPage(f.childId);
     expect(child).toContain("What do these labels mean?");
     expect(child).not.toContain("/week");

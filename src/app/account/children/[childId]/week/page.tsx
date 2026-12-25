@@ -4,9 +4,10 @@ import { Suspense } from "react";
 import { Page } from "@/components/ui";
 import { parentWeek } from "@/dashboard/parent-week";
 import { getDb } from "@/db/client";
-import { htmlLang, toLanguage } from "@/i18n/languages";
+import { htmlLang } from "@/i18n/languages";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { progressWords } from "../progress/progress-words";
 import { WeekView } from "./WeekView";
@@ -14,7 +15,7 @@ import { WeekView } from "./WeekView";
 type Props = PageProps<"/account/children/[childId]/week">;
 
 const languageOf = async (searchParams: Props["searchParams"]) =>
-  toLanguage((await searchParams).lang);
+  parentLanguage((await searchParams).lang);
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   return { title: `${progressWords(await languageOf(searchParams)).weekTitle} - Wraggies` };

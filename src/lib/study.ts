@@ -120,14 +120,20 @@ export async function setStudyDay(
 // ─── The plan ───
 
 /** `dayKindOf`: holidays are not switched on yet (day-kind.ts); tests pass the verified dates. */
-export type PlanOpts = { allowDraftContent: boolean; now?: Date; dayKindOf?: DayKindOf };
+export type PlanOpts = {
+  allowDraftContent: boolean;
+  now?: Date;
+  dayKindOf?: DayKindOf;
+  /** For the parent's own view only: names in the parent's language (English when not given). */
+  language?: "en" | "af";
+};
 
-/** Worked out for one child, with English names (parent) or the child's language (child). */
+/** Worked out for one child, with names in the parent's language (parent) or the child's language (child). */
 export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forParent: boolean }) {
   const today = todayInSA(opts.now);
   const options = {
     ...learnerOptions(learner, opts.allowDraftContent),
-    ...(opts.forParent ? { language: undefined } : {}),
+    ...(opts.forParent ? { language: opts.language ?? "en" } : {}),
   };
   const availability = await availabilityFor(db, learner.id);
   const events = await db.calendarEvent.findMany({
