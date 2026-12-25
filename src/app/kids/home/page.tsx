@@ -181,7 +181,7 @@ async function ChildHome() {
             childProgressMessagesFor(learner.language).note,
             // Draft help: only where drafts may be shown (the page itself checks the same).
             getConfig().allowDraftContent ? homeworkMessagesFor(learner.language).note : null,
-            board.other,
+            board.mascot?.other,
           )}
           subjects={subjects.map((s) => ({
             code: s.code,

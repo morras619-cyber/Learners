@@ -71,7 +71,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
       { allowDraftContent: getConfig().allowDraftContent, inviter: inviterFor(learner) },
     );
     const h = homeMessagesFor(learner.language);
-    const other = invitation?.other ?? h.somethingElse;
+    const other = invitation?.mascot?.other ?? h.somethingElse;
     const buddy = buddyArt(learner.avatarKey);
     const grades = gradeGroup(learner.gradeNumber);
     // The term with the class topic, else the invited one, else the first.
@@ -108,9 +108,11 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
                   unoptimized
                 />
                 <div>
-                  {invitation.invited ? (
+                  {invitation.mascot ? (
                     <>
-                      <p className={sk.says}>{invitation.invited}</p>
+                      {invitation.mascot.greeting && (
+                        <p className={sk.says}>{invitation.mascot.greeting}</p>
+                      )}
                       <h2 id="invitation" className={sk.tapedLine}>
                         {invitation.title}
                       </h2>
@@ -213,7 +215,9 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
               // Grades 1-3: one term's notes at a time; the others open with a tap (LE1.08).
               return grades === "young" ? (
                 <details key={term.number} open={term === openTerm} className={sk.term}>
-                  <summary>{t.term(term.number)}</summary>
+                  <summary>
+                    <h2>{t.term(term.number)}</h2>
+                  </summary>
                   {topics}
                 </details>
               ) : (

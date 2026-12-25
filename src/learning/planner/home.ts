@@ -26,10 +26,9 @@ export type Board = {
   mission: string;
   action: string;
   target: string;
-  /** Only with the draft mascot library (`inviter`): the greeting by nickname... */
-  invited?: string;
-  /** ...and its own words for the equal other choice. */
-  other?: { short: string; name: string };
+  /** Only with the draft mascot library (`inviter`): `title` is then its curiosity hook. Its
+   *  greeting by nickname (not for Grades 1-3), and its words for the equal other choice. */
+  mascot?: { greeting?: string; other: { short: string; name: string } };
 };
 
 /** Where "Choose" and "I'd like to do something else" lead: the six destinations. */
@@ -73,8 +72,7 @@ export function boardFor(
         mission: w.purpose,
         action: w.action,
         target,
-        ...(w.greeting && { invited: w.greeting }),
-        other: w.other,
+        mascot: { greeting: w.greeting, other: w.other },
       };
     }
     const words = m.invitation[purpose];

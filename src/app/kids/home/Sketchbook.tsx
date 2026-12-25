@@ -38,8 +38,8 @@ export type SketchbookProps = {
   /** The planner's board: heading, line, button and where it goes. */
   title: string;
   mission: string;
-  /** The mascot speaking to the child by nickname: `title` is then its curiosity hook. */
-  invited?: string;
+  /** The mascot's own words: `title` is then its hook, after its greeting if it has one. */
+  mascot?: { greeting?: string };
   action: string;
   target: string;
   /** Opens the invited activity itself (#67 gap 11). Absent: the button follows `target`. */
@@ -163,9 +163,9 @@ export function Sketchbook(p: SketchbookProps) {
         </div>
 
         <div className={css.invite} data-board>
-          {p.invited ? (
+          {p.mascot ? (
             <>
-              <p className={css.says}>{p.invited}</p>
+              {p.mascot.greeting && <p className={css.says}>{p.mascot.greeting}</p>}
               <p className={css.line}>{p.title}</p>
               <p className={css.about}>{p.mission}</p>
             </>

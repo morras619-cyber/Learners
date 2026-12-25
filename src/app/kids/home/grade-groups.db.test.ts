@@ -69,8 +69,8 @@ afterEach(() => {
 afterAll(() => db.$disconnect());
 
 let made = 0;
-/** A child whose class is busy with the second maths topic that has questions. */
-async function child(gradeNumber: number, language: "en" | "af" = "en") {
+/** A child whose class is busy with the second maths topic that has questions, or `topicCode`. */
+async function child(gradeNumber: number, language: "en" | "af" = "en", topicCode?: string) {
   const parent = await db.user.create({
     data: { email: `grades-${++made}@example.test`, emailVerified: true },
   });
@@ -100,7 +100,11 @@ async function child(gradeNumber: number, language: "en" | "af" = "en") {
     },
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
   });
-  const inClass = topics[1] ?? topics[0];
+  const inClass = topicCode
+    ? await db.topic.findFirstOrThrow({
+        where: { code: topicCode, curriculumVersion: { isActive: true } },
+      })
+    : (topics[1] ?? topics[0]);
   expect(await setClassTopic(db, c.id, inClass.id, learnerOptions(learner, true))).toBe(true);
   return { childId: c.id, learner, topicId: inClass.id };
 }
@@ -128,6 +132,14 @@ const hooks = (grade: number, language: string) =>
   Object.values(invitationLibrary(language).words).flatMap((w) =>
     w[gradeGroup(grade)].map((x) => x.hook),
   );
+/** The words on the note without its buttons' own words. */
+const noteWords = (note: string) =>
+  note
+    .split("data-board-choices")[0]
+    .replace(/^[^>]*>/, "")
+    .replace(/<[^>]*>?/g, " ")
+    .split(/\s+/)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 const shown = (html: string, texts: string[]) => texts.filter((x) => html.includes(x));
 
 describe.each([
@@ -149,7 +161,11 @@ describe.each([
     expect(html.match(/ data-board=/g)).toHaveLength(1);
     const words = board(html);
     expect(shown(words, hooks(grade, language))).toHaveLength(1);
-    expect(words).toContain("Lindi, ");
+    // Grades 1 to 3: "Hi Lindi!" is already above, and the whole note is at most 12 words.
+    if (group === "young") {
+      expect(words).not.toContain("Lindi");
+      expect(noteWords(words)).toBeLessThanOrEqual(12);
+    } else expect(words).toContain("Lindi, ");
     expect(words).toContain(`>${invitationLibrary(language).other[group].short}<`);
     // Within a day the page says the same thing every time it opens.
     expect(board(await home())).toBe(words);
@@ -183,6 +199,8 @@ describe.each([
       expect(terms.length).toBeGreaterThan(1);
       expect(open).toHaveLength(1);
       expect(open[0]).toContain(`/kids/topics/${f.topicId}`);
+      // Each term is a heading too, as for the older children.
+      for (const x of terms) expect(x).toMatch(/<summary><h2>[^<]+<\/h2><\/summary>/);
     } else expect(terms).toHaveLength(0);
     const phone = await mobileSubject(db, f.learner, "MATH", true, state.deviceId);
     for (const x of [phone!.invitation!.title, phone!.invitation!.line]) expect(note).toContain(x);
@@ -190,26 +208,61 @@ describe.each([
   });
 });
 
-it("LE2-AC04: without leave to show drafts, the approved words stay and the look still fits", async () => {
-  const f = await child(6);
-  const topicId = await approveTopicOf(db, "FR6-ADDSUB");
-  await setClassTopic(db, f.childId, topicId, learnerOptions(f.learner, true));
-  switchTo(true, false);
-  const html = await home();
-  const words = board(html);
-  expect(html).toContain('data-grades="middle"');
-  expect(shown(words, hooks(6, "en"))).toEqual([]);
-  expect(words).not.toContain("Lindi");
-  expect(
-    shown(
-      words,
-      Object.values(homeEn.invitation).map((w) => `>${w.title}<`),
-    ),
-  ).toHaveLength(1);
-  expect(words).toContain(`>${homeEn.somethingElse.short}<`);
-  const note = (await subject()).split('data-testid="subject-invitation"')[1];
-  expect(shown(note, hooks(6, "en"))).toEqual([]);
-});
+// Skills with check-up questions for the grade: the Brain can lead their topics.
+const LED = [
+  [2, "ADD2-TO20"],
+  [6, "FR6-ADDSUB"],
+  [7, "FRA7-OF"],
+] as const;
+
+it.each(LED)(
+  "Grade %i: a topic the Brain leads is invited to in the same way",
+  async (grade, skill) => {
+    const { topicId } = await db.diagnosticSkill.findFirstOrThrow({ where: { code: skill } });
+    const { code } = await db.topic.findUniqueOrThrow({ where: { id: topicId } });
+    const f = await child(grade, "en", code);
+    const words = board(await home());
+    const { next, board: phone } = await phoneNext(db, {
+      deviceId: state.deviceId,
+      learner: f.learner,
+    });
+    // The Brain's own step: with nothing known yet, a check-up on this topic.
+    expect(next).toMatchObject({ kind: "checkup", topicId });
+    const diagnose = invitationLibrary("en").words.diagnose[gradeGroup(grade)];
+    expect(
+      shown(
+        words,
+        diagnose.map((w) => w.hook),
+      ),
+    ).toEqual([phone!.title]);
+    if (grade === 2) expect(noteWords(words)).toBeLessThanOrEqual(12);
+  },
+);
+
+it.each(LED)(
+  "LE2-AC04, Grade %i: without leave to show drafts, the approved words stay and the look still fits",
+  async (grade, skill) => {
+    const f = await child(grade);
+    const topicId = await approveTopicOf(db, skill);
+    await setClassTopic(db, f.childId, topicId, learnerOptions(f.learner, true));
+    switchTo(true, false);
+    const html = await home();
+    const words = board(html);
+    expect(html).toContain(`data-grades="${gradeGroup(grade)}"`);
+    expect(html).toContain(homeEn.sketch.ready);
+    expect(shown(words, hooks(grade, "en"))).toEqual([]);
+    expect(words).not.toContain("Lindi");
+    expect(
+      shown(
+        words,
+        Object.values(homeEn.invitation).map((w) => `>${w.title}<`),
+      ),
+    ).toHaveLength(1);
+    expect(words).toContain(`>${homeEn.somethingElse.short}<`);
+    const note = (await subject()).split('data-testid="subject-invitation"')[1];
+    expect(shown(note, hooks(grade, "en"))).toEqual([]);
+  },
+);
 
 it("a round's or test's own next step keeps the approved short words", async () => {
   const f = await child(5);

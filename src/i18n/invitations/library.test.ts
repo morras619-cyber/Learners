@@ -10,7 +10,7 @@ import type { Purpose } from "@/learning/planner/types";
 import { GRADE_GROUPS, type GradeGroup } from "@/lib/grade-group";
 import { invitationsAf } from "./af";
 import { invitationsEn } from "./en";
-import { invitationFor, type Inviter } from "./index";
+import { invitationFor, YOUNG_WORDS, type Inviter } from "./index";
 import type { InvitationLibrary } from "./types";
 
 // The approved words cover every purpose (their type says so), so they are the list.
@@ -23,11 +23,7 @@ const ASSESSMENT: Purpose[] = [
 ];
 const TOPIC = "Aaa";
 const SUBJECT = "Bbb";
-const count = (s: string) =>
-  s
-    .replace(/[.,!?:]/g, "")
-    .split(/\s+/)
-    .filter(Boolean).length;
+const count = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 /** Most words: hook, purpose (with one-word names), button, greeting (with a one-word name). */
 const LIMITS: Record<GradeGroup, [number, number, number, number]> = {
   young: [6, 7, 3, 5],
@@ -51,6 +47,10 @@ const FORBIDDEN: Record<string, RegExp> = {
   ),
   "another child": word(
     "friends?|others|everyone|classmates?|maats?|maatjies?|ander kinders|almal",
+  ),
+  // The app cannot know this, or it is a verdict on the child.
+  "a claim it cannot know": word(
+    "(?:not|never) (?:met|seen)|before we|really (?:know|stayed)|nog nie|regtig",
   ),
   "a time": word("minutes?|seconds?|minute|minuut|sekondes?"),
 };
@@ -108,7 +108,7 @@ describe.each(LIBRARIES)("%s", (_, library) => {
 
   it("greets by nickname only, and offers another choice in every group", () => {
     for (const g of GRADE_GROUPS) {
-      for (const greet of library.greetings[g]) {
+      for (const greet of g === "young" ? [] : library.greetings[g]) {
         expect(greet("Lindi")).toMatch(/^Lindi, /);
         expect(count(greet("Lindi")), greet("Lindi")).toBeLessThanOrEqual(LIMITS[g][3]);
       }
@@ -121,13 +121,53 @@ describe.each(LIBRARIES)("%s", (_, library) => {
     const texts = [
       ...all.flatMap((w) => [w.hook, w.line, w.action]),
       ...GRADE_GROUPS.flatMap((g) => [
-        ...library.greetings[g].map((greet) => greet("Lindi")),
+        ...(g === "young" ? [] : library.greetings[g].map((greet) => greet("Lindi"))),
         library.other[g].name,
       ]),
       ...Object.values(library.page).flatMap((p) => [p.ready, p.pinned]),
     ];
     for (const [what, re] of Object.entries(FORBIDDEN))
       for (const text of texts) expect(text, `${what}: ${text}`).not.toMatch(re);
+  });
+
+  // LE1.08: the youngest read the whole note, with the longest names the curriculum really has.
+  it("Grades 1 to 3: no greeting, and at most 12 words on the whole note", () => {
+    const LONG_TOPICS = [
+      "Length, Mass, Capacity – practise more problem solving using formal units of measuring",
+      "Solve problems in context, explain solutions to problems to at least 20",
+      "Describe, compare and order numbers to 5 (use a number line)",
+      "Counting - integrated with number patterns and mental maths",
+      "Diere en kreature wat in water leef",
+      "Common fractions",
+    ];
+    const SUBJECTS = [
+      "Mathematics",
+      "Life Skills",
+      "English First Additional Language",
+      "Afrikaans Eerste Addisionele Taal",
+    ];
+    const language = library === invitationsAf ? "af" : "en";
+    for (const purpose of PURPOSES)
+      for (const subject of SUBJECTS)
+        for (const topic of LONG_TOPICS) {
+          const said = new Set<string>();
+          for (let i = 0; i < 30; i++) {
+            const w = invitationFor(
+              { id: "c", gradeNumber: 1, language, nickname: "Lindi", day: `day ${i}` },
+              purpose,
+              topic,
+              subject,
+            );
+            expect(w.greeting).toBeUndefined();
+            const note = `${w.hook} ${w.purpose}`;
+            expect(count(note), note).toBeLessThanOrEqual(12);
+            // Still honest about what it is for, and never a shortened or changed name.
+            expect(w.purpose.includes(topic) || w.purpose.includes(subject)).toBe(true);
+            said.add(w.hook);
+          }
+          expect(said.size).toBe(library.words[purpose].young.length);
+        }
+    expect(YOUNG_WORDS).toBe(12);
   });
 
   it("an assessment carries no number, answer, method or hint; only test work names a test", () => {

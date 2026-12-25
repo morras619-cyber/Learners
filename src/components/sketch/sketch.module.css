@@ -1006,6 +1006,13 @@
   cursor: pointer;
 }
 
+/* The term stays a heading for screen readers, on one line with the small arrow. */
+.term > summary h2 {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}
+
 /*
  * The three grade groups (LE1.08, LE3.15): the same paper, ink and pictures, and the same
  * choices. Grades 4 to 6 are the look above. Grades 1 to 3: pictures lead, bigger words and
