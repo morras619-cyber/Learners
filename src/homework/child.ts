@@ -16,13 +16,11 @@ import {
 } from "@/curriculum/browse";
 import { topicDiagnosis } from "@/diagnosis/report";
 import { messagesFor } from "@/i18n";
-import { restingTopics } from "@/exams/resting";
 import { homeMessagesFor } from "@/i18n/home";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { guardPlans } from "@/learning/engine/b51/guard";
 import { journeyCards } from "@/learning/engine/sitting";
-import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { subjectInvitation } from "@/learning/planner/home";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
@@ -57,30 +55,24 @@ type Opts = { allowDraftContent: boolean; now?: Date };
 /** Tries on one sum before we stop and point to a teacher or grown-up (nothing is recorded). */
 export const TRIES = 3;
 
-export type Refusal = Problem | "later_grade" | "check_open" | "test_open" | "in_practice";
+export type Refusal = Problem | "later_grade" | "check_open" | "in_practice";
 
 const plain = (t: string) => t.replace(/[=?□\s\u00a0\u202f]/g, "");
 
 /**
- * Is something open today that the child must do without help? A test always counts, also one the
- * Brain rests for now: it still takes answers from an open tab, and its questions cannot be
- * recognised one by one. A challenge or the shop's check that waits is hidden from the child, so
- * "finish it first" would ask the impossible: it does not count here, and its own sums stay
- * refused (inOpenPractice).
+ * Is something open today that the child must do without help? It counts also while the Brain
+ * rests its topic: it can still take answers from an open screen, and its questions cannot all be
+ * recognised one by one. So the message never says "finish it first" (that may not be possible),
+ * but that help is back when it is done, or tomorrow.
  */
-async function checkOpen(
-  db: Db,
-  child: HomeworkChild,
-  opts: Opts,
-  now: Date,
-): Promise<"check_open" | "test_open" | null> {
+async function checkOpen(db: Db, childId: string, now: Date): Promise<boolean> {
   const open = {
-    learnerProfileId: child.id,
+    learnerProfileId: childId,
     completedAt: null,
     startedAt: { gte: startOfSaDay(now) },
   };
-  const [sessions, test] = await Promise.all([
-    db.practiceSession.findMany({
+  const [session, test] = await Promise.all([
+    db.practiceSession.findFirst({
       where: {
         ...open,
         OR: [
@@ -88,29 +80,11 @@ async function checkOpen(
           { kind: "practice", activity: { in: ["memory", "mastery", "game_check"] } },
         ],
       },
-      select: { kind: true, topicId: true, plan: true, _count: { select: { attempts: true } } },
+      select: { id: true },
     }),
     db.practiceTest.findFirst({ where: open, select: { id: true } }),
   ]);
-  // Check-ups and teaching sittings are always shown to the child.
-  if (sessions.some((s) => s.kind !== "practice")) return "check_open";
-  if (test) return "test_open";
-  if (sessions.length === 0) return null;
-  const rounds = sessions.map((s) => ({
-    // A memory challenge asks from more than one topic.
-    topics: (s.plan as { topicIds?: string[] } | null)?.topicIds ?? [s.topicId],
-    plan: s.plan,
-    answered: s._count.attempts,
-  }));
-  const topicIds = [...new Set(rounds.flatMap((r) => r.topics))];
-  const [resting, held] = await Promise.all([
-    restingTopics(db, child, topicIds, { allowDraftContent: opts.allowDraftContent, now }),
-    heldObjectives(db, child, topicIds, now),
-  ]);
-  const shown = rounds.some(
-    (r) => !r.topics.some((id) => resting.has(id)) && !stillAsksHeld(r.plan, r.answered, held),
-  );
-  return shown ? "check_open" : null;
+  return session !== null || test !== null;
 }
 
 const signsOnly = (t: string) =>
@@ -179,8 +153,7 @@ export async function allowed(
   if (!read.ok) return { ok: false, why: read.problem };
   const s = support(read.sum, child.gradeNumber);
   if (!s.ok) return { ok: false, why: s.why };
-  const open = await checkOpen(db, child, opts, now);
-  if (open) return { ok: false, why: open };
+  if (await checkOpen(db, child.id, now)) return { ok: false, why: "check_open" };
   if (await inOpenPractice(db, child.id, read.sum, s.family, now))
     return { ok: false, why: "in_practice" };
   return { ok: true, sum: read.sum, family: s.family };

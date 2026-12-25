@@ -31,8 +31,8 @@ const en = {
     no_shape: "Those sides can't make that shape. Look at the numbers again.",
   } satisfies Record<Problem, string>,
   laterGrade: "This looks like work for a later grade. Ask your teacher or a grown-up.",
-  checkOpen: "You have something open that shows what you know by yourself. Finish it first.",
-  testOpen: "You have a test open today. I can help again when it is done, or tomorrow.",
+  checkOpen:
+    "You started something today that shows what you know by yourself. I can help again when it is done, or tomorrow.",
   inPractice: "This sum is in your practice. You can get help there.",
   exampleTitle: "One like yours",
   showAnother: "Show me another one",
@@ -103,8 +103,8 @@ const af: HomeworkMessages = {
     no_shape: "Daardie sye kan nie daardie vorm maak nie. Kyk weer na die getalle.",
   },
   laterGrade: "Dit lyk soos werk vir ’n later graad. Vra jou onderwyser of ’n grootmens.",
-  checkOpen: "Jy het iets oop wat wys wat jy op jou eie ken. Maak dit eers klaar.",
-  testOpen: "Jy het vandag 'n toets oop. Ek kan weer help as dit klaar is, of môre.",
+  checkOpen:
+    "Jy het vandag iets begin wat wys wat jy op jou eie ken. Ek kan weer help as dit klaar is, of môre.",
   inPractice: "Hierdie som is in jou oefening. Jy kan daar hulp kry.",
   exampleTitle: "Een soos joune",
   showAnother: "Wys my nog een",

@@ -37,11 +37,9 @@ const refusal = (why: Refusal, h: HomeworkMessages) =>
     ? h.laterGrade
     : why === "check_open"
       ? h.checkOpen
-      : why === "test_open"
-        ? h.testOpen
-        : why === "in_practice"
-          ? h.inPractice
-          : h.problem[why];
+      : why === "in_practice"
+        ? h.inPractice
+        : h.problem[why];
 
 type Marked = Extract<MarkResult, { ok: true }>;
 type Example = { prompt: string; steps: Step[] };

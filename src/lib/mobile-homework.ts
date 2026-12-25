@@ -79,11 +79,9 @@ const refusal = (why: Refusal, h: HomeworkMessages) =>
     ? h.laterGrade
     : why === "check_open"
       ? h.checkOpen
-      : why === "test_open"
-        ? h.testOpen
-        : why === "in_practice"
-          ? h.inPractice
-          : h.problem[why];
+      : why === "in_practice"
+        ? h.inPractice
+        : h.problem[why];
 
 /** Taking away in Grade 7 has a − button now; an older app keeps the plain box it had. */
 const boxFor = (r: { answer: AnswerKind; kind: string }, newer: boolean): AnswerKind =>

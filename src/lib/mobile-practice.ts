@@ -269,7 +269,7 @@ export async function mobileOpenPractice(request: Request) {
   for (const r of rows) {
     // A challenge that would still ask what the Brain rests or holds waits (question 373); the
     // child's own practice rounds always carry on.
-    if (intelligentHome && ["quick", "memory", "mastery"].includes(r.activity)) {
+    if (intelligentHome && ["quick", "memory", "mastery", "game_check"].includes(r.activity)) {
       const on = { subjectCode: r.topic.subject.code };
       const rests = await challengeRests(db, learner, on, { allowDraftContent });
       if (asksRested(r, r._count.attempts, rests)) continue;
