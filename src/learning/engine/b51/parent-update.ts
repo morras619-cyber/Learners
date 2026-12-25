@@ -49,8 +49,9 @@ export type ParentUpdateFacts = {
   closedAtRequest: boolean;
   /** The check-up answers that started the journey (before teaching). */
   before: { answers: number; right: number } | null;
-  /** The journey's own answers, without any help. */
-  alone: readonly { day: number; correct: boolean }[];
+  /** The journey's answers, each with its purpose and whether it was helped (the engine's
+   * trace). Only checks taken alone count as "without help" (aloneAnswersOf). */
+  answers: readonly { day: number; correct: boolean; helped: boolean; purpose?: string }[];
 };
 
 export type ParentUpdate = {
@@ -105,13 +106,23 @@ export function intendedOf(f: ParentUpdateFacts): Intended {
   }
 }
 
-/** Part 4: RULES.change on the answers before teaching and the journey's answers alone. */
+/**
+ * The journey's answers that were the child's own work (independence.ts): checks and later
+ * checks taken with no help. An answer after the explanation is "after teaching" and guided
+ * practice is a supported activity, so neither counts, however it went.
+ */
+export const ALONE_PURPOSES: readonly string[] = ["check", "later-check"];
+export const aloneAnswersOf = (answers: ParentUpdateFacts["answers"]) =>
+  answers.filter((a) => !a.helped && !!a.purpose && ALONE_PURPOSES.includes(a.purpose));
+
+/** Part 4: RULES.change on the answers before teaching and the journey's checks alone. */
 export function changeWordOf(f: ParentUpdateFacts): ChangeWord {
   if (!f.before) return "too-early-to-tell";
+  const alone = aloneAnswersOf(f.answers);
   const after = {
-    answers: f.alone.length,
-    right: f.alone.filter((a) => a.correct).length,
-    days: new Set(f.alone.map((a) => a.day)).size,
+    answers: alone.length,
+    right: alone.filter((a) => a.correct).length,
+    days: new Set(alone.map((a) => a.day)).size,
   };
   const c = changeForParent(f.before, after);
   return c === "too-early-to-tell" ? c : c.word;

@@ -14,6 +14,7 @@
  *     nag or a condition for the child's other learning.
  */
 import type { Language } from "@/i18n/languages";
+import { B51_NOT_YET_NOTES } from "./review";
 
 export type UpdateLanguage = Extract<Language, "en" | "af">;
 
@@ -139,3 +140,66 @@ const AF: Words = {
 };
 
 export const parentUpdateWords = (language: UpdateLanguage): Words => (language === "af" ? AF : EN);
+
+/**
+ * Review F3: the "not yet confirmed" decisions that only the slice's checkpoint reviews write
+ * (policy.ts, rules "v4.3-b51"), worded as their notes say. Never "improving": the review did
+ * not find improvement. v4.3 never writes these notes, so its own wording is unchanged. Null for
+ * any other note (the caller keeps its own words). DRAFT, for the same reviews as above.
+ */
+type NotYet = { decision: (n: string) => string; status: (n: string) => string; next: string };
+const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, NotYet>> = {
+  en: {
+    thin: {
+      decision: (n) =>
+        `We don't know yet whether ${n} can do this without help: there is not enough evidence to decide.`,
+      status: (n) =>
+        `We don't know yet whether ${n} can do this without help: there was not enough evidence to decide.`,
+      next: "More questions on this later, to find out.",
+    },
+    lessonLeft: {
+      decision: (n) =>
+        `We don't know yet whether ${n} can do this without help. Another explanation is still to be tried.`,
+      status: (n) =>
+        `We don't know yet whether ${n} can do this without help. Another explanation is still to be tried.`,
+      next: "Another explanation when this comes up again.",
+    },
+    afterRevision: {
+      decision: (n) =>
+        `After going over it again, ${n} did not yet show this without help at the later check. We don't know yet why: there is not enough evidence to decide.`,
+      status: (n) =>
+        `${n} did not yet show this without help at the later check. We don't know yet why.`,
+      next: "More questions on this later, to find out.",
+    },
+  },
+  af: {
+    thin: {
+      decision: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie: daar is nie genoeg bewyse om te besluit nie.`,
+      status: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie: daar was nie genoeg bewyse om te besluit nie.`,
+      next: "Later meer vrae hieroor, om uit te vind.",
+    },
+    lessonLeft: {
+      decision: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. 'n Ander verduideliking moet nog probeer word.`,
+      status: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. 'n Ander verduideliking moet nog probeer word.`,
+      next: "'n Ander verduideliking wanneer dit weer opkom.",
+    },
+    afterRevision: {
+      decision: (n) =>
+        `Nadat ons dit weer deurgegaan het, het ${n} dit nog nie by die latere toets sonder hulp gewys nie. Ons weet nog nie hoekom nie: daar is nie genoeg bewyse om te besluit nie.`,
+      status: (n) =>
+        `${n} het dit nog nie by die latere toets sonder hulp gewys nie. Ons weet nog nie hoekom nie.`,
+      next: "Later meer vrae hieroor, om uit te vind.",
+    },
+  },
+};
+
+export function b51NotYetWords(note: string, language: UpdateLanguage = "en"): NotYet | null {
+  const key = (Object.keys(B51_NOT_YET_NOTES) as (keyof typeof B51_NOT_YET_NOTES)[]).find(
+    (k) => B51_NOT_YET_NOTES[k] === note,
+  );
+  return key ? NOT_YET[language][key] : null;
+}

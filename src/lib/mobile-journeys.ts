@@ -335,11 +335,6 @@ export async function mobileJourneyHelp(request: Request, ctx: Ctx) {
 }
 
 /**
- * POST journeys/{sessionId}/lesson-done {explanation}: the child read the sitting's lesson to the
- * end. Only the explanation the engine asked for is taken. Sent again once the lesson is already
- * done, it answers `replayed: true` and changes nothing.
- */
-/**
  * POST journeys/{sessionId}/stop (A-B51-3, G7): the child stops the sitting under way. Only the
  * signed-in child's own sitting; no side effects (stopJourneySitting). Not on a "v4.3-b51"
  * journey: "not_available", as before the slice.
@@ -353,6 +348,11 @@ export async function mobileJourneyStop(request: Request, ctx: Ctx) {
   return r.ok ? mobileJson({ version: VERSION, stopped: true }) : refused(r.reason);
 }
 
+/**
+ * POST journeys/{sessionId}/lesson-done {explanation}: the child read the sitting's lesson to the
+ * end. Only the explanation the engine asked for is taken. Sent again once the lesson is already
+ * done, it answers `replayed: true` and changes nothing.
+ */
 export async function mobileJourneyLessonDone(request: Request, ctx: Ctx) {
   const auth = await journeyLearner(request);
   if (!auth.ok) return auth.response;

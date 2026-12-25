@@ -10,6 +10,7 @@
  */
 import "server-only";
 import type { Db } from "@/db/client";
+import { hasCurrentConsent } from "@/lib/consent";
 import { loginableChild } from "@/lib/family-device";
 import { familyTargetHistory } from "./b51/history";
 import { parentUpdateOf, type ParentUpdate, type ParentUpdateFacts } from "./b51/parent-update";
@@ -32,6 +33,9 @@ export type ParentJourneyBox = {
   headsUp?: ReturnType<typeof headsUpWords> | null;
   /** A-B51-3 (G5): the parent update, only on a "v4.3-b51" journey. Absent on every other. */
   update?: ParentUpdate;
+  /** A-B51-3: set on a "v4.3-b51" journey only (with or without an update): its box never
+   * shows the default "Nothing for you to do now." line (OQ327). */
+  b51?: true;
 };
 
 const ended = (j: ParentJourneyBox) =>
@@ -59,13 +63,12 @@ export async function parentJourneyBoxes(
   });
   // G5: the update's facts for each "v4.3-b51" journey, read once (no query otherwise).
   const b51Rows = rows.filter((r) => r.b51);
-  // Spec 0.9.5: no update for a child whose consent is withdrawn: the parent's account consent
-  // (withdrawAccountConsent) and the consent for this child must both still stand.
+  // Spec 0.9.5: no update for a child whose consent is withdrawn: the parent's current account
+  // consent (hasCurrentConsent, every notice at its current version) and the consent for this
+  // child must both still stand.
   const consented =
     b51Rows.length > 0 &&
-    (await db.consentRecord.count({
-      where: { userId: parentId, learnerProfileId: null, withdrawnAt: null },
-    })) > 0 &&
+    (await hasCurrentConsent(db, parentId)) &&
     (await db.learnerProfile.count({ where: { id: childId, ...loginableChild(parentId) } })) > 0;
   const deliveries = new Map<string, ParentUpdateFacts["deliveries"]>();
   if (consented)
@@ -106,7 +109,8 @@ export async function parentJourneyBoxes(
             return h ? headsUpWords(nickname, skillName, h.anotherWay, h.note) : null;
           })(),
         };
-        if (!r.b51 || !consented) return box;
+        if (!r.b51) return box;
+        if (!consented) return { ...box, b51: true as const };
         const update = parentUpdateOf({
           name: nickname,
           skillName,
@@ -119,9 +123,9 @@ export async function parentJourneyBoxes(
           requested: r.decisions.some((d) => d.kind === "parent_suggested"),
           closedAtRequest: r.closedReason === "closed_at_request",
           before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
-          alone: r.answers.filter((a) => !a.helped),
+          answers: r.answers,
         });
-        return { ...box, update };
+        return { ...box, b51: true as const, update };
       })
       // Open journeys first, then the finished or stopped ones.
       .sort((a, b) => Number(ended(a)) - Number(ended(b)));

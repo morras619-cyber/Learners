@@ -6,6 +6,11 @@
  * "v4.3-b51" with nothing excluded walks exactly as v4.3. Made-up children only.
  */
 import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { JourneyBox } from "@/app/account/children/[childId]/learning/JourneyBox";
+import { journeyForParent, type ParentJourneyInput } from "../parent-words";
+import type { Trace } from "../policy";
 import { ENGINE_RULES } from "../rules";
 import { drive } from "../replay";
 import type { EngineEvent, EngineRequest } from "../types";
@@ -172,6 +177,154 @@ describe("checkpoint reviews (D2): where v4.3-b51 must equal v4.3", () => {
     expect(kinds(x.trace)).not.toContain("parent-suggested");
     expect(kinds(y.trace)).not.toContain("parent-suggested");
     expect(kinds(y.trace)).toEqual(kinds(x.trace));
+  });
+});
+
+/** The parent's box for a finished journey with this trace, rendered as the page renders it. */
+function parentBox(trace: Trace, rulesVersion: string) {
+  const start = new Date("2027-03-01T00:00:00Z");
+  const j: ParentJourneyInput = {
+    mixUp: "MIX",
+    episode: 1,
+    phase: "finished",
+    startedOn: start,
+    nextDueOn: null,
+    finished: true,
+    decisions: trace.decisions.map((d) => ({
+      kind: d.kind.replace(/-/g, "_") as ParentJourneyInput["decisions"][number]["kind"],
+      decidedOn: new Date(start.getTime() + d.day * 86_400_000),
+      evidence: d.evidence,
+      note: d.note,
+      laterCheck: null,
+      mixUpShown: null,
+      practiceSessions: null,
+      day: d.day,
+    })),
+    answers: trace.answers,
+    observations: [],
+    rulesVersion,
+  };
+  const view = journeyForParent(j, "Neo", "2027-06-01");
+  const html = renderToStaticMarkup(
+    createElement(JourneyBox, { mixUpText: "x", doTogether: "y", episode: 1, view }),
+  );
+  return { view, html };
+}
+
+describe("day 12 in each teaching window (review F5)", () => {
+  it("verified, forgets, flat again by day 12 of the re-teach window: that window has its own day-12 review", () => {
+    let laterChecks = 0;
+    let n = 0;
+    let day = -1;
+    const respond = (req: EngineRequest): EngineEvent => {
+      if (req.type === "visit") {
+        day = Math.max(day + 1, req.notBefore ?? 0);
+        return { type: "visit", day };
+      }
+      if (req.type === "session") return { type: "session" };
+      if (req.type === "help-again") return { type: "help-again", correct: false };
+      // Practice with help goes well; the checks alone go well from day 13 until the first
+      // memory check, which is forgotten; after that the checks alone are all wrong (flat).
+      if (req.purpose === "later-check") laterChecks++;
+      const ok =
+        req.purpose === "practice" ||
+        (req.purpose === "check" && laterChecks === 0 && req.day >= 13);
+      return {
+        type: "ask",
+        answer: {
+          correct: ok,
+          notSure: false,
+          misconception: ok ? null : "MIX",
+          form: `f${n % 3}`,
+          // One kind of question until day 12, then both (as real items vary).
+          category:
+            req.day <= 12
+              ? "procedural"
+              : req.kind === "application" || n++ % 2
+                ? "application"
+                : "procedural",
+        },
+      };
+    };
+    const y = drive("MIX", B51, respond, 50_000);
+    const ks = y.trace.decisions.map((d) => d.kind);
+    expect(ks.slice(0, 3)).toEqual(["independent-confirmed", "forgotten", "retaught"]);
+    const retaughtOn = y.trace.decisions.find((d) => d.kind === "retaught")!.day;
+    const day12 = (y.trace.reviews ?? []).filter((r) => r.point === "day-12");
+    expect(day12.length).toBe(1);
+    // In the re-teach window, at its own day 12, not at that window's end.
+    expect(day12[0].day).toBeGreaterThan(retaughtOn);
+    expect(day12[0].day - retaughtOn).toBeLessThan(ENGINE_RULES.window);
+    expect(day12[0]).toMatchObject({ outcome: "c", remaining: [] });
+    expect(ks.at(-1)).toBe("parent-suggested");
+  });
+});
+
+const DAY12_KIND_UNTIL = 18;
+const PINNED_F7: unknown[] = [
+  ["day-12", "b", false],
+  ["window-end", "c", true],
+];
+describe("pinned as it stands, for review (review F7: record only, not a judgement)", () => {
+  it("never a check alone; one kind at day 12, two by the window end: (b), then (c) at the window end", () => {
+    let n = 0;
+    let day = -1;
+    const respond = (req: EngineRequest): EngineEvent => {
+      if (req.type === "visit") {
+        day = Math.max(day + 1, req.notBefore ?? 0);
+        return { type: "visit", day };
+      }
+      if (req.type === "session") return { type: "session" };
+      if (req.type === "help-again") return { type: "help-again", correct: false };
+      return {
+        type: "ask",
+        answer: {
+          correct: false,
+          notSure: false,
+          misconception: "MIX",
+          form: `f${n % 3}`,
+          category:
+            req.day <= DAY12_KIND_UNTIL ? "procedural" : n++ % 2 ? "application" : "procedural",
+        },
+      };
+    };
+    const y = drive("MIX", B51, respond, 50_000);
+    // PINNED (F7): the window-end (c) rests on answers with help only; no check alone was ever
+    // asked. Whether helped answers may settle "enough evidence" is a teacher-review question.
+    expect(
+      y.trace.answers.filter((a) => a.purpose === "check" || a.purpose === "later-check"),
+    ).toEqual([]);
+    expect(y.trace.reviews?.map((r) => [r.point, r.outcome, r.sufficient])).toEqual(PINNED_F7);
+  });
+});
+
+describe("parent words for a review's 'not yet confirmed' (review F3)", () => {
+  it("a rendered outcome-(b) journey never says 'improving'; v4.3's own wording is unchanged", () => {
+    const y = drive(
+      "MIX",
+      B51,
+      kid(() => false, true),
+    );
+    expect(y.trace.decisions.at(-1)).toMatchObject({ kind: "not-yet-confirmed" });
+    expect(y.trace.reviews?.at(-1)?.outcome).toBe("b");
+    const b = parentBox(y.trace, "v4.3-b51");
+    expect(b.html).not.toMatch(/improv/i);
+    expect(b.view.status).toMatch(/We don't know yet/);
+    expect(b.view.timeline.at(-1)?.text).toMatch(/not enough evidence to decide/);
+
+    // Control: v4.3's own "still improving" decision keeps its words exactly.
+    const v43: Trace = {
+      ...y.trace,
+      decisions: [{ ...y.trace.decisions.at(-1)!, note: "still improving; not yet confirmed" }],
+    };
+    const c = parentBox(v43, "v4.3");
+    expect(c.view.status).toBe(
+      "Neo is improving, but we don't know yet whether Neo can do this without help.",
+    );
+    expect(c.view.timeline.at(-1)?.text).toBe(
+      "Neo is still improving. We don't know yet whether Neo can do this without help, so practice continues.",
+    );
+    expect(c.view.next).toBe("More practice will help; we'll start again from what helped.");
   });
 });
 

@@ -50,9 +50,16 @@ import {
   skillRow,
 } from "@/learning/engine/__fixtures__/journeys";
 import { drive, replay } from "../replay";
-import { journeyCards, sittingView, startSitting, submitJourneyAnswer } from "../sitting";
+import {
+  finishJourneyLesson,
+  journeyCards,
+  sittingView,
+  startSitting,
+  submitJourneyAnswer,
+} from "../sitting";
 import {
   CLOSED_AT_REQUEST,
+  SITTING_CLOSED_AT_REQUEST,
   appendEvents,
   closeOthersAtRequest,
   closedReasonOf,
@@ -64,7 +71,7 @@ import {
 } from "../store";
 import type { EngineEvent, EngineRequest } from "../types";
 import { allowedExplanations, lessonAllowed, lessonWay } from "./guard";
-import { failedOnSkill } from "./history";
+import { failedOnSkill, targetHistory } from "./history";
 import { EXPLANATION_A } from "./strategies";
 
 const db = testDb();
@@ -643,6 +650,43 @@ describe("D3 closes the closed journey's open sittings (review N11)", () => {
     });
     expect(s.completedAt).not.toBeNull();
     expect(s.xpEntries).toEqual([]);
+  });
+
+  it("review F4: a sitting closed part-way is exposure, never participation (marked 'closed')", async () => {
+    const f = await makeFamily(db, "d3-f4@example.com", "Kai");
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C1 });
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C2 });
+    const other = await startJourney(db, f.childId, SKILL, C2, NOW);
+    const open = await startSitting(db, f.learner, other.id, NOW);
+    if (!open.ok) throw new Error("no sitting");
+    // Lesson A read, then one question answered on the objective: part-way, not finished.
+    const v = await sittingView(db, f.childId, open.sessionId, NOW);
+    expect(v?.lesson).toBe(1);
+    expect(await finishJourneyLesson(db, f.learner, open.sessionId, 1, NOW)).toBeTruthy();
+    const q = (await planItems(db, open.sessionId))[0];
+    const r = await submitJourneyAnswer(
+      db,
+      f.learner,
+      { sessionId: open.sessionId, index: 0, answer: q.q.answer },
+      NOW,
+    );
+    expect(r.ok).toBe(true);
+    const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
+    await advance(f.childId, asking.id, askingChild(), () => false);
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id: open.sessionId } });
+    expect(s.completedAt).not.toBeNull();
+    expect((s.plan as { end?: string }).end).toBe(SITTING_CLOSED_AT_REQUEST);
+    const levelOfA = async () =>
+      (await targetHistory(db, f.childId, other.skillId)).episodes
+        .find((e) => e.journeyId === other.id)!
+        .deliveries.find((d) => d.strategy === EXPLANATION_A)?.level;
+    expect(await levelOfA()).toBe("exposure");
+    // Control: the same record without the mark reads as participation (the defect fixed here).
+    await db.practiceSession.update({
+      where: { id: open.sessionId },
+      data: { plan: { ...(s.plan as Record<string, unknown>), end: "visit" } },
+    });
+    expect(await levelOfA()).toBe("participation");
   });
 });
 

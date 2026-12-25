@@ -1097,12 +1097,20 @@ async function endOpenSittings(
     select: { id: true, plan: true },
   });
   const mine = open.filter((x) => (x.plan as { journeyId?: string } | null)?.journeyId === o.id);
-  if (!mine.length) return;
-  await tx.practiceSession.updateMany({
-    where: { id: { in: mine.map((x) => x.id) }, completedAt: null },
-    data: { completedAt: now },
-  });
+  // Review F4: marked `end: "closed"`, so no reader takes the sitting for one the child
+  // finished (history's delivery levels, early help): a closed sitting is never participation.
+  for (const x of mine)
+    await tx.practiceSession.updateMany({
+      where: { id: x.id, completedAt: null },
+      data: {
+        completedAt: now,
+        plan: { ...(x.plan as Record<string, unknown>), end: SITTING_CLOSED_AT_REQUEST },
+      },
+    });
 }
+
+/** A journey sitting's plan `end` when D3 closed it unfinished (endOpenSittings). */
+export const SITTING_CLOSED_AT_REQUEST = "closed";
 
 /** Writes the conclusions not yet stored (the trace always rebuilds the same list, in order). */
 async function saveDecisions(tx: Pick<Db, "learningDecision">, row: JourneyRow, trace: Trace) {

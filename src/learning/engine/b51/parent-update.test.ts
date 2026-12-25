@@ -21,7 +21,7 @@ const base: ParentUpdateFacts = {
   requested: false,
   closedAtRequest: false,
   before: { answers: 6, right: 0 },
-  alone: [],
+  answers: [],
 };
 const textOf = (u: ReturnType<typeof parentUpdateOf>) => JSON.stringify(u);
 // "Teach" may appear only to say the parent need not teach; never asked of them.
@@ -101,24 +101,52 @@ describe("G5: planned is labelled apart from done", () => {
 });
 
 describe("G5 item 4: RULES.change, or 'too early to tell'", () => {
-  const alone = (right: number, n: number, days: number) =>
-    Array.from({ length: n }, (_, i) => ({ day: (i % days) + 1, correct: i < right }));
+  /** `n` answers on checks taken alone, `right` of them right, over `days` days. */
+  const alone = (right: number, n: number, days: number, purpose = "check") =>
+    Array.from({ length: n }, (_, i) => ({
+      day: (i % days) + 1,
+      correct: i < right,
+      helped: false,
+      purpose,
+    }));
   it("too few answers alone (or on one day): too early to tell", () => {
     expect(
-      parentUpdateOf({ ...base, alone: alone(5, RULES.change.after - 1, 2) }).change.word,
+      parentUpdateOf({ ...base, answers: alone(5, RULES.change.after - 1, 2) }).change.word,
     ).toBe("too-early-to-tell");
-    expect(parentUpdateOf({ ...base, alone: alone(6, RULES.change.after, 1) }).change.word).toBe(
+    expect(parentUpdateOf({ ...base, answers: alone(6, RULES.change.after, 1) }).change.word).toBe(
       "too-early-to-tell",
     );
-    expect(parentUpdateOf({ ...base, before: null, alone: alone(6, 6, 2) }).change.word).toBe(
+    expect(parentUpdateOf({ ...base, before: null, answers: alone(6, 6, 2) }).change.word).toBe(
       "too-early-to-tell",
     );
   });
-  it("enough answers on both sides: the RULES.change word", () => {
-    expect(parentUpdateOf({ ...base, alone: alone(4, 6, 2) }).change.word).toBe("improved");
-    expect(parentUpdateOf({ ...base, alone: alone(0, 6, 2) }).change.word).toBe("no_clear_change");
+  it("review F1: after-explain and practice answers all right, checks alone wrong: never 'improved'", () => {
+    const answers = [
+      ...alone(6, 6, 2, "after-explain"),
+      ...alone(6, 6, 2, "practice"),
+      ...alone(6, 6, 2, "check").map((a) => ({ ...a, helped: true })),
+      ...alone(0, 6, 2, "check"),
+    ];
+    const u = parentUpdateOf({ ...base, before: { answers: 6, right: 0 }, answers });
+    expect(u.change.word).toBe("no_clear_change");
+    // Without the checks alone there is nothing to compare: too early to tell.
     expect(
-      parentUpdateOf({ ...base, before: { answers: 6, right: 6 }, alone: alone(2, 6, 2) }).change
+      parentUpdateOf({ ...base, answers: answers.filter((a) => a.purpose !== "check") }).change
+        .word,
+    ).toBe("too-early-to-tell");
+    // A later check alone counts as the child's own work.
+    expect(parentUpdateOf({ ...base, answers: alone(4, 6, 2, "later-check") }).change.word).toBe(
+      "improved",
+    );
+  });
+
+  it("enough answers on both sides: the RULES.change word", () => {
+    expect(parentUpdateOf({ ...base, answers: alone(4, 6, 2) }).change.word).toBe("improved");
+    expect(parentUpdateOf({ ...base, answers: alone(0, 6, 2) }).change.word).toBe(
+      "no_clear_change",
+    );
+    expect(
+      parentUpdateOf({ ...base, before: { answers: 6, right: 6 }, answers: alone(2, 6, 2) }).change
         .word,
     ).toBe("went_back");
   });

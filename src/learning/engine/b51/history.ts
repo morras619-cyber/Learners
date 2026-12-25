@@ -22,6 +22,7 @@ import { lessonFor } from "@/diagnosis/checkup";
 import { packByKey } from "@/learning/packs";
 import {
   SKILL_GAP,
+  SITTING_CLOSED_AT_REQUEST,
   StoreOnlyEvent,
   StoredEvent,
   dayOf,
@@ -64,6 +65,7 @@ const ReviewEvent = z.object({
 
 type Plan = {
   journeyId?: string;
+  end?: string;
   extra?: boolean;
   lesson?: unknown;
   scene?: { why?: string; done?: boolean; steps?: { choiceId: string | null }[] };
@@ -187,7 +189,9 @@ export async function targetHistory(
     const factsOf = (s: (typeof mine)[number]): SittingFacts => {
       const plan = s.plan as Plan;
       return {
-        completed: s.completedAt !== null,
+        // Review F4: a sitting D3 closed unfinished (endOpenSittings) was not finished by the
+        // child, whatever its completedAt says.
+        completed: s.completedAt !== null && plan.end !== SITTING_CLOSED_AT_REQUEST,
         objectiveAnswers: s.attempts.filter(
           (a) => a.skillId && objective.has(codes.get(a.skillId) ?? ""),
         ).length,

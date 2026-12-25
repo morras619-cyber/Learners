@@ -126,6 +126,9 @@ describe("G5: scoping and consent (CLAUDE.md; spec 0.9.5)", () => {
     await withdrawAccountConsent(db, k.parentId);
     const [b] = await boxes(k);
     expect("update" in b).toBe(false);
+    // Review F9 (OQ327): still no default "nothing to do" line on a v4.3-b51 journey.
+    expect(b.b51).toBe(true);
+    expect(html(b)).not.toContain(NOTHING);
   });
 });
 

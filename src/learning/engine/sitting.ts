@@ -97,6 +97,7 @@ import {
   notePracticeOnSkill,
   QUESTIONS_CHANGED,
   CLOSED_AT_REQUEST,
+  SITTING_CLOSED_AT_REQUEST,
   closedReasonOf,
   rulesOf,
   startJourney,
@@ -163,7 +164,7 @@ type JPlan = {
   /** An extra-practice sitting (the app's own; the engine never sees its answers). */
   extra?: boolean;
   /** How the sitting ended. */
-  end?: "visit" | "finished";
+  end?: "visit" | "finished" | typeof SITTING_CLOSED_AT_REQUEST;
   /**
    * A-B51-3 (G7, "v4.3-b51" only): the child stopped this sitting (stopJourneySitting), at this
    * moment (ISO). For the rest of that South African day it takes no answers and is not offered
@@ -877,6 +878,7 @@ const taughtWithParticipation = (
   if (scene?.done && scene.steps.some((x) => x.choiceId !== null)) return true;
   return (
     r.done &&
+    r.plan.end !== SITTING_CLOSED_AT_REQUEST &&
     r.plan.items.some((i) => i.purpose === "after-explain") &&
     r.attempts.some((a) => a.skillId === skillId)
   );
@@ -1798,21 +1800,31 @@ export async function stopJourneySitting(
   now = new Date(),
 ): Promise<StopResult> {
   if (!engineOn()) return { ok: false, reason: "not_available" };
-  const s = await ownSitting(db, learnerId, sessionId);
-  if (!s) return { ok: false, reason: "not_found" };
-  const plan = readPlan(s.plan);
-  const journey = await db.skillJourney.findFirst({
-    where: { id: plan.journeyId, learnerProfileId: learnerId },
-    select: { packKey: true, rulesVersion: true, finishedAt: true },
-  });
-  if (!journey || !voluntaryStopOf(journey) || s.completedAt || journey.finishedAt || plan.extra)
-    return { ok: false, reason: "not_available" };
-  if (stoppedToday(plan, now)) return { ok: true };
-  const { count } = await db.practiceSession.updateMany({
-    where: { id: s.id, learnerProfileId: learnerId, completedAt: null },
-    data: { plan: asJson({ ...plan, stopped: true, stoppedAt: now.toISOString() }) },
-  });
-  return count === 1 ? { ok: true } : { ok: false, reason: "not_available" };
+  // Review F2: compare-and-set on the plan (as submitSceneAction does), so a stop never writes
+  // back a plan that an answer or a scene changed meanwhile. One fresh read and retry.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const s = await ownSitting(db, learnerId, sessionId);
+    if (!s) return { ok: false, reason: "not_found" };
+    const plan = readPlan(s.plan);
+    const journey = await db.skillJourney.findFirst({
+      where: { id: plan.journeyId, learnerProfileId: learnerId },
+      select: { packKey: true, rulesVersion: true, finishedAt: true },
+    });
+    if (!journey || !voluntaryStopOf(journey) || s.completedAt || journey.finishedAt || plan.extra)
+      return { ok: false, reason: "not_available" };
+    if (stoppedToday(plan, now)) return { ok: true };
+    const { count } = await db.practiceSession.updateMany({
+      where: {
+        id: s.id,
+        learnerProfileId: learnerId,
+        completedAt: null,
+        plan: { equals: s.plan as Prisma.InputJsonValue },
+      },
+      data: { plan: asJson({ ...plan, stopped: true, stoppedAt: now.toISOString() }) },
+    });
+    if (count === 1) return { ok: true };
+  }
+  return { ok: false, reason: "not_available" };
 }
 
 /** What a sitting's screen shows. Never the answer to the current question. */

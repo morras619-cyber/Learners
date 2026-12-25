@@ -65,6 +65,7 @@ export function JourneyBox({
   view,
   headsUp,
   update,
+  b51,
 }: JourneyBoxProps) {
   return (
     <div className="rounded-lg border-2 border-sky-600 p-3" data-testid="journey">
@@ -118,7 +119,8 @@ export function JourneyBox({
           </p>
           <p className="mt-1 text-sm">If it keeps being hard, a chat with the teacher can help.</p>
         </div>
-      ) : (
+      ) : b51 ? null : (
+        // OQ327: never on a "v4.3-b51" journey (no review outcome there justifies it).
         <p className="mt-2 text-sm" data-testid="journey-nothing-to-do">
           Nothing for you to do now.
         </p>

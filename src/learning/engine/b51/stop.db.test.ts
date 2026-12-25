@@ -218,3 +218,69 @@ describe("G7 with the switch off (control)", () => {
     );
   });
 });
+
+describe("G7: the stop never overwrites a plan that changed meanwhile (review F2)", () => {
+  /** A database whose first stop write finds the plan changed by `race` (an answer elsewhere). */
+  const racing = (race: () => Promise<void>) => {
+    let raced = false;
+    return new Proxy(db, {
+      get(target, prop, receiver) {
+        const v = Reflect.get(target, prop, receiver);
+        if (prop !== "practiceSession") return v;
+        return new Proxy(v as object, {
+          get(t, p, r) {
+            const f = Reflect.get(t, p, r);
+            if (p !== "updateMany") return f;
+            return async (args: unknown) => {
+              if (!raced) {
+                raced = true;
+                await race();
+              }
+              return (f as (a: unknown) => Promise<unknown>).call(t, args);
+            };
+          },
+        });
+      },
+    }) as typeof db;
+  };
+
+  it("the plan changes between the read and the write: re-read, keep the change, then stop", async () => {
+    const k = await underWay("race@example.com", "Fay");
+    const later = new Date(NOW.getTime() + 3_600_000);
+    const changed = async () => {
+      const s = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+      const plan = s.plan as Record<string, unknown>;
+      await db.practiceSession.update({
+        where: { id: k.sessionId },
+        data: { plan: { ...plan, shownKeys: ["concurrent-change"] } },
+      });
+    };
+    expect(await stopJourneySitting(racing(changed), k.childId, k.sessionId, later)).toEqual({
+      ok: true,
+    });
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    const plan = s.plan as { shownKeys: string[]; stopped?: boolean; stoppedAt?: string };
+    expect(plan.shownKeys).toEqual(["concurrent-change"]);
+    expect(plan.stopped).toBe(true);
+    expect(plan.stoppedAt).toBe(later.toISOString());
+  });
+
+  it("the sitting is finished meanwhile: not stopped, nothing written", async () => {
+    const k = await underWay("race-done@example.com", "Gus");
+    const done = new Date(NOW.getTime() + 60_000);
+    const finished = async () => {
+      await db.practiceSession.update({
+        where: { id: k.sessionId },
+        data: { completedAt: done },
+      });
+    };
+    const before = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    expect(await stopJourneySitting(racing(finished), k.childId, k.sessionId, NOW)).toEqual({
+      ok: false,
+      reason: "not_available",
+    });
+    const after = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    expect(after.plan).toEqual(before.plan);
+    expect(after.completedAt).toEqual(done);
+  });
+});

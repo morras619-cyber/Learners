@@ -52,7 +52,7 @@ import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
 import { b51Of } from "./b51/rules";
 import { sufficient as enoughEvidence } from "./b51/choose";
-import { improvingOf, reviewCheckpoint, type ReviewOutcome } from "./b51/review";
+import { B51_NOT_YET_NOTES, improvingOf, reviewCheckpoint, type ReviewOutcome } from "./b51/review";
 import {
   SUPPORTS,
   type EngineAnswer,
@@ -340,7 +340,8 @@ export function* journey(
     decide("parent-suggested", evidence, why);
   };
   // ─── A-B51-3 ("v4.3-b51" only; D2): checkpoint reviews, never deadlines ───
-  /** D2: one day-12 review per episode; after (a) or (b) the teaching goes on to the window end. */
+  /** D2: one day-12 review per teaching window (reset by each teachDaily, review F5); after
+   * (a) or (b) the teaching goes on to that window's end. */
   let day12Reviewed = false;
   /** The journey's own explanations still to give: not failed before (start review), not given
    * yet in this journey. "Another way" is early help in the sittings: the engine does not see
@@ -721,6 +722,8 @@ export function* journey(
     let rung = startRung;
     let stuck = 0;
     let best = -1;
+    // Review F5: each window (the first, and each re-teach after forgetting) has its own day 12.
+    day12Reviewed = false;
     const checks: { a: EngineAnswer; i: number; day: number }[] = [];
     let blockStart = 0;
     let need: number = R.verify.firstBlock;
@@ -923,10 +926,10 @@ export function* journey(
           "not-yet-confirmed",
           recent.map((c) => c.i),
           r.outcome === "b"
-            ? "not enough evidence to decide yet; not yet confirmed"
+            ? B51_NOT_YET_NOTES.thin
             : partly
               ? "still improving; not yet confirmed"
-              : "an approved explanation is still to be given; not yet confirmed",
+              : B51_NOT_YET_NOTES.lessonLeft,
         );
         return "not yet";
       }
@@ -1242,11 +1245,7 @@ export function* journey(
               );
             else {
               notYetConfirmed = true;
-              decide(
-                "not-yet-confirmed",
-                [],
-                "not remembered after revision; not enough evidence to decide yet",
-              );
+              decide("not-yet-confirmed", [], B51_NOT_YET_NOTES.afterRevision);
             }
           } else
             refer(

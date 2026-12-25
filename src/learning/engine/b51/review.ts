@@ -127,3 +127,13 @@ export function changeForParent(
 ): Change | "too-early-to-tell" {
   return changeAfterPractice(before, after) ?? "too-early-to-tell";
 }
+
+/**
+ * The notes of the "not yet confirmed" decisions that only the slice's checkpoint reviews write
+ * (policy.ts; review F3). v4.3 never writes them. Their parent words: parent-update-words.ts.
+ */
+export const B51_NOT_YET_NOTES = {
+  thin: "not enough evidence to decide yet; not yet confirmed",
+  lessonLeft: "an approved explanation is still to be given; not yet confirmed",
+  afterRevision: "not remembered after revision; not enough evidence to decide yet",
+} as const;
