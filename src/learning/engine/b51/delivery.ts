@@ -38,8 +38,9 @@ export type DeliveryLevel = "offered" | "exposure" | "participation";
  */
 export type SittingFacts = {
   completed: boolean;
-  /** Answers to questions on the sitting's objective: its own skill, or the earlier skill its
-   * step-back lesson teaches. Answers on another skill are not participation in this teaching. */
+  /** Answers to questions that serve what is being taught (b51/purpose.ts, OQ343): its own
+   * skill, the earlier skill its step-back lesson teaches, or a question that can show the same
+   * mix-up. Any other answer is not participation in this teaching. */
   objectiveAnswers: number;
   /** Choices the child made where a teaching scene asked for one (an interactive action). */
   sceneChoices: number;

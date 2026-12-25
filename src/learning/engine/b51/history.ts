@@ -42,6 +42,7 @@ import {
   type SittingFacts,
   type TargetEpisode,
 } from "./delivery";
+import { servesTeaching } from "./purpose";
 import { ANOTHER_WAY, type ContentFacts } from "./strategies";
 
 export type TargetHistory = {
@@ -110,7 +111,13 @@ export async function targetHistory(
       startedAt: true,
       completedAt: true,
       plan: true,
-      attempts: { select: { id: true, skillId: true } },
+      attempts: {
+        select: {
+          id: true,
+          skillId: true,
+          diagnosticItem: { select: { generatorKey: true } },
+        },
+      },
     },
   });
   const attemptSkillIds = [
@@ -185,7 +192,11 @@ export async function targetHistory(
 
     // The journey's sittings and what each shows of the child's taking part.
     const mine = sessions.filter((s) => (s.plan as Plan | null)?.journeyId === row.id);
-    const objective = new Set([skillCode, ...(row.stepBackSkill ? [row.stepBackSkill] : [])]);
+    const teaching = {
+      skill: skillCode,
+      stepBackSkill: row.stepBackSkill,
+      mixUp: row.mixUp,
+    };
     const factsOf = (s: (typeof mine)[number]): SittingFacts => {
       const plan = s.plan as Plan;
       return {
@@ -193,7 +204,12 @@ export async function targetHistory(
         // child, whatever its completedAt says.
         completed: s.completedAt !== null && plan.end !== SITTING_CLOSED_AT_REQUEST,
         objectiveAnswers: s.attempts.filter(
-          (a) => a.skillId && objective.has(codes.get(a.skillId) ?? ""),
+          (a) =>
+            a.skillId &&
+            servesTeaching(teaching, {
+              skill: codes.get(a.skillId) ?? "?",
+              form: a.diagnosticItem?.generatorKey ?? null,
+            }),
         ).length,
         sceneChoices: (plan.scene?.steps ?? []).filter((x) => x.choiceId !== null).length,
       };

@@ -64,6 +64,7 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { servesTeaching } from "./b51/purpose";
 import { b51Of } from "./b51/rules";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
@@ -887,6 +888,7 @@ async function journeySittings(
           hintShown: true,
           shown: true,
           skillId: true,
+          diagnosticItem: { select: { generatorKey: true, skill: { select: { code: true } } } },
         },
       },
     },
@@ -907,12 +909,13 @@ async function journeySittings(
  * (a lesson read, a scene moved through without a choice) never resets early help's count of
  * sittings since the child was last taught. Participation is, as b51/delivery.ts reads it: an
  * "another way" scene finished with a choice it asked for (sceneLevel), or a lesson read
- * ("after-explain" question) in a COMPLETED sitting with an answer on the objective
- * (lessonLevel). Not used for the evidence rule: see resultsOf.
+ * ("after-explain" question) in a COMPLETED sitting with an answer to a question that serves
+ * what is being taught (lessonLevel; b51/purpose.ts, OQ343). Not used for the evidence rule: see resultsOf.
  */
+type TaughtJourney = { skillId: string; mixUp: string | null; stepBackSkill: string | null };
 const taughtWithParticipation = (
   r: Awaited<ReturnType<typeof journeySittings>>[number],
-  skillId: string,
+  journey: TaughtJourney,
 ): boolean => {
   const scene = r.plan.scene;
   if (scene?.done && scene.steps.some((x) => x.choiceId !== null)) return true;
@@ -920,7 +923,16 @@ const taughtWithParticipation = (
     r.done &&
     r.plan.end !== SITTING_CLOSED_AT_REQUEST &&
     r.plan.items.some((i) => i.purpose === "after-explain") &&
-    r.attempts.some((a) => a.skillId === skillId)
+    r.attempts.some(
+      (a) =>
+        a.skillId === journey.skillId ||
+        (!!a.diagnosticItem &&
+          servesTeaching(
+            // The own skill is decided by id, above.
+            { skill: "", stepBackSkill: journey.stepBackSkill, mixUp: journey.mixUp },
+            { skill: a.diagnosticItem.skill.code, form: a.diagnosticItem.generatorKey },
+          ) !== null),
+    )
   );
 };
 
@@ -933,7 +945,7 @@ const participationOnlyOf = (row: { packKey: string; rulesVersion: string }): bo
 
 const resultsOf = (
   rows: Awaited<ReturnType<typeof journeySittings>>,
-  journey?: { skillId: string; packKey: string; rulesVersion: string },
+  journey?: TaughtJourney & { packKey: string; rulesVersion: string },
 ): SittingResult[] =>
   rows.map((r) => {
     // Teaching SHOWN in the sitting (exposure included): v4.3's rule, and always the evidence
@@ -942,9 +954,7 @@ const resultsOf = (
     const teachingShown =
       !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain");
     const taught =
-      journey && participationOnlyOf(journey)
-        ? taughtWithParticipation(r, journey.skillId)
-        : teachingShown;
+      journey && participationOnlyOf(journey) ? taughtWithParticipation(r, journey) : teachingShown;
     // The one rule (src/learning/independence.ts), as brain.ts applies it: guided practice is
     // a supported activity ("teaching, never proof", types.ts); a hint offered or opened, a
     // worked example in the sitting, teaching earlier in the same sitting, or a question asked
@@ -1008,7 +1018,14 @@ export const anotherWayReleased = (skillCode: string, mixUp: string | null): boo
 export async function journeyEarlyHelp(db: Db, learnerId: string, journeyId: string) {
   const journey = await db.skillJourney.findFirst({
     where: { id: journeyId, learnerProfileId: learnerId },
-    select: { id: true, skillId: true, packKey: true, rulesVersion: true },
+    select: {
+      id: true,
+      skillId: true,
+      packKey: true,
+      rulesVersion: true,
+      mixUp: true,
+      stepBackSkill: true,
+    },
   });
   if (!journey) return null;
   const rows = await journeySittings(db as unknown as Tx, learnerId, journey);
@@ -1049,7 +1066,14 @@ export async function parentHeadsUps(
       finishedAt: null,
       phase: { not: "waiting_for_later_check" },
     },
-    select: { id: true, skillId: true, packKey: true, rulesVersion: true },
+    select: {
+      id: true,
+      skillId: true,
+      packKey: true,
+      rulesVersion: true,
+      mixUp: true,
+      stepBackSkill: true,
+    },
   });
   const out: ParentHeadsUp[] = [];
   for (const j of open) {

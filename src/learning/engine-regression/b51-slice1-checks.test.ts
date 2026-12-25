@@ -442,10 +442,20 @@ describe("G8: participation (founder decision, 24 December 2026)", () => {
     expect(participationProblems([child({ journeys: [j], sittings: [s] })]).problems).toHaveLength(
       1,
     );
-    expect(objectiveAnswerCount(["FR5-ADDSUB", "FR5-ADDSUB"], "FR6-ADDSUB", null)).toBe(0);
+    const on = (...skills: string[]) => skills.map((skill) => ({ skill, form: null }));
+    const adding = { skill: "FR6-ADDSUB", focus: "ADDS_TOPS_AND_BOTTOMS" };
+    expect(
+      objectiveAnswerCount(on("FR5-ADDSUB", "FR5-ADDSUB"), { ...adding, stepBackSkill: null }),
+    ).toBe(0);
     // The earlier skill a step back teaches is that sitting's objective.
-    expect(objectiveAnswerCount(["FR5-ADDSUB", "FR6-ADDSUB"], "FR6-ADDSUB", "FR5-ADDSUB")).toBe(2);
-    expect(objectiveAnswerCount(["FR4-X", "FR6-ADDSUB"], "FR6-ADDSUB", "FR5-ADDSUB")).toBe(1);
+    const back = { ...adding, stepBackSkill: "FR5-ADDSUB" };
+    expect(objectiveAnswerCount(on("FR5-ADDSUB", "FR6-ADDSUB"), back)).toBe(2);
+    expect(objectiveAnswerCount(on("FR4-X", "FR6-ADDSUB"), back)).toBe(1);
+    // OQ343: a related skill's question that can show the mix-up taught, and controls.
+    const mixed = [{ skill: "FR6-MIXED", form: "mixed-add-sub" }];
+    expect(objectiveAnswerCount(mixed, back)).toBe(1);
+    expect(objectiveAnswerCount(mixed, { ...back, focus: null })).toBe(0);
+    expect(objectiveAnswerCount([{ skill: "FR6-MIXED", form: "mixed-compare" }], back)).toBe(0);
   });
   it("a scene shown but untouched, or moved through with no choice, is not participation", () => {
     expect(participationOf({ objectiveAnswers: 0, scene: shown("lesson", 0, 0) })).toBe("exposure");

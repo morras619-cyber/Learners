@@ -16,6 +16,7 @@
 import { journey, newTrace, type JourneyOptions } from "@/learning/engine/policy";
 import type { EngineRules } from "@/learning/engine/rules";
 import type { EngineEvent } from "@/learning/engine/types";
+import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.json";
 import { misconceptionFindings, type Category, type EvidenceAttempt } from "@/diagnosis/evidence";
 
 /** The banned parent words (standards section 5; the same list as parent-words.test.ts). */
@@ -486,14 +487,28 @@ function relevantLaterEvidence(c: SliceChild, j: SliceJourney, anchor: SliceSitt
 }
 
 /**
- * How many of a sitting's answers are on its objective: its own skill, or the earlier skill
- * its journey steps back to (null: none). `answerSkills` lists one skill code per answer.
+ * How many of a sitting's answers serve what it teaches (founder decision OQ343, FD-0085):
+ * its own skill, the earlier skill its journey steps back to (null: none), or a question kind
+ * version 4's own data file lists as showing the journey's mix-up. Read straight from that data
+ * file, apart from the app's rule (engine/b51/purpose.ts), so that one mistake cannot pass both.
+ * `focus` is null for the earlier rules versions, whose approved standards stay as they were.
  */
 export const objectiveAnswerCount = (
-  answerSkills: readonly string[],
-  sittingSkill: string,
-  stepBackSkill: string | null,
-): number => answerSkills.filter((k) => k === sittingSkill || k === stepBackSkill).length;
+  answers: readonly { skill: string; form: string | null }[],
+  sitting: { skill: string; stepBackSkill: string | null; focus: string | null },
+): number => {
+  const m = (checkKindsFile.mixUps as Record<string, Record<string, unknown>>)[sitting.focus ?? ""];
+  const listed = new Set<string>();
+  for (const list of [m?.kinds, m?.application])
+    if (Array.isArray(list))
+      for (const k of list as { skill: string; form: string }[]) listed.add(`${k.skill}/${k.form}`);
+  return answers.filter(
+    (a) =>
+      a.skill === sitting.skill ||
+      a.skill === sitting.stepBackSkill ||
+      (a.form !== null && listed.has(`${a.skill}/${a.form}`)),
+  ).length;
+};
 
 /**
  * What a sitting shows of the child's taking part (founder decision, 24 December 2026). Reading

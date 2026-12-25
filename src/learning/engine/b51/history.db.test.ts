@@ -79,10 +79,21 @@ function wrongChild() {
  */
 async function storeJourney(
   learnerId: string,
-  o: { episode: number; link: boolean; previousJourneyId?: string | null; cut?: number },
+  o: {
+    episode: number;
+    link: boolean;
+    previousJourneyId?: string | null;
+    cut?: number;
+    /** The question every answer is on (default: one of the journey's own skill). */
+    question?: { skill: string; form: string };
+  },
 ) {
   const skill = await skillRow();
-  const item = await db.diagnosticItem.findFirstOrThrow({ where: { skillId: skill.id } });
+  const item = await db.diagnosticItem.findFirstOrThrow({
+    where: o.question
+      ? { generatorKey: o.question.form, skill: { code: o.question.skill } }
+      : { skillId: skill.id },
+  });
   const all = drive(MIX, RULES, wrongChild()).events;
   const events = all.slice(0, o.cut ?? all.length);
   const startedOn = new Date(START.getTime() + (o.episode - 1) * 60 * DAY);
@@ -132,7 +143,7 @@ async function storeJourney(
           answerGiven: "1",
           isCorrect: ev.answer.correct,
           diagnosticItemId: item.id,
-          skillId: skill.id,
+          skillId: item.skillId,
           category: item.category,
           skillJourneyId: journey.id,
         },
@@ -240,6 +251,42 @@ describe("targetHistory: deliveries and failed strategies", () => {
     expect(again.history.episodes.map((x) => x.episode)).toEqual([1, 2]);
     expect(again.failed.map((f) => f.key).sort()).toEqual(failed.map((f) => f.key).sort());
   });
+
+  // Founder decision OQ343 (FD-0085): a question of a related skill counts as taking part when
+  // it serves what is being taught: here adding fractions, ADDS_TOPS_AND_BOTTOMS
+  // (Zinzi's demonstration: her second explanation was followed by mixed-number sums only).
+  it("OQ343: answers on a related question that can show the mix-up being taught are participation", async () => {
+    const { childId } = await makeFamily("rel@example.com", "Rea");
+    const j = await storeJourney(childId, {
+      episode: 1,
+      link: true,
+      question: { skill: "FR6-MIXED", form: "mixed-add-sub" },
+    });
+    const { failed, history } = await failedOnSkill(db, childId, j.skill.id);
+    for (const d of history.episodes[0].deliveries) expect(d.level).toBe("participation");
+    // So failed-strategy protection now protects this child too; still no mastery from it.
+    expect(failed.map((f) => f.strategy).sort()).toEqual([EXPLANATION_A, EXPLANATION_B].sort());
+    expect(history.episodes[0].confirmed).toEqual([]);
+  });
+
+  it.each([
+    ["an unrelated skill (a fraction of an amount)", "FR6-OF", "of-story"],
+    [
+      "the related skill, but a question that cannot show this mix-up",
+      "FR6-MIXED",
+      "mixed-compare",
+    ],
+    ["another mix-up's question kind", "FR6-EQUIV", "equiv-missing"],
+  ])(
+    "OQ343 control: %s is not participation, whatever the journey asked",
+    async (_, skill, form) => {
+      const { childId } = await makeFamily("unrel@example.com", "Una");
+      const j = await storeJourney(childId, { episode: 1, link: true, question: { skill, form } });
+      const { failed, history } = await failedOnSkill(db, childId, j.skill.id);
+      for (const d of history.episodes[0].deliveries) expect(d.level).toBe("exposure");
+      expect(failed).toEqual([]);
+    },
+  );
 
   it("exposure only (no answer linked, a scene with no choice) is never failed", async () => {
     const { childId } = await makeFamily("b@example.com", "Ben");
