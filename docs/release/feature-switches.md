@@ -50,3 +50,14 @@ The phone app has no copy of the server switches: it asks the server, so both al
 
 With `INTELLIGENT_HOME`, "Ready for the test?" and the study plan count only questions new to the
 child. Without it they read the marks as Stage 47 always did (question 361).
+
+## What this version changes even with every new switch off
+
+Decided corrections that need no switch (independent review, 25 December 2026):
+
+- "Recent activity" and "What next" no longer count a teaching sitting the app closed by itself.
+- "What Wraggies knows" has English and Afrikaans links; `?lang=af` opens it in Afrikaans (FD-0086).
+- From 1 January the parent is asked which grade each child is in now (A-CAL-2).
+- The study plan says so when all topics of a test are gone, instead of "no study days left".
+- The phone may offer to carry on an unfinished "Where are we?" check, as the website does.
+- No early heads-up without current consent (FD-0084); a saved teaching step is never overwritten.

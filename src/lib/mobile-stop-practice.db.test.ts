@@ -233,6 +233,24 @@ describe("extra practice on the phone, before and after a stop", () => {
     });
     expect(stopped.status).toBe(200);
     expect(await openTest()).toBeNull();
+    // Also when the parent has since put another topic on the calendar entry: the unfinished test
+    // still asks what it was built from.
+    const other = await db.topic.findFirstOrThrow({
+      where: {
+        subject: { code: "MATH" },
+        grade: { number: 6 },
+        id: { not: k.skill.topicId },
+        objectives: { some: { questions: { some: { source: "template" } } } },
+      },
+    });
+    const about = async (topicId: string) =>
+      db.calendarEvent.update({
+        where: { id: eventId },
+        data: { topics: { deleteMany: {}, create: [{ topicId }] } },
+      });
+    await about(other.id);
+    expect(await openTest()).toBeNull();
+    await about(k.skill.topicId);
     expect(await openIds()).not.toContain(m1.sessionId);
     const t2 = await test();
     expect(t2.testId).not.toBe(t1.testId);

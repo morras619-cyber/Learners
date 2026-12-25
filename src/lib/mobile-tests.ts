@@ -14,6 +14,7 @@
  */
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
@@ -27,6 +28,7 @@ import {
   submitTestAnswer,
   testResult,
   testView,
+  topicsOfPlan,
 } from "@/exams/practice-test";
 import { messagesFor } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
@@ -83,7 +85,6 @@ async function testIdOf(ctx: Ctx) {
 const openTest = {
   id: true,
   plan: true,
-  calendarEvent: { select: { topics: { select: { topicId: true } } } },
   _count: { select: { answers: true } },
 } as const;
 /** Would this unfinished test still ask a skill the Brain waits with or stopped (question 363)? */
@@ -91,13 +92,13 @@ async function waits(
   db: Db,
   learner: MobileLearner,
   t: {
-    plan: unknown;
-    calendarEvent: { topics: { topicId: string }[] } | null;
+    plan: Prisma.JsonValue;
     _count: { answers: number };
   } | null,
 ) {
   if (!t) return false;
-  const topicIds = t.calendarEvent?.topics.map((x) => x.topicId) ?? [];
+  // The topics the test was built from: the calendar entry may have changed since.
+  const topicIds = topicsOfPlan(t.plan);
   return stillAsksHeld(t.plan, t._count.answers, await heldObjectives(db, learner, topicIds));
 }
 

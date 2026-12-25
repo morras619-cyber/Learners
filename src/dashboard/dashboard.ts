@@ -14,6 +14,7 @@ import { namesForParent } from "@/curriculum/browse";
 import { getChild } from "@/lib/learners";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
 import { closedByApp } from "@/learning/engine/own-work";
+import { journeyTaught } from "@/learning/fractions-brain";
 
 type Level = MasteryResult["level"];
 
@@ -270,7 +271,8 @@ export async function childProgress(
 
 /**
  * One child's practice in a period, for the parent's week and month pages: how often, how long,
- * which topics, and how many shop games were finished. Counts only. Same family check as above.
+ * which topics, how many shop games and practice tests were finished, and how many sittings had
+ * teaching in them. Counts only. Same family check as above.
  */
 export async function practicePeriod(
   db: Db,
@@ -280,10 +282,20 @@ export async function practicePeriod(
   end: Date,
 ) {
   const child = await getChild(db, parentId, childId);
-  const [done, games] = await Promise.all([
+  const inPeriod = { gte: start, lt: end };
+  const [done, games, tests, taught] = await Promise.all([
     activitySince(db, child.id, start, end),
     db.gameSession.count({
-      where: { learnerProfileId: child.id, finishedAt: { gte: start, lt: end } },
+      where: { learnerProfileId: child.id, finishedAt: inPeriod },
+    }),
+    db.practiceTest.count({ where: { learnerProfileId: child.id, completedAt: inPeriod } }),
+    db.practiceSession.findMany({
+      where: {
+        learnerProfileId: child.id,
+        kind: { in: ["lesson", "guided", "journey"] },
+        startedAt: inPeriod,
+      },
+      select: { kind: true, plan: true },
     }),
   ]);
   const topics = await db.topic.findMany({
@@ -291,7 +303,14 @@ export async function practicePeriod(
     select: { id: true, title: true, subject: { select: { code: true, name: true } } },
     orderBy: { sortOrder: "asc" },
   });
-  return { sessions: done.sessions, minutes: toMinutes(done.timeMs), topics, games };
+  return {
+    sessions: done.sessions,
+    minutes: toMinutes(done.timeMs),
+    topics,
+    games,
+    tests,
+    taught: taught.filter((x) => x.kind !== "journey" || journeyTaught(x.plan)).length,
+  };
 }
 
 // ─── Weekly summary ───

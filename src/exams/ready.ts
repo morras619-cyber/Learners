@@ -11,6 +11,7 @@ import { addDays, dateToDay } from "@/lib/calendar";
 import { getChild, listChildren } from "@/lib/learners";
 import type { Language } from "@/i18n/languages";
 import { planFor } from "@/lib/study";
+import type { PlanTopic } from "@/lib/study-plan";
 import { helpTonight, helpTopic } from "./help-tonight";
 import { notCountedInTests, progressForReady } from "./ready-evidence";
 import {
@@ -139,11 +140,16 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
 }
 
 /**
- * The Educational Brain's own evidence comes first (Q6-c): while it rests a topic because the
- * child needs a grown-up's help with it, the card never calls that topic "Ready".
+ * The Educational Brain's own evidence comes first (Q6-c). Where it knows the topic, the card says
+ * the same as the study plan and "How it is going": still hard is "needs more work", and only a
+ * topic whose every skill the child can do alone may be "Ready". It never makes a topic "Ready"
+ * that the other evidence does not. A topic it rests is never "Ready" either.
  */
-const withBrain = (r: Readiness, held: boolean): Readiness =>
-  held && r === "ready" ? "nearly" : r;
+function withBrain(r: Readiness, x: Pick<PlanTopic, "brain" | "evidence" | "held">): Readiness {
+  if (x.brain && x.evidence === "difficult") return "needs_work";
+  if (x.brain && r === "not_started") return "too_early";
+  return r === "ready" && (x.held || (x.brain && x.evidence !== "strong")) ? "nearly" : r;
+}
 
 export type ReadyCard = Awaited<ReturnType<typeof cardsFromPlan>>[number];
 
@@ -184,7 +190,7 @@ async function cardsFromPlan(
             test: marks?.fullByTopic?.get(x.id) ?? null,
             triedOnly: marks?.triedOnly?.has(x.id),
           }),
-          !!x.held,
+          x,
         ),
       }))
       .sort(

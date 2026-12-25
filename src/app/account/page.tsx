@@ -69,23 +69,19 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   ]);
   // LE8.03: learning first on each child's card, before sessions and time (INTELLIGENT_HOME).
   // LE8.05: and one thing the parent can do, from the same account as "How it is going".
-  const learning = new Map(
-    intelligentHome
-      ? await Promise.all(
-          children.map(
-            async (c) =>
-              [
-                c.id,
-                await parentProgress(db, parent.userId, c.id, {
-                  language,
-                  allowDraftContent,
-                  teachingEngine,
-                }),
-              ] as const,
-          ),
-        )
-      : [],
-  );
+  // If one child's account cannot be made, that card goes without it and the page still opens.
+  const learning = new Map<string, ParentProgress>();
+  if (intelligentHome)
+    await Promise.all(
+      children.map(async (c) => {
+        try {
+          const o = { language, allowDraftContent, teachingEngine };
+          learning.set(c.id, await parentProgress(db, parent.userId, c.id, o));
+        } catch (error) {
+          console.error("account page: no learning summary to show", error);
+        }
+      }),
+    );
   const now = new Date();
 
   return (

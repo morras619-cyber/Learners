@@ -35,7 +35,10 @@ export function WeekView(d: ParentWeek) {
     month ? `${base}/month?month=${day.slice(0, 7)}` : `${base}/week?week=${day}`;
   const to = (day: string) => withLang(at(day), p.language);
   const now = d.after === null;
-  const practised = d.sessions > 0 || d.answers.length > 0 || d.games > 0;
+  const practised =
+    d.sessions > 0 || d.answers.length > 0 || d.games > 0 || d.tests > 0 || d.taught > 0;
+  const journeys = now ? p.journeys.filter((j) => j.open) : [];
+  const listed = d.lessons.length + journeys.length > 0;
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
@@ -83,6 +86,11 @@ export function WeekView(d: ParentWeek) {
               <p className="text-sm text-zinc-700">{w.week.context(d.sessions, d.minutes)}</p>
             </section>
           )}
+          {d.tests > 0 && (
+            <p className="text-base" data-testid="tests">
+              {periodWords(p.language).tests(p.child.nickname, d.tests)}
+            </p>
+          )}
           {d.games > 0 && (
             <p className="text-base" data-testid="games">
               {periodWords(p.language).games(p.child.nickname, d.games)}
@@ -90,10 +98,15 @@ export function WeekView(d: ParentWeek) {
           )}
           <Teaching
             lessons={d.lessons}
-            journeys={now ? p.journeys.filter((j) => j.open) : []}
-            none={words.taughtNone}
+            journeys={journeys}
+            none={d.taught > 0 ? periodWords(p.language).taught(d.taught) : words.taughtNone}
             p={p}
           />
+          {d.taught > 0 && !listed && (
+            <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">
+              {periodWords(p.language).taughtElsewhere}
+            </p>
+          )}
         </>
       )}
       {now && (

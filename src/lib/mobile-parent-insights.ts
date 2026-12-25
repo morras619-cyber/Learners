@@ -56,7 +56,10 @@ export async function parentLearningInsights(
   const skillNames = new Map(
     (
       await db.diagnosticSkill.findMany({
-        where: { code: { in: rows.filter((r) => !r.mixUp).map((r) => r.skillCode) } },
+        where: {
+          code: { in: rows.filter((r) => !r.mixUp).map((r) => r.skillCode) },
+          curriculumVersion: { isActive: true },
+        },
         select: { code: true, name: true },
       })
     ).map((k) => [k.code, k.name]),

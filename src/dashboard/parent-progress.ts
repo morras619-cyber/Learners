@@ -333,7 +333,7 @@ export async function parentProgress(
   const journeySubjects = new Map(
     (
       await db.diagnosticSkill.findMany({
-        where: { code: { in: boxes.map((b) => b.code) } },
+        where: { code: { in: boxes.map((b) => b.code) }, curriculumVersion: { isActive: true } },
         select: { code: true, topic: { select: { subject: { select: { code: true } } } } },
       })
     ).map((s) => [s.code, s.topic.subject.code]),
@@ -401,21 +401,6 @@ export async function parentProgress(
       subjects,
     ),
   };
-}
-
-/** Only the picture, for the family's list of children: the same groups from the same source. */
-export async function progressGlance(
-  db: Db,
-  parentId: string,
-  childId: string,
-  o: { allowDraftContent: boolean },
-): Promise<{ id: string; group: Group }[]> {
-  const child = await getChild(db, parentId, childId);
-  const { subjects } = await learningProgress(db, child, o);
-  return subjects
-    .flatMap((s) => s.items)
-    .map((x) => ({ id: x.id, group: x.needsTeaching ? ("needs" as const) : x.state }))
-    .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
 }
 
 type Planned =

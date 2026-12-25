@@ -164,6 +164,7 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
   );
   // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
   // needs, so the plan and My Progress never disagree. Other topics stay as they are.
+  const brainKnows = new Set<string>();
   if (getConfig().intelligentHome) {
     const need = await brainStudyNeed(
       db,
@@ -171,11 +172,13 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
       [...new Set(events.flatMap((e) => e.topics.map((t) => t.topicId)))],
       opts,
     );
-    for (const [topicId, n] of need)
+    for (const [topicId, n] of need) {
+      brainKnows.add(topicId);
       evidence.set(topicId, {
         evidence: n.evidence,
         lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
       });
+    }
   }
   const checks = await checkResults(
     db,
@@ -219,6 +222,7 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
         ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
         ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
         ...(held.has(topicId) && { held: true }),
+        ...(brainKnows.has(topicId) && { brain: true }),
       });
     }
     tests.push({

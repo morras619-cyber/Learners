@@ -31,14 +31,23 @@ import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
-import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
+import { startChosenTest, submitTestAnswer } from "@/exams/practice-test";
+import { upcomingReady } from "@/exams/ready";
+import {
+  checkupAnswers,
+  driveSitting,
+  makeFamily,
+  skillRow,
+} from "@/learning/engine/__fixtures__/journeys";
+import { startSkillSitting } from "@/learning/engine/sitting";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { resetConfigForTests } from "@/lib/config";
-import { mondayOf, todayInSA } from "@/lib/calendar";
+import { createEvent, mondayOf, todayInSA } from "@/lib/calendar";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
+import { planFor } from "@/lib/study";
 import { childProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
-import { parentProgress, progressGlance, tally } from "./parent-progress";
+import { parentProgress, tally } from "./parent-progress";
 import { parentMonth, parentWeek } from "./parent-week";
 
 const db = testDb();
@@ -300,7 +309,7 @@ describe("How it is going", () => {
     // The week: a child who only did teaching sittings did practise.
     const w = await parentWeek(db, f.parentId, f.childId, opts());
     expect(tally(w.answers)).toEqual(all);
-    expect(await week(f.childId, f.parentId, "en")).not.toContain("No practice answers of");
+    expect(await week(f.childId, f.parentId, "en")).not.toContain("There is nothing of");
     // Never another child's.
     const o = await parentProgress(db, other.parentId, other.childId, opts());
     expect(o.subjects.flatMap((x) => x.answers)).toEqual([]);
@@ -390,7 +399,7 @@ describe("The week", () => {
   it("no practice: said kindly", async () => {
     const f = await family();
     const page = await week(f.childId, f.parentId, "en");
-    expect(page).toContain("No practice answers of Neo to show for this week. A break is fine.");
+    expect(page).toContain("There is nothing of Neo to show for this week. A break is fine.");
     expect(words(page)).not.toMatch(FORBIDDEN);
   });
 });
@@ -562,6 +571,144 @@ describe("One subject and one period (LE8.37)", () => {
   });
 });
 
+describe("Nothing the records do not support (independent review, 25 December 2026)", () => {
+  const read = async (
+    of: typeof parentWeek | typeof parentMonth,
+    f: { childId: string; parentId: string },
+    l: "en" | "af",
+    o: object = {},
+  ) =>
+    textsOf(
+      renderToStaticMarkup(
+        createElement(WeekView, await of(db, f.parentId, f.childId, { ...opts(l), ...o })),
+      ),
+    ).join(" | ");
+
+  it("a week with only a practice test is not called a week without work", async () => {
+    const f = await family();
+    const learner = await getChild(db, f.parentId, f.childId);
+    const topic = await db.topic.findFirstOrThrow({
+      where: {
+        subject: { code: "MATH" },
+        grade: { number: 6 },
+        code: { not: "G6-T2-05" },
+        objectives: { some: { questions: { some: { source: "template" } } } },
+      },
+    });
+    const scope = { subjectCode: "MATH", topicIds: [topic.id] };
+    const testId = (await startChosenTest(db, learner, scope, {
+      allowDraftContent: true,
+      now: NOW,
+    }))!;
+    // Not finished: nothing is claimed about it.
+    expect(await read(parentWeek, f, "en")).toContain("There is nothing of Neo to show");
+    for (let index = 0; index < 60; index++) {
+      const r = await submitTestAnswer(db, f.childId, { testId, index, answer: "0" });
+      if (!r.ok) break;
+    }
+    const done = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+    expect(done.completedAt).not.toBeNull();
+    await db.practiceTest.update({ where: { id: testId }, data: { completedAt: NOW } });
+    for (const of of [parentWeek, parentMonth]) {
+      const en = await read(of, f, "en");
+      expect(en).toContain("Neo finished 1 practice test.");
+      expect(en).not.toContain("There is nothing of Neo");
+      expect(await read(of, f, "af")).toContain("Neo het 1 oefentoets klaargemaak.");
+    }
+    expect(await read(parentWeek, f, "en", { week: "2027-02-22" })).toContain(
+      "There is nothing of Neo to show for this week.",
+    );
+  });
+
+  it("an earlier month with teaching never says there were no lessons", async () => {
+    const f = await family();
+    await checkupAnswers(db, f.childId, "FR6-ADDSUB", NOW, {
+      answers: 6,
+      right: 0,
+      days: 3,
+      code: "ADDS_TOPS_AND_BOTTOMS",
+    });
+    await checkupAnswers(db, f.childId, "FR5-EQUIV", NOW, { answers: 5, right: 5, days: 3 });
+    const { id } = await skillRow(db, "FR6-ADDSUB");
+    const s = await startSkillSitting(db, f.learner, id, NOW);
+    if (!s.ok) throw new Error("no sitting");
+    await driveSitting(db, f.learner, s.sessionId, NOW, {
+      answer: (q) => Object.keys(q.wrong)[0] ?? "0/1",
+    });
+    const later = { now: new Date("2027-04-20T10:00:00Z") };
+    const month = await parentMonth(db, f.parentId, f.childId, {
+      ...opts(),
+      ...later,
+      month: "2027-03",
+    });
+    expect(month.taught).toBeGreaterThan(0);
+    const en = await read(parentMonth, f, "en", { ...later, month: "2027-03" });
+    expect(en).not.toContain("No lessons this month.");
+    expect(en).toContain("Wraggies taught in 1 session here.");
+    expect(en).toContain("How that teaching is going is on");
+    const af = await read(parentMonth, f, "af", { ...later, month: "2027-03" });
+    expect(af).not.toContain("Geen lesse hierdie maand nie.");
+    // A month without teaching still says so.
+    expect((await parentMonth(db, f.parentId, f.childId, { ...opts(), ...later })).taught).toBe(0);
+  });
+
+  it("two hard sessions on one afternoon are never called 'several days'", async () => {
+    const f = await family();
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    for (const language of ["en", "af"] as const) {
+      const item = { id: "x", title: "X", group: "needs" as const, answers: [] };
+      const subjects = [
+        { code: "MATH", name: "M", items: [item], answers: [], practised: { done: 1, of: 2 } },
+      ];
+      const page = renderToStaticMarkup(
+        createElement(ProgressView, { p: { ...p, language, subjects } }),
+      );
+      expect(page).not.toMatch(/several days|verskeie dae/i);
+      expect(page).toMatch(/hard more than once|meer as een keer moeilik/);
+    }
+  });
+
+  it("the test card is never 'Ready' for a topic the Brain says is still hard", async () => {
+    const f = await family();
+    await checkupAnswers(db, f.childId, "FR6-ADDSUB", NOW, {
+      answers: 6,
+      right: 0,
+      days: 3,
+      code: "ADDS_TOPS_AND_BOTTOMS",
+    });
+    await checkupAnswers(db, f.childId, "FR5-EQUIV", NOW, { answers: 5, right: 5, days: 3 });
+    const { topicId } = await skillRow(db, "FR6-ADDSUB");
+    for (const ob of await db.objective.findMany({ where: { topicId } }))
+      await db.mastery.create({
+        data: {
+          learnerProfileId: f.childId,
+          objectiveId: ob.id,
+          level: "strong",
+          needsPractice: false,
+          attemptsCount: 12,
+          correctCount: 12,
+          sessionsCount: 3,
+        },
+      });
+    const event = { kind: "test" as const, title: "T", date: "2027-03-12", subjectCode: "MATH" };
+    await createEvent(
+      db,
+      f.parentId,
+      f.childId,
+      { ...event, topicIds: [topicId] },
+      { allowDraftContent: true, now: NOW },
+    );
+    const o = { allowDraftContent: true, now: NOW };
+    const { cards } = await upcomingReady(db, f.parentId, o);
+    expect(cards[0].topics.map((t) => t.readiness)).toEqual(["needs_work"]);
+    const child = await getChild(db, f.parentId, f.childId);
+    const plan = await planFor(db, child, { ...o, forParent: true });
+    expect(plan.tests[0].topics[0]).toMatchObject({ evidence: "difficult", brain: true });
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    expect(p.subjects.flatMap((s) => s.items.map((x) => x.group))).toContain("needs");
+  });
+});
+
 describe("Only this parent's own child", () => {
   it("another family's child is not found, on every function and page", async () => {
     const a = await family("Lindi");
@@ -571,7 +718,6 @@ describe("Only this parent's own child", () => {
       () => parentProgress(db, a.parentId, b.childId, opts()),
       () => parentWeek(db, a.parentId, b.childId, opts()),
       () => parentMonth(db, a.parentId, b.childId, opts()),
-      () => progressGlance(db, a.parentId, b.childId, { allowDraftContent: true }),
     ])
       await expect(read()).rejects.toBeInstanceOf(ChildNotFoundError);
     as(a.parentId);

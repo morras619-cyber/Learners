@@ -57,6 +57,8 @@ export type PlanTopic = {
    * on the test and comes back by itself when the Brain lets it go.
    */
   held?: boolean;
+  /** `evidence` is the Educational Brain's own reading of the topic (Grade 6 fractions). */
+  brain?: boolean;
 };
 export type PlanTest = {
   eventId: string;

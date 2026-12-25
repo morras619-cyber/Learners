@@ -116,6 +116,9 @@ const topicIdsOf = (plan: Plan) => [
   ...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds]),
 ];
 
+/** The same, from a stored plan. */
+export const topicsOfPlan = (plan: Prisma.JsonValue) => topicIdsOf(readPlan(plan));
+
 // ─── Choosing the blueprint and sharing the questions ───
 
 /** The blueprint for this subject, grade, kind of test and term, if there is one. */

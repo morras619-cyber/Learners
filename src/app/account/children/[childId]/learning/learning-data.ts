@@ -65,7 +65,7 @@ export async function learningPageData(
   const otherCodes = [...new Set(rows.map((r) => r.skillCode).filter((c) => !shown.has(c)))];
   const otherSkills = otherCodes.length
     ? await db.diagnosticSkill.findMany({
-        where: { code: { in: otherCodes } },
+        where: { code: { in: otherCodes }, curriculumVersion: { isActive: true } },
         select: { code: true, name: true, childNameAf: true },
         distinct: ["code"],
       })

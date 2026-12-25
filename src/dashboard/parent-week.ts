@@ -60,6 +60,9 @@ export type ParentWeek = {
   topics: { id: string; title: string; subject: string }[];
   /** Shop games finished (LE8.19): that they were played, never a claim about learning. */
   games: number;
+  /** Practice tests finished, and sittings with teaching in them: that they happened, no more. */
+  tests: number;
+  taught: number;
   answers: Answer[];
   improved: ParentProgress["improved"];
   lessons: ParentProgress["lessons"];
@@ -129,6 +132,8 @@ async function parentPeriod(
     sessions: done.sessions,
     minutes: done.minutes,
     games: done.games,
+    tests: done.tests,
+    taught: done.taught,
     topics: done.topics.map((t) => ({
       id: t.id,
       title: names.topics.get(t.id) ?? t.title,

@@ -31,7 +31,7 @@ const EN = {
   groupMeans: {
     alone: (n: string) => `${n} has shown this without help, more than once.`,
     learning: (n: string) => `${n} is learning this, but cannot yet do all of it alone.`,
-    needs: () => "Over several days this is still hard, so it needs more teaching. That is normal.",
+    needs: () => "This was hard more than once, so it needs more teaching. That is normal.",
     unknown: () => "There are too few answers to say. This is not a problem.",
   } as Record<Group, (n: string) => string>,
   nothingYet: (n: string) =>
@@ -121,7 +121,7 @@ const EN = {
     all: "See how it is going overall",
     before: "The week before",
     after: "The next week",
-    nothing: (n: string) => `No practice answers of ${n} to show for this week. A break is fine.`,
+    nothing: (n: string) => `There is nothing of ${n} to show for this week. A break is fine.`,
     did: "Topics practised",
     context: (sessions: number, minutes: number) =>
       `${s(sessions, "session", "sessions")}, about ${s(minutes, "minute", "minutes")}. Time spent is not the same as learning.`,
@@ -146,8 +146,7 @@ const AF: ProgressWords = {
   groupMeans: {
     alone: (n) => `${n} het dit al meer as een keer sonder hulp gewys.`,
     learning: (n) => `${n} leer dit nou, maar kan nog nie alles alleen doen nie.`,
-    needs: () =>
-      "Oor verskeie dae is dit nog moeilik, so dit het nog onderrig nodig. Dit is normaal.",
+    needs: () => "Dit was meer as een keer moeilik, so dit het nog onderrig nodig. Dit is normaal.",
     unknown: () => "Daar is te min antwoorde om iets te sê. Dit is nie 'n probleem nie.",
   },
   nothingYet: (n) =>
@@ -238,7 +237,7 @@ const AF: ProgressWords = {
     all: "Sien hoe dit oor die algemeen gaan",
     before: "Die week voor dit",
     after: "Die volgende week",
-    nothing: (n) => `${n} het nie in hierdie week geoefen nie. 'n Blaaskans is reg.`,
+    nothing: (n) => `Daar is niks van ${n} om vir hierdie week te wys nie. 'n Blaaskans is reg.`,
     did: "Onderwerpe geoefen",
     context: (sessions, minutes) =>
       `${s(sessions, "sessie", "sessies")}, omtrent ${s(minutes, "minuut", "minute")}. Tyd is nie dieselfde as leer nie.`,

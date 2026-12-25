@@ -187,3 +187,21 @@ never looser, stricter in 500, and one later right answer alone always lifted it
   needs the stored answers to show it clearly.
 - Whether three wrong answers in a memory check should bring the practice stop back, as they do
   now, is added to question 299.
+
+## Two reviews of the whole candidate (25 December 2026)
+
+AI reviews, not teacher approval. Both read the difference with the shared branch and wrote their
+own checks.
+
+- **6e12878, every new switch off: safe to integrate after fixes.** 38,000 replayed journeys gave
+  no difference for v4, v4.3, v4.4 or v4.5. Four findings were corrected in 295dc85, two of them our
+  own mistakes: a frozen file had been edited, and "Ready for the test?" had changed without a
+  switch. Left open: the labels on the parent's child page still count repeated questions
+  (question 361).
+- **295dc85: ACCEPT with the switches off; ACCEPT WITH FIXES with them on.** The Brain's rests,
+  question 351 and the curriculum filter were accepted. Four sentences for parents went further than
+  the records and were corrected with tests: a test card said "Ready" while the Brain said still
+  hard; a week with only a practice test read "did not practise"; an earlier month with teaching
+  read "no lessons"; and two hard sessions on one afternoon read "over several days". Whether two
+  sessions on ONE day may be called "needs more teaching" at all follows the existing rule (at least
+  two sessions, never one) and was not changed.
