@@ -20,6 +20,8 @@ export type InvitationWords = {
   hook: string;
   /** Honestly, what the activity is. */
   purpose: (topic: string, subject: string) => string;
+  /** Grades 1-3, when the topic's name is too long to read (index.ts): it names the subject. */
+  short?: (subject: string) => string;
   /** The button. */
   action: string;
 };
@@ -27,8 +29,9 @@ export type InvitationWords = {
 export type Alternative = { short: string; name: string };
 
 export type InvitationLibrary = {
-  /** The greeting on the note, by nickname (the page itself already says "Hi"). */
-  greetings: Record<GradeGroup, ((nickname: string) => string)[]>;
+  /** The greeting on the note, by nickname. Not for Grades 1-3: the page already says "Hi
+   *  <name>!", and they read as little as possible. */
+  greetings: Record<Exclude<GradeGroup, "young">, ((nickname: string) => string)[]>;
   words: Record<Purpose, Record<GradeGroup, InvitationWords[]>>;
   /** The equally clear other choice: it only moves to the choices already on the page. */
   other: Record<GradeGroup, Alternative>;

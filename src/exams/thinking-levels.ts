@@ -118,13 +118,10 @@ const MATHS: Record<string, 0 | 1 | 2 | 3 | null> = {
   "read-pictograph": 1,
   tally: 1,
 
-  // Complex: "investigations to describe rules and relationships"; the example of a ratio.
+  // Complex: "investigations to describe rules and relationships".
   "geometric-pattern": 2,
-  "ratio-rate": 2,
-  "shape-property-problem": 2,
 
   // Problem solving: "unseen, non-routine problems (which are not necessarily difficult)".
-  "puzzle.balance": 3,
   "puzzle.code-breaker": 3,
   "puzzle.number-square": 3,
 
@@ -133,6 +130,10 @@ const MATHS: Record<string, 0 | 1 | 2 | 3 | null> = {
   outcomes: null,
   "puzzle.number-chain": null,
   "share-equally": null,
+  // Not placed until a teacher decides (question 411): each could belong to two levels.
+  "puzzle.balance": null,
+  "ratio-rate": null,
+  "shape-property-problem": null,
 };
 
 /** First words of a Social Sciences question. 0 lower, 1 middle, 2 higher order. */
@@ -199,12 +200,17 @@ export function thinkingMix(
 ) {
   const levels = blueprint?.cognitiveLevels;
   if (!levels) return null;
+  const total = asked.reduce((s, a) => s + a.marks, 0);
   const sum = (l: Level) => asked.reduce((s, a) => s + (a.level === l ? a.marks : 0), 0);
   return {
-    levels: levels.map((l, i) => ({ label: l.label, wantedPercent: l.percent, marks: sum(i) })),
+    levels: levels.map((l, i) => ({
+      label: l.label,
+      wantedMarks: Math.round((l.percent / 100) * total),
+      marks: sum(i),
+    })),
     /** Marks of questions with no draft level. */
     notPlaced: sum(null),
-    total: asked.reduce((s, a) => s + a.marks, 0),
+    total,
   };
 }
 export type ThinkingMix = NonNullable<ReturnType<typeof thinkingMix>>;

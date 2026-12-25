@@ -11,7 +11,7 @@ const EN = {
     link: "See the month",
     before: "The month before",
     after: "The next month",
-    nothing: (n: string) => `There is nothing of ${n} to show for this month. A break is fine.`,
+    nothing: (n: string) => `Nothing to show for ${n} this month. A break is fine.`,
     improvedNone: "Nothing new to report this month. That does not mean nothing was learnt.",
     taughtNone: "No lessons this month.",
   },

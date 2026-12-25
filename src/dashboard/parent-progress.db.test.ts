@@ -379,7 +379,7 @@ describe("How it is going", () => {
     // The week: a child who only did teaching sittings did practise.
     const w = await parentWeek(db, f.parentId, f.childId, opts());
     expect(tally(w.answers)).toEqual(all);
-    expect(await week(f.childId, f.parentId, "en")).not.toContain("There is nothing of");
+    expect(await week(f.childId, f.parentId, "en")).not.toContain("Nothing to show for");
     // Never another child's.
     const o = await parentProgress(db, other.parentId, other.childId, opts());
     expect(o.subjects.flatMap((x) => x.answers)).toEqual([]);
@@ -469,7 +469,7 @@ describe("The week", () => {
   it("no practice: said kindly", async () => {
     const f = await family();
     const page = await week(f.childId, f.parentId, "en");
-    expect(page).toContain("There is nothing of Neo to show for this week. A break is fine.");
+    expect(page).toContain("Nothing to show for Neo this week. A break is fine.");
     expect(words(page)).not.toMatch(FORBIDDEN);
   });
 });
@@ -669,7 +669,7 @@ describe("Nothing the records do not support (independent review, 25 December 20
       now: NOW,
     }))!;
     // Not finished: nothing is claimed about it.
-    expect(await read(parentWeek, f, "en")).toContain("There is nothing of Neo to show");
+    expect(await read(parentWeek, f, "en")).toContain("Nothing to show for Neo");
     for (let index = 0; index < 60; index++) {
       const r = await submitTestAnswer(db, f.childId, { testId, index, answer: "0" });
       if (!r.ok) break;
@@ -692,7 +692,7 @@ describe("Nothing the records do not support (independent review, 25 December 20
     for (const of of [parentWeek, parentMonth]) {
       const en = await read(of, f, "en");
       expect(en).toContain("Neo finished 1 practice test.");
-      expect(en).not.toContain("There is nothing of Neo");
+      expect(en).not.toContain("Nothing to show for Neo");
       expect(await read(of, f, "af")).toContain("Neo het 1 oefentoets klaargemaak.");
       const html = renderToStaticMarkup(
         createElement(WeekView, await of(db, f.parentId, f.childId, opts())),
@@ -700,7 +700,7 @@ describe("Nothing the records do not support (independent review, 25 December 20
       expect(html).toContain(`href="/account/children/${f.childId}/tests"`);
     }
     expect(await read(parentWeek, f, "en", { week: "2027-02-22" })).toContain(
-      "There is nothing of Neo to show for this week.",
+      "Nothing to show for Neo this week.",
     );
   });
 
@@ -773,7 +773,7 @@ describe("Nothing the records do not support (independent review, 25 December 20
       ],
     });
     expect((await parentWeek(db, f.parentId, f.childId, opts())).taught).toBe(0);
-    expect(await read(parentWeek, f, "en")).toContain("There is nothing of Neo to show");
+    expect(await read(parentWeek, f, "en")).toContain("Nothing to show for Neo");
     await db.practiceSession.create({ data: { ...opened, kind: "lesson", completedAt: NOW } });
     expect((await parentWeek(db, f.parentId, f.childId, opts())).taught).toBe(1);
   });

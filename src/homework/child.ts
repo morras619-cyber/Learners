@@ -239,7 +239,7 @@ export async function markFor(
     return { ok: true, status: "right", say: r.note === "simplify" ? h.simplify : h.right };
   if (input.tries >= TRIES - 1) return { ok: true, status: "wrong", say: h.stop, last: true };
   // The wrong sum for the story: more to think about, never which sum it is.
-  if (input.tries === 1 && r.hint.kind === "story")
+  if (input.tries === 1 && (r.hint.kind === "story" || r.hint.kind === "story_sign"))
     return {
       ok: true,
       status: "wrong",

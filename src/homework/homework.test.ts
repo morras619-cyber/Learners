@@ -116,8 +116,23 @@ describe("which grade gets help with which sum", () => {
               (t) => t.key === (r.template_key ?? r.templateKey) && t.when(r.params ?? {}),
             ),
           );
-      expect([1, 2, 3, 4, 5, 6, 7].find(teaches)).toBe(f.fromGrade);
+      const links = [1, 2, 3, 4, 5, 6, 7].find(teaches);
+      expect(links).toBe(f.caps?.links ?? f.fromGrade);
+      if (f.caps) expect(f.fromGrade).toBeLessThan(f.caps.links);
     });
+  // Read in CAPS_FP_Mathematics_Gr1-3_2011_English.pdf: p.22 "Use appropriate symbols", with the
+  // box; p.105 (Grade 1, Term 1) "How many more bananas does Nosisi have than Themba?".
+  it("only these start earlier than the app's own links, each with its CAPS page", () => {
+    const early = Object.entries(FAMILIES).flatMap(([k, f]) =>
+      f.caps ? [[k, f.fromGrade, f.caps.page]] : [],
+    );
+    expect(early).toEqual([
+      ["missing-take", 1, 22],
+      ["missing-times", 2, 22],
+      ["missing-divide", 3, 22],
+      ["story-more", 1, 105],
+    ]);
+  });
   it.each([
     ["1/4 + 2/4", 3, "later_grade"],
     ["1/4 of 20", 3, "later_grade"],
@@ -137,6 +152,7 @@ describe("which grade gets help with which sum", () => {
 /** Real homework of each kind and grade. */
 const CASES: [string, number][] = [
   ["3 + 4", 1],
+  ["2 × □ = 10", 2],
   ["15 - 8", 1],
   ["45 + 38", 2],
   ["5 × 4", 2],

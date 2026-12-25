@@ -7,7 +7,8 @@
  */
 .paper {
   --ink: #105b56;
-  --ink-soft: #3f6f6b;
+  /* At least 5:1 on the paper and on every sticky-note colour. */
+  --ink-soft: #2f5f5b;
   --paper: #fffdf6;
   --grid: rgba(16, 91, 86, 0.07);
   --amber: #ffb84d;
@@ -358,6 +359,14 @@
 @media (min-width: 600px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* On a wide screen a button stays button-sized, not a bar across the page. */
+@media (min-width: 640px) {
+  .go,
+  .other {
+    max-width: 420px;
   }
 }
 
@@ -819,7 +828,7 @@
   margin: 6px 0 0;
   font-size: 18px;
   font-weight: 900;
-  color: rgba(16, 91, 86, 0.75);
+  color: var(--ink-soft);
 }
 
 .dayHead[data-today] {
@@ -830,7 +839,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: rgba(16, 91, 86, 0.6);
+  color: var(--ink-soft);
 }
 
 /* One topic to tick, with its own Practise link beside it (Exam Centre). */
@@ -1004,6 +1013,13 @@
   font-size: 24px;
   font-weight: 900;
   cursor: pointer;
+}
+
+/* The term stays a heading for screen readers, on one line with the small arrow. */
+.term > summary h2 {
+  display: inline;
+  margin: 0;
+  font: inherit;
 }
 
 /*

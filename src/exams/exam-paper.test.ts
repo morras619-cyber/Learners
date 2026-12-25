@@ -86,8 +86,12 @@ describe("draft thinking levels (LE4.07)", () => {
     ]);
     expect(sum("prime-factors")).toBe(0);
     expect(sum("missing-number")).toBe(1);
-    expect(sum("ratio-rate")).toBe(2);
-    expect(sum("puzzle.balance")).toBe(3);
+    expect(sum("geometric-pattern")).toBe(2);
+    expect(sum("puzzle.code-breaker")).toBe(3);
+  });
+  it("three templates wait for a teacher (question 411)", () => {
+    for (const key of ["shape-property-problem", "puzzle.balance", "ratio-rate"])
+      expect(sum(key), key).toBeNull();
   });
   it("Social Sciences: from the first word, and nothing where the word can mean two levels", () => {
     expect(ask("Name the river.")).toBe(0);
@@ -260,7 +264,9 @@ describe("the words", () => {
         /undefined|\bmust\b|hurry|will be in|real exam|moet jy|pass or fail/i,
       );
     }
-    expect(practiceExamMessagesFor("en").covers([1, 2, 3, 4])).toBe("The whole year's work");
+    expect(practiceExamMessagesFor("en").covers([1, 2, 3, 4])).toBe(
+      "Questions from the whole year's work",
+    );
     expect(practiceExamMessagesFor("af").name(2)).toBe("Junie-oefeneksamen");
   });
 });

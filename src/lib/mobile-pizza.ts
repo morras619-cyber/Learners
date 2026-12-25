@@ -19,6 +19,7 @@ export async function mobilePizza(request: Request) {
     await mobileBody(request),
     {
       allowDraftContent: getConfig().allowDraftContent,
+      phone: true,
     },
   );
   return mobileJson(body, status);

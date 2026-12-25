@@ -2,8 +2,12 @@
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { buddyOf } from "@/lib/calm-rewards";
 import { Tutor } from "./Tutor";
+
+const settings = vi.hoisted(() => ({ intelligentHome: false }));
+vi.mock("@/lib/config", () => ({ getConfig: () => settings }));
 
 const steps = [{ say: "Look.", scene: { kind: "lines" as const, lines: [] } }];
 const shown = (avatarKey: string) =>
@@ -27,6 +31,12 @@ it("shows a different buddy for a different child; a lion child has the lion gui
 
 it("the Homework Helper is given the signed-in child's buddy", () => {
   const page = readFileSync("src/app/kids/homework/page.tsx", "utf8");
-  expect(page).toMatch(/buddy=\{\{\s*avatarKey: learner\.avatarKey/);
+  expect(page).toContain("buddy={buddyOf(learner)}");
+  // With or without bought items (lib/calm-rewards.ts), it is always this child's own animal.
+  const learner = { avatarKey: "zebra", outfitHat: "cap", outfitBackground: null };
+  for (const on of [false, true]) {
+    settings.intelligentHome = on;
+    expect(buddyOf(learner).avatarKey).toBe("zebra");
+  }
   expect(readFileSync("src/app/kids/homework/HomeworkDesk.tsx", "utf8")).toContain("buddy={buddy}");
 });

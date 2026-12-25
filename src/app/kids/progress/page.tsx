@@ -13,6 +13,7 @@ import { messagesFor } from "@/i18n";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { childProgress, type ProgressState } from "@/practice/child-progress";
 
@@ -29,7 +30,7 @@ async function Progress() {
   const p = childProgressMessagesFor(learner.language);
   const data = await childProgress(getDb(), learner, { allowDraftContent });
   return (
-    <SketchPage>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
       <div lang={htmlLang(learner.language)} className="contents">
         {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
         <div className={sk.top}>

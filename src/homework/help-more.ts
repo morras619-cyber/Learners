@@ -13,7 +13,7 @@ import { decimal, power, shortDecimal, signed } from "@/practice/maths/kit";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { explain, type Step } from "@/practice/tutor";
 import type { TutorLine } from "@/practice/template-kit";
-import { storySum, support, YOUNG_LIMIT, type Family } from "./families";
+import { FAMILIES, storySum, storySupport, support, YOUNG_LIMIT, type Family } from "./families";
 import { solve, startHint, workedExample, type AnswerKind, type Exact } from "./help";
 import {
   isMore,
@@ -24,6 +24,7 @@ import {
   STORY,
   TIMES,
   UNITS,
+  writeMore,
   type Amount,
   type Decimal,
   type More,
@@ -35,7 +36,7 @@ type Of<K extends More["kind"]> = Extract<More, { kind: K }>;
 
 export const languageOf = (m: Messages) => (m === messagesFor("af") ? "af" : "en");
 
-export function moreAnswerKind(s: More): AnswerKind {
+export function moreAnswerKind(s: More, grade: number): AnswerKind {
   switch (s.kind) {
     case "integer":
       return "integer";
@@ -48,10 +49,14 @@ export function moreAnswerKind(s: More): AnswerKind {
     case "decimal-divide":
     case "round-decimal":
       return "decimal";
-    // Units with a decimal comma in them, and a triangle's half, always get the comma: the kind of
-    // box never tells the child whether the answer is a whole number.
+    // The kind of box must not tell the child whether the answer is a whole number. To a bigger
+    // unit it may or may not be, so from the grade with decimal units the comma is always there;
+    // before that, and for a whole number of a bigger unit (3 km), only whole answers exist. A
+    // triangle's half always gets the comma.
     case "units":
-      return isWholeUnits(s) ? "whole" : "decimal";
+      return s.a.places === 0 && (s.down || grade < FAMILIES["units-decimal"].fromGrade)
+        ? "whole"
+        : "decimal";
     case "area":
       return s.shape === "triangle" ? "decimal" : "whole";
     default:
@@ -165,13 +170,19 @@ function otherSteps(rng: Rng, own: readonly Tok[], small: boolean): Tok[] {
     typeof t === "number" ? (small ? randomInt(rng, 2, 9) : like(rng, t, 2)) : t,
   );
   for (let i = 0; i < toks.length; i++) {
-    if (typeof toks[i] !== "number" || toks[i + 1] !== "÷") continue;
-    const next = toks[i + 2];
-    const end = next === "(" ? toks.indexOf(")", i) : i + 2;
-    const w = workOut(next === "(" ? toks.slice(i + 3, end) : [next]);
-    if (!w.ok || w.value === 0) continue;
-    const most = Math.max(2, Math.floor((10 ** size(own[i] as number) - 1) / w.value));
-    toks[i] = w.value * randomInt(rng, 2, Math.min(most, 99));
+    if (typeof toks[i] !== "number" || toks[i - 1] === "÷") continue;
+    // Everything this number is shared by, one after the other: 64 ÷ 8 ÷ 4.
+    let by = 1;
+    for (let at = i + 1; toks[at] === "÷";) {
+      const next = toks[at + 1];
+      const end = next === "(" ? toks.indexOf(")", at) : at + 1;
+      const w = workOut(next === "(" ? toks.slice(at + 2, end) : [next]);
+      by *= w.ok ? w.value : 0;
+      at = end + 1;
+    }
+    if (by < 2) continue;
+    const most = Math.max(small ? 9 : 2, Math.floor((10 ** size(own[i] as number) - 1) / by));
+    toks[i] = by * randomInt(rng, 2, Math.min(most, 99));
   }
   return toks;
 }
@@ -186,17 +197,23 @@ function make(s: Exclude<More, { kind: "story" }>, grade: number, rng: Rng, late
       return w.ok && w.steps.every((x) => x.value <= 9_999_999) ? { ...s, toks } : null;
     }
     case "missing": {
-      const ans = solveMore(s) as { n: number };
-      const x = like(rng, ans.n, 2);
-      const k = like(rng, s.known, 2);
-      if (s.op === "+") return k + x <= limit ? { ...s, known: k, c: k + x } : null;
-      if (s.op === "×") return { ...s, known: k, c: k * x };
-      if (s.op === "÷")
-        return s.box === 0
-          ? { ...s, known: k, c: like(rng, s.c, 2) }
-          : { ...s, known: x * like(rng, s.c, 2), c: 0 };
-      if (s.box === 0) return { ...s, known: k, c: like(rng, s.c, 1) };
-      return k > x ? { ...s, known: k, c: k - x } : null;
+      const { n: ans } = solveMore(s) as { n: number };
+      // Late: small numbers, for a question at the very edge of what the grade does.
+      const near = (n: number, low = 2) => (late ? randomInt(rng, 2, 9) : like(rng, n, low));
+      const x = near(ans);
+      const k = near(s.known);
+      const c = near(s.c, s.op === "−" ? 1 : 2);
+      const o =
+        s.op === "+"
+          ? { known: k, c: k + x, most: k + x }
+          : s.op === "×"
+            ? { known: k, c: k * x, most: k * x }
+            : s.box === 0
+              ? { known: k, c, most: s.op === "−" ? c + k : c * k }
+              : s.op === "÷"
+                ? { known: x * c, c, most: x * c }
+                : { known: k, c: k - x, most: k };
+      return o.most <= limit && o.c > 0 ? { ...s, known: o.known, c: o.c } : null;
     }
     case "equivalent": {
       const d = randomInt(rng, 2, 6);
@@ -217,7 +234,7 @@ function make(s: Exclude<More, { kind: "story" }>, grade: number, rng: Rng, late
             : x.d % y.d === 0 || y.d % x.d === 0
               ? d1 * randomInt(rng, 2, 2)
               : randomInt(rng, 2, 8);
-        const unit = x.n === 1 && y.n === 1;
+        const unit = x.n === 1 && y.n === 1 && x.d !== y.d;
         const top = (d: number) => (unit ? 1 : randomInt(rng, 1, d - 1));
         const pair = shuffle(rng, [frac(top(d1), d1), frac(top(d2), d2)]);
         if (compareFractions(pair[0], pair[1]) === 0) return null;
@@ -227,7 +244,7 @@ function make(s: Exclude<More, { kind: "story" }>, grade: number, rng: Rng, late
       const other = (x: Amount): Amount =>
         x.t === "decimal"
           ? { t: "decimal", d: likeDecimal(rng, x.d) }
-          : { t: "whole", n: like(rng, x.t === "whole" ? x.n : 1) };
+          : { t: "whole", n: like(rng, x.t === "whole" ? Math.min(x.n, limit - 1) : 1) };
       const [a, b] = [other(s.a), other(s.b)];
       const big = Math.max(...[a, b].map((x) => (x.t === "whole" ? x.n : 0)));
       return signBetween(a, b) === "=" || big > limit ? null : { ...s, a, b };
@@ -255,7 +272,8 @@ function make(s: Exclude<More, { kind: "story" }>, grade: number, rng: Rng, late
       return { ...s, by, a: { units: q * by, places: s.a.places } };
     }
     case "round": {
-      const n = like(rng, s.n, 1);
+      // Late: a number like 85 to the nearest 1 000 always gives 0, so take bigger ones.
+      const n = late ? randomInt(rng, 1, 9 * s.unit) : like(rng, s.n, 1);
       return n % s.unit === 0 ? null : { ...s, n };
     }
     case "round-decimal":
@@ -302,33 +320,30 @@ function make(s: Exclude<More, { kind: "story" }>, grade: number, rng: Rng, late
 
 const same = (a: Exact, b: Exact) => JSON.stringify(a) === JSON.stringify(b);
 const plain = (s: More) => showMore(s, "en").replace(/[\s\u00a0]/g, "");
+/** Two pairs to compare with the same two values, whichever comes first: 1/2, 1/4 and 1/4, 2/4. */
+const samePair = (x: Of<"compare">, y: Of<"compare">) => {
+  const eq = (a: Amount, b: Amount) => signBetween(a, b) === "=";
+  return (eq(x.a, y.a) && eq(x.b, y.b)) || (eq(x.a, y.b) && eq(x.b, y.a));
+};
 
-/** Other numbers for the same kind, in the grade's range, with another answer if there is one. */
+/** Other numbers for the same kind, in the grade's range, and never with the child's own answer. */
 function otherNumbers(
   own: Exclude<More, { kind: "story" }>,
   family: Family,
   grade: number,
   rng: Rng,
 ): More {
-  let spare: More | null = null;
   for (let i = 0; i < 6000; i++) {
-    let s: More | null = make(own, grade, rng, i > 3000) as More | null;
-    if (!s) continue;
-    if (s.kind === "missing" && s.op === "÷" && s.box === 1) {
-      // known was made as answer × c: choose the c that shares it out.
-      const c = randomInt(rng, 2, 12);
-      const known = s.known - (s.known % c);
-      if (known === 0) continue;
-      s = { ...s, known, c };
-    }
-    if (plain(s) === plain(own)) continue;
+    const s = make(own, grade, rng, i > 3000) as More | null;
+    if (!s || plain(s) === plain(own)) continue;
+    if (s.kind === "compare" && own.kind === "compare" && samePair(s, own)) continue;
     const ok = support(s, grade);
     if (!ok.ok || ok.family !== family) continue;
+    // The child may do these numbers next (freshSum), so they must be numbers we can read.
+    if (!readHomework(writeMore(s), grade).ok) continue;
     // < > = has only three answers, so another answer is not asked for there.
     if (own.kind === "compare" || !same(solveMore(s), solveMore(own))) return s;
-    spare ??= s;
   }
-  if (spare) return spare;
   throw new Error("homework: no example numbers found");
 }
 
@@ -607,7 +622,7 @@ function storyExample(
 ): { prompt: string; steps: Step[]; sum: More } {
   const k = homeworkKindsFor(languageOf(m));
   const inner = storySum(s);
-  const fits = support(inner, grade);
+  const fits = storySupport(s, grade);
   if (!fits.ok) throw new Error("homework: no example for this story");
   for (let i = 0; ; i++) {
     const ex = workedExample(inner, fits.family, grade, rng, m);
@@ -621,7 +636,7 @@ function storyExample(
     const things = pick(rng, m.mq.storyThings);
     const [x, y] = [f(a), f(b)];
     const { sign, find } = STORY[s.story];
-    const left = sign === "÷" && grade >= 4 ? ` ${k.anyLeft}` : "";
+    const left = sign === "÷" ? ` ${k.anyLeft}` : "";
     const prompt = {
       join: () => m.mq.storyAdd(who, x, y, things),
       take: () => m.mq.storySub(who, x, y, things),

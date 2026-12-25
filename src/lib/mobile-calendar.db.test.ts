@@ -24,6 +24,7 @@ import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
 import { POST as practiceRoute } from "@/app/api/mobile/v1/practice/route";
 import { GET as testRoute } from "@/app/api/mobile/v1/tests/[testId]/route";
 import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
+import { displayTitle } from "@/components/kids/title";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
@@ -353,8 +354,8 @@ describe("the practice exam on the phone (LE4.02)", () => {
     const kid = await phoneChild();
     const subject = await json(subjectRoute(get(kid.token), code("MATH")));
     expect(subject.exams).toEqual([
-      { term: 2, title: "June practice exam", line: "The work of Terms 1 and 2" },
-      { term: 4, title: "End-of-year practice exam", line: "The whole year's work" },
+      { term: 2, title: "June practice exam", line: "Questions from the work of Terms 1 and 2" },
+      { term: 4, title: "End-of-year practice exam", line: "Questions from the whole year's work" },
     ]);
     const learner = await getChild(db, kid.parentId, kid.id);
     const web = (await examStart(db, learner, "MATH", 4, opts))!.paper!;
@@ -368,8 +369,28 @@ describe("the practice exam on the phone (LE4.02)", () => {
     expect(said.paper.lines).toContain(
       "Your school's exam can be different. Ask your teacher what it is about.",
     );
+    expect(said.paper.lines).toContain("Not every topic is in this paper.");
     expect(said).toMatchObject({ showsDraft: true, carryOn: null });
     expect(await db.practiceTest.count()).toBe(0);
+  });
+
+  it("names a topic with no questions, as the website does", async () => {
+    const kid = await phoneChild();
+    const [topic] = await subjectTopics(kid, "NST");
+    const { title } = await db.topic.findUniqueOrThrow({ where: { id: topic.id } });
+    const { number } = (
+      await db.topic.findUniqueOrThrow({ where: { id: topic.id }, include: { term: true } })
+    ).term;
+    const where = { objective: { topicId: topic.id }, status: "draft" as const };
+    const ids = (await db.question.findMany({ where, select: { id: true } })).map((q) => q.id);
+    await db.question.updateMany({ where: { id: { in: ids } }, data: { status: "retired" } });
+    try {
+      const said = await json(exam(kid, "NST", number <= 2 ? "2" : "4"));
+      const line = said.paper.lines.find((l: string) => l.startsWith("These topics have no"));
+      expect(line).toContain(displayTitle(title));
+    } finally {
+      await db.question.updateMany({ where: { id: { in: ids } }, data: { status: "draft" } });
+    }
   });
 
   it("opens it, carries on, and gives a result with no other paper beside it", async () => {

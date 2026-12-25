@@ -32,9 +32,13 @@ const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-
 
 export const metadata: Metadata = { title: "Topics - Wraggies" };
 
-async function Topics({ params }: { params: Promise<{ code: string }> }) {
+type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ from?: string }> };
+
+async function Topics({ params, searchParams }: Props) {
   const { learner, deviceId } = await requireChild();
   const { code } = await params;
+  // Grades 1 to 3 also come here from the Exam Centre: Back returns there.
+  const { from } = await searchParams;
   const m = messagesFor(learner.language);
   const t = m.kids;
   const data = await topicsForSubject(
@@ -71,7 +75,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
       { allowDraftContent: getConfig().allowDraftContent, inviter: inviterFor(learner) },
     );
     const h = homeMessagesFor(learner.language);
-    const other = invitation?.other ?? h.somethingElse;
+    const other = invitation?.mascot?.other ?? h.somethingElse;
     const buddy = buddyArt(learner.avatarKey);
     const grades = gradeGroup(learner.gradeNumber);
     // The term with the class topic, else the invited one, else the first.
@@ -85,7 +89,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
         <div lang={htmlLang(learner.language)} className="contents">
           {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
           <div className={sk.top}>
-            <SketchBack href="/kids/home" label={t.back} />
+            <SketchBack href={from === "exams" ? "/kids/exams" : "/kids/home"} label={t.back} />
           </div>
           <h1 className={sk.title}>
             <span className={sk.titleIcon} aria-hidden="true">
@@ -108,9 +112,11 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
                   unoptimized
                 />
                 <div>
-                  {invitation.invited ? (
+                  {invitation.mascot ? (
                     <>
-                      <p className={sk.says}>{invitation.invited}</p>
+                      {invitation.mascot.greeting && (
+                        <p className={sk.says}>{invitation.mascot.greeting}</p>
+                      )}
                       <h2 id="invitation" className={sk.tapedLine}>
                         {invitation.title}
                       </h2>
@@ -213,7 +219,9 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
               // Grades 1-3: one term's notes at a time; the others open with a tap (LE1.08).
               return grades === "young" ? (
                 <details key={term.number} open={term === openTerm} className={sk.term}>
-                  <summary>{t.term(term.number)}</summary>
+                  <summary>
+                    <h2>{t.term(term.number)}</h2>
+                  </summary>
                   {topics}
                 </details>
               ) : (
@@ -324,12 +332,12 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   );
 }
 
-export default function SubjectPage({ params }: PageProps<"/kids/subjects/[code]">) {
+export default function SubjectPage({ params, searchParams }: Props) {
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the
   // streamed part, so the prebuilt page shell never depends on the switch.
   return (
     <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
-      <Topics params={params} />
+      <Topics params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

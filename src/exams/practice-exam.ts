@@ -15,7 +15,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { learnerOptions, topicFilter } from "@/curriculum/browse";
+import { learnerOptions, topicFilter, topicTitles } from "@/curriculum/browse";
 import type { Prisma } from "@/generated/prisma/client";
 import { toLanguage } from "@/i18n/languages";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
@@ -180,6 +180,16 @@ async function buildPaper(
       !all.some((q) => mine.includes(q.objective.topicId) && fitsSection(s, q))
     );
   });
+  // Topics this paper could ask. A language's speaking and essay topics are other papers, and only
+  // a summary could come from them, so they are not named as topics without questions.
+  const own = topics
+    .filter((t) =>
+      blueprint.sections.some(
+        (s) => s.pool !== "summary" && topicFits(s.pool, t, subjectCode, term),
+      ),
+    )
+    .map((t) => t.id);
+  const hasNone = (id: string) => !resting.has(id) && !all.some((q) => q.objective.topicId === id);
   const plan: Plan = {
     items,
     // The pattern, the length and the thinking levels are drafts, whatever the questions are.
@@ -187,9 +197,7 @@ async function buildPaper(
     language,
     blueprint: { id: blueprint.id, title: blueprint.title },
     onPaper: [...paper.onPaper.map((s) => s.title), ...(blueprint.onPaper ?? [])],
-    missingTopicIds: ids.filter(
-      (id) => !resting.has(id) && !all.some((q) => q.objective.topicId === id),
-    ),
+    missingTopicIds: own.filter(hasNone),
     paper: {
       kind: "exam",
       term,
@@ -200,6 +208,7 @@ async function buildPaper(
       schoolMarks: blueprint.totalMarks,
       missingSections: noQuestions.map((s) => s.title),
       otherTermSections: otherTerms.map((s) => s.title),
+      notAskedTopicIds: own.filter((id) => !hasNone(id) && !items.some((i) => i.topicId === id)),
       leftOut: resting.size > 0 || waiting.size > 0,
     },
   };
@@ -213,6 +222,7 @@ const minutesFor = (plan: Plan, blueprint: Blueprint) => suggestedMinutes(marksI
 /** This child's unfinished papers of this kind that may still be asked today, newest first. */
 async function openPapers(db: Db, learner: Learner, subjectCode: string, term: number, opts: Opts) {
   const now = (opts.now ?? new Date()).getTime();
+  const pattern = examBlueprint(subjectCode, learner.gradeNumber, term)?.id;
   const rows = await db.practiceTest.findMany({
     where: {
       learnerProfileId: learner.id,
@@ -234,7 +244,15 @@ async function openPapers(db: Db, learner: Learner, subjectCode: string, term: n
   const mine = rows
     .map((r) => ({ ...r, stored: readPlan(r.plan), answered: r._count.answers }))
     .filter((r) => r.stored.paper?.term === term)
-    .filter((r) => r.answered > 0 || now - r.startedAt.getTime() < REUSE_MS);
+    // The pattern of the child's grade NOW: last year's paper never comes back.
+    .filter((r) => r.stored.blueprint?.id === pattern)
+    // An untouched paper opens again only soon, and in the language the child uses now.
+    .filter(
+      (r) =>
+        r.answered > 0 ||
+        (now - r.startedAt.getTime() < REUSE_MS &&
+          r.stored.language === toLanguage(learner.language)),
+    );
   const topicIds = [...new Set(mine.flatMap((r) => topicsOfPlan(r.plan)))];
   if (topicIds.length === 0) return [];
   const [resting, waiting] = await Promise.all([
@@ -307,6 +325,11 @@ export async function examStart(
     learner.id,
     plan.items.filter((i) => i.written || i.variant?.type === "tap").map((i) => i.questionId),
   );
+  const titles = await topicTitles(
+    db,
+    plan.missingTopicIds,
+    learnerOptions(learner, opts.allowDraftContent),
+  );
   return {
     term,
     covers: paper.covers,
@@ -328,6 +351,9 @@ export async function examStart(
       onPaper: plan.onPaper.map((x) => x[language]),
       missingSections: paper.missingSections.map((x) => x[language]),
       otherTermSections: paper.otherTermSections.map((x) => x[language]),
+      missingTopics: plan.missingTopicIds.flatMap((id) => titles.get(id) ?? []),
+      /** Some topic of these terms is not asked (no reason and no name: it may be resting). */
+      notEveryTopic: plan.missingTopicIds.length + (paper.notAskedTopicIds?.length ?? 0) > 0,
       leftOut: paper.leftOut,
     },
   };

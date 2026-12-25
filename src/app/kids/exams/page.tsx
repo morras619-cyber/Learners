@@ -15,6 +15,7 @@ import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { formatDay } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
+import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { whenWords } from "../calendar/EventCard";
 import { startTestAction } from "../test/actions";
@@ -37,7 +38,7 @@ async function Centre() {
       ? `${nameOf(t.subjectCode) ?? ""} · ${practiceExamMessagesFor(learner.language).name(t.examTerm)}`
       : (t.title ?? nameOf(t.subjectCode) ?? m.test.title);
   return (
-    <SketchPage>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
       <div lang={htmlLang(learner.language)} className="contents">
         {/* The school-test patterns are drafts, so the centre always says it is a prototype. */}
         <PrototypeBanner language={lang} />
@@ -102,7 +103,9 @@ async function Centre() {
                 <StickyNote
                   index={i}
                   href={
-                    canChooseTest(learner) ? `/kids/exams/${s.code}` : `/kids/subjects/${s.code}`
+                    canChooseTest(learner)
+                      ? `/kids/exams/${s.code}`
+                      : `/kids/subjects/${s.code}?from=exams`
                   }
                 >
                   <span className={sk.noteIcon} aria-hidden="true">

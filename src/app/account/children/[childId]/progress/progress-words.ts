@@ -126,7 +126,7 @@ const EN = {
     all: "See how it is going overall",
     before: "The week before",
     after: "The next week",
-    nothing: (n: string) => `There is nothing of ${n} to show for this week. A break is fine.`,
+    nothing: (n: string) => `Nothing to show for ${n} this week. A break is fine.`,
     did: "Topics practised",
     context: (sessions: number, minutes: number) =>
       `${s(sessions, "session", "sessions")}, about ${s(minutes, "minute", "minutes")}. Time spent is not the same as learning.`,

@@ -9,10 +9,11 @@
  */
 import type { TemplateKey } from "@/practice/templates";
 import { improper } from "@/diagnosis/fractions";
+import { solve, type Exact } from "./help";
 import { isMore, STORY, UNITS, type Amount, type More } from "./kinds";
 import type { Sum } from "./read";
 
-export const REGISTRY_VERSION = "hw-2";
+export const REGISTRY_VERSION = "hw-3";
 
 type Params = Record<string, unknown>;
 const has = (key: string, value: unknown) => (p: Params) =>
@@ -40,7 +41,9 @@ export type Family =
   | "decimal-divide"
   | "steps"
   | "missing-add"
-  | "missing-other"
+  | "missing-take"
+  | "missing-times"
+  | "missing-divide"
   | "equivalent"
   | "compare-whole"
   | "compare-fractions"
@@ -74,11 +77,16 @@ const storyWith = (op: string) => (p: Params) =>
   !(p.noSigns === "times-divide" && (op === "×" || op === "÷")) &&
   !(p.noSigns === "divide" && op === "÷");
 
-/** From which grade, and which existing question kinds teach it (with their settings). */
+/**
+ * From which grade, and which existing question kinds teach it (with their settings).
+ * `caps`: the app's own links teach it only from `links`, but the Foundation Phase curriculum
+ * (CAPS FP Mathematics Gr 1-3, 2011, printed page) has it earlier; homework is helped from there.
+ */
 export const FAMILIES: Record<
   Family,
   {
     fromGrade: number;
+    caps?: { links: number; page: number };
     taughtBy: { key: TemplateKey; when: (params: Params) => boolean }[];
   }
 > = {
@@ -163,7 +171,22 @@ export const FAMILIES: Record<
   },
   steps: { fromGrade: 6, taughtBy: [{ key: "order-of-operations", when: always }] },
   "missing-add": { fromGrade: 1, taughtBy: [{ key: "missing-number", when: has("ops", "+") }] },
-  "missing-other": { fromGrade: 4, taughtBy: [{ key: "missing-number", when: has("ops", "×") }] },
+  // CAPS FP p.22: "Use appropriate symbols", with □, for + and − from Grade 1, × 2 and ÷ 3.
+  "missing-take": {
+    fromGrade: 1,
+    caps: { links: 4, page: 22 },
+    taughtBy: [{ key: "missing-number", when: has("ops", "−") }],
+  },
+  "missing-times": {
+    fromGrade: 2,
+    caps: { links: 4, page: 22 },
+    taughtBy: [{ key: "missing-number", when: has("ops", "×") }],
+  },
+  "missing-divide": {
+    fromGrade: 3,
+    caps: { links: 4, page: 22 },
+    taughtBy: [{ key: "missing-number", when: has("ops", "÷") }],
+  },
   // Grade 3 learns equal fractions in words only ("one half = 2 quarters").
   equivalent: {
     fromGrade: 4,
@@ -197,9 +220,11 @@ export const FAMILIES: Record<
   "hcf-lcm": { fromGrade: 7, taughtBy: [{ key: "lcm-hcf", when: always }] },
   "story-join": { fromGrade: 1, taughtBy: [{ key: "word-problem", when: storyWith("+") }] },
   "story-take": { fromGrade: 1, taughtBy: [{ key: "word-problem", when: storyWith("−") }] },
-  // "How many more?" is asked from a picture graph first.
+  // "How many more?" is a Grade 1 word sum in CAPS FP (Compare, p.105); the app's own links ask it
+  // from a picture graph first.
   "story-more": {
-    fromGrade: 2,
+    fromGrade: 1,
+    caps: { links: 2, page: 105 },
     taughtBy: [
       { key: "read-pictograph", when: has("asks", "difference") },
       { key: "read-bar-graph", when: has("asks", "difference") },
@@ -292,15 +317,48 @@ const fits = (a: Amount, b: Amount): No | Family => {
   return related || (x.n === 1 && y.n === 1) ? "compare-fractions" : "not_yet";
 };
 
+/**
+ * Grades 1 to 3: is part + other = whole (or whole − part = other, part × other = whole,
+ * whole ÷ part = other) inside the grade's numbers and tables? True for every other grade.
+ */
+function inYoungRange(
+  op: "+" | "−" | "×" | "÷",
+  whole: number,
+  part: number,
+  other: number,
+  grade: number,
+): boolean {
+  if (whole > (YOUNG_LIMIT[grade] ?? Infinity)) return false;
+  if (YOUNG_LIMIT[grade] === undefined || op === "+" || op === "−") return true;
+  const tables = YOUNG_TABLES[grade] ?? [];
+  // Grade 2: "Multiply numbers 1 to 10 by 2, 5, 3, and 4"; Grade 3: "Multiply any number by 2, 3, 4,
+  // 5, 10 to a total of 100", "Divide numbers up to 100 by 2, 3, 4, 5, 10" (CAPS FP p.22).
+  const fits = (n: number) => (grade === 3 ? whole <= 100 : n <= 10);
+  const fact = tables.includes(part) && fits(other);
+  return op === "÷" ? fact : fact || (tables.includes(other) && fits(part));
+}
+
 /** The kinds in kinds.ts: which family, and what the grade's own content leaves out. */
 function moreFamily(sum: More, grade: number): Family | No {
   switch (sum.kind) {
     case "missing": {
       const { op, box, known, c } = sum;
-      const limit = YOUNG_LIMIT[grade];
-      if (op === "+") return limit !== undefined && c > limit ? "later_grade" : "missing-add";
       // A box that any number fits (□ × 0 = 0) was not read as a sum at all.
-      return box === 0 && op === "÷" && c * known === 0 ? "not_yet" : "missing-other";
+      if (box === 0 && op === "÷" && c * known === 0) return "not_yet";
+      const { n } = solve(sum) as { n: number };
+      const family = (
+        {
+          "+": "missing-add",
+          "−": "missing-take",
+          "×": "missing-times",
+          "÷": "missing-divide",
+        } as const
+      )[op];
+      // The finished sentence must be one the grade works with, like a typed sum.
+      const whole = op === "+" || op === "×" ? c : box === 0 ? n : known;
+      const part = op === "+" || op === "×" || box === 0 ? known : n;
+      const other = op === "+" || op === "×" ? n : c;
+      return inYoungRange(op, whole, part, other, grade) ? family : "later_grade";
     }
     case "compare": {
       const limit = YOUNG_LIMIT[grade];
@@ -338,13 +396,26 @@ function moreFamily(sum: More, grade: number): Family | No {
       return "hcf-lcm";
     case "story": {
       // The sum inside the story must be one this grade can get help with too.
-      const inner = support(storySum(sum), grade);
+      const inner = storySupport(sum, grade);
       const family = `story-${sum.story}` as const;
       return inner.ok || FAMILIES[family].fromGrade > grade ? family : inner.why;
     }
     default:
       return sum.kind;
   }
+}
+
+/**
+ * Can we help this grade with the sum inside a word sum? In Grade 3 sharing in a story may leave
+ * something over (CAPS FP p.79, and the app's own word problems), before it does in a typed sum.
+ */
+export function storySupport(s: Extract<More, { kind: "story" }>, grade: number): Support {
+  const inner = storySum(s);
+  if (grade === 3 && inner.kind === "divide" && s.a % s.b !== 0)
+    return inYoungRange("÷", s.a, s.b, Math.floor(s.a / s.b), grade)
+      ? { ok: true, family: "divide-remainder" }
+      : { ok: false, why: "later_grade" };
+  return support(inner, grade);
 }
 
 /** The plain sum inside a word sum. */
@@ -406,26 +477,44 @@ function familyOf(sum: Sum, grade: number): Family | No {
   }
 }
 
+/** The longest answer a child can be asked for: 9 digits (CAPS Grades 6 and 7), 7 decimals. */
+const MAX_WHOLE = 999_999_999;
+const MAX_PLACES = 7;
+function tooLong(x: Exact): boolean {
+  switch (x.kind) {
+    case "whole":
+    case "integer":
+      return Math.abs(x.n) > MAX_WHOLE;
+    case "remainder":
+      return x.q > MAX_WHOLE;
+    case "decimal":
+      return x.d.places > MAX_PLACES || x.d.units / 10 ** x.d.places > MAX_WHOLE;
+    case "story":
+      return tooLong(x.inner);
+    default:
+      return false;
+  }
+}
+
 /** Can we help this grade with this sum? */
 export function support(sum: Sum, grade: number): Support {
   const family = familyOf(sum, grade);
   if (family === "too_big" || family === "not_yet" || family === "later_grade")
     return { ok: false, why: family };
   if (FAMILIES[family].fromGrade > grade) return { ok: false, why: "later_grade" };
-  const limit = YOUNG_LIMIT[grade];
-  const plain = ["add", "subtract", "multiply", "divide"].includes(sum.kind);
-  if (limit !== undefined && plain) {
-    const { a, b } = sum as { a: number; b: number };
-    const biggest = sum.kind === "add" ? a + b : sum.kind === "multiply" ? a * b : Math.max(a, b);
-    if (biggest > limit) return { ok: false, why: "later_grade" };
-    const tables = YOUNG_TABLES[grade] ?? [];
-    if (
-      sum.kind === "multiply" &&
-      !((tables.includes(a) && b <= 10) || (tables.includes(b) && a <= 10))
-    )
-      return { ok: false, why: "later_grade" };
-    if (sum.kind === "divide" && !(tables.includes(b) && a / b <= 10))
-      return { ok: false, why: "later_grade" };
-  }
-  return { ok: true, family };
+  if (
+    ((sum.kind === "add" || sum.kind === "multiply") &&
+      !inYoungRange(
+        sum.kind === "add" ? "+" : "×",
+        sum.kind === "add" ? sum.a + sum.b : sum.a * sum.b,
+        sum.a,
+        sum.b,
+        grade,
+      )) ||
+    ((sum.kind === "subtract" || sum.kind === "divide") &&
+      !inYoungRange(sum.kind === "subtract" ? "−" : "÷", sum.a, sum.b, sum.a / sum.b, grade))
+  )
+    return { ok: false, why: "later_grade" };
+  // Refused before the child does any work, never when the right answer is typed in.
+  return tooLong(solve(sum)) ? { ok: false, why: "too_big" } : { ok: true, family };
 }

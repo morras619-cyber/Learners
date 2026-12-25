@@ -59,7 +59,7 @@ const af: HomeworkParentWords = {
     "Dit gee nooit die antwoord op jou kind se eie som nie.",
     "Dit hou nie die somme of antwoorde wat jou kind tik nie. Dit is weg wanneer die bladsy toegaan.",
     "Dit verander nie jou kind se vordering, sterre of leerplan nie, en dit vertel jou niks oor hoe die huiswerk gegaan het nie.",
-    "Dit neem nie foto’s nie en het geen gesels nie. Dit gebruik geen kunsmatige-intelligensie-diens nie.",
+    "Dit neem nie foto’s nie, en kinders kan nie daarmee gesels nie. Dit gebruik geen kunsmatige-intelligensie-diens nie.",
     "Dit help vir eers net met wiskunde.",
   ],
   waitTitle: "Wanneer dit wag",

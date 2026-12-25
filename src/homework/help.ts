@@ -29,13 +29,15 @@ import { storySum, support, YOUNG_LIMIT, YOUNG_TABLES, type Family } from "./fam
 import {
   exampleMore,
   hintMore,
+  languageOf,
   moreAnswerKind,
   solveMore,
   startMore,
   type MoreHint,
 } from "./help-more";
-import { isMore, showMore, writeMore } from "./kinds";
-import { readHomework, samePlaces, type Decimal, type Sum } from "./read";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { isMore, showDecimal, showMore, writeMore } from "./kinds";
+import { BELOW_ZERO_FROM, readHomework, samePlaces, type Decimal, type Sum } from "./read";
 
 const dec = (d: Decimal) => (d.places === 0 ? f(d.units) : shortOrFull(d));
 /** As the child wrote it: 3,40 stays 3,40. */
@@ -89,8 +91,10 @@ export type AnswerKind =
   | "compare" // < > =
   | "story"; // which sum, then its answer: "÷ 5"
 export function answerKind(sum: Sum, grade: number): AnswerKind {
-  if (isMore(sum)) return moreAnswerKind(sum);
+  if (isMore(sum)) return moreAnswerKind(sum, grade);
   if (sum.kind === "divide") return grade >= 4 ? "remainder" : "whole";
+  // From the grade that goes below 0, taking away always gets the − sign: 9 − 4 as well as 4 − 9.
+  if (sum.kind === "subtract" && grade >= BELOW_ZERO_FROM) return "integer";
   if (sum.kind.startsWith("decimal")) return "decimal";
   if (sum.kind === "fraction-of" || sum.kind === "percent-of") return "whole";
   return sum.kind.startsWith("fraction") ? "fraction" : "whole";
@@ -190,6 +194,11 @@ export function workedExample(
 ): Example {
   if (isMore(sum)) return exampleMore(sum, family, grade, rng, m);
   const limit = YOUNG_LIMIT[grade] ?? Number.MAX_SAFE_INTEGER;
+  /** Grades 2 and 3: a table, and a number up to 10, or past 10 (12 × 4, 48 ÷ 4) when the child's is. */
+  const tableFor = (tables: number[], own: number) =>
+    pick(rng, own > 10 ? tables.filter((t) => 11 * t <= 100) : tables);
+  const youngFactor = (table: number, own: number) =>
+    own > 10 ? randomInt(rng, 11, Math.floor(100 / table)) : randomInt(rng, 2, 10);
   /** A question from the app's own templates: never the child's own sum or the same answer. */
   const fromTemplate = (key: TemplateKey, params: unknown, op?: string): Example => {
     const own = ["of", "van"].map((of) => showSum(sum, of).replace(/\s/g, ""));
@@ -239,26 +248,39 @@ export function workedExample(
     }
     case "multiply": {
       const tables = YOUNG_TABLES[grade];
-      const [a, b] = tables
+      const pair = tables
         ? findPair(
             () => {
-              const p: [number, number] = [randomInt(rng, 2, 10), pick(rng, tables)];
+              const own = Math.max(sum.a, sum.b);
+              const t = tableFor(tables, own);
+              const p: [number, number] = [youngFactor(t, own), t];
               return tables.includes(sum.b) ? p : [p[1], p[0]];
             },
-            (a, b) => a * b !== sum.a * sum.b && a * b <= limit,
+            (a, b) =>
+              a * b !== sum.a * sum.b &&
+              ![a, b].some(isRound) &&
+              support({ kind: "multiply", a, b }, grade).ok,
             () => true,
           )
         : findPair(
             () => [withDigits(rng, digits(sum.a)), withDigits(rng, digits(sum.b))],
-            (a, b) => a * b !== sum.a * sum.b,
+            (a, b) => a * b !== sum.a * sum.b && ![a, b].some(isRound),
             (a, b) => a > 1 && b > 1,
           );
+      // 25 × 4, not 4 × 25: the drawing breaks up the first number ("Break 4 into 4").
+      const [a, b] = pair[0] <= 10 && pair[1] > 10 ? [pair[1], pair[0]] : pair;
       return {
         prompt: `${f(a)} × ${f(b)} = ?`,
         steps: explain({ kind: "multiply", a, b }, m).steps,
       };
     }
     case "divide": {
+      const tables = YOUNG_TABLES[grade];
+      if (family === "divide-remainder" && tables) {
+        const d = pick(rng, tables);
+        const max = Math.min(99, sum.a / sum.b < 11 ? 11 * d - 1 : 99);
+        return fromTemplate("divide-remainder", { dividend: { min: d + 1, max }, divisors: [d] });
+      }
       if (family === "divide-remainder") {
         const divisors = Array.from({ length: 6 }, () =>
           Math.max(2, withDigits(rng, digits(sum.b))),
@@ -270,15 +292,16 @@ export function workedExample(
         });
       }
       const q0 = sum.a / sum.b;
-      const tables = YOUNG_TABLES[grade];
       const [d, q] = findPair(
-        () => [
-          tables ? pick(rng, tables) : Math.max(2, withDigits(rng, digits(sum.b))),
-          tables ? randomInt(rng, 2, 10) : withDigits(rng, digits(q0)),
-        ],
+        () => {
+          const d = tables ? tableFor(tables, q0) : Math.max(2, withDigits(rng, digits(sum.b)));
+          return [d, tables ? youngFactor(d, q0) : withDigits(rng, digits(q0))];
+        },
         (d, q) =>
           q !== q0 &&
           q > 1 &&
+          !isRound(q) &&
+          support({ kind: "divide", a: d * q, b: d }, grade).ok &&
           d * q <= Math.max(limit === Number.MAX_SAFE_INTEGER ? 9999 : limit, 0),
         (d, q) => digits(d * q) === digits(sum.a),
       );
@@ -411,6 +434,7 @@ export type FirstHint =
   | { kind: "minus" } // the right number with the wrong sign
   | { kind: "further" } // the same amount, not yet the simplest form
   | { kind: "story" } // the sum does not fit the story
+  | { kind: "story_sign" } // the right number, beside a sum that does not fit the story
   | { kind: MoreHint }
   | { kind: "general" };
 
@@ -419,12 +443,20 @@ export type Marked =
   | { status: "right"; note: "simplify" | null }
   | { status: "wrong"; hint: FirstHint };
 
+// Longer than any answer we ask for (families.ts), so that a long wrong answer is read too.
 const wholeNumber = (t: string) =>
-  /^\d{1,8}$/.test(t.replace(/[\s\u00a0]/g, "")) ? Number(t.replace(/[\s\u00a0]/g, "")) : null;
+  /^\d{1,12}$/.test(t.replace(/[\s\u00a0]/g, "")) ? Number(t.replace(/[\s\u00a0]/g, "")) : null;
 
 export function markOwn(sum: Sum, grade: number, answer: string, m: Messages): Marked {
   if (typeof answer !== "string" || answer.length > 24) return { status: "unreadable" };
-  return markExact(sum, solve(sum), grade, answer, m);
+  const exact = solve(sum);
+  // A decimal box may have a whole number as its answer: then 3 and 3,0 are both right.
+  if (exact.kind === "whole" && answerKind(sum, grade) === "decimal")
+    return markExact(sum, { kind: "decimal", d: { units: exact.n, places: 0 } }, grade, answer, m);
+  const below = /^[-–—−](.+)$/.exec(answer.trim());
+  if (exact.kind === "whole" && below && answerKind(sum, grade) === "integer")
+    return markExact(sum, { kind: "integer", n: exact.n }, grade, answer, m);
+  return markExact(sum, exact, grade, answer, m);
 }
 
 function markExact(sum: Sum, exact: Exact, grade: number, answer: string, m: Messages): Marked {
@@ -478,20 +510,29 @@ function markExact(sum: Sum, exact: Exact, grade: number, answer: string, m: Mes
     }
     case "decimal": {
       const t = answer.replace(/[\s\u00a0]/g, "").replace(".", ",");
-      const d = /^(\d{1,7})(?:,(\d{1,4}))?$/.exec(t);
+      const d = /^(\d{1,12})(?:,(\d{1,8}))?$/.exec(t);
       if (!d) return { status: "unreadable" };
-      const given = shortDecimal(Number(d[1] + (d[2] ?? "")), (d[2] ?? "").length);
-      const target = shortDecimal(exact.d.units, exact.d.places);
+      // Compared as text, so that nothing is lost however long the number is.
+      const tidy = (s: string) =>
+        s
+          .replace(/[\s\u00a0]/g, "")
+          .replace(/^0+(?=\d)/, "")
+          .replace(/,0+$|(,\d*?)0+$/, "$1");
+      const given = tidy(t);
+      const target = tidy(shortDecimal(exact.d.units, exact.d.places));
       if (given === target) return right();
-      const bare = (s: string) => s.replace(/[\s\u00a0,]/g, "").replace(/^0+|0+$/g, "");
+      if (isMore(sum) && sum.kind === "units" && given === tidy(showDecimal(sum.a)))
+        return wrong({ kind: "unit" });
+      const bare = (s: string) => s.replace(/,/g, "").replace(/^0+|0+$/g, "");
       if (isMore(sum) && sum.kind === "area" && Number(d[1]) === sum.sides[0] * sum.sides[1])
         return wrong({ kind: "half" });
       return wrong({ kind: bare(given) === bare(target) ? "comma" : "general" });
     }
     case "integer": {
-      const t = /^([-–—−])? ?(\d{1,8})$/.exec(answer.trim());
-      if (!t) return { status: "unreadable" };
-      const n = Number(t[2]) * (t[1] ? -1 : 1);
+      const t = /^([-–—−])?(.+)$/.exec(answer.trim());
+      const size = t && wholeNumber(t[2]);
+      if (!t || size === null) return { status: "unreadable" };
+      const n = size * (t[1] ? -1 : 1);
       // −0 and 0 are the same number.
       if (n === exact.n || (n === 0 && exact.n === 0)) return right();
       return wrong({ kind: Math.abs(n) === Math.abs(exact.n) ? "minus" : "general" });
@@ -513,7 +554,11 @@ function markExact(sum: Sum, exact: Exact, grade: number, answer: string, m: Mes
       const inner = storySum(sum);
       const typed = t[1].replace(/[-–—]/, "−").replace(/[x*]/, "×").replace(":", "÷");
       const marked = markExact(inner, exact.inner, grade, t[2], m);
-      if (marked.status === "unreadable" || typed === exact.sign) return marked;
+      if (typed === exact.sign) return marked;
+      // Another sum: its answer may be another sort of number (÷ 2 r 11), and is still an answer.
+      const number = /^\d[\d\s\u00a0]*(?:[.,]\d+| r \d[\d\s\u00a0]*)?$/.test(t[2].trim());
+      if (marked.status === "unreadable") return number ? wrong({ kind: "story" }) : marked;
+      if (marked.status === "right") return wrong({ kind: "story_sign" });
       return wrong({ kind: "story" });
     }
   }
@@ -525,6 +570,28 @@ export function onlyDifferentPlace(a: number, b: number): number | null {
   if (x.length !== y.length) return null;
   const diff = [...x].flatMap((c, i) => (c === y[i] ? [] : [x.length - 1 - i]));
   return diff.length === 1 ? diff[0] : null;
+}
+
+/** 20, 300, 5 000: one digit and zeros. Breaking these up by place value says nothing. */
+const isRound = (n: number) => n > 10 && placeParts(n).length === 1;
+
+/** Starting a × or a word sum's ×: break up what can be broken up, else work with the tens. */
+function startTimes(a: number, b: number, m: Messages): string {
+  const k = homeworkKindsFor(languageOf(m));
+  const parts = (n: number) =>
+    placeParts(n)
+      .map((p) => f(p.value))
+      .join(" + ");
+  const [small, big] = [Math.min(a, b), Math.max(a, b)];
+  if (big <= 10) return m.tutor.rowsOf(f(a), f(b));
+  const digit = (n: number) => Number(String(n)[0]);
+  if (isRound(big) && small <= 10)
+    return k.roundTimes(f(big), digit(big), String(big).length - 1, f(small));
+  if (isRound(a) && isRound(b)) return k.bothRound(`${digit(a)} × ${digit(b)}`);
+  const loose = [a, b].filter((n) => n > 10 && !isRound(n));
+  return loose.length === 2
+    ? m.tutor.breakBoth(f(a), parts(a), f(b), parts(b))
+    : m.tutor.breakFactor(f(loose[0]), parts(loose[0]));
 }
 
 /** After a second wrong try: how to start the child's OWN sum. Never the answer. */
@@ -547,10 +614,7 @@ export function startHint(sum: Sum, family: Family, m: Messages): { say: string;
     case "subtract":
       return { say: m.tutor.subStart(f(sum.a), f(sum.b)) };
     case "multiply":
-      if (sum.a <= 10 && sum.b <= 10) return { say: m.tutor.rowsOf(f(sum.a), f(sum.b)) };
-      return sum.a >= 10 && sum.b >= 10
-        ? { say: m.tutor.breakBoth(f(sum.a), parts(sum.a), f(sum.b), parts(sum.b)) }
-        : { say: m.tutor.breakFactor(f(Math.max(sum.a, sum.b)), parts(Math.max(sum.a, sum.b))) };
+      return { say: startTimes(sum.a, sum.b, m) };
     case "divide":
       return { say: m.mq.howManyFit(f(sum.b), f(sum.a)) };
     case "fraction-add":
