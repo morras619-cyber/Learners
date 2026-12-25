@@ -22,6 +22,7 @@ import { totalXp } from "@/practice/session";
 import { Horizon } from "./Horizon";
 import { Sketchbook } from "./Sketchbook";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
 import { BTN_PRIMARY, cardClass, IconTile, SOFT_SHADOW, type Accent } from "@/components/kids/ui";
@@ -150,7 +151,11 @@ async function ChildHome() {
           homeName={h.sketch.homeName}
           logoAlt={h.sketch.logoAlt}
           pinned={h.sketch.pinned}
-          le2={destinations(h, getConfig().pizzaShop)}
+          le2={destinations(
+            h,
+            getConfig().pizzaShop,
+            childProgressMessagesFor(learner.language).note,
+          )}
           subjects={subjects.map((s) => ({
             code: s.code,
             name: s.name,
@@ -365,15 +370,15 @@ async function ChildHome() {
  * the routes that exist today (docs/specs/intelligent-homepage.md). null: not built yet, so the
  * tile shows an honest notice instead of a dead link or a pretend screen.
  */
-function destinations(h: HomeMessages, pizzaShop: boolean) {
+function destinations(h: HomeMessages, pizzaShop: boolean, progressNote: string) {
   const d = h.destinations;
   const n = h.sketch.notes;
   const world = pizzaShop ? "/kids/world/pizza" : null;
   return {
     labels: [d.learn, d.exams, d.homework, d.world, d.calendar, d.progress],
-    links: ["#subjects", "/kids/exams", null, world, "/kids/calendar", null],
+    links: ["#subjects", "/kids/exams", null, world, "/kids/calendar", "/kids/progress"],
     // The calendar note shows its own line (Coming up / Don't forget) instead of "".
-    notes: [n.learn, n.exams, n.soon, world ? n.world : n.soon, "", n.soon],
+    notes: [n.learn, n.exams, n.soon, world ? n.world : n.soon, "", progressNote],
     somethingElse: { label: h.somethingElse.short, name: h.somethingElse.name },
     notReady: h.notReady,
     close: h.close,

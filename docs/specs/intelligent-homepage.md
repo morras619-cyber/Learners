@@ -79,7 +79,7 @@ The rest of the page is still built.
 | Homework Helper  | Homework Helper / Huiswerkhulp   | None (#36 is a feasibility study, typed questions first)                                          | **Not ready**                                                                                                                                                                                                                       | LE6.01, Q8         |
 | Wraggies World   | Wraggies World / Wraggies-wêreld | `/kids/world/pizza` when `PIZZA_SHOP` is on                                                       | Working when the switch is on, otherwise not ready                                                                                                                                                                                  | LE7.01, Q9         |
 | My Calendar      | My Calendar / My kalender        | `/kids/calendar`                                                                                  | Working. The study plan stays reachable through its own card                                                                                                                                                                        | LE5.01/02, LE2.04  |
-| My Progress      | My Progress / My vordering       | None: there is no child progress page yet                                                         | **Not ready**. Its icon is a placeholder (`club.webp`) until Astra supplies one                                                                                                                                                     | LE2.05             |
+| My Progress      | My Progress / My vordering       | `/kids/progress`                                                                                  | Working (25 December 2026): "on my own", "still learning" or "we don't know yet", no scores. Its icon is a placeholder (`club.webp`) until Astra supplies one                                                                       | LE7                |
 
 An unready destination is a button with an honest notice, never a dead link (CAR1). Nothing that
 works today was removed:
@@ -199,7 +199,10 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
 - **The subject page shows the planner's invitation** (24 to 25 December 2026): one step in the
   subject the child chose, by the same Brain, rests and rules as the board. The class topic is not
   shown twice, and every topic stays a direct choice.
-- **A My Progress page and icon** are needed (LE2.05).
+- **A My Progress icon** is needed (LE2.05). The page is built (`src/practice/child-progress.ts`): it
+  says "on my own" only from the approved progress rules or, for Grade 6 fractions, the Learning
+  Brain, on the child's own answers to questions new to them. A teacher still has to agree that
+  these words fit those rules.
 - **The Exam Centre's test patterns are drafts** (`data/exams/blueprints.json`): the page and
   every practice test carry the prototype banner until a teacher has reviewed them.
 - **After a practice test** the result page offers the planner's own next step in that subject

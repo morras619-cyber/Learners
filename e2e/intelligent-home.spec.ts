@@ -197,6 +197,22 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/\/kids\/calendar/);
   });
 
+  test("My Progress opens from the home page and never shows a score", async ({ page }) => {
+    await childAtHome(page, "ihomeprog");
+    await page
+      .getByRole("region", { name: "Home" })
+      .getByRole("link", { name: "My Progress" })
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/kids\/progress/);
+    await expect(page.getByRole("heading", { name: "My Progress" })).toBeVisible();
+    // A new child: honest, with something to do.
+    await expect(page.getByText("Nothing to show yet. Choose something to try.")).toBeVisible();
+    await expect(page.getByRole("main")).not.toContainText("%");
+    await page.getByRole("link", { name: "Choose a subject" }).click();
+    await expect(page).toHaveURL(/\/kids\/home#destinations/);
+  });
+
   test("subject and topic pages use the same sticky notes, and fit a 320px phone", async ({
     page,
   }) => {
