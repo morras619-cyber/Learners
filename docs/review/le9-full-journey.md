@@ -55,7 +55,11 @@ are corrected, each with a test that failed first or that fails without the corr
 
 - Homework Helper: with drafts off its tile says "Coming soon", on purpose (its words are drafts).
   It has its own browser test.
-- The phone app, Afrikaans children, other grades and other subjects.
+- The phone app, Afrikaans children, other grades and other subjects. (Since 25 December 2026 another
+  test, `src/lib/mobile-family-journey.db.test.ts`, covers the phone's server for Grades 3 to 7, two
+  children in Afrikaans, with `RETEACH_V44` and other switches that are off by default. Six weeks,
+  made-up children: no proof that real children learn. Not the app's own screens,
+  Grades 1 and 2, or other subjects.)
 - Marike answers nothing right from day 3 to day 23, before the request comes (the parent is told on
   day 7 that it is still hard). The Brain follows its approved rules; whether that is too long is
   question 354, for a teacher.
