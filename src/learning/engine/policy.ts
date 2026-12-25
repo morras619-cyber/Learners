@@ -229,6 +229,8 @@ export function* journey(
 
   /** B: the earlier gap's state at the latest visit (b51/earlier-first.ts); null: no such gap. */
   let earlierGap: EarlierState | null = null;
+  /** B: the transfer kinds the child had met anywhere by the latest visit (types.ts). */
+  let metForms: readonly string[] = [];
 
   /** The child's next sitting: the same day or later (time never goes backwards). */
   const visit = function* (
@@ -239,6 +241,7 @@ export function* journey(
     if (ev.type !== "visit") throw new Error(`expected a visit, got ${ev.type}`);
     if (ev.day < day) throw new Error(`visit day ${ev.day} is before ${day}`);
     if (B) earlierGap = ev.earlier ?? null;
+    if (B) metForms = ev.metForms ?? [];
     return ev.day;
   };
   const session = function* (
@@ -578,16 +581,25 @@ export function* journey(
       if (stepBacks >= S.max) return "not-repaired";
     }
   };
+  /** Every transfer kind of this pack is already known to the child, or there is none. */
+  const noNewKind = () =>
+    opts.transferForms !== undefined && opts.transferForms.every((f) => metForms.includes(f));
+  const notAvailable = () => {
+    transfer = { day, shown: null, unfamiliar: 0, available: false };
+    log("transfer check: not available yet for this skill");
+    decide("transfer-not-available", [], "no unfamiliar transfer questions for this skill yet");
+  };
   /** v4.4: the transfer check: unfamiliar questions alone, its own conclusion (decision 270). */
   const transferCheck = function* (): Gen<void> {
     const T = TR!;
-    const met = new Set(t.answers.map((a) => a.form));
+    if (noNewKind()) return notAvailable(); // B: met elsewhere since "can do it alone"
+    const met = new Set([...t.answers.map((a) => a.form), ...metForms]);
     t.phase = "checking";
     const got: { a: EngineAnswer; i: number }[] = [];
     for (let i = 0; i < T.questions; i++) got.push(yield* ask("transfer", "independent"));
     const right = got.filter((g) => g.a.correct).length;
     const seen = got.filter((g) => code !== null && g.a.misconception === code).length;
-    // Only answers in a form the child had not met in this journey are transfer evidence.
+    // Only answers in a form the child had not met in this journey (B: nor anywhere else) are transfer evidence.
     const tags = opts.transferForms ? new Set(opts.transferForms) : null;
     const fresh = got.filter((g) => !met.has(g.a.form) && (!tags || tags.has(g.a.form)));
     const unfamiliar = fresh.length;
@@ -1445,13 +1457,11 @@ export function* journey(
     // v4.4: the transfer check once, after the first "can do it alone": on the next later day,
     // or, if that day is the memory check's, straight after the memory check.
     let transferAfter = false;
-    if (TR && !transferTaken && opts.transferForms?.length === 0) {
-      // The pack has no question tagged for transfer that this journey has not used: no
-      // transfer claim can be made (never "shown").
+    if (TR && !transferTaken && noNewKind()) {
+      // The pack has no question tagged for transfer that this journey has not used (B: that this
+      // child has not met anywhere): no transfer claim can be made (never "shown").
       transferTaken = true;
-      transfer = { day, shown: null, unfamiliar: 0, available: false };
-      log("transfer check: not available yet for this skill");
-      decide("transfer-not-available", [], "no unfamiliar transfer questions for this skill yet");
+      notAvailable();
     }
     if (TR && transfer === null && !transferTaken) {
       transferTaken = true;

@@ -57,6 +57,8 @@ export const StoredEvent = z.discriminatedUnion("type", [
     // "v4.3-b51" only (FD-0067 3a): the earlier gap's state that day (b51/earlier-first.ts).
     // Written by the server only.
     earlier: z.enum(["open", "reassess", "reassessed", "unavailable"]).optional(),
+    // "v4.3-b51-transfer" only: the transfer kinds the child had met by then (types.ts).
+    metForms: z.array(z.string().max(80)).max(50).optional(),
   }),
   z.object({ type: z.literal("session") }),
   z.object({ type: z.literal("ask"), answer: Answer, attemptId: z.uuid().optional() }),

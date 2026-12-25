@@ -30,6 +30,7 @@ function run(
     form = "add-estimate",
     gap = (() => 1) as (day: number) => number,
     mix = true,
+    met = (() => undefined) as (day: number) => string[] | undefined,
   } = {},
 ) {
   let day = 0;
@@ -40,7 +41,8 @@ function run(
     if (req.type === "visit") {
       if (started) day = Math.max(day + gap(day), req.notBefore ?? 0);
       started = true;
-      return { type: "visit", day };
+      const m = met(day);
+      return { type: "visit", day, ...(m && { metForms: m }) };
     }
     if (req.type === "session") {
       if (req.kind === "lesson" && req.method === "B") b = true;
@@ -113,6 +115,17 @@ describe("after 'can do it alone'", () => {
       expect(a.kinds).toContain("transfer-not-enough-evidence");
       expect(a.kinds).not.toContain("transfer-shown");
     }
+  });
+
+  it("a kind the child met elsewhere is not new: before 'can do it alone' or after it, nothing is asked", () => {
+    for (const since of [0, 6]) {
+      const a = run(() => true, { met: (day) => (day >= since ? ["add-estimate"] : undefined) });
+      expect(a.kinds).toContain("transfer-not-available");
+      expect(a.trace.answers.some((x) => x.purpose === "transfer")).toBe(false);
+      expect(a.kinds).toContain("remembered");
+    }
+    // Control: another kind met elsewhere changes nothing.
+    expect(run(() => true, { met: () => ["order-fractions"] }).kinds).toContain("transfer-shown");
   });
 
   it("no question of a new kind exists: said plainly, nothing asked", () => {

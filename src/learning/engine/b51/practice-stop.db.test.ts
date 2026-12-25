@@ -79,7 +79,7 @@ async function afterBadPractice(email: string, allRight = false) {
 type Shape = {
   skill: string;
   right: boolean;
-  purpose?: "check" | "practice";
+  purpose?: "check" | "practice" | "transfer";
   hintBefore?: boolean;
   exampleShown?: boolean;
   repeat?: boolean;
@@ -271,6 +271,17 @@ describe("after a practice with nothing right, no practice on that skill on any 
       expect(await routes(k, later(1, 40))).toMatchObject(OPEN);
     },
   );
+
+  it("a transfer check with nothing right does not bring it back: it is no teaching sitting", async () => {
+    const k = await afterBadPractice("transfer@example.com");
+    await afterTeachingOnDay(k, 1);
+    await teachingSitting(k, later(1, 20), [{ skill: SKILL, right: true }]);
+    await teachingSitting(k, later(1, 30), [
+      { skill: SKILL, right: false, purpose: "transfer" },
+      { skill: SKILL, right: false, purpose: "transfer" },
+    ]);
+    expect(await routes(k, later(1, 40))).toMatchObject(OPEN);
+  });
 
   it("control: a teaching sitting with nothing right, with no bad practice before it, stops nothing", async () => {
     const k = await afterBadPractice("noneyet@example.com", true);

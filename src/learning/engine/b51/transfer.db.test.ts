@@ -54,9 +54,19 @@ async function child(
   answer: (q: Q) => string,
   switchOnDay?: (d: number) => void,
   code = MIX,
+  before?: (f: { childId: string }) => Promise<void>,
 ) {
   const f = await makeFamily(db, email);
   await checkupAnswers(db, f.childId, SKILL, START, { answers: 6, right: 0, days: 3, code });
+  // The fixture's check-up asks every kind; here the check-up did not reach the new one.
+  const other = await db.diagnosticItem.findFirstOrThrow({
+    where: { skill: { code: SKILL }, generatorKey: { not: NEW_KIND } },
+  });
+  await db.attempt.updateMany({
+    where: { learnerProfileId: f.childId, diagnosticItem: { generatorKey: NEW_KIND } },
+    data: { diagnosticItemId: other.id, category: other.category },
+  });
+  await before?.(f);
   await checkupAnswers(db, f.childId, "FR5-EQUIV", START, { answers: 5, right: 5, days: 3 });
   const skill = await skillRow(db, SKILL);
   for (let d = 0; d < 24; d++) {
@@ -77,6 +87,38 @@ async function child(
     (s) => (s.plan as unknown as { items: { purpose: string; generatorKey: string }[] }).items,
   );
   return { ...f, row, kinds: row.decisions.map((d) => d.kind), items, at: historyOf(row)! };
+}
+
+/** One earlier answer to a question of this kind, in a sitting outside the journey. */
+async function metBefore(childId: string, kind: string) {
+  const item = await db.diagnosticItem.findFirstOrThrow({ where: { generatorKey: kind } });
+  const { topicId } = await db.diagnosticSkill.findUniqueOrThrow({ where: { id: item.skillId } });
+  const s = await db.practiceSession.create({
+    data: {
+      learnerProfileId: childId,
+      topicId,
+      kind: "checkup",
+      startedAt: at(-20),
+      completedAt: at(-20),
+      questionCount: 1,
+      plan: { items: [{ generatorKey: kind, q: { answer: "2", wrong: { "1": "NONE" } } }] },
+    },
+  });
+  await db.attempt.create({
+    data: {
+      practiceSessionId: s.id,
+      learnerProfileId: childId,
+      objectiveId: item.objectiveId,
+      questionIndex: 0,
+      shown: {},
+      answerGiven: "1",
+      isCorrect: false,
+      diagnosticItemId: item.id,
+      skillId: item.skillId,
+      category: item.category,
+      answeredAt: at(-20),
+    },
+  });
 }
 
 const NO_CHECK = { laterCheck: null, mixUpShown: null, practiceSessions: null };
@@ -119,6 +161,30 @@ describe("the transfer check in the app", () => {
     expect(c.kinds).toContain("transfer_not_available");
     expect(c.kinds).not.toContain("transfer_shown");
     expect(c.items.some((i) => i.purpose === "transfer")).toBe(false);
+  }, 600_000);
+
+  it("a kind the child already met in another activity is not new: nothing is asked, nothing claimed", async () => {
+    // Found in review: another journey on the same skill practises this very kind with help.
+    set(NEXT);
+    const c = await child(
+      "f@example.test",
+      (q) => q.answer,
+      undefined,
+      MIX,
+      (f) => metBefore(f.childId, NEW_KIND),
+    );
+    expect(c.items.some((i) => i.purpose === "transfer")).toBe(false);
+    expect(c.kinds).toContain("independent_confirmed");
+    expect(c.kinds).toContain("transfer_not_available");
+    expect(c.kinds).not.toContain("transfer_shown");
+  }, 600_000);
+
+  it("another child who met the kind changes nothing for this child", async () => {
+    set(NEXT);
+    const other = await makeFamily(db, "other@example.test");
+    await metBefore(other.childId, NEW_KIND);
+    const c = await child("g@example.test", (q) => q.answer);
+    expect(c.kinds).toContain("transfer_shown");
   }, 600_000);
 
   it("the slice alone asks none; a journey keeps the rules it started with, whatever the switch", async () => {
