@@ -20,6 +20,7 @@ const en = {
   look: "Look at my question",
   isThis: "Is this your question?",
   which: "Which sum will you do?",
+  minus: "Minus sign",
   form: {
     story: "A word sum",
     round: "Round a number off",
@@ -192,6 +193,7 @@ const af: HomeworkKindWords = {
   look: "Kyk na my vraag",
   isThis: "Is dit jou vraag?",
   which: "Watter som gaan jy doen?",
+  minus: "Minusteken",
   form: {
     story: "’n Woordsom",
     round: "Rond ’n getal af",

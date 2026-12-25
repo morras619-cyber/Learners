@@ -275,6 +275,10 @@ export const YOUNG_TABLES: Record<number, number[]> = { 2: [2, 3, 4, 5], 3: [2, 
 export type Support =
   { ok: true; family: Family } | { ok: false; why: "later_grade" | "too_big" | "not_yet" };
 
+/** Every kind a grade gets help with, in the registry's order (for the parent's page). */
+export const familiesFor = (grade: number): Family[] =>
+  (Object.keys(FAMILIES) as Family[]).filter((f) => FAMILIES[f].fromGrade <= grade);
+
 type No = "too_big" | "not_yet" | "later_grade";
 const fits = (a: Amount, b: Amount): No | Family => {
   if (a.t === "decimal" || b.t === "decimal") return "compare-decimals";

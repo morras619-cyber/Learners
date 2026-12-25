@@ -62,7 +62,7 @@ export async function answerAction(input: z.infer<typeof Answer>): Promise<MarkR
     : { ok: false, why: "not_maths" };
 }
 
-const Fresh = z.object({ sum: SumText, seen: z.array(z.string().max(80)).max(50) });
+const Fresh = z.object({ sum: SumText, seen: z.array(z.string().max(300)).max(50) });
 /** After help: a fresh sum of the same kind, done alone (LE6.17). Marked by answerAction. */
 export async function freshAction(input: z.infer<typeof Fresh>): Promise<FreshResult> {
   const { learner } = await requireChild();
