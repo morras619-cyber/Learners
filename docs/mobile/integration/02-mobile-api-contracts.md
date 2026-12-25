@@ -698,7 +698,7 @@ Codes such as `overall`, `word` and `level` are worded on the phone exactly as t
 
 ### Parent area (LE8.01; built, **switched off, and no way in from the phone**)
 
-Read-only `GET` routes under `/api/mobile/v1/parent/`: `home`, `calendar?weeks=4|12`, `events/{eventId}/ready`, and for one child `children/{childId}/` + `progress?subject=&period=all|month|week`, `week?week=YYYY-MM-DD`, `month?month=YYYY-MM`, `lessons`, `tests`, `tests/{testId}`. All take `?language=en|af`. Every reply has `version: 1`; its exact shape is checked by `CHECKS` in `mobile/parentView.cjs`, and the figures come from the website's own functions (`src/lib/mobile-parent.ts`).
+`GET` routes to read only, under `/api/mobile/v1/parent/` (they record nothing; `home` and `calendar`, like the website's calendar, also remove the family's own calendar events, study days and missions that are past their keeping time): `home`, `calendar?weeks=4|12`, `events/{eventId}/ready`, and for one child `children/{childId}/` + `progress?subject=&period=all|month|week`, `week?week=YYYY-MM-DD`, `month?month=YYYY-MM`, `lessons`, `tests`, `tests/{testId}`. All take `?language=en|af`. Every reply has `version: 1`; its exact shape is checked by `CHECKS` in `mobile/parentView.cjs`, and the figures come from the website's own functions (`src/lib/mobile-parent.ts`).
 
 - `404 not_available` unless `MOBILE_PARENT_AREA` **and** `INTELLIGENT_HOME` are on. Both are off by default and refused in production.
 - Only the website's own parent sign-in counts, with current consent (`403 consent_needed` without it). Any `Authorization` header is refused with 401, so a child's session or a linked phone's token can never open these routes.

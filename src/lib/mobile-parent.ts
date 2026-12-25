@@ -3,7 +3,10 @@
  * id and asks the SAME function the website's parent page asks; here the answer is only written
  * down for the phone. Nothing is worked out, chosen or marked here (no second engine).
  *
- * Read-only. Another family's child, test or event gives null, exactly like one that does not
+ * To read only: it records nothing and changes nothing the parent or child did. One tidy-up runs
+ * as on the website: opening the calendar (home, calendar) removes the family's own events, study
+ * days and missions that are past their keeping time (purgeOldEvents, src/lib/calendar.ts).
+ * Another family's child, test or event gives null, exactly like one that does not
  * exist. The routes that call this are in mobile-parent-api.ts and are off by default: a parent
  * cannot sign in on the phone yet (founder decision D2, open question 430).
  */
@@ -30,6 +33,7 @@ import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { familyCalendar, todayInSA } from "@/lib/calendar";
 import { ChildNotFoundError, listChildren } from "@/lib/learners";
+import { logServerError } from "@/lib/server-log";
 
 const VERSION = 1;
 
@@ -125,7 +129,7 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
     children.map((c) =>
       // As on the website: one child's account that cannot be made never closes the page.
       parentProgress(db, parentId, c.id, o).catch((error) => {
-        console.error("phone parent home: no learning summary to show", error);
+        logServerError(error, { event: "phone_parent_home" });
         return null;
       }),
     ),
@@ -172,7 +176,7 @@ export const parentChildProgress = (
       listChildren(db, parentId),
       // Without the coming tests the page still opens, as on the website.
       upcomingReady(db, parentId, { allowDraftContent, language, now, childId }).catch((error) => {
-        console.error("phone parent progress: no coming tests to show", error);
+        logServerError(error, { event: "phone_parent_progress" });
         return { cards: [], showsDraft: false };
       }),
     ]);

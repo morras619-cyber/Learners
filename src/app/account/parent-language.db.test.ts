@@ -32,6 +32,7 @@ import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { parentWords } from "@/i18n/parent";
+import { WHAT_WE_ASK } from "@/i18n/parent/child-form";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, eventFormChoices, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
@@ -223,6 +224,11 @@ describe("The parent's own pages in the parent's language", () => {
     expect(textsOf(home)).toContain(note);
     expect(home).toMatch(/<div lang="en-ZA"[^]*What you agreed to/);
     expect(textsOf(await PAGES.child())).toContain(note);
+    // Adding a child: what we store, and the consent sentence.
+    const add = await PAGES.newChild();
+    expect(add).toContain(`<span lang="en-ZA">${WHAT_WE_ASK}</span>`);
+    expect(add).toMatch(/<span lang="en-ZA">I am this child/);
+    expect(textsOf(add).filter((x) => x === note)).toHaveLength(2);
     switchTo(true);
     expect(textsOf(await PAGES.home())).not.toContain(note);
   });

@@ -1,13 +1,16 @@
 /**
  * The words of "Add a child" and "Child profile" (LE8.25). The Afrikaans is a DRAFT for a
- * first-language reader (open question 432). The consent sentence is not here: it stays English
- * until a lawyer has checked an Afrikaans one, and says so on the page.
+ * first-language reader (open question 432). The consent sentence is not here, and WHAT_WE_ASK
+ * has no Afrikaans: both stay English until a lawyer has checked an Afrikaans one (393), and the
+ * page says so.
  */
 import type { Language } from "../languages";
 
+/** What we store about a child: a privacy statement, so in English only for now. */
+export const WHAT_WE_ASK =
+  "We only ask for what we need: a nickname, grade, picture and PIN. No surname, photo, school or birthday.";
+
 const EN = {
-  intro:
-    "We only ask for what we need: a nickname, grade, picture and PIN. No surname, photo, school or birthday.",
   fix: "Please fix the highlighted parts below.",
   nickname: "Nickname",
   nicknameHint: "A first name or nickname only - no surname. Your child will see this.",
@@ -53,8 +56,6 @@ const EN = {
 export type ChildFormWords = typeof EN;
 
 const AF: ChildFormWords = {
-  intro:
-    "Ons vra net wat ons nodig het: 'n noemnaam, graad, prent en PIN. Geen van, foto, skool of verjaarsdag nie.",
   fix: "Maak asseblief die gemerkte dele hieronder reg.",
   nickname: "Noemnaam",
   nicknameHint: "Net 'n voornaam of noemnaam, geen van nie. U kind sal dit sien.",

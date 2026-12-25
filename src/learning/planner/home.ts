@@ -12,6 +12,7 @@ import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
 import type { HomeMessages } from "@/i18n/home-en";
+import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
@@ -140,7 +141,7 @@ export async function subjectStep(
     );
     return { board, activity: step };
   } catch (error) {
-    console.error("subject invitation: left out", error);
+    logServerError(error, { event: "subject_invitation" });
     return null;
   }
 }
@@ -188,7 +189,7 @@ export async function homeInvitation(
       activity: topic ? p.primary : null,
     };
   } catch (error) {
-    console.error("intelligent home: falling back to the plain board", error);
+    logServerError(error, { event: "intelligent_home" });
     return none;
   }
 }
