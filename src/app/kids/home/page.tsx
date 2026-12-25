@@ -103,9 +103,12 @@ async function ChildHome() {
   const today = todayInSA();
   const week = await childCalendar(getDb(), learner.id, today, addDays(today, 7));
   const due = week.filter((e) => isReminderDue(e, today));
-  const { session: study, rounds } = await todaysSession(getDb(), learner, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  // Only the old home has a study card; with the switch on, study lives in My Calendar.
+  const { session: study, rounds } = intelligent
+    ? { session: null, rounds: 0 }
+    : await todaysSession(getDb(), learner, {
+        allowDraftContent: getConfig().allowDraftContent,
+      });
   // Today's adventure (Stage 32); with missions off (null), Today's session as before. With the
   // intelligent homepage the board is the one invitation (LE2.02, LE2.12; spec decision 5), so
   // no mission is planned or stored: a parent never sees a mission the child was not offered.
@@ -204,14 +207,11 @@ async function ChildHome() {
             </div>
           )}
 
-          {/* Retired from the intelligent homepage (ChatGPT #60 recommendation, founder roadmap
-            approval 24 December 2026): no prominent XP line. XP itself is unchanged. */}
-          {!intelligent && <XpCard xp={xp} m={m} />}
+          <XpCard xp={xp} m={m} />
 
-          {/* Founder decision 5: one invitation only. No second "Today's adventure" card with
-            the switch on. The mission page still exists, but this home has no link to it (open item
-            in docs/specs/intelligent-homepage.md). */}
-          {study && (intelligent || !showMission) && (
+          {/* The study card of the old home only. The intelligent homepage has none (FD-0079,
+            open question 331 b): the whole session is in My Calendar (#67 Q7-b). */}
+          {study && !showMission && (
             <Link href="/kids/study" className={cardClass(study.done ? "green" : "yellow")}>
               <IconTile tone="yellow">
                 {study.done ? (

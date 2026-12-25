@@ -577,16 +577,16 @@ test.describe("switch on", () => {
       expect(wide, `calendar fits ${width}px`).toBe(false);
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    // Today's study, when there is one, opens the study session (LE5.02).
-    const study = page.getByTestId("calendar-study");
-    if (await study.isVisible()) {
-      await expect(study.getByRole("link")).toHaveAttribute("href", "/kids/study");
-    }
+    // LE5.02 (Q7-b): the study plan is inside My Calendar, apart from the recorded dates. The old
+    // study address leads there, and the home has no study card.
+    const study = page.getByTestId("calendar-study").filter({ visible: true });
+    await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
+    await expect(study.getByText("The plan changes by itself.")).toBeVisible();
     await page.goto("/kids/study");
-    await expect(page.getByRole("link", { name: /My calendar/ })).toHaveAttribute(
-      "href",
-      "/kids/calendar",
-    );
+    await expect(page).toHaveURL(/\/kids\/calendar#study$/);
+    await page.goto("/kids/home");
+    await expect(page.getByRole("heading", { name: "Hi Lindi!" })).toBeVisible();
+    await expect(page.locator('a[href="/kids/study"]')).toHaveCount(0);
 
     // A practice test: calm and structured, on my own, no hints, a still and neutral buddy.
     await page.goto("/kids/calendar");

@@ -248,10 +248,13 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         >
           {null}
         </Fin>
-        <Link href="/kids/study" className={primary}>
-          {m.study.title}
-        </Link>
-        <Link href="/kids/calendar" className={quiet}>
+        {/* LE5.02: with the switch on, today's session is in My Calendar, so one way there. */}
+        {!sketch && (
+          <Link href="/kids/study" className={primary}>
+            {m.study.title}
+          </Link>
+        )}
+        <Link href="/kids/calendar" className={sketch ? primary : quiet}>
           {m.calendar.open}
         </Link>
       </div>,
