@@ -10,6 +10,7 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { ownProgress, repeatedInTests } from "@/exams/own-work";
 import { heldTopics } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
 import { topicsWithPracticeQuestions } from "@/practice/session";
@@ -265,15 +266,29 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
     },
     orderBy: { completedAt: "desc" },
     select: {
+      id: true,
       calendarEventId: true,
-      answers: { select: { topicId: true, marks: true, marksAwarded: true, markedBy: true } },
+      answers: {
+        select: {
+          questionIndex: true,
+          topicId: true,
+          marks: true,
+          marksAwarded: true,
+          markedBy: true,
+        },
+      },
     },
   });
+  const repeated = await repeatedInTests(
+    db,
+    learnerId,
+    tests.map((t) => t.id),
+  );
   for (const t of tests) {
     if (!t.calendarEventId || out.has(t.calendarEventId)) continue; // the latest only
     const byTopic = new Map<string, { got: number; of: number }>();
     for (const a of t.answers) {
-      if (a.markedBy === "waiting") continue;
+      if (a.markedBy === "waiting" || repeated.get(t.id)!.has(a.questionIndex)) continue;
       const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
       m.got += a.marksAwarded ?? 0;
       m.of += a.marks;
@@ -293,18 +308,11 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
 
 /** How sure we are about each topic, from the existing cautious progress rules (mastery). */
 async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
-  const rows = await db.mastery.findMany({
-    where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
-    select: {
-      level: true,
-      needsPractice: true,
-      lastPractisedAt: true,
-      objective: { select: { topicId: true } },
-    },
-  });
+  // Only the child's own work on questions new to them (Q6-c, src/exams/own-work.ts).
+  const rows = await ownProgress(db, learnerId, topicIds);
   const out = new Map<string, { evidence: Evidence; lastPractised: string | null }>();
   for (const id of new Set(topicIds)) {
-    const mine = rows.filter((r) => r.objective.topicId === id && r.level !== "not_started");
+    const mine = rows.filter((r) => r.topicId === id && r.level !== "not_started");
     if (mine.length === 0) continue;
     const last = mine
       .map((r) => r.lastPractisedAt)

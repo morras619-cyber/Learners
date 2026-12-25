@@ -80,6 +80,13 @@ export function ReadyCard({
           )}
         </dl>
       )}
+      {full && !!card.dressRehearsal?.metBefore && (
+        <p className="text-base text-zinc-700">
+          {card.dressRehearsal.metBefore} of the dress rehearsal marks{" "}
+          {card.dressRehearsal.metBefore === 1 ? "was" : "were"} on questions {card.child.nickname}{" "}
+          had seen before. They count in the mark, but not towards &quot;Ready&quot;.
+        </p>
+      )}
       {full && card.shortOfDays && (
         <p className="text-base">
           There are not enough study days left for every topic.{" "}

@@ -44,7 +44,8 @@ export type TopicEvidence = {
   levels: ("getting_started" | "building_confidence" | "strong")[];
   /** The existing cautious "weak topic" flag on any of its objectives. */
   needsPractice: boolean;
-  /** Marks on this topic in the latest finished dress rehearsal for this test (checked marks only). */
+  /** Marks on this topic in the latest finished dress rehearsal for this test: checked marks, on
+   * questions the child had not met before (src/exams/own-work.ts). */
   test: { got: number; of: number } | null;
 };
 
