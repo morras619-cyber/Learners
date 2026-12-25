@@ -274,12 +274,25 @@ describe("batch 3 audit (25 December 2026)", () => {
       expect(a + b, q.prompt).toBeGreaterThan(99);
       expect(paid).toBe(200);
     });
+    each("j-g3b-change", (q, lang) => {
+      const [a, b, paid] = nums(q.prompt);
+      expect(Math.min(a, b), q.prompt).toBeGreaterThanOrEqual(40);
+      expect(q.prompt).not.toMatch(/pen|ruler|apple|juice|pie|appel|sappie|liniaal|pastei/);
+      expect(joined(q.workedStep)).toBe(
+        `R${a} + R${b} = R${a + b}. R${paid} − R${a + b} = R${q.answer} ${lang === "en" ? "change" : "kleingeld"}.`,
+      );
+      expect(paid - a - b).toBe(Number(q.answer));
+    });
+    each("j-g4d-div-check", (q) => expect(Number(q.answer)).toBeGreaterThanOrEqual(10));
     for (const id of ["j-g5f-of", "j-g5f-words", "j-g5f-check", "j-g5f-story", "j-g5f-story-money"])
       each(id, (q) => expect(nums(q.workedStep)[2], q.prompt).toBeGreaterThanOrEqual(2));
     each("j-g7r-times-table", (q) => {
       const v = q.visual as unknown as { columns: string[][] };
       expect(v.columns[0]).not.toEqual(["1", "6"]);
     });
+    const tables = new Set<string>();
+    each("j-g7r-times-table", (q) => void tables.add(q.workedStep.replace(/^.*?(?=\d)/, "")));
+    expect(tables.size).toBeGreaterThanOrEqual(2 * 35); // English and Afrikaans
     for (const id of ["j-g7r-table", "j-g7r-table-far", "j-g7r-times-table"])
       expect(ask(id, 1, "af").hint).toMatch(/Invoer is die insetwaarde, uitvoer die uitsetwaarde/);
   });

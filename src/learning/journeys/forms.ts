@@ -38,9 +38,10 @@ type Options = {
     | "two-digit-dividend"
     | "two-or-more-groups"
     | "past-99"
-    | "total-past-99";
+    | "change-prices"
+    | "ten-or-more-groups";
   story?: { en: string; af: string }[];
-  worked?: "break-second" | "steps" | "percent-change" | "inverse" | "percent-of";
+  worked?: "break-second" | "steps" | "percent-change" | "inverse" | "percent-of" | "add-prices";
 };
 type RawForm = Options & {
   id: string;
@@ -61,12 +62,19 @@ type RawJourney = {
  * "1 003 + 2" or "3 + 2 000".
  */
 export function mentions(text: string, example: string): boolean {
-  const e = example.replace(/[+×÷−]/g, "\\$&");
-  const before = String.raw`(?<!\d)(?<!\d )(?<![+−×÷] )`;
-  const after = String.raw`(?!\d)(?! \d{3}(?!\d))(?! [+−×÷] \d)`;
+  let pattern = PATTERNS.get(example);
+  if (!pattern) {
+    const e = example.replace(/[+×÷−]/g, "\\$&");
+    const before = String.raw`(?<!\d)(?<!\d )(?<![+−×÷] )`;
+    const after = String.raw`(?!\d)(?! \d{3}(?!\d))(?! [+−×÷] \d)`;
+    pattern = new RegExp(`${before}${e}${after}`);
+    PATTERNS.set(example, pattern);
+  }
   // The app writes thousands with a no-break space (formatNumber): compare as plain spaces.
-  return new RegExp(`${before}${e}${after}`).test(text.replace(/\u00a0/g, " "));
+  return pattern.test(text.replace(/\u00a0/g, " "));
 }
+/** One pattern for each lesson calculation, made once. */
+const PATTERNS = new Map<string, RegExp>();
 
 /** The four ways to write one fact: "27 + 15 = 42" is also 15 + 27, 42 − 15 and 42 − 27. */
 export function factFamily(fact: string): string[] {
@@ -130,8 +138,11 @@ function wanted(template: string, q: Generated, only: Options["only"]): boolean 
   }
   if (only === "two-or-more-groups")
     return !/^1 ×/.test(q.prompt) && !(q.prompt.includes("÷") && q.answer === 1);
-  // "R200 − R131 = R69 change.": the second amount is the two prices together.
-  if (only === "total-past-99") return numbersIn(q.workedStep)[1] > 99;
+  if (only === "change-prices") {
+    const [a, b] = numbersIn(q.prompt);
+    return a >= 40 && b >= 40 && a + b > 99;
+  }
+  if (only === "ten-or-more-groups") return Number(q.answer) >= 10;
   if (only === "past-99")
     return Math.max(...numbersIn(`${q.prompt} ${q.workedStep}`), Number(q.answer)) > 99;
   if (only === "two-digit-factors") {
@@ -241,11 +252,38 @@ function stepsOf(q: Generated): string | null {
   return facts.steps.map((t) => (t.show ? `${t.say} ${t.show}` : t.say)).join(" ");
 }
 
-/** "What is 3/4 of 20?" as a story of the file: only {f} and {n} are filled in. */
+/** "What is 3/4 of 20?", or a change question, as a story of the file: only the numbers are
+ * filled in. */
 function told(prompt: string, story: { en: string; af: string }, af: boolean): string {
+  const words = af ? story.af : story.en;
+  if (words.includes("{a}")) {
+    const [a, b, p] = numbersIn(prompt);
+    return words.replace("{a}", f(a)).replace("{b}", f(b)).replace("{p}", f(p));
+  }
   const c = /^(?:What|Wat) is (.+) (?:of|van) (\d[\d \u00a0]*)\?$/.exec(prompt);
   if (!c) throw new Error(`not a fraction of a number: ${prompt}`);
-  return (af ? story.af : story.en).replace("{f}", c[1]).replace("{n}", c[2]);
+  return words.replace("{f}", c[1]).replace("{n}", c[2]);
+}
+
+/** "R59 + R72 = R131. R200 − R131 = R69 change.": both steps of a change question. */
+function addPrices(q: Generated): string {
+  const [a, b] = numbersIn(q.prompt);
+  return `R${f(a)} + R${f(b)} = R${f(a + b)}. ${q.workedStep}`;
+}
+
+/** What a question gives away of a lesson: one of its sums, facts (as families) or questions. */
+export function fromLesson(
+  shown: string,
+  examples: readonly string[],
+  families: readonly string[],
+  questions: readonly (readonly string[])[],
+): string | null {
+  const plain = shown.replace(/R(?=\d)/g, "");
+  return (
+    examples.find((e) => mentions(shown, e)) ??
+    families.find((e) => mentions(plain, e)) ??
+    (isLessonQuestion(shown, questions) ? "a lesson's own question" : null)
+  );
 }
 
 export function templateQuestion(
@@ -279,12 +317,12 @@ export function templateQuestion(
               ? (inverseOf(q, af) ?? q.workedStep)
               : form.worked === "percent-of"
                 ? percentOf(q, af)
-                : q.workedStep;
+                : form.worked === "add-prices"
+                  ? addPrices(q)
+                  : q.workedStep;
     const visual = pictureOf(q.visual, form.picture);
     const shown = `${q.prompt} | ${workedStep}`;
-    if (examples.some((e) => mentions(shown, e))) continue;
-    if (lessonFacts.some((e) => mentions(shown, e))) continue;
-    if (isLessonQuestion(shown, lessonQuestions)) continue;
+    if (fromLesson(shown, examples, lessonFacts, lessonQuestions)) continue;
     if (q.type === "numeric") {
       if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 9_999_999)
         throw new Error(`${form.id}: a typed answer must be a whole number (${q.answer})`);

@@ -29,6 +29,8 @@ const CODE = z.string().regex(/^[A-Z0-9-]{3,20}$/);
 const FORM_ID = z.string().regex(/^[a-z0-9-]{3,40}$/);
 const Words = z.object({ en: z.string().min(2), af: z.string().min(2) });
 
+/** A change story with the two prices and the amount paid, in that order. */
+const CHANGE_STORY = /^[^{}\d]*\{a\}[^{}\d]*\{b\}[^{}\d]*\{p\}[^{}\d]*$/;
 /** A story with {f} and {n} once each and no number of its own. */
 const STORY = /^(?=[^{]*\{[fn]\}[^{]*\{[fn]\}[^{]*$)(?=.*\{f\})(?=.*\{n\})\D+$/;
 
@@ -94,8 +96,9 @@ export const JourneyFormSchema = z
      *     the numerator, is never right (audit, 25 December 2026);
      *     "two-digit-dividend": a division (a fact or a story) of 10 or more with an answer of 2 or
      *     more; "two-or-more-groups": a times-table fact that never says "1 groups of 7";
-     *     "past-99": at least one number is bigger than 99; "total-past-99": two prices of more
-     *     than R99 together, for change questions;
+     *     "past-99": at least one number is bigger than 99; "change-prices": change from two
+     *     prices of R40 or more each, more than R99 together; "ten-or-more-groups": a division
+     *     with an answer of 10 or more;
      *   - beyondLink: why this kind may go past the question-template file's sample range for
      *     its objective (for teacher review).
      */
@@ -109,15 +112,20 @@ export const JourneyFormSchema = z
         "two-digit-dividend",
         "two-or-more-groups",
         "past-99",
-        "total-past-99",
+        "change-prices",
+        "ten-or-more-groups",
       ])
       .optional(),
     /**
      * A "fraction of a number" question told as a short story: one of these is drawn, and {f}
-     * and {n} become the fraction and the whole number. The template still computes the answer.
+     * and {n} become the fraction and the whole number. A money question about change is told
+     * the same way, with things that can cost these prices: {a} and {b} are the prices, {p} the
+     * amount paid. The template still computes the answer.
      */
     story: z.array(Words).min(1).max(6).optional(),
-    worked: z.enum(["break-second", "steps", "percent-change", "inverse", "percent-of"]).optional(),
+    worked: z
+      .enum(["break-second", "steps", "percent-change", "inverse", "percent-of", "add-prices"])
+      .optional(),
     beyondLink: z.string().min(20).optional(),
   })
   .refine((f) => !!f.generator !== !!f.template, {
@@ -127,12 +135,19 @@ export const JourneyFormSchema = z
   .refine((f) => !f.generator || (!f.picture && !f.only && !f.worked), {
     error: "picture, only and worked are for template forms",
   })
-  .refine((f) => !f.story || f.template === "fraction-of", {
-    error: "story is for fraction-of forms",
+  .refine((f) => !f.story || ["fraction-of", "money"].includes(f.template ?? ""), {
+    error: "story is for fraction-of and money forms",
   })
-  .refine((f) => (f.story ?? []).every((w) => [w.en, w.af].every((x) => STORY.test(x))), {
-    error: "a story needs {f} and {n} once each, in both languages, and no other number",
-  })
+  .refine(
+    (f) =>
+      (f.story ?? []).every((w) =>
+        [w.en, w.af].every((x) => (f.template === "money" ? CHANGE_STORY : STORY).test(x)),
+      ),
+    {
+      error:
+        "a story needs {f} and {n} (money: {a}, {b}, {p}) once each, in both languages, and no other number",
+    },
+  )
   .refine((f) => !f.generator || f.id === f.generator, {
     error: "a generator form's id is the generator key",
   });

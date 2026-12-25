@@ -42,6 +42,7 @@ import { checkTemplateParams, generateQuestion, isTemplateKey } from "@/practice
 import { QUESTIONS_NEEDED } from "@/learning/packs/grade6-fractions";
 import { factFamily, isLessonQuestion, mentions } from "./forms";
 import type { Journey } from "./load";
+import { shownFacts } from "./shown-facts";
 
 /** The documented ceiling for Grades 1-3 (grade-range-guards.test.ts, KABV and 2023/24 ATP). */
 export const GRADE_CEILING: Readonly<Record<number, number>> = { 1: 100, 2: 200, 3: 1000 };
@@ -266,9 +267,9 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
     if (worked(sum) !== num(result)) p.push(`lessonFacts: ${e} is wrong`);
   }
   if (file.lessonFacts)
-    for (const e of file.lessonExamples)
-      if (/^\d+ [+−×÷] \d+$/.test(e) && !families.includes(e))
-        p.push(`lesson result ${e} missing from lessonFacts`);
+    for (const e of shownFacts(file))
+      if (!families.includes(e.split(" = ")[0]))
+        p.push(`lesson shows ${e}: missing from lessonFacts`);
   const links = readLinks(grade);
   const leaks = new Set<string>();
   for (const f of file.forms) {
@@ -290,7 +291,7 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
           p.push(`form ${f.id}: asks a question a lesson answers: ${q.prompt}`);
         if (f.template)
           for (const e of families)
-            if (mentions(`${q.prompt} | ${q.workedStep}`, e))
+            if (mentions(`${q.prompt} | ${q.workedStep}`.replace(/R(?=\d)/g, ""), e))
               p.push(`form ${f.id}: asks a result a lesson shows: ${e}`);
         if (f.template && lang === "en")
           for (const e of file.lessonExamples)

@@ -172,7 +172,26 @@
         "en": "First add the prices. Then find the change.",
         "af": "Tel eers die pryse op. Kry dan die kleingeld."
       },
-      "only": "total-past-99"
+      "only": "change-prices",
+      "worked": "add-prices",
+      "story": [
+        {
+          "en": "You buy a ball for R{a} and a cap for R{b}. You pay with R{p}. How many rand change do you get?",
+          "af": "Jy koop 'n bal vir R{a} en 'n pet vir R{b}. Jy betaal met R{p}. Hoeveel rand kleingeld kry jy?"
+        },
+        {
+          "en": "You buy a toy car for R{a} and a T-shirt for R{b}. You pay with R{p}. How many rand change do you get?",
+          "af": "Jy koop 'n speelgoedkar vir R{a} en 'n T-hemp vir R{b}. Jy betaal met R{p}. Hoeveel rand kleingeld kry jy?"
+        },
+        {
+          "en": "You buy a lunch box for R{a} and a story book for R{b}. You pay with R{p}. How many rand change do you get?",
+          "af": "Jy koop 'n kosblik vir R{a} en 'n storieboek vir R{b}. Jy betaal met R{p}. Hoeveel rand kleingeld kry jy?"
+        },
+        {
+          "en": "You buy a doll for R{a} and an umbrella for R{b}. You pay with R{p}. How many rand change do you get?",
+          "af": "Jy koop 'n pop vir R{a} en 'n sambreel vir R{b}. Jy betaal met R{p}. Hoeveel rand kleingeld kry jy?"
+        }
+      ]
     },
     {
       "id": "j-g3b-to99",
@@ -295,7 +314,10 @@
     "3 + 2 = 5",
     "47 + 20 = 67",
     "62 − 20 = 42",
-    "10 + 2 = 12"
+    "10 + 2 = 12",
+    "70 + 8 = 78",
+    "30 + 12 = 42",
+    "30 + 13 = 43"
   ],
   "lessonQuestions": [["25 ="], ["27 ="], ["28 ="], ["42 ="], ["43 ="], ["78 ="]],
   "lessons": [

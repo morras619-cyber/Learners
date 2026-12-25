@@ -150,7 +150,8 @@
       "hint": {
         "en": "Start with 10 groups. How much is still left to share?",
         "af": "Begin met 10 groepe. Hoeveel moet nog gedeel word?"
-      }
+      },
+      "only": "ten-or-more-groups"
     },
     {
       "id": "j-g4d-story-money",
