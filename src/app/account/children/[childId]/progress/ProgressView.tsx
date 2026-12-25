@@ -14,7 +14,7 @@ import { periodWords } from "../week/period-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
 import { EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
-import { ImprovementChart, StatusNow } from "./ProgressOverview";
+import { SeenChart, StatusNow, TestResults } from "./ProgressOverview";
 import { asksParent, card, WhatNext, WhatYouCanDo, withLang } from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
@@ -90,17 +90,25 @@ export function ProgressView({
       <ProgressTop p={all} filter={filter} family={family} page="progress" />
       {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
       {urgent && <WhatYouCanDo p={p} />}
-      <div className="grid gap-4 md:grid-cols-2">
-        <ImprovementChart p={p} none={filtered ? fw.improvedNone : w.improvedNone} />
+      <div className="grid gap-4 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
         <StatusNow
           p={p}
-          nothing={(all.subjects.length === 0 ? w.nothingYet : fw.nothing)(p.child.nickname)}
+          nothing={
+            all.subjects.length > 0
+              ? fw.nothing(p.child.nickname)
+              : all.tests.length > 0
+                ? w.noItems
+                : w.nothingYet(p.child.nickname)
+          }
           note={filter.period === "all" ? undefined : fw.now}
         />
-      </div>
-      <div className="grid gap-4 md:auto-cols-fr md:grid-flow-col">
-        <WhatNext p={p} />
-        {!urgent && <WhatYouCanDo p={p} />}
+        <SeenChart
+          p={p}
+          none={filtered ? fw.improvedNone : w.improvedNone}
+          all={hrefOf(`${base}/progress/details`, filter)}
+        />
+        <WhatNext p={p} withYou={!urgent} />
+        <TestResults p={p} />
         {tests.length > 0 && <ComingUp tests={tests} p={p} />}
       </div>
       <nav className="grid gap-2 sm:grid-cols-3" data-testid="more">

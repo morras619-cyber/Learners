@@ -9,7 +9,15 @@ import { periodWords } from "../week/period-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
 import { EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
-import { Answers, GroupPicture, Item, linkButton, Teaching, withLang } from "./ProgressParts";
+import {
+  Answers,
+  GroupPicture,
+  Item,
+  linkButton,
+  Teaching,
+  WhatImproved,
+  withLang,
+} from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
 export function ProgressDetails({
@@ -36,7 +44,11 @@ export function ProgressDetails({
         <h2 id="subjects" className="text-xl font-bold">
           {w.subjects}
         </h2>
-        {all.subjects.length === 0 && <p className="text-base">{w.nothingYet(p.child.nickname)}</p>}
+        {all.subjects.length === 0 && (
+          <p className="text-base">
+            {all.tests.length > 0 ? w.noItems : w.nothingYet(p.child.nickname)}
+          </p>
+        )}
         {filter.period !== "all" && (
           <p className="text-sm text-zinc-700">
             {p.subjects.length > 0 ? fw.now : fw.nothing(p.child.nickname)}
@@ -70,6 +82,7 @@ export function ProgressDetails({
       {p.subjects.length > 0 && (
         <Answers answers={p.subjects.flatMap((s) => s.answers)} language={p.language} />
       )}
+      {p.improved.length > 0 && <WhatImproved improved={p.improved} none="" p={p} />}
       <Teaching
         lessons={p.lessons.slice(0, 5)}
         journeys={p.journeys}

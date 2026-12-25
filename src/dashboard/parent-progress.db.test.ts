@@ -35,6 +35,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
 import { startChosenTest, submitTestAnswer } from "@/exams/practice-test";
 import { upcomingReady } from "@/exams/ready";
+import { readFilter } from "./progress-filter";
 import {
   checkupAnswers,
   driveSitting,
@@ -175,7 +176,7 @@ describe("How it is going", () => {
     const f = await family();
     const page = await html(f.childId, f.parentId);
     expect(page).toContain("There is nothing to show yet");
-    expect(page).toContain("It is too early to say what has improved.");
+    expect(page).toContain("It is too early to say.");
     expect(page).toContain("You do not need to do anything now.");
     expect(groups(page)).toEqual([]);
   });
@@ -835,8 +836,8 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     await practise(f.childId, [4, 1]);
     const page = dash({ p: await parentProgress(db, f.parentId, f.childId, opts()) });
     const chart = page.split('data-testid="msg-improved"')[1];
-    expect(chart.indexOf("Not enough to show a change yet")).toBeGreaterThan(0);
-    expect(chart.indexOf("Not enough to show")).toBeLessThan(chart.indexOf("<details"));
+    expect(chart.indexOf("Nothing to show here yet")).toBeGreaterThan(0);
+    expect(chart.indexOf("Nothing to show here yet")).toBeLessThan(chart.indexOf("<details"));
     expect(chart).not.toContain('data-testid="gain"');
   });
 
@@ -848,9 +849,74 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     expect(order(dash({ p: { ...p, youCan: { kind: "asked", title: "Fractions" } } }))).toBe(true);
     expect(order(dash({ p }))).toBe(false);
     // Whatever subject or period is chosen, the request stays.
-    const filter = { subject: null, period: "week" as const };
+    const filter = { subject: "NST", period: "week" as const };
     const asked = { ...p, youCan: { kind: "asked" as const, title: "Fractions" } };
     expect(dash({ p: asked, filter, today: todayInSA(NOW) })).toContain("Fractions");
+  });
+
+  it("only practice tests done: the results, a subject to choose, and no 'nothing to show'", async () => {
+    const f = await family();
+    const maths = await db.subject.findFirstOrThrow({ where: { code: "MATH" } });
+    const test = (learnerProfileId: string, kind: "full" | "check", marksAwarded: number) =>
+      db.practiceTest.create({
+        data: {
+          learnerProfileId,
+          subjectId: maths.id,
+          kind,
+          plan: { items: [] },
+          questionCount: 20,
+          marksTotal: 20,
+          marksAwarded,
+          minutes: 30,
+          startedAt: NOW,
+          completedAt: NOW,
+        },
+      });
+    const mine = await test(f.childId, "full", 11);
+    await test(f.childId, "check", 3);
+    // A brother or sister, and a child of another family.
+    const other = await family("Sipho");
+    await db.learnerProfile.update({
+      where: { id: other.childId },
+      data: {
+        guardianLinks: { deleteMany: {}, create: { userId: f.parentId, relationship: "primary" } },
+      },
+    });
+    await test(other.childId, "full", 7);
+    await test((await family("Zandi")).childId, "full", 8);
+
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    expect(p.subjects).toEqual([]);
+    expect(p.tests.map((t) => [t.id, t.marks, t.metBefore])).toEqual([[mine.id, 11, 0]]);
+    const page = dash({ p });
+    expect(page).toContain(">11/20<");
+    expect(page).not.toContain("There is nothing to show yet");
+    expect(page).toContain("Too early to say anything about a topic here.");
+    expect(page).toContain('data-testid="progress-filter"');
+    expect(readFilter({ subject: "MATH" }, p).subject).toBe("MATH");
+  });
+
+  it("coming tests are this child's only, not a brother's or sister's", async () => {
+    const f = await family();
+    const other = await family("Sipho");
+    await db.learnerProfile.update({
+      where: { id: other.childId },
+      data: {
+        guardianLinks: { deleteMany: {}, create: { userId: f.parentId, relationship: "primary" } },
+      },
+    });
+    const { topicId } = await skillRow(db, "FR6-ADDSUB");
+    const event = {
+      kind: "test" as const,
+      date: "2027-03-12",
+      subjectCode: "MATH",
+      topicIds: [topicId],
+    };
+    const o = { allowDraftContent: true, now: NOW };
+    await createEvent(db, f.parentId, f.childId, { ...event, title: "Mine" }, o);
+    await createEvent(db, f.parentId, other.childId, { ...event, title: "Theirs" }, o);
+    const { cards } = await upcomingReady(db, f.parentId, { ...o, childId: f.childId });
+    expect(cards.map((c) => c.title)).toEqual(["Mine"]);
   });
 
   it("another child of the same parent is one tap away; no other family's child is named", async () => {

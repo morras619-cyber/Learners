@@ -6,7 +6,12 @@
 import Link from "next/link";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import type { ParentProgress } from "@/dashboard/parent-progress";
-import { PERIODS, type Period, type ProgressFilter } from "@/dashboard/progress-filter";
+import {
+  PERIODS,
+  type Period,
+  type ProgressFilter,
+  subjectsWorked,
+} from "@/dashboard/progress-filter";
 import { avatarFor } from "@/lib/avatars";
 import { LanguageLinks } from "../learning/LanguageLinks";
 import { pageWords } from "../learning/page-words";
@@ -91,6 +96,7 @@ export function ProgressTop({
     </span>
   );
   const others = family.length > 1;
+  const subjects = subjectsWorked(p);
   const me = family.find((c) => c.id === p.child.id);
   return (
     <>
@@ -118,6 +124,7 @@ export function ProgressTop({
                   className="bg-brand-teal flex min-h-12 items-center gap-2 rounded-full px-4 text-base text-white"
                 >
                   {face(c.avatarKey)} {c.nickname}
+                  <span className="text-sm font-normal">{o.grade(p.child.grade)}</span>
                 </strong>
               ) : (
                 <Link
@@ -136,6 +143,9 @@ export function ProgressTop({
             <span className="text-base text-zinc-700">{o.grade(p.child.grade)}</span>
           </p>
         )}
+        {others && family.length > PILLS && (
+          <p className="text-base text-zinc-700">{o.grade(p.child.grade)}</p>
+        )}
         <LanguageLinks language={p.language} href={at(p.child.id, filter)} />
       </div>
       {note && (
@@ -143,12 +153,12 @@ export function ProgressTop({
           {note}
         </p>
       )}
-      {p.subjects.length > 0 && (
+      {subjects.length > 0 && (
         <nav aria-label={fw.show} data-testid="progress-filter" className="flex gap-2">
-          {p.subjects.length > 1 && (
+          {subjects.length > 1 && (
             <Menu
               label={fw.subject}
-              options={[null, ...p.subjects].map((s) => ({
+              options={[null, ...subjects].map((s) => ({
                 key: s?.code ?? "all",
                 name: s?.name ?? fw.allSubjects,
                 href: to({ ...filter, subject: s?.code ?? null }),

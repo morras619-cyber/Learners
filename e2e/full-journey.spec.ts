@@ -74,18 +74,21 @@ test("a made-up family of six children lives some weeks with the app", async ({ 
 });
 
 const SUM = "Adding and subtracting fractions";
-const ALONE_NOW = `${SUM}: X can now do this alone`;
+const ALONE_NOW = `${SUM}: X has now shown this alone`;
 const ASKED = `Please help a little with this: ${SUM}`;
 /** What each child's own weeks must lead to, on the parent's page (say, never say). */
 const PARENT: Record<string, { say: (string | RegExp)[]; never: (string | RegExp)[] }> = {
   // Improved after a different explanation, alone, and still knew it later.
   Zinzi: { say: ["still there at the later checks"], never: [ASKED] },
   // Improving gradually, still with help: no claim yet, and no alarm.
-  Bongi: { say: [`${SUM} (Practising)`, "too early to say what has improved"], never: [ASKED] },
+  Bongi: { say: [`${SUM} (Practising)`, "too early to say"], never: [ASKED] },
   // Kept struggling after two explanations: a real request, no claim of success.
   Marike: { say: [ASKED], never: [ALONE_NOW] },
   // An earlier idea was missing; taught first, then the later skill. No request needed.
-  Lerato: { say: [/Equivalent fractions: Lerato (still remembered|can now do)/], never: [ASKED] },
+  Lerato: {
+    say: [/Equivalent fractions: Lerato (still remembered|has now shown)/],
+    never: [ASKED],
+  },
   // Forgot it after days without practice, was taught again: waiting to see whether it stays.
   Fikile: { say: ["Now we wait, to see whether it stays"], never: [ASKED, ALONE_NOW] },
   // Right only after a hint: said as help, never as alone.

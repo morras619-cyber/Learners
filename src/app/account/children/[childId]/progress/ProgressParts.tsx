@@ -164,6 +164,9 @@ export function Item({
         </summary>
         <div className="flex flex-col gap-2 pb-3">
           <p className="text-base">{w.groupMeans[x.group](nickname)}</p>
+          {x.notYetLater && (
+            <p className="text-base">{w.notYetLater(shortDay(x.notYetLater, language))}</p>
+          )}
           <AnswerBars t={tally(x.answers)} language={language} />
         </div>
       </details>
@@ -228,7 +231,8 @@ export function WhatImproved({
   );
 }
 
-export function WhatNext({ p }: { p: ParentProgress }) {
+/** What comes next; with nothing asked of the parent, also what they can do, in the same box. */
+export function WhatNext({ p, withYou = false }: { p: ParentProgress; withYou?: boolean }) {
   const w = progressWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   return (
@@ -236,9 +240,22 @@ export function WhatNext({ p }: { p: ParentProgress }) {
       <p className="text-base">
         {nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
       </p>
+      {withYou && (
+        <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
+          <h3 className="text-lg font-bold">{w.youTitle}</h3>
+          <p className="text-base">{youWords(p)}</p>
+        </div>
+      )}
     </Message>
   );
 }
+
+const youWords = (p: ParentProgress) =>
+  youText(
+    "title" in p.youCan ? { ...p.youCan, title: displayTitle(p.youCan.title) } : p.youCan,
+    p.child.nickname,
+    progressWords(p.language),
+  );
 
 /** Only these two ask something of the parent; everything else is optional (parent-progress.ts). */
 export const asksParent = (p: Pick<ParentProgress, "youCan">) =>
@@ -247,16 +264,15 @@ export const asksParent = (p: Pick<ParentProgress, "youCan">) =>
 export function WhatYouCanDo({ p, idPrefix }: { p: ParentProgress; idPrefix?: string }) {
   const w = progressWords(p.language);
   const base = `/account/children/${p.child.id}`;
-  const you = "title" in p.youCan ? { ...p.youCan, title: displayTitle(p.youCan.title) } : p.youCan;
   const link =
-    you.kind === "asked"
+    p.youCan.kind === "asked"
       ? { href: withLang(`${base}/learning`, p.language), text: w.you.askedLink }
-      : you.kind === "check_answers"
+      : p.youCan.kind === "check_answers"
         ? { href: `${base}/tests`, text: w.you.checkLink }
         : null;
   return (
     <Message id="you" idPrefix={idPrefix} title={w.youTitle} urgent={asksParent(p)}>
-      <p className="text-base">{youText(you, p.child.nickname, w)}</p>
+      <p className="text-base">{youWords(p)}</p>
       {link && (
         <Link
           href={link.href}

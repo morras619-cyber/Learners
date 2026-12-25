@@ -19,7 +19,7 @@ import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
-import { practiceAnswers } from "@/exams/own-work";
+import { practiceAnswers, repeatedInTests } from "@/exams/own-work";
 import { answersToCheck, practiceTestsForParent } from "@/exams/practice-test";
 import { classifyAnswers, type Level } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
@@ -54,7 +54,14 @@ export const tally = (xs: readonly Answer[]): Tally => ({
   helped: count(xs.filter((x) => !x.own)),
 });
 
-export type ParentItem = { id: string; title: string; group: Group; answers: Answer[] };
+export type ParentItem = {
+  id: string;
+  title: string;
+  group: Group;
+  answers: Answer[];
+  /** The day of a later check that was not all right (the Brain's own check). Never hidden. */
+  notYetLater?: string;
+};
 export type ParentSubject = {
   code: string;
   name: string;
@@ -64,8 +71,19 @@ export type ParentSubject = {
   /** Topics practised at all, of the topics Wraggies has for the grade: a count, no judgement. */
   practised: { done: number; of: number };
 };
-/** The Brain's level for a skill went up, and is still there. */
-export type Improved = { subject: string; title: string; day: string; level: Level };
+/**
+ * The child has now shown a skill alone, or still knew it later. That is what was SEEN: the level
+ * also rises when a child who was never wrong has simply answered enough, so it is not called
+ * "improved" (that word belongs to a lesson with a difficulty seen before it, teaching-record.ts).
+ */
+export type Improved = {
+  subject: string;
+  title: string;
+  day: string;
+  level: Level;
+  /** The day it was first shown alone; null when the Brain's history has no such step. */
+  aloneOn: string | null;
+};
 /** A lesson outside a teaching journey, and what the child showed alone before and after it. */
 export type Taught = { subject: string; title: string; record: TeachingRecord<string> };
 /** A teaching journey, in the words the parent already sees on "What Wraggies knows". */
@@ -92,11 +110,13 @@ export type TestResult = {
   of: number;
   /** Written answers the parent still has to check: the marks are not final. */
   waiting: number;
+  /** Questions the child had met before this test (own-work.ts): not new work. */
+  metBefore: number;
 };
 
 /** What the one planner would offer next, with the name of what it is about. */
 export type Next =
-  | { kind: "offer"; purpose: Purpose; title: string; testDay?: string }
+  | { kind: "offer"; purpose: Purpose; title: string; testDay?: string; allAlone?: true }
   | { kind: "none"; situation: Situation }
   | { kind: "off" }
   | { kind: "unavailable" };
@@ -120,6 +140,10 @@ export function improvedOn(u: FractionsSkillBrain["understanding"]): string | nu
     ? last.day
     : null;
 }
+
+/** The day of the "can do alone" step that the present level stands on. */
+export const aloneSince = (u: FractionsSkillBrain["understanding"]): string | null =>
+  u.history.findLast((h) => h.level === "can_do_alone")?.day ?? null;
 
 const answersOf = (s: FractionsSkillBrain): Answer[] => [
   ...classifyAnswers(s.input.history, s.input.familiar).map((use, i) => {
@@ -256,9 +280,14 @@ export async function parentProgress(
     practiceTestsForParent(db, parentId, childId, o.language),
   ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
-  const [practice, sittings] = await Promise.all([
+  const [practice, sittings, repeated] = await Promise.all([
     practiceAnswers(db, child.id, topicIds),
     sittingAnswers(db, child.id),
+    repeatedInTests(
+      db,
+      child.id,
+      tested.tests.map((t) => t.id),
+    ),
   ]);
 
   // Names in the PARENT's language (the child's own language chooses only what counts).
@@ -305,6 +334,9 @@ export async function parentProgress(
       id: x.id,
       title: x.skill ? skillName(x.skill) : topicName(x.topicId),
       group: x.needsTeaching ? ("needs" as const) : x.state,
+      ...(x.skill?.understanding.laterCheck?.passed === false && {
+        notYetLater: x.skill.understanding.laterCheck.day,
+      }),
       answers: x.skill
         ? [...answersOf(x.skill), ...sittings.filter((a) => a.skill === x.skill?.code)]
         : practice.filter((p) => p.topicId === x.topicId),
@@ -334,6 +366,13 @@ export async function parentProgress(
       },
     ];
   });
+
+  // The routine check-up also comes when everything in the topic is already shown alone.
+  const inNextTopic = progress.subjects
+    .flatMap((s) => s.items)
+    .filter((x) => x.topicId === nextTopic);
+  const nextAllAlone =
+    inNextTopic.length > 0 && inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
 
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
@@ -394,7 +433,15 @@ export async function parentProgress(
       .flatMap((s) => {
         const day = improvedOn(s.understanding);
         return day
-          ? [{ subject: s.subject, title: skillName(s), day, level: s.understanding.level }]
+          ? [
+              {
+                subject: s.subject,
+                title: skillName(s),
+                day,
+                level: s.understanding.level,
+                aloneOn: aloneSince(s.understanding),
+              },
+            ]
           : [];
       })
       .sort((a, b) => b.day.localeCompare(a.day)),
@@ -419,6 +466,7 @@ export async function parentProgress(
                 marks: t.marksAwarded,
                 of: t.marksTotal,
                 waiting: t.waitingCount,
+                metBefore: repeated.get(t.id)?.size ?? 0,
               },
             ]
           : [],
@@ -431,6 +479,7 @@ export async function parentProgress(
             purpose: planned.purpose,
             title: nextSkill ? skillName(nextSkill) : topicName(planned.topicId),
             ...(planned.testDay && { testDay: planned.testDay }),
+            ...(nextAllAlone && { allAlone: true as const }),
           }
         : planned,
     // An old request is not repeated once the child can do that skill alone.

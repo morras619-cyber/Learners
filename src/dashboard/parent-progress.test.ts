@@ -8,15 +8,15 @@ import {
   progressWords,
   youText,
 } from "@/app/account/children/[childId]/progress/progress-words";
-import type { Level } from "@/learning/brain";
+import { type HistoryAnswer, type Level, understandSkill } from "@/learning/brain";
 import type { Purpose, Situation } from "@/learning/planner/types";
-import { improvedOn, youCan, type ParentSubject } from "./parent-progress";
+import { aloneSince, improvedOn, youCan, type ParentSubject } from "./parent-progress";
 import { monthAsked, monthsOn, weekAsked } from "./parent-week";
 
 const u = (level: Level, history: [string, Level][], pattern = "none") =>
   ({ level, pattern, history: history.map(([day, l]) => ({ day, level: l })) }) as never;
 
-describe("what improved", () => {
+describe("what was shown alone", () => {
   it("only when the Brain's level went up and is still there", () => {
     const up: [string, Level][] = [
       ["2027-02-01", "getting_it"],
@@ -25,7 +25,7 @@ describe("what improved", () => {
     expect(improvedOn(u("can_do_alone", up))).toBe("2027-02-20");
     expect(improvedOn(u("can_do_alone", up, "pattern"))).toBeNull();
     expect(improvedOn(u("getting_it", [...up, ["2027-03-01", "getting_it"]]))).toBeNull();
-    // We never saw them unable to do it: we cannot call it an improvement.
+    // Straight from "not enough": only the evidence grew.
     expect(improvedOn(u("can_do_alone", [["2027-02-20", "can_do_alone"]]))).toBeNull();
     expect(
       improvedOn(
@@ -36,6 +36,61 @@ describe("what improved", () => {
       ),
     ).toBeNull();
     expect(improvedOn(u("not_enough_evidence", []))).toBeNull();
+  });
+});
+
+describe("a child who was never wrong", () => {
+  it("is never said to have improved: the real Brain's level rises by evidence alone", () => {
+    const CATS = ["conceptual", "procedural", "application"] as const;
+    const at = (d: number, i: number) => new Date(Date.UTC(2027, 2, 1 + d, 8, i));
+    const answers = [0, 1, 2, 9].flatMap((d) =>
+      Array.from({ length: 4 }, (_, i): HistoryAnswer => {
+        const n = d * 4 + i;
+        return {
+          at: at(d, i),
+          activity: "independent",
+          questionKey: `q${n}`,
+          form: `form${n % 3}`,
+          category: CATS[n % 3],
+          correct: true,
+          notSure: false,
+          misconception: null,
+          couldShow: [],
+          multipleChoice: false,
+          hintBefore: false,
+          exampleBefore: false,
+        };
+      }),
+    );
+    const { understanding } = understandSkill(
+      { answers, helpTries: [], sessions: [] },
+      answers.map(() => false),
+      at(9, 30),
+    );
+    expect(understanding.level).toBe("remembers_it");
+    expect(improvedOn(understanding)).not.toBeNull();
+    expect(aloneSince(understanding)).toBe("2027-03-03");
+    for (const language of ["en", "af"] as const) {
+      const w = progressWords(language);
+      const said = [
+        w.improvedTitle,
+        w.improvedNone,
+        w.improvedNoneWeek,
+        w.improved("Neo", "X", "1 Mar", "can_do_alone"),
+        w.improved("Neo", "X", "1 Mar", "remembers_it"),
+      ].join(" ");
+      expect(said).not.toMatch(/improve|better|before that|verbeter|beter|voor dit/i);
+    }
+  });
+});
+
+describe("what comes next", () => {
+  it("a check-up on what is already shown alone is not 'to see where they are'", () => {
+    const next = { kind: "offer", purpose: "diagnose", title: "Fractions" } as const;
+    const say = (n: Parameters<typeof nextText>[0]) =>
+      nextText(n, "Neo", progressWords("en"), (d) => d);
+    expect(say(next)).toContain("to see where Neo is");
+    expect(say({ ...next, allAlone: true })).toContain("a short check-up on Fractions");
   });
 });
 
