@@ -193,7 +193,13 @@ export function HomeworkDesk({
         maxLength={11}
         value={parts[i]}
         onChange={(e) => {
-          setParts(parts.map((p, k) => (k === i ? e.target.value : p)));
+          const typed = e.target.value;
+          // A minus sign always goes in front, wherever the cursor was.
+          const value =
+            read?.answer === "integer" && /[-−]/.test(typed)
+              ? `−${typed.replace(/[-−]/g, "")}`
+              : typed;
+          setParts(parts.map((p, j) => (j === i ? value : p)));
           setMarked(null);
         }}
       />

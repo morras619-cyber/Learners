@@ -638,7 +638,7 @@ function storyExample(
           ? k.happensPack
           : m.mq.whatHappens(sign);
     const lines: TutorLine[] = [
-      { say: k.weKnow(x, y), show: `${w.a}: ${x}\n${w.b}: ${y}` },
+      { say: k.weKnow(`${w.a}: ${x}`, `${w.b}: ${y}`), show: `${x}\n${y}` },
       {
         say: k.weFind(k.find[find]),
         ...(sign === "−" ? { visual: { kind: "barModel", part: b, total: a } } : {}),
@@ -653,10 +653,38 @@ function storyExample(
   }
 }
 
+/**
+ * A long line of numbers (a list of multiples, a sum of millions) may go on to a second line on a
+ * small phone, between two numbers and never inside one.
+ */
+const fitted = (steps: Step[]): Step[] =>
+  steps.map((s) =>
+    s.scene.kind === "lines"
+      ? {
+          ...s,
+          scene: {
+            ...s.scene,
+            lines: s.scene.lines.map((line) =>
+              line.length === 1 && line[0].text.length > 22
+                ? line[0].text.split(" ").map((text) => ({ ...line[0], text }))
+                : line,
+            ),
+          },
+        }
+      : s,
+  );
+
 export function exampleMore(own: More, family: Family, grade: number, rng: Rng, m: Messages) {
-  if (own.kind === "story") return storyExample(own, grade, rng, m);
+  if (own.kind === "story") {
+    const ex = storyExample(own, grade, rng, m);
+    return { ...ex, steps: fitted(ex.steps) };
+  }
   const sum = otherNumbers(own, family, grade, rng) as Exclude<More, { kind: "story" }>;
-  return { prompt: showMore(sum, languageOf(m)), steps: stepsFor(sum, m), sum: sum as More };
+  return {
+    prompt: showMore(sum, languageOf(m)),
+    steps: fitted(stepsFor(sum, m)),
+    sum: sum as More,
+  };
 }
 
 // ---------------------------------------------------------------------------------------------

@@ -82,7 +82,7 @@ const en = {
   storyPack: (n: S, things: S, d: S) =>
     `${n} ${things} are packed into bags, ${d} in each bag. How many full bags are there?`,
   anyLeft: "Are there any left over?",
-  weKnow: (a: S, b: S) => `What do we know? ${a} and ${b}.`,
+  weKnow: (a: S, b: S) => `What do we know? ${a}. ${b}.`,
   weFind: (find: S) => `What must we find? ${find}`,
   happensMore: "We want to know the difference, so we subtract.",
   happensPack: "We make equal groups, so we divide.",
@@ -255,7 +255,7 @@ const af: HomeworkKindWords = {
   storyPack: (n, things, d) =>
     `${n} ${things} word in sakkies gepak, ${d} in elke sakkie. Hoeveel vol sakkies is daar?`,
   anyLeft: "Bly daar iets oor?",
-  weKnow: (a, b) => `Wat weet ons? ${a} en ${b}.`,
+  weKnow: (a, b) => `Wat weet ons? ${a}. ${b}.`,
   weFind: (find) => `Wat moet ons uitvind? ${find}`,
   happensMore: "Ons wil die verskil weet, dus trek ons af.",
   happensPack: "Ons maak gelyke groepe, dus deel ons.",
