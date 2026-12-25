@@ -11,7 +11,7 @@
  *
  * KNOWN FAILURE, open question 343: step "5b" fails (seeds 20270301 and 20270302). After the
  * second explanation the journey asks mixed-number questions only (skill FR6-MIXED); the child
- * answers them, but the approved rule counts answers on FR6-ADDSUB only, so the lesson is
+ * answers them, but today's counting rule (open question 343) counts FR6-ADDSUB only, so the lesson is
  * recorded as read, not taken part in, and the parent page leaves it out. Never loosen 5b: it
  * passes once the founder has decided the question and the rule follows.
  *

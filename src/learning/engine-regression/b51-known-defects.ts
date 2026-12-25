@@ -483,8 +483,8 @@ export const B51_PINNED_COUNTS = {
 /**
  * "v4.3-b51" (A-B51-3 step 10, observed 25 December 2026 on seed 20270301), kept apart so the
  * lists and counts above stay as they were. The slice checks that had NOTHING to look at in the
- * simulated months: no child came back to a target after a request, no other journey was open at
- * one, no memory check came after one, and no heads-up was left on the last day. They FAIL as
+ * simulated months: no child came back to a target after a request, no other journey stayed open
+ * after one (those open at a request closed at that moment), no memory check came after one, and no heads-up was left on the last day. They FAIL as
  * "not observable" and are never counted as verified; `seenIn` names the test that forces the
  * situation. A check here that starts to observe something must be looked at (the pin fails).
  */
@@ -515,10 +515,6 @@ export const V43_B51_NOT_OBSERVABLE: readonly { title: string; seenIn: string }[
   {
     title: "D3 (replaces no automatic restart): the same unsuccessful cycle is never run again",
     seenIn: "engine/b51/journey-route.db.test.ts (AC6: no journey starts again)",
-  },
-  {
-    title: "D3: other journeys open at a request close, with their answers and decisions kept",
-    seenIn: "engine/b51/routes.db.test.ts (a journey under way closes at the request)",
   },
   {
     title: "D5: every heads-up is shown in full",

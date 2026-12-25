@@ -297,7 +297,8 @@ export function failedNotRepeated(kids: readonly B51Child[]): CheckResult {
       if (r.unreplayed) notObservable.push(`${label(c, r)}: ${r.unreplayed} event(s) not replayed`);
       const failed = genuinelyFailed(r, failedOn);
       if (!failed.size) continue;
-      const until = recurrenceDay(c, r);
+      // Doing it alone after the failure, in this journey or a later one, starts afresh.
+      const until = Math.min(recurrenceDay(c, r), ...r.confirmedDays.filter((d) => d > failedOn));
       const later = c.journeys.filter((j) => sameTarget(j, r) && j.episode > r.episode);
       const alone = lessonsAlone.filter((l) => l.skill === r.skill && l.day > failedOn);
       if (later.length || alone.length)
@@ -450,6 +451,11 @@ export function closuresKept(kids: readonly B51Child[]): CheckResult {
           problems.push(`${label(c, j)}: something was stored after it closed`);
         if (closed >= 0 && !marked && decidedAfter)
           problems.push(`${label(c, j)}: a decision dated after it closed`);
+        // Its record may stay still while a sitting opens on it: look at the sittings too.
+        if (closed >= 0 && !marked)
+          for (const s of c.sittings)
+            if (s.journeyId === j.id && !s.extra && s.startedAt > r.referredAt!)
+              problems.push(`${label(c, j)}: a sitting on day ${s.day}, after it closed`);
         if (rec.askIds.join() !== rec.sittingAnswerIds.join())
           problems.push(`${label(c, j)}: its stored answers changed or moved`);
       }

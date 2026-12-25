@@ -174,6 +174,13 @@ describe("D3: only genuinely failed teaching counts as failed", () => {
       });
     expect(failedNotRepeated([k([12])]).problems).toHaveLength(1);
     expect(failedNotRepeated([k([])]).problems).toEqual([]);
+    // It then did it alone in the same journey: a real recurrence later may use A again.
+    const alone = { ...first, confirmedDays: [20] };
+    const records = new Map([["j1", record({ notImprovingDays: [12] })]]);
+    expect(failedNotRepeated([kid([alone, again], [], { records })]).problems).toEqual([]);
+    // Doing it alone BEFORE the teaching that failed lifts nothing.
+    const before = journey({ delivered: [took(EXPLANATION_A, 10)], confirmedDays: [8] });
+    expect(failedNotRepeated([kid([before, again], [], { records })]).problems).toHaveLength(1);
   });
 
   it("failed teaching given again in a lesson outside a journey is caught", () => {
@@ -232,7 +239,7 @@ describe("D3: closures keep the history", () => {
   const other = journey({ id: "j2" });
   const open = [sitting({ journeyId: "j2" })];
   const withRecord = (r: Partial<JourneyRecord>) =>
-    kid([asked(), other], open, {
+    kid([asked(), other], [...open], {
       records: new Map([
         ["j1", record()],
         ["j2", record({ id: "j2", ...r })],
@@ -251,6 +258,15 @@ describe("D3: closures keep the history", () => {
     waiting.records.get("j2")!.decisionDays = [25];
     expect(closuresKept([waiting]).problems).toHaveLength(1);
     expect(closuresKept([withRecord({ types: ["ask"] })]).problems).toHaveLength(1);
+  });
+  it("a sitting opened on a closed journey is caught, even with nothing added to its record", () => {
+    const k = (x: Partial<SliceSitting>) => {
+      const c = withRecord({ types: ["ask", "closed"] });
+      c.child.sittings.push(sitting({ journeyId: "j2", day: 25, startedAt: at(25), ...x }));
+      return closuresKept([c]).problems;
+    };
+    expect(k({})).toHaveLength(1);
+    expect(k({ extra: true })).toEqual([]);
   });
   it("a lost or moved answer, and anything stored after closing, are caught", () => {
     expect(

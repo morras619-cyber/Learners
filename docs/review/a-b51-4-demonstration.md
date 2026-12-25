@@ -23,7 +23,7 @@ Rules label `v4.3-b51` (switch `B51_SLICE1`, off by default, not activated). Dra
 
 ## The failure in step 5b
 
-After the second explanation this journey asks mixed-number questions only. The approved rule
+After the second explanation this journey asks mixed-number questions only. Today's rule
 counts an answer as "taking part" only when the question is tagged with the journey's own skill,
 and mixed numbers carry another tag. So:
 
@@ -33,7 +33,9 @@ and mixed numbers carry another tag. So:
   again.
 
 It happened on both question orders tried (seeds 20270301 and 20270302), so it is not chance. The
-rule is an approved educational criterion, so it has not been changed: see open question 343.
+rule is how A-B51-2 applied your approved words "connected to the educational objective"
+(FD-0078). You have not approved this exact way of counting, so nothing has been changed: see open
+question 343.
 
 ## Limits
 
