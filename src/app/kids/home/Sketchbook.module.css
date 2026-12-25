@@ -164,7 +164,13 @@
   margin: 18px 0 0;
 }
 
-.choices a {
+.choices form {
+  display: flex;
+  flex: 1 1 140px;
+}
+
+.choices a,
+.choices button {
   display: inline-flex;
   flex: 1 1 140px;
   align-items: center;
@@ -177,6 +183,11 @@
   font-weight: 900;
   text-align: center;
   text-decoration: none;
+}
+
+.choices button {
+  cursor: pointer;
+  font-family: inherit;
 }
 
 .go {
@@ -229,13 +240,15 @@
     animation: nudge 1.8s ease-in-out infinite;
   }
 
-  .choices a {
+  .choices a,
+  .choices button {
     transition:
       translate 120ms ease,
       box-shadow 120ms ease;
   }
 
-  .choices a:hover {
+  .choices a:hover,
+  .choices button:hover {
     translate: 0 -2px;
   }
 

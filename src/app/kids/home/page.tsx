@@ -18,6 +18,7 @@ import { PushButton } from "@/components/PushButton";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { getConfig } from "@/lib/config";
 import { switchChildAction } from "../actions";
+import { openInvitationAction } from "./actions";
 import { totalXp } from "@/practice/session";
 import { Horizon } from "./Horizon";
 import { Sketchbook } from "./Sketchbook";
@@ -50,7 +51,7 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
-import { boardFor, homeBoard } from "@/learning/planner/home";
+import { boardFor, homeInvitation } from "@/learning/planner/home";
 
 export const metadata: Metadata = { title: "Your subjects - Wraggies" };
 
@@ -68,6 +69,17 @@ function greeting(t: ReturnType<typeof messagesFor>["kids"]) {
 
 type Learner = Awaited<ReturnType<typeof requireChild>>["learner"];
 type Item = { topicId: string; title: string; subjectName: string; subjectCode: string };
+
+/** The planner's board, and (#67 gap 11) the button that opens its activity directly. */
+async function invitedBoard(deviceId: string, learner: Learner, h: HomeMessages) {
+  const { board, activity } = await homeInvitation(getDb(), deviceId, learner, h, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  return {
+    ...board,
+    ...(activity && { open: openInvitationAction.bind(null, activity.topicId) }),
+  };
+}
 
 async function ChildHome() {
   const { learner, deviceId } = await requireChild();
@@ -142,9 +154,7 @@ async function ChildHome() {
           grade={t.grade(learner.gradeNumber)}
           {...(!missionsAllowed
             ? boardFor(null, null, h)
-            : await homeBoard(getDb(), deviceId, learner, h, {
-                allowDraftContent: getConfig().allowDraftContent,
-              }))}
+            : await invitedBoard(deviceId, learner, h))}
           calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
           warning={showsDraft && m.prototype}
           prototype={h.sketch.prototype}

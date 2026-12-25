@@ -4,7 +4,7 @@
  *
  * Switch on: one invitation on the wooden board with an equally clear "Something else", the six
  * approved LE2 destinations (unbuilt ones say so honestly), no XP line, no clubhouse tile, and
- * the invitation opens the topic's own page. Switch off: the home is exactly as before.
+ * the invitation opens its activity (#67 gap 11). Switch off: the home is exactly as before.
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
@@ -460,19 +460,19 @@ test.describe("switch on", () => {
       }
     });
 
-  test("a class topic becomes the one invitation, opens that topic, and has an equal alternative", async ({
+  test("a class topic becomes the one invitation, opens the activity itself, and has an equal alternative", async ({
     page,
   }) => {
     await childAtHome(page, "ihomeclass", "4");
     await openSubject(page, /Mathematics/);
     await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
     await expect(page).toHaveURL(/\/kids\/topics\//);
-    const topicPath = new URL(page.url()).pathname;
     await page.getByRole("button", { name: /We're doing this in class/ }).click();
     await expect(page.getByText("In class now")).toBeVisible();
     await page.goto("/kids/home");
     const home = page.getByRole("region", { name: "Home" });
-    const invite = home.locator(`[data-board-choices] a[href="${topicPath}"]`);
+    // #67 gap 11: a button that starts the activity, not a link to the topic's page.
+    const invite = home.locator("[data-board-choices] form button");
     await expect(invite).toHaveCount(1);
     await expect(home.getByText(/whole numbers: multiplication/i).first()).toBeVisible();
     await expect(page.getByText("Today's adventure")).toHaveCount(0);
@@ -481,10 +481,7 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/#destinations$/);
     await expect(page.locator("#destinations")).toBeFocused();
     await invite.click();
-    await expect(page).toHaveURL(new RegExp(`${topicPath}$`));
-    await expect(
-      page.getByRole("heading", { name: /whole numbers: multiplication/i }).first(),
-    ).toBeVisible();
+    await expect(page).toHaveURL(/\/kids\/practice\//);
   });
 
   test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
@@ -497,7 +494,7 @@ test.describe("switch on", () => {
     await page.getByRole("button", { name: /We're doing this in class/ }).click();
     await page.goto("/kids/home");
     const home = page.getByRole("region", { name: "Home" });
-    await expect(home.locator('a[href^="/kids/topics/"]')).toHaveCount(1);
+    await expect(home.locator("[data-board-choices] form button")).toHaveCount(1);
 
     await logIn(page, email);
     await page.getByRole("link", { name: /Lindi/ }).first().click();
@@ -506,7 +503,7 @@ test.describe("switch on", () => {
 
     // The child is still signed in on this device.
     await page.goto("/kids/home");
-    await expect(home.locator('a[href^="/kids/topics/"]')).toHaveCount(0);
+    await expect(home.locator("[data-board-choices] form button")).toHaveCount(0);
     await expect(home.getByRole("link", { name: "Something else: see all choices" })).toHaveCount(
       0,
     );
@@ -535,7 +532,7 @@ test.describe("switch on", () => {
       ]) {
         await page.setViewportSize({ width, height });
         await page.goto("/kids/home");
-        const choices = page.locator("[data-board-choices] > a");
+        const choices = page.locator("[data-board-choices] :is(a, button)");
         await expect(choices).toHaveCount(2);
         // The page streams in: measure only once the board and its buttons are shown.
         await expect(page.locator("[data-board]")).toBeVisible();

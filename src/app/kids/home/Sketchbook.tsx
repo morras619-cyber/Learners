@@ -17,6 +17,7 @@
  */
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
+import { useFormStatus } from "react-dom";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import css from "./Sketchbook.module.css";
@@ -51,6 +52,8 @@ export type SketchbookProps = {
   mission: string;
   action: string;
   target: string;
+  /** Opens the invited activity itself (#67 gap 11). Absent: the button follows `target`. */
+  open?: () => Promise<void>;
   /** The calendar note's small line ("Coming up" or "Don't forget"). */
   calendar: string;
   account: ReactNode;
@@ -90,6 +93,16 @@ const ICONS = [
 
 /** The Learn & Practise note opens the subject list instead of leaving the page. */
 const SUBJECTS = "#subjects";
+
+/** One tap starts one activity: a second tap while it opens does nothing. */
+function OpenButton({ label }: { label: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" className={css.go} disabled={pending}>
+      {label} <span aria-hidden="true">→</span>
+    </button>
+  );
+}
 
 export function Sketchbook(p: SketchbookProps) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -156,10 +169,16 @@ export function Sketchbook(p: SketchbookProps) {
         <div className={css.invite} data-board>
           <p className={css.kicker}>{p.title}</p>
           <p className={css.line}>{p.mission}</p>
-          <p className={css.choices} data-board-choices>
-            <a href={p.target} className={css.go} onClick={toDestinations(p.target)}>
-              {p.action} <span aria-hidden="true">→</span>
-            </a>
+          <div className={css.choices} data-board-choices>
+            {p.open ? (
+              <form action={p.open}>
+                <OpenButton label={p.action} />
+              </form>
+            ) : (
+              <a href={p.target} className={css.go} onClick={toDestinations(p.target)}>
+                {p.action} <span aria-hidden="true">→</span>
+              </a>
+            )}
             {p.target !== "#destinations" && (
               <a
                 href="#destinations"
@@ -170,7 +189,7 @@ export function Sketchbook(p: SketchbookProps) {
                 {p.le2.somethingElse.label}
               </a>
             )}
-          </p>
+          </div>
         </div>
       </div>
 
