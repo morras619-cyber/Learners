@@ -268,6 +268,9 @@ export const PARENT_WORDS_EN = {
     // Factual: explanation B comes at the next sitting, not "straight away" (review B3).
     switchedConfused: (n: string) =>
       `The first explanation wasn't working for ${n}, so we moved on to a different way of explaining it without waiting for more practice.`,
+    // The first explanation did help before: never "didn't help enough" (v4.3-b51).
+    switchedMixUpBack: () =>
+      `The same mix-up came back, so we're now explaining it a different way.`,
     switched: () =>
       `The first explanation didn't help enough, so we're teaching it a different way.`,
     steppedBack: (n: string) =>
@@ -469,6 +472,7 @@ export function decisionWords(
     // v4.4 (founder decisions 268-270).
     case "switched_method":
       if (d.note.startsWith("child unsure")) return say.switchedUnsure(name);
+      if (d.note.startsWith("the mix-up showed again")) return say.switchedMixUpBack();
       return d.note.startsWith("clearly confused") ? say.switchedConfused(name) : say.switched();
     case "stepped_back":
       return say.steppedBack(name);

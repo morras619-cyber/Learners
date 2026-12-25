@@ -231,3 +231,120 @@ describe("high 3: failed memory checks (question 107): the evidence decides what
     expect(request(r.trace)).toBeDefined();
   });
 });
+
+/** The days with teaching, practice or checks after the re-taught lesson of `method`. */
+const nth = (r: ReturnType<typeof run>, method: "A" | "B", n: number) =>
+  lessonDays(r.events).filter((l) => l.strategy === `explanation-${method}@1`)[n];
+describe("a mix-up that truly comes back (made-up child Rudi, 25 December 2026)", () => {
+  /** A works; at the first memory check the mix-up is back and stays until B. */
+  const rudi = (n: Now) => {
+    if (n.lessons.includes("B")) return true;
+    if (n.req.purpose === "later-check") lost = true;
+    return n.asked > 1 && !lost;
+  };
+  let lost = false;
+  const go = (mix?: (n: Now) => boolean, right: (n: Now) => boolean = rudi, opts = {}) => {
+    lost = false;
+    return run(right, opts, mix);
+  };
+  const failedCheck = (r: ReturnType<typeof run>) =>
+    r.trace.answers.find((a) => a.purpose === "later-check" && !a.correct)!.day;
+
+  it("the explanation that helped before comes first; when the mix-up stays, the other follows its fair try", () => {
+    const r = go();
+    const again = nth(r, "A", 2);
+    expect(again, "A, which worked, is taught again first").toBeDefined();
+    const b = nth(r, "B", 0);
+    expect(b, "B was never given").toBeDefined();
+    // The fair try of the first lesson (afterExplain: 4 answers alone on 2 days), not 12 days.
+    const alone = checksAlone(r.trace).filter((a) => a.day > again.day && a.day <= b.day);
+    expect(alone).toHaveLength(B51.afterExplain.perDay * B51.afterExplain.days);
+    expect(b.day - again.day).toBeLessThanOrEqual(B51.afterExplain.days + 2);
+    expect(r.trace.decisions.find((d) => d.kind === "switched-method")?.note).toMatch(
+      /^the mix-up showed again/,
+    );
+    expect(kinds(r.trace)).toContain("remembered");
+    expect(request(r.trace)).toBeUndefined();
+  });
+
+  it("the record says the mix-up showed again, not only that the child forgot", () => {
+    const r = go();
+    expect(r.trace.decisions.find((d) => d.kind === "retaught")?.note).toMatch(
+      /^the mix-up showed again/,
+    );
+  });
+
+  it("control, forgetting: wrong with no mix-up: B is not given early (question 348), and it is called forgetting", () => {
+    const r = go((n) => n.asked <= 1);
+    const check = failedCheck(r);
+    const b = nth(r, "B", 0);
+    if (b) expect(b.day).toBeGreaterThanOrEqual(check + B51.progress.earliestDay);
+    expect(r.trace.decisions.find((d) => d.kind === "retaught")?.note).toBe(
+      "taught again after forgetting",
+    );
+  });
+
+  it("control: the re-taught explanation works again: no other one is given", () => {
+    const r = go(undefined, (n) => {
+      if (n.req.purpose === "later-check" && !lost) {
+        return false;
+      }
+      if (n.lessons.length >= 3) lost = true;
+      return n.asked > 1;
+    });
+    expect(r.lessons).not.toContain("B");
+    expect(kinds(r.trace)).toContain("remembered");
+  });
+
+  it("boundary: 3 of the 4 right after teaching again is working (the first lesson's own measure)", () => {
+    let after = 0;
+    const r = go(undefined, (n) => {
+      if (n.req.purpose === "later-check" && n.lessons.length < 3) return false;
+      if (n.lessons.length >= 3 && n.req.purpose === "check") return after++ !== 0;
+      return n.asked > 1;
+    });
+    expect(r.lessons).not.toContain("B");
+  });
+
+  it("control: B failed before: it is not given, and help is still asked for", () => {
+    const r = go(undefined, rudi, { exclude: ["B"] });
+    expect(r.lessons).not.toContain("B");
+    expect(request(r.trace)).toBeDefined();
+  });
+
+  it("v4.3 is unchanged: the other explanation is not given early", () => {
+    lost = false;
+    const c = learner(rudi);
+    drive("MIX", { ...ENGINE_RULES, entryQuestions: 0 }, c.respond, 50_000);
+    expect(c.lessons).not.toContain("B");
+  });
+});
+
+describe("a lesson taught again is used the same day (participation, open question 343)", () => {
+  it("each lesson is followed by practice in the same sitting, and never by a check alone", () => {
+    let lost = false;
+    for (const right of [
+      (n: Now) => {
+        if (n.req.purpose === "later-check") lost = true;
+        return n.lessons.includes("B") || (n.asked > 1 && !lost);
+      },
+      (n: Now) => n.req.purpose !== "check" || n.checks % 3 === 0,
+    ]) {
+      const r = run(right);
+      expect(r.lessons).toContain("B");
+      for (const [i, e] of r.events.entries()) {
+        if (e.type !== "session") continue;
+        const l = lessonDays(r.events).find((x) => x.order === i);
+        if (!l) continue;
+        const next = r.events.slice(i + 1).findIndex((x) => x.type === "visit");
+        const same = r.events.slice(i + 1, next < 0 ? undefined : i + 1 + next);
+        expect(
+          same.filter((x) => x.type === "ask").length,
+          `lesson on day ${l.day}`,
+        ).toBeGreaterThan(0);
+      }
+      for (const a of checksAlone(r.trace))
+        expect(lessonDays(r.events).map((l) => l.day)).not.toContain(a.day);
+    }
+  });
+});

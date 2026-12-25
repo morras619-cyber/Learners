@@ -78,7 +78,7 @@ export const StoreOnlyEvent = z.discriminatedUnion("type", [
   // lead chosen (b51/choose.ts) and any honest limitation.
   z.object({
     type: z.literal("review"),
-    point: z.enum(["start", "day-12", "window-end", "q107"]),
+    point: z.enum(["start", "day-12", "window-end", "q107", "after-reteach"]),
     outcome: z.enum(["a", "b", "c"]),
     chosen: z.string().max(80).nullable(),
     excluded: z.array(z.string().max(80)).max(10),

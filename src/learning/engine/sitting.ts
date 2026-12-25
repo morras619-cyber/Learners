@@ -152,7 +152,7 @@ type JPlan = {
   /** The lesson to read now, before any question (explanation 1 is A, 2 is B). A v4.4 step
    * back is a lesson on the EARLIER skill (`skillId`): explanation 1, then 2 the second time. */
   lesson?: { method: "A" | "B"; explanation: 1 | 2; skillId?: string; stepBack?: true };
-  /** v4.5: this sitting gave a lesson (kept after it is read, for the hours after teaching). */
+  /** v4.5 and "v4.3-b51": this sitting gave a lesson (kept after it is read). */
   taught?: true;
   /**
    * The teaching scene of this sitting (server delivery of the Master Teaching Library). With
@@ -801,16 +801,22 @@ async function advance(
         throw new SittingError("An extra-practice sitting is not offered in the app.");
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
-        if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
+        const R = engineOf(ctx.row).rules;
+        if (sameDayOf(R) || b51Of(R)) plan.taught = true;
         // A skill-gap journey (no mix-up) gets a general scene: one that targets no single mix-up.
         const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
         // The first lesson is followed by two questions alone; a lesson taught again (going over
         // it, or after a memory check) ends the sitting, and practice follows next time.
+        // "v4.3-b51": practice follows in the same sitting, so the lesson is really used.
         if (scene)
           plan.scene = startScene(
             scene,
             "lesson",
-            pos.trace.phase === "explaining" ? "alone" : "later",
+            pos.trace.phase === "explaining"
+              ? "alone"
+              : b51Of(R)
+                ? (pos.trace.rung ?? "hint-after-wrong")
+                : "later",
           );
         break;
       }
@@ -828,7 +834,9 @@ async function advance(
         if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
         break;
       }
-      if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
+      // "v4.3-b51": never a second explanation in the sitting that just gave a lesson.
+      const justTaught = !!plan.taught && !!b51Of(engineOf(ctx.row).rules);
+      if (req.kind === "guided" && !plan.scene && !justTaught && getConfig().earlyHelp)
         await anotherWay(tx, ctx, sessionId, plan, req.support);
       plan.support = req.support;
       plan.example = undefined;

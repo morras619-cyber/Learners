@@ -213,6 +213,23 @@ describe("parent journey words (I4)", () => {
     expect(finished("alone_while_practising")).toMatch(/don't know yet whether it stays/);
   });
 
+  it("another way because the mix-up came back never says the first explanation didn't help", () => {
+    for (const note of [
+      "the mix-up showed again at a later check: explanation B, a different way",
+      "the mix-up showed again after teaching it again: explanation B, a different way",
+    ]) {
+      const d = decision("switched_method", note);
+      expect(decisionWords(d, "Thabo", [])).toBe(
+        "The same mix-up came back, so we're now explaining it a different way.",
+      );
+      expect(decisionWords(d, "Thabo", [], "af")).toMatch(/^Dieselfde verwarring het teruggekom/);
+    }
+    // Control: an explanation that did not work keeps its own words.
+    expect(
+      decisionWords(decision("switched_method", "explanation A did not work"), "Thabo", []),
+    ).toMatch(/didn't help enough/);
+  });
+
   it("'the same mix-up came back' only when the engine's note says it showed again", () => {
     const words = (note: string) => decisionWords(decision("retaught", note), "Thabo", answers);
     expect(

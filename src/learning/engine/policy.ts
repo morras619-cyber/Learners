@@ -97,7 +97,7 @@ export type Trace = {
 
 /** A-B51-3: one checkpoint review the engine recorded (spec 0.9.2; FD-0076 D2). */
 export type B51Review = {
-  point: "day-12" | "window-end" | "q107";
+  point: "day-12" | "window-end" | "q107" | "after-reteach";
   day: number;
   /** (a) continue, (b) gather evidence ("we don't know yet"), (c) a qualified-support request.
    * (d) is never returned (R2 inactive). */
@@ -781,6 +781,8 @@ export function* journey(
   const teachDaily = function* (
     startRung: number,
     until: number,
+    /** B: a lesson was just given again, in this same sitting (teachAgain). */
+    retaughtNow = false,
   ): Gen<"verified" | "referred" | "not yet"> {
     let rung = startRung;
     let stuck = 0;
@@ -811,6 +813,19 @@ export function* journey(
      */
     let lessonMark = 0;
     let reviewMark = 0;
+    /**
+     * B (founder, 25 December 2026: a selected explanation must really be used): a lesson given
+     * from here on is followed by practice in the SAME sitting. Checks alone wait for another day.
+     */
+    let sameSitting = !!B && retaughtNow;
+    /**
+     * B: a mix-up came back and the explanation that helped before was given again. It gets the
+     * first lesson's own fair try and measure (`afterExplain`: 4 answers alone, 3 right); when
+     * that fails and the mix-up clearly shows (`laterCheck.clearMixUp`), this is an unresolved
+     * mix-up, and the explanation not yet given follows. No mix-up: forgetting, so nothing is
+     * switched early (question 348).
+     */
+    let reteachToCheck = !!B && retaughtNow;
     let windowReview: B51Review | null = null;
     const latest = () => checks.slice(-R.progress.recent);
     const cannotManage = () => rung < R.practice.lowestRung && stuck >= 4;
@@ -833,6 +848,8 @@ export function* journey(
       if (!explanationsTried.includes(m)) explanationsTried.push(m);
       // Its own fair try: what came before it is not evidence against it.
       lessonMark = reviewMark = checks.length;
+      sameSitting = true;
+      reteachToCheck = false;
       stuck = 0;
       best = -1;
       return true;
@@ -880,7 +897,12 @@ export function* journey(
       }
       // v4.5: after a lesson today, practice and checks alone start on a later day; another
       // sitting on a day with practice already done is extra practice (not offered in the app).
-      const d = S && first && lessonDays.has(day) ? yield* nextDay() : yield* visit("teaching");
+      const d: number = sameSitting
+        ? day
+        : S && first && lessonDays.has(day)
+          ? yield* nextDay()
+          : yield* visit("teaching");
+      sameSitting = false;
       first = false;
       if (S && d === day && sessionsOn === d) {
         yield* extra();
@@ -944,7 +966,11 @@ export function* journey(
         log(`practice with ${support}: ${pass ? "passed, less help next" : "not yet"}`);
       }
 
-      if (rung >= R.practice.lowestRung && checkedOn !== day && !(S && lessonDays.has(day))) {
+      if (
+        rung >= R.practice.lowestRung &&
+        checkedOn !== day &&
+        !((S || B) && lessonDays.has(day))
+      ) {
         checkedOn = day;
         checkDays++;
         const story = checkDays % 2 === 0;
@@ -986,6 +1012,31 @@ export function* journey(
             blockStart = checks.length;
             need += R.verify.growBy;
             extending = 0;
+          }
+        }
+      }
+
+      const fairTry = R.afterExplain.perDay * R.afterExplain.days;
+      if (reteachToCheck && checks.length >= fairTry) {
+        reteachToCheck = false;
+        const tried = checks.slice(0, fairTry);
+        const seen = tried.filter((c) => code !== null && c.a.misconception === code);
+        const right = tried.filter((c) => c.a.correct).length;
+        const left = remainingLessons();
+        // Nothing left to give: nothing changes here; day 12 and the window end review as before.
+        if (left.length && right < R.afterExplain.right && seen.length >= R.laterCheck.clearMixUp) {
+          const back = review("after-reteach", false, left);
+          if (back.chosen) {
+            if (!(yield* giveChosen(back.chosen))) {
+              capped = true;
+              break;
+            }
+            decide(
+              "switched-method",
+              seen.map((c) => c.i),
+              `the mix-up showed again after teaching it again: explanation ${back.chosen}, a different way`,
+            );
+            continue;
           }
         }
       }
@@ -1321,7 +1372,7 @@ export function* journey(
         `the mix-up showed again at a later check: explanation ${chosen}, a different way`,
       );
       verifiedDay = null;
-      return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window));
+      return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window, true));
     }
     const whilePractising =
       R.retention.failedWhilePractising === "v4.3" && lastFailed?.practised === true;
@@ -1395,12 +1446,15 @@ export function* journey(
         ? "revision needed"
         : whilePractising
           ? "the mix-up showed again at the check: taught again with the explanation that worked"
-          : forgot
-            ? "taught again after forgetting"
-            : "taught again after a catch-up check was not passed",
+          : B && lastFailed?.mixUpShown
+            ? // Not called forgetting: the mix-up itself is back.
+              "the mix-up showed again at the check: taught again with the explanation that worked"
+            : forgot
+              ? "taught again after forgetting"
+              : "taught again after a catch-up check was not passed",
     );
     verifiedDay = null;
-    return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window));
+    return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window, true));
   };
 
   /** v4.3: the referral says "forgets" only if the last failed check was called forgetting. */
