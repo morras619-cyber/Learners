@@ -105,6 +105,13 @@ describe("a request never rests on a mix-up the child stopped showing", () => {
     expect(of(as("A", "A", "C", "C", null, null))).toEqual({ first: "MIX", now: null });
     expect(of(as("A", "A", "A", "C", "C", null))).toEqual({ first: "MIX", now: "A" });
     expect(of(as("A", "A", "A", "A", "A"))).toBeNull();
+    // Clear since the last explanation, but no longer in the latest six: not named either.
+    expect(of(as("A", "A", "A", null, null, null, null, null, null))).toEqual({
+      first: "MIX",
+      now: null,
+    });
+    // Clear over the whole time since, and still showing: named, though only once in the last six.
+    expect(of(as("A", "A", null, null, null, null, null, "A"))).toEqual({ first: "MIX", now: "A" });
     expect(reconsidered(null, as("A", "A", "A", "A", "A", "A"), 2, 6)).toBeNull();
   });
 

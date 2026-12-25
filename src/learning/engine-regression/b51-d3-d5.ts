@@ -590,7 +590,7 @@ export function headsUpNeedsConsent(kids: readonly B51Child[]): CheckResult {
 /**
  * Question 300, read from the stored answers alone: how many answers there were since the
  * journey's last explanation, whether its own mix-up shows in the latest of them, and which other
- * mix-up those clearly show. Null: no request, no explanation, or a journey about no mix-up.
+ * mix-up they clearly show, the latest included. Null: no request, no explanation, or a journey about no mix-up.
  */
 function sinceLastExplanation(c: SliceChild, j: SliceJourney) {
   const days = j.delivered.filter((d) => d.level === "participation").map((d) => d.day);
@@ -604,15 +604,21 @@ function sinceLastExplanation(c: SliceChild, j: SliceJourney) {
   const own = (xs: { mixUp: string | null }[]) => xs.filter((a) => a.mixUp === j.focus).length;
   const latest = of(last).slice(-recent);
   const counts = new Map<string, number>();
-  for (const a of latest) if (a.mixUp) counts.set(a.mixUp, (counts.get(a.mixUp) ?? 0) + 1);
+  for (const a of of(last))
+    if (a.mixUp && a.mixUp !== j.focus) counts.set(a.mixUp, (counts.get(a.mixUp) ?? 0) + 1);
   const most = Math.max(0, ...counts.values());
   const top = [...counts].filter(([, n]) => n === most).map(([m]) => m);
   return {
     answers: of(last).length,
     own: own(latest),
     ownLater: own(of(last + 1).slice(-recent)),
-    /** The one other mix-up those answers clearly show (the approved "clear" number). */
-    now: most >= ENGINE_RULES.laterCheck.clearMixUp && top.length === 1 ? top[0] : null,
+    /** The one other mix-up clearly shown (the approved "clear" number). */
+    now:
+      most >= ENGINE_RULES.laterCheck.clearMixUp &&
+      top.length === 1 &&
+      latest.some((a) => a.mixUp === top[0])
+        ? top[0]
+        : null,
   };
 }
 

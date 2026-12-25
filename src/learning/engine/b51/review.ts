@@ -190,12 +190,15 @@ export function reconsidered(
   enough: number,
 ): MixUpAtRequest | null {
   if (code === null || since.length < enough) return null;
+  const shows = (xs: typeof since, m: string) => xs.some((a) => a.misconception === m);
   const latest = since.slice(-enough);
+  if (shows(latest, code)) return null;
+  // Named only when clear since the last explanation AND still showing in the latest answers.
   const seen = new Map<string, number>();
-  for (const a of latest)
-    if (a.misconception) seen.set(a.misconception, (seen.get(a.misconception) ?? 0) + 1);
-  if (seen.has(code)) return null;
+  for (const { misconception: m } of since)
+    if (m && m !== code) seen.set(m, (seen.get(m) ?? 0) + 1);
   const most = Math.max(0, ...seen.values());
-  const top = [...seen].filter(([, n]) => n === most);
-  return { first: code, now: most >= clear && top.length === 1 ? top[0][0] : null };
+  const top = [...seen].filter(([, n]) => n === most).map(([m]) => m);
+  const now = most >= clear && top.length === 1 && shows(latest, top[0]) ? top[0] : null;
+  return { first: code, now };
 }
