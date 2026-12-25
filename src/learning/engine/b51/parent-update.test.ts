@@ -64,6 +64,36 @@ describe("G5: what Wraggies did lists only participation (OQ328: no false delive
   });
 });
 
+describe("D5: delivered and planned stay apart in English and Afrikaans", () => {
+  for (const language of ["en", "af"] as const)
+    it(`${language}: only the explanation taken part in is listed; the planned one is under "next"`, () => {
+      const w = parentUpdateWords(language);
+      const u = parentUpdateOf(
+        {
+          ...base,
+          deliveries: [
+            { strategy: EXPLANATION_A, level: "participation" },
+            { strategy: ANOTHER_WAY, level: "exposure" },
+          ],
+          next: { type: "session", kind: "lesson", day: 9, method: "B" },
+        },
+        language,
+      );
+      expect(u.did.items).toEqual([w.did["explanation-A"]("Ana")]);
+      expect(u.next).toMatchObject({ planned: true, title: w.nextTitle, intended: "lesson-B" });
+      expect(u.did.items).not.toContain(u.next.text);
+      // Thin evidence: the honest "too early to tell", in the same language.
+      expect(u.change).toMatchObject({
+        word: "too-early-to-tell",
+        text: w.change["too-early-to-tell"]("Ana"),
+      });
+    });
+
+  it("the two languages really differ (control)", () => {
+    expect(parentUpdateWords("af").nextTitle).not.toBe(parentUpdateWords("en").nextTitle);
+  });
+});
+
 describe("G5: planned is labelled apart from done", () => {
   it("the next lesson the engine asks for is planned, never in 'did'", () => {
     const u = parentUpdateOf({

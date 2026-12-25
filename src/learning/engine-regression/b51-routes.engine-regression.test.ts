@@ -33,7 +33,10 @@
  *
  * Simulated children only: nothing here is evidence that the app helps real children learn.
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { founderApproveTestEnvironment } from "@/curriculum/approval";
@@ -100,7 +103,7 @@ function refused(where: string, reason: string): never {
 }
 
 function useEngine(env: Record<string, string>) {
-  for (const k of ["RETEACH_V44", "TEACHING_V45"]) delete process.env[k];
+  for (const k of ["RETEACH_V44", "TEACHING_V45", "B51_SLICE1"]) delete process.env[k];
   Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
   resetConfigForTests();
 }
@@ -584,7 +587,13 @@ for (const order of ORDERS)
     }, 600_000);
     afterAll(() => {
       restore();
-      for (const k of ["TEACHING_ENGINE", "ALLOW_DRAFT_CONTENT", "RETEACH_V44", "TEACHING_V45"])
+      for (const k of [
+        "TEACHING_ENGINE",
+        "ALLOW_DRAFT_CONTENT",
+        "RETEACH_V44",
+        "TEACHING_V45",
+        "B51_SLICE1",
+      ])
         delete process.env[k];
       resetConfigForTests();
     });

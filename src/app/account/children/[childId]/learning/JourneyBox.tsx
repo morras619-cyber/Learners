@@ -3,6 +3,7 @@
  * src/learning/engine/parent-words.ts (draft wording, for the founder's approval).
  */
 import type { ParentJourneyBox } from "@/learning/engine/parent-boxes";
+import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import type { ParentUpdate } from "@/learning/engine/b51/parent-update";
 import type { ParentJourneyView } from "@/learning/engine/parent-words";
 
@@ -119,7 +120,7 @@ export function JourneyBox({
           </p>
           <p className="mt-1 text-sm">If it keeps being hard, a chat with the teacher can help.</p>
         </div>
-      ) : b51 ? null : (
+      ) : !showsNothingToDo({ b51, update, view }) ? null : (
         // OQ327: never on a "v4.3-b51" journey (no review outcome there justifies it).
         <p className="mt-2 text-sm" data-testid="journey-nothing-to-do">
           Nothing for you to do now.

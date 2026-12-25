@@ -407,6 +407,9 @@ export const SLICE_MEASURED: readonly {
       "v4.4 desc": ["Marike", "Thando", "Lerato-B", "Naledi"],
       "v4.5 asc": ["Lerato-B"],
       "v4.5 desc": ["Lerato-B"],
+      // Observed 25 December 2026: the same child and measure as v4.3.
+      "v4.3-b51 asc": ["Lerato-B"],
+      "v4.3-b51 desc": ["Lerato-B"],
     },
   },
 ];
@@ -476,3 +479,92 @@ export const B51_PINNED_COUNTS = {
   measured: 4,
   notObservable: 14,
 } as const;
+
+/**
+ * "v4.3-b51" (A-B51-3 step 10, observed 25 December 2026 on seed 20270301), kept apart so the
+ * lists and counts above stay as they were. The slice checks that had NOTHING to look at in the
+ * simulated months: no child came back to a target after a request, no other journey was open at
+ * one, no memory check came after one, and no heads-up was left on the last day. They FAIL as
+ * "not observable" and are never counted as verified; `seenIn` names the test that forces the
+ * situation. A check here that starts to observe something must be looked at (the pin fails).
+ */
+export const V43_B51_NOT_OBSERVABLE: readonly { title: string; seenIn: string }[] = [
+  {
+    title: SLICE_TITLES[0],
+    seenIn:
+      "engine/b51/journey-route.db.test.ts (AC6; only A failed), engine/b51/routes.db.test.ts (lessons outside a journey)",
+  },
+  {
+    title: SLICE_TITLES[1],
+    seenIn: "engine/b51/routes.db.test.ts (a journey under way closes at the request)",
+  },
+  {
+    title: SLICE_TITLES[6],
+    seenIn: "b51-routes.engine-regression.test.ts (D5/AC9, read every day)",
+  },
+  {
+    title: "D3: a memory check after a request was already due and carries no teaching (OQ323)",
+    seenIn: "engine/b51/routes.db.test.ts (a journey waiting for a memory check keeps that check)",
+  },
+  {
+    title:
+      "D3 (replaces the 14-day rest): teaching that genuinely failed is never offered or given again on the target while the difficulty is open",
+    seenIn:
+      "engine/b51/journey-route.db.test.ts (AC6; only A failed), engine/b51/routes.db.test.ts (lessons outside a journey)",
+  },
+  {
+    title: "D3 (replaces no automatic restart): the same unsuccessful cycle is never run again",
+    seenIn: "engine/b51/journey-route.db.test.ts (AC6: no journey starts again)",
+  },
+  {
+    title: "D3: other journeys open at a request close, with their answers and decisions kept",
+    seenIn: "engine/b51/routes.db.test.ts (a journey under way closes at the request)",
+  },
+  {
+    title: "D5: every heads-up is shown in full",
+    seenIn: "engine/b51/parent-update.db.test.ts (heads-up on the rendered page)",
+  },
+  {
+    title: "D5: after consent is withdrawn the page shows no heads-up",
+    seenIn: "engine/b51/parent-update.db.test.ts (heads-up on the rendered page)",
+  },
+];
+
+/** How many v4.3-b51 tests the slice and route files hold (both tie orders). */
+export const V43_B51_TESTS = 66;
+
+/**
+ * The same for the ROUTE suite under "v4.3-b51" (observed 25 December 2026): every start on the
+ * target was refused ("not available"), so there was no offer to judge. A refusal agrees with
+ * the approved protection (no untried strategy was left) but does not prove it. They FAIL, are
+ * never counted as verified, and are kept apart from the older engines' lists.
+ */
+export const V43_B51_ROUTES_NOT_OBSERVABLE: readonly { title: string; seenIn: string }[] = [
+  {
+    title:
+      "D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
+    seenIn: "engine/b51/journey-route.db.test.ts (four days after the request; AC6)",
+  },
+  {
+    title:
+      "D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+    seenIn: "engine/b51/journey-route.db.test.ts (four days after the request; AC6)",
+  },
+  {
+    title:
+      "D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+    seenIn:
+      "engine/b51/journey-route.db.test.ts (four days after the request); engine/b51/routes.db.test.ts (lessons outside a journey)",
+  },
+  {
+    title:
+      "D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+    seenIn:
+      "engine/b51/journey-route.db.test.ts (four days after the request); engine/b51/routes.db.test.ts (lessons outside a journey)",
+  },
+  {
+    title:
+      "retries and concurrent starts: both taps return, giving one sitting and one open journey per target",
+    seenIn: "engine/b51/journey-route.db.test.ts (two taps at once on a startable target)",
+  },
+];

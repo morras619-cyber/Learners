@@ -1039,3 +1039,22 @@ they are next relied on.
 - Next: first inspect whether existing storage can support it. If a schema change is needed,
   present a bounded proposal (migration, backfill, compatibility, tests) for review under the
   existing migration and approval rules. Not approval for a hosted migration or broad rewrite.
+
+### FD-0083 · A-B51-3 Step 10: D3 and D5 replacement checks for v4.3-b51
+
+- Date: 25 December 2026 · Category: educational evidence, parent reporting · Status: Approved;
+  implementation in progress. No merge, deployment or activation is authorised.
+- Source: the founder's written approval of the presented replacements, 25 December 2026.
+- Decision, D3 (failed-intervention protection): for v4.3-b51 only, two older rows (the 14-day
+  rest, and its automatic restart) are replaced by checks that genuinely failed strategies are
+  not repeated on the target, by the approved strategy identity, participation and failure
+  criteria; not every strategy delivered in an unsuccessful cycle counts as failed; previously
+  effective strategies and genuine recurrence are preserved; voluntary, low-pressure
+  reassessment and valid due memory checks stay open; missed referrals are found independently
+  of the Brain's own referrals. A learner's choice cannot be seen in the simulation: it stays
+  NOT OBSERVABLE and is verified by the route tests.
+- Decision, D5 (parental reporting): the shared display rule and the four additional checks,
+  with independent assertions on the page a parent actually sees, so one fault cannot pass both.
+  Early warnings and updates need standing consent. Reports stay truthful and uncertain where
+  they must be, and keep delivered apart from intended teaching, in English and Afrikaans.
+- Not changed: the v4.3, v4.4 and v4.5 standards, pins and counts.

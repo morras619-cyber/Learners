@@ -25,18 +25,28 @@
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
+import { readFileSync } from "node:fs";
 import type { Db } from "@/db/client";
 import { testDb } from "@/db/test-helpers";
 import { addDays, dateToDay, daysBetween, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
-import { engineOf, parentJourneys, StoredEvent } from "@/learning/engine/store";
+import { engineOf, parentJourneys, StoredEvent, StoredRecord } from "@/learning/engine/store";
 import { parentHeadsUps } from "@/learning/engine/sitting";
 import { headsUpWords, journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
 import type { EngineEvent } from "@/learning/engine/types";
 import {
+  B51_CHECKS,
+  collectB51,
+  D3_CHOICE_ROUTE_TESTS,
+  needsHelp,
+  renderedBoxes,
+  type B51Child,
+} from "./b51-d3-d5";
+import {
   ENGINE_VERSIONS,
   ORDERS,
   PERSONAS,
+  REFERRED,
   runVersion,
   SEEDS,
   SIMULATED_DAYS,
@@ -45,6 +55,7 @@ import {
   type Run,
 } from "./standard";
 import {
+  NOTHING_TO_DO,
   extraPracticeProblems,
   failedInterventionProblems,
   fullyRightProblems,
@@ -150,6 +161,24 @@ export const sliceKnownChildren = (title: string, s: SliceScenario): readonly st
   SLICE_KNOWN_DEFECTS.find((d) => d.title === title)?.fails[s] ?? [];
 
 /**
+ * A-B51-3 step 10: a journey's stored records with the store-only bookkeeping records left out
+ * (a checkpoint review, "closing" and "closed": store.ts StoreOnlyEvent), so that lesson event
+ * indexes and stored[] count the same engine events. Only those three named types are skipped;
+ * every other record must be an engine event, or this throws (nothing is dropped silently).
+ * Review decisions and closures are not evidence; they keep their own tests (engine/b51:
+ * review.test.ts, routes.db.test.ts, journey-route.db.test.ts). Answers, visits, sessions, help
+ * and practice elsewhere stay exactly as stored.
+ */
+export const STORE_ONLY_TYPES = ["review", "closing", "closed"] as const;
+export function engineRecordsOf(events: unknown): StoredEvent[] {
+  return z
+    .array(StoredRecord)
+    .parse(events)
+    .filter((e) => !(STORE_ONLY_TYPES as readonly string[]).includes(e.type))
+    .map((e) => StoredEvent.parse(e));
+}
+
+/**
  * The interventions a journey actually delivered (spec 0.9.1): its lessons the child finished
  * (from the stored record) and its "another way" scenes the child finished. Read-only.
  * `unreplayed` > 0: stored events the replay could not use; the journey is not observable.
@@ -184,7 +213,7 @@ export async function deliveredOf(
   const participating = new Set(
     sessions.flatMap((x) => {
       const plan = x.plan as unknown as ScenePlan;
-      if (plan.journeyId !== row.id || !x.completedAt) return [];
+      if (plan.journeyId !== row.id || !x.completedAt || plan.end === "closed") return [];
       const answers = objectiveAnswerCount(
         x.attempts.map((a) => (a.skillId ? (codes.get(a.skillId) ?? "?") : "?")),
         skillCode,
@@ -202,7 +231,7 @@ export async function deliveredOf(
     row.id,
   );
   const { rules, opts } = engineOf(row);
-  const stored = z.array(StoredEvent).parse(row.events);
+  const stored = engineRecordsOf(row.events);
   const events = stored.map((ev): EngineEvent =>
     ev.type === "ask" ? { type: "ask", answer: ev.answer } : ev,
   );
@@ -244,6 +273,8 @@ export async function deliveredOf(
 
 type ScenePlan = {
   journeyId: string;
+  /** "closed": ended by a request on another journey (v4.3-b51 only), not finished by the child. */
+  end?: string;
   extra?: boolean;
   lesson?: unknown;
   scene?: StoredScene;
@@ -264,6 +295,13 @@ export async function parentPageOf(
   now: Date,
 ): Promise<ParentPageEntry[]> {
   const heads = await parentHeadsUps(db, parentId, childId);
+  // "v4.3-b51": the box as the page renders it (founder approval, 25 December 2026). Every
+  // other version is read exactly as before.
+  const rendered = new Map(
+    (await renderedBoxes(db, parentId, childId, nickname, now))
+      .filter((b) => b.b51)
+      .map((b) => [b.journeyId, b]),
+  );
   const views = await parentJourneys(db, parentId, childId);
   const mixUps = await db.misconception.findMany({
     where: { code: { in: views.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
@@ -278,6 +316,14 @@ export async function parentPageOf(
     ).map((k) => [k.code, k.name]),
   );
   return views.map((v) => {
+    const box = rendered.get(v.id);
+    if (box)
+      return {
+        journeyId: v.id,
+        text: box.text,
+        nothingToDo: box.text.includes(NOTHING_TO_DO),
+        headsUp: heads.some((x) => x.journeyId === v.id),
+      };
     const skillName = names.get(v.skillCode) ?? v.skillCode;
     const m = v.mixUp ? mixUps.find((x) => x.code === v.mixUp) : undefined;
     const mixUpText = journeyFocusWords(
@@ -299,6 +345,23 @@ export async function parentPageOf(
   });
 }
 
+const RUN_END = new Date(START.getTime() + SIMULATED_DAYS * 86_400_000);
+
+/** Each made-up child's own family in the run just written. */
+async function familiesOf(db: Db) {
+  const out = new Map<string, { parentId: string; childId: string }>();
+  for (const [n, p] of PERSONAS.entries()) {
+    const parent = await db.user.findUniqueOrThrow({
+      where: { email: `standard-${n}@example.com` },
+    });
+    const child = await db.learnerProfile.findFirstOrThrow({
+      where: { nickname: p.name, guardianLinks: { some: { userId: parent.id } } },
+    });
+    out.set(p.name, { parentId: parent.id, childId: child.id });
+  }
+  return out;
+}
+
 /** What the slice reads for each child, from the database the run just wrote. */
 export async function collectSlice(db: Db, run: Run): Promise<SliceChild[]> {
   const codes = new Map(
@@ -307,7 +370,7 @@ export async function collectSlice(db: Db, run: Run): Promise<SliceChild[]> {
       k.code,
     ]),
   );
-  const end = new Date(START.getTime() + SIMULATED_DAYS * 86_400_000);
+  const end = RUN_END;
   const out: SliceChild[] = [];
   for (const [n, p] of PERSONAS.entries()) {
     const parent = await db.user.findUniqueOrThrow({
@@ -479,15 +542,41 @@ export function sliceSuite(version: EngineVersion, order: Order, select: SliceSe
   if (!tests.length) return;
   describe(`A-B51-2 slice 1: ${version}, ties ${order}, selection seed ${SLICE_SEED} (drafts off, founder approval applied)`, () => {
     let kids: SliceChild[];
+    let b51: B51Child[] = [];
     beforeAll(async () => {
       const run = await runVersion(engine.env, order, SLICE_SEED as (typeof SEEDS)[number]);
       kids = await collectSlice(testDb(), run);
+      // LAST: it withdraws the made-up parents' consent (D5).
+      if (version === "v4.3-b51")
+        b51 = await collectB51(
+          testDb(),
+          kids,
+          await familiesOf(testDb()),
+          RUN_END,
+          calendarDay,
+          run.logs,
+        );
     }, 3_000_000);
     afterAll(() => {
       for (const k of ["TEACHING_ENGINE", "ALLOW_DRAFT_CONTENT", ...Object.keys(engine.env)])
         delete process.env[k];
       resetConfigForTests();
     });
+    if (version === "v4.3-b51") {
+      for (const c of B51_CHECKS)
+        it(c.title, () => {
+          const got = c.run(b51, needsHelp(PERSONAS, REFERRED));
+          expect(got.problems).toEqual([]);
+          expect(got.notObservable, "NOT OBSERVABLE").toEqual([]);
+          expect(got.examined, "not observable in this run").not.toEqual([]);
+        });
+      it("D3: whether the child chose to come back is NOT OBSERVABLE here (not verified by this run); the route tests that verify it exist", () => {
+        for (const t of D3_CHOICE_ROUTE_TESTS)
+          expect(readFileSync(new URL(t.file, import.meta.url), "utf8"), t.file).toContain(
+            `it("${t.title}"`,
+          );
+      });
+    }
     for (const { c, except } of tests) {
       const empty = except.length > 0 && GATE_OBSERVES_NOTHING_TODAY.includes(c.title);
       const title = !except.length

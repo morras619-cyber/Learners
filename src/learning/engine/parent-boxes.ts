@@ -77,58 +77,60 @@ export async function parentJourneyBoxes(
       for (const e of h.episodes) deliveries.set(e.journeyId, e.deliveries);
     }
 
+  /** One journey's box (`boxesOf` shows a skill's boxes in the page's order). */
+  const boxOf = (r: (typeof rows)[number], skillName: string): ParentJourneyBox => {
+    const m = r.mixUp ? mixUps.find((x) => x.code === r.mixUp) : undefined;
+    // Decision 268: a skill-gap journey says the cause is not known yet (no mix-up named).
+    const mixUpText = journeyFocusWords(
+      r.basis,
+      skillName.toLowerCase(),
+      r.mixUp ? (m?.parentText ?? r.mixUp) : null,
+    );
+    const view = journeyForParent(r, nickname, today);
+    const box: ParentJourneyBox = {
+      mixUpText,
+      doTogether: m?.doTogether ?? "Work through a few examples together, away from the screen.",
+      // A round stopped because the questions changed is not counted as a time taught.
+      episode:
+        rows.filter(
+          (x) =>
+            x.skillCode === r.skillCode &&
+            x.mixUp === r.mixUp &&
+            x.basis === r.basis &&
+            x.episode < r.episode &&
+            x.closedReason !== QUESTIONS_CHANGED,
+        ).length + 1,
+      view,
+      headsUp: (() => {
+        const h = headsUps.find((x) => x.journeyId === r.id);
+        return h ? headsUpWords(nickname, skillName, h.anotherWay, h.note) : null;
+      })(),
+    };
+    if (!r.b51) return box;
+    // Founder, 25 December 2026 (D5): early warnings, like updates, need standing consent.
+    if (!consented) return { ...box, headsUp: null, b51: true as const };
+    const update = parentUpdateOf({
+      name: nickname,
+      skillName,
+      finding: mixUpText,
+      deliveries: deliveries.get(r.id) ?? [],
+      reviews: r.b51.reviews,
+      next: r.b51.next,
+      phase: r.phase,
+      finished: r.finished,
+      requested: r.decisions.some((d) => d.kind === "parent_suggested"),
+      closedAtRequest: r.closedReason === "closed_at_request",
+      before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
+      answers: r.answers,
+    });
+    return { ...box, b51: true as const, update };
+  };
   const boxesOf = (code: string, skillName: string): ParentJourneyBox[] =>
     rows
       .filter((r) => r.skillCode === code)
-      .map((r) => {
-        const m = r.mixUp ? mixUps.find((x) => x.code === r.mixUp) : undefined;
-        // Decision 268: a skill-gap journey says the cause is not known yet (no mix-up named).
-        const mixUpText = journeyFocusWords(
-          r.basis,
-          skillName.toLowerCase(),
-          r.mixUp ? (m?.parentText ?? r.mixUp) : null,
-        );
-        const view = journeyForParent(r, nickname, today);
-        const box: ParentJourneyBox = {
-          mixUpText,
-          doTogether:
-            m?.doTogether ?? "Work through a few examples together, away from the screen.",
-          // A round stopped because the questions changed is not counted as a time taught.
-          episode:
-            rows.filter(
-              (x) =>
-                x.skillCode === r.skillCode &&
-                x.mixUp === r.mixUp &&
-                x.basis === r.basis &&
-                x.episode < r.episode &&
-                x.closedReason !== QUESTIONS_CHANGED,
-            ).length + 1,
-          view,
-          headsUp: (() => {
-            const h = headsUps.find((x) => x.journeyId === r.id);
-            return h ? headsUpWords(nickname, skillName, h.anotherWay, h.note) : null;
-          })(),
-        };
-        if (!r.b51) return box;
-        if (!consented) return { ...box, b51: true as const };
-        const update = parentUpdateOf({
-          name: nickname,
-          skillName,
-          finding: mixUpText,
-          deliveries: deliveries.get(r.id) ?? [],
-          reviews: r.b51.reviews,
-          next: r.b51.next,
-          phase: r.phase,
-          finished: r.finished,
-          requested: r.decisions.some((d) => d.kind === "parent_suggested"),
-          closedAtRequest: r.closedReason === "closed_at_request",
-          before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
-          answers: r.answers,
-        });
-        return { ...box, b51: true as const, update };
-      })
+      .map((r) => boxOf(r, skillName))
       // Open journeys first, then the finished or stopped ones.
       .sort((a, b) => Number(ended(a)) - Number(ended(b)));
 
-  return { rows, boxesOf };
+  return { rows, boxOf, boxesOf };
 }

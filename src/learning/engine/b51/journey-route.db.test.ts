@@ -18,6 +18,8 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { ChildNotFoundError } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
+import { startCheckup } from "@/diagnosis/checkup";
+import { startPlannedStep, topicDiagnosis } from "@/diagnosis/report";
 import { grade6Fractions } from "@/learning/packs/grade6-fractions";
 import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { drive, replay } from "../replay";
@@ -225,6 +227,66 @@ describe("AC6: A and B both failed, fresh evidence", () => {
   });
 });
 
+describe("four days after the request, A and B both failed (inside the old 14-day rest)", () => {
+  /** Episode 1 ended at its request; now is four days later. */
+  async function fourDaysAfter(childId: string) {
+    const { journey, skill } = await storeEpisode1(childId, false);
+    const row = await db.skillJourney.findUniqueOrThrow({ where: { id: journey.id } });
+    const last = Math.max(
+      ...(row.events as StoredEvent[]).flatMap((e) => (e.type === "visit" ? [e.day] : [])),
+    );
+    const request = new Date(START.getTime() + last * DAY + 9 * 3_600_000);
+    await db.skillJourney.update({ where: { id: journey.id }, data: { finishedAt: request } });
+    return { skill, now: new Date(request.getTime() + 4 * DAY) };
+  }
+
+  it("with fresh evidence, no journey and no check-up lesson gives the failed teaching again", async () => {
+    const { childId, learner } = await makeFamily(db, "rest@example.com", "Eva");
+    const { skill, now } = await fourDaysAfter(childId);
+    await freshEvidence(childId, now);
+    const refused = { ok: false, reason: "not_available" };
+    expect(await startSkillSitting(db, learner, skill.id, now)).toEqual(refused);
+    const o = { allowDraftContent: true, now };
+    const d = await topicDiagnosis(db, learner, skill.topicId, o);
+    // The evidence does call for teaching on this skill, so the refusals below mean something.
+    expect(d?.plans.some((p) => p.skillId === skill.id)).toBe(true);
+    expect(await startPlannedStep(db, learner, skill.topicId, skill.id, "lesson", o)).toEqual(
+      refused,
+    );
+    expect(await db.skillJourney.count({ where: { learnerProfileId: childId } })).toBe(1);
+  });
+
+  it("after the request the child may choose a new check on the skill: nothing starts by itself, and it holds no teaching", async () => {
+    const { childId, learner } = await makeFamily(db, "choice@example.com", "Finn");
+    const { skill, now } = await fourDaysAfter(childId);
+    const count = () => db.practiceSession.count({ where: { learnerProfileId: childId } });
+    const before = await count();
+    // Looking at the topic and the journey cards starts nothing.
+    await journeyCards(db, learner, skill.topicId, now);
+    await topicDiagnosis(db, learner, skill.topicId, { allowDraftContent: true, now });
+    expect(await count()).toBe(before);
+    // The child taps the check-up: it opens, asks about this skill, and teaches nothing.
+    const s = await startCheckup(db, learner, skill.topicId, {
+      allowDraftContent: true,
+      now,
+      focus: [skill.id],
+    });
+    if (!s.ok) throw new Error(`the child's own check was refused: ${s.reason}`);
+    expect(await count()).toBe(before + 1);
+    const row = await db.practiceSession.findUniqueOrThrow({ where: { id: s.sessionId } });
+    expect(row.kind).toBe("checkup");
+    const plan = row.plan as {
+      lesson?: unknown;
+      scene?: unknown;
+      items: { skillId: string; hintBefore?: boolean; exampleShown?: boolean }[];
+    };
+    expect(plan.lesson ?? plan.scene).toBeUndefined();
+    expect(plan.items.length).toBeGreaterThan(0);
+    expect(new Set(plan.items.map((i) => i.skillId))).toEqual(new Set([skill.id]));
+    expect(plan.items.some((i) => i.hintBefore || i.exampleShown)).toBe(false);
+  });
+});
+
 describe("only A failed: B only, across new journey ids", () => {
   it("the new episode gives B, never A; so does the next one; the start review is the store's", async () => {
     const { childId, learner } = await makeFamily(db, "onlya@example.com", "Ben");
@@ -303,6 +365,23 @@ describe("concurrency", () => {
       excluded: [],
       chosen: EXPLANATION_A,
     });
+  });
+
+  it("two taps at once on a startable target give one sitting and one open journey", async () => {
+    const { childId, learner } = await makeFamily(db, "taps@example.com", "Dina");
+    await freshEvidence(childId);
+    const skill = await skillRow(db, SKILL);
+    const taps = await Promise.all([
+      startSkillSitting(db, learner, skill.id, NOW),
+      startSkillSitting(db, learner, skill.id, NOW),
+    ]);
+    expect(taps.map((t) => t.ok)).toEqual([true, true]);
+    expect(
+      await db.practiceSession.count({ where: { learnerProfileId: childId, kind: "journey" } }),
+    ).toBe(1);
+    expect(await db.skillJourney.count({ where: { learnerProfileId: childId, open: true } })).toBe(
+      1,
+    );
   });
 });
 

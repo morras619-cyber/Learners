@@ -11,7 +11,10 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import {
   B51_ROUTE_KNOWN_DEFECTS,
   SLICE_CHECK_TITLES,
@@ -23,14 +26,46 @@ import {
   SLICE_SCENARIOS,
   SLICE_SEED,
   sliceSuite,
+  engineRecordsOf,
+  STORE_ONLY_TYPES,
 } from "./b51-slice1";
-import { DEFAULT_ENGINE, ORDERS, PERSONAS, SEEDS } from "./standard";
+import {
+  checkTitles,
+  D3_SUPERSEDED,
+  DEFAULT_ENGINE,
+  ENGINE_VERSIONS,
+  ORDERS,
+  PERSONAS,
+  SEEDS,
+} from "./standard";
 
 for (const order of ORDERS) sliceSuite(DEFAULT_ENGINE, order, { knownDefects: "gate" });
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const root = path.resolve(here, "../../..");
 const source = (file: string) => readFileSync(path.join(here, file), "utf8");
+
+describe("D3: the two rows replaced in v4.3-b51 only (founder approval, 25 December 2026)", () => {
+  it("v4.3, v4.4 and v4.5 keep both rows; v4.3-b51 drops exactly those two", () => {
+    expect(D3_SUPERSEDED).toHaveLength(2);
+    const all = checkTitles("v4.3").slice(1);
+    for (const { version } of ENGINE_VERSIONS)
+      expect(checkTitles(version).slice(1), version).toEqual(
+        version === "v4.3-b51" ? all.filter((t) => !D3_SUPERSEDED.includes(t)) : all,
+      );
+    for (const t of D3_SUPERSEDED) expect(all).toContain(t);
+  });
+
+  it("the replacements run wherever the slice suite runs for v4.3-b51, which it does", () => {
+    const read = (f: string) => readFileSync(path.join(import.meta.dirname, f), "utf8");
+    expect(read("b51-slice1.ts")).toMatch(
+      /if \(version === "v4\.3-b51"\) \{\s+for \(const c of B51_CHECKS\)\s+it\(c\.title/,
+    );
+    expect(read("b51-slice1.engine-regression.test.ts")).toMatch(
+      /for \(const e of ENGINE_VERSIONS\)\s+if \(e\.version !== DEFAULT_ENGINE\) for \(const order of ORDERS\) sliceSuite\(e\.version, order\);/,
+    );
+  });
+});
 
 describe("A-B51-2 guard: the slice's checks and known defects", () => {
   it("the slice has exactly these checks, pinned for seed 20270301, every version and tie order", () => {
@@ -45,6 +80,8 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
       "v4.4 desc",
       "v4.5 asc",
       "v4.5 desc",
+      "v4.3-b51 asc",
+      "v4.3-b51 desc",
     ]);
     expect(SLICE_CHECK_TITLES).toEqual([
       "D1/G6: a failed intervention is never delivered again for the same child and target while the difficulty is open, whatever the journey id",
@@ -82,6 +119,8 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
           "v4.4 desc": ["Marike", "Thando", "Lerato-B", "Naledi"],
           "v4.5 asc": ["Lerato-B"],
           "v4.5 desc": ["Lerato-B"],
+          "v4.3-b51 asc": ["Lerato-B"],
+          "v4.3-b51 desc": ["Lerato-B"],
         },
       },
     ]);
@@ -151,6 +190,40 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
       expect(matches(f, include("db")), f).toBe(false);
     }
     expect(matches(rel("b51-slice1.db.test.ts"), include("db"))).toBe(true);
+  });
+});
+
+describe("A-B51-3 step 10: the checker skips only the store's bookkeeping records", () => {
+  const ask = (correct: boolean) => ({
+    type: "ask",
+    answer: { correct, notSure: false, misconception: null, form: "f1", category: "procedural" },
+  });
+  const review = {
+    type: "review",
+    point: "start",
+    outcome: "a",
+    chosen: null,
+    excluded: [],
+    limitations: [],
+    reasons: [],
+  };
+  const closing = { type: "closing", reason: "closed_at_request" };
+  const closed = { type: "closed", reason: "closed_at_request" };
+
+  it("skips exactly the three named store-only types", () => {
+    expect([...STORE_ONLY_TYPES]).toEqual(["review", "closing", "closed"]);
+  });
+
+  it("keeps every engine event, in order, and leaves out only review, closing and closed", () => {
+    const visit = { type: "visit", day: 0 };
+    const events = [review, visit, { type: "session" }, ask(true), closing, ask(false), closed];
+    // Evidence is kept exactly: both answers, unchanged and in their stored order.
+    expect(engineRecordsOf(events)).toEqual([visit, { type: "session" }, ask(true), ask(false)]);
+  });
+
+  it("never drops an unknown record silently: anything else makes it throw", () => {
+    expect(() => engineRecordsOf([{ type: "visit", day: 0 }, { type: "mystery" }])).toThrow();
+    expect(() => engineRecordsOf([{ type: "review", point: "nowhere" }])).toThrow();
   });
 });
 

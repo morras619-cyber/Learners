@@ -49,9 +49,15 @@ import {
 
 /** Every engine version the standard covers, oldest first. Add new versions; never remove. */
 export const ENGINE_VERSIONS = [
-  { version: "v4.3", env: { RETEACH_V44: "false", TEACHING_V45: "false" } },
-  { version: "v4.4", env: { RETEACH_V44: "true", TEACHING_V45: "false" } },
-  { version: "v4.5", env: { RETEACH_V44: "true", TEACHING_V45: "true" } },
+  { version: "v4.3", env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "false" } },
+  { version: "v4.4", env: { RETEACH_V44: "true", TEACHING_V45: "false", B51_SLICE1: "false" } },
+  { version: "v4.5", env: { RETEACH_V44: "true", TEACHING_V45: "true", B51_SLICE1: "false" } },
+  // A-B51-3 step 10 (founder approval, 25 December 2026): issue #51's first slice. Off by default;
+  // config refuses it with RETEACH_V44. Runs the same assertions as every other version.
+  {
+    version: "v4.3-b51",
+    env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "true" },
+  },
 ] as const;
 export type EngineVersion = (typeof ENGINE_VERSIONS)[number]["version"];
 
@@ -59,8 +65,12 @@ export type EngineVersion = (typeof ENGINE_VERSIONS)[number]["version"];
 export const DEFAULT_ENGINE: EngineVersion = "v4.3";
 
 /** The engine version a config runs for new journeys (v4.5 needs v4.4: FD-0067 correction c). */
-export const versionOf = (c: { reteachV44: boolean; teachingV45: boolean }): EngineVersion =>
-  c.reteachV44 ? (c.teachingV45 ? "v4.5" : "v4.4") : "v4.3";
+export const versionOf = (c: {
+  reteachV44: boolean;
+  teachingV45: boolean;
+  b51Slice1?: boolean;
+}): EngineVersion =>
+  c.b51Slice1 ? "v4.3-b51" : c.reteachV44 ? (c.teachingV45 ? "v4.5" : "v4.4") : "v4.3";
 
 /** The made-up children (the guided Grade 6 fractions personas). */
 export const PERSONAS: Profile[] = [
@@ -106,7 +116,7 @@ export const PERSONAS: Profile[] = [
 ];
 
 /** The children a grown-up must be called in for (FD-0067 points 4, 5 and 7). */
-const REFERRED = ["Marike", "Thando"];
+export const REFERRED = ["Marike", "Thando"];
 /** The children whose evidence shows a missing earlier idea: each must get a look-back. */
 const LOOK_BACK = ["Lerato", "Marike", "Thando", "Lerato-B", "Naledi"];
 
@@ -508,8 +518,22 @@ const referrals = (log: string[]) =>
  * The approved behaviours, one test each, for one engine version. Each assertion is the same for
  * every version.
  */
+/**
+ * The two rows approved D3 replaces, for "v4.3-b51" ONLY (founder approval, 25 December 2026):
+ * its own D3 checks run instead (b51-d3-d5.ts, in b51-slice1.engine-regression.test.ts; the
+ * guard in b51-slice1.db.test.ts keeps them there). Every other version keeps both rows.
+ */
+export const D3_SUPERSEDED: readonly string[] = [
+  `after a grown-up is called in, the skill rests ${REST_DAYS} days, whatever the journey type`,
+  "no automatic restart of the same unsuccessful cycle after the rest",
+];
+const supersededFor = (version: EngineVersion, title: string) =>
+  version === "v4.3-b51" && D3_SUPERSEDED.includes(title);
+
 /** Every check of the standard, by its test name, in order (the suite asserts this list). */
-export const checkTitles = (version: EngineVersion) => [
+export const checkTitles = (version: EngineVersion) =>
+  allTitles(version).filter((t) => !supersededFor(version, t));
+const allTitles = (version: EngineVersion) => [
   `runs ${version} for every new journey`,
   "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
   "no answer before answering, and no refused step (the driver checks every screen)",
@@ -734,6 +758,7 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
    * known defect every child but the ones it fails for.
    */
   const check = (title: string, fn: (kids: readonly Profile[], full: boolean) => void) => {
+    if (supersededFor(version, title)) return;
     registered.push(title);
     if (!chosen.includes(title)) return;
     const known = knownDefectChildren(title, scenario);

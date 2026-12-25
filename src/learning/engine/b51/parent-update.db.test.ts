@@ -27,8 +27,10 @@ import {
   makeFamily,
   skillRow,
 } from "@/learning/engine/__fixtures__/journeys";
+import { decode } from "@/learning/engine-regression/b51-d3-d5";
 import { parentJourneyBoxes } from "../parent-boxes";
-import { finishJourneyLesson, sittingView, startSkillSitting } from "../sitting";
+import { headsUpWords } from "../parent-words";
+import { finishJourneyLesson, parentHeadsUps, sittingView, startSkillSitting } from "../sitting";
 
 const db = testDb();
 const SKILL = "FR6-ADDSUB";
@@ -129,6 +131,38 @@ describe("G5: scoping and consent (CLAUDE.md; spec 0.9.5)", () => {
     // Review F9 (OQ327): still no default "nothing to do" line on a v4.3-b51 journey.
     expect(b.b51).toBe(true);
     expect(html(b)).not.toContain(NOTHING);
+  });
+});
+
+describe("D5: early warnings need standing consent (founder, 25 December 2026)", () => {
+  it("a heads-up is on the rendered page while consent stands, and gone once it is withdrawn", async () => {
+    const k = await withJourney("early@example.com", "Fay");
+    const wrong = (q: { answer: string; wrong: Record<string, unknown> }) =>
+      Object.keys(q.wrong)[0] ?? "0/1";
+    let day = NOW;
+    let sessionId = k.sessionId;
+    for (let n = 0; n < 12 && !(await parentHeadsUps(db, k.parentId, k.childId)).length; n++) {
+      expect(await driveSitting(db, k.learner, sessionId, day, { answer: wrong })).toBeNull();
+      day = new Date(day.getTime() + 86_400_000);
+      const s = await startSkillSitting(db, k.learner, k.skill.id, day);
+      if (!s.ok) break;
+      sessionId = s.sessionId;
+    }
+    // Positive control: without a real heads-up this test shows nothing, so it must fail.
+    expect((await parentHeadsUps(db, k.parentId, k.childId)).length).toBeGreaterThan(0);
+    const [before] = await boxes(k);
+    expect(before.headsUp).not.toBeNull();
+    expect(html(before)).toContain('data-testid="journey-heads-up"');
+    // In full: every sentence of the note, in the words a parent reads.
+    const [note] = await parentHeadsUps(db, k.parentId, k.childId);
+    const words = headsUpWords(k.nickname, k.skill.name, note.anotherWay, note.note);
+    const page = decode(html(before));
+    for (const w of Object.values(words)) if (w !== null) expect(page).toContain(w);
+    await withdrawAccountConsent(db, k.parentId);
+    const [after] = await boxes(k);
+    expect(after.headsUp).toBeNull();
+    expect(html(after)).not.toContain('data-testid="journey-heads-up"');
+    expect(html(after)).not.toContain(NOTHING);
   });
 });
 

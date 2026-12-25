@@ -11,6 +11,10 @@
  * Outside `npm run ci`: run with `npm run test:engines`. Never skip or loosen a check here: when
  * one passes, remove it from SLICE_KNOWN_DEFECTS (and the guard) in review.
  */
+import { vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { DEFAULT_ENGINE, ENGINE_VERSIONS, ORDERS } from "./standard";
 import { sliceSuite } from "./b51-slice1";
 
