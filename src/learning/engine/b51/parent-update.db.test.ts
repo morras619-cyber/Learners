@@ -252,14 +252,40 @@ describe("question 300: the request never rests on a mix-up the child stopped sh
     expect(asked, "the request must happen").not.toBeNull();
     const [box] = await boxes(k);
     expect(box.update?.request).toBeTruthy();
-    return { note: asked!.note, page: decode(html(box)) };
+    return { note: asked!.note, page: decode(html(box)), childId: k.childId };
   }
 
-  it("the mix-up changed: the parent's page says what the newer answers show", async () => {
-    const r = await untilAsked("changed@example.com", "Vusi", true);
-    expect(r.note).toContain(`since the last explanation show ${NEWER}, not ${MIX}`);
-    expect(r.page).toContain("At first it was this:");
-    expect(r.page).toContain("The newer answers show something else:");
+  it("the mix-up changed: the parent's page says what the newer answers show, or that it is not known", async () => {
+    // The questions are drawn by chance and not every one can show the newer mix-up, so each
+    // child is held to what THEIR stored answers show. Several children, until both the request
+    // and the newer mix-up have really been seen together (never passed without seeing it).
+    let named = 0;
+    for (let n = 0; n < 8 && !named; n++) {
+      const r = await untilAsked(`changed${n}@example.com`, "Vusi", true);
+      const latest = (
+        await db.attempt.findMany({
+          where: {
+            learnerProfileId: r.childId,
+            skillJourneyId: { not: null },
+            practiceSession: { kind: "journey" },
+          },
+          orderBy: [{ answeredAt: "desc" }, { questionIndex: "desc" }],
+          take: 6,
+          select: { misconceptionCode: true },
+        })
+      ).map((x) => x.misconceptionCode);
+      expect(latest, "the first mix-up no longer shows").not.toContain(MIX);
+      expect(r.page).toContain("At first it was this:");
+      if (r.note.includes(`since the last explanation show ${NEWER}, not ${MIX}`)) {
+        named++;
+        expect(latest).toContain(NEWER);
+        expect(r.page).toContain("The newer answers show something else:");
+      } else {
+        expect(r.note).toContain(`do not show ${MIX}: the reason is not known yet`);
+        expect(r.page).not.toContain("The newer answers show something else:");
+      }
+    }
+    expect(named, "a child whose newer answers clearly show the other mix-up").toBe(1);
   });
 
   it("control: the same mix-up all along is named as before", async () => {
