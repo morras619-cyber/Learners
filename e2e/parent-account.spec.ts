@@ -7,6 +7,19 @@ import { freshVisitor, linkFromEmail, PASSWORD, uniqueEmail } from "./helpers";
 
 test.beforeEach(({ page }) => freshVisitor(page));
 
+test("logging in at another address says so and links to the right one", async ({ page }) => {
+  // The same app, opened as 127.0.0.1 instead of its own address (as a preview's other links do).
+  await page.goto("http://127.0.0.1:3100/login");
+  await page.getByLabel("Email").fill("someone@example.com");
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page.getByText("Your password was not checked.")).toBeVisible();
+  await expect(page.getByText(/do not match/)).toHaveCount(0);
+  await page.getByRole("link", { name: "http://localhost:3100/login" }).click();
+  await expect(page).toHaveURL("http://localhost:3100/login");
+  await expect(page.getByLabel("Email")).toBeVisible();
+});
+
 test("parent sign up, confirm email, log out, log in, withdraw consent", async ({ page }) => {
   const email = uniqueEmail("e2e");
 

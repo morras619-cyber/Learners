@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Alert, Page } from "@/components/ui";
+import { getConfig } from "@/lib/config";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = { title: "Log in - Wraggies" };
@@ -15,6 +16,17 @@ const NOTICES: Record<string, string> = {
 
 async function Notice({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
   const { notice } = await searchParams;
+  if (notice === "other_address") {
+    const home = getConfig().appUrl;
+    return (
+      <Alert kind="error">
+        You cannot log in at this address. Your password was not checked. Please log in here:{" "}
+        <a href={`${home}/login`} className="break-all underline">
+          {home}/login
+        </a>
+      </Alert>
+    );
+  }
   const text = notice ? NOTICES[notice] : undefined;
   return text ? <Alert kind="info">{text}</Alert> : null;
 }
