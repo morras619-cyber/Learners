@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { avatarFor } from "@/lib/avatars";
 import { KIND_NAMES, daysBetween, type Occurrence } from "@/lib/calendar";
+import { getConfig } from "@/lib/config";
 
 type Item = Occurrence & { child: { nickname: string; avatarKey: string } };
 
 export function EventLine({ item, today }: { item: Item; today: string }) {
   const when = [item.startTime, item.endTime].filter(Boolean).join(" - ");
+  const scopes = getConfig().intelligentHome;
+  const isTest = item.kind === "test" || item.kind === "exam";
   const extra = [
     KIND_NAMES[item.kind],
     item.subject?.name,
-    item.topics.length > 0 && `${item.topics.length} topic${item.topics.length === 1 ? "" : "s"}`,
+    // LE5.08: only the parent's own ticks are ever the scope, so say whose they are.
+    item.topics.length > 0
+      ? `${item.topics.length} topic${item.topics.length === 1 ? "" : "s"}${scopes ? " you chose" : ""}`
+      : scopes && isTest && "topics not known yet",
     item.repeatsWeeklyUntil && "every week",
   ].filter(Boolean);
   const daysLeft = daysBetween(today, item.day);

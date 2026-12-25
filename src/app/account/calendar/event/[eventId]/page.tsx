@@ -8,6 +8,7 @@ import { getDb } from "@/db/client";
 import { DONE_KINDS, EventNotFoundError, eventFormChoices, getEvent } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { requireParent } from "@/lib/session";
+import { suggestedScopes } from "@/lib/test-scope";
 import { deleteEventAction, setDoneAction, updateEventAction } from "../../actions";
 import { EventForm } from "../../EventForm";
 
@@ -56,6 +57,7 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
           reminderDaysBefore: event.reminderDaysBefore ? String(event.reminderDaysBefore) : "",
         }}
         subjects={data.subjects}
+        suggested={getConfig().intelligentHome ? await suggestedScopes(getDb(), data) : undefined}
         submitLabel="Save changes"
       />
       {(event.kind === "test" || event.kind === "exam") && (

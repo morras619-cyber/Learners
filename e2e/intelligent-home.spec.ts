@@ -651,8 +651,12 @@ test.describe("switch on", () => {
     await field("Short name").fill("Maths test");
     await field("Date").fill(inDays(5));
     await field("Subject").selectOption({ label: "Mathematics" });
+    // LE5.08: not known until the parent chooses; with no class topic nothing is suggested.
+    await expect(page.getByText("We don't know yet what the test covers.")).toBeVisible();
+    await expect(page.getByTestId("scope-suggestion")).toHaveCount(0);
     await page.getByText("Term 1", { exact: true }).click();
     await page.getByRole("checkbox").first().check();
+    await expect(page.getByText("You chose 1 topic.")).toBeVisible();
     await page.getByRole("button", { name: "Add to the calendar" }).click();
     await expect(page.getByText("Added to the calendar.")).toBeVisible();
     await page.goto("/account");
@@ -727,6 +731,33 @@ test.describe("switch on", () => {
     }
     // After an answer the buddy has still not reacted: nothing says right or wrong.
     await expectQuietBuddy(page);
+  });
+
+  test("a parent confirms a suggested test scope by ticking and saving it (LE5.08)", async ({
+    page,
+  }) => {
+    const email = await childAtHome(page, "ihomescope", "6");
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/account/);
+    await page.goto("/account/calendar");
+    const add = page.getByRole("link", { name: "Add for Lindi" });
+    const childId = (await add.getAttribute("href"))!.split("/").pop()!;
+    await page.goto(`/account/children/${childId}/class`);
+    await page.getByLabel("Mathematics").selectOption({ index: 2 });
+    await page.getByRole("button", { name: /Save/ }).click();
+    await page.goto(`/account/calendar/add/${childId}`);
+    const field = (label: string) =>
+      page.getByLabel(label, { exact: true }).filter({ visible: true });
+    await field("Short name").fill("Maths test");
+    await field("Subject").selectOption({ label: "Mathematics" });
+    const box = page.getByTestId("scope-suggestion").filter({ visible: true });
+    await expect(box.getByText("A suggestion, not confirmed")).toBeVisible();
+    await expect(page.locator('input[name="topicIds"]:checked')).toHaveCount(0);
+    await box.getByRole("button", { name: "Tick these, then check them" }).click();
+    await expect(box).toHaveCount(0);
+    await expect(page.getByText(/^You chose \d+ topics?\./)).toBeVisible();
+    await page.getByRole("button", { name: "Add to the calendar" }).click();
+    await expect(page.getByText(/\d+ topics? you chose/).first()).toBeVisible();
   });
 
   test("the child picker and PIN in the Sketchbook look; the PIN rules are unchanged (SK-5)", async ({
