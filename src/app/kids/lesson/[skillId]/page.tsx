@@ -14,6 +14,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { messagesFor } from "@/i18n";
 import { sittingView } from "@/learning/engine/sitting";
 import { finishJourneyLessonAction } from "../../journey/actions";
+import { lessonAllowed, lessonWay } from "@/learning/engine/b51/guard";
 
 export const metadata: Metadata = { title: "Lesson - Wraggies" };
 
@@ -40,9 +41,16 @@ async function Lesson({
     if (!sitting.lesson) redirect(`/kids/journey/${sitting.sessionId}`);
   }
   // ?way=2 is "Learn it another way" (a second, different explanation).
-  const way = sitting?.lesson ?? ((query.way === "2" ? 2 : 1) as 1 | 2);
+  const asked = sitting?.lesson ?? ((query.way === "2" ? 2 : 1) as 1 | 2);
+  // A-B51-3 (G6; off unless B51_SLICE1): outside a sitting, never an explanation that failed for
+  // this child (the other one if it has not; otherwise not available). A sitting's lesson is
+  // the engine's own, which already leaves failed explanations out.
+  const way = sitting ? asked : await lessonWay(getDb(), learner.id, skillId, asked);
+  if (way === null) notFound();
   const lesson = await lessonFor(getDb(), learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) notFound();
+  if (!sitting && !(await lessonAllowed(getDb(), learner.id, skillId, lesson.explanation)))
+    notFound();
   // Never the quiet fallback to the first explanation in a sitting ("B helped" needs B).
   if (sitting && lesson.explanation !== way) notFound();
   const { allowDraftContent } = getConfig();

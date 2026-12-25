@@ -37,7 +37,8 @@ import type { Learner } from "@/diagnosis/checkup";
 import { RULES, saDay } from "@/diagnosis/evidence";
 import { topicDiagnosis, type TopicDiagnosis } from "@/diagnosis/report";
 import { journeyCards } from "@/learning/engine/sitting";
-import { historyOf } from "@/learning/engine/store";
+import { QUESTIONS_CHANGED, historyOf } from "@/learning/engine/store";
+import { guarded, lessonWay } from "@/learning/engine/b51/guard";
 import { checkupTopicsToLookAt } from "@/learning/welcome";
 
 export type TutorStep =
@@ -179,6 +180,10 @@ export async function tutorNextStep(
     return { kind: "checkup", topicId, resume: false, why: "look_back", skillIds: back };
 
   const paused = await grownUpPause(db, learner.id, d, now);
+  // A-B51-3 (D3 A; off unless B51_SLICE1): no whole-skill rest on the slice's skills. The
+  // protection is per strategy instead: a failed explanation is never offered (journeyStartCheck
+  // for journeys, b51/guard.ts for lessons), and B2's stop (practiceToday) is unchanged.
+  for (const s of d.skills) if (guarded(s.code)) paused.delete(s.id);
   const candidates: TutorStep[] = [];
   for (const c of cards) {
     if (c.state === "ready" && !paused.has(c.skillId))
@@ -194,12 +199,20 @@ export async function tutorNextStep(
     if (inJourney.has(p.skillId) || paused.has(p.skillId)) continue;
     const next = p.steps.find((s) => s.status === "next");
     if (next) {
+      // A-B51-3 (G6): a lesson step offers only an explanation that has not failed (the other
+      // one, or none). Not guarded: exactly the plan's explanation, as before.
+      const code = d.skills.find((s) => s.id === p.skillId)?.code;
+      const explanation =
+        next.kind === "lesson" && code && guarded(code)
+          ? await lessonWay(db, learner.id, p.skillId, p.explanation)
+          : p.explanation;
+      if (explanation === null) continue;
       candidates.push({
         kind: "step",
         topicId,
         skillId: p.skillId,
         step: next.kind,
-        explanation: p.explanation,
+        explanation,
         why: p.why,
       });
     }
@@ -291,7 +304,8 @@ async function grownUpPause(db: Db, learnerId: string, d: TopicDiagnosis, now: D
       learnerProfileId: learnerId,
       skillId: { in: d.skills.map((s) => s.id) },
       finishedAt: { gt: since },
-      closedReason: null,
+      // F4: compared explicitly (only "questions changed" was ever a reason before A-B51-3).
+      OR: [{ closedReason: null }, { closedReason: { not: QUESTIONS_CHANGED } }],
     },
   });
   const referred = rows.filter((r) => historyOf(r)?.outcome?.referred);

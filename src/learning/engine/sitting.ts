@@ -64,6 +64,7 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { b51Of } from "./b51/rules";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
 import { replay } from "./replay";
@@ -85,6 +86,7 @@ import {
   childJourney,
   dateOfDay,
   dayOf,
+  engineEventsOf,
   engineOf,
   historyOf,
   isCurrentJourney,
@@ -93,6 +95,7 @@ import {
   pickJourney,
   positionOf,
   notePracticeOnSkill,
+  QUESTIONS_CHANGED,
   startJourney,
   type StoredEvent,
 } from "./store";
@@ -260,7 +263,9 @@ export async function journeyCards(
     }
     if (placed) continue;
     // A journey closed because the questions changed is not a finish to show the child.
-    const done = rows.find((r) => r.mixUp === code && r.finishedAt && !r.closedReason);
+    const done = rows.find(
+      (r) => r.mixUp === code && r.finishedAt && r.closedReason !== QUESTIONS_CHANGED,
+    );
     if (done) at(done.skillId).finished.push(done);
   }
   // Decision 268: a general skill-gap journey (no confirmed mix-up) for each skill where the
@@ -277,7 +282,7 @@ export async function journeyCards(
     const c = await journeyStartCheck(db, learner.id, s.code, null);
     if (c.ok) at(s.id).offers.push(SKILL_GAP);
     else {
-      const done = gap.find((r) => r.finishedAt && !r.closedReason);
+      const done = gap.find((r) => r.finishedAt && r.closedReason !== QUESTIONS_CHANGED);
       if (done) at(s.id).finished.push(done);
     }
   }
@@ -392,9 +397,7 @@ async function today(
     return p.journeyId === row.id && !p.extra && p.day >= day;
   }).length;
   if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
-  const events = pos.events.map((e) =>
-    e.type === "ask" ? { type: "ask" as const, answer: e.answer } : e,
-  );
+  const events = engineEventsOf(pos.events);
   const v = visitToday(row.mixUp, rules, events, opts, day);
   if (!v.ok || !sameDayOf(rules)) return v;
   // v4.5: never past the child's daily limit (a new sitting may ask up to sittingMax).
@@ -859,6 +862,11 @@ const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingRe
 async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, support: Support) {
   const earlier = await journeySittings(tx, ctx.learnerId, ctx.row, sessionId);
   if (!earlyHelp(resultsOf(earlier)).changeExplanation) return;
+  // A-B51-3 (G6, every route): never "another way" again where it failed for this target.
+  if (b51Of(engineOf(ctx.row).rules)) {
+    const { anotherWayFailed } = await import("./b51/guard");
+    if (await anotherWayFailed(tx as unknown as Db, ctx.learnerId, ctx.row)) return;
+  }
   // Only scenes the child finished count as shown: one left unfinished (the website does not
   // draw scenes yet) is offered again, so the library is never used up with nothing taught.
   const shown = earlier.flatMap((r) => (r.plan.scene?.done ? [r.plan.scene.difficultyId] : []));

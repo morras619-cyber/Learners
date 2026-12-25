@@ -41,6 +41,7 @@ import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/re
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
+import { lessonAllowed, lessonWay } from "@/learning/engine/b51/guard";
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
 import { checkupFocus } from "@/learning/tutor";
@@ -522,11 +523,16 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
   if (!auth.ok) return auth.response;
   const skillId = await uuidParam(ctx, "skillId");
   if (!skillId) return notFound();
-  const way = new URL(request.url).searchParams.get("way") === "2" ? 2 : 1;
+  const asked = new URL(request.url).searchParams.get("way") === "2" ? 2 : 1;
   const learner = auth.session.learner;
   const db = getDb();
+  // A-B51-3 (G6; off unless B51_SLICE1): never an explanation that failed for this child.
+  const way = await lessonWay(db, learner.id, skillId, asked);
+  if (way === null) return refused("not_available");
   const lesson = await lessonFor(db, learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) return notFound();
+  if (!(await lessonAllowed(db, learner.id, skillId, lesson.explanation)))
+    return refused("not_available");
   // A skill a teaching journey is teaching gets its lessons from the journey alone, so the
   // engine decides when the second explanation comes ("B helped" must rest on B coming then).
   if ((await journeySkillIds(db, learner, lesson.topicId)).has(skillId))
@@ -557,6 +563,9 @@ export async function mobileLessonDone(request: Request, ctx: Params<"skillId">)
   // The lesson really shown: a skill without a second explanation shows the first one.
   const lesson = await lessonFor(db, learner, skillId, allowDraftContent, input.data.explanation);
   if (!lesson) return notFound();
+  // A-B51-3 (G6; off unless B51_SLICE1): a failed explanation is never recorded as read.
+  if (!(await lessonAllowed(db, learner.id, skillId, lesson.explanation)))
+    return refused("not_available");
   if ((await journeySkillIds(db, learner, lesson.topicId)).has(skillId))
     return refused("in_journey");
   // The same "finished" sent again after a lost reply: already recorded, so nothing more.

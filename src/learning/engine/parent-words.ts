@@ -42,7 +42,9 @@ export type ParentJourneyInput = {
   startedOn: Date;
   nextDueOn: Date | null;
   finished: boolean;
-  /** "questions_changed": closed unfinished because the questions or rules changed. */
+  /** "questions_changed": closed unfinished because the questions or rules changed;
+   * "closed_at_request" (A-B51-3, D3): closed because another journey on the skill asked for
+   * help. */
   closedReason?: string | null;
   decisions: ParentDecision[];
   answers: { day: number; correct: boolean; helped: boolean; purpose?: string }[];
@@ -379,6 +381,13 @@ export function journeyForParent(
       break;
     case "finished":
       label = "Finished";
+      // A-B51-3 (D3): closed because another part of this skill asked for help. It reached no
+      // conclusion of its own, so none is claimed (never "stopped early", never "completed").
+      if (j.closedReason === "closed_at_request") {
+        status = `We've paused this part for now: a grown-up has been asked to help with this skill (see the other note on it). Nothing ${name} did here is lost.`;
+        next = "No new lessons on this part for now.";
+        break;
+      }
       // v4.4's early pause (after explanations A and B) names what happened; it never claims
       // that every kind of help was tried (adversarial review, 23 December 2026).
       status = asked

@@ -20,9 +20,16 @@ import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { lessonFor } from "@/diagnosis/checkup";
 import { packByKey } from "@/learning/packs";
-import { SKILL_GAP, StoredEvent, dayOf, optionsOf, rulesOf } from "../store";
+import {
+  SKILL_GAP,
+  StoreOnlyEvent,
+  StoredEvent,
+  dayOf,
+  engineEventsOf,
+  optionsOf,
+  rulesOf,
+} from "../store";
 import { anotherWayReleased } from "../sitting";
-import type { EngineEvent } from "../types";
 import {
   deliveryLevel,
   failedStrategies,
@@ -137,6 +144,7 @@ export async function targetHistory(
         reviews.push({ at, ...r.data });
         continue;
       }
+      if (StoreOnlyEvent.safeParse(e).success) continue; // a D3 "closing" or "closed" event
       const s = StoredEvent.safeParse(e);
       if (!s.success) bad = true;
       else engine.push({ ev: s.data, at });
@@ -145,15 +153,13 @@ export async function targetHistory(
       notObservable.push(`${label}: a stored event does not parse: NOT OBSERVABLE`);
       continue;
     }
-    const toEngine = (e: StoredEvent): EngineEvent =>
-      e.type === "ask" ? { type: "ask", answer: e.answer } : e;
     let walk: ReturnType<typeof journeyWalk>;
     try {
       walk = journeyWalk(
         row.mixUp,
         rules,
         optionsOf(row, rules),
-        engine.map((x) => toEngine(x.ev)),
+        engineEventsOf(engine.map((x) => x.ev)),
         row.stepBackSkill,
       );
     } catch (e) {

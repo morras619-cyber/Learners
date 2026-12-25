@@ -16,7 +16,7 @@ import {
 } from "@/learning/brain";
 import { headsUpWords, journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
 import { parentHeadsUps } from "@/learning/engine/sitting";
-import { parentJourneys } from "@/learning/engine/store";
+import { QUESTIONS_CHANGED, parentJourneys } from "@/learning/engine/store";
 import { parentFractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
@@ -246,7 +246,7 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
                 x.mixUp === r.mixUp &&
                 x.basis === r.basis &&
                 x.episode < r.episode &&
-                !x.closedReason,
+                x.closedReason !== QUESTIONS_CHANGED,
             ).length + 1,
           view: journeyForParent(r, child.nickname, today),
           headsUp: (() => {

@@ -50,6 +50,7 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
+import { b51Of } from "./b51/rules";
 import {
   SUPPORTS,
   type EngineAnswer,
@@ -111,6 +112,12 @@ export type JourneyOptions = {
   transferForms?: readonly string[];
   /** v4.5: the CAPS phase of the pack's grade (fixed for the journey): question counts. */
   band?: Band;
+  /**
+   * A-B51-3 ("v4.3-b51" only; G6, FD-0076 D1): explanations that failed before for this child
+   * and target (b51/delivery.ts), from the journey's start review. They are not given again.
+   * Ignored by every other rules version.
+   */
+  exclude?: readonly Method[];
 };
 
 /** The journey for one skill. `code` is the suspected mix-up (null if none was seen). */
@@ -125,6 +132,8 @@ export function* journey(
   const V = R.reteach;
   /** v4.5's same-day teaching (absent before v4.5: every v4.4 path below is unchanged). */
   const S = sameDayOf(R);
+  /** A-B51-3's first slice (absent before "v4.3-b51": every v4.3 path below is unchanged). */
+  const B = b51Of(R);
   const band: Band = opts.band ?? "intermediate";
   /** v4.5: days with a lesson. Checks alone never fall on them (same day = "after teaching"). */
   const lessonDays = new Set<number>();
@@ -417,8 +426,10 @@ export function* journey(
   // explanation that worked before (A is already first; B first means B, then A).
   t.phase = "explaining";
   // v4.4: one round of A, then B (never A twice).
-  const order: Method[] =
+  const order0: Method[] =
     start === "B" ? ["B", "A"] : V || !R.bCredit.repeatA ? ["A", "B"] : ["A", "A", "B"];
+  // A-B51-3: never an explanation that failed before for this target.
+  const order = B ? order0.filter((m) => !opts.exclude?.includes(m)) : order0;
   const aRounds: number[] = [];
   /** Extra practice sessions before the B round started (B is credited only with none since). */
   let extrasBeforeB = 0;
@@ -506,6 +517,11 @@ export function* journey(
       } else if (start === "B") {
         worked = "B";
         decide("explanation-worked", ev, "explanation B worked again, checked afresh");
+      } else if (B && aRounds.length === 0) {
+        // F13: no A round in this journey (A failed before for this target): B worked, but
+        // "B helped" (B better than A here) cannot be claimed with no A to compare.
+        worked = "B";
+        decide("explanation-worked", ev, "explanation B worked (A was not given this time)");
       } else if (
         aRounds.every((x) => x <= R.bCredit.aMaxRight) &&
         extras === extrasBeforeB &&

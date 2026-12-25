@@ -660,8 +660,13 @@ export async function startPlannedStep(
   const plan = d?.plans.find((p) => p.skillId === skillId);
   const step = plan?.steps.find((s) => s.kind === kind);
   if (!plan || step?.status !== "next") return { ok: false, reason: "not_next" };
-  if (kind === "lesson")
-    return { ok: true, kind: "lesson", skillId, explanation: plan.explanation };
+  if (kind === "lesson") {
+    // A-B51-3 (G6; off unless B51_SLICE1): never an explanation that failed for this child.
+    const { lessonWay } = await import("@/learning/engine/b51/guard");
+    const way = await lessonWay(db, learner.id, skillId, plan.explanation);
+    if (way === null) return { ok: false, reason: "not_available" };
+    return { ok: true, kind: "lesson", skillId, explanation: way };
+  }
   const r = await startSkillSession(db, learner, skillId, kind, {
     ...opts,
     earlierSkillIds: plan.earlierSkillIds,
