@@ -44,6 +44,7 @@ import {
   type TopicFact,
   type TopicRef,
 } from "./plan";
+import { closedByApp } from "@/learning/engine/own-work";
 
 type Learner = {
   id: string;
@@ -320,14 +321,15 @@ export async function missionFacts(
     select: { timeTakenMs: true },
   });
 
-  // Topics already finished today.
+  // Topics already finished today. A sitting the app closed because a request for a grown-up
+  // ended its journey was not finished by the child (question 351).
   const doneToday = await db.practiceSession.findMany({
     where: {
       learnerProfileId: learner.id,
       startedAt: { gte: saDayStart(today), lt: saDayStart(addDays(today, 1)) },
       completedAt: { not: null },
     },
-    select: { topicId: true },
+    select: { topicId: true, plan: true },
   });
 
   return {
@@ -341,7 +343,9 @@ export async function missionFacts(
     inClass,
     nextNew,
     secondsPerQuestion: secondsPerQuestion(answers.map((a) => a.timeTakenMs)),
-    practisedToday: [...new Set(doneToday.map((d) => d.topicId))],
+    practisedToday: [
+      ...new Set(doneToday.filter((d) => !closedByApp(d.plan)).map((d) => d.topicId)),
+    ],
     showsDraft,
   };
 }

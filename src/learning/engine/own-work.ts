@@ -18,7 +18,18 @@ export type SittingPlan = {
   scene?: { done?: boolean } | null;
   example?: unknown;
   extra?: boolean;
+  end?: string;
 };
+
+/** A journey sitting's plan `end` when D3 closed it unfinished (store.ts endOpenSittings). */
+export const SITTING_CLOSED_AT_REQUEST = "closed";
+
+/**
+ * Did the app close this sitting because a request for a grown-up ended its journey? Then the
+ * child did not finish it, whatever its `completedAt` says (question 351).
+ */
+export const closedByApp = (plan: unknown): boolean =>
+  (plan as { end?: unknown } | null)?.end === SITTING_CLOSED_AT_REQUEST;
 export type FirstTry = { questionIndex: number; hintShown: boolean; shown: unknown };
 
 /** Teaching shown in the sitting, exposure included: an answer after it is never "alone". */

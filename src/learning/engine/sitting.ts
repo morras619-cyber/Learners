@@ -184,12 +184,11 @@ type JPlan = {
  * Saves a sitting's plan inside the answer's transaction (review N-F2b). The plan was read
  * before the transaction, so a stop (G7) may have landed meanwhile: the child's `stopped` and
  * `stoppedAt` on the row now are kept, and the write happens only if the row's plan is still
- * the one just read here (one fresh read and retry), so a stop is never lost. It keeps the
- * stop ONLY: the caller's plan, read earlier, is otherwise written as given, so a change other
- * than a stop made meanwhile (a scene step) is still overwritten, exactly as before (open
- * question 342). Nothing else changes: the plan written is exactly the one given whenever no
- * stop landed (every other version). A sitting deleted mid-answer ends in JourneyChangedError
- * (callers answer "already_answered") instead of a Prisma not-found error.
+ * the one just read here (one fresh read and retry), so a stop is never lost. A teaching-scene
+ * step taken meanwhile is kept too (question 342, `furtherScene`). Nothing else changes: the
+ * plan written is exactly the one given whenever neither landed. A sitting deleted mid-answer
+ * ends in JourneyChangedError (callers answer "already_answered") instead of a Prisma
+ * not-found error.
  */
 async function writePlan(
   tx: Pick<Db, "practiceSession">,
@@ -204,7 +203,10 @@ async function writePlan(
     });
     if (!cur) break;
     const was = readPlan(cur.plan);
-    const keep = was.stopped ? { stopped: was.stopped, stoppedAt: was.stoppedAt } : {};
+    const keep = {
+      ...(was.stopped && { stopped: was.stopped, stoppedAt: was.stoppedAt }),
+      ...(furtherScene(was.scene, plan.scene) && { scene: was.scene }),
+    };
     const { count } = await tx.practiceSession.updateMany({
       where: { id: sessionId, plan: { equals: cur.plan as Prisma.InputJsonValue } },
       data: { ...data, plan: asJson({ ...plan, ...keep }) },
@@ -213,6 +215,15 @@ async function writePlan(
   }
   throw new JourneyChangedError();
 }
+
+/** Question 342: is `was` the same scene as `next`, with more of it done? A scene only moves on. */
+const furtherScene = (was: JPlan["scene"], next: JPlan["scene"]) =>
+  !!was &&
+  !!next &&
+  was.lessonId === next.lessonId &&
+  was.revision === next.revision &&
+  was.why === next.why &&
+  was.steps.length > next.steps.length;
 
 /** G7: the sitting was stopped by the child on the South African day of `now`. */
 const stoppedToday = (plan: JPlan, now: Date) =>

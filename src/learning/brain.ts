@@ -122,6 +122,11 @@ export type HistorySession = {
   kind: "lesson" | "journey" | ActivityKind;
   startedAt: Date;
   completedAt: Date | null;
+  /**
+   * The app closed it at a request; the child did not finish it (question 351). Its end is no
+   * sign the child was here, but still counts as teaching time: the careful side for evidence.
+   */
+  closedByApp?: true;
 };
 
 export type SkillHistory = {
@@ -225,7 +230,7 @@ export function activity(h: SkillHistory): Activity {
   const times = [
     ...h.answers.map((a) => a.at),
     ...h.helpTries.map((t) => t.at),
-    ...h.sessions.flatMap((s) => (s.completedAt ? [s.completedAt] : [])),
+    ...h.sessions.flatMap((s) => (s.completedAt && !s.closedByApp ? [s.completedAt] : [])),
   ];
   const last = times.reduce<Date | null>((m, t) => (!m || t > m ? t : m), null);
   return {

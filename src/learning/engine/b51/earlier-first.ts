@@ -19,7 +19,7 @@ import type { Db } from "@/db/client";
 import { lessonFor } from "@/diagnosis/checkup";
 import { RULES, earlierVerdict, saDay, type EvidenceAttempt } from "@/diagnosis/evidence";
 import { getConfig } from "@/lib/config";
-import { ownWork, teachingShownIn, type SittingPlan } from "../own-work";
+import { closedByApp, ownWork, teachingShownIn, type SittingPlan } from "../own-work";
 import type { EarlierState } from "../types";
 import { packFor } from "@/learning/packs";
 import { lessonWay } from "./guard";
@@ -62,7 +62,10 @@ function ownAnswers(sessions: Session[], skillId: string, kinds?: string[]): Own
 
 /** When this skill was taught and then checked alone, after `from`; null if not yet. */
 function taughtAndChecked(sessions: Session[], skillId: string, from: number): number | null {
-  const done = sessions.filter((s) => s.skillId === skillId && !!s.completedAt);
+  // Not a sitting the app closed at a request: the child did not finish it (question 351).
+  const done = sessions.filter(
+    (s) => s.skillId === skillId && !!s.completedAt && !closedByApp(s.plan),
+  );
   const taught = done
     .filter(
       (s) =>
