@@ -54,11 +54,15 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
   it("names what got better, from not yet to alone, and a later check apart", () => {
     const gain = { subject: "MATH", title: "Adding fractions", day: "2026-12-10" };
     const alone = page({ improved: [{ ...gain, level: "independent" }] });
-    expect(alone.match(/✓<\/span><span class="font-semibold">Alone/g)).toHaveLength(1);
-    expect(alone).toContain('<span class="text-zinc-600">Still knows it</span>');
+    expect(alone).toContain('data-level="now"');
+    // Only the steps that were seen are filled.
+    const filled = (html: string) => html.split("sr-only")[0].match(/✓/g)?.length;
+    expect(filled(alone)).toBe(1);
     expect(alone).toContain("Adding fractions: Thabo can now do this alone");
     const later = page({ improved: [{ ...gain, level: "remembers_it" }] });
-    expect(later).toContain('✓</span><span class="font-semibold">Still knows it</span>');
+    expect(later).toContain('data-level="later"');
+    expect(filled(later)).toBe(2);
+    expect(later).toContain("still remembered it at a later check");
   });
 
   it("nothing practised: no picture and no chart talk; Afrikaans has its own words", () => {

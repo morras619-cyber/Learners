@@ -25,6 +25,9 @@ export function hrefOf(base: string, f: ProgressFilter) {
   return q.size > 0 ? `${base}?${q}` : base;
 }
 
+/** Up to this many children side by side; a bigger family gets a menu. */
+const PILLS = 3;
+
 type Option = { key: string; name: string; href: string; on: boolean };
 
 /** One choice, folded away: the chosen one shows, the others open as links. */
@@ -87,12 +90,25 @@ export function ProgressTop({
       {avatarFor(key).emoji}
     </span>
   );
+  const others = family.length > 1;
   const me = family.find((c) => c.id === p.child.id);
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-        {family.length > 1 ? (
+        {others && family.length > PILLS ? (
+          <nav aria-label={o.children} data-testid="child-switch" className="flex">
+            <Menu
+              label={o.child}
+              options={family.map((c) => ({
+                key: c.id,
+                name: `${avatarFor(c.avatarKey).emoji} ${c.nickname}`,
+                href: withLang(at(c.id, EVERYTHING), p.language),
+                on: c.id === p.child.id,
+              }))}
+            />
+          </nav>
+        ) : others ? (
           <nav aria-label={o.children} data-testid="child-switch" className="flex flex-wrap gap-2">
             {family.map((c) =>
               c.id === p.child.id ? (

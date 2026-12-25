@@ -7,6 +7,8 @@ import Link from "next/link";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
 import type { ReadyCard } from "@/exams/ready";
+import type { Readiness } from "@/exams/readiness";
+import { parentWords } from "@/i18n/parent";
 import { pageWords } from "../learning/page-words";
 import { periodWords } from "../week/period-words";
 import { filterWords } from "./filter-words";
@@ -17,13 +19,20 @@ import { asksParent, card, WhatNext, WhatYouCanDo, withLang } from "./ProgressPa
 import { progressWords } from "./progress-words";
 
 type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName" | "ready"> & {
-  topics: readonly unknown[];
+  topics: readonly { readiness: Readiness }[];
 };
 
 /** The nearest tests of this child, each leading to its own "Ready for Friday?" page. */
 function ComingUp({ tests, p }: { tests: Test[]; p: ParentProgress }) {
   const o = overviewWords(p.language);
   const date = (day: string) => pageWords(p.language).date(new Date(`${day}T12:00:00Z`));
+  // One topic says its own word: "0 of 1 topics ready" would sound worse than "Nearly there".
+  const howReady = (t: Test) =>
+    t.topics.length === 0
+      ? o.noTopics
+      : t.topics.length === 1
+        ? parentWords(p.language).ready.words[t.topics[0].readiness]
+        : o.ready(t.ready, t.topics.length);
   return (
     <section aria-labelledby="coming" data-testid="coming-up" className={card}>
       <h2 id="coming" className="text-lg font-bold">
@@ -34,14 +43,13 @@ function ComingUp({ tests, p }: { tests: Test[]; p: ParentProgress }) {
           <li key={t.eventId}>
             <Link
               href={`/account/calendar/event/${t.eventId}/ready`}
-              className="flex min-h-12 flex-wrap items-center justify-between gap-x-4 py-2 text-base"
+              className="flex min-h-12 flex-col justify-center py-2 text-base"
             >
               <span>
                 <strong className="text-blue-700 underline">{t.title}</strong> · {t.subjectName}
               </span>
               <span className="text-zinc-700">
-                {(t.kind === "exam" ? o.exam : o.test)(date(t.day))} ·{" "}
-                {t.topics.length > 0 ? o.ready(t.ready, t.topics.length) : o.noTopics}
+                {(t.kind === "exam" ? o.exam : o.test)(date(t.day))} · {howReady(t)}
               </span>
             </Link>
           </li>
@@ -84,15 +92,13 @@ export function ProgressView({
       {urgent && <WhatYouCanDo p={p} />}
       <div className="grid gap-4 md:grid-cols-2">
         <ImprovementChart p={p} none={filtered ? fw.improvedNone : w.improvedNone} />
-        <div className="flex flex-col gap-2">
-          <StatusNow
-            p={p}
-            nothing={(all.subjects.length === 0 ? w.nothingYet : fw.nothing)(p.child.nickname)}
-          />
-          {filter.period !== "all" && p.subjects.length > 0 && (
-            <p className="text-sm text-zinc-700">{fw.now}</p>
-          )}
-        </div>
+        <StatusNow
+          p={p}
+          nothing={(all.subjects.length === 0 ? w.nothingYet : fw.nothing)(p.child.nickname)}
+          note={filter.period === "all" ? undefined : fw.now}
+        />
+      </div>
+      <div className="grid gap-4 md:auto-cols-fr md:grid-flow-col">
         <WhatNext p={p} />
         {!urgent && <WhatYouCanDo p={p} />}
         {tests.length > 0 && <ComingUp tests={tests} p={p} />}
