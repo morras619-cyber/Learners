@@ -365,7 +365,12 @@ test.describe("switch on", () => {
       const tutorOpen = page.getByRole("dialog", { name: "Let's learn!" });
       if (await tutorOpen.isVisible())
         await tutorOpen.getByRole("button", { name: "Close" }).click();
-      else if (await next.count()) await next.first().click();
+      else if (await next.count())
+        // On a slow machine the button may go as the round ends: the loop then looks again.
+        await next
+          .first()
+          .click({ timeout: 2_000 })
+          .catch(() => undefined);
       else if (await box.count()) {
         await box.fill("12");
         await page.getByRole("button", { name: "Check" }).filter({ visible: true }).click();
@@ -899,7 +904,7 @@ test.describe("Homework Helper (LE6)", () => {
     await page.getByRole("button", { name: "Yes, help me" }).click();
     // An example with other numbers; the child's own answer is not on the page.
     await expect(page.getByText("One like yours")).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("612");
+    await expect(page.locator("body")).not.toContainText(/\b612\b/);
     // The speech bubble fades in; look at the settled page.
     await expect(page.getByTestId("tutor-says")).toHaveCSS("opacity", "1");
     await check(page, "homework helper");

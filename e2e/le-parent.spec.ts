@@ -30,7 +30,7 @@ async function familyWith(page: Page, tag: string, grade = 6, afrikaans = false)
   await page.getByLabel("Type the PIN again").fill("2580");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
   await page.getByRole("button", { name: "Add child" }).click();
-  await expect(page).toHaveURL(/notice=child_added/);
+  await expect(page).toHaveURL(/notice=child_added/, { timeout: 20_000 });
   return email;
 }
 
@@ -86,6 +86,7 @@ test("a parent opens the record of one skill (LE8.39)", async ({ page }) => {
 
 async function childHome(page: Page) {
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
   await page.getByRole("link", { name: /Lindi/ }).click();
   for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home/);

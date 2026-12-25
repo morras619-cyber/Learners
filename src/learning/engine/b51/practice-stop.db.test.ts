@@ -338,7 +338,7 @@ describe("switch off (v4.3, control)", () => {
 });
 
 describe("practice has a purpose, not a number of questions to reach (LE3.16)", () => {
-  it("a practice is short, all on the skill the child is learning, and never counts as proof", async () => {
+  it("a practice is short, every question can show the mix-up being worked on, and it proves nothing", async () => {
     const k = await afterBadPractice("purpose@example.test", true);
     const practice = await db.practiceSession.findFirstOrThrow({
       where: {
@@ -348,12 +348,10 @@ describe("practice has a purpose, not a number of questions to reach (LE3.16)", 
       },
       include: { attempts: true },
     });
-    const plan = practice.plan as { items: { purpose: string }[] };
+    const { items } = practice.plan as { items: { purpose: string; q: unknown }[] };
     expect(practice.attempts).toHaveLength(ENGINE_RULES.extraPractice.questions);
-    expect(practice.attempts.map((a) => a.skillId)).toEqual(
-      practice.attempts.map(() => k.skill.id),
-    );
-    expect(new Set(plan.items.map((i) => i.purpose))).toEqual(new Set(["practice"]));
+    expect(items.map((i) => i.purpose)).toEqual(practice.attempts.map(() => "extra-practice"));
+    for (const i of items) expect(JSON.stringify(i.q)).toContain(MIX);
     // Everything right in practice moves nothing: only the Brain's own checks do.
     const after = await db.skillJourney.findUniqueOrThrow({ where: { id: k.journey.id } });
     expect(after.phase).toBe(k.journey.phase);
