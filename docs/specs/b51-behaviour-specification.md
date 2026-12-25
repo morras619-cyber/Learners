@@ -913,6 +913,34 @@ asserts it: recorded as a requirement of the future item); every NOT OBSERVABLE 
 reinforcement activity is a separate future item (content, experience and verification). It is
 not in slice 1, and A-B51-3 does not build it.
 
+#### 0.9.13 Corrections after the A-B51-4 reviews (FD-0084 to FD-0086, 25 December 2026)
+
+Status: built behind `B51_SLICE1` (off by default); not accepted until independently verified.
+Existing approved numbers only; where one is used in a new place, a teacher confirms it
+(open question 355).
+
+- **The window.** The 21-day threshold brings a review forward. It never ends teaching or practice
+  by itself. Before any request, an explanation still untried is given and gets its own fair try,
+  with checks alone; never a request on the day a new explanation was given; never a request when
+  the journey has asked nothing alone; the window is not restarted (amends 0.9.2).
+- **Taking part.** An answer counts for a teaching when the approved links show that its question
+  serves that teaching (`b51/purpose.ts`). Extra practice, check-up answers and unrelated
+  questions never count. Taking part never sets mastery (amends 0.9.12, question 329).
+- **Practice stop.** As B2 and B3, with no look-back limit: only a right answer alone on the same
+  skill in a finished teaching sitting ends it, on every route.
+- **Earlier idea.** As B1: taught, checked alone, and the first skill checked alone again before any
+  request. Without approved teaching for the earlier idea, that limit is recorded as the reason.
+- **Forgetting and a returning mix-up are different.** Forgotten with no sign of the mix-up: the
+  explanation that worked is taught again, and nothing is switched (question 348). The same mix-up
+  seen again: that explanation once more, and if the mix-up stays after its fair try, the other one.
+- **A lesson taught again** is followed by its practice in the same sitting. Checks alone wait for
+  another day.
+- **Stopping.** Closing the lesson page of a sitting is the child's stop, as closing its questions
+  is. The phone still needs the same control.
+
+Outstanding: a transfer check (question 357) is required before final release approval. No claim of
+transfer is made.
+
 ## 1. What does not change
 
 - Marking.
