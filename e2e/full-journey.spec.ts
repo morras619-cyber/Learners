@@ -85,7 +85,7 @@ const PARENT: Record<string, { say: (string | RegExp)[]; never: (string | RegExp
     never: [ASKED],
   },
   // Improving gradually, still with help: no claim yet, and no alarm.
-  Bongi: { say: [`${SUM} (Practising)`], never: [ASKED] },
+  Bongi: { say: [`${SUM} (Practising)`], never: [ASKED, ALONE_NOW] },
   // Kept struggling after two explanations: a real request, no claim of success.
   Marike: { say: [ASKED], never: [ALONE_NOW] },
   // An earlier idea was missing; taught first, then the later skill. No request needed.
