@@ -265,6 +265,32 @@ export async function childProgress(
   return { child, subjects, suggestions, recent, showsDraft };
 }
 
+/**
+ * One child's practice in a period, for the parent's week and month pages: how often, how long,
+ * which topics, and how many shop games were finished. Counts only. Same family check as above.
+ */
+export async function practicePeriod(
+  db: Db,
+  parentId: string,
+  childId: string,
+  start: Date,
+  end: Date,
+) {
+  const child = await getChild(db, parentId, childId);
+  const [done, games] = await Promise.all([
+    activitySince(db, child.id, start, end),
+    db.gameSession.count({
+      where: { learnerProfileId: child.id, finishedAt: { gte: start, lt: end } },
+    }),
+  ]);
+  const topics = await db.topic.findMany({
+    where: { id: { in: [...done.topicIds] } },
+    select: { id: true, title: true, subject: { select: { code: true, name: true } } },
+    orderBy: { sortOrder: "asc" },
+  });
+  return { sessions: done.sessions, minutes: toMinutes(done.timeMs), topics, games };
+}
+
 // ─── Weekly summary ───
 
 /**

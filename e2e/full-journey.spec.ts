@@ -98,7 +98,7 @@ for (const name of NAMES) {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     const parent: Record<string, string> = {};
-    for (const part of ["progress", "learning", "week"]) {
+    for (const part of ["progress", "learning", "week", "month"]) {
       await page.goto(`/account/children/${ids[name]}/${part}`);
       parent[part] = await words(page);
       await shot(page, `${name}-parent-${part}`);
