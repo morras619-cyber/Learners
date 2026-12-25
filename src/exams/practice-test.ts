@@ -404,9 +404,8 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
         opts.now,
       );
   // Practice-only questions ("not examinable" in the plan) never go into a test.
-  const questions = [...tapQuestions, ...written].filter(
-    (q) => inTests(q.content) && !held.has(q.objectiveId),
-  );
+  const all = [...tapQuestions, ...written].filter((q) => inTests(q.content));
+  const questions = all.filter((q) => !held.has(q.objectiveId));
   if (questions.length === 0) return null;
 
   const byTopic = new Map<string, typeof questions>();
@@ -561,7 +560,11 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
     language,
     blueprint: blueprint && { id: blueprint.id, title: blueprint.title },
     onPaper,
-    missingTopicIds: topics.filter((t) => !byTopic.has(t.id)).map((t) => t.id),
+    // Only topics the app has no questions for: one left out because it is held is not "missing"
+    // (the parent reads "no questions in the app yet", the child "use your school book").
+    missingTopicIds: topics
+      .filter((t) => !all.some((q) => q.objective.topicId === t.id))
+      .map((t) => t.id),
   };
   const test = await db.practiceTest.create({
     data: {
@@ -628,6 +631,10 @@ export async function childPracticeTests(db: Db, learnerId: string, now = new Da
     answered: t._count.answers,
     total: readPlan(t.plan).items.length,
     topicIds: topicIdsOf(readPlan(t.plan)),
+    /** The skills it would still ask. */
+    leftObjectiveIds: readPlan(t.plan)
+      .items.slice(t._count.answers)
+      .map((i) => i.objectiveId),
     startedAt: t.startedAt,
     completed: t.completedAt !== null,
   }));
@@ -1180,13 +1187,17 @@ export async function deletePracticeTest(
   return count === 1;
 }
 
-/** Can this test or exam get a practice test (any ticked topic with questions)? */
+/**
+ * Can this test or exam get a practice test (any ticked topic with questions)? The "Where are we?"
+ * check keeps its own approved rules (Stage 47): it leaves nothing out.
+ */
 export async function canPracticeTest(
   db: Db,
   learner: Learner,
   eventId: string,
   allowDraftContent: boolean,
   now?: Date,
+  kind: "full" | "check" = "full",
 ) {
   const event = await db.calendarEvent.findFirst({
     where: { id: eventId, learnerProfileId: learner.id, kind: { in: ["test", "exam"] } },
@@ -1194,7 +1205,8 @@ export async function canPracticeTest(
   });
   if (!event || event.topics.length === 0) return false;
   const topicIds = event.topics.map((t) => t.topicId);
-  const held = await heldObjectives(db, learner, topicIds, now);
+  const held =
+    kind === "check" ? new Set<string>() : await heldObjectives(db, learner, topicIds, now);
   const qs = await questionsForTopics(db, learner, topicIds, allowDraftContent);
   return qs.some((q) => !held.has(q.objectiveId));
 }
@@ -1248,7 +1260,7 @@ export async function checkOffer(
   if (daysBetween(todayInSA(event.createdAt), day) < CHECK_MIN_NOTICE_DAYS) return null;
   const open = event.practiceTests.find((t) => !t.completedAt);
   if (open) return { continueId: open.id };
-  return (await canPracticeTest(db, learner, eventId, opts.allowDraftContent))
+  return (await canPracticeTest(db, learner, eventId, opts.allowDraftContent, opts.now, "check"))
     ? { continueId: null }
     : null;
 }

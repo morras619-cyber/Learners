@@ -171,6 +171,11 @@ export function ProgressView({
         none={filtered ? fw.taughtNone : w.taughtNone}
         p={p}
       />
+      {filter.period !== "all" && all.journeys.length > p.journeys.length && (
+        <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">
+          {fw.taughtElsewhere}
+        </p>
+      )}
 
       <Link href={withLang(`${base}/week`, p.language)} className={linkButton}>
         {w.week.link}

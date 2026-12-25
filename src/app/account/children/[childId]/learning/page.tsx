@@ -43,6 +43,7 @@ async function Learning({ params, searchParams }: Props) {
     <Page title={pageWords(language).title} lang={htmlLang(language)}>
       <LearningView
         {...data}
+        oneNextStep={config.intelligentHome}
         pretendDay={
           previewDayShiftOn() && hasJourneys
             ? parentPretendDayPassedAction.bind(null, data.child.id, language)

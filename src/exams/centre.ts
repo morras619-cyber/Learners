@@ -55,6 +55,13 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     ],
     opts,
   );
+  // Nor one that would still ask a skill the Brain waits with or stopped (question 363).
+  const waiting = await heldObjectives(
+    db,
+    learner,
+    mine.carryOn.flatMap((t) => t.topicIds),
+    opts.now,
+  );
   const coming = [];
   for (const e of recorded)
     coming.push({
@@ -69,7 +76,11 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
   return {
     today,
     coming,
-    carryOn: mine.carryOn.filter((t) => !t.topicIds.some((id) => resting.has(id))),
+    carryOn: mine.carryOn.filter(
+      (t) =>
+        !t.topicIds.some((id) => resting.has(id)) &&
+        !t.leftObjectiveIds.some((id) => waiting.has(id)),
+    ),
     done: mine.done,
     subjects,
     showsDraft,

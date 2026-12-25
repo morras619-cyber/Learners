@@ -1209,9 +1209,19 @@ they are next relied on.
 - Decision: a practice test leaves out the objectives that depend on an earlier idea still being
   taught, and a skill stopped for today; other topics and unrelated learning stay open. No
   subject-wide lock and no invented number.
-- How: `src/learning/planner/held-objectives.ts` reads the Brain's own cards; the topic stays open
+- How: `src/learning/planner/held-objectives.ts` reads the Brain's own rules; the topic stays open
   and only that skill's objectives are left out. The approved short "Where are we?" check (open
-  question 331a) is unchanged. A practice test begun before the stop can still be finished.
+  question 331a) is unchanged: see question 378.
+- How long: a skill the child stopped is back the next day. After a practice with nothing right the
+  Brain's own stop holds until the child gets the skill right alone in teaching, so tests wait as
+  long as practice does.
+- "Depends on" is read narrowly: only the skill whose own teaching waits. Other skills that also
+  build on the earlier idea are still asked: question 377.
+- Corrected after independent review (25 December 2026): the practice stop had fallen away the next
+  morning; the wait for an earlier idea began a day late; the phone could hand back an untouched
+  test or challenge begun before the stop; a held topic could be reported as having no questions.
+  An unfinished test or challenge that would still ask the skill is no longer offered to carry on
+  with (nothing is deleted). One already open on the screen can still be finished.
 
 ### FD-0088 · Open question 373: the same limits for quick, memory and mastery challenges
 

@@ -38,6 +38,7 @@ import {
   startQuick,
 } from "@/practice/activities";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
@@ -127,6 +128,7 @@ async function untouchedStart(
   learnerId: string,
   kind: Kind,
   match: { topicId: string; size?: number } | { subjectCode: string },
+  rests: Rests = {},
   now = new Date(),
 ) {
   const where: Prisma.PracticeSessionWhereInput = {
@@ -143,14 +145,26 @@ async function untouchedStart(
   const rows = await db.practiceSession.findMany({
     where,
     orderBy: { startedAt: "desc" },
-    select: { id: true, plan: true },
+    select: { id: true, topicId: true, plan: true },
     take: 3,
   });
   const wanted = "size" in match && match.size ? match.size : SESSION_LENGTH;
   const same = rows.find(
-    (r) => kind !== "topic" || ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted,
+    (r) =>
+      (kind !== "topic" || ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted) &&
+      !asksRested(r, 0, rests),
   );
   return same?.id ?? null;
+}
+
+type Rests = { resting?: ReadonlySet<string>; heldObjectives?: ReadonlySet<string> };
+/** Would this unfinished challenge still ask what the Brain rests or holds now (question 373)? */
+function asksRested(s: { topicId: string; plan: unknown }, answered: number, r: Rests) {
+  const topics = (s.plan as { topicIds?: string[] } | null)?.topicIds ?? [s.topicId];
+  return (
+    topics.some((id) => r.resting?.has(id)) ||
+    stillAsksHeld(s.plan, answered, r.heldObjectives ?? new Set())
+  );
 }
 
 /** POST practice, practice/quick, practice/memory, practice/mastery, practice/puzzles. */
@@ -167,6 +181,7 @@ export function mobileStart(kind: Kind) {
     // Brain rests today (the same rests as practice tests, planner decision 1, #38).
     const awake = async (on: Parameters<typeof challengeRests>[2]) =>
       intelligentHome ? { ...opts, ...(await challengeRests(db, learner, on, opts)) } : opts;
+    let rested: Parameters<typeof startQuick>[3] = opts;
     let sessionId: string | null = null;
     let match: Parameters<typeof untouchedStart>[3];
     let begin: () => Promise<string | null>;
@@ -181,24 +196,24 @@ export function mobileStart(kind: Kind) {
       if (!input.success) return invalid();
       const code = input.data.subjectCode;
       match = { subjectCode: code };
-      begin = async () => {
-        const rested = await awake({ subjectCode: code });
-        return kind === "quick"
+      rested = await awake({ subjectCode: code });
+      begin = () =>
+        kind === "quick"
           ? startQuick(db, learner, code, rested)
           : startMemory(db, learner, { subjectCode: code }, rested);
-      };
     } else {
       const input = TopicOnly.safeParse(raw);
       if (!input.success) return invalid();
       const { topicId } = input.data;
       match = { topicId };
-      begin = async () =>
+      if (kind === "mastery") rested = await awake({ topicId });
+      begin = () =>
         kind === "mastery"
-          ? startMastery(db, learner, topicId, await awake({ topicId }))
+          ? startMastery(db, learner, topicId, rested)
           : startPuzzles(db, learner, topicId, opts);
     }
     // The same start sent again after a lost reply: the round it already made.
-    const again = await untouchedStart(db, learner.id, kind, match);
+    const again = await untouchedStart(db, learner.id, kind, match, rested);
     if (again) return mobileJson({ version: VERSION, sessionId: again, resumed: true }, 200);
     sessionId = await begin();
     // Nothing to practise, a topic this child may not see, or an activity not offered now.
@@ -219,7 +234,9 @@ export async function mobileOpenPractice(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   const db = getDb();
-  const learnerId = auth.session.learner.id;
+  const learner = auth.session.learner;
+  const learnerId = learner.id;
+  const { allowDraftContent, intelligentHome } = getConfig();
   const rows = await db.practiceSession.findMany({
     where: {
       learnerProfileId: learnerId,
@@ -228,11 +245,26 @@ export async function mobileOpenPractice(request: Request) {
       startedAt: { gte: new Date(Date.now() - OPEN_DAYS * 86_400_000) },
     },
     orderBy: { startedAt: "desc" },
-    select: { id: true, startedAt: true },
+    select: {
+      id: true,
+      startedAt: true,
+      topicId: true,
+      activity: true,
+      plan: true,
+      topic: { select: { subject: { select: { code: true } } } },
+      _count: { select: { attempts: true } },
+    },
     take: 5,
   });
   const open = [];
   for (const r of rows) {
+    // A challenge that would still ask what the Brain rests or holds waits (question 373); the
+    // child's own practice rounds always carry on.
+    if (intelligentHome && ["quick", "memory", "mastery"].includes(r.activity)) {
+      const on = { subjectCode: r.topic.subject.code };
+      const rests = await challengeRests(db, learner, on, { allowDraftContent });
+      if (asksRested(r, r._count.attempts, rests)) continue;
+    }
     const v = await practiceView(db, learnerId, r.id);
     if (!v || v.completed || !v.current) continue;
     open.push({
@@ -254,17 +286,29 @@ export async function mobileQuickSubjects(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   const learner = auth.session.learner;
-  const allowDraftContent = getConfig().allowDraftContent;
+  const { allowDraftContent, intelligentHome } = getConfig();
   const db = getDb();
   const { subjects, showsDraft } = await subjectsForGrade(
     db,
     learnerOptions(learner, allowDraftContent),
   );
+  // The rests of question 373, so a subject is listed only when its challenge can start.
+  const rests = intelligentHome
+    ? await Promise.all(
+        subjects.map((s) =>
+          challengeRests(db, learner, { subjectCode: s.code }, { allowDraftContent }),
+        ),
+      )
+    : [];
   const quick = await quickSubjects(
     db,
     learner,
     subjects.map((s) => ({ code: s.code, name: s.name })),
-    { allowDraftContent },
+    {
+      allowDraftContent,
+      resting: new Set(rests.flatMap((r) => [...r.resting])),
+      heldObjectives: new Set(rests.flatMap((r) => [...r.heldObjectives])),
+    },
   );
   return mobileJson({ version: VERSION, subjects: quick, showsDraft });
 }

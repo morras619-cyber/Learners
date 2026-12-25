@@ -73,13 +73,16 @@ function Skill({
   nickname,
   journeys,
   language,
+  oneNextStep,
 }: {
   s: FractionsSkillBrain;
   nickname: string;
   journeys: JourneyBoxProps[];
   language: ParentLanguage;
+  oneNextStep: boolean;
 }) {
   const w = pageWords(language);
+  const said = oneNextStep && journeys.length > 0;
   const a = s.activity;
   const i = s.evidence.independent;
   const sup = s.evidence.supported;
@@ -113,7 +116,7 @@ function Skill({
             })}
           </p>
         )}
-        {journeys.length > 0 && <p>{w.skill.notCounted}</p>}
+        {said && <p>{w.skill.notCounted}</p>}
       </div>
 
       <div className="rounded-lg bg-zinc-50 p-3" data-testid="evidence">
@@ -162,8 +165,9 @@ function Skill({
       </div>
 
       {/* A teaching journey says its own next step (JourneyBox). Two next steps for one skill
-          contradicted each other: "no new lessons for now" beside "teach it another way". */}
-      {journeys.length === 0 && (
+          contradicted each other: "no new lessons for now" beside "teach it another way".
+          Only with the intelligent homepage switch: without it the page stays as released. */}
+      {!said && (
         <p className="rounded-lg border-2 border-teal-600 p-3" data-testid="next">
           <strong>{w.skill.next}</strong> {nextText(s.next, nickname, w)}
         </p>
@@ -181,6 +185,8 @@ export type LearningViewProps = {
   others: { code: string; name: string; journeys: JourneyBoxProps[] }[];
   journeysOf: (skill: FractionsSkillBrain) => JourneyBoxProps[];
   showsDraft: boolean;
+  /** The intelligent homepage switch: a journey's own next step is the only one for its skill. */
+  oneNextStep: boolean;
   /** "Pretend a day has passed" (temporary test environment only), or null. */
   pretendDay: (() => Promise<void>) | null;
 };
@@ -192,6 +198,7 @@ export function LearningView({
   others,
   journeysOf,
   showsDraft,
+  oneNextStep,
   pretendDay,
 }: LearningViewProps) {
   const w = pageWords(language);
@@ -234,6 +241,7 @@ export function LearningView({
                     s={s}
                     nickname={child.nickname}
                     journeys={journeysOf(s)}
+                    oneNextStep={oneNextStep}
                     language={language}
                   />
                 ))}

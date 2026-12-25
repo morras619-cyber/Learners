@@ -29,7 +29,7 @@ export async function learningPageData(
     teachingEngine: boolean;
     now?: Date;
   },
-): Promise<Omit<LearningViewProps, "pretendDay"> & { hasJourneys: boolean }> {
+): Promise<Omit<LearningViewProps, "pretendDay" | "oneNextStep"> & { hasJourneys: boolean }> {
   const { child, topics } = await parentFractionsBrain(db, parentId, childId, {
     allowDraftContent: o.allowDraftContent,
     now: o.now,

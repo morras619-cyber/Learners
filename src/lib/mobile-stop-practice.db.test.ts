@@ -16,9 +16,13 @@ vi.mock("@/db/client", async (importOriginal) => {
 import { POST as journeyExtra } from "@/app/api/mobile/v1/journeys/extra/route";
 import { POST as journeyStop } from "@/app/api/mobile/v1/journeys/[sessionId]/stop/route";
 import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
+import { POST as memoryStart } from "@/app/api/mobile/v1/practice/memory/route";
+import { GET as openRounds } from "@/app/api/mobile/v1/practice/open/route";
 import { POST as practiceStart } from "@/app/api/mobile/v1/practice/route";
+import { GET as testList, POST as testStart } from "@/app/api/mobile/v1/tests/route";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
@@ -157,5 +161,84 @@ describe("extra practice on the phone, before and after a stop", () => {
     });
     const free = await practiceStart(post(k.token, { topicId: other.id }));
     expect([200, 201]).toContain(free.status);
+  }, 120_000);
+
+  it("with the homepage switch: a test or challenge begun before the stop is not handed back (review D3)", async () => {
+    vi.stubEnv("INTELLIGENT_HOME", "true");
+    resetConfigForTests();
+    const k = await child("reuse-stopped@example.test");
+    const [eventId] = await createEvent(
+      db,
+      k.parentId,
+      k.childId,
+      {
+        kind: "test",
+        title: "Fractions",
+        date: addDays(todayInSA(), 9),
+        subjectCode: "MATH",
+        topicIds: [k.skill.topicId],
+      },
+      { allowDraftContent: true },
+    );
+    // Practised long ago, the whole topic: a memory challenge asks every skill of it.
+    const objectives = await db.objective.findMany({
+      where: { topicId: k.skill.topicId, questions: { some: {} } },
+      select: { id: true },
+    });
+    for (const o of objectives)
+      await db.mastery.create({
+        data: {
+          learnerProfileId: k.childId,
+          objectiveId: o.id,
+          attemptsCount: 10,
+          correctCount: 9,
+          sessionsCount: 2,
+          lastPractisedAt: new Date(Date.now() - 20 * 86_400_000),
+        },
+      });
+    const held = (
+      await db.diagnosticSkillObjective.findMany({ where: { skillId: k.skill.id } })
+    ).map((r) => r.objectiveId);
+    const asksHeld = (plan: unknown) =>
+      (plan as { items: { objectiveId: string }[] }).items.some((i) =>
+        held.includes(i.objectiveId),
+      );
+    const test = async () => (await testStart(post(k.token, { eventId }))).json();
+    const memory = async () => (await memoryStart(post(k.token, { subjectCode: "MATH" }))).json();
+    const openTest = async () =>
+      (await (await testList(get(k.token))).json()).tests.find(
+        (t: { eventId: string }) => t.eventId === eventId,
+      ).openTestId;
+    const openIds = async () =>
+      (await (await openRounds(get(k.token))).json()).open.map(
+        (o: { sessionId: string }) => o.sessionId,
+      );
+
+    const t1 = await test();
+    const m1 = await memory();
+    const planOf = async (id: string) =>
+      (await db.practiceTest.findUniqueOrThrow({ where: { id } })).plan;
+    const roundOf = async (id: string) =>
+      (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan;
+    expect(asksHeld(await planOf(t1.testId))).toBe(true);
+    expect(asksHeld(await roundOf(m1.sessionId))).toBe(true);
+    // Control: before the stop, the same start sent again gives the same one back.
+    expect(await test()).toMatchObject({ testId: t1.testId, resumed: true });
+    expect(await memory()).toMatchObject({ sessionId: m1.sessionId, resumed: true });
+    expect(await openTest()).toBe(t1.testId);
+    expect(await openIds()).toContain(m1.sessionId);
+
+    const stopped = await journeyStop(post(k.token, {}), {
+      params: Promise.resolve({ sessionId: k.sessionId }),
+    });
+    expect(stopped.status).toBe(200);
+    expect(await openTest()).toBeNull();
+    expect(await openIds()).not.toContain(m1.sessionId);
+    const t2 = await test();
+    expect(t2.testId).not.toBe(t1.testId);
+    expect(asksHeld(await planOf(t2.testId))).toBe(false);
+    const m2 = await memory();
+    expect(m2.sessionId).not.toBe(m1.sessionId);
+    expect(asksHeld(await roundOf(m2.sessionId))).toBe(false);
   }, 120_000);
 });

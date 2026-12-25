@@ -298,7 +298,7 @@ describe("How it is going", () => {
     // The week: a child who only did teaching sittings did practise.
     const w = await parentWeek(db, f.parentId, f.childId, opts());
     expect(tally(w.answers)).toEqual(all);
-    expect(await week(f.childId, f.parentId, "en")).not.toContain("did not practise");
+    expect(await week(f.childId, f.parentId, "en")).not.toContain("No practice answers of");
     // Never another child's.
     const o = await parentProgress(db, other.parentId, other.childId, opts());
     expect(o.subjects.flatMap((x) => x.answers)).toEqual([]);
@@ -388,7 +388,7 @@ describe("The week", () => {
   it("no practice: said kindly", async () => {
     const f = await family();
     const page = await week(f.childId, f.parentId, "en");
-    expect(page).toContain("Neo did not practise in this week. A break is fine.");
+    expect(page).toContain("No practice answers of Neo to show for this week. A break is fine.");
     expect(words(page)).not.toMatch(FORBIDDEN);
   });
 });
@@ -449,7 +449,7 @@ describe("One subject and one period (LE8.37)", () => {
       expect(all).toContain(`href="${href}"`);
     const week = await open(f.childId, { period: "week" });
     expect(subjectsOn(week)).toEqual([]);
-    expect(week).toContain("did not practise this in this period. A break is fine.");
+    expect(week).toContain("to show for this period. A break is fine.");
     expect(week).toContain('data-testid="msg-next"');
     expect(week).toContain('data-testid="msg-you"');
     // Something today: only that is counted, and the choice stays in the other links.

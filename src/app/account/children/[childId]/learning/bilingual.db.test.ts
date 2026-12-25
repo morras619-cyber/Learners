@@ -98,7 +98,9 @@ async function pages(k: { parentId: string; childId: string; nickname: string; n
       teachingEngine: true,
     });
     expect(hasJourneys).toBe(true);
-    return renderToStaticMarkup(createElement(LearningView, { ...data, pretendDay: null }));
+    return renderToStaticMarkup(
+      createElement(LearningView, { ...data, oneNextStep: true, pretendDay: null }),
+    );
   };
   const en = await html("en");
   const af = await html("af");

@@ -189,7 +189,12 @@ const brain = (
 
 function page(
   language: "en" | "af",
-  o: { skill: FractionsSkillBrain | null; journeys: JourneyBoxProps[]; elsewhere?: boolean },
+  o: {
+    skill: FractionsSkillBrain | null;
+    journeys: JourneyBoxProps[];
+    elsewhere?: boolean;
+    homeOff?: boolean;
+  },
 ) {
   const af = language === "af";
   const props: LearningViewProps = {
@@ -209,6 +214,7 @@ function page(
       : [],
     journeysOf: () => (o.elsewhere ? [] : o.journeys),
     showsDraft: true,
+    oneNextStep: !o.homeOff,
     pretendDay: async () => {},
   };
   return renderToStaticMarkup(createElement(LearningView, props));
@@ -248,6 +254,17 @@ describe("the check itself", () => {
     expect(englishIn("<p>Doen die lesson nou</p>", en, [])).not.toEqual([]);
     expect(englishIn("<p>U hoef nou niks te doen nie.</p>", en, [])).toEqual([]);
     expect(numbersOf(textsOf(en))).not.toEqual(numbersOf(["4 van 6"]));
+  });
+});
+
+describe("one next step for a skill with a journey (LE9), with the homepage switch only", () => {
+  const r = row({ phase: "explaining", decisions: [decision("explanation_worked")] });
+  const o = { skill: READY, journeys: [englishBox(r, {})] };
+  const NEXT = 'data-testid="next"';
+  it("on: only the journey says what is next; off: the page as released", () => {
+    expect(page("en", o)).not.toContain(NEXT);
+    expect(page("en", { ...o, homeOff: true })).toContain(NEXT);
+    expect(page("en", { skill: READY, journeys: [] })).toContain(NEXT);
   });
 });
 

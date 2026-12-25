@@ -29,13 +29,12 @@ export async function testOffer(
   eventId: string,
   opts: Opts,
 ): Promise<TestOffer> {
-  if (!(await canPracticeTest(db, learner, eventId, opts.allowDraftContent)))
-    return { canTest: false, check: null };
-  const [held, check] = await Promise.all([
+  const [can, held, check] = await Promise.all([
+    canPracticeTest(db, learner, eventId, opts.allowDraftContent),
     practiceWithheld(db, learner, eventId, opts),
     checkOffer(db, learner, eventId, opts),
   ]);
-  return { canTest: !held, check };
+  return { canTest: can && !held, check };
 }
 
 /** What today's session offers besides its topics: a practice test, or the "Where are we?" check. */

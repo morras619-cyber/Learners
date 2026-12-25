@@ -8,7 +8,8 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { examTopics, startChosen } from "@/exams/centre";
+import { examCentre, examTopics, startChosen } from "@/exams/centre";
+import { submitTestAnswer, testView } from "@/exams/practice-test";
 import {
   DAY,
   checkupAnswers,
@@ -16,7 +17,13 @@ import {
   makeFamily,
   skillRow,
 } from "@/learning/engine/__fixtures__/journeys";
-import { journeyCards, startSkillSitting, stopJourneySitting } from "@/learning/engine/sitting";
+import { waitingForEarlier } from "@/learning/engine/b51/earlier-first";
+import {
+  journeyCards,
+  startExtraPractice,
+  startSkillSitting,
+  stopJourneySitting,
+} from "@/learning/engine/sitting";
 import { createEvent } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { getChild } from "@/lib/learners";
@@ -209,6 +216,119 @@ describe("a request made by the improved Brain holds the topic for tests and stu
     expect((await stopJourneySitting(db, k.childId, s.sessionId, at(0))).ok).toBe(true);
     await onlyTheSkillIsLeftOut(k, at(0));
     expect((await heldObjectives(db, k.sit, [k.topicId], at(1))).size).toBe(0);
+  }, 600_000);
+
+  it("the earlier idea: left out from the evening the Brain decides it, not only the next day (review D2)", async () => {
+    const k = await kid("evening@example.test", 0);
+    const waits = async (now: Date) =>
+      (await waitingForEarlier(db, k.childId, [{ id: k.skillId, code: SKILL }], now)).has(
+        k.skillId,
+      );
+    for (let d = 0; ; d++) {
+      if (d > 60) throw new Error("never came that far");
+      const s = await startSkillSitting(db, k.sit, k.skillId, at(d));
+      if (!s.ok) continue;
+      expect(await driveSitting(db, k.sit, s.sessionId, at(d), { answer: wrong })).toBeNull();
+      const evening = new Date(at(d).getTime() + 8 * 3_600_000);
+      if (!(await waits(evening))) continue;
+      // Today's sitting is done, so no card names the earlier idea yet.
+      const cards = await journeyCards(db, k.sit, k.topicId, evening);
+      expect(cards.some((c) => c.pause === "earlier-first")).toBe(false);
+      await onlyTheSkillIsLeftOut(k, evening);
+      return;
+    }
+  }, 600_000);
+
+  it("a practice with nothing right: left out that evening and the next mornings, until right alone (review D1)", async () => {
+    const k = await kid("morning@example.test");
+    // Until extra practice is open: a sitting done that day.
+    const s = await startSkillSitting(db, k.sit, k.skillId, at(0));
+    if (!s.ok) throw new Error("no sitting");
+    expect(await driveSitting(db, k.sit, s.sessionId, at(0), { answer: right })).toBeNull();
+    const extra = await startExtraPractice(db, k.sit, k.skillId, at(0));
+    if (!extra.ok) throw new Error(`no practice: ${extra.reason}`);
+    expect((await heldObjectives(db, k.sit, [k.topicId], at(0))).size).toBe(0);
+    expect(await driveSitting(db, k.sit, extra.sessionId, at(0), { answer: wrong })).toBeNull();
+    for (const day of [0.3, 1, 2]) {
+      expect((await heldObjectives(db, k.sit, [k.topicId], at(day))).size, `day ${day}`).toBe(1);
+    }
+    await onlyTheSkillIsLeftOut(k, at(1));
+  }, 600_000);
+
+  it("a test begun before the stop is not offered to carry on with while it would ask that skill (review Q2)", async () => {
+    const k = await kid("carry@example.test");
+    const learner = await getChild(db, k.parentId, k.childId);
+    const mine = new Set(
+      (await db.diagnosticSkillObjective.findMany({ where: { skillId: k.skillId } })).map(
+        (r) => r.objectiveId,
+      ),
+    );
+    // Tests on the topic, the first question answered: some still ask the skill, some may not.
+    const begin = async () => {
+      const t = await startChosen(
+        db,
+        learner,
+        { subjectCode: "MATH", topicIds: [k.topicId] },
+        opts(at(0)),
+      );
+      if (!t.ok) throw new Error("no test");
+      const v = await testView(db, k.childId, t.testId);
+      expect(v?.completed).toBe(false);
+      const r = await submitTestAnswer(db, k.childId, { testId: t.testId, index: 0, answer: "0" });
+      expect(r.ok).toBe(true);
+      const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: t.testId } });
+      const left = (plan as { items: { objectiveId: string }[] }).items.slice(1);
+      return { id: t.testId, asks: left.some((i) => mine.has(i.objectiveId)) };
+    };
+    const t = await begin();
+    expect(t.asks).toBe(true);
+    const offered = async (now: Date) =>
+      (await examCentre(db, learner, opts(now))).carryOn.map((x) => x.id);
+    expect(await offered(at(0))).toEqual([t.id]);
+    const s = await startSkillSitting(db, k.sit, k.skillId, at(0));
+    if (!s.ok) throw new Error("no sitting");
+    await stopJourneySitting(db, k.childId, s.sessionId, at(0));
+    expect(await offered(at(0))).toEqual([]);
+    // Nothing is deleted: tomorrow it is there again.
+    expect(await offered(at(1))).toEqual([t.id]);
+  }, 600_000);
+
+  it("a topic left out because it is held is never reported as having no questions (review D4)", async () => {
+    const k = await kid("missing@example.test");
+    const learner = await getChild(db, k.parentId, k.childId);
+    // Every other question of the topic belongs to the held skill's objective here.
+    const [{ objectiveId }] = await db.diagnosticSkillObjective.findMany({
+      where: { skillId: k.skillId },
+    });
+    const others = await db.objective.findMany({
+      where: { topicId: k.topicId, id: { not: objectiveId } },
+      select: { id: true },
+    });
+    const links = others.map((o) => ({ skillId: k.skillId, objectiveId: o.id }));
+    await db.diagnosticSkillObjective.createMany({ data: links, skipDuplicates: true });
+    try {
+      const s = await startSkillSitting(db, k.sit, k.skillId, at(0));
+      if (!s.ok) throw new Error("no sitting");
+      await stopJourneySitting(db, k.childId, s.sessionId, at(0));
+      const t = await startChosen(
+        db,
+        learner,
+        { subjectCode: "MATH", topicIds: [k.topicId, k.other] },
+        opts(at(0)),
+      );
+      if (!t.ok) throw new Error("no test");
+      const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: t.testId } });
+      const { items, missingTopicIds } = plan as {
+        items: { topicId: string }[];
+        missingTopicIds: string[];
+      };
+      expect(new Set(items.map((i) => i.topicId))).toEqual(new Set([k.other]));
+      expect(missingTopicIds).toEqual([]);
+    } finally {
+      await db.diagnosticSkillObjective.deleteMany({
+        where: { skillId: k.skillId, objectiveId: { in: others.map((o) => o.id) } },
+      });
+    }
   }, 600_000);
 
   it("with either switch off, or for another child, nothing is left out", async () => {

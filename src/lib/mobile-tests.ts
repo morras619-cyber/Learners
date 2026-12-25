@@ -31,6 +31,7 @@ import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
+import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { practiceWithheld, testOffer } from "@/lib/test-offers";
 
 const VERSION = 1;
@@ -72,6 +73,27 @@ async function testIdOf(ctx: Ctx) {
   return id.success ? id.data : null;
 }
 
+const openTest = {
+  id: true,
+  plan: true,
+  calendarEvent: { select: { topics: { select: { topicId: true } } } },
+  _count: { select: { answers: true } },
+} as const;
+/** Would this unfinished test still ask a skill the Brain waits with or stopped (question 363)? */
+async function waits(
+  db: Db,
+  learner: MobileLearner,
+  t: {
+    plan: unknown;
+    calendarEvent: { topics: { topicId: string }[] } | null;
+    _count: { answers: number };
+  } | null,
+) {
+  if (!t) return false;
+  const topicIds = t.calendarEvent?.topics.map((x) => x.topicId) ?? [];
+  return stillAsksHeld(t.plan, t._count.answers, await heldObjectives(db, learner, topicIds));
+}
+
 /** The child's tests and exams from today on, with what can be practised for each. */
 export async function testsForChild(db: Db, learner: MobileLearner, allowDraftContent: boolean) {
   const today = todayInSA();
@@ -98,7 +120,7 @@ export async function testsForChild(db: Db, learner: MobileLearner, allowDraftCo
         completedAt: null,
       },
       orderBy: { startedAt: "desc" },
-      select: { id: true },
+      select: openTest,
     });
     tests.push({
       eventId: e.id,
@@ -108,7 +130,7 @@ export async function testsForChild(db: Db, learner: MobileLearner, allowDraftCo
       subjectCode: e.subject?.code ?? null,
       subjectName: subjects.find((s) => s.code === e.subject?.code)?.name ?? null,
       canPractise: canTest,
-      openTestId: held ? null : (open?.id ?? null),
+      openTestId: held || (await waits(db, learner, open)) ? null : (open?.id ?? null),
       check: check ? { offered: true, continueTestId: check.continueId } : null,
     });
   }
@@ -161,9 +183,9 @@ export async function mobileStartTest(request: Request) {
         answers: { none: {} },
       },
       orderBy: { startedAt: "desc" },
-      select: { id: true },
+      select: openTest,
     });
-    if (again) return resumed(again.id);
+    if (again && !(await waits(db, learner, again))) return resumed(again.id);
   }
   const testId = await startPracticeTest(db, learner, eventId, { allowDraftContent, kind });
   // Not the child's own test or exam, or nothing in the app to ask for its topics yet.
