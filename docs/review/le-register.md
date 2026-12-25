@@ -10,6 +10,8 @@ This is the permanent register (LE9.03, LE9.36). Update it at every stage: chang
 
 **Checked independently the same day** at `d00cc67`: a reviewer who wrote none of the code read every "verified" row. It found 14 of the 139 rated too high and several missing switch labels. All 14 were lowered. A requirement met only for Grade 6 fractions is now "partly done". The two rows on the look of the parent's dashboard were lowered too, after the founder's comments on issue #67.
 
+**What is left, sorted into what can be built now and what waits for a person:** `docs/review/le-outstanding.md` (25 December 2026). Where a row below says "BLOCKED", that page says which part really waits.
+
 ## How to read this
 
 - **For all other rows, tests were read, not run.** "Verified" means a named test exists that looks at the requirement. This audit did not see it pass.
