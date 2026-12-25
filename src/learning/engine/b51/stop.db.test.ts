@@ -38,6 +38,7 @@ import {
   startSkillSitting,
   stopJourneySitting,
   submitJourneyAnswer,
+  submitJourneyHelp,
 } from "../sitting";
 
 const db = testDb();
@@ -335,5 +336,152 @@ describe("G7: an answer racing a stop never wipes the stop (review N-F2b)", () =
     expect(plan.stopped).toBe(true);
     expect(plan.stoppedAt).toBe(stopAt.toISOString());
     expect((await sittingView(db, k.childId, k.sessionId, stopAt))?.stopped).toBe(true);
+  });
+});
+
+/**
+ * Review of 01fc185 (finding 2): the help path takes no lock before writePlan, so a stop can land
+ * between writePlan's own read and its write. These drive that window, and the give-up branch.
+ */
+describe("G7: help racing a stop, inside writePlan's window (review of 01fc185)", () => {
+  /**
+   * A journey sitting with a help step waiting: wrong answers, sitting by sitting and day by
+   * day through the screens' own functions, until a practice question offers help.
+   */
+  async function helpWaiting(email: string, nickname: string) {
+    const k = await underWay(email, nickname);
+    let sessionId = k.sessionId;
+    for (let day = 0; day < 10; day++) {
+      const at = new Date(NOW.getTime() + day * DAY + 60_000);
+      if (day > 0) {
+        const s = await startSkillSitting(db, k.learner, k.skill.id, at);
+        if (!s.ok) continue;
+        sessionId = s.sessionId;
+      }
+      for (let guard = 0; guard < 60; guard++) {
+        const v = (await sittingView(db, k.childId, sessionId, at))!;
+        if (v.help) return { ...k, sessionId, index: v.index, step: v.help.step, at };
+        if (v.completed) break;
+        if (v.lesson) {
+          expect(await finishJourneyLesson(db, k.learner, sessionId, v.lesson, at)).toBeTruthy();
+          continue;
+        }
+        // Right answers move the journey on; the first try is wrong only where help follows a
+        // wrong try, which opens the help step.
+        const row = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+        const item = (
+          row.plan as unknown as {
+            items: { helpAfterWrong: boolean; q: { answer: string; wrong: object } }[];
+          }
+        ).items[v.index];
+        const q = item.q;
+        const wrong = Object.keys(q.wrong)[0] ?? (q.answer === "1/9" ? "1/8" : "1/9");
+        const r = await submitJourneyAnswer(
+          db,
+          k.learner,
+          { sessionId, index: v.index, answer: item.helpAfterWrong ? wrong : q.answer },
+          at,
+        );
+        expect(r.ok).toBe(true);
+      }
+    }
+    throw new Error("no help step was offered");
+  }
+
+  /** `db` whose transactions call `onPlanRead` at each plan-only read of the sitting. */
+  function intercepted(onPlanRead: (n: number) => Promise<void>) {
+    let reads = 0;
+    const wrapTx = (tx: typeof db) =>
+      new Proxy(tx, {
+        get(t, prop, r) {
+          const v = Reflect.get(t, prop, r);
+          if (prop !== "practiceSession") return v;
+          return new Proxy(v as object, {
+            get(ps, name, r2) {
+              const f = Reflect.get(ps, name, r2);
+              if (name !== "findUnique") return f;
+              return async (args: { select?: Record<string, boolean> }) => {
+                const sel = args?.select;
+                // Read first, then let the other writer in: the window between read and write.
+                const got = await (f as (a: unknown) => Promise<unknown>).call(ps, args);
+                if (sel && Object.keys(sel).length === 1 && sel.plan) await onPlanRead(++reads);
+                return got;
+              };
+            },
+          });
+        },
+      }) as typeof db;
+    const proxied = new Proxy(db, {
+      get(target, prop, receiver) {
+        const v = Reflect.get(target, prop, receiver);
+        if (prop !== "$transaction") return v;
+        return (fn: unknown, ...rest: unknown[]) =>
+          typeof fn === "function"
+            ? (v as (...a: unknown[]) => Promise<unknown>).call(
+                target,
+                (tx: typeof db) => (fn as (t: typeof db) => Promise<unknown>)(wrapTx(tx)),
+                ...rest,
+              )
+            : (v as (...a: unknown[]) => Promise<unknown>).call(target, fn, ...rest);
+      },
+    }) as typeof db;
+    return { proxied, reads: () => reads };
+  }
+
+  it("a stop committed between writePlan's read and its write is kept (the retry runs)", async () => {
+    const k = await helpWaiting("race-help@example.com", "Ina");
+    const stopAt = new Date(k.at.getTime() + 60_000);
+    let stopped = false;
+    const { proxied, reads } = intercepted(async (n) => {
+      if (n !== 1) return;
+      // Inside the help's transaction, after nothing has locked the row: the stop commits on
+      // its own connection, so writePlan's first compare finds a newer plan.
+      expect(await stopJourneySitting(db, k.childId, k.sessionId, stopAt)).toEqual({ ok: true });
+      stopped = true;
+    });
+    const h = await submitJourneyHelp(
+      proxied,
+      k.learner,
+      { sessionId: k.sessionId, index: k.index, step: k.step, gaveUp: true },
+      stopAt,
+    );
+    expect(stopped).toBe(true);
+    // The retry ran: writePlan read the plan a second time.
+    expect(reads()).toBeGreaterThanOrEqual(2);
+    expect(h.ok).toBe(true);
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    const plan = s.plan as { stopped?: boolean; stoppedAt?: string };
+    expect(plan.stopped).toBe(true);
+    expect(plan.stoppedAt).toBe(stopAt.toISOString());
+    expect((await sittingView(db, k.childId, k.sessionId, stopAt))?.stopped).toBe(true);
+  });
+
+  it("when the plan keeps changing under it, writePlan gives up: nothing half-written, 'already answered'", async () => {
+    const k = await helpWaiting("race-help-2@example.com", "Jo");
+    const before = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    const tries = await db.helpTry.count({ where: { learnerProfileId: k.childId } });
+    const { proxied, reads } = intercepted(async (n) => {
+      // Every read: someone else changes the plan before writePlan's compare (a harmless key).
+      const cur = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+      await db.practiceSession.update({
+        where: { id: k.sessionId },
+        data: { plan: { ...(cur.plan as object), raceMark: n } },
+      });
+    });
+    const h = await submitJourneyHelp(
+      proxied,
+      k.learner,
+      { sessionId: k.sessionId, index: k.index, step: k.step, gaveUp: true },
+      k.at,
+    );
+    // Two compares per try, and the help retries once: four reads, then it stops.
+    expect(reads()).toBe(4);
+    expect(h).toEqual({ ok: false, reason: "already_answered" });
+    // The transaction rolled back: no help record, the help step still waiting.
+    expect(await db.helpTry.count({ where: { learnerProfileId: k.childId } })).toBe(tries);
+    const after = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    const rest = { ...(after.plan as Record<string, unknown>) };
+    delete rest.raceMark;
+    expect(rest).toEqual(before.plan);
   });
 });

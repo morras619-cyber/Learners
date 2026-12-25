@@ -179,8 +179,12 @@ type JPlan = {
  * Saves a sitting's plan inside the answer's transaction (review N-F2b). The plan was read
  * before the transaction, so a stop (G7) may have landed meanwhile: the child's `stopped` and
  * `stoppedAt` on the row now are kept, and the write happens only if the row's plan is still
- * the one just read (one fresh read and retry), so a stop is never lost. Nothing else changes:
- * the plan written is exactly the one given whenever no stop landed (every other version).
+ * the one just read here (one fresh read and retry), so a stop is never lost. It keeps the
+ * stop ONLY: the caller's plan, read earlier, is otherwise written as given, so a change other
+ * than a stop made meanwhile (a scene step) is still overwritten, exactly as before (open
+ * question 342). Nothing else changes: the plan written is exactly the one given whenever no
+ * stop landed (every other version). A sitting deleted mid-answer ends in JourneyChangedError
+ * (callers answer "already_answered") instead of a Prisma not-found error.
  */
 async function writePlan(
   tx: Pick<Db, "practiceSession">,
