@@ -1,0 +1,129 @@
+/**
+ * A-B51-3, D2 and D6: the review at each checkpoint (spec 0.9.2; FD-0076 D2, D6; FD-0078). Pure:
+ * no database, no config. Checkpoints are review points, never deadlines: nothing sends the
+ * problem to a parent because a date arrived or a count was reached.
+ *
+ * Checkpoints: the journey start, day 12 (the engine's `progress.earliestDay`), the window end,
+ * and question 107 (forgotten twice, after revision).
+ *
+ * Outcomes (precedence, D2):
+ *   (a) continue: an appropriate approved strategy remains, or the child is improving now;
+ *   (b) gather evidence: the evidence is too thin to decide ("we don't know yet"); at a final
+ *       checkpoint it is also an honest statement of the limitation: information, NOT a request;
+ *   (c) a qualified-support request: sufficient evidence, no appropriate strategy remains and
+ *       the child is not improving;
+ *   (d) urgent human help: typed only. It stays inactive until its separate safe scope (R2) is
+ *       approved, so it is NEVER returned, and `humanNeed` can only be false.
+ * The journey start never makes a request: a request needs the evidence of a teaching cycle (one
+ * check-up is never "struggling": CLAUDE.md; the one-day witness).
+ *
+ * No new threshold. "Improving" is v4.3's own window measure (policy.ts, the window end:
+ * `progress.recent`, `goodShare`, `gain`), evaluated on the current trajectory at each
+ * checkpoint. The parent's "before and after" (item 4) is RULES.change via changeAfterPractice
+ * (diagnosis/progression.ts), called only.
+ */
+import { changeAfterPractice, type Change, type Count } from "@/diagnosis/progression";
+import type { EngineRules } from "../rules";
+import type { Strategy } from "./strategies";
+
+export type ReviewPoint = "start" | "day-12" | "window-end" | "q107";
+export type ReviewOutcome = "a" | "b" | "c" | "d";
+
+export type ReviewInput = {
+  point: ReviewPoint;
+  /** Qualified human help needed (R2's approved list): inactive, so always false. */
+  humanNeed: false;
+  /** An appropriate approved strategy remains (b51/choose.ts chose one). */
+  remaining: boolean;
+  /** The chosen strategy when one remains. */
+  chosen?: Strategy | null;
+  /** Improving now, by v4.3's measure (improvingOf). */
+  improving: boolean;
+  /** The evidence is sufficient to decide (RULES.some; b51/choose.ts sufficient). */
+  sufficient: boolean;
+};
+
+export type Review =
+  | { outcome: "a"; point: ReviewPoint; chosen: Strategy | null; request: false; reasons: string[] }
+  | {
+      outcome: "b";
+      point: ReviewPoint;
+      /** A final checkpoint (or the start) with nothing appropriate left: say so honestly. */
+      limitation: boolean;
+      request: false;
+      reasons: string[];
+    }
+  | { outcome: "c"; point: ReviewPoint; request: true; reasons: string[] };
+
+/** The checkpoints after which the engine's teaching window has no later review. */
+const FINAL: readonly ReviewPoint[] = ["window-end", "q107"];
+
+export function reviewCheckpoint(input: ReviewInput): Review {
+  const { point } = input;
+  if (input.remaining || input.improving)
+    return {
+      outcome: "a",
+      point,
+      chosen: input.remaining ? (input.chosen ?? null) : null,
+      request: false,
+      reasons: [
+        ...(input.remaining ? ["an appropriate approved strategy remains"] : []),
+        ...(input.improving ? ["the child is improving in the latest checks alone"] : []),
+      ],
+    };
+  // The start never returns (c) (founder-facing decision recorded by the coordinator, 25
+  // December 2026, for review): with nothing appropriate left it reports (b) and the honest
+  // limitation only. A (c) request an EARLIER episode recorded stays as recorded: this review
+  // never reads, changes or withdraws it.
+  if (!input.sufficient || point === "start")
+    return {
+      outcome: "b",
+      point,
+      limitation: FINAL.includes(point) || point === "start",
+      request: false,
+      reasons: [
+        "no appropriate approved strategy remains and the child is not improving",
+        input.sufficient
+          ? "a request needs the evidence of a teaching cycle, not the start alone"
+          : "the evidence is too thin to decide: we don't know yet",
+      ],
+    };
+  return {
+    outcome: "c",
+    point,
+    request: true,
+    reasons: [
+      "no appropriate approved strategy remains",
+      "the child is not improving in the latest checks alone",
+      "the evidence is sufficient",
+    ],
+  };
+}
+
+/**
+ * "Improving", exactly v4.3's window-end measure (policy.ts): the latest `progress.recent`
+ * checks alone, with at least `progress.goodShare` right, or at least `progress.gain` more right
+ * than the checks before them. `checks` are the journey's answers alone, in order.
+ */
+export function improvingOf(R: EngineRules, checks: readonly { correct: boolean }[]): boolean {
+  const recent = checks.slice(-R.progress.recent);
+  const earlier = checks.slice(0, Math.max(0, checks.length - R.progress.recent));
+  const share = (xs: readonly { correct: boolean }[]) =>
+    xs.length ? xs.filter((c) => c.correct).length / xs.length : 0;
+  return (
+    recent.length > 0 &&
+    (share(recent) >= R.progress.goodShare ||
+      (earlier.length > 0 && share(recent) >= share(earlier) + R.progress.gain))
+  );
+}
+
+/**
+ * The parent update's item 4 (spec 0.5, 0.9.5): RULES.change before and after practice, through
+ * changeAfterPractice (called only). Too few answers on either side: "too early to tell".
+ */
+export function changeForParent(
+  before: Count,
+  after: Count & { days: number },
+): Change | "too-early-to-tell" {
+  return changeAfterPractice(before, after) ?? "too-early-to-tell";
+}

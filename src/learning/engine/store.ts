@@ -156,10 +156,14 @@ export function rulesOf(pack: SubjectPack, version: string): EngineRules | null 
  * 268-270) when config's `reteachV44` is on, and v4.5 (same-day teaching) when `teachingV45`
  * is on as well (off by default until issue #51 is resolved, FD-0067). Only those config fields
  * decide the version; whether content may run is decided by its approval status, checked when
- * a journey starts (journeyStartCheck). Otherwise v4.3, as before.
+ * a journey starts (journeyStartCheck). A-B51-3: "v4.3-b51" when `b51Slice1` is on and the pack
+ * has it (off by default everywhere). Otherwise v4.3, as before.
  */
 export function newJourneyRules(pack: SubjectPack): EngineRules {
   const c = getConfig();
+  // A-B51-3: the first slice of issue #51 ("v4.3-b51"), only where the switch is on and the pack
+  // has it. Config refuses B51_SLICE1 together with RETEACH_V44. Off: exactly as before.
+  if (c.b51Slice1 && pack.b51Rules) return pack.b51Rules;
   // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
   if (c.reteachV44 && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
   return c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;

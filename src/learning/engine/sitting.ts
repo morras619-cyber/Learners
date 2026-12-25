@@ -867,6 +867,15 @@ async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, supp
 }
 
 /**
+ * A-B51-3 (G1a availability, b51/history.ts): whether scenes.ts would offer an "another way"
+ * scene for this skill and mix-up (null: a skill gap) at all, by its own release rule (approved
+ * everywhere, drafts only where drafts may be). Reads only; changes nothing. Here because only
+ * the teaching sitting may use the scene module (scripts/review/mtl-boundary.test.ts).
+ */
+export const anotherWayReleased = (skillCode: string, mixUp: string | null): boolean =>
+  anotherSceneFor(skillCode, mixUp, []) !== null;
+
+/**
  * The early-help reading of a child's journey (completed sittings only). Computed for review
  * and evaluation; nothing is shown to a parent or child from it (src/learning/early-help.ts).
  */
