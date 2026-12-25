@@ -1013,7 +1013,10 @@ test.describe("Homework Helper (LE6)", () => {
     await which.getByRole("button", { name: "+" }).click();
     await page.getByLabel("My answer").fill("317");
     await page.getByRole("button", { name: "Check my answer" }).click();
-    await expect(page.getByTestId("homework-feedback")).toContainText("Which sum fits?");
+    // The number is right but "+" does not fit the word sum: the review's own message (75ece13).
+    await expect(page.getByTestId("homework-feedback")).toContainText(
+      "Your number is right. Now look at the sum again: does it fit your word sum?",
+    );
     await check(page, "homework helper, which sum");
     await page.screenshot({ path: "test-results/homework-story.png", fullPage: true });
     await which.getByRole("button", { name: "−" }).click();
