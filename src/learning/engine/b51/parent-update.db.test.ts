@@ -163,6 +163,50 @@ describe("A-B51-4 review: a request is not shown in the older form once consent 
     });
     expect(alone).toBe(0);
     expect(before.update?.request?.tried).toContain("has not yet shown it without help");
+    // Done alone in an EARLIER time on the same mix-up: "not yet" would be untrue, so it is not
+    // said. A time on another mix-up is another difficulty and changes nothing.
+    const now = await db.skillJourney.findFirstOrThrow({ where: { learnerProfileId: k.childId } });
+    const earlier = await db.skillJourney.create({
+      data: {
+        learnerProfileId: k.childId,
+        skillId: now.skillId,
+        packKey: now.packKey,
+        rulesVersion: now.rulesVersion,
+        poolVersion: now.poolVersion,
+        mixUp: "WHOLE_NUMBER_THINKING",
+        episode: 1,
+        open: null,
+        startedOn: new Date(NOW.getTime() - 60 * 86_400_000),
+        finishedAt: new Date(NOW.getTime() - 30 * 86_400_000),
+      },
+    });
+    await db.skillJourney.update({
+      where: { id: now.id },
+      data: { episode: 2, previousJourneyId: earlier.id },
+    });
+    await db.learningDecision.create({
+      data: {
+        journeyId: earlier.id,
+        learnerProfileId: k.childId,
+        seq: 0,
+        kind: "independent_confirmed",
+        day: 9,
+        decidedOn: earlier.startedOn,
+        evidence: [],
+        independentOnly: true,
+        note: "5 of 5",
+        rulesVersion: now.rulesVersion,
+      },
+    });
+    const tried = async () => {
+      const requested = (await boxes(k)).filter((b) => b.update?.request);
+      expect(requested).toHaveLength(1);
+      return requested[0].update!.request!.tried;
+    };
+    expect(await tried()).toContain("has not yet shown it without help");
+    await db.skillJourney.update({ where: { id: earlier.id }, data: { mixUp: MIX } });
+    expect(await tried()).toContain("has done this without help before");
+    expect(await tried()).not.toContain("not yet shown");
     await withdrawAccountConsent(db, k.parentId);
     const [after] = await boxes(k);
     const page = decode(html(after));
