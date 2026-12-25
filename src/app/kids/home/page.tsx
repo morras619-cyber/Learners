@@ -22,6 +22,7 @@ import { totalXp } from "@/practice/session";
 import { Horizon } from "./Horizon";
 import { Sketchbook } from "./Sketchbook";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { homeworkMessagesFor } from "@/i18n/homework";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { messagesFor } from "@/i18n";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
@@ -155,6 +156,8 @@ async function ChildHome() {
             h,
             getConfig().pizzaShop,
             childProgressMessagesFor(learner.language).note,
+            // Draft help: only where drafts may be shown (the page itself checks the same).
+            getConfig().allowDraftContent ? homeworkMessagesFor(learner.language).note : null,
           )}
           subjects={subjects.map((s) => ({
             code: s.code,
@@ -370,15 +373,27 @@ async function ChildHome() {
  * the routes that exist today (docs/specs/intelligent-homepage.md). null: not built yet, so the
  * tile shows an honest notice instead of a dead link or a pretend screen.
  */
-function destinations(h: HomeMessages, pizzaShop: boolean, progressNote: string) {
+function destinations(
+  h: HomeMessages,
+  pizzaShop: boolean,
+  progressNote: string,
+  homeworkNote: string | null,
+) {
   const d = h.destinations;
   const n = h.sketch.notes;
   const world = pizzaShop ? "/kids/world/pizza" : null;
   return {
     labels: [d.learn, d.exams, d.homework, d.world, d.calendar, d.progress],
-    links: ["#subjects", "/kids/exams", null, world, "/kids/calendar", "/kids/progress"],
+    links: [
+      "#subjects",
+      "/kids/exams",
+      homeworkNote ? "/kids/homework" : null,
+      world,
+      "/kids/calendar",
+      "/kids/progress",
+    ],
     // The calendar note shows its own line (Coming up / Don't forget) instead of "".
-    notes: [n.learn, n.exams, n.soon, world ? n.world : n.soon, "", progressNote],
+    notes: [n.learn, n.exams, homeworkNote ?? n.soon, world ? n.world : n.soon, "", progressNote],
     somethingElse: { label: h.somethingElse.short, name: h.somethingElse.name },
     notReady: h.notReady,
     close: h.close,

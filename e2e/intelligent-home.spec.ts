@@ -8,6 +8,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { check } from "./a11y";
 import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = false) {
@@ -122,10 +123,10 @@ test.describe("switch on", () => {
     await expect(page.getByText("My clubhouse")).toHaveCount(0);
     await expect(page.getByText("Your XP")).toHaveCount(0);
 
-    // An unbuilt destination says so; it never pretends.
-    await home.getByRole("button", { name: "Homework Helper" }).click();
-    await expect(page.getByText("This part isn't ready yet.")).toBeVisible();
-    await page.getByRole("button", { name: "Close" }).click();
+    await expect(home.getByRole("link", { name: "Homework Helper" })).toHaveAttribute(
+      "href",
+      "/kids/homework",
+    );
 
     // Founder decision 5: one invitation, no second "Today's adventure" card.
     await expect(page.getByText("Today's adventure")).toHaveCount(0);
@@ -152,7 +153,10 @@ test.describe("switch on", () => {
     await page.getByRole("link", { name: /Mathematics/ }).click();
     await expect(page).toHaveURL(/\/kids\/exams\/MATH$/);
     // Big enough to tap: every topic row and its Practise link.
-    for (const row of await page.locator("fieldset label, fieldset a").all())
+    const rows = page.locator("fieldset label, fieldset a").filter({ visible: true });
+    await expect(rows.first()).toBeVisible(); // the list is streamed in after the address changes
+    expect(await rows.count()).toBeGreaterThan(3);
+    for (const row of await rows.all())
       expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(48);
     // Nothing ticked: a kind line, no test.
     await page.getByRole("button", { name: "Start a practice test" }).click();
@@ -751,6 +755,47 @@ test.describe("switch on", () => {
       .getByRole("link", { name: "My Calendar", exact: true })
       .click();
     await expect(page).toHaveURL(/\/kids\/calendar/);
+  });
+});
+
+test.describe("Homework Helper (LE6)", () => {
+  test.use({ baseURL: "http://localhost:3102" });
+  test.beforeEach(({ page }) => freshVisitor(page));
+
+  test("type a sum, see one like it, work out your own", async ({ page }) => {
+    await childAtHome(page, "ihomework");
+    await page
+      .getByRole("region", { name: "Home" })
+      .getByRole("link", { name: "Homework Helper" })
+      .click();
+    await expect(page).toHaveURL(/\/kids\/homework$/);
+    const box = page.getByLabel("Type one sum from your homework");
+    // Something it cannot read gets a kind message, and the words typed stay.
+    await box.fill("my dog");
+    await page.getByRole("button", { name: "Look at my sum" }).click();
+    await expect(page.getByTestId("homework-message")).toContainText("I can only read a sum");
+    await box.fill("345 + 267");
+    await page.getByRole("button", { name: "Look at my sum" }).click();
+    await expect(page.getByTestId("homework-sum")).toContainText("345 + 267");
+    await page.getByRole("button", { name: "Yes, help me" }).click();
+    // An example with other numbers; the child's own answer is not on the page.
+    await expect(page.getByText("One like yours")).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("612");
+    // The speech bubble fades in; look at the settled page.
+    await expect(page.getByTestId("tutor-says")).toHaveCSS("opacity", "1");
+    await check(page, "homework helper");
+    await page.screenshot({ path: "test-results/homework-example.png" });
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await page.getByLabel("My answer").fill("512");
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("One place is different");
+    await page.getByLabel("My answer").fill("612");
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
+    await check(page, "homework helper, finished");
+    await page.screenshot({ path: "test-results/homework-done.png", fullPage: true });
+    await page.getByRole("button", { name: "Another sum" }).click();
+    await expect(page.getByLabel("Type one sum from your homework")).toHaveValue("");
   });
 });
 
