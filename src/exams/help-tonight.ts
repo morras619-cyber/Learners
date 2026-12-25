@@ -67,7 +67,8 @@ export type HelpTonight = {
 
 /** The topic to help with tonight: the one needing most work, else the next one planned. */
 export function helpTopic(card: ReadyCard, nextPlanned: string | null) {
-  const practised = card.topics.filter((t) => t.practise);
+  // Never a topic the Educational Brain rests now: supper practice would work against the rest.
+  const practised = card.topics.filter((t) => t.practise && !t.resting);
   return (
     practised.find((t) => t.readiness === "needs_work") ??
     practised.find((t) => t.id === nextPlanned) ??

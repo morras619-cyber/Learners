@@ -59,7 +59,14 @@ export function readiness(e: TopicEvidence): Readiness {
   return "nearly";
 }
 
-export type ReadyTopic = { id: string; title: string; readiness: Readiness; practise: boolean };
+export type ReadyTopic = {
+  id: string;
+  title: string;
+  readiness: Readiness;
+  practise: boolean;
+  /** The Educational Brain rests this topic now, so nothing is planned on it (LE5 section 4). */
+  resting?: boolean;
+};
 
 /** "Friday", "tomorrow", "today" or "Friday 12 June" (more than a week away), for a "YYYY-MM-DD". */
 export function dayName(day: string, today: string) {
@@ -95,7 +102,9 @@ export function planSentence(input: {
   sessions: Map<string, number>;
   rehearsal: string | null;
 }): string {
-  const { today, testDay, topics, sessions, rehearsal } = input;
+  const { today, testDay, sessions, rehearsal } = input;
+  const topics = input.topics.filter((t) => !t.resting);
+  const resting = input.topics.filter((t) => t.resting);
   const when = dayName(testDay, today);
   if (testDay === today) return "The test is today. A short warm-up is all that is planned.";
   const rehearsalWords = rehearsal
@@ -105,6 +114,10 @@ export function planSentence(input: {
   const notYet = topics.filter((t) => t.readiness === "not_started" || t.readiness === "too_early");
   const planned = (ts: ReadyTopic[]) => ts.reduce((s, t) => s + (sessions.get(t.id) ?? 0), 0);
   const parts: string[] = [];
+  const rests = resting.length
+    ? `${list(resting.map((t) => t.title))} ${resting.length === 1 ? "is" : "are"} resting for now, so nothing is planned on ${resting.length === 1 ? "it" : "them"}.`
+    : "";
+  if (topics.length === 0 && rests) return rests;
   if (work.length > 0) {
     const n = planned(work);
     parts.push(
@@ -127,13 +140,14 @@ export function planSentence(input: {
   }
   if (rehearsalWords) parts.push(rehearsalWords);
   const sentence = parts.join(", and ");
-  return `${sentence[0].toUpperCase()}${sentence.slice(1)}.`;
+  return `${sentence[0].toUpperCase()}${sentence.slice(1)}.${rests && ` ${rests}`}`;
 }
 
 /** True when the plan has fewer study days than the topics that are not ready need. */
 export function shortOfDays(topics: ReadyTopic[], sessions: Map<string, number>) {
   return topics.some(
     (t) =>
+      !t.resting &&
       (t.readiness === "needs_work" || t.readiness === "not_started") &&
       (sessions.get(t.id) ?? 0) === 0,
   );

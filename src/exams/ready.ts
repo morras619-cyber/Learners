@@ -130,6 +130,7 @@ async function cardsFromPlan(db: Db, child: Child, data: PlanData, eventIds: str
         id: x.id,
         title: x.title,
         practise: x.practise,
+        ...(x.held && { resting: true }),
         readiness: readiness({
           ...mastery.get(x.id)!,
           test: marks?.fullByTopic?.get(x.id) ?? null,

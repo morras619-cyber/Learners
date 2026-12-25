@@ -91,7 +91,14 @@ async function Plan({
                   change topics
                 </Link>
               </p>
-              {days.length <= 1 && (
+              {t.topics
+                .filter((x) => x.held)
+                .map((x) => (
+                  <p key={x.id} className="text-base text-zinc-700">
+                    {x.title} is resting for now, so nothing is planned on it.
+                  </p>
+                ))}
+              {days.length <= 1 && t.topics.some((x) => !x.held) && (
                 <p className="text-base text-zinc-700">
                   No study days are left before this test. Add an extra day below if you like.
                 </p>

@@ -10,6 +10,8 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { heldTopics } from "@/learning/planner/test-holds";
+import { tutorStepInTopic } from "@/learning/tutor";
 import { topicsWithPracticeQuestions } from "@/practice/session";
 import {
   REPEAT_KINDS,
@@ -20,6 +22,7 @@ import {
   saDayStart,
   todayInSA,
 } from "./calendar";
+import { getConfig } from "./config";
 import { getChild } from "./learners";
 import {
   DEFAULT_AVAILABILITY,
@@ -164,6 +167,19 @@ export async function planFor(
     events.flatMap((e) => e.topics.map((t) => t.topicId)),
     opts.allowDraftContent,
   );
+  // One Brain for every surface (#38, LE5.25): with the intelligent homepage switch on, the plan
+  // leaves out a topic the Brain holds, exactly as the board and the practice tests do.
+  const held = getConfig().intelligentHome
+    ? await heldTopics(
+        events.flatMap((e) => e.topics.map((t) => t.topicId)),
+        (topicId, pausedOut) =>
+          tutorStepInTopic(db, learner, topicId, {
+            allowDraftContent: opts.allowDraftContent,
+            now: opts.now,
+            pausedOut,
+          }),
+      )
+    : new Set<string>();
   for (const e of events) {
     const topics: PlanTopic[] = [];
     let subjectName = e.subject?.code ?? "";
@@ -179,6 +195,7 @@ export async function planFor(
         practise: practiseable.has(topicId),
         ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
         ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
+        ...(held.has(topicId) && { held: true }),
       });
     }
     tests.push({
