@@ -190,7 +190,7 @@ export function HomeworkDesk({
         className={sk.answerInput}
         inputMode={read?.answer === "decimal" ? "decimal" : "numeric"}
         autoComplete="off"
-        maxLength={11}
+        maxLength={16}
         value={parts[i]}
         onChange={(e) => {
           const typed = e.target.value;

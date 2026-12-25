@@ -34,7 +34,7 @@ import {
   startMore,
   type MoreHint,
 } from "./help-more";
-import { isMore, showMore, writeMore } from "./kinds";
+import { isMore, showDecimal, showMore, writeMore } from "./kinds";
 import { readHomework, samePlaces, type Decimal, type Sum } from "./read";
 
 const dec = (d: Decimal) => (d.places === 0 ? f(d.units) : shortOrFull(d));
@@ -89,7 +89,7 @@ export type AnswerKind =
   | "compare" // < > =
   | "story"; // which sum, then its answer: "÷ 5"
 export function answerKind(sum: Sum, grade: number): AnswerKind {
-  if (isMore(sum)) return moreAnswerKind(sum);
+  if (isMore(sum)) return moreAnswerKind(sum, grade);
   if (sum.kind === "divide") return grade >= 4 ? "remainder" : "whole";
   if (sum.kind.startsWith("decimal")) return "decimal";
   if (sum.kind === "fraction-of" || sum.kind === "percent-of") return "whole";
@@ -411,6 +411,7 @@ export type FirstHint =
   | { kind: "minus" } // the right number with the wrong sign
   | { kind: "further" } // the same amount, not yet the simplest form
   | { kind: "story" } // the sum does not fit the story
+  | { kind: "story_sign" } // the right number, beside a sum that does not fit the story
   | { kind: MoreHint }
   | { kind: "general" };
 
@@ -419,12 +420,17 @@ export type Marked =
   | { status: "right"; note: "simplify" | null }
   | { status: "wrong"; hint: FirstHint };
 
+// Longer than any answer we ask for (families.ts), so that a long wrong answer is read too.
 const wholeNumber = (t: string) =>
-  /^\d{1,8}$/.test(t.replace(/[\s\u00a0]/g, "")) ? Number(t.replace(/[\s\u00a0]/g, "")) : null;
+  /^\d{1,12}$/.test(t.replace(/[\s\u00a0]/g, "")) ? Number(t.replace(/[\s\u00a0]/g, "")) : null;
 
 export function markOwn(sum: Sum, grade: number, answer: string, m: Messages): Marked {
   if (typeof answer !== "string" || answer.length > 24) return { status: "unreadable" };
-  return markExact(sum, solve(sum), grade, answer, m);
+  const exact = solve(sum);
+  // A decimal box may have a whole number as its answer: then 3 and 3,0 are both right.
+  if (exact.kind === "whole" && answerKind(sum, grade) === "decimal")
+    return markExact(sum, { kind: "decimal", d: { units: exact.n, places: 0 } }, grade, answer, m);
+  return markExact(sum, exact, grade, answer, m);
 }
 
 function markExact(sum: Sum, exact: Exact, grade: number, answer: string, m: Messages): Marked {
@@ -478,20 +484,29 @@ function markExact(sum: Sum, exact: Exact, grade: number, answer: string, m: Mes
     }
     case "decimal": {
       const t = answer.replace(/[\s\u00a0]/g, "").replace(".", ",");
-      const d = /^(\d{1,7})(?:,(\d{1,4}))?$/.exec(t);
+      const d = /^(\d{1,12})(?:,(\d{1,8}))?$/.exec(t);
       if (!d) return { status: "unreadable" };
-      const given = shortDecimal(Number(d[1] + (d[2] ?? "")), (d[2] ?? "").length);
-      const target = shortDecimal(exact.d.units, exact.d.places);
+      // Compared as text, so that nothing is lost however long the number is.
+      const tidy = (s: string) =>
+        s
+          .replace(/[\s\u00a0]/g, "")
+          .replace(/^0+(?=\d)/, "")
+          .replace(/,0+$|(,\d*?)0+$/, "$1");
+      const given = tidy(t);
+      const target = tidy(shortDecimal(exact.d.units, exact.d.places));
       if (given === target) return right();
-      const bare = (s: string) => s.replace(/[\s\u00a0,]/g, "").replace(/^0+|0+$/g, "");
+      if (isMore(sum) && sum.kind === "units" && given === tidy(showDecimal(sum.a)))
+        return wrong({ kind: "unit" });
+      const bare = (s: string) => s.replace(/,/g, "").replace(/^0+|0+$/g, "");
       if (isMore(sum) && sum.kind === "area" && Number(d[1]) === sum.sides[0] * sum.sides[1])
         return wrong({ kind: "half" });
       return wrong({ kind: bare(given) === bare(target) ? "comma" : "general" });
     }
     case "integer": {
-      const t = /^([-–—−])? ?(\d{1,8})$/.exec(answer.trim());
-      if (!t) return { status: "unreadable" };
-      const n = Number(t[2]) * (t[1] ? -1 : 1);
+      const t = /^([-–—−])?(.+)$/.exec(answer.trim());
+      const size = t && wholeNumber(t[2]);
+      if (!t || size === null) return { status: "unreadable" };
+      const n = size * (t[1] ? -1 : 1);
       // −0 and 0 are the same number.
       if (n === exact.n || (n === 0 && exact.n === 0)) return right();
       return wrong({ kind: Math.abs(n) === Math.abs(exact.n) ? "minus" : "general" });
@@ -514,6 +529,7 @@ function markExact(sum: Sum, exact: Exact, grade: number, answer: string, m: Mes
       const typed = t[1].replace(/[-–—]/, "−").replace(/[x*]/, "×").replace(":", "÷");
       const marked = markExact(inner, exact.inner, grade, t[2], m);
       if (marked.status === "unreadable" || typed === exact.sign) return marked;
+      if (marked.status === "right") return wrong({ kind: "story_sign" });
       return wrong({ kind: "story" });
     }
   }

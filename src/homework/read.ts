@@ -71,13 +71,14 @@ export function part(raw: string): Part | Problem {
     if (f.d > 100 || f.n > 1000 || f.w > 1000) return "too_big";
     return f.n === 0 ? "not_yet" : { kind: "fraction", f };
   }
-  if ((m = /^(\d+)[.,](\d+)$/.exec(t))) {
+  if ((m = /^(\d{1,3}(?: \d{3})+|\d+)[.,](\d+)$/.exec(t))) {
+    const digits = m[1].replace(/ /g, "");
     // Three digits after the comma can also be thousands: never guess (LE6 section 4).
     if (m[2].length === 3) return "comma";
-    if (m[2].length > 3 || m[1].length > 4) return "too_big";
+    if (m[2].length > 3 || digits.length > 4) return "too_big";
     return {
       kind: "decimal",
-      d: { units: Number(m[1] + m[2]), places: m[2].length },
+      d: { units: Number(digits + m[2]), places: m[2].length },
     };
   }
   if (/[.,].*[.,]/.test(t)) return "comma";
@@ -191,6 +192,15 @@ function readSigned(t: string): Read | null {
  * and numbers below 0 read as such; before that the child is asked to look again.
  */
 export function readHomework(input: string, grade = 0): Read {
+  const read = readTyped(input, grade);
+  // Grade 7 works below 0, so there "look at your sum again" would be untrue: we just can't help
+  // with it yet. A picked question (a story, a shape) still has to make sense.
+  const typed = typeof input === "string" && !input.trim().startsWith("#");
+  return grade >= BELOW_ZERO_FROM && typed && !read.ok && read.problem === "below_zero"
+    ? no("not_yet")
+    : read;
+}
+function readTyped(input: string, grade: number): Read {
   if (typeof input !== "string" || input.length > MAX_INPUT) return no("too_big");
   let t = input
     .toLowerCase()
