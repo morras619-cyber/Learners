@@ -214,6 +214,69 @@
 .mission b span {
   position: relative;
 }
+/* A-PLN-2 (INTELLIGENT_HOME only): the invitation and "something else", side by side.
+   The words use more of the board so two 48px buttons and the title fit even on a short
+   landscape phone (568x320), where the board is only about 72px tall. */
+.invite > div {
+  inset: 5% 5% 5% 31%;
+}
+.invite > div.roomy {
+  inset: 10% 8% 14% 31%;
+}
+/* A long topic line shows at most two lines here (the full words stay for screen readers and
+   on the topic page), so it cannot push the buttons off the board on a 320px-wide phone. */
+.invite > div > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* One line for the title, cut with an ellipsis rather than spilling off the board. */
+.invite strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.choices {
+  display: flex;
+  gap: 4%;
+  flex: none;
+  min-height: 48px;
+  margin: 0;
+}
+.choices > a {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  font-size: 0.89em;
+  text-align: center;
+  line-height: 1.05;
+}
+.go {
+  flex-grow: 1.4;
+  color: #062c29;
+}
+.go span {
+  position: relative;
+}
+.other {
+  border: 2px solid #ffda83;
+  border-radius: 999px;
+  color: #fff7e6;
+  font-weight: 700;
+}
+.invite:hover {
+  filter: none;
+  box-shadow: none;
+}
+.choices > a:hover,
+.choices > a:focus-visible {
+  filter: brightness(1.06);
+  outline: 2px solid #ffd481;
+  outline-offset: 1px;
+  border-radius: 16px;
+}
 .tile > a,
 .tile > button {
   display: flex;

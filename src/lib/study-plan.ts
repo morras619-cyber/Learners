@@ -6,7 +6,8 @@
  *   (PLAN_DAYS) to the day before it.
  * - Study days: the child's usual study weekdays, minus days with sport or other events (unless
  *   the parent says those days are fine), minus days the parent skipped, plus extra days the
- *   parent added. Never on a test's own day.
+ *   parent added. Never on a test's own day, nor in a school holiday (LE5.18) unless the parent
+ *   added that day.
  * - Each test has a review day: all its topics, with the practice test (the "dress rehearsal",
  *   Stage 31d), two days before the test where possible (Stage 47), else its last study day.
  *   On the test's own day only an optional short warm-up.
@@ -16,6 +17,11 @@
  *   existing cautious rule: several answers over at least two sessions) gets 3 shares, a topic
  *   not practised yet or still in progress 2, a topic shown as strong 1 (a short refresher).
  *   Topics practised least recently come first.
+ * - A topic the Educational Brain holds is left out until it is let go (`held`): the plan never
+ *   sends a child to work the Brain says must wait. The planner of #38 asks the same Brain.
+ * - Missed days (LE5.13): the plan is always worked out from today, with what is left. A missed
+ *   session is never carried over, added to another day or counted; a day still has one session
+ *   of the same length.
  * - A topic with no practice questions in the app yet is still planned, marked "revise from
  *   your school book".
  */
@@ -45,6 +51,14 @@ export type PlanTopic = {
    * changes what the topic is called.
    */
   checkLow?: boolean;
+  /**
+   * The Educational Brain holds this topic now (it rests after a grown-up was asked to help), so
+   * no session, review or warm-up includes it (planner decision 1, #38; LE5 section 4). It stays
+   * on the test and comes back by itself when the Brain lets it go.
+   */
+  held?: boolean;
+  /** `evidence` is the Educational Brain's own reading of the topic (Grade 6 fractions). */
+  brain?: boolean;
 };
 export type PlanTest = {
   eventId: string;
@@ -61,6 +75,8 @@ export type PlanInput = {
   availability: Availability;
   /** Days with sport, school events or "other" on the calendar. */
   busyDays: Set<string>;
+  /** School and public holidays (verified dates only): no study is asked for on them. */
+  holidays?: Set<string>;
   skipped: Set<string>;
   extra: Set<string>;
 };
@@ -86,6 +102,7 @@ const byNeed = (a: PlanTopic, b: PlanTopic) =>
 export function makePlan(input: PlanInput): PlanDay[] {
   const { today, availability } = input;
   const tests = input.tests
+    .map((t) => ({ ...t, topics: t.topics.filter((x) => !x.held) }))
     .filter((t) => t.topics.length > 0 && t.day >= today)
     .sort((a, b) => a.day.localeCompare(b.day) || a.eventId.localeCompare(b.eventId));
   if (tests.length === 0) return [];
@@ -101,6 +118,7 @@ export function makePlan(input: PlanInput): PlanDay[] {
   for (let d = today; d < last; d = addDays(d, 1)) {
     if (testDays.has(d) || input.skipped.has(d)) continue;
     const usual =
+      !input.holidays?.has(d) &&
       availability.weekdays.includes(weekdayOf(d)) &&
       !(availability.busyDaysOff && input.busyDays.has(d));
     if (usual || input.extra.has(d)) free.push(d);

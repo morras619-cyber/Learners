@@ -7,7 +7,7 @@
  * - At the parent's chosen time (default 17:30): calendar reminders (the days the parent chose),
  *   "Ready for Friday?" two days before a test, and "Help tonight" on study days.
  * Children's phones (only when the parent switched it on for that phone): at most one
- * "Time for today's adventure!" a day, at the phone's time (14:00-18:30, never after 19:00),
+ * reminder a day (src/i18n/reminder.ts), at the phone's time (14:00-18:30, never after 19:00),
  * only on a study day. Never a score, never "you missed", never a streak.
  *
  * Lock screens show no nickname and nothing the family typed (no event titles): subject names,
@@ -18,9 +18,11 @@ import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
 import { upcomingReady } from "@/exams/ready";
 import { dayName } from "@/exams/readiness";
+import { reminderWords } from "@/i18n/reminder";
 import { addDays, familyCalendar, todayInSA, weekdayOf } from "@/lib/calendar";
 import { hasCurrentConsent } from "@/lib/consent";
 import { DEFAULT_SETTINGS } from "@/lib/push";
+import { activeDayKind, isHoliday, type DayKindOf } from "@/lib/day-kind";
 import { availabilityFor, planFor } from "@/lib/study";
 
 export const QUIET = { from: "20:00", until: "07:00" } as const;
@@ -66,12 +68,17 @@ type Due = {
   payload: Payload;
 };
 
+/** `dayKindOf`: holidays are not switched on yet (src/lib/day-kind.ts); tests pass them. */
+type NotifyOpts = {
+  allowDraftContent: boolean;
+  /** The intelligent homepage has no "today's adventure": the child's reminder says so truly. */
+  intelligentHome?: boolean;
+  now?: Date;
+  dayKindOf?: DayKindOf;
+};
+
 /** What each parent should get now. */
-async function dueForParents(
-  db: Db,
-  now: Date,
-  opts: { allowDraftContent: boolean },
-): Promise<Due[]> {
+async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]> {
   const time = timeInSA(now);
   if (isQuiet(time)) return [];
   const today = todayInSA(now);
@@ -166,13 +173,7 @@ async function dueForParents(
 }
 
 /** The tests with a study session planned today, for the parent's children. */
-async function studyToday(
-  db: Db,
-  parentId: string,
-  today: string,
-  opts: { allowDraftContent: boolean },
-  now: Date,
-) {
+async function studyToday(db: Db, parentId: string, today: string, opts: NotifyOpts, now: Date) {
   const children = await db.learnerProfile.findMany({
     where: { guardianLinks: { some: { userId: parentId } } },
   });
@@ -187,11 +188,7 @@ async function studyToday(
 }
 
 /** What children's phones should get now. */
-async function dueForChildPhones(
-  db: Db,
-  now: Date,
-  opts: { allowDraftContent: boolean },
-): Promise<Due[]> {
+async function dueForChildPhones(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]> {
   const time = timeInSA(now);
   if (isQuiet(time) || time >= CHILD_LATEST) return [];
   const today = todayInSA(now);
@@ -222,7 +219,12 @@ async function dueForChildPhones(
       });
       const plan = await planFor(db, c, { ...opts, forParent: false, now });
       const planned = plan.plan.some((x) => x.day === today && x.kind !== "test_day");
-      if (planned || (availability.weekdays.includes(weekdayOf(today)) && skipped === 0)) {
+      // Never a reminder in a school holiday, unless a study day is planned (LE5.18).
+      const holiday = isHoliday((opts.dayKindOf ?? activeDayKind)(today));
+      if (
+        planned ||
+        (!holiday && availability.weekdays.includes(weekdayOf(today)) && skipped === 0)
+      ) {
         study = true;
         break;
       }
@@ -233,9 +235,11 @@ async function dueForChildPhones(
       owner: { familyDeviceId: d.id },
       kind: "child_adventure",
       ref: today,
-      payload: af
-        ? { title: "Wraggies Kids", body: "Tyd vir vandag se avontuur!", url: "/kids" }
-        : { title: "Wraggies Kids", body: "Time for today's adventure!", url: "/kids" },
+      payload: {
+        title: "Wraggies Kids",
+        body: reminderWords(af ? "af" : "en", opts.intelligentHome ?? false),
+        url: "/kids",
+      },
     });
   }
   return out;
@@ -245,11 +249,7 @@ async function dueForChildPhones(
  * Work out what is due, record it (so it is never sent twice) and send it to every phone of its
  * owner. Addresses that no longer work are forgotten. Returns what happened, for the log.
  */
-export async function runNotifications(
-  db: Db,
-  send: Sender,
-  opts: { allowDraftContent: boolean; now?: Date },
-) {
+export async function runNotifications(db: Db, send: Sender, opts: NotifyOpts) {
   const now = opts.now ?? new Date();
   await db.notificationSent.deleteMany({
     where: { sentAt: { lt: new Date(now.getTime() - KEEP_SENT_DAYS * 86_400_000) } },

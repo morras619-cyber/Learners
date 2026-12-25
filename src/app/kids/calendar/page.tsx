@@ -1,25 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getDb } from "@/db/client";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { displayTitle } from "@/components/kids/title";
+import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
+import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import sk from "@/components/sketch/sketch.module.css";
 import { messagesFor } from "@/i18n";
-import { htmlLang } from "@/i18n/languages";
-import { addDays, childCalendar, formatDay, mondayOf, todayInSA } from "@/lib/calendar";
+import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
+import { htmlLang, toLanguage } from "@/i18n/languages";
+import {
+  addDays,
+  childCalendar,
+  formatDay,
+  mondayOf,
+  weekToShow,
+  WEEKS_AHEAD,
+  todayInSA,
+} from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
+import { deviceMayNotify } from "@/lib/push";
+import { todaysSession } from "@/lib/study";
+import { studyOffers, testOffer } from "@/lib/test-offers";
 import { getConfig } from "@/lib/config";
-import { canPracticeTest, checkOffer } from "@/exams/practice-test";
+import { activeDayKind, isHoliday } from "@/lib/day-kind";
+import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
+import { StudySession } from "../study/StudySession";
 import { EventCard, whenWords } from "./EventCard";
 
 export const metadata: Metadata = { title: "My calendar - Wraggies" };
 
-/** How many weeks ahead the child can page. */
-const WEEKS_AHEAD = 8;
-
 async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const m = messagesFor(learner.language);
   const c = m.calendar;
   const db = getDb();
@@ -27,11 +43,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const thisMonday = mondayOf(today);
   // The week to show: this week, or a Monday up to 8 weeks ahead (or the week before).
   const { week } = await searchParams;
-  const asked = week && /^\d{4}-\d{2}-\d{2}$/.test(week) ? mondayOf(week) : thisMonday;
-  const monday =
-    asked < addDays(thisMonday, -7) || asked > addDays(thisMonday, WEEKS_AHEAD * 7)
-      ? thisMonday
-      : asked;
+  const monday = weekToShow(week, today);
   const sunday = addDays(monday, 6);
   // Subject names in the child's language. Only the child's own events.
   const { subjects } = await subjectsForGrade(
@@ -52,42 +64,83 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
     ),
   ];
   const allowDraft = getConfig().allowDraftContent;
-  const testable = new Set(
-    (
-      await Promise.all(
-        testIds.map(async (id) =>
-          (await canPracticeTest(db, learner, id, allowDraft)) ? id : null,
-        ),
-      )
-    ).filter((x): x is string => x !== null),
-  );
-  // Stage 47: the "Where are we?" check, for tests added in good time.
-  const checks = new Map(
+  // A practice test and the Stage 47 "Where are we?" check, by the shared rules (Brain holds
+  // included, planner decision 1).
+  const offers = new Map(
     await Promise.all(
-      [...testable].map(
+      testIds.map(
         async (id) =>
-          [id, await checkOffer(db, learner, id, { allowDraftContent: allowDraft })] as const,
+          [id, await testOffer(db, learner, id, { allowDraftContent: allowDraft })] as const,
       ),
     ),
   );
   const lang = learner.language === "af" ? "af" : "en";
   const back = monday === thisMonday ? "/kids/calendar" : `/kids/calendar?week=${monday}`;
+  // The Sketchbook look with the intelligent homepage switch (founder, 24 December 2026). The
+  // same events and actions; recorded school dates are paper cards, suggested study a taped
+  // note or a dashed line, so the two stay distinct (LE5 section 2). LE2.04 / LE5.02 (Q7-b):
+  // the whole study plan is here: today's session with every choice it offers, and the coming
+  // study days beside the school dates.
+  const sketch = getConfig().intelligentHome;
+  const cp = calendarPlanMessagesFor(learner.language);
+  const study = sketch ? await todaysSession(db, learner, { allowDraftContent: allowDraft }) : null;
+  const session = study?.session ?? null;
+  const sessionOffers =
+    study && monday === thisMonday
+      ? await studyOffers(db, learner, session, { allowDraftContent: allowDraft })
+      : null;
+  // Later study days only: a day that has gone by is never shown as missed or still to do.
+  const suggested = (study?.plan ?? []).filter((d) => d.day > today && d.kind !== "test_day");
+  // LE5.20: the only place a child can say yes to the reminder the parent switched on for this
+  // phone (it was on the old home page). Gone once the phone has said yes.
+  const pushKey = sketch ? getConfig().push?.publicKey : undefined;
+  const mayNotify = pushKey ? await deviceMayNotify(db, deviceId) : null;
+  const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
+  const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
+  const quiet = sketch ? sk.other : BTN_QUIET;
+  const frame = (children: ReactNode) =>
+    sketch ? <SketchPage>{children}</SketchPage> : <KidsPage>{children}</KidsPage>;
 
-  return (
+  return frame(
     <div lang={htmlLang(learner.language)} className="contents">
-      <TopBar back={<BackButton href="/kids/home" label={m.kids.back} />}>
-        <h1 className="flex-1 text-left text-3xl leading-tight font-black text-[#1b2540]">
-          {c.title}
-        </h1>
-      </TopBar>
+      {sketch ? (
+        <>
+          <div className={sk.top}>
+            <SketchBack href="/kids/home" label={m.kids.back} />
+          </div>
+          <h1 className={sk.title}>{c.title}</h1>
+        </>
+      ) : (
+        <TopBar back={<BackButton href="/kids/home" label={m.kids.back} />}>
+          <h1 className="flex-1 text-left text-3xl leading-tight font-black text-[#1b2540]">
+            {c.title}
+          </h1>
+        </TopBar>
+      )}
+
+      {study?.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+      {study && sessionOffers && (session || suggested.length > 0) && (
+        <section
+          id="study"
+          className="flex w-full flex-col gap-3 text-left"
+          aria-labelledby="todays-study"
+          data-testid="calendar-study"
+        >
+          <h2 id="todays-study" className={h2}>
+            {heading(m.study.title)}
+          </h2>
+          <StudySession data={study} offers={sessionOffers} m={m} sketch />
+          <p className={sk.free}>{cp.missedDay}</p>
+        </section>
+      )}
 
       {monday === thisMonday && (
         <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="coming-up">
-          <h2 id="coming-up" className="text-xl font-extrabold text-[#1b2540]">
-            {c.comingUp}
+          <h2 id="coming-up" className={h2}>
+            {heading(c.comingUp)}
           </h2>
           {soon.length === 0 ? (
-            <p className="text-xl font-semibold text-zinc-600">{c.nothing}</p>
+            <p className={sketch ? sk.free : "text-xl font-semibold text-zinc-600"}>{c.nothing}</p>
           ) : (
             <ul className="flex flex-col gap-3">
               {soon.slice(0, 6).map((e) => (
@@ -98,8 +151,9 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                     subjectName={subjectName(e.subject?.code)}
                     when={whenWords(e.day, today, c)}
                     back={back}
-                    canTest={testable.has(e.id) && e.day >= today}
-                    check={checks.get(e.id) ?? null}
+                    canTest={!!offers.get(e.id)?.canTest && e.day >= today}
+                    check={offers.get(e.id)?.check ?? null}
+                    sketch={sketch}
                   />
                 </li>
               ))}
@@ -109,22 +163,45 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       )}
 
       <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
-        <h2 id="week" className="text-xl font-extrabold text-[#1b2540]">
-          {monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang))}
+        <h2 id="week" className={h2}>
+          {heading(monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)))}
         </h2>
         <ol className="flex flex-col gap-3">
           {Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => {
             const onDay = days.filter((e) => e.day === day);
+            const plannedHere = suggested.filter((d) => d.day === day);
             return (
               <li key={day} className="flex flex-col gap-2">
                 <h3
-                  className={`text-lg font-extrabold ${day === today ? "text-brand-teal" : "text-zinc-600"}`}
+                  className={
+                    sketch
+                      ? sk.dayHead
+                      : `text-lg font-extrabold ${day === today ? "text-brand-teal" : "text-zinc-600"}`
+                  }
+                  data-today={sketch && day === today ? "" : undefined}
                 >
                   {day === today ? `${c.today} · ` : ""}
                   {formatDay(day, lang)}
                 </h3>
-                {onDay.length === 0 ? (
-                  <p className="text-base font-semibold text-zinc-500">{c.free}</p>
+                {sketch && isHoliday(activeDayKind(day)) && (
+                  <p className={sk.free} data-testid="holiday">
+                    {cp.holiday}
+                  </p>
+                )}
+                {plannedHere.map((d) => (
+                  <p key={d.test.eventId} className={sk.suggested} data-testid="suggested-study">
+                    <span>
+                      {cp.suggested} · {d.test.subject.name}
+                    </span>
+                    {d.kind === "review"
+                      ? cp.goOver
+                      : d.topics.map((x) => displayTitle(x.title)).join(" · ")}
+                  </p>
+                ))}
+                {onDay.length === 0 && plannedHere.length > 0 ? null : onDay.length === 0 ? (
+                  <p className={sketch ? sk.free : "text-base font-semibold text-zinc-500"}>
+                    {c.free}
+                  </p>
                 ) : (
                   onDay.map((e) => (
                     <EventCard
@@ -133,8 +210,9 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                       m={m}
                       subjectName={subjectName(e.subject?.code)}
                       back={back}
-                      canTest={testable.has(e.id) && e.day >= today}
-                      check={checks.get(e.id) ?? null}
+                      canTest={!!offers.get(e.id)?.canTest && e.day >= today}
+                      check={offers.get(e.id)?.check ?? null}
+                      sketch={sketch}
                     />
                   ))
                 )}
@@ -144,29 +222,47 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         </ol>
         <nav className="grid w-full grid-cols-2 gap-3">
           {monday > addDays(thisMonday, -7) ? (
-            <Link href={`/kids/calendar?week=${addDays(monday, -7)}`} className={BTN_QUIET}>
+            <Link href={`/kids/calendar?week=${addDays(monday, -7)}`} className={quiet}>
               {c.prevWeek}
             </Link>
           ) : (
             <span />
           )}
           {monday < addDays(thisMonday, WEEKS_AHEAD * 7) && (
-            <Link href={`/kids/calendar?week=${addDays(monday, 7)}`} className={BTN_QUIET}>
+            <Link href={`/kids/calendar?week=${addDays(monday, 7)}`} className={quiet}>
               {c.nextWeek}
             </Link>
           )}
         </nav>
       </section>
-    </div>
+
+      {pushKey && mayNotify && !mayNotify.subscribed && (
+        <section
+          className={`${sk.card} flex w-full flex-col gap-3 text-left`}
+          aria-labelledby="reminder"
+          data-testid="calendar-reminder"
+        >
+          <h2 id="reminder" className="text-xl font-bold">
+            {m.kids.notify.title}
+          </h2>
+          <PushButton
+            publicKey={pushKey}
+            save={addDevicePhoneAction}
+            className={sk.go}
+            labels={{ ...m.kids.notify, turnOn: m.kids.notify.allow }}
+          />
+        </section>
+      )}
+    </div>,
   );
 }
 
 export default function KidsCalendarPage({ searchParams }: PageProps<"/kids/calendar">) {
+  // The frame (the Sketchbook look or the old one) is chosen per request, inside the streamed
+  // part, so the prebuilt page shell never depends on the switch.
   return (
-    <KidsPage>
-      <Suspense fallback={<p className="text-xl">...</p>}>
-        <ChildCalendar searchParams={searchParams as Promise<{ week?: string }>} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+      <ChildCalendar searchParams={searchParams as Promise<{ week?: string }>} />
+    </Suspense>
   );
 }

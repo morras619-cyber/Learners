@@ -882,5 +882,52 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
       const bundledIds = strings([...CHECKED_FILES].map((f) => json<unknown>(f)));
       for (const id of originals) expect(bundledIds.has(id), id).toBe(false);
     }, 180_000);
+
+    // A-SAF-3 (CAR1 RDG-03): every held question, whatever its subject (the Afrikaans FAL Grade 7
+    // reading questions R0 found defective), is never served with drafts off: not in the practice
+    // pool of its topic (web practice, quick, memory and practice tests read it), and not through
+    // the phone's own start and view routes.
+    it("every held question is left out of its topic's pool and the phone's rounds, drafts off", async () => {
+      const heldKeys = holdList()
+        .holds.filter((h) => h.kind === "question")
+        .flatMap((h) => [h.key, ...(h.replacedBy ? [h.replacedBy] : [])]);
+      for (const k of ["AFRFAL-G7-T1-02-01-Q6", "AFRFAL-G7-T3-02-01-Q7", "AFRFAL-G7-T3-02-02-Q8"])
+        expect(heldKeys).toContain(k);
+      const rows = await rowsFor(heldKeys);
+      expect(rows.size).toBe(heldKeys.length);
+      state.allowDraft = false;
+      const heldPrompts = new Set<string>();
+      for (const row of rows.values()) {
+        expect(row.status, row.authoredKey!).toBe("draft");
+        const c = row.content as { en?: { prompt?: string }; af?: { prompt?: string } };
+        for (const t of [c.en?.prompt, c.af?.prompt]) if (t) heldPrompts.add(t);
+        const learner = {
+          id: "00000000-0000-4000-8000-000000000000",
+          gradeNumber: row.objective.topic.grade.number,
+        };
+        const pool = await questionsForTopics(db, learner, [row.objective.topicId], false);
+        expect(pool.length, row.authoredKey!).toBeGreaterThan(0);
+        expect(pool.map((q) => q.authoredKey)).not.toContain(row.authoredKey);
+      }
+      for (const row of rows.values()) {
+        const kid = await phoneChild(row.objective.topic.grade.number, "af");
+        for (let round = 0; round < 3; round++) {
+          const start = await phoneStart(post(kid.token, { topicId: row.objective.topicId }));
+          expect([200, 201]).toContain(start.status);
+          const { sessionId } = await start.json();
+          for (let i = 0; i < 12; i++) {
+            const v = await (await phoneView(get(kid.token), params(sessionId))).json();
+            if (!v.current) break;
+            expect(typeof v.current.prompt).toBe("string");
+            expect(heldPrompts.has(v.current.prompt), v.current.prompt).toBe(false);
+            const right = await scriptedAnswer(db, sessionId, v.index, true);
+            await phoneAnswer(
+              post(kid.token, { index: v.index, answer: right }),
+              params(sessionId),
+            );
+          }
+        }
+      }
+    }, 180_000);
   });
 });

@@ -20,12 +20,14 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { learnerOptions, topicFilter } from "@/curriculum/browse";
+import { learnerOptions, namesForParent, topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { dateToDay, daysBetween, todayInSA } from "@/lib/calendar";
+import { heldObjectives } from "@/learning/planner/held-objectives";
+import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { shuffle, type Rng } from "@/practice/numbers";
 import { TOP_LEVEL } from "@/practice/levels";
@@ -54,6 +56,7 @@ import {
   type WrittenView,
 } from "@/questions/written";
 import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
+import { repeatedInTests } from "./own-work";
 
 export const TEST_LENGTH = 20;
 /**
@@ -108,6 +111,13 @@ type Plan = {
   missingTopicIds: string[];
 };
 const readPlan = (json: Prisma.JsonValue) => json as unknown as Plan;
+/** The topics a test is about, those with no questions in the app yet included. */
+const topicIdsOf = (plan: Plan) => [
+  ...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds]),
+];
+
+/** The same, from a stored plan. */
+export const topicsOfPlan = (plan: Prisma.JsonValue) => topicIdsOf(readPlan(plan));
 
 // ─── Choosing the blueprint and sharing the questions ───
 
@@ -247,6 +257,20 @@ export function writtenItem(key: string, content: unknown, language: Language): 
 
 // ─── Starting a test ───
 
+type StartOpts = {
+  allowDraftContent: boolean;
+  rng?: Rng;
+  now?: Date;
+  kind?: "full" | "check";
+};
+/** What a practice test is about: a recorded test, or (Exam Centre, LE4.12) the child's choice. */
+type Scope = {
+  eventId: string | null;
+  kind: "test" | "exam";
+  subject: { id: string; code: string };
+  topicIds: string[];
+};
+
 /**
  * Start a practice test for a test or exam on the child's own calendar. Returns its id, or null
  * when there is nothing to ask (no ticked topic has questions in the app yet).
@@ -255,11 +279,9 @@ export async function startPracticeTest(
   db: Db,
   learner: Learner,
   eventId: string,
-  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date; kind?: "full" | "check" },
+  opts: StartOpts,
 ) {
   if (!z.uuid().safeParse(eventId).success) return null;
-  const rng = opts.rng ?? Math.random;
-  const isCheck = opts.kind === "check";
   const event = await db.calendarEvent.findFirst({
     // Only the child's own tests and exams.
     where: { id: eventId, learnerProfileId: learner.id, kind: { in: ["test", "exam"] } },
@@ -271,9 +293,91 @@ export async function startPracticeTest(
     },
   });
   if (!event?.subject) return null;
+  return buildTest(
+    db,
+    learner,
+    {
+      eventId: event.id,
+      kind: event.kind as "test" | "exam",
+      subject: event.subject,
+      topicIds: event.topics.map((t) => t.topicId),
+    },
+    opts,
+  );
+}
+
+const ChosenTest = z.object({
+  subjectCode: z.string().min(1).max(20),
+  topicIds: z.array(z.uuid()).min(1).max(60),
+});
+
+/**
+ * Exam Centre (LE4.12, #67 Q6-a): a practice test on a subject and topics the child chose, with
+ * no calendar event. The same questions, clock and marking as any practice test. Only topics of
+ * that subject this child may see: anything else is refused, never quietly left out. Grades 4 to
+ * 7 only (the school-test patterns start there); younger children practise the topic instead.
+ */
+export async function startChosenTest(
+  db: Db,
+  learner: Learner,
+  input: { subjectCode: string; topicIds: string[] },
+  opts: Omit<StartOpts, "kind">,
+) {
+  const v = ChosenTest.safeParse(input);
+  if (!v.success || learner.gradeNumber < WRITTEN_MIN_GRADE) return null;
+  const topicIds = [...new Set(v.data.topicIds)];
+  const subject = await db.subject.findUnique({
+    where: { code: v.data.subjectCode },
+    select: { id: true, code: true },
+  });
+  if (!subject) return null;
+  const visible = await db.topic.count({
+    where: {
+      id: { in: topicIds },
+      subjectId: subject.id,
+      ...topicFilter(learnerOptions(learner, opts.allowDraftContent)),
+    },
+  });
+  if (visible !== topicIds.length) return null;
+  return buildTest(db, learner, { eventId: null, kind: "test", subject, topicIds }, opts);
+}
+
+/**
+ * Question-bank questions this child already met, in a practice test or in practice. With the
+ * intelligent homepage switch a new test asks the others first (LE4 retakes), so trying again
+ * shows what the child can do and not what they remember. It changes only which questions are
+ * picked: never how many, their level or their marking. Sums made by code are new every time.
+ */
+async function metQuestions(db: Db, learnerId: string, questionIds: string[]) {
+  const where = { questionId: { in: questionIds } };
+  const [inTest, inPractice, afterHelp] = await Promise.all([
+    db.practiceTestAnswer.findMany({
+      where: { ...where, practiceTest: { learnerProfileId: learnerId } },
+      select: { questionId: true },
+      distinct: ["questionId"],
+    }),
+    db.attempt.findMany({
+      where: { ...where, learnerProfileId: learnerId },
+      select: { questionId: true },
+      distinct: ["questionId"],
+    }),
+    // The second question after help (Stage 49a) was shown to the child too.
+    db.helpTry.findMany({
+      where: { ...where, learnerProfileId: learnerId },
+      select: { questionId: true },
+      distinct: ["questionId"],
+    }),
+  ]);
+  return new Set([...inTest, ...inPractice, ...afterHelp].map((r) => r.questionId));
+}
+
+/** Choose the questions and store the test. */
+async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts) {
+  const rng = opts.rng ?? Math.random;
+  const isCheck = opts.kind === "check";
   const options = learnerOptions(learner, opts.allowDraftContent);
   const topics = await db.topic.findMany({
-    where: { id: { in: event.topics.map((t) => t.topicId) }, ...topicFilter(options) },
+    where: { id: { in: scope.topicIds }, ...topicFilter(options) },
     select: { id: true, title: true, status: true, term: { select: { number: true } } },
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
   });
@@ -292,8 +396,19 @@ export async function startPracticeTest(
         topics.map((t) => t.id),
         opts.allowDraftContent,
       );
+  // Question 363: nothing on a skill that waits for an earlier idea, or was stopped for today. The
+  // short "Where are we?" check stays as approved (Stage 47).
+  const held = isCheck
+    ? new Set<string>()
+    : await heldObjectives(
+        db,
+        learner,
+        topics.map((t) => t.id),
+        opts.now,
+      );
   // Practice-only questions ("not examinable" in the plan) never go into a test.
-  const questions = [...tapQuestions, ...written].filter((q) => inTests(q.content));
+  const all = [...tapQuestions, ...written].filter((q) => inTests(q.content));
+  const questions = all.filter((q) => !held.has(q.objectiveId));
   if (questions.length === 0) return null;
 
   const byTopic = new Map<string, typeof questions>();
@@ -305,12 +420,24 @@ export async function startPracticeTest(
   const term = terms.sort(
     (a, b) => terms.filter((x) => x === b).length - terms.filter((x) => x === a).length,
   )[0];
-  const kind = event.kind as "test" | "exam";
-  // The check is spread evenly over the topics, not shaped like the school test.
-  const blueprint = isCheck
-    ? null
-    : chooseBlueprint(event.subject.code, learner.gradeNumber, kind, term);
-  const isMaths = event.subject.code === "MATH";
+  // The check is spread evenly over the topics, not shaped like the school test. The patterns are
+  // drafts (blueprints.json), so a test the child chose follows one only where drafts may show.
+  const blueprint =
+    isCheck || (scope.eventId === null && !opts.allowDraftContent)
+      ? null
+      : chooseBlueprint(scope.subject.code, learner.gradeNumber, scope.kind, term);
+  const isMaths = scope.subject.code === "MATH";
+  const met =
+    !isCheck && getConfig().intelligentHome
+      ? await metQuestions(
+          db,
+          learner.id,
+          questions.filter((q) => q.source === "authored").map((q) => q.id),
+        )
+      : new Set<string | null>();
+  /** Questions this child has not met yet first; otherwise the order stays as shuffled. */
+  const newFirst = <T extends { id: string }>(list: T[]) =>
+    [...list].sort((a, b) => Number(met.has(a.id)) - Number(met.has(b.id)));
 
   // Hand-written questions are asked once each, so a topic with few of them gets fewer.
   const capacity = (id: string) => {
@@ -361,9 +488,11 @@ export async function startPracticeTest(
     const want = counts.get(t.id)!;
     const isWritten = (q: (typeof pool)[number]) => WRITTEN_DB_TYPES.includes(q.type as never);
     const tapPool = pool.filter((q) => !isWritten(q));
-    const writtenPool = shuffle(
-      rng,
-      pool.filter((q) => isWritten(q)),
+    const writtenPool = newFirst(
+      shuffle(
+        rng,
+        pool.filter((q) => isWritten(q)),
+      ),
     );
     // School tests are mostly written answers: about half of a topic's questions are written
     // where it has both (all of them where it has only written questions).
@@ -385,7 +514,7 @@ export async function startPracticeTest(
     const tapWanted = Math.min(want - pickedWritten.length, tapCapacity);
     let picked: typeof pool = [];
     while (tapPool.length && picked.length < tapWanted) {
-      for (const q of shuffle(rng, tapPool)) {
+      for (const q of newFirst(shuffle(rng, tapPool))) {
         if (picked.length === tapWanted) break;
         if (q.source === "authored" && picked.includes(q)) continue;
         picked.push(q);
@@ -428,18 +557,23 @@ export async function startPracticeTest(
   const plan: Plan = {
     items,
     showsDraft:
+      (scope.eventId === null && blueprint !== null) ||
       topics.some((t) => t.status !== "approved") ||
       questions.some((q) => q.status !== "approved" || q.objective.status !== "approved"),
     language,
     blueprint: blueprint && { id: blueprint.id, title: blueprint.title },
     onPaper,
-    missingTopicIds: topics.filter((t) => !byTopic.has(t.id)).map((t) => t.id),
+    // Only topics the app has no questions for: one left out because it is held is not "missing"
+    // (the parent reads "no questions in the app yet", the child "use your school book").
+    missingTopicIds: topics
+      .filter((t) => !all.some((q) => q.objective.topicId === t.id))
+      .map((t) => t.id),
   };
   const test = await db.practiceTest.create({
     data: {
       learnerProfileId: learner.id,
-      calendarEventId: event.id,
-      subjectId: event.subject.id,
+      calendarEventId: scope.eventId,
+      subjectId: scope.subject.id,
       blueprintId: blueprint?.id ?? null,
       minutes: suggestedMinutes(items.length, blueprint),
       kind: isCheck ? "check" : "full",
@@ -466,6 +600,56 @@ async function ownTest(db: Db, learnerId: string, testId: string) {
   });
 }
 
+/** The subject and topics of the child's own test, to try another one (null: not their own). */
+export async function testScope(db: Db, learnerId: string, testId: string) {
+  const t = await ownTest(db, learnerId, testId);
+  return t && { subjectCode: t.subject.code, topicIds: topicIdsOf(readPlan(t.plan)) };
+}
+
+/**
+ * The child's own practice tests for the Exam Centre: those to carry on with (started in the last
+ * two weeks) and the latest finished ones. No marks: a list never compares or judges.
+ */
+export async function childPracticeTests(db: Db, learnerId: string, now = new Date()) {
+  const rows = await db.practiceTest.findMany({
+    where: { learnerProfileId: learnerId, kind: "full" },
+    orderBy: { startedAt: "desc" },
+    take: 20,
+    select: {
+      id: true,
+      startedAt: true,
+      completedAt: true,
+      plan: true,
+      subject: { select: { code: true } },
+      calendarEvent: { select: { title: true } },
+      _count: { select: { answers: true } },
+    },
+  });
+  const twoWeeksAgo = now.getTime() - 14 * 86_400_000;
+  const list = rows.map((t) => ({
+    id: t.id,
+    subjectCode: t.subject.code,
+    title: t.calendarEvent?.title ?? null,
+    day: todayInSA(t.completedAt ?? t.startedAt),
+    answered: t._count.answers,
+    total: readPlan(t.plan).items.length,
+    topicIds: topicIdsOf(readPlan(t.plan)),
+    /** The skills it would still ask. */
+    leftObjectiveIds: readPlan(t.plan)
+      .items.slice(t._count.answers)
+      .map((i) => i.objectiveId),
+    startedAt: t.startedAt,
+    completed: t.completedAt !== null,
+  }));
+  return {
+    // Only one that was really started: an opened and left test is not work to finish.
+    carryOn: list
+      .filter((t) => !t.completed && t.answered > 0 && t.startedAt.getTime() >= twoWeeksAgo)
+      .slice(0, 3),
+    done: list.filter((t) => t.completed).slice(0, 5),
+  };
+}
+
 /** What the test screen shows. Never includes an answer. */
 export async function testView(db: Db, learnerId: string, testId: string) {
   const t = await ownTest(db, learnerId, testId);
@@ -482,6 +666,8 @@ export async function testView(db: Db, learnerId: string, testId: string) {
     index,
     completed: !!t.completedAt,
     kind: t.kind,
+    /** False for a test the child chose in the Exam Centre (no calendar event). */
+    onCalendar: t.calendarEventId !== null,
     minutes: t.minutes,
     startedAt: t.startedAt,
     showsDraft: plan.showsDraft,
@@ -778,6 +964,9 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     waitingCount: t.waitingCount,
     previous,
     eventId: t.calendarEventId,
+    topicIds: topicIdsOf(readPlan(t.plan)),
+    /** Chosen topics the app had no questions on (LE4.23). */
+    missingTopicIds: readPlan(t.plan).missingTopicIds,
     xpEarned: t.xpEntries.reduce((s, x) => s + x.amount, 0),
     showsDraft: readPlan(t.plan).showsDraft,
     onPaper: readPlan(t.plan).onPaper.map((x) => x[readPlan(t.plan).language]),
@@ -788,7 +977,12 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
 // ─── For the parent ───
 
 /** A child's practice tests, newest first. */
-export async function practiceTestsForParent(db: Db, parentId: string, childId: string) {
+export async function practiceTestsForParent(
+  db: Db,
+  parentId: string,
+  childId: string,
+  language: Language = "en",
+) {
   const child = await getChild(db, parentId, childId);
   const tests = await db.practiceTest.findMany({
     where: { learnerProfileId: child.id },
@@ -805,13 +999,18 @@ export async function practiceTestsForParent(db: Db, parentId: string, childId: 
       minutes: true,
       kind: true,
       plan: true,
-      subject: { select: { name: true } },
+      subject: { select: { code: true, name: true } },
       calendarEvent: { select: { title: true } },
     },
   });
+  const names = await namesForParent(db, [], { language, allowDraftContent: false });
   return {
     child,
-    tests: tests.map(({ plan, ...t }) => ({ ...t, total: readPlan(plan).items.length })),
+    tests: tests.map(({ plan, ...t }) => ({
+      ...t,
+      subject: { name: names.subjects.get(t.subject.code) ?? t.subject.name },
+      total: readPlan(plan).items.length,
+    })),
   };
 }
 
@@ -824,13 +1023,16 @@ export async function practiceTestReport(
   parentId: string,
   childId: string,
   testId: string,
+  /** The parent's language, not the child's. */
+  opts: { language?: Language; allowDraftContent: boolean } = { allowDraftContent: false },
 ) {
+  const language = opts.language ?? "en";
   const child = await getChild(db, parentId, childId);
   if (!z.uuid().safeParse(testId).success) return null;
   const t = await db.practiceTest.findFirst({
     where: { id: testId, learnerProfileId: child.id },
     include: {
-      subject: { select: { name: true } },
+      subject: { select: { code: true, name: true } },
       calendarEvent: { select: { id: true, title: true, date: true } },
     },
   });
@@ -838,13 +1040,14 @@ export async function practiceTestReport(
   const plan = readPlan(t.plan);
   const answers = await answersOf(db, t.id);
   const topicIds = [...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds])];
+  const names = await namesForParent(db, topicIds, opts);
   const titles = new Map(
     (
       await db.topic.findMany({
         where: { id: { in: topicIds } },
         select: { id: true, title: true },
       })
-    ).map((x) => [x.id, x.title]),
+    ).map((x) => [x.id, names.topics.get(x.id) ?? x.title]),
   );
   const perTopic = [...new Set(plan.items.map((i) => i.topicId))].map((id) => {
     const mine = answers.filter((a) => a.topicId === id);
@@ -859,11 +1062,12 @@ export async function practiceTestReport(
       marksChecked: mine.reduce((s, a) => s + (a.marksAwarded === null ? 0 : a.marks), 0),
     };
   });
-  // Mix-ups: the explanation written with the question (English for the parent).
+  // Mix-ups: the explanation written with the question (in the parent's language).
   const mixUps = new Map<string, number>();
   for (const a of answers) {
     if (!a.misconceptionCode) continue;
-    const text = plan.items[a.index].mixUps?.[a.misconceptionCode]?.en ?? a.misconceptionCode;
+    const text =
+      plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? a.misconceptionCode;
     mixUps.set(text, (mixUps.get(text) ?? 0) + 1);
   }
   const minutesTaken = t.completedAt
@@ -873,7 +1077,7 @@ export async function practiceTestReport(
     child,
     test: {
       id: t.id,
-      subjectName: t.subject.name,
+      subjectName: names.subjects.get(t.subject.code) ?? t.subject.name,
       eventTitle: t.calendarEvent?.title ?? null,
       startedAt: t.startedAt,
       completed: !!t.completedAt,
@@ -884,7 +1088,7 @@ export async function practiceTestReport(
       waitingCount: t.waitingCount,
       minutes: t.minutes,
       minutesTaken,
-      blueprintTitle: plan.blueprint?.title.en ?? null,
+      blueprintTitle: plan.blueprint?.title[language] ?? null,
       showsDraft: plan.showsDraft,
     },
     perTopic,
@@ -893,8 +1097,10 @@ export async function practiceTestReport(
         p.answered >= 2 && p.marksChecked > 0 && p.marksAwarded / p.marksChecked < WORK_ON_BELOW,
     ),
     mixUps: [...mixUps.entries()].map(([text, count]) => ({ text, count })),
-    onPaper: plan.onPaper.map((x) => x.en),
+    onPaper: plan.onPaper.map((x) => x[language]),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
+    /** Answers to questions the child had met before (own-work.ts): the marks stay as they are. */
+    metBefore: (await repeatedInTests(db, child.id, [t.id])).get(t.id)!.size,
     answers,
   };
 }
@@ -999,25 +1205,28 @@ export async function deletePracticeTest(
   return count === 1;
 }
 
-/** Can this test or exam get a practice test (any ticked topic with questions)? */
+/**
+ * Can this test or exam get a practice test (any ticked topic with questions)? The "Where are we?"
+ * check keeps its own approved rules (Stage 47): it leaves nothing out.
+ */
 export async function canPracticeTest(
   db: Db,
   learner: Learner,
   eventId: string,
   allowDraftContent: boolean,
+  now?: Date,
+  kind: "full" | "check" = "full",
 ) {
   const event = await db.calendarEvent.findFirst({
     where: { id: eventId, learnerProfileId: learner.id, kind: { in: ["test", "exam"] } },
     select: { topics: { select: { topicId: true } } },
   });
   if (!event || event.topics.length === 0) return false;
-  const qs = await questionsForTopics(
-    db,
-    learner,
-    event.topics.map((t) => t.topicId),
-    allowDraftContent,
-  );
-  return qs.length > 0;
+  const topicIds = event.topics.map((t) => t.topicId);
+  const held =
+    kind === "check" ? new Set<string>() : await heldObjectives(db, learner, topicIds, now);
+  const qs = await questionsForTopics(db, learner, topicIds, allowDraftContent);
+  return qs.some((q) => !held.has(q.objectiveId));
 }
 
 /** A right or wrong answer to one question, as the child would send it (demo data and tests). */
@@ -1069,7 +1278,7 @@ export async function checkOffer(
   if (daysBetween(todayInSA(event.createdAt), day) < CHECK_MIN_NOTICE_DAYS) return null;
   const open = event.practiceTests.find((t) => !t.completedAt);
   if (open) return { continueId: open.id };
-  return (await canPracticeTest(db, learner, eventId, opts.allowDraftContent))
+  return (await canPracticeTest(db, learner, eventId, opts.allowDraftContent, opts.now, "check"))
     ? { continueId: null }
     : null;
 }

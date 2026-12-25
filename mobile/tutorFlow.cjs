@@ -4,9 +4,14 @@
 // anything and never sees an answer. Words come from the website's journey and help messages
 // (src/i18n/journey-*.ts, en.ts / af.ts "help"); the few new lines need a language review.
 
-const KINDS = ["none", "checkup", "journey", "step", "practice", "rest"];
+// "topic": everyday practice on a topic, only with the intelligent homepage switch.
+const KINDS = ["none", "checkup", "journey", "step", "practice", "rest", "topic"];
 const STEPS = ["lesson", "guided", "independent", "retest"];
 const id = (v) => typeof v === "string" && v.length > 0 && v.length <= 64;
+
+/** The website board's own words, sent with the planner's invitation. */
+const boardOk = (b) =>
+  !!b && [b.title, b.line, b.action].every((x) => typeof x === "string" && x && x.length <= 300);
 
 /** The /next reply, checked. Anything unexpected is "invalid_response" (never guessed at). */
 function tutorNext(data) {
@@ -19,9 +24,25 @@ function tutorNext(data) {
     (!["journey", "step", "practice"].includes(n.kind) || id(n.skillId)) &&
     (n.kind !== "step" || (STEPS.includes(n.step) && [1, 2].includes(n.explanation))) &&
     (data.skillName === null || typeof data.skillName === "string") &&
-    typeof data.showsDraft === "boolean";
+    typeof data.showsDraft === "boolean" &&
+    (data.board === undefined ? n.kind !== "topic" : boardOk(data.board));
   if (!ok) throw Error("invalid_response");
   return data;
+}
+
+/**
+ * One step the planner offers at the end of a round, after a test or on a subject page, in the
+ * website's words: { title, line, action, step }. Null when none is offered, or when the phone
+ * cannot read it: it is only ever an offer, so the page simply leaves it out.
+ */
+function offeredStep(o) {
+  if (!o || !boardOk(o) || ["none", "rest"].includes(o.step?.kind)) return null;
+  try {
+    tutorNext({ version: 1, next: o.step, skillName: null, showsDraft: false, board: o });
+    return o;
+  } catch {
+    return null;
+  }
 }
 
 /** A South African day ("2027-03-04" or an ISO time) in the child's language. */
@@ -50,6 +71,13 @@ function dayText(value, lang) {
 function tutorWords(data, lang) {
   const t = (en, af) => (lang ? af : en);
   const n = data.next;
+  // The shared planner's invitation says the same on the phone as on the website's board.
+  if (data.board)
+    return {
+      status: data.board.line,
+      label: data.board.action,
+      go: n.kind !== "none",
+    };
   const skill = data.skillName || t("Fractions", "Breuke");
   const start = t("Start learning", "Begin leer");
   switch (n.kind) {
@@ -299,7 +327,10 @@ function sessionView(data, sessionId, source) {
     typeof data.scene.frame?.frameId === "string"
       ? { why: data.scene.why, step: data.scene.step ?? 0, frame: data.scene.frame }
       : null;
-  if (!data.completed && !lesson && !scene && !data.current) throw Error("invalid_response");
+  // Stopped for today (here, on another phone or on the website): nothing to show, the child leaves.
+  const stopped = source === "journey" && data.stopped === true && !data.completed;
+  if (!data.completed && !stopped && !lesson && !scene && !data.current)
+    throw Error("invalid_response");
   if (data.current && !["numeric", "fraction", "multiple_choice"].includes(data.current.type))
     throw Error("invalid_response");
   return {
@@ -324,10 +355,29 @@ function sessionView(data, sessionId, source) {
     extra: !!data.extra,
     answered: Number.isInteger(data.answered) ? data.answered : 0,
     end: source === "journey" ? (data.end ?? null) : null,
+    // Closing is the child's choice to stop for today (the server says when that applies).
+    canStop: source === "journey" && data.canStop === true,
+    stopped,
   };
 }
 
+/**
+ * The child closes a sitting. Where the server says it can be stopped, closing stops it for today,
+ * as on the website; otherwise the child just leaves. If it can no longer be stopped (just
+ * finished, or changed), that is not an error: the child leaves. Other errors reach the screen.
+ */
+async function leaveSitting(view, stop) {
+  if (!view?.canStop) return;
+  try {
+    await stop();
+  } catch (e) {
+    if (!["not_available", "not_found"].includes(e.message)) throw e;
+  }
+}
+
 module.exports = {
+  offeredStep,
+  leaveSitting,
   tutorNext,
   tutorWords,
   dayText,

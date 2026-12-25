@@ -405,7 +405,7 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
       },
     );
     expect(af.observed).toMatch(
-      /^Gesien in die kykies tussen 27 Feb en 1 Mar: .*3 verkeerd, 2 "nie seker nie"/,
+      /^Gesien in die kykies tussen 27 Feb en 1 Mrt: .*3 verkeerd, 2 "nie seker nie"/,
     );
     // Improved only at the later-day look: the lesson's date, and no "still fresh".
     const late = parentSteps(
@@ -452,7 +452,7 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
       { days: 0 },
     );
     const af = journeyForParent(parentInput(r), "Ana", "2027-03-01", "af");
-    expect(af.steps!.observed).toMatch(/^Gesien op 1 Mar/);
+    expect(af.steps!.observed).toMatch(/^Gesien op 1 Mrt/);
     expect(af.steps!.initial).toMatch(/nog nie seker nie/);
     expect(af.timeline.map((t) => t.text).join(" ")).toMatch(/nog nie seker nie/);
     const en = journeyForParent(parentInput(r), "Ana", "2027-03-01");
@@ -464,8 +464,8 @@ describe("v4.5 parent lines: observed, taught, first sign, lasting", () => {
       run(() => true, { days: 0 }),
       "af",
     );
-    expect(s.observed).toMatch(/^Gesien op 1 Mar/);
-    expect(s.taught).toMatch(/^Onderrig gegee op 1 Mar/);
+    expect(s.observed).toMatch(/^Gesien op 1 Mrt/);
+    expect(s.taught).toMatch(/^Onderrig gegee op 1 Mrt/);
     expect(s.initial).toMatch(/^Eerste teken van verbetering/);
     expect(s.lasting).toMatch(/^Blywende begrip: nog nie/);
   });

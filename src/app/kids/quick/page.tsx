@@ -12,6 +12,7 @@ import { BackButton, cardClass, HelperBubble, TopBar } from "@/components/kids/u
 import { Chevron, SubjectIcon } from "@/components/kids/icons";
 import { KidsPage } from "../KidsPage";
 import { startQuickAction } from "../practice/actions";
+import { restedOpts } from "../practice/rested-opts";
 
 export const metadata: Metadata = { title: "Quick challenge - Wraggies" };
 
@@ -24,7 +25,12 @@ async function Quick() {
     getDb(),
     learnerOptions(learner, allowDraftContent),
   );
-  const ready = await quickSubjects(getDb(), learner, subjects, { allowDraftContent });
+  const ready = await quickSubjects(
+    getDb(),
+    learner,
+    subjects,
+    await restedOpts(learner, { subjects: subjects.map((s) => s.code) }),
+  );
   return (
     <div lang={htmlLang(learner.language)} className="contents">
       {showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}

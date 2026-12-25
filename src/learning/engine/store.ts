@@ -23,7 +23,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import type { Prisma } from "@/generated/prisma/client";
+import { Prisma } from "@/generated/prisma/client";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { addDays, daysBetween, dateToDay, dayToDate, saDayStart, todayInSA } from "@/lib/calendar";
@@ -32,11 +32,16 @@ import { checkupMixUps, checkupSkillGap, type CheckupSkillGap } from "@/diagnosi
 import { lessonFor, topicContent } from "@/diagnosis/checkup";
 import { RULES } from "@/diagnosis/evidence";
 import type { EngineRules } from "./rules";
+import { b51Of, transferOf } from "./b51/rules";
+import { EXPLANATION_A, EXPLANATION_B } from "./b51/strategies";
 import { bandOf, sameDayOf } from "./same-day-rules";
 import type { SubjectPack } from "./pack";
 import { replay, type Position } from "./replay";
 import type { DecisionKind, EngineEvent } from "./types";
 import type { JourneyOptions, Trace } from "./policy";
+import { SITTING_CLOSED_AT_REQUEST } from "./own-work";
+
+export { SITTING_CLOSED_AT_REQUEST };
 
 // ─── The stored record ───
 
@@ -49,7 +54,15 @@ const Answer = z.object({
 });
 /** One stored event: an engine event, plus (for answers) the id of the app's answer record. */
 export const StoredEvent = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("visit"), day: z.number().int().min(0).max(100_000) }),
+  z.object({
+    type: z.literal("visit"),
+    day: z.number().int().min(0).max(100_000),
+    // "v4.3-b51" only (FD-0067 3a): the earlier gap's state that day (b51/earlier-first.ts).
+    // Written by the server only.
+    earlier: z.enum(["open", "reassess", "reassessed", "unavailable"]).optional(),
+    // "v4.3-b51-transfer" only: the transfer kinds the child had met by then (types.ts).
+    metForms: z.array(z.string().max(80)).max(50).optional(),
+  }),
   z.object({ type: z.literal("session") }),
   z.object({ type: z.literal("ask"), answer: Answer, attemptId: z.uuid().optional() }),
   z.object({ type: z.literal("help-again"), correct: z.boolean() }),
@@ -58,7 +71,44 @@ export const StoredEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("elsewhere"), day: z.number().int().min(0).max(100_000) }),
 ]);
 export type StoredEvent = z.infer<typeof StoredEvent>;
-const StoredEvents = z.array(StoredEvent).max(5_000);
+/**
+ * A-B51-3: events the store alone writes that are not engine events (replay never sees them;
+ * engineEventsOf leaves them out). Kept apart from StoredEvent so every existing reader of
+ * StoredEvent is unchanged.
+ */
+export const StoreOnlyEvent = z.discriminatedUnion("type", [
+  // A-B51-3 ("v4.3-b51" only): a checkpoint review (spec 0.9.2). Written by the store only,
+  // never by a child's device, and never an engine event: replay leaves it out. The start
+  // review holds the strategies excluded for this target (failed before: b51/delivery.ts), the
+  // lead chosen (b51/choose.ts) and any honest limitation.
+  z.object({
+    type: z.literal("review"),
+    point: z.enum(["start", "day-12", "window-end", "q107", "after-reteach"]),
+    outcome: z.enum(["a", "b", "c"]),
+    chosen: z.string().max(80).nullable(),
+    excluded: z.array(z.string().max(80)).max(10),
+    limitations: z.array(z.string().max(200)).max(10),
+    reasons: z.array(z.string().max(300)).max(20),
+    improving: z.boolean().optional(),
+    // D6 (start review only): learning days the target's current unresolved chain used before
+    // this journey; the teaching window counts on from there (policy.ts windowUsed).
+    windowUsed: z.number().int().min(0).max(1_000).optional(),
+  }),
+  // A-B51-3 (D3, "v4.3-b51" only): another journey on this skill recorded a request for help
+  // while this one waited for a memory check. The due check stays available (OQ323); then this
+  // journey closes ("closed_at_request") instead of teaching again. Store only; not an engine
+  // event.
+  z.object({ type: z.literal("closing"), reason: z.literal("closed_at_request") }),
+  // A-B51-3 (D3): the journey was closed unfinished at another journey's request. Kept in the
+  // record, not in `closedReason`: the database allows only "questions_changed" there, and the
+  // slice changes no schema (closedReasonOf reads both).
+  z.object({ type: z.literal("closed"), reason: z.literal("closed_at_request") }),
+]);
+export type StoreOnlyEvent = z.infer<typeof StoreOnlyEvent>;
+/** One entry of a journey's stored record. */
+export const StoredRecord = z.union([StoredEvent, StoreOnlyEvent]);
+export type StoredRecord = z.infer<typeof StoredRecord>;
+const StoredEvents = z.array(StoredRecord).max(5_000);
 
 export class JourneyNotFoundError extends Error {
   constructor() {
@@ -78,6 +128,14 @@ export class JourneyFinishedError extends Error {
   }
 }
 /**
+ * The journey changed or closed while something was being saved, or the database ended one of two
+ * crossing saves (P2034). Nothing was saved: the caller looks again, and never shows an error.
+ */
+export const changedMeanwhile = (e: unknown) =>
+  e instanceof JourneyChangedError ||
+  e instanceof JourneyFinishedError ||
+  (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2034");
+/**
  * An answer record cannot belong to this journey (decision 2: one owner per answer). It is not
  * the child's, already belongs to a journey, is used twice, or does not match the event.
  */
@@ -91,6 +149,12 @@ export class EngineOffError extends Error {
     super(why);
   }
 }
+/**
+ * A-B51-3 (G6, AC6; "v4.3-b51" only): no appropriate approved strategy remains for this child
+ * and target (every one available failed before). No journey, no card, no teaching session; the
+ * app keeps its existing practice, as for EngineOffError.
+ */
+export class NotAvailableError extends EngineOffError {}
 
 const PHASE = {
   starting: "starting",
@@ -156,10 +220,15 @@ export function rulesOf(pack: SubjectPack, version: string): EngineRules | null 
  * 268-270) when config's `reteachV44` is on, and v4.5 (same-day teaching) when `teachingV45`
  * is on as well (off by default until issue #51 is resolved, FD-0067). Only those config fields
  * decide the version; whether content may run is decided by its approval status, checked when
- * a journey starts (journeyStartCheck). Otherwise v4.3, as before.
+ * a journey starts (journeyStartCheck). A-B51-3: "v4.3-b51" when `b51Slice1` is on and the pack
+ * has it (off by default everywhere). Otherwise v4.3, as before.
  */
 export function newJourneyRules(pack: SubjectPack): EngineRules {
   const c = getConfig();
+  // A-B51-3: the first slice of issue #51 ("v4.3-b51"), only where the switch is on and the pack
+  // has it. Config refuses B51_SLICE1 together with RETEACH_V44. Off: exactly as before.
+  if (c.b51Slice1 && pack.b51Rules)
+    return (c.b51Transfer && pack.b51TransferRules) || pack.b51Rules;
   // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
   if (c.reteachV44 && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
   return c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
@@ -196,6 +265,29 @@ export function isCurrentJourney(
 
 /** Why a journey was closed unfinished (founder decision, 11 December 2026). */
 export const QUESTIONS_CHANGED = "questions_changed";
+/**
+ * A-B51-3 (D3, "v4.3-b51" only): closed unfinished because another journey on the same skill
+ * recorded a request for help. Its history and decisions stay; it never resumes teaching.
+ * Stored as a "closed" event (see StoreOnlyEvent), never in the `closedReason` column.
+ */
+export const CLOSED_AT_REQUEST = "closed_at_request";
+const CLOSED_EVENT = { type: "closed", reason: CLOSED_AT_REQUEST } as const;
+/** The decisions that conclude a memory check (D3 closes a marked journey only after one). */
+const CHECK_DECISIONS: readonly DecisionKind[] = [
+  "remembered",
+  "forgotten",
+  "late-check-passed",
+  "late-check-failed",
+  "alone-while-practising",
+  "not-shown-while-practising",
+];
+
+/** Why a journey was closed unfinished: the column, or a D3 closure in its record. */
+export function closedReasonOf(row: { closedReason: string | null; events: unknown }) {
+  if (row.closedReason) return row.closedReason;
+  const events = StoredEvents.safeParse(row.events);
+  return events.success && events.data.some((e) => e.type === "closed") ? CLOSED_AT_REQUEST : null;
+}
 
 /**
  * Founder decision (11 December 2026), every environment: an unfinished journey whose pack's
@@ -230,22 +322,22 @@ export async function closeOutdatedJourneys(db: Db, now = new Date()) {
  * positionOf, but a journey from an older question pool can still be replayed, because the pool
  * only chooses questions and replay uses the rules alone. Null if its rules are no longer known.
  */
-export function historyOf(row: JourneyRow): (Position & { events: StoredEvent[] }) | null {
+export function historyOf(row: JourneyRow): (Position & { events: StoredRecord[] }) | null {
   const pack = packByKey(row.packKey);
   const rules = pack && rulesOf(pack, row.rulesVersion);
   if (!rules) return null;
   const events = StoredEvents.parse(row.events);
   return {
-    ...replay(row.mixUp, rules, events.map(toEngine), optionsOf(row, rules)),
+    ...replay(row.mixUp, rules, engineEventsOf(events), optionsOf(row, rules)),
     events,
   };
 }
 
 /** The engine's position for a stored journey (replayed from its events). */
-export function positionOf(row: JourneyRow): Position & { events: StoredEvent[] } {
+export function positionOf(row: JourneyRow): Position & { events: StoredRecord[] } {
   const events = StoredEvents.parse(row.events);
   const rules = rulesFor(row);
-  return { ...replay(row.mixUp, rules, events.map(toEngine), optionsOf(row, rules)), events };
+  return { ...replay(row.mixUp, rules, engineEventsOf(events), optionsOf(row, rules)), events };
 }
 
 /**
@@ -256,17 +348,39 @@ export function positionOf(row: JourneyRow): Position & { events: StoredEvent[] 
  */
 export const optionsOf = (row: JourneyRow, rules: EngineRules): JourneyOptions => ({
   start: row.startMethod === "A" || row.startMethod === "B" ? row.startMethod : null,
+  // Transfer needs questions the pack tags for it (decision 270); the skill is the one the
+  // journey started on (observed, written once), so replay always rebuilds the same.
+  ...(transferOf(rules) && { transferForms: transferFormsOf(row) }),
   ...(rules.reteach && {
     stepBack: !!row.stepBackSkill,
-    // Transfer needs questions the pack tags for it (decision 270); the skill is the one the
-    // journey started on (observed, written once), so replay always rebuilds the same.
-    transferForms: transferFormsOf(row),
     prerequisiteFirst:
       !!row.stepBackSkill && Observed.safeParse(row.observed).data?.earlier === "starts_earlier",
   }),
   // v4.5: question counts by CAPS phase, from the pack's grade (fixed: replay rebuilds the same).
   ...(sameDayOf(rules) && { band: bandOf(packByKey(row.packKey)?.grades[0] ?? 4) }),
+  // A-B51-3: the explanations excluded for this target, from the start review (written once,
+  // at creation: replay always rebuilds the same).
+  ...(b51Of(rules) && {
+    exclude: startExclusions(row.events),
+    windowUsed: startWindowUsed(row.events),
+  }),
 });
+
+/** D6: the learning days the start review of a "v4.3-b51" journey says the chain used before. */
+function startWindowUsed(events: unknown): number {
+  const first = Array.isArray(events) ? StoreOnlyEvent.safeParse(events[0]) : null;
+  if (!first?.success || first.data.type !== "review" || first.data.point !== "start") return 0;
+  return first.data.windowUsed ?? 0;
+}
+
+/** The explanations (A, B) the start review of a "v4.3-b51" journey excluded. */
+function startExclusions(events: unknown): ("A" | "B")[] {
+  const first = Array.isArray(events) ? StoreOnlyEvent.safeParse(events[0]) : null;
+  if (!first?.success || first.data.type !== "review" || first.data.point !== "start") return [];
+  return first.data.excluded.flatMap((s) =>
+    s === EXPLANATION_A ? ["A" as const] : s === EXPLANATION_B ? ["B" as const] : [],
+  );
+}
 
 function transferFormsOf(row: JourneyRow): string[] {
   const skill = Observed.safeParse(row.observed).data?.skill;
@@ -371,8 +485,13 @@ function observedToday(rules: EngineRules, e: CheckupSkillGap["evidence"]) {
 /** Skill states that show a gap (decision 268): the parent report's own labels, unchanged. */
 const GAP_STATES: readonly Observed["state"][] = ["needs_help", "still_learning"];
 
-const toEngine = (e: StoredEvent): EngineEvent =>
-  e.type === "ask" ? { type: "ask", answer: e.answer } : e;
+/** The engine's events of a stored record: store-only events (review, closing) left out. */
+export const engineEventsOf = (events: readonly StoredRecord[]): EngineEvent[] =>
+  events.flatMap((e): EngineEvent[] =>
+    e.type === "review" || e.type === "closing" || e.type === "closed"
+      ? []
+      : [e.type === "ask" ? { type: "ask", answer: e.answer } : e],
+  );
 
 /** The calendar date of a journey day. */
 export const dateOfDay = (startedOn: Date, day: number) => addDays(dateToDay(startedOn), day);
@@ -429,30 +548,49 @@ export async function startJourney(
   const c = await journeyStartCheck(db, learnerId, skillCode, mixUp);
   if (c.open) return c.open;
   if (!c.ok) throw c.error;
-  const { pack, skill, last, rules, observed } = c;
-  return db.skillJourney.create({
-    data: {
-      learnerProfileId: learnerId,
-      skillId: skill.id,
-      packKey: pack.key,
-      rulesVersion: rules.version,
-      poolVersion: pack.poolVersion,
-      basis: mixUp === null ? "skill_gap" : "misconception",
-      mixUp, // the focus key is derived from it by the database (never written here)
-      observed,
-      // The step back goes where the check-up evidence points (the weakest earlier skill below
-      // the threshold); without such evidence, the first linked earlier skill.
-      stepBackSkill: rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
-      episode: last ? last.episode + 1 : 1,
-      previousJourneyId: last?.id ?? null,
-      startMethod: last?.closedReason
-        ? last.startMethod // closed because the questions changed: start the way it started
-        : last?.worked === "A" || last?.worked === "B"
-          ? last.worked
-          : null,
-      startedOn: dayToDate(todayInSA(now)),
-    },
-  });
+  const { pack, skill, last, rules, observed, review } = c;
+  const create = () =>
+    db.skillJourney.create({
+      data: {
+        learnerProfileId: learnerId,
+        skillId: skill.id,
+        packKey: pack.key,
+        rulesVersion: rules.version,
+        poolVersion: pack.poolVersion,
+        basis: mixUp === null ? "skill_gap" : "misconception",
+        mixUp, // the focus key is derived from it by the database (never written here)
+        observed,
+        // The step back goes where the check-up evidence points (the weakest earlier skill below
+        // the threshold); without such evidence, the first linked earlier skill.
+        stepBackSkill: rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
+        episode: last ? last.episode + 1 : 1,
+        previousJourneyId: last?.id ?? null,
+        startMethod:
+          last?.closedReason === QUESTIONS_CHANGED
+            ? last.startMethod // closed because the questions changed: start the way it started
+            : last?.worked === "A" || last?.worked === "B"
+              ? last.worked
+              : null,
+        startedOn: dayToDate(todayInSA(now)),
+        // A-B51-3: the start review, written once by the store (never by a device).
+        ...(review && { events: [review], eventCount: 1 }),
+      },
+    });
+  if (!b51Of(rules)) return create();
+  try {
+    return await create();
+  } catch (e) {
+    // A-B51-3 (concurrency): two starts at once on the same target. The database allows one
+    // open journey per child, skill and focus, one per episode and one per previous episode
+    // (skill_journeys_previousJourneyId_key): the second start returns the journey the first
+    // one made.
+    if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002")) throw e;
+    const open = await db.skillJourney.findFirst({
+      where: { learnerProfileId: learnerId, skillId: skill.id, focus: focusOf(mixUp), open: true },
+    });
+    if (!open) throw e;
+    return open;
+  }
 }
 
 /**
@@ -520,25 +658,58 @@ export async function journeyStartCheck(
     );
   const blocked = pack.blocked(skillCode, mixUp);
   if (blocked) return no(new EngineOffError(blocked));
+  // A skill code is unique only within a curriculum version, so look in the active one (FD-0093):
+  // a newer version that is not active yet must never be chosen.
   const skill = await db.diagnosticSkill.findFirst({
-    where: { code: skillCode },
+    where: { code: skillCode, curriculumVersion: { isActive: true } },
     orderBy: { createdAt: "desc" },
     select: { id: true, topicId: true },
   });
   if (!skill) return no(new EngineOffError(`Skill ${skillCode} is not in the database.`));
   const where = { learnerProfileId: learnerId, skillId: skill.id, focus: focusOf(mixUp) };
+  /**
+   * Everything is in place. A-B51-3 ("v4.3-b51" only, G6): the child's history on the skill
+   * decides which strategies are left for this target (b51/start.ts). None left: not available
+   * (no journey, no card, no teaching session). Otherwise the start review is stored with it.
+   */
+  const ready = async (observed: Observed) => {
+    let review: StoreOnlyEvent | null = null;
+    if (b51Of(rules)) {
+      const { b51StartReview } = await import("./b51/start");
+      const r = await b51StartReview(db, learnerId, skill.id, focusOf(mixUp), observed);
+      if (!r.ok) return no(new NotAvailableError(r.why), last);
+      review = r.event;
+    }
+    return {
+      ok: true as const,
+      error: null,
+      open: null,
+      pack,
+      rules,
+      skill,
+      last,
+      observed,
+      review,
+    };
+  };
   const open = await db.skillJourney.findFirst({ where: { ...where, open: true } });
   if (open) return { ok: false as const, error: null, open, last: open };
   const last = await db.skillJourney.findFirst({ where, orderBy: { episode: "desc" } });
   // A journey closed because the questions changed never finished: the evidence that started it
   // still counts, so the child starts afresh without a new check-up. Only a real finish needs
   // fresh evidence.
-  const done = last?.closedReason
-    ? await db.skillJourney.findFirst({
-        where: { ...where, closedReason: null, finishedAt: { not: null } },
-        orderBy: { episode: "desc" },
-      })
-    : last;
+  // F4: compared explicitly (a journey closed at a request, A-B51-3, is a real end).
+  const done =
+    last?.closedReason === QUESTIONS_CHANGED
+      ? await db.skillJourney.findFirst({
+          where: {
+            ...where,
+            OR: [{ closedReason: null }, { closedReason: { not: QUESTIONS_CHANGED } }],
+            finishedAt: { not: null },
+          },
+          orderBy: { episode: "desc" },
+        })
+      : last;
   const since = done?.finishedAt ?? undefined;
   const fresh = done ? " since the last episode finished" : "";
   const gap = await checkupSkillGap(db, learnerId, skill.topicId, skillCode, since);
@@ -583,16 +754,7 @@ export async function journeyStartCheck(
       rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
     );
     if (missing) return no(new EngineOffError(missing), last);
-    return {
-      ok: true as const,
-      error: null,
-      open: null,
-      pack,
-      rules,
-      skill,
-      last,
-      observed,
-    };
+    return ready(observed);
   }
   const finding = (await checkupMixUps(db, learnerId, skill.topicId, since)).find(
     (f) => f.code === mixUp,
@@ -615,16 +777,7 @@ export async function journeyStartCheck(
     rules.reteach ? pack.earlierSkill(skillCode, observed.earlierSkill) : null,
   );
   if (missing) return no(new EngineOffError(missing), last);
-  return {
-    ok: true as const,
-    error: null,
-    open: null,
-    pack,
-    rules,
-    skill,
-    last,
-    observed,
-  };
+  return ready(observed);
 }
 
 /** The child's own journey (null if it is not theirs). */
@@ -681,32 +834,62 @@ export async function appendEventsIn(
   if (row.eventCount !== expectedCount) throw new JourneyChangedError();
   if (fresh.some((e) => e.type === "elsewhere"))
     throw new AnswerOwnershipError("Practice elsewhere is recorded by the store only.");
+  if (fresh.some((e) => e.type === "review" || e.type === "closing" || e.type === "closed"))
+    throw new AnswerOwnershipError("Reviews are recorded by the store only.");
   const before = StoredEvents.parse(row.events);
   const events = [...before, ...fresh];
   const { rules, opts: o } = engineOf(row);
-  const pos = replay(row.mixUp, rules, events.map(toEngine), o);
+  const pos = replay(row.mixUp, rules, engineEventsOf(events), o);
   const next = pos.next;
+  // A-B51-3 (D3, OQ323): a journey marked at another journey's request keeps only its due
+  // memory check: once that check's questions are answered, it closes instead of teaching again
+  // (whatever the engine would ask next: another day, or a lesson).
+  // Review B3 (OQ323): it closes only once the memory check has CONCLUDED, i.e. the engine
+  // recorded a check decision after the marker. An inconclusive first try asks for follow-up
+  // questions at a later sitting (a "later-check" visit): the journey stays open for them.
+  const mark = before.findIndex((e) => e.type === "closing");
+  const closing =
+    !pos.outcome &&
+    mark >= 0 &&
+    fresh.some((e) => e.type === "ask") &&
+    pos.trace.decisions
+      .slice(
+        replay(row.mixUp, rules, engineEventsOf(before.slice(0, mark)), o).trace.decisions.length,
+      )
+      .some((d) => CHECK_DECISIONS.includes(d.kind));
   const { count } = await tx.skillJourney.updateMany({
     where: { id: row.id, eventCount: expectedCount },
-    data: {
-      events: events as unknown as object[],
-      eventCount: events.length,
-      phase: PHASE[pos.trace.phase],
-      nextDueOn:
-        next?.type === "visit" && next.notBefore !== null
-          ? dayToDate(dateOfDay(row.startedOn, next.notBefore))
-          : null,
-      finishedAt: pos.outcome ? now : null,
-      // "open" is true while unfinished and null once finished (one open episode at a time).
-      open: pos.outcome ? null : true,
-      worked: pos.outcome?.worked ?? null,
-    },
+    data: closing
+      ? {
+          events: [...events, CLOSED_EVENT] as unknown as object[],
+          eventCount: events.length + 1,
+          ...closedAtRequest(now),
+        }
+      : {
+          events: events as unknown as object[],
+          eventCount: events.length,
+          phase: PHASE[pos.trace.phase],
+          nextDueOn:
+            next?.type === "visit" && next.notBefore !== null
+              ? dayToDate(dateOfDay(row.startedOn, next.notBefore))
+              : null,
+          finishedAt: pos.outcome ? now : null,
+          // "open" is true while unfinished and null once finished (one open episode at a time).
+          open: pos.outcome ? null : true,
+          worked: pos.outcome?.worked ?? null,
+        },
   });
   if (count !== 1) throw new JourneyChangedError();
   await claimAnswers(tx, row, fresh);
   await saveDecisions(tx, row, pos.trace);
   if (fresh.some((e) => e.type === "session")) await noteElsewhere(tx, row, now);
-  return { ...pos, events, eventCount: events.length };
+  // A-B51-3 (D3): a "v4.3-b51" journey's request for help: no other journey on the skill that
+  // was open at it resumes teaching (no stale parallel resume).
+  if (b51Of(rules) && pos.outcome?.referred) await closeOthersAtRequest(tx, row, now);
+  const saved = closing ? [...events, CLOSED_EVENT] : events;
+  // Review B4: a journey closed here asks for nothing more (the sitting ends; no lesson or
+  // guided sitting is set up from the engine's old request).
+  return { ...pos, ...(closing && { next: null }), events: saved, eventCount: saved.length };
 }
 
 /**
@@ -718,7 +901,7 @@ export async function appendEventsIn(
 async function claimAnswers(
   tx: Pick<Db, "attempt" | "diagnosticSkill">,
   row: JourneyRow,
-  fresh: StoredEvent[],
+  fresh: StoredRecord[],
 ) {
   const asks = fresh.flatMap((e) =>
     e.type === "ask" && e.attemptId ? [{ id: e.attemptId, answer: e.answer }] : [],
@@ -830,13 +1013,122 @@ async function notePractice(
     if (events.some((e) => e.type === "elsewhere" && e.day === day)) continue;
     const next = [...events, { type: "elsewhere" as const, day }];
     const e = engineOf(o);
-    replay(o.mixUp, e.rules, next.map(toEngine), e.opts); // must still fit
+    replay(o.mixUp, e.rules, engineEventsOf(next), e.opts); // must still fit
     const { count } = await tx.skillJourney.updateMany({
       where: { id: o.id, eventCount: o.eventCount },
       data: { events: next as unknown as object[], eventCount: next.length },
     });
     if (count !== 1) throw new JourneyChangedError();
   }
+}
+
+/**
+ * The fields of a journey closed unfinished at a request (its history and decisions stay; the
+ * reason is the "closed" event added with them).
+ */
+const closedAtRequest = (now: Date) => ({
+  open: null,
+  finishedAt: now,
+  phase: "finished" as const,
+  nextDueOn: null,
+});
+
+/**
+ * A-B51-3 (D3; spec 0.9.4; OQ323): another journey on the same skill recorded a request for
+ * help. Every other journey on the skill still open closes "closed_at_request" (its
+ * history kept), except one waiting for a memory check: that check stays voluntarily available
+ * (no pressure), marked so the journey closes once the check has concluded.
+ *
+ * Review N3: a journey that changed at the same moment (another sitting's answer) is re-read and
+ * tried again, never a reason to roll back the child's referring answer. Review N11: a journey
+ * closed here has its open sittings ended too (no XP: the child did not finish them).
+ * Exported for its tests only.
+ */
+export async function closeOthersAtRequest(
+  tx: Pick<Db, "skillJourney" | "practiceSession">,
+  row: JourneyRow,
+  now: Date,
+) {
+  const others = await tx.skillJourney.findMany({
+    where: {
+      learnerProfileId: row.learnerProfileId,
+      skillId: row.skillId,
+      open: true,
+      id: { not: row.id },
+    },
+    select: { id: true },
+  });
+  for (const { id } of others)
+    for (let attempt = 0; ; attempt++) {
+      const o = await tx.skillJourney.findFirst({
+        where: { id, learnerProfileId: row.learnerProfileId, open: true },
+      });
+      if (!o) break; // finished or closed meanwhile: nothing to close
+      const r = await closeOneAtRequest(tx, o, now);
+      if (r !== "changed") break;
+      if (attempt >= CLOSE_RETRIES) throw new JourneyChangedError();
+    }
+}
+/** How often a journey that keeps changing is re-read before giving up (then the whole answer
+ * is retried by the sitting, as for any concurrent change). */
+const CLOSE_RETRIES = 3;
+
+async function closeOneAtRequest(
+  tx: Pick<Db, "skillJourney" | "practiceSession">,
+  o: JourneyRow & { phase: string; eventCount: number },
+  now: Date,
+): Promise<"done" | "changed"> {
+  const events = StoredEvents.parse(o.events);
+  // Waiting for a memory check, or part-way through one.
+  const next = historyOf(o)?.next;
+  const waiting =
+    o.phase === "waiting_for_later_check" ||
+    (next?.type === "ask" && next.purpose === "later-check");
+  if (waiting && events.some((e) => e.type === "closing")) return "done";
+  const { count } = await tx.skillJourney.updateMany({
+    where: { id: o.id, eventCount: o.eventCount },
+    data: waiting
+      ? {
+          events: [...events, { type: "closing", reason: CLOSED_AT_REQUEST }] as object[],
+          eventCount: events.length + 1,
+        }
+      : {
+          events: [...events, CLOSED_EVENT] as object[],
+          eventCount: events.length + 1,
+          ...closedAtRequest(now),
+        },
+  });
+  if (count !== 1) return "changed";
+  if (!waiting) await endOpenSittings(tx, o, now);
+  return "done";
+}
+
+/** A closed journey's sittings still open end now: completed, with no XP and no events. */
+async function endOpenSittings(
+  tx: Pick<Db, "practiceSession">,
+  o: { id: string; learnerProfileId: string; skillId: string },
+  now: Date,
+) {
+  const open = await tx.practiceSession.findMany({
+    where: {
+      learnerProfileId: o.learnerProfileId,
+      kind: "journey",
+      skillId: o.skillId,
+      completedAt: null,
+    },
+    select: { id: true, plan: true },
+  });
+  const mine = open.filter((x) => (x.plan as { journeyId?: string } | null)?.journeyId === o.id);
+  // Review F4: marked `end: "closed"`, so no reader takes the sitting for one the child
+  // finished (history's delivery levels, early help): a closed sitting is never participation.
+  for (const x of mine)
+    await tx.practiceSession.updateMany({
+      where: { id: x.id, completedAt: null },
+      data: {
+        completedAt: now,
+        plan: { ...(x.plan as Record<string, unknown>), end: SITTING_CLOSED_AT_REQUEST },
+      },
+    });
 }
 
 /** Writes the conclusions not yet stored (the trace always rebuilds the same list, in order). */
@@ -939,7 +1231,19 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
   });
   return rows.map((r) => {
     const pos = historyOf(r);
+    // A-B51-3 (G5): what the parent update reads, only on a "v4.3-b51" journey (every other
+    // journey's row is exactly as before).
+    const pack = packByKey(r.packKey);
+    const R = pack && rulesOf(pack, r.rulesVersion);
+    const b51 = R && b51Of(R)?.parentUpdate && pos;
     return {
+      ...(b51 && {
+        b51: {
+          skillId: r.skillId,
+          reviews: pos.trace.reviews ?? [],
+          next: pos.next,
+        },
+      }),
       id: r.id,
       skillCode: r.skill.code,
       /** Decision 268: why the journey started; the mix-up is null for a skill gap. */
@@ -953,8 +1257,8 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
       phase: r.phase,
       nextDueOn: r.nextDueOn,
       finished: r.finishedAt !== null,
-      outcome: r.closedReason ? null : (pos?.outcome ?? null),
-      closedReason: r.closedReason,
+      outcome: r.closedReason === QUESTIONS_CHANGED ? null : (pos?.outcome ?? null),
+      closedReason: closedReasonOf(r),
       decisions: r.decisions,
       answers: pos?.trace.answers ?? [],
       /** v4.5: the rules version and the lessons the engine recorded (day and explanation). */

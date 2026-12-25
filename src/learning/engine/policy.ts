@@ -50,8 +50,20 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
+import { b51Of, transferOf } from "./b51/rules";
+import { sufficient as enoughEvidence } from "./b51/choose";
+import {
+  B51_NOT_YET_NOTES,
+  B51_WHY_UNKNOWN,
+  improvingOf,
+  reconsidered,
+  requestNoteOf,
+  reviewCheckpoint,
+  type ReviewOutcome,
+} from "./b51/review";
 import {
   SUPPORTS,
+  type EarlierState,
   type EngineAnswer,
   type EngineDecision,
   type EngineEvent,
@@ -83,6 +95,38 @@ export type Trace = {
   rung: Support | null;
   /** Days of sittings on this skill in other open journeys ("elsewhere" events), in order. */
   elsewhere: number[];
+  /**
+   * A-B51-3 ("v4.3-b51" only; D2, D6): the checkpoint reviews, in order. Kept apart from
+   * `decisions` (they are not learning conclusions, and the store saves decisions by count).
+   * Absent for every other rules version.
+   */
+  reviews?: B51Review[];
+};
+
+/** A-B51-3: one checkpoint review the engine recorded (spec 0.9.2; FD-0076 D2). */
+export type B51Review = {
+  point: "day-12" | "window-end" | "q107" | "after-reteach";
+  day: number;
+  /** (a) continue, (b) gather evidence ("we don't know yet"), (c) a qualified-support request.
+   * (d) is never returned (R2 inactive). */
+  outcome: Exclude<ReviewOutcome, "d">;
+  /** v4.3's own measure on the current trajectory (see the checkpoint). */
+  improving: boolean;
+  /** RULES.some on the journey's answers alone. */
+  sufficient: boolean;
+  /** The journey's explanations still to give (not failed before, not given yet). */
+  remaining: Method[];
+  /** The explanation given next on (a), if any. */
+  chosen: Method | null;
+  /** How many answers the review had (its evidence: t.answers up to here). */
+  answers: number;
+  reasons: string[];
+  /**
+   * An outcome (c) that did not end in a request: the checks alone asked before it went well
+   * enough, or could not be finished. It is then no longer "not improving", so it never counts as
+   * a failure of the explanations given (b51/history.ts).
+   */
+  setAside?: true;
 };
 
 export function newTrace(): Trace {
@@ -111,6 +155,19 @@ export type JourneyOptions = {
   transferForms?: readonly string[];
   /** v4.5: the CAPS phase of the pack's grade (fixed for the journey): question counts. */
   band?: Band;
+  /**
+   * A-B51-3 ("v4.3-b51" only; G6, FD-0076 D1): explanations that failed before for this child
+   * and target (b51/delivery.ts), from the journey's start review. They are not given again.
+   * Ignored by every other rules version.
+   */
+  exclude?: readonly Method[];
+  /**
+   * A-B51-3 ("v4.3-b51" only; D6): learning days already used in the target's current
+   * unresolved chain before this journey (from its start review). The teaching window counts
+   * from the chain's first cycle, so a new journey id or another method never resets it. The
+   * six-week cap is unchanged. Ignored by every other rules version.
+   */
+  windowUsed?: number;
 };
 
 /** The journey for one skill. `code` is the suspected mix-up (null if none was seen). */
@@ -125,6 +182,10 @@ export function* journey(
   const V = R.reteach;
   /** v4.5's same-day teaching (absent before v4.5: every v4.4 path below is unchanged). */
   const S = sameDayOf(R);
+  /** A-B51-3's first slice (absent before "v4.3-b51": every v4.3 path below is unchanged). */
+  const B = b51Of(R);
+  /** The transfer check (v4.4, v4.5 and "v4.3-b51-transfer"); null: this version has none. */
+  const TR = transferOf(R);
   const band: Band = opts.band ?? "intermediate";
   /** v4.5: days with a lesson. Checks alone never fall on them (same day = "after teaching"). */
   const lessonDays = new Set<number>();
@@ -133,6 +194,8 @@ export function* journey(
   /** v4.5 (decision 275): rounds ended by the child being unsure: "not shown yet", never "did
    * not help", and never a reason to pause. */
   const unsure = new Set<Method | "look">();
+  /** How many answers there were at the latest lesson (question 300, B only). */
+  let answersAtLesson = 0;
   /** Lessons given, by explanation (v4.4: never a third time). */
   const lessons: Record<Method, number> = { A: 0, B: 0 };
   let stepBacks = 0;
@@ -146,7 +209,13 @@ export function* journey(
   let sessionsAtMilestone = 0;
   let elsewhereAtMilestone = 0;
   /** The last memory check not passed: was it after recent practice, did the mix-up show? */
-  let lastFailed: { practised: boolean; mixUpShown: boolean; late: boolean } | null = null;
+  let lastFailed: {
+    practised: boolean;
+    mixUpShown: boolean;
+    late: boolean;
+    /** B only: some answers showed a mix-up, but not this one clearly: why is not known. */
+    whyUnknown?: boolean;
+  } | null = null;
   let practisedAgain = false;
   /** The latest day of practice on this skill, here or in another open journey. */
   const lastPractice = () =>
@@ -158,14 +227,21 @@ export function* journey(
   const decide = (kind: EngineDecision["kind"], evidence: number[], note: string) =>
     t.decisions.push({ kind, day, evidence, note });
 
+  /** B: the earlier gap's state at the latest visit (b51/earlier-first.ts); null: no such gap. */
+  let earlierGap: EarlierState | null = null;
+  /** B: the transfer kinds the child had met anywhere by the latest visit (types.ts). */
+  let metForms: readonly string[] = [];
+
   /** The child's next sitting: the same day or later (time never goes backwards). */
   const visit = function* (
-    reason: "start" | "teaching" | "later-check",
+    reason: "start" | "teaching" | "later-check" | "earlier-first",
     notBefore: number | null = null,
   ): Gen<number> {
-    const ev = yield { type: "visit", notBefore, reason };
+    const ev = yield { type: "visit", notBefore, reason } as EngineRequest;
     if (ev.type !== "visit") throw new Error(`expected a visit, got ${ev.type}`);
     if (ev.day < day) throw new Error(`visit day ${ev.day} is before ${day}`);
+    if (B) earlierGap = ev.earlier ?? null;
+    if (B) metForms = ev.metForms ?? [];
     return ev.day;
   };
   const session = function* (
@@ -180,6 +256,7 @@ export function* journey(
     if (req.kind === "lesson") {
       lessons[req.method]++;
       lessonDays.add(day);
+      answersAtLesson = t.answers.length;
       if (S) log(`taught explanation ${req.method}`);
     }
     lastTeach = Math.max(lastTeach, day);
@@ -275,6 +352,9 @@ export function* journey(
 
   const explanationsTried: Method[] = [];
   let worked: EngineOutcome["worked"] = null;
+  /** B: the explanation a review gave later on (not in the first rounds), until it is shown to
+   * have helped: "can do it alone" after it makes it the one that worked. */
+  let givenLater: Method | null = null;
   let bEffect: EngineOutcome["bEffect"] = null;
   let improvedAfterExplaining = false;
   let copySign = false;
@@ -290,11 +370,139 @@ export function* journey(
   let revised = false;
   let lowestRung: Support | null = null;
 
-  const refer = (why: string, evidence: number[] = []) => {
+  const refer = (reason: string, evidence: number[] = []) => {
+    // B (question 300): never on a mix-up the child stopped showing without saying so.
+    const why = B
+      ? requestNoteOf(
+          reason,
+          reconsidered(
+            code,
+            // Extra practice and the transfer check never decide what a request is about.
+            t.answers
+              .slice(answersAtLesson)
+              .filter((a) => a.purpose !== "extra-practice" && a.purpose !== "transfer"),
+            R.laterCheck.clearMixUp,
+            R.progress.recent,
+          ),
+        )
+      : reason;
     referred = { day, why };
     log(`call in a parent or teacher: ${why}`);
     decide("parent-suggested", evidence, why);
   };
+  // ─── A-B51-3 ("v4.3-b51" only; D2): checkpoint reviews, never deadlines ───
+  /** D2: one day-12 review per teaching window (reset by each teachDaily, review F5); after
+   * (a) or (b) the teaching goes on to that window's end. */
+  let day12Reviewed = false;
+  /** The journey's own explanations still to give: not failed before (start review), not given
+   * yet in this journey. "Another way" is early help in the sittings: the engine does not see
+   * it (an honest limit, recorded in the review's reasons). */
+  const remainingLessons = (): Method[] =>
+    (["A", "B"] as const).filter((m) => !opts.exclude?.includes(m) && lessons[m] === 0);
+  /**
+   * Outcome (b) "too thin to decide" (spec 0.9.2): RULES.some (5 answers, 2 days, 2 kinds) on
+   * the journey's answers, helped ones included, never extra practice (never evidence). A child
+   * who cannot manage even with hints never reaches the checks alone, so reading unhelped
+   * answers only would keep such a child on (b) for ever, with no honest limitation (a missed
+   * referral, 0.9.2 measures). Whether helped answers should count here: teacher review.
+   */
+  const evidenceEnough = () => {
+    const xs = t.answers.filter((a) => a.purpose !== "extra-practice");
+    return enoughEvidence({
+      answers: xs.length,
+      days: new Set(xs.map((a) => a.day)).size,
+      categories: new Set(xs.map((a) => a.category)).size,
+    });
+  };
+  const review = (
+    point: B51Review["point"],
+    improving: boolean,
+    remaining: Method[],
+    /** What this review could not use, and why (kept with it, for the record). */
+    also: string[] = [],
+    steady = false,
+  ) => {
+    const sufficient = evidenceEnough();
+    const r = reviewCheckpoint({
+      point,
+      humanNeed: false,
+      remaining: remaining.length > 0,
+      improving,
+      steady,
+      sufficient,
+    });
+    const rec: B51Review = {
+      point,
+      day,
+      outcome: r.outcome,
+      improving,
+      sufficient,
+      remaining,
+      // (a) because an explanation remains, and the child is not improving: it is given next.
+      chosen: r.outcome === "a" && !improving && remaining.length ? remaining[0] : null,
+      answers: t.answers.length,
+      reasons: [...r.reasons, ...also, "another way (early help) is not read by the engine here"],
+    };
+    (t.reviews ??= []).push(rec);
+    log(`review at ${point}: outcome ${rec.outcome} (${r.reasons.join("; ")})`);
+    return rec;
+  };
+
+  /** B: what a review records when the earlier idea cannot be taught here (an honest limit). */
+  const earlierLimit = (): string[] =>
+    earlierGap === "unavailable"
+      ? ["the check-ups suggest an earlier idea is the gap; no approved teaching for it exists"]
+      : [];
+  /**
+   * B (FD-0067 3a; founder, 25 December 2026): before a request for a grown-up, the earlier idea
+   * is taught and checked, then this skill is checked alone again.
+   *   - Earlier idea open: this journey waits (visits "earlier-first"; the app offers the earlier
+   *     skill instead). It stays open: its explanations are used, so a new journey could neither
+   *     teach nor ask for help. The wait uses no learning days and no part of the six weeks.
+   *   - Then checks alone, until the store says this skill itself was checked alone enough
+   *     (RULES.some answers and days, b51/earlier-first.ts): a check may also be a question on a
+   *     related skill, which this engine cannot see and which does not count for this.
+   * "request": they did not go well either, or there was nothing to wait for. null: at least
+   * `progress.lowShare` right (v4.3's measure), so nothing is asked on them. "capped": these
+   * checks were not finished within six weeks of their own start. The teaching's six weeks do not
+   * end them: a child who practises once or twice a week still gets an answer (review N1).
+   */
+  const originalAgain = function* (): Gen<{
+    go: "request" | "capped" | null;
+    got: { a: EngineAnswer; i: number; day: number }[];
+    held: number;
+  }> {
+    const got: { a: EngineAnswer; i: number; day: number }[] = [];
+    const days = new Set<number>();
+    const began = day;
+    let held = 0;
+    if (earlierGap !== "open" && earlierGap !== "reassess") return { go: "request", got, held };
+    for (;;) {
+      let arrived = false;
+      if (earlierGap === "open") {
+        log("no request yet: the earlier idea is taught and checked first");
+        decide("not-yet-confirmed", [], B51_NOT_YET_NOTES.earlierFirst);
+        const from = day;
+        while (earlierGap === "open") day = yield* visit("earlier-first");
+        held += day - from;
+        arrived = true;
+        log("the earlier idea is taught and checked: this skill is checked alone again");
+      }
+      if (!arrived) day = yield* visit("teaching");
+      if ((earlierGap as EarlierState | null) === "open") continue;
+      if (day - (began + held) > R.calendarCapDays) return { go: "capped", got, held };
+      if (!days.has(day)) learn++;
+      days.add(day);
+      t.phase = "checking";
+      for (let i = 0; i < R.checks.perDay; i++)
+        got.push({ ...(yield* ask("check", "independent")), day });
+      if (earlierGap !== "reassess") break;
+    }
+    const share = got.filter((g) => g.a.correct).length / got.length;
+    log(`checked alone again after the earlier idea: ${Math.round(100 * share)}% right`);
+    return { go: share >= R.progress.lowShare ? null : "request", got, held };
+  };
+
   /** v4.4: pause and tell the parent (the referral route, with the reason). */
   const pause = (why: string, evidence: number[]) =>
     refer(`${why}: pause and tell the parent`, evidence);
@@ -376,16 +584,25 @@ export function* journey(
       if (stepBacks >= S.max) return "not-repaired";
     }
   };
+  /** Every transfer kind of this pack is already known to the child, or there is none. */
+  const noNewKind = () =>
+    opts.transferForms !== undefined && opts.transferForms.every((f) => metForms.includes(f));
+  const notAvailable = () => {
+    transfer = { day, shown: null, unfamiliar: 0, available: false };
+    log("transfer check: not available yet for this skill");
+    decide("transfer-not-available", [], "no unfamiliar transfer questions for this skill yet");
+  };
   /** v4.4: the transfer check: unfamiliar questions alone, its own conclusion (decision 270). */
   const transferCheck = function* (): Gen<void> {
-    const T = V!.transfer;
-    const met = new Set(t.answers.map((a) => a.form));
+    const T = TR!;
+    if (noNewKind()) return notAvailable(); // B: met elsewhere since "can do it alone"
+    const met = new Set([...t.answers.map((a) => a.form), ...metForms]);
     t.phase = "checking";
     const got: { a: EngineAnswer; i: number }[] = [];
     for (let i = 0; i < T.questions; i++) got.push(yield* ask("transfer", "independent"));
     const right = got.filter((g) => g.a.correct).length;
     const seen = got.filter((g) => code !== null && g.a.misconception === code).length;
-    // Only answers in a form the child had not met in this journey are transfer evidence.
+    // Only answers in a form the child had not met in this journey (B: nor anywhere else) are transfer evidence.
     const tags = opts.transferForms ? new Set(opts.transferForms) : null;
     const fresh = got.filter((g) => !met.has(g.a.form) && (!tags || tags.has(g.a.form)));
     const unfamiliar = fresh.length;
@@ -417,8 +634,10 @@ export function* journey(
   // explanation that worked before (A is already first; B first means B, then A).
   t.phase = "explaining";
   // v4.4: one round of A, then B (never A twice).
-  const order: Method[] =
+  const order0: Method[] =
     start === "B" ? ["B", "A"] : V || !R.bCredit.repeatA ? ["A", "B"] : ["A", "A", "B"];
+  // A-B51-3: never an explanation that failed before for this target.
+  const order = B ? order0.filter((m) => !opts.exclude?.includes(m)) : order0;
   const aRounds: number[] = [];
   /** Extra practice sessions before the B round started (B is credited only with none since). */
   let extrasBeforeB = 0;
@@ -506,6 +725,11 @@ export function* journey(
       } else if (start === "B") {
         worked = "B";
         decide("explanation-worked", ev, "explanation B worked again, checked afresh");
+      } else if (B && aRounds.length === 0) {
+        // F13: no A round in this journey (A failed before for this target): B worked, but
+        // "B helped" (B better than A here) cannot be claimed with no A to compare.
+        worked = "B";
+        decide("explanation-worked", ev, "explanation B worked (A was not given this time)");
       } else if (
         aRounds.every((x) => x <= R.bCredit.aMaxRight) &&
         extras === extrasBeforeB &&
@@ -617,17 +841,21 @@ export function* journey(
   const teachDaily = function* (
     startRung: number,
     until: number,
+    /** B: a lesson was just given again, in this same sitting (teachAgain). */
+    retaughtNow = false,
   ): Gen<"verified" | "referred" | "not yet"> {
     let rung = startRung;
     let stuck = 0;
     let best = -1;
+    // Review F5: each window (the first, and each re-teach after forgetting) has its own day 12.
+    day12Reviewed = false;
     const checks: { a: EngineAnswer; i: number; day: number }[] = [];
     let blockStart = 0;
     let need: number = R.verify.firstBlock;
     let extending = 0;
     let checkDays = 0;
     const startLearn = learn;
-    const startDay = day;
+    let startDay = day;
     let capped = false;
     /** The day the checks alone were last asked, and the last day "stuck" was counted. */
     let checkedOn = -1;
@@ -635,10 +863,156 @@ export function* journey(
     /** v4.5: the day of the last practice sitting (one a day, as before v4.5). */
     let sessionsOn = -1;
     let first = true;
-    while (learn < until) {
+    /**
+     * A-B51-4 correction (FD-0084; B only): the window end is a REVIEW, never a stop by itself.
+     * It decides only when the latest explanation had its own fair try: `progress.recent` checks
+     * alone since it, or the engine's own "cannot yet manage even with hints" (counted afresh
+     * from it). Until then practice and checks go on. Teaching also goes on while the child
+     * improves (v4.3's measure), reviewed again after each further `progress.recent` checks.
+     * Limits, all existing: each explanation is given once, and `calendarCapDays` (six weeks).
+     */
+    let lessonMark = 0;
+    let reviewMark = 0;
+    /**
+     * B (founder, 25 December 2026: a selected explanation must really be used): a lesson given
+     * from here on is followed by practice in the SAME sitting. Checks alone wait for another day.
+     */
+    let sameSitting = !!B && retaughtNow;
+    /**
+     * B: a mix-up came back and the explanation that helped before was given again. It gets the
+     * first lesson's own fair try and measure (`afterExplain`: 4 answers alone, 3 right); when
+     * that fails and the mix-up clearly shows (`laterCheck.clearMixUp`), this is an unresolved
+     * mix-up, and the explanation not yet given follows. No mix-up: forgetting, so nothing is
+     * switched early (question 348).
+     */
+    let reteachToCheck = !!B && retaughtNow;
+    let windowReview: B51Review | null = null;
+    const latest = () => checks.slice(-R.progress.recent);
+    const cannotManage = () => rung < R.practice.lowestRung && stuck >= 4;
+    const triedSinceLesson = () =>
+      checks.length - lessonMark >= R.progress.recent || cannotManage();
+    /** An earlier journey in this unresolved chain already used a whole window. "Can do it
+     * alone" ends the chain (D6): after it, the days used before no longer count. */
+    const chainHadWindow = !!B && (opts.windowUsed ?? 0) >= R.window && decisions.length === 0;
+    const oneShare = (xs: typeof checks) =>
+      xs.length ? xs.filter((c) => c.a.correct).length / xs.length : 0;
+    /** Gives the explanation a review chose, at the next sitting. False: the six weeks passed. */
+    const giveChosen = function* (m: Method): Gen<boolean> {
+      const d2 = yield* visit("teaching");
+      if (d2 - startDay > R.calendarCapDays) {
+        day = d2;
+        return false;
+      }
+      if (d2 > day) learn++;
+      day = d2;
+      yield* session({ kind: "lesson", method: m });
+      if (!explanationsTried.includes(m)) explanationsTried.push(m);
+      givenLater = m;
+      // Its own fair try: what came before it is not evidence against it.
+      lessonMark = reviewMark = checks.length;
+      sameSitting = true;
+      reteachToCheck = false;
+      stuck = 0;
+      best = -1;
+      return true;
+    };
+    /**
+     * B (FD-0067 3a): whether a request may go now; null: teaching goes on instead. The review
+     * (c) is already decided, so its checks run to their end: the days they take are no part of
+     * the six weeks of teaching. Six weeks of their own without finishing: "capped", no request.
+     */
+    const beforeRequest = function* (): Gen<"request" | "capped" | null> {
+      const reviewed = t.reviews!.at(-1)!;
+      const began = day;
+      const go = yield* checkedAlone();
+      startDay += day - began;
+      if (go !== "request") reviewed.setAside = true;
+      if (go === null) backToPractice();
+      return go;
+    };
+    const checkedAlone = function* (): Gen<"request" | "capped" | null> {
+      // Review E2: a child who cannot yet manage even with hints is never asked anything alone,
+      // so nothing would be known about this skill without help. It is asked first: the same
+      // `progress.recent` checks alone since the latest explanation as every other review needs.
+      const from = checks.length;
+      let began = day;
+      for (;;) {
+        // The earlier idea first; it can also show while these checks are asked (review S1).
+        if (earlierGap === "open" || earlierGap === "reassess") {
+          const before = day;
+          const r = yield* originalAgain();
+          began += day - before;
+          for (const c of r.got) checks.push(c);
+          if (r.got.length) checkedOn = day;
+          if (r.go !== "request") return r.go;
+        }
+        if (checks.length - lessonMark >= R.progress.recent) break;
+        day = yield* nextDay();
+        if (day - began > R.calendarCapDays) return "capped";
+        if ((earlierGap as EarlierState | null) === "open") continue;
+        learn++;
+        checkDays++;
+        checkedOn = day;
+        t.phase = "checking";
+        for (let i = 0; i < R.checks.perDay; i++)
+          checks.push({
+            ...(yield* ask("check", "independent", {
+              kind: checkDays % 2 === 0 && i === R.checks.perDay - 1 ? "application" : "new",
+            })),
+            day,
+          });
+      }
+      if (checks.length === from || oneShare(latest()) < R.progress.lowShare) return "request";
+      log("checked alone before a request: at least half right, so teaching goes on");
+      return null;
+    };
+    /** The checks alone went well enough: practice goes on with the lightest help. */
+    const backToPractice = () => {
+      rung = R.practice.lowestRung;
+      stuck = 0;
+      best = -1;
+      reviewMark = checks.length;
+    };
+    for (;;) {
+      if (learn >= until) {
+        if (!B) break;
+        if (
+          triedSinceLesson() &&
+          (checks.length - reviewMark >= R.progress.recent || cannotManage())
+        ) {
+          const improvingNow = improvingOf(
+            R,
+            checks.map((c) => ({ correct: c.a.correct })),
+          );
+          const left = remainingLessons();
+          // Half right, not rising: v4.3 keeps practising. Here an explanation not yet given
+          // comes first, and a chain that already had a whole window is not kept waiting.
+          const steady =
+            !left.length && !chainHadWindow && oneShare(latest()) >= R.progress.lowShare;
+          windowReview = review("window-end", improvingNow, left, earlierLimit(), steady);
+          reviewMark = checks.length;
+          if (windowReview.chosen) {
+            if (!(yield* giveChosen(windowReview.chosen))) {
+              capped = true;
+              break;
+            }
+          } else if (!improvingNow) {
+            // Steady at about half right: v4.3 stops here and says "not yet confirmed".
+            if (windowReview.outcome !== "c") break;
+            const go = yield* beforeRequest();
+            if (go === "capped") capped = true;
+            if (go) break;
+          }
+        }
+      }
       // v4.5: after a lesson today, practice and checks alone start on a later day; another
       // sitting on a day with practice already done is extra practice (not offered in the app).
-      const d = S && first && lessonDays.has(day) ? yield* nextDay() : yield* visit("teaching");
+      const d: number = sameSitting
+        ? day
+        : S && first && lessonDays.has(day)
+          ? yield* nextDay()
+          : yield* visit("teaching");
+      sameSitting = false;
       first = false;
       if (S && d === day && sessionsOn === d) {
         yield* extra();
@@ -702,7 +1076,11 @@ export function* journey(
         log(`practice with ${support}: ${pass ? "passed, less help next" : "not yet"}`);
       }
 
-      if (rung >= R.practice.lowestRung && checkedOn !== day && !(S && lessonDays.has(day))) {
+      if (
+        rung >= R.practice.lowestRung &&
+        checkedOn !== day &&
+        !((S || B) && lessonDays.has(day))
+      ) {
         checkedOn = day;
         checkDays++;
         const story = checkDays % 2 === 0;
@@ -748,12 +1126,68 @@ export function* journey(
         }
       }
 
-      if (learn - startLearn >= R.progress.earliestDay) {
+      const fairTry = R.afterExplain.perDay * R.afterExplain.days;
+      if (reteachToCheck && checks.length >= fairTry) {
+        reteachToCheck = false;
+        const tried = checks.slice(0, fairTry);
+        const seen = tried.filter((c) => code !== null && c.a.misconception === code);
+        const right = tried.filter((c) => c.a.correct).length;
+        const left = remainingLessons();
+        // Nothing left to give: nothing changes here; day 12 and the window end review as before.
+        if (left.length && right < R.afterExplain.right && seen.length >= R.laterCheck.clearMixUp) {
+          const back = review("after-reteach", false, left);
+          if (back.chosen) {
+            if (!(yield* giveChosen(back.chosen))) {
+              capped = true;
+              break;
+            }
+            decide(
+              "switched-method",
+              seen.map((c) => c.i),
+              `the mix-up showed again after teaching it again: explanation ${back.chosen}, a different way`,
+            );
+            continue;
+          }
+        }
+      }
+
+      if (learn - startLearn >= R.progress.earliestDay && !(B && day12Reviewed)) {
         const cannotWithHints = rung < R.practice.lowestRung && stuck >= 4;
-        const recent = checks.slice(-R.progress.recent);
+        let recent = checks.slice(-R.progress.recent);
         const flat =
-          recent.length >= R.progress.recent &&
+          checks.length - lessonMark >= R.progress.recent &&
           recent.filter((c) => c.a.correct).length / recent.length <= R.progress.flatShare;
+        if ((cannotWithHints || flat) && B) {
+          // A-B51-3 (D2): day 12 is a review, not a deadline. (c): the request, as v4.3 words
+          // it. (a) or (b): teaching goes on, with no further day-12 review in this window.
+          day12Reviewed = true;
+          const r = review(
+            "day-12",
+            improvingOf(
+              R,
+              checks.map((c) => ({ correct: c.a.correct })),
+            ),
+            remainingLessons(),
+            earlierLimit(),
+          );
+          if (r.outcome !== "c") {
+            if (r.chosen) {
+              // (a) with an explanation still to give: it is given at the next sitting.
+              if (!(yield* giveChosen(r.chosen))) {
+                capped = true;
+                break;
+              }
+            }
+            continue;
+          }
+          const go = yield* beforeRequest();
+          if (go === "capped") {
+            capped = true;
+            break;
+          }
+          if (!go) continue;
+          recent = latest();
+        }
         if (cannotWithHints || flat) {
           if (copySign) copyingNoticed = true;
           refer(
@@ -768,7 +1202,48 @@ export function* journey(
         }
       }
     }
-    if (capped) {
+    // Review E3: away until after the six weeks: the latest answers are not recent, so nothing is
+    // decided from them (never a request because a child was away).
+    const sinceLast = checks.length > 0 ? day - checks[checks.length - 1].day : 0;
+    const away = sinceLast >= R.retention.withoutPracticeDays;
+    if (capped && windowReview && !away) {
+      // B: teaching went on past the window end and reached the six-week limit. A chosen
+      // explanation without its own fair try: we don't know yet. Improving: said so. But a chain
+      // that already had a whole window, and is no longer gaining, is not kept waiting again.
+      const recent = latest();
+      const earlier = checks.slice(0, Math.max(0, checks.length - R.progress.recent));
+      const gaining = earlier.length > 0 && oneShare(recent) >= oneShare(earlier) + R.progress.gain;
+      // FD-0067 3a: never a request while the earlier idea waits, or this skill's check after it.
+      const fair =
+        checks.length - lessonMark >= R.progress.recent &&
+        earlierGap !== "open" &&
+        earlierGap !== "reassess";
+      const r = fair
+        ? review(
+            "window-end",
+            gaining,
+            remainingLessons(),
+            [],
+            !chainHadWindow && oneShare(recent) >= R.progress.lowShare,
+          )
+        : null;
+      if (r?.outcome !== "c") {
+        log("six weeks of teaching reached: not yet confirmed, no request");
+        decide(
+          "not-yet-confirmed",
+          recent.map((c) => c.i),
+          !r || r.outcome === "b"
+            ? B51_NOT_YET_NOTES.thin
+            : r.improving
+              ? "still improving; not yet confirmed"
+              : r.remaining.length
+                ? B51_NOT_YET_NOTES.lessonLeft
+                : B51_NOT_YET_NOTES.steady,
+        );
+        return "not yet";
+      }
+      windowReview = r;
+    } else if (capped) {
       // The child did not come back often enough within six weeks: no outcome is made up.
       log("six weeks passed without enough practice: recent evidence is insufficient");
       insufficientRecentEvidence = true;
@@ -783,7 +1258,22 @@ export function* journey(
       recent.length > 0 &&
       (share(recent) >= R.progress.goodShare ||
         (earlier.length > 0 && share(recent) >= share(earlier) + R.progress.gain));
-    if (
+    if (B) {
+      // A-B51-3 (D2): the window-end review above decided.
+      if (windowReview!.outcome !== "c") {
+        log(`window over: review outcome ${windowReview!.outcome}: not yet confirmed, no request`);
+        decide(
+          "not-yet-confirmed",
+          recent.map((c) => c.i),
+          windowReview!.outcome === "b"
+            ? B51_NOT_YET_NOTES.thin
+            : windowReview!.improving
+              ? "still improving; not yet confirmed"
+              : B51_NOT_YET_NOTES.steady,
+        );
+        return "not yet";
+      }
+    } else if (
       learn === startLearn ||
       improving ||
       (recent.length > 0 && share(recent) >= R.progress.lowShare)
@@ -812,6 +1302,9 @@ export function* journey(
     if (result === "verified") {
       verifiedDay = day;
       decisions.push(day);
+      // Review E1: the explanation given after the first one stopped helping is what worked.
+      if (B && givenLater) worked = givenLater;
+      givenLater = null;
       // The learning milestone: it fixes the memory-check schedule.
       milestone = day;
       sessionsAtMilestone = sessions;
@@ -825,7 +1318,12 @@ export function* journey(
   // 2. Daily practice with checks (a light start if an explanation worked).
   t.phase = "practising";
   const firstRung = improvedAfterExplaining ? R.practice.lowestRung : 0;
-  if (!paused && verified(yield* teachDaily(firstRung, R.window)) && !worked) worked = "practice";
+  // A-B51-3 (D6): the window counts from the first cycle of the current unresolved chain:
+  // learning days an earlier journey used bring the window-end REVIEW forward. They never take
+  // away the practice and checks alone of an explanation given in this journey (teachDaily).
+  const firstWindow = B ? Math.max(0, R.window - (opts.windowUsed ?? 0)) : R.window;
+  if (!paused && verified(yield* teachDaily(firstRung, firstWindow)) && !worked)
+    worked = "practice";
 
   /**
    * One memory check: due on day `due`, on time until `windowEnd`. It is the first thing the
@@ -888,7 +1386,16 @@ export function* journey(
           more.filter((g) => g.a.correct).length >= L.morePassRight &&
           !more.some((g) => code !== null && g.a.misconception === code);
       }
-      const mixUpShown = ev.some((k) => code !== null && t.answers[k].misconception === code);
+      const showed = (yes: (m: string) => boolean) =>
+        ev.filter((k) => {
+          const m = t.answers[k].misconception;
+          return m !== null && yes(m);
+        }).length;
+      const mixUpShown = showed((m) => m === code) > 0;
+      // Review E4: one answer does not show that a mix-up is back: `clearMixUp` of them do. One
+      // answer, or signs of another mix-up (E8): we don't know yet why, and we say so.
+      const clearlyBack = B ? showed((m) => m === code) >= L.clearMixUp : mixUpShown;
+      const whyUnknown = !!B && !shown && !clearlyBack && showed(() => true) > 0;
       const check = {
         number: n,
         late,
@@ -898,7 +1405,7 @@ export function* journey(
         mixUpShown,
       };
       const practised = check.daysSincePractice < P.withoutPracticeDays;
-      if (!shown) lastFailed = { practised, mixUpShown, late };
+      if (!shown) lastFailed = { practised, mixUpShown: clearlyBack, late, whyUnknown };
       const notForgetting = practised && P.failedWhilePractising === "v4.3";
       if (late) {
         log(
@@ -932,7 +1439,9 @@ export function* journey(
               : "remembered alone"
             : notForgetting
               ? `not shown alone at the ${label} check, while practising (${check.practiceSessions} sessions since; last ${check.daysSincePractice} days before); mix-up ${mixUpShown ? "showed" : "did not show"}; not called forgetting`
-              : "forgotten",
+              : whyUnknown
+                ? B51_WHY_UNKNOWN
+                : "forgotten",
           check,
         });
         laterChecks.push({ day, shown });
@@ -951,15 +1460,13 @@ export function* journey(
     // v4.4: the transfer check once, after the first "can do it alone": on the next later day,
     // or, if that day is the memory check's, straight after the memory check.
     let transferAfter = false;
-    if (V && !transferTaken && opts.transferForms?.length === 0) {
-      // The pack has no question tagged for transfer that this journey has not used: no
-      // transfer claim can be made (never "shown").
+    if (TR && !transferTaken && noNewKind()) {
+      // The pack has no question tagged for transfer that this journey has not used (B: that this
+      // child has not met anywhere): no transfer claim can be made (never "shown").
       transferTaken = true;
-      transfer = { day, shown: null, unfamiliar: 0, available: false };
-      log("transfer check: not available yet for this skill");
-      decide("transfer-not-available", [], "no unfamiliar transfer questions for this skill yet");
+      notAvailable();
     }
-    if (V && transfer === null && !transferTaken) {
+    if (TR && transfer === null && !transferTaken) {
       transferTaken = true;
       day = yield* nextDay();
       if (day < firstDue) {
@@ -981,8 +1488,28 @@ export function* journey(
     // too, and never shown as memory at three weeks.
     return yield* memoryCheck(2, secondDue, secondWindowEnd);
   };
-  const teachAgain = function* (why: "retaught" | "revision-needed"): Gen<boolean> {
+  const teachAgain = function* (
+    why: "retaught" | "revision-needed",
+    /** B only: the explanation a question 107 review chose (a different way, not yet given). */
+    chosen?: Method,
+  ): Gen<boolean> {
     t.phase = "revising";
+    if (chosen) {
+      const d = yield* visit("teaching");
+      if (d > day) learn++;
+      day = d;
+      yield* session({ kind: "lesson", method: chosen });
+      if (!explanationsTried.includes(chosen)) explanationsTried.push(chosen);
+      givenLater = chosen;
+      log(`the mix-up came back at the later checks: explanation ${chosen}, a different way`);
+      decide(
+        "switched-method",
+        [],
+        `the mix-up showed again at a later check: explanation ${chosen}, a different way`,
+      );
+      verifiedDay = null;
+      return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window, true));
+    }
     const whilePractising =
       R.retention.failedWhilePractising === "v4.3" && lastFailed?.practised === true;
     if (whilePractising && !lastFailed!.mixUpShown) {
@@ -1055,18 +1582,26 @@ export function* journey(
         ? "revision needed"
         : whilePractising
           ? "the mix-up showed again at the check: taught again with the explanation that worked"
-          : forgot
-            ? "taught again after forgetting"
-            : "taught again after a catch-up check was not passed",
+          : B && lastFailed?.mixUpShown
+            ? // Not called forgetting: the mix-up itself is back.
+              "the mix-up showed again at the check: taught again with the explanation that worked"
+            : lastFailed?.whyUnknown
+              ? "taught again with the explanation that worked; why it did not last is not known yet"
+              : forgot
+                ? "taught again after forgetting"
+                : "taught again after a catch-up check was not passed",
     );
     verifiedDay = null;
-    return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window));
+    return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window, true));
   };
 
   /** v4.3: the referral says "forgets" only if the last failed check was called forgetting. */
   const calledForgetting = () =>
-    R.retention.failedWhilePractising !== "v4.3" ||
-    (lastFailed !== null && !lastFailed.late && !lastFailed.practised);
+    !lastFailed?.whyUnknown &&
+    (R.retention.failedWhilePractising !== "v4.3" ||
+      (lastFailed !== null && !lastFailed.late && !lastFailed.practised));
+  /** The mix-up showed again in the last later check that was not passed. */
+  const mixUpShownAgain = () => lastFailed !== null && lastFailed.mixUpShown;
   if (verifiedDay !== null && !(yield* remembers())) {
     if ((yield* teachAgain("retaught")) && !(yield* remembers())) {
       if (R.forgottenTwice === "refer") {
@@ -1078,19 +1613,69 @@ export function* journey(
       } else {
         // Question 107: revise first; a parent only if it is still not remembered after that.
         revised = true;
-        if ((yield* teachAgain("revision-needed")) && !(yield* remembers()))
-          refer(
-            calledForgetting()
-              ? "still forgets after revision and support: regular revision with a parent helps"
-              : "still not shown alone after revision and support: regular revision with a parent helps",
-          );
+        if ((yield* teachAgain("revision-needed")) && !(yield* remembers())) {
+          if (B) {
+            // A-B51-3 (D2, question 107 as amended; F6): a review. (c): a request that never
+            // asks a parent to revise or teach; otherwise no request, the limit said honestly.
+            // What failed decides what may help. The mix-up came back: an unresolved
+            // misconception, so an explanation not yet given is appropriate and comes first.
+            // Forgetting with no sign of it: another explanation is NOT assumed to suit
+            // forgetting (a teacher decides: open question 348), and the review says so.
+            for (;;) {
+              const left = remainingLessons();
+              const mixUpBack = mixUpShownAgain();
+              const r = review(
+                "q107",
+                false,
+                mixUpBack ? left : [],
+                !mixUpBack && left.length
+                  ? [
+                      `explanation ${left.join(" and ")} not used: the mix-up did not show, and whether another explanation suits forgetting awaits a teacher (question 348)`,
+                    ]
+                  : earlierLimit(),
+              );
+              if (r.chosen) {
+                if (!(yield* teachAgain("revision-needed", r.chosen)) || (yield* remembers()))
+                  break;
+                continue;
+              }
+              // FD-0067 3a: the memory checks just taken are this skill checked alone, unless the
+              // earlier idea is still open: it comes first, then this skill is checked again.
+              const go =
+                r.outcome === "c" && earlierGap === "open"
+                  ? (yield* originalAgain()).go
+                  : "request";
+              if (go !== "request") r.setAside = true;
+              if (r.outcome === "c" && go === "request")
+                refer(
+                  `after revision and support, ${calledForgetting() ? "not remembered" : "not shown alone"} at a later check: ${
+                    !mixUpBack && left.length
+                      ? calledForgetting()
+                        ? "no teaching approved for forgetting is left to try here"
+                        : "why is not known yet, and no teaching approved for that is left to try here"
+                      : "no approved teaching is left to try here"
+                  } (review q107)`,
+                );
+              else {
+                notYetConfirmed = true;
+                decide("not-yet-confirmed", [], B51_NOT_YET_NOTES.afterRevision);
+              }
+              break;
+            }
+          } else
+            refer(
+              calledForgetting()
+                ? "still forgets after revision and support: regular revision with a parent helps"
+                : "still not shown alone after revision and support: regular revision with a parent helps",
+            );
+        }
       }
     }
   }
 
   if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");
   t.phase = "finished";
-  const v44 = V ? { transfer, stepBacks, switchedEarly } : {};
+  const v44 = V ? { transfer, stepBacks, switchedEarly } : TR ? { transfer } : {};
   return {
     ...v44,
     worked,

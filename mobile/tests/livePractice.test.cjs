@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { answerFor, supported } = require("../livePractice.cjs");
+const { answerFor, supported, optionWordHidden } = require("../livePractice.cjs");
 const { subjectArtKey } = require("../subjectCarousel.cjs");
 
 const tap = (format) => ({
@@ -78,4 +78,14 @@ test("picture-only options require a nonempty image for each option", () => {
       supported({ type: "tap", tap: { format: "choose_one", showWords: false, options } }),
       false,
     );
+});
+
+test("a hidden-words question never blanks a word-only option (A-SAF-5)", () => {
+  const hide = { showWords: false };
+  assert.equal(optionWordHidden(hide, { text: "j" }), false);
+  assert.equal(optionWordHidden(hide, { text: "cat", emoji: "🐱" }), true);
+  assert.equal(optionWordHidden({}, { text: "cat", emoji: "🐱" }), false);
+  const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "LivePractice.js"), "utf8");
+  assert.doesNotMatch(src, /showWords === false \?|hideWord=\{tap\?\.showWords === false\}|tap\.showWords !== false &&/);
+  assert.equal((src.match(/optionWordHidden\(tap, option\)/g) || []).length, 3);
 });

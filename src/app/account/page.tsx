@@ -1,12 +1,20 @@
-import type { Metadata } from "next";
 import { LANGUAGE_NAMES, toLanguage } from "@/i18n/languages";
+import { parentWords } from "@/i18n/parent";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import {
+  EnglishOnly,
+  InLanguage,
+  ParentLanguageSwitch,
+  ParentText,
+  parentTitle,
+} from "@/components/ParentLanguage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
-import { formatLastActive, formatMinutes } from "@/dashboard/format";
+import { GROUPS, parentProgress, type ParentProgress } from "@/dashboard/parent-progress";
+import { formatDate, formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { upcomingReady } from "@/exams/ready";
 import { familyCalendar } from "@/lib/calendar";
@@ -14,29 +22,28 @@ import { getConfig } from "@/lib/config";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
+import { gradeYearQuestions } from "@/lib/grade-year";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
 import { EventLine } from "./calendar/EventLine";
 import { ReadyCard } from "./calendar/ReadyCard";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
+import {
+  GroupPicture,
+  linkButton,
+  WhatYouCanDo,
+} from "./children/[childId]/progress/ProgressParts";
+import { progressWords } from "./children/[childId]/progress/progress-words";
+import { GradeYearCard } from "./children/GradeYearCard";
 
-export const metadata: Metadata = { title: "Your account - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.home.title);
 
 const CONSENT_NAMES: Record<string, string> = {
   terms_of_service: "Terms",
   privacy_notice: "Privacy Notice",
   child_data_processing: "Child's data",
 };
-
-const NOTICES: Record<string, string> = {
-  child_added: "Child added.",
-  child_updated: "Changes saved.",
-  child_deleted: "The child's profile and all their data have been deleted.",
-  device_removed: "Phone removed. Children can no longer log in on it.",
-};
-
-const formatDate = (d: Date) =>
-  d.toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
 
 type Search = { error?: string; notice?: string };
 
@@ -46,43 +53,78 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   if (error) redirect("/login?notice=verify_error");
   const parent = await requireParent();
   const db = getDb();
-  const [children, devices, consents, calendar, ready] = await Promise.all([
+  const { intelligentHome, allowDraftContent, teachingEngine } = getConfig();
+  const language = await parentLanguage();
+  const w = parentWords(language);
+  const t = w.home;
+  const [children, devices, consents, calendar, ready, gradeQuestions] = await Promise.all([
     familyOverview(db, parent.userId),
     listDevices(db, parent.userId),
     listAccountConsents(db, parent.userId),
-    familyCalendar(db, parent.userId, { days: 8 }),
+    familyCalendar(db, parent.userId, { days: 8, language }),
     // Stage 47: "Ready for Friday?" for every test in the next two weeks.
-    upcomingReady(db, parent.userId, { allowDraftContent: getConfig().allowDraftContent }),
+    upcomingReady(db, parent.userId, { allowDraftContent, language }),
+    // A-CAL-2: the January grade question; a grade never changes without the parent's answer.
+    gradeYearQuestions(db, parent.userId),
   ]);
+  // LE8.03: learning first on each child's card, before sessions and time (INTELLIGENT_HOME).
+  // LE8.05: and one thing the parent can do, from the same account as "How it is going".
+  // If one child's account cannot be made, that card goes without it and the page still opens.
+  const learning = new Map<string, ParentProgress>();
+  if (intelligentHome)
+    await Promise.all(
+      children.map(async (c) => {
+        try {
+          const o = { language, allowDraftContent, teachingEngine };
+          learning.set(c.id, await parentProgress(db, parent.userId, c.id, o));
+        } catch (error) {
+          console.error("account page: no learning summary to show", error);
+        }
+      }),
+    );
   const now = new Date();
 
   return (
-    <>
-      {notice && NOTICES[notice] && <Alert kind="info">{NOTICES[notice]}</Alert>}
+    <InLanguage language={language}>
+      <ParentLanguageSwitch language={language} back="/account" />
+      {notice && t.notices[notice] && <Alert kind="info">{t.notices[notice]}</Alert>}
       <p className="text-base">
-        Signed in as <strong>{parent.email}</strong>
+        {t.signedInAs} <strong>{parent.email}</strong>
       </p>
       {parent.role === "admin" && (
         <Link href="/admin" className="text-lg font-semibold text-blue-700 underline">
-          Admin area: curriculum review
+          {t.admin}
         </Link>
       )}
 
       {ready.cards.length > 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="ready">
-          {ready.showsDraft && <PrototypeBanner />}
+          {ready.showsDraft && <PrototypeBanner language={language} />}
           <h2 id="ready" className="text-xl font-bold">
-            Coming tests
+            {t.comingTests}
           </h2>
           {ready.cards.map((card) => (
-            <ReadyCard key={card.eventId} card={card} today={calendar.today} />
+            <ReadyCard key={card.eventId} card={card} today={calendar.today} language={language} />
           ))}
         </section>
       )}
 
+      {gradeQuestions.length > 0 && (
+        <section className="flex flex-col gap-3" aria-labelledby="grade-year">
+          <h2 id="grade-year" className="text-xl font-bold">
+            {t.newYear}
+          </h2>
+          <ul className="flex flex-col gap-3">
+            {gradeQuestions.map((q) => (
+              <GradeYearCard key={q.childId} q={q} language={language} />
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Your children</h2>
-        {children.length === 0 && <p className="text-base text-zinc-700">No children added yet.</p>}
+        <h2 className="text-xl font-bold">{t.children}</h2>
+        {children.length === 0 && <p className="text-base text-zinc-700">{t.noChildren}</p>}
         <ul className="flex flex-col gap-3">
           {children.map((c) => (
             <li key={c.id} className="flex flex-col gap-2 rounded-lg border-2 border-zinc-300 p-3">
@@ -93,54 +135,53 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 <span className="flex flex-col">
                   <strong className="text-lg">{c.nickname}</strong>
                   <span className="text-sm text-zinc-700">
-                    Grade {c.gradeNumber} · {LANGUAGE_NAMES[toLanguage(c.language)]}
+                    {w.grade(c.gradeNumber)} · {LANGUAGE_NAMES[toLanguage(c.language)]}
                   </span>
                 </span>
                 <span className="ml-auto text-base font-semibold text-blue-700 underline">
-                  Progress
+                  {t.progress}
                 </span>
               </Link>
-              {c.locked && (
-                <p className="text-sm font-semibold text-red-800">
-                  Locked (too many wrong PINs). Open Progress to set a new PIN.
-                </p>
-              )}
+              {c.locked && <p className="text-sm font-semibold text-red-800">{t.locked}</p>}
+              {learning.has(c.id) && <Learning p={learning.get(c.id)!} />}
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
-                <dt className="text-zinc-700">Last active</dt>
-                <dd>{formatLastActive(c.lastActiveAt, now)}</dd>
-                <dt className="text-zinc-700">Sessions this week</dt>
-                <dd>{c.thisWeek.sessions}</dd>
-                <dt className="text-zinc-700">Time this week</dt>
-                <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
-                <dt className="text-zinc-700">Topics this week</dt>
-                <dd>{c.thisWeek.topics}</dd>
+                <dt className="text-zinc-700">{t.lastActive}</dt>
+                <dd>{formatLastActive(c.lastActiveAt, now, language)}</dd>
+                {!intelligentHome && (
+                  <>
+                    <dt className="text-zinc-700">{t.sessions}</dt>
+                    <dd>{c.thisWeek.sessions}</dd>
+                    <dt className="text-zinc-700">{t.time}</dt>
+                    <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
+                    <dt className="text-zinc-700">{t.topics}</dt>
+                    <dd>{c.thisWeek.topics}</dd>
+                  </>
+                )}
               </dl>
             </li>
           ))}
         </ul>
-        {children.length > 0 && (
-          <p className="text-xs text-zinc-600">Weeks start on Monday. Times are South African.</p>
-        )}
+        {children.length > 0 && <p className="text-xs text-zinc-600">{t.weeks}</p>}
         <Link
           href="/account/children/new"
           className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
         >
-          Add a child
+          {t.add}
         </Link>
       </section>
 
       {children.length > 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="calendar">
           <h2 id="calendar" className="text-xl font-bold">
-            Calendar
+            {t.calendar}
           </h2>
           {calendar.reminders.length === 0 ? (
-            <p className="text-base text-zinc-700">No reminders for the coming days.</p>
+            <p className="text-base text-zinc-700">{t.noReminders}</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {calendar.reminders.map((r) => (
                 <li key={`${r.id}-${r.day}`}>
-                  <EventLine item={r} today={calendar.today} />
+                  <EventLine item={r} today={calendar.today} language={language} />
                 </li>
               ))}
             </ul>
@@ -149,36 +190,27 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             href="/account/calendar"
             className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
           >
-            Open the calendar
+            {t.openCalendar}
           </Link>
         </section>
       )}
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Children&apos;s phones and tablets</h2>
-        <p className="text-base">
-          Children log in on a phone or tablet you have linked. They tap their picture and type
-          their PIN.
-        </p>
+        <h2 className="text-xl font-bold">{t.phones}</h2>
+        <p className="text-base">{t.phonesHow}</p>
         {children.length > 0 && (
           <>
             <Link
               href="/account/phones/new"
               className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
             >
-              Link a child&apos;s phone
+              {t.link}
             </Link>
-            <p className="text-sm text-zinc-600">
-              Shows a one-time code (and a QR code) to type on your child&apos;s own phone. You do
-              not log in on their phone.
-            </p>
+            <p className="text-sm text-zinc-600">{t.linkHow}</p>
             <form action={setUpDeviceAction}>
-              <SecondaryButton type="submit">Set up this device for my children</SecondaryButton>
+              <SecondaryButton type="submit">{t.setUp}</SecondaryButton>
             </form>
-            <p className="text-sm text-zinc-600">
-              For one device shared by the family: it then shows all your children, and you are
-              logged out here, so your child cannot open your account.
-            </p>
+            <p className="text-sm text-zinc-600">{t.setUpHow}</p>
           </>
         )}
         {devices.length > 0 && (
@@ -189,19 +221,19 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 className="flex items-center gap-3 rounded-lg border border-zinc-300 p-3 text-base"
               >
                 <span>
-                  {d.onlyChosen ? "Linked" : "Set up"} {formatDate(d.createdAt)}
+                  {d.onlyChosen ? t.linked : t.wasSetUp} {formatDate(d.createdAt, language)}
                   <br />
                   <span className="text-sm text-zinc-600">
                     {d.onlyChosen
-                      ? `For ${d.children.map((c) => c.learnerProfile.nickname).join(", ") || "nobody (child deleted)"}`
-                      : "For all your children"}
+                      ? t.forNames(d.children.map((c) => c.learnerProfile.nickname).join(", "))
+                      : t.forAll}
                     {" · "}
-                    {d.lastUsedAt ? `Last used ${formatDate(d.lastUsedAt)}` : "Not used yet"}
+                    {d.lastUsedAt ? t.lastUsed(formatDate(d.lastUsedAt, language)) : t.notUsed}
                   </span>
                 </span>
                 <form action={removeDeviceAction} className="ml-auto">
                   <input type="hidden" name="deviceId" value={d.id} />
-                  <SecondaryButton type="submit">Remove</SecondaryButton>
+                  <SecondaryButton type="submit">{t.remove}</SecondaryButton>
                 </form>
               </li>
             ))}
@@ -213,42 +245,60 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         href="/account/notifications"
         className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
       >
-        Notifications on your phone
+        {t.notifications}
       </Link>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold">What you agreed to</h2>
-        <ul className="flex flex-col gap-2">
-          {consents.map((c) => (
-            <li key={c.id} className="rounded-lg border border-zinc-300 p-3 text-base">
-              <strong>{CONSENT_NAMES[c.type] ?? c.type}</strong> ({c.documentVersion})<br />
-              Agreed {formatDate(c.givenAt)}
-              {c.withdrawnAt && <> - withdrawn {formatDate(c.withdrawnAt)}</>}
-            </li>
-          ))}
-        </ul>
-        <form action={withdrawConsentAction}>
-          <SecondaryButton type="submit">Withdraw my consent and log out</SecondaryButton>
-        </form>
-        <p className="text-sm text-zinc-600">
-          You will not be able to use Wraggies, and your children will not be able to log in, until
-          you agree again. To delete a child&apos;s data, open their Progress page.
-        </p>
-      </section>
+      <EnglishOnly language={language}>
+        <section className="flex flex-col gap-2">
+          <h2 className="text-xl font-bold">What you agreed to</h2>
+          <ul className="flex flex-col gap-2">
+            {consents.map((c) => (
+              <li key={c.id} className="rounded-lg border border-zinc-300 p-3 text-base">
+                <strong>{CONSENT_NAMES[c.type] ?? c.type}</strong> ({c.documentVersion})<br />
+                Agreed {formatDate(c.givenAt)}
+                {c.withdrawnAt && <> - withdrawn {formatDate(c.withdrawnAt)}</>}
+              </li>
+            ))}
+          </ul>
+          <form action={withdrawConsentAction}>
+            <SecondaryButton type="submit">Withdraw my consent and log out</SecondaryButton>
+          </form>
+          <p className="text-sm text-zinc-600">
+            You will not be able to use Wraggies, and your children will not be able to log in,
+            until you agree again. To delete a child&apos;s data, open their Progress page.
+          </p>
+        </section>
+      </EnglishOnly>
 
       <form action={logoutAction}>
-        <SecondaryButton type="submit">Log out</SecondaryButton>
+        <SecondaryButton type="submit">{t.logOut}</SecondaryButton>
       </form>
       <Link href="/account/delete" className="min-h-12 text-base text-red-800 underline">
-        Delete my account
+        <span lang="en-ZA">Delete my account</span>
       </Link>
-    </>
+    </InLanguage>
+  );
+}
+
+/** One child's learning in short, and one thing the parent can do. No second verdict: LE8.03. */
+function Learning({ p }: { p: ParentProgress }) {
+  const items = p.subjects.flatMap((s) => s.items);
+  items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
+  return (
+    <div className="flex flex-col gap-2">
+      {p.showsDraft && <PrototypeBanner language={p.language} />}
+      {items.length > 0 && <GroupPicture items={items} language={p.language} />}
+      <WhatYouCanDo p={p} idPrefix={p.child.id} />
+      <Link href={`/account/children/${p.child.id}/progress`} className={linkButton}>
+        {progressWords(p.language).open(p.child.nickname)}
+      </Link>
+    </div>
   );
 }
 
 export default function AccountPage({ searchParams }: PageProps<"/account">) {
   return (
-    <Page title="Your account">
+    <Page title={<ParentText of={(w) => w.home.title} />}>
       <Suspense fallback={<p className="text-base">Loading...</p>}>
         <AccountPanel searchParams={searchParams as Promise<Search>} />
       </Suspense>

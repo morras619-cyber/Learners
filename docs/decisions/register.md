@@ -198,13 +198,13 @@ permanent principles, and the ones superseded since. Older detail stays in its s
 
 ### FD-0022 · Grade 6 fractions priority and freeze list
 
-- Date: 18 December 2026 · Category: product direction · Status: Partly superseded
+- Date: 18 December 2026 · Category: product direction · Status: Superseded by FD-0092
 - Decision (summary): one guided Grade 6 fractions experience behind one Home button, reusing
   the Brain; frozen: STB expansion, new games, new illustrations, advanced Homework Helper,
   unnecessary redesigns.
 - Source: [archived project status](../archive/project-status-history-2026-12-22.md), "Earlier".
 - Superseded by: the pilot was declared complete (FD-0023) and the priorities of FD-0041 list
-  Grades 1-7 expansion and Homework Helper. Which freezes still apply: open (dashboard).
+  Grades 1-7 expansion and Homework Helper. Which freezes still apply: decided in FD-0092.
 
 ## Educational decisions
 
@@ -950,3 +950,352 @@ they are next relied on.
   `docs/mobile/oneapp-content-compatibility.md`.
 - Limitations: no production release and no additional educational engine activation authorised.
   Final verification evidence is reported before merging.
+
+### FD-0076 · #51 revision 6.3, decisions D1–D6 and ChatGPT's implementation clarifications approved
+
+- Date: 24 December 2026 · Category: educational content; implementation · Status: In force.
+- Decision (founder, verbatim): "I also explicitly confirm my founder approval of revision 6.3,
+  decisions D1–D6, and ChatGPT's implementation clarifications:
+  https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8037734868"
+- What it covers: spec revision 6.3 (commit b47482b, `docs/specs/b51-behaviour-specification.md`
+  section 0.9); decisions D1 A, D2 A, D3 A, D4 (amended P-a, G4 off in slice 1), D5, D6; and the
+  clarifications in the linked comment, which are the acceptance rules for A-B51-2 and A-B51-3
+  (execution boundary, Q2/Q3/Q4/Q5/Q9/Q11 resolutions, "do not mark unavailable paths as pass").
+- Also in force (founder, 24 December 2026): tapping "lesson read" never counts as
+  participation, teaching or understanding; exposure, active participation, supported
+  understanding and independent understanding stay separate.
+- Founder direction with it: "Continue A-B51-2, A-B51-3 and the scheduled OQ316 corrections
+  without unnecessary delays. Correct the non-vacuous test findings before accepting the
+  regression suite. No additional comprehensive audit or specification revision is required. All
+  existing activation and integration approval gates remain in force."
+- Limitations: only the first Grade 6 fractions slice, behind a new off switch. v4.3 stays the
+  default; v4.4 and v4.5 stay off. A-B51-4 independent verification and A-B51-5 founder activation
+  remain mandatory. No schema or hosted change, production use, real-child data or spending
+  without separate approval.
+
+### FD-0077 · Teaching screens: learning tags, quiet buddy, honest support, calm assessments
+
+- Date: 24 December 2026 · Category: product direction; implementation · Status: In force.
+- Decision (founder, verbatim): "Retain the three learning tags, with clear wording, accessible
+  colours and recognisable icons. Keep the child's personal mascot beside independent questions,
+  but neutral and quiet, without reactions or gestures that could provide clues. If help is
+  provided during an 'On my own' activity, the interface must accurately reflect that the answer
+  is now supported. Preserve our approved independence rules. Keep formal assessments calm,
+  structured and free from unintended assistance. Ensure the calendar, study and mission features
+  work coherently with our Unified Recommendation Planner, without introducing duplicate learning
+  recommendations."
+- Context: Sketchbook rollout step 3 approved the same day (commit d661cc0); step 4 (calendar,
+  study, tests, missions) authorised. Design detail: `docs/design/visual-direction.md`, "Teaching
+  screens".
+- Limitations: looks only; no Educational Brain decision, evidence or marking rule changes.
+
+### FD-0078 · #51 open questions 325-330 resolved; parent assistance refined
+
+- Date: 24 December 2026 · Category: educational engine (#51) · Status: Approved educational
+  direction. Source: the founder-approved recommendations in
+  [#51 comment 8045006599](https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8045006599).
+- Scope: approved educational direction, not test acceptance, release approval or scope
+  expansion. FD-0076 and the earlier #51 implementation clarifications stand except where this
+  entry resolves them explicitly.
+- Decision (the six open questions):
+  1. **OQ325, D4 productive practice.** Precedence P-d voluntary stop, P-c nothing right (B2),
+     P-b the same error again after help, then P-a only with positive, relevant, observed
+     task-specific performance under appropriate, non-escalating support; otherwise P-e. No
+     mandatory first-try-right answer. Partial progress is P-a only if the items are
+     comparable, fresh where applicable and independence is genuinely established. All right
+     after light help alone is P-e. P-a means an optional next block, never mastery or proof of
+     independent improvement. No new threshold. G4 and multi-block practice stay off; the
+     one-practice-a-day protection and its tests stay.
+  2. **OQ326, strategy identity.** Register the approved substantive strategy and version per
+     target, not the scene id. A check-up explanation equals journey explanation A only where
+     content and approach equivalence is established; unresolved identity is uncertain and never
+     a way around failed-strategy protection.
+  3. **OQ327, D5 parent words.** Remove the unconditional "Nothing for you to do now" default
+     wherever the parent projection uses it. A no-action message only when the current review
+     outcome justifies it. Exact English and Afrikaans wording goes to language and
+     parent-experience review. Awareness stays separate from a qualified-help request.
+  4. **OQ328, D1 delivery.** Opening, a route returning content, an acknowledgement or a
+     lesson-read tap never establishes a completed intervention. Offered, opened or exposure;
+     participation; supported performance; and eligible independent evidence are kept apart.
+     Incomplete or unobservable delivery is not an established failure. A prohibited
+     failed-strategy offer or start is a route defect even if nothing is delivered. P9 replay
+     controls stay.
+  5. **OQ329, G8.** Exposure-only reading, listening or watching is permitted and not
+     automatically a defect. It is measured apart from participation; a defect is a missing
+     required guided action, or exposure falsely credited as teaching, understanding or
+     mastery. Widened witnesses are inspected before any defect status.
+  6. **OQ330, B8.** Anchored to the preceding relevant sitting of the requesting journey;
+     later genuinely relevant evidence across journeys is considered in time order. Later
+     unrelated errors, a new journey id, a single ambiguous answer or a different mix-up never
+     remove the safeguard. A fully right sitting, even supported, needs reconsideration before a
+     request. No threshold.
+- Decision (parent assistance). The founder's words: "we should try our utmost best to assist
+  the kid before we ask the parent to talk to a teacher. We could also suggest an activity and
+  if they parents do not want to do it, we can suggest talking to a teacher." Wraggies makes its
+  best evidence-informed effort first (teaching, adaptation, prerequisite support, reassessment,
+  voluntary practice), with no mandatory sequence, no arbitrary deadline and no repeated failed
+  strategy. A brief, reviewed, curriculum-aligned optional parent-child activity may be offered;
+  the parent may decline or ignore it, with no response gate, penalty, lost access or evidence
+  credit. Declining alone never establishes a need for referral, and necessary qualified help is
+  never delayed for it.
+- Implementation: A-B51-2 tests and fixtures (`src/learning/engine-regression/`), spec
+  `docs/specs/b51-behaviour-specification.md` 0.9.12, open questions 325-330 marked resolved.
+  The optional parent-child activity is a separate future item, tracked on the private
+  dashboard (to be added there as its own item). It is not in slice 1, and A-B51-3 does not build it.
+
+### FD-0079 · Sketchbook step 4: screenshots, visual design and functional decisions approved
+
+- Date: 24 December 2026 · Category: visual approval; product direction · Status: In force.
+- Decision (founder, verbatim, recorded on #38 comment 8047029271): "The screenshots are
+  approved. Commit." Then (founder, 24 December 2026): "I approve the step 4 screenshots, visual
+  design and ChatGPT's functional recommendations, including OQ331(a–c)."
+- Visual: the calendar, study and practice-test screenshots and the step 4 visual design
+  (commit 2b185f1 on `a-pln-1-planner`, behind `INTELLIGENT_HOME`, off by default).
+- Functional (the founder's own summary, with the recommendations on #38 comment 8047029271):
+  - **Mission page:** with the switch on, the old missions page redirects to the new homepage.
+    Valid direct activity access, historical evidence and the parent's missions setting are kept;
+    one optional Brain-owned invitation, no parallel recommendation list. Switch-off unchanged.
+  - **Open question 331 (a):** the existing Stage 47 readiness eligibility is kept until it is
+    reconciled with A-B51-3 (and voluntary, low-pressure independent reassessment). No blanket
+    new rest rule and no automatic override of existing eligibility or safety.
+  - **Open question 331 (b):** the separate homepage study card is removed once My Calendar gives
+    full, usable access to the study plan (queued as Q7-b). A relevant study activity may still be
+    the one primary Brain-owned invitation. No dead links and no duplicate planner.
+  - **Open question 331 (c):** verification is required that calendar, study and practice-test
+    start follow the improved Brain without conflicting educational rules: a real referred-journey
+    witness (Q7-a) and integration verification after A-B51-3. An adapter alone is not proof;
+    current safeguards stay until a verified replacement.
+  - The seven queued follow-ups (Q7-a to Q7-d, Q6-a to Q6-c) stay tracked with their
+    dependencies (#67); held scope is not started as part of SK-5.
+- ChatGPT's check of commit 2b185f1 was a source and document review, not an independent test
+  run or a screenshot inspection.
+- Verification record: the combined unit and db run had 6,998 passed and 1 failed. The failure
+  was `src/curriculum/release-candidate-d1-d3.db.test.ts` ("the replaced Life Skills
+  originals ..."), a 30-second timeout under machine load in a file SK-4 does not touch; rerun
+  alone it passed 10/10. The combined run is therefore not recorded as all green. Build,
+  trace-size and e2e then passed: 86 passed and 1 skipped (`e2e/journey-preview.spec.ts`, which
+  runs only with the temporary test environment's switches). No browser test yet creates a real
+  Brain hold (Q7-a).
+- Next: SK-5 (child picker and PIN) is authorised (founder, 24 December 2026), while the
+  Educational Brain assignments continue independently.
+- Limitations: no merge, deployment or activation. No need to repeat the whole local CI run now;
+  full CI on the exact final candidate before integration remains mandatory, including the
+  tracked skip and real Brain-hold coverage. All release gates and switches remain in force.
+
+### FD-0080 · Sketchbook step 5 approved; priorities move to what Wraggies does for children
+
+- Date: 24 December 2026 · Category: visual approval; product direction · Status: In force.
+- Decision (founder, verbatim): "i approve the screenshots. I recommend that you prioritise:
+  Completing A-B51-2 and OQ316. Starting A-B51-3 — the actual Educational Brain improvements.
+  Reconciling the redesigned learner experience with our outstanding LE1–LE9 functional
+  requirements. Integrating the verified work into one application. I would avoid starting another
+  major redesign assignment immediately. We have made substantial progress with the appearance of
+  Wraggies. Now we need to concentrate on what Wraggies can actually do for children."
+- Visual: the child picker and PIN screenshots (commit 959a40e on `a-pln-1-planner`, behind
+  `INTELLIGENT_HOME`, off by default). Looks only; PIN rules unchanged.
+- Priority order: (1) finish A-B51-2 and the OQ316 closeout; (2) start A-B51-3; (3) reconcile the
+  learner experience with LE1–LE9 (the queued follow-ups on #67); (4) integrate verified work into
+  one application through the candidate → integration route. No new major redesign assignment now.
+- Limitations: no merge to main, deployment or activation. Full CI on the exact final candidate
+  before integration remains mandatory. All review, activation and release gates remain in force.
+
+### FD-0081 · OQ332: the checker accepts the approved slip-then-clean path, nothing more
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved (direction); implemented in 0e80d40 (independently reviewed, GitHub CI green).
+- Source: the founder approved ChatGPT's recommendation, recorded on #51 (comment 8050242035), and
+  confirmed it in the overnight work instructions of 25 December 2026.
+- Decision: correct the mismatch between `corrected-checks.ts` and the existing approved verify
+  rule in `policy.ts` (firstBlock 5, growBy 1, extendBy 4, minDays 2, minForms 2). An extension is
+  allowed only after exactly one wrong answer in the current eligible block, with no target
+  misconception in that block and the wrong answer not marked "not sure"; every extension answer
+  must be right. The checker accepts only that exact path with a complete fresh independent
+  extension.
+- Not changed: the engine's evidence requirements and thresholds. No new threshold. The wrong
+  answer stays wrong and in the evidence trail, with no mastery credit. A repeated
+  misconception, "not sure", a helped answer, an incomplete or wrong extension, more than one
+  wrong answer, or unknown provenance never passes. Where the records cannot show the needed
+  provenance, the checker reports "insufficient" rather than assume it.
+- Tests: a genuine positive control and negative controls for each excluded case, including the
+  exact extension boundary and a wrong answer inside the extension. v4.3 seed pins, known-defect
+  guards and unrelated assertions stay as they are.
+- Limitations: no merge, deployment, activation or engine change; ChatGPT reviews the result.
+
+### FD-0082 · OQ333: reliable order of answers and decisions (approved direction)
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved direction; bounded
+  design follow-up, not a blocker for A-B51-2 or A-B51-3.
+- Source: #51 comment 8050242035, approved by the founder.
+- Decision: educational decisions need a durable, unambiguous order against the answers they
+  rest on, distinct from calendar day, replay time and record ids, consistent across routes,
+  retries, concurrent submissions and resumed sessions. Legacy ambiguous records are never given
+  a made-up order. Until a replacement is verified, the two simulated tie orders and the cautious
+  ambiguity handling stay required.
+- Next: first inspect whether existing storage can support it. If a schema change is needed,
+  present a bounded proposal (migration, backfill, compatibility, tests) for review under the
+  existing migration and approval rules. Not approval for a hosted migration or broad rewrite.
+
+### FD-0083 · A-B51-3 Step 10: D3 and D5 replacement checks for v4.3-b51
+
+- Date: 25 December 2026 · Category: educational evidence, parent reporting · Status: Approved;
+  implementation in progress. No merge, deployment or activation is authorised.
+- Source: the founder's written approval of the presented replacements, 25 December 2026.
+- Decision, D3 (failed-intervention protection): for v4.3-b51 only, two older rows (the 14-day
+  rest, and its automatic restart) are replaced by checks that genuinely failed strategies are
+  not repeated on the target, by the approved strategy identity, participation and failure
+  criteria; not every strategy delivered in an unsuccessful cycle counts as failed; previously
+  effective strategies and genuine recurrence are preserved; voluntary, low-pressure
+  reassessment and valid due memory checks stay open; missed referrals are found independently
+  of the Brain's own referrals. A learner's choice cannot be seen in the simulation: it stays
+  NOT OBSERVABLE and is verified by the route tests.
+- Decision, D5 (parental reporting): the shared display rule and the four additional checks,
+  with independent assertions on the page a parent actually sees, so one fault cannot pass both.
+  Early warnings and updates need standing consent. Reports stay truthful and uncertain where
+  they must be, and keep delivered apart from intended teaching, in English and Afrikaans.
+- Not changed: the v4.3, v4.4 and v4.5 standards, pins and counts.
+
+### FD-0084 · A-B51-4 corrections: the teaching window, requests for help, practice after a bad day
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved; implemented behind
+  `B51_SLICE1` (off by default); not accepted until independently verified. No merge, deployment
+  or activation is authorised.
+- Source: the founder's written message of 25 December 2026 (morning), on the A-B51-4 reviews.
+- Decision, open question 347: the 21-day threshold triggers a review, never by itself a request
+  or an end to teaching. A genuinely different explanation gets its own fair try and enough checks
+  alone; teaching goes on while there is meaningful improvement; help is never asked for on the day
+  a new explanation was given; the window is not restarted again and again. Existing approved
+  numbers are used. Any further number is only a proposal for a qualified teacher.
+- Decision, inherited blocker 1: after a practice with nothing right, more practice on that skill
+  waits until the child gets a question on that same skill right alone. An easier earlier skill,
+  help, a lesson the same day or time never lift it. Teaching goes on.
+- Decision, inherited blocker 2: no request for help before the earlier gap is taught and checked
+  alone, and the original skill is checked alone again. Where no approved teaching for the earlier
+  idea exists, that limit is recorded.
+- Decision, open question 344: v4.3 too no longer shows an early warning once consent is withdrawn.
+
+### FD-0085 · Open question 343: which answers show that a child took part in teaching
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved; implemented behind
+  `B51_SLICE1`; not accepted until independently verified.
+- Source: the same founder message.
+- Decision: a question on a related skill may count as taking part when it serves the teaching
+  objective, read from the approved curriculum and prerequisite links and what the question can
+  show. An unrelated question never counts because the journey chose it. Exposure, taking part,
+  success with help and understanding alone stay four different things: taking part never
+  establishes mastery. The Brain, the checker and the parent's page use the same rule.
+
+### FD-0086 · A-B51-4 acceptance conditions
+
+- Date: 25 December 2026 · Category: release conditions · Status: Approved.
+- Source: the same founder message.
+- Decision: A-B51-3 and A-B51-4 stay unaccepted until every defect is corrected and independently
+  verified, on the routes and not only the functions, with failing tests first and positive,
+  negative and boundary controls. "Not observable" never counts as verified. The simulated
+  children must improve at once, improve slowly, keep struggling, lack an earlier skill, forget,
+  succeed only with help, stop by choice, and have a real mix-up return. Forgetting, an unresolved
+  mix-up and a missing earlier skill are kept apart.
+- Transfer checks may follow this slice, but stay an explicit outstanding requirement, next in
+  line; until then no claim of transfer is made. This is not final release approval.
+- Open question 346: the parent's learning page must work in English and Afrikaans before release.
+- Open question 348 (what teaching suits forgetting) goes to a teacher. Open question 353 (what a
+  parent sees after withdrawing consent) goes to legal and privacy review.
+
+### FD-0087 · Open question 363: practice tests while an earlier idea is taught, or after a stop
+
+- Date: 25 December 2026 · Category: assessment · Status: Approved (product direction);
+  implemented behind `INTELLIGENT_HOME` and `B51_SLICE1`; not accepted until independently verified.
+- Source: issue #70, comment 8066309449, written up by ChatGPT from the repository owner's account,
+  which quotes the founder: "Yes I agree with these recommendations." Not yet repeated by the
+  founder in the development chat; listed for confirmation in the morning report.
+- Decision: a practice test leaves out the objectives that depend on an earlier idea still being
+  taught, and a skill stopped for today; other topics and unrelated learning stay open. No
+  subject-wide lock and no invented number.
+- How: `src/learning/planner/held-objectives.ts` reads the Brain's own rules; the topic stays open
+  and only that skill's objectives are left out. The approved short "Where are we?" check (open
+  question 331a) is unchanged: see question 378.
+- How long: a skill the child stopped is back the next day. After a practice with nothing right the
+  Brain's own stop holds until the child gets the skill right alone in teaching, so tests wait as
+  long as practice does.
+- "Depends on" is read narrowly: only the skill whose own teaching waits. Other skills that also
+  build on the earlier idea are still asked: question 377.
+- Corrected after independent review (25 December 2026): the practice stop had fallen away the next
+  morning; the wait for an earlier idea began a day late; the phone could hand back an untouched
+  test or challenge begun before the stop; a held topic could be reported as having no questions.
+  An unfinished test or challenge that would still ask the skill is no longer offered to carry on
+  with (nothing is deleted). One already open on the screen can still be finished.
+
+### FD-0088 · Open question 373: the same limits for quick, memory and mastery challenges
+
+- Date: 25 December 2026 · Category: assessment · Status: Approved (product direction);
+  implemented on the website and the phone behind the same switches; not accepted until
+  independently verified. Source: the same comment.
+- Decision: the challenges follow the same Brain decisions as practice tests, on both. Ordinary
+  practice that the child picks stays open: no wider rest is added without its own decision.
+- How: `challengeRests` (`src/learning/planner/practice-rests.ts`), used by both. A mastery challenge
+  speaks about a whole topic, so it waits while any skill of that topic is held.
+
+### FD-0089 · Open question 372: the four groups on the parent's progress page
+
+- Date: 25 December 2026 · Category: parent wording · Status: Approved in English; the Afrikaans
+  still needs a first-language review. Source: the same comment.
+- Decision: "Can do alone", "Getting there", "Needs more teaching", "We don't know yet". A child who
+  has not been assessed is never called struggling, and no group implies mastery without evidence.
+
+### FD-0090 · One application, continuous integration and proportionate approval (permanent)
+
+- Date: 25 December 2026 · Category: governance · Status: Approved, permanent, in force.
+- Source: the founder in the development chat. Full words, and what they replace:
+  [directive](../founder/directives/2026-12-25-one-application.md).
+- Decision: one app, one `integration` branch, one permanent preview, one dashboard. Finished and
+  verified work goes to `integration` at each milestone, switched off where needed. Integration,
+  controlled testing with made-up children, and commercial release are three separate steps.
+  Routine work needs no new approval; section 5 of the directive lists what still does.
+- Registers: [feature switches](../release/feature-switches.md), [branches](../release/branches.md).
+- Unchanged: all educational, privacy, legal, spending, database and release safeguards.
+
+### FD-0091 · One consolidated integration pull request
+
+- Date: 25 December 2026 · Category: integration · Status: Approved approach; the merge waits for
+  the checks and for approval of the exact hosted content version.
+- Source: the founder in the development chat (second part of the same record).
+- Decision: `night-2-candidate`, which contains all of pull request #65, goes to `integration` as one
+  pull request. `deploy/database-approval.json` is not changed, and the hosted database is not
+  updated, before the founder approves the exact content version. The curriculum migrations of
+  issue #20 stay separate and may be rehearsed only on a local database.
+
+### FD-0092 · The 18 December freeze list is replaced by the current roadmap
+
+- Date: 25 December 2026 · Category: product direction · Status: Approved, in force. Supersedes the
+  freeze list of FD-0022.
+- Source: issue #22, comment 8066655564, written up by ChatGPT from the repository owner's account,
+  quoting the founder: "Great. I approve".
+- Decision: teaching-bank expansion resumes within the approved priorities; new games stay paused
+  (finish the existing Pizza Shop); illustrations where approved teaching needs them; typed homework
+  help may proceed, photo interpretation stays held; the Sketchbook rollout may proceed, other
+  redesigns stay out; Grades 1 to 7 and LE1 to LE9 continue. No new scope, spending or activation.
+
+### FD-0093 · Curriculum verification structure: prepare and rehearse locally only
+
+- Date: 25 December 2026 · Category: curriculum, database · Status: Approved for preparation and
+  local rehearsal; any hosted change needs a separate founder approval.
+- Source: issue #20, comment 8066542924, written up by ChatGPT from the repository owner's account,
+  quoting the founder: "Yes I agree. Its approved".
+- Decision: the two curriculum migrations with their seed changes and tests, protection against
+  activating an unapproved curriculum, and the active-version filter in `store.ts`. Rehearsals on
+  throwaway local databases. The migrations stay out of `integration`, because an approved build
+  there applies every migration it finds.
+
+### FD-0094 · The combined version may go to the preview, and its new screens may be tested there
+
+- Date: 25 December 2026 · Category: integration, activation · Status: Approved, with conditions.
+- Source: the founder in the development chat: "Approved. I authorise: …".
+- Decision: the existing preview database may be updated to content version
+  `b8f5eab8bd3a4794984a9e3e0a48597f6a20565a4a6b1b40b65d33596fb69e7b`; pull request #72 may merge into
+  `integration` once the database's identity is confirmed, the recovery time is recorded and all
+  required checks pass; `INTELLIGENT_HOME` may then be turned on in the permanent preview, for made-up
+  learners only, after the deployment has been verified.
+- Recovery: the existing six-hour Neon history. No extra branch, infrastructure or cost.
+- Still off until their own conditions are met: the improved Brain, knowledge transfer and every
+  other separately controlled feature.
+- Not authorised: commercial release, real families, production database changes, the issue #20
+  migrations. This is not final acceptance of the application; the remaining LE1 to LE9 work,
+  including the redesigned parent dashboard, continues.

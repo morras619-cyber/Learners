@@ -184,3 +184,181 @@ the 12-animal list above.
   is ever missing.
 - **Still open:** the founder's mock-ups of how the buddies fit on each screen (sizes and hat
   positions may change); picture rights for the ten (open question 133).
+
+## The Sketchbook look is the new standard (founder, 24 December 2026)
+
+The founder chose concept "D · Sketchbook" from the homepage concepts and approved it as
+**the standard style for every page**: "This is approved. This is the standard style we would need
+across every page. This is definitely our new look." Concepts and the approved page are on the
+design canvas "Wraggies home page: three new concepts" (page "Sketchbook with our buddies").
+
+- **The page is the child's own sketchbook:** cream squared paper (`#FFFDF6` with a faint teal grid),
+  hand-drawn dark-teal ink lines, coloured sticky notes held by pins or washi tape, yellow
+  highlighter under key words, buttons with a slightly uneven hand-drawn shape and a solid offset
+  shadow. Colours stay the brand palette above, plus highlighter `#FFD99A` and mint `#BFE6DF`.
+  Font stays Nunito Sans.
+- **Home page layout:** the Wraggies logo top left; the child's own buddy beside "Hi <name>!"
+  with a name tag; one invitation on a lined, taped note ("Let's find out together", Start and an
+  equally clear Something else); the six destinations as pinned sticky notes. Only the child's own
+  buddy appears on the home page.
+- **Logo:** keep the Afrikaans "Wraggies · Nou verstaan ek!" logo (founder). A hand-drawn version
+  in the same style is requested from Astra.
+- **Buddies:** redrawn in the sketch style: felt-tip outline, textured crayon-like fills, transparent
+  background. The approved model is the sketch lion, original at
+  `docs/design/mascot/sketchbook/lion-idle-original.png` (1024 x 1536, see-through). The other nine
+  buddies, more poses and the logo follow from the Astra brief (same style, transparent, same size).
+- **Choose my buddy:** tapping the buddy, or the "Choose my buddy" button, opens a new
+  "Choose my buddy" page. Buddies are unlocked with XP there (founder decision, option b).
+- **Dress-up is retired; XP unlocks buddies only** (founder, 24 December 2026): "Hats get removed.
+  XP only works for unlocking more buddies." Hats and backgrounds go, with the links to them from
+  the home, mission and practice screens. Buddies have different XP prices, and some cost much
+  more than others. Rewards stay cosmetic, with the small daily XP cap and nothing to buy with
+  money.
+- **Buddy stories** (founder, later): on "Choose my buddy", tapping a buddy shows a short text story
+  about it before the child chooses. Stories are child-facing content, so they are written in
+  English and Afrikaans and reviewed like other content.
+- **Order of work** (founder agreed): first the child home page in the new look, behind its off
+  switch; then the "Choose my buddy" page.
+- **Rights:** the founder owns the rights to the new art, which Astra created (24 December 2026;
+  open question 133; the tool-terms question in row 72 still applies).
+- **Still open:** web copies of the sketch art must meet the real-art rule (see-through, at most
+  30 KB; the first lion web copy is about 43 KB and needs resizing); the XP price of each buddy,
+  and what children who already use a buddy keep, to be proposed to the founder before building.
+
+### One platform, one look (founder, 24 December 2026)
+
+"The whole platform should look the same overall. It doesn't help to have different graphical
+looks in other sections. Yes, we can perhaps make it look a bit different, but the sticky notes
+should be there. It needs to look like 1 solid platform and not differently."
+
+Every child page uses the Sketchbook parts: squared paper, ink-teal hand-drawn lines, taped
+lined notes for the main message, and pinned sticky notes for choices. A page may vary the
+layout, but choices are always sticky notes with the same pins, colours, tilt and tap wiggle.
+
+### Shared Sketchbook parts (24 December 2026)
+
+The founder approved the rollout order (24 December 2026): subject and topic pages first, then
+practice and questions, then lessons, check-ups and journeys, then the daily pages, then the
+child picker and PIN. Every converted page builds from one shared set, so the pages cannot drift
+apart:
+
+- `src/components/sketch/sketch.module.css`: squared paper, the page column, the dashed Back
+  button, the taped lined note, the ink buttons (`go`, `other`), plain paper cards, and the
+  pinned sticky-note grid (tilt, pin colours, colours, opening pin-on and tap wiggle).
+- `src/components/sketch/StickyNote.tsx`: a sticky note that wiggles on its pin when tapped and
+  then opens its page, submits its form or runs its action; with reduced motion it acts at once.
+- `src/components/sketch/SketchPage.tsx`: the page frame and Back button.
+
+Converted so far, behind the intelligent homepage switch: the home page, the subject page (topics
+as sticky notes, the class topic on a taped note) and the topic page (Start practice on a taped
+note, other ways to practise as sticky notes). Parent pages are not converted: that decision is
+open. With the switch off, every page is exactly as before.
+
+### Calm Sketchbook for practice, teaching and assessment (founder, 24 December 2026)
+
+> "The Sketchbook design is our official learner-facing visual standard. However, adapt its
+> visual complexity to the purpose of each screen. Practice, teaching and assessment screens
+> must remain calm, focused, accessible and educationally effective. Avoid unnecessary
+> decorations, distracting animations or visual clutter around questions and teaching content.
+> Continue using shared design components across phones, tablets and computers."
+
+So question screens use the **calm** Sketchbook parts (`sk.calm`, `question`, `answer`, `key`,
+`answerInput`, `check` in `src/components/sketch/sketch.module.css`, switched on by
+`<CalmSketchLook>` in `src/components/sketch/QuestionLook.tsx`):
+
+- fainter squares; the question on a plain paper note with a strip of tape;
+- answers as flat sticky notes in one soft colour: no tilt, no opening animation, no wiggle,
+  and they answer at once (a colour never carries a meaning);
+- the only movement is a small press on a tapped answer or key, and only when the device
+  allows motion;
+- teaching panels (hints, worked steps, "show me how") keep their plain cards for now.
+
+Hubs and menus (home, subjects, topics) keep the full Sketchbook, with tilt and tap wiggle.
+
+### Teaching screens: lessons, check-ups and journeys (24 December 2026, for founder review)
+
+Founder brief (24 December 2026): the design must support teaching, not only change the look;
+room for pictures and interactive teaching; the child's buddy as a friendly teacher; no
+unintended clues in diagnostic or independent questions; supported and independent learning
+clearly told apart; approved teaching and evidence rules unchanged; phones, tablets and
+computers in both languages. The redesign changes **looks only**: no Educational Brain
+decision, evidence or marking rule was touched (the screens show what the server already
+decides).
+
+- **The buddy teaches.** In a lesson each step is a speech bubble from the child's own buddy
+  (`.teacher`, `.speech`). In check-up and journey questions the buddy sits beside the question
+  on the question note, calm (no animation, no mood change while answering).
+- **Pictures get the room.** A step's picture sits on its own squared board (`.board`). On a
+  phone it fills the width; on a computer (1024px and wider) words and picture sit side by side
+  (`.lessonWide`, 5:7), so the picture is never squeezed.
+- **Help and on-my-own are told apart by a tag** (`ModeTag`, `.tag`), with words and an icon,
+  never colour alone:
+  - _With help_ (bulb, dashed lavender border): worked example, hint, try-first.
+  - _On my own_ (pencil, solid border): the check-up, lesson check, questions alone, memory
+    check.
+  - _Extra practice_ (star, amber): extra practice, never evidence.
+    The tag words are the screen's existing approved wording; the mapping is in
+    `TONE` in `src/app/kids/journey/[sessionId]/page.tsx`. Note: a check-up step called "Practise
+    on my own" may still offer help after a wrong answer (existing rule); its tag follows its
+    own words.
+- **No clues.** Every answer note in a question looks exactly alike (same colour, border,
+  weight, size, shadow); nothing tilts or moves; "not sure" never shows right or wrong in an
+  on-my-own question. A browser test compares the computed style of every answer note.
+- **The end of a sitting** is one taped note: buddy, honest message, progress (never a mark),
+  XP, and one way on.
+
+Founder decisions (24 December 2026, FD-0077): keep the three tags, with clear wording,
+accessible colours and recognisable icons. The buddy stays beside "on my own" questions, neutral
+and still (`.quiet`: idle face, no bob, no reactions; checked by a browser test). If an "on my
+own" question gives a hint or help, a "with help" tag appears at once ("You had help with this
+one" / "Jy het hulp met hierdie een gekry"; `showsSupported` in
+`src/components/sketch/supported.ts`); the approved independence rules on the server are
+unchanged. Formal assessments (the check-up) stay calm, offer no hint before answering, and have
+no help tag.
+
+### Parent Centre: future visual direction (founder, 24 December 2026)
+
+> "Regarding the parent pages: do not apply the full Sketchbook design to them. The Parent
+> Centre should have a premium, modern, professional and graph-first design, retaining the
+> Wraggies brand identity but tailored specifically to adults. Do not start redesigning the
+> Parent Centre yet. Record this as its future visual direction."
+
+Recorded only: no parent page changes until the founder starts that work. When it starts: the
+Wraggies colours, logo and font; clean adult layouts led by clear graphs of what the child can
+do alone, what is improving and what needs teaching; no sticky notes, tilt or squared paper.
+
+### Calendar, study and practice tests (SK-4, 24 December 2026, approved by the founder, FD-0079)
+
+Behind the same switch, with looks only. The events, plans, tests and marking are unchanged.
+
+- **My Calendar.**
+  - Each recorded school date is a paper card with a coloured edge for its kind: test (yellow),
+    homework (lavender), project (mint) or event (coral). A ticked item fades slightly.
+  - Day headings are hand-written labels, and today is underlined.
+  - Today's suggested study is a taped note, so it never looks like a school date (LE5
+    section 2).
+- **Study.**
+  - The buddy's words become plain paper notes.
+  - Topics to practise are sticky notes; school-book revision is a plain card.
+  - Back returns to My Calendar, where the study plan lives (LE5.02).
+- **Practice tests and the "Where are we?" check.**
+  - They use the calm question look: the question on plain paper, an "on my own" tag, and the
+    child's own buddy, small, still and neutral, which does not react to answers (FD-0077,
+    LE4.19).
+  - The answer buttons look alike.
+  - There are no hints and no right-or-wrong until the end.
+  - The gentle clock never ends the test (LE4.20).
+
+### Child picker and PIN (SK-5, 24 December 2026, approved by the founder, FD-0080)
+
+With `INTELLIGENT_HOME` on, the child picker and the PIN screen use the Sketchbook paper. With it off, they
+are exactly as before.
+
+- **Picker:** each child is a pinned sticky note (colour by position) showing their animal and nickname.
+  The heading, the parent log-in link and the link-a-new-code link are unchanged.
+- **PIN screen:** a dashed "Not Lindi? Go back" link at the top, the child's animal in an inked circle, the
+  greeting, four inked dots, and keys in the shared `key` style. The delete key is shaded.
+- **Looks only.** The PIN check, the wrong-PIN wording (role=alert), the attempt limits and lock-out, the
+  key labels for screen readers and the "no device" flow are unchanged. No new wording.
+- Checked at 320, 390, 768 and 1280 px in English and Afrikaans. Every target is at least 48 px and nothing
+  scrolls sideways (`e2e/intelligent-home.spec.ts`, SK-5 test).

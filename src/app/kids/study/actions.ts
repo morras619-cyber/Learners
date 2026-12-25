@@ -10,5 +10,6 @@ import { markBookDayDone } from "@/lib/study";
 export async function bookDayDoneAction() {
   const { learner } = await requireChild();
   await markBookDayDone(getDb(), learner, { allowDraftContent: getConfig().allowDraftContent });
-  redirect("/kids/study");
+  // Where the session is shown: in My Calendar with the intelligent homepage (LE5.02).
+  redirect(getConfig().intelligentHome ? "/kids/calendar#study" : "/kids/study");
 }

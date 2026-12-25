@@ -131,6 +131,9 @@ function StepCard({ step, next, m }: { step: Step; next: boolean; m: Messages })
 
 async function Mission({ searchParams }: { searchParams: Promise<{ after?: string }> }) {
   const { learner } = await requireChild();
+  // With the intelligent homepage the board is the one invitation (spec decision 5, FD-0077):
+  // no second list of recommendations, so the mission screen sends the child to the board.
+  if (getConfig().intelligentHome) redirect("/kids/home");
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   const view = await todaysMission(getDb(), learner, opts);
   // Missions turned off by the parent: the home screen has Today's session instead.

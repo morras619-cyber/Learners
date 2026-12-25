@@ -29,6 +29,9 @@ Status: built for the test environment. Not in production; content not yet teach
   adds the sign-in itself and calls `src/games/pizza/api.ts`, which checks again with zod.
 - The game cannot give stars, name a topic, or see an answer before it is earned.
 - Game answers are never mastery evidence. Only the separate check writes ordinary attempts.
+- **Corrected 24 December 2026 (A-SAF-6):** the game is now on by default on the website and the
+  phone API, production included (FD-0040, founder directive 22 December 2026), not in store builds; `PIZZA_SHOP=false` is a kill switch, and
+  the preview database has the game tables (39 migrations, #12). Historical text follows.
 - `PIZZA_SHOP=true` turns it on (test environment, local, e2e). Off by default; the app refuses
   to start with it on in production. A hosted preview never offers it (its database has no game
   tables; no hosted migration was run).

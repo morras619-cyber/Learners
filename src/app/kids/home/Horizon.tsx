@@ -65,6 +65,19 @@ type Props = {
   account: ReactNode;
   warning: string | false;
   pizzaShop?: boolean;
+  /**
+   * The intelligent homepage (A-PLN-2, INTELLIGENT_HOME; off by default). Absent, the scene is
+   * exactly as before. Present: the six LE2 destinations with their own words and links (null =
+   * not built yet: an honest notice, never a dead link), and an equally clear alternative to the
+   * invitation that only moves to the destinations.
+   */
+  le2?: {
+    labels: string[];
+    links: (string | null)[];
+    somethingElse: { label: string; name: string };
+    notReady: string;
+    close: string;
+  };
 };
 function NavIcon({ path }: { path: string }) {
   return (
@@ -94,6 +107,7 @@ export function Horizon({
   account,
   warning,
   pizzaShop,
+  le2,
 }: Props) {
   const stage = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -109,25 +123,27 @@ export function Horizon({
   }, []);
   const t = (en: string, afrikaans: string) => (af ? afrikaans : en);
   // Soft hyphens mark where the Afrikaans compounds may break on narrow tiles.
-  const labels = af
-    ? [
-        "Oefen\u00adsentrum",
-        "Eksamen\u00adsentrum",
-        "Huiswerk\u00adhulp",
-        "Wraggies-wêreld",
-        "Studie\u00adplan",
-        "My klubhuis",
-      ]
-    : [
-        "Practice Centre",
-        "Exam Centre",
-        "Homework Helper",
-        "Wraggies World",
-        "Study plan",
-        "My clubhouse",
-      ];
+  const labels =
+    le2?.labels ??
+    (af
+      ? [
+          "Oefen\u00adsentrum",
+          "Eksamen\u00adsentrum",
+          "Huiswerk\u00adhulp",
+          "Wraggies-wêreld",
+          "Studie\u00adplan",
+          "My klubhuis",
+        ]
+      : [
+          "Practice Centre",
+          "Exam Centre",
+          "Homework Helper",
+          "Wraggies World",
+          "Study plan",
+          "My clubhouse",
+        ]);
   // Wraggies World opens the Pizza Shop where it is switched on (test environment).
-  const links = [
+  const links = le2?.links ?? [
     "#subjects",
     null,
     null,
@@ -135,12 +151,18 @@ export function Horizon({
     "/kids/study",
     "/kids/dress-up",
   ];
-  const item = (index: number, contents: ReactNode) => {
+  const item = (index: number, contents: ReactNode, isFirstTile = false) => {
     const href = links[index];
+    // A-PLN-2: the first destination tile is the target of "Something else" and "Choose"
+    // (never set with the switch off, and only on the tile, not the bottom menu).
+    const anchor = le2 && isFirstTile ? { id: "destinations" } : {};
     return href ? (
-      <a href={href}>{contents}</a>
+      <a href={href} {...anchor}>
+        {contents}
+      </a>
     ) : (
       <button
+        {...anchor}
         type="button"
         onClick={() => {
           setNotice(index);
@@ -151,6 +173,12 @@ export function Horizon({
       </button>
     );
   };
+  // A same-page jump does not move keyboard focus by itself, so move it to the first
+  // destination: a screen reader then announces a real choice.
+  const toDestinations = (href: string) =>
+    href === "#destinations"
+      ? () => requestAnimationFrame(() => document.getElementById("destinations")?.focus())
+      : undefined;
   const [face, blink] = Object.hasOwn(faces, avatar)
     ? faces[avatar as keyof typeof faces]
     : faces.rhino;
@@ -263,30 +291,71 @@ export function Horizon({
               {t("Prototype", "Prototipe")}
             </div>
           )}
-          <a className={css.mission} href={target} style={g.mission}>
-            <Image
-              loading="eager"
-              alt=""
-              src={board}
-              sizes="(orientation: portrait) 100vw, 45vw"
-              fill
-            />
-            <div
-              className={short ? css.short : undefined}
-              style={{
-                fontSize: short
-                  ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
-                  : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
-              }}
-            >
-              <strong>{title}</strong>
-              <span>{mission}</span>
-              <b>
-                <Image alt="" src={gold} sizes="60vw" fill />
-                <span>{action} →</span>
-              </b>
+          {le2 ? (
+            // A-PLN-2: the same wooden board, with two choices side by side: the invitation and
+            // an equally clear "something else" that only moves to the six destinations.
+            <div className={`${css.mission} ${css.invite}`} style={g.mission} data-board>
+              <Image
+                loading="eager"
+                alt=""
+                src={board}
+                sizes="(orientation: portrait) 100vw, 45vw"
+                fill
+              />
+              <div
+                className={short ? css.short : g.mission.height >= ROOMY ? css.roomy : undefined}
+                style={{ fontSize: boardFont(g.mission, short) }}
+              >
+                <strong>{title}</strong>
+                {/* Only as many lines of the topic as fit above the 48px buttons; the full words
+                    stay for screen readers (and the topic page shows the whole name). */}
+                <span style={{ WebkitLineClamp: boardLines(g.mission, short) }}>{mission}</span>
+                <p className={css.choices} data-board-choices>
+                  <a href={target} className={css.go} onClick={toDestinations(target)}>
+                    <Image alt="" src={gold} sizes="60vw" fill />
+                    <span>
+                      {action} <span aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                  {target !== "#destinations" && (
+                    <a
+                      href="#destinations"
+                      onClick={toDestinations("#destinations")}
+                      className={css.other}
+                      aria-label={le2.somethingElse.name}
+                    >
+                      {le2.somethingElse.label}
+                    </a>
+                  )}
+                </p>
+              </div>
             </div>
-          </a>
+          ) : (
+            <a className={css.mission} href={target} style={g.mission}>
+              <Image
+                loading="eager"
+                alt=""
+                src={board}
+                sizes="(orientation: portrait) 100vw, 45vw"
+                fill
+              />
+              <div
+                className={short ? css.short : undefined}
+                style={{
+                  fontSize: short
+                    ? Math.max(12, Math.min(g.mission.height * 0.17, g.mission.width * 0.06))
+                    : Math.max(14, Math.min(g.mission.height * 0.14, g.mission.width * 0.044)),
+                }}
+              >
+                <strong>{title}</strong>
+                <span>{mission}</span>
+                <b>
+                  <Image alt="" src={gold} sizes="60vw" fill />
+                  <span>{action} →</span>
+                </b>
+              </div>
+            </a>
+          )}
           {g.tiles.map((box, i) => {
             const size = Math.max(
               14,
@@ -309,6 +378,7 @@ export function Horizon({
                     />
                     <span>{labels[i]}</span>
                   </>,
+                  i === 0,
                 )}
               </div>
             );
@@ -316,6 +386,7 @@ export function Horizon({
           <Link
             prefetch={false}
             href="/kids/calendar"
+            data-board-calendar
             className={css.calendar}
             style={{
               ...g.calendar,
@@ -372,13 +443,31 @@ export function Horizon({
           <dialog className={css.notice} ref={dialog} aria-labelledby="centre-name">
             <Image alt="" src={icons[notice]} width={164} />
             <h2 id="centre-name">{labels[notice]}</h2>
-            <p>{t("Not connected yet.", "Nog nie gekoppel nie.")}</p>
+            <p>{le2?.notReady ?? t("Not connected yet.", "Nog nie gekoppel nie.")}</p>
             <form method="dialog">
-              <button>{t("Close", "Sluit")}</button>
+              <button>{le2?.close ?? t("Close", "Sluit")}</button>
             </form>
           </dialog>
         </>
       )}
     </section>
   );
+}
+
+/** The words' size on the wooden board (the same rule as the existing board). */
+function boardFont(box: { width: number; height: number }, short: boolean) {
+  return short
+    ? Math.max(12, Math.min(box.height * 0.17, box.width * 0.06))
+    : Math.max(14, Math.min(box.height * 0.14, box.width * 0.044));
+}
+
+/** A-PLN-2: a board at least this tall keeps its words clear of the wooden frame (.roomy). */
+const ROOMY = 150;
+
+/** A-PLN-2: how many lines of the topic fit between the one-line title and the 48px buttons. */
+function boardLines(box: { width: number; height: number }, short: boolean) {
+  const font = boardFont(box, short);
+  const inside = box.height >= ROOMY ? 0.76 : 0.9; // the CSS insets: .roomy, or 5% top and bottom
+  const words = box.height * inside - font * 1.2 - 48 - 4;
+  return Math.max(1, Math.min(2, Math.floor(words / (Math.max(14, font * 0.8) * 1.1))));
 }

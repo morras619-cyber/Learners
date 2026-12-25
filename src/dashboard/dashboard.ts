@@ -10,8 +10,11 @@
  */
 import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
+import { namesForParent } from "@/curriculum/browse";
 import { getChild } from "@/lib/learners";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
+import { closedByApp, type SittingPlan } from "@/learning/engine/own-work";
+import { journeyTaught } from "@/learning/fractions-brain";
 
 type Level = MasteryResult["level"];
 
@@ -114,7 +117,13 @@ export async function familyOverview(db: Db, parentId: string, now?: Date) {
 }
 
 /** One child's progress page. Throws ChildNotFoundError unless it is this parent's child. */
-export async function childProgress(db: Db, parentId: string, childId: string) {
+export async function childProgress(
+  db: Db,
+  parentId: string,
+  childId: string,
+  /** Names in the parent's language: used for "recent activity" (LE8.25). */
+  opts: { language?: "en" | "af"; allowDraftContent: boolean } = { allowDraftContent: false },
+) {
   const child = await getChild(db, parentId, childId);
 
   const [mastery, sessions] = await Promise.all([
@@ -152,9 +161,17 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
         activity: true,
         startedAt: true,
         completedAt: true,
+        plan: true,
         questionCount: true,
         correctCount: true,
-        topic: { select: { title: true, status: true, subject: { select: { name: true } } } },
+        topic: {
+          select: {
+            id: true,
+            title: true,
+            status: true,
+            subject: { select: { code: true, name: true } },
+          },
+        },
       },
     }),
   ]);
@@ -226,14 +243,20 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
       sessions: m.sessionsCount,
     }));
 
+  const names = await namesForParent(
+    db,
+    sessions.map((s) => s.topic.id),
+    opts,
+  );
   const recent = sessions.map((s) => ({
     id: s.id,
     at: s.startedAt,
     kind: s.kind,
     activity: s.activity,
-    topicTitle: s.topic.title,
-    subject: s.topic.subject.name,
-    finished: s.completedAt !== null,
+    topicTitle: names.topics.get(s.topic.id) ?? s.topic.title,
+    subject: names.subjects.get(s.topic.subject.code) ?? s.topic.subject.name,
+    // A sitting the app closed at a request was not finished by the child (question 351).
+    finished: s.completedAt !== null && !closedByApp(s.plan),
     answered: s.questionCount,
     correct: s.correctCount,
   }));
@@ -244,6 +267,72 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
     ) || sessions.some((s) => s.topic.status !== "approved");
 
   return { child, subjects, suggestions, recent, showsDraft };
+}
+
+/**
+ * Did the child really take part in the teaching of this sitting? One only opened and left, or
+ * closed by the app, is no teaching to tell a parent about.
+ */
+function tookPart(x: {
+  kind: string;
+  plan: unknown;
+  completedAt: Date | null;
+  _count: { attempts: number };
+}) {
+  const finished = x.completedAt !== null && !closedByApp(x.plan);
+  if (x.kind === "lesson") return finished;
+  if (x.kind === "guided") return x._count.attempts > 0;
+  const sceneDone = !!(x.plan as SittingPlan | null)?.scene?.done;
+  return journeyTaught(x.plan) && (x._count.attempts > 0 || sceneDone || finished);
+}
+
+/**
+ * One child's practice in a period, for the parent's week and month pages: how often, how long,
+ * which topics, how many shop games and practice tests were finished, and how many sittings had
+ * teaching in them. Counts only. Same family check as above.
+ */
+export async function practicePeriod(
+  db: Db,
+  parentId: string,
+  childId: string,
+  start: Date,
+  end: Date,
+) {
+  const child = await getChild(db, parentId, childId);
+  const inPeriod = { gte: start, lt: end };
+  const [done, games, tests, taught] = await Promise.all([
+    activitySince(db, child.id, start, end),
+    db.gameSession.count({
+      where: { learnerProfileId: child.id, finishedAt: inPeriod },
+    }),
+    db.practiceTest.count({ where: { learnerProfileId: child.id, completedAt: inPeriod } }),
+    db.practiceSession.findMany({
+      where: {
+        learnerProfileId: child.id,
+        kind: { in: ["lesson", "guided", "journey"] },
+        startedAt: inPeriod,
+      },
+      select: {
+        kind: true,
+        plan: true,
+        completedAt: true,
+        _count: { select: { attempts: true } },
+      },
+    }),
+  ]);
+  const topics = await db.topic.findMany({
+    where: { id: { in: [...done.topicIds] } },
+    select: { id: true, title: true, subject: { select: { code: true, name: true } } },
+    orderBy: { sortOrder: "asc" },
+  });
+  return {
+    sessions: done.sessions,
+    minutes: toMinutes(done.timeMs),
+    topics,
+    games,
+    tests,
+    taught: taught.filter(tookPart).length,
+  };
 }
 
 // ─── Weekly summary ───
@@ -262,7 +351,7 @@ export type WeeklySummary = {
     nickname: string;
     sessions: number;
     minutes: number;
-    topicsPractised: { title: string; subject: string }[];
+    topicsPractised: { topicId: string; title: string; subject: string }[];
     needsPractice: { title: string; subject: string }[];
   }[];
 };
@@ -289,7 +378,7 @@ export async function weeklySummary(
         const [topics, weak] = await Promise.all([
           db.topic.findMany({
             where: { id: { in: [...week.topicIds] } },
-            select: { title: true, subject: { select: { name: true } } },
+            select: { id: true, title: true, subject: { select: { name: true } } },
             orderBy: { sortOrder: "asc" },
           }),
           db.topic.findMany({
@@ -311,7 +400,7 @@ export async function weeklySummary(
           nickname: c.nickname,
           sessions: week.sessions,
           minutes: toMinutes(week.timeMs),
-          topicsPractised: topics.map(plain),
+          topicsPractised: topics.map((t) => ({ topicId: t.id, ...plain(t) })),
           needsPractice: weak.map(plain),
         };
       }),

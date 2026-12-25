@@ -75,6 +75,15 @@ export type Profile = {
    * 4): helped answers in a journey that later claims "can do it alone".
    */
   helpFirst?: string[];
+  /**
+   * A child who changes over time (A-B51-4 learner types, 25 December 2026): decides one answer
+   * from what the child has met so far. Returns "right", "plain" (wrong with no mix-up behind
+   * it), a mix-up code (shown where the question can show it, otherwise right), or null to
+   * answer as the rest of the profile says.
+   */
+  behave?: (x: { item: Item; skill: string | undefined; now: Date; day: number }) => string | null;
+  /** Takes the hint whenever the plan offers one before a question. */
+  takesHints?: boolean;
 };
 export type Child = Profile & {
   learner: Learner;
@@ -103,7 +112,16 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
   const allowDraftContent = o.allowDraftContent ?? true;
   const opts = (now: Date) => ({ allowDraftContent, now, rng: seeded(now.getTime()) });
   /** `sittingSkill`: a teaching sitting's skill (journey plan items carry no skill code). */
-  function answerFor(c: Child, item: Item, sittingSkill?: string): string {
+  function answerFor(c: Child, item: Item, now: Date, sittingSkill?: string): string {
+    const said = c.behave?.({
+      item,
+      skill: item.skillCode ?? sittingSkill,
+      now,
+      day: Math.floor((now.getTime() - start.getTime()) / 86_400_000) + 1,
+    });
+    if (said === "right") return item.q.answer;
+    if (said === "plain") return codeFree(item.q);
+    if (said) return Object.entries(item.q.wrong).find(([, m]) => m === said)?.[0] ?? item.q.answer;
     if (c.noCode?.includes(item.skillCode)) return codeFree(item.q);
     const skill = item.skillCode ?? sittingSkill;
     if (skill && c.helpFirst?.includes(skill) && item.purpose === "after-explain")
@@ -156,7 +174,7 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
         continue;
       }
       const item = await planItem(sessionId, v.index);
-      const answer = answerFor(c, item);
+      const answer = answerFor(c, item, now);
       total++;
       if (answer === item.q.answer) right++;
       const r = await submitDx(
@@ -251,7 +269,7 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
         continue;
       }
       const item = await planItem(sessionId, v.index);
-      const answer = answerFor(c, item, code);
+      const answer = answerFor(c, item, now, code);
       total++;
       if (answer === item.q.answer) right++;
       const r = await submitJourneyAnswer(
@@ -264,7 +282,7 @@ export function syntheticChildren(db: Db, start: Date, o: { allowDraftContent?: 
               index: v.index,
               answer,
               // A helpFirst child takes the hint when the plan offers one.
-              ...(c.helpFirst?.includes(item.skillCode ?? code) && item.hintBefore
+              ...((c.takesHints || c.helpFirst?.includes(item.skillCode ?? code)) && item.hintBefore
                 ? { hintShown: true }
                 : {}),
             },

@@ -44,46 +44,21 @@ const centres = [
     "Organiseer jou leertyd.",
     "#E2EFF9",
   ],
+  // My Progress (LE2.14) in place of the clubhouse. The id stays "club": the home's layout uses it.
   [
     "club",
-    "🏡",
-    "My clubhouse",
-    "My klubhuis",
-    "Make your own learning space.",
-    "Maak jou eie leerplek.",
+    "⭐",
+    "My Progress",
+    "My vordering",
+    "What I can do",
+    "Wat ek kan doen",
     "#F5E8D5",
   ],
 ];
-const questions = [
-  {
-    a: "Which fraction equals 1/2?",
-    b: "Watter breuk is gelyk aan 1/2?",
-    choices: ["2/4", "1/4", "3/4"],
-    correct: 0,
-    explain: [
-      "Multiply both 1 and 2 by 2 to get 2/4.",
-      "Vermenigvuldig 1 en 2 albei met 2 om 2/4 te kry.",
-    ],
-  },
-  {
-    a: "What is 1/4 + 2/4?",
-    b: "Wat is 1/4 + 2/4?",
-    choices: ["3/8", "3/4", "2/4"],
-    correct: 1,
-    explain: [
-      "Add the numerators; keep the denominator 4.",
-      "Tel die tellers bymekaar; hou die noemer 4.",
-    ],
-  },
-  {
-    a: "Which fraction is greater?",
-    b: "Watter breuk is groter?",
-    choices: ["1/8", "1/4", "1/2"],
-    correct: 2,
-    explain: [
-      "One half is larger than one quarter or one eighth.",
-      "Een helfte is groter as een kwart of een agtste.",
-    ],
-  },
-];
+// The made-up sample questions (with local answers) exist only in preview builds; the live app
+// uses centres only, so a store build bundles none of them (A-SAF-2, CAR1 SEC-20, NAV-03).
+const { questions } =
+  process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
+    ? require("./sampleQuestions.cjs")
+    : { questions: [] };
 module.exports = { centres, questions };

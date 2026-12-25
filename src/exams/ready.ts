@@ -9,13 +9,17 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { addDays, dateToDay } from "@/lib/calendar";
 import { getChild, listChildren } from "@/lib/learners";
+import type { Language } from "@/i18n/languages";
 import { planFor } from "@/lib/study";
+import type { PlanTopic } from "@/lib/study-plan";
 import { helpTonight, helpTopic } from "./help-tonight";
+import { notCountedInTests, progressForReady } from "./ready-evidence";
 import {
   planSentence,
   readiness,
   READINESS_ORDER,
   shortOfDays,
+  type Readiness,
   type ReadyTopic,
   type TopicEvidence,
 } from "./readiness";
@@ -25,7 +29,14 @@ export const CARD_DAYS = 14;
 
 type Child = Awaited<ReturnType<typeof getChild>>;
 type PlanData = Awaited<ReturnType<typeof planFor>>;
-type Marks = { got: number; of: number; waiting: number; finishedAt: Date };
+type Marks = {
+  got: number;
+  of: number;
+  waiting: number;
+  /** Marks on questions the child had met before: in the score, never towards "Ready". */
+  metBefore: number;
+  finishedAt: Date;
+};
 
 export class ReadyNotFoundError extends Error {
   constructor() {
@@ -34,22 +45,14 @@ export class ReadyNotFoundError extends Error {
   }
 }
 
-/** Mastery evidence per topic: sessions, levels, the cautious "needs practice" flag. */
+/** Mastery evidence per topic, as ready-evidence.ts gives it: sessions, levels, the cautious "needs practice" flag. */
 async function masteryByTopic(db: Db, learnerId: string, topicIds: string[]) {
-  const rows = await db.mastery.findMany({
-    where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
-    select: {
-      level: true,
-      needsPractice: true,
-      sessionsCount: true,
-      objective: { select: { topicId: true } },
-    },
-  });
+  const rows = await progressForReady(db, learnerId, topicIds);
   const out = new Map<string, Omit<TopicEvidence, "test">>();
   for (const id of topicIds) {
-    const mine = rows.filter((r) => r.objective.topicId === id);
+    const mine = rows.filter((r) => r.topicId === id);
     out.set(id, {
-      sessions: Math.max(0, ...mine.map((r) => r.sessionsCount)),
+      sessions: Math.max(0, ...mine.map((r) => r.sessions)),
       levels: mine
         .map((r) => r.level)
         .filter((l): l is TopicEvidence["levels"][number] => l !== "not_started"),
@@ -59,7 +62,10 @@ async function masteryByTopic(db: Db, learnerId: string, topicIds: string[]) {
   return out;
 }
 
-/** The latest finished practice test of each kind for these events, with marks per topic. */
+/**
+ * The latest finished practice test of each kind for these events. The score is the test's own;
+ * the marks per topic, which can make a topic "Ready", leave out what ready-evidence.ts leaves out.
+ */
 async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
   const tests = await db.practiceTest.findMany({
     where: {
@@ -69,22 +75,43 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
     },
     orderBy: { completedAt: "desc" },
     select: {
+      id: true,
       calendarEventId: true,
       kind: true,
       completedAt: true,
-      answers: { select: { topicId: true, marks: true, marksAwarded: true, markedBy: true } },
+      answers: {
+        select: {
+          questionIndex: true,
+          topicId: true,
+          marks: true,
+          marksAwarded: true,
+          markedBy: true,
+        },
+      },
     },
   });
+  const repeated = await notCountedInTests(
+    db,
+    learnerId,
+    tests.map((t) => t.id),
+  );
   const out = new Map<
     string,
-    { check?: Marks; full?: Marks; fullByTopic?: Map<string, { got: number; of: number }> }
+    {
+      check?: Marks;
+      full?: Marks;
+      fullByTopic?: Map<string, { got: number; of: number }>;
+      /** Topics whose only checked answers were questions met before: tried, but nothing to say. */
+      triedOnly?: Set<string>;
+    }
   >();
   for (const t of tests) {
     if (!t.calendarEventId) continue;
     const entry = out.get(t.calendarEventId) ?? {};
     if (entry[t.kind]) continue; // the latest of each kind only
-    const marks: Marks = { got: 0, of: 0, waiting: 0, finishedAt: t.completedAt! };
+    const marks: Marks = { got: 0, of: 0, waiting: 0, metBefore: 0, finishedAt: t.completedAt! };
     const byTopic = new Map<string, { got: number; of: number }>();
+    const metBefore = new Set<string>();
     for (const a of t.answers) {
       if (a.markedBy === "waiting") {
         marks.waiting += a.marks;
@@ -92,22 +119,48 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
       }
       marks.got += a.marksAwarded ?? 0;
       marks.of += a.marks;
+      if (repeated.get(t.id)!.has(a.questionIndex)) {
+        marks.metBefore += a.marks;
+        metBefore.add(a.topicId);
+        continue;
+      }
       const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
       m.got += a.marksAwarded ?? 0;
       m.of += a.marks;
       byTopic.set(a.topicId, m);
     }
     entry[t.kind] = marks;
-    if (t.kind === "full") entry.fullByTopic = byTopic;
+    if (t.kind === "full") {
+      entry.fullByTopic = byTopic;
+      entry.triedOnly = new Set([...metBefore].filter((id) => !byTopic.has(id)));
+    }
     out.set(t.calendarEventId, entry);
   }
   return out;
 }
 
+/**
+ * The Educational Brain's own evidence comes first (Q6-c). Where it knows the topic, the card says
+ * the same as the study plan and "How it is going": still hard is "needs more work", and only a
+ * topic whose every skill the child can do alone may be "Ready". It never makes a topic "Ready"
+ * that the other evidence does not. A topic it rests is never "Ready" either.
+ */
+function withBrain(r: Readiness, x: Pick<PlanTopic, "brain" | "evidence" | "held">): Readiness {
+  if (x.brain && x.evidence === "difficult") return "needs_work";
+  if (x.brain && r === "not_started") return x.evidence === "strong" ? "nearly" : "too_early";
+  return r === "ready" && (x.held || (x.brain && x.evidence !== "strong")) ? "nearly" : r;
+}
+
 export type ReadyCard = Awaited<ReturnType<typeof cardsFromPlan>>[number];
 
 /** The cards for some of a child's tests, from the child's study plan. */
-async function cardsFromPlan(db: Db, child: Child, data: PlanData, eventIds: string[]) {
+async function cardsFromPlan(
+  db: Db,
+  child: Child,
+  data: PlanData,
+  eventIds: string[],
+  language?: Language,
+) {
   const tests = data.tests.filter((t) => eventIds.includes(t.eventId));
   const topicIds = [...new Set(tests.flatMap((t) => t.topics.map((x) => x.id)))];
   const [mastery, practice] = await Promise.all([
@@ -130,10 +183,16 @@ async function cardsFromPlan(db: Db, child: Child, data: PlanData, eventIds: str
         id: x.id,
         title: x.title,
         practise: x.practise,
-        readiness: readiness({
-          ...mastery.get(x.id)!,
-          test: marks?.fullByTopic?.get(x.id) ?? null,
-        }),
+        ...(x.held && { resting: true }),
+        ...((x.brain || marks?.triedOnly?.has(x.id)) && { tried: true }),
+        readiness: withBrain(
+          readiness({
+            ...mastery.get(x.id)!,
+            test: marks?.fullByTopic?.get(x.id) ?? null,
+            triedOnly: marks?.triedOnly?.has(x.id),
+          }),
+          x,
+        ),
       }))
       .sort(
         (a, b) =>
@@ -149,7 +208,14 @@ async function cardsFromPlan(db: Db, child: Child, data: PlanData, eventIds: str
       subjectName: t.subject.name,
       child: { id: child.id, nickname: child.nickname },
       topics,
-      sentence: planSentence({ today: data.today, testDay: t.day, topics, sessions, rehearsal }),
+      sentence: planSentence({
+        today: data.today,
+        testDay: t.day,
+        topics,
+        sessions,
+        rehearsal,
+        language,
+      }),
       shortOfDays: t.day > data.today && shortOfDays(topics, sessions),
       rehearsal,
       check: marks?.check ?? null,
@@ -164,7 +230,7 @@ export async function readyForTest(
   db: Db,
   parentId: string,
   eventId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: { allowDraftContent: boolean; now?: Date; language?: Language },
 ) {
   if (!z.uuid().safeParse(eventId).success) throw new ReadyNotFoundError();
   const event = await db.calendarEvent.findFirst({
@@ -178,7 +244,7 @@ export async function readyForTest(
   if (!event) throw new ReadyNotFoundError();
   const child = await getChild(db, parentId, event.learnerProfileId);
   const data = await planFor(db, child, { ...opts, forParent: true });
-  const [card] = await cardsFromPlan(db, child, data, [event.id]);
+  const [card] = await cardsFromPlan(db, child, data, [event.id], opts.language);
   // "Help tonight" (Stage 47c): for the topic needing most work, or the next one planned.
   const nextPlanned =
     data.plan.find((d) => d.test.eventId === event.id && d.day >= data.today && d.kind === "study")
@@ -203,7 +269,7 @@ export async function readyForTest(
 export async function upcomingReady(
   db: Db,
   parentId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: { allowDraftContent: boolean; now?: Date; language?: Language },
 ) {
   const children = await listChildren(db, parentId);
   const cards: ReadyCard[] = [];
@@ -214,7 +280,7 @@ export async function upcomingReady(
     const ids = data.tests.filter((t) => t.day <= until).map((t) => t.eventId);
     if (ids.length === 0) continue;
     showsDraft ||= data.showsDraft;
-    cards.push(...(await cardsFromPlan(db, child, data, ids)));
+    cards.push(...(await cardsFromPlan(db, child, data, ids, opts.language)));
   }
   cards.sort((a, b) => a.day.localeCompare(b.day) || a.title.localeCompare(b.title));
   return { cards, showsDraft };

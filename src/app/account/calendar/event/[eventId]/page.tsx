@@ -1,21 +1,26 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { parentWords } from "@/i18n/parent";
 import { DONE_KINDS, EventNotFoundError, eventFormChoices, getEvent } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
+import { suggestedScopes } from "@/lib/test-scope";
 import { deleteEventAction, setDoneAction, updateEventAction } from "../../actions";
 import { EventForm } from "../../EventForm";
 
-export const metadata: Metadata = { title: "Change an event - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.event.changeTitle);
 
 async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
   const parent = await requireParent();
   const { eventId } = await params;
+  const language = await parentLanguage();
+  const t = parentWords(language).event;
   const db = getDb();
   // Only events of this parent's own children; anything else is "not found".
   const event = await getEvent(db, parent.userId, eventId).catch((e) => {
@@ -27,21 +32,21 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
     parent.userId,
     event.childId,
     getConfig().allowDraftContent,
+    language,
   );
   return (
-    <>
-      {data.showsDraft && <PrototypeBanner />}
+    <InLanguage language={language}>
+      {data.showsDraft && <PrototypeBanner language={language} />}
       <p className="text-base">
-        For <strong>{data.child.nickname}</strong>
+        {t.for} <strong>{data.child.nickname}</strong>
       </p>
       {DONE_KINDS.includes(event.kind) && (
         <form action={setDoneAction.bind(null, event.id, !event.done)}>
-          <SecondaryButton type="submit">
-            {event.done ? "Not done yet" : "Mark as done"}
-          </SecondaryButton>
+          <SecondaryButton type="submit">{event.done ? t.notDone : t.markDone}</SecondaryButton>
         </form>
       )}
       <EventForm
+        language={language}
         idPrefix={`edit-${event.id.slice(0, 8)}`}
         action={updateEventAction.bind(null, event.id)}
         initial={{
@@ -56,14 +61,15 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
           reminderDaysBefore: event.reminderDaysBefore ? String(event.reminderDaysBefore) : "",
         }}
         subjects={data.subjects}
-        submitLabel="Save changes"
+        suggested={getConfig().intelligentHome ? await suggestedScopes(getDb(), data) : undefined}
+        submitLabel={t.save}
       />
       {(event.kind === "test" || event.kind === "exam") && (
         <Link
           href={`/account/calendar/event/${event.id}/ready`}
           className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
         >
-          Ready for the test? How to help tonight
+          {t.ready}
         </Link>
       )}
       {(event.kind === "test" || event.kind === "exam") && (
@@ -71,29 +77,27 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
           href={`/account/calendar/plan/${event.childId}`}
           className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
         >
-          See the study plan
+          {t.plan}
         </Link>
       )}
       <form action={deleteEventAction.bind(null, event.id)} className="flex flex-col gap-2">
         <p className="text-sm text-zinc-700">
-          {event.repeatsWeeklyUntil
-            ? "Deleting removes every week of this event."
-            : "Deleting removes it from the calendar."}
+          {event.repeatsWeeklyUntil ? t.deleteEvery : t.deleteOne}
         </p>
-        <SecondaryButton type="submit">Delete this event</SecondaryButton>
+        <SecondaryButton type="submit">{t.delete}</SecondaryButton>
       </form>
-    </>
+    </InLanguage>
   );
 }
 
 export default function EditEventPage({ params }: PageProps<"/account/calendar/event/[eventId]">) {
   return (
-    <Page title="Change an event">
+    <Page title={<ParentText of={(w) => w.event.changeTitle} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <EditEvent params={params} />
       </Suspense>
       <Link href="/account/calendar" className="min-h-12 text-blue-700 underline">
-        Back to the calendar
+        <ParentText of={(w) => w.backToCalendar} />
       </Link>
     </Page>
   );

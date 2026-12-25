@@ -16,6 +16,10 @@ import type {
 } from "@/diagnosis/checkup";
 import { dxAnswerAction, dxHelpAction, dxReasonAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
+import { useQuestionLook } from "@/components/sketch/QuestionLook";
+import { ModeTag } from "@/components/sketch/Teaching";
+import { showsSupported } from "@/components/sketch/supported";
+import { homeMessagesFor } from "@/i18n/home";
 import {
   BTN_CHECK,
   BTN_PRIMARY,
@@ -100,6 +104,7 @@ function NumberPad({
   next?: { label: string; disabled: boolean; onPress: () => void };
 }) {
   const keys = ["1", "2", "3", "delete", "4", "5", "6", "0", "7", "8", "9"];
+  const look = useQuestionLook();
   return (
     <div className="grid w-full grid-cols-4 gap-2" data-testid="number-pad">
       {keys.map((k) => (
@@ -108,9 +113,15 @@ function NumberPad({
           type="button"
           onClick={() => onKey(k)}
           aria-label={k === "delete" ? deleteLabel : k}
-          className={`flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
-            k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
-          }`}
+          className={
+            look
+              ? k === "delete"
+                ? look.keyDelete
+                : look.key
+              : `flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
+                  k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
+                }`
+          }
         >
           {k === "delete" ? <Backspace className="h-8 w-8" /> : k}
         </button>
@@ -155,6 +166,8 @@ export function DxCard({
   const t = m.kids;
   const dx = m.dx.ui;
   const router = useRouter();
+  // The calm Sketchbook look, inside <CalmSketchLook>; null keeps the old look.
+  const look = useQuestionLook();
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
@@ -275,6 +288,13 @@ export function DxCard({
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
   const helpRight = helpDone?.outcome === "got_it" || helpDone?.outcome === "twin_right";
+  // FD-0077: an "on my own" step that gave a hint or help says so: this answer is now supported.
+  // Looks only; what is recorded is decided on the server (hintShown, the help steps).
+  const supported = showsSupported(look?.tone, {
+    hint: showHint,
+    help: help !== null,
+    helpEnded: helpDone !== null,
+  });
   const canSend =
     question.type === "fraction"
       ? values.top !== "" || values.bottom !== "" || values.whole !== ""
@@ -296,6 +316,11 @@ export function DxCard({
           label={t.progress}
           xp={xp}
         />
+      )}
+      {supported && (
+        <ModeTag tone="help" testId="now-supported">
+          {homeMessagesFor(language).withHelpNow}
+        </ModeTag>
       )}
 
       {/* Stage 49a: before a twin, the first question explained. */}
@@ -325,11 +350,28 @@ export function DxCard({
         </div>
       )}
 
-      <HelperBubble big testId="prompt">
-        <FractionText text={question.prompt} />
-      </HelperBubble>
+      {look ? (
+        // Calm: the question on a still taped note, the child's own buddy beside it.
+        <div className={look.question}>
+          <p className={look.questionText} data-testid="prompt">
+            <FractionText text={question.prompt} />
+          </p>
+          {look.teacher && <div className="shrink-0">{look.teacher}</div>}
+        </div>
+      ) : (
+        <HelperBubble big testId="prompt">
+          <FractionText text={question.prompt} />
+        </HelperBubble>
+      )}
 
-      {question.visual && <Visual visual={question.visual} language={language} />}
+      {question.visual &&
+        (look ? (
+          <div className={look.board} data-testid="question-board">
+            <Visual visual={question.visual} language={language} />
+          </div>
+        ) : (
+          <Visual visual={question.visual} language={language} />
+        ))}
 
       {/* Stage 49a: not quite. What the mix-up was (or a hint), then the same question again. */}
       {help?.step === "again" && answering && (
@@ -395,7 +437,7 @@ export function DxCard({
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(c.key)}
-                className={`${CHOICE} ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look?.choice ?? CHOICE} ${tried ? "line-through opacity-40" : ""}`}
               >
                 <FractionText text={c.label} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -483,7 +525,7 @@ export function DxCard({
                 : undefined
             }
           />
-          <button type="submit" disabled={pending || !canSend} className={BTN_CHECK}>
+          <button type="submit" disabled={pending || !canSend} className={look?.check ?? BTN_CHECK}>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
               <Check className="h-6 w-6" />
             </span>
@@ -592,7 +634,7 @@ export function DxCard({
                   disabled={pending}
                   data-reason={c.code}
                   onClick={() => chooseReason(c.code)}
-                  className={`${CHOICE} min-h-14 px-4 text-left text-xl`}
+                  className={`${look?.choice ?? CHOICE} min-h-14 px-4 text-left text-xl`}
                 >
                   {c.label}
                 </button>
@@ -621,7 +663,7 @@ export function DxCard({
                 type="button"
                 autoFocus
                 onClick={() => router.refresh()}
-                className={BTN_PRIMARY}
+                className={look?.next ?? BTN_PRIMARY}
               >
                 {done.finished ? t.seeResults : t.next}
               </button>
@@ -677,7 +719,12 @@ export function DxCard({
               <FractionText text={helpDone.explained.workedStep} />
             </p>
           </div>
-          <button type="button" autoFocus onClick={() => router.refresh()} className={BTN_PRIMARY}>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => router.refresh()}
+            className={look?.next ?? BTN_PRIMARY}
+          >
             {helpDone.finished ? t.seeResults : t.next}
           </button>
         </div>

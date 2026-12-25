@@ -81,7 +81,8 @@ start; the first full run on 18 December 2026 took under 2½ minutes), and open 
    (Lerato, Sipho, Marike, Thabo, Anri), and keep the code on screen.
 2. **Open the app.** Copy the Expo Go link (`exps://…`) into Safari and open it in Expo Go. On **Connect your account**,
    type the linking code and tap **Connect**.
-   If the app opens a sample learner, tap **My space**, then **Connect a learner account**.
+   With the throwaway backend the app opens straight at **Connect your account** (a store-style
+   build with no sample learner, A-SAF-2). With the shared preview it opens the preview launcher.
 3. **Pick a learner and tap the one button.** On Home, tap the big **Today's mission** button. The
    app asks the server what this learner needs next, from their own made-up evidence, and opens
    it. When it ends, the next activity adapts; close the app and come back to carry on.

@@ -9,7 +9,7 @@
 import { replay, ReplayError } from "./replay";
 import type { EngineRules } from "./rules";
 import type { JourneyOptions } from "./policy";
-import type { EngineEvent, Purpose } from "./types";
+import type { VisitFacts, EngineEvent, Purpose } from "./types";
 import type { PackQuestion, SubjectPack } from "./pack";
 
 export type VisitToday =
@@ -17,7 +17,7 @@ export type VisitToday =
    * begins with a memory check (a later check's first question). */
   | { ok: true; visits: number; memoryCheck: boolean }
   /** Not today. `on` is the first journey day a sitting is useful (tomorrow or a check date). */
-  | { ok: false; on: number; why: "tomorrow" | "memory-check" | "finished" };
+  | { ok: false; on: number; why: "tomorrow" | "memory-check" | "finished" | "earlier-first" };
 
 /** At most this many visit events in a row (the start visit, then the first teaching visit). */
 const MAX_VISITS = 3;
@@ -29,6 +29,8 @@ export function visitToday(
   events: EngineEvent[],
   opts: JourneyOptions,
   today: number,
+  /** "v4.3-b51": what the store writes with today's visit (b51/earlier-first.ts). */
+  with_: VisitFacts = {},
 ): VisitToday {
   const evs = [...events];
   let pos = replay(code, rules, evs, opts);
@@ -36,9 +38,12 @@ export function visitToday(
   let visits = 0;
   while (pos.next?.type === "visit" && visits < MAX_VISITS) {
     const req = pos.next;
+    // FD-0067 3a: an earlier idea is taught and checked before this skill goes on.
+    if (req.reason === "earlier-first" && with_.earlier === "open")
+      return { ok: false, on: today + 1, why: "earlier-first" };
     let trial;
     try {
-      trial = replay(code, rules, [...evs, { type: "visit", day: today }], opts);
+      trial = replay(code, rules, [...evs, { type: "visit", day: today, ...with_ }], opts);
     } catch (e) {
       // A day before the journey's last sitting (a clock problem): wait until tomorrow.
       if (e instanceof ReplayError) return { ok: false, on: today + 1, why: "tomorrow" };
@@ -50,7 +55,7 @@ export function visitToday(
         ? { ok: false, on: req.notBefore!, why: "memory-check" }
         : { ok: false, on: today + 1, why: "tomorrow" };
     }
-    evs.push({ type: "visit", day: today });
+    evs.push({ type: "visit", day: today, ...with_ });
     visits++;
     pos = trial;
   }

@@ -10,8 +10,10 @@ import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
-const { answerFor, supported } = require("./livePractice.cjs");
+const { CHALLENGES, finishTitle, isChallenge } = require("./challengeWords.cjs");
+const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
+const { offeredStep } = require("./tutorFlow.cjs");
 
 function Button({
   label,
@@ -120,6 +122,7 @@ export function Question({
   mathsDesk = false,
   board,
   onBoard,
+  submitLabel,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
@@ -199,7 +202,7 @@ export function Question({
         options.map((option) => (
           <View key={option.key} style={s.card}>
             {option.emoji && <Text style={s.picture}>{option.emoji}</Text>}
-            {tap.showWords !== false && <Text style={s.label}>{option.text}</Text>}
+            {!optionWordHidden(tap, option) && <Text style={s.label}>{option.text}</Text>}
             {(tap.targets || []).map((target) => (
               <Button
                 key={target.key}
@@ -222,7 +225,7 @@ export function Question({
               {keys
                 .map((k) => {
                   const option = options.find((o) => o.key === k);
-                  return tap?.showWords === false ? option?.emoji : option?.text;
+                  return optionWordHidden(tap, option) ? option.emoji : option?.text;
                 })
                 .join(" · ")}
             </Text>
@@ -250,7 +253,7 @@ export function Question({
                   label={option.text}
                   emoji={option.emoji}
                   horizontal={options.every((o) => /^[<>=]$/.test(o.text))}
-                  hideWord={tap?.showWords === false}
+                  hideWord={optionWordHidden(tap, option)}
                   selected={keys.includes(option.key)}
                   disabled={
                     busy ||
@@ -322,7 +325,7 @@ export function Question({
         </Pressable>
       ) : !reading && (
         <Button
-          label={t("Check answer", "Kontroleer antwoord")}
+          label={submitLabel || t("Check answer", "Kontroleer antwoord")}
           variant="primary"
           disabled={busy || encoded === null}
           onPress={() => onAnswer(encoded, hint)}
@@ -360,6 +363,44 @@ export function Question({
     />
   );
 }
+/**
+ * The end of a round. With the server's own words (`end`, LE1.06): what was worked on, that this
+ * is a good place to stop, and at most one step from the planner, said last. `onNext` is given
+ * only where the child is free to stop, so the welcome and the Pizza Shop carry on as before.
+ */
+function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
+  const t = (en, af) => (lang ? af : en);
+  const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;
+  const next = end && offeredStep(end.next);
+  return (
+    <View style={s.card}>
+      <BuddyPortrait buddy={buddy} excited style={s.mascot} />
+      <Text style={s.heading}>
+        {finishTitle(view, lang) || t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
+      </Text>
+      {(end?.lines || []).map((line) => (
+        <Text key={line} style={s.body}>
+          {line}
+        </Text>
+      ))}
+      {(!end || view.xpEarned > 0) && <Text style={s.label}>{view.xpEarned} XP</Text>}
+      {end ? (
+        <>
+          <Text style={s.label}>{end.goodStop}</Text>
+          <Button variant="primary" label={end.stop} onPress={onStop} />
+        </>
+      ) : (
+        <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
+      )}
+      {next && (
+        <>
+          <Text style={s.body}>{next.line}</Text>
+          <Button label={next.action} onPress={() => onNext(next.step)} />
+        </>
+      )}
+    </View>
+  );
+}
 export default function LivePractice({
   api,
   token,
@@ -368,6 +409,8 @@ export default function LivePractice({
   lang,
   buddy,
   onClose,
+  onStop = onClose,
+  onNext,
   onExpired,
   viewportHeight,
 }) {
@@ -609,6 +652,9 @@ export default function LivePractice({
           )}
         </Text>
       )}
+      {ready && !view.completed && isChallenge(view) && !readingShown && !deskShown && (
+        <Text style={s.body}>{CHALLENGES[lang ? 1 : 0].noHints}</Text>
+      )}
       {!!error && (
         <View style={s.card}>
           <Text accessibilityRole="alert" style={s.body}>
@@ -622,14 +668,7 @@ export default function LivePractice({
       )}
       {!ready && !error && <ActivityIndicator color={WRAGGIES.teal} />}
       {ready && view.completed && !view.help && (
-        <View style={s.card}>
-          <BuddyPortrait buddy={buddy} excited style={s.mascot} />
-          <Text style={s.heading}>
-            {t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
-          </Text>
-          <Text style={s.label}>{view.xpEarned} XP</Text>
-          <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
-        </View>
+        <RoundEnd {...{ view, lang, buddy, onClose, onStop, onNext }} />
       )}
       {ready && (!view.completed || view.help) && (
         <>

@@ -19,6 +19,10 @@ export type AuditAction =
   | "learner.created"
   | "learner.updated"
   | "learner.pin_reset"
+  /** The January grade question (A-CAL-2): the parent answered for this school year. */
+  | "learner.grade_year_answered"
+  /** The January grade question: the parent chose "ask me later". */
+  | "learner.grade_year_later"
   | "learner.login"
   | "learner.login_failed"
   | "learner.locked"

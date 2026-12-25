@@ -16,6 +16,21 @@ starts only when it is opened as work, on its existing issue. ChatGPT accepted r
 assignment, completion and deployment are separate facts; this table records only the first two. Assignments marked **research** or **preparation** produce
 documents only.
 
+**Development approach for the whole application (founder, 24 December 2026):**
+
+1. approved requirements;
+2. existing functionality;
+3. identify gaps;
+4. implement;
+5. test;
+6. independently verify;
+7. integrate.
+
+Every assignment records each step. The approved requirements are LE1–LE9 (PR #61) and the
+LEC1 handover, alongside CAR1. The Sketchbook design decides how Wraggies looks, and LE1–LE9
+decide how it works. A visual change is recorded separately from a functional one. No approved
+functional or educational requirement may be lost in the redesign.
+
 **Rules for every assignment:**
 
 - Existing safeguards, frozen assessment rules (`dx-freeze`: 51 files), the marking lock, content
@@ -67,13 +82,13 @@ documents only.
 
 The steps run in this order, and none activates anything on its own:
 
-| ID      | Step                                                                                                                                                                                                                       | Gate                                                                                                                   |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| A-B51-1 | Write the #51 behaviour specification: post-rest behaviour, intervention choice, parent call-in, and the five mandatory blockers.                                                                                          | ChatGPT's independent review and the founder's approval of the specification.                                          |
-| A-B51-2 | Write regression tests that reproduce each recorded failure on the engine versions it actually affects (v4.3, v4.4, v4.5). Passing controls and versions it does not affect are kept as passing tests, not forced to fail. | Each applicable test is shown failing on the affected version; controls pass; nothing is weakened; `dx-freeze` intact. |
-| A-B51-3 | Bounded correction of all five mandatory blockers, behind the existing off switches.                                                                                                                                       | All of A-B51-2 passes; the blockers are not loosened or skipped.                                                       |
-| A-B51-4 | Independent cross-version re-verification (ChatGPT and the validated assessment-specialist).                                                                                                                               | A recorded result for each blocker.                                                                                    |
-| A-B51-5 | A separate founder decision on any activation (for example, restoring skill-gap journeys, EDI-13).                                                                                                                         | Explicit founder decision. Nothing activates on specification or tests alone.                                          |
+| ID      | Step                                                                                                                                                                                                                                                                                                                                   | Gate                                                                                                                   |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| A-B51-1 | Write the #51 behaviour specification: post-rest behaviour, intervention choice, parent call-in, and the five mandatory blockers.                                                                                                                                                                                                      | ChatGPT's independent review and the founder's approval of the specification.                                          |
+| A-B51-2 | Write regression tests that reproduce each recorded failure on the engine versions it actually affects (v4.3, v4.4, v4.5). Passing controls and versions it does not affect are kept as passing tests, not forced to fail.                                                                                                             | Each applicable test is shown failing on the affected version; controls pass; nothing is weakened; `dx-freeze` intact. |
+| A-B51-3 | Bounded correction of all five mandatory blockers, behind the existing off switches. It also reconciles the existing rest safeguards that live outside the Brain (the mission and plan pauses, the SK-4 test-practice hold), so that no conflicting rest rules exist once the improved Brain is activated (founder, 24 December 2026). | All of A-B51-2 passes; the blockers are not loosened or skipped.                                                       |
+| A-B51-4 | Independent cross-version re-verification (ChatGPT and the validated assessment-specialist).                                                                                                                                                                                                                                           | A recorded result for each blocker.                                                                                    |
+| A-B51-5 | A separate founder decision on any activation (for example, restoring skill-gap journeys, EDI-13).                                                                                                                                                                                                                                     | Explicit founder decision. Nothing activates on specification or tests alone.                                          |
 
 ## Priority 5: the unified recommendation planner
 
@@ -104,3 +119,19 @@ challenges) as each slice needs them. Broader parity and visual polish (Phase E)
   kept for reconsideration before release.
 - **LE5 to LE9:** being written by the founder and ChatGPT. Their assignments come after their
   reconciliation.
+
+## Step 4 (SK-4) follow-ups: queued, not opened
+
+These come from the LE2, LE4 and LE5 reconciliation of step 4
+([sk-4-le-reconciliation.md](sk-4-le-reconciliation.md)). They keep the LEC1 dependency order,
+and each starts only when it is opened.
+
+| Candidate | Requirement                                                                               | LEC1 queue | Depends on                                                              |
+| --------- | ----------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
+| Q7-a      | A database test with a real referred journey for the test-practice hold                   | Q7         | none                                                                    |
+| Q7-b      | Study planning fully inside My Calendar (LE5.02)                                          | Q7         | My Calendar gives full study-plan access (FD-0079, open question 331 b) |
+| Q7-c      | Holidays: no compulsory study or mission in verified holidays (LE5.18, CAL-09)            | Q1, Q7     | A-CAL-1 verified term dates (CAL-08)                                    |
+| Q7-d      | Missed-session replanning without a backlog (LE5.13)                                      | Q7         | Stage 31c planner reconciled with #38                                   |
+| Q6-a      | An Exam Centre list page: preparation without a calendar event (LE4.12, EXP-18)           | Q6         | Blueprint review, A-REV-2                                               |
+| Q6-b      | Phone parity for the calendar, study and practice tests (CAL-01 to CAL-06)                | Q6, Q7     | Native parent area (LE8)                                                |
+| Q6-c      | Readiness and practice-test results reconciled with independent evidence (LE4.21, LE5.21) | Q6         | A-SAF-7 timing proof, A-B51-4                                           |

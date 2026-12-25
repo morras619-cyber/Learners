@@ -7,6 +7,8 @@ import React, { useEffect, useEffectEvent, useState } from "react";
 import { Image, ImageBackground, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import Mascot from "./Mascot";
+import ChallengeCard from "./ChallengeCard";
+const { CHALLENGES } = require("./challengeWords.cjs");
 const { subjectArtKey } = require("./subjectCarousel.cjs");
 const { termArt, resumeForSubject } = require("./subjectOverview.cjs");
 
@@ -43,6 +45,12 @@ export default function SubjectOverview({
   token,
   onOpen,
   onExpired,
+  challenges = [],
+  onChallenge,
+  invitation = null,
+  onStep,
+  starting,
+  startError,
 }) {
   const { width, fontScale } = useWindowDimensions();
   const { split, short, usable } = usePageLayout();
@@ -133,6 +141,22 @@ export default function SubjectOverview({
         )}
       </View>
       <View style={paired && { flex: 1, minWidth: 0, gap: 10 }}>
+        {invitation && (
+          <View style={s.invitation}>
+            <Text accessibilityRole="header" style={s.section}>
+              {invitation.title}
+            </Text>
+            <Text style={s.intro}>{invitation.line}</Text>
+            <Pressable
+              accessibilityRole="button"
+              disabled={starting}
+              onPress={() => onStep(invitation.step)}
+              style={({ pressed }) => [s.continue, pressed && s.pressed]}
+            >
+              <Text style={s.continueText}>{invitation.action}</Text>
+            </Pressable>
+          </View>
+        )}
         <Text accessibilityRole="header" style={s.section}>
           {t("Explore your curriculum", "Verken jou kurrikulum")}
         </Text>
@@ -189,6 +213,28 @@ export default function SubjectOverview({
               <Text style={s.continueDetail}>{resume.topic.title}</Text>
             </View>
           </Pressable>
+        )}
+        {challenges.length > 0 && (
+          <>
+            <Text accessibilityRole="header" style={s.section}>
+              {CHALLENGES[lang].moreWays}
+            </Text>
+            {challenges.map((kind) => (
+              <ChallengeCard
+                key={kind}
+                kind={kind}
+                title={CHALLENGES[lang][kind]}
+                about={CHALLENGES[lang][kind + "About"]}
+                disabled={starting}
+                onPress={() => onChallenge(kind)}
+              />
+            ))}
+          </>
+        )}
+        {startError && (
+          <Text accessibilityRole="alert" style={s.intro}>
+            {t("Could not open the round. Try again.", "Kon nie die rondte oopmaak nie. Probeer weer.")}
+          </Text>
         )}
       </View>
     </View>
@@ -271,6 +317,13 @@ const s = StyleSheet.create({
     fontSize: 22,
     textAlign: "center",
     marginVertical: 3,
+  },
+  invitation: {
+    padding: 12,
+    borderRadius: 19,
+    backgroundColor: "#FFFCF6",
+    borderWidth: 1,
+    borderColor: "#FFDDA3",
   },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   card: {

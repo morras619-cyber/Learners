@@ -1,0 +1,70 @@
+import { createRequire } from "node:module";
+import { describe, expect, it } from "vitest";
+import { messagesFor } from ".";
+import { homeworkMessagesFor } from "./homework";
+import { childProgressMessagesFor } from "./child-progress";
+import { calendarPlanMessagesFor } from "./calendar-plan";
+import { examCentreMessagesFor } from "./exam-centre";
+
+const { WORDS } = createRequire(import.meta.url)("../../mobile/planWords.cjs") as {
+  WORDS: Record<string, unknown>[];
+};
+
+const { CHALLENGES } = createRequire(import.meta.url)("../../mobile/challengeWords.cjs") as {
+  CHALLENGES: Record<string, unknown>[];
+};
+
+const { centres } = createRequire(import.meta.url)("../../mobile/model.cjs") as {
+  centres: string[][];
+};
+
+/** Every phone word must be the website's word; functions are compared by what they say. */
+function same(phone: unknown, web: unknown, where: string) {
+  if (typeof phone === "function") {
+    for (const args of [
+      [1, 1],
+      [2, 5],
+    ])
+      expect((phone as (...a: number[]) => string)(...args), where).toBe(
+        (web as (...a: number[]) => string)(...args),
+      );
+  } else if (typeof phone === "string") expect(phone, where).toBe(web);
+  else
+    for (const [k, v] of Object.entries(phone as object))
+      same(v, (web as Record<string, unknown>)?.[k], `${where}.${k}`);
+}
+
+describe("the phone says what the website says (calendar, study, Exam Centre, tests)", () => {
+  it.each([
+    [0, "en"],
+    [1, "af"],
+  ])("language %i (%s)", (i, language) => {
+    const m = messagesFor(language);
+    const { study, plan, test, exams, ...calendar } = WORDS[i];
+    same(calendar, m.calendar, "calendar");
+    same(study, m.study, "study");
+    same(plan, calendarPlanMessagesFor(language), "plan");
+    same(test, m.test, "test");
+    same(exams, examCentreMessagesFor(language), "exams");
+  });
+
+  it.each([
+    [0, "en"],
+    [1, "af"],
+  ])("challenges, language %i (%s)", (i, language) => {
+    const web = messagesFor(language).activity;
+    same(CHALLENGES[i], web, "activity");
+    const phone = CHALLENGES[i].memoryDone as (n: number) => string;
+    for (const n of [0, 1, 6]) expect(phone(n)).toBe(web.memoryDone(n));
+  });
+
+  it.each([
+    [0, "en"],
+    [1, "af"],
+  ])("the home's My Progress and Homework Helper, language %i (%s)", (i, language) => {
+    const tile = (id: string) => centres.find((c) => c[0] === id)!;
+    const progress = childProgressMessagesFor(language);
+    expect([tile("club")[2 + i], tile("club")[4 + i]]).toEqual([progress.title, progress.note]);
+    expect(tile("homework")[2 + i]).toBe(homeworkMessagesFor(language).title);
+  });
+});

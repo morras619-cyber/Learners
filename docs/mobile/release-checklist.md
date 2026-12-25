@@ -73,9 +73,22 @@ For Apple's "App Privacy" and Google's "Data safety" forms. Ask a lawyer to conf
 
 - `cd mobile && npm ci && npm run lint && npm test`
 - `npx expo export --platform ios` and `--platform android` (offline bundle)
+- Store bundle scan (A-SAF-1, A-SAF-2; runs in `candidate-mobile-verification.yml`): export each
+  platform with `EXPO_PUBLIC_PREVIEW_TOOLS=0 npx expo export --platform <p> --no-bytecode
+--source-maps --output-dir <dir>`, then `node scripts/review/store-bundle-scan.cjs --require-map
+  <dir>/_expo/static/js/<p>/*.js`. It must print `clean` for both. It refuses held lessons, held
+  and superseded questions, answer keys next to bank questions, every development-only module (the
+  sample learner `App.js`, its local marking `QuestionScreen.js`, the sample questions, missions
+  and lessons, the preview launchers and fixtures) and the sample learner's id. A store build starts
+  at `StoreApp.js` (real sign-in only); `index.js` loads the sample app only when
+  `EXPO_PUBLIC_PREVIEW_TOOLS=1` (the `development` profile). What the scan does not prove: open
+  question 309.
 - Root `npm run ci`
 - On real phones (Android and iPhone): the animated teacher in a lesson (smooth, painted mouth, still with Reduce Motion), icon on the home screen, splash on a cold start, light and
   dark mode, Afrikaans and English, a D1, D2 and D3 journey, a fractions check-up with the reason
   question.
-- `TEACHING_ENGINE`, `RETEACH_V44` and draft content stay off for real families until the founder
-  approves them (the server refuses them in production).
+- `RETEACH_V44`, `TEACHING_V45` and draft content stay off for real families until the founder
+  approves them (the server refuses them in production). `TEACHING_ENGINE` and `EARLY_HELP` are on
+  by default everywhere, production included (FD-0040); whether they stay on for the first real
+  families, while the five #51 release blockers are open, is a release decision for the founder
+  (corrected 24 December 2026, A-SAF-6).

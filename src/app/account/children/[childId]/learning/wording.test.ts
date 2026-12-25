@@ -7,7 +7,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-const page = readFileSync(path.join(__dirname, "page.tsx"), "utf8").replace(/\s+/g, " ");
+// OQ346: the page's English sentences moved, unchanged, from page.tsx to page-words.tsx.
+const page = readFileSync(path.join(__dirname, "page-words.tsx"), "utf8").replace(/\s+/g, " ");
 
 describe("parent page: what 'on their own' means", () => {
   it("says answers straight after teaching do not count as on their own", () => {

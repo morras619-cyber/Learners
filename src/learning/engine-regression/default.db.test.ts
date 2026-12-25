@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { parseConfig } from "@/lib/config";
-import { DEFAULT_ENGINE, engineStandardSuite, V43_KNOWN_DEFECT_NAMES, versionOf } from "./standard";
+import { DEFAULT_ENGINE, engineStandardSuite, versionOf } from "./standard";
 
 describe("the default engine", () => {
   it(`is ${DEFAULT_ENGINE} in development, preview and production (FD-0069)`, () => {
@@ -20,7 +20,9 @@ describe("the default engine", () => {
   });
 });
 
-// Every check except the known v4.3 defects (mandatory #51 release blockers), which run unchanged
-// in default-known-defects.engine-regression.test.ts (founder, Option A, 23 December 2026).
-// Plus the gate-only v4.3 baseline checks: the parts of those checks v4.3 passes (round 4, F3).
-engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES, baseline: true });
+// Every check, in every scenario (three selection seeds, both tie orders). A known v4.3 defect (a
+// mandatory #51 release blocker) runs here, in the scenarios where it fails, for every child
+// except the ones it fails for; it runs unchanged, for every child, in
+// default-known-defects.engine-regression.test.ts (founder, Option A, 23 December 2026; open
+// question 316, 24 December 2026). Plus the gate-only v4.3 baseline checks (round 4, F3).
+engineStandardSuite(DEFAULT_ENGINE, { knownDefects: "gate", baseline: true });

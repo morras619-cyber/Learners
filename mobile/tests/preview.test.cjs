@@ -1,6 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { ids, labels, af, mascotId, missionKey } = require("../previewProfile.cjs");
+// The sample missions load only with preview tools on, as in the preview app (A-SAF-2).
+process.env.EXPO_PUBLIC_PREVIEW_TOOLS = "1";
 const { daily, dayKey, missions } = require("../daily.cjs");
 test("ten unique bilingual companions and safe fallback", () => {
   assert.equal(new Set(ids).size, 10);

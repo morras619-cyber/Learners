@@ -5,15 +5,19 @@ import type { PinState } from "../actions";
 import { messagesFor } from "@/i18n";
 import { Backspace } from "@/components/kids/icons";
 import { PreviewError } from "@/components/PreviewErrorBox";
+import sk from "@/components/sketch/sketch.module.css";
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0"] as const;
 
 export function PinPad({
   action,
   language,
+  sketch = false,
 }: {
   action: (prev: PinState, form: FormData) => Promise<PinState>;
   language: string;
+  /** The Sketchbook look (intelligent homepage switch); behaviour is the same. */
+  sketch?: boolean;
 }) {
   const t = messagesFor(language).kids;
   const [state, dispatch, pending] = useActionState(action, undefined);
@@ -38,7 +42,12 @@ export function PinPad({
         {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
-            className={`border-brand-teal size-6 rounded-full border-4 ${i < digits.length ? "bg-brand-teal" : "bg-white"}`}
+            className={
+              sketch
+                ? sk.pinDot
+                : `border-brand-teal size-6 rounded-full border-4 ${i < digits.length ? "bg-brand-teal" : "bg-white"}`
+            }
+            data-filled={sketch && i < digits.length ? "" : undefined}
           />
         ))}
       </div>
@@ -54,9 +63,13 @@ export function PinPad({
             onClick={() => press(k)}
             disabled={pending || (state?.locked ?? false)}
             aria-label={k === "back" ? t.deleteKey : k}
-            className={`flex min-h-16 items-center justify-center rounded-[20px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] disabled:opacity-50 ${
-              k === "back" ? "bg-[#f3f1fb]" : "bg-white"
-            } ${k === "0" ? "col-start-2" : ""}`}
+            className={
+              sketch
+                ? `${sk.key} ${sk.pinKey} ${k === "back" ? sk.keyDelete : ""} ${k === "0" ? "col-start-2" : ""}`
+                : `flex min-h-16 items-center justify-center rounded-[20px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] disabled:opacity-50 ${
+                    k === "back" ? "bg-[#f3f1fb]" : "bg-white"
+                  } ${k === "0" ? "col-start-2" : ""}`
+            }
           >
             {k === "back" ? <Backspace className="h-8 w-8" /> : k}
           </button>

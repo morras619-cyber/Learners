@@ -194,6 +194,83 @@ describe("two tests close together", () => {
   });
 });
 
+describe("missed sessions (LE5.13): replanned, never piled up", () => {
+  const TOPICS = ["a", "b", "c", "d", "e"].map((id) => topic(id));
+  const at = (today: string, tests: PlanTest[]) => makePlan(base({ today, tests }));
+  const plus = (day: string, n: number) =>
+    new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+
+  it("a child who misses every single day never gets more in a day, a later test or two together", () => {
+    // 1 to 5 topics, one test or two close together, from the first day to the last.
+    for (let n = 1; n <= 5; n++)
+      for (const two of [false, true]) {
+        const tests = [
+          test("t", "2027-03-19", TOPICS.slice(0, n)),
+          ...(two ? [test("u", "2027-03-22", [topic("x"), topic("y")])] : []),
+        ];
+        let before: ReturnType<typeof makePlan> | null = null;
+        for (let today = "2027-03-01"; today <= "2027-03-22"; today = plus(today, 1)) {
+          const plan = at(today, tests);
+          const sessions = plan.filter((d) => d.kind !== "test_day");
+          const where = `${n} topics, two=${two}, ${today}`;
+          // Nothing left over from an earlier day.
+          expect(
+            plan.every((d) => d.day >= today),
+            where,
+          ).toBe(true);
+          // One session a day, at most two topics in it (the session's length never changes).
+          expect(new Set(sessions.map((d) => d.day)).size, where).toBe(sessions.length);
+          expect(
+            sessions.every((d) => d.kind === "review" || d.topics.length <= 2),
+            where,
+          ).toBe(true);
+          if (before) {
+            // Missing yesterday never adds a session: the days that were free stay the most.
+            const left = before.filter((d) => d.kind !== "test_day" && d.day >= today).length;
+            expect(sessions.length, where).toBeLessThanOrEqual(left);
+          }
+          before = plan;
+        }
+      }
+  });
+
+  it("the go-over day still comes when the usual one was missed", () => {
+    const tests = [test("t", "2027-03-05", [topic("a"), topic("b")])];
+    expect(days(at("2027-03-01", tests), "review")).toEqual(["2027-03-03"]);
+    const late = at("2027-03-04", tests);
+    expect(days(late, "review")).toEqual(["2027-03-04"]);
+    expect(late.find((d) => d.kind === "review")!.topics.map((t) => t.id)).toEqual(["a", "b"]);
+  });
+
+  it("too few days left: the topics that need it most first, never everything squeezed in", () => {
+    const tests = [
+      test("t", "2027-03-05", [
+        topic("s", "strong"),
+        topic("h", "difficult"),
+        topic("n"),
+        topic("p", "in_progress"),
+        topic("q", "strong"),
+      ]),
+    ];
+    const plan = at("2027-03-03", tests);
+    const study = plan.filter((d) => d.kind === "study");
+    expect(study).toHaveLength(1);
+    expect(study[0].topics.map((t) => t.id)).toEqual(["h", "n"]);
+  });
+});
+
+describe("a topic the Educational Brain holds (planner decision 1, #38)", () => {
+  const held = { ...topic("h", "difficult"), held: true };
+  it("is in no session, review or warm-up; the others keep the days", () => {
+    const plan = makePlan(base({ tests: [test("t", "2027-03-12", [held, topic("a")])] }));
+    expect(plan.flatMap((d) => d.topics.map((t) => t.id))).not.toContain("h");
+    expect(days(plan, "study").length).toBeGreaterThan(0);
+  });
+  it("on its own leaves no plan at all, so nothing is asked of the child", () => {
+    expect(makePlan(base({ tests: [test("t", "2027-03-12", [held])] }))).toEqual([]);
+  });
+});
+
 describe("session length", () => {
   it("is counted in practice rounds of about 10 minutes", () => {
     expect([10, 15, 20, 25].map(roundsFor)).toEqual([1, 1, 2, 2]);

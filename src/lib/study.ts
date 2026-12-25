@@ -10,6 +10,10 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { notCountedInTests, progressForReady } from "@/exams/ready-evidence";
+import { heldTopics } from "@/learning/planner/test-holds";
+import { tutorStepInTopic } from "@/learning/tutor";
+import { brainStudyNeed } from "@/practice/child-progress";
 import { topicsWithPracticeQuestions } from "@/practice/session";
 import {
   REPEAT_KINDS,
@@ -20,6 +24,8 @@ import {
   saDayStart,
   todayInSA,
 } from "./calendar";
+import { getConfig } from "./config";
+import { activeDayKind, isHoliday, type DayKindOf } from "./day-kind";
 import { getChild } from "./learners";
 import {
   DEFAULT_AVAILABILITY,
@@ -114,16 +120,21 @@ export async function setStudyDay(
 
 // ─── The plan ───
 
-/** Worked out for one child, with English names (parent) or the child's language (child). */
-export async function planFor(
-  db: Db,
-  learner: Learner,
-  opts: { allowDraftContent: boolean; forParent: boolean; now?: Date },
-) {
+/** `dayKindOf`: holidays are not switched on yet (day-kind.ts); tests pass the verified dates. */
+export type PlanOpts = {
+  allowDraftContent: boolean;
+  now?: Date;
+  dayKindOf?: DayKindOf;
+  /** For the parent's own view only: names in the parent's language (English when not given). */
+  language?: "en" | "af";
+};
+
+/** Worked out for one child, with names in the parent's language (parent) or the child's language (child). */
+export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forParent: boolean }) {
   const today = todayInSA(opts.now);
   const options = {
     ...learnerOptions(learner, opts.allowDraftContent),
-    ...(opts.forParent ? { language: undefined } : {}),
+    ...(opts.forParent ? { language: opts.language ?? "en" } : {}),
   };
   const availability = await availabilityFor(db, learner.id);
   const events = await db.calendarEvent.findMany({
@@ -151,6 +162,24 @@ export async function planFor(
     learner.id,
     events.flatMap((e) => e.topics.map((t) => t.topicId)),
   );
+  // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
+  // needs, so the plan and My Progress never disagree. Other topics stay as they are.
+  const brainKnows = new Set<string>();
+  if (getConfig().intelligentHome) {
+    const need = await brainStudyNeed(
+      db,
+      learner,
+      [...new Set(events.flatMap((e) => e.topics.map((t) => t.topicId)))],
+      opts,
+    );
+    for (const [topicId, n] of need) {
+      brainKnows.add(topicId);
+      evidence.set(topicId, {
+        evidence: n.evidence,
+        lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
+      });
+    }
+  }
   const checks = await checkResults(
     db,
     learner.id,
@@ -164,6 +193,19 @@ export async function planFor(
     events.flatMap((e) => e.topics.map((t) => t.topicId)),
     opts.allowDraftContent,
   );
+  // One Brain for every surface (#38, LE5.25): with the intelligent homepage switch on, the plan
+  // leaves out a topic the Brain holds, exactly as the board and the practice tests do.
+  const held = getConfig().intelligentHome
+    ? await heldTopics(
+        events.flatMap((e) => e.topics.map((t) => t.topicId)),
+        (topicId, pausedOut) =>
+          tutorStepInTopic(db, learner, topicId, {
+            allowDraftContent: opts.allowDraftContent,
+            now: opts.now,
+            pausedOut,
+          }),
+      )
+    : new Set<string>();
   for (const e of events) {
     const topics: PlanTopic[] = [];
     let subjectName = e.subject?.code ?? "";
@@ -179,6 +221,8 @@ export async function planFor(
         practise: practiseable.has(topicId),
         ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
         ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
+        ...(held.has(topicId) && { held: true }),
+        ...(brainKnows.has(topicId) && { brain: true }),
       });
     }
     tests.push({
@@ -203,11 +247,15 @@ export async function planFor(
   );
   const daysWith = (c: string) =>
     new Set(changes.filter((x) => x.change === c).map((x) => dateToDay(x.day)));
+  const dayKindOf = opts.dayKindOf ?? activeDayKind;
+  const holidays = new Set<string>();
+  for (let d = today; d <= last; d = addDays(d, 1)) if (isHoliday(dayKindOf(d))) holidays.add(d);
   const plan = makePlan({
     today,
     tests,
     availability,
     busyDays,
+    holidays,
     skipped: daysWith("skip"),
     extra: daysWith("extra"),
   });
@@ -219,6 +267,7 @@ export async function planFor(
     skipped: [...daysWith("skip")].sort(),
     extra: [...daysWith("extra")].sort(),
     busyDays,
+    holidays,
     showsDraft,
     rounds: roundsFor(availability.minutes),
   };
@@ -243,15 +292,29 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
     },
     orderBy: { completedAt: "desc" },
     select: {
+      id: true,
       calendarEventId: true,
-      answers: { select: { topicId: true, marks: true, marksAwarded: true, markedBy: true } },
+      answers: {
+        select: {
+          questionIndex: true,
+          topicId: true,
+          marks: true,
+          marksAwarded: true,
+          markedBy: true,
+        },
+      },
     },
   });
+  const repeated = await notCountedInTests(
+    db,
+    learnerId,
+    tests.map((t) => t.id),
+  );
   for (const t of tests) {
     if (!t.calendarEventId || out.has(t.calendarEventId)) continue; // the latest only
     const byTopic = new Map<string, { got: number; of: number }>();
     for (const a of t.answers) {
-      if (a.markedBy === "waiting") continue;
+      if (a.markedBy === "waiting" || repeated.get(t.id)!.has(a.questionIndex)) continue;
       const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
       m.got += a.marksAwarded ?? 0;
       m.of += a.marks;
@@ -271,18 +334,11 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
 
 /** How sure we are about each topic, from the existing cautious progress rules (mastery). */
 async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
-  const rows = await db.mastery.findMany({
-    where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
-    select: {
-      level: true,
-      needsPractice: true,
-      lastPractisedAt: true,
-      objective: { select: { topicId: true } },
-    },
-  });
+  // Which answers count: question 361, src/exams/ready-evidence.ts.
+  const rows = await progressForReady(db, learnerId, topicIds);
   const out = new Map<string, { evidence: Evidence; lastPractised: string | null }>();
   for (const id of new Set(topicIds)) {
-    const mine = rows.filter((r) => r.objective.topicId === id && r.level !== "not_started");
+    const mine = rows.filter((r) => r.topicId === id && r.level !== "not_started");
     if (mine.length === 0) continue;
     const last = mine
       .map((r) => r.lastPractisedAt)
@@ -304,11 +360,7 @@ async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
 /** Start of a South African day as a moment in time (South Africa has no summer time). */
 
 /** Today's session for a child: what to do, and how much is done. */
-export async function todaysSession(
-  db: Db,
-  learner: Learner,
-  opts: { allowDraftContent: boolean; now?: Date },
-) {
+export async function todaysSession(db: Db, learner: Learner, opts: PlanOpts) {
   const data = await planFor(db, learner, { ...opts, forParent: false });
   const day = data.plan.find((d) => d.day === data.today);
   if (!day) return { ...data, session: null };
@@ -336,11 +388,7 @@ export async function todaysSession(
 export type SessionView = PlanDay & { roundsDone: number; bookOnly: boolean; done: boolean };
 
 /** The child taps "I did it" on a day with only school-book revision. Today only. */
-export async function markBookDayDone(
-  db: Db,
-  learner: Learner,
-  opts: { allowDraftContent: boolean; now?: Date },
-) {
+export async function markBookDayDone(db: Db, learner: Learner, opts: PlanOpts) {
   const { session, today } = await todaysSession(db, learner, opts);
   if (!session?.bookOnly) return false;
   await db.studyDay.upsert({
@@ -362,7 +410,7 @@ export async function studyPlanForParent(
   db: Db,
   parentId: string,
   childId: string,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: PlanOpts,
 ) {
   const child = await getChild(db, parentId, childId);
   return { child, ...(await planFor(db, child, { ...opts, forParent: true })) };

@@ -18,7 +18,7 @@ We are preparing a curriculum-aligned learning app for South African learners in
 
 **2. Grade 7 Social Sciences dates.** Week 1 of the Grade 7 Social Sciences ATP is shown as "11–15 January" and Week 3 as "25–29 February". Please confirm the intended dates, and whether Week 3 should read 25–29 January or February.
 
-**3. School calendar end date.** The 2027 School Calendar (Gazette 52178) gives the end of Term 4 as 8 December in one place and 10 December in another. Which date applies? Our reading: 8 December for learners.
+**3. School calendar end date.** The 2027 School Calendar (Gazette 52178) gives Term 4 as "05 October – 08(10) December" (47(49) school days), and Term 1 as "(11)13 January". What do the bracketed dates mean, and which end date applies to learners? Our reading: 8 December for learners.
 
 **4. Grade 4 Mathematics 2026 ATP.** The Grade 4 Mathematics document is labelled 2026. Our integration branch keeps the 2026 ATP provisionally. Please confirm whether it remains in force for 2027 or whether a 2027 version is to be used.
 

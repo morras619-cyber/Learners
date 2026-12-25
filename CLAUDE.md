@@ -20,15 +20,29 @@ experimental (never activate it without approval), protected baselines, and open
 founder's view is `docs/founder/dashboard.md`; record every new founder decision in
 `docs/decisions/register.md`.
 
-## Current priority (founder, 18 December 2026)
+## Current priority
 
-One guided Grade 6 fractions experience behind one Home button, reusing the existing Brain (no
-competing learner profile, evidence system or engine). Frozen: STB expansion, new games, new
-illustrations, advanced Homework Helper, unnecessary redesigns. Deterministic rules are not
-machine learning; no unvalidated predictions, no paid runtime AI; simulations are never proof
-of learning. Plan: `docs/specs/stage-49-learning-brain.md` section 21. The founder's priorities
-of 22 December 2026 are in `PROJECT_STATUS.md`; whether they replace this freeze list is open
-(decision register FD-0022): until the founder says so, ask before unfreezing anything.
+The roadmap in `PROJECT_STATUS.md` and the approved LE1 to LE9 programme (#67) and improved Brain
+(#51). The 18 December freeze list is replaced (FD-0092): new games and photo homework stay
+paused, redesigns beyond the approved Sketchbook look stay out of scope. Unchanged: one existing
+Brain (no competing learner profile, evidence system or engine), no paid runtime AI, and
+simulations are never proof of learning.
+
+## One application (founder, 25 December 2026, permanent)
+
+Read `docs/founder/directives/2026-12-25-one-application.md` (FD-0090). In short:
+
+- One app, one authoritative `integration` branch (the permanent founder preview), `main` only on
+  the founder's written release decision. Other branches are temporary and listed in
+  `docs/release/branches.md` with purpose, writer and destination.
+- Integrate at every verified milestone: reconcile with `integration`, tests, proportionate
+  independent review, fix, pull request, check the preview, update the dashboard issues.
+- Integration, controlled testing (made-up children) and commercial release are three separate steps.
+- Routine work within approved scope needs no new approval. Ask, in one consolidated request, for:
+  new product or educational policy, spending, hosted database changes, activation outside approved
+  testing, real children's data, privacy or consent, prices, production, anything irreversible.
+- Every feature switch is in `docs/release/feature-switches.md`; test it on and off.
+- Never change `deploy/database-approval.json` before the founder approves the exact content version.
 
 ## Specialist agents
 
@@ -48,8 +62,8 @@ Sixteen development-time agents live in `.claude/agents/` (founder, 9 December 2
 ## How we work
 
 - Build in **stages** (the list is in `docs/archive/readme-history-2026-12-22.md`, "Build
-  stages"). Finish a stage, run all checks, report, then **stop for approval**. Do not skip
-  ahead.
+  stages"). Finish a stage, run all checks and report, then continue with the next approved work.
+  Stop only for the approvals listed under "One application" (FD-0090).
 - End of each stage report: what was built, which tests ran and passed, what was uncertain,
   what to check by hand.
 - A failing test is fixed before moving on. Never skip or disable a test to get green.

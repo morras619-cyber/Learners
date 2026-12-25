@@ -13,12 +13,16 @@
  * - Playing is never mastery evidence. A child who did well is offered a fresh, no-hints check
  *   marked by the ordinary practice engine; that check is what the Brain may count, and a good
  *   one doubles the game's stars (again once, within the cap).
+ * - With the intelligent homepage switch the check follows the Brain's rests, like the challenges
+ *   (FD-0088; the game itself is question 390). Playing always stays open.
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { topicFilter } from "@/curriculum/browse";
+import { challengeRests } from "@/learning/planner/practice-rests";
 import { classTopicIds } from "@/lib/class-topics";
+import { getConfig } from "@/lib/config";
 import { createSession, questionsForTopics, totalXp } from "@/practice/session";
 import { awardXp, startOfSaDay, XP_DAILY_CAP } from "@/practice/xp";
 import {
@@ -186,7 +190,7 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
       needs,
       unlocked: stars.total >= needs,
     })),
-    check: await checkState(db, g, p, cards),
+    check: (await checkState(db, learner, g, p, cards, now)).state,
   };
 }
 
@@ -446,36 +450,79 @@ async function checkTopic(db: Db, g: { grade: number }, cards: Stored[]) {
   return topic ? { topicId: topic.id, code: best } : null;
 }
 
+const NOT_HELD: ReadonlySet<string> = new Set();
+
+/**
+ * The skills of this topic the check must leave out today, or null when it must wait: the Brain
+ * rests the topic, or holds every skill the child just played (practice-rests.ts, the same reading
+ * as the quick, memory and mastery challenges). Nothing with the switch off.
+ */
+async function checkRests(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  played: ReadonlySet<string>,
+  now?: Date,
+): Promise<ReadonlySet<string> | null> {
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) return NOT_HELD;
+  // Home language and art forms only choose language and arts topics; the game is always maths.
+  const language = learner.language ?? "en";
+  const child = { homeLanguage: language, artForms: [], ...learner, language };
+  const rests = await challengeRests(db, child, { topicId }, { allowDraftContent, now });
+  if (rests.resting.has(topicId)) return null;
+  if (rests.heldObjectives.size === 0) return NOT_HELD;
+  const ids = await objectiveIds(db, topicId, played);
+  const all = ids.size > 0 && [...ids].every((id) => rests.heldObjectives.has(id));
+  return all ? null : rests.heldObjectives;
+}
+
+/** The objectives of this topic the child met in the game (cards that count as evidence). */
+const playedCodes = (cards: Stored[]) =>
+  new Set(cards.filter((c) => c.evidence).map((c) => c.objectiveCode));
+
+async function objectiveIds(db: Db, topicId: string, codes: ReadonlySet<string>) {
+  const rows = await db.objective.findMany({
+    where: { topicId, code: { in: [...codes] } },
+    select: { id: true },
+  });
+  return new Set(rows.map((o) => o.id));
+}
+
 async function checkState(
   db: Db,
+  learner: Learner,
   g: { id: string; grade: number; finishedAt: Date | null; checkSessionId: string | null },
   p: Progress,
   cards: Stored[],
-): Promise<CheckState> {
+  now?: Date,
+): Promise<{ state: CheckState; held: ReadonlySet<string> }> {
+  const only = (state: CheckState) => ({ state, held: NOT_HELD });
   if (g.checkSessionId) {
     const s = await db.practiceSession.findUnique({
       where: { id: g.checkSessionId },
       select: { completedAt: true, attempts: { select: { isCorrect: true } } },
     });
-    if (!s?.completedAt) return { kind: "started", sessionId: g.checkSessionId };
+    if (!s?.completedAt) return only({ kind: "started", sessionId: g.checkSessionId });
     const bonus = await db.xpLedger.findFirst({
       where: { gameSessionId: g.id, gameSlot: "bonus" },
       select: { amount: true },
     });
-    return {
+    return only({
       kind: "done",
       sessionId: g.checkSessionId,
       correct: s.attempts.filter((a) => a.isCorrect).length,
       bonus: bonus?.amount ?? null,
-    };
+    });
   }
-  if (!g.finishedAt) return { kind: "none" };
+  if (!g.finishedAt) return only({ kind: "none" });
   const topic = await checkTopic(db, g, cards);
-  if (!topic) return { kind: "none" };
+  if (!topic) return only({ kind: "none" });
+  const held = await checkRests(db, learner, topic.topicId, playedCodes(cards), now);
+  if (!held) return only({ kind: "none" });
   const clean = p.slots.filter((s, i) => s.firstTry && cards[i]?.evidence).length;
-  return clean >= CHECK_OFFER
-    ? { kind: "offered", topicId: topic.topicId }
-    : { kind: "practice", topicId: topic.topicId };
+  const kind = clean >= CHECK_OFFER ? ("offered" as const) : ("practice" as const);
+  return { state: { kind, topicId: topic.topicId }, held };
 }
 
 /**
@@ -487,21 +534,17 @@ export async function startCheck(db: Db, learner: Learner, gameId: string, opts:
   if (!g) return null;
   if (g.checkSessionId) return g.checkSessionId;
   const cards = cardsOf(g.orders);
-  const state = await checkState(db, g, progressOf(g.progress), cards);
+  const { state, held } = await checkState(db, learner, g, progressOf(g.progress), cards, opts.now);
   if (state.kind !== "offered") return null;
-  const topic = await checkTopic(db, g, cards);
-  if (!topic) return null;
-  const all = await questionsForTopics(db, learner, [topic.topicId], opts.allowDraftContent);
+  const { topicId } = state;
+  const all = (await questionsForTopics(db, learner, [topicId], opts.allowDraftContent)).filter(
+    (q) => !held.has(q.objectiveId),
+  );
   // The objectives the child met in the game first; the whole topic if there are too few.
-  const codes = new Set(cards.filter((c) => c.evidence).map((c) => c.objectiveCode));
-  const objectives = await db.objective.findMany({
-    where: { topicId: topic.topicId, code: { in: [...codes] } },
-    select: { id: true },
-  });
-  const ids = new Set(objectives.map((o) => o.id));
+  const ids = await objectiveIds(db, topicId, playedCodes(cards));
   const own = all.filter((q) => ids.has(q.objectiveId));
   const questions = own.length >= 3 ? own : all;
-  const sessionId = await createSession(db, learner, topic.topicId, questions, {
+  const sessionId = await createSession(db, learner, topicId, questions, {
     size: CHECK_SIZE,
     activity: "game_check",
     noHints: true,

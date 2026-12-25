@@ -392,7 +392,15 @@ export async function topicDiagnosis(
   const fellBack = new Map(
     later.filter((l) => l.outcome === "fell_back").map((l) => [l.skillId, l.lastAnsweredAt!]),
   );
-  const { plans, loops } = skillPlans(skills, sessions, now, fellBack);
+  // FD-0067 3a (off unless B51_SLICE1): a skill whose teaching waits for an earlier one.
+  const { waitingForEarlier } = await import("@/learning/engine/b51/earlier-first");
+  const waiting = await waitingForEarlier(
+    db,
+    learner.id,
+    skills.filter((s) => s.kind === "target"),
+    now,
+  );
+  const { plans, loops } = skillPlans(skills, sessions, now, fellBack, waiting);
   const withLoop = skills.map((s) => {
     const laterRecheck = later.find((l) => l.skillId === s.id) ?? null;
     return {
@@ -491,6 +499,8 @@ export function skillPlans(
   sessions: PlanSession[],
   now: Date,
   fellBack: ReadonlyMap<string, Date> = new Map(),
+  /** Skills whose teaching waits: the earlier skills to teach first, and since when (3a). */
+  waiting: ReadonlyMap<string, readonly { id: string; since: Date }[]> = new Map(),
 ): { plans: SkillPlan[]; loops: Map<string, SkillLoop> } {
   const done = (id: string) =>
     sessions.filter(
@@ -565,7 +575,17 @@ export function skillPlans(
     explanation: 1,
     roundsWithoutProgress: 0,
   });
+  for (const t of skills.filter((s) => waiting.has(s.id))) {
+    const [{ id, since }] = waiting.get(t.id)!;
+    taken.add(t.id);
+    const todo = byId.get(id);
+    if (!todo || taken.has(todo.id)) continue;
+    const l = loops.get(todo.id)!;
+    out.push(plan(todo, l.phase === "learning" && l.start > since ? l : firstRound(since), t));
+    taken.add(todo.id);
+  }
   for (const t of skills.filter((s) => s.kind === "target")) {
+    if (waiting.size && taken.has(t.id)) continue;
     const loop = loops.get(t.id)!;
     if (loop.phase === "learning" && loop.why !== "first") {
       out.push(plan(t, loop));
@@ -660,8 +680,13 @@ export async function startPlannedStep(
   const plan = d?.plans.find((p) => p.skillId === skillId);
   const step = plan?.steps.find((s) => s.kind === kind);
   if (!plan || step?.status !== "next") return { ok: false, reason: "not_next" };
-  if (kind === "lesson")
-    return { ok: true, kind: "lesson", skillId, explanation: plan.explanation };
+  if (kind === "lesson") {
+    // A-B51-3 (G6; off unless B51_SLICE1): never an explanation that failed for this child.
+    const { lessonWay } = await import("@/learning/engine/b51/guard");
+    const way = await lessonWay(db, learner.id, skillId, plan.explanation);
+    if (way === null) return { ok: false, reason: "not_available" };
+    return { ok: true, kind: "lesson", skillId, explanation: way };
+  }
   const r = await startSkillSession(db, learner, skillId, kind, {
     ...opts,
     earlierSkillIds: plan.earlierSkillIds,

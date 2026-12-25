@@ -2,6 +2,14 @@
 
 For: the native app developer (ChatGPT), branch `learners-mobile-development`.
 From: the backend work on `integration`. Date: 12 December 2026; Priority 1 update 13 December 2026 (section 0); Priority 2 update 13 December 2026 (section 0b).
+
+> **Status correction, 24 December 2026 (A-SAF-6).** Since this handover was written, the phone
+> runs the fractions check-ups (C18), lessons (C20) and teaching journeys (C21) live (preview
+> builds; no store release), and
+> `TEACHING_ENGINE` is on by default everywhere, production included (FD-0040). Rows below that
+> say "preview only" or "backend work needed" for check-ups and journeys are historical. Current
+> parity: `docs/reconciliation/car1/register.md` NAV-01.
+
 Based on: `integration` (this document's commit) and `origin/learners-mobile-development` at **682b4c1** (read only, never checked out or changed).
 
 > **How to read this document.** Every item is labelled with exactly one of:

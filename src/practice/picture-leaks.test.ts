@@ -22,7 +22,9 @@ import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
 import { LEVELS, paramsForLevel } from "./levels";
 import { seededRng } from "./numbers";
-import { bankCases, leakOf } from "./picture-leaks";
+import { describe as describeVisual } from "@/components/kids/Visual";
+import { readFileSync } from "node:fs";
+import { bankCases, leakOf, textLeakOf, WORDS_NAME_THE_PICTURE } from "./picture-leaks";
 import { generateQuestion, TEMPLATES } from "./templates";
 
 const cases = bankCases();
@@ -102,6 +104,56 @@ describe("no practice picture shows the answer before the child answers", () => 
           for (const lang of ["en", "af"] as const) {
             const q = generateQuestion(template, params, seededRng(seed), messagesFor(lang));
             const leak = leakOf(template, q);
+            if (leak) problems.add(`${c.where} level ${level}: ${leak} (${q.prompt.slice(0, 60)})`);
+          }
+      }
+    expect([...problems].slice(0, 5)).toEqual([]);
+  });
+});
+
+// A-SAF-5 (CAR1 ASM-04): the phone also shows and reads the picture as words (visualText). Those
+// words must not give the answer either.
+describe("no picture's words give the answer before the child answers (phone visualText)", () => {
+  it("catches a planted answer in the words", () => {
+    const q = {
+      type: "numeric",
+      prompt: "4 × 3 = □",
+      answer: 12,
+      visual: { kind: "dots", rows: 4, cols: 3 },
+    } as never;
+    expect(textLeakOf("multiply", q, "12 dots in 4 rows of 3")).not.toBeNull();
+    expect(textLeakOf("multiply", q, "4 rows of 3 dots")).toBeNull();
+    expect(textLeakOf("count-objects", q, "12 apples")).toBeNull();
+    const mc = {
+      type: "multiple_choice",
+      prompt: "Which is bigger?",
+      answer: "74",
+      choices: ["74", "51"],
+    } as never;
+    expect(textLeakOf("compare-numbers", mc, "A chart for 74 and 51")).toBeNull();
+    expect(textLeakOf("compare-numbers", mc, "The bigger one is 74")).not.toBeNull();
+  });
+
+  it("words that name the picture are only allowed where the phone draws the picture", () => {
+    const drawn = readFileSync("mobile/PracticeVisual.js", "utf8");
+    for (const template of Object.keys(WORDS_NAME_THE_PICTURE)) {
+      const c = cases.find((x) => x.template === template)!;
+      const q = generateQuestion(template, c.params, seededRng(1), messagesFor("en"));
+      expect(drawn, `${template}: ${q.visual?.kind}`).toContain(`"${q.visual?.kind}",`);
+    }
+  });
+
+  it.each([...new Set(cases.map((c) => c.template))].sort().map((t) => [t]))("%s", (template) => {
+    const problems = new Set<string>();
+    for (const c of cases.filter((x) => x.template === template))
+      for (const level of LEVELS) {
+        const params = paramsForLevel(template, c.params, level);
+        for (let seed = 1; seed <= SEEDS; seed++)
+          for (const lang of ["en", "af"] as const) {
+            const m = messagesFor(lang);
+            const q = generateQuestion(template, params, seededRng(seed), m);
+            if (!q.visual) continue;
+            const leak = textLeakOf(template, q, describeVisual(q.visual, m));
             if (leak) problems.add(`${c.where} level ${level}: ${leak} (${q.prompt.slice(0, 60)})`);
           }
       }

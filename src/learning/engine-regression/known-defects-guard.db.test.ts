@@ -1,8 +1,11 @@
 /**
- * Guard for the known v4.3 defects (founder, Option A, 23 December 2026). The CI gate runs every
- * check of the engine regression standard under v4.3 EXCEPT these; this test makes sure the list
- * cannot quietly grow, shrink or lose its #51 release-blocker status, and that the excluded checks
- * still run, unchanged, in the known-defect file. It lives in the db project so CI runs it.
+ * Guard for the known v4.3 defects (founder, Option A, 23 December 2026; open question 316,
+ * 24 December 2026). The CI gate runs every check of the engine regression standard under v4.3,
+ * in every scenario; a known defect is left out only in the scenarios where it fails, and only
+ * for the children it fails for. This test makes sure the list and those exceptions cannot
+ * quietly grow, shrink or lose their #51 release-blocker status, and that the known defects still
+ * run, unchanged and for every child, in the known-defect file. It lives in the db project so CI
+ * runs it.
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -11,11 +14,15 @@ import {
   BAD_DAY_DEFECT_CHILDREN,
   checkTitles,
   DEFAULT_ENGINE,
-  selectedChecks,
+  knownDefectChildren,
+  PERSONAS,
+  SCENARIOS,
+  SEEDS,
   V43_BASELINE_CHECKS,
   V43_KNOWN_DEFECT_FILES,
   V43_KNOWN_DEFECT_NAMES,
   V43_KNOWN_DEFECTS,
+  LERATO_B_CLAIMS,
 } from "./standard";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
@@ -23,6 +30,9 @@ const source = (file: string) => readFileSync(path.join(here, file), "utf8");
 const root = path.resolve(here, "../../..");
 
 /** Every check of the standard (round 4, F6; the FD-0072 check added in round 5): deleting or renaming any one fails the guard. */
+// The FD-0067 3b and memory checks were corrected after ChatGPT's review (#51 comment
+// 8031223811, founder approval of open questions 323 and 324, 24 December 2026): they now gate
+// CI in every scenario, and are no longer known defects. Their history stays in git.
 const ALL_CHECKS = [
   "runs v4.3 for every new journey",
   "every journey's mix-up is one the child really shows; a skill gap is never recorded as a mix-up",
@@ -38,18 +48,86 @@ const ALL_CHECKS = [
   "Sipho: no grown-up is called in, and he can do it alone by the end",
   "success on the earlier, easier skill never counts as improvement in the target skill (FD-0067 3b)",
   "supported or helped answers never become independent evidence (FD-0067 point 8)",
-  "memory checks fall on the calendar day 7 and 21 days after 'can do it alone', never with a scene",
+  "memory checks follow the approved schedule from each 'can do it alone' (day 7; day 21 only after a passed first; catch-ups never memory), never with a scene",
 ];
 
 describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
-  it("are exactly these four checks", () => {
+  it("are exactly these five confirmed checks, each failing only where and for whom it was found", () => {
     expect(DEFAULT_ENGINE).toBe("v4.3");
-    expect(V43_KNOWN_DEFECTS.map((d) => d.name)).toEqual([
-      "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
-      "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
-      "no automatic restart of the same unsuccessful cycle after the rest",
-      "the parent's heads-up comes before, and separately from, every request for a grown-up",
+    // The seeds were fixed before any run and are never swapped for a passing one.
+    expect([...SEEDS]).toEqual([20270301, 20270302, 20270303]);
+    // Where Lerato-B makes her claim under v4.3 (OQ316 closeout, B1): an observed fact, pinned
+    // here so any edit to it is a guard change in review.
+    expect(LERATO_B_CLAIMS).toEqual({
+      "20270301 asc": true,
+      "20270301 desc": true,
+      "20270302 asc": false,
+      "20270302 desc": false,
+      "20270303 asc": false,
+      "20270303 desc": false,
+    });
+    expect([...SCENARIOS]).toEqual([
+      "20270301 asc",
+      "20270301 desc",
+      "20270302 asc",
+      "20270302 desc",
+      "20270303 asc",
+      "20270303 desc",
     ]);
+    const all3 = ["Marike", "Thando", "Lerato-B"];
+    const lb = ["Lerato-B"];
+    expect(
+      V43_KNOWN_DEFECTS.map((d) => ({ name: d.name, verdict: d.verdict, fails: d.fails })),
+    ).toEqual([
+      {
+        name: "no grown-up is called in before the earlier idea is taught, checked, and the original skill reassessed (FD-0067 3a)",
+        verdict: "confirmed",
+        fails: {
+          "20270302 asc": lb,
+          "20270302 desc": lb,
+          "20270303 asc": lb,
+          "20270303 desc": lb,
+        },
+      },
+      {
+        name: "the bad-day stop holds: never practice again straight after one with nothing right; one practice a day",
+        verdict: "confirmed",
+        fails: { "20270301 desc": lb, "20270302 desc": lb, "20270303 desc": lb },
+      },
+      {
+        name: "after a grown-up is called in, the skill rests 14 days, whatever the journey type",
+        verdict: "confirmed",
+        fails: {
+          "20270301 asc": lb,
+          "20270301 desc": lb,
+          "20270303 asc": lb,
+          "20270303 desc": lb,
+        },
+      },
+      {
+        name: "no automatic restart of the same unsuccessful cycle after the rest",
+        verdict: "confirmed",
+        fails: Object.fromEntries(SCENARIOS.map((s) => [s, all3])),
+      },
+      {
+        name: "the parent's heads-up comes before, and separately from, every request for a grown-up",
+        verdict: "confirmed",
+        fails: {
+          "20270302 asc": lb,
+          "20270302 desc": lb,
+          "20270303 asc": lb,
+          "20270303 desc": lb,
+        },
+      },
+    ]);
+    // Every listed child is a real child of the run, and no exception covers every child.
+    const names = PERSONAS.map((p) => p.name);
+    for (const d of V43_KNOWN_DEFECTS)
+      for (const s of SCENARIOS) {
+        const kids = knownDefectChildren(d.name, s);
+        for (const k of kids) expect(names).toContain(k);
+        expect(kids.length).toBeLessThan(names.length);
+      }
   });
 
   it("the standard has exactly these 15 checks, and the gate adds the four v4.3 baseline checks", () => {
@@ -72,28 +150,24 @@ describe("the known v4.3 defects (mandatory #51 release blockers)", () => {
     }
   });
 
-  it("each is a real check of the standard, and the gate runs every other check", () => {
+  it("each is a real check of the standard", () => {
     const all = checkTitles(DEFAULT_ENGINE);
     for (const name of V43_KNOWN_DEFECT_NAMES) expect(all).toContain(name);
-    const gate = selectedChecks(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES });
-    const known = selectedChecks(DEFAULT_ENGINE, { only: V43_KNOWN_DEFECT_NAMES });
-    expect(known).toEqual(V43_KNOWN_DEFECT_NAMES);
-    expect(gate).toHaveLength(all.length - V43_KNOWN_DEFECT_NAMES.length);
-    expect([...gate, ...known].sort()).toEqual([...all].sort());
+    expect(knownDefectChildren("runs v4.3 for every new journey", "20270301 asc")).toEqual([]);
   });
 
-  it("the known-defect file runs every listed check, and the gate excludes only them", () => {
+  it("the known-defect file runs the known defects unchanged, and the gate runs every check", () => {
     const knownFile = source("default-known-defects.engine-regression.test.ts");
-    expect(knownFile).toContain(
-      "engineStandardSuite(DEFAULT_ENGINE, { only: V43_KNOWN_DEFECT_NAMES });",
-    );
+    expect(knownFile).toContain('engineStandardSuite(DEFAULT_ENGINE, { knownDefects: "known" });');
     const gateFile = source("default.db.test.ts");
     expect(gateFile).toContain(
-      "engineStandardSuite(DEFAULT_ENGINE, { except: V43_KNOWN_DEFECT_NAMES, baseline: true });",
+      'engineStandardSuite(DEFAULT_ENGINE, { knownDefects: "gate", baseline: true });',
     );
     // No other way into the suite in either file (no second call with a different selection).
     expect(knownFile.match(/engineStandardSuite\(/g)).toHaveLength(1);
     expect(gateFile.match(/engineStandardSuite\(/g)).toHaveLength(1);
+    // The gate names no check to leave out.
+    expect(gateFile).not.toMatch(/except:|only:/);
   });
 
   it("the known-defect file is picked up by the engine-regression project, the gate by the db project", () => {

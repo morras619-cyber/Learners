@@ -20,6 +20,7 @@ import {
   recordTeacherApproval,
 } from "./approval";
 import { subjectsForGrade, topicForLearner, topicsForSubject } from "./browse";
+import { questionsForTopics } from "@/practice/session";
 import { changeContentStatus, NotAuthorizedError } from "./status";
 
 const db = testDb();
@@ -217,6 +218,29 @@ describe("the batch", () => {
     expect(off!.hasOtherWay).toBe(false);
     const on = await lessonFor(db, learner, skill.id, true, 2);
     expect(on!.explanation).toBe(2);
+  });
+
+  // A-SAF-3 (CAR1 RDG-03): the three Afrikaans FAL Grade 7 reading questions R0 found defective
+  // are held. With drafts switched off (production), no child-facing path serves them: practice,
+  // quick and memory rounds, practice tests and the phone (all read practiceQuestionWhere through
+  // startPractice or questionsForTopics). Their objectives keep their other questions.
+  it("with drafts switched off, the held reading questions are never served, and their neighbours are", async () => {
+    const held = ["AFRFAL-G7-T1-02-01-Q6", "AFRFAL-G7-T3-02-01-Q7", "AFRFAL-G7-T3-02-02-Q8"];
+    const rows = await db.question.findMany({
+      where: { authoredKey: { in: held } },
+      select: { authoredKey: true, status: true, objective: { select: { topicId: true } } },
+    });
+    expect(rows.map((r) => r.status)).toEqual(["draft", "draft", "draft"]);
+    const learner = { id: "00000000-0000-4000-8000-000000000007", gradeNumber: 7, language: "af" };
+    const topicIds = [...new Set(rows.map((r) => r.objective.topicId))];
+    const off = await questionsForTopics(db, learner, topicIds, false);
+    const offKeys = off.map((q) => q.authoredKey);
+    for (const k of held) expect(offKeys, k).not.toContain(k);
+    for (const k of ["AFRFAL-G7-T1-02-01-Q5", "AFRFAL-G7-T3-02-02-Q7"])
+      expect(offKeys).toContain(k);
+    // Locally, with drafts allowed, they are still there for review (open question 310).
+    const on = (await questionsForTopics(db, learner, topicIds, true)).map((q) => q.authoredKey);
+    for (const k of held) expect(on).toContain(k);
   });
 
   it("with drafts switched off, the Grade 6 fractions check-up runs on approved skills, and the founder-approved D2 decimals check-up is offered", async () => {

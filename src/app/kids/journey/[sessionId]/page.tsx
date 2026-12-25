@@ -17,7 +17,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
 import { DxCard } from "../../checkup/[sessionId]/DxCard";
-import { journeyAnswerAction, journeyHelpAction } from "../actions";
+import { journeyAnswerAction, journeyHelpAction, stopJourneyAction } from "../actions";
 import { PreviewDayButton } from "../PreviewDayButton";
 import {
   ActivityHeader,
@@ -27,6 +27,32 @@ import {
   SOFT_SHADOW,
 } from "@/components/kids/ui";
 import { BulbIcon } from "@/components/kids/icons";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
+import { SketchPage } from "@/components/sketch/SketchPage";
+import {
+  ModeTag,
+  SketchActivityTop,
+  SketchFinish,
+  type StepTone,
+} from "@/components/sketch/Teaching";
+import sk from "@/components/sketch/sketch.module.css";
+import type { SittingMode } from "@/learning/engine/sitting";
+
+/**
+ * The tag each step carries in the calm Sketchbook look, from the words the child already
+ * sees: steps with an example or a hint are "with help"; checks, memory checks and the check
+ * after a lesson ("on your own", "no hints") are "on my own"; extra practice is its own kind.
+ * Looks only: the engine decides the step and what it counts as.
+ */
+const TONE: Record<SittingMode, StepTone> = {
+  example: "help",
+  hint: "help",
+  "try-first": "help",
+  "lesson-check": "alone",
+  alone: "alone",
+  memory: "alone",
+  extra: "extra",
+};
 
 export const metadata: Metadata = { title: "Learning - Wraggies" };
 
@@ -57,134 +83,228 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   );
   const xp = await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topicId}`;
+  // A-B51-3 (G7): a sitting the child stopped today: back to the topic, nothing to answer.
+  if (view.stopped) redirect(topicHref);
+  // A-B51-3 (G7, "v4.3-b51" journeys only): closing stops the sitting for today, in both looks.
+  const closeAction = view.canStop
+    ? stopJourneyAction.bind(null, view.topicId, view.sessionId)
+    : undefined;
   const day = (d: Date) => formatStoredDay(d, language);
   const end = view.end;
   // A day that did not go well yet: "Good try!", no confetti (review B6).
   const notYet =
     !!end && !end.finished && (end.howItWent === "another-way" || end.howItWent === "not-yet");
 
-  return (
-    <div lang={htmlLang(learner.language)} className="contents">
-      <ActivityHeader
-        subject={topic?.subject.name}
-        subjectCode={topic?.subject.code}
-        closeHref={topicHref}
-        closeLabel={m.kids.close}
-      />
-      {view.showsDraft && <PrototypeBanner language={language} />}
-      <h1 className="text-brand-teal w-full text-left text-lg leading-snug font-extrabold">
-        {j.title}
-        {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
-      </h1>
-      {view.current ? (
-        <>
-          {view.mode && (
-            <p
-              data-testid="journey-mode"
-              data-mode={view.mode}
-              className="w-full rounded-2xl bg-[#fff6df] px-3 py-2 text-left text-lg font-semibold text-[#1b2540]"
-            >
-              {j.mode[view.mode]}
-            </p>
-          )}
-          {view.example && (
-            <section
-              data-testid="worked-example"
-              aria-label={j.exampleTitle}
-              className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
-            >
-              <p className="flex items-center gap-2 text-2xl font-extrabold text-[#2d2670]">
-                <BulbIcon className="h-7 w-7 shrink-0" /> {j.exampleTitle}
-              </p>
-              <p className="mt-2 font-semibold">
-                <FractionText text={view.example.prompt} />
-              </p>
-              {view.example.visual && (
-                <Visual visual={view.example.visual} language={learner.language} />
+  const finishLines = [
+    end?.finished === "alone"
+      ? j.finishedAlone
+      : end?.finished === "grown-up"
+        ? j.finishedGrownUp
+        : end?.finished === "not-yet"
+          ? j.finishedNotYet
+          : view.extra
+            ? j.extraDone
+            : end?.again
+              ? // v4.5: more can happen today, after a break; never "done for today".
+                end.howItWent === "another-way"
+                ? j.anotherWayToday
+                : j.carryOnToday
+              : end?.howItWent === "alone" && end.nextOn
+                ? // The engine recorded "did it without help": say so, never "mastered".
+                  j.improvedAlone(day(end.nextOn))
+                : notYet
+                  ? j.notYetDone
+                  : j.sittingDone,
+    // Progress, never a mark: how many the child answered in this sitting.
+    ...(view.answered > 0 ? [j.answered(view.answered)] : []),
+    ...(end && !end.finished && !end.again && end.nextOn && end.howItWent !== "alone"
+      ? [
+          end.howItWent === "another-way"
+            ? j.anotherWayOn(day(end.nextOn))
+            : end.memoryCheck
+              ? j.memoryOn(day(end.nextOn))
+              : j.waitOn(day(end.nextOn)),
+        ]
+      : []),
+  ];
+  const card = view.current ? (
+    <DxCard
+      key={`${view.index}-${view.help?.step ?? ""}`}
+      sessionId={view.sessionId}
+      kind="journey"
+      index={view.index}
+      total={null}
+      question={view.current}
+      language={learner.language}
+      grade={learner.gradeNumber}
+      xp={xp}
+      help={view.help}
+      showFeedback={view.feedback}
+      answerAction={journeyAnswerAction}
+      helpAction={journeyHelpAction}
+    />
+  ) : null;
+
+  // The calm Sketchbook look with the intelligent homepage switch (founder, 24 December 2026).
+  if (getConfig().intelligentHome)
+    return (
+      <SketchPage calm>
+        <CalmSketchLook
+          teacher={<Buddy {...buddy} size="sm" />}
+          tone={view.mode ? TONE[view.mode] : undefined}
+        >
+          <div lang={htmlLang(learner.language)} className="contents">
+            {view.showsDraft && <PrototypeBanner language={language} />}
+            <SketchActivityTop
+              closeHref={topicHref}
+              closeLabel={m.kids.close}
+              closeAction={closeAction}
+              subjectName={topic?.subject.name}
+              subjectCode={topic?.subject.code}
+            />
+            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+              <h1 className="text-xl leading-snug font-extrabold">
+                {j.title}
+                {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
+              </h1>
+              {card ? (
+                <>
+                  {view.mode && (
+                    <ModeTag tone={TONE[view.mode]} testId="journey-mode" mode={view.mode}>
+                      {j.mode[view.mode]}
+                    </ModeTag>
+                  )}
+                  {view.example && (
+                    <section
+                      data-testid="worked-example"
+                      aria-label={j.exampleTitle}
+                      className={`${sk.example} text-xl`}
+                    >
+                      <p className="flex items-center gap-2 text-2xl font-extrabold text-[#2d2670]">
+                        <BulbIcon className="h-7 w-7 shrink-0" /> {j.exampleTitle}
+                      </p>
+                      <p className="mt-2 font-semibold">
+                        <FractionText text={view.example.prompt} />
+                      </p>
+                      {view.example.visual && (
+                        <div className={`${sk.board} mt-2`}>
+                          <Visual visual={view.example.visual} language={learner.language} />
+                        </div>
+                      )}
+                      <p className="mt-2 font-bold">
+                        <FractionText text={j.exampleAnswer(view.example.answer)} />
+                      </p>
+                      <p className="mt-2">
+                        <FractionText text={view.example.workedStep} />
+                      </p>
+                    </section>
+                  )}
+                  {card}
+                </>
+              ) : (
+                <>
+                  <SketchFinish
+                    title={notYet ? j.goodTry : m.kids.greatWork}
+                    lines={finishLines}
+                    earnedLabel={m.kids.youEarned}
+                    xpEarned={view.xpEarned}
+                    buddy={<Buddy {...buddy} mood="happy" size="md" />}
+                  >
+                    <Link href={topicHref} className={sk.go}>
+                      {j.backToTopic}
+                    </Link>
+                  </SketchFinish>
+                  {/* A grown-up's test control, kept out of the child's reward card. */}
+                  {end && !end.finished && (
+                    <PreviewDayButton returnTo={topicHref} language={language} />
+                  )}
+                </>
               )}
-              <p className="mt-2 font-bold">
-                <FractionText text={j.exampleAnswer(view.example.answer)} />
+            </div>
+          </div>
+        </CalmSketchLook>
+      </SketchPage>
+    );
+
+  return (
+    <KidsPage compact>
+      <div lang={htmlLang(learner.language)} className="contents">
+        <ActivityHeader
+          subject={topic?.subject.name}
+          subjectCode={topic?.subject.code}
+          closeHref={topicHref}
+          closeLabel={m.kids.close}
+          closeAction={closeAction}
+        />
+        {view.showsDraft && <PrototypeBanner language={language} />}
+        <h1 className="text-brand-teal w-full text-left text-lg leading-snug font-extrabold">
+          {j.title}
+          {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
+        </h1>
+        {view.current ? (
+          <>
+            {view.mode && (
+              <p
+                data-testid="journey-mode"
+                data-mode={view.mode}
+                className="w-full rounded-2xl bg-[#fff6df] px-3 py-2 text-left text-lg font-semibold text-[#1b2540]"
+              >
+                {j.mode[view.mode]}
               </p>
-              <p className="mt-2">
-                <FractionText text={view.example.workedStep} />
-              </p>
-            </section>
-          )}
-          <DxCard
-            key={`${view.index}-${view.help?.step ?? ""}`}
-            sessionId={view.sessionId}
-            kind="journey"
-            index={view.index}
-            total={null}
-            question={view.current}
-            language={learner.language}
-            grade={learner.gradeNumber}
-            xp={xp}
-            help={view.help}
-            showFeedback={view.feedback}
-            answerAction={journeyAnswerAction}
-            helpAction={journeyHelpAction}
-          />
-        </>
-      ) : (
-        <>
-          <FinishCard
-            title={notYet ? j.goodTry : m.kids.greatWork}
-            confetti={!notYet}
-            lines={[
-              end?.finished === "alone"
-                ? j.finishedAlone
-                : end?.finished === "grown-up"
-                  ? j.finishedGrownUp
-                  : end?.finished === "not-yet"
-                    ? j.finishedNotYet
-                    : view.extra
-                      ? j.extraDone
-                      : end?.again
-                        ? // v4.5: more can happen today, after a break; never "done for today".
-                          end.howItWent === "another-way"
-                          ? j.anotherWayToday
-                          : j.carryOnToday
-                        : end?.howItWent === "alone" && end.nextOn
-                          ? // The engine recorded "did it without help": say so, never "mastered".
-                            j.improvedAlone(day(end.nextOn))
-                          : notYet
-                            ? j.notYetDone
-                            : j.sittingDone,
-              // Progress, never a mark: how many the child answered in this sitting.
-              ...(view.answered > 0 ? [j.answered(view.answered)] : []),
-              ...(end && !end.finished && !end.again && end.nextOn && end.howItWent !== "alone"
-                ? [
-                    end.howItWent === "another-way"
-                      ? j.anotherWayOn(day(end.nextOn))
-                      : end.memoryCheck
-                        ? j.memoryOn(day(end.nextOn))
-                        : j.waitOn(day(end.nextOn)),
-                  ]
-                : []),
-            ]}
-            earnedLabel={m.kids.youEarned}
-            xpEarned={view.xpEarned}
-            buddy={<Buddy {...buddy} mood="happy" size="md" />}
-          >
-            <Link href={topicHref} className={BTN_PRIMARY}>
-              {j.backToTopic}
-            </Link>
-          </FinishCard>
-          {/* A grown-up's test control, kept out of the child's reward card (review N2). */}
-          {end && !end.finished && <PreviewDayButton returnTo={topicHref} language={language} />}
-        </>
-      )}
-    </div>
+            )}
+            {view.example && (
+              <section
+                data-testid="worked-example"
+                aria-label={j.exampleTitle}
+                className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+              >
+                <p className="flex items-center gap-2 text-2xl font-extrabold text-[#2d2670]">
+                  <BulbIcon className="h-7 w-7 shrink-0" /> {j.exampleTitle}
+                </p>
+                <p className="mt-2 font-semibold">
+                  <FractionText text={view.example.prompt} />
+                </p>
+                {view.example.visual && (
+                  <Visual visual={view.example.visual} language={learner.language} />
+                )}
+                <p className="mt-2 font-bold">
+                  <FractionText text={j.exampleAnswer(view.example.answer)} />
+                </p>
+                <p className="mt-2">
+                  <FractionText text={view.example.workedStep} />
+                </p>
+              </section>
+            )}
+            {card}
+          </>
+        ) : (
+          <>
+            <FinishCard
+              title={notYet ? j.goodTry : m.kids.greatWork}
+              confetti={!notYet}
+              lines={finishLines}
+              earnedLabel={m.kids.youEarned}
+              xpEarned={view.xpEarned}
+              buddy={<Buddy {...buddy} mood="happy" size="md" />}
+            >
+              <Link href={topicHref} className={BTN_PRIMARY}>
+                {j.backToTopic}
+              </Link>
+            </FinishCard>
+            {/* A grown-up's test control, kept out of the child's reward card (review N2). */}
+            {end && !end.finished && <PreviewDayButton returnTo={topicHref} language={language} />}
+          </>
+        )}
+      </div>
+    </KidsPage>
   );
 }
 
 export default function JourneyPage({ params }: PageProps<"/kids/journey/[sessionId]">) {
+  // The frame (calm Sketchbook or the old one) is chosen per request, inside the stream.
   return (
-    <KidsPage compact>
-      <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <Sitting params={params} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+      <Sitting params={params} />
+    </Suspense>
   );
 }

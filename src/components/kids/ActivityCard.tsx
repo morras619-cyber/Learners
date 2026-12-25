@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { cardClass, IconTile } from "./ui";
 import { BulbIcon, Chevron, CompassIcon, FlagIcon, StarIcon } from "./icons";
+import { StickyNote } from "@/components/sketch/StickyNote";
+import sk from "@/components/sketch/sketch.module.css";
 
 const ICONS = {
   quick: <FlagIcon className="h-8 w-8" />,
@@ -32,6 +34,36 @@ export function ActivityCard({
         </span>
         <Chevron className="h-6 w-6 shrink-0 text-zinc-400" />
       </button>
+    </form>
+  );
+}
+
+/**
+ * The same activity as a pinned sticky note, for pages in the Sketchbook look (founder,
+ * 24 December 2026: one platform, one look). Put it in a <ul className={sk.grid}> <li>.
+ */
+export function ActivityNote({
+  kind,
+  title,
+  about,
+  action,
+  index,
+}: {
+  kind: keyof typeof ICONS;
+  title: ReactNode;
+  about: string;
+  action: () => Promise<void>;
+  index: number;
+}) {
+  return (
+    <form action={action} className="h-full">
+      <StickyNote submit index={index} data={{ activity: kind }}>
+        <span className={sk.noteIcon} aria-hidden="true">
+          {ICONS[kind]}
+        </span>
+        <strong>{title}</strong>
+        <small>{about}</small>
+      </StickyNote>
     </form>
   );
 }

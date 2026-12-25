@@ -408,6 +408,44 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 
 **Authorisation (all practice and test routes).** `Authorization: Bearer <child session token>` from `POST session`. Every query is limited to the signed-in child: another child's session, test or event, even a brother's or sister's in the same family, is answered with 404 as if it did not exist (tested for a sibling and for another family on every test route, including replaying the owner's exact answer). No token, or an expired one: 401 `unauthorized`. These routes return 404 in production until the phone app is approved for production use.
 
+### My Calendar, study plan and Exam Centre (#67 Q6-b)
+
+The website's own calendar, study plan and Exam Centre for the phone. **Only with the intelligent homepage switch** (`INTELLIGENT_HOME`, off by default, refused in production): with it off every route below answers 404 `not_available` and the phone shows its "not connected yet" page. Tests are taken through the `tests` routes above.
+
+| Route                                  | What it does                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `GET calendar?week=YYYY-MM-DD`         | One week (`days`, Monday first), today's study session (`study`, or `null`), `previousWeek` and `nextWeek` (`null` at the end) |
+| `POST calendar/done` `{eventId, done}` | The child ticks their own homework or project. 404 `not_found` for anything else                                               |
+| `POST study/done` `{}`                 | "I did it" on a day with only school-book revision. 404 `not_available` on any other day                                       |
+| `GET exams`                            | Tests coming up, tests to carry on with, every subject, finished tests (no marks)                                              |
+| `GET exams/{code}`                     | The subject's topics that can be in a practice test now, by term                                                               |
+| `POST exams` `{subjectCode, topicIds}` | 201 `{testId}`: a practice test on the child's own choice (1 to 40 topics)                                                     |
+| `POST exams` `{againTestId}`           | 201 `{testId}`: another one like their own earlier test, new questions first                                                   |
+
+- `days[].events` are what a parent recorded; `days[].suggested` is the study plan's suggestion and is always shown as such. Suggestions are only for coming days: a day that went by is never sent as missed.
+- A topic the Brain rests is not listed, not planned and not startable. The phone gets `not_available` and no reason; it says "Choose other topics for now".
+- With the switch on, `GET tests` and `POST tests` follow the same rests (`canPractise: false`, `openTestId: null`, 404 `not_available`). The "Where are we?" check keeps its own rule.
+- `days[].holiday` is always `false` until the founder allows the app to read verified dates (`src/lib/day-kind.ts`).
+
+### The same endings, My Progress and Homework Helper as the website (LE2.14, LE4.26, LE6.27)
+
+Only with the intelligent homepage switch; with it off, no new field is sent and the new routes
+answer 404 `not_available`. Every sentence comes ready in the child's language, from the website's
+own word files. A **step** is `{title, line, action, step}`: the planner's one offer, where `step`
+is what to open (`checkup`, `journey`, `step`, `practice` or `topic`, as in `next`), never why.
+
+- `GET tests/{testId}/result` adds `after: {score, lines[], notYet, next}`: the marks, what went
+  well, questions met before, topics not asked, and one step or null.
+- `GET practice/{sessionId}` adds, once the round is over, `end: {lines[], goodStop, stop, next}`.
+- `GET subjects/{code}` adds `invitation` (a step) when the planner has one in this subject.
+- `POST welcome/done`: `tomorrow` asks what `GET next` asks (the planner; the tutor when off).
+- `GET progress`: `{none, subjects: [{code, name, items: [{id, topicId, title, state, says}],
+note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score.
+- `GET homework`: `{words, signs, maxLength, showsDraft}`. Also needs draft content allowed.
+- `POST homework`: `{do: "read", sum}`, `{do: "example", sum}` or `{do: "answer", sum, answer,
+tries}`. `{ok: false, say}` when it cannot help now. The right answer is never sent, and nothing is
+  stored.
+
 ### Check-ups, next steps and lessons (built 13 December 2026, Priority 2; session token)
 
 Source: `src/lib/mobile-checkups.ts`; tests: `src/lib/mobile-p2.db.test.ts` (real phone sessions through the real route files, made-up families only). Each route calls the website's own diagnosis engine (`src/diagnosis/checkup.ts`, `src/diagnosis/report.ts`, as `src/app/kids/checkup/actions.ts` and the child's topic, check-up and lesson pages use it): the same question choice, follow-up questions, marking, mix-up detection, help ladder, evidence rules, step order, stickers and XP. The phone marks nothing and decides nothing. Today only Grade 6 Common Fractions has a check-up; every other topic answers 404 `not_available` (the topic page simply shows no check-up). The content is a draft: `showsDraft` is `true`, so show the prototype banner, and with drafts switched off (the production rule) none of it is offered (tested).
@@ -555,6 +593,8 @@ Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` wit
 | `practice` | `topicId`, `skillId`, `why: "until"`, `on` (day the journey continues, or null)                           | `POST journeys/extra {skillId}` (never evidence)                                                                 |
 | `rest`     | `topicId`, `on`                                                                                           | "Done for today"; the button opens the Practice Centre                                                           |
 
+**With the intelligent homepage switch** (`INTELLIGENT_HOME`, off by default, refused in production) the shared planner decides instead, exactly as on the website's board and for every subject. `next` can then also be `{kind: "topic", topicId, subjectCode}` (everyday practice: `POST practice {topicId}`), and the reply carries `board: {title, line, action}`: the website board's own words, which the phone shows. With nothing to invite to (also when the parent switched suggestions off) `next` is `{kind: "none"}`. No reason is ever sent.
+
 The phone decides nothing: every route it opens checks everything again. `skillName` is in the child's language. The tutor never reads the `mastery` table. No label such as "needs help", no score.
 
 ### The child's welcome (built 18 December 2026; session token)
@@ -584,15 +624,15 @@ Tests: `src/lib/mobile-skill-gap.db.test.ts` (through the real route files, made
 
 Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. With the switch off, **every journey route answers 404 `not_found`** and `journeys` in the topic steps is empty (tested). Each route calls the shared teaching engine (`src/learning/engine/sitting.ts`, as `src/app/kids/journey/actions.ts` and the journey and lesson pages use it). The engine alone decides the lesson (explanation 1 or 2), worked examples, hints, independent checks, the 7-day and 21-day memory checks, what counts as independent evidence, and when the journey ends or asks for a grown-up. A journey starts only for a mix-up the check-ups rate "likely" (several times, on more than one day, in different kinds of question).
 
-| Method and path                         | Body                                             | Success                                                                                                                 | Errors                                                                                                               |
-| --------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| POST `journeys`                         | `{skillId}`                                      | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on)                            | 409 `{error: "wait", on}` (come back on that day); 404 `not_available`                                               |
-| POST `journeys/extra`                   | `{skillId}`                                      | 200 `{version, sessionId}`: "Practise more" when the card says `wait`. **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                      |
-| GET `journeys/{sessionId}`              |                                                  | 200 the sitting view (below)                                                                                            | 404                                                                                                                  |
-| POST `journeys/{sessionId}/answer`      | `{index, answer, notSure?, hintShown?}`          | 200 `{version, replayed, finished, feedback, help, xp}`                                                                 | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404                                |
-| POST `journeys/{sessionId}/help`        | `{index, step, answer?, gaveUp?}`                | 200 `{version, outcome, explained, help, finished}`                                                                     | 409 `already_answered`; 422; 404                                                                                     |
-| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}`                            | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read)               | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson)    |
-| POST `journeys/{sessionId}/scene`       | `{frameId, choiceId: "option-N"\|null}` (strict) | 200 the sitting view (as GET) plus `replayed`; `scene` is the next frame, or null when the scene is finished            | 400 `invalid`; 404 not this child's sitting; 409 `not_current` (not the frame the child is on), `bad_choice`, `done` |
+| Method and path                         | Body                                             | Success                                                                                                                                                                      | Errors                                                                                                               |
+| --------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| POST `journeys`                         | `{skillId}`                                      | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on)                                                                                 | 409 `{error: "wait", on}` (come back on that day); 404 `not_available`                                               |
+| POST `journeys/extra`                   | `{skillId}`                                      | 200 `{version, sessionId}`: "Practise more" when the card says `wait` and has no `stopped` (the child stopped there today). **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                      |
+| GET `journeys/{sessionId}`              |                                                  | 200 the sitting view (below)                                                                                                                                                 | 404                                                                                                                  |
+| POST `journeys/{sessionId}/answer`      | `{index, answer, notSure?, hintShown?}`          | 200 `{version, replayed, finished, feedback, help, xp}`                                                                                                                      | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404                                |
+| POST `journeys/{sessionId}/help`        | `{index, step, answer?, gaveUp?}`                | 200 `{version, outcome, explained, help, finished}`                                                                                                                          | 409 `already_answered`; 422; 404                                                                                     |
+| POST `journeys/{sessionId}/lesson-done` | `{explanation: 1\|2}`                            | 200 `{version, done: true, replayed}` (`replayed: true` only when this sitting's lesson was already read)                                                                    | 404 `not_available` (not the explanation the engine asked for); 409 `no_lesson` (this sitting never had a lesson)    |
+| POST `journeys/{sessionId}/scene`       | `{frameId, choiceId: "option-N"\|null}` (strict) | 200 the sitting view (as GET) plus `replayed`; `scene` is the next frame, or null when the scene is finished                                                                 | 400 `invalid`; 404 not this child's sitting; 409 `not_current` (not the frame the child is on), `bad_choice`, `done` |
 
 **Journey card** (in `GET topics/{topicId}/steps` → `journeys`, real):
 `{"skillId":"c9f25457-…","name":"Adding and taking away fractions","state":"start","on":null,"memoryCheck":false,"finished":null}`.

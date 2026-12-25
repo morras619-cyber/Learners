@@ -16,6 +16,7 @@ import { questionCouldShow } from "@/diagnosis/could-show";
 import {
   classifyAnswers,
   familiarFlags,
+  activity,
   understandSkill,
   type ActivityKind,
   type AnswerUse,
@@ -25,6 +26,7 @@ import {
   type SkillBrain,
   type SkillHistory,
 } from "./brain";
+import { closedByApp } from "@/learning/engine/own-work";
 
 // ---------------------------------------------------------------------------------------
 // The learning history, as the Brain reads it (MIF1.2). Read by the Brain below and by the
@@ -214,24 +216,37 @@ export async function loadTopicHistory(
 export function skillHistory(
   t: TopicHistory,
   skillId: string,
-): { history: SkillHistory; familiar: boolean[]; attemptIds: string[] } {
+): {
+  history: SkillHistory;
+  /**
+   * The sessions, without the end of a sitting the app itself closed at a request (question 351):
+   * that end is no sign the child was here. It stays in `history` as teaching time, the careful
+   * side for evidence.
+   */
+  childEnded: HistorySession[];
+  familiar: boolean[];
+  attemptIds: string[];
+} {
   const idx = t.answers.map((a, i) => i).filter((i) => t.answers[i].skillId === skillId);
   const mine = idx.map((i) => t.answers[i]);
   const sessionIds = new Set(mine.map((a) => a.sessionId));
-  const sessions: HistorySession[] = t.sessions
+  const own = t.sessions
     .filter((x) => x.skillId === skillId || (x.kind === "checkup" && sessionIds.has(x.id)))
-    .filter((x) => x.kind !== "journey" || journeyTaught(x.plan))
-    .map((x) => ({
-      kind: x.kind as HistorySession["kind"],
-      startedAt: x.startedAt,
-      completedAt: t.before && x.completedAt && x.completedAt >= t.before ? null : x.completedAt,
-    }));
+    .filter((x) => x.kind !== "journey" || journeyTaught(x.plan));
+  const sessions: HistorySession[] = own.map((x) => ({
+    kind: x.kind as HistorySession["kind"],
+    startedAt: x.startedAt,
+    completedAt: t.before && x.completedAt && x.completedAt >= t.before ? null : x.completedAt,
+  }));
   return {
     history: {
       answers: mine,
       helpTries: t.tries.filter((x) => x.skillId === skillId),
       sessions,
     },
+    childEnded: sessions.map((s, i) =>
+      closedByApp(own[i].plan) ? { ...s, completedAt: null } : s,
+    ),
     familiar: idx.map((i) => t.familiar[i]),
     attemptIds: mine.map((a) => a.attemptId),
   };
@@ -304,7 +319,7 @@ export async function fractionsBrain(
     topic,
     showsDraft: content.showsDraft,
     skills: skills.map((s) => {
-      const { history, familiar: familiarOwn } = skillHistory(loaded, s.id);
+      const { history, childEnded, familiar: familiarOwn } = skillHistory(loaded, s.id);
       const brain = understandSkill(history, familiarOwn, now);
       return {
         skillId: s.id,
@@ -313,6 +328,7 @@ export async function fractionsBrain(
         childName: s.childName,
         childNameAf: s.childNameAf,
         ...brain,
+        activity: activity({ ...history, sessions: childEnded }),
         input: { history, familiar: familiarOwn, now },
       };
     }),

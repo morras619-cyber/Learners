@@ -7,6 +7,7 @@ import { View, Text, TextInput, ScrollView, Image, StyleSheet } from "react-nati
 import PageScene from "./PageScene";
 import * as SecureStore from "expo-secure-store";
 import LiveLearner from "./LiveLearner";
+import { LiveConnection } from "./liveConnection";
 import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
 const { createMobileApi } = require("./mobileApi.cjs");
@@ -189,15 +190,24 @@ export default function MobileAccess({
   };
   if (stage === "profile" && profile && sessionToken) {
     return (
-      <LiveLearner
-        api={api}
-        token={sessionToken}
-        profile={profile}
-        buddy={buddies[profile.avatarKey] || buddies.lion}
-        onExpired={expire}
-        onLogout={logout}
-        busy={busy}
-      />
+      <LiveConnection 
+        value={{
+          api,
+          token: sessionToken,
+          buddy: buddies[profile.avatarKey] || buddies.lion,
+          onExpired: expire,
+        }}
+      >
+        <LiveLearner
+          api={api}
+          token={sessionToken}
+          profile={profile}
+          buddy={buddies[profile.avatarKey] || buddies.lion}
+          onExpired={expire}
+          onLogout={logout}
+          busy={busy}
+        />
+      </LiveConnection>
     );
   }
   return (

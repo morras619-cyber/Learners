@@ -1,0 +1,20 @@
+/**
+ * The end of a practice round (LE1.06, LE2.13): what was worked on, and that stopping is fine. A
+ * separate module because en.ts and af.ts are frozen. It never says that something was learnt, and
+ * going on is only ever "if you want". The Afrikaans still needs a language reviewer.
+ */
+const en = {
+  workedOn: "You worked on:",
+  goodStop: "This is a good place to stop.",
+  ifMore: "Want to do more?",
+  stop: "Stop for now",
+};
+export type SessionEndMessages = typeof en;
+const af: SessionEndMessages = {
+  workedOn: "Jy het gewerk aan:",
+  goodStop: "Dit is ’n goeie plek om te stop.",
+  ifMore: "Wil jy nog iets doen?",
+  stop: "Stop vir eers",
+};
+export const sessionEndMessagesFor = (language: string): SessionEndMessages =>
+  language.startsWith("af") ? af : en;

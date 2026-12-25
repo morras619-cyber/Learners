@@ -304,4 +304,18 @@ describe("a child's phone", () => {
     await runNotifications(db, send, { ...opts, now: at("16:00") });
     expect(forChild(sent)[0]?.payload.body).toBe("Tyd vir vandag se avontuur!");
   });
+
+  it("with the intelligent homepage there is no adventure, so none is promised (LE5.20)", async () => {
+    const { childId } = await childPhone();
+    const words = async (language: string) => {
+      await db.learnerProfile.update({ where: { id: childId }, data: { language } });
+      await db.notificationSent.deleteMany();
+      const { sent, send } = fakeSender();
+      await runNotifications(db, send, { ...opts, intelligentHome: true, now: at("16:00") });
+      expect(forChild(sent)).toHaveLength(1);
+      return forChild(sent)[0].payload.body;
+    };
+    expect(await words("en")).toBe("Wraggies is ready when you are.");
+    expect(await words("af")).toBe("Wraggies is reg wanneer jy is.");
+  });
 });

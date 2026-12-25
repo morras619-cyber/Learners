@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Check } from "@/components/kids/icons";
@@ -14,13 +14,27 @@ import {
   HelperBubble,
   SOFT_SHADOW,
 } from "@/components/kids/ui";
+import { CalmSketchLook } from "@/components/sketch/QuestionLook";
+import { SketchPage } from "@/components/sketch/SketchPage";
+import { ModeTag, SketchActivityTop, SketchFinish } from "@/components/sketch/Teaching";
+import sk from "@/components/sketch/sketch.module.css";
+import { displayTitle } from "@/components/kids/title";
+import { learnerOptions, topicTitles } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
+import { topicsAfterTest } from "@/exams/after-test";
+import { repeatedInTests } from "@/exams/own-work";
 import { testResult, testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
+import { afterTestMessagesFor } from "@/i18n/after-test";
+import { examCentreMessagesFor } from "@/i18n/exam-centre";
+import { homeMessagesFor } from "@/i18n/home";
+import { subjectInvitation } from "@/learning/planner/home";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
+import { anotherChosenTestAction } from "../../exams/actions";
 import { startTestAction } from "../actions";
 import { GentleClock } from "./GentleClock";
 import { TestQuestion } from "./TestQuestion";
@@ -128,7 +142,7 @@ function Review({ r, m }: { r: Result; m: Messages }) {
 }
 
 async function Test({ params }: { params: Promise<{ testId: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const { testId } = await params;
   const db = getDb();
   // Only this child's own tests; anything else is "not found".
@@ -136,26 +150,69 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const language = toLanguage(learner.language);
+  const buddy = {
+    avatarKey: learner.avatarKey,
+    hat: learner.outfitHat,
+    background: learner.outfitBackground,
+  };
+  // The calm Sketchbook look with the intelligent homepage switch (FD-0077, LE4.19): a formal
+  // sitting stays calm and structured, the buddy still and neutral beside each question, with
+  // no hints and nothing that changes with the answer. Looks only: the questions, the gentle
+  // clock, what is sent and how it is marked are the same.
+  const sketch = getConfig().intelligentHome;
+  // A test chosen in the Exam Centre goes back there; every other test to the calendar.
+  const centre = sketch && !view.onCalendar;
+  const backHref = centre ? "/kids/exams" : "/kids/calendar";
+  const Fin = sketch ? SketchFinish : FinishCard;
+  const primary = sketch ? sk.go : BTN_PRIMARY;
+  const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
+  const frame = (children: ReactNode) =>
+    sketch ? (
+      <SketchPage calm>
+        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />} tone="alone">
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">{children}</div>
+        </CalmSketchLook>
+      </SketchPage>
+    ) : (
+      <KidsPage compact>{children}</KidsPage>
+    );
   const header = (
     <>
-      <ActivityHeader
-        subject={view.title ?? m.test.title}
-        subjectCode={view.subjectCode}
-        closeHref="/kids/calendar"
-        closeLabel={m.kids.close}
-      />
+      {sketch ? (
+        <SketchActivityTop
+          closeHref={backHref}
+          closeLabel={m.kids.close}
+          subjectName={view.title ?? m.test.title}
+          subjectCode={view.subjectCode ?? undefined}
+        />
+      ) : (
+        <ActivityHeader
+          subject={view.title ?? m.test.title}
+          subjectCode={view.subjectCode}
+          closeHref="/kids/calendar"
+          closeLabel={m.kids.close}
+        />
+      )}
       {/* Every practice test: the test shape and questions are not teacher-reviewed yet. */}
       <PrototypeBanner language={language} />
     </>
   );
 
   if (!view.completed && view.current) {
-    return (
+    const intro = view.kind === "check" ? m.test.checkIntro : m.test.noHints;
+    return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
         <h1 className="sr-only">{m.test.title}</h1>
-        {view.index === 0 && (
-          <HelperBubble>{view.kind === "check" ? m.test.checkIntro : m.test.noHints}</HelperBubble>
+        {sketch ? (
+          <>
+            <ModeTag tone="alone" testId="step-kind" mode={view.kind}>
+              {view.kind === "check" ? m.test.checkTitle : m.test.title}
+            </ModeTag>
+            {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
+          </>
+        ) : (
+          view.index === 0 && <HelperBubble>{intro}</HelperBubble>
         )}
         {/* Stage 47: the "Where are we?" check has no clock. */}
         {view.kind !== "check" && (
@@ -179,23 +236,18 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           language={learner.language}
           grade={learner.gradeNumber}
         />
-      </div>
+      </div>,
     );
   }
 
   const r = await testResult(db, learner.id, testId);
   if (!r) notFound();
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
   if (r.kind === "check") {
     // Stage 47: no score for the "Where are we?" check; it only shapes the study plan.
-    return (
+    return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
-        <FinishCard
+        <Fin
           title={m.test.checkTitle}
           heading={m.test.checkDone}
           lines={[
@@ -207,20 +259,55 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           buddy={<Buddy {...buddy} mood="happy" size="md" />}
         >
           {null}
-        </FinishCard>
-        <Link href="/kids/study" className={BTN_PRIMARY}>
-          {m.study.title}
-        </Link>
-        <Link href="/kids/calendar" className={BTN_QUIET}>
+        </Fin>
+        {/* LE5.02: with the switch on, today's session is in My Calendar, so one way there. */}
+        {!sketch && (
+          <Link href="/kids/study" className={primary}>
+            {m.study.title}
+          </Link>
+        )}
+        <Link href="/kids/calendar" className={sketch ? primary : quiet}>
           {m.calendar.open}
         </Link>
-      </div>
+      </div>,
     );
   }
-  return (
+  // LE4, one Brain: what the planner says may come next in this subject, as an offer: first on a
+  // topic where not every answer was right yet, if the planner offers one (never on a rest).
+  // Nothing here says what the child can or cannot do.
+  const e = examCentreMessagesFor(learner.language);
+  const w = afterTestMessagesFor(learner.language);
+  const { allowDraftContent } = getConfig();
+  const went = topicsAfterTest(r.answers);
+  const next = sketch
+    ? await subjectInvitation(
+        db,
+        deviceId,
+        learner,
+        r.subjectCode,
+        homeMessagesFor(learner.language),
+        { allowDraftContent, topicIds: r.topicIds, notYetIds: went.notYet },
+      )
+    : null;
+  const [titles, met] = sketch
+    ? await Promise.all([
+        topicTitles(db, r.topicIds, learnerOptions(learner, allowDraftContent)),
+        repeatedInTests(db, learner.id, [r.id]).then((x) => x.get(r.id)!.size),
+      ])
+    : [new Map<string, string>(), 0];
+  const names = (ids: string[]) => ids.flatMap((id) => displayTitle(titles.get(id) ?? "") || []);
+  const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
+  const notAsked = names(r.missingTopicIds);
+  const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
+  const again = r.eventId
+    ? startTestAction.bind(null, r.eventId)
+    : centre && r.topicIds.length > 0
+      ? anotherChosenTestAction.bind(null, r.id)
+      : null;
+  return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {header}
-      <FinishCard
+      <Fin
         title={m.test.done}
         heading={
           r.marksTotal > waitingMarks(r)
@@ -232,6 +319,30 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         xpEarned={r.xpEarned}
         buddy={<Buddy {...buddy} mood="happy" size="md" />}
       >
+        {sketch && (
+          <div className="w-full text-left text-lg text-zinc-700" data-testid="went-well">
+            {good.length === 0 ? (
+              w.finished
+            ) : (
+              <>
+                <span className="font-bold">
+                  {went.allRight.length > 0 ? w.allRight : w.someRight}
+                </span>{" "}
+                {good.join("; ")}
+              </>
+            )}
+          </div>
+        )}
+        {met > 0 && (
+          <p className="w-full text-left text-lg text-zinc-700" data-testid="met-before">
+            {w.metBefore(met)}
+          </p>
+        )}
+        {notAsked.length > 0 && (
+          <p className="w-full text-left text-lg text-zinc-700" data-testid="not-asked">
+            <span className="font-bold">{w.notAsked}</span> {notAsked.join("; ")}. {w.useBook}
+          </p>
+        )}
         {r.onPaper.length > 0 && (
           <div className="w-full text-left text-lg text-zinc-700">
             <p className="font-bold">{m.test.onPaper}</p>
@@ -242,28 +353,53 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             </ul>
           </div>
         )}
-      </FinishCard>
+      </Fin>
       <Review r={r} m={m} />
-      {r.eventId && (
-        <form action={startTestAction.bind(null, r.eventId)} className="w-full">
-          <button type="submit" className={BTN_PRIMARY}>
+      {nextOn && (
+        <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">
+          {w.notYet(displayTitle(titles.get(nextOn) ?? ""))}
+        </p>
+      )}
+      {next && (
+        <section
+          className={`${sk.taped} w-full text-left`}
+          aria-labelledby="next-step"
+          data-testid="next-step"
+        >
+          <h2 id="next-step" className={sk.kicker}>
+            {e.next}
+          </h2>
+          <p className={sk.tapedLine}>{next.mission}</p>
+          <p className={sk.choices}>
+            <Link href={next.target} className={sk.go}>
+              {next.action}
+            </Link>
+            <Link href="/kids/home" className={sk.other}>
+              {e.orChoose}
+            </Link>
+          </p>
+        </section>
+      )}
+      {again && (
+        <form action={again} className="w-full">
+          <button type="submit" className={next ? quiet : primary}>
             {m.test.again}
           </button>
         </form>
       )}
-      <Link href="/kids/calendar" className={BTN_QUIET}>
-        {m.calendar.open}
+      <Link href={backHref} className={quiet}>
+        {centre ? e.back : m.calendar.open}
       </Link>
-    </div>
+    </div>,
   );
 }
 
 export default function TestPage({ params }: PageProps<"/kids/test/[testId]">) {
+  // The frame (the Sketchbook look or the old one) is chosen per request, inside the streamed
+  // part, so the prebuilt page shell never depends on the switch.
   return (
-    <KidsPage compact>
-      <Suspense fallback={<p className="text-xl">...</p>}>
-        <Test params={params} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+      <Test params={params} />
+    </Suspense>
   );
 }

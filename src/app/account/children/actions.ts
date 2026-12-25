@@ -16,6 +16,12 @@ import {
   resetChildPin,
   updateChild,
 } from "@/lib/learners";
+import {
+  answerGradeYear,
+  GradeYearAnswerSchema,
+  GradeYearClosedError,
+  gradeYearLater,
+} from "@/lib/grade-year";
 import { requireParent } from "@/lib/session";
 
 export type FormState =
@@ -171,4 +177,44 @@ export async function deleteChildAction(
     throw e;
   }
   redirect("/account?notice=child_deleted");
+}
+
+/**
+ * The January grade question (A-CAL-2): the parent's answer for one of their own children.
+ * Another family's child is "not found"; a retried or stale answer changes nothing.
+ */
+export async function answerGradeYearAction(childId: string, form: FormData) {
+  const parent = await requireParent();
+  const parsed = GradeYearAnswerSchema.safeParse({
+    choice: field(form, "choice"),
+    year: field(form, "year"),
+    from: field(form, "from"),
+    grade: optionalField(form, "grade"),
+  });
+  if (!parsed.success) redirect("/account?notice=grade_year_invalid");
+  const done = await answerGradeYear(getDb(), parent.userId, childId, parsed.data).catch((e) => {
+    if (e instanceof GradeYearClosedError) return "closed" as const;
+    // Another family's child, or one that no longer exists: back to the account, as on delete.
+    if (e instanceof ChildNotFoundError) return "missing" as const;
+    throw e;
+  });
+  if (done === "missing") redirect("/account");
+  redirect(
+    done === "closed"
+      ? "/account?notice=grade_year_closed"
+      : done.status === "unchanged"
+        ? "/account?notice=grade_year_unchanged"
+        : parsed.data.choice === "finished"
+          ? "/account?notice=grade_year_finished"
+          : "/account?notice=grade_year_saved",
+  );
+}
+
+/** "Ask me later" on the January grade question. */
+export async function gradeYearLaterAction(childId: string) {
+  const parent = await requireParent();
+  await gradeYearLater(getDb(), parent.userId, childId).catch((e) => {
+    if (!(e instanceof GradeYearClosedError) && !(e instanceof ChildNotFoundError)) throw e;
+  });
+  redirect("/account?notice=grade_year_later");
 }

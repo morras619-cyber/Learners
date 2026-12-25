@@ -1,19 +1,13 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, SecondaryButton } from "@/components/ui";
+import type { Language } from "@/i18n/languages";
+import { inWords, parentWords } from "@/i18n/parent";
 import type { EventFormState } from "./actions";
 
 type Kind = "test" | "exam" | "project" | "homework" | "sport" | "school_event" | "other";
-const KINDS: [Kind, string][] = [
-  ["test", "Test"],
-  ["exam", "Exam"],
-  ["project", "Project or assignment"],
-  ["homework", "Homework"],
-  ["sport", "Sport"],
-  ["school_event", "School event"],
-  ["other", "Other"],
-];
+const KINDS: Kind[] = ["test", "exam", "project", "homework", "sport", "school_event", "other"];
 const SCHOOL: Kind[] = ["test", "exam", "project", "homework"];
 const TOPICS: Kind[] = ["test", "exam"];
 const REPEAT: Kind[] = ["sport", "school_event", "other"];
@@ -54,8 +48,10 @@ export function EventForm({
   initial,
   subjects,
   others = [],
+  suggested,
   submitLabel,
   idPrefix,
+  language = "en",
 }: {
   /** Different on each page, so field IDs never clash with an earlier page Next.js keeps hidden. */
   idPrefix: string;
@@ -64,7 +60,11 @@ export function EventForm({
   subjects: Subject[];
   /** The parent's other children, who can get the same sport or school event. */
   others?: { id: string; nickname: string }[];
+  /** LE5.08: per subject, topics the school plan suggests (test-scope.ts). Not given: not shown. */
+  suggested?: Record<string, string[]>;
   submitLabel: string;
+  /** The parent's language (LE8.25). */
+  language?: Language;
 }) {
   const [state, formAction, pending] = useActionState(action, undefined);
   // After a mistake the form is drawn again with what was typed (sent back by the server).
@@ -77,8 +77,10 @@ export function EventForm({
       initial={state?.values ?? initial}
       subjects={subjects}
       others={others}
+      suggested={suggested}
       submitLabel={submitLabel}
       p={idPrefix}
+      language={language}
     />
   );
 }
@@ -90,16 +92,20 @@ function Fields({
   initial,
   subjects,
   others,
+  suggested,
   submitLabel,
   p,
+  language,
 }: {
   p: string;
+  language: Language;
   state: EventFormState;
   formAction: (form: FormData) => void;
   pending: boolean;
   initial: EventFormValues;
   subjects: Subject[];
   others: { id: string; nickname: string }[];
+  suggested?: Record<string, string[]>;
   submitLabel: string;
 }) {
   const [v, setV] = useState(initial);
@@ -107,7 +113,11 @@ function Fields({
   const [alsoFor, setAlsoFor] = useState<string[]>(initial.alsoFor ?? []);
   const set = (k: keyof EventFormValues) => (e: { target: { value: string } }) =>
     setV({ ...v, [k]: e.target.value });
-  const errors = state?.errors ?? {};
+  const w = parentWords(language);
+  const t = w.event;
+  const errors = Object.fromEntries(
+    Object.entries(state?.errors ?? {}).map(([k, m]) => [k, m && inWords(m, language)]),
+  );
   const err = (k: string) =>
     errors[k] ? { "aria-invalid": true, "aria-describedby": `${p}-${k}-error` } : {};
   const subject = subjects.find((s) => s.code === v.subjectCode);
@@ -115,14 +125,12 @@ function Fields({
 
   return (
     <form action={formAction} className="flex flex-col gap-5" noValidate>
-      {state?.error && <Alert kind="error">{state.error}</Alert>}
-      {Object.keys(errors).length > 0 && (
-        <Alert kind="error">Please check the fields marked below.</Alert>
-      )}
+      {state?.error && <Alert kind="error">{inWords(state.error, language)}</Alert>}
+      {Object.keys(errors).length > 0 && <Alert kind="error">{t.checkFields}</Alert>}
 
       <div className="flex flex-col gap-1">
         <label htmlFor={`${p}-kind`} className={LABEL}>
-          What is it?
+          {t.what}
         </label>
         <select
           id={`${p}-kind`}
@@ -141,9 +149,9 @@ function Fields({
             if (!REPEAT.includes(kind)) setRepeats(false);
           }}
         >
-          {KINDS.map(([k, name]) => (
+          {KINDS.map((k) => (
             <option key={k} value={k}>
-              {name}
+              {w.kinds[k]}
             </option>
           ))}
         </select>
@@ -152,7 +160,7 @@ function Fields({
 
       <div className="flex flex-col gap-1">
         <label htmlFor={`${p}-title`} className={LABEL}>
-          Short name
+          {t.name}
         </label>
         <input
           id={`${p}-title`}
@@ -165,15 +173,14 @@ function Fields({
           {...err("title")}
         />
         <p id={`${p}-title-hint`} className="text-sm text-zinc-600">
-          Keep it short, for example &quot;Project A&quot; or &quot;Rugby&quot;. Don&apos;t add
-          names, addresses or school names.
+          {t.nameHint}
         </p>
         <FieldError id={`${p}-title`} message={errors.title} />
       </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor={`${p}-date`} className={LABEL}>
-          {v.kind === "project" || v.kind === "homework" ? "Hand in on" : "Date"}
+          {v.kind === "project" || v.kind === "homework" ? t.handIn : t.date}
         </label>
         <input
           id={`${p}-date`}
@@ -190,7 +197,7 @@ function Fields({
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${p}-startTime`} className={LABEL}>
-            Starts (optional)
+            {t.starts}
           </label>
           <input
             id={`${p}-startTime`}
@@ -205,7 +212,7 @@ function Fields({
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor={`${p}-endTime`} className={LABEL}>
-            Ends (optional)
+            {t.ends}
           </label>
           <input
             id={`${p}-endTime`}
@@ -230,12 +237,12 @@ function Fields({
               onChange={(e) => setRepeats(e.target.checked)}
               className="h-6 w-6"
             />
-            Every week on the same day
+            {t.weekly}
           </label>
           {repeats && (
             <div className="flex flex-col gap-1">
               <label htmlFor={`${p}-repeatsWeeklyUntil`} className={LABEL}>
-                Last week
+                {t.lastWeek}
               </label>
               <input
                 id={`${p}-repeatsWeeklyUntil`}
@@ -246,7 +253,7 @@ function Fields({
                 className={INPUT}
                 {...err("repeatsWeeklyUntil")}
               />
-              <p className="text-sm text-zinc-600">At most a year.</p>
+              <p className="text-sm text-zinc-600">{t.atMostYear}</p>
             </div>
           )}
           <FieldError id={`${p}-repeatsWeeklyUntil`} message={errors.repeatsWeeklyUntil} />
@@ -256,7 +263,8 @@ function Fields({
       {isSchool && (
         <div className="flex flex-col gap-1">
           <label htmlFor={`${p}-subjectCode`} className={LABEL}>
-            Subject{TOPICS.includes(v.kind) ? "" : " (optional)"}
+            {t.subject}
+            {TOPICS.includes(v.kind) ? "" : t.optional}
           </label>
           <select
             id={`${p}-subjectCode`}
@@ -266,7 +274,7 @@ function Fields({
             className={INPUT}
             {...err("subjectCode")}
           >
-            <option value="">Choose a subject</option>
+            <option value="">{t.chooseSubject}</option>
             {subjects.map((s) => (
               <option key={s.code} value={s.code}>
                 {s.name}
@@ -279,10 +287,19 @@ function Fields({
 
       {TOPICS.includes(v.kind) && subject && (
         <fieldset className="flex flex-col gap-2">
-          <legend className={LABEL}>What will the {v.kind} cover? (optional)</legend>
-          <p className="text-sm text-zinc-600">
-            Tick the topics from the class notice. This helps plan revision later.
-          </p>
+          <legend className={LABEL}>{t.cover(v.kind as "test" | "exam")}</legend>
+          <p className="text-sm text-zinc-600">{t.tick}</p>
+          {suggested && (
+            <TestScope
+              kind={v.kind as "test" | "exam"}
+              language={language}
+              ticked={v.topicIds.length}
+              topics={subject.terms
+                .flatMap((t) => t.topics)
+                .filter((t) => suggested[subject.code]?.includes(t.id))}
+              onTick={(topicIds) => setV({ ...v, topicIds })}
+            />
+          )}
           {subject.terms.map((term) => (
             <details
               key={term.number}
@@ -290,10 +307,10 @@ function Fields({
               open={term.topics.some((t) => v.topicIds.includes(t.id))}
             >
               <summary className="flex min-h-12 cursor-pointer items-center font-semibold">
-                Term {term.number}
+                {w.term(term.number)}
                 {(() => {
                   const n = term.topics.filter((t) => v.topicIds.includes(t.id)).length;
-                  return n > 0 ? ` (${n} ticked)` : "";
+                  return n > 0 ? t.ticked(n) : "";
                 })()}
               </summary>
               <ul className="flex flex-col">
@@ -328,7 +345,7 @@ function Fields({
 
       <div className="flex flex-col gap-1">
         <label htmlFor={`${p}-reminderDaysBefore`} className={LABEL}>
-          Remind us
+          {t.remind}
         </label>
         <select
           id={`${p}-reminderDaysBefore`}
@@ -338,20 +355,18 @@ function Fields({
           className={INPUT}
           {...err("reminderDaysBefore")}
         >
-          <option value="">No reminder</option>
-          <option value="1">1 day before</option>
-          <option value="2">2 days before</option>
-          <option value="7">A week before</option>
+          <option value="">{t.noReminder}</option>
+          <option value="1">{t.before[1]}</option>
+          <option value="2">{t.before[2]}</option>
+          <option value="7">{t.before[7]}</option>
         </select>
-        <p className="text-sm text-zinc-600">
-          Shown in the app, on your account page and your child&apos;s home screen.
-        </p>
+        <p className="text-sm text-zinc-600">{t.remindHint}</p>
         <FieldError id={`${p}-reminderDaysBefore`} message={errors.reminderDaysBefore} />
       </div>
 
       {others.length > 0 && !isSchool && (
         <fieldset className="flex flex-col gap-1">
-          <legend className={LABEL}>Also add it for (optional)</legend>
+          <legend className={LABEL}>{t.also}</legend>
           {others.map((o) => (
             <label key={o.id} className="flex min-h-12 items-center gap-3 text-base">
               <input
@@ -377,5 +392,56 @@ function Fields({
         {submitLabel}
       </Button>
     </form>
+  );
+}
+
+/**
+ * LE5.08: whose scope it is. What the parent ticks is the parent's choice; what the school plan
+ * suggests is only a suggestion until the parent ticks it and saves. Suggesting stores nothing.
+ */
+function TestScope({
+  kind,
+  ticked,
+  topics,
+  onTick,
+  language,
+}: {
+  language: Language;
+  kind: "test" | "exam";
+  ticked: number;
+  topics: { id: string; title: string }[];
+  onTick: (topicIds: string[]) => void;
+}) {
+  const w = parentWords(language).event;
+  if (ticked > 0)
+    return (
+      <p className="text-base font-semibold" data-scope="chosen" role="status">
+        {w.youChose(ticked)}
+      </p>
+    );
+  return (
+    <>
+      <p className="text-base" data-scope="unknown" role="status">
+        {w.unknown(kind)}
+      </p>
+      {/* An exam may cover more than one term: nothing is suggested until OQ374 is answered. */}
+      {kind === "test" && topics.length > 0 && (
+        <section
+          className="flex flex-col gap-2 rounded-lg border-2 border-dashed border-zinc-500 p-3"
+          data-testid="scope-suggestion"
+        >
+          <p className="font-semibold">{w.suggestion}</p>
+          <p className="text-sm text-zinc-700">{w.suggestionHow}</p>
+          <ul className="list-disc pl-5 text-base">
+            {topics.map((t) => (
+              <li key={t.id}>{t.title}</li>
+            ))}
+          </ul>
+          <SecondaryButton type="button" onClick={() => onTick(topics.map((t) => t.id))}>
+            {w.tickThese}
+          </SecondaryButton>
+        </section>
+      )}
+    </>
   );
 }

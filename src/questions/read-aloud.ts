@@ -21,6 +21,13 @@ export interface RecordedClip {
   textHash: string;
   /** A person (the founder, or a human reviewer) has listened and approved it for these words. */
   approved: boolean;
+  /**
+   * The text fingerprint the approval was given for. If the words change, the approval is stale
+   * and the clip never plays until it is approved again (ChatGPT review, #63, 24 December 2026).
+   */
+  approvedTextHash?: string;
+  /** SHA-256 of the audio file as approved, so a changed recording fails CI (verifyRecorded). */
+  fileSha256?: string;
 }
 
 /**
@@ -58,7 +65,7 @@ export function hasWords(text: string): boolean {
 
 /**
  * Where a part's recording is, or null (no button then): the part may be read, the text has
- * words, an exact-text recording exists in that language, and it is approved.
+ * words, an exact-text recording exists in that language, and it is approved for these words.
  */
 export function clipUrl(
   language: ReadLanguage,
@@ -70,6 +77,9 @@ export function clipUrl(
   if (!hasWords(words)) return null;
   const r = RECORDED[language].get(words);
   if (!r || r.approved !== true || !/^(en|af)-[0-9a-f]{16}$/.test(r.clip)) return null;
+  // The approval must be for these words (the build-time check, verifyRecorded in
+  // read-aloud-ids.ts, makes sure textHash really is these words and the id is theirs).
+  if (!r.approvedTextHash || r.approvedTextHash !== r.textHash) return null;
   if (!r.clip.startsWith(`${language}-`)) return null;
   return `/audio/${language}/${r.clip}.mp3`;
 }
@@ -83,9 +93,15 @@ export function readWithChildNote(
   grade: number,
   homeLanguage: ReadLanguage,
   nickname: string,
+  /** The parent's own language. */
+  language: ReadLanguage = "en",
 ): string | null {
   const fal = homeLanguage === "en" ? "af" : "en";
   if (grade !== 1 || RECORDED[fal].size > 0) return null;
   const name = fal === "en" ? "English" : "Afrikaans";
+  if (language === "af") {
+    const inAf = fal === "en" ? "Engels" : "Afrikaans";
+    return `${nickname} begin nou eers ${inAf} leer. Lees asseblief die vrae van ${inAf} Eerste Addisionele Taal saam met ${nickname} totdat die toep dit hardop kan lees.`;
+  }
   return `${nickname} is just starting to learn ${name}. Please read the ${name} First Additional Language questions with ${nickname} until the app can read them aloud.`;
 }

@@ -37,7 +37,8 @@ import type { Learner } from "@/diagnosis/checkup";
 import { RULES, saDay } from "@/diagnosis/evidence";
 import { topicDiagnosis, type TopicDiagnosis } from "@/diagnosis/report";
 import { journeyCards } from "@/learning/engine/sitting";
-import { historyOf } from "@/learning/engine/store";
+import { QUESTIONS_CHANGED, historyOf } from "@/learning/engine/store";
+import { guarded, lessonWay } from "@/learning/engine/b51/guard";
 import { checkupTopicsToLookAt } from "@/learning/welcome";
 
 export type TutorStep =
@@ -128,19 +129,25 @@ export async function tutorNextStep(
   opts: { allowDraftContent: boolean; now?: Date },
 ): Promise<TutorStep> {
   const now = opts.now ?? new Date();
+  const order = await tutorTopicOrder(db, learner, opts.allowDraftContent);
+  if (!order.length) return { kind: "none" };
+  return tutorStepInTopic(db, learner, order[0].topicId, { ...opts, now });
+}
+
+/**
+ * The tutor's topics in the order it takes them. The started topic comes first, then the rest in
+ * the look-at order. tutorNextStep takes the first one. The recommendation planner reads the
+ * whole list, so both follow one order with no copy of the rule.
+ */
+export async function tutorTopicOrder(db: Db, learner: Learner, allowDraftContent: boolean) {
   // Where to look first: a subject the child says feels hard (src/learning/welcome.ts). What the
   // child says only orders the topics; the answers decide everything below.
   const says = await db.learnerProfile.findUnique({
     where: { id: learner.id },
     select: { saysHard: true },
   });
-  const topics = await checkupTopicsToLookAt(
-    db,
-    learner,
-    opts.allowDraftContent,
-    says?.saysHard ?? [],
-  );
-  if (!topics.length) return { kind: "none" };
+  const topics = await checkupTopicsToLookAt(db, learner, allowDraftContent, says?.saysHard ?? []);
+  if (!topics.length) return [];
   // Stay with a topic the child has already started (a check-up answered or begun): an observed
   // difficulty is followed up and taught there, never left for a first check-up in another topic
   // (founder, day-one intervention; 22 December 2026). A child who has started none begins with
@@ -154,12 +161,38 @@ export async function tutorNextStep(
     orderBy: { startedAt: "desc" },
     select: { topicId: true },
   });
-  const topicId = started?.topicId ?? topics[0].topicId;
+  const first = started?.topicId ?? topics[0].topicId;
+  return [
+    ...topics.filter((t) => t.topicId === first),
+    ...topics.filter((t) => t.topicId !== first),
+  ];
+}
+
+/**
+ * The tutor's next step inside one topic: the same loop as tutorNextStep, for a topic chosen
+ * elsewhere (the recommendation planner, src/learning/planner, asks the existing Brain this way
+ * rather than repeating its rules). The caller must only pass a topic the child may see.
+ */
+export async function tutorStepInTopic(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    /** Read-only extra for the planner: filled with the skills resting after grown-up help. */
+    pausedOut?: string[];
+  },
+): Promise<TutorStep> {
+  const now = opts.now ?? new Date();
   const d = await topicDiagnosis(db, learner, topicId, {
     allowDraftContent: opts.allowDraftContent,
     now,
   });
   if (!d) return { kind: "none" };
+  // For the planner only: the skills resting after grown-up help, read before any early return so
+  // the record is complete. Filling it never changes the step returned below.
+  if (opts.pausedOut) opts.pausedOut.push(...(await grownUpPause(db, learner.id, d, now)));
   if (d.checkups.unfinished) return { kind: "checkup", topicId, resume: true, why: "carry_on" };
 
   const cards = await journeyCards(db, learner, topicId, now);
@@ -179,6 +212,10 @@ export async function tutorNextStep(
     return { kind: "checkup", topicId, resume: false, why: "look_back", skillIds: back };
 
   const paused = await grownUpPause(db, learner.id, d, now);
+  // A-B51-3 (D3 A; off unless B51_SLICE1): no whole-skill rest on the slice's skills. The
+  // protection is per strategy instead: a failed explanation is never offered (journeyStartCheck
+  // for journeys, b51/guard.ts for lessons), and B2's stop (practiceToday) is unchanged.
+  for (const s of d.skills) if (guarded(s.code)) paused.delete(s.id);
   const candidates: TutorStep[] = [];
   for (const c of cards) {
     if (c.state === "ready" && !paused.has(c.skillId))
@@ -194,12 +231,20 @@ export async function tutorNextStep(
     if (inJourney.has(p.skillId) || paused.has(p.skillId)) continue;
     const next = p.steps.find((s) => s.status === "next");
     if (next) {
+      // A-B51-3 (G6): a lesson step offers only an explanation that has not failed (the other
+      // one, or none). Not guarded: exactly the plan's explanation, as before.
+      const code = d.skills.find((s) => s.id === p.skillId)?.code;
+      const explanation =
+        next.kind === "lesson" && code && guarded(code)
+          ? await lessonWay(db, learner.id, p.skillId, p.explanation)
+          : p.explanation;
+      if (explanation === null) continue;
       candidates.push({
         kind: "step",
         topicId,
         skillId: p.skillId,
         step: next.kind,
-        explanation: p.explanation,
+        explanation,
         why: p.why,
       });
     }
@@ -221,6 +266,12 @@ export async function tutorNextStep(
       (c) =>
         c.state === "wait" &&
         !c.memoryCheck &&
+        // G7: the child stopped on this skill today: not recommended again today.
+        !c.stopped &&
+        // B2, B3 (B51_SLICE1): only this skill right alone lifts the stop below.
+        !c.practiceStopped &&
+        // FD-0067 3a: an earlier idea first (B51_SLICE1): its planned step is offered instead.
+        c.pause !== "earlier-first" &&
         !practice.doneToday &&
         !practice.noneRight.has(c.skillId),
     )
@@ -291,7 +342,8 @@ async function grownUpPause(db: Db, learnerId: string, d: TopicDiagnosis, now: D
       learnerProfileId: learnerId,
       skillId: { in: d.skills.map((s) => s.id) },
       finishedAt: { gt: since },
-      closedReason: null,
+      // F4: compared explicitly (only "questions changed" was ever a reason before A-B51-3).
+      OR: [{ closedReason: null }, { closedReason: { not: QUESTIONS_CHANGED } }],
     },
   });
   const referred = rows.filter((r) => historyOf(r)?.outcome?.referred);

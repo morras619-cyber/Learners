@@ -11,11 +11,17 @@ import { KidsPage } from "../../KidsPage";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { homeMessagesFor } from "@/i18n/home";
+import { subjectInvitation } from "@/learning/planner/home";
 import { BackButton, cardClass, IconTile, TopBar } from "@/components/kids/ui";
 import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { displayTitle } from "@/components/kids/title";
-import { ActivityCard } from "@/components/kids/ActivityCard";
+import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
+import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { StickyNote } from "@/components/sketch/StickyNote";
+import sk from "@/components/sketch/sketch.module.css";
 import { masteryStars, subjectOffers } from "@/practice/activities";
+import { restedOpts } from "../../practice/rested-opts";
 import { startMemoryAction, startQuickAction } from "../../practice/actions";
 
 const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-brand-coral"];
@@ -23,7 +29,7 @@ const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-
 export const metadata: Metadata = { title: "Topics - Wraggies" };
 
 async function Topics({ params }: { params: Promise<{ code: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const { code } = await params;
   const m = messagesFor(learner.language);
   const t = m.kids;
@@ -36,110 +42,242 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
   const marked = (await classTopicIds(getDb(), learner.id)).get(data.subject.code);
   const allTopics = data.terms.flatMap((term) => term.topics);
   const inClass = allTopics.find((x) => x.id === marked);
-  const offers = await subjectOffers(getDb(), learner, data.subject.code, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  const offers = await subjectOffers(
+    getDb(),
+    learner,
+    data.subject.code,
+    await restedOpts(learner, { subjects: [data.subject.code] }),
+  );
   const stars = await masteryStars(
     getDb(),
     learner.id,
     allTopics.map((x) => x.id),
   );
-  return (
-    <div lang={htmlLang(learner.language)} className="contents">
-      {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      <TopBar back={<BackButton href="/kids/home" label={t.back} />}>
-        <h1 className="flex flex-1 items-center gap-3 text-left text-3xl leading-tight font-black text-[#1b2540]">
-          <IconTile>
-            <SubjectIcon code={data.subject.code} className="h-10 w-10" />
-          </IconTile>
-          {data.subject.name}
-        </h1>
-      </TopBar>
-      {inClass && (
-        <section className="flex w-full flex-col gap-2">
-          <h2 className="flex items-center gap-2 text-left text-xl font-extrabold text-[#1b2540]">
-            <PinIcon className="h-7 w-7" /> {t.inClassNow}
-          </h2>
-          <Link
-            href={`/kids/topics/${inClass.id}`}
-            className="to-brand-teal flex min-h-20 w-full items-center gap-3 rounded-[24px] bg-gradient-to-br from-[#1a7a72] px-5 py-3 text-left text-white shadow-[0_18px_30px_-16px_rgba(11,63,59,0.8)] transition active:scale-[0.99]"
-          >
-            <span className="flex-1 text-2xl font-black">{displayTitle(inClass.title)}</span>
-            <span className="text-brand-teal flex h-10 w-10 items-center justify-center rounded-full bg-white">
-              <Chevron className="h-6 w-6" />
+  // The Sketchbook look (founder, 24 December 2026: one platform, one look), with the
+  // intelligent homepage switch. The same choices and links; topics are pinned sticky notes.
+  if (getConfig().intelligentHome) {
+    // LE1, LE3: the shared planner's one invitation inside the subject the child chose, with the
+    // same Brain, rests and rules as the board at home. Null: the page simply leaves it out.
+    const invitation = await subjectInvitation(
+      getDb(),
+      deviceId,
+      learner,
+      data.subject.code,
+      homeMessagesFor(learner.language),
+      { allowDraftContent: getConfig().allowDraftContent },
+    );
+    // The class topic keeps its own card, unless the invitation already opens that topic.
+    const classCard = inClass && invitation?.target !== `/kids/topics/${inClass.id}`;
+    return (
+      <SketchPage>
+        <div lang={htmlLang(learner.language)} className="contents">
+          {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+          <div className={sk.top}>
+            <SketchBack href="/kids/home" label={t.back} />
+          </div>
+          <h1 className={sk.title}>
+            <span className={sk.titleIcon} aria-hidden="true">
+              <SubjectIcon code={data.subject.code} className="h-full w-full" />
             </span>
-          </Link>
-        </section>
-      )}
-      {(offers.quick || offers.memory) && (
-        <section className="flex w-full flex-col gap-3">
-          <h2 className="text-left text-xl font-extrabold text-[#1b2540]">{m.activity.moreWays}</h2>
-          {offers.quick && (
-            <ActivityCard
-              kind="quick"
-              title={m.activity.quick}
-              about={m.activity.quickAbout}
-              action={startQuickAction.bind(null, data.subject.code)}
-            />
-          )}
-          {offers.memory && (
-            <ActivityCard
-              kind="memory"
-              title={m.activity.memory}
-              about={m.activity.memoryAbout}
-              action={startMemoryAction.bind(null, data.subject.code)}
-            />
-          )}
-        </section>
-      )}
-      {data.terms.map((term) => (
-        <section key={term.number} className="flex w-full flex-col gap-3">
-          <h2 className="flex items-center gap-2 text-left text-xl font-extrabold text-[#1b2540]">
-            <span
-              className={`h-3 w-3 rounded-full ${TERM_DOTS[(term.number - 1) % 4]}`}
-              aria-hidden
-            />
-            {t.term(term.number)}
-          </h2>
-          <ul className="flex flex-col gap-3">
-            {term.topics.map((topic) => (
-              <li key={topic.id}>
-                <Link
-                  href={`/kids/topics/${topic.id}`}
-                  className={cardClass(topic.id === marked ? "green" : "teal")}
-                >
-                  {topic.id === marked && (
-                    <span aria-label={t.inClassNow} role="img">
-                      <PinIcon className="h-6 w-6" />
-                    </span>
-                  )}
-                  <span className="flex-1">{displayTitle(topic.title)}</span>
-                  {stars.has(topic.id) && (
-                    <span
-                      role="img"
-                      aria-label={m.activity.starLabel}
-                      className="text-3xl text-[#ffc83d]"
-                    >
-                      ★
-                    </span>
-                  )}
-                  <Chevron className="h-6 w-6 shrink-0 text-zinc-400" />
+            {data.subject.name}
+          </h1>
+          {invitation && (
+            <section
+              className={sk.taped}
+              aria-labelledby="invitation"
+              data-testid="subject-invitation"
+            >
+              <h2 id="invitation" className={sk.kicker}>
+                {invitation.title}
+              </h2>
+              <p className={sk.tapedLine}>{invitation.mission}</p>
+              <p className={sk.choices}>
+                <Link href={invitation.target} className={sk.go}>
+                  {invitation.action} <span aria-hidden="true">→</span>
                 </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+              </p>
+            </section>
+          )}
+          {classCard && (
+            <section className={sk.taped} data-testid="in-class">
+              <h2 className={sk.kicker}>{t.inClassNow}</h2>
+              <p className={sk.tapedLine}>{displayTitle(inClass.title)}</p>
+              <p className={sk.choices}>
+                <Link href={`/kids/topics/${inClass.id}`} className={sk.go}>
+                  {t.continueBtn} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            </section>
+          )}
+          {(offers.quick || offers.memory) && (
+            <section>
+              <h2 className={sk.heading}>
+                <mark>{m.activity.moreWays}</mark>
+              </h2>
+              <ul className={sk.grid}>
+                {offers.quick && (
+                  <li>
+                    <ActivityNote
+                      index={3}
+                      kind="quick"
+                      title={m.activity.quick}
+                      about={m.activity.quickAbout}
+                      action={startQuickAction.bind(null, data.subject.code)}
+                    />
+                  </li>
+                )}
+                {offers.memory && (
+                  <li>
+                    <ActivityNote
+                      index={2}
+                      kind="memory"
+                      title={m.activity.memory}
+                      about={m.activity.memoryAbout}
+                      action={startMemoryAction.bind(null, data.subject.code)}
+                    />
+                  </li>
+                )}
+              </ul>
+            </section>
+          )}
+          {data.terms.map((term) => (
+            <section key={term.number}>
+              <h2 className={sk.heading}>
+                <mark>{t.term(term.number)}</mark>
+              </h2>
+              <ul className={`${sk.grid} ${sk.short}`}>
+                {term.topics.map((topic, i) => (
+                  <li key={topic.id}>
+                    <StickyNote
+                      index={term.number - 1 + i}
+                      href={`/kids/topics/${topic.id}`}
+                      className={topic.id === marked ? sk.marked : undefined}
+                    >
+                      {topic.id === marked && (
+                        <span className={sk.badge} role="img" aria-label={t.inClassNow}>
+                          <PinIcon className="h-6 w-6" />
+                        </span>
+                      )}
+                      {stars.has(topic.id) && (
+                        <span
+                          className={`${sk.badge} text-[#e0a100]`}
+                          role="img"
+                          aria-label={m.activity.starLabel}
+                        >
+                          ★
+                        </span>
+                      )}
+                      <strong>{displayTitle(topic.title)}</strong>
+                    </StickyNote>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </SketchPage>
+    );
+  }
+  return (
+    <KidsPage>
+      <div lang={htmlLang(learner.language)} className="contents">
+        {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
+        <TopBar back={<BackButton href="/kids/home" label={t.back} />}>
+          <h1 className="flex flex-1 items-center gap-3 text-left text-3xl leading-tight font-black text-[#1b2540]">
+            <IconTile>
+              <SubjectIcon code={data.subject.code} className="h-10 w-10" />
+            </IconTile>
+            {data.subject.name}
+          </h1>
+        </TopBar>
+        {inClass && (
+          <section className="flex w-full flex-col gap-2">
+            <h2 className="flex items-center gap-2 text-left text-xl font-extrabold text-[#1b2540]">
+              <PinIcon className="h-7 w-7" /> {t.inClassNow}
+            </h2>
+            <Link
+              href={`/kids/topics/${inClass.id}`}
+              className="to-brand-teal flex min-h-20 w-full items-center gap-3 rounded-[24px] bg-gradient-to-br from-[#1a7a72] px-5 py-3 text-left text-white shadow-[0_18px_30px_-16px_rgba(11,63,59,0.8)] transition active:scale-[0.99]"
+            >
+              <span className="flex-1 text-2xl font-black">{displayTitle(inClass.title)}</span>
+              <span className="text-brand-teal flex h-10 w-10 items-center justify-center rounded-full bg-white">
+                <Chevron className="h-6 w-6" />
+              </span>
+            </Link>
+          </section>
+        )}
+        {(offers.quick || offers.memory) && (
+          <section className="flex w-full flex-col gap-3">
+            <h2 className="text-left text-xl font-extrabold text-[#1b2540]">
+              {m.activity.moreWays}
+            </h2>
+            {offers.quick && (
+              <ActivityCard
+                kind="quick"
+                title={m.activity.quick}
+                about={m.activity.quickAbout}
+                action={startQuickAction.bind(null, data.subject.code)}
+              />
+            )}
+            {offers.memory && (
+              <ActivityCard
+                kind="memory"
+                title={m.activity.memory}
+                about={m.activity.memoryAbout}
+                action={startMemoryAction.bind(null, data.subject.code)}
+              />
+            )}
+          </section>
+        )}
+        {data.terms.map((term) => (
+          <section key={term.number} className="flex w-full flex-col gap-3">
+            <h2 className="flex items-center gap-2 text-left text-xl font-extrabold text-[#1b2540]">
+              <span
+                className={`h-3 w-3 rounded-full ${TERM_DOTS[(term.number - 1) % 4]}`}
+                aria-hidden
+              />
+              {t.term(term.number)}
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {term.topics.map((topic) => (
+                <li key={topic.id}>
+                  <Link
+                    href={`/kids/topics/${topic.id}`}
+                    className={cardClass(topic.id === marked ? "green" : "teal")}
+                  >
+                    {topic.id === marked && (
+                      <span aria-label={t.inClassNow} role="img">
+                        <PinIcon className="h-6 w-6" />
+                      </span>
+                    )}
+                    <span className="flex-1">{displayTitle(topic.title)}</span>
+                    {stars.has(topic.id) && (
+                      <span
+                        role="img"
+                        aria-label={m.activity.starLabel}
+                        className="text-3xl text-[#ffc83d]"
+                      >
+                        ★
+                      </span>
+                    )}
+                    <Chevron className="h-6 w-6 shrink-0 text-zinc-400" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </KidsPage>
   );
 }
 
 export default function SubjectPage({ params }: PageProps<"/kids/subjects/[code]">) {
+  // The frame (the Sketchbook look or the old one) is chosen per request, inside the
+  // streamed part, so the prebuilt page shell never depends on the switch.
   return (
-    <KidsPage>
-      <Suspense fallback={<p className="text-xl">Loading...</p>}>
-        <Topics params={params} />
-      </Suspense>
-    </KidsPage>
+    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+      <Topics params={params} />
+    </Suspense>
   );
 }

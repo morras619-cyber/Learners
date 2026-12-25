@@ -1,13 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import type { Language } from "@/i18n/languages";
+import { parentWords } from "@/i18n/parent";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { practiceTestReport } from "@/exams/practice-test";
+import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { checkAnswerAction, deleteTestAction } from "../actions";
 
@@ -15,7 +19,7 @@ type Answer = NonNullable<Awaited<ReturnType<typeof practiceTestReport>>>["answe
 
 /**
  * A written answer (Stage 46): the child's answer, the marking guide (model answer and the
- * points, one mark each, in English for the parent) and tick boxes. Ticking the points and
+ * points, one mark each, in English; the Afrikaans under it where there is one) and tick boxes. Ticking the points and
  * saving gives the marks; a mark the app gave can be changed the same way.
  */
 function WrittenCheck({
@@ -23,12 +27,15 @@ function WrittenCheck({
   name,
   childId,
   testId,
+  language,
 }: {
   a: Answer;
+  language: Language;
   name: string;
   childId: string;
   testId: string;
 }) {
+  const t = parentWords(language).report;
   const memo = a.written!;
   const ticked = new Set(
     a.pointsTicked ?? (a.markedBy === "app" && a.correct ? memo.points.map((_, i) => i) : []),
@@ -38,55 +45,46 @@ function WrittenCheck({
     <div className="flex flex-col gap-2">
       <p className="whitespace-pre-line">
         {memo.format === "on_paper" ? (
-          <>{name} wrote this on paper. Look at the page while you mark.</>
+          t.wroteOnPaper(name)
         ) : (
           <>
-            {name}&apos;s answer: <strong>{a.given}</strong>
+            {t.answer(name)} <strong>{a.given}</strong>
           </>
         )}
       </p>
       <p>
         {a.markedBy === "waiting" ? (
-          <strong>
-            Waiting for you to check ({memo.marks === 1 ? "1 mark" : `${memo.marks} marks`}).
-          </strong>
+          <strong>{t.waitingFor(memo.marks)}</strong>
         ) : (
           <>
-            <strong>
-              {a.marksAwarded} out of {a.marks}
-            </strong>{" "}
-            {a.markedBy === "parent" ? "(checked by you)" : "(marked by the app)"}
+            <strong>{t.outOf(a.marksAwarded, a.marks)}</strong>{" "}
+            {a.markedBy === "parent" ? t.byYou : t.byApp}
           </>
         )}
       </p>
       {a.nearMiss && (
         <p className="rounded bg-amber-50 p-2 text-sm">
-          This looks like a spelling slip of <strong>{a.nearMiss}</strong>.{" "}
-          {memo.spellingCounts
-            ? "This question tests spelling, so school memos would not give the mark."
-            : "School memos do not take marks off for spelling in reading and content questions, unless the spelling changes the meaning."}
+          {t.slip} <strong>{a.nearMiss}</strong>. {memo.spellingCounts ? t.slipCounts : t.slipFine}
         </p>
       )}
       <div className="rounded-lg bg-zinc-50 p-3 text-base">
-        <p className="font-semibold">Marking guide (draft, not yet checked by a teacher)</p>
-        <p className="whitespace-pre-line">A good answer: {a.right}</p>
+        <p className="font-semibold">{t.memo}</p>
+        <p className="whitespace-pre-line">
+          {t.good} {a.right}
+        </p>
         {memo.accept.length > 1 && (
-          <p className="text-sm text-zinc-700">Also right: {memo.accept.slice(1).join("; ")}</p>
-        )}
-        {memo.reasonNeedsFirst && (
           <p className="text-sm text-zinc-700">
-            As in school memos: the marks for the reason count only if the first point is right.
+            {t.also} {memo.accept.slice(1).join("; ")}
           </p>
         )}
+        {memo.reasonNeedsFirst && <p className="text-sm text-zinc-700">{t.reason}</p>}
       </div>
       <form
         action={checkAnswerAction.bind(null, childId, testId, a.index)}
         className="flex flex-col gap-1"
       >
         <fieldset className="flex flex-col gap-1">
-          <legend className="font-semibold">
-            Tick what {name}&apos;s answer has (1 mark each):
-          </legend>
+          <legend className="font-semibold">{t.tick(name)}</legend>
           {memo.pointsEn.map((point, i) => (
             <label key={i} className="flex min-h-12 items-center gap-3 text-base">
               <input
@@ -97,7 +95,7 @@ function WrittenCheck({
                 className="h-6 w-6 shrink-0"
               />
               <span>
-                {point}
+                {ownPoints && language === "af" ? <span lang="en-ZA">{point}</span> : point}
                 {ownPoints && (
                   <span lang="af" className="block text-sm text-zinc-600">
                     {memo.points[i]}
@@ -108,14 +106,14 @@ function WrittenCheck({
           ))}
         </fieldset>
         <SecondaryButton type="submit">
-          {a.markedBy === "waiting" ? "Save the marks" : "Change the marks"}
+          {a.markedBy === "waiting" ? t.saveMarks : t.changeMarks}
         </SecondaryButton>
       </form>
     </div>
   );
 }
 
-export const metadata: Metadata = { title: "Practice test result - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.report.title);
 
 async function Report({
   params,
@@ -126,9 +124,15 @@ async function Report({
 }) {
   const parent = await requireParent();
   const { childId, testId } = await params;
+  const language = await parentLanguage();
+  const t = parentWords(language).report;
+  const marks = parentWords(language).tests.marks;
   const { notice } = await searchParams;
   // Only this parent's own children and their tests; anything else is "not found".
-  const r = await practiceTestReport(getDb(), parent.userId, childId, testId).catch((e) => {
+  const r = await practiceTestReport(getDb(), parent.userId, childId, testId, {
+    language,
+    allowDraftContent: getConfig().allowDraftContent,
+  }).catch((e) => {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
@@ -137,53 +141,55 @@ async function Report({
   const name = child.nickname;
   const waiting = r.answers.filter((a) => a.markedBy === "waiting");
   return (
-    <>
-      <PrototypeBanner />
-      {notice === "checked" && <Alert kind="info">Marks saved.</Alert>}
-      {notice === "bad" && <Alert kind="error">Those marks could not be saved. Try again.</Alert>}
+    <InLanguage language={language}>
+      <PrototypeBanner language={language} />
+      {notice === "checked" && <Alert kind="info">{t.checked}</Alert>}
+      {notice === "bad" && <Alert kind="error">{t.bad}</Alert>}
       <section className="flex flex-col gap-1" aria-labelledby="mark">
         <h2 id="mark" className="text-xl font-bold">
-          {test.eventTitle ?? test.subjectName} · {formatDay(test.startedAt, new Date())}{" "}
+          {test.eventTitle ?? test.subjectName} · {formatDay(test.startedAt, new Date(), language)}{" "}
           {formatTime(test.startedAt)}
         </h2>
         <p className="text-base">
           {test.subjectName}
-          {test.blueprintTitle && ` · shaped like: ${test.blueprintTitle}`}
+          {test.blueprintTitle && t.shaped(test.blueprintTitle)}
         </p>
         <p className="text-2xl font-bold">
           {test.completed
-            ? `${test.marksAwarded} out of ${test.marksTotal} marks`
-            : `Not finished: ${r.answers.length} of ${test.total} answered`}
+            ? marks(test.marksAwarded, test.marksTotal)
+            : t.notFinished(r.answers.length, test.total)}
         </p>
         {test.completed && waiting.length > 0 && (
           <p className="text-base font-semibold">
-            {waiting.length === 1
-              ? "1 written answer is waiting for you to check"
-              : `${waiting.length} written answers are waiting for you to check`}{" "}
-            (worth {waiting.reduce((s, a) => s + a.marks, 0)} marks, not counted yet).
+            {t.waiting(
+              waiting.length,
+              waiting.reduce((s, a) => s + a.marks, 0),
+            )}
           </p>
         )}
         <p className="text-base">
           {test.minutesTaken !== null
-            ? `Time taken: ${test.minutesTaken} minute${test.minutesTaken === 1 ? "" : "s"} (suggested about ${test.minutes}).`
-            : `Suggested time: about ${test.minutes} minutes.`}
+            ? t.taken(test.minutesTaken, test.minutes)
+            : t.suggested(test.minutes)}
         </p>
-        <p className="text-sm text-zinc-700">
-          The app marks an answer by itself only when it is certain. Written answers it cannot be
-          sure of are for you to check with the marking guide. The test is a guide, not the
-          school&apos;s mark, and one test is not enough to say a topic is hard.
-        </p>
+        <p className="text-sm text-zinc-700">{t.guide}</p>
+        {/* LE4.09, LE4.17: an honest word when the bank had too few new questions left. */}
+        {getConfig().intelligentHome && r.metBefore > 0 && (
+          <p className="text-sm text-zinc-700" data-testid="met-before">
+            {t.metBefore(r.metBefore, name)}
+          </p>
+        )}
       </section>
 
       <section className="flex flex-col gap-2" aria-labelledby="per-topic">
         <h2 id="per-topic" className="text-xl font-bold">
-          Marks per topic
+          {t.perTopic}
         </h2>
         <ul className="flex flex-col gap-2">
           {r.perTopic.map((p) => (
             <li key={p.id} className="rounded-lg border-2 border-zinc-300 p-3 text-base">
-              {p.title}: <strong>{`${p.marksAwarded} out of ${p.marksChecked} marks`}</strong>
-              {p.answered < p.questions && ` (${p.questions - p.answered} not answered)`}
+              {p.title}: <strong>{marks(p.marksAwarded, p.marksChecked)}</strong>
+              {p.answered < p.questions && t.notAnswered(p.questions - p.answered)}
             </li>
           ))}
         </ul>
@@ -192,13 +198,13 @@ async function Report({
       {test.completed && waiting.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="to-check">
           <h2 id="to-check" className="text-xl font-bold">
-            To check
+            {t.toCheck}
           </h2>
           <ul className="list-disc pl-5 text-base">
             {waiting.map((a) => (
               <li key={a.index}>
                 <a href={`#answer-${a.index + 1}`} className="text-blue-700 underline">
-                  Question {a.index + 1}
+                  {t.question(a.index + 1)}
                 </a>
                 : {a.prompt}
               </li>
@@ -210,30 +216,27 @@ async function Report({
       {r.workOnNext.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="work-on">
           <h2 id="work-on" className="text-xl font-bold">
-            What to work on next
+            {t.next}
           </h2>
           <ul className="list-disc pl-5 text-base">
             {r.workOnNext.map((p) => (
               <li key={p.id}>{p.title}</li>
             ))}
           </ul>
-          <p className="text-sm text-zinc-700">
-            These topics had fewer than about 6 in 10 right. The study plan already gives more time
-            to topics {name} finds hard in everyday practice.
-          </p>
+          <p className="text-sm text-zinc-700">{t.nextNote(name)}</p>
         </section>
       )}
 
       {r.mixUps.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="mix-ups">
           <h2 id="mix-ups" className="text-xl font-bold">
-            Kinds of mistakes
+            {t.mistakes}
           </h2>
           <ul className="list-disc pl-5 text-base">
             {r.mixUps.map((x) => (
               <li key={x.text}>
                 {x.text}
-                {x.count > 1 && ` (${x.count} times)`}
+                {x.count > 1 && t.times(x.count)}
               </li>
             ))}
           </ul>
@@ -243,11 +246,11 @@ async function Report({
       {(r.onPaper.length > 0 || r.missingTopics.length > 0) && (
         <section className="flex flex-col gap-2" aria-labelledby="not-in-test">
           <h2 id="not-in-test" className="text-xl font-bold">
-            Not in this practice test
+            {t.notIn}
           </h2>
           {r.onPaper.length > 0 && (
             <>
-              <p className="text-base">The school test also has parts done on paper:</p>
+              <p className="text-base">{t.onPaper}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.onPaper.map((x) => (
                   <li key={x}>{x}</li>
@@ -257,9 +260,7 @@ async function Report({
           )}
           {r.missingTopics.length > 0 && (
             <>
-              <p className="text-base">
-                These ticked topics have no questions in the app yet (revise from the school book):
-              </p>
+              <p className="text-base">{t.noQuestions}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.missingTopics.map((x) => (
                   <li key={x}>{x}</li>
@@ -272,7 +273,7 @@ async function Report({
 
       <section className="flex flex-col gap-2" aria-labelledby="answers">
         <h2 id="answers" className="text-xl font-bold">
-          Every answer
+          {t.every}
         </h2>
         <ol className="flex flex-col gap-2">
           {r.answers.map((a) => (
@@ -286,12 +287,17 @@ async function Report({
                 {a.index + 1}. {a.prompt}
               </p>
               {a.written && test.completed ? (
-                <WrittenCheck a={a} name={name} childId={child.id} testId={test.id} />
+                <WrittenCheck
+                  a={a}
+                  name={name}
+                  childId={child.id}
+                  testId={test.id}
+                  language={language}
+                />
               ) : (
                 <>
                   <p className="whitespace-pre-line">
-                    {name}&apos;s answer: {a.given} ·{" "}
-                    {a.correct ? "right" : `right answer: ${a.right}`}
+                    {t.answer(name)} {a.given} · {a.correct ? t.right : t.rightAnswer(a.right)}
                   </p>
                   <p className="text-sm text-zinc-700">{a.workedStep}</p>
                 </>
@@ -302,15 +308,15 @@ async function Report({
       </section>
 
       <form action={deleteTestAction.bind(null, child.id, test.id)}>
-        <SecondaryButton type="submit">Delete this practice test</SecondaryButton>
+        <SecondaryButton type="submit">{t.delete}</SecondaryButton>
       </form>
       <Link
         href={`/account/children/${child.id}/tests`}
         className="min-h-12 text-blue-700 underline"
       >
-        All of {name}&apos;s practice tests
+        {t.all(name)}
       </Link>
-    </>
+    </InLanguage>
   );
 }
 
@@ -319,7 +325,7 @@ export default function TestReportPage({
   searchParams,
 }: PageProps<"/account/children/[childId]/tests/[testId]">) {
   return (
-    <Page title="Practice test result">
+    <Page title={<ParentText of={(w) => w.report.title} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <Report params={params} searchParams={searchParams} />
       </Suspense>

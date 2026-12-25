@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { messagesFor } from "@/i18n";
-import { toLanguage } from "@/i18n/languages";
+import { toLanguage, type Language } from "@/i18n/languages";
 import { addDays, todayInSA } from "@/lib/calendar";
 import { TOP_LEVEL } from "@/practice/levels";
 import { seededRng, type Rng } from "@/practice/numbers";
@@ -67,7 +67,8 @@ export type HelpTonight = {
 
 /** The topic to help with tonight: the one needing most work, else the next one planned. */
 export function helpTopic(card: ReadyCard, nextPlanned: string | null) {
-  const practised = card.topics.filter((t) => t.practise);
+  // Never a topic the Educational Brain rests now: supper practice would work against the rest.
+  const practised = card.topics.filter((t) => t.practise && !t.resting);
   return (
     practised.find((t) => t.readiness === "needs_work") ??
     practised.find((t) => t.id === nextPlanned) ??
@@ -92,15 +93,15 @@ export function supperQuestion(v: Variant): SupperQuestion {
 
 type Question = Awaited<ReturnType<typeof questionsForTopics>>[number];
 
-function variantOf(q: Question, rng: Rng): Variant | null {
+function variantOf(q: Question, rng: Rng, language: Language): Variant | null {
   if (q.source === "template") {
-    return templateVariant(q.templateKey!, q.params, TOP_LEVEL, rng, messagesFor("en"));
+    return templateVariant(q.templateKey!, q.params, TOP_LEVEL, rng, messagesFor(language));
   }
   const content = q.content as unknown as StoredContent;
   // A question about a reading passage needs the passage: not for supper.
   if (content.passageText) return null;
-  // English for the parent, unless the question only exists in its own language.
-  return tapVariant(q.authoredKey!, q.content, toLanguage(content.ownLanguage ?? "en"), rng);
+  // The parent's language, unless the question only exists in its own language.
+  return tapVariant(q.authoredKey!, q.content, toLanguage(content.ownLanguage ?? language), rng);
 }
 
 export async function helpTonight(
@@ -108,8 +109,9 @@ export async function helpTonight(
   learner: Learner,
   topic: { id: string; title: string },
   subjectCode: string,
-  opts: { allowDraftContent: boolean; now?: Date; rng?: Rng },
+  opts: { allowDraftContent: boolean; now?: Date; rng?: Rng; language?: Language },
 ): Promise<HelpTonight> {
+  const language = opts.language ?? "en";
   const today = todayInSA(opts.now);
   // The same questions all evening; different ones tomorrow.
   const rng = opts.rng ?? seededRng(hash(`${learner.id}:${topic.id}:${today}`));
@@ -136,7 +138,7 @@ export async function helpTonight(
   const questions: SupperQuestion[] = [];
   for (const q of ordered) {
     if (questions.length >= SUPPER_QUESTIONS) break;
-    const v = variantOf(q, rng);
+    const v = variantOf(q, rng, language);
     if (v) questions.push(supperQuestion(v));
   }
 
@@ -150,7 +152,7 @@ export async function helpTonight(
     for (const q of pool) {
       const t = (q.content as { mixUpText?: Record<string, { en: string; af: string }> } | null)
         ?.mixUpText?.[code];
-      if (t) return t.en;
+      if (t) return t[language];
     }
     return null;
   };

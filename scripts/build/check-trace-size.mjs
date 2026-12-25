@@ -7,6 +7,7 @@
  *
  *   node scripts/build/check-trace-size.mjs
  */
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
@@ -15,6 +16,11 @@ const RUNTIME_DATA = ["data/exams/blueprints.json", "data/diagnostics/grade6_fra
 const NEVER = ["docs/", "mobile/", "design/", "illustration-inbox/", "data/simulation/hidden/"];
 // The web Pizza Shop page imports Astra's audited game payload from the phone app's folder.
 const ALLOWED = ["mobile/pizzaShopPreviewPayload.json"];
+// A build writes the real game into that file in the working folder. The repository must only
+// ever hold the small placeholder (founder decision 2, #38 comment 8037029768): the copy in the
+// commit being built and the copy staged for the next commit are checked, never the working file.
+const PAYLOAD = ALLOWED[0];
+const PAYLOAD_STUB = '{"html":null}';
 
 function traces(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -56,6 +62,19 @@ for (const trace of files) {
 }
 for (const d of RUNTIME_DATA)
   if (!dataSeen.has(d)) problems.push(`${d} is in no server bundle, but the server reads it`);
+for (const [where, spec] of [
+  ["committed", `HEAD:${PAYLOAD}`],
+  ["staged", `:${PAYLOAD}`],
+]) {
+  // Size first, so a large wrong copy fails with this message rather than overflowing a buffer.
+  const size = Number(execFileSync("git", ["cat-file", "-s", spec], { encoding: "utf8" }).trim());
+  const blob = size <= 64 ? execFileSync("git", ["show", spec], { encoding: "utf8" }).trim() : "";
+  if (blob !== PAYLOAD_STUB)
+    problems.push(
+      `${PAYLOAD}: the ${where} copy is not the placeholder ${PAYLOAD_STUB} (${size} bytes). ` +
+        `Write ${PAYLOAD_STUB} into it, then git add it (and amend the commit if it was committed).`,
+    );
+}
 
 if (problems.length) {
   const shown = problems.slice(0, 15);
@@ -65,5 +84,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `Server bundles fine: ${files.length} traces, largest ${largest.mb.toFixed(1)} MB (${largest.page}); runtime data files included.`,
+  `Server bundles fine: ${files.length} traces, largest ${largest.mb.toFixed(1)} MB (${largest.page}); runtime data files included; ${PAYLOAD} is the placeholder in the commit.`,
 );

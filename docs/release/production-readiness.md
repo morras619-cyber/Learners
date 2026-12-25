@@ -36,8 +36,8 @@ the v4.5 first-guess numbers) stays open.
 ## Held for a genuine safeguard (stay off in production)
 
 - **Draft content** (`ALLOW_DRAFT_CONTENT`): production refuses to start with it true unless the
-  explicit override is set. Includes the 10 held items (seven Grade 6 fractions items, three Life
-  Skills questions) until their educational issues are fixed.
+  explicit override is set. Includes the 8 held items (five Grade 6 fractions items and lessons, three Afrikaans FAL Grade 7
+  reading questions; corrected 24 December 2026, A-SAF-6) until their educational issues are fixed.
 - **Next diagnostic engine shadow** (`NEXT_ENGINE_SHADOW`): unvalidated diagnostic research;
   production refuses it.
 - **Test-environment utilities** (`TEST_ENVIRONMENT`, the day shift, made-up families, demo data):
@@ -46,11 +46,17 @@ the v4.5 first-guess numbers) stays open.
 - **MIF2 r2, dx3, MIF3 research and Homework Helper photo recognition**: stay inactive.
 - **Frozen DX system and assessment rules**: unchanged.
 
-## Migrations not yet on any hosted database
+## Migrations on the hosted databases
 
-The shared preview database (Neon) was last checked at 35 migrations, the last
-`20270513090000_buddies_ten` (`docs/specs/cra5e3/hosted-preflight-expected.md`, P7). The code
-now has 39. Not yet on any hosted database:
+**Corrected 24 December 2026 (A-SAF-6).** The shared preview database (Neon) has all 39
+migrations: the read-only preflight run 51449440834 (23 December 2026, #12 closeout) found 39
+migrations and the imported content version `fdc06fd7` (`deploy/database-approval.json`). There
+is no production database. Applying the migration `20270525090000_content_approval` is not the
+same as running the founder approval batch there: that run is not recorded on the preview.
+
+Historical (before #12): the preview was last checked at 35 migrations, the last
+`20270513090000_buddies_ten` (`docs/specs/cra5e3/hosted-preflight-expected.md`, P7), and these
+four were not yet on any hosted database:
 
 1. `20270520090000_learner_welcome`
 2. `20270521090000_pizza_shop_games`
@@ -58,7 +64,7 @@ now has 39. Not yet on any hosted database:
 4. `20270525090000_content_approval`
 
 A new South African production database would receive all 39 in order through the approved route
-(`docs/deployment-safety.md`, approval gate S9). Nothing has been run against a hosted database.
+(`docs/deployment-safety.md`, approval gate S9).
 
 ## Launch sequence (each step needs the founder's go-ahead)
 

@@ -1,0 +1,272 @@
+/**
+ * #67 Q6-c, with a real database: "Ready for the test?" and the study plan count only the child's
+ * own work on questions new to them (src/learning/independence.ts). A repeated question keeps its
+ * mark but never makes a topic "Ready", supported practice never did, and a topic the Brain rests
+ * is never "Ready". Made-up children only.
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Prisma } from "@/generated/prisma/client";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { referredJourney } from "@/learning/planner/__fixtures__/referred";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
+import { resetConfigForTests } from "@/lib/config";
+import { giveAccountConsent } from "@/lib/consent";
+import { createChild, getChild } from "@/lib/learners";
+import { planFor } from "@/lib/study";
+import { ownProgress, sameQuestionKey } from "./own-work";
+import {
+  scriptedTestAnswer,
+  startPracticeTest,
+  submitTestAnswer,
+  testResult,
+} from "./practice-test";
+import { readyForTest } from "./ready";
+
+const db = testDb();
+const opts = { allowDraftContent: true };
+const today = todayInSA();
+const ago = (days: number, minute = 0) =>
+  new Date(Date.now() - days * 86_400_000 + minute * 60_000);
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+beforeEach(async () => {
+  await db.user.deleteMany();
+  await db.learnerProfile.deleteMany();
+  // Question 361: only with this switch (ready-evidence.ts). The last test covers "off".
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  resetConfigForTests();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+let made = 0;
+async function family(gradeNumber = 5) {
+  const parent = await db.user.create({
+    data: { email: `own-work-${++made}@example.test`, emailVerified: true },
+  });
+  await giveAccountConsent(db, parent.id);
+  const c = await createChild(db, parent.id, {
+    nickname: "Lindi",
+    gradeNumber,
+    avatarKey: "lion",
+    pin: "1234",
+    consent: true,
+  });
+  return { parentId: parent.id, child: await getChild(db, parent.id, c.id) };
+}
+type Family = Awaited<ReturnType<typeof family>>;
+
+async function mathsTest(f: Family, topicId?: string) {
+  const id =
+    topicId ??
+    (
+      await db.topic.findFirstOrThrow({
+        where: { subject: { code: "MATH" }, grade: { number: 5 }, kind: "topic" },
+        orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+      })
+    ).id;
+  const date = addDays(today, 10);
+  const [eventId] = await createEvent(
+    db,
+    f.parentId,
+    f.child.id,
+    { kind: "test", title: "Maths test", date, subjectCode: "MATH", topicIds: [id] },
+    opts,
+  );
+  return { eventId, topicId: id };
+}
+
+/** Answer a whole test; `right` says which positions are answered correctly. */
+async function take(f: Family, testId: string, right: (i: number) => boolean) {
+  for (let index = 0, finished = false; !finished; index++) {
+    const answer = await scriptedTestAnswer(db, testId, index, right(index));
+    const r = await submitTestAnswer(db, f.child.id, { testId, index, answer });
+    if (!r.ok) throw new Error(r.reason);
+    finished = r.finished;
+  }
+}
+
+/** The questions of a finished test, answered before in everyday practice by `learnerId`. */
+async function metBefore(learnerId: string, topicId: string, testId: string) {
+  const answers = await db.practiceTestAnswer.findMany({ where: { practiceTestId: testId } });
+  const objectiveOf = new Map(
+    (
+      await db.question.findMany({
+        where: { id: { in: answers.map((a) => a.questionId) } },
+        select: { id: true, objectiveId: true },
+      })
+    ).map((q) => [q.id, q.objectiveId]),
+  );
+  const session = await db.practiceSession.create({
+    data: { learnerProfileId: learnerId, topicId, startedAt: ago(3), completedAt: ago(3) },
+  });
+  await db.attempt.createMany({
+    data: answers.map((a, i) => ({
+      practiceSessionId: session.id,
+      learnerProfileId: learnerId,
+      objectiveId: objectiveOf.get(a.questionId)!,
+      questionId: a.questionId,
+      questionIndex: i,
+      shown: a.shown as Prisma.InputJsonValue,
+      answerGiven: "x",
+      isCorrect: false,
+      answeredAt: ago(3, i),
+    })),
+  });
+}
+
+const card = async (f: Family, eventId: string) =>
+  (await readyForTest(db, f.parentId, eventId, opts)).card!;
+
+it("knows the same question again: not other numbers under the same words, not a new order", () => {
+  const q = { prompt: "Which list is right?", choices: ["1, 2", "2, 1"], correctAnswer: "0" };
+  const same = { ...q, choices: ["2, 1", "1, 2"], correctAnswer: "1" };
+  const other = { ...q, choices: ["3, 4", "4, 3"] };
+  expect(sameQuestionKey("q", same)).toBe(sameQuestionKey("q", q));
+  expect(sameQuestionKey("q", other)).not.toBe(sameQuestionKey("q", q));
+  expect(sameQuestionKey("p", q)).not.toBe(sameQuestionKey("q", q));
+});
+
+describe("a dress rehearsal", () => {
+  it("on new questions can show a topic is ready; the same questions met before cannot", async () => {
+    const f = await family();
+    const { eventId, topicId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+    await take(f, testId, () => true);
+    const fresh = await card(f, eventId);
+    expect(fresh.topics[0].readiness).toBe("ready");
+    expect(fresh.dressRehearsal!.metBefore).toBe(0);
+
+    // Another child meeting them changes nothing for this one.
+    const other = await family();
+    await metBefore(other.child.id, topicId, testId);
+    expect((await card(f, eventId)).topics[0].readiness).toBe("ready");
+
+    await metBefore(f.child.id, topicId, testId);
+    const repeated = await card(f, eventId);
+    // Tried, so never "not started".
+    expect(repeated.topics[0].readiness).toBe("too_early");
+    // The mark itself is untouched, for the parent and for the child.
+    const { got, of, metBefore: met } = repeated.dressRehearsal!;
+    expect([got, of]).toEqual([fresh.dressRehearsal!.got, fresh.dressRehearsal!.of]);
+    expect(met).toBe(of);
+    expect((await testResult(db, f.child.id, testId))!.marksAwarded).toBe(got);
+  });
+});
+
+describe("the Where are we? check", () => {
+  it("steers the plan by answers to new questions only", async () => {
+    const f = await family();
+    const { eventId, topicId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, { ...opts, kind: "check" }))!;
+    await take(f, testId, () => false);
+    const low = async () =>
+      (await planFor(db, f.child, { ...opts, forParent: true })).tests[0].topics[0].checkLow;
+    expect(await low()).toBe(true);
+    await metBefore(f.child.id, topicId, testId);
+    expect(await low()).toBeUndefined();
+  });
+});
+
+describe("everyday practice", () => {
+  /** Two sessions of five right answers; the second on the same or on other questions. */
+  async function practise(f: Family, topicId: string, repeat: boolean, hintShown = false) {
+    const objective = await db.objective.findFirstOrThrow({
+      where: { topicId, questions: { some: {} } },
+      include: { questions: { take: 1 } },
+    });
+    for (const day of [5, 2]) {
+      const session = await db.practiceSession.create({
+        data: { learnerProfileId: f.child.id, topicId, startedAt: ago(day), completedAt: ago(day) },
+      });
+      await db.attempt.createMany({
+        data: [0, 1, 2, 3, 4].map((i) => ({
+          practiceSessionId: session.id,
+          learnerProfileId: f.child.id,
+          objectiveId: objective.id,
+          questionId: objective.questions[0].id,
+          questionIndex: i,
+          shown: { prompt: `Question ${repeat ? 0 : day * 10 + i}` },
+          answerGiven: "1",
+          isCorrect: true,
+          hintShown,
+          answeredAt: ago(day, i),
+        })),
+      });
+    }
+    await db.mastery.create({
+      data: {
+        learnerProfileId: f.child.id,
+        objectiveId: objective.id,
+        level: "building_confidence",
+        attemptsCount: 10,
+        correctCount: 10,
+        sessionsCount: 2,
+      },
+    });
+  }
+
+  it("ten different questions can show it; the same question ten times cannot", async () => {
+    for (const [repeat, expected] of [
+      [false, "ready"],
+      [true, "too_early"],
+    ] as const) {
+      const f = await family();
+      const { eventId, topicId } = await mathsTest(f);
+      await practise(f, topicId, repeat);
+      expect((await card(f, eventId)).topics[0].readiness).toBe(expected);
+    }
+  });
+
+  it("only ever lowers a level, and never touches the stored one", async () => {
+    const f = await family();
+    const { topicId } = await mathsTest(f);
+    await practise(f, topicId, false);
+    const [p] = await ownProgress(db, f.child.id, [topicId]);
+    // Ten right answers would be "strong"; the stored level stays the ceiling.
+    expect(p).toMatchObject({ level: "building_confidence", sessions: 2 });
+    expect((await db.mastery.findFirstOrThrow({})).level).toBe("building_confidence");
+  });
+});
+
+it("a topic the Brain rests is never called Ready (switch on)", async () => {
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  vi.stubEnv("TEACHING_ENGINE", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", "true");
+  resetConfigForTests();
+  const f = await family(6);
+  const { topicId } = await referredJourney(db, f.child.id, new Date());
+  const { eventId } = await mathsTest(f, topicId);
+  for (const o of await db.objective.findMany({ where: { topicId } }))
+    await db.mastery.create({
+      data: {
+        learnerProfileId: f.child.id,
+        objectiveId: o.id,
+        level: "strong",
+        sessionsCount: 3,
+        attemptsCount: 20,
+        correctCount: 20,
+      },
+    });
+  expect((await card(f, eventId)).topics[0]).toMatchObject({ resting: true, readiness: "nearly" });
+});
+
+it("switch off: everything is read as Stage 47 always did (question 361, FD-0079)", async () => {
+  vi.stubEnv("INTELLIGENT_HOME", "false");
+  resetConfigForTests();
+  const f = await family();
+  const { eventId, topicId } = await mathsTest(f);
+  const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+  await take(f, testId, () => true);
+  await metBefore(f.child.id, topicId, testId);
+  const c = await card(f, eventId);
+  expect(c.topics[0].readiness).toBe("ready");
+  expect(c.dressRehearsal!.metBefore).toBe(0);
+});

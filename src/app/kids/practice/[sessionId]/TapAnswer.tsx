@@ -9,6 +9,7 @@
  */
 import { useState } from "react";
 import { BTN_CHECK, CHOICE, SOFT_SHADOW } from "@/components/kids/ui";
+import { useQuestionLook } from "@/components/sketch/QuestionLook";
 
 /**
  * A tap button that can be "chosen" (picked, or part of a pair). CHOICE has its own white
@@ -47,9 +48,16 @@ const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 const AFRIKAANS_LETTERS = ["é", "è", "ê", "ë", "î", "ï", "ô", "û"];
 
 function CheckButton({ disabled, label }: { disabled: boolean; label: string }) {
+  const look = useQuestionLook();
   return (
-    <button type="submit" disabled={disabled} className={`${BTN_CHECK} disabled:opacity-50`}>
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+    <button
+      type="submit"
+      disabled={disabled}
+      className={look?.check ?? `${BTN_CHECK} disabled:opacity-50`}
+    >
+      <span
+        className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+      >
         <Check className="h-6 w-6" />
       </span>
       {label}
@@ -112,6 +120,7 @@ function Face({ o, showWords }: { o: TapView["options"][number]; showWords?: boo
 
 /** One tap answers: choose one, best explanation, word bank, true or false. */
 function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omit<Props, "t">) {
+  const look = useQuestionLook();
   const twoShort = tap.format === "true_false";
   const pictures = tap.options.some((o) => o.emoji);
   const cols = twoShort ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
@@ -126,7 +135,7 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
             disabled={pending || tried}
             data-tried={tried || undefined}
             onClick={() => onSend(o.key)}
-            className={`${CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${tried ? "line-through opacity-40" : ""}`}
+            className={`${look?.choice ?? CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${tried ? "line-through opacity-40" : ""}`}
           >
             <Face o={o} showWords={tap.showWords} />
             {tried && <span className="sr-only"> ({triedLabel})</span>}

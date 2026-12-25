@@ -1,0 +1,48 @@
+# Branch register
+
+Every open branch: purpose, writer, where it goes (FD-0090, section 13). Checked 25 December 2026
+against the candidate. "Contained" means every commit is already in `night-2-candidate`. Nothing is
+deleted without the founder's approval; when the candidate is merged, contained branches can be
+tagged and archived.
+
+## Permanent
+
+| Branch        | Purpose                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `integration` | The one development app and permanent founder preview                                                                                          |
+| `main`        | Production; only on the founder's written release decision. Also holds six loose picture files uploaded there in December, not used by the app |
+
+## Going into `integration` now
+
+| Branch                                                  | Purpose                                                                                       | Writer  | Route                                                     |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------- |
+| `night-2-candidate`                                     | The one consolidated candidate                                                                | Claude  | One pull request (FD-0091)                                |
+| `wraggies-unified-candidate`                            | Store-build safety, three held Afrikaans questions, January grade question (pull request #65) | Claude  | Contained; #65 closes with the consolidated merge         |
+| `a-pln-1-planner`                                       | One planner and the Sketchbook look (#38, #66)                                                | Claude  | Contained                                                 |
+| `a-b51-2-regression`, `a-b51-3-slice1`, `a-b51-4-fixes` | The improved Brain (#51)                                                                      | Claude  | Contained                                                 |
+| `a-b51-6-transfer`                                      | The transfer check (#51, question 357)                                                        | Claude  | Contained                                                 |
+| `oq316-closeout`                                        | Checker corrections (questions 316, 332 to 334)                                               | Claude  | Contained (its last commit was missing until 25 December) |
+| `le-complete-1`, `le-web-3`, `le-phone-3`               | LE1 to LE9 web and phone (#67)                                                                | Claude  | First contained; the other two when reviewed              |
+| `a-hw-1-homework-helper`                                | Typed homework help (LE6)                                                                     | Claude  | Contained                                                 |
+| `docs/learner-experience-le1`                           | The approved LE1 to LE9 and LEC1 documents (pull request #61)                                 | ChatGPT | Contained; #61 closes with the consolidated merge         |
+
+## Approved work not in the candidate yet
+
+| Branch                               | What it holds                                                           | Writer | Next step                                                                |
+| ------------------------------------ | ----------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------ |
+| `astra/sketch-buddies`               | Cheering and thinking poses for ten buddies (originals)                 | Astra  | Fit small web copies into the Sketchbook screens, own small pull request |
+| `astra/31-teaching-board-icon` (#49) | The approved app icon                                                   | Astra  | Wire into both store builds; needs a check on a real phone               |
+| `astra/19-approved-library` (#50)    | List and checks of approved artwork; 131 files (58 MB) are missing here | Astra  | Decide where large originals are kept, outside the app                   |
+| `learners-cra5a-academic-calendar`   | Two curriculum migrations with tests (#20)                              | Claude | Rehearse locally only (FD-0093); never through `integration`             |
+
+## Reference and research (kept, not app code)
+
+| Branch                                                                                                                            | What it holds                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `wraggies-v3-mobile`                                                                                                              | Phone design history; its approved parts were brought over. Its photo-homework trials stay held (FD-0092) |
+| `wraggies-first-day-diagnostic`                                                                                                   | First-day diagnosis research, never activated                                                             |
+| `learners-ips1-story-inventory`                                                                                                   | Story illustration records and pilot                                                                      |
+| `learners-product-standards`                                                                                                      | Older roadmap and Learning Theatre documents, partly brought over                                         |
+| `learners-r1-reading-inventory`                                                                                                   | Reading passage inventory                                                                                 |
+| `learners-mobile-development`                                                                                                     | Old phone branch; its native lesson handover was rebuilt in the app                                       |
+| `learners-2027-curriculum-audit`, `learners-m2-reconciliation`, `learners-reading-reconciliation`, `claude/hopeful-planck-40qwru` | Contained                                                                                                 |

@@ -113,3 +113,44 @@ export function bankCases(): { template: string; params: unknown; where: string 
     for (const params of list) out.push({ template, params, where: "maths.test.ts settings" });
   return out;
 }
+
+/**
+ * Pictures whose words must name the answer, because the picture shows it as the question: the
+ * words are the screen-reader name of what the child looks at. Allowed only for picture kinds
+ * the phone draws (mobile/PracticeVisual.js), so the words are never printed instead of the
+ * picture; picture-leaks.test.ts checks that.
+ */
+export const WORDS_NAME_THE_PICTURE: Record<string, string> = {
+  ordinal:
+    "Which place is the circled one? The words say which one is circled, as the picture shows.",
+};
+
+/**
+ * Whether a picture's words (the description the phone shows and reads aloud with the picture,
+ * src/lib/mobile-practice.ts withVisualText; A-SAF-5) give the answer when the picture itself
+ * does not: a typed answer written in them that neither the question nor the picture's own
+ * numbers hold, or the right choice named alone. Run after leakOf, which vets the picture.
+ */
+export function textLeakOf(template: string, q: GeneratedQuestion, text: string): string | null {
+  if (template in PICTURE_IS_THE_QUESTION || template in WORDS_NAME_THE_PICTURE) return null;
+  // Join only the spaces inside numbers ("12 000"), so words stay apart from numbers.
+  const joined = (x: string) => x.replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, "$1");
+  const said = joined(text);
+  const prompt = joined(q.prompt);
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const has = (hay: string, x: string) =>
+    new RegExp(`(?<![\\p{L}\\d,])${esc(x)}(?![\\p{L}\\d,])`, "u").test(hay);
+  const answer = plain(String(q.answer));
+  if (!answer) return null;
+  if (q.type === "numeric") {
+    const inPicture = q.visual ? pictureNumbers(q.visual).includes(answer) : false;
+    if (has(said, answer) && !has(prompt, answer) && !inPicture)
+      return `the words "${text.slice(0, 60)}" say ${answer}`;
+    return null;
+  }
+  const choices = (q.choices ?? []).map((c) => joined(String(c)));
+  const named = choices.filter((c) => c && has(said, c));
+  if (named.length === 1 && plain(named[0]) === answer && !has(prompt, named[0]))
+    return `the words "${text.slice(0, 60)}" name only the right choice ${answer}`;
+  return null;
+}

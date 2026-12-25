@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+// The sample questions load only with preview tools on, as in the preview app (A-SAF-2).
+process.env.EXPO_PUBLIC_PREVIEW_TOOLS = "1";
 const { centres, questions } = require("../model.cjs");
 test("unique centres and bilingual labels", () => {
   assert.equal(new Set(centres.map((c) => c[0])).size, 6);

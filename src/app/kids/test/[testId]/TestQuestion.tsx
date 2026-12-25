@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { Check } from "@/components/kids/icons";
 import { BTN_CHECK, CHOICE, FractionText, HelperBubble, StatusRow } from "@/components/kids/ui";
 import { Visual } from "@/components/kids/Visual";
+import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { messagesFor } from "@/i18n";
 import type { Visual as VisualData } from "@/practice/visuals";
 import type { TapView } from "@/questions/formats";
@@ -37,6 +38,9 @@ export function TestQuestion(props: Props) {
   const m = messagesFor(props.language);
   const t = m.kids;
   const router = useRouter();
+  // The calm Sketchbook look with the intelligent homepage switch: only looks change; the
+  // buddy stays still and neutral, and nothing hints at an answer (FD-0077, LE4.19).
+  const look = useQuestionLook();
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -100,9 +104,18 @@ export function TestQuestion(props: Props) {
         </article>
       )}
 
-      <HelperBubble big testId="prompt">
-        {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
-      </HelperBubble>
+      {look ? (
+        <div className={look.question}>
+          <p className={look.questionText} data-testid="prompt">
+            {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
+          </p>
+          {look.teacher && <div className="shrink-0">{look.teacher}</div>}
+        </div>
+      ) : (
+        <HelperBubble big testId="prompt">
+          {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
+        </HelperBubble>
+      )}
 
       {visual && <Visual visual={visual} language={props.language} />}
 
@@ -139,11 +152,20 @@ export function TestQuestion(props: Props) {
             maxLength={12}
             autoFocus
             placeholder="?"
-            className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
+            className={
+              look?.input ??
+              "ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
+            }
           />
           <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
-          <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_CHECK}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+          <button
+            type="submit"
+            disabled={pending || typed.trim() === ""}
+            className={look?.check ?? BTN_CHECK}
+          >
+            <span
+              className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+            >
               <Check className="h-6 w-6" />
             </span>
             {last ? m.test.finish : m.test.next}
@@ -162,7 +184,7 @@ export function TestQuestion(props: Props) {
               type="button"
               disabled={pending}
               onClick={() => send(String(i))}
-              className={`${CHOICE} text-3xl`}
+              className={`${look?.choice ?? CHOICE} text-3xl`}
             >
               <FractionText text={c} />
             </button>
@@ -200,6 +222,7 @@ function WrittenAnswer({
   onTyping: () => void;
   m: ReturnType<typeof messagesFor>;
 }) {
+  const look = useQuestionLook();
   const [text, setText] = useState("");
   const next = last ? m.test.finish : m.test.next;
   if (view.format === "on_paper") {
@@ -211,7 +234,12 @@ function WrittenAnswer({
         >
           {m.test.onPaperNow} ({m.test.worth(view.marks)})
         </p>
-        <button type="button" disabled={pending} onClick={() => onSend("")} className={BTN_CHECK}>
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => onSend("")}
+          className={look?.check ?? BTN_CHECK}
+        >
           {m.test.wroteOnPaper}
         </button>
       </div>
@@ -255,8 +283,14 @@ function WrittenAnswer({
       <p id="letters-left" className="text-right text-lg text-zinc-600">
         {m.test.lettersLeft(Math.max(0, left))}
       </p>
-      <button type="submit" disabled={pending || text.trim() === ""} className={BTN_CHECK}>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+      <button
+        type="submit"
+        disabled={pending || text.trim() === ""}
+        className={look?.check ?? BTN_CHECK}
+      >
+        <span
+          className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+        >
           <Check className="h-6 w-6" />
         </span>
         {next}

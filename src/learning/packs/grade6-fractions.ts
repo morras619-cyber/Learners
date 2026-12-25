@@ -37,6 +37,7 @@ import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.js
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
 import { ENGINE_RULES_V45 } from "@/learning/engine/same-day-rules";
+import { ENGINE_RULES_V43_B51, ENGINE_RULES_V43_B51_TRANSFER } from "@/learning/engine/b51/rules";
 import type { Purpose } from "@/learning/engine/types";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { messagesFor } from "@/i18n";
@@ -267,6 +268,10 @@ function poolFor(
 const RULES_V43 = { ...ENGINE_RULES, entryQuestions: 0 };
 const RULES_V44 = { ...ENGINE_RULES_V44, entryQuestions: 0 };
 const RULES_V45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
+// A-B51-3: the first slice of issue #51 (off by default; config's b51Slice1).
+const RULES_V43_B51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
+// The same with the transfer check (question 357; off by default; config's b51Transfer).
+const RULES_V43_B51_TRANSFER = { ...ENGINE_RULES_V43_B51_TRANSFER, entryQuestions: 0 };
 
 export const grade6Fractions: SubjectPack = {
   key: "grade6-fractions",
@@ -276,7 +281,9 @@ export const grade6Fractions: SubjectPack = {
   rules: RULES_V43,
   draftRules: RULES_V44,
   sameDayRules: RULES_V45,
-  ruleVersions: [RULES_V43, RULES_V44, RULES_V45],
+  b51Rules: RULES_V43_B51,
+  b51TransferRules: RULES_V43_B51_TRANSFER,
+  ruleVersions: [RULES_V43, RULES_V44, RULES_V45, RULES_V43_B51, RULES_V43_B51_TRANSFER],
   earlierSkill: earlierSkillOf,
   covers: (skillKey) => G6_SKILLS.has(skillKey),
   checkKinds: (skillKey, code) => (code ? mixUpKinds(code) : gapKinds(skillKey)),

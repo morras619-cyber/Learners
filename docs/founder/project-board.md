@@ -108,3 +108,56 @@ in `scripts/github/project-sync.test.ts`.
 5. **Every 90 days:** generate a new token the same way, replace the secret, and delete the old
    token (Settings → Developer settings → Tokens (classic) → Delete). If a token may have leaked,
    delete it at once; the sync simply stops until a new one is saved.
+
+## Tracking procedure (founder, 24 December 2026; permanent, for Claude, ChatGPT and Astra)
+
+The private board **Wraggies Product Development** is the single authoritative project dashboard.
+Every assignment is traceable on it to its authority: LE1–LE9 and the LEC1 handover, the research
+programmes (LSR, ERC) and the research-informed priorities, the Brain milestones, the Sketchbook
+rollout, outstanding functional requirements, independent reviews, founder approvals, and the
+integration and release requirements.
+
+- **One issue per assignment.** Reuse an existing issue; open a bounded new one only where an
+  assignment is untracked. Each issue states status, owner, priority, dependencies, the
+  authoritative specification reference, outstanding requirements and the next action.
+- **Labels follow actual progress**, so the automatic sync stays correct. A feature is never
+  marked Integrated or complete because its documentation, visual redesign or preliminary tests
+  are finished. Integrated still means every "done when" requirement is met and verified in the
+  unified app (rules above).
+- **Confidential research stays private.** Research content and private repository links go on
+  the private board only (draft items, which the founder adds). Public issues use non-sensitive
+  references, such as a document identifier, and never quote it.
+- **When:** at each stage checkpoint, and whenever a status, owner, dependency or next action
+  changes, with a short evidence comment on the issue. No separate audit is needed to keep it
+  current.
+
+## Verification workflow (founder, 24 December 2026; permanent, for Claude, ChatGPT and Astra)
+
+Founder: efficiency never takes precedence over educational effectiveness, accuracy, safety,
+security or reliability. No required test, independent review or acceptance criterion is skipped,
+weakened or removed to go faster. If thorough verification needs more time, take it.
+
+- **One heavy run at a time on the development machine.** Never two full local suites (`npm run
+ci`, the whole db project, or the engine-regression project) at once.
+- **Focused tests for corrections.** After a targeted fix, run the tests for what changed (the
+  unit file, the affected db or engine-regression files, typecheck, lint, the frozen-file check).
+- **Full CI on GitHub at the acceptance checkpoint.** Pushing a branch with code changes runs the
+  same checks as `npm run ci` on GitHub, split into parallel jobs with throwaway databases (a new
+  branch's first push, integration and main are always full; `docs/integration/wui2-ci-efficiency.md`).
+  A green GitHub run on the exact commit counts as the full CI; a local full run is used only when
+  GitHub cannot run it. Pull requests into integration still need `required-full-ci`.
+- **Engine-regression is not part of CI.** Its gates (known-defect files, the multi-seed standard)
+  are run locally and their results reported per seed.
+- **Reviews.** Writers never review their own work. Accepted, unchanged work is not reviewed
+  again; a re-review checks only the fixes and anything they touch.
+- **Blocking only blocks what it affects.** A finding blocks only the work that depends on it;
+  unrelated approved work continues.
+
+## One application (founder, 25 December 2026; permanent, FD-0090)
+
+- At each meaningful milestone, the issue shows: status, owner, commits and pull requests,
+  verification evidence, dependencies, blockers, next action, and any decision for the founder.
+- Safely merged but switched off is **not** Integrated: say "merged, off" in the comment and keep the
+  label In Review until every "done when" is met.
+- An approved decision never keeps the Founder Approval label.
+- Every open branch has a row in `docs/release/branches.md`.

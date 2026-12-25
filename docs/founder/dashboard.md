@@ -45,8 +45,9 @@ ChatGPT gives independent oversight.
 
 1. **Branch deletion, later.** Old branches are tagged and archived first; deleting any needs
    your separate approval.
-2. **The 18 December freeze list.** Whether priorities 1-7 of 22 December replace it
-   (register FD-0022 and FD-0041).
+2. **The first big integration.** One pull request with everything finished since 24 December, and
+   the exact content version of the preview database
+   ([request](../release/preview-content-approval-2026-12-25.md), FD-0091).
 
 More, with detail: [open questions](../open-questions.md) and the
 [phone app release checklist](../mobile/release-checklist.md) (store accounts, costs).

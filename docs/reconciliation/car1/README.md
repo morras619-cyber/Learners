@@ -523,6 +523,17 @@ are now wrong:
 
 The two `CLAUDE.md` rows are founder rules. **They are flagged here and not changed.**
 
+**A-SAF-6 (24 December 2026):** each other row has been corrected, or marked historical where the
+document is a dated specification: readiness rows 8, 9, 12, 17, 19 and notes 8, 18, 19;
+`production-readiness.md` (39 migrations on the preview, run 51449440834); the Pizza Shop and
+fractions pilot specifications (dated status notes); `PROJECT_STATUS.md`; the handover (dated
+note; current parity is NAV-01); the `early-help.ts` header. Also corrected: `data-inventory.md`
+(content-approval migration) and `docs/mobile/release-checklist.md` (SEC-23), where whether the
+engine stays on for the first real families is left to the founder. Approvals that exist only
+outside the decision register (below) are unchanged: recording them is the founder's register.
+Also flagged, not changed: the founder standing rule in `PROJECT_STATUS.md` ("Local migrations …
+are not applied to any hosted database") is out of date since #12 (open question 317).
+
 Approvals that exist only in specifications, issue comments or chat, and are not yet in the
 decision register (ITM-32, RDG-25, CUR-15 and others), include:
 
@@ -534,7 +545,7 @@ decision register (ITM-32, RDG-25, CUR-15 and others), include:
 - G1/G2/G3/G4.1;
 - Early Help;
 - the Teaching Board app icon;
-- the 7- and 14-day memory-check windows;
+- the memory checks due 7 and 21 days after "can do it alone", with windows of 7 and 14 days (src/learning/engine/rules.ts `retention`; ChatGPT review, 24 December 2026: the window lengths, not the check days);
 - most of the 34 curriculum-audit decisions;
 - the native Pizza Shop rebuild (founder, 23 December 2026).
 

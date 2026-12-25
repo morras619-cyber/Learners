@@ -11,11 +11,23 @@ import {
 } from "@/exams/practice-test";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
+import { eventPracticeHeld } from "@/learning/planner/test-holds";
+
+/** Planner decision 1 (FD-0077), checked again on the server: never start on a Brain hold. */
+async function refuseHeld(learner: Parameters<typeof eventPracticeHeld>[1], eventId: string) {
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (
+    intelligentHome &&
+    (await eventPracticeHeld(getDb(), learner, eventId, { allowDraftContent }))
+  )
+    redirect("/kids/calendar");
+}
 
 /** Start a practice test for a test or exam on the child's own calendar. */
 export async function startTestAction(eventId: string) {
   const { learner } = await requireChild();
   if (typeof eventId !== "string" || eventId.length > 64) notFound();
+  await refuseHeld(learner, eventId);
   // startPracticeTest only uses the child's own calendar.
   const id = await startPracticeTest(getDb(), learner, eventId, {
     allowDraftContent: getConfig().allowDraftContent,

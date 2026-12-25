@@ -64,13 +64,18 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { earlierOnVisit } from "./b51/earlier-first";
+import { practiceStopped } from "./b51/practice-stop";
+import { servesTeaching } from "./b51/purpose";
+import { ownWork, teachingShownIn } from "./own-work";
+import { b51Of } from "./b51/rules";
+import { metFormsOnVisit, withoutTransfer } from "./b51/transfer";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
 import { replay } from "./replay";
 import { BRAIN_RULES } from "@/learning/brain";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
 import { getChild } from "@/lib/learners";
-import { independence } from "@/learning/independence";
 import {
   anotherSceneFor,
   currentFrame,
@@ -81,10 +86,12 @@ import {
 } from "@/teaching/scenes";
 import {
   JourneyChangedError,
+  changedMeanwhile,
   appendEventsIn,
   childJourney,
   dateOfDay,
   dayOf,
+  engineEventsOf,
   engineOf,
   historyOf,
   isCurrentJourney,
@@ -93,6 +100,11 @@ import {
   pickJourney,
   positionOf,
   notePracticeOnSkill,
+  QUESTIONS_CHANGED,
+  CLOSED_AT_REQUEST,
+  SITTING_CLOSED_AT_REQUEST,
+  closedReasonOf,
+  rulesOf,
   startJourney,
   type StoredEvent,
 } from "./store";
@@ -141,7 +153,7 @@ type JPlan = {
   /** The lesson to read now, before any question (explanation 1 is A, 2 is B). A v4.4 step
    * back is a lesson on the EARLIER skill (`skillId`): explanation 1, then 2 the second time. */
   lesson?: { method: "A" | "B"; explanation: 1 | 2; skillId?: string; stepBack?: true };
-  /** v4.5: this sitting gave a lesson (kept after it is read, for the hours after teaching). */
+  /** v4.5 and "v4.3-b51": this sitting gave a lesson (kept after it is read). */
   taught?: true;
   /**
    * The teaching scene of this sitting (server delivery of the Master Teaching Library). With
@@ -157,8 +169,65 @@ type JPlan = {
   /** An extra-practice sitting (the app's own; the engine never sees its answers). */
   extra?: boolean;
   /** How the sitting ended. */
-  end?: "visit" | "finished";
+  end?: "visit" | "finished" | typeof SITTING_CLOSED_AT_REQUEST;
+  /**
+   * A-B51-3 (G7, "v4.3-b51" only): the child stopped this sitting (stopJourneySitting), at this
+   * moment (ISO). For the rest of that South African day it takes no answers and is not offered
+   * again; from the next day it is the journey's unfinished sitting, as any other. Never a
+   * completion, never XP, never an engine event, and nothing is inferred from it.
+   */
+  stopped?: true;
+  stoppedAt?: string;
 };
+
+/**
+ * Saves a sitting's plan inside the answer's transaction (review N-F2b). The plan was read
+ * before the transaction, so a stop (G7) may have landed meanwhile: the child's `stopped` and
+ * `stoppedAt` on the row now are kept, and the write happens only if the row's plan is still
+ * the one just read here (one fresh read and retry), so a stop is never lost. A teaching-scene
+ * step taken meanwhile is kept too (question 342, `furtherScene`). Nothing else changes: the
+ * plan written is exactly the one given whenever neither landed. A sitting deleted mid-answer
+ * ends in JourneyChangedError (callers answer "already_answered") instead of a Prisma
+ * not-found error.
+ */
+async function writePlan(
+  tx: Pick<Db, "practiceSession">,
+  sessionId: string,
+  plan: JPlan,
+  data: { completedAt?: Date } = {},
+) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const cur = await tx.practiceSession.findUnique({
+      where: { id: sessionId },
+      select: { plan: true },
+    });
+    if (!cur) break;
+    const was = readPlan(cur.plan);
+    const keep = {
+      ...(was.stopped && { stopped: was.stopped, stoppedAt: was.stoppedAt }),
+      ...(furtherScene(was.scene, plan.scene) && { scene: was.scene }),
+    };
+    const { count } = await tx.practiceSession.updateMany({
+      where: { id: sessionId, plan: { equals: cur.plan as Prisma.InputJsonValue } },
+      data: { ...data, plan: asJson({ ...plan, ...keep }) },
+    });
+    if (count === 1) return;
+  }
+  throw new JourneyChangedError();
+}
+
+/** Question 342: is `was` the same scene as `next`, with more of it done? A scene only moves on. */
+const furtherScene = (was: JPlan["scene"], next: JPlan["scene"]) =>
+  !!was &&
+  !!next &&
+  was.lessonId === next.lessonId &&
+  was.revision === next.revision &&
+  was.why === next.why &&
+  was.steps.length > next.steps.length;
+
+/** G7: the sitting was stopped by the child on the South African day of `now`. */
+const stoppedToday = (plan: JPlan, now: Date) =>
+  !!plan.stopped && !!plan.stoppedAt && todayInSA(new Date(plan.stoppedAt)) === todayInSA(now);
 
 const readPlan = (json: Prisma.JsonValue) => json as unknown as JPlan;
 const asJson = (plan: JPlan) => plan as unknown as Prisma.InputJsonValue;
@@ -192,7 +261,13 @@ export type JourneyCard = {
   finished: FinishedWord | null;
   /** v4.5, for "wait" only, when set: the daily question limit was reached, or a rest after a
    * lesson before practice. Absent otherwise. */
-  pause?: "daily-limit" | "rest";
+  pause?: "daily-limit" | "rest" | "earlier-first";
+  /** "v4.3-b51" (G7), for "wait" only: the child stopped here today. No more practice on this
+   * skill is offered or recommended today. Absent otherwise. */
+  stopped?: true;
+  /** Skills guarded by B51_SLICE1, for "wait" only: the last practice had nothing right, so no
+   * more practice until the child gets this skill right alone (b51/practice-stop.ts). */
+  practiceStopped?: true;
 };
 
 /** What a finished journey may say to a child (F6). Never "mastered" or "struggling". */
@@ -260,7 +335,9 @@ export async function journeyCards(
     }
     if (placed) continue;
     // A journey closed because the questions changed is not a finish to show the child.
-    const done = rows.find((r) => r.mixUp === code && r.finishedAt && !r.closedReason);
+    const done = rows.find(
+      (r) => r.mixUp === code && r.finishedAt && r.closedReason !== QUESTIONS_CHANGED,
+    );
     if (done) at(done.skillId).finished.push(done);
   }
   // Decision 268: a general skill-gap journey (no confirmed mix-up) for each skill where the
@@ -277,9 +354,22 @@ export async function journeyCards(
     const c = await journeyStartCheck(db, learner.id, s.code, null);
     if (c.ok) at(s.id).offers.push(SKILL_GAP);
     else {
-      const done = gap.find((r) => r.finishedAt && !r.closedReason);
+      const done = gap.find((r) => r.finishedAt && r.closedReason !== QUESTIONS_CHANGED);
       if (done) at(s.id).finished.push(done);
     }
+  }
+
+  // A finished journey on an earlier idea that another journey now waits for (FD-0067 3a): the
+  // "go back a step" plan teaches it again, so its old finished card must not take that step's
+  // place (review S2). Only "v4.3-b51" journeys wait like this.
+  const finishedOnly = [...bucket].filter(
+    ([, b]) => b.finished.length && !b.open.length && !b.offers.length,
+  );
+  const goBackTo = new Set<string>();
+  if (finishedOnly.length) {
+    const { waitingForEarlier } = await import("./b51/earlier-first");
+    for (const teach of (await waitingForEarlier(db, learner.id, skills, now)).values())
+      for (const t of teach) goBackTo.add(t.id);
   }
 
   const today = todayInSA(now);
@@ -287,6 +377,7 @@ export async function journeyCards(
   for (const s of skills) {
     const b = bucket.get(s.id);
     if (!b) continue;
+    if (goBackTo.has(s.id) && finishedOnly.some(([id]) => id === s.id)) continue;
     const base = {
       skillId: s.id,
       skillCode: s.code,
@@ -300,7 +391,18 @@ export async function journeyCards(
     // A memory check that is due comes before a new journey on the same skill: its day never
     // moves, and starting something new first would count as practice before it.
     const memoryDue = states.some((x) => x.state === "ready" && x.memoryCheck);
-    if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
+    // G7: the child stopped on this skill today: another journey on the same skill, or a new one,
+    // is not a way round that. Nothing on it is offered before tomorrow.
+    const stopped = states.find((x) => x.stopped);
+    if (stopped)
+      cards.push({
+        ...base,
+        state: "wait",
+        on: dayToDate(stopped.on ?? today),
+        memoryCheck: stopped.memoryCheck,
+        stopped: true as const,
+      });
+    else if (states.some((x) => x.state === "resume")) cards.push({ ...base, state: "resume" });
     else if (memoryDue) cards.push({ ...base, state: "ready", memoryCheck: true });
     else if (b.offers.length)
       // v4.5: a new journey's first sitting also keeps to the daily question limit.
@@ -330,6 +432,20 @@ export async function journeyCards(
       if (outcome) cards.push({ ...base, state: "finished", finished: finishedWord(outcome) });
     }
   }
+  // The stop after a practice with nothing right (B2, B3), on every route that offers or starts
+  // practice: the cards, the tutor (which reads the cards) and startExtraPractice below.
+  const waiting = cards.filter((c) => c.state === "wait");
+  if (waiting.length && getConfig().b51Slice1) {
+    // Loaded here: guard.ts reads history.ts, which reads this file.
+    const { guarded } = await import("./b51/guard");
+    const held = await practiceStopped(
+      db,
+      learner.id,
+      waiting.filter((c) => guarded(c.skillCode)).map((c) => c.skillId),
+      now,
+    );
+    for (const c of waiting) if (held.has(c.skillId)) c.practiceStopped = true;
+  }
   return cards;
 }
 
@@ -343,6 +459,16 @@ type JourneyRow = NonNullable<Awaited<ReturnType<typeof childJourney>>>;
 /** An open journey's sitting today: under way, ready to start, or come back on a day. */
 async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Date) {
   const open = await openSitting(db, learnerId, row);
+  // G7: stopped today: nothing on this journey is offered again today (no pressure).
+  if (open && stoppedToday(readPlan(open.plan), now))
+    return {
+      state: "wait" as const,
+      on: dateOfDay(row.startedOn, dayOf(row.startedOn, now) + 1),
+      memoryCheck: false,
+      pause: undefined,
+      stopped: true as const,
+      row,
+    };
   if (open)
     return { state: "resume" as const, on: null, memoryCheck: false, pause: undefined, row };
   const v = await today(db, learnerId, row, now);
@@ -354,7 +480,8 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
     on: dateOfDay(row.startedOn, v.on),
     memoryCheck: v.why === "memory-check",
     /** v4.5: why the child waits, when it is the daily limit or a rest after a lesson. */
-    pause: v.why === "daily-limit" || v.why === "rest" ? v.why : undefined,
+    pause:
+      v.why === "daily-limit" || v.why === "rest" || v.why === "earlier-first" ? v.why : undefined,
     row,
   };
 }
@@ -366,7 +493,10 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
  * and checks out of the hours just after a lesson ("rest": BRAIN_RULES.afterTeaching).
  */
 async function today(
-  db: Pick<Db, "practiceSession" | "attempt" | "learnerProfile">,
+  db: Pick<
+    Db,
+    "practiceSession" | "attempt" | "learnerProfile" | "diagnosticSkill" | "skillLesson"
+  >,
   learnerId: string,
   row: JourneyRow,
   now: Date,
@@ -392,10 +522,15 @@ async function today(
     return p.journeyId === row.id && !p.extra && p.day >= day;
   }).length;
   if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
-  const events = pos.events.map((e) =>
-    e.type === "ask" ? { type: "ask" as const, answer: e.answer } : e,
-  );
-  const v = visitToday(row.mixUp, rules, events, opts, day);
+  const events = engineEventsOf(pos.events);
+  // FD-0067 3a ("v4.3-b51" only): the earlier gap's state goes into today's visit.
+  const visit = b51Of(rules)
+    ? {
+        ...(await earlierOnVisit(db, learnerId, row.skillId, now)),
+        ...(await metFormsOnVisit(db, learnerId, opts.transferForms ?? [])),
+      }
+    : {};
+  const v = { ...visitToday(row.mixUp, rules, events, opts, day, visit), visit };
   if (!v.ok || !sameDayOf(rules)) return v;
   // v4.5: never past the child's daily limit (a new sitting may ask up to sittingMax).
   if (!(await sittingFitsToday(db, learnerId, now)))
@@ -462,6 +597,8 @@ export async function startSkillSitting(
     (c) => c.skillId === skillId,
   );
   if (!card || card.state === "finished") return { ok: false, reason: "not_available" };
+  // G7: stopped on this skill today: no other journey on it starts today either.
+  if (card.stopped) return { ok: false, reason: "wait", on: card.on ?? undefined };
   if (card.state === "start") {
     // Every offered mix-up on this skill gets its own journey (decision C); none is combined.
     const findings = await checkupMixUps(db, learner.id, skill.topicId);
@@ -519,6 +656,12 @@ export async function startSitting(
   const row = await childJourney(db, learner.id, journeyId);
   if (!row || row.finishedAt) return { ok: false, reason: "not_available" };
   const already = await openSitting(db, learner.id, row);
+  if (already && stoppedToday(readPlan(already.plan), now))
+    return {
+      ok: false,
+      reason: "wait",
+      on: dayToDate(dateOfDay(row.startedOn, dayOf(row.startedOn, now) + 1)),
+    };
   if (already) return { ok: true, sessionId: already.id };
   const skill = await db.diagnosticSkill.findUniqueOrThrow({
     where: { id: row.skillId },
@@ -554,6 +697,7 @@ export async function startSitting(
       const visits: StoredEvent[] = Array.from({ length: v.visits }, () => ({
         type: "visit" as const,
         day,
+        ...v.visit,
       }));
       const after = await appendEventsIn(tx, learner.id, row.id, row.eventCount, visits, now, {
         requireAttemptIds: true,
@@ -565,7 +709,7 @@ export async function startSitting(
     return { ok: true, sessionId };
   } catch (e) {
     // Two taps at once: the other tap started the sitting.
-    if (e instanceof JourneyChangedError) {
+    if (changedMeanwhile(e)) {
       const open = await openSitting(db, learner.id, row);
       if (open) return { ok: true, sessionId: open.id };
       return { ok: false, reason: "not_available" };
@@ -700,16 +844,22 @@ async function advance(
         throw new SittingError("An extra-practice sitting is not offered in the app.");
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
-        if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
+        const R = engineOf(ctx.row).rules;
+        if (sameDayOf(R) || b51Of(R)) plan.taught = true;
         // A skill-gap journey (no mix-up) gets a general scene: one that targets no single mix-up.
         const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
         // The first lesson is followed by two questions alone; a lesson taught again (going over
         // it, or after a memory check) ends the sitting, and practice follows next time.
+        // "v4.3-b51": practice follows in the same sitting, so the lesson is really used.
         if (scene)
           plan.scene = startScene(
             scene,
             "lesson",
-            pos.trace.phase === "explaining" ? "alone" : "later",
+            pos.trace.phase === "explaining"
+              ? "alone"
+              : b51Of(R)
+                ? (pos.trace.rung ?? "hint-after-wrong")
+                : "later",
           );
         break;
       }
@@ -727,7 +877,9 @@ async function advance(
         if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
         break;
       }
-      if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
+      // "v4.3-b51": never a second explanation in the sitting that just gave a lesson.
+      const justTaught = !!plan.taught && !!b51Of(engineOf(ctx.row).rules);
+      if (req.kind === "guided" && !plan.scene && !justTaught && getConfig().earlyHelp)
         await anotherWay(tx, ctx, sessionId, plan, req.support);
       plan.support = req.support;
       plan.example = undefined;
@@ -780,7 +932,7 @@ async function advance(
     // "help-again" is opened by the answer that led to it (submitJourneyAnswer).
     throw new SittingError("Help was asked for without a wrong answer.");
   }
-  await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
+  await writePlan(tx, sessionId, plan);
   return { finished: false };
 }
 
@@ -807,7 +959,14 @@ async function journeySittings(
       startedAt: true,
       completedAt: true,
       attempts: {
-        select: { isCorrect: true, questionIndex: true, hintShown: true, shown: true },
+        select: {
+          isCorrect: true,
+          questionIndex: true,
+          hintShown: true,
+          shown: true,
+          skillId: true,
+          diagnosticItem: { select: { generatorKey: true, skill: { select: { code: true } } } },
+        },
       },
     },
   });
@@ -821,26 +980,61 @@ async function journeySittings(
     .filter((r) => r.plan.journeyId === journey.id && !r.plan.extra);
 }
 
-const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingResult[] =>
-  rows.map((r) => {
-    const taught = !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain");
-    // The one rule (src/learning/independence.ts), as brain.ts applies it: guided practice is
-    // a supported activity ("teaching, never proof", types.ts); a hint offered or opened, a
-    // worked example in the sitting, teaching earlier in the same sitting, or a question asked
-    // before (repeat) also makes a first try supported. Help tries are not attempts here.
-    const own = r.attempts.filter((a) => {
-      const item = r.plan.items[a.questionIndex];
-      const shown = (a.shown ?? {}) as { exampleShown?: boolean };
-      return independence({
-        attempt: "first",
-        hintBefore: a.hintShown || !!item?.hintBefore,
-        exampleBefore: !!shown.exampleShown || !!item?.exampleShown || !!r.plan.example,
-        supportedActivity:
-          !item || item.purpose === "practice" || item.purpose === "extra-practice",
-        familiar: !!item?.repeat,
-        afterTeaching: taught,
-      }).independent;
-    });
+/**
+ * A-B51-3 G8 (FD-0078 OQ328, OQ329; the founder's participation decision, spec 0.9.11): whether
+ * early help counts a sitting as one where the child was TAUGHT, under v4.3-b51 only. Exposure
+ * (a lesson read, a scene moved through without a choice) never resets early help's count of
+ * sittings since the child was last taught. Participation is, as b51/delivery.ts reads it: an
+ * "another way" scene finished with a choice it asked for (sceneLevel), or a lesson read
+ * ("after-explain" question) in a COMPLETED sitting with an answer to a question that serves
+ * what is being taught (lessonLevel; b51/purpose.ts, OQ343). Not used for the evidence rule: see resultsOf.
+ */
+type TaughtJourney = { skillId: string; mixUp: string | null; stepBackSkill: string | null };
+const taughtWithParticipation = (
+  r: Awaited<ReturnType<typeof journeySittings>>[number],
+  journey: TaughtJourney,
+): boolean => {
+  const scene = r.plan.scene;
+  if (scene?.done && scene.steps.some((x) => x.choiceId !== null)) return true;
+  return (
+    r.done &&
+    r.plan.end !== SITTING_CLOSED_AT_REQUEST &&
+    r.plan.items.some((i) => i.purpose === "after-explain") &&
+    r.attempts.some(
+      (a) =>
+        a.skillId === journey.skillId ||
+        (!!a.diagnosticItem &&
+          servesTeaching(
+            // The own skill is decided by id, above.
+            { skill: "", stepBackSkill: journey.stepBackSkill, mixUp: journey.mixUp },
+            { skill: a.diagnosticItem.skill.code, form: a.diagnosticItem.generatorKey },
+          ) !== null),
+    )
+  );
+};
+
+/** Whether a journey runs with the slice's participation-only rule (v4.3-b51; G8). */
+const participationOnlyOf = (row: { packKey: string; rulesVersion: string }): boolean => {
+  const pack = packByKey(row.packKey);
+  const R = pack && rulesOf(pack, row.rulesVersion);
+  return !!(R && b51Of(R)?.participationOnly);
+};
+
+const resultsOf = (
+  all: Awaited<ReturnType<typeof journeySittings>>,
+  journey?: TaughtJourney & { packKey: string; rulesVersion: string },
+): SittingResult[] => {
+  // The slice's transfer check changes no other decision, early help included (v4.4 unchanged).
+  const rows = journey && participationOnlyOf(journey) ? withoutTransfer(all) : all;
+  return rows.map((r) => {
+    // Teaching SHOWN in the sitting (exposure included): v4.3's rule, and always the evidence
+    // rule's "afterTeaching", so an answer after exposure-only teaching is never the child's
+    // own (independence.ts, unchanged; never loosened under v4.3-b51).
+    const teachingShown = teachingShownIn(r.plan);
+    const taught =
+      journey && participationOnlyOf(journey) ? taughtWithParticipation(r, journey) : teachingShown;
+    // The child's own, unaided first tries (own-work.ts: the one independence rule).
+    const own = r.attempts.filter((a) => ownWork(r.plan, a));
     return {
       day: todayInSA(r.at),
       answered: r.attempts.length,
@@ -850,6 +1044,7 @@ const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingRe
       independentRight: own.filter((a) => a.isCorrect).length,
     };
   });
+};
 
 /**
  * Early help, step 1 (src/learning/early-help.ts): after three unsuccessful teaching sittings
@@ -858,7 +1053,12 @@ const resultsOf = (rows: Awaited<ReturnType<typeof journeySittings>>): SittingRe
  */
 async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, support: Support) {
   const earlier = await journeySittings(tx, ctx.learnerId, ctx.row, sessionId);
-  if (!earlyHelp(resultsOf(earlier)).changeExplanation) return;
+  if (!earlyHelp(resultsOf(earlier, ctx.row)).changeExplanation) return;
+  // A-B51-3 (G6, every route): never "another way" again where it failed for this target.
+  if (b51Of(engineOf(ctx.row).rules)) {
+    const { anotherWayFailed } = await import("./b51/guard");
+    if (await anotherWayFailed(tx as unknown as Db, ctx.learnerId, ctx.row)) return;
+  }
   // Only scenes the child finished count as shown: one left unfinished (the website does not
   // draw scenes yet) is offered again, so the library is never used up with nothing taught.
   const shown = earlier.flatMap((r) => (r.plan.scene?.done ? [r.plan.scene.difficultyId] : []));
@@ -867,17 +1067,38 @@ async function anotherWay(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, supp
 }
 
 /**
+ * A-B51-3 (G1a availability, b51/history.ts): whether scenes.ts would offer an "another way"
+ * scene for this skill and mix-up (null: a skill gap) at all, by its own release rule (approved
+ * everywhere, drafts only where drafts may be). Reads only; changes nothing. Here because only
+ * the teaching sitting may use the scene module (scripts/review/mtl-boundary.test.ts).
+ */
+export const anotherWayReleased = (skillCode: string, mixUp: string | null): boolean =>
+  anotherSceneFor(skillCode, mixUp, []) !== null;
+
+/**
  * The early-help reading of a child's journey (completed sittings only). Computed for review
  * and evaluation; nothing is shown to a parent or child from it (src/learning/early-help.ts).
  */
 export async function journeyEarlyHelp(db: Db, learnerId: string, journeyId: string) {
   const journey = await db.skillJourney.findFirst({
     where: { id: journeyId, learnerProfileId: learnerId },
-    select: { id: true, skillId: true },
+    select: {
+      id: true,
+      skillId: true,
+      packKey: true,
+      rulesVersion: true,
+      mixUp: true,
+      stepBackSkill: true,
+    },
   });
   if (!journey) return null;
   const rows = await journeySittings(db as unknown as Tx, learnerId, journey);
-  return earlyHelp(resultsOf(rows.filter((r) => r.done)));
+  return earlyHelp(
+    resultsOf(
+      rows.filter((r) => r.done),
+      journey,
+    ),
+  );
 }
 
 export type ParentHeadsUp = {
@@ -909,12 +1130,19 @@ export async function parentHeadsUps(
       finishedAt: null,
       phase: { not: "waiting_for_later_check" },
     },
-    select: { id: true, skillId: true },
+    select: {
+      id: true,
+      skillId: true,
+      packKey: true,
+      rulesVersion: true,
+      mixUp: true,
+      stepBackSkill: true,
+    },
   });
   const out: ParentHeadsUp[] = [];
   for (const j of open) {
     const rows = (await journeySittings(db as unknown as Tx, child.id, j)).filter((r) => r.done);
-    const note = earlyHelp(resultsOf(rows)).parentNote;
+    const note = earlyHelp(resultsOf(rows, j)).parentNote;
     if (!note) continue;
     out.push({
       journeyId: j.id,
@@ -929,10 +1157,7 @@ export async function parentHeadsUps(
 async function completeSitting(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, now: Date) {
   plan.support = undefined;
   plan.example = undefined;
-  await tx.practiceSession.update({
-    where: { id: sessionId },
-    data: { completedAt: now, plan: asJson(plan) },
-  });
+  await writePlan(tx, sessionId, plan, { completedAt: now });
   const xp = await awardXp(
     tx,
     ctx.learnerId,
@@ -978,7 +1203,7 @@ async function nextExtra(
     ...(chosen.repeat && { repeat: true }),
     q: dxOf(chosen),
   });
-  await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
+  await writePlan(tx, sessionId, plan);
   return { finished: false };
 }
 
@@ -1007,6 +1232,10 @@ export async function startExtraPractice(
   if (!card || card.state !== "wait") return { ok: false, reason: "not_available" };
   // v4.5: no extra practice during the rest after a lesson, nor at the daily limit.
   if (card.pause) return { ok: false, reason: "not_available" };
+  // G7: the child stopped on this skill today: no more practice on it today (no pressure).
+  if (card.stopped) return { ok: false, reason: "not_available" };
+  // The last practice here had nothing right: teaching first (b51/practice-stop.ts).
+  if (card.practiceStopped) return { ok: false, reason: "not_available" };
   // v4.5: extra practice is more questions: never past the daily limit.
   const left = await questionsLeftToday(db, learner.id, now);
   if (left !== null && left < ENGINE_RULES.extraPractice.questions)
@@ -1047,7 +1276,7 @@ export async function startExtraPractice(
     });
     return { ok: true, sessionId };
   } catch (e) {
-    if (e instanceof JourneyChangedError) return { ok: false, reason: "not_available" };
+    if (changedMeanwhile(e)) return { ok: false, reason: "not_available" };
     throw e;
   }
 }
@@ -1135,24 +1364,26 @@ async function keepCurrentVisible(
         const was = now && readPlan(now.plan).items[index];
         if (!now || now.completedAt || now._count.attempts !== index || was?.key !== item.key)
           throw new JourneyChangedError();
-        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        await writePlan(tx, s.id, plan);
         return;
       }
       throw new SittingError("No visible question is left for this sitting.");
     });
     return { changed: true };
   } catch (e) {
-    if (e instanceof SittingError || e instanceof JourneyChangedError) return null;
+    if (e instanceof SittingError || changedMeanwhile(e)) return null;
     throw e;
   }
 }
 
 /** The session, its journey and the topic content, for an action on a sitting under way. */
-async function loadSitting(db: Db, learner: Learner, sessionId: string) {
+async function loadSitting(db: Db, learner: Learner, sessionId: string, now = new Date()) {
   if (!engineOn()) return null;
   const s = await ownSitting(db, learner.id, sessionId);
   if (!s || s.completedAt) return null;
   const plan = readPlan(s.plan);
+  // G7: a sitting the child stopped takes nothing more today.
+  if (stoppedToday(plan, now)) return null;
   const row = await childJourney(db, learner.id, plan.journeyId);
   if (!row || row.finishedAt) return null;
   const content = await topicContent(db, learner, s.topicId, getConfig().allowDraftContent);
@@ -1176,7 +1407,7 @@ export async function submitJourneyAnswer(
   now = new Date(),
   retried = false,
 ): Promise<DxAnswerResult> {
-  const got = await loadSitting(db, learner, input.sessionId);
+  const got = await loadSitting(db, learner, input.sessionId, now);
   if (!got) return { ok: false, reason: "not_found" };
   const { s, plan, row, content } = got;
   const index = s._count.attempts;
@@ -1271,13 +1502,13 @@ export async function submitJourneyAnswer(
           const guessOnly =
             q.type === "multiple_choice" && q.choices.length - plan.pending.ruledOut.length <= 1;
           if (!guessOnly) {
-            await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+            await writePlan(tx, s.id, plan);
             return { finished: false, helpExplained: false };
           }
           const twin = twinFor(ctx, plan, item);
           if (twin) {
             plan.pending = { ...plan.pending, step: "twin", ruledOut: [], given: null, twin };
-            await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+            await writePlan(tx, s.id, plan);
             return { finished: false, helpExplained: false };
           }
           plan.pending = undefined;
@@ -1320,7 +1551,7 @@ export async function submitJourneyAnswer(
             return { ...(await advance(tx, ctx, s.id, plan, done, now)), helpExplained: true };
           }
         }
-        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        await writePlan(tx, s.id, plan);
         return { finished: false, helpExplained: false };
       }
       const ctx = await contextFor(tx, learner, row, content, s.id, now);
@@ -1351,12 +1582,11 @@ export async function submitJourneyAnswer(
     };
   } catch (e) {
     // Another journey's practice note changed this record meanwhile: nothing was saved; once more.
-    if (e instanceof JourneyChangedError && !retried)
-      return submitJourneyAnswer(db, learner, input, now, true);
+    if (changedMeanwhile(e) && !retried) return submitJourneyAnswer(db, learner, input, now, true);
     // Two taps at once: the database allows one answer per question, and one change per journey.
     if (
       (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") ||
-      e instanceof JourneyChangedError
+      changedMeanwhile(e)
     )
       return { ok: false, reason: "already_answered" };
     throw e;
@@ -1403,7 +1633,7 @@ export async function submitJourneyHelp(
   now = new Date(),
   retried = false,
 ): Promise<DxHelpResult> {
-  const got = await loadSitting(db, learner, input.sessionId);
+  const got = await loadSitting(db, learner, input.sessionId, now);
   if (!got) return { ok: false, reason: "not_found" };
   const { s, plan, row, content } = got;
   const p = plan.pending;
@@ -1470,7 +1700,7 @@ export async function submitJourneyHelp(
         },
       });
       if (next) {
-        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        await writePlan(tx, s.id, plan);
         return;
       }
       // Extra practice: the engine never hears about it.
@@ -1491,11 +1721,10 @@ export async function submitJourneyHelp(
       finished = (await advance(tx, ctx, s.id, plan, done, now)).finished;
     });
   } catch (e) {
-    if (e instanceof JourneyChangedError && !retried)
-      return submitJourneyHelp(db, learner, input, now, true);
+    if (changedMeanwhile(e) && !retried) return submitJourneyHelp(db, learner, input, now, true);
     if (
       (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") ||
-      e instanceof JourneyChangedError
+      changedMeanwhile(e)
     )
       return { ok: false, reason: "already_answered" };
     throw e;
@@ -1526,7 +1755,7 @@ export async function finishJourneyLesson(
   now = new Date(),
   retried = false,
 ): Promise<boolean> {
-  const got = await loadSitting(db, learner, sessionId);
+  const got = await loadSitting(db, learner, sessionId, now);
   if (!got) return false;
   const { s, plan, row, content } = got;
   const pos = positionOf(row);
@@ -1564,9 +1793,9 @@ export async function finishJourneyLesson(
     });
   } catch (e) {
     // Changed meanwhile (another tap, or another journey's practice note): look again once.
-    if (e instanceof JourneyChangedError && !retried)
+    if (changedMeanwhile(e) && !retried)
       return finishJourneyLesson(db, learner, sessionId, explanation, now, true);
-    if (e instanceof JourneyChangedError) return false;
+    if (changedMeanwhile(e)) return false;
     throw e;
   }
   return true;
@@ -1596,7 +1825,7 @@ export async function submitSceneAction(
   input: { sessionId: string; frameId: string; choiceId: string | null },
   now = new Date(),
 ): Promise<SceneActionResult> {
-  const got = await loadSitting(db, learner, input.sessionId);
+  const got = await loadSitting(db, learner, input.sessionId, now);
   if (!got || !got.plan.scene) return { ok: false, reason: "not_found" };
   const { s, plan } = got;
   const before = plan.scene!;
@@ -1674,8 +1903,59 @@ const modeOf = (item: JItem, support: Support | undefined): SittingMode =>
               ? "hint"
               : "try-first";
 
+/** G7: whether a journey runs with the slice's voluntary stop ("v4.3-b51"). */
+const voluntaryStopOf = (row: { packKey: string; rulesVersion: string }): boolean => {
+  const pack = packByKey(row.packKey);
+  const R = pack && rulesOf(pack, row.rulesVersion);
+  return !!(R && b51Of(R)?.voluntaryStop);
+};
+
+export type StopResult = { ok: true } | { ok: false; reason: "not_found" | "not_available" };
+
+/**
+ * A-B51-3 (G7; spec 0.9.3 P-d; FD-0078): the child stops the sitting under way. Only the
+ * child's OWN sitting (scoped by the child's id; another child's reads as "not found"), only
+ * an open sitting of a "v4.3-b51" journey (any other journey: "not available", exactly as
+ * before the slice). It ends the sitting for the day and has NO side effects: no completion, no
+ * XP, no engine event, no decision, nothing inferred about the child; other topics and skills
+ * stay offered the same day. Stopping twice is the same as once.
+ */
+export async function stopJourneySitting(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  now = new Date(),
+): Promise<StopResult> {
+  if (!engineOn()) return { ok: false, reason: "not_available" };
+  // Review F2: compare-and-set on the plan (as submitSceneAction does), so a stop never writes
+  // back a plan that an answer or a scene changed meanwhile. One fresh read and retry.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const s = await ownSitting(db, learnerId, sessionId);
+    if (!s) return { ok: false, reason: "not_found" };
+    const plan = readPlan(s.plan);
+    const journey = await db.skillJourney.findFirst({
+      where: { id: plan.journeyId, learnerProfileId: learnerId },
+      select: { packKey: true, rulesVersion: true, finishedAt: true },
+    });
+    if (!journey || !voluntaryStopOf(journey) || s.completedAt || journey.finishedAt || plan.extra)
+      return { ok: false, reason: "not_available" };
+    if (stoppedToday(plan, now)) return { ok: true };
+    const { count } = await db.practiceSession.updateMany({
+      where: {
+        id: s.id,
+        learnerProfileId: learnerId,
+        completedAt: null,
+        plan: { equals: s.plan as Prisma.InputJsonValue },
+      },
+      data: { plan: asJson({ ...plan, stopped: true, stoppedAt: now.toISOString() }) },
+    });
+    if (count === 1) return { ok: true };
+  }
+  return { ok: false, reason: "not_available" };
+}
+
 /** What a sitting's screen shows. Never the answer to the current question. */
-export async function sittingView(db: Db, learnerId: string, sessionId: string) {
+export async function sittingView(db: Db, learnerId: string, sessionId: string, now = new Date()) {
   if (!engineOn()) return null;
   let s = await ownSitting(db, learnerId, sessionId);
   if (!s) return null;
@@ -1684,9 +1964,17 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
     where: { id: plan.journeyId, learnerProfileId: learnerId },
   });
   if (!journey) return null;
+  // G7: stopped today: the screen sends the child back to the topic (nothing to answer).
+  const stopped = !s.completedAt && stoppedToday(plan, now);
   // FD-0067 correction (e): the question waiting for an answer is checked against today's
   // approval status. One retired (or no longer visible) since it was chosen is never shown.
-  if (!s.completedAt && !plan.pending && !plan.lesson && plan.items[s._count.attempts]) {
+  if (
+    !stopped &&
+    !s.completedAt &&
+    !plan.pending &&
+    !plan.lesson &&
+    plan.items[s._count.attempts]
+  ) {
     const kept = await keepCurrentVisible(db, learnerId, s, plan, journey);
     if (!kept) return null;
     if (kept.changed) {
@@ -1696,7 +1984,7 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
   }
   const p = plan.pending;
   const index = p ? p.index : s._count.attempts;
-  const item = s.completedAt ? undefined : plan.items[index];
+  const item = s.completedAt || stopped ? undefined : plan.items[index];
   const outcome =
     s.completedAt && plan.end === "finished" ? (historyOf(journey)?.outcome ?? null) : null;
   const went =
@@ -1717,13 +2005,21 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
     showsDraft: plan.showsDraft,
     index,
     completed: !!s.completedAt,
+    // G7 ("v4.3-b51" only; set only when true, so every other sitting reads exactly as before):
+    // stopped today (nothing more today), or the child may stop it now.
+    ...(stopped && { stopped: true as const }),
+    ...(!s.completedAt &&
+      !stopped &&
+      !plan.extra &&
+      !journey.finishedAt &&
+      voluntaryStopOf(journey) && { canStop: true as const }),
     xpEarned: s.xpEntries.reduce((n, x) => n + x.amount, 0),
     /** The lesson to read first (the page sends the child there). */
-    lesson: !s.completedAt && plan.lesson ? plan.lesson.explanation : null,
+    lesson: !s.completedAt && !stopped && plan.lesson ? plan.lesson.explanation : null,
     /** The skill whose lesson that is: the journey's own, or the earlier skill (a step back). */
     lessonSkillId: plan.lesson?.skillId ?? s.skill?.id ?? null,
     /** The teaching scene to do first, if any: its current frame only (server delivery). */
-    scene: s.completedAt ? null : sceneView(plan),
+    scene: s.completedAt || stopped ? null : sceneView(plan),
     current: item ? screen(p?.step === "twin" ? p.twin!.q : item.q, item.hintBefore) : null,
     mode: item ? modeOf(item, plan.support) : null,
     /** Right or wrong after this question (practice only, F3). */
@@ -1737,7 +2033,7 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
             workedStep: plan.example.q.workedStep,
           } satisfies SittingExample)
         : null,
-    help: s.completedAt ? null : helpView(plan),
+    help: s.completedAt || stopped ? null : helpView(plan),
     /** An extra-practice sitting (founder decision): never evidence. */
     extra: !!plan.extra,
     /** How many questions the child answered in this sitting (the end screen's progress line). */
@@ -1746,8 +2042,14 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string) 
     end: s.completedAt
       ? {
           finished: outcome ? finishedWord(outcome) : null,
-          nextOn: outcome ? null : (journey.nextDueOn ?? nextDay(s.completedAt)),
-          memoryCheck: !outcome && journey.nextDueOn !== null,
+          // Review B4: a journey closed at another journey's request (D3) has no next day and
+          // no memory check to come back for: a neutral end, with no date.
+          nextOn:
+            outcome || closedReasonOf(journey) === CLOSED_AT_REQUEST
+              ? null
+              : (journey.nextDueOn ?? nextDay(s.completedAt)),
+          memoryCheck:
+            !outcome && journey.nextDueOn !== null && closedReasonOf(journey) !== CLOSED_AT_REQUEST,
           howItWent: went,
           /** v4.5: the child may carry on today, after a break (never required). Only set
            * when true, so the end of older journeys' sittings reads exactly as before. */

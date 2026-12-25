@@ -3,19 +3,78 @@
  * single "Start learning" button opens, decided by the tutor (src/learning/tutor.ts) from the
  * existing Educational Brain. The phone decides nothing: it opens what this names, through the
  * existing check-up, lesson, step and journey routes, which check everything again.
+ *
+ * With the intelligent homepage switch the shared planner decides instead (#67 gap 1), exactly as
+ * on the website's board, for every subject: `next` is the planner's own invitation (a tutor step
+ * where the Brain leads, or `topic`: everyday practice on that topic) and `board` holds the
+ * board's own words. No exclusion, rest or other reason is ever sent.
  */
-import { getDb } from "@/db/client";
-import { tutorNextStep } from "@/learning/tutor";
+import { getDb, type Db } from "@/db/client";
+import { homeMessagesFor } from "@/i18n/home";
+import { boardFor, homeInvitation, subjectStep, type Board } from "@/learning/planner/home";
+import type { Candidate } from "@/learning/planner/types";
+import { tutorNextStep, type TutorStep } from "@/learning/tutor";
+import { missionsOn } from "@/missions/mission";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
+import type { MobileLearner } from "@/lib/mobile-curriculum";
+
+type Launch = TutorStep | { kind: "topic"; topicId: string; subjectCode: string };
+type Session = { deviceId: string; learner: MobileLearner };
+
+/** What the child's one button opens now, and with the switch the board's own words. */
+export async function phoneNext(
+  db: Db,
+  { deviceId, learner }: Session,
+): Promise<{ next: Launch; board?: Board }> {
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) return { next: await tutorNextStep(db, learner, { allowDraftContent }) };
+  const m = homeMessagesFor(learner.language);
+  // The parent's daily-mission setting also governs the invitation (founder decision 5, #38).
+  const { board, activity } = (await missionsOn(db, learner.id))
+    ? await homeInvitation(db, deviceId, learner, m, { allowDraftContent })
+    : { board: boardFor(null, null, m), activity: null };
+  return { next: withoutReason(launchOf(activity)), board };
+}
+
+/** One step from the planner as the phone gets it: the board's words, and what the button opens. */
+export type PhoneStep = { title: string; line: string; action: string; step: Launch };
+
+/** Only what opening it needs: never why the Brain chose it. */
+function withoutReason(step: Launch): Launch {
+  const copy: Record<string, unknown> = { ...step };
+  for (const key of ["why", "on", "skillIds"]) delete copy[key];
+  return copy as Launch;
+}
+
+/**
+ * The planner's one step inside a subject, for the phone's subject page, the end of a practice
+ * round and a practice test's result: chosen by the website's own function. Null: none is offered.
+ */
+export async function phoneSubjectStep(
+  db: Db,
+  { deviceId, learner }: Session,
+  subjectCode: string,
+  opts: { topicIds?: readonly string[]; notYetIds?: readonly string[] } = {},
+): Promise<PhoneStep | null> {
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) return null;
+  const m = homeMessagesFor(learner.language);
+  const found = await subjectStep(db, deviceId, learner, subjectCode, m, {
+    ...opts,
+    allowDraftContent,
+  });
+  if (!found) return null;
+  const { title, mission, action } = found.board;
+  return { title, line: mission, action, step: withoutReason(launchOf(found.activity)) };
+}
 
 export async function mobileNextStep(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   const db = getDb();
   const learner = auth.session.learner;
-  const allowDraftContent = getConfig().allowDraftContent;
-  const next = await tutorNextStep(db, learner, { allowDraftContent });
+  const { next, board } = await phoneNext(db, auth.session);
   let skillName: string | null = null;
   if ("skillId" in next) {
     const skill = await db.diagnosticSkill.findUnique({
@@ -25,5 +84,19 @@ export async function mobileNextStep(request: Request) {
     if (skill) skillName = learner.language === "af" ? skill.childNameAf : skill.childName;
   }
   // Grade 6 fractions content is still a draft: the phone shows the prototype banner.
-  return mobileJson({ version: 1, next, skillName, showsDraft: next.kind !== "none" });
+  return mobileJson({
+    version: 1,
+    next,
+    skillName,
+    showsDraft: next.kind !== "none",
+    ...(board && { board: { title: board.title, line: board.mission, action: board.action } }),
+  });
+}
+
+/** The planner's activity as something the phone can open. Its routes check everything again. */
+function launchOf(a: Candidate | null): Launch {
+  if (!a) return { kind: "none" };
+  // Where the Brain leads, the launch detail is the tutor's own step (brain-v43.ts).
+  if (a.source.startsWith("brain:") && a.detail) return a.detail as TutorStep;
+  return { kind: "topic", topicId: a.topicId, subjectCode: a.subjectCode };
 }

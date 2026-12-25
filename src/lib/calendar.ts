@@ -16,6 +16,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import {
   learnerOptions,
+  namesForParent,
   subjectsForGrade,
   topicFilter,
   topicsForSubject,
@@ -321,7 +322,7 @@ export async function setDoneByParent(db: Db, parentId: string, eventId: string,
 export async function familyCalendar(
   db: Db,
   parentId: string,
-  opts: { days?: number; now?: Date; childId?: string } = {},
+  opts: { days?: number; now?: Date; childId?: string; language?: "en" | "af" } = {},
 ) {
   const today = todayInSA(opts.now);
   const children = await db.learnerProfile.findMany({
@@ -339,9 +340,17 @@ export async function familyCalendar(
     today,
   );
   const to = addDays(today, (opts.days ?? 28) - 1);
+  // Only subject names are shown on these lines (topics are counted), in the parent's language.
+  const names = await namesForParent(db, [], { language: opts.language, allowDraftContent: false });
   const items = [];
   for (const child of children) {
-    for (const o of await occurrencesFor(db, child.id, today, to)) items.push({ ...o, child });
+    for (const o of await occurrencesFor(db, child.id, today, to)) {
+      const subject = o.subject && {
+        ...o.subject,
+        name: names.subjects.get(o.subject.code) ?? o.subject.name,
+      };
+      items.push({ ...o, subject, child });
+    }
   }
   items.sort(byDayAndTime);
   return {
@@ -357,6 +366,18 @@ export async function familyCalendar(
 /** The child's events from `from` to `to` (inclusive days). */
 export async function childCalendar(db: Db, learnerId: string, from: string, to: string) {
   return occurrencesFor(db, learnerId, from, to);
+}
+
+/** How many weeks ahead a child can page. */
+export const WEEKS_AHEAD = 8;
+
+/** The Monday a child's calendar shows: the asked week (last week to 8 weeks on), else this one. */
+export function weekToShow(week: string | undefined, today: string) {
+  const thisMonday = mondayOf(today);
+  const asked = week && /^\d{4}-\d{2}-\d{2}$/.test(week) ? mondayOf(week) : thisMonday;
+  return asked < addDays(thisMonday, -7) || asked > addDays(thisMonday, WEEKS_AHEAD * 7)
+    ? thisMonday
+    : asked;
 }
 
 /** The child ticks or unticks their own project or homework. */
@@ -499,9 +520,11 @@ export async function eventFormChoices(
   parentId: string,
   childId: string,
   allowDraftContent: boolean,
+  /** The parent's language, not the child's. */
+  language: "en" | "af" = "en",
 ) {
   const child = await getChild(db, parentId, childId);
-  const opts = { ...learnerOptions(child, allowDraftContent), language: undefined };
+  const opts = { ...learnerOptions(child, allowDraftContent), language };
   const { subjects } = await subjectsForGrade(db, opts);
   const out = [];
   let showsDraft = false;

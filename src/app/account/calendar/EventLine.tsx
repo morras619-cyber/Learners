@@ -1,16 +1,34 @@
 import Link from "next/link";
+import type { Language } from "@/i18n/languages";
+import { parentWords } from "@/i18n/parent";
 import { avatarFor } from "@/lib/avatars";
-import { KIND_NAMES, daysBetween, type Occurrence } from "@/lib/calendar";
+import { daysBetween, type Occurrence } from "@/lib/calendar";
+import { getConfig } from "@/lib/config";
 
 type Item = Occurrence & { child: { nickname: string; avatarKey: string } };
 
-export function EventLine({ item, today }: { item: Item; today: string }) {
+export function EventLine({
+  item,
+  today,
+  language = "en",
+}: {
+  item: Item;
+  today: string;
+  language?: Language;
+}) {
+  const w = parentWords(language);
+  const t = w.calendar;
   const when = [item.startTime, item.endTime].filter(Boolean).join(" - ");
+  const scopes = getConfig().intelligentHome;
+  const isTest = item.kind === "test" || item.kind === "exam";
   const extra = [
-    KIND_NAMES[item.kind],
+    w.kinds[item.kind],
     item.subject?.name,
-    item.topics.length > 0 && `${item.topics.length} topic${item.topics.length === 1 ? "" : "s"}`,
-    item.repeatsWeeklyUntil && "every week",
+    // LE5.08: only the parent's own ticks are ever the scope, so say whose they are.
+    item.topics.length > 0
+      ? t.topicsChosen(item.topics.length, scopes)
+      : scopes && isTest && t.topicsUnknown,
+    item.repeatsWeeklyUntil && t.everyWeek,
   ].filter(Boolean);
   const daysLeft = daysBetween(today, item.day);
   return (
@@ -27,10 +45,10 @@ export function EventLine({ item, today }: { item: Item; today: string }) {
           {item.child.nickname}
           {when && ` · ${when}`} · {extra.join(" · ")}
         </span>
-        {item.done && <span className="text-sm font-semibold text-green-800">Done</span>}
+        {item.done && <span className="text-sm font-semibold text-green-800">{t.done}</span>}
       </span>
       <span className="ml-auto shrink-0 text-sm font-semibold text-zinc-700">
-        {daysLeft === 0 ? "Today" : daysLeft === 1 ? "Tomorrow" : `In ${daysLeft} days`}
+        {daysLeft === 0 ? w.today : daysLeft === 1 ? w.tomorrow : w.inDays(daysLeft)}
       </span>
     </Link>
   );

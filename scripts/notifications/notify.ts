@@ -25,6 +25,7 @@ async function main() {
   try {
     const r = await runNotifications(db, webPushSender(config.push), {
       allowDraftContent: config.allowDraftContent,
+      intelligentHome: config.intelligentHome,
     });
     console.log(`Notifications: ${r.due} due, ${r.sent} sent, ${r.gone} phones forgotten.`);
   } finally {
