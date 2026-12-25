@@ -356,6 +356,27 @@ describe("D5: read from the rendered page", () => {
       named("MIX", "adds the tops and the bottoms; thinks bigger numbers mean bigger fractions"),
     ).toHaveLength(1);
   });
+
+  it("question 300: a request never names a mix-up the child stopped showing as today's", () => {
+    const detail = (mixUp: string | null) => Array.from({ length: 6 }, () => ({ mixUp }));
+    const page = (x: Partial<SliceJourney>, shows: string | null, text: string) => {
+      const s = sitting({ day: 12, mainDetail: detail(shows) as SliceSitting["mainDetail"] });
+      return noUnsupportedDiagnosis([kid([asked(x)], [s], { boxes: [box({ text })] })]).problems;
+    };
+    const old = "Adds the tops and the bottoms";
+    const both = `At first it was this: ${old}. Now: thinks bigger numbers mean bigger fractions`;
+    const now = { requestMixUp: { first: "MIX", now: "OTHER" } };
+    expect(page({}, "MIX", old)).toEqual([]);
+    expect(page({}, "OTHER", old)).toHaveLength(1); // the fault of 25 December 2026
+    expect(page(now, "OTHER", both)).toEqual([]);
+    expect(page(now, "OTHER", old)).toHaveLength(1); // recorded, but the parent is not told
+    expect(page(now, "MIX", both)).toHaveLength(1); // still shown, called no longer shown
+    const built = [{ name: "Zed", mixUp: "OTHER" }];
+    expect(missedRequests([kid([asked(now)])], built).problems).toEqual([]);
+    expect(
+      missedRequests([kid([asked(now)])], [{ name: "Zed", mixUp: "MIX" }]).problems,
+    ).toHaveLength(1);
+  });
 });
 
 it("the approved list: six D3 checks and six D5 checks, each once", () => {

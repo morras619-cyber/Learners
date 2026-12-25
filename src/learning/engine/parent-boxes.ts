@@ -15,6 +15,8 @@ import { hasCurrentConsent } from "@/lib/consent";
 import { loginableChild } from "@/lib/family-device";
 import { familyTargetHistory } from "./b51/history";
 import { parentUpdateOf, type ParentUpdate, type ParentUpdateFacts } from "./b51/parent-update";
+import { reconsideredWords } from "./b51/parent-update-words";
+import { mixUpAtRequest } from "./b51/review";
 import {
   headsUpWords,
   journeyFocusWords,
@@ -64,8 +66,13 @@ export async function parentJourneyBoxes(
   const rows = opts.teachingEngine ? await parentJourneys(db, parentId, childId) : [];
   // Early help (founder decision 1): a gentle note on hard journeys, never in production.
   const warnings = await parentHeadsUps(db, parentId, childId);
+  /** Question 300: the request's own record that the first mix-up no longer shows. */
+  const changedAt = (r: (typeof rows)[number]) => {
+    const asked = r.b51 && r.decisions.findLast((d) => d.kind === "parent_suggested");
+    return asked ? mixUpAtRequest(asked.note) : null;
+  };
   const mixUps = await db.misconception.findMany({
-    where: { code: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
+    where: { code: { in: rows.flatMap((r) => [r.mixUp ?? [], changedAt(r)?.now ?? []].flat()) } },
     select: { code: true, parentText: true, doTogether: true },
   });
   // G5: the update's facts for each "v4.3-b51" journey, read once (no query otherwise).
@@ -127,10 +134,12 @@ export async function parentJourneyBoxes(
           ? { ...view, parentAsked: null, next: REQUEST_WITHOUT_CONSENT }
           : view,
       };
+    const changed = changedAt(r);
+    const nowText = changed?.now && mixUps.find((x) => x.code === changed.now)?.parentText;
     const update = parentUpdateOf({
       name: nickname,
       skillName,
-      finding: mixUpText,
+      finding: changed ? reconsideredWords(mixUpText, nowText || null) : mixUpText,
       deliveries: deliveries.get(r.id) ?? [],
       reviews: r.b51.reviews,
       next: r.b51.next,

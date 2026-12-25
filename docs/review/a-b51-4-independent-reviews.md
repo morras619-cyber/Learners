@@ -157,3 +157,19 @@ and v4.5 behaved the same in 6,000 random journeys each.
   says "why is not known yet, and no teaching approved for that is left to try here" when the cause
   is unknown. It changes no decision.
 - Children who practise every 9 days or less: question 360, to be answered before activation.
+
+## Two more faults, found by the long simulations on 57e78de (25 December 2026)
+
+Neither was found by the reviews. Both concern the made-up child Lerato-B, who has two journeys
+open on one skill.
+
+- **An outdated mix-up in a request (question 300).** The request named a mix-up she had stopped
+  showing 18 days earlier. It now says what the newer answers show, or that the reason is not known
+  yet (`b51/outdated-mix-up.test.ts`: 4 of 7 failed before; the parent page through real sittings:
+  `b51/parent-update.db.test.ts`).
+- **The stop after a bad practice came off too easily (question 299).** A right answer alone in one
+  journey lifted it; the other journey's sitting then went with nothing right, and practice was
+  offered straight after it, on five days in a row. Such a sitting now brings the stop back
+  (`b51/practice-stop.db.test.ts`: failed before, with three controls).
+
+**Not yet independently reviewed.**

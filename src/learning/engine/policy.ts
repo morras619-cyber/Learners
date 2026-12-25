@@ -56,6 +56,8 @@ import {
   B51_NOT_YET_NOTES,
   B51_WHY_UNKNOWN,
   improvingOf,
+  reconsidered,
+  requestNoteOf,
   reviewCheckpoint,
   type ReviewOutcome,
 } from "./b51/review";
@@ -192,6 +194,8 @@ export function* journey(
   /** v4.5 (decision 275): rounds ended by the child being unsure: "not shown yet", never "did
    * not help", and never a reason to pause. */
   const unsure = new Set<Method | "look">();
+  /** How many answers there were at the latest lesson (question 300, B only). */
+  let answersAtLesson = 0;
   /** Lessons given, by explanation (v4.4: never a third time). */
   const lessons: Record<Method, number> = { A: 0, B: 0 };
   let stepBacks = 0;
@@ -249,6 +253,7 @@ export function* journey(
     if (req.kind === "lesson") {
       lessons[req.method]++;
       lessonDays.add(day);
+      answersAtLesson = t.answers.length;
       if (S) log(`taught explanation ${req.method}`);
     }
     lastTeach = Math.max(lastTeach, day);
@@ -362,7 +367,19 @@ export function* journey(
   let revised = false;
   let lowestRung: Support | null = null;
 
-  const refer = (why: string, evidence: number[] = []) => {
+  const refer = (reason: string, evidence: number[] = []) => {
+    // B (question 300): never on a mix-up the child stopped showing without saying so.
+    const why = B
+      ? requestNoteOf(
+          reason,
+          reconsidered(
+            code,
+            t.answers.slice(answersAtLesson).filter((a) => a.purpose !== "extra-practice"),
+            R.laterCheck.clearMixUp,
+            R.progress.recent,
+          ),
+        )
+      : reason;
     referred = { day, why };
     log(`call in a parent or teacher: ${why}`);
     decide("parent-suggested", evidence, why);

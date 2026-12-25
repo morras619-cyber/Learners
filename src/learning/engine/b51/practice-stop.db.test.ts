@@ -234,6 +234,50 @@ describe("after a practice with nothing right, no practice on that skill on any 
     expect(await routes(k, later(1, 40))).toMatchObject({ ...OPEN, tutor: true });
   });
 
+  it("a teaching sitting with nothing right after the lift brings the stop back, on every route", async () => {
+    // Lerato-B (simulated, standard seed 20270302): two journeys on one skill. A right answer
+    // alone in the first lifted the stop; the second then went with nothing right, and practice
+    // was still offered straight after it, five days in a row with nothing right.
+    const k = await afterBadPractice("back@example.com");
+    await afterTeachingOnDay(k, 1);
+    await teachingSitting(k, later(1, 20), [{ skill: SKILL, right: true }]);
+    expect(await routes(k, later(1, 26))).toMatchObject(OPEN);
+    await teachingSitting(k, later(1, 30), [
+      { skill: SKILL, right: false, purpose: "practice" },
+      { skill: SKILL, right: false, purpose: "practice" },
+    ]);
+    expect(await routes(k, later(1, 40))).toEqual(STOPPED);
+    // And a new right answer alone lifts it again: never a stop without a way out.
+    await teachingSitting(k, later(1, 45), [{ skill: SKILL, right: true }]);
+    expect(await routes(k, later(1, 55))).toMatchObject(OPEN);
+  });
+
+  it.each<[string, Shape[]]>([
+    [
+      "with something right on the skill, even with help",
+      [
+        { skill: SKILL, right: false },
+        { skill: SKILL, right: true, hintBefore: true },
+      ],
+    ],
+    ["with nothing right on another skill only", [{ skill: "FR6-EQUIV", right: false }]],
+  ])(
+    "control: a teaching sitting after the lift %s does not bring it back",
+    async (name, answers) => {
+      const k = await afterBadPractice(`${name.replace(/[^a-z]+/g, "-")}@example.com`);
+      await afterTeachingOnDay(k, 1);
+      await teachingSitting(k, later(1, 20), [{ skill: SKILL, right: true }]);
+      await teachingSitting(k, later(1, 30), answers);
+      expect(await routes(k, later(1, 40))).toMatchObject(OPEN);
+    },
+  );
+
+  it("control: a teaching sitting with nothing right, with no bad practice before it, stops nothing", async () => {
+    const k = await afterBadPractice("noneyet@example.com", true);
+    await teachingSitting(k, later(0, 30), [{ skill: SKILL, right: false }]);
+    expect(await practiceStopped(db, k.childId, [k.skill.id], later(1))).toEqual(new Set());
+  });
+
   it("the stop does not fade: more than 40 later sittings change nothing", async () => {
     const k = await afterBadPractice("many@example.com");
     await afterTeachingOnDay(k, 1);

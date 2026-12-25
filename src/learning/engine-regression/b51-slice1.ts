@@ -22,6 +22,7 @@
  *
  * Simulated children only. Nothing here is evidence that the app helps real children learn.
  */
+import { mixUpAtRequest } from "@/learning/engine/b51/review";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
@@ -488,6 +489,9 @@ export async function collectSlice(db: Db, run: Run): Promise<SliceChild[]> {
         closedReason: r.closedReason,
         referredAt: asked ? asked.getTime() : null,
         referredDay: asked ? calendarDay(asked) : null,
+        requestMixUp: mixUpAtRequest(
+          r.decisions.find((d) => d.kind === "parent_suggested")?.note ?? "",
+        ),
         requestUnfinished:
           r.decisions.some((d) => d.kind === "parent_suggested") && r.finishedAt === null,
         confirmedDays: r.decisions

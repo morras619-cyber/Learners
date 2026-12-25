@@ -152,3 +152,48 @@ export const B51_NOT_YET_NOTES = {
  * (one answer, or another mix-up): neither "the mix-up is back" nor plain forgetting.
  */
 export const B51_WHY_UNKNOWN = "not shown alone after a break; why is not known yet";
+
+/**
+ * Question 300 (founder, 23 December 2026): what a request says when the child's answers since
+ * the last explanation no longer show the mix-up the journey started with. `now`: the mix-up they
+ * clearly show instead, or null when none shows clearly (the reason is not known yet).
+ */
+export type MixUpAtRequest = { first: string; now: string | null };
+const SINCE = "; since the last explanation the answers ";
+
+export const requestNoteOf = (why: string, m: MixUpAtRequest | null): string =>
+  !m
+    ? why
+    : m.now
+      ? `${why}${SINCE}show ${m.now}, not ${m.first}`
+      : `${why}${SINCE}do not show ${m.first}: the reason is not known yet`;
+
+/** The same, read back from a stored request's note; null: nothing was reconsidered. */
+export function mixUpAtRequest(note: string): MixUpAtRequest | null {
+  const at = note.indexOf(SINCE);
+  if (at < 0) return null;
+  const rest = note.slice(at + SINCE.length);
+  const other = /^show (\S+), not (\S+)$/.exec(rest);
+  if (other) return { first: other[2], now: other[1] };
+  const none = /^do not show (\S+): /.exec(rest);
+  return none ? { first: none[1], now: null } : null;
+}
+
+/** Decides it from the answers since the last explanation (never extra practice). `clear`: how
+ * many answers show a mix-up clearly; `enough`: how many answers are needed to say anything.
+ * Both are the caller's existing rules. */
+export function reconsidered(
+  code: string | null,
+  since: readonly { misconception: string | null }[],
+  clear: number,
+  enough: number,
+): MixUpAtRequest | null {
+  if (code === null || since.length < enough) return null;
+  const seen = new Map<string, number>();
+  for (const a of since)
+    if (a.misconception) seen.set(a.misconception, (seen.get(a.misconception) ?? 0) + 1);
+  if (seen.has(code)) return null;
+  const most = Math.max(0, ...seen.values());
+  const top = [...seen].filter(([, n]) => n === most);
+  return { first: code, now: most >= clear && top.length === 1 ? top[0][0] : null };
+}

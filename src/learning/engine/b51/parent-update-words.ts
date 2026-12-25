@@ -247,3 +247,21 @@ export const whyUnknownWords = (n: string, check: string, language: UpdateLangua
   language === "af"
     ? `By die ${check} kon ${n} dit ná 'n ruskans nog nie sonder hulp doen nie. Ons weet nog nie hoekom nie. Ons leer dit weer en kyk dan weer.`
     : `At the ${check}, ${n} couldn't yet do this without help after a break. We don't know yet why. We will teach it again, then check again.`;
+
+/**
+ * Question 300: "Where it is hard" on a request made after the child stopped showing the mix-up
+ * this started with. `now`: the approved words of the mix-up the newer answers show, or null
+ * (the reason is not known yet). Never "solved". DRAFT, for the same reviews as above.
+ */
+export const reconsideredWords = (
+  first: string,
+  now: string | null,
+  language: UpdateLanguage = "en",
+) =>
+  language === "af"
+    ? now
+      ? `Eers was dit: ${first} Die nuwer antwoorde wys iets anders: ${now}`
+      : `Eers was dit: ${first} Die nuwer antwoorde wys dit nie meer nie, maar dit is nog moeilik. Ons weet nog nie hoekom nie.`
+    : now
+      ? `At first it was this: ${first} The newer answers show something else: ${now}`
+      : `At first it was this: ${first} The newer answers don't show that any more, but it is still hard. We don't know yet why.`;
