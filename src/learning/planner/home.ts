@@ -91,8 +91,29 @@ export async function subjectInvitation(
   child: Child,
   subjectCode: string,
   m: HomeMessages,
-  opts: FactsOpts & { topicIds?: readonly string[]; notYetIds?: readonly string[] },
+  opts: SubjectOpts,
 ): Promise<Board | null> {
+  return (await subjectStep(db, deviceId, child, subjectCode, m, opts))?.board ?? null;
+}
+
+type SubjectOpts = FactsOpts & {
+  topicIds?: readonly string[];
+  notYetIds?: readonly string[];
+};
+
+/**
+ * The same invitation with, for the server only, the activity behind it, as homeInvitation does
+ * for the board: the phone opens that activity (src/lib/mobile-tutor.ts), chosen here once for
+ * both apps.
+ */
+export async function subjectStep(
+  db: Db,
+  deviceId: string,
+  child: Child,
+  subjectCode: string,
+  m: HomeMessages,
+  opts: SubjectOpts,
+): Promise<{ board: Board; activity: Candidate } | null> {
   try {
     const [parentId, allowed] = await Promise.all([
       parentOf(db, deviceId),
@@ -101,8 +122,8 @@ export async function subjectInvitation(
     if (!parentId || !allowed) return null;
     const facts = await plannerFacts(db, parentId, child.id, opts);
     if (isHoliday(facts.dayKind)) return null;
-    const view = childView(plan(facts, "subject", subjectCode));
-    const steps = view.invitation ? [view.invitation, ...view.choices] : [];
+    const p = plan(facts, "subject", subjectCode);
+    const steps = p.primary ? [p.primary, ...p.alternatives] : [];
     const on = (ids?: readonly string[]) => steps.find((s) => ids?.includes(s.topicId));
     const step = on(opts.notYetIds) ?? on(opts.topicIds) ?? steps[0];
     if (!step) return null;
@@ -112,11 +133,12 @@ export async function subjectInvitation(
       learnerOptions(child, opts.allowDraftContent),
     );
     if (!topic) return null;
-    return boardFor(
-      { ...view, invitation: step },
+    const board = boardFor(
+      childView({ ...p, primary: step }),
       { title: topic.title, subjectName: topic.subject.name },
       m,
     );
+    return { board, activity: step };
   } catch (error) {
     console.error("subject invitation: left out", error);
     return null;

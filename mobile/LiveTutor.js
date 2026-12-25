@@ -9,14 +9,29 @@ import LivePractice from "./LivePractice";
 import LiveSession from "./LiveSession";
 const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 
+/** Something changed since a button was drawn: it cannot be opened now. */
+const CHANGED = ["done_today", "wait", "not_next", "in_journey", "lesson_first"];
+
 /**
  * The guided learning adventure behind the Home screen's one button. It asks the server what
  * comes next (GET next: the tutor reads the child's own evidence), opens that activity through
  * the existing check-up, lesson, step and journey routes, and when the child finishes, asks
  * again: the next activity adapts to what the child just did. Everything is stored on the server
  * as it happens, so closing the app and coming back carries on where the child left off.
+ *
+ * With `step` (one step the planner offered on another page) it opens that step only, and closes
+ * when the child is done with it.
  */
-export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired, onOpenPractice }) {
+export default function LiveTutor({
+  api,
+  token,
+  lang,
+  buddy,
+  step,
+  onClose,
+  onExpired,
+  onOpenPractice,
+}) {
   const t = (en, af) => (lang ? af : en);
   const [next, setNext] = useState(null);
   const [open, setOpen] = useState(null);
@@ -24,6 +39,9 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
   const [busy, setBusy] = useState(false);
   const first = useRef(true);
   const lock = useRef(false);
+  // The offered step to open (again after a lost connection), when there is one.
+  const wanted = useRef(step);
+  const opening = useRef(null);
 
   const fail = useCallback(
     (e) => {
@@ -36,6 +54,7 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
   const start = useCallback(
     async (data) => {
       const n = data.next;
+      opening.current = n;
       if (lock.current) return;
       lock.current = true;
       setBusy(true);
@@ -59,23 +78,30 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
           const r = await api.startPractice(token, n.topicId);
           if (r?.version !== 1 || typeof r.sessionId !== "string") throw Error("invalid_response");
           setOpen({ kind: "round", sessionId: r.sessionId, subjectCode: n.subjectCode });
-        } else onOpenPractice();
+        } else if (onOpenPractice) onOpenPractice();
+        else onClose();
       } catch (e) {
         // Something changed since the button was drawn (done for today, wait): ask again.
-        if (["done_today", "wait", "not_next", "in_journey", "lesson_first"].includes(e.message))
-          setNext(null);
+        if (step && CHANGED.includes(e.message)) onClose();
+        else if (CHANGED.includes(e.message)) setNext(null);
         else fail(e);
       } finally {
         lock.current = false;
         setBusy(false);
       }
     },
-    [api, token, onOpenPractice, fail],
+    [api, token, step, onClose, onOpenPractice, fail],
   );
 
   // Ask what comes next whenever no activity is open. The first time, open it at once.
   useEffect(() => {
     if (open || next || error) return;
+    if (step) {
+      const offered = wanted.current;
+      wanted.current = null;
+      if (offered) start({ next: offered });
+      return;
+    }
     let live = true;
     api
       .next(token)
@@ -91,9 +117,10 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
     return () => {
       live = false;
     };
-  }, [api, token, lang, open, next, error, start, fail]);
+  }, [api, token, lang, step, open, next, error, start, fail]);
 
   const finished = () => {
+    if (step) return onClose();
     setOpen(null);
     setNext(null);
   };
@@ -125,6 +152,7 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
           <Action
             label={t("Try again", "Probeer weer")}
             onPress={() => {
+              wanted.current = opening.current;
               setError(false);
               setNext(null);
             }}
@@ -159,6 +187,11 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
         buddy={buddy}
         onExpired={onExpired}
         onClose={finished}
+        onStop={onClose}
+        onNext={(offered) => {
+          setOpen(null);
+          start({ next: offered });
+        }}
       />
     );
   if (open?.kind === "session")

@@ -24,6 +24,7 @@ import { topicContent } from "@/diagnosis/checkup";
 import { classTopicIds } from "@/lib/class-topics";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
+import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { hasPracticeQuestions } from "@/practice/session";
 
@@ -66,12 +67,17 @@ export async function mobileSubjects(db: Db, learner: MobileLearner, allowDraftC
   };
 }
 
-/** One subject's terms and topics, with the in-class pin, offers and stars; null if not taken. */
+/**
+ * One subject's terms and topics, with the in-class pin, offers and stars; null if not taken.
+ * With the intelligent homepage switch, also the planner's one `invitation` in this subject (the
+ * website's subject page); `deviceId` is the child's own signed-in phone.
+ */
 export async function mobileSubject(
   db: Db,
   learner: MobileLearner,
   code: string,
   allowDraftContent: boolean,
+  deviceId?: string,
 ) {
   const data = await topicsForSubject(db, code, learnerOptions(learner, allowDraftContent));
   if (!data) return null;
@@ -83,6 +89,9 @@ export async function mobileSubject(
     rests && rests.resting.size + rests.heldObjectives.size > 0
       ? await subjectOffers(db, learner, data.subject.code, { allowDraftContent, ...rests })
       : offers;
+  const invitation = deviceId
+    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code)
+    : null;
   const stars = await masteryStars(
     db,
     learner.id,
@@ -94,6 +103,7 @@ export async function mobileSubject(
     inClassTopicId: allTopics.some((t) => t.id === marked) ? marked : null,
     offers: { quick: offers.quick, memory: offers.memory },
     ...(rests && { challenges: { quick: challenges.quick, memory: challenges.memory } }),
+    ...(invitation && { invitation }),
     terms: data.terms.map((term) => ({
       number: term.number,
       topics: term.topics.map((t) => ({

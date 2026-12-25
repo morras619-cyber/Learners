@@ -73,3 +73,19 @@ test("the test screen never shows a countdown, a hint or a mark before the end",
   const asking = source.slice(source.indexOf("view.index === 0"));
   assert.ok(!/correct|marksAwarded|rightAnswer/.test(asking));
 });
+
+test("a result with the server's own words is checked; without them it is as before", () => {
+  const result = { version: 1, id: "t", kind: "full", marksAwarded: 1, marksTotal: 1, answers: [] };
+  const after = { score: "1 out of 1", lines: ["You did the whole test without hints."] };
+  assert.ok(v.resultView(result, "t"));
+  assert.ok(v.resultView({ ...result, after }, "t"));
+  assert.throws(() => v.resultView({ ...result, after: {} }, "t"), /invalid_response/);
+});
+
+test("My Progress: a list in words, never an unknown state", () => {
+  const item = { id: "i", topicId: "t", title: "Fractions", state: "alone", says: "I can" };
+  const data = { version: 1, none: null, subjects: [{ code: "MATH", name: "Maths", items: [item] }] };
+  assert.equal(v.progressView(data), data);
+  data.subjects[0].items = [{ ...item, state: "weak" }];
+  assert.throws(() => v.progressView(data), /invalid_response/);
+});

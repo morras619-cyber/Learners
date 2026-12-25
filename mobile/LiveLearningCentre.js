@@ -10,10 +10,12 @@ import PracticeCentreHeading from "./PracticeCentreHeading";
 import AdventureHeader from "./AdventureHeader";
 import LivePractice from "./LivePractice";
 import LiveCheckup from "./LiveCheckup";
+import LiveTutor from "./LiveTutor";
 import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
 import ChallengeCard from "./ChallengeCard";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
+const { offeredStep } = require("./tutorFlow.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
   english: require("./assets/subjects/english.webp"),
@@ -44,9 +46,11 @@ export default function LiveLearningCentre({
   const [session, setSession] = useState(null);
   const sessionId = session?.id;
   const [checkupId, setCheckupId] = useState(null);
+  // One step the shared planner offered: on the subject's page, or after a round.
+  const [step, setStep] = useState(null);
   useEffect(() => {
-    onRootChange?.(!subject && !sessionId && !checkupId);
-  }, [subject, sessionId, checkupId, onRootChange]);
+    onRootChange?.(!subject && !sessionId && !checkupId && !step);
+  }, [subject, sessionId, checkupId, step, onRootChange]);
   const [diagnostic, setDiagnostic] = useState(null);
   const [diagnosticError, setDiagnosticError] = useState(null);
   const diagnosticRequest = useRef(0);
@@ -188,6 +192,11 @@ export default function LiveLearningCentre({
     }
   };
   const w = CHALLENGES[lang];
+  const openStep = (offered) => {
+    setSession(null);
+    setStep(offered);
+    onPracticeChange?.(true);
+  };
   const startDiagnostic = async () => {
     if (startLock.current || !currentDiagnostic || currentDiagnostic.checkup.doneToday) return;
     startLock.current = true;
@@ -208,6 +217,22 @@ export default function LiveLearningCentre({
       setStarting(false);
     }
   };
+  if (step)
+    return (
+      <LiveTutor
+        api={api}
+        token={token}
+        lang={lang}
+        buddy={buddy}
+        step={step}
+        onExpired={onExpired}
+        onClose={() => {
+          setStep(null);
+          onPracticeChange?.(false);
+          R((n) => n + 1);
+        }}
+      />
+    );
   if (checkupId)
     return (
       <LiveCheckup
@@ -238,6 +263,7 @@ export default function LiveLearningCentre({
         lang={lang}
         buddy={buddy}
         onExpired={onExpired}
+        onNext={openStep}
         onClose={() => {
           setSession(null);
           onPracticeChange?.(false);
@@ -263,6 +289,8 @@ export default function LiveLearningCentre({
         onExpired={onExpired}
         challenges={subjectChallenges(data)}
         onChallenge={startChallenge}
+        invitation={offeredStep(data.invitation)}
+        onStep={openStep}
         starting={starting}
         startError={startError}
       />

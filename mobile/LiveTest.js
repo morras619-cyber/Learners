@@ -4,6 +4,7 @@ import { Action, s } from "./LiveCheckup";
 import { Question } from "./LivePractice";
 const { WORDS } = require("./planWords.cjs");
 const { testView, resultView, waitingMarks } = require("./planView.cjs");
+const { offeredStep } = require("./tutorFlow.cjs");
 const TYPED = ["empty", "too_long", "not_allowed", "long_number"];
 
 /** A typed or on-paper answer. The server checks and marks it; only its size is limited here. */
@@ -72,11 +73,64 @@ function AnswerCard({ a, w }) {
 }
 
 /**
+ * The marks, then in the server's own words (`after`, LE4.16): what went well, questions met
+ * before and what the test could not ask. Without `after` (switched off) only the marks, as before.
+ */
+function Marks({ result, w }) {
+  const { after } = result;
+  if (after)
+    return (
+      <>
+        {!!after.score && <Text style={s.label}>{after.score}</Text>}
+        {result.xpEarned > 0 && <Text style={s.label}>{result.xpEarned} XP</Text>}
+        {after.lines.map((line) => (
+          <Text key={line} style={s.body}>
+            {line}
+          </Text>
+        ))}
+      </>
+    );
+  return (
+    <>
+      <Text style={s.label}>{w.marksGot(result.marksAwarded, result.marksTotal)}</Text>
+      {waitingMarks(result) > 0 && (
+        <Text style={s.body}>{w.waitingMarks(waitingMarks(result))}</Text>
+      )}
+    </>
+  );
+}
+
+/** The planner's one next step after the test: an offer, below the answers as on the website. */
+function NextStep({ after, onNext }) {
+  const next = onNext ? offeredStep(after?.next) : null;
+  if (!next) return null;
+  return (
+    <View style={s.card}>
+      {!!after.notYet && <Text style={s.body}>{after.notYet}</Text>}
+      <Text accessibilityRole="header" style={s.heading}>
+        {next.title}
+      </Text>
+      <Text style={s.body}>{next.line}</Text>
+      <Action primary label={next.action} onPress={() => onNext(next.step)} />
+    </View>
+  );
+}
+
+/**
  * A practice test or the "Where are we?" check on the phone: no hints, nothing about right or
  * wrong until the end, no running clock (the minutes are only a guide). Every answer is stored by
  * the server as it is given, so leaving and carrying on later loses nothing.
  */
-export default function LiveTest({ api, token, testId, lang, onClose, onAgain, onExpired }) {
+export default function LiveTest({
+  api,
+  token,
+  testId,
+  lang,
+  onClose,
+  onAgain,
+  onNext,
+  onExpired,
+}) {
   const t = (en, af) => (lang ? af : en);
   const w = WORDS[lang ? 1 : 0].test;
   const study = WORDS[lang ? 1 : 0].study;
@@ -178,12 +232,7 @@ export default function LiveTest({ api, token, testId, lang, onClose, onAgain, o
             {check ? (
               <Text style={s.body}>{w.checkNext}</Text>
             ) : (
-              <>
-                <Text style={s.label}>{w.marksGot(result.marksAwarded, result.marksTotal)}</Text>
-                {waitingMarks(result) > 0 && (
-                  <Text style={s.body}>{w.waitingMarks(waitingMarks(result))}</Text>
-                )}
-              </>
+              <Marks result={result} w={w} />
             )}
             <Action primary label={t("Back", "Terug")} onPress={onClose} />
             {!check && onAgain && <Action label={w.again} onPress={() => onAgain(testId)} />}
@@ -206,6 +255,7 @@ export default function LiveTest({ api, token, testId, lang, onClose, onAgain, o
               {result.answers.map((a) => (
                 <AnswerCard key={a.index} a={a} w={w} />
               ))}
+              <NextStep after={result.after} onNext={onNext} />
             </>
           )}
         </>

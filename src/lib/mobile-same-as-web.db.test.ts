@@ -1,0 +1,560 @@
+/**
+ * LE2.14, LE4.26, LE1.06, LE3.01, LE1.05, LE6.27, with a real database, through the real phone
+ * routes: a practice test's result, the end of a round, a subject's page, the end of the welcome,
+ * My Progress and the Homework Helper say what the website's own pages say for the same child.
+ * Another family's child gets nothing, and with the intelligent homepage switch off nothing new is
+ * sent. Made-up families only.
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({
+  db: undefined as unknown,
+  learner: undefined as unknown,
+  deviceId: "none",
+}));
+vi.mock("server-only", () => ({}));
+vi.mock("@/db/client", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/db/client")>();
+  return { ...real, getDb: () => state.db };
+});
+vi.mock("@/lib/child-session", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/child-session")>()),
+  requireChild: async () => ({ learner: state.learner, deviceId: state.deviceId }),
+}));
+
+import { GET as homeworkGet, POST as homeworkPost } from "@/app/api/mobile/v1/homework/route";
+import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
+import { GET as roundRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route";
+import { GET as progressRoute } from "@/app/api/mobile/v1/progress/route";
+import { GET as subjectRoute } from "@/app/api/mobile/v1/subjects/[code]/route";
+import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
+import { POST as welcomeDoneRoute } from "@/app/api/mobile/v1/welcome/done/route";
+import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import HomeworkPage from "@/app/kids/homework/page";
+import PracticePage from "@/app/kids/practice/[sessionId]/page";
+import ProgressPage from "@/app/kids/progress/page";
+import SubjectPage from "@/app/kids/subjects/[code]/page";
+import TestPage from "@/app/kids/test/[testId]/page";
+import { displayTitle } from "@/components/kids/title";
+import { learnerOptions } from "@/curriculum/browse";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { startChosen } from "@/exams/centre";
+import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
+import { homeworkMessagesFor } from "@/i18n/homework";
+import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
+import * as tutor from "@/learning/tutor";
+import { setClassTopic } from "@/lib/class-topics";
+import { resetConfigForTests } from "@/lib/config";
+import { giveAccountConsent } from "@/lib/consent";
+import { childLogin, createFamilyDevice } from "@/lib/family-device";
+import { createChild, getChild } from "@/lib/learners";
+import { seededRng } from "@/practice/numbers";
+import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
+
+const db = testDb();
+state.db = db;
+const opts = { allowDraftContent: true };
+function switchTo(on: boolean, drafts = true) {
+  vi.stubEnv("INTELLIGENT_HOME", String(on));
+  vi.stubEnv("TEACHING_ENGINE", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", String(drafts));
+  resetConfigForTests();
+}
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+beforeEach(async () => {
+  await db.user.deleteMany();
+  await db.learnerProfile.deleteMany();
+  switchTo(true);
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+let made = 0;
+/** A child signed in on the family's phone, and on the website's (mocked) child session. */
+async function child(gradeNumber = 6, language: "en" | "af" = "en") {
+  const parent = await db.user.create({
+    data: { email: `same-${++made}@example.test`, emailVerified: true },
+  });
+  await giveAccountConsent(db, parent.id);
+  const c = await createChild(db, parent.id, {
+    nickname: "Lindi",
+    gradeNumber,
+    avatarKey: "lion",
+    language,
+    homeLanguage: language,
+    pin: "1234",
+    consent: true,
+  });
+  const { device, token } = await createFamilyDevice(db, parent.id);
+  const login = await childLogin(db, token, c.id, "1234");
+  if (!login.ok) throw new Error("login failed");
+  const learner = await getChild(db, parent.id, c.id);
+  state.learner = learner;
+  state.deviceId = device.id;
+  return { id: c.id, token: login.sessionToken, learner };
+}
+type Kid = Awaited<ReturnType<typeof child>>;
+
+const url = "https://example.test/api/mobile/v1";
+const get = (token: string) => new Request(url, { headers: { authorization: `Bearer ${token}` } });
+const post = (token: string, body: unknown) =>
+  new Request(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+const at = <T>(params: T) => ({ params: Promise.resolve(params) });
+const json = async (r: Response | Promise<Response>) => (await r).json();
+/** A web page's words, without its tags. */
+const words = (html: string) =>
+  html
+    .replace(/<!--.*?-->/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&amp;", "&")
+    .replace(/\s+/g, " ")
+    .replace(/ ([.;:])/g, "$1");
+
+const topics = (gradeNumber = 6) =>
+  db.topic.findMany({
+    where: {
+      subject: { code: "MATH" },
+      grade: { number: gradeNumber },
+      kind: "topic",
+      objectives: { some: { questions: { some: { source: "template" } } } },
+    },
+    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+  });
+const inClass = async (kid: Kid, topicId: string) =>
+  expect(await setClassTopic(db, kid.id, topicId, learnerOptions(kid.learner, true))).toBe(true);
+
+/** A finished practice test on these topics; answers on `wrongOn` are wrong. */
+async function takenTest(kid: Kid, topicIds: string[], wrongOn?: string) {
+  const started = await startChosen(db, kid.learner, { subjectCode: "MATH", topicIds }, opts);
+  if (!started?.ok) throw new Error("not started");
+  const testId = started.testId;
+  const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+  const items = (plan as { items: { topicId: string }[] }).items;
+  for (let index = 0; index < items.length; index++) {
+    const answer = await scriptedTestAnswer(db, testId, index, items[index].topicId !== wrongOn);
+    expect((await submitTestAnswer(db, kid.id, { testId, index, answer })).ok).toBe(true);
+  }
+  return testId;
+}
+const result = async (kid: Kid, testId: string) =>
+  json(resultRoute(get(kid.token), at({ testId })));
+
+/** A finished practice round, every answer right. */
+async function round(kid: Kid, topicId: string) {
+  const id = (await startPractice(db, kid.learner, topicId, { ...opts, rng: seededRng(7) }))!;
+  const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+  for (let i = 0; i < (plan as { items: unknown[] }).items.length; i++) {
+    const answer = await scriptedAnswer(db, id, i, true);
+    expect((await submitAnswer(db, kid.id, { sessionId: id, index: i, answer })).ok).toBe(true);
+  }
+  return id;
+}
+
+describe("a finished practice test on the phone", () => {
+  it.each(["en", "af"] as const)(
+    "says and offers what the website does (%s)",
+    async (language) => {
+      const kid = await child(6, language);
+      const [a, b] = await topics();
+      await inClass(kid, b.id);
+      const testId = await takenTest(kid, [a.id, b.id], b.id);
+      const { after } = await result(kid, testId);
+      const web = words(await renderPage(TestPage(at({ testId }) as never)));
+      expect(after.score).toMatch(/\d/);
+      expect(web).toContain(after.score);
+      expect(after.lines.length).toBeGreaterThan(0);
+      for (const line of after.lines) expect(web).toContain(line);
+      if (language === "en") expect(after.lines.join()).toContain(displayTitle(a.title));
+      // The planner's one step, on the topic where not everything was right yet.
+      expect(after.next.step).toEqual({ kind: "checkup", topicId: b.id, resume: false });
+      expect(web).toContain(after.notYet);
+      for (const said of [after.next.title, after.next.line, after.next.action])
+        expect(web).toContain(said);
+    },
+    120_000,
+  );
+
+  it("says which chosen topics had no questions, and which questions were met before", async () => {
+    const kid = await child();
+    const [a, b] = await topics();
+    const testId = await takenTest(kid, [a.id]);
+    const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+    await db.practiceTest.update({
+      where: { id: testId },
+      data: { plan: { ...(plan as object), missingTopicIds: [b.id] } },
+    });
+    // The same question answered once before, in practice.
+    const seen = await db.practiceTestAnswer.findFirstOrThrow({
+      where: { practiceTestId: testId },
+    });
+    const { objectiveId } = await db.question.findUniqueOrThrow({
+      where: { id: seen.questionId },
+    });
+    const earlier = new Date(Date.now() - 86_400_000);
+    const s = await db.practiceSession.create({
+      data: { learnerProfileId: kid.id, topicId: a.id, startedAt: earlier, completedAt: earlier },
+    });
+    await db.attempt.create({
+      data: {
+        practiceSessionId: s.id,
+        learnerProfileId: kid.id,
+        objectiveId,
+        questionId: seen.questionId,
+        questionIndex: 0,
+        shown: seen.shown as object,
+        answerGiven: "1",
+        isCorrect: false,
+        answeredAt: earlier,
+      },
+    });
+    const { after } = await result(kid, testId);
+    const web = words(await renderPage(TestPage(at({ testId }) as never)));
+    const line = (start: string) => after.lines.find((l: string) => l.startsWith(start));
+    expect(line("This test had no questions on:")).toContain(displayTitle(b.title));
+    expect(line("You had seen")).toBeDefined();
+    for (const l of after.lines) expect(web).toContain(l);
+  }, 120_000);
+
+  it("never offers what the Brain rests, and gives no reason", async () => {
+    const kid = await child();
+    const [a, b] = await topics();
+    const testId = await takenTest(kid, [a.id, b.id], b.id);
+    const { topicId, skillId } = await referredJourney(db, kid.id, new Date());
+    await inClass(kid, topicId);
+    const { after } = await result(kid, testId);
+    expect(after.next?.step.skillId).not.toBe(skillId);
+    expect(JSON.stringify(after)).not.toMatch(/"why"|resting|excluded|grown_up|stopped/);
+    expect(JSON.stringify(after)).not.toContain(REFERRED_SKILL);
+  }, 120_000);
+
+  it("another family sees nothing; switch off: the result as before", async () => {
+    const kid = await child();
+    const [a] = await topics();
+    const testId = await takenTest(kid, [a.id]);
+    const stranger = await child();
+    expect((await resultRoute(get(stranger.token), at({ testId }))).status).toBe(404);
+    switchTo(false);
+    const plain = await result(kid, testId);
+    expect(plain).not.toHaveProperty("after");
+    expect(plain.marksTotal).toBeGreaterThan(0);
+  }, 120_000);
+});
+
+describe("the end of a round on the phone", () => {
+  const view = async (kid: Kid, sessionId: string) =>
+    json(roundRoute(get(kid.token), at({ sessionId })));
+
+  it.each(["en", "af"] as const)(
+    "is the website's calm end (%s)",
+    async (language) => {
+      const kid = await child(6, language);
+      const [a, b] = await topics();
+      await inClass(kid, b.id);
+      const sessionId = await round(kid, a.id);
+      const { end } = await view(kid, sessionId);
+      const web = words(await renderPage(PracticePage(at({ sessionId }) as never)));
+      if (language === "en") expect(end.lines.join()).toContain(displayTitle(a.title));
+      for (const said of [...end.lines, end.goodStop, end.stop, end.next.line, end.next.action])
+        expect(web).toContain(said);
+      expect(end.next.step).toEqual({ kind: "checkup", topicId: b.id, resume: false });
+    },
+    120_000,
+  );
+
+  it("only at the end, only for this child, and at most a stop when suggestions are off", async () => {
+    const kid = await child();
+    const [a] = await topics();
+    const open = (await startPractice(db, kid.learner, a.id, opts))!;
+    expect(await view(kid, open)).not.toHaveProperty("end");
+    const sessionId = await round(kid, a.id);
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
+    expect((await view(kid, sessionId)).end).toMatchObject({
+      goodStop: "This is a good place to stop.",
+      next: null,
+    });
+    const stranger = await child();
+    const theirs = await roundRoute(get(stranger.token), at({ sessionId }));
+    expect(theirs.status).toBe(404);
+    switchTo(false);
+    expect(await view(kid, sessionId)).not.toHaveProperty("end");
+  }, 120_000);
+});
+
+describe("a subject's page on the phone", () => {
+  const subject = (kid: Kid, code = "MATH") => json(subjectRoute(get(kid.token), at({ code })));
+
+  it.each([
+    ["MATH", "checkup"],
+    ["ENGHL", "topic"],
+  ])(
+    "%s: the website's one invitation, opening the planner's own activity (%s)",
+    async (code, kind) => {
+      const kid = await child();
+      const topic =
+        code === "MATH"
+          ? (await topics())[1]
+          : await db.topic.findFirstOrThrow({
+              where: {
+                subject: { code },
+                grade: { number: 6 },
+                kind: "topic",
+                objectives: { some: { questions: { some: { source: "authored" } } } },
+              },
+            });
+      await inClass(kid, topic.id);
+      const { invitation } = await subject(kid, code);
+      const web = words(
+        await renderPage(SubjectPage({ ...at({ code }), searchParams: at({}).params })),
+      );
+      for (const said of [invitation.title, invitation.line, invitation.action])
+        expect(web).toContain(said);
+      expect(invitation.step).toMatchObject({ kind, topicId: topic.id });
+    },
+    120_000,
+  );
+
+  it("where the Brain leads: the tutor's own step, never the skill it rests", async () => {
+    const kid = await child();
+    const { topicId, skillId } = await referredJourney(db, kid.id, new Date());
+    await inClass(kid, topicId);
+    const { invitation } = await subject(kid);
+    expect(invitation.step).toMatchObject({ topicId });
+    expect(["checkup", "journey", "step", "practice"]).toContain(invitation.step.kind);
+    expect(invitation.step.skillId).not.toBe(skillId);
+    expect(JSON.stringify(invitation)).not.toMatch(/"why"|resting|grown_up/);
+  }, 120_000);
+
+  it("none when the parent switched suggestions off, or with the switch off", async () => {
+    const kid = await child();
+    await inClass(kid, (await topics())[0].id);
+    expect(await subject(kid)).toHaveProperty("invitation");
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
+    expect(await subject(kid)).not.toHaveProperty("invitation");
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: true } });
+    switchTo(false);
+    expect(await subject(kid)).not.toHaveProperty("invitation");
+  }, 120_000);
+});
+
+describe("the end of the welcome", () => {
+  const tomorrow = async (kid: Kid) =>
+    (await json(welcomeDoneRoute(post(kid.token, {})))).tomorrow as boolean;
+
+  it("promises something only when the planner's own button has something", async () => {
+    const kid = await child(5);
+    const asked = vi.spyOn(tutor, "tutorNextStep");
+    expect(await tomorrow(kid)).toBe((await json(nextRoute(get(kid.token)))).next.kind !== "none");
+    await inClass(kid, (await topics(5))[0].id);
+    expect((await json(nextRoute(get(kid.token)))).next.kind).toBe("topic");
+    expect(await tomorrow(kid)).toBe(true);
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
+    expect(await tomorrow(kid)).toBe(false);
+    asked.mockClear();
+    // Switch off: the older tutor answers, as before.
+    switchTo(false);
+    expect(await tomorrow(kid)).toBe((await json(nextRoute(get(kid.token)))).next.kind !== "none");
+    expect(asked).toHaveBeenCalled();
+  }, 120_000);
+});
+
+describe("My Progress on the phone", () => {
+  /** Five right answers, new each time, on every practisable objective, on two days. */
+  async function practised(kid: Kid, topicId: string) {
+    const objectives = await db.objective.findMany({
+      where: { topicId, questions: { some: {} } },
+      include: { questions: { take: 1 } },
+    });
+    for (const o of objectives)
+      for (const ago of [4, 1]) {
+        const when = new Date(Date.now() - ago * 86_400_000);
+        const s = await db.practiceSession.create({
+          data: { learnerProfileId: kid.id, topicId, startedAt: when, completedAt: when },
+        });
+        await db.attempt.createMany({
+          data: [0, 1, 2, 3, 4].map((i) => ({
+            practiceSessionId: s.id,
+            learnerProfileId: kid.id,
+            objectiveId: o.id,
+            questionId: o.questions[0].id,
+            questionIndex: i,
+            shown: { prompt: `Question ${ago}-${i}` },
+            answerGiven: "1",
+            isCorrect: true,
+            answeredAt: new Date(when.getTime() + i * 60_000),
+          })),
+        });
+        await db.mastery.upsert({
+          where: {
+            learnerProfileId_objectiveId: { learnerProfileId: kid.id, objectiveId: o.id },
+          },
+          create: {
+            learnerProfileId: kid.id,
+            objectiveId: o.id,
+            level: "strong",
+            attemptsCount: 10,
+            correctCount: 10,
+            sessionsCount: 2,
+          },
+          update: {},
+        });
+      }
+  }
+
+  it.each(["en", "af"] as const)(
+    "is the website's page, with no score (%s)",
+    async (language) => {
+      const kid = await child(5, language);
+      const empty = await json(progressRoute(get(kid.token)));
+      expect(empty.subjects).toEqual([]);
+      expect(words(await renderPage(ProgressPage()))).toContain(empty.none);
+
+      const [topic] = await topics(5);
+      await practised(kid, topic.id);
+      const data = await json(progressRoute(get(kid.token)));
+      const web = words(await renderPage(ProgressPage()));
+      expect(data.none).toBeNull();
+      const items = data.subjects.flatMap((s: { items: { topicId: string }[] }) => s.items);
+      expect(items).toMatchObject([{ topicId: topic.id, state: "alone" }]);
+      for (const x of items) {
+        expect(Object.keys(x).sort()).toEqual(["id", "says", "state", "title", "topicId"]);
+        expect(web).toContain(x.title);
+        expect(web).toContain(x.says);
+      }
+      // Another child's page shows nothing of it.
+      const stranger = await child(5);
+      expect((await json(progressRoute(get(stranger.token)))).subjects).toEqual([]);
+    },
+    120_000,
+  );
+});
+
+describe("the Homework Helper on the phone", () => {
+  const ask = (kid: Kid, body: unknown) => homeworkPost(post(kid.token, body));
+  /** The number of rows in every table of the database. */
+  async function kept() {
+    const tables = await db.$queryRaw<{ name: string }[]>`
+      SELECT format('%I.%I', table_schema, table_name) AS name FROM information_schema.tables
+      WHERE table_schema IN ('app', 'curriculum') AND table_type = 'BASE TABLE'`;
+    const out: Record<string, number> = {};
+    for (const { name } of tables) {
+      const [row] = await db.$queryRawUnsafe<{ n: bigint }[]>(`SELECT count(*) AS n FROM ${name}`);
+      out[name] = Number(row.n);
+    }
+    return out;
+  }
+
+  it("a whole visit: helps, never sends the answer, and keeps nothing", async () => {
+    const kid = await child();
+    const before = await kept();
+    const sum = "4 375 + 2 648"; // 7 023
+    const said: Record<string, unknown>[] = [await json(homeworkGet(get(kid.token)))];
+    said.push(await json(ask(kid, { do: "read", sum })));
+    expect(said[1]).toMatchObject({ ok: true, answer: "whole" });
+    for (let i = 0; i < 10; i++) said.push(await json(ask(kid, { do: "example", sum })));
+    const example = said.at(-1) as { steps: { say: string; lines: string[] }[]; topic: unknown };
+    expect(example.steps.length).toBeGreaterThan(1);
+    expect(example.steps.some((s) => s.lines.length > 0)).toBe(true);
+    expect(example.topic).toMatchObject({ id: expect.any(String), title: expect.any(String) });
+    for (let tries = 0; tries < 3; tries++)
+      said.push(await json(ask(kid, { do: "answer", sum, answer: "6 913", tries })));
+    expect(said.at(-1)).toMatchObject({ status: "wrong", finished: true });
+    expect(said.at(-2)).toMatchObject({ status: "wrong", finished: false });
+    expect(JSON.stringify(said).replace(/[\s\u00a0\u202f]/g, "")).not.toContain("7023");
+    expect(await json(ask(kid, { do: "answer", sum, answer: "7023", tries: 0 }))).toMatchObject({
+      status: "right",
+      finished: true,
+    });
+    expect(await kept()).toEqual(before);
+  }, 120_000);
+
+  it("the website's words and signs, for every grade and in both languages", async () => {
+    for (const [grade, language] of [
+      [1, "en"],
+      [3, "af"],
+      [4, "en"],
+      [6, "af"],
+    ] as const) {
+      const kid = await child(grade, language);
+      const data = await json(homeworkGet(get(kid.token)));
+      const html = await renderPage(HomeworkPage());
+      const web = words(html);
+      expect(web).toContain(data.words.ask);
+      expect(web).toContain(data.words.read);
+      const group = html.split('role="group"')[1].split("</div>")[0];
+      const keys = [...group.matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((x) => x[1]);
+      expect(data.signs.map((s: string) => s.trim())).toEqual(keys);
+    }
+  }, 120_000);
+
+  it("kind words when it cannot help: a check is open, a later grade, not a sum", async () => {
+    const kid = await child(6, "af");
+    const h = homeworkMessagesFor("af");
+    const no = async (sum: string) => json(ask(kid, { do: "read", sum }));
+    expect(await no("hallo")).toEqual({ version: 1, ok: false, say: h.problem.not_maths });
+    expect(await no("1".repeat(500))).toMatchObject({ ok: false });
+    const topic = (await topics())[0];
+    const s = await db.practiceSession.create({
+      data: {
+        learnerProfileId: kid.id,
+        topicId: topic.id,
+        kind: "practice",
+        plan: { items: [{ prompt: "24 + 13 = ?" }] },
+      },
+    });
+    expect((await no("24+13")).say).toBe(h.inPractice);
+    await db.practiceSession.update({
+      where: { id: s.id },
+      data: { kind: "checkup", plan: { items: [] } },
+    });
+    for (const body of [
+      { do: "read", sum: "24+13" },
+      { do: "example", sum: "24+13" },
+      { do: "answer", sum: "24+13", answer: "37", tries: 0 },
+    ])
+      expect(await json(ask(kid, body))).toEqual({ version: 1, ok: false, say: h.checkOpen });
+    // Another family's child is not held back by it.
+    const stranger = await child();
+    expect(await json(ask(stranger, { do: "read", sum: "24+13" }))).toMatchObject({ ok: true });
+    const young = await child(3);
+    expect((await json(ask(young, { do: "read", sum: "1/2 + 1/3" }))).say).toBe(
+      homeworkMessagesFor("en").laterGrade,
+    );
+  }, 120_000);
+
+  it("wrong requests are refused; only where drafts may be shown", async () => {
+    const kid = await child();
+    for (const body of [{}, [], { do: "read" }, { do: "solve", sum: "1+1" }])
+      expect((await ask(kid, body)).status).toBe(400);
+    switchTo(true, false);
+    expect((await homeworkGet(get(kid.token))).status).toBe(404);
+    expect((await ask(kid, { do: "read", sum: "24+13" })).status).toBe(404);
+  }, 120_000);
+});
+
+it("new routes: switch off says not_available; signed out says unauthorized", async () => {
+  const kid = await child();
+  const all = (token: string) => [
+    progressRoute(get(token)),
+    homeworkGet(get(token)),
+    homeworkPost(post(token, { do: "read", sum: "24+13" })),
+  ];
+  for (const r of await Promise.all(all("x".repeat(43)))) expect(r.status).toBe(401);
+  switchTo(false);
+  for (const r of await Promise.all(all(kid.token))) {
+    expect(r.status).toBe(404);
+    expect(await r.json()).toEqual({ error: "not_available" });
+  }
+});

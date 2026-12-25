@@ -47,6 +47,8 @@ export default function SubjectOverview({
   onExpired,
   challenges = [],
   onChallenge,
+  invitation = null,
+  onStep,
   starting,
   startError,
 }) {
@@ -139,6 +141,22 @@ export default function SubjectOverview({
         )}
       </View>
       <View style={paired && { flex: 1, minWidth: 0, gap: 10 }}>
+        {invitation && (
+          <View style={s.invitation}>
+            <Text accessibilityRole="header" style={s.section}>
+              {invitation.title}
+            </Text>
+            <Text style={s.intro}>{invitation.line}</Text>
+            <Pressable
+              accessibilityRole="button"
+              disabled={starting}
+              onPress={() => onStep(invitation.step)}
+              style={({ pressed }) => [s.continue, pressed && s.pressed]}
+            >
+              <Text style={s.continueText}>{invitation.action}</Text>
+            </Pressable>
+          </View>
+        )}
         <Text accessibilityRole="header" style={s.section}>
           {t("Explore your curriculum", "Verken jou kurrikulum")}
         </Text>
@@ -299,6 +317,13 @@ const s = StyleSheet.create({
     fontSize: 22,
     textAlign: "center",
     marginVertical: 3,
+  },
+  invitation: {
+    padding: 12,
+    borderRadius: 19,
+    backgroundColor: "#FFFCF6",
+    borderWidth: 1,
+    borderColor: "#FFDDA3",
   },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   card: {

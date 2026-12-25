@@ -45,6 +45,16 @@ const cases = [
   ["examSubject", [child, "MATH"], "GET", "/exams/MATH", child],
   ["startChosenTest", [child, { againTestId: id }], "POST", "/exams", child, { againTestId: id }],
   ["startTest", [child, id], "POST", "/tests", child, { eventId: id, kind: "full" }],
+  ["progress", [child], "GET", "/progress", child],
+  ["homework", [child], "GET", "/homework", child],
+  [
+    "askHomework",
+    [child, { do: "read", sum: "24 + 13" }],
+    "POST",
+    "/homework",
+    child,
+    { do: "read", sum: "24 + 13" },
+  ],
   ["test", [child, id], "GET", "/tests/" + id, child],
   [
     "answerTest",

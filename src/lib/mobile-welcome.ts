@@ -4,7 +4,6 @@
  * check-up and practice routes, which check everything again.
  */
 import { getDb } from "@/db/client";
-import { tutorNextStep } from "@/learning/tutor";
 import {
   finishWelcome,
   needsWelcome,
@@ -17,6 +16,7 @@ import {
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
+import { phoneNext } from "@/lib/mobile-tutor";
 
 /** GET welcome: does this child get the welcome, and their subjects to pick from. */
 export async function mobileWelcome(request: Request) {
@@ -64,15 +64,15 @@ export async function mobileWelcomeGame(request: Request) {
   return mobileJson({ version: 1, game: await welcomeGame(getDb(), auth.session.learner) });
 }
 
-/** POST welcome/done: the welcome is over; is something ready for tomorrow's button? */
+/**
+ * POST welcome/done: the welcome is over; is something ready for tomorrow's button? It asks what
+ * that button itself asks (GET next): with the intelligent homepage switch, the shared planner.
+ */
 export async function mobileWelcomeDone(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   const db = getDb();
-  const learner = auth.session.learner;
-  await finishWelcome(db, learner);
-  const next = await tutorNextStep(db, learner, {
-    allowDraftContent: getConfig().allowDraftContent,
-  });
+  await finishWelcome(db, auth.session.learner);
+  const { next } = await phoneNext(db, auth.session);
   return mobileJson({ version: 1, tomorrow: next.kind !== "none" });
 }
