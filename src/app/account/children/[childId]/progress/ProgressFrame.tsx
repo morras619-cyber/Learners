@@ -103,7 +103,11 @@ export function ProgressTop({
       {p.showsDraft && <PrototypeBanner language={p.language} />}
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
         {others && family.length > PILLS ? (
-          <nav aria-label={o.children} data-testid="child-switch" className="flex items-center gap-3">
+          <nav
+            aria-label={o.children}
+            data-testid="child-switch"
+            className="flex items-center gap-3"
+          >
             <Menu
               label={o.child}
               options={family.map((c) => ({
