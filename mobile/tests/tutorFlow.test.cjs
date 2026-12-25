@@ -133,6 +133,15 @@ test("planned steps: practice shows right or wrong, a re-check does not", () => 
   assert.throws(() => sessionView({ ...base, kind: "checkup" }, id, "step"), /invalid_response/);
 });
 
+test("a sitting stopped for today opens as stopped, never as an error", () => {
+  const id = "00000000-0000-4000-8000-000000000004";
+  const base = { version: 1, sessionId: id, index: 0, completed: false, lesson: null, current: null };
+  assert.equal(sessionView({ ...base, stopped: true }, id, "journey").stopped, true);
+  // Nothing to show and not stopped is still a broken reply, and only journeys can be stopped.
+  assert.throws(() => sessionView(base, id, "journey"), /invalid_response/);
+  assert.throws(() => sessionView({ ...base, stopped: true }, id, "step"), /invalid_response/);
+});
+
 test("a journey teaching scene is one frame from the server, nothing more", () => {
   const id = "00000000-0000-4000-8000-000000000004";
   const frame = { frameId: "look-1", locale: "en", moment: "look", prompt: [] };

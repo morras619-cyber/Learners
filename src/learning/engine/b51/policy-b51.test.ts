@@ -148,7 +148,7 @@ function recording(respond: (req: EngineRequest) => EngineEvent) {
 }
 
 describe("checkpoint reviews (D2): where v4.3-b51 must equal v4.3", () => {
-  it("nothing left, not improving, enough evidence: (c) at day 12, the same request as v4.3", () => {
+  it("nothing left, not improving, enough evidence: (c) at day 12, and the request after checks alone", () => {
     const x = drive(
       "MIX",
       V43,
@@ -160,9 +160,15 @@ describe("checkpoint reviews (D2): where v4.3-b51 must equal v4.3", () => {
       kid(() => false),
     );
     expect(kinds(x.trace)).toContain("parent-suggested");
-    expect(y.events).toEqual(x.events);
-    expect(y.trace.decisions).toEqual(x.trace.decisions);
-    expect(y.outcome).toEqual(x.outcome);
+    // The same journey as v4.3 up to v4.3's request. Then (second review, 25 December 2026) this
+    // child, who was never asked anything without help, is asked that first; then the request.
+    const upTo = x.events.length - 1;
+    expect(y.events.slice(0, upTo)).toEqual(x.events.slice(0, upTo));
+    expect(x.trace.answers.filter((a) => a.purpose === "check")).toEqual([]);
+    expect(y.trace.answers.filter((a) => a.purpose === "check")).toHaveLength(B51.progress.recent);
+    const asked = (t: Trace) => t.decisions.find((d) => d.kind === "parent-suggested")!;
+    expect(asked(y.trace).note).toBe(asked(x.trace).note);
+    expect(asked(y.trace).day).toBeGreaterThan(asked(x.trace).day);
     expect(y.trace.reviews?.map((r) => [r.point, r.outcome, r.sufficient])).toEqual([
       ["day-12", "c", true],
     ]);
@@ -342,7 +348,7 @@ const PINNED_F7: unknown[] = [
   ["window-end", "c", true],
 ];
 describe("pinned as it stands, for review (review F7: record only, not a judgement)", () => {
-  it("never a check alone; one kind at day 12, two by the window end: (b), then (c) at the window end", () => {
+  it("one kind at day 12, two by the window end: (b), then (c), and checks alone before the request", () => {
     let n = 0;
     let day = -1;
     const respond = (req: EngineRequest): EngineEvent => {
@@ -365,11 +371,12 @@ describe("pinned as it stands, for review (review F7: record only, not a judgeme
       };
     };
     const y = drive("MIX", B51, respond, 50_000);
-    // PINNED (F7): the window-end (c) rests on answers with help only; no check alone was ever
-    // asked. Whether helped answers may settle "enough evidence" is a teacher-review question.
-    expect(
-      y.trace.answers.filter((a) => a.purpose === "check" || a.purpose === "later-check"),
-    ).toEqual([]);
+    // F7 as corrected after the second review (25 December 2026): the review still rests on
+    // answers with help, but the request does not: this skill is asked alone first. Whether
+    // helped answers may settle "enough evidence" at a review stays a teacher-review question.
+    const request = y.trace.decisions.find((d) => d.kind === "parent-suggested")!;
+    const own = y.trace.answers.filter((a) => a.purpose === "check" && a.day <= request.day);
+    expect(own).toHaveLength(B51.progress.recent);
     expect(y.trace.reviews?.map((r) => [r.point, r.outcome, r.sufficient])).toEqual(PINNED_F7);
   });
 });

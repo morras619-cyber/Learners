@@ -299,7 +299,10 @@ function sessionView(data, sessionId, source) {
     typeof data.scene.frame?.frameId === "string"
       ? { why: data.scene.why, step: data.scene.step ?? 0, frame: data.scene.frame }
       : null;
-  if (!data.completed && !lesson && !scene && !data.current) throw Error("invalid_response");
+  // Stopped for today (here, on another phone or on the website): nothing to show, the child leaves.
+  const stopped = source === "journey" && data.stopped === true && !data.completed;
+  if (!data.completed && !stopped && !lesson && !scene && !data.current)
+    throw Error("invalid_response");
   if (data.current && !["numeric", "fraction", "multiple_choice"].includes(data.current.type))
     throw Error("invalid_response");
   return {
@@ -326,6 +329,7 @@ function sessionView(data, sessionId, source) {
     end: source === "journey" ? (data.end ?? null) : null,
     // Closing is the child's choice to stop for today (the server says when that applies).
     canStop: source === "journey" && data.canStop === true,
+    stopped,
   };
 }
 

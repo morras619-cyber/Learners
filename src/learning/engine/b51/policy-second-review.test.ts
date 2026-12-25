@@ -1,0 +1,285 @@
+/**
+ * The faults the second A-B51-4 educational review found (25 December 2026), each reproduced
+ * against the engine before it was corrected, with controls. "v4.3-b51" only. Made-up children:
+ * these show what the software does, never that children learn.
+ */
+import { describe, expect, it } from "vitest";
+import { decisionWords } from "../parent-words";
+import type { Trace } from "../policy";
+import { drive } from "../replay";
+import type { EngineEvent, EngineRequest } from "../types";
+import { B51_NOT_YET_NOTES } from "./review";
+import { ENGINE_RULES_V43_B51 } from "./rules";
+
+const B51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
+type Ask = Extract<EngineRequest, { type: "ask" }>;
+type Now = {
+  req: Ask;
+  day: number;
+  b: boolean;
+  asked: number;
+  checks: number;
+  later: number;
+  /** Anything this made-up child remembers between answers. */
+  mem: Record<string, number>;
+};
+/** true: right; a word: wrong, showing that mix-up; null: wrong with no mix-up. */
+type Says = true | "MIX" | "OTHER" | null;
+
+function run(
+  says: (n: Now) => Says,
+  opts: Parameters<typeof drive>[4] = {},
+  gap: (n: { day: number; checks: number }) => number = () => 1,
+) {
+  let day = 0;
+  let started = false;
+  let asked = 0;
+  let checks = 0;
+  let later = 0;
+  const mem: Record<string, number> = {};
+  const lessons: { method: string; day: number }[] = [];
+  const respond = (req: EngineRequest): EngineEvent => {
+    if (req.type === "visit") {
+      if (started) day = Math.max(day + gap({ day, checks }), req.notBefore ?? 0);
+      started = true;
+      return { type: "visit", day };
+    }
+    if (req.type === "session") {
+      if (req.kind === "lesson") lessons.push({ method: req.method, day });
+      return { type: "session" };
+    }
+    if (req.type === "help-again") return { type: "help-again", correct: false };
+    asked++;
+    const b = lessons.some((l) => l.method === "B");
+    const said = says({ req, day, b, asked, checks, later, mem });
+    if (req.purpose === "check") checks++;
+    if (req.purpose === "later-check") later++;
+    return {
+      type: "ask",
+      answer: {
+        correct: said === true,
+        notSure: false,
+        misconception: said === true ? null : said,
+        form: `f${asked % 3}`,
+        category: req.kind === "application" || asked % 2 === 0 ? "application" : "procedural",
+      },
+    };
+  };
+  const r = drive("MIX", B51, respond, 50_000, opts);
+  return { ...r, lessons };
+}
+const request = (t: Trace) => t.decisions.find((d) => d.kind === "parent-suggested");
+const alone = (t: Trace) => t.answers.filter((a) => a.purpose === "check" && !a.helped);
+const words = (r: ReturnType<typeof run>, kind: string) =>
+  r.trace.decisions
+    .filter((d) => d.kind === kind)
+    .map((d) =>
+      decisionWords(
+        {
+          ...d,
+          kind: kind.replaceAll("-", "_"),
+          mixUpShown: d.check?.mixUpShown ?? null,
+        } as unknown as Parameters<typeof decisionWords>[0],
+        "Neo",
+        r.trace.answers as unknown as Parameters<typeof decisionWords>[2],
+      ),
+    );
+
+describe("E1: the explanation that cured the child is the one kept", () => {
+  /** A works; the mix-up returns; A again fails; B cures it; then one plain forgotten check. */
+  const rudi = () =>
+    run((n) => {
+      if (n.b) {
+        if (n.req.purpose === "later-check" && (n.mem.f ?? 0) < 4) {
+          n.mem.f = (n.mem.f ?? 0) + 1;
+          return null;
+        }
+        return true;
+      }
+      if (n.req.purpose === "later-check") n.mem.back = 1;
+      return n.mem.back ? "MIX" : true;
+    });
+  it("after B worked, a forgotten check is taught again with B, never with A", () => {
+    const r = rudi();
+    const firstB = r.lessons.findIndex((l) => l.method === "B");
+    expect(firstB).toBeGreaterThan(0);
+    expect(r.lessons.slice(firstB).map((l) => l.method)).not.toContain("A");
+    expect(r.outcome!.worked).toBe("B");
+  });
+  it("control: A works and is only forgotten once: A again, and A is what worked", () => {
+    const r = run((n) => (n.req.purpose === "later-check" && n.later < 4 ? null : true));
+    expect(r.lessons.map((l) => l.method)).toEqual(["A", "A"]);
+    expect(r.outcome!.worked).toBe("A");
+  });
+});
+
+describe("E2: a request needs this skill checked alone enough first", () => {
+  const some = { answers: 5, days: 2 }; // RULES.some (diagnosis/evidence.ts), used for "enough"
+  for (const windowUsed of [0, 12, 25])
+    for (const [who, says] of [
+      ["always wrong", () => "MIX"],
+      ["half of everything right", (n: Now) => (n.asked % 2 ? true : "MIX")],
+    ] as [string, (n: Now) => Says][])
+      it(`${who}, ${windowUsed} days used: checked alone since the last lesson, before any request`, () => {
+        const r = run(says, { windowUsed });
+        const req = request(r.trace);
+        if (who === "always wrong") expect(req).toBeDefined();
+        if (!req) return;
+        const last = r.lessons.at(-1)!.day;
+        const own = alone(r.trace).filter((a) => a.day > last && a.day <= req.day);
+        expect(own.length).toBeGreaterThanOrEqual(some.answers);
+        expect(new Set(own.map((a) => a.day)).size).toBeGreaterThanOrEqual(some.days);
+      });
+  it("those checks go well: no request, teaching goes on", () => {
+    // Never manages the practice (shown an example or hints), but can do it alone from the start.
+    const own = (n: Now) => n.req.purpose === "check" || n.req.purpose === "later-check";
+    const r = run((n) => (own(n) ? true : "MIX"), { windowUsed: 25 });
+    expect(alone(r.trace).length).toBeGreaterThan(0);
+    expect(request(r.trace)).toBeUndefined();
+  });
+});
+
+describe("E3: being away is never the reason for a request", () => {
+  const says = (n: Now): Says =>
+    n.b ? (n.req.purpose !== "check" || n.checks % 3 !== 0 ? true : null) : "MIX";
+  for (const windowUsed of [0, 25])
+    it(`two in three right alone, then 50 days away (${windowUsed} days used before): no request on return`, () => {
+      let away = false;
+      const r = run(says, { windowUsed }, (n) => {
+        if (n.checks < 14 || away) return 1;
+        away = true;
+        return 50;
+      });
+      const back = r.trace.answers.at(-1)!.day;
+      expect(request(r.trace), JSON.stringify(r.trace.reviews?.at(-1))).toBeUndefined();
+      expect(r.outcome!.insufficientRecentEvidence).toBe(true);
+      expect(back).toBeLessThan(60);
+    });
+});
+
+describe("E4 and E8: what a failed memory check shows", () => {
+  const failsWith = (first: Says, rest: Says) =>
+    run((n) =>
+      n.req.purpose === "later-check" && n.later < 4 ? (n.later === 0 ? first : rest) : true,
+    );
+  it("one answer with the mix-up: never 'the same mix-up came back'; we don't know yet why", () => {
+    const r = failsWith("MIX", null);
+    expect(r.trace.decisions.map((d) => d.note).join()).not.toContain("mix-up showed again");
+    const said = [...words(r, "retaught"), ...words(r, "forgotten")].join(" ");
+    expect(said).not.toContain("same mix-up");
+    expect(said).toContain("don't know yet why");
+  });
+  it("another mix-up in every answer: not called forgetting to the parent", () => {
+    const said = words(failsWith("OTHER", "OTHER"), "forgotten").join(" ");
+    expect(said).toContain("don't know yet why");
+    expect(said).not.toContain("normal");
+  });
+  it("one such answer at every failed check never makes question 107 choose B", () => {
+    const r = run((n) =>
+      n.req.purpose === "later-check" ? (n.later % 4 === 0 ? "MIX" : null) : true,
+    );
+    expect(r.lessons.map((l) => l.method)).not.toContain("B");
+  });
+  it("control: the mix-up twice is the mix-up back; no mix-up at all is forgetting, as before", () => {
+    const two = run((n) =>
+      n.req.purpose === "later-check" && n.later < 4 ? (n.later < 2 ? "MIX" : null) : true,
+    );
+    expect(two.trace.decisions.map((d) => d.note).join()).toContain("the mix-up showed again");
+    expect(words(failsWith(null, null), "forgotten").join()).not.toContain("don't know yet why");
+  });
+});
+
+describe("E5: steady at half right is said as it is", () => {
+  it("the note and the parent's words never say 'still improving' or that practice continues", () => {
+    const r = run((n) => (n.req.purpose !== "check" || n.checks % 2 === 0 ? true : "MIX"));
+    const end = r.trace.decisions.filter((d) => d.kind === "not-yet-confirmed").at(-1)!;
+    expect(end.note).toBe(B51_NOT_YET_NOTES.steady);
+    const said = words(r, "not-yet-confirmed").join(" ");
+    expect(said).not.toMatch(/improving|practice continues/);
+    expect(said).toContain("half");
+  });
+});
+
+describe("E6: forgetting never switches the explanation by itself (question 348)", () => {
+  /** Forgets with no mix-up, then answers the checks alone as `after` says. */
+  const forgets = (after: (n: Now) => Says) =>
+    run((n) => {
+      if (n.b) return true;
+      if (n.req.purpose === "later-check" && !n.mem.b) {
+        n.mem.l = 1;
+        return null;
+      }
+      return n.mem.l && n.req.purpose === "check" ? after(n) : true;
+    });
+  it("forgets, relearns, forgets again: never B", () => {
+    expect(forgets(() => true).lessons.map((l) => l.method)).not.toContain("B");
+  });
+  it("after the same explanation again, still nothing right alone at its own review: then B, not a request", () => {
+    // No longer forgetting: teaching it again had its own fair try and did not help.
+    const r = forgets(() => null);
+    const [again, b] = r.lessons.slice(-2);
+    expect([again.method, b.method]).toEqual(["A", "B"]);
+    const own = alone(r.trace).filter((a) => a.day > again.day && a.day <= b.day);
+    expect(own.length).toBeGreaterThanOrEqual(B51.progress.recent);
+    expect(request(r.trace)).toBeUndefined();
+  });
+});
+
+describe("E7: used-up days stop counting once the child could do it alone (D6)", () => {
+  it("the same child gets the same ending with 0 and with 25 days used before", () => {
+    const says = (n: Now): Says => {
+      if (n.req.purpose === "later-check") {
+        n.mem.l = 1;
+        return null;
+      }
+      return n.mem.l && n.req.purpose === "check" && n.checks % 2 ? null : true;
+    };
+    const ends = [0, 25].map((windowUsed) => {
+      const r = run(says, { windowUsed });
+      return !!request(r.trace);
+    });
+    expect(ends[1]).toBe(ends[0]);
+  });
+});
+
+describe("any made-up child (2 000 random ones): what must always hold", () => {
+  it("requests, switches and absences", () => {
+    let seed = 1;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const bad: string[] = [];
+    let requests = 0;
+    for (let i = 0; i < 2000; i++) {
+      const [start, withA, withB, guided, mix] = [rnd(), rnd(), rnd(), rnd(), rnd()];
+      const decay = rnd() * 0.05;
+      const goesAway = rnd() < 0.2;
+      const opts = [{}, { windowUsed: 25 }, { windowUsed: 12 }, { windowUsed: 21 }][i % 4];
+      const r = run(
+        (n) => {
+          let p = n.b ? withB : n.asked > 1 ? withA : start;
+          if (n.req.purpose === "practice") p = Math.max(p, guided);
+          return rnd() < p - decay * (n.day % 14) ? true : rnd() < mix ? "MIX" : null;
+        },
+        opts,
+        () => (goesAway && rnd() < 0.05 ? 30 : 1),
+      );
+      const req = request(r.trace);
+      if (req) {
+        requests++;
+        const last = r.lessons.at(-1)!.day;
+        if (last === req.day) bad.push(`${i}: a request on the day of a lesson`);
+        const own = r.trace.answers.filter(
+          (a) => (a.purpose === "check" || a.purpose === "later-check") && a.day > last,
+        );
+        if (own.length < B51.progress.recent) bad.push(`${i}: ${own.length} answers alone only`);
+        if (req.day - r.trace.answers.at(-1)!.day >= B51.retention.withoutPracticeDays)
+          bad.push(`${i}: a request on return, with no new answers`);
+      }
+      const sw = r.trace.decisions.find((d) => d.kind === "switched-method");
+      if (sw && sw.note.includes("explanation B") && r.outcome?.worked === "B")
+        if (r.lessons.some((l) => l.method === "A" && l.day > sw.day))
+          bad.push(`${i}: back to A after B worked`);
+    }
+    expect(bad).toEqual([]);
+    expect(requests).toBeGreaterThan(200); // not empty: help is still asked for
+  });
+});

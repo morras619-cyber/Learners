@@ -64,3 +64,35 @@ test that extra practice is refused after a stop has no control showing it would
 - "the bad-day stop holds: never practice again straight after one with nothing right" (3 of 6).
 
 Both are known #51 blockers of v4.3. v4.3-b51 does not fix them, and they stay release blockers.
+
+## Second reviews (b926322, 25 December 2026)
+
+| Review      | Verdict on b926322                                         |
+| ----------- | ---------------------------------------------------------- |
+| Technical   | ACCEPT WITH FIXES (six findings)                           |
+| Educational | **REJECT**, much narrower: four blocking, five to fix next |
+
+Every finding was reproduced with a failing test before it was corrected
+(`b51/policy-second-review.test.ts`, `b51/stop.db.test.ts`, `b51/earlier-first.db.test.ts`,
+`mobile/tests/tutorFlow.test.cjs`).
+
+Blocking, corrected: the engine went back to explanation A after B had cured a returned mix-up; a
+request could rest on work with help only; coming back after 50 days away could bring a request;
+one answer was enough to say "the same mix-up came back".
+
+Also corrected: "still improving" said of a child steady at half right; days used before still
+counting after "can do it alone"; another mix-up at a memory check called forgetting (now "we don't
+know yet why", question 358); a second journey on the same skill offered after a stop; an earlier
+idea whose explanations all failed made a journey wait for ever; the switch going off left a waiting
+journey stuck; the phone failed on a sitting stopped elsewhere; a hidden lesson could be answered as
+read; the practice stop read the whole history of every child. Recorded journeys must now replay to
+the same conclusions (`b51/recorded.test.ts`).
+
+One finding was answered by correcting the specification, not the behaviour: after forgetting, the
+other explanation is given only when teaching the same one again also fails at its own review.
+
+Two older assertions changed with this, because they pinned the fault: "the same request as v4.3" at
+day 12, and "never a check alone" before a request (the latter was marked "for review").
+The v4.3, v4.4 and v4.5 standards did not change.
+
+**Not accepted until these corrections are independently verified.**

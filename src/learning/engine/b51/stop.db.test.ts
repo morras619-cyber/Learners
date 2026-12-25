@@ -23,6 +23,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { resetConfigForTests } from "@/lib/config";
 import { withdrawAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
+import { POST as lessonDoneRoute } from "@/app/api/mobile/v1/journeys/[sessionId]/lesson-done/route";
 import { tutorNextStep } from "@/learning/tutor";
 import { cardForPhone } from "@/lib/mobile-checkups";
 import {
@@ -183,6 +184,67 @@ describe("G7: the child's stop has no side effects (AC7)", () => {
     const v2 = await sittingView(db, k.childId, k.sessionId, tomorrow);
     expect(v2?.stopped).toBeUndefined();
     expect(v2?.canStop).toBe(true);
+  });
+});
+
+describe("G7: a stop holds for the skill and its lesson (second review)", () => {
+  it("another journey ready on the same skill is not offered or started that day", async () => {
+    // Two likely mix-ups on one skill: the card starts a journey for each (decision C).
+    const f = await makeFamily(db, "stop2@example.com", "Bea");
+    for (const code of ["MIXED_DROPS_WHOLE", "MIXED_SUBTRACTS_BACKWARDS"])
+      await checkupAnswers(db, f.childId, "FR6-MIXED", NOW, {
+        answers: 4,
+        right: 0,
+        days: 3,
+        code,
+      });
+    const skill = await skillRow(db, "FR6-MIXED");
+    const start = (now: Date) => startSkillSitting(db, f.learner, skill.id, now);
+    const first = await start(NOW);
+    if (!first.ok) throw new Error("no sitting");
+    expect(
+      await db.skillJourney.count({ where: { learnerProfileId: f.childId, open: true } }),
+    ).toBe(2);
+    expect(await stopJourneySitting(db, f.childId, first.sessionId, NOW)).toEqual({ ok: true });
+    const card = (await journeyCards(db, f.learner, skill.topicId, NOW)).find(
+      (c) => c.skillId === skill.id,
+    );
+    expect(card).toMatchObject({ state: "wait", stopped: true });
+    expect(await start(NOW)).toMatchObject({ ok: false, reason: "wait" });
+    // Tomorrow it is offered again.
+    expect((await start(new Date(NOW.getTime() + DAY))).ok).toBe(true);
+  });
+
+  it("a hidden lesson is never answered as read from the phone", async () => {
+    const k = await underWay("stop3@example.com", "Cas");
+    vi.useFakeTimers({ toFake: ["Date"], now: NOW });
+    try {
+      const token = await phone(k.parentId, k.childId);
+      const explanation = (await sittingView(db, k.childId, k.sessionId, NOW))!.lesson;
+      expect(explanation).toBeTruthy();
+      // A sitting that already had some teaching: the case the route once answered with "done".
+      const row = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+      await db.practiceSession.update({
+        where: { id: k.sessionId },
+        data: { plan: { ...(row.plan as object), taught: true } },
+      });
+      expect(await stopJourneySitting(db, k.childId, k.sessionId, NOW)).toEqual({ ok: true });
+      const before = await footprint(k.childId, k.sessionId);
+      const res = await lessonDoneRoute(
+        new Request(`https://example.test/api/mobile/v1/journeys/${k.sessionId}/lesson-done`, {
+          method: "POST",
+          headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+          body: JSON.stringify({ explanation }),
+        }),
+        { params: Promise.resolve({ sessionId: k.sessionId }) },
+      );
+      const said = await res.json();
+      expect(said).not.toHaveProperty("done");
+      expect(JSON.stringify(said)).toContain("not_available");
+      expect(await footprint(k.childId, k.sessionId)).toEqual(before);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

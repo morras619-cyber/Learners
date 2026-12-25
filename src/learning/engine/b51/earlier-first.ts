@@ -21,7 +21,9 @@ import { RULES, earlierVerdict, saDay, type EvidenceAttempt } from "@/diagnosis/
 import { getConfig } from "@/lib/config";
 import { ownWork, teachingShownIn, type SittingPlan } from "../own-work";
 import type { EarlierState } from "../types";
-import { guarded } from "./guard";
+import { packFor } from "@/learning/packs";
+import { lessonWay } from "./guard";
+import { ENGINE_RULES_V43_B51 } from "./rules";
 
 type ReadDb = Pick<Db, "practiceSession" | "learnerProfile" | "diagnosticSkill" | "skillLesson">;
 type Session = {
@@ -82,10 +84,26 @@ function taughtAndChecked(sessions: Session[], skillId: string, from: number): n
   return at === Infinity ? null : at;
 }
 
+/** Is there a lesson on this skill the routes may still show this child (guard.ts)? */
+async function teachable(
+  db: Db,
+  learner: Parameters<typeof lessonFor>[1] & { id: string },
+  skillId: string,
+  allow: boolean,
+): Promise<boolean> {
+  for (const way of [1, 2] as const) {
+    if ((await lessonWay(db, learner.id, skillId, way)) !== way) continue;
+    const lesson = await lessonFor(db, learner, skillId, allow, way);
+    if (lesson && (lesson.explanation === 2 ? 2 : 1) === way) return true;
+  }
+  return false;
+}
+
 export type EarlierGap = {
   state: EarlierState;
-  /** Open gaps with teaching for this child: the skills to teach first, by id, and since when the
-   * check-ups show the gap (steps finished after it count as done). */
+  /** Open gaps with teaching for this child that has not already failed for them (the route guard:
+   * an idea nothing may teach is "unavailable", never a wait): the skills to teach first, by id,
+   * and since when the check-ups show the gap (steps finished after it count as done). */
   teach: { id: string; since: Date }[];
 };
 
@@ -179,11 +197,11 @@ export async function earlierGapOf(
       continue;
     }
     open = true;
-    for (const id of covers)
-      if (await lessonFor(db as Db, learner, id, allow)) {
-        if (!teach.some((t) => t.id === id)) teach.push({ id, since: new Date(g.from) });
-        break;
-      }
+    for (const id of covers) {
+      if (!(await teachable(db as Db, learner, id, allow))) continue;
+      if (!teach.some((t) => t.id === id)) teach.push({ id, since: new Date(g.from) });
+      break;
+    }
   }
   if (open) return { state: teach.length ? "open" : "unavailable", teach };
   const again = ownAnswers(sessions, skillId).filter((a) => a.at > addressedAt);
@@ -216,12 +234,20 @@ export async function waitingForEarlier(
   now: Date,
 ): Promise<Map<string, EarlierGap["teach"]>> {
   const out = new Map<string, EarlierGap["teach"]>();
-  // Switch off: no query at all, so every route behaves exactly as before.
-  const mine = getConfig().b51Slice1 ? skills.filter((s) => guarded(s.code)) : [];
+  // The journey's own rules decide, not the switch: a journey started with the slice keeps them
+  // when the switch goes off again (question 352), and its earlier idea must still be offered.
+  // Journeys with other rules never wait here.
+  const mine = skills.filter((s) => !!packFor(s.code)?.b51Rules);
   if (!mine.length) return out;
   const rows = await db.skillJourney.findMany({
-    where: { learnerProfileId: learnerId, skillId: { in: mine.map((s) => s.id) }, open: true },
+    where: {
+      learnerProfileId: learnerId,
+      skillId: { in: mine.map((s) => s.id) },
+      open: true,
+      rulesVersion: ENGINE_RULES_V43_B51.version,
+    },
   });
+  if (!rows.length) return out;
   const { historyOf } = await import("../store");
   for (const r of rows) {
     const next = historyOf(r)?.next;

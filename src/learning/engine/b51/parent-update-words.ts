@@ -181,6 +181,13 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} can't do this without help yet. The check-ups suggest that an earlier idea is the reason.`,
       next: "The earlier idea first. Then we check this again.",
     },
+    steady: {
+      decision: (n) =>
+        `${n} gets about half of these questions right without help. That is a start, but not yet steady, so we can't say yet that ${n} can do this alone.`,
+      status: (n) =>
+        `${n} gets about half of these questions right without help. That is not yet steady.`,
+      next: "More questions on this later, to see how it goes.",
+    },
     afterRevision: {
       decision: (n) =>
         `After going over it again, ${n} did not yet show this without help at the later check. We don't know yet why: there is not enough evidence to decide.`,
@@ -211,6 +218,13 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} kan dit nog nie sonder hulp doen nie. Die toetsies dui daarop dat 'n vroeëre idee die rede is.`,
       next: "Eers die vroeëre idee. Dan kyk ons weer hierna.",
     },
+    steady: {
+      decision: (n) =>
+        `${n} kry omtrent die helfte van hierdie vrae sonder hulp reg. Dit is 'n begin, maar nog nie bestendig nie, so ons kan nog nie sê dat ${n} dit alleen kan doen nie.`,
+      status: (n) =>
+        `${n} kry omtrent die helfte van hierdie vrae sonder hulp reg. Dit is nog nie bestendig nie.`,
+      next: "Later meer vrae hieroor, om te sien hoe dit gaan.",
+    },
     afterRevision: {
       decision: (n) =>
         `Nadat ons dit weer deurgegaan het, het ${n} dit nog nie by die latere toets sonder hulp gewys nie. Ons weet nog nie hoekom nie: daar is nie genoeg bewyse om te besluit nie.`,
@@ -227,3 +241,9 @@ export function b51NotYetWords(note: string, language: UpdateLanguage = "en"): N
   );
   return key ? NOT_YET[language][key] : null;
 }
+
+/** A memory check not passed, and why is not known (B51_WHY_UNKNOWN). DRAFT, as above. */
+export const whyUnknownWords = (n: string, check: string, language: UpdateLanguage = "en") =>
+  language === "af"
+    ? `By die ${check} kon ${n} dit na 'n ruskans nog nie sonder hulp doen nie. Ons weet nog nie hoekom nie. Ons leer dit weer en kyk dan weer.`
+    : `At the ${check}, ${n} couldn't yet do this without help after a break. We don't know yet why. We will teach it again, then check again.`;

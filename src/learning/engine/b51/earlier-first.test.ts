@@ -103,7 +103,8 @@ describe("an earlier gap comes before a request for a grown-up", () => {
   });
 
   it("the original goes well in those checks alone: no request on that evidence", () => {
-    const r = run((q) => q.purpose === "check", afterIdea);
+    // The later memory checks are the child's own work too.
+    const r = run((q) => q.purpose === "check" || q.purpose === "later-check", afterIdea);
     expect(r.request).toBeUndefined();
   });
 
