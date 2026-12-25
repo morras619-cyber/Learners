@@ -611,6 +611,18 @@ describe("Nothing the records do not support (independent review, 25 December 20
     const done = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
     expect(done.completedAt).not.toBeNull();
     await db.practiceTest.update({ where: { id: testId }, data: { completedAt: NOW } });
+    // LE8 section 6: the dashboard shows the result itself, with its day and marks.
+    const { tests } = await parentProgress(db, f.parentId, f.childId, opts());
+    expect(tests).toEqual([
+      expect.objectContaining({
+        id: testId,
+        subject: "MATH",
+        at: NOW,
+        marks: done.marksAwarded,
+        of: done.marksTotal,
+        waiting: done.waitingCount,
+      }),
+    ]);
     for (const of of [parentWeek, parentMonth]) {
       const en = await read(of, f, "en");
       expect(en).toContain("Neo finished 1 practice test.");

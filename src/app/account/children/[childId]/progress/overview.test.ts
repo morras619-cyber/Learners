@@ -16,6 +16,7 @@ const page = (over: object, language: "en" | "af" = "en") => {
       { code: "NST", name: "Science", items: [item("c", "unknown")] },
     ],
     improved: [],
+    tests: [],
     ...over,
   } as unknown as ParentProgress;
   return (
@@ -63,6 +64,53 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     expect(later).toContain('data-level="later"');
     expect(filled(later)).toBe(2);
     expect(later).toContain("still remembered it at a later check");
+  });
+
+  describe("practice tests side by side (LE8 section 6: results without a claimed trend)", () => {
+    const test = (id: string, marks: number, day: string, over = {}) => ({
+      id,
+      subject: "MATH",
+      subjectName: "Maths",
+      at: new Date(`${day}T10:00:00Z`),
+      marks,
+      of: 20,
+      waiting: 0,
+      ...over,
+    });
+
+    it("shows every result with its own day and marks, a lower one too, and no trend", () => {
+      const html = page({ tests: [test("a", 15, "2026-12-01"), test("b", 9, "2026-12-08")] });
+      expect(html.indexOf("15 of 20")).toBeLessThan(html.indexOf("9 of 20"));
+      expect(html).toContain("height:75%");
+      expect(html).toContain("height:45%");
+      expect(html).toContain("Each test has different questions.");
+      expect(html).toContain("/account/children/c/tests/b");
+      // No line, no verdict about the change, and no percentage in words.
+      expect(html).not.toMatch(/<svg|<polyline|<path/);
+      const words = html.replace(/style="[^"]*"/g, "");
+      expect(words).not.toMatch(/%|dropped|went down|went up|worse/i);
+      expect(html).toContain("Not enough to show a change yet");
+    });
+
+    it("leaves out a test whose marks are not final, and says so", () => {
+      const html = page({ tests: [test("a", 4, "2026-12-01", { waiting: 2 })] });
+      expect(html).not.toContain('data-testid="test-result"');
+      expect(html).toContain("1 more test shows here once you have checked the written answers.");
+    });
+
+    it("keeps subjects apart, the newest first, and links to the rest", () => {
+      const nst = { subject: "NST", subjectName: "Science" };
+      const many = [1, 2, 3, 4, 5, 6].map((n) => test(`m${n}`, n, `2026-12-0${n}`));
+      const html = page({ tests: [...many, test("n", 12, "2026-12-09", nst)] });
+      expect(html.indexOf('data-tests="NST"')).toBeLessThan(html.indexOf('data-tests="MATH"'));
+      expect(html.match(/data-testid="test-result"/g)).toHaveLength(6);
+      expect(html).not.toContain("/tests/m1");
+      expect(html).toContain("See all practice tests");
+    });
+
+    it("no tests: no empty picture", () => {
+      expect(page({})).not.toContain("tests-chart");
+    });
   });
 
   it("nothing practised: no picture and no chart talk; Afrikaans has its own words", () => {

@@ -20,7 +20,7 @@ import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceAnswers } from "@/exams/own-work";
-import { answersToCheck } from "@/exams/practice-test";
+import { answersToCheck, practiceTestsForParent } from "@/exams/practice-test";
 import { classifyAnswers, type Level } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
@@ -76,6 +76,22 @@ export type Journey = {
   open: boolean;
   label: JourneyBoxProps["view"]["label"];
   status: string;
+};
+
+/**
+ * One finished practice test: the child's own work, no hints. Results stand side by side and are
+ * never joined or compared: which tests are alike enough waits for a teacher (open question 370).
+ */
+export type TestResult = {
+  id: string;
+  /** The subject's code. */
+  subject: string;
+  subjectName: string;
+  at: Date;
+  marks: number;
+  of: number;
+  /** Written answers the parent still has to check: the marks are not final. */
+  waiting: number;
 };
 
 /** What the one planner would offer next, with the name of what it is about. */
@@ -203,6 +219,8 @@ export type ParentProgress = {
   improved: Improved[];
   lessons: Taught[];
   journeys: Journey[];
+  /** Finished practice tests, oldest first. */
+  tests: TestResult[];
   next: Next;
   youCan: YouCan;
 };
@@ -224,7 +242,7 @@ export async function parentProgress(
   const now = o.now ?? new Date();
   const af = o.language === "af";
   const drafts = { allowDraftContent: o.allowDraftContent };
-  const [progress, learning, toCheck, planned] = await Promise.all([
+  const [progress, learning, toCheck, planned, tested] = await Promise.all([
     learningProgress(db, child, drafts),
     learningPageData(db, parentId, childId, {
       language: o.language,
@@ -235,6 +253,7 @@ export async function parentProgress(
     }),
     answersToCheck(db, parentId, childId),
     whatNext(db, parentId, childId, { ...drafts, now }),
+    practiceTestsForParent(db, parentId, childId, o.language),
   ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
   const [practice, sittings] = await Promise.all([
@@ -387,6 +406,24 @@ export async function parentProgress(
       label: box.view.label,
       status: box.view.status,
     })),
+    // Full tests only: the short "Where are we?" check finds out where to start, it is no result.
+    tests: tested.tests
+      .flatMap((t) =>
+        t.completedAt && t.kind === "full" && t.marksTotal > 0
+          ? [
+              {
+                id: t.id,
+                subject: t.subject.code,
+                subjectName: t.subject.name,
+                at: t.completedAt,
+                marks: t.marksAwarded,
+                of: t.marksTotal,
+                waiting: t.waitingCount,
+              },
+            ]
+          : [],
+      )
+      .sort((a, b) => a.at.getTime() - b.at.getTime()),
     next:
       planned.kind === "offer"
         ? {

@@ -11,7 +11,17 @@ const EN = {
   noChange: "Not enough to show a change yet",
   overTimeTitle: "Why is there no line over time?",
   overTime:
-    "The questions differ from week to week, so a line could show a change that is not real. We will draw one when results can be compared fairly.",
+    "The questions differ from week to week and from test to test, so a line could show a change that is not real. We will draw one when results can be compared fairly.",
+  tests: "Practice tests, done alone",
+  mark: (n: number, of: number) => `${n} of ${of}`,
+  testSays: (day: string, n: number, of: number) => `Practice test on ${day}: ${n} of ${of} marks`,
+  different: "Each test has different questions.",
+  waiting: (n: number) =>
+    n === 1
+      ? "1 more test shows here once you have checked the written answers."
+      : `${n} more tests show here once you have checked the written answers.`,
+  allTests: "See all practice tests",
+  skills: "Skills that got better",
   now: "Where things stand now",
   counted: (n: number) =>
     n === 1 ? "1 topic or skill practised" : `${n} topics and skills practised`,
@@ -36,7 +46,17 @@ const AF: OverviewWords = {
   noChange: "Nog nie genoeg om 'n verandering te wys nie",
   overTimeTitle: "Hoekom is daar geen lyn oor tyd nie?",
   overTime:
-    "Die vrae verskil van week tot week, en so 'n lyn kan 'n verandering wys wat nie werklik is nie. Ons sal een teken wanneer resultate billik vergelyk kan word.",
+    "Die vrae verskil van week tot week en van toets tot toets, en so 'n lyn kan 'n verandering wys wat nie werklik is nie. Ons sal een teken wanneer resultate billik vergelyk kan word.",
+  tests: "Oefentoetse, alleen gedoen",
+  mark: (n, of) => `${n} van ${of}`,
+  testSays: (day, n, of) => `Oefentoets op ${day}: ${n} van ${of} punte`,
+  different: "Elke toets het ander vrae.",
+  waiting: (n) =>
+    n === 1
+      ? "Nog 1 toets wys hier sodra u die geskrewe antwoorde nagegaan het."
+      : `Nog ${n} toetse wys hier sodra u die geskrewe antwoorde nagegaan het.`,
+  allTests: "Sien al die oefentoetse",
+  skills: "Vaardighede wat beter gaan",
   now: "Hoe dit nou staan",
   counted: (n) =>
     n === 1 ? "1 onderwerp of vaardigheid geoefen" : `${n} onderwerpe en vaardighede geoefen`,

@@ -49,6 +49,7 @@ export function filterProgress(
     subjects,
     improved: p.improved.filter((x) => inSubject(x) && since(x.day)),
     lessons: p.lessons.filter((x) => inSubject(x) && since(saDay(x.record.taughtAt))),
+    tests: recent(p.tests.filter(inSubject)),
     // A journey has no single date here: in a period only the open ones, as on the weekly page.
     journeys: p.journeys.filter((x) => inSubject(x) && (from === null || x.open)),
   };

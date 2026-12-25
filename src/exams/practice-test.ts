@@ -1008,7 +1008,10 @@ export async function practiceTestsForParent(
     child,
     tests: tests.map(({ plan, ...t }) => ({
       ...t,
-      subject: { name: names.subjects.get(t.subject.code) ?? t.subject.name },
+      subject: {
+        code: t.subject.code,
+        name: names.subjects.get(t.subject.code) ?? t.subject.name,
+      },
       total: readPlan(plan).items.length,
     })),
   };
