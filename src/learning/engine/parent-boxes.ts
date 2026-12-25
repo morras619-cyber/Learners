@@ -4,7 +4,8 @@
  * second account of the evidence exists. Scoped to the signed-in parent's family (parentJourneys
  * and parentHeadsUps read through getChild: another family's child throws ChildNotFoundError).
  *
- * The boxes are built exactly as the page built them before A-B51-3. A "v4.3-b51" journey alone
+ * The boxes are built exactly as the page built them before A-B51-3, except that an early
+ * warning is left out while the parent's consent is withdrawn (OQ344). A "v4.3-b51" journey alone
  * also carries the parent update (G5, b51/parent-update.ts), and only while the parent's consent
  * for the child stands (spec 0.9.5).
  */
@@ -62,7 +63,7 @@ export async function parentJourneyBoxes(
   // I4: the teaching journeys (only where the teaching engine runs: never in production).
   const rows = opts.teachingEngine ? await parentJourneys(db, parentId, childId) : [];
   // Early help (founder decision 1): a gentle note on hard journeys, never in production.
-  const headsUps = await parentHeadsUps(db, parentId, childId);
+  const warnings = await parentHeadsUps(db, parentId, childId);
   const mixUps = await db.misconception.findMany({
     where: { code: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
     select: { code: true, parentText: true, doTogether: true },
@@ -72,10 +73,12 @@ export async function parentJourneyBoxes(
   // Spec 0.9.5: no update for a child whose consent is withdrawn: the parent's current account
   // consent (hasCurrentConsent, every notice at its current version) and the consent for this
   // child must both still stand.
+  // OQ344 (founder, 25 December 2026): early warnings too, on every engine version.
   const consented =
-    b51Rows.length > 0 &&
+    (b51Rows.length > 0 || warnings.length > 0) &&
     (await hasCurrentConsent(db, parentId)) &&
     (await db.learnerProfile.count({ where: { id: childId, ...loginableChild(parentId) } })) > 0;
+  const headsUps = consented ? warnings : [];
   const deliveries = new Map<string, ParentUpdateFacts["deliveries"]>();
   if (consented)
     for (const skillId of new Set(b51Rows.map((r) => r.b51!.skillId))) {
@@ -114,12 +117,11 @@ export async function parentJourneyBoxes(
       ...(r.closedReason === "closed_at_request" && { closedAtRequest: true as const }),
     };
     if (!r.b51) return box;
-    // Founder, 25 December 2026 (D5): early warnings, like updates, need standing consent.
-    // The request too: it is never shown in the older form (which asks the parent to teach).
+    // Without consent the request is never shown in the older form either (it asks the parent
+    // to teach). Early warnings are already left out above, on every engine version.
     if (!consented)
       return {
         ...box,
-        headsUp: null,
         b51: true as const,
         view: view.parentAsked
           ? { ...view, parentAsked: null, next: REQUEST_WITHOUT_CONSENT }

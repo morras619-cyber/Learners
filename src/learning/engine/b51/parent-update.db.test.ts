@@ -206,6 +206,48 @@ describe("D5: early warnings need standing consent (founder, 25 December 2026)",
   });
 });
 
+describe("OQ344: early warnings need standing consent on the current engine too (founder, 25 December 2026)", () => {
+  /** A v4.3 journey answered wrong each day until the early warning really exists. */
+  async function warned(email: string) {
+    set({ ...OFF, EARLY_HELP: "true" });
+    const k = await withJourney(email, "Ivy");
+    let day = NOW;
+    let sessionId = k.sessionId;
+    for (let n = 0; n < 12 && !(await parentHeadsUps(db, k.parentId, k.childId)).length; n++) {
+      await driveSitting(db, k.learner, sessionId, day, {
+        answer: (q) => Object.keys(q.wrong)[0] ?? "0/1",
+      });
+      day = new Date(day.getTime() + 86_400_000);
+      const s = await startSkillSitting(db, k.learner, k.skill.id, day);
+      if (!s.ok) break;
+      sessionId = s.sessionId;
+    }
+    // Positive control: without a real warning the tests below would show nothing.
+    expect((await parentHeadsUps(db, k.parentId, k.childId)).length).toBeGreaterThan(0);
+    const [b] = await boxes(k);
+    expect(b.b51, "a v4.3 journey").toBeUndefined();
+    expect(html(b)).toContain('data-testid="journey-heads-up"');
+    return { k, before: b };
+  }
+
+  it("shown while consent stands; gone once the account consent is withdrawn, nothing else changed", async () => {
+    const { k, before } = await warned("v43early@example.com");
+    await withdrawAccountConsent(db, k.parentId);
+    const [after] = await boxes(k);
+    expect(html(after)).not.toContain('data-testid="journey-heads-up"');
+    expect(after).toEqual({ ...before, headsUp: null });
+  });
+
+  it("gone once the consent for this child alone is withdrawn", async () => {
+    const { k } = await warned("v43child@example.com");
+    await db.consentRecord.updateMany({
+      where: { learnerProfileId: k.childId, type: "child_data_processing" },
+      data: { withdrawnAt: NOW },
+    });
+    expect((await boxes(k))[0].headsUp).toBeNull();
+  });
+});
+
 describe("G5 with the switch off (control)", () => {
   it("a v4.3 journey's box has no update and still renders as before", async () => {
     set(OFF);
