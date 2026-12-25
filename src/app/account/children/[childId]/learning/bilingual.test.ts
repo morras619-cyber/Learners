@@ -16,7 +16,7 @@ vi.mock("./EngineTestView", () => ({ EngineTestView: () => null }));
 import { LearningDecisionKind } from "@/generated/prisma/enums";
 import type { Level, Missing, NextStep } from "@/learning/brain";
 import { parentUpdateOf, type ParentUpdateFacts } from "@/learning/engine/b51/parent-update";
-import { B51_NOT_YET_NOTES } from "@/learning/engine/b51/review";
+import { B51_NOT_YET_NOTES, requestNoteOf } from "@/learning/engine/b51/review";
 import { boxInAfrikaans } from "@/learning/engine/parent-box-af";
 import type { ParentJourneyBox } from "@/learning/engine/parent-boxes";
 import {
@@ -477,6 +477,25 @@ describe("English content from the database has Afrikaans here", () => {
     }
     expect(skillNameAf("NEW-CODE", "Tel tot 10")).toBe("Tel tot 10");
     expect(skillNameAf("NEW-CODE")).toBe("hierdie vaardigheid");
+  });
+
+  it("question 300: a request about a mix-up that no longer shows says so in Afrikaans too", () => {
+    const hard = (now: string | null) => {
+      const note = requestNoteOf(ASK, { first: MIX, now });
+      const r = row({ decisions: [decision("parent_suggested", note)] });
+      const en = englishBox(r, { b51: true, done: [...DONE] });
+      return boxInAfrikaans(en, r, { child: CHILD, skill: SKILL, today: TODAY }).update!.hard.text;
+    };
+    const first = MIX_UPS_AF[MIX].parentText;
+    expect(hard("NO_COMMON_DENOMINATOR")).toContain(`Eers was dit: ${first}`);
+    expect(hard("NO_COMMON_DENOMINATOR")).toContain(MIX_UPS_AF.NO_COMMON_DENOMINATOR.parentText);
+    expect(hard(null)).toContain("Ons weet nog nie hoekom nie.");
+    expect(hard("BRAND_NEW")).toContain(MIX_UP_UNKNOWN_AF);
+    // Control: a request that reconsidered nothing names only its own mix-up.
+    const r = row({ decisions: [decision("parent_suggested", ASK)] });
+    const en = englishBox(r, { b51: true, done: [...DONE] });
+    const af = boxInAfrikaans(en, r, { child: CHILD, skill: SKILL, today: TODAY });
+    expect(af.update!.hard.text).toBe(first);
   });
 
   it("a mix-up with no Afrikaans yet says so, never in English", () => {

@@ -154,12 +154,12 @@ export const B51_NOT_YET_NOTES = {
 export const B51_WHY_UNKNOWN = "not shown alone after a break; why is not known yet";
 
 /**
- * Question 300 (founder, 23 December 2026): what a request says when the child's answers since
- * the last explanation no longer show the mix-up the journey started with. `now`: the mix-up they
+ * Question 300 (founder, 23 December 2026): what a request says when the child's latest answers
+ * (since the last explanation) no longer show the mix-up the journey started with. `now`: the mix-up they
  * clearly show instead, or null when none shows clearly (the reason is not known yet).
  */
 export type MixUpAtRequest = { first: string; now: string | null };
-const SINCE = "; since the last explanation the answers ";
+const SINCE = "; the latest answers since the last explanation ";
 
 export const requestNoteOf = (why: string, m: MixUpAtRequest | null): string =>
   !m
@@ -179,9 +179,10 @@ export function mixUpAtRequest(note: string): MixUpAtRequest | null {
   return none ? { first: none[1], now: null } : null;
 }
 
-/** Decides it from the answers since the last explanation (never extra practice). `clear`: how
- * many answers show a mix-up clearly; `enough`: how many answers are needed to say anything.
- * Both are the caller's existing rules. */
+/** Decides it from the latest `enough` answers since the last explanation (never extra practice):
+ * one early sighting must not keep an outdated mix-up in a request weeks later (review of
+ * 78379d6, A2). `clear`: how many answers show a mix-up clearly. Both are the caller's existing
+ * rules: `enough` is the same latest stretch the progress rule reads. */
 export function reconsidered(
   code: string | null,
   since: readonly { misconception: string | null }[],
@@ -189,8 +190,9 @@ export function reconsidered(
   enough: number,
 ): MixUpAtRequest | null {
   if (code === null || since.length < enough) return null;
+  const latest = since.slice(-enough);
   const seen = new Map<string, number>();
-  for (const a of since)
+  for (const a of latest)
     if (a.misconception) seen.set(a.misconception, (seen.get(a.misconception) ?? 0) + 1);
   if (seen.has(code)) return null;
   const most = Math.max(0, ...seen.values());

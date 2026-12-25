@@ -382,8 +382,7 @@ export function missedRequests(
   for (const { child: c } of kids) {
     for (const { mixUp } of builtToNeedHelp.filter((x) => x.name === c.name)) {
       examined.push(`${c.name}: built to need a grown-up (${mixUp ?? "any"})`);
-      const about = (j: SliceJourney) => (j.requestMixUp ? j.requestMixUp.now : j.focus);
-      if (!referred(c).some((j) => mixUp === null || about(j) === mixUp))
+      if (!referred(c).some((j) => mixUp === null || requestAbout(c, j) === mixUp))
         problems.push(`${c.name}: no grown-up was called in (${mixUp ?? "any"})`);
     }
     for (const skill of new Set(c.sittings.map((s) => s.skill))) {
@@ -589,20 +588,42 @@ export function headsUpNeedsConsent(kids: readonly B51Child[]): CheckResult {
 }
 
 /**
- * Question 300, read from the stored answers alone: how often the journey's own mix-up showed
- * since its last explanation, and how many answers there were. Null: no request or no explanation.
+ * Question 300, read from the stored answers alone: how many answers there were since the
+ * journey's last explanation, whether its own mix-up shows in the latest of them, and which other
+ * mix-up those clearly show. Null: no request, no explanation, or a journey about no mix-up.
  */
 function sinceLastExplanation(c: SliceChild, j: SliceJourney) {
   const days = j.delivered.filter((d) => d.level === "participation").map((d) => d.day);
-  if (j.referredDay === null || !days.length) return null;
+  if (j.referredDay === null || !days.length || j.focus === "skill-gap") return null;
   const last = Math.max(...days);
+  const recent = ENGINE_RULES.progress.recent;
   const of = (from: number) =>
     c.sittings
       .filter((s) => s.journeyId === j.id && !s.extra && s.day >= from)
       .flatMap((s) => s.mainDetail);
   const own = (xs: { mixUp: string | null }[]) => xs.filter((a) => a.mixUp === j.focus).length;
-  return { answers: of(last).length, own: own(of(last)), ownLater: own(of(last + 1)) };
+  const latest = of(last).slice(-recent);
+  const counts = new Map<string, number>();
+  for (const a of latest) if (a.mixUp) counts.set(a.mixUp, (counts.get(a.mixUp) ?? 0) + 1);
+  const most = Math.max(0, ...counts.values());
+  const top = [...counts].filter(([, n]) => n === most).map(([m]) => m);
+  return {
+    answers: of(last).length,
+    own: own(latest),
+    ownLater: own(of(last + 1).slice(-recent)),
+    /** The one other mix-up those answers clearly show (the approved "clear" number). */
+    now: most >= ENGINE_RULES.laterCheck.clearMixUp && top.length === 1 ? top[0] : null,
+  };
 }
+
+/** What a request is about: the mix-up it says shows now counts only when the stored answers show
+ * it too (review of 78379d6, A3: the app's own word is never enough). */
+const requestAbout = (c: SliceChild, j: SliceJourney): string | null =>
+  !j.requestMixUp
+    ? j.focus
+    : j.requestMixUp.now !== null && sinceLastExplanation(c, j)?.now === j.requestMixUp.now
+      ? j.requestMixUp.now
+      : null;
 
 /** D5: a mix-up is named only on a journey about that mix-up; a skill gap names none. A request
  * names a mix-up as today's only while the child still shows it (question 300). */
@@ -615,6 +636,8 @@ export function noUnsupportedDiagnosis(kids: readonly B51Child[]): CheckResult {
       const text = b.text.toLowerCase();
       const own = k.mixUpWords.find((m) => m.code === j.focus)?.text.toLowerCase();
       const nowCode = j.requestMixUp?.now ?? null;
+      if (nowCode && requestAbout(k.child, j) !== nowCode)
+        problems.push(`${label(k.child, j)}: the answers do not clearly show ${nowCode}`);
       examined.push(`${label(k.child, j)}`);
       for (const m of k.mixUpWords)
         if (
@@ -625,7 +648,7 @@ export function noUnsupportedDiagnosis(kids: readonly B51Child[]): CheckResult {
           problems.push(`${label(k.child, j)}: the page names ${m.code}`);
       if (own && !text.includes(own))
         problems.push(`${label(k.child, j)}: its own mix-up is not named`);
-      const seen = j.focus === "skill-gap" ? null : sinceLastExplanation(k.child, j);
+      const seen = sinceLastExplanation(k.child, j);
       if (seen && seen.answers >= ENGINE_RULES.progress.recent && seen.own === 0) {
         if (!j.requestMixUp)
           problems.push(`${label(k.child, j)}: a request about a mix-up no longer shown`);

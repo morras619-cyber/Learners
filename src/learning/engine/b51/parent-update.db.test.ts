@@ -257,7 +257,7 @@ describe("question 300: the request never rests on a mix-up the child stopped sh
 
   it("the mix-up changed: the parent's page says what the newer answers show", async () => {
     const r = await untilAsked("changed@example.com", "Vusi", true);
-    expect(r.note).toContain(`the answers show ${NEWER}, not ${MIX}`);
+    expect(r.note).toContain(`since the last explanation show ${NEWER}, not ${MIX}`);
     expect(r.page).toContain("At first it was this:");
     expect(r.page).toContain("The newer answers show something else:");
   });
