@@ -83,6 +83,10 @@ const refusal = (why: Refusal, h: HomeworkMessages) =>
         ? h.inPractice
         : h.problem[why];
 
+/** Taking away in Grade 7 has a − button now; an older app keeps the plain box it had. */
+const boxFor = (r: { answer: AnswerKind; kind: string }, newer: boolean): AnswerKind =>
+  !newer && r.kind === "subtract" ? "whole" : r.answer;
+
 /** A step's words, and its lines of numbers where the picture is only lines of numbers. */
 const stepOf = ({ say, scene }: Step) => ({
   say,
@@ -121,8 +125,8 @@ export async function mobileHomework(request: Request) {
       ...{ pickTitle, back, know, mustFind, choose, look, isThisQuestion: k.isThis, which, minus },
       ...{ lesson, repeat, tryNew, alone, aloneNote, showOne, didAlone },
     },
-    // From Grade 4 sharing may leave something over.
-    leftOver: gradeNumber >= 4,
+    // From Grade 3 sharing may leave something over (in a word sum; from Grade 4 in any sum).
+    leftOver: gradeNumber >= 3,
     // The help is a draft until a teacher has reviewed it.
     showsDraft: true,
   });
@@ -156,12 +160,13 @@ export async function mobileHomeworkAsk(request: Request) {
   const older = async (question: string) => {
     if (newer) return null;
     const r = await readSum(db, learner, question, opts);
-    return r.ok && !FIRST_KINDS.includes(r.answer) ? no("not_yet") : null;
+    return r.ok && !FIRST_KINDS.includes(boxFor(r, false)) ? no("not_yet") : null;
   };
   if (ask.do === "read") {
     const r = await readSum(db, learner, ask.sum, opts);
     if (!r.ok) return no(r.why);
-    const { shown, answer, kind } = r;
+    const { shown, kind } = r;
+    const answer = boxFor(r, newer);
     if (!newer && !FIRST_KINDS.includes(answer)) return no("not_yet");
     return mobileJson({
       version: VERSION,

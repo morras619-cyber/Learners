@@ -199,6 +199,12 @@ describe("only in the grade that learns it", () => {
     ["10 ÷ □ = 5", 2, "later_grade"],
     ["2 × □ = 10", 1, "later_grade"],
     ["7 × □ = 49", 3, "later_grade"],
+    ["□ × 3 = 36", 2, "later_grade"], // Grade 2 multiplies 1 to 10
+    ["3 × 34", 3, "later_grade"], // past 100
+    ["102 ÷ 3", 3, "later_grade"],
+    ["14 ÷ 3", 3, "later_grade"], // something left over: in a word sum only
+    ["#story-share:14:3:each", 2, "later_grade"],
+    ["#story-share:103:3:each", 3, "later_grade"],
     ["150 − □ = 20", 1, "later_grade"],
     ["#story-more:150:20:more", 1, "later_grade"],
     ["8 + □ = 300", 1, "later_grade"],
@@ -217,13 +223,12 @@ describe("only in the grade that learns it", () => {
     ["#simplify:4/8", 6, "later_grade"],
     ["#story-groups:4:5:altogether", 1, "later_grade"],
     ["#story-share:20:5:each", 2, "later_grade"],
-    ["#story-pack:21:5:groups", 3, "later_grade"],
+    ["#story-pack:22:7:groups", 3, "later_grade"],
     ["#story-join:900:900:altogether", 2, "later_grade"],
   ])("%s in Grade %i: %s", (t, grade, why) => {
     const r = support(sumOf(t, grade), grade);
     if (r.ok) throw new Error(`helped as ${r.family}`);
-    // The unit "21 shared by 5" in Grade 3 may be refused for either reason; it is never helped.
-    if (t !== "#story-pack:21:5:groups") expect(r.why).toBe(why);
+    expect(r.why).toBe(why);
   });
 });
 
@@ -249,6 +254,74 @@ describe("the box in Grades 1 to 3, from the grade CAPS has the sign", () => {
       const ex = workedExample(sum, s.family, grade, seededRng(seed), en);
       expect(support(ex.sum!, grade)).toEqual({ ok: true, family: s.family });
       expect(solve(ex.sum!)).not.toEqual(solve(sum));
+    }
+  });
+});
+
+describe("Grade 3: any number times 2, 3, 4, 5 or 10, and shared by them, up to 100 (CAPS p.22)", () => {
+  it.each([
+    ["48 ÷ 4", "12"],
+    ["100 ÷ 2", "50"],
+    ["48 ÷ □ = 12", "4"],
+    ["□ ÷ 4 = 12", "48"],
+    ["12 × 4", "48"],
+    ["4 × 25", "100"],
+    ["□ × 3 = 36", "12"],
+    ["#story-groups:12:4:altogether", "× 48"],
+    ["#story-share:48:4:each", "÷ 12"],
+    ["#story-share:14:3:each", "÷ 4 r 2"],
+    ["#story-pack:99:4:groups", "÷ 24 r 3"],
+  ])("%s", (t, answer) => {
+    const sum = sumOf(t, 3);
+    const s = support(sum, 3);
+    if (!s.ok) throw new Error(s.why);
+    expect(mark(t, 3, answer).status).toBe("right");
+    for (const m of [en, af]) {
+      expect(startHint(sum, s.family, m).say).not.toMatch(/undefined|NaN/);
+      for (let seed = 1; seed <= 25; seed++) {
+        const ex = workedExample(sum, s.family, 3, seededRng(seed), m);
+        const other = ex.sum ?? sumOf(ex.prompt.replace(/ = \?$/, ""), 3);
+        expect(support(other, 3)).toEqual(s);
+        expect(solve(other)).not.toEqual(solve(sum));
+      }
+    }
+  });
+  it("past 10 in the child's sum, past 10 in the example", () => {
+    for (const t of ["48 ÷ 4", "12 × 4"])
+      for (let seed = 1; seed <= 25; seed++) {
+        const ex = workedExample(
+          sumOf(t, 3),
+          support(sumOf(t, 3), 3).ok ? "divide" : "add",
+          3,
+          seededRng(seed),
+          en,
+        );
+        const x = solve(sumOf(ex.prompt.replace(/ = \?$/, ""), 3));
+        if (t.includes("÷")) expect((x as { q: number }).q).toBeGreaterThan(10);
+        else expect((x as { n: number }).n).toBeGreaterThan(20);
+      }
+  });
+});
+
+describe("a comparing example is never the child's own pair, turned round or written another way", () => {
+  it.each([
+    ["1/2", "1/4", 4],
+    ["2/3", "4/6", 5],
+    ["1/3", "2/6", 6],
+    ["1", "2", 3],
+    ["0,1", "0,2", 6],
+    ["0,50", "0,6", 6],
+  ])("%s and %s", (x, y, grade) => {
+    const sum = sumOf(`#compare:${x}:${y}`, grade);
+    const s = support(sum, grade);
+    if (!s.ok) throw new Error(s.why);
+    const equal = (p: string, q: string) => mark(`#compare:${p}:${q}`, 7, "=").status === "right";
+    for (let seed = 1; seed <= 300; seed++) {
+      const ex = workedExample(sum, s.family, grade, seededRng(seed), en);
+      const [a, b] = writeSum(ex.sum!, "of").split(":").slice(1);
+      const same = (p: string, q: string) =>
+        p === q || (support(sumOf(`#compare:${p}:${q}`), 7).ok && equal(p, q));
+      expect((same(a, x) && same(b, y)) || (same(a, y) && same(b, x)), `${a} ${b}`).toBe(false);
     }
   });
 });
@@ -464,6 +537,11 @@ describe("hints say only what the wrong answer shows for certain", () => {
     ["#story-more:35:12:more", 3, "+ 23", "story_sign"],
     ["#story-more:35:12:more", 3, "+ 47", "story"],
     ["#story-groups:6:4:altogether", 4, "+ 24", "story_sign"],
+    ["#story-more:35:12:more", 4, "÷ 2 r 11", "story"],
+    ["#story-more:35:12:more", 4, "÷ 2,9", "story"],
+    ["9 − 4", 7, "−5", "minus"],
+    ["9 − 4", 7, "−13", "general"],
+    ["9 − 4", 7, "13", "sign"],
     ["#units:3000:g-kg", 6, "3000", "unit"],
     ["#units:45:g-kg", 6, "45", "unit"],
     ["#units:3000:g-kg", 6, "3,5", "general"],
@@ -480,6 +558,13 @@ describe("hints say only what the wrong answer shows for certain", () => {
   it("the boxes never tell that a story leaves something over", () => {
     expect(answerKind(sumOf("#story-pack:26:4:groups", 5), 5)).toBe("story");
     expect(answerKind(sumOf("#story-pack:28:4:groups", 5), 5)).toBe("story");
+  });
+  it("nor that a Grade 7 answer is below 0; before Grade 7 there is no minus box", () => {
+    for (const t of ["9 − 4", "4 − 9"]) expect(answerKind(sumOf(t, 7), 7)).toBe("integer");
+    expect(answerKind(sumOf("9 − 4", 6), 6)).toBe("whole");
+    expect(mark("9 − 4", 7, "5").status).toBe("right");
+    expect(mark("9 − 9", 7, "−0").status).toBe("right");
+    expect(mark("9 − 4", 7, "−").status).toBe("unreadable");
   });
   it("nor whether a smaller unit fills a whole number of the bigger one", () => {
     for (const g of [6, 7]) {
@@ -534,6 +619,11 @@ describe("one list for a grown-up and for the screens", () => {
     expect(lines("en", 6)).toContain("Multiplying decimals by 10 and 100");
     expect(lines("en", 6)).not.toContain("Multiplying decimals");
     expect(lines("en", 7)).toContain("Multiplying decimals");
+    expect(lines("en", 7).join()).toMatch(
+      /Dividing decimals by 1 to 9 .*, and by 10, 100 and 1 000/,
+    );
+    expect(lines("af", 7).join()).toMatch(/Desimale deur 1 tot 9 .*, en deur 10, 100 en 1 000/);
+    expect(lines("af", 3)).toContain("Eenvoudige woordsomme met één stap");
     expect(lines("en", 3)).toContain("Changing weeks into days");
     for (const [l, few, all] of [
       ["en", /units of time/i, "Changing units of time into smaller ones, like hours into minutes"],

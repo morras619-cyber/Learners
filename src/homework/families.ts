@@ -331,8 +331,11 @@ function inYoungRange(
   if (whole > (YOUNG_LIMIT[grade] ?? Infinity)) return false;
   if (YOUNG_LIMIT[grade] === undefined || op === "+" || op === "−") return true;
   const tables = YOUNG_TABLES[grade] ?? [];
-  const fact = tables.includes(part) && other <= 10;
-  return op === "÷" ? fact : fact || (tables.includes(other) && part <= 10);
+  // Grade 2: "Multiply numbers 1 to 10 by 2, 5, 3, and 4"; Grade 3: "Multiply any number by 2, 3, 4,
+  // 5, 10 to a total of 100", "Divide numbers up to 100 by 2, 3, 4, 5, 10" (CAPS FP p.22).
+  const fits = (n: number) => (grade === 3 ? whole <= 100 : n <= 10);
+  const fact = tables.includes(part) && fits(other);
+  return op === "÷" ? fact : fact || (tables.includes(other) && fits(part));
 }
 
 /** The kinds in kinds.ts: which family, and what the grade's own content leaves out. */
@@ -393,13 +396,26 @@ function moreFamily(sum: More, grade: number): Family | No {
       return "hcf-lcm";
     case "story": {
       // The sum inside the story must be one this grade can get help with too.
-      const inner = support(storySum(sum), grade);
+      const inner = storySupport(sum, grade);
       const family = `story-${sum.story}` as const;
       return inner.ok || FAMILIES[family].fromGrade > grade ? family : inner.why;
     }
     default:
       return sum.kind;
   }
+}
+
+/**
+ * Can we help this grade with the sum inside a word sum? In Grade 3 sharing in a story may leave
+ * something over (CAPS FP p.79, and the app's own word problems), before it does in a typed sum.
+ */
+export function storySupport(s: Extract<More, { kind: "story" }>, grade: number): Support {
+  const inner = storySum(s);
+  if (grade === 3 && inner.kind === "divide" && s.a % s.b !== 0)
+    return inYoungRange("÷", s.a, s.b, Math.floor(s.a / s.b), grade)
+      ? { ok: true, family: "divide-remainder" }
+      : { ok: false, why: "later_grade" };
+  return support(inner, grade);
 }
 
 /** The plain sum inside a word sum. */

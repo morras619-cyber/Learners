@@ -564,6 +564,22 @@ describe("the Homework Helper on the phone", () => {
       shown: "3 + 4 × 2",
       answer: "whole",
     });
+    // Taking away in Grade 7: a − button in a newer app, the plain box an older app always had.
+    for (const [version, answer] of [
+      [1, "whole"],
+      [2, "integer"],
+    ] as const)
+      expect(
+        await json(
+          ask(kid, { do: "read", sum: "500 - 248", ...(version === 2 ? { version } : {}) }),
+        ),
+      ).toMatchObject({
+        ok: true,
+        answer,
+      });
+    expect(
+      await json(ask(kid, { do: "answer", sum: "500 - 248", answer: "252", tries: 0 })),
+    ).toMatchObject({ ok: true, status: "right" });
     // Grade 7 has no topic of its own with word sums, so none is named there.
     const repeated = { do: "answer", sum: story, answer: "÷ 23", tries: 0, version: 2, missed: 2 };
     expect(await json(ask(kid, repeated))).toMatchObject({ status: "wrong", repeat: null });
