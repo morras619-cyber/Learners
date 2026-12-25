@@ -25,6 +25,7 @@ import { requireChild } from "@/lib/child-session";
 import { deviceMayNotify } from "@/lib/push";
 import { todaysSession } from "@/lib/study";
 import { studyOffers, testOffer } from "@/lib/test-offers";
+import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { activeDayKind, activeSchoolPeriod, isHoliday } from "@/lib/day-kind";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
@@ -96,11 +97,25 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const pushKey = sketch ? getConfig().push?.publicKey : undefined;
   const mayNotify = pushKey ? await deviceMayNotify(db, deviceId) : null;
   const period = sketch ? activeSchoolPeriod(monday === thisMonday ? today : monday) : null;
+  const weekDays = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
+  // Seven lines of "Nothing on" say no more than one.
+  const emptyWeek =
+    sketch &&
+    !weekDays.some(
+      (day) =>
+        days.some((e) => e.day === day) ||
+        suggested.some((d) => d.day === day) ||
+        isHoliday(activeDayKind(day)),
+    );
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
   const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
   const quiet = sketch ? sk.other : BTN_QUIET;
   const frame = (children: ReactNode) =>
-    sketch ? <SketchPage>{children}</SketchPage> : <KidsPage>{children}</KidsPage>;
+    sketch ? (
+      <SketchPage grades={gradeGroup(learner.gradeNumber)}>{children}</SketchPage>
+    ) : (
+      <KidsPage>{children}</KidsPage>
+    );
 
   return frame(
     <div lang={htmlLang(learner.language)} className="contents">
@@ -175,8 +190,13 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
               `. ${cp.back(period.next.term, formatDay(period.next.start, lang))}`}
           </p>
         )}
+        {emptyWeek && (
+          <p className={sk.free} data-testid="empty-week">
+            {cp.emptyWeek}
+          </p>
+        )}
         <ol className="flex flex-col gap-3">
-          {Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => {
+          {(emptyWeek ? [] : weekDays).map((day) => {
             const onDay = days.filter((e) => e.day === day);
             const plannedHere = suggested.filter((d) => d.day === day);
             return (

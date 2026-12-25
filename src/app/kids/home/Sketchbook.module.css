@@ -107,7 +107,9 @@
   color: var(--ink-soft);
 }
 
+/* "Grade 2" stays on one line. */
 .hello mark {
+  white-space: nowrap;
   background: linear-gradient(transparent 55%, var(--highlight) 55%);
   color: inherit;
   font-weight: 800;
