@@ -23,11 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: e558321f6e3c8c00ac2d5113520e7e6565985fcb
+          ref: d00cc67070616e2d5cdd53fd4f7b3b18fd99127e
           persist-credentials: false
       - name: Verify exact BMR3 candidate
         run: |
-          test "$(git rev-parse HEAD)" = "e558321f6e3c8c00ac2d5113520e7e6565985fcb"
+          test "$(git rev-parse HEAD)" = "d00cc67070616e2d5cdd53fd4f7b3b18fd99127e"
           echo "Checked candidate: $(git rev-parse HEAD)"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -35,6 +35,48 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx prisma generate
+      # Founder request, 25 December 2026: is this the Neon project whose restore history was
+      # checked (PR #72, comment 8075187719)? The database names its own project and branch. Only
+      # yes, no or "not reported" is printed, never an address. One READ ONLY transaction.
+      - name: Which Neon project and branch is this (read only)
+        env:
+          PREFLIGHT_DATABASE_URL: ${{ secrets.PREFLIGHT_DATABASE_URL }}
+          PREFLIGHT_PASSWORD: ${{ secrets.PREFLIGHT_PASSWORD }}
+          PREFLIGHT_EXPECT_HOST: ${{ secrets.PREFLIGHT_EXPECT_HOST }}
+          EXPECT_PROJECT: long-sky-87435043
+          EXPECT_BRANCH: br-aged-pine-bc0infci
+        run: |
+          cat > scripts/db/neon-identity.ts <<'TS'
+          import { Client } from "pg";
+          import { preflightAddress } from "./preflight-address";
+
+          async function main() {
+            const url = preflightAddress(process.env);
+            if (!url) throw new Error("no read-only address");
+            const db = new Client({ connectionString: url });
+            await db.connect();
+            try {
+              await db.query("BEGIN TRANSACTION READ ONLY");
+              const { rows } = await db.query(
+                "SELECT current_setting('neon.project_id', true) AS project, current_setting('neon.branch_id', true) AS branch, now() AS at",
+              );
+              const says = (got: string | null, want: string | undefined) =>
+                !got ? "not reported by the database" : got === want ? "yes" : "NO, a different one";
+              console.log(`Project is ${process.env.EXPECT_PROJECT}: ${says(rows[0].project, process.env.EXPECT_PROJECT)}`);
+              console.log(`Branch is ${process.env.EXPECT_BRANCH}: ${says(rows[0].branch, process.env.EXPECT_BRANCH)}`);
+              console.log(`Database time: ${rows[0].at.toISOString()}`);
+            } finally {
+              await db.query("ROLLBACK").catch(() => undefined);
+              await db.end();
+            }
+          }
+          main().catch((e: { code?: string; name?: string }) => {
+            // Never the message: a driver error could name the address.
+            console.log(`Could not ask: ${e.code ?? e.name ?? "error"}`);
+          });
+          TS
+          npx tsx scripts/db/neon-identity.ts
+          rm scripts/db/neon-identity.ts
       - name: Check candidate against hosted preview (read only)
         env:
           PREFLIGHT_DATABASE_URL: ${{ secrets.PREFLIGHT_DATABASE_URL }}

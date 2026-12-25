@@ -1,7 +1,9 @@
 # Preview database: approval request for the combined version
 
-25 December 2026, for the founder. **Nothing in this request has happened yet.** The approval file
-(`deploy/database-approval.json`) is unchanged.
+**Approved by the founder in the development chat, 25 December 2026, about 20:05 UTC (FD-0094), for the
+exact proposed version below.** Conditions: the database's identity is confirmed, the recovery time is
+written down before the merge, and all required checks pass. The rest of this page is the request as
+the founder saw it, with the backup part replaced.
 
 ## What is being asked
 
@@ -74,18 +76,20 @@ change, no backfill, no curriculum activation. The two curriculum release migrat
 not in this code; they keep their own later approval. No switch is turned on by this approval. No
 cost. Nothing for production.
 
-## Backup, and how to go back
+## Recovery (replaces the manual backup step)
 
-1. **Before:** the founder makes a restore point in Neon: open the project, _Branches_, _New branch_
-   from the main branch, name it `before-combined-version`. It is a copy inside the same project. If
-   Neon says it would cost anything, stop and tell Claude.
-2. **If the build fails:** Vercel keeps the working version live. Every check comes before the
-   website is replaced.
-3. **If the new version misbehaves:** in Vercel, _Instant Rollback_ to the version of 23 December.
-   The database needs no change to go back, because no row was changed for the new version. Then a
-   pull request undoes the merge and sets the approved version back.
-4. **If data were ever wrong:** the restore point becomes the database again. This would also lose
-   anything done in the preview after it was made.
+The founder asked for Neon's existing six-hour restore history instead of a separate backup branch.
+No branch, cost or setting is added.
+
+1. **Before the merge:** the database is confirmed as the Neon project whose history was checked, and
+   the time in UTC is posted on pull request #72. That is the recovery time.
+2. **If the build fails:** Vercel keeps the working version live.
+3. **If the new version misbehaves:** Vercel _Instant Rollback_ to the version of 23 December. The
+   database needs no change, because no row was changed for the new version. Then a pull request
+   undoes the merge and sets the approved version back.
+4. **If records were ever wrong:** the founder restores the Neon branch to the recovery time, within
+   six hours. This also undoes anything saved in the preview after that time. A fault found later
+   than six hours cannot be undone this way, so the preview is checked straight after the merge.
 
 ## Risks and limits
 
@@ -96,7 +100,7 @@ cost. Nothing for production.
 - Work done in the preview stays in the database after going back. With the switches off this is no
   problem. **But once `B51_SLICE1` has been turned on there**, the older version cannot read the
   teaching journeys made under it. After that, go back by turning the switch off, not by returning to
-  the old version (or use the restore point).
+  the old version.
 - With the switches off, a few things still change for a user; the pull request lists each one.
 
 ## If approved
