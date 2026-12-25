@@ -931,12 +931,40 @@ Existing approved numbers only; where one is used in a new place, a teacher conf
 - **Earlier idea.** As B1: taught, checked alone, and the first skill checked alone again before any
   request. Without approved teaching for the earlier idea, that limit is recorded as the reason.
 - **Forgetting and a returning mix-up are different.** Forgotten with no sign of the mix-up: the
-  explanation that worked is taught again, and nothing is switched (question 348). The same mix-up
+  explanation that worked is taught again, and forgetting alone switches nothing (question 348). The same mix-up
   seen again: that explanation once more, and if the mix-up stays after its fair try, the other one.
 - **A lesson taught again** is followed by its practice in the same sitting. Checks alone wait for
   another day.
 - **Stopping.** Closing the lesson page of a sitting is the child's stop, as closing its questions
   is. The phone app does the same (server route already present).
+
+Corrections after the second reviews (25 December 2026; same status):
+
+- **A request rests on work alone.** Before any request, the skill was asked alone at least
+  `progress.recent` (6) times since the latest explanation. A child who has only worked with help is
+  asked alone first; if at least half (`progress.lowShare`) is right, teaching goes on.
+- **Those last questions are always finished** (third review). They take no part of the teaching's
+  six weeks and have six weeks of their own, so a child who practises once or twice a week still
+  gets an answer. When they go well, or are never finished, the review no longer counts as a failure
+  of the explanations. An earlier idea that shows meanwhile is taught and checked first.
+- **What worked is what is kept.** When "can do it alone" follows an explanation given later in the
+  journey, that explanation is the one that worked, here and in the next episode.
+- **Being away is never a reason.** When the six weeks end because the child was away
+  (`retention.withoutPracticeDays`, 7, or more since the last answer alone): "not enough recent practice", no request.
+- **One answer is not a mix-up that is back.** `laterCheck.clearMixUp` (2) answers are. With one, or
+  with signs of another mix-up: "we don't know yet why" (question 358).
+- **About half right is said as that,** never as "still improving".
+- **Forgetting and switching.** Forgetting alone never switches the explanation. When the same
+  explanation, taught again, does not help at its own review either, that is a present difficulty,
+  and the explanation not yet given follows before any request (question 348 stays open).
+- **Days used before** stop counting once the child could do it alone (D6).
+- **A stop holds for the whole skill that day,** also for a second journey on it, and a hidden lesson
+  is never recorded as read.
+- **An earlier idea nothing may teach** (all its explanations failed) is "unavailable", never a wait.
+  A journey that waits when the switch goes off can still finish its wait (question 352).
+- **Replay.** Recorded journeys must replay to the same conclusions
+  (`b51/recorded.test.ts`). Before activation: remove test journeys made with earlier drafts of these
+  rules, and freeze them; any later change of behaviour needs a new version label.
 
 Outstanding: a transfer check (question 357) is required before final release approval. No claim of
 transfer is made.

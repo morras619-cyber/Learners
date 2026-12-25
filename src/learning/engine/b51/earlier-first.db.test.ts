@@ -287,6 +287,107 @@ describe("the earlier idea first (B51_SLICE1)", () => {
     }
   });
 
+  it("every explanation of the earlier idea already failed for this child: said, never a wait nothing can end", async () => {
+    // FR6-ADDSUB, everything wrong, to its request; then FR6-MIXED, which builds on it.
+    const k = await kid("h@example.com", 5);
+    const end = await untilEnd(k, 0, 45);
+    expect((await journeys(k)).at(-1)!.decisions.map((d) => d.kind)).toContain("parent_suggested");
+    const next = await skillRow(db, "FR6-MIXED");
+    const now = at(end + 1);
+    await checkupAnswers(db, k.childId, "FR6-MIXED", now, {
+      answers: 6,
+      right: 0,
+      days: 1,
+      code: MIX,
+    });
+    // Taught and checked alone (always so before a request now): nothing to wait for.
+    const gap = () => earlierGapOf(db, k.childId, next.id, now);
+    expect((await gap())?.state).toBe("reassess");
+    // Not checked alone after the teaching (as if every answer had help): no lesson may be given
+    // again, so it is unavailable. Before the correction: "open", a wait nothing could end.
+    await db.attempt.updateMany({
+      where: { learnerProfileId: k.childId, practiceSession: { kind: "journey" } },
+      data: { hintShown: true },
+    });
+    expect(await gap()).toEqual({ state: "unavailable", teach: [] });
+    // The app does not offer that lesson either (the route's own guard).
+    expect(
+      (
+        await startPlannedStep(db, k.learner, k.skill.topicId, k.skill.id, "lesson", {
+          ...OPTS,
+          now,
+        })
+      ).ok,
+    ).toBe(false);
+  }, 600_000);
+
+  it("the switch goes off while a journey waits: the earlier idea is still taught, so it can go on (question 352)", async () => {
+    const k = await kid("i@example.com");
+    const card = async (now: Date) =>
+      (await journeyCards(db, k.learner, k.skill.topicId, now)).find(
+        (c) => c.skillId === k.skill.id,
+      )!;
+    let d = 0;
+    for (; d < 45 && (await card(at(d))).pause !== "earlier-first"; d++) await sitting(k, d);
+    expect(d).toBeLessThan(45);
+    set(OLD);
+    const dx = (await topicDiagnosis(db, k.learner, k.skill.topicId, { ...OPTS, now: at(d) }))!;
+    expect(dx.plans[0]).toMatchObject({ code: EARLIER, why: "go_back" });
+    for (const [i, kind] of (["lesson", "guided", "independent"] as const).entries())
+      await step(k, kind, at(d, 10 * i));
+    expect((await card(at(d + 1))).state).toBe("ready");
+  }, 600_000);
+
+  it("the earlier idea has an old finished card: its go-back step is still offered, on every route (review S2)", async () => {
+    // FR6-ADDSUB is taught, then the child is away: that journey ends with nothing checked alone.
+    const k = await kid("j@example.com", 5);
+    for (let x = 0; x < 10; x++) await sitting(k, x);
+    const back = await untilEnd(k, 70, 5);
+    expect((await journeys(k))[0].decisions.at(-1)!.kind).toBe("insufficient_recent_evidence");
+    // Taught, but never checked alone (as if every answer had help).
+    await db.attempt.updateMany({
+      where: { learnerProfileId: k.childId, practiceSession: { kind: "journey" } },
+      data: { hintShown: true },
+    });
+    // Then FR6-MIXED, which builds on it, is taught until it waits for FR6-ADDSUB.
+    const mixed = { ...k, skill: await skillRow(db, "FR6-MIXED") };
+    await checkupAnswers(db, k.childId, "FR6-MIXED", at(back), {
+      answers: 6,
+      right: 0,
+      days: 3,
+      code: "MIXED_DROPS_WHOLE",
+    });
+    const cards = (d: number) => journeyCards(db, k.learner, k.skill.topicId, at(d));
+    let d = back;
+    const waits = async () =>
+      (await cards(d)).find((c) => c.skillId === mixed.skill.id)?.pause === "earlier-first";
+    for (; d < back + 60 && !(await waits()); d++) await sitting(mixed, d);
+    expect(d).toBeLessThan(back + 60);
+    d++;
+    const now = at(d);
+    expect((await cards(d)).map((c) => c.skillId)).not.toContain(k.skill.id);
+    vi.useFakeTimers({ toFake: ["Date"], now });
+    const learner = await db.learnerProfile.findUniqueOrThrow({ where: { id: k.childId } });
+    const phone = await childTopicSteps(db, learner, k.skill.topicId, true);
+    vi.useRealTimers();
+    expect(phone!.steps[0]).toMatchObject({ skillId: k.skill.id, why: "go_back" });
+    await db.practiceSession.create({
+      data: {
+        learnerProfileId: k.childId,
+        topicId: k.skill.topicId,
+        kind: "checkup",
+        startedAt: now,
+        completedAt: now,
+        plan: { items: [] },
+      },
+    });
+    expect(await tutorNextStep(db, k.learner, { ...OPTS, now })).toMatchObject({
+      kind: "step",
+      skillId: k.skill.id,
+      step: "lesson",
+    });
+  }, 600_000);
+
   it("being checked is not passing: wrong in the earlier check still counts as checked", async () => {
     const k = await kid("e@example.com");
     const session = (kind: "lesson" | "independent", when: Date) =>

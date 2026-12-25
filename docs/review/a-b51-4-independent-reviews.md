@@ -64,3 +64,84 @@ test that extra practice is refused after a stop has no control showing it would
 - "the bad-day stop holds: never practice again straight after one with nothing right" (3 of 6).
 
 Both are known #51 blockers of v4.3. v4.3-b51 does not fix them, and they stay release blockers.
+
+## Second reviews (b926322, 25 December 2026)
+
+| Review      | Verdict on b926322                                         |
+| ----------- | ---------------------------------------------------------- |
+| Technical   | ACCEPT WITH FIXES (six findings)                           |
+| Educational | **REJECT**, much narrower: four blocking, five to fix next |
+
+Every finding was reproduced with a failing test before it was corrected
+(`b51/policy-second-review.test.ts`, `b51/stop.db.test.ts`, `b51/earlier-first.db.test.ts`,
+`mobile/tests/tutorFlow.test.cjs`).
+
+Blocking, corrected: the engine went back to explanation A after B had cured a returned mix-up; a
+request could rest on work with help only; coming back after 50 days away could bring a request;
+one answer was enough to say "the same mix-up came back".
+
+Also corrected: "still improving" said of a child steady at half right; days used before still
+counting after "can do it alone"; another mix-up at a memory check called forgetting (now "we don't
+know yet why", question 358); a second journey on the same skill offered after a stop; an earlier
+idea whose explanations all failed made a journey wait for ever; the switch going off left a waiting
+journey stuck; the phone failed on a sitting stopped elsewhere; a hidden lesson could be answered as
+read; the practice stop read the whole history of every child. Recorded journeys must now replay to
+the same conclusions (`b51/recorded.test.ts`).
+
+One finding was answered by correcting the specification, not the behaviour: after forgetting, the
+other explanation is given only when teaching the same one again also fails at its own review.
+
+Two older assertions changed with this, because they pinned the fault: "the same request as v4.3" at
+day 12, and "never a check alone" before a request (the latter was marked "for review").
+The v4.3, v4.4 and v4.5 standards did not change.
+
+**Not accepted until these corrections are independently verified.**
+
+## Third reviews (6f0fa8c, 25 December 2026)
+
+| Review      | Verdict on 6f0fa8c                                                            |
+| ----------- | ----------------------------------------------------------------------------- |
+| Technical   | ACCEPT WITH FIXES (two to fix before acceptance, one test, two small)         |
+| Educational | **REJECT**, one blocking finding, brought in by the second round's correction |
+
+Both reviews confirmed the second round's corrections, apart from the points below. Each was
+reproduced with a failing test first (11 of the new policy tests fail on 6f0fa8c).
+
+- **N1 (blocking).** A child who gets everything wrong and practises once or twice a week got no
+  request, and both explanations then counted as failed, so nothing was left. The checks alone that
+  follow a review (c) now run to their end instead of stopping at the teaching's six weeks (they
+  have six weeks of their own).
+- **N2.** When those checks go well, or are never finished, the review is set aside and no longer
+  counts against the explanations.
+- **S1.** An earlier idea that shows only while those checks are asked is now taught and checked
+  first; no request goes out while it is open.
+- **S2.** An old finished card no longer hides the "go back a step" that a waiting journey needs.
+- **S3.** The recorded journeys use the rules the app stores (the pack's own), cover the missing
+  kinds (20 journeys) and check what the Brain asks next part-way.
+- **S4, N3.** Open questions 359 and 358. **N4** joins question 354.
+- **S5.** A third older assertion changed in the second round: in `b51/earlier-first.test.ts`,
+  "the original goes well" now also answers the later memory checks correctly, because failed memory
+  checks can lead to a request of their own.
+
+**Not accepted until these corrections are independently verified.**
+
+## Fourth educational review (a4ce415, 25 December 2026): ACCEPT WITH FIXES
+
+For the bounded Grade 6 fractions slice behind its off switch. AI review, not teacher approval.
+N1, N2, S1 and the Afrikaans wording are closed: 0 of 1,500 random children were left without both
+teaching and a request over up to 8 journeys (269 on 6f0fa8c).
+
+- **P1 (fix before activation), corrected.** The third round had made "away" longer than the
+  child's longest earlier gap, so one holiday switched the protection off for the next: a request
+  could go out on the day of return, on old answers. The extra condition is removed; two tests that
+  failed before now pass, and N1 stays closed without it.
+- **P2, P3.** Children who practise seldom, and the parent's words for them: question 360.
+- A break in the middle of the last questions: question 355 item 7.
+
+## Fourth technical review (a4ce415, 25 December 2026): ACCEPT WITH FIXES
+
+S1, S2, S3 and S5 are closed; S4 is question 359. v4.3, v4.4 and v4.5 behaved the same in 6,000
+random journeys each. No request while an earlier idea was open (0 of 9,883; 72 on 6f0fa8c).
+
+- **T1 (fix before acceptance), corrected.** The same fault as P1, found independently.
+- **T2, corrected.** The recorded journeys now hold two with a review set aside.

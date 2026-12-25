@@ -12,8 +12,8 @@
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
 import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
-import { b51NotYetWords } from "./b51/parent-update-words";
-import { B51_NOT_YET_NOTES } from "./b51/review";
+import { b51NotYetWords, whyUnknownWords } from "./b51/parent-update-words";
+import { B51_NOT_YET_NOTES, B51_WHY_UNKNOWN } from "./b51/review";
 import type { EngineRequest } from "./types";
 import { PARENT_WORDS_AF } from "./parent-words-af";
 
@@ -444,7 +444,9 @@ export function decisionWords(
     case "alone_while_practising":
       return say.aloneWhilePractising(name, check);
     case "forgotten":
-      return say.forgotten(name, check);
+      return d.note === B51_WHY_UNKNOWN
+        ? whyUnknownWords(name, check, language)
+        : say.forgotten(name, check);
     case "not_shown_while_practising":
       return say.notShownWhilePractising(name, check);
     case "practise_again":

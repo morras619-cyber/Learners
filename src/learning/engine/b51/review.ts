@@ -40,6 +40,9 @@ export type ReviewInput = {
   chosen?: Strategy | null;
   /** Improving now, by v4.3's measure (improvingOf). */
   improving: boolean;
+  /** At the end: about half right alone, not rising (`progress.lowShare`). No request, and never
+   * called improving. */
+  steady?: boolean;
   /** The evidence is sufficient to decide (RULES.some; b51/choose.ts sufficient). */
   sufficient: boolean;
 };
@@ -61,7 +64,7 @@ const FINAL: readonly ReviewPoint[] = ["window-end", "q107"];
 
 export function reviewCheckpoint(input: ReviewInput): Review {
   const { point } = input;
-  if (input.remaining || input.improving)
+  if (input.remaining || input.improving || input.steady)
     return {
       outcome: "a",
       point,
@@ -70,6 +73,9 @@ export function reviewCheckpoint(input: ReviewInput): Review {
       reasons: [
         ...(input.remaining ? ["an appropriate approved strategy remains"] : []),
         ...(input.improving ? ["the child is improving in the latest checks alone"] : []),
+        ...(input.steady && !input.improving
+          ? ["about half right in the latest checks alone: not yet steady, not a request"]
+          : []),
       ],
     };
   // The start never returns (c) (founder-facing decision recorded by the coordinator, 25
@@ -137,5 +143,12 @@ export const B51_NOT_YET_NOTES = {
   thin: "not enough evidence to decide yet; not yet confirmed",
   lessonLeft: "an approved explanation is still to be given; not yet confirmed",
   earlierFirst: "an earlier idea is taught and checked first; not yet confirmed",
+  steady: "about half right alone, not yet steady; not yet confirmed",
   afterRevision: "not remembered after revision; not enough evidence to decide yet",
 } as const;
+
+/**
+ * The note of a memory check that was not passed with some sign of a mix-up, but not a clear one
+ * (one answer, or another mix-up): neither "the mix-up is back" nor plain forgetting.
+ */
+export const B51_WHY_UNKNOWN = "not shown alone after a break; why is not known yet";
