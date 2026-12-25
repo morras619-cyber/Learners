@@ -1,1 +1,3 @@
-export { mobileExamSubject as GET } from "@/lib/mobile-calendar";
+import { mobileExamSubject } from "@/lib/mobile-calendar";
+
+export const GET = mobileExamSubject;

@@ -37,13 +37,10 @@ const VERSION = 1;
 const invalid = () => mobileJson({ error: "invalid_request" }, 400);
 const notAvailable = () => mobileJson({ error: "not_available" }, 404);
 
-/** The signed-in child, or the answer to send instead. */
-async function openTo(request: Request) {
-  const auth = await mobileLearner(request);
-  if (!auth.ok) return auth;
+/** The switch and the content rule, or null when these pages do not exist. */
+function open() {
   const { intelligentHome, allowDraftContent } = getConfig();
-  if (!intelligentHome) return { ok: false as const, response: notAvailable() };
-  return { ok: true as const, learner: auth.session.learner, opts: { allowDraftContent } };
+  return intelligentHome ? { allowDraftContent } : null;
 }
 
 const checkOf = (o: TestOffer) =>
@@ -51,9 +48,11 @@ const checkOf = (o: TestOffer) =>
 
 /** GET calendar?week=YYYY-MM-DD: one week of the child's own calendar and today's study. */
 export async function mobileCalendar(request: Request) {
-  const auth = await openTo(request);
+  const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const { learner, opts } = auth;
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
   const db = getDb();
   const today = todayInSA();
   const thisMonday = mondayOf(today);
@@ -141,36 +140,45 @@ const Done = z.object({ eventId: z.uuid(), done: z.boolean() }).strict();
 
 /** POST calendar/done {eventId, done}: the child ticks their own homework or project. */
 export async function mobileCalendarDone(request: Request) {
-  const auth = await openTo(request);
+  const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
   const input = Done.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const { eventId, done } = input.data;
-  return (await setDoneByChild(getDb(), auth.learner.id, eventId, done))
+  return (await setDoneByChild(getDb(), learner.id, eventId, done))
     ? mobileJson({ version: VERSION, eventId, done })
     : mobileJson({ error: "not_found" }, 404);
 }
 
 /** POST study/done {}: "I did it" on a day with only school-book revision. Today only. */
 export async function mobileStudyDone(request: Request) {
-  const auth = await openTo(request);
+  const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  return (await markBookDayDone(getDb(), auth.learner, auth.opts))
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
+  return (await markBookDayDone(getDb(), learner, opts))
     ? mobileJson({ version: VERSION, done: true })
     : notAvailable();
 }
 
 /** GET exams: recorded tests, tests to carry on with, every subject, finished tests. No marks. */
 export async function mobileExams(request: Request) {
-  const auth = await openTo(request);
+  const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const data = await examCentre(getDb(), auth.learner, auth.opts);
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
+  const data = await examCentre(getDb(), learner, opts);
   const subjectName = (code: string | null) =>
     data.subjects.find((s) => s.code === code)?.name ?? null;
   return mobileJson({
     version: VERSION,
     today: data.today,
-    canChooseTest: canChooseTest(auth.learner),
+    canChooseTest: canChooseTest(learner),
     coming: data.coming.map((t) => ({
       eventId: t.id,
       title: t.title,
@@ -197,18 +205,20 @@ export async function mobileExams(request: Request) {
   });
 }
 
+type SubjectCtx = { params: Promise<{ code: string }> };
+
 /** GET exams/{code}: the topics of one subject that can be in a practice test now. */
-export async function mobileExamSubject(
-  request: Request,
-  ctx: { params: Promise<{ code: string }> },
-) {
-  const auth = await openTo(request);
+export async function mobileExamSubject(request: Request, ctx: SubjectCtx) {
+  const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  if (!canChooseTest(auth.learner)) return notAvailable();
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
+  if (!canChooseTest(learner)) return notAvailable();
   const db = getDb();
-  const data = await examTopics(db, auth.learner, (await ctx.params).code, auth.opts);
+  const data = await examTopics(db, learner, (await ctx.params).code, opts);
   if (!data) return mobileJson({ error: "not_found" }, 404);
-  const inClass = (await classTopicIds(db, auth.learner.id)).get(data.subject.code);
+  const inClass = (await classTopicIds(db, learner.id)).get(data.subject.code);
   return mobileJson({
     version: VERSION,
     subject: { code: data.subject.code, name: data.subject.name },
@@ -238,11 +248,13 @@ const Start = z.union([
  * the phone is given no reason.
  */
 export async function mobileStartChosenTest(request: Request) {
-  const auth = await openTo(request);
+  const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
   const input = Start.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const { learner, opts } = auth;
   const r =
     "againTestId" in input.data
       ? await startAnother(getDb(), learner, input.data.againTestId, opts)

@@ -1,1 +1,3 @@
-export { mobileStudyDone as POST } from "@/lib/mobile-calendar";
+import { mobileStudyDone } from "@/lib/mobile-calendar";
+
+export const POST = mobileStudyDone;
