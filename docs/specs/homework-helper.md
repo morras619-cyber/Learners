@@ -1,17 +1,24 @@
-# Homework Helper: typed sums (LE6)
+# Homework Helper: typed sums and picked questions (LE6)
 
 Status: **built, draft, not approved.** Only with the `INTELLIGENT_HOME` switch (off by default,
 refused in production) **and** where draft content may be shown. A teacher has not reviewed the
-methods or words; the Afrikaans needs a language reviewer. Registry version `hw-1`.
+methods or words; the Afrikaans needs a language reviewer. Registry version `hw-2`.
 
 ## What a child does
 
-1. Types one sum from their homework (`/kids/homework`, from the home page).
+1. Types one sum from their homework (`/kids/homework`, from the home page), or picks what the
+   question looks like and fills in its parts. For a word sum the child picks what happens, fills in
+   what we know, and picks what must be found; the app never reads the story.
 2. Says whether the app read it correctly.
 3. Sees **one like it with other numbers**, worked out step by step. Another example is one tap away.
 4. Works out their own sum and checks it. After a wrong answer: a hint, then how to start their own
    sum, then "show your teacher or a grown-up how far you got".
-5. When finished, may go to the topic in their own grade that practises this kind of sum.
+5. When finished, may go to the topic in their own grade that practises this kind of sum, or to the
+   app's own lesson when the child's learning plan has that lesson next.
+6. When two different sums of one kind go wrong in one visit, the topic is offered. Only the open
+   page knows this; nothing is stored.
+
+A parent can read how it works at `/account/children/[childId]/homework`.
 
 ## What it never does
 
@@ -26,29 +33,42 @@ methods or words; the Afrikaans needs a language reviewer. Registry version `hw-
 
 ## What it can read
 
-Whole numbers, fractions, decimals and percentages in one step. Each kind is offered from the first
-grade whose own question links already teach it (`data/curriculum/gradeN_maths_question_templates.json`;
-a test compares every number). Anything else gets an honest message: a later grade, too big, more
-than one step, or "I can't help with this kind of sum yet". Word problems, algebra, measurement,
-shape and all other subjects are **not supported yet**.
+Each kind is offered from the first grade whose own question links already teach it
+(`data/curriculum/gradeN_maths_question_templates.json`; a test compares every number). Anything else
+gets an honest message: a later grade, too big, too many steps, a part missing, or "I can't help with
+this kind of sum yet". Every answer is worked out exactly by code.
 
-| Kind                                                                     | From grade |
-| ------------------------------------------------------------------------ | ---------- |
-| Add, subtract                                                            | 1          |
-| Multiply                                                                 | 2          |
-| Divide                                                                   | 3          |
-| Divide with something left over; add fractions, same bottom; fraction of | 4          |
-| Subtract fractions, same bottom                                          | 5          |
-| Fractions with related bottoms; percentage of; add, subtract decimals    | 6          |
-| Fractions with any bottoms; multiply fractions; decimal times whole      | 7          |
+| Kind                                                                                                 | From grade |
+| ---------------------------------------------------------------------------------------------------- | ---------- |
+| Add, subtract; the missing number in an adding sum; word sums: put together, go away                 | 1          |
+| Multiply; word sums: how many more, equal groups                                                     | 2          |
+| Divide; compare numbers; weeks and days; word sums: shared, put into groups                          | 3          |
+| Divide with something left over; add fractions, same bottom; fraction of; other missing numbers      | 4          |
+| Equal fractions; compare fractions; rounding; units of length, mass, capacity and time; perimeter    | 4          |
+| Subtract fractions, same bottom                                                                      | 5          |
+| Two or three steps, with or without brackets; fractions with related bottoms; percentage of          | 6          |
+| Add, subtract and compare decimals; decimal × 10 and 100; units with decimals; area; volume          | 6          |
+| Fractions with any bottoms; multiply fractions; simplest form; decimal ×, ÷ and rounding             | 7          |
+| Powers and roots; numbers below 0; area of a triangle; highest common factor, lowest common multiple | 7          |
+
+Not helped yet: see open question 423. A design for the first other subject is in
+`homework-helper-ems.md`.
 
 ## Checks
 
-`src/homework/homework.test.ts` (reading, limits, exact answers, examples, hints),
+`src/homework/homework.test.ts` and `src/homework/kinds.test.ts` (reading, limits, exact answers,
+examples, hints, odd and random questions),
 `src/homework/homework.db.test.ts` (switches, refusals, no answer leak, nothing stored, own grade,
 Afrikaans), `e2e/intelligent-home.spec.ts` ("Homework Helper"). Code: `src/homework/`.
 
+## The phone
+
+The server side (`src/lib/mobile-homework.ts`) has the same abilities. The phone app gets them once it
+sends `version: 2` and draws the forms (`forms`), the sign buttons and the steps' pictures. An app
+without that keeps working as before: a question whose answer it has no boxes for is refused with kind
+words.
+
 ## Not done
 
-Teacher and Afrikaans review; the phone app version; word problems and other subjects; the questions
-in open question 362.
+Teacher and Afrikaans review (362, 420 to 425); the phone app's own screens for the new kinds; photos;
+other subjects.
