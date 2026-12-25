@@ -153,6 +153,14 @@ export function improvedOn(u: FractionsSkillBrain["understanding"]): string | nu
     : null;
 }
 
+/**
+ * The day to show at "shown alone", beside a teaching sitting's later check. The Brain may count
+ * the skill as shown alone only after that check; "alone 18 Dec, still knows it 12 Dec" would make
+ * no sense, so then the step stands without a day.
+ */
+export const aloneBefore = (alone: string | null, keptOn: string | undefined): string | null =>
+  alone && keptOn && alone >= keptOn ? null : alone;
+
 /** The level went back from "can do alone": the day it was last reached. Said, never hidden. */
 export const slippedSince = (u: FractionsSkillBrain["understanding"]): string | null =>
   u.level === "getting_it" ? aloneSince(u) : null;
@@ -519,7 +527,7 @@ export async function parentProgress(
                 title: skillName(s),
                 day: s.understanding.level === "can_do_alone" && keptOn ? keptOn : day,
                 level: keptOn ? ("remembers_it" as const) : s.understanding.level,
-                aloneOn: aloneSince(s.understanding),
+                aloneOn: aloneBefore(aloneSince(s.understanding), keptOn),
               },
             ]
           : [];

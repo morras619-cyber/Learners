@@ -122,12 +122,12 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     expect(html).toContain('data-testid="answer-bars"');
     expect(html).toContain("1 of 1 right");
     expect(html).not.toContain("Too early to say.");
-    // A child who is followed: the steps, and "too early" only while there is nothing to show.
+    // A child who is followed: the steps, or that no skill is shown alone yet.
     const followed = page({
       subjects: [{ ...maths, items: [{ ...item("Halves", "learning"), steps: true }] }],
     });
     expect(followed).toContain("Grade 6 fractions so far");
-    expect(followed).toContain("Too early to say.");
+    expect(followed).toContain("No skill shown alone yet");
     expect(followed).not.toContain('data-testid="answer-bars"');
   });
 

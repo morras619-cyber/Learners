@@ -11,6 +11,7 @@ import {
 import { type HistoryAnswer, type Level, understandSkill } from "@/learning/brain";
 import type { Purpose, Situation } from "@/learning/planner/types";
 import {
+  aloneBefore,
   aloneSince,
   type Answer,
   bornOut,
@@ -45,6 +46,14 @@ describe("what was shown alone", () => {
       ),
     ).toBeNull();
     expect(improvedOn(u("not_enough_evidence", []))).toBeNull();
+  });
+});
+
+describe("the days on the steps", () => {
+  it("'shown alone' never carries a day after 'still knows it'", () => {
+    expect(aloneBefore("2026-12-04", "2026-12-18")).toBe("2026-12-04");
+    expect(aloneBefore("2026-12-18", "2026-12-12")).toBeNull();
+    expect(aloneBefore("2026-12-18", undefined)).toBe("2026-12-18");
   });
 });
 

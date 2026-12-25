@@ -24,7 +24,12 @@ import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { nextText, progressWords, youText } from "./progress-words";
 
-export const SIGN: Record<Group, string> = { alone: "✓", learning: "◐", needs: "✎", unknown: "?" };
+export const SIGN: Record<Group, string> = {
+  alone: "✓",
+  learning: "•••",
+  needs: "✎",
+  unknown: "?",
+};
 export const TILE: Record<Group, string> = {
   alone: "bg-green-700 text-white",
   learning: "bg-sky-700 text-white",
@@ -308,8 +313,8 @@ export function WhatYouCanDo({
         const more = all[i + 1]?.kind === you.kind;
         return (
           <div key={i} data-request={you.kind} className={i > 0 ? "mt-2" : undefined}>
-            {you.kind === "asked" && you.status && <p className="text-base">{you.status}</p>}
             <p className="text-base">{youWords(you, p)}</p>
+            {you.kind === "asked" && you.status && <p className="text-base">{you.status}</p>}
             {link && !more && (
               <Link
                 href={link.href}

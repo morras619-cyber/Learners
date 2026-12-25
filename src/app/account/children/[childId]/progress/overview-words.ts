@@ -9,6 +9,9 @@ const EN = {
   chart: "What we have seen",
   steps: { before: "Practising", now: "Shown alone", later: "Still knows it" },
   noChange: "Nothing to show here yet",
+  /** Skills are followed, but none is shown alone yet: that is said, not "too early". */
+  noneAlone: "No skill shown alone yet",
+  noneAloneNote: "A skill comes here once it is shown without help, on more than one day.",
   /** The Brain keeps a history of steps for one topic so far (BRAIN_GRADES, fractions-brain.ts). */
   stepsFor: "Step by step, for Grade 6 fractions so far.",
   noSteps: "Answers in practice. We follow skills step by step only in Grade 6 fractions for now.",
@@ -58,6 +61,8 @@ const AF: OverviewWords = {
   chart: "Wat ons gesien het",
   steps: { before: "Besig om te oefen", now: "Self gewys", later: "Weet dit nog" },
   noChange: "Nog niks om hier te wys nie",
+  noneAlone: "Nog geen vaardigheid self gewys nie",
+  noneAloneNote: "'n Vaardigheid kom hier sodra dit sonder hulp gewys is, op meer as een dag.",
   stepsFor: "Stap vir stap, tot dusver vir Graad 6-breuke.",
   noSteps:
     "Antwoorde in oefening. Ons volg vaardighede vir eers net in Graad 6-breuke stap vir stap.",

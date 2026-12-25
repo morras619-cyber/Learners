@@ -254,8 +254,8 @@ export function SeenChart({
           data-testid="no-change"
           className="flex min-h-36 flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-zinc-50 p-4 text-center"
         >
-          <strong className="text-lg">{o.noChange}</strong>
-          <p className="text-base text-zinc-700">{none}</p>
+          <strong className="text-lg">{steps ? o.noneAlone : o.noChange}</strong>
+          <p className="text-base text-zinc-700">{steps ? o.noneAloneNote : none}</p>
         </div>
       )}
       {(p.subjects.length > 0 || p.tests.length > 0) && (
