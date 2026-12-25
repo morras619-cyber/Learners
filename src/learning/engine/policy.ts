@@ -377,7 +377,10 @@ export function* journey(
           reason,
           reconsidered(
             code,
-            t.answers.slice(answersAtLesson).filter((a) => a.purpose !== "extra-practice"),
+            // Extra practice and the transfer check never decide what a request is about.
+            t.answers
+              .slice(answersAtLesson)
+              .filter((a) => a.purpose !== "extra-practice" && a.purpose !== "transfer"),
             R.laterCheck.clearMixUp,
             R.progress.recent,
           ),

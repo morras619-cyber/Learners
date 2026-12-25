@@ -43,7 +43,7 @@ type Sit = {
   teaching: "lesson" | "scene" | null;
   sceneChoice?: boolean;
   right: boolean[];
-  purpose: "after-explain" | "practice" | "check";
+  purpose: "after-explain" | "practice" | "check" | "transfer";
   /** The plan's `end` ("closed": D3 closed the sitting unfinished, endOpenSittings). */
   end?: string;
 };
@@ -197,6 +197,32 @@ describe("exposure falsely credited: early help (G8, under v4.3-b51 only)", () =
     const h = await journeyEarlyHelp(db, kid, id);
     expect(h!.sinceTaught).toBe(1);
     expect(h!.changeExplanation).toBe(false);
+  });
+
+  it("a transfer check never counts for early help, hard or easy: it changes no other decision", async () => {
+    const NEXT = grade6Fractions.b51TransferRules!.version;
+    const hard: Sit = { teaching: null, right: [false, false], purpose: "practice" };
+    const well: Sit = { teaching: null, right: [true, true], purpose: "check" };
+    const failed: Sit = { teaching: null, right: [false, false, false], purpose: "transfer" };
+    const passed: Sit = { teaching: null, right: [true, true, true], purpose: "transfer" };
+    const read = async (email: string, xs: Sit[]) => {
+      const kid = await makeChild(email, "Io");
+      return journeyEarlyHelp(db, kid, await journeyWith(kid, NEXT, xs));
+    };
+    const four = [hard, hard, hard, hard];
+    expect(await read("t0@example.com", four)).toMatchObject({ parentNote: null, sinceTaught: 4 });
+    expect(await read("t1@example.com", [...four, failed])).toMatchObject({
+      parentNote: null,
+      sinceTaught: 4,
+    });
+    const five = [...four, hard, well];
+    expect(await read("t2@example.com", five)).toMatchObject({ parentNote: "heads-up" });
+    expect(await read("t3@example.com", [...five, passed])).toMatchObject({
+      parentNote: "heads-up",
+      improved: false,
+    });
+    // Control: a fifth hard sitting that is not a transfer check does count.
+    expect(await read("t4@example.com", [...four, hard])).toMatchObject({ parentNote: "heads-up" });
   });
 
   it("the evidence rule is not loosened: answers after exposure-only teaching are never the child's own", async () => {

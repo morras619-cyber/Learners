@@ -168,11 +168,14 @@ export const requestNoteOf = (why: string, m: MixUpAtRequest | null): string =>
       ? `${why}${SINCE}show ${m.now}, not ${m.first}`
       : `${why}${SINCE}do not show ${m.first}: the reason is not known yet`;
 
+/** The wording before 25 December 2026, still stored with some made-up children's requests. */
+const SINCE_BEFORE = "; since the last explanation the answers ";
+
 /** The same, read back from a stored request's note; null: nothing was reconsidered. */
 export function mixUpAtRequest(note: string): MixUpAtRequest | null {
-  const at = note.indexOf(SINCE);
-  if (at < 0) return null;
-  const rest = note.slice(at + SINCE.length);
+  const since = [SINCE, SINCE_BEFORE].find((x) => note.includes(x));
+  if (!since) return null;
+  const rest = note.slice(note.indexOf(since) + since.length);
   const other = /^show (\S+), not (\S+)$/.exec(rest);
   if (other) return { first: other[2], now: other[1] };
   const none = /^do not show (\S+): /.exec(rest);

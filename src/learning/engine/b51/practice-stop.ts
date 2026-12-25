@@ -81,11 +81,12 @@ export async function practiceStopped(
     let aloneAt = -Infinity;
     for (const s of sittings) {
       const plan = (s.plan ?? {}) as SittingPlan;
-      const own = s.attempts.filter((a) => a.skillId === skillId);
       // The transfer check asks a new kind of question after "can do it alone": no teaching, and
-      // its result changes no other decision, so it never brings the stop back.
-      const taught = own.filter((a) => plan.items?.[a.questionIndex]?.purpose !== "transfer");
-      if (s.skillId === skillId && taught.length && !taught.some((a) => a.isCorrect)) {
+      // its result changes no other decision, so it neither brings the stop back nor lifts it.
+      const own = s.attempts.filter(
+        (a) => a.skillId === skillId && plan.items?.[a.questionIndex]?.purpose !== "transfer",
+      );
+      if (s.skillId === skillId && own.length && !own.some((a) => a.isCorrect)) {
         const ended = s.completedAt!.getTime();
         nothingRight.push(ended);
         if (plan.extra) firstStop = Math.min(firstStop, ended);

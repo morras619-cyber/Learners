@@ -99,6 +99,15 @@ describe("a request never rests on a mix-up the child stopped showing", () => {
     expect(mixUpAtRequest(r.note!)).toEqual({ first: "MIX", now: null });
   });
 
+  it("a request stored with the earlier wording is still read", () => {
+    const before = "x; since the last explanation the answers ";
+    expect(mixUpAtRequest(`${before}show OTHER, not MIX`)).toEqual({ first: "MIX", now: "OTHER" });
+    expect(mixUpAtRequest(`${before}do not show MIX: the reason is not known yet`)).toEqual({
+      first: "MIX",
+      now: null,
+    });
+  });
+
   it("two other mix-ups shown as often: neither is named; too few answers: nothing is said", () => {
     const as = (...codes: (string | null)[]) => codes.map((misconception) => ({ misconception }));
     const of = (xs: ReturnType<typeof as>) => reconsidered("MIX", xs, 2, 6);
