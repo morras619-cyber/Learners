@@ -10,18 +10,73 @@ const babel = require("@babel/core");
 const Reconciler = require("react-reconciler");
 const { ConcurrentRoot, DefaultEventPriority } = require("react-reconciler/constants");
 
+// The installed react-reconciler is one version behind React and has no useEffectEvent; this does
+// the same: one function that always runs the newest code.
+React.useEffectEvent = (fn) => {
+  const newest = React.useRef(fn);
+  React.useInsertionEffect(() => {
+    newest.current = fn;
+  });
+  return React.useCallback((...args) => newest.current(...args), []);
+};
+
 const mobile = path.join(__dirname, "../..");
 const host = (name) => name;
+const still = { start: (done) => done?.({ finished: true }), stop() {} };
+class Value {
+  setValue() {}
+  interpolate() {
+    return 0;
+  }
+  addListener() {}
+  removeAllListeners() {}
+}
 const window = { width: 390, height: 844, fontScale: 1 };
 const backButton = new Set();
+/** The phone's safe storage. */
+const stored = new Map();
 const native = {
   View: host("View"),
   Text: host("Text"),
   ScrollView: host("ScrollView"),
   Pressable: host("Pressable"),
+  TextInput: host("TextInput"),
+  ActivityIndicator: host("ActivityIndicator"),
+  Image: Object.assign((props) => React.createElement("Image", props), {
+    resolveAssetSource: () => ({ width: 400, height: 500 }),
+  }),
+  ImageBackground: host("ImageBackground"),
+  Animated: {
+    Value,
+    View: host("View"),
+    Text: host("Text"),
+    Image: host("Image"),
+    createAnimatedComponent: (x) => x,
+    timing: () => still,
+    spring: () => still,
+    delay: () => still,
+    loop: () => still,
+    parallel: () => still,
+    sequence: () => still,
+  },
+  Easing: new Proxy({}, { get: () => () => 0 }),
+  // No movement in a test, as for a child whose phone asks for less movement.
+  AccessibilityInfo: {
+    isReduceMotionEnabled: async () => true,
+    isScreenReaderEnabled: async () => false,
+    addEventListener: () => ({ remove() {} }),
+    announceForAccessibility() {},
+  },
+  AppState: { currentState: "active", addEventListener: () => ({ remove() {} }) },
+  Keyboard: { dismiss() {}, addListener: () => ({ remove() {} }) },
+  Platform: { OS: "android", select: (x) => x.android ?? x.default },
+  PixelRatio: { get: () => 2, getFontScale: () => 1 },
   StatusBar: () => null,
   StyleSheet: {
     create: (x) => x,
+    absoluteFill: {},
+    absoluteFillObject: {},
+    hairlineWidth: 1,
     flatten: (x) => Object.assign({}, ...[x].flat(9).filter(Boolean)),
   },
   useWindowDimensions: () => window,
@@ -34,8 +89,33 @@ const native = {
 };
 const STAND_INS = {
   "react-native": native,
-  "react-native-safe-area-context": { SafeAreaView: host("SafeAreaView") },
+  "react-native-safe-area-context": {
+    SafeAreaView: host("SafeAreaView"),
+    useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+  },
+  "@expo/vector-icons": { Ionicons: host("Icon") },
+  "@react-native-async-storage/async-storage": {
+    default: { getItem: async () => null, setItem: async () => {} },
+  },
+  "expo-secure-store": {
+    getItemAsync: async (key) => stored.get(key) ?? null,
+    setItemAsync: async (key, value) => void stored.set(key, value),
+    deleteItemAsync: async (key) => void stored.delete(key),
+  },
+  "react-native-svg": new Proxy(
+    { __esModule: true, default: "Svg" },
+    { get: (x, name) => x[name] ?? name },
+  ),
+  // Moving pictures: nothing a child reads or taps to get on.
+  "./BuddyPortrait": { default: () => null },
+  "./Sunbird": { default: () => null },
 };
+for (const x of Object.values(STAND_INS)) if (x.default) x.__esModule = true;
+// Screens ask for some pictures only while they are being shown, so this stays on.
+for (const kind of [".webp", ".png", ".jpg", ".ttf"])
+  Module._extensions[kind] = (module, file) => {
+    module.exports = { uri: path.basename(file) };
+  };
 
 /** Load one of the app's own .js screens, with the stand-ins above. */
 function loadScreen(file) {
@@ -45,7 +125,8 @@ function loadScreen(file) {
     return STAND_INS[request] ?? load.call(this, request, ...rest);
   };
   Module._extensions[".js"] = function (module, filename) {
-    if (path.dirname(filename) !== mobile) return compile(module, filename);
+    if (!filename.startsWith(mobile + path.sep) || filename.includes("node_modules"))
+      return compile(module, filename);
     const { code } = babel.transformFileSync(filename, {
       configFile: false,
       babelrc: false,
@@ -151,6 +232,20 @@ async function render(element) {
     buttons,
     nameOf,
     text: () => wordsOf(root),
+    settle,
+    /** Tell every part that asks how big the screen is. */
+    async layout(width = window.width, height = window.height) {
+      const layout = { x: 0, y: 0, width, height };
+      for (const n of all()) n.props?.onLayout?.({ nativeEvent: { layout } });
+      await settle();
+    },
+    /** Type in the box with this name. */
+    async type(name, value) {
+      const box = all().find((n) => n.type === "TextInput" && n.props.accessibilityLabel === name);
+      if (!box) throw Error(`no box "${name}"`);
+      box.props.onChangeText(value);
+      await settle();
+    },
     /** Tap the first button whose name has these words. */
     async tap(name) {
       const button = buttons().find((b) => nameOf(b).includes(name));

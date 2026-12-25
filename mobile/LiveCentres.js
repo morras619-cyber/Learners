@@ -21,6 +21,8 @@ const { homeworkView } = require("./homeworkView.cjs");
  * "Not connected yet." card, and so do these where the server says it is switched off. */
 const LOAD = {
   calendar: (api, token, week) => api.calendar(token, week).then(calendarView),
+  // The home's My Calendar tile (LE2.14). The server answers only where the study plan is part of
+  // My Calendar, so this is the same page.
   plan: (api, token, week) => api.calendar(token, week).then(calendarView),
   exams: (api, token) => api.exams(token).then(examsView),
   club: (api, token) => api.progress(token).then(progressView),
@@ -139,14 +141,13 @@ const Suggested = ({ day, w }) =>
     </Text>
   ));
 
-function Calendar({ data, plan, w, lang, busy, act }) {
+function Calendar({ data, w, lang, busy, act }) {
   // Today's session belongs to this week, as on the website.
   const thisWeek = data.days.some((d) => d.day === data.today);
-  const days = plan ? data.days.filter((d) => d.suggested.length > 0) : data.days;
+  const { days } = data;
   return (
     <>
       {thisWeek && <Study data={data} w={w} busy={busy} act={act} />}
-      {plan && !(thisWeek && data.study) && !days.length && <Text style={s.label}>{w.free}</Text>}
       {days.map((d) => (
         <View key={d.day} style={s.card}>
           <Text accessibilityRole="header" style={s.label}>
@@ -154,10 +155,11 @@ function Calendar({ data, plan, w, lang, busy, act }) {
             {dayWords(d.day, lang)}
           </Text>
           {d.holiday && <Text style={s.body}>{w.plan.holiday}</Text>}
-          {!plan &&
-            d.events.map((e) => <CalendarEvent key={e.id} event={e} w={w} busy={busy} act={act} />)}
+          {d.events.map((e) => (
+            <CalendarEvent key={e.id} event={e} w={w} busy={busy} act={act} />
+          ))}
           <Suggested day={d} w={w} />
-          {!plan && !d.holiday && !d.events.length && !d.suggested.length && (
+          {!d.holiday && !d.events.length && !d.suggested.length && (
             <Text style={s.body}>{w.free}</Text>
           )}
         </View>
@@ -331,7 +333,7 @@ function ExamSubject({ data, w, busy, act, refused }) {
 }
 
 /**
- * The live page of My Calendar, My Plan, the Exam Centre, My Progress or the Homework Helper. The server plans, chooses and marks;
+ * The live page of My Calendar, the Exam Centre, My Progress or the Homework Helper. The server plans, chooses and marks;
  * this only shows its reply and sends the child's taps. `intro` wraps the lists in the centre's
  * own card; with nothing inside, that card says "Not connected yet." (the feature is switched off).
  */
@@ -499,14 +501,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
           ) : page === "club" ? (
             <Progress data={data} w={w} busy={busy} act={act} refused={refused} />
           ) : page !== "exams" ? (
-            <Calendar
-              data={data}
-              plan={page === "plan"}
-              w={w}
-              lang={lang}
-              busy={busy}
-              act={act}
-            />
+            <Calendar data={data} w={w} lang={lang} busy={busy} act={act} />
           ) : subject ? (
             <>
               <Action

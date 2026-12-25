@@ -18,6 +18,7 @@ import { POST as doneRoute } from "@/app/api/mobile/v1/calendar/done/route";
 import { GET as examsRoute, POST as startRoute } from "@/app/api/mobile/v1/exams/route";
 import { GET as subjectRoute } from "@/app/api/mobile/v1/exams/[code]/route";
 import { POST as studyDoneRoute } from "@/app/api/mobile/v1/study/done/route";
+import { GET as profileRoute } from "@/app/api/mobile/v1/profile/route";
 import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
 import { POST as practiceRoute } from "@/app/api/mobile/v1/practice/route";
 import { GET as testRoute } from "@/app/api/mobile/v1/tests/[testId]/route";
@@ -121,6 +122,16 @@ type Day = { day: string; events: Record<string, unknown>[]; suggested: unknown[
 const events = (calendar: { days: Day[] }) => calendar.days.flatMap((d) => d.events);
 
 describe("the phone's calendar and study plan", () => {
+  it("LE2.14: the profile says when the study plan is inside My Calendar, and only then", async () => {
+    const kid = await phoneChild();
+    const on = await json(profileRoute(get(kid.token)));
+    expect(on.studyInCalendar).toBe(true);
+    switchTo(false);
+    const off = await json(profileRoute(get(kid.token)));
+    expect(off).not.toHaveProperty("studyInCalendar");
+    expect({ ...off, studyInCalendar: true }).toEqual(on);
+  });
+
   it("shows the week, today's session of the one study plan, and labelled suggestions", async () => {
     const kid = await phoneChild();
     const topicIds = (await subjectTopics(kid)).slice(0, 3).map((t) => t.id);
