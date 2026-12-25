@@ -739,7 +739,7 @@ export function TestReport({ d }) {
         r.mistakes,
         d.mixUps.map((x) => `${x.text}${x.count > 1 ? r.times(x.count) : ""}`),
       )}
-      {list(`${r.notIn}. ${r.onPaper}`, d.onPaper)}
+      {list(`${r.notIn}. ${d.exam?.onPaper ?? r.onPaper}`, d.onPaper)}
       {list(r.noQuestions, d.missingTopics)}
       <T kind="h2">{r.every}</T>
       {d.answers.map((a) => (

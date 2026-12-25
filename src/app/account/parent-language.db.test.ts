@@ -211,7 +211,7 @@ describe("The parent's own pages in the parent's language", () => {
       // The language choice names each language in itself, and a panda is a panda.
       "English",
       "Panda",
-    ]).filter((x) => !/^Do\. \d+ \S+$/.test(x)); // "Do. 24 Des.": Donderdag
+    ]).filter((x) => !/^Do\. \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do. 24 Des.", with or without a time: Donderdag
 
     expect(
       leaks.filter((x) => !names.some((n) => x.includes(n)) && /[a-z]/i.test(x)).join("\n"),

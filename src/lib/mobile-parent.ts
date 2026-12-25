@@ -430,6 +430,7 @@ export const parentTestReport = (
         ? null
         : {
             about: x.parent.about,
+            onPaper: x.parent.onPaper,
             lines: [
               [
                 `${x.covers(r.exam.covers)}.`,

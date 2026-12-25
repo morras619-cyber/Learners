@@ -330,7 +330,7 @@ async function Report({
           </h2>
           {r.onPaper.length > 0 && (
             <>
-              <p className="text-base">{t.onPaper}</p>
+              <p className="text-base">{r.exam ? x.parent.onPaper : t.onPaper}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.onPaper.map((x) => (
                   <li key={x}>{x}</li>

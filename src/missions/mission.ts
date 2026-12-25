@@ -212,6 +212,8 @@ export async function missionFacts(
   // Practised topics: their state and when they were last practised.
   const rows = await db.mastery.findMany({
     where: { learnerProfileId: learner.id, level: { not: "not_started" } },
+    // A fixed order: without it, two equally due topics could change places from one day to the next.
+    orderBy: { objectiveId: "asc" },
     select: {
       level: true,
       needsPractice: true,

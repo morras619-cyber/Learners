@@ -212,7 +212,7 @@ const KEYS: Record<string, string | string[]> = {
   "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
   test: "answers child completed day exam id language marks metBefore minutes minutesTaken missingTopics mixUps of onPaper perTopic shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
-  "test.exam": "about lines",
+  "test.exam": "about lines onPaper",
   "test.perTopic[]": "id marks notAnswered of title",
   "test.mixUps[]": "count text",
   "test.answers[]":
@@ -529,6 +529,7 @@ describe("what the parent reads", () => {
       expect(() => CHECKS.test(sent)).not.toThrow();
       pinned(sent, "test");
       expect(r.title).toBe(name);
+      expect(r.exam!.onPaper).not.toMatch(/school test|skooltoets/);
       expect(r.exam!.lines.join(" ")).toContain(warns);
       expect(r.exam!.lines.join(" ")).not.toMatch(FORBIDDEN);
       expect((await parentTestReport(db, f.parentId, f.childId, f.testId, o))?.exam).toBeNull();

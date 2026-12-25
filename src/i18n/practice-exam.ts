@@ -68,6 +68,7 @@ const en = {
     notAsked: "Topics of these terms that were not asked in this paper:",
     missingTopics: "These topics have no questions in the app yet (revise from the school book):",
     missing: "Parts with no questions in the app yet:",
+    onPaper: "The draft pattern it follows also has parts done on paper:",
     leftOut: "Some work was left out because Wraggies is letting it rest for now.",
     thinking: "Kinds of thinking (draft)",
     thinkingNote:
@@ -140,6 +141,7 @@ const af: PracticeExamMessages = {
     missingTopics:
       "Hierdie onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
     missing: "Dele waarvoor die toep nog geen vrae het nie:",
+    onPaper: "Die konsep-patroon wat dit volg, het ook dele wat op papier gedoen word:",
     leftOut: "’n Deel van die werk is uitgelaat omdat Wraggies dit vir eers laat rus.",
     thinking: "Soorte denke (konsep)",
     thinkingNote:

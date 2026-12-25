@@ -205,7 +205,8 @@ describe("getting ready without a calendar event", () => {
   it("a Grade 2 child practises topics: no test to start themselves", async () => {
     const { learner } = await child(2);
     const html = await centre();
-    expect(html).toContain('href="/kids/subjects/MATH"');
+    // It says where the child came from, so that Back leads here again.
+    expect(html).toContain('href="/kids/subjects/MATH?from=exams"');
     expect(html).not.toContain('href="/kids/exams/MATH"');
     const topic = await db.topic.findFirstOrThrow({
       where: { subject: { code: "MATH" }, grade: { number: 2 }, kind: "topic" },
