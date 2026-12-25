@@ -24,6 +24,7 @@
  * No rule here is new: every number comes from ENGINE_RULES (rules.ts), unchanged.
  */
 import { ENGINE_RULES } from "@/learning/engine/rules";
+import { compareIn, orderOf, type Chronology } from "./chronology";
 
 // -------------------------------------------------------------------------------------------
 // FD-0067 3b: a mix-up journey's "can do it alone" claim
@@ -54,6 +55,9 @@ export type ClaimAnswer = {
   couldShow: readonly string[];
   /** The exact question (generator and numbers). */
   item: string;
+  /** The sitting it was given in, and its place there (orders answers of one sitting). */
+  sitting?: string | null;
+  questionIndex?: number | null;
 };
 
 export type ClaimDecision = {
@@ -83,6 +87,14 @@ export type ClaimJourney = {
    * resting on a wrong answer cannot be placed in a block (FD-0081: never assumed).
    */
   asked?: readonly (ClaimAnswer | null)[];
+  /**
+   * OQ333 (FD-0082): each stored decision's moment, from a replay of the journey checked against
+   * its stored decisions (chronology.ts `decisionMoments`). The engine standard always gives it.
+   * Not ok: the journey is legacy-ambiguous, reported as a finding (never a pass), and the day
+   * window below is used for the rest. Absent (control cases written before OQ333 only): the
+   * day window, whose same-day ties are findings too.
+   */
+  chronology?: Chronology;
 };
 
 /** "Can do it alone" (the verify standard's decision). */
@@ -102,10 +114,12 @@ const byTime = (a: ClaimAnswer, b: ClaimAnswer) => a.at - b.at || (a.id < b.id ?
  * - every linked answer is on the target skill, unhelped, from a verify block ("check"), and right,
  *   except on the one approved slip-then-clean path (`slipThenCleanProblems`, FD-0081), where the
  *   wrong answer stays wrong and earns no credit;
- * - the evidence is prior: no answer from a later day than the decision;
- * - it is the current verify episode's own: answered after every answer the journey's previous
- *   decision rests on, on or after that decision's day, and never an answer an earlier decision
- *   already used;
+ * - the evidence is prior: with the journey's chronology (OQ333), every evidence answer is below
+ *   the decision's answers-seen mark (at or beyond it: future evidence); without it, no answer
+ *   from a later day than the decision;
+ * - it is the current verify episode's own: with the chronology, answered after the journey's
+ *   previous decision; without it, after every answer that decision rests on and on or after its
+ *   day; and never an answer an earlier decision already used;
  * - it is fresh: no evidence question was met before, anywhere in the child's record
  *   (`exposures`), and none repeats within the block;
  * - the block is at least `verify.firstBlock` fresh items, over at least `verify.minDays`
@@ -115,10 +129,13 @@ const byTime = (a: ClaimAnswer, b: ClaimAnswer) => a.at - b.at || (a.id < b.id ?
  *   question answered right could have shown it (a right answer to a question that cannot show the mix-up is
  *   no evidence about it; the absence of a mix-up code alone is never proof of clearance);
  * - nothing contradicts it before the decision: no unhelped answer on the target skill shows the
- *   mix-up from the first evidence answer up to the decision. An answer on the decision day after
- *   the last evidence answer has no stored order against the decision: it is reported as an
- *   ambiguous tie, never silently passed or failed. A later day's recurrence is not retroactive:
- *   it does not unmake the claim (the engine answers it with its own later decisions).
+ *   mix-up from the first evidence answer up to the decision. With the chronology (OQ333), each
+ *   such answer is placed by `orderOf`: before the decision blocks the claim (also an answer
+ *   after the last evidence answer that the verify block never examined, open question 334);
+ *   after it is not retroactive (the whole-skill and parent checks still read it); no order (a
+ *   tie) is an explicit ambiguous finding, never a pass. Without the chronology: an answer on the
+ *   decision day after the last evidence answer is reported as an ambiguous tie, and a later
+ *   day's recurrence is not retroactive.
  */
 export function claimProblems(
   j: ClaimJourney,
@@ -135,6 +152,23 @@ export function claimProblems(
       problems.push(`${where}: a claim without a named mix-up is a whole-skill claim`);
       continue;
     }
+    // OQ333: the decision's moment, or why the journey is legacy-ambiguous.
+    const order = j.chronology;
+    const legacy = !order
+      ? null
+      : !order.ok
+        ? order.why
+        : order.moments.length !== j.decisions.length
+          ? `${order.moments.length} moment(s) for ${j.decisions.length} stored decision(s)`
+          : order.moments.some((x, k) => x.kind !== j.decisions[k].kind)
+            ? "a moment's kind differs from its stored decision's"
+            : null;
+    if (legacy)
+      problems.push(
+        `${where}: the journey's order is legacy-ambiguous (${legacy}): no stored order against the decision, never a pass`,
+      );
+    const moments = order?.ok && !legacy ? order.moments : null;
+    const m = moments?.[i] ?? null;
     if (!d.independentOnly) problems.push(`${where}: not independent-only`);
     if (d.evidence.some((a) => a === null)) problems.push(`${where}: an evidence link is missing`);
     const ev = d.evidence.filter((a): a is ClaimAnswer => a !== null).sort(byTime);
@@ -143,7 +177,17 @@ export function claimProblems(
       if (a.helped) problems.push(`${where}: a helped answer as evidence`);
       if (a.purpose !== "check") problems.push(`${where}: a ${a.purpose} answer as evidence`);
       if (a.mixUp === j.mixUp) problems.push(`${where}: evidence shows the mix-up`);
-      if (a.day > d.day)
+      if (m) {
+        const k = m.journey.get(a.id)?.answer;
+        if (k === undefined)
+          problems.push(
+            `${where}: an evidence answer is not one of the journey's answers (order unknown)`,
+          );
+        else if (k >= m.answersSeen)
+          problems.push(
+            `${where}: evidence answer ${k} at or beyond the answers-seen mark (${m.answersSeen}), after the decision (future evidence)`,
+          );
+      } else if (a.day > d.day)
         problems.push(`${where}: evidence from day ${a.day}, after the decision (future evidence)`);
     }
 
@@ -152,8 +196,9 @@ export function claimProblems(
     if (prev) {
       const prevEv = prev.evidence.filter((a): a is ClaimAnswer => a !== null);
       const prevLast = prevEv.length ? Math.max(...prevEv.map((a) => a.at)) : -Infinity;
+      const pm = moments?.[i - 1] ?? null;
       for (const a of ev)
-        if (a.day < prev.day || a.at <= prevLast)
+        if (pm ? orderOf(a, pm) !== "after" : a.day < prev.day || a.at <= prevLast)
           problems.push(
             `${where}: evidence from day ${a.day}, before the previous decision (${prev.kind}, day ${prev.day}): not this verify episode's`,
           );
@@ -204,8 +249,31 @@ export function claimProblems(
     if (!ev.some((a) => a.correct && a.couldShow.includes(j.mixUp!)))
       problems.push(`${where}: no evidence question could show the mix-up (not discriminating)`);
 
-    // Nothing contradicts it before the decision (an answer later that day: an ambiguous tie).
-    if (ev.length) {
+    // Nothing contradicts it before the decision (OQ333: placed by the decision's moment).
+    if (ev.length && m) {
+      const inOrder = [...ev].sort((x, y) => compareIn(x, y, m) || byTime(x, y));
+      const first = inOrder[0];
+      const last = inOrder.at(-1)!;
+      for (const a of targetAnswers) {
+        if (a.skill !== j.skill || a.helped || a.mixUp !== j.mixUp) continue;
+        if (compareIn(a, first, m) < 0) continue; // before the evidence began
+        const o = orderOf(a, m);
+        if (o === "after") continue; // a recurrence after the claim: not retroactive
+        if (o === "ambiguous")
+          problems.push(
+            `${where}: the mix-up was shown alone on day ${a.day} with no stored order against the decision (ambiguous tie)`,
+          );
+        else if (compareIn(a, last, m) <= 0)
+          problems.push(
+            `${where}: the mix-up was shown alone during the evidence, before the decision (day ${a.day})`,
+          );
+        else
+          problems.push(
+            `${where}: the mix-up was shown alone after the last evidence answer, before the decision (day ${a.day}): outside the evidence, never examined`,
+          );
+      }
+    } else if (ev.length) {
+      // No chronology: the day window (an answer later that day: an ambiguous tie).
       const from = ev[0].at;
       const last = ev.at(-1)!.at;
       for (const a of targetAnswers) {
