@@ -46,6 +46,7 @@ import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
+import { homeworkMessagesFor } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { seededRng } from "@/practice/numbers";
 
@@ -310,6 +311,23 @@ describe("the Homework Helper (LE6)", () => {
       why: "find_mismatch",
     });
   }, 120_000);
+
+  it("a Grade 1 child who counts on hears that the number is right, never which sign", async () => {
+    await child(1);
+    const sum = "#story-more:35:12:more";
+    expect(await readSumAction(sum)).toMatchObject({ ok: true, answer: "story" });
+    const first = await answerAction({ sum, answer: "+ 23", tries: 0 });
+    expect(first).toMatchObject({ status: "wrong", last: false });
+    expect(first).toMatchObject({ say: homeworkMessagesFor("en").hint.story_sign });
+    expect(await answerAction({ sum, answer: "+ 23", tries: 1 })).toMatchObject({
+      say: homeworkKindsFor("en").storyThink,
+    });
+    expect(await answerAction({ sum, answer: "− 23", tries: 2 })).toMatchObject({
+      status: "right",
+    });
+    expect(await readSumAction("8 − □ = 3")).toMatchObject({ ok: true, answer: "whole" });
+    expect(await readSumAction("2 × □ = 10")).toEqual({ ok: false, why: "later_grade" });
+  }, 60_000);
 
   it("not with a picked question or a sum with steps that waits in open practice", async () => {
     const { childId } = await child(7);

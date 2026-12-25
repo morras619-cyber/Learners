@@ -126,7 +126,7 @@ export function PickQuestion({
                     f.keys === "whole" ? "numeric" : f.keys === "decimal" ? "decimal" : "text"
                   }
                   autoComplete="off"
-                  maxLength={11}
+                  maxLength={16}
                   value={picked.values[i]}
                   onChange={(e) => set(i, e.target.value)}
                 />

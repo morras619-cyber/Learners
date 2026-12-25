@@ -26,7 +26,7 @@ const wholeOf = (t: string): number | null =>
   /^(\d{1,7}|\d{1,3}( \d{3}){1,2})$/.test(t) ? Number(t.replace(/ /g, "")) : null;
 /** Here a comma or point is always a decimal comma: the form asked for it. */
 function decimalOf(t: string): Decimal | null {
-  const m = /^(\d{1,3}(?: \d{3})*|\d{1,6})(?:[.,](\d{1,4}))?$/.exec(t);
+  const m = /^(\d{1,3}(?: \d{3}){0,2}|\d{1,9})(?:[.,](\d{1,4}))?$/.exec(t);
   if (!m) return null;
   const places = m[2]?.length ?? 0;
   return { units: Number(m[1].replace(/ /g, "") + (m[2] ?? "")), places };
