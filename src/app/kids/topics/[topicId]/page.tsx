@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { hasPracticeQuestions } from "@/practice/session";
 import { topicContent } from "@/diagnosis/checkup";
 import { CheckupPanel } from "../../checkup/CheckupPanel";
@@ -81,7 +82,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   // the other ways to practise as pinned sticky notes.
   if (getConfig().intelligentHome)
     return (
-      <SketchPage>
+      <SketchPage grades={gradeGroup(learner.gradeNumber)}>
         <div lang={htmlLang(learner.language)} className="contents">
           {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
           <div className={sk.top}>

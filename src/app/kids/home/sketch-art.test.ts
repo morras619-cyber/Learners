@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AVATAR_KEYS } from "@/lib/avatars";
 import { ART_MAX_BYTES, hasAlpha } from "@/lib/character-art";
-import { SKETCH_WIDTH } from "./Sketchbook";
+import { SKETCH_WIDTH } from "@/components/sketch/buddy-art";
 
 const DIR = "public/sketch";
 

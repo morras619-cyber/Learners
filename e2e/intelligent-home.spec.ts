@@ -265,10 +265,11 @@ test.describe("switch on", () => {
     await childAtHome(page, "ihomesketch", "4");
     await openSubject(page, /Mathematics/);
     // LE1, LE3: one invitation in this subject, from the shared planner; it opens a topic.
-    await expect(page.getByTestId("subject-invitation").getByRole("link")).toHaveAttribute(
-      "href",
-      /\/kids\/topics\//,
-    );
+    const invitation = page.getByTestId("subject-invitation").getByRole("link");
+    await expect(invitation).toHaveCount(2);
+    await expect(invitation.first()).toHaveAttribute("href", /\/kids\/topics\//);
+    // The equal other choice: the topics just below.
+    await expect(invitation.last()).toHaveAttribute("href", "#topics");
     // Topics are pinned sticky notes, real links, in the same grid as the home page.
     const topics = page.locator('main ul a[href^="/kids/topics/"]');
     // The page streams in: wait for the notes before counting.
@@ -538,6 +539,45 @@ test.describe("switch on", () => {
     await invite.click();
     await expect(page).toHaveURL(/\/kids\/practice\//);
   });
+
+  // LE1.08, LE2.10: Grades 1-3 get a bigger, shorter home; Grade 7 a calmer one.
+  for (const [grade, look] of [
+    ["1", "young"],
+    ["7", "senior"],
+  ])
+    test(`Grade ${grade}: its own look, the same six choices, fits a 320px phone`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await childAtHome(page, `ihomeg${grade}`, grade);
+      const home = page.getByRole("region", { name: "Home" });
+      await expect(home).toHaveAttribute("data-grades", look);
+      await expect(home.locator("ul:has(#destinations) > li")).toHaveCount(6);
+      const fits = async (name: string) => {
+        for (const width of [390, 320]) {
+          await page.setViewportSize({ width, height: 700 });
+          const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+          expect(wide, `${name} ${width}px`).toBeLessThanOrEqual(width);
+        }
+        await check(page, `${name}, Grade ${grade}`);
+      };
+      await fits("home");
+      const button = (await home
+        .locator("[data-board-choices] :is(a, button)")
+        .first()
+        .boundingBox())!;
+      expect(button.height).toBeGreaterThanOrEqual(look === "young" ? 64 : 48);
+      await openSubject(page, /Mathematics/);
+      await expect(page.locator("#topics a:visible").first()).toBeVisible();
+      await fits("subject");
+      const terms = page.locator("#topics details");
+      if (look === "young") {
+        expect(await terms.count()).toBeGreaterThan(1);
+        await expect(page.locator("#topics details[open]")).toHaveCount(1);
+        await terms.last().locator("summary").click();
+        await expect(terms.last().getByRole("link").first()).toBeVisible();
+      } else await expect(terms).toHaveCount(0);
+    });
 
   test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
     page,

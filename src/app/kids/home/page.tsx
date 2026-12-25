@@ -52,6 +52,9 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
+import { invitationLibrary } from "@/i18n/invitations";
+import { gradeGroup } from "@/lib/grade-group";
+import { inviterFor } from "@/lib/inviter";
 import { boardFor, homeInvitation } from "@/learning/planner/home";
 
 export const metadata: Metadata = { title: "Your subjects - Wraggies" };
@@ -75,6 +78,7 @@ type Item = { topicId: string; title: string; subjectName: string; subjectCode: 
 async function invitedBoard(deviceId: string, learner: Learner, h: HomeMessages) {
   const { board, activity } = await homeInvitation(getDb(), deviceId, learner, h, {
     allowDraftContent: getConfig().allowDraftContent,
+    inviter: inviterFor(learner),
   });
   return {
     ...board,
@@ -90,6 +94,12 @@ async function ChildHome() {
   const intelligent = getConfig().intelligentHome;
   const h = homeMessagesFor(learner.language);
   const t = m.kids;
+  // LE1.08: the grade group's own look; its words only where the draft library may be shown.
+  const grades = gradeGroup(learner.gradeNumber);
+  const words =
+    grades !== "middle" && inviterFor(learner)
+      ? invitationLibrary(learner.language).page[grades]
+      : h.sketch;
   // The intelligent homepage shows no XP line (#60 roadmap), so it does not read it.
   const xp = intelligent ? 0 : await totalXp(getDb(), learner.id);
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
@@ -133,6 +143,9 @@ async function ChildHome() {
     : await todaysMission(getDb(), learner, {
         allowDraftContent: getConfig().allowDraftContent,
       });
+  const board: Awaited<ReturnType<typeof invitedBoard>> = missionsAllowed
+    ? await invitedBoard(deviceId, learner, h)
+    : boardFor(null, null, h);
   const showMission = mission !== null && mission.steps.length > 0;
   const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
   // Stage 47: the parent switched on the daily reminder for this phone; the child allows it.
@@ -151,23 +164,24 @@ async function ChildHome() {
           avatar={learner.avatarKey}
           buddyName={buddyName(m, learner.avatarKey)}
           greeting={t.hi(learner.nickname)}
-          ready={h.sketch.ready}
+          grades={grades}
+          ready={words.ready}
           grade={t.grade(learner.gradeNumber)}
-          {...(!missionsAllowed
-            ? boardFor(null, null, h)
-            : await invitedBoard(deviceId, learner, h))}
+          {...board}
           calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
+          calendarDue={due.length > 0}
           warning={showsDraft && m.prototype}
           prototype={h.sketch.prototype}
           homeName={h.sketch.homeName}
           logoAlt={h.sketch.logoAlt}
-          pinned={h.sketch.pinned}
+          pinned={words.pinned}
           le2={destinations(
             h,
             getConfig().pizzaShop,
             childProgressMessagesFor(learner.language).note,
             // Draft help: only where drafts may be shown (the page itself checks the same).
             getConfig().allowDraftContent ? homeworkMessagesFor(learner.language).note : null,
+            board.other,
           )}
           subjects={subjects.map((s) => ({
             code: s.code,
@@ -388,6 +402,7 @@ function destinations(
   pizzaShop: boolean,
   progressNote: string,
   homeworkNote: string | null,
+  other: { short: string; name: string } = h.somethingElse,
 ) {
   const d = h.destinations;
   const n = h.sketch.notes;
@@ -404,7 +419,7 @@ function destinations(
     ],
     // The calendar note shows its own line (Coming up / Don't forget) instead of "".
     notes: [n.learn, n.exams, homeworkNote ?? n.soon, world ? n.world : n.soon, "", progressNote],
-    somethingElse: { label: h.somethingElse.short, name: h.somethingElse.name },
+    somethingElse: { label: other.short, name: other.name },
     notReady: h.notReady,
     close: h.close,
   };

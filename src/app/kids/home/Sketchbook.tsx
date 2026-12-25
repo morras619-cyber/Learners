@@ -14,33 +14,21 @@
  * it"), so the subject list lives behind the Learn & Practise note, and the page should feel
  * alive: notes wiggle when tapped, pin on as the page opens, and the buddy breathes and hops.
  * Every movement is off for children whose device asks for reduced motion.
+ *
+ * LE1.08: one home for every grade, in three presentations (`grades`): Grades 1-3 bigger with
+ * fewer words, Grade 7 calmer. The destinations and the invitation are the same for all.
  */
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
+import { buddyArt } from "@/components/sketch/buddy-art";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
+import type { GradeGroup } from "@/lib/grade-group";
 import css from "./Sketchbook.module.css";
 
-/**
- * The hand-drawn buddies (public/sketch/<animal>-idle.webp, 384px tall, at most 30 KB, see-through;
- * originals by Astra in docs/design/mascot/sketchbook). The width keeps each one's shape.
- */
-export const SKETCH_WIDTH: Record<string, number> = {
-  elephant: 263,
-  fox: 235,
-  giraffe: 180,
-  lion: 245,
-  owl: 255,
-  panda: 239,
-  penguin: 248,
-  rabbit: 202,
-  rhino: 242,
-  zebra: 207,
-};
-const ART_HEIGHT = 384;
-
 export type SketchbookProps = {
+  grades: GradeGroup;
   avatar: string;
   buddyName: string;
   greeting: string;
@@ -50,12 +38,16 @@ export type SketchbookProps = {
   /** The planner's board: heading, line, button and where it goes. */
   title: string;
   mission: string;
+  /** The mascot speaking to the child by nickname: `title` is then its curiosity hook. */
+  invited?: string;
   action: string;
   target: string;
   /** Opens the invited activity itself (#67 gap 11). Absent: the button follows `target`. */
   open?: () => Promise<void>;
   /** The calendar note's small line ("Coming up" or "Don't forget"). */
   calendar: string;
+  /** Something on the calendar is due, so its line is shown to the youngest too. */
+  calendarDue: boolean;
   account: ReactNode;
   warning: string | false;
   /** The short "Prototype" word shown beside the logo. */
@@ -109,8 +101,7 @@ export function Sketchbook(p: SketchbookProps) {
   const subjects = useRef<HTMLDialogElement>(null);
   const [notice, setNotice] = useState(0);
   const [hop, setHop] = useState(0);
-  const key = Object.hasOwn(SKETCH_WIDTH, p.avatar) ? p.avatar : "lion";
-  const buddy = { src: `/sketch/${key}-idle.webp`, width: SKETCH_WIDTH[key] };
+  const buddy = buddyArt(p.avatar);
   // A same-page jump does not move keyboard focus by itself, so move it to the first note: a
   // screen reader then announces a real choice.
   const toDestinations = (href: string) =>
@@ -119,7 +110,12 @@ export function Sketchbook(p: SketchbookProps) {
       : undefined;
 
   return (
-    <section id="dashboard" className={`${sk.paper} ${css.page}`} aria-label={p.homeName}>
+    <section
+      id="dashboard"
+      data-grades={p.grades}
+      className={`${sk.paper} ${css.page}`}
+      aria-label={p.homeName}
+    >
       <header className={css.top}>
         <Image
           className={css.logo}
@@ -152,11 +148,11 @@ export function Sketchbook(p: SketchbookProps) {
               src={buddy.src}
               alt=""
               width={buddy.width}
-              height={ART_HEIGHT}
+              height={buddy.height}
               priority
               unoptimized
             />
-            <figcaption>{p.buddyName}</figcaption>
+            {p.grades !== "senior" && <figcaption>{p.buddyName}</figcaption>}
           </figure>
           <div>
             <h1>{p.greeting}</h1>
@@ -167,8 +163,18 @@ export function Sketchbook(p: SketchbookProps) {
         </div>
 
         <div className={css.invite} data-board>
-          <p className={css.kicker}>{p.title}</p>
-          <p className={css.line}>{p.mission}</p>
+          {p.invited ? (
+            <>
+              <p className={css.says}>{p.invited}</p>
+              <p className={css.line}>{p.title}</p>
+              <p className={css.about}>{p.mission}</p>
+            </>
+          ) : (
+            <>
+              <p className={css.kicker}>{p.title}</p>
+              <p className={css.line}>{p.mission}</p>
+            </>
+          )}
           <div className={css.choices} data-board-choices>
             {p.open ? (
               <form action={p.open}>
@@ -198,7 +204,13 @@ export function Sketchbook(p: SketchbookProps) {
         {p.le2.labels.map((label, i) => {
           const link = p.le2.links[i];
           const isCalendar = link === "/kids/calendar";
-          const small = isCalendar ? p.calendar : p.le2.notes[i];
+          // The youngest get a picture and a name: only a line that changes something stays.
+          const small =
+            p.grades === "young" && link && !(isCalendar && p.calendarDue)
+              ? null
+              : isCalendar
+                ? p.calendar
+                : p.le2.notes[i];
           const common = {
             index: i,
             ...(i === 0 ? { id: "destinations" } : {}),
@@ -210,7 +222,7 @@ export function Sketchbook(p: SketchbookProps) {
                 <path d={ICONS[i]} />
               </svg>
               <strong>{label}</strong>
-              <small aria-hidden="true">{small}</small>
+              {small && <small aria-hidden="true">{small}</small>}
             </>
           );
           return (

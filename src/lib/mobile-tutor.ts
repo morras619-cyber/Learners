@@ -11,11 +11,13 @@
  */
 import { getDb, type Db } from "@/db/client";
 import { homeMessagesFor } from "@/i18n/home";
+import type { Inviter } from "@/i18n/invitations";
 import { boardFor, homeInvitation, subjectStep, type Board } from "@/learning/planner/home";
 import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { missionsOn } from "@/missions/mission";
 import { getConfig } from "@/lib/config";
+import { inviterFor } from "@/lib/inviter";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 
@@ -32,7 +34,10 @@ export async function phoneNext(
   const m = homeMessagesFor(learner.language);
   // The parent's daily-mission setting also governs the invitation (founder decision 5, #38).
   const { board, activity } = (await missionsOn(db, learner.id))
-    ? await homeInvitation(db, deviceId, learner, m, { allowDraftContent })
+    ? await homeInvitation(db, deviceId, learner, m, {
+        allowDraftContent,
+        inviter: inviterFor(learner),
+      })
     : { board: boardFor(null, null, m), activity: null };
   return { next: withoutReason(launchOf(activity)), board };
 }
@@ -55,7 +60,7 @@ export async function phoneSubjectStep(
   db: Db,
   { deviceId, learner }: Session,
   subjectCode: string,
-  opts: { topicIds?: readonly string[]; notYetIds?: readonly string[] } = {},
+  opts: { topicIds?: readonly string[]; notYetIds?: readonly string[]; inviter?: Inviter } = {},
 ): Promise<PhoneStep | null> {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return null;

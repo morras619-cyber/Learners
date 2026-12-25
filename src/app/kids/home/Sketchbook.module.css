@@ -157,6 +157,23 @@
   line-height: 1.25;
 }
 
+/* With the mascot's own words: its greeting, its hook (.line), then what the activity is. */
+.says {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #5b50c8;
+  overflow-wrap: break-word;
+}
+
+.about {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
 .choices {
   display: flex;
   flex-wrap: wrap;
@@ -504,5 +521,65 @@
 
   .account button {
     padding: 8px 10px;
+  }
+}
+
+/*
+ * The grade groups (LE1.08): Grades 1-3 bigger with the buddy leading, Grade 7 calmer. The notes
+ * themselves follow in sketch.module.css. On short landscape screens the compact sizes above win,
+ * so the invitation stays in view.
+ */
+@media not ((max-height: 420px) and (orientation: landscape)) {
+  .page[data-grades="young"] .buddy img {
+    height: clamp(132px, 42vw, 220px);
+  }
+
+  .page[data-grades="young"] .line {
+    font-size: clamp(24px, 7.5vw, 34px);
+  }
+
+  .page[data-grades="young"] .says,
+  .page[data-grades="young"] .about {
+    font-size: 20px;
+  }
+
+  .page[data-grades="young"] .choices a,
+  .page[data-grades="young"] .choices button {
+    min-height: 64px;
+    font-size: 22px;
+  }
+}
+
+.page[data-grades="senior"] .buddy img {
+  height: 96px;
+}
+
+.page[data-grades="senior"] .hello h1 {
+  font-size: clamp(28px, 7vw, 44px);
+}
+
+.page[data-grades="senior"] .hello p {
+  font-size: 16px;
+}
+
+.page[data-grades="senior"] .invite {
+  transform: none;
+}
+
+.page[data-grades="senior"] .invite::before {
+  display: none;
+}
+
+.page[data-grades="senior"] .line {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-grades="senior"] .invite,
+  .page[data-grades="senior"] .hello mark,
+  .page[data-grades="senior"] .buddy img,
+  .page[data-grades="senior"] .go span {
+    animation: none;
   }
 }

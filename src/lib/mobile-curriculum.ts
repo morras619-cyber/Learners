@@ -24,6 +24,7 @@ import { topicContent } from "@/diagnosis/checkup";
 import { classTopicIds } from "@/lib/class-topics";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
+import { inviterFor } from "@/lib/inviter";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { hasPracticeQuestions } from "@/practice/session";
@@ -90,7 +91,9 @@ export async function mobileSubject(
       ? await subjectOffers(db, learner, data.subject.code, { allowDraftContent, ...rests })
       : offers;
   const invitation = deviceId
-    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code)
+    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code, {
+        inviter: inviterFor(learner),
+      })
     : null;
   const stars = await masteryStars(
     db,
