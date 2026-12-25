@@ -15,7 +15,7 @@
     "file": "docs/sources/2023-24_ATP_Mathematics_Grade_7.pdf",
     "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'. Whether the retention covers Senior Phase Mathematics is open (open question 285)."
   },
-  "note": "DRAFT, for founder and teacher review (batch 3, data-driven journey, 25 December 2026). One skill gap from Grade 7 Term 2 'FUNCTIONS AND RELATIONSHIPS' (2023/24 ATP Grade 7, Term 2, p.2: 'Determine input values, output values or rules for patterns and relationships using: flow diagrams, tables, formulae'), with constant-difference number patterns and one-step rules (p.2) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A finds the rule from the equal jumps between outputs; lesson B tests a rule on every column. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Integers (p.2) were considered first, but the app's integer questions are tap questions only, and every check needs a typed one. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "note": "DRAFT, for founder and teacher review (batch 3, data-driven journey, 25 December 2026). One skill gap from Grade 7 Term 2 'FUNCTIONS AND RELATIONSHIPS' (2023/24 ATP Grade 7, Term 2, p.2: 'Determine input values, output values or rules for patterns and relationships using: flow diagrams, tables, formulae'), with constant-difference number patterns and one-step rules (p.2) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A finds the rule from the equal jumps between outputs; lesson B tests a rule on every column. Both show a two-step flow diagram in both orders (× first, + first). The earlier skill's lesson A jumps on from the last number; its lesson B works out each place from the first number; both show a pattern going up and one going down. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Integers (p.2) were considered first, but the app's integer questions are tap questions only, and every check needs a typed one. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
   "skills": [
     {
       "code": "FUN7-RULE",
@@ -24,7 +24,7 @@
       "name": "Finding and using a rule for input and output values",
       "description": "Finds the rule of a table (output = input × 3 + 10), uses it for any input, follows a two-step flow diagram, works out a formula for a given value, and uses a rule for a matchstick pattern.",
       "childName": "Input and output rules",
-      "childNameAf": "Invoer- en uitvoerreëls",
+      "childNameAf": "Inset- en uitsetreëls",
       "objectiveCodes": ["G7-T2-05-01", "G7-T2-05-02", "G7-T2-04-01"],
       "earlier": ["PAT7-STEP"],
       "learnAfter": [],
@@ -78,7 +78,7 @@
       },
       "hint": {
         "en": "How much does the output grow for each step in the input?",
-        "af": "Hoeveel groei die uitvoer vir elke stap in die invoer?"
+        "af": "Invoer is die insetwaarde, uitvoer die uitsetwaarde. Hoeveel groei die uitsetwaarde elke keer?"
       }
     },
     {
@@ -94,7 +94,7 @@
       },
       "hint": {
         "en": "Start with the input. Do the operations in order.",
-        "af": "Begin met die invoer. Doen die bewerkings in volgorde."
+        "af": "Begin met die insetwaarde. Doen die bewerkings in volgorde."
       }
     },
     {
@@ -193,7 +193,7 @@
       },
       "hint": {
         "en": "Do what the arrow says to the input.",
-        "af": "Doen met die invoer wat die pyl sê."
+        "af": "Doen met die insetwaarde wat die pyl sê."
       }
     },
     {
@@ -210,7 +210,7 @@
       },
       "hint": {
         "en": "What is each input multiplied by?",
-        "af": "Waarmee word elke invoer vermenigvuldig?"
+        "af": "Waarmee word elke insetwaarde vermenigvuldig?"
       }
     }
   ],
@@ -219,6 +219,11 @@
     "22 − 12",
     "20 × 3",
     "60 + 10",
+    "3 × 4 + 10",
+    "4 × 5",
+    "20 + 3",
+    "4 + 3",
+    "7 × 5",
     "1 + 16",
     "2 + 16",
     "1 × 2",
@@ -227,12 +232,32 @@
     "3 × 2 + 15",
     "20 × 2",
     "40 + 15",
+    "2 × 3 + 15",
+    "8 + 2",
+    "10 × 6",
+    "8 × 6",
+    "48 + 2",
     "11 − 7",
     "15 − 11",
     "19 + 4",
-    "2 × 6",
+    "22 − 6",
+    "5 + 8",
+    "5 + 1 × 7",
+    "5 + 2 × 7",
+    "5 + 3 × 7",
+    "5 + 4 × 7",
+    "90 − 3 × 8",
+    "90 − 4 × 8",
     "3 × 6",
-    "5 × 6"
+    "4 × 6"
+  ],
+  "lessonQuestions": [
+    ["x = 4", "3x + 10"],
+    ["x = 3", "2x + 15"],
+    ["7, 11, 15, 19"],
+    ["40, 34, 28, 22"],
+    ["5, 12, 19, 26"],
+    ["90, 82, 74, 66"]
   ],
   "lessons": [
     {
@@ -243,7 +268,7 @@
       "screens": [
         {
           "en": "A rule turns each input into an output. Inputs 1, 2, 3 and 4 give outputs 13, 16, 19 and 22.",
-          "af": "'n Reël verander elke invoer in 'n uitvoer. Invoere 1, 2, 3 en 4 gee uitvoere 13, 16, 19 en 22.",
+          "af": "'n Reël verander elke insetwaarde in 'n uitsetwaarde. Insetwaardes 1, 2, 3 en 4 gee uitsetwaardes 13, 16, 19 en 22.",
           "picture": {
             "kind": "numberLine",
             "numbers": [13, 16, 19, 22],
@@ -253,7 +278,7 @@
         },
         {
           "en": "When the input grows by 1, the output always jumps by 3. So the rule multiplies the input by 3.",
-          "af": "Wanneer die invoer met 1 groei, spring die uitvoer altyd met 3. Dus vermenigvuldig die reël die invoer met 3.",
+          "af": "Wanneer die insetwaarde met 1 groei, spring die uitsetwaarde altyd met 3. Dus vermenigvuldig die reël die insetwaarde met 3.",
           "picture": {
             "kind": "numberLine",
             "numbers": [13, 16, 19, 22],
@@ -263,7 +288,7 @@
         },
         {
           "en": "Why multiply? For input 4 there are 4 jumps of 3, and 4 × 3 = 12.",
-          "af": "Hoekom vermenigvuldig? Vir invoer 4 is daar 4 spronge van 3, en 4 × 3 = 12.",
+          "af": "Hoekom vermenigvuldig? Vir insetwaarde 4 is daar 4 spronge van 3, en 4 × 3 = 12.",
           "picture": {
             "kind": "numberLine",
             "numbers": [0, 3, 6, 9, 12],
@@ -273,7 +298,7 @@
         },
         {
           "en": "But the output for 4 is 22. That is more: 22 − 12 = 10. So the rule also adds 10.",
-          "af": "Maar die uitvoer vir 4 is 22. Dit is meer: 22 − 12 = 10. Dus tel die reël ook 10 by.",
+          "af": "Maar die uitsetwaarde vir 4 is 22. Dit is meer: 22 − 12 = 10. Dus tel die reël ook 10 by.",
           "picture": {
             "kind": "numberLine",
             "numbers": [10, 13, 16, 19, 22],
@@ -283,7 +308,7 @@
         },
         {
           "en": "The rule is: input × 3, then + 10. Start on 10, make 4 jumps, and you reach 22.",
-          "af": "Die reël is: invoer × 3, dan + 10. Begin by 10, maak 4 spronge, en jy kom by 22.",
+          "af": "Die reël is: insetwaarde × 3, dan + 10. Begin by 10, maak 4 spronge, en jy kom by 22.",
           "picture": {
             "kind": "numberLine",
             "numbers": [10, 13, 16, 19, 22],
@@ -293,11 +318,49 @@
         },
         {
           "en": "The rule saves counting. For input 20: 20 × 3 = 60. Then 60 + 10 = 70.",
-          "af": "Die reël spaar telwerk. Vir invoer 20: 20 × 3 = 60. Dan 60 + 10 = 70."
+          "af": "Die reël spaar telwerk. Vir insetwaarde 20: 20 × 3 = 60. Dan 60 + 10 = 70."
         },
         {
-          "en": "As a formula: y = 3x + 10. Here 3x means 3 times x, x is the input and y is the output.",
-          "af": "As 'n formule: y = 3x + 10. Hier beteken 3x 3 maal x, x is die invoer en y is die uitvoer."
+          "en": "As a formula: y = 3x + 10. Here x is the input, y is the output, and 3x means 3 times x.",
+          "af": "As 'n formule: y = 3x + 10. Hier is x die insetwaarde, y die uitsetwaarde, en 3x beteken 3 maal x."
+        },
+        {
+          "en": "Put 4 in the place of x. Multiply first, then add: 3 × 4 + 10 = 22.",
+          "af": "Sit 4 in die plek van x. Vermenigvuldig eers, tel dan by: 3 × 4 + 10 = 22.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [10, 13, 16, 19, 22],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "A flow diagram shows the steps with arrows: 4, then × 5, then + 3. First 4 jumps of 5: 4 × 5 = 20.",
+          "af": "'n Vloeidiagram wys die stappe met pyle: 4, dan × 5, dan + 3. Eers 4 spronge van 5: 4 × 5 = 20.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10, 15, 20],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "The next arrow says + 3. Go on from 20: 20 + 3 = 23.",
+          "af": "Die volgende pyl sê + 3. Gaan aan van 20 af: 20 + 3 = 23.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 23],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "What if + 3 is the first arrow? Then add first: 4 + 3 = 7. Now × 5: 7 × 5 = 35.",
+          "af": "Sê nou + 3 is die eerste pyl? Tel dan eers by: 4 + 3 = 7. Nou × 5: 7 × 5 = 35."
+        },
+        {
+          "en": "23 and 35 are not the same. In a flow diagram, always follow the arrows in order.",
+          "af": "23 en 35 is nie dieselfde nie. Volg altyd die pyle van 'n vloeidiagram in volgorde."
         }
       ]
     },
@@ -309,11 +372,11 @@
       "screens": [
         {
           "en": "Another way: suggest a rule and test it. Inputs 1, 2 and 3 give outputs 17, 19 and 21.",
-          "af": "Nog 'n manier: stel 'n reël voor en toets dit. Invoere 1, 2 en 3 gee uitvoere 17, 19 en 21."
+          "af": "Nog 'n manier: stel 'n reël voor en toets dit. Insetwaardes 1, 2 en 3 gee uitsetwaardes 17, 19 en 21."
         },
         {
           "en": "Suggest “add 16”. 1 + 16 = 17 is right. But 2 + 16 = 18. The output is 19.",
-          "af": "Stel “tel 16 by” voor. 1 + 16 = 17 is reg. Maar 2 + 16 = 18. Die uitvoer is 19.",
+          "af": "Stel “tel 16 by” voor. 1 + 16 = 17 is reg. Maar 2 + 16 = 18. Die uitsetwaarde is 19.",
           "picture": {
             "kind": "table",
             "top": "Calculation",
@@ -339,7 +402,7 @@
         },
         {
           "en": "The outputs grow by 2 each time, so try × 2 first. 1 × 2 = 2. Then 2 + 15 = 17.",
-          "af": "Die uitvoere groei elke keer met 2, dus probeer eers × 2. 1 × 2 = 2. Dan 2 + 15 = 17.",
+          "af": "Die uitsetwaardes groei elke keer met 2, dus probeer eers × 2. 1 × 2 = 2. Dan 2 + 15 = 17.",
           "picture": {
             "kind": "table",
             "top": "Calculation",
@@ -383,7 +446,7 @@
         },
         {
           "en": "Now use the rule for input 20. Multiply first: 20 × 2 = 40. Then add: 40 + 15 = 55.",
-          "af": "Gebruik nou die reël vir invoer 20. Vermenigvuldig eers: 20 × 2 = 40. Tel dan by: 40 + 15 = 55.",
+          "af": "Gebruik nou die reël vir insetwaarde 20. Vermenigvuldig eers: 20 × 2 = 40. Tel dan by: 40 + 15 = 55.",
           "picture": {
             "kind": "table",
             "top": "Calculation",
@@ -404,8 +467,68 @@
           }
         },
         {
-          "en": "The same rule as a formula is y = 2x + 15. Put the input in the place of x.",
-          "af": "Dieselfde reël as 'n formule is y = 2x + 15. Sit die invoer in die plek van x."
+          "en": "The same rule as a formula is y = 2x + 15. Put 3 in the place of x: 2 × 3 + 15 = 21.",
+          "af": "Dieselfde reël as 'n formule is y = 2x + 15. Sit 3 in die plek van x: 2 × 3 + 15 = 21.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["2 × 3 + 15", "21"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["2 × 3 + 15", "21"]]
+          }
+        },
+        {
+          "en": "A flow diagram works step by step too. Take 8, then + 2, then × 6. Write one column for each arrow.",
+          "af": "'n Vloeidiagram werk ook stap vir stap. Neem 8, dan + 2, dan × 6. Skryf een kolom vir elke pyl."
+        },
+        {
+          "en": "The first arrow says + 2: 8 + 2 = 10. The second arrow uses that answer: 10 × 6 = 60.",
+          "af": "Die eerste pyl sê + 2: 8 + 2 = 10. Die tweede pyl gebruik daardie antwoord: 10 × 6 = 60.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["8 + 2", "10"],
+              ["10 × 6", "60"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["8 + 2", "10"],
+              ["10 × 6", "60"]
+            ]
+          }
+        },
+        {
+          "en": "Change the order and the answer changes: 8 × 6 = 48. Then 48 + 2 = 50. So follow the arrows.",
+          "af": "Verander die volgorde en die antwoord verander: 8 × 6 = 48. Dan 48 + 2 = 50. Volg dus die pyle.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["8 × 6", "48"],
+              ["48 + 2", "50"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["8 × 6", "48"],
+              ["48 + 2", "50"]
+            ]
+          }
         }
       ]
     },
@@ -413,7 +536,7 @@
       "skill": "PAT7-STEP",
       "explanation": 1,
       "representation": "equal jumps on a number line",
-      "strategy": "look at the difference between neighbours and make the same jump again",
+      "strategy": "look at the difference between neighbours and make the same jump again from the last number",
       "screens": [
         {
           "en": "What comes next: 7, 11, 15, 19? Look at how you get from one number to the next.",
@@ -446,60 +569,165 @@
           }
         },
         {
-          "en": "A pattern can also go down. If the numbers get smaller, subtract the same number each time.",
-          "af": "'n Patroon kan ook afgaan. As die getalle kleiner word, trek elke keer dieselfde getal af."
+          "en": "A pattern can also go down: 40, 34, 28, 22. The numbers get smaller, so we jump back. 40 − 34 = 6, so the difference is 6.",
+          "af": "'n Patroon kan ook afgaan: 40, 34, 28, 22. Die getalle word kleiner, dus spring ons terug. 40 − 34 = 6, dus is die verskil 6.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 34, 28, 22, null],
+            "step": 6,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Make the same jump back from the last number: 22 − 6 = 16.",
+          "af": "Maak dieselfde sprong terug van die laaste getal af: 22 − 6 = 16.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [22, 16],
+            "step": 6,
+            "forwards": false
+          }
+        },
+        {
+          "en": "A flow diagram with one arrow is one jump. Take 5, then + 8: 5 + 8 = 13.",
+          "af": "'n Vloeidiagram met een pyl is een sprong. Neem 5, dan + 8: 5 + 8 = 13.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [5, 13],
+            "step": 8,
+            "forwards": true
+          }
         }
       ]
     },
     {
       "skill": "PAT7-STEP",
       "explanation": 2,
-      "representation": "equal rows of dots, one row for each input",
-      "strategy": "match each input with that many equal rows, so the rule is one multiplication",
+      "representation": "a table that works out each place from the first number",
+      "strategy": "start from the first number every time: count the jumps to the place you want, and multiply by the size of the jump",
       "screens": [
         {
-          "en": "Another way: build it with rows. The rule × 6 gives one row of six for each input.",
-          "af": "Nog 'n manier: bou dit met rye. Die reël × 6 gee een ry van ses vir elke invoer.",
+          "en": "Another way: always start from the first number. In 5, 12, 19, 26 each jump is 7.",
+          "af": "Nog 'n manier: begin altyd by die eerste getal. In 5, 12, 19, 26 is elke sprong 7."
+        },
+        {
+          "en": "The 2nd number is 1 jump from the first: 5 + 1 × 7 = 12. The 3rd is 2 jumps away: 5 + 2 × 7 = 19.",
+          "af": "Die 2de getal is 1 sprong van die eerste af: 5 + 1 × 7 = 12. Die 3de is 2 spronge ver: 5 + 2 × 7 = 19.",
           "picture": {
-            "kind": "dots",
-            "rows": 1,
-            "cols": 6
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["5 + 1 × 7", "12"],
+              ["5 + 2 × 7", "19"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["5 + 1 × 7", "12"],
+              ["5 + 2 × 7", "19"]
+            ]
           }
         },
         {
-          "en": "Input 2 gives 2 rows: 2 × 6 = 12.",
-          "af": "Invoer 2 gee 2 rye: 2 × 6 = 12.",
+          "en": "Why multiply? All the jumps are the same size. Test it on the 4th number: 5 + 3 × 7 = 26.",
+          "af": "Hoekom vermenigvuldig? Al die spronge is ewe groot. Toets dit op die 4de getal: 5 + 3 × 7 = 26.",
           "picture": {
-            "kind": "dots",
-            "rows": 2,
-            "cols": 6
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["5 + 3 × 7", "26"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["5 + 3 × 7", "26"]]
           }
         },
         {
-          "en": "Input 3 gives 3 rows: 3 × 6 = 18.",
-          "af": "Invoer 3 gee 3 rye: 3 × 6 = 18.",
+          "en": "The 5th number is 4 jumps from the first: 5 + 4 × 7 = 33.",
+          "af": "Die 5de getal is 4 spronge van die eerste af: 5 + 4 × 7 = 33.",
           "picture": {
-            "kind": "dots",
-            "rows": 3,
-            "cols": 6
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["5 + 4 × 7", "33"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["5 + 4 × 7", "33"]]
           }
         },
         {
-          "en": "Each new input adds one row of six. That is why the pattern 6, 12, 18 grows by the same number.",
-          "af": "Elke nuwe invoer voeg een ry van ses by. Dit is hoekom die patroon 6, 12, 18 met dieselfde getal groei.",
+          "en": "Going down works too. In 90, 82, 74, 66 each jump is 8 back, so subtract the jumps from 90.",
+          "af": "Dit werk ook as 'n patroon afgaan. In 90, 82, 74, 66 is elke sprong 8 terug, dus trek die spronge van 90 af."
+        },
+        {
+          "en": "Test the 4th number: 90 − 3 × 8 = 66. Now the 5th number: 90 − 4 × 8 = 58.",
+          "af": "Toets die 4de getal: 90 − 3 × 8 = 66. Nou die 5de getal: 90 − 4 × 8 = 58.",
           "picture": {
-            "kind": "dots",
-            "rows": 3,
-            "cols": 6
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["90 − 3 × 8", "66"],
+              ["90 − 4 × 8", "58"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["90 − 3 × 8", "66"],
+              ["90 − 4 × 8", "58"]
+            ]
           }
         },
         {
-          "en": "With the rule you can skip ahead. Input 5 gives 5 rows: 5 × 6 = 30.",
-          "af": "Met die reël kan jy vooruit spring. Invoer 5 gee 5 rye: 5 × 6 = 30.",
+          "en": "Some tables only multiply. Inputs 1, 2 and 3 give 6, 12 and 18. The rule is × 6: 3 × 6 = 18.",
+          "af": "Party tabelle vermenigvuldig net. Insetwaardes 1, 2 en 3 gee 6, 12 en 18. Die reël is × 6: 3 × 6 = 18.",
           "picture": {
-            "kind": "dots",
-            "rows": 5,
-            "cols": 6
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["1 × 6", "6"],
+              ["2 × 6", "12"],
+              ["3 × 6", "18"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["1 × 6", "6"],
+              ["2 × 6", "12"],
+              ["3 × 6", "18"]
+            ]
+          }
+        },
+        {
+          "en": "Use the same rule for input 4: 4 × 6 = 24.",
+          "af": "Gebruik dieselfde reël vir insetwaarde 4: 4 × 6 = 24.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["4 × 6", "24"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["4 × 6", "24"]]
           }
         }
       ]
@@ -511,9 +739,10 @@
     "The app's dot squares (1, 4, 9, 16) are left out because the lessons teach only rules of the kind × then +. Flow diagrams with − are left out too, because the answer can then be a number already printed in the diagram. Is the journey still wide enough for Term 2?",
     "The first table question asks for input 5 straight after inputs 1 to 4, so a child can add the difference once more without finding the whole rule; the later table question asks for input 10, 12, 15 or 20, where the rule is needed. Is the first one still useful as practice?",
     "Finding an INPUT from an output (the page says 'input values' too) is not asked: the app's flow and table questions only ask for outputs. Should a question kind be made for it?",
-    "Formulae: y = 3x + 10 is shown on one screen in each lesson and asked in the later checks as 'If x = 4, what is 3x + 7?'. Enough teaching for that question?",
+    "Formulae: one formula is explained and worked out in each lesson and asked in the later checks as 'If x = 5, what is 3x + 7?'. Enough teaching for that question?",
     "Integers (p.2, adding and subtracting) would have been the first choice for Grade 7 Term 2. The app's integer questions are tap questions only, and a journey needs a typed question that can hold a minus sign. Should that be built next?",
     "The 2023/24 Grade 7 ATP is cited; whether it applies in 2026 for Senior Phase Mathematics is open question 285.",
-    "First-language reviewer to confirm all Afrikaans (KABV: 'invoer', 'uitvoer', 'reël', 'formule', 'vloeidiagram'; 'stap' for stage, as the app's pattern questions say)."
+    "Lesson A of the main skill has 12 screens, because it also teaches the flow diagram and the formula the questions ask for. Better as two short lessons?",
+    "First-language reviewer to confirm all Afrikaans. 'Insetwaarde' and 'uitsetwaarde' are the words of the KABV Wiskunde for Grades 4-6 (docs/sources, PDF p.24 on). No Grade 7 KABV Mathematics is in docs/sources, so the Grade 7 words could not be checked against their own document. The app's question tables still say 'Invoer' and 'Uitvoer' (words in a frozen file); one hint links the two."
   ]
 }

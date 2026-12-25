@@ -47,7 +47,7 @@ export const SKILL_NAMES_AF: Readonly<Record<string, string>> = {
   "DIV4-FACTS": "Deelfeite uit die maaltafels",
   "FRA5-OFNUM": "Breuke van heelgetalle",
   "DIV5-SHARE": "Deling om een gelyke deel te kry",
-  "FUN7-RULE": "Reëls vir invoer- en uitvoerwaardes",
+  "FUN7-RULE": "Reëls vir inset- en uitsetwaardes",
   "PAT7-STEP": "Getalpatrone met 'n konstante verskil en eenstapreëls",
 };
 

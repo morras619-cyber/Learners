@@ -40,7 +40,7 @@ import { seededRng } from "@/practice/numbers";
 import { leakOf } from "@/practice/picture-leaks";
 import { checkTemplateParams, generateQuestion, isTemplateKey } from "@/practice/templates";
 import { QUESTIONS_NEEDED } from "@/learning/packs/grade6-fractions";
-import { mentions } from "./forms";
+import { isLessonQuestion, mentions } from "./forms";
 import type { Journey } from "./load";
 
 /** The documented ceiling for Grades 1-3 (grade-range-guards.test.ts, KABV and 2023/24 ATP). */
@@ -274,6 +274,8 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
         const leak = f.template ? leakOf(f.template, q as never) : answerInPicture(q);
         if (leak)
           leaks.add(`form ${form}: the picture shows the answer before answering (${leak})`);
+        if (f.template && isLessonQuestion(q.prompt, file.lessonQuestions ?? []))
+          p.push(`form ${f.id}: asks a question a lesson answers: ${q.prompt}`);
         if (f.template && lang === "en")
           for (const e of file.lessonExamples)
             if (mentions(`${q.prompt} | ${q.workedStep}`, e))

@@ -107,7 +107,8 @@
       "hint": {
         "en": "Multiplying and dividing undo each other. Which fact fits these numbers?",
         "af": "Vermenigvuldiging en deling maak mekaar ongedaan. Watter feit pas by hierdie getalle?"
-      }
+      },
+      "only": "two-digit-dividend"
     },
     {
       "id": "j-g4d-story",
@@ -202,7 +203,8 @@
       "hint": {
         "en": "Use a multiplication fact with the same numbers.",
         "af": "Gebruik 'n vermenigvuldigingsfeit met dieselfde getalle."
-      }
+      },
+      "only": "two-or-more-groups"
     },
     {
       "id": "j-g4d-mult1by1",

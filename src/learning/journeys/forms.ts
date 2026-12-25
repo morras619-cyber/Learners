@@ -17,20 +17,28 @@
  *     src/practice/picture-leaks.test.ts); the journey tests keep checking every journey kind;
  *   - no "1 oranges" or "There are 1." (review B2): stories and counting pictures with a 1
  *     are drawn again (the frozen catalogues have no singular; proposal in the report);
- *   - the file's content options (schema.ts: picture, only, worked) are applied here.
+ *   - the file's content options (schema.ts: picture, only, worked, story) are applied here.
  *
  * Generator forms (D1-D3) are not here: they are code generators the registry already knows.
  */
 import { z } from "zod";
 import type { DxQuestion, Misconception } from "@/diagnosis/generators";
 import { messagesFor, type Messages } from "@/i18n";
-import { formatNumber as f, type Rng } from "@/practice/numbers";
+import { formatNumber as f, pick, type Rng } from "@/practice/numbers";
 import { generateQuestion, isTemplateKey, TEMPLATES } from "@/practice/templates";
 import { RAW_JOURNEYS } from "./files";
 
 type Options = {
   picture?: "plain" | "none";
-  only?: "crosses-ten" | "two-digit-factors" | "change";
+  only?:
+    | "crosses-ten"
+    | "two-digit-factors"
+    | "change"
+    | "non-unit"
+    | "two-digit-dividend"
+    | "two-or-more-groups"
+    | "past-99";
+  story?: { en: string; af: string }[];
   worked?: "break-second" | "steps" | "percent-change" | "inverse" | "percent-of";
 };
 type RawForm = Options & {
@@ -39,7 +47,7 @@ type RawForm = Options & {
   params?: Record<string, unknown>;
   hint?: { en: string; af: string };
 };
-type RawJourney = { forms: RawForm[]; lessonExamples?: string[] };
+type RawJourney = { forms: RawForm[]; lessonExamples?: string[]; lessonQuestions?: string[][] };
 
 /**
  * Whether a text works through a calculation ("3 + 2"), not as part of a longer one: never
@@ -53,6 +61,14 @@ export function mentions(text: string, example: string): boolean {
   // The app writes thousands with a no-break space (formatNumber): compare as plain spaces.
   return new RegExp(`${before}${e}${after}`).test(text.replace(/\u00a0/g, " "));
 }
+
+/** Whether a question is one the lessons answer: every part is in it ("x = 4", "3x + 10"). */
+export const isLessonQuestion = (prompt: string, questions: readonly (readonly string[])[]) =>
+  questions.some((parts) =>
+    parts.every((p) =>
+      new RegExp(`(?<!\\d)${p.replace(/[+]/g, "\\+")}(?!\\d)`).test(prompt.replace(/\u00a0/g, " ")),
+    ),
+  );
 
 /** How often a question is drawn again before giving up (a lesson example every time). */
 const REDRAWS = 200;
@@ -86,6 +102,19 @@ function wanted(template: string, q: Generated, only: Options["only"]): boolean 
     const step = numbersIn(q.workedStep);
     return numbersIn(q.prompt)[0] === step[1];
   }
+  if (only === "non-unit") {
+    // "60 ÷ 4 = 15, and 15 × 3 = 45.": the last factor is the numerator.
+    const c = /× (\d+) = /.exec(q.workedStep);
+    return !!c && Number(c[1]) >= 2;
+  }
+  if (only === "two-digit-dividend") {
+    const c = /^(\d+) ÷ \d+ = □$/.exec(q.prompt);
+    return !!c && Number(c[1]) >= 10 && Number(q.answer) >= 2;
+  }
+  if (only === "two-or-more-groups")
+    return !/^1 ×/.test(q.prompt) && !(q.prompt.includes("÷") && q.answer === 1);
+  if (only === "past-99")
+    return Math.max(...numbersIn(`${q.prompt} ${q.workedStep}`), Number(q.answer)) > 99;
   if (only === "two-digit-factors") {
     const c = /(\d+) × (\d+) = /.exec(q.workedStep.replace(/(\d)[ \u00a0](?=\d{3})/g, "$1"));
     return !!c && Number(c[1]) >= 10 && Number(c[2]) >= 10;
@@ -193,6 +222,13 @@ function stepsOf(q: Generated): string | null {
   return facts.steps.map((t) => (t.show ? `${t.say} ${t.show}` : t.say)).join(" ");
 }
 
+/** "What is 3/4 of 20?" as a story of the file: only {f} and {n} are filled in. */
+function told(prompt: string, story: { en: string; af: string }, af: boolean): string {
+  const c = /^(?:What|Wat) is (.+) (?:of|van) (\d[\d \u00a0]*)\?$/.exec(prompt);
+  if (!c) throw new Error(`not a fraction of a number: ${prompt}`);
+  return (af ? story.af : story.en).replace("{f}", c[1]).replace("{n}", c[2]);
+}
+
 export function templateQuestion(
   form: Options & {
     id: string;
@@ -203,6 +239,7 @@ export function templateQuestion(
   examples: readonly string[],
   rng: Rng,
   m: Messages,
+  lessonQuestions: readonly (readonly string[])[] = [],
 ): DxQuestion {
   if (!isTemplateKey(form.template))
     throw new Error(`${form.id}: unknown template ${form.template}`);
@@ -226,12 +263,13 @@ export function templateQuestion(
     const visual = pictureOf(q.visual, form.picture);
     const shown = `${q.prompt} | ${workedStep}`;
     if (examples.some((e) => mentions(shown, e))) continue;
+    if (isLessonQuestion(q.prompt, lessonQuestions)) continue;
     if (q.type === "numeric") {
       if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 9_999_999)
         throw new Error(`${form.id}: a typed answer must be a whole number (${q.answer})`);
       return {
         type: "numeric",
-        prompt: q.prompt,
+        prompt: form.story ? told(q.prompt, pick(rng, form.story), af) : q.prompt,
         answer: String(q.answer),
         wrong: {},
         hint,
@@ -276,6 +314,7 @@ export const JOURNEY_GENERATORS: Readonly<Record<string, JourneyGenerator>> = Ob
           picture: f.picture,
           only: f.only,
           worked: f.worked,
+          story: f.story,
         };
         const g: JourneyGenerator = {
           type: isTemplateKey(form.template) ? TEMPLATES[form.template].type : "numeric",
@@ -283,7 +322,8 @@ export const JOURNEY_GENERATORS: Readonly<Record<string, JourneyGenerator>> = Ob
           // The settings are fixed in the file: the check-up row carries none.
           params: z.object({}).strict(),
           reveals: NONE,
-          generate: (_p, rng, m) => templateQuestion(form, j.lessonExamples ?? [], rng, m),
+          generate: (_p, rng, m) =>
+            templateQuestion(form, j.lessonExamples ?? [], rng, m, j.lessonQuestions ?? []),
         };
         return [f.id, g] as const;
       }),

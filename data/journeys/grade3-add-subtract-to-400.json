@@ -84,7 +84,8 @@
         "en": "Add hundreds, then tens, then ones.",
         "af": "Tel honderde op, dan tiene, dan ene."
       },
-      "picture": "none"
+      "picture": "none",
+      "only": "past-99"
     },
     {
       "id": "j-g3b-sub",
@@ -101,7 +102,8 @@
         "af": "Trek een deel op 'n slag af."
       },
       "picture": "none",
-      "worked": "inverse"
+      "worked": "inverse",
+      "only": "past-99"
     },
     {
       "id": "j-g3b-story",
@@ -116,7 +118,8 @@
       "hint": {
         "en": "Do you put together or take away?",
         "af": "Sit jy dit bymekaar of neem jy weg?"
-      }
+      },
+      "only": "past-99"
     },
     {
       "id": "j-g3b-box",
@@ -133,7 +136,8 @@
         "en": "Is the box the whole, or a part?",
         "af": "Is die blokkie die hele getal, of 'n deel?"
       },
-      "worked": "inverse"
+      "worked": "inverse",
+      "only": "past-99"
     },
     {
       "id": "j-g3b-story-money",
@@ -150,7 +154,8 @@
       "hint": {
         "en": "Is there more money now, or less?",
         "af": "Is daar nou meer geld, of minder?"
-      }
+      },
+      "only": "past-99"
     },
     {
       "id": "j-g3b-change",
@@ -160,7 +165,7 @@
       "use": "recheck",
       "template": "money",
       "params": {
-        "max": 200,
+        "max": 198,
         "change": true
       },
       "hint": {
@@ -771,7 +776,7 @@
     "Lesson B shows the jumps in a table, because the app's lesson number line stops at 100. Is a table concrete enough for Grade 3, or should this wait for a number line to 400?",
     "Lesson A shows parts in a place-value chart, not hundreds bundles: the lesson stick picture stops at 5 tens. The earlier skill's lesson does use sticks. Enough 'concrete first' for this step?",
     "Lesson A has 12 short screens (one sum to add, one to take away). Better as two lessons?",
-    "The questions are drawn at random (adding: two numbers of 20 to 200), so some are easy and some cross a ten and a hundred. Should every question cross a ten?",
+    "The questions are drawn at random (adding: two numbers of 20 to 200), so some are easy and some cross a ten and a hundred; a question with every number 99 or less is drawn again, because that is the earlier skill. Should every question cross a ten?",
     "The transfer question (two prices, then change) has two steps. Fair after this journey?",
     "Division to 50 (p.5) is a big Grade 3 need, but nearly all its answers are 1 to 12, and a guesser then sometimes gets 3 of 4 right. Which kind of question should show division understanding in Grade 3 (a tapped picture of equal groups, for example)?",
     "First-language reviewer to confirm all Afrikaans ('gaping', 'ronde getal', 'spring ... terug', 'neem weg')."
