@@ -60,7 +60,12 @@ export const homeAf: HomeMessages = {
     logoAlt: "Wraggies: Nou verstaan ek!",
     ready: "Vandag se bladsy is gereed.",
     pinned: "Vasgespeld op my bladsy",
-    notes: { learn: "Elke vak", world: "Speel en leer", soon: "Kom binnekort" },
+    notes: {
+      learn: "Elke vak",
+      exams: "Maak gereed vir toetse",
+      world: "Speel en leer",
+      soon: "Kom binnekort",
+    },
   },
   withHelpNow: "Jy het hulp met hierdie een gekry",
 };

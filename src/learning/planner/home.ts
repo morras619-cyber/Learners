@@ -12,9 +12,10 @@ import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
 import type { HomeMessages } from "@/i18n/home-en";
+import { missionsOn } from "@/missions/mission";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
-import type { Situation } from "./types";
+import { isHoliday, type Situation } from "./types";
 import { childView, type ChildView } from "./view";
 
 /** What the wooden board shows. */
@@ -65,6 +66,60 @@ export function boardFor(
 
 type Child = Parameters<typeof learnerOptions>[0] & { id: string };
 
+/** The parent who set up the child's phone or browser, or null (defence in depth). */
+async function parentOf(db: Db, deviceId: string) {
+  const device = await db.familyDevice.findFirst({
+    where: { id: deviceId, revokedAt: null },
+    select: { userId: true },
+  });
+  return device?.userId ?? null;
+}
+
+/**
+ * The planner's invitation inside one subject (LE1, LE4: after a practice test, and on the
+ * subject's own page): the same Brain, holds and rules as the board, limited to the subject the
+ * child chose. After a test (`topicIds`), an eligible step on a topic of that test comes before
+ * the subject's first one. The marks are never read here: the step is an offer, not a verdict.
+ * Null when there is nothing to offer, the parent switched suggestions off, it is a school
+ * holiday, or anything fails: the page then simply leaves it out.
+ */
+export async function subjectInvitation(
+  db: Db,
+  deviceId: string,
+  child: Child,
+  subjectCode: string,
+  m: HomeMessages,
+  opts: FactsOpts & { topicIds?: readonly string[] },
+): Promise<Board | null> {
+  try {
+    const [parentId, allowed] = await Promise.all([
+      parentOf(db, deviceId),
+      missionsOn(db, child.id),
+    ]);
+    if (!parentId || !allowed) return null;
+    const facts = await plannerFacts(db, parentId, child.id, opts);
+    if (isHoliday(facts.dayKind)) return null;
+    const view = childView(plan(facts, "subject", subjectCode));
+    const steps = view.invitation ? [view.invitation, ...view.choices] : [];
+    const step = steps.find((s) => opts.topicIds?.includes(s.topicId)) ?? steps[0];
+    if (!step) return null;
+    const topic = await topicForLearner(
+      db,
+      step.topicId,
+      learnerOptions(child, opts.allowDraftContent),
+    );
+    if (!topic) return null;
+    return boardFor(
+      { ...view, invitation: step },
+      { title: topic.title, subjectName: topic.subject.name },
+      m,
+    );
+  } catch (error) {
+    console.error("subject invitation: left out", error);
+    return null;
+  }
+}
+
 /**
  * The board for a signed-in child. The parent is the one who set up the child's phone or
  * browser; the planner checks the guardian link again (getChild), so another family's child
@@ -79,12 +134,9 @@ export async function homeBoard(
 ): Promise<Board> {
   try {
     // Defence in depth: requireChild already turns away an unlinked phone.
-    const device = await db.familyDevice.findFirst({
-      where: { id: deviceId, revokedAt: null },
-      select: { userId: true },
-    });
-    if (!device) return boardFor(null, null, m);
-    const view = childView(plan(await plannerFacts(db, device.userId, child.id, opts), "home"));
+    const parentId = await parentOf(db, deviceId);
+    if (!parentId) return boardFor(null, null, m);
+    const view = childView(plan(await plannerFacts(db, parentId, child.id, opts), "home"));
     const id = view.invitation?.topicId;
     const topic = id
       ? await topicForLearner(db, id, learnerOptions(child, opts.allowDraftContent))

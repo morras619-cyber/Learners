@@ -21,11 +21,15 @@ import sk from "@/components/sketch/sketch.module.css";
 import { getDb } from "@/db/client";
 import { testResult, testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
+import { examCentreMessagesFor } from "@/i18n/exam-centre";
+import { homeMessagesFor } from "@/i18n/home";
+import { subjectInvitation } from "@/learning/planner/home";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
+import { anotherChosenTestAction } from "../../exams/actions";
 import { startTestAction } from "../actions";
 import { GentleClock } from "./GentleClock";
 import { TestQuestion } from "./TestQuestion";
@@ -133,7 +137,7 @@ function Review({ r, m }: { r: Result; m: Messages }) {
 }
 
 async function Test({ params }: { params: Promise<{ testId: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const { testId } = await params;
   const db = getDb();
   // Only this child's own tests; anything else is "not found".
@@ -151,6 +155,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   // no hints and nothing that changes with the answer. Looks only: the questions, the gentle
   // clock, what is sent and how it is marked are the same.
   const sketch = getConfig().intelligentHome;
+  // A test chosen in the Exam Centre goes back there; every other test to the calendar.
+  const centre = sketch && !view.onCalendar;
+  const backHref = centre ? "/kids/exams" : "/kids/calendar";
   const Fin = sketch ? SketchFinish : FinishCard;
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
@@ -168,7 +175,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     <>
       {sketch ? (
         <SketchActivityTop
-          closeHref="/kids/calendar"
+          closeHref={backHref}
           closeLabel={m.kids.close}
           subjectName={view.title ?? m.test.title}
           subjectCode={view.subjectCode ?? undefined}
@@ -260,6 +267,24 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
       </div>,
     );
   }
+  // LE4, one Brain: what the planner says may come next in this subject, as an offer. It does not
+  // read the mark, and nothing here says what the child can or cannot do.
+  const e = examCentreMessagesFor(learner.language);
+  const next = sketch
+    ? await subjectInvitation(
+        db,
+        deviceId,
+        learner,
+        r.subjectCode,
+        homeMessagesFor(learner.language),
+        { allowDraftContent: getConfig().allowDraftContent, topicIds: r.topicIds },
+      )
+    : null;
+  const again = r.eventId
+    ? startTestAction.bind(null, r.eventId)
+    : centre && r.topicIds.length > 0
+      ? anotherChosenTestAction.bind(null, r.id)
+      : null;
   return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {header}
@@ -287,15 +312,35 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         )}
       </Fin>
       <Review r={r} m={m} />
-      {r.eventId && (
-        <form action={startTestAction.bind(null, r.eventId)} className="w-full">
-          <button type="submit" className={primary}>
+      {next && (
+        <section
+          className={`${sk.taped} w-full text-left`}
+          aria-labelledby="next-step"
+          data-testid="next-step"
+        >
+          <h2 id="next-step" className={sk.kicker}>
+            {e.next}
+          </h2>
+          <p className={sk.tapedLine}>{next.mission}</p>
+          <p className={sk.choices}>
+            <Link href={next.target} className={sk.go}>
+              {next.action}
+            </Link>
+            <Link href="/kids/home" className={sk.other}>
+              {e.orChoose}
+            </Link>
+          </p>
+        </section>
+      )}
+      {again && (
+        <form action={again} className="w-full">
+          <button type="submit" className={next ? quiet : primary}>
             {m.test.again}
           </button>
         </form>
       )}
-      <Link href="/kids/calendar" className={quiet}>
-        {m.calendar.open}
+      <Link href={backHref} className={quiet}>
+        {centre ? e.back : m.calendar.open}
       </Link>
     </div>,
   );

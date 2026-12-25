@@ -123,7 +123,7 @@ test.describe("switch on", () => {
     await expect(page.getByText("Your XP")).toHaveCount(0);
 
     // An unbuilt destination says so; it never pretends.
-    await home.getByRole("button", { name: "Exam Centre" }).click();
+    await home.getByRole("button", { name: "Homework Helper" }).click();
     await expect(page.getByText("This part isn't ready yet.")).toBeVisible();
     await page.getByRole("button", { name: "Close" }).click();
 
@@ -137,6 +137,35 @@ test.describe("switch on", () => {
     await expect(page.getByRole("button", { name: /^Sound/ })).toHaveCount(0);
     // The full prototype notice is still on the page, at its foot.
     await expect(home.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
+  });
+
+  test("the Exam Centre: a practice test on my own topics, with no calendar event", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihomeexam", "5");
+    await page.getByRole("link", { name: "Exam Centre", exact: true }).click();
+    await expect(page).toHaveURL(/\/kids\/exams$/);
+    await expect(page.getByRole("heading", { name: "Exam Centre" })).toBeVisible();
+    await expect(
+      page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+    ).toBeVisible();
+    await page.getByRole("link", { name: /Mathematics/ }).click();
+    await expect(page).toHaveURL(/\/kids\/exams\/MATH$/);
+    // Big enough to tap: every topic row and its Practise link.
+    for (const row of await page.locator("fieldset label, fieldset a").all())
+      expect((await row.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    // Nothing ticked: a kind line, no test.
+    await page.getByRole("button", { name: "Start a practice test" }).click();
+    await expect(page.getByText("Tick at least one topic first.")).toBeVisible();
+    await page.getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: "Start a practice test" }).click();
+    await expect(page).toHaveURL(/\/kids\/test\//);
+    await expect(page.getByTestId("step-kind").filter({ visible: true })).toHaveAttribute(
+      "data-tone",
+      "alone",
+    );
+    await page.getByRole("link", { name: "Close" }).filter({ visible: true }).click();
+    await expect(page).toHaveURL(/\/kids\/exams$/);
   });
 
   test("Learn & Practise opens every subject for the grade, each a real link", async ({ page }) => {

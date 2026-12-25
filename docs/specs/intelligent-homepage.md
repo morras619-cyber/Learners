@@ -72,14 +72,14 @@ The rest of the page is still built.
 
 ## Six destinations: reconciliation with existing features (LE2.03, LE1.03/04, CAR1 Q3-Q9)
 
-| LE2 destination  | EN / AF label                    | Route today                                                                                       | State                                                                           | CAR1 / LEC1       |
-| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------- |
-| Learn & Practise | Learn & Practise / Leer en oefen | `#subjects` (the subject list on the home page), then `/kids/subjects/...` and `/kids/topics/...` | Working                                                                         | LE3, Q3/Q4        |
-| Exam Centre      | Exam Centre / Eksamensentrum     | No child list page. Practice tests open per test from the calendar (`/kids/tests/<id>`)           | **Not ready**: says "This part isn't ready yet."                                | LE4.01, Q6        |
-| Homework Helper  | Homework Helper / Huiswerkhulp   | None (#36 is a feasibility study, typed questions first)                                          | **Not ready**                                                                   | LE6.01, Q8        |
-| Wraggies World   | Wraggies World / Wraggies-wêreld | `/kids/world/pizza` when `PIZZA_SHOP` is on                                                       | Working when the switch is on, otherwise not ready                              | LE7.01, Q9        |
-| My Calendar      | My Calendar / My kalender        | `/kids/calendar`                                                                                  | Working. The study plan stays reachable through its own card                    | LE5.01/02, LE2.04 |
-| My Progress      | My Progress / My vordering       | None: there is no child progress page yet                                                         | **Not ready**. Its icon is a placeholder (`club.webp`) until Astra supplies one | LE2.05            |
+| LE2 destination  | EN / AF label                    | Route today                                                                                       | State                                                                                                                                                                                                                               | CAR1 / LEC1        |
+| ---------------- | -------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Learn & Practise | Learn & Practise / Leer en oefen | `#subjects` (the subject list on the home page), then `/kids/subjects/...` and `/kids/topics/...` | Working                                                                                                                                                                                                                             | LE3, Q3/Q4         |
+| Exam Centre      | Exam Centre / Eksamensentrum     | `/kids/exams` (#67 Q6-a)                                                                          | Recorded tests, practice tests to carry on with or look back at, and any subject: tick topics for a practice test, or practise them, with no calendar event. Grades 1-3: the topics to practise only, no test they start themselves | LE4.01, LE4.12, Q6 |
+| Homework Helper  | Homework Helper / Huiswerkhulp   | None (#36 is a feasibility study, typed questions first)                                          | **Not ready**                                                                                                                                                                                                                       | LE6.01, Q8         |
+| Wraggies World   | Wraggies World / Wraggies-wêreld | `/kids/world/pizza` when `PIZZA_SHOP` is on                                                       | Working when the switch is on, otherwise not ready                                                                                                                                                                                  | LE7.01, Q9         |
+| My Calendar      | My Calendar / My kalender        | `/kids/calendar`                                                                                  | Working. The study plan stays reachable through its own card                                                                                                                                                                        | LE5.01/02, LE2.04  |
+| My Progress      | My Progress / My vordering       | None: there is no child progress page yet                                                         | **Not ready**. Its icon is a placeholder (`club.webp`) until Astra supplies one                                                                                                                                                     | LE2.05             |
 
 An unready destination is a button with an honest notice, never a dead link (CAR1). Nothing that
 works today was removed:
@@ -162,8 +162,8 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
     language review.
   - Exam Centre stays one of the six destinations for Grades 1-3. Its future page must offer
     only age-appropriate, low-pressure revision and approved eligible activities within the
-    real CAPS assessment scope (LE4). Until it exists the tile says honestly that it is not
-    ready.
+    real CAPS assessment scope (LE4). Built that way (Q6-a): for Grades 1-3 every subject there
+    opens its topics to practise, and a self-started practice test is refused on the server.
   - One invitation only (see "Today's adventure" above).
   - The old 17 December layout stash is left untouched: not published, not deleted.
 - **The mission page under the switch (SK-4, 24 December 2026; approved by the founder, FD-0079).**
@@ -172,18 +172,22 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
   no duplicate recommendations). Practice no longer offers "back to your adventure". Mission
   records already stored and the parent's mission pages are unchanged. Switch off: unchanged.
   See `docs/reconciliation/car1/sk-4-le-reconciliation.md`.
-- **My Calendar holds today's study (SK-4, LE5.02).** With the switch on, My Calendar shows
-  today's study session as a taped note, apart from the recorded school dates, and the study
-  page's Back returns to My Calendar. A practice test is not offered while the Brain holds one of
+- **My Calendar holds the whole study plan (SK-4, LE5.02; completed in #67 Q7-b).** With the
+  switch on, today's session is in My Calendar with everything it offers (topics, rounds, the
+  "Where are we?" check, the practice test, "I did it", the test-day warm-up), and coming study
+  days are dashed suggestions apart from the recorded school dates. `/kids/study` leads there, and
+  the home has no study card. A topic the Brain rests is in no study session (Q7-d). Missed days
+  are never shown or carried over. A practice test is not offered while the Brain holds one of
   its topics (planner decision 1). The readiness check keeps its Stage 47 eligibility (open
   question 331).
   - The payload guard (approved): the existing build check `scripts/build/check-trace-size.mjs`
     now also refuses a build when the committed or the staged copy of
     `mobile/pizzaShopPreviewPayload.json` is not the small placeholder. It never reads the
     working file, which a build legitimately fills. No new workflow; Pizza Shop is unchanged.
-- **Two separate cards remain for review:** the study-plan card shows beside the board when the
-  parent has a study plan. That is the parent's own plan, not a second recommendation, but
-  reviewers may judge otherwise.
+- **Holidays (#67 Q7-c): built, not switched on.** In a verified school or public holiday there is
+  no invitation, study day, mission or reminder; every choice stays, and a day the parent adds
+  counts. The seam is `src/lib/day-kind.ts`; it answers "unknown" for every day until the founder
+  approves reading the gazetted dates (`src/curriculum/cra-inactive.test.ts`).
 - **The My Progress tile reuses the clubhouse picture** until Astra supplies its own.
 - **71 database calls** for the board (see above): there is no agreed latency budget yet.
 - **An Afrikaans child can see an English topic name** when no Afrikaans name exists (the
@@ -193,5 +197,8 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
 - **Layout in a short landscape window** is now covered by the bounding-box test above.
   Astra will settle the final layout.
 - **A My Progress page and icon** are needed (LE2.05).
-- **An Exam Centre list page** is needed (LE4).
+- **The Exam Centre's test patterns are drafts** (`data/exams/blueprints.json`): the page and
+  every practice test carry the prototype banner until a teacher has reviewed them.
+- **After a practice test** the result page offers the planner's own next step in that subject
+  (LE4). It never reads the mark and says nothing about what the child can or cannot do.
 - **Phone parity** (see above).

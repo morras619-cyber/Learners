@@ -833,6 +833,58 @@
   color: rgba(16, 91, 86, 0.6);
 }
 
+/* One topic to tick, with its own Practise link beside it (Exam Centre). */
+.pick {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.pick label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 2px solid rgba(16, 91, 86, 0.25);
+  border-radius: 10px 14px 10px 16px;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pick label:has(input:checked) {
+  border-color: var(--ink);
+  background: #eaf7f1;
+}
+
+.pick input {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  accent-color: var(--ink);
+}
+
+.pick small {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pick a {
+  display: flex;
+  align-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
+}
+
 /* A suggested study day (LE5 section 2): dashed, never like a recorded school date. */
 .suggested {
   display: flex;

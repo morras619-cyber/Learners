@@ -1,0 +1,139 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { SubjectIcon } from "@/components/kids/icons";
+import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { StickyNote } from "@/components/sketch/StickyNote";
+import sk from "@/components/sketch/sketch.module.css";
+import { getDb } from "@/db/client";
+import { canChooseTest, examCentre } from "@/exams/centre";
+import { messagesFor } from "@/i18n";
+import { examCentreMessagesFor } from "@/i18n/exam-centre";
+import { htmlLang, toLanguage } from "@/i18n/languages";
+import { formatDay } from "@/lib/calendar";
+import { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
+import { whenWords } from "../calendar/EventCard";
+import { startTestAction } from "../test/actions";
+
+export const metadata: Metadata = { title: "Exam Centre - Wraggies" };
+
+/** The Exam Centre (LE4.12, #67 Q6-a): only with the intelligent homepage switch. */
+async function Centre() {
+  const { learner } = await requireChild();
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) notFound();
+  const m = messagesFor(learner.language);
+  const e = examCentreMessagesFor(learner.language);
+  const lang = toLanguage(learner.language);
+  const data = await examCentre(getDb(), learner, { allowDraftContent });
+  const nameOf = (code: string | null) => data.subjects.find((s) => s.code === code)?.name;
+  return (
+    <SketchPage>
+      <div lang={htmlLang(learner.language)} className="contents">
+        {/* The school-test patterns are drafts, so the centre always says it is a prototype. */}
+        <PrototypeBanner language={lang} />
+        <div className={sk.top}>
+          <SketchBack href="/kids/home" label={m.kids.back} />
+        </div>
+        <h1 className={sk.title}>{e.title}</h1>
+
+        {data.carryOn.length > 0 && (
+          <section aria-labelledby="carry-on">
+            <h2 id="carry-on" className={sk.heading}>
+              <mark>{e.carryOn}</mark>
+            </h2>
+            <ul className={`${sk.grid} ${sk.short}`}>
+              {data.carryOn.map((t, i) => (
+                <li key={t.id}>
+                  <StickyNote index={i + 1} href={`/kids/test/${t.id}`}>
+                    <strong>{t.title ?? nameOf(t.subjectCode) ?? m.test.title}</strong>
+                    <small>{e.answered(t.answered, t.total)}</small>
+                  </StickyNote>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {data.coming.length > 0 && (
+          <section aria-labelledby="coming" className="flex flex-col gap-3">
+            <h2 id="coming" className={sk.heading}>
+              <mark>{e.comingUp}</mark>
+            </h2>
+            {data.coming.map((t) => (
+              <div key={t.id} className={`${sk.card} flex flex-col gap-3 text-left`}>
+                <p className="text-lg font-bold">
+                  {t.title}
+                  <span className="block text-base font-semibold">
+                    {[nameOf(t.subjectCode), whenWords(t.day, data.today, m.calendar)]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </p>
+                {t.canTest && (
+                  <form action={startTestAction.bind(null, t.id)}>
+                    <button type="submit" className={`${sk.go} w-full`}>
+                      {m.test.start}
+                    </button>
+                  </form>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        <section aria-labelledby="choose">
+          <h2 id="choose" className={sk.heading}>
+            <mark>{e.choose}</mark>
+          </h2>
+          <ul className={sk.grid}>
+            {data.subjects.map((s, i) => (
+              <li key={s.code}>
+                {/* Grades 1 to 3: practising the topics is how they get ready. */}
+                <StickyNote
+                  index={i}
+                  href={
+                    canChooseTest(learner) ? `/kids/exams/${s.code}` : `/kids/subjects/${s.code}`
+                  }
+                >
+                  <span className={sk.noteIcon} aria-hidden="true">
+                    <SubjectIcon code={s.code} className="h-full w-full" />
+                  </span>
+                  <strong>{s.name}</strong>
+                </StickyNote>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {data.done.length > 0 && (
+          <section aria-labelledby="done" className="flex flex-col gap-3">
+            <h2 id="done" className={sk.heading}>
+              <mark>{e.done}</mark>
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {data.done.map((t) => (
+                <li key={t.id}>
+                  <Link href={`/kids/test/${t.id}`} className={`${sk.other} w-full`}>
+                    {t.title ?? nameOf(t.subjectCode) ?? m.test.title} · {formatDay(t.day, lang)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </SketchPage>
+  );
+}
+
+export default function ExamCentrePage() {
+  return (
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
+      <Centre />
+    </Suspense>
+  );
+}

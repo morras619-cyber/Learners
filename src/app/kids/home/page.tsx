@@ -371,9 +371,9 @@ function destinations(h: HomeMessages, pizzaShop: boolean) {
   const world = pizzaShop ? "/kids/world/pizza" : null;
   return {
     labels: [d.learn, d.exams, d.homework, d.world, d.calendar, d.progress],
-    links: ["#subjects", null, null, world, "/kids/calendar", null],
+    links: ["#subjects", "/kids/exams", null, world, "/kids/calendar", null],
     // The calendar note shows its own line (Coming up / Don't forget) instead of "".
-    notes: [n.learn, n.soon, n.soon, world ? n.world : n.soon, "", n.soon],
+    notes: [n.learn, n.exams, n.soon, world ? n.world : n.soon, "", n.soon],
     somethingElse: { label: h.somethingElse.short, name: h.somethingElse.name },
     notReady: h.notReady,
     close: h.close,
