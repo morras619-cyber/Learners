@@ -36,7 +36,13 @@ export type ParentJourneyBox = {
   /** A-B51-3: set on a "v4.3-b51" journey only (with or without an update): its box never
    * shows the default "Nothing for you to do now." line (OQ327). */
   b51?: true;
+  /** Any engine: closed because another part of the skill asked for a grown-up (D3), so its box
+   * never says there is nothing to do. Absent otherwise. */
+  closedAtRequest?: true;
 };
+
+/** The "Next" line of a finished "v4.3-b51" journey whose request is not shown (no consent). */
+export const REQUEST_WITHOUT_CONSENT = "No new lessons on this part for now.";
 
 const ended = (j: ParentJourneyBox) =>
   j.view.label === "Finished" || j.view.label === "Stopped early";
@@ -105,10 +111,20 @@ export async function parentJourneyBoxes(
         const h = headsUps.find((x) => x.journeyId === r.id);
         return h ? headsUpWords(nickname, skillName, h.anotherWay, h.note) : null;
       })(),
+      ...(r.closedReason === "closed_at_request" && { closedAtRequest: true as const }),
     };
     if (!r.b51) return box;
     // Founder, 25 December 2026 (D5): early warnings, like updates, need standing consent.
-    if (!consented) return { ...box, headsUp: null, b51: true as const };
+    // The request too: it is never shown in the older form (which asks the parent to teach).
+    if (!consented)
+      return {
+        ...box,
+        headsUp: null,
+        b51: true as const,
+        view: view.parentAsked
+          ? { ...view, parentAsked: null, next: REQUEST_WITHOUT_CONSENT }
+          : view,
+      };
     const update = parentUpdateOf({
       name: nickname,
       skillName,
@@ -119,6 +135,7 @@ export async function parentJourneyBoxes(
       phase: r.phase,
       finished: r.finished,
       requested: r.decisions.some((d) => d.kind === "parent_suggested"),
+      confirmedBefore: r.decisions.some((d) => d.kind === "independent_confirmed"),
       closedAtRequest: r.closedReason === "closed_at_request",
       before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
       answers: r.answers,

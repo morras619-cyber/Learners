@@ -6,7 +6,8 @@
  *
  * Why a new version label and not a flag inside v4.3: a journey always replays with the rules it
  * started with (store.ts rulesOf, pack.ts ruleVersions). A flag inside v4.3 would change how
- * every existing v4.3 journey replays. A new label leaves them exactly as they are.
+ * every existing v4.3 journey replays. A new label leaves that replay exactly as it is. (While the
+ * switch is on, a request on a skill still closes its other open journeys, v4.3 ones too: D3.)
  *
  * Every v4.3 value is kept, unchanged (ENGINE_RULES in ../rules.ts, which this file never edits).
  * `b51` holds FLAGS ONLY: which approved behaviours of the slice are on. It holds no number: no

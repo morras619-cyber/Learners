@@ -1,0 +1,59 @@
+# A-B51-4: independent reviews of the v4.3-b51 slice (25 December 2026)
+
+Two fresh AI reviewers that did not write the code read commit dc11411 (read-only; no files
+changed). Neither is ChatGPT, Astra or a teacher. All children in the evidence are simulated.
+
+| Review      | Verdict                 |
+| ----------- | ----------------------- |
+| Technical   | ACCEPT WITH FIXES       |
+| Educational | **REJECT as it stands** |
+
+**A-B51-3 and A-B51-4 are therefore not accepted. `B51_SLICE1` stays off.**
+
+What the reviews found sound: with the switch off nothing changes; data safety, marking and answer
+keys; and no claim of understanding from thin evidence.
+
+## Still open: these block acceptance (the Brain's decisions; not built yet)
+
+1. **Critical. A child with a used-up teaching window gets no practice at all.** A new journey counts
+   on the learning days of earlier ones (`firstWindow`, policy.ts). From about 15 to 21 used days,
+   practice and checks alone run too few times or never, and a request for a grown-up can be
+   recorded on the very day an explanation worked. The approved D6 says "a checkpoint is not a
+   referral deadline". Direction: used days bring the _review_ forward and never remove teaching or
+   checking; never a request when no check alone was asked in this journey. How long practice then
+   runs is a founder decision (question 347).
+   Tests to add: 15 and 25 used days, wrong until explanation B then right: no request, more than 0
+   checks alone, B not failed; 25 used days and everything right: independent confirmed.
+2. **High. Explanation B is chosen at the window end but not given in that journey.** The review
+   records outcome (a) with B chosen, the journey ends, and the next one can start with the
+   explanation that worked before instead. The day-12 review already shows the right pattern.
+   Test: right everywhere except 1 check in 3: B is given.
+3. **High. After two failed memory checks (question 107) a request can come with B never tried**: the
+   review there is told that nothing remains. Direction: tell it what remains, and teach it first.
+   Whether B suits forgetting is a teacher question (question 348).
+   Test: right except at later checks: B delivered before any request.
+
+After these: all v4.3-b51 suites and the demonstration again, then a targeted re-review.
+
+## Fixed after the reviews, with tests (not yet re-reviewed)
+
+- After consent is withdrawn, a finished journey showed the older request, which asks the parent to
+  teach. It now shows no request.
+- After a child stopped for the day, "practise more" on the same skill was still offered. It is now
+  refused on the card, on the server and by the tutor.
+- An answer saved at the moment a request closed its journey could show an error page. It is now
+  handled as a change, also when the database ends one of two crossing saves.
+- The request said the child "has not yet shown it without help" of a child who had. Now worded
+  truthfully in English and Afrikaans (the Afrikaans needs a human reviewer).
+- "Planned next" kept naming an explanation already given.
+- A journey closed by a request on the same skill could tell the parent there was nothing to do.
+
+## Newer-engine suite for v4.3-b51 (run locally: GitHub CI does not run it)
+
+78 checks: 71 pass, 7 fail, on 3 question orders and both tie orders. The 7 failures are two checks:
+
+- "no grown-up is called in before the earlier idea is taught, checked, and the original skill
+  reassessed" (4 of 6 runs);
+- "the bad-day stop holds: never practice again straight after one with nothing right" (3 of 6).
+
+Both are known #51 blockers of v4.3. v4.3-b51 does not fix them, and they stay release blockers.

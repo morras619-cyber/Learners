@@ -234,6 +234,8 @@ export async function tutorNextStep(
       (c) =>
         c.state === "wait" &&
         !c.memoryCheck &&
+        // G7: the child stopped on this skill today: not recommended again today.
+        !c.stopped &&
         !practice.doneToday &&
         !practice.noneRight.has(c.skillId),
     )

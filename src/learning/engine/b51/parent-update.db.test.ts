@@ -134,6 +134,40 @@ describe("G5: scoping and consent (CLAUDE.md; spec 0.9.5)", () => {
   });
 });
 
+describe("A-B51-4 review: a request is not shown in the older form once consent is withdrawn", () => {
+  it("with consent: the calm request; withdrawn: no request, no 'Try together', no pointer to it", async () => {
+    const k = await withJourney("asked@example.com", "Gia");
+    const wrong = (q: { answer: string; wrong: Record<string, unknown> }) =>
+      Object.keys(q.wrong)[0] ?? "0/1";
+    const asked = () =>
+      db.learningDecision.count({
+        where: { learnerProfileId: k.childId, kind: "parent_suggested" },
+      });
+    let day = NOW;
+    let sessionId = k.sessionId;
+    for (let n = 0; n < 60 && !(await asked()); n++) {
+      expect(await driveSitting(db, k.learner, sessionId, day, { answer: wrong })).toBeNull();
+      day = new Date(day.getTime() + 86_400_000);
+      const s = await startSkillSitting(db, k.learner, k.skill.id, day);
+      if (!s.ok) break;
+      sessionId = s.sessionId;
+    }
+    // Positive control: the request exists and is shown while consent stands.
+    expect(await asked()).toBe(1);
+    const [before] = await boxes(k);
+    expect(before.update?.request).toBeTruthy();
+    expect(html(before)).toContain('data-testid="update-request"');
+    await withdrawAccountConsent(db, k.parentId);
+    const [after] = await boxes(k);
+    const page = decode(html(after));
+    expect(page).not.toContain("Please help with this");
+    expect(page).not.toContain("Try together");
+    expect(page).not.toContain("See below");
+    expect(page).not.toContain("A request for help");
+    expect(page).not.toContain(NOTHING);
+  });
+});
+
 describe("D5: early warnings need standing consent (founder, 25 December 2026)", () => {
   it("a heads-up is on the rendered page while consent stands, and gone once it is withdrawn", async () => {
     const k = await withJourney("early@example.com", "Fay");

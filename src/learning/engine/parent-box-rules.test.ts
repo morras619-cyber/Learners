@@ -10,6 +10,9 @@ describe("showsNothingToDo", () => {
     expect(showsNothingToDo({ view: { parentAsked: null } })).toBe(true);
     expect(showsNothingToDo({ view: { parentAsked: "Please ask." } })).toBe(false);
   });
+  it("a journey closed at a request, on any engine, never shows it beside that note", () => {
+    expect(showsNothingToDo({ closedAtRequest: true, view: { parentAsked: null } })).toBe(false);
+  });
   it("a v4.3-b51 journey never shows it, with or without an update", () => {
     expect(showsNothingToDo({ b51: true, view: { parentAsked: null } })).toBe(false);
     expect(showsNothingToDo({ b51: true, update, view: { parentAsked: null } })).toBe(false);

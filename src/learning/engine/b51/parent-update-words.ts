@@ -47,7 +47,8 @@ type Words = {
   changeTitle: string;
   change: Record<ChangeWord, (name: string) => string>;
   requestTitle: string;
-  requestTried: (name: string, tried: string[]) => string;
+  /** `before`: the child did it alone earlier, so "not yet shown" would be untrue. */
+  requestTried: (name: string, tried: string[], before: boolean) => string;
   requestAsk: (name: string, skill: string) => string;
   requestNoRush: (name: string) => string;
 };
@@ -86,10 +87,12 @@ const EN: Words = {
     "too-early-to-tell": () => "Too early to tell: not enough answers without help yet.",
   },
   requestTitle: "A request for help",
-  requestTried: (n, tried) =>
-    tried.length
-      ? `Wraggies tried: ${tried.join(" ")} ${n} has not yet shown it without help.`
-      : `${n} has not yet shown it without help.`,
+  requestTried: (n, tried, before) => {
+    const now = before
+      ? `${n} has done this without help before, but it has not lasted yet.`
+      : `${n} has not yet shown it without help.`;
+    return tried.length ? `Wraggies tried: ${tried.join(" ")} ${now}` : now;
+  },
   requestAsk: (n, skill) => `Could you have a short chat with ${n}'s teacher about ${skill}?`,
   requestNoRush: (n) =>
     `${n} can keep learning everything else on Wraggies in the meantime. You don't need to teach the lesson yourself.`,
@@ -130,10 +133,12 @@ const AF: Words = {
     "too-early-to-tell": () => "Te vroeg om te sê: nog nie genoeg antwoorde sonder hulp nie.",
   },
   requestTitle: "'n Versoek om hulp",
-  requestTried: (n, tried) =>
-    tried.length
-      ? `Wraggies het probeer: ${tried.join(" ")} ${n} het dit nog nie sonder hulp gewys nie.`
-      : `${n} het dit nog nie sonder hulp gewys nie.`,
+  requestTried: (n, tried, before) => {
+    const now = before
+      ? `${n} het dit al voorheen sonder hulp gedoen, maar dit het nog nie gehou nie.`
+      : `${n} het dit nog nie sonder hulp gewys nie.`;
+    return tried.length ? `Wraggies het probeer: ${tried.join(" ")} ${now}` : now;
+  },
   requestAsk: (n, skill) => `Kan u asseblief kortliks met ${n} se onderwyser oor ${skill} gesels?`,
   requestNoRush: (n) =>
     `${n} kan intussen met alles anders op Wraggies aanhou leer. U hoef nie self die les te gee nie.`,

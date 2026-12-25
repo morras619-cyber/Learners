@@ -19,6 +19,7 @@ const base: ParentUpdateFacts = {
   phase: "practising",
   finished: false,
   requested: false,
+  confirmedBefore: false,
   closedAtRequest: false,
   before: { answers: 6, right: 0 },
   answers: [],
@@ -118,6 +119,32 @@ describe("G5: planned is labelled apart from done", () => {
   it("a review that chose explanation B plans it", () => {
     const u = parentUpdateOf({ ...base, reviews: [{ outcome: "a", chosen: "B" }] });
     expect(u.next.intended).toBe("lesson-B");
+  });
+
+  it("explanation B already read is no longer 'planned next' (A-B51-4 review)", () => {
+    const next = (level: "offered" | "exposure" | "participation", phase = "checking") =>
+      parentUpdateOf({
+        ...base,
+        phase,
+        reviews: [{ outcome: "a", chosen: "B" }],
+        deliveries: [{ strategy: EXPLANATION_B, level }],
+      }).next.intended;
+    expect(next("offered")).toBe("lesson-B");
+    expect(next("exposure")).toBe("questions-alone");
+    expect(next("participation")).toBe("questions-alone");
+    expect(next("participation", "waiting_for_later_check")).toBe("memory-check");
+  });
+
+  it("a request never says 'not yet shown' of a child who has done it alone (EN and AF)", () => {
+    const tried = (confirmedBefore: boolean, language: "en" | "af") =>
+      parentUpdateOf({ ...base, finished: true, requested: true, confirmedBefore }, language)
+        .request!.tried;
+    expect(tried(false, "en")).toContain("has not yet shown it without help");
+    expect(tried(true, "en")).toBe(
+      "Ana has done this without help before, but it has not lasted yet.",
+    );
+    expect(tried(false, "af")).toContain("nog nie sonder hulp gewys nie");
+    expect(tried(true, "af")).not.toContain("nog nie sonder hulp gewys nie");
   });
 
   it("a memory check that is due later is planned as a check", () => {

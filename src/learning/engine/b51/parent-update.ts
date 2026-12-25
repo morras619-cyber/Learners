@@ -45,6 +45,8 @@ export type ParentUpdateFacts = {
   finished: boolean;
   /** The request for qualified help (outcome c) is recorded on this journey. */
   requested: boolean;
+  /** The child was shown to do it alone earlier in this journey (independent_confirmed). */
+  confirmedBefore: boolean;
   /** D3: closed because another journey on the skill asked for help. */
   closedAtRequest: boolean;
   /** The check-up answers that started the journey (before teaching). */
@@ -84,8 +86,11 @@ export function intendedOf(f: ParentUpdateFacts): Intended {
   const last = f.reviews.at(-1);
   if (f.next.type === "session" && f.next.kind === "lesson")
     return f.next.method === "B" ? "lesson-B" : "lesson-A";
-  // The last review chose a lesson that has not been asked for yet.
-  if (last?.chosen) return last.chosen === "B" ? "lesson-B" : "lesson-A";
+  // The last review chose a lesson that has not been given yet. Once read it is no longer a plan.
+  const chosen = last?.chosen ? (`lesson-${last.chosen}` as const) : null;
+  const given = (k: DeliveredKind) =>
+    f.deliveries.some((d) => d.level !== "offered" && kindOf(d.strategy) === k);
+  if (chosen && !given(chosen === "lesson-B" ? "explanation-B" : "explanation-A")) return chosen;
   if (last?.outcome === "b") return "more-evidence";
   if (f.next.type === "visit" && f.next.reason === "later-check") return "memory-check";
   if (f.next.type === "ask" && f.next.purpose === "later-check") return "memory-check";
@@ -148,7 +153,7 @@ export function parentUpdateOf(
       f.requested && !f.closedAtRequest
         ? {
             title: w.requestTitle,
-            tried: w.requestTried(f.name, did),
+            tried: w.requestTried(f.name, did, f.confirmedBefore),
             ask: w.requestAsk(f.name, f.skillName.toLowerCase()),
             noRush: w.requestNoRush(f.name),
           }

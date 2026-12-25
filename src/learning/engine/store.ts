@@ -117,6 +117,14 @@ export class JourneyFinishedError extends Error {
   }
 }
 /**
+ * The journey changed or closed while something was being saved, or the database ended one of two
+ * crossing saves (P2034). Nothing was saved: the caller looks again, and never shows an error.
+ */
+export const changedMeanwhile = (e: unknown) =>
+  e instanceof JourneyChangedError ||
+  e instanceof JourneyFinishedError ||
+  (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2034");
+/**
  * An answer record cannot belong to this journey (decision 2: one owner per answer). It is not
  * the child's, already belongs to a journey, is used twice, or does not match the event.
  */

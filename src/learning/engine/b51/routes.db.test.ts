@@ -33,6 +33,7 @@ import { CheckupPanel } from "@/app/kids/checkup/CheckupPanel";
 import { GET as topicStepsRoute } from "@/app/api/mobile/v1/topics/[topicId]/steps/route";
 import { GET as lessonRoute } from "@/app/api/mobile/v1/lessons/[skillId]/route";
 import { POST as lessonDoneRoute } from "@/app/api/mobile/v1/lessons/[skillId]/complete/route";
+import { Prisma } from "@/generated/prisma/client";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { startPlannedStep, topicDiagnosis } from "@/diagnosis/report";
@@ -61,6 +62,7 @@ import {
   CLOSED_AT_REQUEST,
   SITTING_CLOSED_AT_REQUEST,
   appendEvents,
+  changedMeanwhile,
   closeOthersAtRequest,
   closedReasonOf,
   parentJourneys,
@@ -732,6 +734,55 @@ describe("D3 retries a journey that changed at the same moment (review N3)", () 
     const closed = await db.skillJourney.findUniqueOrThrow({ where: { id: other.id } });
     expect(closedReasonOf(closed)).toBe(CLOSED_AT_REQUEST);
     expect((closed.events as { type: string }[]).map((e) => e.type)).toContain("elsewhere");
+  });
+});
+
+describe("an answer to a journey that a request closes at the same moment (A-B51-4 review)", () => {
+  it("the child gets 'not found' or 'already answered', never an error, and nothing is half-saved", async () => {
+    const f = await makeFamily(db, "d3-close-race@example.com", "Lea");
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C1 });
+    await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C2 });
+    const other = await startJourney(db, f.childId, SKILL, C2, NOW);
+    const open = await startSitting(db, f.learner, other.id, NOW);
+    if (!open.ok) throw new Error("no sitting");
+    expect(await finishJourneyLesson(db, f.learner, open.sessionId, 1, NOW)).toBeTruthy();
+    const q = (await planItems(db, open.sessionId))[0];
+    const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
+    // The answer has read its sitting; the request closes the journey as the answer is saved.
+    let raced = false;
+    const racing = new Proxy(db, {
+      get(target, prop, receiver) {
+        const v = Reflect.get(target, prop, receiver);
+        if (prop !== "$transaction") return v;
+        return async (...args: unknown[]) => {
+          if (!raced) {
+            raced = true;
+            const row = await db.skillJourney.findUniqueOrThrow({ where: { id: asking.id } });
+            await closeOthersAtRequest(db, row, NOW);
+          }
+          return (v as (...a: unknown[]) => Promise<unknown>).apply(target, args);
+        };
+      },
+    }) as typeof db;
+    const r = await submitJourneyAnswer(
+      racing,
+      f.learner,
+      { sessionId: open.sessionId, index: 0, answer: q.q.answer },
+      NOW,
+    );
+    expect(raced).toBe(true);
+    expect(r.ok).toBe(false);
+    expect(await db.attempt.count({ where: { practiceSessionId: open.sessionId } })).toBe(0);
+    const closed = await db.skillJourney.findUniqueOrThrow({ where: { id: other.id } });
+    expect(closedReasonOf(closed)).toBe(CLOSED_AT_REQUEST);
+  });
+
+  it("a deadlock the database ends (P2034) is a concurrent change too; other errors are not", () => {
+    const known = (code: string) =>
+      new Prisma.PrismaClientKnownRequestError("x", { code, clientVersion: "x" });
+    expect(changedMeanwhile(known("P2034"))).toBe(true);
+    expect(changedMeanwhile(known("P2003"))).toBe(false);
+    expect(changedMeanwhile(new Error("x"))).toBe(false);
   });
 });
 

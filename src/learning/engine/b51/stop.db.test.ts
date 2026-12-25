@@ -33,6 +33,7 @@ import {
 import {
   finishJourneyLesson,
   journeyCards,
+  startExtraPractice,
   sittingView,
   startSitting,
   startSkillSitting,
@@ -152,11 +153,21 @@ describe("G7: the child's stop has no side effects (AC7)", () => {
     const card = (await journeyCards(db, k.learner, k.skill.topicId, later)).find(
       (c) => c.skillId === k.skill.id,
     );
-    expect(card?.state).toBe("wait");
+    expect(card).toMatchObject({ state: "wait", stopped: true });
+    // A-B51-4 review: no "practise more" on the skill either: not on the card, not on the server,
+    // not from the tutor (below); so there is still only one unfinished sitting.
+    expect(await startExtraPractice(db, k.learner, k.skill.id, later)).toEqual({
+      ok: false,
+      reason: "not_available",
+    });
+    expect(
+      await db.practiceSession.count({
+        where: { learnerProfileId: k.childId, kind: "journey", completedAt: null },
+      }),
+    ).toBe(1);
     const step = await tutorNextStep(db, k.learner, { allowDraftContent: true, now: later });
-    expect(step.kind === "journey" && step.skillId === k.skill.id, JSON.stringify(step)).toBe(
-      false,
-    );
+    const onSkill = "skillId" in step && step.skillId === k.skill.id;
+    expect(onSkill, JSON.stringify(step)).toBe(false);
     expect(await footprint(k.childId, k.sessionId)).toEqual(before);
 
     // The next day: the same sitting, carried on (the child's choice), with nothing lost.

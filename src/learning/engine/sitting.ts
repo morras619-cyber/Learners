@@ -82,6 +82,7 @@ import {
 } from "@/teaching/scenes";
 import {
   JourneyChangedError,
+  changedMeanwhile,
   appendEventsIn,
   childJourney,
   dateOfDay,
@@ -246,6 +247,9 @@ export type JourneyCard = {
   /** v4.5, for "wait" only, when set: the daily question limit was reached, or a rest after a
    * lesson before practice. Absent otherwise. */
   pause?: "daily-limit" | "rest";
+  /** "v4.3-b51" (G7), for "wait" only: the child stopped here today. No more practice on this
+   * skill is offered or recommended today. Absent otherwise. */
+  stopped?: true;
 };
 
 /** What a finished journey may say to a child (F6). Never "mastered" or "struggling". */
@@ -378,6 +382,7 @@ export async function journeyCards(
         on: dayToDate(soonest.on ?? today),
         memoryCheck: soonest.memoryCheck,
         ...(soonest.pause && { pause: soonest.pause }),
+        ...(states.some((x) => x.stopped) && { stopped: true as const }),
       });
     } else if (b.finished.length) {
       // historyOf: a finished journey from an older question pool is still history to show.
@@ -405,6 +410,7 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
       on: dateOfDay(row.startedOn, dayOf(row.startedOn, now) + 1),
       memoryCheck: false,
       pause: undefined,
+      stopped: true as const,
       row,
     };
   if (open)
@@ -633,7 +639,7 @@ export async function startSitting(
     return { ok: true, sessionId };
   } catch (e) {
     // Two taps at once: the other tap started the sitting.
-    if (e instanceof JourneyChangedError) {
+    if (changedMeanwhile(e)) {
       const open = await openSitting(db, learner.id, row);
       if (open) return { ok: true, sessionId: open.id };
       return { ok: false, reason: "not_available" };
@@ -1138,6 +1144,8 @@ export async function startExtraPractice(
   if (!card || card.state !== "wait") return { ok: false, reason: "not_available" };
   // v4.5: no extra practice during the rest after a lesson, nor at the daily limit.
   if (card.pause) return { ok: false, reason: "not_available" };
+  // G7: the child stopped on this skill today: no more practice on it today (no pressure).
+  if (card.stopped) return { ok: false, reason: "not_available" };
   // v4.5: extra practice is more questions: never past the daily limit.
   const left = await questionsLeftToday(db, learner.id, now);
   if (left !== null && left < ENGINE_RULES.extraPractice.questions)
@@ -1178,7 +1186,7 @@ export async function startExtraPractice(
     });
     return { ok: true, sessionId };
   } catch (e) {
-    if (e instanceof JourneyChangedError) return { ok: false, reason: "not_available" };
+    if (changedMeanwhile(e)) return { ok: false, reason: "not_available" };
     throw e;
   }
 }
@@ -1273,7 +1281,7 @@ async function keepCurrentVisible(
     });
     return { changed: true };
   } catch (e) {
-    if (e instanceof SittingError || e instanceof JourneyChangedError) return null;
+    if (e instanceof SittingError || changedMeanwhile(e)) return null;
     throw e;
   }
 }
@@ -1484,12 +1492,11 @@ export async function submitJourneyAnswer(
     };
   } catch (e) {
     // Another journey's practice note changed this record meanwhile: nothing was saved; once more.
-    if (e instanceof JourneyChangedError && !retried)
-      return submitJourneyAnswer(db, learner, input, now, true);
+    if (changedMeanwhile(e) && !retried) return submitJourneyAnswer(db, learner, input, now, true);
     // Two taps at once: the database allows one answer per question, and one change per journey.
     if (
       (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") ||
-      e instanceof JourneyChangedError
+      changedMeanwhile(e)
     )
       return { ok: false, reason: "already_answered" };
     throw e;
@@ -1624,11 +1631,10 @@ export async function submitJourneyHelp(
       finished = (await advance(tx, ctx, s.id, plan, done, now)).finished;
     });
   } catch (e) {
-    if (e instanceof JourneyChangedError && !retried)
-      return submitJourneyHelp(db, learner, input, now, true);
+    if (changedMeanwhile(e) && !retried) return submitJourneyHelp(db, learner, input, now, true);
     if (
       (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") ||
-      e instanceof JourneyChangedError
+      changedMeanwhile(e)
     )
       return { ok: false, reason: "already_answered" };
     throw e;
@@ -1697,9 +1703,9 @@ export async function finishJourneyLesson(
     });
   } catch (e) {
     // Changed meanwhile (another tap, or another journey's practice note): look again once.
-    if (e instanceof JourneyChangedError && !retried)
+    if (changedMeanwhile(e) && !retried)
       return finishJourneyLesson(db, learner, sessionId, explanation, now, true);
-    if (e instanceof JourneyChangedError) return false;
+    if (changedMeanwhile(e)) return false;
     throw e;
   }
   return true;
