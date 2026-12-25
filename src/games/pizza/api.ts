@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { rewardsHidden } from "@/lib/calm-rewards";
 import {
   answerOrder,
   chooseSkin,
@@ -55,7 +56,12 @@ export const PizzaCall = z.discriminatedUnion("op", [
 export type PizzaCallInput = z.infer<typeof PizzaCall>;
 
 type Learner = { id: string; gradeNumber: number; language?: string };
-type Opts = { allowDraftContent: boolean; now?: Date };
+type Opts = {
+  allowDraftContent: boolean;
+  now?: Date;
+  /** The phone opens ordinary practice itself, so the offer to practise is checked harder. */
+  phone?: boolean;
+};
 
 /** Run one game message for the signed-in child. Returns a status and a small JSON body. */
 export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Opts) {
@@ -66,17 +72,22 @@ export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Op
   const view = async (id: string, extra: object = {}) => {
     // A finished check: its double stars are given (once) the next time the game is looked at.
     await claimBonus(db, learner, id, now);
-    const v = await gameView(db, learner, id, now);
+    const v = await gameView(db, learner, id, now, { phone: opts.phone });
     return v
       ? { status: 200, body: { ...v, ...extra } }
       : { status: 404, body: { error: "not_found" } };
   };
+  // LE1.09: with the intelligent homepage no star is shown or sent; each is still recorded.
+  const calm = rewardsHidden();
   switch (call.op) {
     case "start": {
       const previous = await lastCheckResult(db, learner, now);
       const started = await startGame(db, learner, call.topicId ?? null, opts);
       if (!started) return { status: 404, body: { error: "not_available" } };
-      return view(started.gameId, { resumed: started.resumed, ...(previous ? { previous } : {}) });
+      return view(started.gameId, {
+        resumed: started.resumed,
+        ...(previous ? { previous: calm ? { ...previous, bonus: 0 } : previous } : {}),
+      });
     }
     case "view":
       return view(call.gameId);
@@ -97,7 +108,10 @@ export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Op
             : await serveOrder(db, learner, body, now);
       if ("error" in result)
         return { status: result.error === "not_found" ? 404 : 409, body: result };
-      return view(call.gameId, { result });
+      return view(call.gameId, {
+        result:
+          calm && "stars" in result ? { ...result, stars: 0, reachedDailyCap: false } : result,
+      });
     }
     case "check": {
       const sessionId = await startCheck(db, learner, call.gameId, opts);

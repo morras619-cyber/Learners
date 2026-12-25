@@ -9,6 +9,7 @@ import { pizzaCall } from "@/games/pizza/api";
 import { practiceSuggested } from "@/games/pizza/game";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectStep } from "@/learning/planner/home";
+import type { Purpose } from "@/learning/planner/types";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 
@@ -23,11 +24,17 @@ export async function pizzaAction(raw: unknown) {
   return pizzaCall(getDb(), learner, raw, { allowDraftContent: cfg.allowDraftContent });
 }
 
+/** Help the child asked for: teaching and practice. */
+const WITH_HELP: ReadonlySet<Purpose> = new Set(["teach", "practice"]);
+
 /**
  * "Practise with help" after a hard game (LE7.09). With the intelligent homepage switch the
- * shared planner is asked first: where the Brain leads on this topic, its own step opens; a topic
- * that rests now opens its own page and starts nothing; otherwise ordinary practice, as the child
- * asked. Playing a game never decides what is practised, and nothing here counts as evidence.
+ * shared planner is asked first: where the Brain leads on this topic with teaching or practice,
+ * its own step opens. A check, a memory check or a check-up is not the help the child asked for,
+ * so then the topic's own page opens and the child sees what it is first. The same page, and
+ * nothing started, when the topic rests, or when the Brain holds any of its objectives today (an
+ * ordinary round would ask those too). Otherwise ordinary practice. Playing a game never decides
+ * what is practised, and nothing here counts as evidence.
  */
 export async function practiseAfterGameAction(rawTopicId: string) {
   const { intelligentHome, allowDraftContent, pizzaShop } = getConfig();
@@ -36,8 +43,9 @@ export async function practiseAfterGameAction(rawTopicId: string) {
   const topicId = z.uuid().safeParse(rawTopicId);
   if (!pizzaShop || !topicId.success) redirect("/kids/home");
   const db = getDb();
-  if (!(await practiceSuggested(db, learner, topicId.data)))
-    redirect(`/kids/topics/${topicId.data}`);
+  const topicPage = `/kids/topics/${topicId.data}`;
+  const suggested = await practiceSuggested(db, learner, topicId.data);
+  if (!suggested) redirect(topicPage);
   const found = await subjectStep(
     db,
     deviceId,
@@ -47,6 +55,11 @@ export async function practiseAfterGameAction(rawTopicId: string) {
     { allowDraftContent, topicIds: [topicId.data] },
   );
   // Only a step on the topic the child tapped: never a quiet switch to another topic.
-  if (found?.activity.topicId === topicId.data) return openActivity(learner, found.activity);
+  const step = found?.activity.topicId === topicId.data ? found.activity : null;
+  if (step?.source.startsWith("brain:")) {
+    if (WITH_HELP.has(step.purpose)) return openActivity(learner, step);
+    redirect(topicPage);
+  }
+  if (suggested.held) redirect(topicPage);
   return startPracticeAction(topicId.data);
 }

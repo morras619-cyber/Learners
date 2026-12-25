@@ -45,7 +45,7 @@ import { guardPlans, lessonAllowed, lessonWay } from "@/learning/engine/b51/guar
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
 import { checkupFocus } from "@/learning/tutor";
-import { shownXp } from "@/lib/calm-rewards";
+import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -401,7 +401,7 @@ export async function mobileCheckupAnswer(request: Request, ctx: Params<"session
       finished: r.finished,
       feedback: r.feedback,
       help: helpForPhone(r.help, language),
-      xp: r.xp ?? null,
+      xp: rewardsHidden() ? null : (r.xp ?? null),
       sticker,
       // The reason question's words and choices, or null. Never says right or wrong.
       reasonAsk: ("reasonAsk" in r && r.reasonAsk) || null,
