@@ -19,47 +19,15 @@ import {
 } from "@/components/kids/ui";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
-import type { Db } from "@/db/client";
-import { canPracticeTest, checkOffer } from "@/exams/practice-test";
 import type { Messages } from "@/i18n";
-import { eventPracticeHeld } from "@/learning/planner/test-holds";
-import { getConfig } from "@/lib/config";
-import { todaysSession } from "@/lib/study";
+import type { todaysSession } from "@/lib/study";
 import type { PlanTopic } from "@/lib/study-plan";
+import type { TestOffer } from "@/lib/test-offers";
 import { CheckButton, whenWords } from "../calendar/EventCard";
 import { startTestAction } from "../test/actions";
 import { bookDayDoneAction } from "./actions";
 
-type Learner = Parameters<typeof todaysSession>[1];
 type Today = Awaited<ReturnType<typeof todaysSession>>;
-
-/** What today's session offers besides its topics: a practice test, or the "Where are we?" check. */
-export async function studyOffers(db: Db, learner: Learner, session: Today["session"]) {
-  const { allowDraftContent } = getConfig();
-  // On the day to go over everything, offer a practice test like the real one (Stage 31d).
-  // Planner decision 1 (FD-0077, LE5 §4): with the intelligent homepage, a test date never
-  // bypasses a Brain hold, so no practice test while a test topic is held. The Stage 47
-  // "Where are we?" check keeps its own approved eligibility (LE5 §4); open question OQ-SK4-1.
-  const held =
-    !!session &&
-    getConfig().intelligentHome &&
-    (await eventPracticeHeld(db, learner, session.test.eventId, {
-      allowDraftContent: allowDraftContent,
-    }));
-  const canTest =
-    session?.kind === "review" &&
-    !held &&
-    (await canPracticeTest(db, learner, session.test.eventId, allowDraftContent));
-  // Stage 47: on a study day, the "Where are we?" check comes first while it is offered.
-  const check =
-    session?.kind === "study"
-      ? await checkOffer(db, learner, session.test.eventId, {
-          allowDraftContent: allowDraftContent,
-        })
-      : null;
-
-  return { canTest, check };
-}
 
 function TopicCard({
   topic,
@@ -130,7 +98,7 @@ export function StudySession({
   sketch,
 }: {
   data: Today;
-  offers: Awaited<ReturnType<typeof studyOffers>>;
+  offers: TestOffer;
   m: Messages;
   sketch: boolean;
 }) {

@@ -9,8 +9,9 @@ import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { todaysSession } from "@/lib/study";
+import { studyOffers } from "@/lib/test-offers";
 import { KidsPage } from "../KidsPage";
-import { StudySession, studyOffers } from "./StudySession";
+import { StudySession } from "./StudySession";
 
 export const metadata: Metadata = { title: "Today's session - Wraggies" };
 
@@ -23,7 +24,7 @@ async function Study() {
   const m = messagesFor(learner.language);
   // Only the child's own calendar and progress.
   const data = await todaysSession(getDb(), learner, { allowDraftContent });
-  const offers = await studyOffers(getDb(), learner, data.session);
+  const offers = await studyOffers(getDb(), learner, data.session, { allowDraftContent });
   return (
     <KidsPage>
       <div lang={htmlLang(learner.language)} className="contents">

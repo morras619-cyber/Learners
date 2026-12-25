@@ -18,7 +18,6 @@ import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import {
-  canPracticeTest,
   checkOffer,
   sameStoredTestAnswer,
   startPracticeTest,
@@ -32,6 +31,7 @@ import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
+import { practiceWithheld, testOffer } from "@/lib/test-offers";
 
 const VERSION = 1;
 const invalid = () => mobileJson({ error: "invalid_request" }, 400);
@@ -85,8 +85,10 @@ export async function testsForChild(db: Db, learner: MobileLearner, allowDraftCo
   for (const e of events) {
     if ((e.kind !== "test" && e.kind !== "exam") || seen.has(e.id)) continue;
     seen.add(e.id);
-    const canPractise = await canPracticeTest(db, learner, e.id, allowDraftContent);
-    const check = canPractise ? await checkOffer(db, learner, e.id, { allowDraftContent }) : null;
+    // The website's own rules: with the intelligent homepage switch, no practice test (new or
+    // unfinished) while the Brain rests one of its topics. The phone is given no reason.
+    const { canTest, check } = await testOffer(db, learner, e.id, { allowDraftContent });
+    const held = await practiceWithheld(db, learner, e.id, { allowDraftContent });
     // An unfinished full practice test for this event, to carry on with.
     const open = await db.practiceTest.findFirst({
       where: {
@@ -105,8 +107,8 @@ export async function testsForChild(db: Db, learner: MobileLearner, allowDraftCo
       day: e.day,
       subjectCode: e.subject?.code ?? null,
       subjectName: subjects.find((s) => s.code === e.subject?.code)?.name ?? null,
-      canPractise,
-      openTestId: open?.id ?? null,
+      canPractise: canTest,
+      openTestId: held ? null : (open?.id ?? null),
       check: check ? { offered: true, continueTestId: check.continueId } : null,
     });
   }
@@ -145,6 +147,9 @@ export async function mobileStartTest(request: Request) {
     if (!offer) return mobileJson({ error: "not_available" }, 404);
     if (offer.continueId) return resumed(offer.continueId);
   } else {
+    // Planner decision 1 (FD-0077), checked again on the server as on the website.
+    if (await practiceWithheld(db, learner, eventId, { allowDraftContent }))
+      return mobileJson({ error: "not_available" }, 404);
     // The same start sent again after a lost reply: the untouched test it already made.
     const again = await db.practiceTest.findFirst({
       where: {

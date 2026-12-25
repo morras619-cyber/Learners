@@ -14,12 +14,13 @@ import { htmlLang, toLanguage } from "@/i18n/languages";
 import { addDays, childCalendar, formatDay, mondayOf, todayInSA } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
 import { todaysSession } from "@/lib/study";
+import { studyOffers, testOffer } from "@/lib/test-offers";
 import { getConfig } from "@/lib/config";
 import { activeDayKind, isHoliday } from "@/lib/day-kind";
 import { canPracticeTest, checkOffer } from "@/exams/practice-test";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
 import { KidsPage } from "../KidsPage";
-import { StudySession, studyOffers } from "../study/StudySession";
+import { StudySession } from "../study/StudySession";
 import { EventCard, whenWords } from "./EventCard";
 
 export const metadata: Metadata = { title: "My calendar - Wraggies" };
@@ -61,35 +62,16 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
     ),
   ];
   const allowDraft = getConfig().allowDraftContent;
-  const practicable = new Set(
-    (
-      await Promise.all(
-        testIds.map(async (id) =>
-          (await canPracticeTest(db, learner, id, allowDraft)) ? id : null,
-        ),
-      )
-    ).filter((x): x is string => x !== null),
-  );
-  // Stage 47: the "Where are we?" check, for tests added in good time.
-  const checks = new Map(
+  // A practice test and the Stage 47 "Where are we?" check, by the shared rules (Brain holds
+  // included, planner decision 1).
+  const offers = new Map(
     await Promise.all(
-      [...practicable].map(
+      testIds.map(
         async (id) =>
-          [id, await checkOffer(db, learner, id, { allowDraftContent: allowDraft })] as const,
+          [id, await testOffer(db, learner, id, { allowDraftContent: allowDraft })] as const,
       ),
     ),
   );
-  // Planner decision 1 (FD-0077, LE5 §4): with the intelligent homepage a test date never
-  // bypasses a Brain hold, so no practice test is offered while a test topic is held. The
-  // Stage 47 "Where are we?" check above keeps its own approved eligibility (OQ-SK4-1).
-  const held = getConfig().intelligentHome
-    ? await Promise.all(
-        [...practicable].map(async (id) =>
-          (await eventPracticeHeld(db, learner, id, { allowDraftContent: allowDraft })) ? id : null,
-        ),
-      )
-    : [];
-  const testable = new Set([...practicable].filter((id) => !held.includes(id)));
   const lang = learner.language === "af" ? "af" : "en";
   const back = monday === thisMonday ? "/kids/calendar" : `/kids/calendar?week=${monday}`;
   // The Sketchbook look with the intelligent homepage switch (founder, 24 December 2026). The
@@ -101,7 +83,10 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const cp = calendarPlanMessagesFor(learner.language);
   const study = sketch ? await todaysSession(db, learner, { allowDraftContent: allowDraft }) : null;
   const session = study?.session ?? null;
-  const offers = study && monday === thisMonday ? await studyOffers(db, learner, session) : null;
+  const sessionOffers =
+    study && monday === thisMonday
+      ? await studyOffers(db, learner, session, { allowDraftContent: allowDraft })
+      : null;
   // Later study days only: a day that has gone by is never shown as missed or still to do.
   const suggested = (study?.plan ?? []).filter((d) => d.day > today && d.kind !== "test_day");
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
@@ -128,7 +113,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       )}
 
       {study?.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      {study && offers && (session || suggested.length > 0) && (
+      {study && sessionOffers && (session || suggested.length > 0) && (
         <section
           id="study"
           className="flex w-full flex-col gap-3 text-left"
@@ -138,7 +123,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           <h2 id="todays-study" className={h2}>
             {heading(m.study.title)}
           </h2>
-          <StudySession data={study} offers={offers} m={m} sketch />
+          <StudySession data={study} offers={sessionOffers} m={m} sketch />
           <p className={sk.free}>{cp.missedDay}</p>
         </section>
       )}
@@ -160,8 +145,8 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                     subjectName={subjectName(e.subject?.code)}
                     when={whenWords(e.day, today, c)}
                     back={back}
-                    canTest={testable.has(e.id) && e.day >= today}
-                    check={checks.get(e.id) ?? null}
+                    canTest={!!offers.get(e.id)?.canTest && e.day >= today}
+                    check={offers.get(e.id)?.check ?? null}
                     sketch={sketch}
                   />
                 </li>
@@ -219,8 +204,8 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                       m={m}
                       subjectName={subjectName(e.subject?.code)}
                       back={back}
-                      canTest={testable.has(e.id) && e.day >= today}
-                      check={checks.get(e.id) ?? null}
+                      canTest={!!offers.get(e.id)?.canTest && e.day >= today}
+                      check={offers.get(e.id)?.check ?? null}
                       sketch={sketch}
                     />
                   ))

@@ -42,7 +42,9 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedTestAnswer } from "@/exams/practice-test";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
+import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
+import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
 import { DB_TYPE, FORMATS, type Format } from "@/questions/formats";
@@ -459,6 +461,51 @@ describe("phone practice tests: written answers", () => {
     expect(Object.keys(r).sort()).toEqual(
       ["eventId", "id", "kind", "showsDraft", "subjectCode", "title", "version", "xpEarned"].sort(),
     );
+  });
+
+  it("a topic the Brain rests: no practice test is listed, started or carried on (switch on)", async () => {
+    vi.stubEnv("INTELLIGENT_HOME", "true");
+    vi.stubEnv("TEACHING_ENGINE", "true");
+    resetConfigForTests();
+    try {
+      const kid = await phoneChild(6);
+      const skill = await db.diagnosticSkill.findFirstOrThrow({
+        where: { code: REFERRED_SKILL },
+        orderBy: { createdAt: "desc" },
+      });
+      const [eventId] = await createEvent(
+        db,
+        kid.parentId,
+        kid.childId,
+        {
+          kind: "test",
+          title: "Fractions test",
+          date: addDays(todayInSA(), 10),
+          subjectCode: "MATH",
+          topicIds: [skill.topicId],
+        },
+        { allowDraftContent: true },
+      );
+      const listed = async () => (await (await testsList(get(kid.token))).json()).tests[0];
+      const { testId } = await (await testsStart(post(kid.token, { eventId }))).json();
+      expect(await listed()).toMatchObject({ canPractise: true, openTestId: testId });
+
+      await referredJourney(db, kid.childId, new Date());
+      expect(await listed()).toMatchObject({ canPractise: false, openTestId: null });
+      const refused = await testsStart(post(kid.token, { eventId }));
+      expect(refused.status).toBe(404);
+      // No reason is given.
+      expect(await refused.json()).toEqual({ error: "not_available" });
+      expect(await db.practiceTest.count({ where: { learnerProfileId: kid.childId } })).toBe(1);
+
+      // Switch off: exactly as before.
+      vi.stubEnv("INTELLIGENT_HOME", "false");
+      resetConfigForTests();
+      expect(await listed()).toMatchObject({ canPractise: true, openTestId: testId });
+    } finally {
+      vi.unstubAllEnvs();
+      resetConfigForTests();
+    }
   });
 
   it("a brother, sister or another family cannot see, answer or replay a finished test", async () => {
