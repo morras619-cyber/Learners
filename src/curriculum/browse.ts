@@ -103,6 +103,15 @@ export async function subjectsForGrade(db: Db, opts: Options) {
   return { subjects, showsDraft: anyDraft };
 }
 
+/** The names of these topics as this learner sees them. A topic they may not see is left out. */
+export async function topicTitles(db: Db, topicIds: readonly string[], opts: Options) {
+  const rows = await db.topic.findMany({
+    where: { ...topicFilter(opts), id: { in: [...topicIds] } },
+    select: { id: true, title: true, names: { ...namesIn(opts), select: { title: true } } },
+  });
+  return new Map(rows.map((t) => [t.id, t.names[0]?.title ?? t.title]));
+}
+
 /** Visible topics of one subject for this grade, grouped by term. */
 export async function topicsForSubject(db: Db, subjectCode: string, opts: Options) {
   const language = nameLanguage(opts);

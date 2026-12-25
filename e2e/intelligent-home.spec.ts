@@ -172,6 +172,47 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/\/kids\/exams$/);
   });
 
+  test("a finished practice test says what went well and what may come next (LE4.16)", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await childAtHome(page, "ihomeafter", "5");
+    await page.goto("/kids/exams/MATH");
+    await page.getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: "Start a practice test" }).click();
+    await expect(page).toHaveURL(/\/kids\/test\//);
+    const done = page.getByText("Test done!").filter({ visible: true });
+    for (let i = 1; i <= 25; i++) {
+      const status = page
+        .getByText(new RegExp(`^Question ${i} of \\d+$`))
+        .filter({ visible: true });
+      await expect(status.or(done).first()).toBeVisible();
+      if (await done.isVisible()) break;
+      const pad = page.getByTestId("number-pad").filter({ visible: true });
+      const answers = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
+      if (await pad.isVisible()) {
+        await pad.getByRole("button", { name: "1", exact: true }).click();
+        await page
+          .getByRole("button", { name: /^(Next|Finish)$/ })
+          .filter({ visible: true })
+          .click();
+      } else await answers.first().click();
+    }
+    await expect(done).toBeVisible();
+    await expect(page.getByTestId("went-well").filter({ visible: true })).toBeVisible();
+    const next = page.getByTestId("next-step").filter({ visible: true });
+    await expect(next.getByRole("heading", { name: "What next?" })).toBeVisible();
+    await expect(next.locator('a[href^="/kids/topics/"]')).toHaveCount(1);
+    await expect(next.getByRole("link", { name: "Or choose something else" })).toBeVisible();
+    await expect(page.getByText("%")).toHaveCount(0);
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      "result fits 320px",
+    ).toBeLessThanOrEqual(320);
+    await check(page, "practice test result with the switch on");
+  });
+
   test("Learn & Practise opens every subject for the grade, each a real link", async ({ page }) => {
     await childAtHome(page, "ihomesubj", "4");
     await page.getByRole("button", { name: "Learn & Practise", exact: true }).click();

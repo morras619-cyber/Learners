@@ -78,8 +78,10 @@ async function parentOf(db: Db, deviceId: string) {
 /**
  * The planner's invitation inside one subject (LE1, LE4: after a practice test, and on the
  * subject's own page): the same Brain, holds and rules as the board, limited to the subject the
- * child chose. After a test (`topicIds`), an eligible step on a topic of that test comes before
- * the subject's first one. The marks are never read here: the step is an offer, not a verdict.
+ * child chose. After a test or a round (`topicIds`), an eligible step on one of its topics comes
+ * before the subject's first one; after a test, a topic where not every answer was right yet
+ * (`notYetIds`) comes first of all (LE4.16). That only chooses between steps the planner already
+ * allows: a mark never makes a step, lifts a rest or changes what we know about the child.
  * Null when there is nothing to offer, the parent switched suggestions off, it is a school
  * holiday, or anything fails: the page then simply leaves it out.
  */
@@ -89,7 +91,7 @@ export async function subjectInvitation(
   child: Child,
   subjectCode: string,
   m: HomeMessages,
-  opts: FactsOpts & { topicIds?: readonly string[] },
+  opts: FactsOpts & { topicIds?: readonly string[]; notYetIds?: readonly string[] },
 ): Promise<Board | null> {
   try {
     const [parentId, allowed] = await Promise.all([
@@ -101,7 +103,8 @@ export async function subjectInvitation(
     if (isHoliday(facts.dayKind)) return null;
     const view = childView(plan(facts, "subject", subjectCode));
     const steps = view.invitation ? [view.invitation, ...view.choices] : [];
-    const step = steps.find((s) => opts.topicIds?.includes(s.topicId)) ?? steps[0];
+    const on = (ids?: readonly string[]) => steps.find((s) => ids?.includes(s.topicId));
+    const step = on(opts.notYetIds) ?? on(opts.topicIds) ?? steps[0];
     if (!step) return null;
     const topic = await topicForLearner(
       db,

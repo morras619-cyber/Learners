@@ -7,6 +7,7 @@ import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { practiceTestReport } from "@/exams/practice-test";
+import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
 import { checkAnswerAction, deleteTestAction } from "../actions";
@@ -173,6 +174,14 @@ async function Report({
           sure of are for you to check with the marking guide. The test is a guide, not the
           school&apos;s mark, and one test is not enough to say a topic is hard.
         </p>
+        {/* LE4.09, LE4.17: an honest word when the bank had too few new questions left. */}
+        {getConfig().intelligentHome && r.metBefore > 0 && (
+          <p className="text-sm text-zinc-700" data-testid="met-before">
+            {r.metBefore} of these questions {r.metBefore === 1 ? "was" : "were"} not new to {name}.
+            A test asks new questions first and uses earlier ones when there are not enough. A right
+            answer to a question seen before may only show that {name} remembers it.
+          </p>
+        )}
       </section>
 
       <section className="flex flex-col gap-2" aria-labelledby="per-topic">
