@@ -119,7 +119,12 @@ export default function MobileAccess({
       session.current = null;
     };
   }, [api]);
+  /**
+   * "This session has ended", from any screen. Each screen keeps the function of the child it was
+   * opened for, so a late reply after that child signed out never signs out the next one.
+   */
   const expire = () => {
+    if (!sessionToken || session.current !== sessionToken) return;
     session.current = null;
     setSessionToken(null);
     F(null);
