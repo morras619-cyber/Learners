@@ -1,33 +1,35 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Page } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { linkPhoneWords } from "@/i18n/parent/link-phone";
 import { listChildren } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { LinkPhoneForm } from "../LinkPhoneForm";
 
-export const metadata: Metadata = { title: "Link a child's phone - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.titles.linkPhone);
 
 async function Panel() {
   const parent = await requireParent();
   const kids = await listChildren(getDb(), parent.userId);
   if (kids.length === 0) redirect("/account");
+  const language = await parentLanguage();
   return (
-    <>
-      <p className="text-base">
-        Your child can use Wraggies on their own phone without your email or password. You show a
-        one-time code here; their phone shows only the children you choose, and each child still
-        types their PIN.
-      </p>
-      <LinkPhoneForm kids={kids.map((k) => ({ id: k.id, nickname: k.nickname }))} />
-    </>
+    <InLanguage language={language}>
+      <p className="text-base">{linkPhoneWords(language).intro}</p>
+      <LinkPhoneForm
+        kids={kids.map((k) => ({ id: k.id, nickname: k.nickname }))}
+        language={language}
+      />
+    </InLanguage>
   );
 }
 
 export default function LinkPhonePage() {
   return (
-    <Page title="Link a child's phone">
+    <Page title={<ParentText of={(w) => w.titles.linkPhone} />}>
       <Suspense fallback={<p className="text-base">Loading...</p>}>
         <Panel />
       </Suspense>

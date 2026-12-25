@@ -1,109 +1,67 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Page } from "@/components/ui";
+import { namesForParent } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
 import { parentDiagnosis, type TopicDiagnosis } from "@/diagnosis/report";
 import { RULES } from "@/diagnosis/evidence";
-import type { Change, HowSure, Overall, SkillWord } from "@/diagnosis/progression";
+import type { SkillWord } from "@/diagnosis/progression";
+import { checkupWords, type CheckupWords } from "@/i18n/parent/checkup";
+import { topicInAfrikaans } from "@/i18n/parent/checkup-content-af";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Check-up - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.titles.checkup);
 
-const WORD: Record<SkillWord, { label: string; style: string }> = {
-  not_checked: { label: "Not checked yet", style: "bg-zinc-100 text-zinc-900" },
-  not_enough_evidence: { label: "Not enough evidence yet", style: "bg-zinc-100 text-zinc-900" },
-  needs_help: { label: "Needs help", style: "bg-amber-100 text-amber-950" },
-  still_developing: { label: "Still developing", style: "bg-sky-100 text-sky-950" },
-  strong: { label: "Strong", style: "bg-green-100 text-green-950" },
-  learnt: { label: "Learnt", style: "bg-green-200 text-green-950" },
+const STYLE: Record<SkillWord, string> = {
+  not_checked: "bg-zinc-100 text-zinc-900",
+  not_enough_evidence: "bg-zinc-100 text-zinc-900",
+  needs_help: "bg-amber-100 text-amber-950",
+  still_developing: "bg-sky-100 text-sky-950",
+  strong: "bg-green-100 text-green-950",
+  learnt: "bg-green-200 text-green-950",
 };
-
-const OVERALL: Record<Overall, string> = {
-  not_enough_evidence: "Not enough evidence yet",
-  improving: "Improving",
-  mixed: "Some progress, some slipping back",
-  keep_practising: "Keep practising",
-  doing_well: "Doing well",
-};
-
-const SURE: Record<HowSure, string> = {
-  not_sure_yet: "Not sure yet",
-  fairly_sure: "Fairly sure",
-  quite_sure: "Quite sure",
-};
-
-const CHANGE: Record<Change["word"], string> = {
-  improved: "Improved after practice",
-  no_clear_change: "No clear change yet",
-  went_back: "Went back a little",
-};
-
-/** "2026-03-12" as "12 Mar". */
-const shortDay = (day: string) =>
-  new Date(`${day}T12:00:00Z`).toLocaleDateString("en-ZA", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
-
-const list = (xs: string[]) =>
-  xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
-
-const STEP_NAMES = {
-  lesson: "Learn it (a short lesson)",
-  guided: "Practise with hints",
-  independent: "Practise on their own",
-  retest: "Show what they learnt (a short retest)",
-} as const;
-
-const STEP_STATUS = {
-  done: "done",
-  next: "next",
-  later: "later",
-  tomorrow: "from tomorrow",
-} as const;
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 type ReportSkill = TopicDiagnosis["skills"][number];
 /** One skill of the check-up report. */
-function SkillItem({ s, nickname, grade }: { s: ReportSkill; nickname: string; grade: number }) {
+function SkillItem({
+  s,
+  nickname,
+  grade,
+  t,
+}: {
+  s: ReportSkill;
+  nickname: string;
+  grade: number;
+  t: CheckupWords;
+}) {
   return (
     <li className="rounded-lg border border-zinc-300 p-3 text-base">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <strong>{s.name}</strong>
-        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${WORD[s.word].style}`}>
-          {WORD[s.word].label}
+        <span className={`rounded-full px-3 py-1 text-sm font-semibold ${STYLE[s.word]}`}>
+          {t.word[s.word]}
         </span>
       </div>
       <p className="text-sm text-zinc-700">
-        {s.evidence.answers === 0
-          ? "No answers yet."
-          : `Based on ${plural(s.evidence.answers, "answer")} on ${plural(s.evidence.days, "day")}.`}
-        {s.word === "learnt" && " Checked again about a week later."}
+        {s.evidence.answers === 0 ? t.noAnswers : t.based(s.evidence.answers, s.evidence.days)}
+        {s.word === "learnt" && t.checkedAgain}
       </p>
       {s.change && (
         <p className="mt-1 text-sm">
-          {CHANGE[s.change.word]}: before {s.change.before.right} of {s.change.before.answers}{" "}
-          right, after {s.change.after.right} of {s.change.after.answers}.
+          {t.change(t.changeWord[s.change.word], s.change.before, s.change.after)}
         </p>
       )}
       {s.earlier?.verdict === "starts_earlier" && (
-        <p className="mt-1 text-sm">
-          The gap seems to start earlier: {nickname} also found the earlier-grade skill hard (
-          {s.earlier.names.join(", ")}). The practice starts there.
-        </p>
+        <p className="mt-1 text-sm">{t.startsEarlier(nickname, s.earlier.names)}</p>
       )}
       {s.earlier?.verdict === "earlier_fine" && (
-        <p className="mt-1 text-sm">
-          The earlier-grade skill ({s.earlier.names.join(", ")}) looks fine, so the difficulty is
-          with the Grade {grade} step itself.
-        </p>
+        <p className="mt-1 text-sm">{t.earlierFine(s.earlier.names, grade)}</p>
       )}
     </li>
   );
@@ -114,18 +72,20 @@ function Topic({
   nickname,
   grade,
   inJourney,
+  t,
 }: {
   d: TopicDiagnosis;
   nickname: string;
   grade: number;
   /** Skills a teaching journey teaches: their old step list is not shown (it does not apply). */
   inJourney: ReadonlySet<string>;
+  t: CheckupWords;
 }) {
   const plans = d.plans.filter((p) => !inJourney.has(p.skillId));
   const targets = d.skills.filter((s) => s.kind === "target");
   const unchecked = targets.filter((s) => s.word === "not_checked" && s.evidence.answers === 0);
   const checked = targets.filter((s) => !unchecked.includes(s));
-  const rank = (w: SkillWord) => Object.keys(WORD).indexOf(w);
+  const rank = (w: SkillWord) => Object.keys(STYLE).indexOf(w);
   const progressed = targets
     .filter(
       (s) =>
@@ -144,42 +104,38 @@ function Topic({
         {d.topic.subject.name}: {d.topic.title}
       </h2>
       {d.checkups.finished === 0 ? (
-        <p className="text-base">{nickname} has not finished a check-up on this topic yet.</p>
+        <p className="text-base">{t.notFinished(nickname)}</p>
       ) : (
         <div
           className="flex flex-col gap-1 rounded-lg bg-zinc-50 p-3 text-base"
           data-testid="overall"
         >
           <p>
-            <strong>Overall: {OVERALL[d.overall]}</strong>
+            <strong>{t.overall(t.overallWord[d.overall])}</strong>
           </p>
           {(progressed.length > 0 || practice.length > 0) && (
             <p>
-              {progressed.length > 0 && `${nickname} has made progress with ${list(progressed)}. `}
-              {practice.length > 0 &&
-                `${list(practice).replace(/^./, (c) => c.toUpperCase())} still ${practice.length === 1 ? "needs" : "need"} practice.`}
+              {progressed.length > 0 && t.progressed(nickname, progressed)}
+              {practice.length > 0 && t.practice(practice)}
             </p>
           )}
           <p>
-            How sure are we? {SURE[d.sure.word]}: {plural(d.sure.answers, "answer")} over{" "}
-            {plural(d.sure.days, "day")}.
-            {d.notSure > 0 && ` ${nickname} said "not sure yet" ${plural(d.notSure, "time")}.`}
+            {t.sure(t.sureWord[d.sure.word], d.sure.answers, d.sure.days)}
+            {d.notSure > 0 && t.notSure(nickname, d.notSure)}
           </p>
         </div>
       )}
 
       {d.resting.length > 0 && (
         <p className="rounded-lg border-2 border-amber-300 p-3 text-base" data-testid="resting">
-          <strong>{list(d.resting)}:</strong> this is taking longer than usual. A teacher could help
-          find out why. We will not offer more rounds on it for {RULES.rounds.pauseDays} days;{" "}
-          {nickname} can still practise freely.
+          <strong>{t.list(d.resting)}:</strong> {t.resting(nickname, RULES.rounds.pauseDays)}
         </p>
       )}
 
       {checked.length > 0 && (
         <ul className="flex flex-col gap-2" data-testid="skills">
           {checked.map((s) => (
-            <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} />
+            <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} t={t} />
           ))}
         </ul>
       )}
@@ -187,11 +143,11 @@ function Topic({
         // Skills with no answers yet, folded away so the result shows first (review N5).
         <details className="rounded-lg border border-zinc-300 p-3 text-base">
           <summary className="min-h-12 cursor-pointer py-3 font-semibold">
-            Other skills ({unchecked.length}, not checked yet)
+            {t.others(unchecked.length)}
           </summary>
           <ul className="flex flex-col gap-2" data-testid="skills-unchecked">
             {unchecked.map((s) => (
-              <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} />
+              <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} t={t} />
             ))}
           </ul>
         </details>
@@ -202,29 +158,29 @@ function Topic({
           className="flex flex-col gap-2 rounded-lg border-2 border-teal-600 p-3 text-base"
           data-testid="work-on-next"
         >
-          <h3 className="text-lg font-bold">What to work on next</h3>
+          <h3 className="text-lg font-bold">{t.workOnNext}</h3>
           <p>
-            {d.workOnNext.stepBack && "First a step back: "}
+            {d.workOnNext.stepBack && t.stepBack}
             {d.workOnNext.text}
           </p>
           {d.workOnNext.mixUp && (
             <p>
-              A likely mix-up: <strong>{d.workOnNext.mixUp.name}.</strong> {d.workOnNext.mixUp.text}
+              {t.mixUp} <strong>{d.workOnNext.mixUp.name}.</strong> {d.workOnNext.mixUp.text}
             </p>
           )}
-          <h4 className="font-bold">Try this together (about 10 minutes)</h4>
+          <h4 className="font-bold">{t.tryThis}</h4>
           <p>{d.workOnNext.tryTogether}</p>
         </div>
       )}
 
       {overTime.length > 0 && (
         <div className="flex flex-col gap-1" data-testid="over-time">
-          <h3 className="text-lg font-bold">Over time</h3>
+          <h3 className="text-lg font-bold">{t.overTime}</h3>
           <ul className="flex flex-col gap-1 text-base">
             {overTime.map((s) => (
               <li key={s.id}>
                 <strong>{s.name}:</strong>{" "}
-                {s.history.map((h) => `${WORD[h.word].label} (${shortDay(h.day)})`).join(" → ")}
+                {s.history.map((h) => `${t.word[h.word]} (${t.day(h.day)})`).join(" → ")}
               </li>
             ))}
           </ul>
@@ -233,24 +189,21 @@ function Topic({
 
       {d.findings.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-lg font-bold">Possible misunderstandings</h3>
+          <h3 className="text-lg font-bold">{t.misunderstandings}</h3>
           <ul className="flex flex-col gap-2">
             {d.findings.map((f) => (
               <li key={f.code} className="rounded-lg border-2 border-amber-300 p-3 text-base">
                 <strong>{f.name}</strong>
                 {f.status === "grown_out_of" && (
-                  <span className="ml-2 rounded-full bg-green-100 px-2 text-sm">
-                    seems to have grown out of it
-                  </span>
+                  <span className="ml-2 rounded-full bg-green-100 px-2 text-sm">{t.grownOut}</span>
                 )}
                 <p className="mt-1">{f.parentText}</p>
                 <p className="mt-1 text-sm text-zinc-700">
-                  Seen {plural(f.times, "time")} on {plural(f.days, "day")} (
-                  {f.skillNames.join(", ")}).
+                  {t.seen(f.times, f.days, f.skillNames)}
                 </p>
                 {f.status === "likely" && (
                   <p className="mt-2">
-                    <strong>Try together:</strong> {f.doTogether}
+                    <strong>{t.tryTogether}</strong> {f.doTogether}
                   </p>
                 )}
               </li>
@@ -261,24 +214,21 @@ function Topic({
 
       {d.wordProblems.flagged && (
         <p className="rounded-lg bg-sky-50 p-3 text-base">
-          <strong>Word problems:</strong> {nickname} does the plain calculations well (
-          {d.wordProblems.calculation.right} of {d.wordProblems.calculation.answers} right) but
-          finds the same maths harder in a story ({d.wordProblems.application.right} of{" "}
-          {d.wordProblems.application.answers} right). Reading the question together, and asking
-          &quot;what must we find?&quot;, may help more than extra sums.
+          <strong>{t.wordProblems}</strong>{" "}
+          {t.wordProblemsText(nickname, d.wordProblems.calculation, d.wordProblems.application)}
         </p>
       )}
 
       {plans.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-lg font-bold">{nickname}&apos;s next steps</h3>
+          <h3 className="text-lg font-bold">{t.nextSteps(nickname)}</h3>
           {plans.map((p) => (
             <div key={p.skillId} className="rounded-lg border border-zinc-300 p-3 text-base">
               <strong>{p.name}</strong>
               <ol className="mt-1 list-decimal pl-6">
                 {p.steps.map((s) => (
                   <li key={s.kind}>
-                    {STEP_NAMES[s.kind]} ({STEP_STATUS[s.status]})
+                    {t.step[s.kind]} ({t.stepStatus[s.status]})
                   </li>
                 ))}
               </ol>
@@ -290,17 +240,42 @@ function Topic({
   );
 }
 
+/** The same findings and numbers, with the names and ideas in Afrikaans. */
+async function inAfrikaans(topics: TopicDiagnosis[], allowDraftContent: boolean) {
+  const ids = topics.map((d) => d.topic.id);
+  const [names, rows] = await Promise.all([
+    namesForParent(getDb(), ids, { language: "af", allowDraftContent }),
+    getDb().topic.findMany({
+      where: { id: { in: ids } },
+      select: { id: true, subject: { select: { code: true } } },
+    }),
+  ]);
+  const subject = new Map(rows.map((r) => [r.id, names.subjects.get(r.subject.code)]));
+  return topics.map((d) =>
+    topicInAfrikaans(
+      d,
+      subject.get(d.topic.id) ?? d.topic.subject.name,
+      names.topics.get(d.topic.id) ?? d.topic.title,
+    ),
+  );
+}
+
 async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();
   const { childId } = await params;
+  const { allowDraftContent } = getConfig();
   // Only this parent's own children; anything else is "not found".
   const data = await parentDiagnosis(getDb(), parent.userId, childId, {
-    allowDraftContent: getConfig().allowDraftContent,
+    allowDraftContent,
   }).catch((e) => {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
-  const { child, topics } = data;
+  const { child } = data;
+  const language = await parentLanguage();
+  const t = checkupWords(language);
+  const topics =
+    language === "af" ? await inAfrikaans(data.topics, allowDraftContent) : data.topics;
   // Skills with a teaching journey (only where the teaching engine runs): the journey, shown on
   // "What Learners knows", replaces the old step list for them, as on the child's topic page.
   const inJourney = new Set(
@@ -314,14 +289,11 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
       : [],
   );
   return (
-    <>
-      {topics.some((t) => t.showsDraft) && <PrototypeBanner />}
+    <InLanguage language={language}>
+      {topics.some((d) => d.showsDraft) && <PrototypeBanner language={language} />}
       <h2 className="text-2xl font-bold">{child.nickname}</h2>
       {topics.length === 0 ? (
-        <p className="text-base">
-          There are no check-ups for Grade {child.gradeNumber} yet. The first one is for Grade 6
-          fractions.
-        </p>
+        <p className="text-base">{t.none(child.gradeNumber)}</p>
       ) : (
         topics.map((d) => (
           <Topic
@@ -330,6 +302,7 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
             nickname={child.nickname}
             grade={child.gradeNumber}
             inJourney={inJourney}
+            t={t}
           />
         ))
       )}
@@ -338,47 +311,21 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
           href={`/account/children/${child.id}/learning`}
           className="min-h-12 text-blue-700 underline"
         >
-          What Wraggies knows so far, skill by skill (early version)
+          {t.knows}
         </Link>
       )}
       <details className="rounded-lg border border-zinc-300 p-3 text-base">
-        <summary className="min-h-12 cursor-pointer py-3 font-semibold">How this works</summary>
+        <summary className="min-h-12 cursor-pointer py-3 font-semibold">{t.how}</summary>
         <ul className="flex list-disc flex-col gap-1 pl-6">
-          <li>
-            A check-up asks a few questions per skill: some about the idea, some calculations, some
-            word problems, and some that check for a common mix-up. {child.nickname} is not told
-            right or wrong, and can say &quot;not sure yet&quot;.
-          </li>
-          <li>
-            We only give a label once there is enough evidence: at least {RULES.some.answers}{" "}
-            answers, on at least {RULES.some.days} different days, of at least{" "}
-            {RULES.some.categories} kinds. One check-up never gives a label.
-          </li>
-          <li>
-            &quot;Not enough evidence yet&quot; means we have not seen enough answers, on enough
-            different days, to say anything fair. It is not a bad result: more check-ups will tell.
-          </li>
-          <li>
-            &quot;Learnt&quot; means strong now, and still right when we checked again about a week
-            later. &quot;Before&quot; and &quot;after&quot; numbers only appear once there are at
-            least {RULES.change.before} answers on each side.
-          </li>
-          <li>
-            A misunderstanding is only shown when the same kind of wrong answer comes up more than
-            once, on different days.
-          </li>
-          <li>
-            These rules are a first version and have not yet been checked against real results. The
-            questions have not yet been reviewed by a teacher. Treat this as a hint, not a verdict,
-            and talk to {child.nickname}&apos;s teacher if you are worried. This is a guide for
-            parents, not a diagnosis of a learning difficulty.
-          </li>
+          {t.howList(child.nickname, { ...RULES.some, before: RULES.change.before }).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
         </ul>
       </details>
       <Link href={`/account/children/${child.id}`} className="min-h-12 text-blue-700 underline">
-        Back to progress
+        {t.back}
       </Link>
-    </>
+    </InLanguage>
   );
 }
 
@@ -386,7 +333,7 @@ export default function CheckupReportPage({
   params,
 }: PageProps<"/account/children/[childId]/checkup">) {
   return (
-    <Page title="Check-up">
+    <Page title={<ParentText of={(w) => w.titles.checkup} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <Checkup params={params} />
       </Suspense>

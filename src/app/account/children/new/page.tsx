@@ -1,30 +1,34 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Page } from "@/components/ui";
+import { childFormWords } from "@/i18n/parent/child-form";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { addChildAction } from "../actions";
 import { ChildForm } from "../ChildForm";
 
-export const metadata: Metadata = { title: "Add a child - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.titles.addChild);
 
 async function Gate() {
   await requireParent();
-  return <ChildForm action={addChildAction} mode="new" />;
+  const language = await parentLanguage();
+  return (
+    <InLanguage language={language}>
+      <p className="text-base">{childFormWords(language).intro}</p>
+      <ChildForm action={addChildAction} mode="new" language={language} />
+    </InLanguage>
+  );
 }
 
 export default function NewChildPage() {
   return (
-    <Page title="Add a child">
-      <p className="text-base">
-        We only ask for what we need: a nickname, grade, picture and PIN. No surname, photo, school
-        or birthday.
-      </p>
+    <Page title={<ParentText of={(w) => w.titles.addChild} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <Gate />
       </Suspense>
       <Link href="/account" className="text-blue-700 underline">
-        Back to your account
+        <ParentText of={(w) => w.backToAccount} />
       </Link>
     </Page>
   );
