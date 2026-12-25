@@ -133,6 +133,9 @@ function createMobileApi(base, fetcher = fetch) {
     studyDone: (token) => call("/study/done", token, {}),
     exams: (token) => call("/exams", token),
     examSubject: (token, code) => call("/exams/" + encodeURIComponent(code), token),
+    // One practice exam (LE4.02): its start page. It opens through startChosenTest.
+    examStart: (token, code, term) =>
+      call("/exams/" + encodeURIComponent(code) + "/" + encodeURIComponent(term), token),
     startChosenTest: (token, body) => call("/exams", token, body),
     startTest: (token, eventId, kind = "full") => call("/tests", token, { eventId, kind }),
     // My Progress and the Homework Helper (LE2.14, LE6.27).

@@ -10,6 +10,8 @@ const {
   calendarView,
   examsView,
   examSubjectView,
+  examStartView,
+  testName,
   progressView,
   whenWords,
   dayWords,
@@ -195,7 +197,7 @@ function Exams({ data, w, busy, act }) {
               key={x.testId}
               primary
               disabled={busy}
-              label={`${x.title} · ${e.answered(x.answered, x.total)}`}
+              label={`${testName(x, w)} · ${e.answered(x.answered, x.total)}`}
               onPress={() => act.open(x.testId)}
             />
           ))}
@@ -217,6 +219,12 @@ function Exams({ data, w, busy, act }) {
           ))}
         </View>
       )}
+      {data.canChooseTest === false && (
+        <View style={s.card}>
+          <Heading>{w.exam.heading}</Heading>
+          <Text style={s.body}>{w.exam.noneForGrade}</Text>
+        </View>
+      )}
       {data.canChooseTest && (
         <View style={s.card}>
           <Heading>{e.choose}</Heading>
@@ -236,7 +244,7 @@ function Exams({ data, w, busy, act }) {
           {data.done.map((x) => (
             <Action
               key={x.testId}
-              label={x.title}
+              label={testName(x, w)}
               disabled={busy}
               onPress={() => act.open(x.testId)}
             />
@@ -280,6 +288,104 @@ function Progress({ data, w, busy, act, refused }) {
         </View>
       ))}
     </>
+  );
+}
+
+/**
+ * A whole practice exam of this subject, only if the child wants one (LE4.02). An older server
+ * sends no list, and then nothing is said; with no topic to practise either, the topics' own
+ * "nothing here yet" says it.
+ */
+function PracticeExams({ data, w, busy, act }) {
+  if (!data.exams || !data.terms.length) return null;
+  const x = w.exam;
+  return (
+    <View style={s.card}>
+      <Heading>{x.heading}</Heading>
+      <Text style={s.body}>{data.exams.length ? x.onlyIfYouWant : x.noneForSubject}</Text>
+      {data.exams.map((exam) => (
+        <Action
+          key={exam.term}
+          label={`${exam.title} · ${exam.line}`}
+          disabled={busy}
+          onPress={() => act.exam(data.subject.code, exam.term, exam.title)}
+        />
+      ))}
+    </View>
+  );
+}
+
+/**
+ * The calm start page of one practice exam, as on the website: how long, how many marks, what is
+ * in it and what is left out, in the server's words, before anything starts. Looking stores
+ * nothing, and "Not now" is always there. Without a `page` the server has no such exam now.
+ */
+function ExamStart({ exam, w, busy, act }) {
+  const x = w.exam;
+  const { code, term, title, page } = exam;
+  const paper = page?.paper;
+  return (
+    <View style={s.card}>
+      <Heading>{page?.title ?? title}</Heading>
+      {!page && (
+        <>
+          <Text accessibilityLiveRegion="polite" style={s.body}>
+            {x.none}
+          </Text>
+          <Action
+            primary
+            label={x.chooseTopics}
+            disabled={busy}
+            onPress={() => act.leaveExam(code)}
+          />
+        </>
+      )}
+      {page?.carryOn && (
+        <Action
+          primary
+          label={page.carryOn.line}
+          disabled={busy}
+          onPress={() => act.open(page.carryOn.testId, true)}
+        />
+      )}
+      {paper && (
+        <>
+          {page.carryOn && <Text style={s.label}>{x.startNew}</Text>}
+          <Text style={s.label}>
+            {[
+              x.questions(paper.questions),
+              w.test.worth(paper.marks),
+              w.study.minutes(paper.minutes),
+            ].join(" · ")}
+          </Text>
+          <Text style={s.body}>{page.covers}.</Text>
+          {paper.sections.length > 1 && (
+            <View style={s.stack}>
+              <Text accessibilityRole="header" style={s.label}>
+                {x.parts}
+              </Text>
+              {paper.sections.map((part) => (
+                <Text key={part.title} style={s.body}>
+                  {part.title}: {x.questions(part.questions)}, {w.test.worth(part.marks)}
+                </Text>
+              ))}
+            </View>
+          )}
+          {paper.lines.map((line) => (
+            <Text key={line} style={s.body}>
+              {line}
+            </Text>
+          ))}
+          <Action
+            primary={!page.carryOn}
+            label={x.open}
+            disabled={busy}
+            onPress={() => act.startExam(code, term, title)}
+          />
+        </>
+      )}
+      {page && <Action label={x.notNow} disabled={busy} onPress={() => act.leaveExam(code)} />}
+    </View>
   );
 }
 
@@ -343,6 +449,8 @@ export default function LiveCentre({ page, connection, lang, intro }) {
   const w = WORDS[lang ? 1 : 0];
   const [data, setData] = useState(null);
   const [subject, setSubject] = useState(null);
+  // The practice exam whose start page is open: { code, term, title, page }.
+  const [exam, setExam] = useState(null);
   const [week, setWeek] = useState(null);
   const [open, setOpen] = useState(null);
   const [error, setError] = useState("");
@@ -391,13 +499,22 @@ export default function LiveCentre({ page, connection, lang, intro }) {
       setBusy(false);
     }
   };
-  const openTest = (reply) => {
+  const openTest = (reply, isExam = false) => {
     if (reply?.version !== 1 || typeof reply.testId !== "string") throw Error("invalid_response");
-    setOpen({ testId: reply.testId });
+    setOpen({ testId: reply.testId, isExam });
+  };
+  /** The start page, or the calm "not here now" when the server has no such practice exam. */
+  const orNoExam = async (code, term, title, action) => {
+    try {
+      await action();
+    } catch (e) {
+      if (e.message !== "not_available" && e.message !== "not_found") throw e;
+      setExam({ code, term, title, page: null });
+    }
   };
   const act = {
     week: setWeek,
-    open: (testId) => setOpen({ testId }),
+    open: (testId, isExam = false) => setOpen({ testId, isExam }),
     test: (eventId) => run(async () => openTest(await api.startTest(token, eventId))),
     check: (eventId, check) =>
       check.continueTestId
@@ -406,6 +523,24 @@ export default function LiveCentre({ page, connection, lang, intro }) {
     chosen: (body) => run(async () => openTest(await api.startChosenTest(token, body))),
     again: (againTestId) =>
       run(async () => openTest(await api.startChosenTest(token, { againTestId }))),
+    exam: (code, term, title) =>
+      run(() =>
+        orNoExam(code, term, title, async () => {
+          const page = examStartView(await api.examStart(token, code, term), code, term);
+          setExam({ code, term, title, page });
+        }),
+      ),
+    startExam: (subjectCode, examTerm, title) =>
+      run(() =>
+        orNoExam(subjectCode, examTerm, title, async () =>
+          openTest(await api.startChosenTest(token, { subjectCode, examTerm }), true),
+        ),
+      ),
+    /** Back to the subject's own page, as on the website. */
+    leaveExam: (code) => {
+      setExam(null);
+      if (subject?.subject.code !== code) act.subject(code);
+    },
     subject: (code) => run(async () => setSubject(examSubjectView(await api.examSubject(token, code)))),
     practise: (topicId, subjectCode) =>
       run(async () => {
@@ -426,6 +561,11 @@ export default function LiveCentre({ page, connection, lang, intro }) {
       }),
   };
   const close = () => {
+    // After a practice exam: the Exam Centre's front page, where it can be carried on with.
+    if (open?.isExam) {
+      setExam(null);
+      setSubject(null);
+    }
     setOpen(null);
     refresh();
   };
@@ -440,7 +580,15 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         lang={lang}
         onClose={close}
         onAgain={page === "exams" ? act.again : undefined}
-        onNext={(step) => setOpen({ step })}
+        onExam={
+          page === "exams"
+            ? (...of) => {
+                close();
+                act.exam(...of);
+              }
+            : undefined
+        }
+        onNext={(step) => setOpen({ step, isExam: open.isExam })}
         onExpired={onExpired}
       />
     );
@@ -486,7 +634,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         <ActivityIndicator accessibilityLabel={t("Loading", "Laai")} />
       ) : (
         <>
-          {data.showsDraft && (
+          {(data.showsDraft || subject?.showsDraft || exam?.page?.showsDraft) && (
             <Text style={s.notice}>
               {t(
                 "Prototype - content not yet teacher-reviewed",
@@ -503,6 +651,15 @@ export default function LiveCentre({ page, connection, lang, intro }) {
             <Progress data={data} w={w} busy={busy} act={act} refused={refused} />
           ) : page !== "exams" ? (
             <Calendar data={data} w={w} lang={lang} busy={busy} act={act} />
+          ) : exam ? (
+            <>
+              <Action
+                label={t("Back", "Terug")}
+                disabled={busy}
+                onPress={() => act.leaveExam(exam.code)}
+              />
+              <ExamStart exam={exam} w={w} busy={busy} act={act} />
+            </>
           ) : subject ? (
             <>
               <Action
@@ -513,6 +670,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
                   setRefused(false);
                 }}
               />
+              <PracticeExams data={subject} w={w} busy={busy} act={act} />
               <ExamSubject
                 key={subject.subject.code}
                 data={subject}

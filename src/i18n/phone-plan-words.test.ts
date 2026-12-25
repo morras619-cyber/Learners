@@ -6,6 +6,7 @@ import { homeworkMessagesFor } from "./homework";
 import { childProgressMessagesFor } from "./child-progress";
 import { calendarPlanMessagesFor } from "./calendar-plan";
 import { examCentreMessagesFor } from "./exam-centre";
+import { practiceExamMessagesFor } from "./practice-exam";
 
 const { WORDS } = createRequire(import.meta.url)("../../mobile/planWords.cjs") as {
   WORDS: Record<string, unknown>[];
@@ -42,12 +43,20 @@ describe("the phone says what the website says (calendar, study, Exam Centre, te
     [1, "af"],
   ])("language %i (%s)", (i, language) => {
     const m = messagesFor(language);
-    const { study, plan, test, exams, ...calendar } = WORDS[i];
+    const { study, plan, test, exams, exam, ...calendar } = WORDS[i];
     same(calendar, m.calendar, "calendar");
     same(study, m.study, "study");
     same(plan, calendarPlanMessagesFor(language), "plan");
     same(test, m.test, "test");
     same(exams, examCentreMessagesFor(language), "exams");
+    const practiceExam = practiceExamMessagesFor(language);
+    same(exam, practiceExam, "exam");
+    // Two words the start page borrows are the practice exam's own on the website.
+    const phone = {
+      marks: (test as typeof m.test).worth,
+      minutes: (study as typeof m.study).minutes,
+    };
+    same(phone, practiceExam, "exam");
   });
 
   it.each([

@@ -38,8 +38,41 @@ function examSubjectView(data) {
   if (data?.version !== 1 || !text(data.subject?.code) || !text(data.subject.name)) bad();
   list(data.terms, (t) => Number.isInteger(t?.number) && Array.isArray(t.topics));
   for (const t of data.terms) list(t.topics, (x) => text(x?.id) && text(x.title));
+  // The practice exams (LE4.02). A server from before them sends no list: nothing is said then.
+  if (data.exams !== undefined)
+    list(data.exams, (e) => isTerm(e?.term) && text(e.title) && text(e.line));
   return data;
 }
+const isTerm = (n) => Number.isInteger(n) && n >= 1 && n <= 4;
+const count = (n) => Number.isInteger(n) && n >= 0;
+/** The start page of the practice exam that was asked for: what the paper is, before it starts. */
+function examStartView(data, code, term) {
+  if (
+    data?.version !== 1 ||
+    data.subjectCode !== code ||
+    data.term !== term ||
+    !text(data.title) ||
+    !text(data.covers)
+  )
+    bad();
+  const { carryOn, paper } = data;
+  if (carryOn !== null && (!text(carryOn?.testId) || !text(carryOn.line))) bad();
+  if (paper !== null) {
+    if (![paper?.questions, paper?.marks, paper?.minutes].every(count)) bad();
+    list(paper.sections, (s) => text(s?.title) && count(s.questions) && count(s.marks));
+    list(paper.lines, text);
+  }
+  if (!carryOn && !paper) bad();
+  return data;
+}
+/**
+ * What a test is called in a list, as on the website: a practice exam with its subject, a recorded
+ * test by its own name, and a test on the child's own topics by its subject.
+ */
+const testName = (t, w) =>
+  (isTerm(t.examTerm)
+    ? [t.subjectName, t.title].filter(text).join(" · ")
+    : t.title || t.subjectName) || w.test.title;
 function testView(data, testId) {
   if (
     data?.version !== 1 ||
@@ -52,6 +85,7 @@ function testView(data, testId) {
     (!data.completed && !data.current)
   )
     bad();
+  if (data.exam && !text(data.exam.title)) bad();
   if (data.current?.type === "written" && !text(data.current.written?.prompt)) bad();
   return data;
 }
@@ -61,6 +95,7 @@ function resultView(data, testId) {
   if (!Number.isInteger(data.marksAwarded) || !Number.isInteger(data.marksTotal)) bad();
   list(data.answers, (a) => Number.isInteger(a?.index) && typeof a.prompt === "string");
   if (data.after) list(data.after.lines, text);
+  if (data.exam && (!text(data.exam.title) || !isTerm(data.exam.term))) bad();
   return data;
 }
 const STATES = ["alone", "learning", "unknown"];
@@ -105,6 +140,8 @@ module.exports = {
   calendarView,
   examsView,
   examSubjectView,
+  examStartView,
+  testName,
   testView,
   resultView,
   waitingMarks,
