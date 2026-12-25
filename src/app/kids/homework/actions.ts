@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import {
   exampleFor,
   freshFor,
+  lessonFor,
   markFor,
   practiceTopic,
   readSum,
@@ -77,4 +78,12 @@ export async function practiceTopicAction(input: string) {
   const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success ? practiceTopic(getDb(), learner, sum.data, { ...opts, deviceId }) : null;
+}
+
+/** The app's own lesson for this kind of sum, if the child's plan has it next (LE6.12). */
+export async function lessonAction(input: string) {
+  const { learner } = await requireChild();
+  const opts = open();
+  const sum = SumText.safeParse(input);
+  return sum.success ? lessonFor(getDb(), learner, sum.data, opts) : null;
 }
