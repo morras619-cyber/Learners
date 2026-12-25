@@ -5,7 +5,8 @@ import { expect, type Page } from "@playwright/test";
 export async function check(page: Page, name: string) {
   await page.waitForLoadState("networkidle");
   // Next.js swaps the page title while moving between screens; check the settled page.
-  await page.waitForFunction(() => !!document.querySelector("head title")?.textContent);
+  // (document.title: a title that depends on the request is streamed into the body, not the head.)
+  await page.waitForFunction(() => !!document.title);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     // Next.js keeps earlier screens in the page, hidden; only check what is shown.
