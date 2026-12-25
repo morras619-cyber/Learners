@@ -600,7 +600,8 @@ function sinceLastExplanation(c: SliceChild, j: SliceJourney) {
   const of = (from: number) =>
     c.sittings
       .filter((s) => s.journeyId === j.id && !s.extra && s.day >= from)
-      .flatMap((s) => s.mainDetail);
+      .flatMap((s) => s.mainDetail)
+      .filter((a) => !a.transfer);
   const own = (xs: { mixUp: string | null }[]) => xs.filter((a) => a.mixUp === j.focus).length;
   const latest = of(last).slice(-recent);
   const counts = new Map<string, number>();

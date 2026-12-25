@@ -69,7 +69,7 @@ import { practiceStopped } from "./b51/practice-stop";
 import { servesTeaching } from "./b51/purpose";
 import { ownWork, teachingShownIn } from "./own-work";
 import { b51Of } from "./b51/rules";
-import { metFormsOnVisit } from "./b51/transfer";
+import { metFormsOnVisit, withoutTransfer } from "./b51/transfer";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
 import { replay } from "./replay";
@@ -1010,10 +1010,12 @@ const participationOnlyOf = (row: { packKey: string; rulesVersion: string }): bo
 };
 
 const resultsOf = (
-  rows: Awaited<ReturnType<typeof journeySittings>>,
+  all: Awaited<ReturnType<typeof journeySittings>>,
   journey?: TaughtJourney & { packKey: string; rulesVersion: string },
-): SittingResult[] =>
-  rows.map((r) => {
+): SittingResult[] => {
+  // The slice's transfer check changes no other decision, early help included (v4.4 unchanged).
+  const rows = journey && participationOnlyOf(journey) ? withoutTransfer(all) : all;
+  return rows.map((r) => {
     // Teaching SHOWN in the sitting (exposure included): v4.3's rule, and always the evidence
     // rule's "afterTeaching", so an answer after exposure-only teaching is never the child's
     // own (independence.ts, unchanged; never loosened under v4.3-b51).
@@ -1031,6 +1033,7 @@ const resultsOf = (
       independentRight: own.filter((a) => a.isCorrect).length,
     };
   });
+};
 
 /**
  * Early help, step 1 (src/learning/early-help.ts): after three unsuccessful teaching sittings

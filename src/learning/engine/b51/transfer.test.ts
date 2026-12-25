@@ -67,6 +67,84 @@ function run(
 }
 const isTransfer = (k: string) => k.startsWith("transfer-");
 
+/** A fixed scramble of whole numbers, 0 to 1 (so a made-up child is the same every time). */
+function pick(...xs: number[]) {
+  let h = 2166136261;
+  for (const x of xs) {
+    h = Math.imul(h ^ x, 16777619);
+    h ^= h >>> 13;
+    h = Math.imul(h, 0x5bd1e995);
+    h ^= h >>> 15;
+  }
+  return (h >>> 0) / 4294967296;
+}
+/** Made-up child `n`: only what the transfer check shows (`shows`) differs between two runs. */
+function varied(n: number, shows: "right" | string | null) {
+  const p = [1, 2, 3].map((k) => pick(n, k));
+  const other = pick(n, 4) * 0.12;
+  const mix = pick(n, 5) * 0.3;
+  const every = pick(n, 6);
+  const asked: Record<string, number> = {};
+  let day = 0;
+  let visits = 0;
+  let started = false;
+  let b = false;
+  const respond = (req: EngineRequest): EngineEvent => {
+    if (req.type === "visit") {
+      if (started) {
+        visits++;
+        const due = req.notBefore ?? 0;
+        const early =
+          req.reason === "later-check" &&
+          pick(n, 77, day) < every &&
+          pick(n, day, 8, visits) < 0.5 &&
+          day < due;
+        day = early ? day + 1 : Math.max(day + 1, due);
+      }
+      started = true;
+      return { type: "visit", day };
+    }
+    if (req.type === "session") {
+      if (req.kind === "lesson" && req.method === "B") b = true;
+      return { type: "session" };
+    }
+    if (req.type === "help-again") return { type: "help-again", correct: false };
+    const k = (asked[req.purpose] = (asked[req.purpose] ?? 0) + 1);
+    const l = req.purpose.length;
+    const isT = req.purpose === "transfer";
+    const now = asked["later-check"] ? p[2] : b ? p[1] : p[0];
+    const correct = isT ? shows === "right" : pick(n, k, l, 9) < now;
+    const r = pick(n, k, l, 10);
+    const shown = r < other ? "OTHER" : r < other + mix * (1 - other) ? "MIX" : null;
+    return {
+      type: "ask",
+      answer: {
+        correct,
+        notSure: false,
+        misconception: correct ? null : isT ? shows : shown,
+        form: isT ? "add-estimate" : `f${k % 3}`,
+        category: k % 2 ? "procedural" : "application",
+      },
+    };
+  };
+  return drive("MIX", NEXT, respond, 50_000, TAGGED);
+}
+
+describe("a request never rests on the transfer check (review of f9fc956, B1)", () => {
+  it("another mix-up shown only in the transfer check never becomes the named reason", () => {
+    const note = (r: ReturnType<typeof varied>) =>
+      r.trace.decisions.find((d) => d.kind === "parent-suggested")?.note ?? null;
+    // Child 10344: the transfer check shows OTHER, then no new lesson, then OTHER once more.
+    const requests = [10344, ...Array.from({ length: 1_000 }, (_, k) => k)].filter((n) => {
+      const right = note(varied(n, "right"));
+      expect(note(varied(n, "OTHER")), `child ${n}`).toBe(right);
+      return right !== null;
+    });
+    expect(requests).toContain(10344);
+    expect(requests.length).toBeGreaterThan(200);
+  });
+});
+
 describe("the rules version", () => {
   it("is the slice's rules plus v4.4's transfer numbers, and nothing else of v4.4", () => {
     const { version, transfer, ...rest } = ENGINE_RULES_V43_B51_TRANSFER;

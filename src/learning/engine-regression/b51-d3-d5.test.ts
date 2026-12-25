@@ -377,6 +377,21 @@ describe("D5: read from the rendered page", () => {
     const shown = (code: string | null) => [
       sitting({ day: 12, mainDetail: detail(code) as SliceSitting["mainDetail"] }),
     ];
+    // Shown in a transfer check only: never a reason for the request (question 357).
+    const inTransfer = detail("OTHER").map((x) => ({ ...x, transfer: true }));
+    expect(
+      noUnsupportedDiagnosis([
+        kid(
+          [asked(now)],
+          [
+            ...[detail(null), inTransfer].map((d) =>
+              sitting({ day: 12, mainDetail: d as unknown as SliceSitting["mainDetail"] }),
+            ),
+          ],
+          { boxes: [box({ text: both })] },
+        ),
+      ]).problems,
+    ).toHaveLength(1);
     const built = [{ name: "Zed", mixUp: "OTHER" }];
     expect(missedRequests([kid([asked(now)], shown("OTHER"))], built).problems).toEqual([]);
     expect(missedRequests([kid([asked(now)], shown(null))], built).problems).toHaveLength(1);

@@ -414,6 +414,7 @@ export async function collectSlice(db: Db, run: Run): Promise<SliceChild[]> {
             category: true,
             notSure: true,
             answeredAt: true,
+            questionIndex: true,
             diagnosticItem: { select: { generatorKey: true } },
           },
           orderBy: { answeredAt: "asc" },
@@ -470,6 +471,7 @@ export async function collectSlice(db: Db, run: Run): Promise<SliceChild[]> {
             notSure: a.notSure,
             multipleChoice: isGeneratorKey(key) && GENERATORS[key].type === "multiple_choice",
             at: a.answeredAt.getTime(),
+            ...(plan.items[a.questionIndex]?.purpose === "transfer" && { transfer: true }),
           };
         }),
         mainAnswers: main.length,

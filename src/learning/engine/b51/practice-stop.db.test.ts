@@ -283,6 +283,15 @@ describe("after a practice with nothing right, no practice on that skill on any 
     expect(await routes(k, later(1, 40))).toMatchObject(OPEN);
   });
 
+  it("a right answer in a transfer check does not lift it either: its result changes nothing else", async () => {
+    const k = await afterBadPractice("transfer-right@example.com");
+    await afterTeachingOnDay(k, 1);
+    await teachingSitting(k, later(1, 20), [{ skill: SKILL, right: true, purpose: "transfer" }]);
+    const r = await routes(k, later(1, 30));
+    expect(r.state).toBe("wait");
+    expect(r.webCard).toBe(false);
+  });
+
   it("control: a teaching sitting with nothing right, with no bad practice before it, stops nothing", async () => {
     const k = await afterBadPractice("noneyet@example.com", true);
     await teachingSitting(k, later(0, 30), [{ skill: SKILL, right: false }]);

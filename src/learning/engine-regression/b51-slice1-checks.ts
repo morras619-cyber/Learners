@@ -232,6 +232,8 @@ export type SliceSitting = {
     notSure: boolean;
     multipleChoice: boolean;
     at: number;
+    /** A question of the transfer check ("v4.3-b51-transfer" only). */
+    transfer?: boolean;
   }[];
   /** Answers on the sitting's own skill, and how many of them were right. */
   mainAnswers: number;
