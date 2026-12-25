@@ -13,6 +13,7 @@ import {
 } from "@/components/ParentLanguage";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
 import { childProgress } from "@/dashboard/dashboard";
 import { classTopicsForLearner, learnerOptions } from "@/curriculum/browse";
@@ -145,6 +146,12 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
           <Link href={`/account/children/${child.id}/week`} className={linkButton}>
             {words.week.link}
           </Link>
+          {/* The Homework Helper itself also needs drafts, so its explanation does too (LE6.25). */}
+          {allowDraftContent && (
+            <Link href={`/account/children/${child.id}/homework`} className={linkButton}>
+              {homeworkParentFor(language).link}
+            </Link>
+          )}
         </section>
       )}
 

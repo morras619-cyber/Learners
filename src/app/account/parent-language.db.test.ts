@@ -31,6 +31,8 @@ import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
 import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, eventFormChoices, todayInSA } from "@/lib/calendar";
@@ -45,6 +47,7 @@ import CalendarPage from "./calendar/page";
 import StudyPlanPage from "./calendar/plan/[childId]/page";
 import ClassPage from "./children/[childId]/class/page";
 import { englishIn, partsOf, textsOf } from "./children/[childId]/learning/bilingual-check";
+import HomeworkHelperPage from "./children/[childId]/homework/page";
 import ChildPage from "./children/[childId]/page";
 import ProgressPage from "./children/[childId]/progress/page";
 import TestsPage from "./children/[childId]/tests/page";
@@ -125,6 +128,7 @@ const PAGES: Record<string, () => Promise<string>> = {
   class: () => inside(ClassPage(props())),
   notifications: () => inside(NotificationsPage(props())),
   progress: () => renderPage(ProgressPage(props())),
+  homework: () => renderPage(HomeworkHelperPage(props())),
 };
 /** The page without what stays English on purpose: consent, privacy and the national patterns. */
 const own = (html: string) => {
@@ -164,7 +168,7 @@ describe("The parent's own pages in the parent's language", () => {
     ).toBe("");
   });
 
-  it.each(Object.keys(PAGES).filter((p) => p !== "progress"))(
+  it.each(Object.keys(PAGES).filter((p) => p !== "progress" && p !== "homework"))(
     "%s: with the switch off the cookie changes nothing",
     async (p) => {
       switchTo(false);
@@ -185,6 +189,46 @@ describe("The parent's own pages in the parent's language", () => {
     expect(textsOf(await PAGES.child())).toContain(note);
     switchTo(true);
     expect(textsOf(await PAGES.home())).not.toContain(note);
+  });
+});
+
+describe("How the Homework Helper works (LE6.25)", () => {
+  it("says what it does and does not do, for the child's grade, without a claim about the child", async () => {
+    for (const lang of ["en", "af"] as const) {
+      switchTo(true, lang);
+      const html = await PAGES.homework();
+      const w = homeworkParentFor(lang);
+      const said = textsOf(html);
+      for (const line of [...w.how, ...w.not, w.wait, w.help]) expect(said).toContain(line);
+      expect(html).toContain("<li>");
+      // The made-up child is in Grade 6: steps are named, Grade 7's powers are not.
+      const about = homeworkKindsFor(lang).about;
+      expect(said).toContain(about.steps);
+      expect(said).not.toContain(about.power);
+      expect(html).toContain(lang === "en" ? "not yet teacher-reviewed" : "Prototipe");
+      expect(html).not.toMatch(/\d ?%|master|proven|diagnos|struggl/i);
+    }
+  });
+
+  it("linked from the child's page only with both switches; else the page is not there", async () => {
+    const link = `/account/children/${f.childId}/homework`;
+    switchTo(true);
+    expect(await PAGES.child()).toContain(link);
+    vi.stubEnv("ALLOW_DRAFT_CONTENT", "false");
+    resetConfigForTests();
+    expect(await PAGES.child()).not.toContain(link);
+    await expect(PAGES.homework()).rejects.toThrow(/NOT_FOUND|404/);
+    switchTo(false);
+    expect(await PAGES.child()).not.toContain(link);
+    await expect(PAGES.homework()).rejects.toThrow(/NOT_FOUND|404/);
+  });
+
+  it("never opens for another family's child", async () => {
+    switchTo(true);
+    const other = await makeFamily(db, "ander@example.test", "Anele");
+    await expect(
+      renderPage(HomeworkHelperPage({ params: Promise.resolve({ childId: other.childId }) })),
+    ).rejects.toThrow(/NOT_FOUND|404/);
   });
 });
 
