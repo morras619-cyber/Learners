@@ -268,6 +268,21 @@ describe("The parent's own pages in the parent's language", () => {
   });
 });
 
+it("the check-up report never says 'struggles', also for the one mix-up the bank words so", async () => {
+  await checkupAnswers(db, f.childId, "FR6-ADDSUB", new Date(), {
+    answers: 8,
+    right: 0,
+    days: 4,
+    code: "MIXED_CONVERSION",
+  });
+  switchTo(true);
+  const html = await PAGES.checkup();
+  expect(html).toContain("It is still hard to count how many parts are in a mixed number");
+  expect(html).not.toMatch(/struggl/i);
+  switchTo(true, "af");
+  expect(await PAGES.checkup()).not.toMatch(/struggl|sukkel/i);
+});
+
 describe("How the Homework Helper works (LE6.25)", () => {
   it("says what it does and does not do, for the child's grade, without a claim about the child", async () => {
     for (const lang of ["en", "af"] as const) {

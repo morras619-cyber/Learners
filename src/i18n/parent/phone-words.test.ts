@@ -93,6 +93,7 @@ describe.each([
         { kind: "offer", purpose, title: "Division", testDay: "2027-03-09" },
       ]),
       ...[...Object.keys(w.none), "another"].map((situation) => ({ kind: "none", situation })),
+      { kind: "offer", purpose: "diagnose", title: "Division", allAlone: true },
       { kind: "off" },
       { kind: "unavailable" },
     ])

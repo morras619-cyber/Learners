@@ -12,11 +12,24 @@ import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { parentFractionsBrain } from "@/learning/fractions-brain";
+import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import type { JourneyBoxProps } from "./JourneyBox";
 import type { LearningViewProps } from "./LearningView";
 
 const ended = (b: JourneyBoxProps) =>
   b.view.label === "Finished" || b.view.label === "Stopped early";
+
+/** The English box as a parent reads it: the bank's words, without the one it may never use. */
+const asRead = (b: JourneyBoxProps): JourneyBoxProps => ({
+  ...b,
+  mixUpText: mixUpForParent(b.mixUpText),
+  ...(b.update && {
+    update: {
+      ...b.update,
+      hard: { ...b.update.hard, text: mixUpForParent(b.update.hard.text) },
+    },
+  }),
+});
 
 export async function learningPageData(
   db: Db,
@@ -57,7 +70,7 @@ export async function learningPageData(
           )
           // As boxesOf: open journeys first, then the finished or stopped ones.
           .sort((a, b) => Number(ended(a)) - Number(ended(b)))
-      : boxesOf(skill.code, skill.name);
+      : boxesOf(skill.code, skill.name).map(asRead);
 
   // Skill-gap journeys on skills outside Grade 6 fractions (D1, D2, D3: DRAFT, for teacher
   // review): shown in their own section with the skill's name, so no journey is hidden.

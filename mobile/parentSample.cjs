@@ -12,7 +12,8 @@ const SUBJECTS = {
   MATH: ["Mathematics", "Wiskunde"],
   ENGHL: ["English Home Language", "Engels Huistaal"],
 };
-// One line for each thing practised: [day, right alone, alone, right with help, with help].
+// The last part is only for a skill followed step by step (fractions). One line for each thing
+// practised: [day, right alone, alone, right with help, with help].
 const ITEMS = [
   [
     "m1",
@@ -34,6 +35,7 @@ const ITEMS = [
       ["2027-02-16", 3, 3, 2, 3],
       ["2027-02-26", 3, 3, 0, 0],
     ],
+    {},
   ],
   [
     "m3",
@@ -44,6 +46,18 @@ const ITEMS = [
       ["2027-02-18", 2, 4, 3, 4],
       ["2027-03-02", 3, 3, 0, 0],
     ],
+    {},
+  ],
+  [
+    "m8",
+    "MATH",
+    ["Taking away fractions", "Breuke aftrek"],
+    "learning",
+    [
+      ["2027-02-19", 4, 4, 0, 0],
+      ["2027-03-01", 1, 3, 1, 2],
+    ],
+    { slippedSince: "2027-02-19", notYetLater: "2027-03-01" },
   ],
   [
     "m4",
@@ -90,14 +104,14 @@ const ITEMS = [
 ];
 const TESTS = [
   ["t1", "MATH", "2027-02-05", 11, 20, 0],
-  ["t2", "MATH", "2027-02-19", 14, 20, 0],
+  ["t2", "MATH", "2027-02-19", 14, 20, 0, 2],
   ["t3", "MATH", "2027-03-01", 13, 20, 0],
   ["t4", "ENGHL", "2027-02-22", 15, 25, 0],
   ["t5", "ENGHL", "2027-03-02", 12, 25, 2],
 ];
 const IMPROVED = [
-  ["MATH", ["Adding fractions", "Breuke optel"], "2027-03-02", "can_do_alone"],
-  ["MATH", ["Equivalent fractions", "Ekwivalente breuke"], "2027-02-26", "remembers_it"],
+  ["MATH", ["Adding fractions", "Breuke optel"], "2027-03-02", "can_do_alone", "2027-03-02"],
+  ["MATH", ["Equivalent fractions", "Ekwivalente breuke"], "2027-02-26", "remembers_it", "2027-02-16"],
 ];
 const LESSONS = [
   [
@@ -109,6 +123,15 @@ const LESSONS = [
     "improved_after_teaching",
   ],
   ["MATH", ["Division", "Deling"], "2027-02-24", [2, 5], [0, 0], "not_checked_another_day"],
+  [
+    "MATH",
+    ["Decimal fractions", "Desimale breuke"],
+    "2027-02-17",
+    [1, 5],
+    [1, 4],
+    "improved_after_teaching",
+    true,
+  ],
 ];
 const FAMILY = [
   { id: "sample-neo", nickname: "Neo", avatarKey: "lion", grade: 6 },
@@ -155,50 +178,69 @@ function sampleParent() {
     !isNeo(c)
       ? []
       : ITEMS.filter((x) => !subject || x[1] === subject).flatMap(
-          ([id, code, title, group, rows]) => {
+          ([id, code, title, group, rows, steps]) => {
             const mine = rows.filter(([day]) => (!from || day >= from) && (!to || day <= to));
-            return mine.length ? [{ id, code, title: w(title), group, rows: mine }] : [];
+            return mine.length ? [{ id, code, title: w(title), group, rows: mine, steps }] : [];
           },
         );
   const between = (from, to) => (day) => (!from || day >= from) && (!to || day <= to);
   const improved = (c, w, from, to, subject) =>
     (isNeo(c) ? IMPROVED : [])
       .filter((x) => (!subject || x[0] === subject) && between(from, to)(x[2]))
-      .map(([, title, day, level]) => ({ title: w(title), day, level }));
+      .map(([, title, day, level, aloneOn]) => ({ title: w(title), day, level, aloneOn }));
   const lessons = (c, w, from, to, subject) =>
     (isNeo(c) ? LESSONS : [])
       .filter((x) => (!subject || x[0] === subject) && between(from, to)(x[2]))
-      .map(([, title, day, b, a, verdict]) => ({
+      .map(([, title, day, b, a, verdict, mixed = false]) => ({
         title: w(title),
         day,
         before: { right: b[0], of: b[1] },
         after: { right: a[0], of: a[1] },
         verdict,
         stillRight: false,
+        mixed,
       }));
-  const box = (w) => ({
-    about: w(["dividing by a fraction", "deel deur 'n breuk"]),
-    status: w([
-      "Lwazi has had three short lessons on this, each in a different way. It is still hard alone.",
-      "Lwazi het drie kort lesse hieroor gehad, elkeen op 'n ander manier. Dit is nog moeilik alleen.",
-    ]),
-  });
+  /** Two skills of Lwazi are still hard after three lessons: two requests to a grown-up. */
+  const HARD = [
+    [
+      ["Dividing fractions", "Breuke deel"],
+      ["dividing by a fraction", "deel deur 'n breuk"],
+[
+                    "Cut a slice of bread in half, then share one half between two people. How much does each get?",
+                    "Sny 'n sny brood in die helfte en deel dan een helfte tussen twee mense. Hoeveel kry elkeen?",
+                  ],
+    ],
+    [
+      ["Comparing fractions", "Breuke vergelyk"],
+      ["which of two fractions is bigger", "watter een van twee breuke groter is"],
+      [
+        "Fold one paper strip in 3 and one in 4. Which piece is bigger: a third or a quarter?",
+        "Vou een papierstrook in 3 en een in 4. Watter stuk is groter: 'n derde of 'n kwart?",
+      ],
+    ],
+  ];
+  const hardStatus = [
+    "Lwazi has had three short lessons on this, each in a different way. It is still hard alone.",
+    "Lwazi het drie kort lesse hieroor gehad, elkeen op 'n ander manier. Dit is nog moeilik alleen.",
+  ];
   const journeys = (c, w) =>
     isLwazi(c)
-      ? [
-          {
-            title: w(["Dividing fractions", "Breuke deel"]),
-            label: "Waiting",
-            status: box(w).status,
-          },
-        ]
+      ? HARD.map(([title]) => ({ title: w(title), label: "Waiting", status: w(hardStatus) }))
       : [];
+  const asked = (w) =>
+    HARD.map(([title]) => ({ kind: "asked", title: w(title), status: w(hardStatus) }));
   const youCan = (c, w) =>
     isNeo(c)
       ? { kind: "check_answers", count: 2 }
       : isLwazi(c)
-        ? { kind: "asked", title: w(["Dividing fractions", "Breuke deel"]) }
+        ? asked(w)[0]
         : { kind: "nothing" };
+  const alsoAsked = (c, w) => (isLwazi(c) ? asked(w).slice(1) : []);
+  /** The family home shows one short line, without how the teaching stands. */
+  const homeLine = (c, w) => {
+    const { kind, title, count } = youCan(c, w);
+    return { kind, ...(title && { title }), ...(count && { count }) };
+  };
   const nextFor = (c, w) =>
     isNeo(c)
       ? { kind: "offer", purpose: "teach", title: w(["Decimal fractions", "Desimale breuke"]) }
@@ -283,6 +325,7 @@ function sampleParent() {
       toldElsewhere: !!mine.length || isLwazi(c),
       next: now ? nextFor(c, w) : null,
       youCan: now ? youCan(c, w) : null,
+      alsoAsked: now ? alsoAsked(c, w) : [],
     };
   };
   const testRow = (w, [id, code, day, marks, of, waiting]) => ({
@@ -318,7 +361,7 @@ function sampleParent() {
             group,
             count: work(c, w).filter((x) => x.group === group).length,
           })),
-          youCan: youCan(c, w),
+          youCan: homeLine(c, w),
         },
       })),
       coming: [readyCard(w)],
@@ -341,10 +384,12 @@ function sampleParent() {
         child: { id: c.id, nickname: c.nickname, grade: c.grade },
         family: familyFor(),
         filter: { subject, period: span },
+        practised: all.length > 0,
+        aloneBefore: all.some((x) => x.steps && x.group === "alone"),
         choices: codes.map((code) => ({ code, name: w(SUBJECTS[code]) })),
         tests: (isNeo(c) ? TESTS : [])
           .filter((t) => (!subject || t[1] === subject) && between(from)(t[2]))
-          .map(([id, code, day, marks, of, waiting]) => ({
+          .map(([id, code, day, marks, of, waiting, metBefore = 0]) => ({
             id,
             subject: code,
             subjectName: w(SUBJECTS[code]),
@@ -352,6 +397,7 @@ function sampleParent() {
             marks,
             of,
             waiting,
+            metBefore,
           }))
           .sort((a, b) => a.day.localeCompare(b.day)),
         improved: improved(c, w, from, null, subject),
@@ -367,11 +413,20 @@ function sampleParent() {
             items: items
               .filter((x) => x.code === code)
               .sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group))
-              .map((x) => ({ id: x.id, title: x.title, group: x.group, answers: sum(x.rows) })),
+              .map((x) => ({
+                id: x.id,
+                title: x.title,
+                group: x.group,
+                steps: !!x.steps,
+                slippedSince: x.steps?.slippedSince ?? null,
+                notYetLater: x.steps?.notYetLater ?? null,
+                answers: sum(x.rows),
+              })),
           })),
         answers: sum(items.flatMap((x) => x.rows)),
         next: nextFor(c, w),
         youCan: youCan(c, w),
+        alsoAsked: alsoAsked(c, w),
         coming: isNeo(c) ? [readyCard(w)] : [],
         lessons: lessons(c, w, from, null, subject),
         journeys: journeys(c, w),
@@ -388,9 +443,9 @@ function sampleParent() {
         showsDraft: true,
         child: { id: c.id, nickname: c.nickname },
         lessons: isLwazi(c)
-          ? [
-              {
-                ...box(w),
+          ? HARD.map(([, about, together]) => ({
+                about: w(about),
+                status: w(hardStatus),
                 episode: 1,
                 label: "Waiting",
                 steps: [],
@@ -406,10 +461,7 @@ function sampleParent() {
                     "A few minutes with a grown-up may help more than another lesson on the screen.",
                     "'n Paar minute saam met 'n grootmens kan dalk meer help as nog 'n les op die skerm.",
                   ]),
-                  doTogether: w([
-                    "Cut a slice of bread in half, then share one half between two people. How much does each get?",
-                    "Sny 'n sny brood in die helfte en deel dan een helfte tussen twee mense. Hoeveel kry elkeen?",
-                  ]),
+                  doTogether: w(together),
                 },
                 nothingToDo: false,
                 timeline: [
@@ -420,8 +472,7 @@ function sampleParent() {
                   },
                 ],
                 seenElsewhere: [],
-              },
-            ]
+              }))
           : [],
       };
     },

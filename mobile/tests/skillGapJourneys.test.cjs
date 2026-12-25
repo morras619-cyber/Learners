@@ -215,6 +215,7 @@ test("finish words are the website's own (journey-en.ts and journey-af.ts)", () 
     const src = read(f);
     for (const k of ["goodTry", "notYetDone", "sittingDone", "extraDone"])
       assert.ok(src.includes(JSON.stringify(WORDS[i][k])), `${f} ${k}`);
+    for (const w of Object.values(WORDS[i].card)) assert.ok(src.includes(JSON.stringify(w)), w);
     const d = "DAY";
     for (const k of ["improvedAlone", "anotherWayOn"]) {
       const text = WORDS[i][k](d).replace(d, "${date}");

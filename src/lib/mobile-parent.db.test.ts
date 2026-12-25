@@ -63,6 +63,7 @@ import { getAuth } from "@/lib/auth";
 import { CHILD_COOKIE, DEVICE_COOKIE } from "@/lib/child-session";
 import { getConfig, resetConfigForTests } from "@/lib/config";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
+import { parentLearningInsights } from "@/lib/mobile-parent-insights";
 import { memoryOutbox } from "@/lib/mail";
 import {
   parentCalendar,
@@ -99,8 +100,17 @@ const FORBIDDEN =
  * What leaves the server, name by name: a new field in one of the website's functions must never
  * travel to the phone unnoticed. A list of names: the object comes in more than one kind.
  */
-const NEXT = ["kind purpose title", "kind purpose testDay title", "kind situation", "kind"];
+const NEXT = [
+  "kind purpose title",
+  "kind purpose testDay title",
+  "allAlone kind purpose title",
+  "allAlone kind purpose testDay title",
+  "kind situation",
+  "kind",
+];
 const YOU_CAN = ["count kind", "kind title", "kind"];
+/** On the child's own page a request also says how the teaching stands. */
+const ASKED = [...YOU_CAN, "kind status title"];
 const EVENT = "child day done endTime id kind startTime subjectName title topics weekly";
 const COMING = "childId day eventId kind ready subjectName title topics";
 const TOPIC = "id practise readiness title";
@@ -113,17 +123,18 @@ const tallyAt = (at: string) => ({
 });
 const learntAt = (at: string) => ({
   [`${at}.child`]: "grade id nickname",
-  [`${at}.improved[]`]: "day level title",
-  [`${at}.lessons[]`]: "after before day stillRight title verdict",
+  [`${at}.improved[]`]: "aloneOn day level title",
+  [`${at}.lessons[]`]: "after before day mixed stillRight title verdict",
   [`${at}.lessons[].before`]: "of right",
   [`${at}.lessons[].after`]: "of right",
   [`${at}.journeys[]`]: "label status title",
   [`${at}.next`]: NEXT,
-  [`${at}.youCan`]: YOU_CAN,
+  [`${at}.youCan`]: ASKED,
+  [`${at}.alsoAsked[]`]: ASKED,
   ...tallyAt(`${at}.answers`),
 });
 const PERIOD =
-  "after answers before child from games improved journeys kind language lessons minutes next sessions showsDraft taught tests to toldElsewhere topics version youCan";
+  "after alsoAsked answers before child from games improved journeys kind language lessons minutes next sessions showsDraft taught tests to toldElsewhere topics version youCan";
 const KEYS: Record<string, string | string[]> = {
   home: "children coming reminders showsDraft today version",
   "home.children[]": "avatarKey grade id lastActive learning locked nickname",
@@ -153,15 +164,15 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.questions[]": "answer choices question",
   "ready.help.watchOut": "kind text",
   progress:
-    "answers child choices coming family filter improved journeys language lessons moreJourneys next showsDraft subjects tests today version youCan",
+    "aloneBefore alsoAsked answers child choices coming family filter improved journeys language lessons moreJourneys next practised showsDraft subjects tests today version youCan",
   ...learntAt("progress"),
   "progress.family[]": KID,
   "progress.filter": "period subject",
   "progress.choices[]": "code name",
-  "progress.tests[]": "day id marks of subject subjectName waiting",
+  "progress.tests[]": "day id marks metBefore of subject subjectName waiting",
   "progress.subjects[]": "code items name practised",
   "progress.subjects[].practised": "done of",
-  "progress.subjects[].items[]": "answers group id title",
+  "progress.subjects[].items[]": "answers group id notYetLater slippedSince steps title",
   ...tallyAt("progress.subjects[].items[].answers"),
   "progress.coming[]": COMING,
   "progress.coming[].topics[]": TOPIC,
@@ -380,11 +391,44 @@ describe("what the parent reads", () => {
       web.subjects.map((s) => s.items.map((x) => [x.id, x.group])),
     );
     expect(phone?.youCan.kind).toBe(web.youCan.kind);
+    expect(phone?.alsoAsked.length).toBe(web.alsoAsked.length);
+    expect(phone?.practised).toBe(web.subjects.length > 0);
+    expect(phone?.subjects.flatMap((s) => s.items.map((x) => x.steps))).toEqual(
+      web.subjects.flatMap((s) => s.items.map((x) => x.steps === true)),
+    );
+    expect(phone?.subjects.flatMap((s) => s.items).some((x) => x.steps)).toBe(true);
     expect(phone?.next.kind).toBe(web.next.kind);
     const week = await parentWeek(db, f.parentId, f.childId, { ...opts(), now });
     const phoneWeek = await parentWeekPage(db, f.parentId, f.childId, { ...opts(), now });
     expect(phoneWeek?.answers).toEqual(tally(week.answers));
     expect([phoneWeek?.from, phoneWeek?.to]).toEqual([week.from, week.to]);
+  });
+
+  it("no mix-up is ever told with 'struggles', on any page or in the insights", async () => {
+    const f = await family("Neo");
+    const mixUps = await db.misconception.findMany({ select: { code: true } });
+    expect(mixUps.length).toBeGreaterThan(15);
+    let hard = 0;
+    for (const { code } of mixUps) {
+      await db.skillJourney.updateMany({
+        where: { learnerProfileId: f.childId },
+        data: { mixUp: code },
+      });
+      // Also as a finding of the check-up.
+      await db.attempt.updateMany({
+        where: { learnerProfileId: f.childId, isCorrect: false },
+        data: { misconceptionCode: code },
+      });
+      const o = opts();
+      const read = JSON.stringify([
+        await parentLessons(db, f.parentId, f.childId, o),
+        await parentChildProgress(db, f.parentId, f.childId, o),
+        await parentLearningInsights(db, f.parentId, f.childId, o),
+      ]);
+      expect(read, code).not.toMatch(/struggl/i);
+      if (read.includes("It is still hard to count how many parts")) hard++;
+    }
+    expect(hard, "the reworded mix-up is really shown").toBe(1);
   });
 
   it("a subject without work and a made-up period are not obeyed blindly", async () => {

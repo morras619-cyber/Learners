@@ -15,7 +15,7 @@ import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
 import ChallengeCard from "./ChallengeCard";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
-const { offeredStep } = require("./tutorFlow.cjs");
+const { journeyCard, offeredStep, WORDS: TUTOR } = require("./tutorFlow.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
   english: require("./assets/subjects/english.webp"),
@@ -58,6 +58,10 @@ export default function LiveLearningCentre({
     diagnostic?.topic === topic && diagnostic?.token === token && diagnostic?.retry === retry
       ? diagnostic.data
       : null;
+  // The teaching journeys on this topic, each with the one thing the child can do now.
+  const journeys = (currentDiagnostic?.journeys ?? [])
+    .map((c) => journeyCard(c, topic, lang))
+    .filter(Boolean);
   const currentDiagnosticError =
     diagnosticError?.topic === topic &&
     diagnosticError?.token === token &&
@@ -425,13 +429,27 @@ export default function LiveLearningCentre({
                         </Text>
                       </View>
                     )}
-                    {!!currentDiagnostic.journeys?.length && (
-                      <Text style={s.body}>
-                        {t(
-                          "Your teaching journey is available on the website. Mobile journeys are coming later.",
-                          "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.",
-                        )}
-                      </Text>
+                    {journeys.length > 0 && (
+                      <View style={s.diagnostic} testID="journey-cards">
+                        <Text style={s.label}>{TUTOR[lang].card.title}</Text>
+                        {journeys.map((c) => (
+                          <View key={c.skillId} style={{ gap: 6 }}>
+                            <Text style={s.body}>{c.name}</Text>
+                            {c.line && <Text style={s.body}>{c.line}</Text>}
+                            {c.action && (
+                              <Pressable
+                                accessibilityRole="button"
+                                accessibilityLabel={`${c.action.label}: ${c.name}`}
+                                disabled={starting}
+                                onPress={() => openStep(c.action.step)}
+                                style={[s.button, { minHeight: 48 }]}
+                              >
+                                <Text style={s.label}>{c.action.label}</Text>
+                              </Pressable>
+                            )}
+                          </View>
+                        ))}
+                      </View>
                     )}
                   </View>
                 )}
@@ -477,12 +495,14 @@ export default function LiveLearningCentre({
                     )}
                   </Text>
                 )}
-                <Text style={s.body}>
-                  {t(
-                    "Interactive lessons are not connected yet.",
-                    "Interaktiewe lesse is nog nie gekoppel nie.",
-                  )}
-                </Text>
+                {journeys.length === 0 && (
+                  <Text style={s.body}>
+                    {t(
+                      "Interactive lessons are not connected yet.",
+                      "Interaktiewe lesse is nog nie gekoppel nie.",
+                    )}
+                  </Text>
+                )}
               </View>
             ) : term ? (
               <View style={s.panel}>

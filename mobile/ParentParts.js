@@ -10,12 +10,12 @@ import { WRAGGIES } from "./brandTheme";
 const {
   SIGN,
   answerBars,
+  asks,
   asksParent,
   nextText,
   shortDay,
   stepsOf,
-  youLink,
-  youText,
+  stepsText,
 } = require("./parentView.cjs");
 
 /** { lang: 0 | 1, w: the words, wide, open(name, params) } */
@@ -86,10 +86,12 @@ export function Columns({ children }) {
     </View>
   );
 }
-export function Go({ label, hint, onPress, plain = false }) {
+/** `name`: what a screen reader says, where the label alone is too short. */
+export function Go({ label, name, hint, onPress, plain = false }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={name}
       accessibilityHint={hint}
       onPress={onPress}
       style={({ pressed }) => [plain ? s.plainLink : s.go, pressed && s.pressed]}
@@ -204,12 +206,12 @@ export function TestColumn({ t, onPress }) {
     <Pressable
       accessible
       accessibilityRole="button"
-      accessibilityLabel={o.testSays(day, t.marks, t.of)}
+      accessibilityLabel={o.testSays(t.subjectName, day, t.marks, t.of)}
       onPress={onPress}
       style={s.testColumn}
     >
       <T kind="strong" style={s.columnText}>
-        {o.mark(t.marks, t.of)}
+        {t.marks}/{t.of}
       </T>
       <View style={s.testBox}>
         <View style={{ flex: t.of - t.marks }} />
@@ -242,7 +244,7 @@ export function StepsRow({ x, nickname }) {
   return (
     <View
       accessible
-      accessibilityLabel={w.progress.improved(nickname, x.title, shortDay(x.day, lang), x.level)}
+      accessibilityLabel={stepsText(x, nickname, w, lang)}
       style={s.gain}
     >
       <T kind="strong">{x.title}</T>
@@ -270,15 +272,20 @@ export function StepsRow({ x, nickname }) {
     </View>
   );
 }
-/** One subject's bar: a part for each group, with its sign and its number. */
-export function StatusBar({ bar }) {
+/**
+ * One subject's bar: a part for each group, with its sign and its number. `soFar`: also how much of
+ * the year's topics was practised at all.
+ */
+export function StatusBar({ bar, soFar }) {
   const { w } = useParent();
+  const practised = soFar ? w.overview.practised(bar.practised.done, bar.practised.of) : null;
   return (
     <View
       accessible
-      accessibilityLabel={`${bar.name}. ${bar.parts.map((p) => `${w.progress.group[p.group]}: ${p.count}`).join(", ")}`}
+      accessibilityLabel={`${bar.name}. ${practised ? `${practised}. ` : ""}${bar.parts.map((p) => `${w.progress.group[p.group]}: ${p.count}`).join(", ")}`}
     >
       <T>{bar.name}</T>
+      {practised && <T kind="small">{practised}</T>}
       <View style={s.bar}>
         {bar.parts.map((p) => (
           <View key={p.group} style={{ flexGrow: p.count, flexBasis: 0, minWidth: 40 }}>
@@ -313,6 +320,18 @@ export function AnswerBars({ answers }) {
     </View>
   );
 }
+/** What the full and empty bars mean. */
+export function BarKey() {
+  const { key } = useParent().w.progress;
+  return (
+    <View style={s.key}>
+      <View {...picture} style={[s.keyBox, { backgroundColor: C.blue }]} />
+      <T kind="small">{key.right}</T>
+      <View {...picture} style={[s.keyBox, s.notYet]} />
+      <T kind="small">{key.notYet}</T>
+    </View>
+  );
+}
 /** The answers of a period, what the bars mean, and what they do not say. */
 export function Answers({ answers }) {
   const { w } = useParent();
@@ -320,12 +339,7 @@ export function Answers({ answers }) {
   return (
     <Card title={p.answers}>
       <AnswerBars answers={answers} />
-      <View style={s.key}>
-        <View {...picture} style={[s.keyBox, { backgroundColor: C.blue }]} />
-        <T kind="small">{p.key.right}</T>
-        <View {...picture} style={[s.keyBox, s.notYet]} />
-        <T kind="small">{p.key.notYet}</T>
-      </View>
+      <BarKey />
       <Fold label={p.how}>
         <T kind="small">{p.answersNote}</T>
       </Fold>
@@ -335,21 +349,44 @@ export function Answers({ answers }) {
 
 // ─── The messages ───
 
-export function WhatNext({ next, nickname }) {
+/** Said on a box that is about every subject while one subject is chosen. */
+export function ForAll({ d }) {
+  const { w } = useParent();
+  return d.filter?.subject ? <T kind="small">{w.overview.allSubjects}</T> : null;
+}
+function Asks({ d }) {
+  const { w, open } = useParent();
+  return asks(d, w).map((x, i) => (
+    <View key={i} style={{ gap: 6 }}>
+      <T>{x.text}</T>
+      {x.status && <T>{x.status}</T>}
+      {x.link && <Go label={x.link.text} onPress={() => open(x.link.to, x.link.params)} />}
+    </View>
+  ));
+}
+/** What comes next; with `withYou` also what the parent can do, when nothing is asked of them. */
+export function WhatNext({ d, withYou = false }) {
   const { w, lang } = useParent();
   return (
     <Card title={w.progress.nextTitle}>
-      <T>{nextText(next, nickname, w, lang)}</T>
+      <ForAll d={d} />
+      <T>{nextText(d.next, d.child.nickname, w, lang)}</T>
+      {withYou && (
+        <View testID="msg-you" style={s.under}>
+          <T kind="h2">{w.progress.youTitle}</T>
+          <Asks d={d} />
+        </View>
+      )}
     </Card>
   );
 }
-export function WhatYouCanDo({ youCan, child }) {
-  const { w, open } = useParent();
-  const link = youLink(youCan, child.id, w);
+/** Every request, none of them hidden by a filter. */
+export function WhatYouCanDo({ d }) {
+  const { w } = useParent();
   return (
-    <Card title={w.progress.youTitle} urgent={asksParent(youCan)} testID="msg-you">
-      <T>{youText(youCan, child.nickname, w)}</T>
-      {link && <Go label={link.text} onPress={() => open(link.to, link.params)} />}
+    <Card title={w.progress.youTitle} urgent={asksParent(d.youCan)} testID="msg-you">
+      <ForAll d={d} />
+      <Asks d={d} />
     </Card>
   );
 }
@@ -378,8 +415,8 @@ export function Teaching({ lessons, journeys, none, nickname }) {
             {p.after} {p.right(l.after.right, l.after.of)}.
           </T>
           <T>
-            {p.verdict[l.verdict](nickname)}
-            {l.stillRight ? ` ${p.laterGood}` : ""}
+            {l.mixed ? p.mixed : p.verdict[l.verdict](nickname)}
+            {!l.mixed && l.stillRight ? ` ${p.laterGood}` : ""}
           </T>
         </View>
       ))}
@@ -467,6 +504,7 @@ export const s = StyleSheet.create({
   },
   steps: { flexDirection: "row" },
   stepHead: { flex: 1, textAlign: "center" },
+  under: { gap: 8, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.line },
   gain: { gap: 4, paddingTop: 10, borderTopWidth: 1, borderTopColor: C.line },
   step: { flex: 1, alignItems: "center" },
   stopRow: { flexDirection: "row", alignItems: "center", width: "100%" },

@@ -113,6 +113,12 @@ test("every sample reply passes the same check as a server reply; a broken one n
     { ...good, next: { kind: "offer" } },
     { ...good, answers: { own: { right: 3, of: 2 }, helped: { right: 0, of: 0 } } },
     { ...good, tests: [{ ...good.tests[0], marks: 99 }] },
+    { ...good, tests: [{ ...good.tests[0], metBefore: undefined }] },
+    { ...good, alsoAsked: undefined },
+    { ...good, alsoAsked: [{ kind: "chat" }] },
+    { ...good, aloneBefore: undefined },
+    { ...good, improved: [{ ...good.improved[0], aloneOn: "last week" }] },
+    { ...good, lessons: [{ ...good.lessons[0], mixed: undefined }] },
     { ...good, subjects: [{ ...good.subjects[0], items: [{ id: "x", group: "mastered" }] }] },
   ])
     assert.throws(() => v.CHECKS.progress(wrong), /invalid_response/);
@@ -135,31 +141,40 @@ test("a subject and a period really change the figures", async () => {
 
 // ─── The pictures ───
 
-test("practice tests stand apart: own marks, no average, no line; an unchecked one is only counted", () => {
-  const t = (id, subject, day, marks, waiting = 0) => ({
-    id,
-    subject,
-    subjectName: subject,
-    day,
-    marks,
-    of: 20,
-    waiting,
-  });
-  const c = v.testColumns([
-    t("a", "MATH", "2027-01-05", 9),
-    t("b", "ENG", "2027-01-06", 12),
-    t("c", "MATH", "2027-01-07", 7),
-    t("d", "MATH", "2027-01-08", 3, 2),
+const result = (id, subject, day, marks, waiting = 0, metBefore = 0) => ({
+  id,
+  subject,
+  subjectName: subject,
+  day,
+  marks,
+  of: 20,
+  waiting,
+  metBefore,
+});
+test("practice tests: the subject tested last, in order, no average; an unchecked one is only counted", () => {
+  const r = v.testResults([
+    result("a", "MATH", "2027-01-05", 9, 0, 1),
+    result("b", "ENG", "2027-01-06", 12, 0, 5),
+    result("c", "MATH", "2027-01-07", 7, 0, 1),
+    result("d", "MATH", "2027-01-08", 3, 2),
   ]);
   assert.deepEqual(
-    c.subjects.map((s) => s.tests.map((x) => x.id)),
-    [["a", "c"], ["b"]],
+    r.shown.map((x) => x.id),
+    ["a", "c"],
   );
-  assert.deepEqual([c.several, c.waiting, c.hidden], [true, 1, false]);
-  const many = Array.from({ length: 7 }, (_, i) => t(`x${i}`, "MATH", `2027-01-1${i}`, i));
-  assert.equal(v.testColumns(many).subjects[0].tests.length, 5);
-  assert.equal(v.testColumns(many).hidden, true);
-  assert.deepEqual(v.testColumns([]).subjects, []);
+  assert.deepEqual([r.met, r.waiting, r.others, r.hidden], [2, 1, ["ENG"], true]);
+  assert.equal(
+    v.testNotes(r, WORDS[0]),
+    "The tests differ, so these marks cannot be compared. 2 questions in these tests were not new to your child. 1 test has written answers for you to check. Also tested: ENG.",
+  );
+  const many = v.testResults(
+    Array.from({ length: 7 }, (_, i) => result(`x${i}`, "MATH", `2027-01-1${i}`, i)),
+  );
+  assert.deepEqual([many.shown.length, many.hidden], [5, true]);
+  const one = v.testResults([result("a", "MATH", "2027-01-05", 9)]);
+  assert.equal(v.testNotes(one, WORDS[0]), "", "one test is not said to differ from another");
+  const none = v.testResults([result("a", "MATH", "2027-01-05", 3, 2)]);
+  assert.deepEqual([none.shown, none.waiting], [[], 1]);
 });
 
 test("each topic is counted once; thin evidence has no names and is no problem", () => {
@@ -174,6 +189,7 @@ test("each topic is counted once; thin evidence has no names and is no problem",
     { code: "C", name: "C", items: [] },
   ]);
   assert.equal(st.total, 5);
+  assert.equal(st.skills, false);
   assert.equal(st.bars.length, 2);
   assert.deepEqual(st.groups, [
     { group: "alone", count: 4, names: ["1", "2", "3"], more: 1 },
@@ -181,18 +197,90 @@ test("each topic is counted once; thin evidence has no names and is no problem",
   ]);
 });
 
-test("a skill's steps: 'still knows it' only when a later check was right", () => {
-  const seen = (level) => v.stepsOf({ day: "2027-03-02", level }).map((s) => [s.seen, s.day]);
-  assert.deepEqual(seen("can_do_alone"), [
+test("a skill's steps each have their own day; one without a day in the history stays empty", () => {
+  const seen = (level, aloneOn) =>
+    v.stepsOf({ day: "2027-03-02", level, aloneOn }).map((s) => [s.seen, s.day]);
+  assert.deepEqual(seen("can_do_alone", "2027-03-02"), [
     [false, null],
     [true, "2027-03-02"],
     [false, null],
   ]);
-  assert.deepEqual(seen("remembers_it"), [
+  assert.deepEqual(seen("remembers_it", "2027-02-20"), [
     [false, null],
-    [true, null],
+    [true, "2027-02-20"],
     [true, "2027-03-02"],
   ]);
+  assert.deepEqual(seen("remembers_it", null)[1], [true, null]);
+  const say = (level, aloneOn) =>
+    v.stepsText({ title: "Fractions", day: "2027-03-02", level, aloneOn }, "Neo", WORDS[0], 0);
+  assert.equal(
+    say("remembers_it", "2027-02-20"),
+    "Fractions: Neo has now shown this alone (20 Feb). Fractions: Neo still remembered it at a later check (2 Mar).",
+  );
+  assert.equal(say("can_do_alone", "2027-03-02"), "Fractions: Neo has now shown this alone (2 Mar).");
+});
+
+/** A dashboard reply with only what "What we have seen" reads. */
+const progress = (o = {}, items = []) => ({
+  child: { id: "c", nickname: "Neo" },
+  filter: { subject: null, period: "all" },
+  practised: items.length > 0,
+  aloneBefore: false,
+  choices: [],
+  improved: [],
+  tests: [],
+  answers: { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
+  subjects: items.length ? [{ code: "MATH", name: "Maths", items }] : [],
+  ...o,
+});
+const skill = (o = {}) => ({
+  id: "k",
+  title: "Fractions",
+  group: "learning",
+  steps: true,
+  slippedSince: null,
+  notYetLater: null,
+  ...o,
+});
+const answers = { own: { right: 3, of: 5 }, helped: { right: 0, of: 0 } };
+
+test("what we have seen: a child not followed step by step sees the answers, never 'too early'", () => {
+  const x = v.seen(progress({ answers }, [skill({ steps: false })]), WORDS[0], 0);
+  assert.deepEqual([x.answers, x.empty, x.about], [true, null, WORDS[0].overview.noSteps]);
+  const nothing = v.seen(progress(), WORDS[0], 0);
+  assert.deepEqual([nothing.answers, nothing.about, nothing.overTime], [false, null, false]);
+  assert.equal(nothing.empty[0], "Nothing to show here yet");
+});
+
+test("'no skill shown alone yet' only when that is true of everything so far", () => {
+  const o = WORDS[0].overview;
+  const empty = (more, item = skill()) => v.seen(progress({ answers, ...more }, [item]), WORDS[0], 0).empty;
+  assert.deepEqual(empty({}), [o.noneAlone, o.noneAloneNote]);
+  assert.deepEqual(empty({ aloneBefore: true }), [o.noneNew, o.noneNewNote]);
+  const week = { subject: null, period: "week" };
+  assert.deepEqual(empty({ aloneBefore: true, filter: week }), [o.noneNew, o.noneNewPeriod]);
+  assert.deepEqual(empty({ filter: week }), [o.noneAlone, o.noneAloneNote]);
+});
+
+test("a skill that went back and a poor later check are always said", () => {
+  const items = Array.from({ length: 5 }, (_, i) =>
+    skill({ id: `k${i}`, title: `Skill ${i}`, slippedSince: "2027-02-19" }),
+  );
+  items.push(skill({ notYetLater: "2027-03-01" }));
+  const x = v.seen(progress({ answers }, items), WORDS[0], 0);
+  assert.equal(x.again.length, 6);
+  assert.equal(x.again[0], "Skill 0: shown alone on 19 Feb, but not in the latest answers.");
+  assert.equal(x.again[5], "Fractions: not all right yet at a later check (1 Mar).");
+  assert.equal(x.empty, null);
+  assert.doesNotMatch(Object.values(v.SIGN).join(""), /[↗↑]/);
+});
+
+test("nothing to show: nothing done, only tests done, or nothing in this choice", () => {
+  const w = WORDS[0];
+  const choices = [{ code: "MATH", name: "Maths" }];
+  assert.equal(v.nothingText(progress(), w), w.progress.nothingYet("Neo"));
+  assert.equal(v.nothingText(progress({ choices }), w), w.progress.noItems);
+  assert.equal(v.nothingText(progress({ choices, practised: true }), w), w.filter.nothing("Neo"));
 });
 
 test("answers alone and with help share one scale", () => {
@@ -219,6 +307,26 @@ test("the parent is asked to act only for a real reason", () => {
   );
   assert.equal(v.youLink({ kind: "chat" }, "c", WORDS[0]), null);
   assert.equal(v.youLink({ kind: "asked" }, "c", WORDS[0]).to, "lessons");
+  // More than one thing asked: each is said; skills one after the other share one link.
+  const all = v.asks(
+    {
+      child: { id: "c", nickname: "Neo" },
+      youCan: { kind: "asked", title: "A", status: "Still hard." },
+      alsoAsked: [
+        { kind: "asked", title: "B" },
+        { kind: "check_answers", count: 2 },
+      ],
+    },
+    WORDS[0],
+  );
+  assert.deepEqual(
+    all.map((x) => [x.status, x.link?.to ?? null]),
+    [
+      ["Still hard.", null],
+      [null, "lessons"],
+      [null, "tests"],
+    ],
+  );
 });
 
 test("two columns on a tablet, one on a phone or with large text", () => {
@@ -298,9 +406,10 @@ test("the dashboard: a real request first, then the pictures, each said once in 
   const page = app.text();
   const order = [
     w.progress.youTitle,
-    w.overview.chart,
     w.overview.now,
     w.progress.nextTitle,
+    w.overview.chart,
+    w.overview.tests,
     w.overview.coming,
   ];
   const at = order.map((x) => page.indexOf(x));
@@ -312,21 +421,49 @@ test("the dashboard: a real request first, then the pictures, each said once in 
   assert.equal(page.split(w.overview.now).length, 2, "the status is shown once");
   assert.ok(page.includes(w.progress.you.check("Neo", 2)));
   assert.ok(page.includes(w.overview.waiting(1)), "the unchecked test is not given a mark");
-  assert.ok(!page.includes("12 of 25"));
+  assert.ok(!page.includes("12/25"));
+  assert.ok(page.includes(w.overview.met(2)));
+  assert.ok(page.includes(w.overview.alsoTested("English Home Language")));
+  assert.ok(page.includes(w.overview.bySkill) && page.includes(w.overview.stepsFor));
+  assert.ok(page.includes("8 of 32 topics practised"));
+  assert.ok(page.includes(w.overview.slipped("Taking away fractions", "19 Feb")));
+  assert.ok(page.includes(w.overview.againSays("Taking away fractions", "1 Mar")));
+  assert.ok(!page.includes(w.overview.allSubjects), "only said while a subject is chosen");
   const names = app.buttons().map(app.nameOf);
   assert.ok(
-    names.includes("Practice test on 1 Mar: 13 of 20 marks"),
+    names.includes("Mathematics, practice test on 1 Mar: 13 of 20 marks"),
     "a lower result is shown too",
   );
   // A bar and a skill's steps are pictures: each has its words for a screen reader.
   const labels = app.all().flatMap((n) => n.props?.accessibilityLabel ?? []);
   assert.ok(
-    labels.some((x) => x.startsWith("Mathematics. Can do alone: 4, Getting there: 1")),
+    labels.some((x) => x.startsWith("Mathematics. 8 of 32 topics practised. Can do alone: 4, Getting there: 2")),
     labels.join("\n"),
   );
   assert.ok(
-    labels.includes("Equivalent fractions: Neo still remembered it at a later check (26 Feb)."),
+    labels.includes(
+      "Equivalent fractions: Neo has now shown this alone (16 Feb). Equivalent fractions: Neo still remembered it at a later check (26 Feb).",
+    ),
   );
+  // The names that do not fit are one tap away, with the group said.
+  await app.tap("2 more: Can do alone");
+  assert.ok(app.text().includes("Reading comprehension"));
+  assert.ok(app.text().includes(w.progress.mixed), "a lesson the numbers do not bear out");
+  await app.tap("Taking away fractions. Getting there");
+  assert.ok(app.text().includes(w.progress.slipped("19 Feb")));
+  assert.ok(app.text().includes(w.progress.notYetLater("1 Mar")));
+  await app.close();
+});
+
+test("every request is said, with how the teaching stands and one link", async () => {
+  const w = WORDS[0];
+  const app = await open();
+  await app.tap(w.progress.open("Lwazi"));
+  const page = app.text();
+  for (const x of ["Dividing fractions", "Comparing fractions"])
+    assert.ok(page.includes(w.progress.you.asked("Lwazi", x)), x);
+  assert.equal(page.split("It is still hard alone.").length, 3);
+  assert.equal(page.split(w.progress.you.askedLink).length, 2);
   await app.close();
 });
 
@@ -338,7 +475,10 @@ test("choosing a subject, a period and another child changes the page, and back 
   await app.tap("Subject: All subjects");
   await app.tap("English Home Language");
   assert.ok(app.text().includes("Verbs") && !app.text().includes("Division"));
-  await app.tap("Period: Everything so far");
+  // The next step, a request and the coming tests are about every subject, and say so.
+  assert.equal(app.text().split(w.overview.allSubjects).length, 4);
+  assert.ok(!app.text().includes(w.overview.bySkill));
+  await app.tap("Period: All so far");
   await app.tap("This week");
   assert.ok(!app.text().includes("Reading comprehension"));
   assert.ok(app.text().includes(w.filter.now));

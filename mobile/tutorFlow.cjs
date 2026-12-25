@@ -180,6 +180,17 @@ function tutorWords(data, lang) {
 /** The website's words for a teaching sitting and the help ladder (see the files named above). */
 const WORDS = [
   {
+    card: {
+      title: "Let's learn this together",
+      start: "Let's learn this",
+      resume: "Carry on",
+      ready: "Today's learning",
+      practiseMore: "Practise more",
+      waitTomorrow: "Done for today. Come back tomorrow.",
+      "earlier-first": "First, something that helps with this one.",
+      "daily-limit": "That's a lot of learning today. Well done! Let's carry on tomorrow.",
+      rest: "Have a rest after the lesson. You can practise a bit later.",
+    },
     mode: {
       "lesson-check": "Now try a few on your own, to show what you've learnt.",
       example: "Look at the example first. Then try one like it.",
@@ -217,6 +228,17 @@ const WORDS = [
     notYetDone: "Done for today. Thank you for trying!",
   },
   {
+    card: {
+      title: "Kom ons leer dit saam",
+      start: "Kom ons leer dit",
+      resume: "Gaan aan",
+      ready: "Vandag se leerwerk",
+      practiseMore: "Oefen nog",
+      waitTomorrow: "Klaar vir vandag. Kom môre terug.",
+      "earlier-first": "Eers iets wat hiermee help.",
+      "daily-limit": "Dis baie leer vir vandag. Mooi so! Kom ons gaan môre verder.",
+      rest: "Rus 'n bietjie ná die les. Jy kan later oefen.",
+    },
     mode: {
       "lesson-check": "Probeer nou self 'n paar, om te wys wat jy geleer het.",
       example: "Kyk eers na die voorbeeld. Probeer dan 'n soortgelyke een.",
@@ -254,6 +276,37 @@ const WORDS = [
     notYetDone: "Klaar vir vandag. Dankie dat jy probeer het!",
   },
 ];
+
+/**
+ * One guided-journey card of a topic (GET topics/{id}/steps, `journeys`), as the website's
+ * JourneyCardItem.tsx: a short line, and the one thing the child can do now (`action`: its words
+ * and the step LiveTutor opens), or null. "Practise more" only after today's sitting, and never
+ * where the server says `stopped`.
+ */
+function journeyCard(c, topicId, lang) {
+  if (!c || !id(c.skillId) || typeof c.name !== "string" || !c.name) return null;
+  const w = WORDS[lang ? 1 : 0];
+  const wait = c.state === "wait";
+  const ended = { alone: w.finishedAlone, "grown-up": w.finishedGrownUp };
+  const line = wait
+    ? c.pause
+      ? (w.card[c.pause] ?? null)
+      : !c.on
+        ? null
+        : c.memoryCheck
+          ? w.memoryOn(dayText(c.on, lang))
+          : w.card.waitTomorrow
+    : c.state === "finished"
+      ? (ended[c.finished] ?? w.finishedNotYet)
+      : null;
+  const step = { topicId, skillId: c.skillId };
+  const action = ["start", "resume", "ready"].includes(c.state)
+    ? { label: w.card[c.state], step: { kind: "journey", ...step } }
+    : wait && !c.stopped && !c.pause
+      ? { label: w.card.practiseMore, step: { kind: "practice", ...step } }
+      : null;
+  return { skillId: c.skillId, name: c.name, line, action };
+}
 
 /**
  * A day that did not go well yet (review B6): "Good try!" and no celebration, exactly as the
@@ -376,6 +429,7 @@ async function leaveSitting(view, stop) {
 }
 
 module.exports = {
+  journeyCard,
   offeredStep,
   leaveSitting,
   tutorNext,

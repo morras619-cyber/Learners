@@ -11,6 +11,7 @@ import { RULES } from "@/diagnosis/evidence";
 import type { SkillWord } from "@/diagnosis/progression";
 import { checkupWords, type CheckupWords } from "@/i18n/parent/checkup";
 import { topicInAfrikaans } from "@/i18n/parent/checkup-content-af";
+import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
@@ -165,7 +166,8 @@ function Topic({
           </p>
           {d.workOnNext.mixUp && (
             <p>
-              {t.mixUp} <strong>{d.workOnNext.mixUp.name}.</strong> {d.workOnNext.mixUp.text}
+              {t.mixUp} <strong>{d.workOnNext.mixUp.name}.</strong>{" "}
+              {mixUpForParent(d.workOnNext.mixUp.text)}
             </p>
           )}
           <h4 className="font-bold">{t.tryThis}</h4>
@@ -197,7 +199,7 @@ function Topic({
                 {f.status === "grown_out_of" && (
                   <span className="ml-2 rounded-full bg-green-100 px-2 text-sm">{t.grownOut}</span>
                 )}
-                <p className="mt-1">{f.parentText}</p>
+                <p className="mt-1">{mixUpForParent(f.parentText)}</p>
                 <p className="mt-1 text-sm text-zinc-700">
                   {t.seen(f.times, f.days, f.skillNames)}
                 </p>
