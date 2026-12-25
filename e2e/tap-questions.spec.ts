@@ -132,6 +132,42 @@ test("a Grade 6 child meets every tap format and finishes each session", async (
   expect([...seen].sort()).toEqual(ALL);
 });
 
+test("a hint that was opened is still remembered after a refresh and after another round", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await gradeSixChild(page);
+  // What each answer says about its hint, as the page sends it.
+  const sent: string[] = [];
+  page.on("request", (r) => {
+    const said = r.method() === "POST" && r.postData()?.match(/"hintShown":(true|false)/);
+    if (said) sent.push(said[1]);
+  });
+  const answerThis = async () => {
+    const card = page.locator("[data-format]").filter({ visible: true });
+    const n = sent.length;
+    await answer(page, (await card.getAttribute("data-format"))!);
+    await expect.poll(() => sent.length).toBeGreaterThan(n);
+    return sent[n];
+  };
+  await startTopic(page, "NST", /photosynthesis/i);
+  const first = page.url();
+  await page.getByRole("button", { name: "Hint" }).click();
+  await expect(page.getByTestId("hint")).toBeVisible();
+  await startTopic(page, "NST", /ecosystems and food webs/i);
+  expect(await answerThis()).toBe("false"); // no hint in this round
+  await page.goto(first);
+  await page.reload();
+  await expect(page.getByTestId("hint")).toHaveCount(0);
+  expect(await answerThis()).toBe("true"); // opened before the other round
+  // The next question starts afresh.
+  await finishHelp(page);
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.locator("[data-result]")).toHaveCount(0);
+  await page.reload();
+  expect(await answerThis()).toBe("false");
+});
+
 /** Answer questions (by tapping) until one of this format is shown (Stage 28a: topics are bigger). */
 async function practiseUntil(page: Page, format: string, restart: () => Promise<void>) {
   // Since the depth top-up a topic can hold a single question of a format (1 spell question

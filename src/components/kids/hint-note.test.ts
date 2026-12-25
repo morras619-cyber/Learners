@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { hintOnOpening, keepHintNote } from "./hint-note";
+import { dropHintNote, hintOnOpening, keepHintNote } from "./hint-note";
 
-const KEY = "wraggies.hint.v1";
+const KEY = "wraggies.hint.v1.a";
 /** A tab's storage; `full`: nothing can be written any more. */
 function tab() {
   const values = new Map<string, string>();
@@ -41,12 +41,34 @@ describe("the website's note of an opened hint: no note means unknown, never 'no
     expect(hintOnOpening(s, "a", 4, false)).toBe(false);
   });
 
+  it("another round opened in between does not wipe it (the browser's back button)", () => {
+    const s = tab();
+    hintOnOpening(s, "a", 0, true);
+    keepHintNote(s, "a", 0, true);
+    hintOnOpening(s, "b", 0, true);
+    keepHintNote(s, "b", 1, false);
+    // The browser brings the first page back as it was: "just started" is still true there.
+    expect(hintOnOpening(s, "a", 0, true)).toBe(true);
+    // An earlier question's page never replaces the note of the question the round has reached.
+    keepHintNote(s, "a", 1, true);
+    expect(hintOnOpening(s, "a", 0, true)).toBe(true);
+    expect(hintOnOpening(s, "a", 1, false)).toBe(true);
+  });
+
+  it("a finished round leaves nothing behind", () => {
+    const s = tab();
+    hintOnOpening(s, "a", 0, true);
+    dropHintNote(s, "a");
+    dropHintNote(null, "a");
+    expect(s.values.size).toBe(0);
+  });
+
   it("a note of another round or question, or an unreadable one, is no note", () => {
     const s = tab();
     keepHintNote(s, "a", 1, false);
     expect(hintOnOpening(s, "b", 1, false)).toBe(true);
     expect(hintOnOpening(s, "a", 2, false)).toBe(true);
-    for (const bad of ["{bad", "7", '["a",1]', '["a",1,"no"]']) {
+    for (const bad of ["{bad", "7", "[1]", '[1,"no"]']) {
       s.values.set(KEY, bad);
       expect(hintOnOpening(s, "a", 1, false)).toBe(true);
     }

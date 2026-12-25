@@ -25,7 +25,7 @@ import {
   StatusRow,
 } from "@/components/kids/ui";
 import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
-import { hintOnOpening, keepHintNote, tabStore } from "@/components/kids/hint-note";
+import { dropHintNote, hintOnOpening, keepHintNote, tabStore } from "@/components/kids/hint-note";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 
 type Props = {
@@ -139,6 +139,7 @@ export function QuestionCard(props: Props) {
   /** This question is over: the child has not seen the next one yet. */
   const nextIsNew = () => {
     if (index + 1 < total) keepHintNote(tabStore(), sessionId, index + 1, false);
+    else dropHintNote(tabStore(), sessionId);
   };
   const [loadingLesson, startLoadingLesson] = useTransition();
   const router = useRouter();

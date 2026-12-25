@@ -103,8 +103,9 @@ The child's session token is kept in memory only.
 
 The website keeps the same kind of note in the browser tab (`wraggies.hint.v1`, session storage): the
 random ID of the practice on screen, the question's number, and whether its hint was opened. Why: a
-refresh must not turn an answer with a hint into one without. How long: the next question replaces it,
-and it goes when the tab is closed.
+refresh, or going back to an earlier practice, must not turn an answer with a hint into one without.
+How long: one note for each practice, with only the question it has reached; it goes when the practice
+is finished, or when the tab is closed.
 
 ## Phone notifications (Stage 47)
 
