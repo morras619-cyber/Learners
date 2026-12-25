@@ -13,6 +13,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { ownProgress, repeatedInTests } from "@/exams/own-work";
 import { heldTopics } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
+import { brainStudyNeed } from "@/practice/child-progress";
 import { topicsWithPracticeQuestions } from "@/practice/session";
 import {
   REPEAT_KINDS,
@@ -161,6 +162,21 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
     learner.id,
     events.flatMap((e) => e.topics.map((t) => t.topicId)),
   );
+  // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
+  // needs, so the plan and My Progress never disagree. Other topics stay as they are.
+  if (getConfig().intelligentHome) {
+    const need = await brainStudyNeed(
+      db,
+      learner,
+      [...new Set(events.flatMap((e) => e.topics.map((t) => t.topicId)))],
+      opts,
+    );
+    for (const [topicId, n] of need)
+      evidence.set(topicId, {
+        evidence: n.evidence,
+        lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
+      });
+  }
   const checks = await checkResults(
     db,
     learner.id,
