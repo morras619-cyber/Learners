@@ -14,7 +14,7 @@
  * new threshold, count or window (FD-0070 point 5). Where a behaviour needs a number it uses an
  * existing one (RULES.some, RULES.change, RULES.verify, ENGINE_RULES.progress), named where used.
  */
-import { ENGINE_RULES, type EngineRules } from "../rules";
+import { ENGINE_RULES, ENGINE_RULES_V44, type EngineRules, type ReteachRules } from "../rules";
 
 /** The approved behaviours of the first slice (spec 0.9.6), as switches. No numbers. */
 export type B51Rules = {
@@ -36,7 +36,11 @@ export type B51Rules = {
   parentUpdate: true;
 };
 
-export type EngineRulesB51 = EngineRules & { b51: B51Rules };
+export type EngineRulesB51 = EngineRules & {
+  b51: B51Rules;
+  /** "v4.3-b51-transfer" only (question 357): the check with unfamiliar questions. */
+  transfer?: ReteachRules["transfer"];
+};
 
 export const B51_SLICE1_RULES: B51Rules = {
   strategyRegister: true,
@@ -54,6 +58,29 @@ export const ENGINE_RULES_V43_B51: EngineRulesB51 = {
   version: "v4.3-b51",
   b51: B51_SLICE1_RULES,
 };
+
+/**
+ * The next step after the slice (founder, 25 December 2026, FD-0086; question 357): the same rules
+ * plus the approved transfer check (decision 270), with v4.4's own numbers and nothing else of
+ * v4.4. Its own label, so every journey of the reviewed slice replays exactly as before. New
+ * journeys use it only with B51_SLICE1 and B51_TRANSFER on (both off by default, both refused in
+ * production).
+ */
+export const ENGINE_RULES_V43_B51_TRANSFER: EngineRulesB51 = {
+  ...ENGINE_RULES_V43_B51,
+  version: "v4.3-b51-transfer",
+  transfer: ENGINE_RULES_V44.reteach!.transfer,
+};
+
+/** Every rules version built on the slice (a stored journey keeps the one it started with). */
+export const B51_VERSIONS: readonly string[] = [
+  ENGINE_RULES_V43_B51.version,
+  ENGINE_RULES_V43_B51_TRANSFER.version,
+];
+
+/** The transfer check of a rules version (v4.4 and later, or the slice's next step), or null. */
+export const transferOf = (R: EngineRules): ReteachRules["transfer"] | null =>
+  R.reteach?.transfer ?? (R as Partial<EngineRulesB51>).transfer ?? null;
 
 /** The slice's flags of a rules version ("v4.3-b51"), or null for every other version. */
 export const b51Of = (R: EngineRules): B51Rules | null =>

@@ -119,6 +119,12 @@ export type AppConfig = {
    */
   b51Slice1: boolean;
   /**
+   * Question 357 (FD-0086): with `b51Slice1`, new journeys also ask the transfer check
+   * ("v4.3-b51-transfer"). OFF by default in every environment, refused in production, and refused
+   * without B51_SLICE1. Controlled synthetic testing only.
+   */
+  b51Transfer: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -170,6 +176,7 @@ const envSchema = z.object({
   TEACHING_V45: booleanString.optional(),
   INTELLIGENT_HOME: booleanString.optional(),
   B51_SLICE1: booleanString.optional(),
+  B51_TRANSFER: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -285,6 +292,17 @@ export function parseConfig(env: Env): AppConfig {
         "activates it (A-B51-5).",
     );
   }
+  if (isProduction && e.B51_TRANSFER) {
+    problems.push(
+      "B51_TRANSFER is true in production. The transfer check of issue #51 is for controlled " +
+        "synthetic testing only until it is verified and the founder activates it.",
+    );
+  }
+  if (e.B51_TRANSFER && !e.B51_SLICE1) {
+    problems.push(
+      "B51_TRANSFER is true without B51_SLICE1, which it builds on. Set both or neither.",
+    );
+  }
   if (e.B51_SLICE1 && e.RETEACH_V44) {
     problems.push(
       "B51_SLICE1 and RETEACH_V44 are both true. The first slice of issue #51 builds on engine " +
@@ -340,6 +358,7 @@ export function parseConfig(env: Env): AppConfig {
     intelligentHome: e.INTELLIGENT_HOME ?? false,
     // A-B51-3: off by default everywhere until A-B51-5.
     b51Slice1: e.B51_SLICE1 ?? false,
+    b51Transfer: e.B51_TRANSFER ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

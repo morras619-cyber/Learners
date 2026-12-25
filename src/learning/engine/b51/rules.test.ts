@@ -91,7 +91,8 @@ describe("v4.3 is unchanged", () => {
     for (const R of [ENGINE_RULES_V44, ENGINE_RULES_V45]) expect(b51Of(R)).toBeNull();
     for (const p of PACKS)
       for (const R of p.ruleVersions)
-        if (R.version !== "v4.3-b51") expect(b51Of(R), `${p.key} ${R.version}`).toBeNull();
+        if (!["v4.3-b51", "v4.3-b51-transfer"].includes(R.version))
+          expect(b51Of(R), `${p.key} ${R.version}`).toBeNull();
   });
 });
 

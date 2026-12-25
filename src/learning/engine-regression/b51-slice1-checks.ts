@@ -170,6 +170,9 @@ export type SliceJourney = {
    */
   referredAt: number | null;
   referredDay: number | null;
+  /** Question 300: what the request says when the first mix-up no longer showed (`now`: the one
+   * that shows instead, null: not known). Absent or null: the request is about `focus`. */
+  requestMixUp?: { first: string; now: string | null } | null;
   /**
    * A request for a grown-up is recorded but the journey has no finish time: its moment is
    * unknown, so every check built on the request reports it as not observable.
