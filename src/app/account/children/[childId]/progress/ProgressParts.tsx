@@ -18,12 +18,13 @@ import {
   type ParentProgress,
   type Taught,
   type Tally,
+  type YouCan,
 } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { nextText, progressWords, youText } from "./progress-words";
 
-export const SIGN: Record<Group, string> = { alone: "✓", learning: "↗", needs: "✎", unknown: "?" };
+export const SIGN: Record<Group, string> = { alone: "✓", learning: "◐", needs: "✎", unknown: "?" };
 export const TILE: Record<Group, string> = {
   alone: "bg-green-700 text-white",
   learning: "bg-sky-700 text-white",
@@ -164,6 +165,9 @@ export function Item({
         </summary>
         <div className="flex flex-col gap-2 pb-3">
           <p className="text-base">{w.groupMeans[x.group](nickname)}</p>
+          {x.slippedSince && (
+            <p className="text-base">{w.slipped(shortDay(x.slippedSince, language))}</p>
+          )}
           {x.notYetLater && (
             <p className="text-base">{w.notYetLater(shortDay(x.notYetLater, language))}</p>
           )}
@@ -180,6 +184,7 @@ function Message({
   children,
   idPrefix = "",
   urgent = false,
+  level = 3,
 }: {
   id: string;
   title: string;
@@ -188,7 +193,10 @@ function Message({
   idPrefix?: string;
   /** A real request to the parent: it stands out. */
   urgent?: boolean;
+  /** Under the page's title (2) or under a heading of its own (3). */
+  level?: 2 | 3;
 }) {
+  const H = level === 2 ? "h2" : "h3";
   const headingId = `${idPrefix}msg-${id}`;
   return (
     <section
@@ -196,9 +204,9 @@ function Message({
       data-testid={`msg-${id}`}
       className={`rounded-xl border p-4 ${urgent ? "border-amber-600 bg-amber-50" : "border-zinc-300 bg-white"}`}
     >
-      <h3 id={headingId} className="text-lg font-bold">
+      <H id={headingId} className={`font-bold ${level === 2 ? "text-xl" : "text-lg"}`}>
         {title}
-      </h3>
+      </H>
       {children}
     </section>
   );
@@ -232,27 +240,40 @@ export function WhatImproved({
 }
 
 /** What comes next; with nothing asked of the parent, also what they can do, in the same box. */
-export function WhatNext({ p, withYou = false }: { p: ParentProgress; withYou?: boolean }) {
+export function WhatNext({
+  p,
+  withYou = false,
+  level,
+  allSubjects,
+}: {
+  p: ParentProgress;
+  withYou?: boolean;
+  level?: 2 | 3;
+  /** Said when one subject is chosen: this box is never filtered. */
+  allSubjects?: string;
+}) {
+  const H = level === 2 ? "h2" : "h3";
   const w = progressWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   return (
-    <Message id="next" title={w.nextTitle}>
+    <Message id="next" title={w.nextTitle} level={level}>
+      {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
       <p className="text-base">
         {nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
       </p>
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
-          <h3 className="text-lg font-bold">{w.youTitle}</h3>
-          <p className="text-base">{youWords(p)}</p>
+          <H className={`font-bold ${level === 2 ? "text-xl" : "text-lg"}`}>{w.youTitle}</H>
+          <p className="text-base">{youWords(p.youCan, p)}</p>
         </div>
       )}
     </Message>
   );
 }
 
-const youWords = (p: ParentProgress) =>
+const youWords = (you: YouCan, p: ParentProgress) =>
   youText(
-    "title" in p.youCan ? { ...p.youCan, title: displayTitle(p.youCan.title) } : p.youCan,
+    "title" in you ? { ...you, title: displayTitle(you.title) } : you,
     p.child.nickname,
     progressWords(p.language),
   );
@@ -261,26 +282,45 @@ const youWords = (p: ParentProgress) =>
 export const asksParent = (p: Pick<ParentProgress, "youCan">) =>
   p.youCan.kind === "asked" || p.youCan.kind === "check_answers";
 
-export function WhatYouCanDo({ p, idPrefix }: { p: ParentProgress; idPrefix?: string }) {
+export function WhatYouCanDo({
+  p,
+  idPrefix,
+  level,
+}: {
+  p: ParentProgress;
+  idPrefix?: string;
+  level?: 2 | 3;
+}) {
   const w = progressWords(p.language);
   const base = `/account/children/${p.child.id}`;
-  const link =
-    p.youCan.kind === "asked"
+  const linkFor = (you: YouCan) =>
+    you.kind === "asked"
       ? { href: withLang(`${base}/learning`, p.language), text: w.you.askedLink }
-      : p.youCan.kind === "check_answers"
+      : you.kind === "check_answers"
         ? { href: `${base}/tests`, text: w.you.checkLink }
         : null;
+  const all = [p.youCan, ...p.alsoAsked];
   return (
-    <Message id="you" idPrefix={idPrefix} title={w.youTitle} urgent={asksParent(p)}>
-      <p className="text-base">{youWords(p)}</p>
-      {link && (
-        <Link
-          href={link.href}
-          className="flex min-h-12 items-center text-lg text-blue-700 underline"
-        >
-          {link.text}
-        </Link>
-      )}
+    <Message id="you" idPrefix={idPrefix} title={w.youTitle} urgent={asksParent(p)} level={level}>
+      {all.map((you, i) => {
+        // Skills one after the other lead to the same page: one link after the last of them.
+        const link = linkFor(you);
+        const more = all[i + 1]?.kind === you.kind;
+        return (
+          <div key={i} data-request={you.kind} className={i > 0 ? "mt-2" : undefined}>
+            {you.kind === "asked" && you.status && <p className="text-base">{you.status}</p>}
+            <p className="text-base">{youWords(you, p)}</p>
+            {link && !more && (
+              <Link
+                href={link.href}
+                className="flex min-h-12 items-center text-lg text-blue-700 underline"
+              >
+                {link.text}
+              </Link>
+            )}
+          </div>
+        );
+      })}
     </Message>
   );
 }
@@ -315,11 +355,11 @@ export function Teaching({
             <p>{j.status}</p>
           </li>
         ))}
-        {lessons.map(({ title, record: r }) => (
+        {lessons.map(({ title, record: r, mixed }) => (
           <li
             key={`${title}-${r.taughtAt.getTime()}`}
             data-testid="taught-lesson"
-            data-verdict={r.verdict}
+            data-verdict={mixed ? "mixed" : r.verdict}
             className="rounded-lg bg-zinc-50 p-3"
           >
             <p className="font-semibold">{w.taught(title, pw.date(r.taughtAt))}</p>
@@ -330,8 +370,8 @@ export function Teaching({
               {w.after} {w.right(r.anotherDay.right, r.anotherDay.answers)}.
             </p>
             <p>
-              {w.verdict[r.verdict](p.child.nickname)}
-              {r.later?.passed && ` ${w.laterGood}`}
+              {mixed ? w.mixed : w.verdict[r.verdict](p.child.nickname)}
+              {!mixed && r.later?.passed && ` ${w.laterGood}`}
             </p>
           </li>
         ))}

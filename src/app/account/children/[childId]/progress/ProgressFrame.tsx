@@ -40,8 +40,9 @@ function Menu({ label, options }: { label: string; options: Option[] }) {
   const chosen = options.find((o) => o.on);
   return (
     // A new choice is a new menu, so it is closed again after the tap.
-    <details key={chosen?.key} className="relative min-w-0 flex-1 sm:flex-none">
-      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-400 bg-white px-3 text-base sm:min-w-52">
+    // The shared name closes one menu when another opens.
+    <details key={chosen?.key} name="choice" className="relative min-w-0 flex-1 sm:flex-none">
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-400 bg-white px-3 text-base sm:min-w-44">
         <span className="min-w-0">
           <span className="block text-xs text-zinc-700">{label}</span>
           <span className="block truncate font-semibold">{chosen?.name}</span>

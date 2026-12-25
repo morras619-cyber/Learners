@@ -2,8 +2,10 @@
  * LE8.03, LE8.11, LE8.35: the two pictures of the parent's dashboard. Plain HTML, no chart
  * library; every picture is repeated in words and reads without colour.
  *
- * What we have seen: skills on the steps of the Brain's own history, and lessons after which the
- * child did better alone. Practice tests have their own card: never joined, compared or called a
+ * What we have seen: skills on the steps of the Brain's own history; for a child the Brain does
+ * not follow step by step, the answers alone and with help. How a lesson went is told in words on
+ * the details page only (which answers may be compared waits for a teacher, open question 371).
+ * Practice tests have their own card: never joined, compared or called a
  * trend (LE8 section 6; which results may be compared waits for a teacher, open question 370).
  *
  * Where things stand now: each practised topic counted once, a bar for each subject.
@@ -16,13 +18,13 @@ import {
   type Improved,
   type ParentItem,
   type ParentProgress,
-  type Taught,
+  tally,
   type TestResult,
 } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { overviewWords } from "./overview-words";
-import { card, SIGN, Sign, TILE, withLang } from "./ProgressParts";
+import { AnswerBars, BarKey, card, SIGN, Sign, TILE, withLang } from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
 const NAMED = 3;
@@ -87,41 +89,10 @@ function Steps({
         </span>
       ))}
       <span className="sr-only">
+        {later &&
+          x.aloneOn &&
+          `${w.improved(nickname, displayTitle(x.title), date(x.aloneOn), "can_do_alone")} `}
         {w.improved(nickname, displayTitle(x.title), date(x.day), x.level)}
-      </span>
-    </li>
-  );
-}
-
-/** Answers alone before and after one lesson, as the teaching record counts them. */
-function AfterLesson({ x, language }: { x: Taught; language: ParentLanguage }) {
-  const o = overviewWords(language);
-  const w = progressWords(language);
-  const { before, anotherDay } = x.record;
-  const bar = (name: string, c: { right: number; answers: number }) => (
-    <span className="flex items-center gap-2">
-      <span className="w-14">{name}</span>
-      <span className="flex h-4 flex-1 overflow-hidden rounded border border-green-700">
-        <span className="bg-green-700" style={{ width: `${(c.right / c.answers) * 100}%` }} />
-      </span>
-      <span className="w-12 text-right font-semibold whitespace-nowrap">
-        {c.right}/{c.answers}
-      </span>
-    </span>
-  );
-  return (
-    <li data-testid="after-lesson" className="flex flex-col gap-1 py-2 text-base">
-      <strong>{displayTitle(x.title)}</strong>
-      <span aria-hidden="true" className="flex flex-col gap-1 text-sm">
-        {bar(o.before, before)}
-        {bar(o.after, anotherDay)}
-      </span>
-      <span className="sr-only">
-        {o.lessonSays(
-          displayTitle(x.title),
-          w.right(before.right, before.answers),
-          w.right(anotherDay.right, anotherDay.answers),
-        )}
       </span>
     </li>
   );
@@ -142,6 +113,9 @@ export function TestResults({ p }: { p: ParentProgress }) {
   const waiting = p.tests.length - final.length;
   const shown = final.filter((t) => t.subject === final.at(-1)?.subject).slice(-TESTS);
   const met = shown.reduce((n, t) => n + t.metBefore, 0);
+  const others = [...new Set(p.tests.map((t) => t.subjectName))].filter(
+    (name) => name !== shown[0]?.subjectName,
+  );
   const base = `/account/children/${p.child.id}/tests`;
   const column = (t: TestResult) => {
     const day = pageWords(p.language).date(t.at);
@@ -176,7 +150,12 @@ export function TestResults({ p }: { p: ParentProgress }) {
         </div>
       )}
       <p className="text-sm text-zinc-700">
-        {[shown.length > 1 && o.different, met > 0 && o.met(met), waiting > 0 && o.waiting(waiting)]
+        {[
+          shown.length > 1 && o.different,
+          met > 0 && o.met(met),
+          waiting > 0 && o.waiting(waiting),
+          shown.length > 0 && others.length > 0 && o.alsoTested(others.join(", ")),
+        ]
           .filter(Boolean)
           .join(" ")}
       </p>
@@ -190,8 +169,8 @@ export function TestResults({ p }: { p: ParentProgress }) {
 }
 
 /**
- * What was seen: better alone after a lesson (the teaching record's own verdict, which needs a
- * difficulty seen first), skills now shown alone, and a later check that was not all right.
+ * What was seen: skills now shown alone, and what went back or was not all right at a later check.
+ * Where nothing is followed step by step, the child's answers alone and with help.
  */
 export function SeenChart({
   p,
@@ -206,33 +185,25 @@ export function SeenChart({
   const o = overviewWords(p.language);
   const shown = p.improved.slice(0, NAMED);
   const more = p.improved.length - shown.length;
-  const lessons = p.lessons
-    .filter((x) => x.record.verdict === "improved_after_teaching")
-    .slice(0, NAMED - 1);
-  const again = p.subjects
-    .flatMap((s) => s.items)
-    .flatMap((x) => (x.notYetLater ? [{ title: x.title, day: x.notYetLater }] : []))
-    .slice(0, NAMED);
+  const items = p.subjects.flatMap((s) => s.items);
+  const answers = p.subjects.flatMap((s) => s.answers);
+  const steps = items.some((x) => x.steps);
+  // What is not all right is never cut short.
+  const again = items.flatMap((x) => [
+    ...(x.slippedSince ? [{ title: x.title, day: x.slippedSince, say: o.slipped }] : []),
+    ...(x.notYetLater ? [{ title: x.title, day: x.notYetLater, say: o.againSays }] : []),
+  ]);
   const date = (day: string) => pageWords(p.language).date(new Date(`${day}T12:00:00Z`));
   return (
     <section aria-labelledby="msg-improved" data-testid="msg-improved" className={card}>
-      <h2 id="msg-improved" className="text-xl font-bold">
-        {o.chart}
-      </h2>
-      {lessons.length > 0 && (
-        <div>
-          <h3 className="text-base font-bold">{o.lessons}</h3>
-          <ul className="divide-y divide-zinc-200">
-            {lessons.map((x) => (
-              <AfterLesson
-                key={`${x.title}-${x.record.taughtAt.getTime()}`}
-                x={x}
-                language={p.language}
-              />
-            ))}
-          </ul>
-        </div>
-      )}
+      <div>
+        <h2 id="msg-improved" className="text-xl font-bold">
+          {o.chart}
+        </h2>
+        {(steps || answers.length > 0) && (
+          <p className="text-sm text-zinc-700">{steps ? o.stepsFor : o.noSteps}</p>
+        )}
+      </div>
       {shown.length > 0 && (
         <div>
           <h3 className="pb-2 text-base font-bold">{o.skills}</h3>
@@ -256,10 +227,10 @@ export function SeenChart({
       )}
       {more > 0 && (
         <Link
-          href={withLang(all, p.language)}
+          href={`${withLang(all, p.language)}#msg-improved`}
           className="flex min-h-12 items-center text-base text-blue-700 underline"
         >
-          {o.more(more)}
+          {o.moreAlone(more)}
         </Link>
       )}
       {again.length > 0 && (
@@ -267,12 +238,18 @@ export function SeenChart({
           <h3 className="font-bold">{o.again}</h3>
           <ul>
             {again.map((x) => (
-              <li key={x.title}>{o.againSays(displayTitle(x.title), date(x.day))}</li>
+              <li key={`${x.title}-${x.day}`}>{x.say(displayTitle(x.title), date(x.day))}</li>
             ))}
           </ul>
         </div>
       )}
-      {lessons.length + shown.length + again.length === 0 && (
+      {!steps && answers.length > 0 && (
+        <>
+          <AnswerBars t={tally(answers)} language={p.language} />
+          <BarKey language={p.language} />
+        </>
+      )}
+      {shown.length + again.length === 0 && (steps || answers.length === 0) && (
         <div
           data-testid="no-change"
           className="flex min-h-36 flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-zinc-50 p-4 text-center"
@@ -319,12 +296,18 @@ export function StatusNow({
   p,
   nothing,
   note,
+  soFar = false,
+  all,
 }: {
   p: ParentProgress;
   /** Said when nothing was practised. */
   nothing: string;
   /** One more line under the picture, for a chosen period. */
   note?: string;
+  /** All the work so far: then say how much of the year's plan was practised at all (LE8.06). */
+  soFar?: boolean;
+  /** The details page, where every topic is listed. */
+  all: string;
 }) {
   const w = progressWords(p.language);
   const o = overviewWords(p.language);
@@ -336,7 +319,6 @@ export function StatusNow({
         <h2 id="status" className="text-xl font-bold">
           {o.now}
         </h2>
-        {items.length > 0 && <p className="text-sm text-zinc-700">{o.counted(items.length)}</p>}
       </div>
       {items.length === 0 ? (
         <p className="text-base">{p.subjects.length > 0 ? w.noItems : nothing}</p>
@@ -345,7 +327,14 @@ export function StatusNow({
           <ul className="flex flex-col gap-2">
             {subjects.map((s) => (
               <li key={s.code} data-bar={s.code} className="flex flex-col gap-1 text-base">
-                {s.name}
+                <span className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  {s.name}
+                  {soFar && s.practised && (
+                    <span className="text-sm text-zinc-700" data-testid="practised">
+                      {o.practised(s.practised.done, s.practised.of)}
+                    </span>
+                  )}
+                </span>
                 <Bar items={s.items} />
                 {subjects.length > 1 && (
                   <span className="sr-only">
@@ -364,15 +353,24 @@ export function StatusNow({
                 <span className="min-w-0">
                   {w.group[g]}: <strong>{xs.length}</strong>
                   <span className="block text-sm text-zinc-700">
-                    {g === "unknown" || g === "alone"
-                      ? g === "unknown" && o.few
+                    {g === "unknown"
+                      ? o.few
                       : xs
                           .slice(0, NAMED)
                           .map((x) => displayTitle(x.title))
                           .join(" · ")}
-                    {(g === "learning" || g === "needs") &&
-                      xs.length > NAMED &&
-                      ` ${o.more(xs.length - NAMED)}`}
+                    {g !== "unknown" && xs.length > NAMED && (
+                      <>
+                        {" "}
+                        <Link
+                          href={withLang(all, p.language)}
+                          aria-label={o.moreOf(xs.length - NAMED, w.group[g])}
+                          className="inline-flex min-h-6 items-center text-blue-700 underline"
+                        >
+                          {o.more(xs.length - NAMED)}
+                        </Link>
+                      </>
+                    )}
                   </span>
                 </span>
               </li>

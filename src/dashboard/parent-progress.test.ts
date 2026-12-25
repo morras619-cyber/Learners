@@ -10,7 +10,16 @@ import {
 } from "@/app/account/children/[childId]/progress/progress-words";
 import { type HistoryAnswer, type Level, understandSkill } from "@/learning/brain";
 import type { Purpose, Situation } from "@/learning/planner/types";
-import { aloneSince, improvedOn, youCan, type ParentSubject } from "./parent-progress";
+import {
+  aloneSince,
+  type Answer,
+  bornOut,
+  improvedOn,
+  type ParentSubject,
+  requests,
+  slippedSince,
+  youCan,
+} from "./parent-progress";
 import { monthAsked, monthsOn, weekAsked } from "./parent-week";
 
 const u = (level: Level, history: [string, Level][], pattern = "none") =>
@@ -36,6 +45,40 @@ describe("what was shown alone", () => {
       ),
     ).toBeNull();
     expect(improvedOn(u("not_enough_evidence", []))).toBeNull();
+  });
+});
+
+describe("a skill that went back", () => {
+  it("is known by the day it was last shown alone", () => {
+    const back: [string, Level][] = [
+      ["2027-02-20", "can_do_alone"],
+      ["2027-03-01", "getting_it"],
+    ];
+    expect(slippedSince(u("getting_it", back))).toBe("2027-02-20");
+    expect(slippedSince(u("getting_it", back.slice(1)))).toBeNull();
+    expect(slippedSince(u("can_do_alone", back.slice(0, 1)))).toBeNull();
+  });
+});
+
+describe("'better alone after the lesson' (the claim is held back, no new rule)", () => {
+  const taughtAt = new Date("2027-02-10T08:00:00Z");
+  const since = (right: number, wrong: number): Answer[] =>
+    Array.from({ length: right + wrong }, (_, i) => ({
+      at: new Date(Date.UTC(2027, 1, 12, 8, i)),
+      correct: i < right,
+      own: true,
+    }));
+  const r = (before: [number, number], after: [number, number]) => ({
+    taughtAt,
+    before: { right: before[0], answers: before[1], days: 1, gapShown: true },
+    anotherDay: { right: after[0], answers: after[1], days: 1, first: null },
+  });
+
+  it("never when the numbers went down, or later answers did, or it needs teaching now", () => {
+    expect(bornOut(r([1, 6], [3, 3]), since(3, 0), "learning")).toBe(true);
+    expect(bornOut(r([8, 10], [2, 3]), since(2, 1), "alone")).toBe(false);
+    expect(bornOut(r([3, 6], [2, 3]), since(2, 5), "learning")).toBe(false);
+    expect(bornOut(r([1, 6], [3, 3]), since(3, 0), "needs")).toBe(false);
   });
 });
 
@@ -107,6 +150,16 @@ describe("what the parent can do", () => {
     expect(youCan([box({})], 0, [])).toEqual({ kind: "nothing" });
   });
 
+  it("no real request hides behind another, and each says where the teaching stands", () => {
+    const asked = (title: string) =>
+      ({ title, box: { view: { parentAsked: "Please", status: "Done what we can." } } }) as never;
+    expect(requests([asked("A"), asked("B"), asked("A")], 2)).toEqual([
+      { kind: "asked", title: "A", status: "Done what we can." },
+      { kind: "asked", title: "B", status: "Done what we can." },
+      { kind: "check_answers", count: 2 },
+    ]);
+  });
+
   it("never 'nothing to do' beside a journey that may not say it (OQ327)", () => {
     expect(youCan([box({ b51: true })], 0, [])).toEqual({ kind: "chat" });
     expect(youCan([box({ closedAtRequest: true })], 0, [])).toEqual({ kind: "chat" });
@@ -163,6 +216,8 @@ describe("the words", () => {
       ...Object.values(w.verdict).map((f) => f("Neo")),
       ...Object.values(w.groupMeans).map((f) => f("Neo")),
       w.answersNote,
+      w.mixed,
+      w.slipped("3 Mar"),
       w.practisedOnly,
       w.improved("Neo", "X", "3 Mar", "remembers_it"),
     ].join(" ");

@@ -79,9 +79,13 @@ const ASKED = `Please help a little with this: ${SUM}`;
 /** What each child's own weeks must lead to, on the parent's page (say, never say). */
 const PARENT: Record<string, { say: (string | RegExp)[]; never: (string | RegExp)[] }> = {
   // Improved after a different explanation, alone, and still knew it later.
-  Zinzi: { say: ["still there at the later checks"], never: [ASKED] },
+  // Both pages say so: the steps on the overview know the teaching sittings' own later checks.
+  Zinzi: {
+    say: ["still there at the later checks", `${SUM}: X still remembered it`],
+    never: [ASKED],
+  },
   // Improving gradually, still with help: no claim yet, and no alarm.
-  Bongi: { say: [`${SUM} (Practising)`, "too early to say"], never: [ASKED] },
+  Bongi: { say: [`${SUM} (Practising)`], never: [ASKED] },
   // Kept struggling after two explanations: a real request, no claim of success.
   Marike: { say: [ASKED], never: [ALONE_NOW] },
   // An earlier idea was missing; taught first, then the later skill. No request needed.

@@ -282,6 +282,50 @@ describe("How it is going", () => {
     const page = await html(f.childId, f.parentId);
     expect(words(page)).toContain("Neo did better alone after the lesson.");
     expect(words(page)).not.toMatch(FORBIDDEN);
+    // A teaching journey's own later checks went well. The Brain does not read them, and the page
+    // still never says "not seen yet" beside "still there at the later checks".
+    const shown = (x: typeof p) => x.improved.map((g) => [g.level, g.day]);
+    expect(shown(p).map(([level]) => level)).toEqual(["can_do_alone"]);
+    const checkedOn = new Date("2027-03-01");
+    const journey = (open: true | null, previousId: string | null, kinds: "remembered"[]) =>
+      db.skillJourney.create({
+        data: {
+          learnerProfileId: f.childId,
+          skillId: skill.id,
+          packKey: "grade6-fractions",
+          rulesVersion: "v4.3",
+          poolVersion: "g6-pool-2",
+          basis: "skill_gap",
+          episode: previousId ? 2 : 1,
+          previousJourneyId: previousId,
+          startedOn: taught,
+          open,
+          finishedAt: open ? null : checkedOn,
+          phase: open ? "starting" : "finished",
+          decisions: {
+            create: kinds.map((kind, seq) => ({
+              learnerProfileId: f.childId,
+              seq,
+              kind,
+              day: 21,
+              decidedOn: checkedOn,
+              evidence: [],
+              independentOnly: true,
+              note: "test",
+              rulesVersion: "v4.3",
+            })),
+          },
+        },
+      });
+    const first = await journey(null, null, ["remembered"]);
+    expect(shown(await parentProgress(db, f.parentId, f.childId, opts()))).toEqual([
+      ["remembers_it", "2027-03-01"],
+    ]);
+    // Being taught again: the older check is no longer said of it.
+    await journey(true, first.id, []);
+    expect(
+      shown(await parentProgress(db, f.parentId, f.childId, opts())).map(([level]) => level),
+    ).toEqual(["can_do_alone"]);
     // The teaching record waits for a teacher's review: never without the draft setting.
     const noDrafts = await parentProgress(db, f.parentId, f.childId, {
       ...opts(),
@@ -557,7 +601,7 @@ describe("One subject and one period (LE8.37)", () => {
     for (const href of [base, `${base}?subject=MATH`, `${base}?subject=NST&amp;period=month`])
       expect(page).toContain(`href="${href}"`);
     expect(page).toMatch(/<strong aria-current="true"[^>]*>Science</);
-    expect(page).toContain("That does not mean nothing was learnt.");
+    expect(page).toContain("only in Grade 6 fractions for now");
   });
 
   it("a made-up subject or period shows everything; never another family's child", async () => {
@@ -836,8 +880,9 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     await practise(f.childId, [4, 1]);
     const page = dash({ p: await parentProgress(db, f.parentId, f.childId, opts()) });
     const chart = page.split('data-testid="msg-improved"')[1];
-    expect(chart.indexOf("Nothing to show here yet")).toBeGreaterThan(0);
-    expect(chart.indexOf("Nothing to show here yet")).toBeLessThan(chart.indexOf("<details"));
+    expect(chart.indexOf('data-testid="answer-bars"')).toBeGreaterThan(0);
+    expect(chart.indexOf('data-testid="answer-bars"')).toBeLessThan(chart.indexOf("<details"));
+    expect(page).not.toContain("too early to say");
     expect(chart).not.toContain('data-testid="gain"');
   });
 
@@ -847,7 +892,25 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     const order = (page: string) =>
       page.indexOf('data-testid="msg-you"') < page.indexOf('data-testid="msg-improved"');
     expect(order(dash({ p: { ...p, youCan: { kind: "asked", title: "Fractions" } } }))).toBe(true);
-    expect(order(dash({ p }))).toBe(false);
+    // With nothing asked: after the first picture, before the second (a phone shows it sooner).
+    const quiet = dash({ p });
+    expect(quiet.indexOf('data-testid="status-now"')).toBeLessThan(
+      quiet.indexOf('data-testid="msg-next"'),
+    );
+    expect(quiet.indexOf('data-testid="msg-next"')).toBeLessThan(
+      quiet.indexOf('data-testid="msg-improved"'),
+    );
+    // Two requests: both are there.
+    const two = dash({
+      p: {
+        ...p,
+        youCan: { kind: "asked", title: "Fractions", status: "Done what we can for now." },
+        alsoAsked: [{ kind: "check_answers", count: 2 }],
+      },
+    });
+    expect(two).toContain("Done what we can for now.");
+    expect(two).toContain("2 written answers from Neo");
+    expect(two).toContain("Check the answers");
     // Whatever subject or period is chosen, the request stays.
     const filter = { subject: "NST", period: "week" as const };
     const asked = { ...p, youCan: { kind: "asked" as const, title: "Fractions" } };

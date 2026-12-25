@@ -30,10 +30,10 @@ const EN = {
   } satisfies Record<Group, string> as Record<Group, string>,
   groupMeans: {
     alone: (n: string) => `${n} has shown this without help, more than once.`,
-    learning: (n: string) => `${n} is learning this, but cannot yet do all of it alone.`,
+    learning: (n: string) => `${n} is learning this, but has not yet shown all of it alone.`,
     needs: () =>
       "Several answers on this were not right yet, so it needs more teaching. That is normal.",
-    unknown: () => "There are too few answers to say. This is not a problem.",
+    unknown: () => "We cannot say yet. We need more answers alone, on more than one day.",
   } as Record<Group, (n: string) => string>,
   nothingYet: (n: string) =>
     `There is nothing to show yet. When ${n} has done a few activities, we can start to tell you more.`,
@@ -71,6 +71,8 @@ const EN = {
     no_gap_before: () =>
       "Going well. We had not seen a difficulty before the lesson, so we cannot say it improved.",
   } as Record<TeachingRecord["verdict"], (n: string) => string>,
+  /** The first answers after the lesson looked better, but the numbers do not bear it out. */
+  mixed: "The answers since the lesson are mixed, so we cannot say yet that it got better.",
   laterGood: "Still right at a later check.",
   whole: "See everything Wraggies knows",
 
@@ -132,6 +134,8 @@ const EN = {
   },
   notYetLater: (day: string) =>
     `At a later check (${day}) this was not all right yet. That can happen. It may need a little more practice.`,
+  slipped: (day: string) =>
+    `This was shown alone on ${day}, but not in the latest answers. That can happen, and Wraggies keeps an eye on it.`,
   how: "What do these words mean?",
   open: (n: string) => `How ${n} is getting on`,
 };
@@ -150,10 +154,11 @@ const AF: ProgressWords = {
   },
   groupMeans: {
     alone: (n) => `${n} het dit al meer as een keer sonder hulp gewys.`,
-    learning: (n) => `${n} leer dit nou, maar kan nog nie alles alleen doen nie.`,
+    learning: (n) => `${n} leer dit nou, maar het nog nie alles alleen gewys nie.`,
     needs: () =>
       "Verskeie antwoorde hieroor was nog nie reg nie, so dit het nog onderrig nodig. Dit is normaal.",
-    unknown: () => "Daar is te min antwoorde om iets te sê. Dit is nie 'n probleem nie.",
+    unknown: () =>
+      "Ons kan nog nie sê nie. Ons het nog antwoorde sonder hulp nodig, op meer as een dag.",
   },
   nothingYet: (n) =>
     `Daar is nog niks om te wys nie. Wanneer ${n} 'n paar aktiwiteite gedoen het, kan ons u meer begin vertel.`,
@@ -170,7 +175,7 @@ const AF: ProgressWords = {
   answersNote:
     "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les daardie dag, of 'n vraag wat al gesien is. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
 
-  improvedTitle: "Nou alleen gewys",
+  improvedTitle: "Kan dit nou self doen",
   improved: (n, x, day, level) =>
     level === "remembers_it"
       ? `${x}: ${n} het dit met 'n latere kontrole steeds onthou (${day}).`
@@ -178,10 +183,10 @@ const AF: ProgressWords = {
   improvedNone: "Dit is nog te vroeg om te sê.",
   improvedNoneWeek: "Niks nuuts is hierdie week alleen gewys nie. Dit is reg so.",
 
-  taughtTitle: "Wat ons geleer het, en hoe dit gegaan het",
+  taughtTitle: "Watter onderrig gegee is, en hoe dit gegaan het",
   taughtNone: "Nog geen lesse om van te vertel nie.",
   taught: (x, day) => `${x}: 'n les op ${day}.`,
-  before: "Alleen, voor die les:",
+  before: "Alleen, vóór die les:",
   after: "Alleen, op 'n ander dag daarna:",
   verdict: {
     improved_after_teaching: (n) => `${n} het ná die les beter alleen gevaar.`,
@@ -191,28 +196,30 @@ const AF: ProgressWords = {
     no_gap_before: () =>
       "Dit gaan goed. Ons het nie voor die les 'n probleem gesien nie, so ons kan nie sê dit het verbeter nie.",
   },
+  mixed: "Die antwoorde sedert die les is gemeng, dus kan ons nog nie sê dit het beter gegaan nie.",
   laterGood: "Steeds reg met 'n latere kontrole.",
   whole: "Sien alles wat Wraggies weet",
 
-  nextTitle: "Wat Wraggies volgende doen",
+  nextTitle: "Wat Wraggies volgende gaan doen",
   offer: {
-    resume: (n, x) => `Hierna kan ${n} aangaan met ${x}.`,
+    resume: (n, x) => `Volgende kan ${n} aangaan met ${x}.`,
     diagnose: (n, x) =>
-      `Hierna bied Wraggies 'n paar vrae aan om te sien waar ${n} nou is met ${x}.`,
-    teach: (_n, x) => `Hierna bied Wraggies 'n kort les aan oor ${x}.`,
-    independent_check: (n, x) => `Hierna laat Wraggies ${n} alleen probeer met ${x}.`,
+      `Volgende bied Wraggies 'n paar vrae aan om te sien waar ${n} nou is met ${x}.`,
+    teach: (_n, x) => `Volgende bied Wraggies 'n kort les aan oor ${x}.`,
+    independent_check: (n, x) => `Volgende laat Wraggies ${n} alleen probeer met ${x}.`,
     retention_check: (n, x) =>
-      `Hierna bied Wraggies 'n kort kontrole aan: weet ${n} dit nog? ${x}.`,
-    transfer_check: (n, x) => `Hierna laat Wraggies ${n} dit in 'n nuwe soort vraag gebruik: ${x}.`,
-    practice: (_n, x) => `Hierna bied Wraggies oefening aan met ${x}.`,
+      `Volgende bied Wraggies 'n kort kontrole aan: weet ${n} dit nog? ${x}.`,
+    transfer_check: (n, x) =>
+      `Volgende laat Wraggies ${n} dit in 'n nuwe soort vraag gebruik: ${x}.`,
+    practice: (_n, x) => `Volgende bied Wraggies oefening aan met ${x}.`,
     test_preparation: (_n, x, day) =>
-      `Hierna bied Wraggies oefening aan met ${x}${day ? ` vir die toets op ${day}` : ""}.`,
-    explore: (_n, x) => `Hierna bied Wraggies iets nuuts aan om te verken: ${x}.`,
+      `Volgende bied Wraggies oefening aan met ${x}${day ? ` vir die toets op ${day}` : ""}.`,
+    explore: (_n, x) => `Volgende bied Wraggies iets nuuts aan om te verken: ${x}.`,
   },
-  checkUp: (x) => `Hierna bied Wraggies 'n kort kontrole oor ${x} aan, om dit vars te hou.`,
+  checkUp: (x) => `Volgende bied Wraggies 'n kort kontrole oor ${x} aan, om dit vars te hou.`,
   choice: (n) => `${n} kies self: dit, of iets anders.`,
   none: {
-    first_login: (n) => `Hierna kan ${n} enige vak kies om mee te begin.`,
+    first_login: (n) => `Volgende kan ${n} enige vak kies om mee te begin.`,
     completed: () => "Alles wat ons beplan het, is vir eers klaar.",
     nothing_due: (n) => `Niks wag nou nie. ${n} kan enige vak kies.`,
     safeguard_rest: () =>
@@ -252,6 +259,8 @@ const AF: ProgressWords = {
   },
   notYetLater: (day) =>
     `Met 'n latere kontrole (${day}) was dit nog nie heeltemal reg nie. Dit kan gebeur. Dit het dalk nog 'n bietjie oefening nodig.`,
+  slipped: (day) =>
+    `Dit is op ${day} self gewys, maar nie in die jongste antwoorde nie. Dit kan gebeur, en Wraggies hou dit dop.`,
   how: "Wat beteken hierdie woorde?",
   open: (n) => `Hoe dit met ${n} gaan`,
 };

@@ -23,7 +23,15 @@ type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName"
 };
 
 /** The nearest tests of this child, each leading to its own "Ready for Friday?" page. */
-function ComingUp({ tests, p }: { tests: Test[]; p: ParentProgress }) {
+function ComingUp({
+  tests,
+  p,
+  allSubjects,
+}: {
+  tests: Test[];
+  p: ParentProgress;
+  allSubjects?: string;
+}) {
   const o = overviewWords(p.language);
   const date = (day: string) => pageWords(p.language).date(new Date(`${day}T12:00:00Z`));
   // One topic says its own word: "0 of 1 topics ready" would sound worse than "Nearly there".
@@ -35,9 +43,12 @@ function ComingUp({ tests, p }: { tests: Test[]; p: ParentProgress }) {
         : o.ready(t.ready, t.topics.length);
   return (
     <section aria-labelledby="coming" data-testid="coming-up" className={card}>
-      <h2 id="coming" className="text-lg font-bold">
-        {o.coming}
-      </h2>
+      <div>
+        <h2 id="coming" className="text-xl font-bold">
+          {o.coming}
+        </h2>
+        {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
+      </div>
       <ul className="flex flex-col divide-y divide-zinc-200">
         {tests.slice(0, 2).map((t) => (
           <li key={t.eventId}>
@@ -80,17 +91,30 @@ export function ProgressView({
   const filtered = filter.subject !== null || filter.period !== "all";
   const base = `/account/children/${p.child.id}`;
   const urgent = asksParent(p);
+  const details = hrefOf(`${base}/progress/details`, filter);
   const links = [
-    { href: hrefOf(`${base}/progress/details`, filter), text: o.detail },
+    { href: details, text: o.detail },
     { href: `${base}/week`, text: w.week.link },
     { href: `${base}/month`, text: periodWords(p.language).month.link },
   ];
+  const allSubjects = filter.subject === null ? undefined : o.allSubjects;
+  // On a phone the next step comes straight after the first picture; on a wide screen the two
+  // pictures stand side by side and it follows them. The last box fills an uneven row.
+  const boxes = [
+    { key: "next", box: <WhatNext p={p} withYou={!urgent} level={2} allSubjects={allSubjects} /> },
+    ...(p.tests.length > 0 ? [{ key: "tests", box: <TestResults p={p} /> }] : []),
+    ...(tests.length > 0
+      ? [{ key: "coming", box: <ComingUp tests={tests} p={p} allSubjects={allSubjects} /> }]
+      : []),
+  ];
+  const place = (i: number) =>
+    `grid md:order-1 ${i === boxes.length - 1 && boxes.length % 2 === 1 ? "md:col-span-2" : ""}`;
   return (
     <>
       <ProgressTop p={all} filter={filter} family={family} page="progress" />
       {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
-      {urgent && <WhatYouCanDo p={p} />}
-      <div className="grid gap-4 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
+      {urgent && <WhatYouCanDo p={p} level={2} />}
+      <div className="grid gap-4 md:grid-cols-2">
         <StatusNow
           p={p}
           nothing={
@@ -101,15 +125,16 @@ export function ProgressView({
                 : w.nothingYet(p.child.nickname)
           }
           note={filter.period === "all" ? undefined : fw.now}
+          soFar={filter.period === "all"}
+          all={details}
         />
-        <SeenChart
-          p={p}
-          none={filtered ? fw.improvedNone : w.improvedNone}
-          all={hrefOf(`${base}/progress/details`, filter)}
-        />
-        <WhatNext p={p} withYou={!urgent} />
-        <TestResults p={p} />
-        {tests.length > 0 && <ComingUp tests={tests} p={p} />}
+        <div className={place(0)}>{boxes[0].box}</div>
+        <SeenChart p={p} none={filtered ? fw.improvedNone : w.improvedNone} all={details} />
+        {boxes.slice(1).map(({ key, box }, i) => (
+          <div key={key} className={place(i + 1)}>
+            {box}
+          </div>
+        ))}
       </div>
       <nav className="grid gap-2 sm:grid-cols-3" data-testid="more">
         {links.map((l) => (
