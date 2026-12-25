@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { tutorNext, tutorWords, sessionView, endLines } = require("../tutorFlow.cjs");
+const { tutorNext, tutorWords, sessionView, leaveSitting, endLines } = require("../tutorFlow.cjs");
 
 // Made-up replies in the shape of GET /api/mobile/v1/next (src/lib/mobile-tutor.ts).
 const topicId = "00000000-0000-4000-8000-000000000001";
@@ -149,4 +149,30 @@ test("a journey teaching scene is one frame from the server, nothing more", () =
     "checkup",
   );
   assert.equal(step.scene, null);
+});
+
+test("closing a sitting stops it for today only where the server says so", async () => {
+  const id = "00000000-0000-4000-8000-000000000004";
+  const q = { type: "numeric", prompt: "1 + 1" };
+  const base = { version: 1, sessionId: id, index: 0, completed: false, current: q };
+  let stops = 0;
+  const stop = async () => void stops++;
+  // Not allowed (every sitting before "v4.3-b51", and planned steps): the child just leaves.
+  await leaveSitting(sessionView(base, id, "journey"), stop);
+  await leaveSitting(sessionView({ ...base, kind: "guided", canStop: true }, id, "step"), stop);
+  await leaveSitting(null, stop);
+  assert.equal(stops, 0);
+  const open = sessionView({ ...base, canStop: true }, id, "journey");
+  await leaveSitting(open, stop);
+  assert.equal(stops, 1);
+  // Just finished or changed: the child leaves. A lost connection is shown, never hidden.
+  await leaveSitting(open, async () => {
+    throw Error("not_available");
+  });
+  await assert.rejects(
+    leaveSitting(open, async () => {
+      throw Error("network");
+    }),
+    /network/,
+  );
 });

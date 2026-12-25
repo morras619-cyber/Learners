@@ -936,7 +936,7 @@ Existing approved numbers only; where one is used in a new place, a teacher conf
 - **A lesson taught again** is followed by its practice in the same sitting. Checks alone wait for
   another day.
 - **Stopping.** Closing the lesson page of a sitting is the child's stop, as closing its questions
-  is. The phone still needs the same control.
+  is. The phone app does the same (server route already present).
 
 Outstanding: a transfer check (question 357) is required before final release approval. No claim of
 transfer is made.
