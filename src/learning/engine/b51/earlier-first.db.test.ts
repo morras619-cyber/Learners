@@ -249,6 +249,28 @@ describe("the earlier idea first (B51_SLICE1)", () => {
     expect(kinds).not.toContain("parent_suggested");
   }, 600_000);
 
+  it.each([
+    ["the app closed it at a request: the earlier idea still needs teaching", "closed", "open"],
+    ["control: the child finished it: taught, then checked", "visit", "reassess"],
+  ])("a teaching sitting on the earlier idea, %s (question 351)", async (_name, end, state) => {
+    const k = await kid(`${end}-earlier@example.com`);
+    const sat = (kind: "journey" | "independent", minutes: number, plan: object) =>
+      db.practiceSession.create({
+        data: {
+          learnerProfileId: k.childId,
+          topicId: k.earlier.topicId,
+          skillId: k.earlier.id,
+          kind,
+          startedAt: at(1, minutes),
+          completedAt: at(1, minutes + 5),
+          plan: plan as never,
+        },
+      });
+    await sat("journey", 0, { items: [], scene: { done: true }, end });
+    await sat("independent", 10, { items: [] });
+    expect((await earlierGapOf(db, k.childId, k.skill.id, at(2)))?.state).toBe(state);
+  });
+
   it("control: no gap in the earlier skill: the request comes as before", async () => {
     const k = await kid("b@example.com", 5);
     await untilEnd(k, 0, 45);

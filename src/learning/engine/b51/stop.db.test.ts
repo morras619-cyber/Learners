@@ -25,6 +25,7 @@ import { withdrawAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { POST as lessonDoneRoute } from "@/app/api/mobile/v1/journeys/[sessionId]/lesson-done/route";
 import { tutorNextStep } from "@/learning/tutor";
+import { anotherSceneFor, startScene } from "@/teaching/scenes";
 import { cardForPhone } from "@/lib/mobile-checkups";
 import {
   checkupAnswers,
@@ -42,6 +43,7 @@ import {
   stopJourneySitting,
   submitJourneyAnswer,
   submitJourneyHelp,
+  submitSceneAction,
 } from "../sitting";
 
 const db = testDb();
@@ -413,6 +415,67 @@ describe("G7: an answer racing a stop never wipes the stop (review N-F2b)", () =
     expect(plan.stopped).toBe(true);
     expect(plan.stoppedAt).toBe(stopAt.toISOString());
     expect((await sittingView(db, k.childId, k.sessionId, stopAt))?.stopped).toBe(true);
+  });
+});
+
+/**
+ * Question 342: an answer saves a plan it read before its transaction. A teaching-scene step the
+ * child took in between must be kept, so no step is shown twice.
+ */
+describe("question 342: an answer never undoes a teaching-scene step taken meanwhile", () => {
+  it("the scene step lands after the answer read the sitting: both are kept", async () => {
+    const k = await underWay("race-scene@example.com", "Ira");
+    const at = new Date(NOW.getTime() + 60_000);
+    expect(await finishJourneyLesson(db, k.learner, k.sessionId, 1, at)).toBeTruthy();
+    // An "another way" scene open in the sitting, at its first frame.
+    const lesson = anotherSceneFor(SKILL, MIX, []);
+    if (!lesson) throw new Error("no scene in the library");
+    const row = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
+    await db.practiceSession.update({
+      where: { id: k.sessionId },
+      data: {
+        plan: { ...(row.plan as object), scene: startScene(lesson, "another-way") } as never,
+      },
+    });
+    const first = (await sittingView(db, k.childId, k.sessionId, at))!.scene!;
+    const choices = (first.frame.action as { choices?: { id: string }[] }).choices;
+    let raced = false;
+    const racing = new Proxy(db, {
+      get(target, prop, receiver) {
+        const v = Reflect.get(target, prop, receiver);
+        if (prop !== "$transaction") return v;
+        return async (...args: unknown[]) => {
+          if (!raced) {
+            raced = true;
+            const step = { sessionId: k.sessionId, frameId: first.frame.frameId };
+            const moved = await submitSceneAction(
+              db,
+              k.learner,
+              { ...step, choiceId: choices?.[0]?.id ?? null },
+              at,
+            );
+            expect(moved).toMatchObject({ ok: true, replayed: false });
+          }
+          return (v as (...a: unknown[]) => Promise<unknown>).apply(target, args);
+        };
+      },
+    }) as typeof db;
+    const q = (await planItems(db, k.sessionId))[0];
+    const r = await submitJourneyAnswer(
+      racing,
+      k.learner,
+      { sessionId: k.sessionId, index: 0, answer: q.q.answer },
+      at,
+    );
+    expect(raced).toBe(true);
+    expect(r.ok).toBe(true);
+    const after = await db.practiceSession.findUniqueOrThrow({
+      where: { id: k.sessionId },
+      include: { attempts: true },
+    });
+    expect(after.attempts).toHaveLength(1);
+    const scene = (after.plan as { scene: { steps: { frameId: string }[] } }).scene;
+    expect(scene.steps.map((x) => x.frameId)).toEqual([first.frame.frameId]);
   });
 });
 

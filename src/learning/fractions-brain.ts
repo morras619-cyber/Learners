@@ -25,6 +25,7 @@ import {
   type SkillBrain,
   type SkillHistory,
 } from "./brain";
+import { closedByApp } from "@/learning/engine/own-work";
 
 // ---------------------------------------------------------------------------------------
 // The learning history, as the Brain reads it (MIF1.2). Read by the Brain below and by the
@@ -225,6 +226,7 @@ export function skillHistory(
       kind: x.kind as HistorySession["kind"],
       startedAt: x.startedAt,
       completedAt: t.before && x.completedAt && x.completedAt >= t.before ? null : x.completedAt,
+      ...(closedByApp(x.plan) && { closedByApp: true as const }),
     }));
   return {
     history: {

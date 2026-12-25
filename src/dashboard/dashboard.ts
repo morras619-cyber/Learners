@@ -12,6 +12,7 @@ import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
 import { getChild } from "@/lib/learners";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
+import { closedByApp } from "@/learning/engine/own-work";
 
 type Level = MasteryResult["level"];
 
@@ -152,6 +153,7 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
         activity: true,
         startedAt: true,
         completedAt: true,
+        plan: true,
         questionCount: true,
         correctCount: true,
         topic: { select: { title: true, status: true, subject: { select: { name: true } } } },
@@ -233,7 +235,8 @@ export async function childProgress(db: Db, parentId: string, childId: string) {
     activity: s.activity,
     topicTitle: s.topic.title,
     subject: s.topic.subject.name,
-    finished: s.completedAt !== null,
+    // A sitting the app closed at a request was not finished by the child (question 351).
+    finished: s.completedAt !== null && !closedByApp(s.plan),
     answered: s.questionCount,
     correct: s.correctCount,
   }));

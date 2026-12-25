@@ -39,6 +39,9 @@ import type { SubjectPack } from "./pack";
 import { replay, type Position } from "./replay";
 import type { DecisionKind, EngineEvent } from "./types";
 import type { JourneyOptions, Trace } from "./policy";
+import { SITTING_CLOSED_AT_REQUEST } from "./own-work";
+
+export { SITTING_CLOSED_AT_REQUEST };
 
 // ─── The stored record ───
 
@@ -1122,9 +1125,6 @@ async function endOpenSittings(
       },
     });
 }
-
-/** A journey sitting's plan `end` when D3 closed it unfinished (endOpenSittings). */
-export const SITTING_CLOSED_AT_REQUEST = "closed";
 
 /** Writes the conclusions not yet stored (the trace always rebuilds the same list, in order). */
 async function saveDecisions(tx: Pick<Db, "learningDecision">, row: JourneyRow, trace: Trace) {
