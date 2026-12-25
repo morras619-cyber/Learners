@@ -3,10 +3,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { formatFraction } from "@/diagnosis/fractions";
 import { messagesFor } from "@/i18n";
+import { homeworkNextFor, wayOn } from "@/i18n/homework-next";
 import { seededRng } from "@/practice/numbers";
 import { FAMILIES, support, YOUNG_LIMIT, type Family } from "./families";
 import {
   answerKind,
+  freshSum,
   markOwn,
   onlyDifferentPlace,
   showSum,
@@ -219,5 +221,49 @@ describe("marking the child's own answer, exactly", () => {
       CASES.map(([t, g]) => support(sumOf(t), g)).map((s) => (s.ok ? s.family : null)),
     );
     expect((Object.keys(FAMILIES) as Family[]).filter((f) => !seen.has(f))).toEqual([]);
+  });
+});
+
+describe("a fresh sum to do alone (LE6.17)", () => {
+  for (const [text, grade] of CASES)
+    it(`${text} (Grade ${grade}): the same kind, new numbers, one the app can read and mark`, () => {
+      const sum = sumOf(text);
+      const s = support(sum, grade);
+      if (!s.ok) throw new Error(s.why);
+      const flat = (t: string) => t.replace(/^\D+|\D+$|[\s\u00a0]/g, "");
+      for (let seed = 1; seed <= 20; seed++) {
+        const shown = workedExample(sum, s.family, grade, seededRng(seed), en).prompt;
+        // The same random numbers again: without `seen` this would be the example itself.
+        const fresh = freshSum(sum, s.family, grade, seededRng(seed), en, [shown]);
+        if (!fresh) throw new Error(`no fresh sum for ${text}`);
+        expect(support(fresh, grade)).toEqual({ ok: true, family: s.family });
+        for (const of of ["of", "van"]) {
+          expect(flat(showSum(fresh, of))).not.toBe(flat(showSum(sum, of)));
+          expect(readHomework(showSum(fresh, of))).toEqual({ ok: true, sum: fresh });
+        }
+        expect(flat(showSum(fresh, "of"))).not.toBe(flat(shown));
+        expect(markOwn(fresh, grade, typed(solve(fresh)), en).status).toBe("right");
+      }
+    });
+
+  it("none left that the child has not seen: no offer, never a repeat", () => {
+    const all = Array.from({ length: 11 }, (_, a) =>
+      Array.from({ length: 11 }, (_, b) => `${a} + ${b} = ?`),
+    ).flat();
+    expect(freshSum(sumOf("3 + 4"), "add", 1, seededRng(1), en, all)).toBeNull();
+  });
+});
+
+describe("a way on when the app cannot help (LE6.08)", () => {
+  it("unsupported sums lead to the Maths page, open work to the home page, typing slips nowhere", () => {
+    for (const lang of ["en", "af"]) {
+      const m = homeworkNextFor(lang);
+      for (const why of ["later_grade", "too_big", "not_yet"] as const)
+        expect(wayOn(why, m)).toEqual({ href: "/kids/subjects/MATH", say: m.topics });
+      for (const why of ["check_open", "in_practice"] as const)
+        expect(wayOn(why, m)?.href).toBe("/kids/home");
+      expect(wayOn("not_maths", m)).toBeNull();
+      expect(wayOn("answer_typed", m)).toBeNull();
+    }
   });
 });

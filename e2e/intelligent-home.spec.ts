@@ -900,8 +900,26 @@ test.describe("Homework Helper (LE6)", () => {
     await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
     await check(page, "homework helper, finished");
     await page.screenshot({ path: "test-results/homework-done.png", fullPage: true });
+    // LE6.17: a new sum, alone; no example until the child has had a try.
+    await page.getByRole("button", { name: "Now try a new one on your own" }).click();
+    await expect(page.getByRole("heading", { name: "On your own" })).toBeVisible();
+    await expect(page.getByTestId("homework-sum")).not.toContainText("345 + 267");
+    await expect(page.getByRole("button", { name: "Show me one like it" })).toHaveCount(0);
+    await page.getByLabel("My answer").fill("1");
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByRole("button", { name: "Show me one like it" })).toBeVisible();
+    const fresh = (await page.getByTestId("homework-sum").innerText()).replace(/[^\d+]/g, "");
+    const [a, b] = fresh.split("+").map(Number);
+    await page.getByLabel("My answer").fill(String(a + b));
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
     await page.getByRole("button", { name: "Another sum" }).click();
     await expect(page.getByLabel("Type one sum from your homework")).toHaveValue("");
+    // LE6.08: a sum it cannot help with leads somewhere.
+    await page.getByLabel("Type one sum from your homework").fill("1/2 ÷ 3");
+    await page.getByRole("button", { name: "Look at my sum" }).click();
+    await page.getByRole("link", { name: "See my Maths topics" }).click();
+    await expect(page).toHaveURL(/\/kids\/subjects\/MATH$/);
   });
 });
 

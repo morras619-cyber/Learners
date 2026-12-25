@@ -466,7 +466,10 @@ async function checkRests(
 ): Promise<ReadonlySet<string> | null> {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return NOT_HELD;
-  const rests = await challengeRests(db, learner, { topicId }, { allowDraftContent, now });
+  // Home language and art forms only choose language and arts topics; the game is always maths.
+  const language = learner.language ?? "en";
+  const child = { homeLanguage: language, artForms: [], ...learner, language };
+  const rests = await challengeRests(db, child, { topicId }, { allowDraftContent, now });
   if (rests.resting.has(topicId)) return null;
   if (rests.heldObjectives.size === 0) return NOT_HELD;
   const ids = await objectiveIds(db, topicId, played);

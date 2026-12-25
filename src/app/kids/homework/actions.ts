@@ -5,10 +5,12 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import {
   exampleFor,
+  freshFor,
   markFor,
   practiceTopic,
   readSum,
   type ExampleResult,
+  type FreshResult,
   type MarkResult,
   type ReadResult,
 } from "@/homework/child";
@@ -59,9 +61,20 @@ export async function answerAction(input: z.infer<typeof Answer>): Promise<MarkR
     : { ok: false, why: "not_maths" };
 }
 
-export async function practiceTopicAction(input: string) {
+const Fresh = z.object({ sum: SumText, seen: z.array(z.string().max(80)).max(50) });
+/** After help: a fresh sum of the same kind, done alone (LE6.17). Marked by answerAction. */
+export async function freshAction(input: z.infer<typeof Fresh>): Promise<FreshResult> {
   const { learner } = await requireChild();
   const opts = open();
+  const parsed = Fresh.safeParse(input);
+  return parsed.success
+    ? freshFor(getDb(), learner, parsed.data, { ...opts, rng: Math.random })
+    : null;
+}
+
+export async function practiceTopicAction(input: string) {
+  const { learner, deviceId } = await requireChild();
+  const opts = open();
   const sum = SumText.safeParse(input);
-  return sum.success ? practiceTopic(getDb(), learner, sum.data, opts) : null;
+  return sum.success ? practiceTopic(getDb(), learner, sum.data, { ...opts, deviceId }) : null;
 }

@@ -5,7 +5,14 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ db: undefined as unknown, learner: undefined as unknown }));
+const state = vi.hoisted(() => ({
+  db: undefined as unknown,
+  learner: undefined as unknown,
+  deviceId: "00000000-0000-4000-8000-000000000000",
+}));
+vi.mock("@/learning/planner/home", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/learning/planner/home")>()),
+}));
 vi.mock("server-only", () => ({}));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
@@ -13,13 +20,14 @@ vi.mock("@/db/client", async (importOriginal) => {
 });
 vi.mock("@/lib/child-session", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/child-session")>()),
-  requireChild: async () => ({ learner: state.learner, deviceId: "none" }),
+  requireChild: async () => ({ learner: state.learner, deviceId: state.deviceId }),
 }));
 
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import {
   answerAction,
   exampleAction,
+  freshAction,
   practiceTopicAction,
   readSumAction,
 } from "@/app/kids/homework/actions";
@@ -27,8 +35,13 @@ import HomeworkPage from "@/app/kids/homework/page";
 import { topicForLearner, learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { practiceTopic } from "@/homework/child";
+import { readHomework } from "@/homework/read";
+import * as home from "@/learning/planner/home";
+import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
+import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
 
 const db = testDb();
@@ -71,7 +84,7 @@ async function child(gradeNumber = 6, language: "en" | "af" = "en") {
   });
   const learner = await getChild(db, parent.id, c.id);
   state.learner = learner;
-  return { childId: c.id, learner };
+  return { childId: c.id, learner, parentId: parent.id };
 }
 const mathsTopic = () =>
   db.topic.findFirstOrThrow({
@@ -106,6 +119,7 @@ describe("the Homework Helper (LE6)", () => {
         /NOT_FOUND|404/,
       );
       await expect(practiceTopicAction("24 + 13")).rejects.toThrow(/NOT_FOUND|404/);
+      await expect(freshAction({ sum: "24 + 13", seen: [] })).rejects.toThrow(/NOT_FOUND|404/);
     }
     switchTo(true);
     const html = await renderPage(HomeworkPage());
@@ -131,6 +145,17 @@ describe("the Homework Helper (LE6)", () => {
     expect(await answerAction({ sum, answer: "7023", tries: 0 })).toMatchObject({
       status: "right",
     });
+    // A fresh one to do alone (LE6.17): sent without its answer, marked, and kept nowhere.
+    const fresh = await freshAction({ sum, seen: [] });
+    if (!fresh?.ok) throw new Error("no fresh sum");
+    expect(Object.keys(fresh).sort()).toEqual(["answer", "ok", "shown", "sum"]);
+    const read = readHomework(fresh.sum);
+    if (!read.ok || read.sum.kind !== "add") throw new Error("not the same kind of sum");
+    const right = String(read.sum.a + read.sum.b);
+    expect(JSON.stringify(fresh).replace(/[\s\u00a0\u202f]/g, "")).not.toContain(right);
+    expect(await answerAction({ sum: fresh.sum, answer: right, tries: 0 })).toMatchObject({
+      status: "right",
+    });
     expect(await kept()).toEqual(before);
   }, 60_000);
 
@@ -154,6 +179,7 @@ describe("the Homework Helper (LE6)", () => {
         await readSumAction("24 + 13"),
         await exampleAction("24 + 13"),
         await answerAction({ sum: "24 + 13", answer: "37", tries: 0 }),
+        await freshAction({ sum: "24 + 13", seen: [] }),
       ])
         expect(r).toEqual({ ok: false, why: "check_open" });
       expect(await practiceTopicAction("24 + 13")).toBeNull();
@@ -210,6 +236,45 @@ describe("the Homework Helper (LE6)", () => {
     expect(t).not.toBeNull();
     const own = await topicForLearner(db, t!.id, learnerOptions(learner, true));
     expect(own?.title).toBe(t!.title);
+  }, 60_000);
+
+  it("never names a topic the Brain rests today (LE6.11); another child still gets it", async () => {
+    const { learner } = await child(6);
+    const before = await practiceTopicAction("1/2 + 1/4");
+    const { topicId } = await referredJourney(db, learner.id, new Date());
+    expect(before?.id).toBe(topicId); // named before the rest, so the check below means something
+    expect((await practiceTopicAction("1/2 + 1/4"))?.id).not.toBe(topicId);
+    await child(6);
+    expect((await practiceTopicAction("1/2 + 1/4"))?.id).toBe(topicId);
+  }, 60_000);
+
+  it("names the topic the planner invites to first, but only if it practises this kind of sum", async () => {
+    const { learner, parentId } = await child(7);
+    const deviceId = (await createFamilyDevice(db, parentId)).device.id;
+    const topic = () =>
+      practiceTopic(db, learner, "25% of 80", { allowDraftContent: true, deviceId });
+    const first = await topic();
+    const byCode = (code: string) =>
+      db.topic.findFirstOrThrow({
+        where: { code, subject: { code: "MATH" }, curriculumVersion: { isActive: true } },
+        select: { id: true },
+      });
+    const other = await byCode("G7-T1-03"); // also practises percentages
+    expect(other.id).not.toBe(first!.id);
+    const asked = vi.spyOn(home, "subjectInvitation");
+    const invites = (id: string) =>
+      asked.mockResolvedValueOnce({
+        title: "",
+        mission: "",
+        action: "",
+        target: `/kids/topics/${id}`,
+      });
+    invites(other.id);
+    expect((await topic())?.id).toBe(other.id);
+    expect(asked.mock.calls[0]).toMatchObject([{}, deviceId, { id: learner.id }, "MATH", {}, {}]);
+    invites((await byCode("G7-T1-04")).id); // decimals: not this kind of sum
+    expect((await topic())?.id).toBe(first!.id);
+    asked.mockRestore();
   }, 60_000);
 
   it("Afrikaans child: Afrikaans page and words", async () => {
