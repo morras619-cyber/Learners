@@ -370,11 +370,18 @@ describe("D5: read from the rendered page", () => {
     expect(page({}, "OTHER", old)).toHaveLength(1); // the fault of 25 December 2026
     expect(page(now, "OTHER", both)).toEqual([]);
     expect(page(now, "OTHER", old)).toHaveLength(1); // recorded, but the parent is not told
-    expect(page(now, "MIX", both)).toHaveLength(1); // still shown, called no longer shown
+    // Still shown, called no longer shown; and the answers do not show the one it names.
+    expect(page(now, "MIX", both)).toHaveLength(2);
+    // Six answers that show no mix-up: naming another one is an unsupported diagnosis.
+    expect(page(now, null, both)).toHaveLength(1);
+    const shown = (code: string | null) => [
+      sitting({ day: 12, mainDetail: detail(code) as SliceSitting["mainDetail"] }),
+    ];
     const built = [{ name: "Zed", mixUp: "OTHER" }];
-    expect(missedRequests([kid([asked(now)])], built).problems).toEqual([]);
+    expect(missedRequests([kid([asked(now)], shown("OTHER"))], built).problems).toEqual([]);
+    expect(missedRequests([kid([asked(now)], shown(null))], built).problems).toHaveLength(1);
     expect(
-      missedRequests([kid([asked(now)])], [{ name: "Zed", mixUp: "MIX" }]).problems,
+      missedRequests([kid([asked(now)], shown("OTHER"))], [{ name: "Zed", mixUp: "MIX" }]).problems,
     ).toHaveLength(1);
   });
 });

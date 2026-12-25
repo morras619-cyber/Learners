@@ -91,8 +91,15 @@ export type EarlierState =
   | "reassessed"
   /** Not addressed, and no approved teaching for it exists for this child. */
   | "unavailable";
+/** What the server writes with a "v4.3-b51" visit, so replay always rebuilds the same. */
+export type VisitFacts = {
+  earlier?: EarlierState;
+  /** "v4.3-b51-transfer": the transfer kinds (question forms) this child had already met by
+   * then, in any sitting: they are not new, so never transfer evidence (question 357). */
+  metForms?: string[];
+};
 export type EngineEvent =
-  | { type: "visit"; day: number; earlier?: EarlierState }
+  | ({ type: "visit"; day: number } & VisitFacts)
   | { type: "session" }
   | { type: "ask"; answer: EngineAnswer }
   | { type: "help-again"; correct: boolean }

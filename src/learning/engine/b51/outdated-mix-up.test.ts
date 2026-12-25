@@ -62,8 +62,20 @@ describe("a request never rests on a mix-up the child stopped showing", () => {
     expect(mixUpAtRequest(r.note!)).toEqual({ first: "MIX", now: null });
   });
 
-  it("control: the mix-up still shows (even once): nothing is reconsidered", () => {
+  it("control: the mix-up still shows in the latest answers (even once): not reconsidered", () => {
     expect(mixUpAtRequest(run(() => "MIX").note!)).toBeNull();
+    const now = (...codes: string[]) =>
+      reconsidered(
+        "MIX",
+        codes.map((misconception) => ({ misconception })),
+        2,
+        6,
+      );
+    expect(now("OTHER", "OTHER", "OTHER", "OTHER", "OTHER", "OTHER", "OTHER", "MIX")).toBeNull();
+    expect(now("OTHER", "MIX", "OTHER", "OTHER", "OTHER", "OTHER", "OTHER")).toBeNull();
+  });
+
+  it("one early sighting after the last explanation does not keep an outdated mix-up", () => {
     let once = false;
     const r = run(({ b }) => {
       if (b && !once) {
@@ -72,8 +84,7 @@ describe("a request never rests on a mix-up the child stopped showing", () => {
       }
       return b ? "OTHER" : "MIX";
     });
-    expect(r.note).not.toBeNull();
-    expect(mixUpAtRequest(r.note!)).toBeNull();
+    expect(mixUpAtRequest(r.note!)).toEqual({ first: "MIX", now: "OTHER" });
   });
 
   it("control: one answer with another mix-up does not name it (it is not clear)", () => {
@@ -94,6 +105,13 @@ describe("a request never rests on a mix-up the child stopped showing", () => {
     expect(of(as("A", "A", "C", "C", null, null))).toEqual({ first: "MIX", now: null });
     expect(of(as("A", "A", "A", "C", "C", null))).toEqual({ first: "MIX", now: "A" });
     expect(of(as("A", "A", "A", "A", "A"))).toBeNull();
+    // Clear since the last explanation, but no longer in the latest six: not named either.
+    expect(of(as("A", "A", "A", null, null, null, null, null, null))).toEqual({
+      first: "MIX",
+      now: null,
+    });
+    // Clear over the whole time since, and still showing: named, though only once in the last six.
+    expect(of(as("A", "A", null, null, null, null, null, "A"))).toEqual({ first: "MIX", now: "A" });
     expect(reconsidered(null, as("A", "A", "A", "A", "A", "A"), 2, 6)).toBeNull();
   });
 

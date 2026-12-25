@@ -172,4 +172,18 @@ open on one skill.
   offered straight after it, on five days in a row. Such a sitting now brings the stop back
   (`b51/practice-stop.db.test.ts`: failed before, with three controls).
 
-**Not yet independently reviewed.**
+## Fifth review (78379d6, 25 December 2026): ACCEPT WITH FIXES
+
+For the bounded slice, behind its off switch; AI review, not teacher approval. No blocking finding.
+In 8,000 random children per version, answers, days and decisions did not change for v4.3, v4.4,
+v4.5 or v4.3-b51 (only the words of a request). In 20,000 random histories the practice stop was
+never looser, stricter in 500, and one later right answer alone always lifted it.
+
+- **A1, corrected.** Afrikaans parents still read only the outdated mix-up.
+- **A2, corrected.** One early sighting after the last explanation kept the outdated mix-up in a
+  request weeks later. The latest six answers now decide (`progress.recent`, an existing number).
+  This replaces an older case of our own test that had pinned the fault.
+- **A3, corrected.** The checker believed the app's own word about which mix-up shows now. It now
+  needs the stored answers to show it clearly.
+- Whether three wrong answers in a memory check should bring the practice stop back, as they do
+  now, is added to question 299.

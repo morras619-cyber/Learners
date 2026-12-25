@@ -23,6 +23,7 @@
  * Simulated children only. Nothing here is evidence that the app helps real children learn.
  */
 import { mixUpAtRequest } from "@/learning/engine/b51/review";
+import { B51_VERSIONS } from "@/learning/engine/b51/rules";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { z } from "zod";
@@ -182,7 +183,7 @@ export function engineRecordsOf(events: unknown): StoredEvent[] {
 /** OQ343 (FD-0085): the mix-up a "v4.3-b51" journey teaches. Null for every earlier rules
  * version, whose approved reading of participation is unchanged. */
 const focusTaught = (row: { rulesVersion: string; mixUp: string | null }): string | null =>
-  row.rulesVersion === "v4.3-b51" ? row.mixUp : null;
+  (B51_VERSIONS as readonly string[]).includes(row.rulesVersion) ? row.mixUp : null;
 
 /**
  * The interventions a journey actually delivered (spec 0.9.1): its lessons the child finished

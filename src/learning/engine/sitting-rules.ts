@@ -9,7 +9,7 @@
 import { replay, ReplayError } from "./replay";
 import type { EngineRules } from "./rules";
 import type { JourneyOptions } from "./policy";
-import type { EarlierState, EngineEvent, Purpose } from "./types";
+import type { VisitFacts, EngineEvent, Purpose } from "./types";
 import type { PackQuestion, SubjectPack } from "./pack";
 
 export type VisitToday =
@@ -30,7 +30,7 @@ export function visitToday(
   opts: JourneyOptions,
   today: number,
   /** "v4.3-b51": what the store writes with today's visit (b51/earlier-first.ts). */
-  with_: { earlier?: EarlierState } = {},
+  with_: VisitFacts = {},
 ): VisitToday {
   const evs = [...events];
   let pos = replay(code, rules, evs, opts);

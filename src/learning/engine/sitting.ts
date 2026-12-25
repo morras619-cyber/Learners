@@ -69,6 +69,7 @@ import { practiceStopped } from "./b51/practice-stop";
 import { servesTeaching } from "./b51/purpose";
 import { ownWork, teachingShownIn } from "./own-work";
 import { b51Of } from "./b51/rules";
+import { metFormsOnVisit } from "./b51/transfer";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
 import { replay } from "./replay";
@@ -512,7 +513,12 @@ async function today(
   if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
   const events = engineEventsOf(pos.events);
   // FD-0067 3a ("v4.3-b51" only): the earlier gap's state goes into today's visit.
-  const visit = b51Of(rules) ? await earlierOnVisit(db, learnerId, row.skillId, now) : {};
+  const visit = b51Of(rules)
+    ? {
+        ...(await earlierOnVisit(db, learnerId, row.skillId, now)),
+        ...(await metFormsOnVisit(db, learnerId, opts.transferForms ?? [])),
+      }
+    : {};
   const v = { ...visitToday(row.mixUp, rules, events, opts, day, visit), visit };
   if (!v.ok || !sameDayOf(rules)) return v;
   // v4.5: never past the child's daily limit (a new sitting may ask up to sittingMax).

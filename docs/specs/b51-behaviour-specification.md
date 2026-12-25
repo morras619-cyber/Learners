@@ -1366,8 +1366,8 @@ sitting's `correctCount` (which counts every skill). At least one referral is ex
 - The Brain does not keep teaching a mix-up the child has stopped showing.
 - It does not refer on a historical diagnosis alone.
 - The absence of a mix-up is never read as resolution by itself.
-- **Built on 25 December 2026 (`v4.3-b51`):** a request records what the answers since the latest
-  explanation show: the same mix-up, another clear one (`laterCheck.clearMixUp`), or "the reason is
+- **Built on 25 December 2026 (`v4.3-b51`):** a request records what the latest answers (as many as
+  `progress.recent`) since the latest explanation show: the same mix-up, another clear one (`laterCheck.clearMixUp`), or "the reason is
   not known yet"; with fewer answers than `progress.recent`, nothing is said. The parent page says
   the same. When and why help is asked is unchanged. Question 300.
 

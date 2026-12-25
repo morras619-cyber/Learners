@@ -65,6 +65,8 @@ export type EngineVersion = (typeof ENGINE_VERSIONS)[number]["version"];
 export const DEFAULT_ENGINE: EngineVersion = "v4.3";
 
 /** The engine version a config runs for new journeys (v4.5 needs v4.4: FD-0067 correction c). */
+/** "v4.3-b51-transfer" (B51_TRANSFER) runs the same assertions as "v4.3-b51": the same Brain, with
+ * the transfer check added. It has no name of its own here, so it can only be held to more. */
 export const versionOf = (c: {
   reteachV44: boolean;
   teachingV45: boolean;
