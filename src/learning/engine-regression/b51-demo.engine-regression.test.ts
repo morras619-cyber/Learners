@@ -9,11 +9,9 @@
  * different one does (with drafts off there is no "another way" activity for adding fractions,
  * so the second explanation is the only change of approach there). Drafts are off.
  *
- * KNOWN FAILURE, open question 343: step "5b" fails (seeds 20270301 and 20270302). After the
- * second explanation the journey asks mixed-number questions only (skill FR6-MIXED); the child
- * answers them, but today's counting rule (open question 343) counts FR6-ADDSUB only, so the lesson is
- * recorded as read, not taken part in, and the parent page leaves it out. Never loosen 5b: it
- * passes once the founder has decided the question and the rule follows.
+ * Step 5b was a known failure until the founder decided open question 343 (FD-0085): the answers
+ * after the second explanation are mixed-number questions (skill FR6-MIXED), which serve the same
+ * teaching, so that lesson now counts as taken part in. Never loosen 5b.
  *
  * B51_DEMO_OUT=<file> also writes the story.
  */
@@ -254,7 +252,7 @@ describe("A-B51-4 demonstration: one SIMULATED child, v4.3-b51", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("5b. KNOWN FAILURE (open question 343): that change is recorded as taken part in, and the parent page lists it", () => {
+  it("5b. that change is recorded as taken part in, and the parent page lists it", () => {
     expect(Math.min(first(ANOTHER_WAY), first(EXPLANATION_B))).toBe(adapted());
     expect(pages.at(-1)?.did).toHaveLength(2);
   });

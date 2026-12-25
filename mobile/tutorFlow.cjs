@@ -324,10 +324,27 @@ function sessionView(data, sessionId, source) {
     extra: !!data.extra,
     answered: Number.isInteger(data.answered) ? data.answered : 0,
     end: source === "journey" ? (data.end ?? null) : null,
+    // Closing is the child's choice to stop for today (the server says when that applies).
+    canStop: source === "journey" && data.canStop === true,
   };
 }
 
+/**
+ * The child closes a sitting. Where the server says it can be stopped, closing stops it for today,
+ * as on the website; otherwise the child just leaves. If it can no longer be stopped (just
+ * finished, or changed), that is not an error: the child leaves. Other errors reach the screen.
+ */
+async function leaveSitting(view, stop) {
+  if (!view?.canStop) return;
+  try {
+    await stop();
+  } catch (e) {
+    if (!["not_available", "not_found"].includes(e.message)) throw e;
+  }
+}
+
 module.exports = {
+  leaveSitting,
   tutorNext,
   tutorWords,
   dayText,

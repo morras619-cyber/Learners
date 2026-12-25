@@ -34,7 +34,9 @@ export function JourneyCardItem({
     card.state === "wait" && card.pause
       ? card.pause === "daily-limit"
         ? j.dailyLimit
-        : j.restFirst
+        : card.pause === "earlier-first"
+          ? j.earlierFirst
+          : j.restFirst
       : card.state === "wait" && card.on
         ? card.memoryCheck
           ? j.memoryOn(formatStoredDay(card.on, language))
@@ -73,7 +75,7 @@ export function JourneyCardItem({
           </button>
         </form>
       )}
-      {card.state === "wait" && !card.pause && !card.stopped && (
+      {card.state === "wait" && !card.pause && !card.stopped && !card.practiceStopped && (
         <form action={startExtraPracticeAction.bind(null, topicId, card.skillId)}>
           <button type="submit" className={BUTTON}>
             <IconTile tone="yellow">

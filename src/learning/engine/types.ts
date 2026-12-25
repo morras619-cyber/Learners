@@ -37,6 +37,9 @@ export type EngineRequest =
    * the same day (founder decision D): such a sitting is never refused; it becomes practice
    * (teaching), and a memory check's date never moves. */
   | { type: "visit"; notBefore: number | null; reason: "start" | "teaching" | "later-check" }
+  /** "v4.3-b51" only (FD-0067 3a): this skill waits until an earlier idea is taught and checked.
+   * Not a sitting to offer while that is open (sitting-rules.ts). */
+  | { type: "visit"; notBefore: null; reason: "earlier-first" }
   /** Start a lesson (explanation A or B) or a guided-practice session at a help level. */
   | { type: "session"; kind: "lesson"; day: number; method: Method }
   | { type: "session"; kind: "guided"; day: number; support: Support }
@@ -74,8 +77,22 @@ export type EngineAnswer = {
 };
 
 /** What happened, in reply to each request, in order. This list IS the journey's record. */
+/**
+ * "v4.3-b51" only (FD-0067 3a): where the child is with an earlier gap the check-ups show, on the
+ * day of a visit. Worked out by the server (b51/earlier-first.ts) and stored with the visit, so
+ * replay always rebuilds the same. Absent: no such gap.
+ */
+export type EarlierState =
+  /** Not taught and checked alone yet. */
+  | "open"
+  /** Taught and checked alone; the journey's own skill not yet checked alone enough since. */
+  | "reassess"
+  /** Taught, checked alone, and the journey's own skill checked alone since. */
+  | "reassessed"
+  /** Not addressed, and no approved teaching for it exists for this child. */
+  | "unavailable";
 export type EngineEvent =
-  | { type: "visit"; day: number }
+  | { type: "visit"; day: number; earlier?: EarlierState }
   | { type: "session" }
   | { type: "ask"; answer: EngineAnswer }
   | { type: "help-again"; correct: boolean }

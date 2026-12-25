@@ -532,7 +532,10 @@ describe("checkpoint reviews (D2): where v4.3-b51 differs, and why", () => {
     const y = drive("MIX", B51, kid(right));
     const xr = x.trace.decisions.find((d) => d.kind === "parent-suggested");
     expect(xr?.note).toMatch(/with a parent/);
-    const q = y.trace.reviews?.find((r) => r.point === "q107");
+    // The mix-up came back, so the explanation not yet given comes first (A-B51-4 correction);
+    // the last review decides about a request.
+    expect(y.trace.reviews?.find((r) => r.point === "q107")).toMatchObject({ chosen: "B" });
+    const q = y.trace.reviews?.findLast((r) => r.point === "q107");
     expect(q).toBeDefined();
     const yr = y.trace.decisions.find((d) => d.kind === "parent-suggested");
     if (q!.outcome === "c") expect(yr?.note).toMatch(/review q107/);

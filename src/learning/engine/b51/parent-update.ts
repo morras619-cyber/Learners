@@ -83,6 +83,7 @@ export function deliveredKinds(deliveries: ParentUpdateFacts["deliveries"]): Del
 export function intendedOf(f: ParentUpdateFacts): Intended {
   if (f.closedAtRequest || f.requested) return "paused-for-request";
   if (f.finished || !f.next) return "none";
+  if (f.next.type === "visit" && f.next.reason === "earlier-first") return "earlier-idea";
   const last = f.reviews.at(-1);
   if (f.next.type === "session" && f.next.kind === "lesson")
     return f.next.method === "B" ? "lesson-B" : "lesson-A";

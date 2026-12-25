@@ -178,6 +178,11 @@ export function engineRecordsOf(events: unknown): StoredEvent[] {
     .map((e) => StoredEvent.parse(e));
 }
 
+/** OQ343 (FD-0085): the mix-up a "v4.3-b51" journey teaches. Null for every earlier rules
+ * version, whose approved reading of participation is unchanged. */
+const focusTaught = (row: { rulesVersion: string; mixUp: string | null }): string | null =>
+  row.rulesVersion === "v4.3-b51" ? row.mixUp : null;
+
 /**
  * The interventions a journey actually delivered (spec 0.9.1): its lessons the child finished
  * (from the stored record) and its "another way" scenes the child finished. Read-only.
@@ -198,7 +203,9 @@ export async function deliveredOf(
       startedAt: true,
       completedAt: true,
       plan: true,
-      attempts: { select: { skillId: true } },
+      attempts: {
+        select: { skillId: true, diagnosticItem: { select: { generatorKey: true } } },
+      },
     },
   });
   const codes = new Map(
@@ -215,9 +222,11 @@ export async function deliveredOf(
       const plan = x.plan as unknown as ScenePlan;
       if (plan.journeyId !== row.id || !x.completedAt || plan.end === "closed") return [];
       const answers = objectiveAnswerCount(
-        x.attempts.map((a) => (a.skillId ? (codes.get(a.skillId) ?? "?") : "?")),
-        skillCode,
-        row.stepBackSkill,
+        x.attempts.map((a) => ({
+          skill: a.skillId ? (codes.get(a.skillId) ?? "?") : "?",
+          form: a.diagnosticItem?.generatorKey ?? null,
+        })),
+        { skill: skillCode, stepBackSkill: row.stepBackSkill, focus: focusTaught(row) },
       );
       const choices = plan.scene?.steps.some((st) => st.choiceId !== null) ?? false;
       return answers > 0 || choices ? [x.id] : [];
@@ -414,11 +423,17 @@ export async function collectSlice(db: Db, run: Run): Promise<SliceChild[]> {
       const skill = s.skillId ? codes.get(s.skillId)! : "?";
       const main = s.attempts.filter((a) => a.skillId === s.skillId);
       // The sitting's objective: its own skill, or the earlier skill its journey steps back to.
-      const stepBack = rows.find((r) => r.id === plan.journeyId)?.stepBackSkill ?? null;
+      const mine = rows.find((r) => r.id === plan.journeyId);
       const objectiveAnswers = objectiveAnswerCount(
-        s.attempts.map((a) => (a.skillId ? (codes.get(a.skillId) ?? "?") : "?")),
-        skill,
-        stepBack,
+        s.attempts.map((a) => ({
+          skill: a.skillId ? (codes.get(a.skillId) ?? "?") : "?",
+          form: a.diagnosticItem?.generatorKey ?? null,
+        })),
+        {
+          skill,
+          stepBackSkill: mine?.stepBackSkill ?? null,
+          focus: mine ? focusTaught(mine) : null,
+        },
       );
       return {
         id: s.id,

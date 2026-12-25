@@ -4,7 +4,8 @@
  * problem to a parent because a date arrived or a count was reached.
  *
  * Checkpoints: the journey start, day 12 (the engine's `progress.earliestDay`), the window end,
- * and question 107 (forgotten twice, after revision).
+ * question 107 (forgotten twice, after revision), and "after-reteach" (a mix-up came back, was
+ * taught again, and still shows after that lesson's fair try: only ever a change of teaching).
  *
  * Outcomes (precedence, D2):
  *   (a) continue: an appropriate approved strategy remains, or the child is improving now;
@@ -26,7 +27,7 @@ import { changeAfterPractice, type Change, type Count } from "@/diagnosis/progre
 import type { EngineRules } from "../rules";
 import type { Strategy } from "./strategies";
 
-export type ReviewPoint = "start" | "day-12" | "window-end" | "q107";
+export type ReviewPoint = "start" | "day-12" | "window-end" | "q107" | "after-reteach";
 export type ReviewOutcome = "a" | "b" | "c" | "d";
 
 export type ReviewInput = {
@@ -135,5 +136,6 @@ export function changeForParent(
 export const B51_NOT_YET_NOTES = {
   thin: "not enough evidence to decide yet; not yet confirmed",
   lessonLeft: "an approved explanation is still to be given; not yet confirmed",
+  earlierFirst: "an earlier idea is taught and checked first; not yet confirmed",
   afterRevision: "not remembered after revision; not enough evidence to decide yet",
 } as const;

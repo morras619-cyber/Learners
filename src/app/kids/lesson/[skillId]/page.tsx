@@ -13,7 +13,7 @@ import { ActivityHeader } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { messagesFor } from "@/i18n";
 import { sittingView } from "@/learning/engine/sitting";
-import { finishJourneyLessonAction } from "../../journey/actions";
+import { finishJourneyLessonAction, stopJourneyAction } from "../../journey/actions";
 import { Buddy } from "@/components/kids/Buddy";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { SketchActivityTop } from "@/components/sketch/Teaching";
@@ -39,6 +39,8 @@ async function Lesson({
       : null;
   if (typeof query.journey === "string") {
     if (!sitting || sitting.lessonSkillId !== skillId) notFound();
+    // A sitting the child stopped today asks nothing more (as on the journey page).
+    if (sitting.stopped) redirect(`/kids/topics/${sitting.topicId}`);
     // The lesson is already finished (e.g. the page re-rendered after "I've got it!"):
     // carry on with the sitting rather than showing a dead end.
     if (!sitting.lesson) redirect(`/kids/journey/${sitting.sessionId}`);
@@ -67,6 +69,11 @@ async function Lesson({
   // the child's own buddy teaches. Chosen per request, inside the streamed part.
   const sketch = getConfig().intelligentHome;
   const closeHref = `/kids/topics/${lesson.topicId}`;
+  // Closing a sitting's lesson stops the sitting for today, as closing its questions does
+  // ("v4.3-b51" journeys only), in both looks.
+  const closeAction = sitting?.canStop
+    ? stopJourneyAction.bind(null, sitting.topicId, sitting.sessionId)
+    : undefined;
   const steps = (
     <div lang={lesson.english ? "en" : undefined} className="contents">
       <LessonSteps
@@ -102,6 +109,7 @@ async function Lesson({
           <SketchActivityTop
             closeHref={closeHref}
             closeLabel={m.dx.ui.backToTopic}
+            closeAction={closeAction}
             subjectName={topic?.subject.name}
             subjectCode={topic?.subject.code}
           />
@@ -117,6 +125,7 @@ async function Lesson({
           subjectCode={topic?.subject.code}
           closeHref={closeHref}
           closeLabel={m.dx.ui.backToTopic}
+          closeAction={closeAction}
         />
         {lesson.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
         {steps}

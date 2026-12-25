@@ -127,8 +127,11 @@ export function cardForPhone(c: JourneyCard, language: Language) {
     on: c.on,
     memoryCheck: c.memoryCheck,
     finished: c.finished,
-    // G7: the child stopped here today: the phone offers no "Practise more". Absent otherwise.
-    ...(c.stopped && { stopped: true as const }),
+    // No "Practise more" on the phone: the child stopped here today (G7), or the last practice
+    // had nothing right (b51/practice-stop.ts). Absent otherwise.
+    ...((c.stopped || c.practiceStopped || c.pause === "earlier-first") && {
+      stopped: true as const,
+    }),
   };
 }
 

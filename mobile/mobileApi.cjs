@@ -170,6 +170,7 @@ function createMobileApi(base, fetcher = fetch) {
       call("/journeys/" + encodeURIComponent(id) + "/help", token, body),
     completeJourneyLesson: (token, id, explanation) =>
       call("/journeys/" + encodeURIComponent(id) + "/lesson-done", token, { explanation }),
+    stopJourney: (token, id) => call("/journeys/" + encodeURIComponent(id) + "/stop", token, {}),
     journeyScene: (token, id, body) =>
       call("/journeys/" + encodeURIComponent(id) + "/scene", token, body),
   };

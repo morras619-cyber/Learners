@@ -1152,3 +1152,49 @@ they are next relied on.
   Early warnings and updates need standing consent. Reports stay truthful and uncertain where
   they must be, and keep delivered apart from intended teaching, in English and Afrikaans.
 - Not changed: the v4.3, v4.4 and v4.5 standards, pins and counts.
+
+### FD-0084 · A-B51-4 corrections: the teaching window, requests for help, practice after a bad day
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved; implemented behind
+  `B51_SLICE1` (off by default); not accepted until independently verified. No merge, deployment
+  or activation is authorised.
+- Source: the founder's written message of 25 December 2026 (morning), on the A-B51-4 reviews.
+- Decision, open question 347: the 21-day threshold triggers a review, never by itself a request
+  or an end to teaching. A genuinely different explanation gets its own fair try and enough checks
+  alone; teaching goes on while there is meaningful improvement; help is never asked for on the day
+  a new explanation was given; the window is not restarted again and again. Existing approved
+  numbers are used. Any further number is only a proposal for a qualified teacher.
+- Decision, inherited blocker 1: after a practice with nothing right, more practice on that skill
+  waits until the child gets a question on that same skill right alone. An easier earlier skill,
+  help, a lesson the same day or time never lift it. Teaching goes on.
+- Decision, inherited blocker 2: no request for help before the earlier gap is taught and checked
+  alone, and the original skill is checked alone again. Where no approved teaching for the earlier
+  idea exists, that limit is recorded.
+- Decision, open question 344: v4.3 too no longer shows an early warning once consent is withdrawn.
+
+### FD-0085 · Open question 343: which answers show that a child took part in teaching
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved; implemented behind
+  `B51_SLICE1`; not accepted until independently verified.
+- Source: the same founder message.
+- Decision: a question on a related skill may count as taking part when it serves the teaching
+  objective, read from the approved curriculum and prerequisite links and what the question can
+  show. An unrelated question never counts because the journey chose it. Exposure, taking part,
+  success with help and understanding alone stay four different things: taking part never
+  establishes mastery. The Brain, the checker and the parent's page use the same rule.
+
+### FD-0086 · A-B51-4 acceptance conditions
+
+- Date: 25 December 2026 · Category: release conditions · Status: Approved.
+- Source: the same founder message.
+- Decision: A-B51-3 and A-B51-4 stay unaccepted until every defect is corrected and independently
+  verified, on the routes and not only the functions, with failing tests first and positive,
+  negative and boundary controls. "Not observable" never counts as verified. The simulated
+  children must improve at once, improve slowly, keep struggling, lack an earlier skill, forget,
+  succeed only with help, stop by choice, and have a real mix-up return. Forgetting, an unresolved
+  mix-up and a missing earlier skill are kept apart.
+- Transfer checks may follow this slice, but stay an explicit outstanding requirement, next in
+  line; until then no claim of transfer is made. This is not final release approval.
+- Open question 346: the parent's learning page must work in English and Afrikaans before release.
+- Open question 348 (what teaching suits forgetting) goes to a teacher. Open question 353 (what a
+  parent sees after withdrawing consent) goes to legal and privacy review.

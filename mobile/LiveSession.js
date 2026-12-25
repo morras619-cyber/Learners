@@ -9,7 +9,7 @@ import { mascotExpression } from "./mascotAssets";
 import LiveLesson from "./LiveLesson";
 import TeachingScene from "./teaching/TeachingScene";
 import { Action, Question, s } from "./LiveCheckup";
-const { sessionView, endLines, endTitle, notYetToday, WORDS } = require("./tutorFlow.cjs");
+const { sessionView, leaveSitting, endLines, endTitle, notYetToday, WORDS } = require("./tutorFlow.cjs");
 const { resultPose } = require("./livingMascot/phonePoses.cjs");
 
 /**
@@ -133,6 +133,12 @@ export default function LiveSession({
           : await api.helpCheckup(token, sessionId, body),
       );
     });
+  // Closing questions, a scene or a lesson stops the sitting for today where the server allows it.
+  const close = () =>
+    guarded(async () => {
+      await leaveSitting(view, () => api.stopJourney(token, sessionId));
+      onFinish();
+    });
   const lessonDone = () =>
     guarded(async () => {
       await api.completeJourneyLesson(token, sessionId, view.lessonExplanation);
@@ -178,7 +184,7 @@ export default function LiveSession({
             accessibilityRole="button"
             accessibilityLabel={t("Back home", "Terug huis toe")}
             disabled={busy}
-            onPress={onFinish}
+            onPress={close}
             style={s.close}
           >
             <Ionicons name="close" size={27} color={WRAGGIES.teal} />
@@ -213,7 +219,7 @@ export default function LiveSession({
         buddy={buddy}
         busy={busy}
         onDone={lessonDone}
-        onClose={onFinish}
+        onClose={close}
       />
     );
 
@@ -223,7 +229,7 @@ export default function LiveSession({
         accessibilityRole="button"
         accessibilityLabel={t("Back home", "Terug huis toe")}
         disabled={busy}
-        onPress={onFinish}
+        onPress={close}
         style={s.close}
       >
         <Ionicons name="close" size={27} color={WRAGGIES.teal} />

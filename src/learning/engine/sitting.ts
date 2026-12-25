@@ -64,6 +64,10 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { earlierOnVisit } from "./b51/earlier-first";
+import { practiceStopped } from "./b51/practice-stop";
+import { servesTeaching } from "./b51/purpose";
+import { ownWork, teachingShownIn } from "./own-work";
 import { b51Of } from "./b51/rules";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
@@ -71,7 +75,6 @@ import { replay } from "./replay";
 import { BRAIN_RULES } from "@/learning/brain";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
 import { getChild } from "@/lib/learners";
-import { independence } from "@/learning/independence";
 import {
   anotherSceneFor,
   currentFrame,
@@ -149,7 +152,7 @@ type JPlan = {
   /** The lesson to read now, before any question (explanation 1 is A, 2 is B). A v4.4 step
    * back is a lesson on the EARLIER skill (`skillId`): explanation 1, then 2 the second time. */
   lesson?: { method: "A" | "B"; explanation: 1 | 2; skillId?: string; stepBack?: true };
-  /** v4.5: this sitting gave a lesson (kept after it is read, for the hours after teaching). */
+  /** v4.5 and "v4.3-b51": this sitting gave a lesson (kept after it is read). */
   taught?: true;
   /**
    * The teaching scene of this sitting (server delivery of the Master Teaching Library). With
@@ -246,10 +249,13 @@ export type JourneyCard = {
   finished: FinishedWord | null;
   /** v4.5, for "wait" only, when set: the daily question limit was reached, or a rest after a
    * lesson before practice. Absent otherwise. */
-  pause?: "daily-limit" | "rest";
+  pause?: "daily-limit" | "rest" | "earlier-first";
   /** "v4.3-b51" (G7), for "wait" only: the child stopped here today. No more practice on this
    * skill is offered or recommended today. Absent otherwise. */
   stopped?: true;
+  /** Skills guarded by B51_SLICE1, for "wait" only: the last practice had nothing right, so no
+   * more practice until the child gets this skill right alone (b51/practice-stop.ts). */
+  practiceStopped?: true;
 };
 
 /** What a finished journey may say to a child (F6). Never "mastered" or "struggling". */
@@ -390,6 +396,20 @@ export async function journeyCards(
       if (outcome) cards.push({ ...base, state: "finished", finished: finishedWord(outcome) });
     }
   }
+  // The stop after a practice with nothing right (B2, B3), on every route that offers or starts
+  // practice: the cards, the tutor (which reads the cards) and startExtraPractice below.
+  const waiting = cards.filter((c) => c.state === "wait");
+  if (waiting.length && getConfig().b51Slice1) {
+    // Loaded here: guard.ts reads history.ts, which reads this file.
+    const { guarded } = await import("./b51/guard");
+    const held = await practiceStopped(
+      db,
+      learner.id,
+      waiting.filter((c) => guarded(c.skillCode)).map((c) => c.skillId),
+      now,
+    );
+    for (const c of waiting) if (held.has(c.skillId)) c.practiceStopped = true;
+  }
   return cards;
 }
 
@@ -424,7 +444,8 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
     on: dateOfDay(row.startedOn, v.on),
     memoryCheck: v.why === "memory-check",
     /** v4.5: why the child waits, when it is the daily limit or a rest after a lesson. */
-    pause: v.why === "daily-limit" || v.why === "rest" ? v.why : undefined,
+    pause:
+      v.why === "daily-limit" || v.why === "rest" || v.why === "earlier-first" ? v.why : undefined,
     row,
   };
 }
@@ -436,7 +457,10 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
  * and checks out of the hours just after a lesson ("rest": BRAIN_RULES.afterTeaching).
  */
 async function today(
-  db: Pick<Db, "practiceSession" | "attempt" | "learnerProfile">,
+  db: Pick<
+    Db,
+    "practiceSession" | "attempt" | "learnerProfile" | "diagnosticSkill" | "skillLesson"
+  >,
   learnerId: string,
   row: JourneyRow,
   now: Date,
@@ -463,7 +487,9 @@ async function today(
   }).length;
   if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
   const events = engineEventsOf(pos.events);
-  const v = visitToday(row.mixUp, rules, events, opts, day);
+  // FD-0067 3a ("v4.3-b51" only): the earlier gap's state goes into today's visit.
+  const visit = b51Of(rules) ? await earlierOnVisit(db, learnerId, row.skillId, now) : {};
+  const v = { ...visitToday(row.mixUp, rules, events, opts, day, visit), visit };
   if (!v.ok || !sameDayOf(rules)) return v;
   // v4.5: never past the child's daily limit (a new sitting may ask up to sittingMax).
   if (!(await sittingFitsToday(db, learnerId, now)))
@@ -628,6 +654,7 @@ export async function startSitting(
       const visits: StoredEvent[] = Array.from({ length: v.visits }, () => ({
         type: "visit" as const,
         day,
+        ...v.visit,
       }));
       const after = await appendEventsIn(tx, learner.id, row.id, row.eventCount, visits, now, {
         requireAttemptIds: true,
@@ -774,16 +801,22 @@ async function advance(
         throw new SittingError("An extra-practice sitting is not offered in the app.");
       if (req.kind === "lesson") {
         plan.lesson = { method: req.method, explanation: req.method === "A" ? 1 : 2 };
-        if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
+        const R = engineOf(ctx.row).rules;
+        if (sameDayOf(R) || b51Of(R)) plan.taught = true;
         // A skill-gap journey (no mix-up) gets a general scene: one that targets no single mix-up.
         const scene = req.method === "A" ? sceneFor(skillCodeOf(ctx), ctx.row.mixUp) : null;
         // The first lesson is followed by two questions alone; a lesson taught again (going over
         // it, or after a memory check) ends the sitting, and practice follows next time.
+        // "v4.3-b51": practice follows in the same sitting, so the lesson is really used.
         if (scene)
           plan.scene = startScene(
             scene,
             "lesson",
-            pos.trace.phase === "explaining" ? "alone" : "later",
+            pos.trace.phase === "explaining"
+              ? "alone"
+              : b51Of(R)
+                ? (pos.trace.rung ?? "hint-after-wrong")
+                : "later",
           );
         break;
       }
@@ -801,7 +834,9 @@ async function advance(
         if (sameDayOf(engineOf(ctx.row).rules)) plan.taught = true;
         break;
       }
-      if (req.kind === "guided" && !plan.scene && getConfig().earlyHelp)
+      // "v4.3-b51": never a second explanation in the sitting that just gave a lesson.
+      const justTaught = !!plan.taught && !!b51Of(engineOf(ctx.row).rules);
+      if (req.kind === "guided" && !plan.scene && !justTaught && getConfig().earlyHelp)
         await anotherWay(tx, ctx, sessionId, plan, req.support);
       plan.support = req.support;
       plan.example = undefined;
@@ -887,6 +922,7 @@ async function journeySittings(
           hintShown: true,
           shown: true,
           skillId: true,
+          diagnosticItem: { select: { generatorKey: true, skill: { select: { code: true } } } },
         },
       },
     },
@@ -907,12 +943,13 @@ async function journeySittings(
  * (a lesson read, a scene moved through without a choice) never resets early help's count of
  * sittings since the child was last taught. Participation is, as b51/delivery.ts reads it: an
  * "another way" scene finished with a choice it asked for (sceneLevel), or a lesson read
- * ("after-explain" question) in a COMPLETED sitting with an answer on the objective
- * (lessonLevel). Not used for the evidence rule: see resultsOf.
+ * ("after-explain" question) in a COMPLETED sitting with an answer to a question that serves
+ * what is being taught (lessonLevel; b51/purpose.ts, OQ343). Not used for the evidence rule: see resultsOf.
  */
+type TaughtJourney = { skillId: string; mixUp: string | null; stepBackSkill: string | null };
 const taughtWithParticipation = (
   r: Awaited<ReturnType<typeof journeySittings>>[number],
-  skillId: string,
+  journey: TaughtJourney,
 ): boolean => {
   const scene = r.plan.scene;
   if (scene?.done && scene.steps.some((x) => x.choiceId !== null)) return true;
@@ -920,7 +957,16 @@ const taughtWithParticipation = (
     r.done &&
     r.plan.end !== SITTING_CLOSED_AT_REQUEST &&
     r.plan.items.some((i) => i.purpose === "after-explain") &&
-    r.attempts.some((a) => a.skillId === skillId)
+    r.attempts.some(
+      (a) =>
+        a.skillId === journey.skillId ||
+        (!!a.diagnosticItem &&
+          servesTeaching(
+            // The own skill is decided by id, above.
+            { skill: "", stepBackSkill: journey.stepBackSkill, mixUp: journey.mixUp },
+            { skill: a.diagnosticItem.skill.code, form: a.diagnosticItem.generatorKey },
+          ) !== null),
+    )
   );
 };
 
@@ -933,35 +979,17 @@ const participationOnlyOf = (row: { packKey: string; rulesVersion: string }): bo
 
 const resultsOf = (
   rows: Awaited<ReturnType<typeof journeySittings>>,
-  journey?: { skillId: string; packKey: string; rulesVersion: string },
+  journey?: TaughtJourney & { packKey: string; rulesVersion: string },
 ): SittingResult[] =>
   rows.map((r) => {
     // Teaching SHOWN in the sitting (exposure included): v4.3's rule, and always the evidence
     // rule's "afterTeaching", so an answer after exposure-only teaching is never the child's
     // own (independence.ts, unchanged; never loosened under v4.3-b51).
-    const teachingShown =
-      !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain");
+    const teachingShown = teachingShownIn(r.plan);
     const taught =
-      journey && participationOnlyOf(journey)
-        ? taughtWithParticipation(r, journey.skillId)
-        : teachingShown;
-    // The one rule (src/learning/independence.ts), as brain.ts applies it: guided practice is
-    // a supported activity ("teaching, never proof", types.ts); a hint offered or opened, a
-    // worked example in the sitting, teaching earlier in the same sitting, or a question asked
-    // before (repeat) also makes a first try supported. Help tries are not attempts here.
-    const own = r.attempts.filter((a) => {
-      const item = r.plan.items[a.questionIndex];
-      const shown = (a.shown ?? {}) as { exampleShown?: boolean };
-      return independence({
-        attempt: "first",
-        hintBefore: a.hintShown || !!item?.hintBefore,
-        exampleBefore: !!shown.exampleShown || !!item?.exampleShown || !!r.plan.example,
-        supportedActivity:
-          !item || item.purpose === "practice" || item.purpose === "extra-practice",
-        familiar: !!item?.repeat,
-        afterTeaching: teachingShown,
-      }).independent;
-    });
+      journey && participationOnlyOf(journey) ? taughtWithParticipation(r, journey) : teachingShown;
+    // The child's own, unaided first tries (own-work.ts: the one independence rule).
+    const own = r.attempts.filter((a) => ownWork(r.plan, a));
     return {
       day: todayInSA(r.at),
       answered: r.attempts.length,
@@ -1008,7 +1036,14 @@ export const anotherWayReleased = (skillCode: string, mixUp: string | null): boo
 export async function journeyEarlyHelp(db: Db, learnerId: string, journeyId: string) {
   const journey = await db.skillJourney.findFirst({
     where: { id: journeyId, learnerProfileId: learnerId },
-    select: { id: true, skillId: true, packKey: true, rulesVersion: true },
+    select: {
+      id: true,
+      skillId: true,
+      packKey: true,
+      rulesVersion: true,
+      mixUp: true,
+      stepBackSkill: true,
+    },
   });
   if (!journey) return null;
   const rows = await journeySittings(db as unknown as Tx, learnerId, journey);
@@ -1049,7 +1084,14 @@ export async function parentHeadsUps(
       finishedAt: null,
       phase: { not: "waiting_for_later_check" },
     },
-    select: { id: true, skillId: true, packKey: true, rulesVersion: true },
+    select: {
+      id: true,
+      skillId: true,
+      packKey: true,
+      rulesVersion: true,
+      mixUp: true,
+      stepBackSkill: true,
+    },
   });
   const out: ParentHeadsUp[] = [];
   for (const j of open) {
@@ -1146,6 +1188,8 @@ export async function startExtraPractice(
   if (card.pause) return { ok: false, reason: "not_available" };
   // G7: the child stopped on this skill today: no more practice on it today (no pressure).
   if (card.stopped) return { ok: false, reason: "not_available" };
+  // The last practice here had nothing right: teaching first (b51/practice-stop.ts).
+  if (card.practiceStopped) return { ok: false, reason: "not_available" };
   // v4.5: extra practice is more questions: never past the daily limit.
   const left = await questionsLeftToday(db, learner.id, now);
   if (left !== null && left < ENGINE_RULES.extraPractice.questions)

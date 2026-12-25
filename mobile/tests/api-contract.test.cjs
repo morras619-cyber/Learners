@@ -105,6 +105,7 @@ const cases = [
     child,
     { explanation: 1 },
   ],
+  ["stopJourney", [child, id], "POST", "/journeys/" + id + "/stop", child, {}],
   [
     "journeyScene",
     [child, id, { frameId: "look-1", choiceId: null }],

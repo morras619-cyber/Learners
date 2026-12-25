@@ -1,0 +1,71 @@
+/**
+ * The stop after an unproductive practice (spec B2 and B3; founder: FD-0067 3b, FD-0071.6,
+ * FD-0074 and 25 December 2026), for the skills guarded by B51_SLICE1 only.
+ *
+ * After a practice sitting with nothing right on a skill, more practice on that skill waits
+ * until the child gets a question on THAT SKILL right alone (ownWork: src/learning/independence.ts)
+ * in a completed teaching sitting. These never lift it:
+ *   - a right answer with a hint, an example or planned help, or straight after teaching;
+ *   - a right answer on any other skill, an easier earlier one included;
+ *   - time, or how many other sittings came after (nothing is read "newest first, up to 40").
+ *
+ * Teaching itself is never held back by this: it is how the child gets out of the stop.
+ * Whether a check-up or re-test on the skill may lift it too is question 10 of the specification
+ * (not decided): until then it does not, so the stop is never weaker than the approved rule.
+ * Reads only, always scoped by the child's own id.
+ */
+import type { Db } from "@/db/client";
+import { ownWork, type SittingPlan } from "../own-work";
+
+export async function practiceStopped(
+  db: Pick<Db, "practiceSession">,
+  learnerId: string,
+  skillIds: readonly string[],
+  now: Date,
+): Promise<Set<string>> {
+  if (!skillIds.length) return new Set();
+  const sittings = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "journey",
+      skillId: { in: [...skillIds] },
+      startedAt: { lte: now },
+      completedAt: { not: null },
+    },
+    select: {
+      skillId: true,
+      completedAt: true,
+      plan: true,
+      attempts: {
+        select: {
+          skillId: true,
+          isCorrect: true,
+          questionIndex: true,
+          hintShown: true,
+          shown: true,
+          answeredAt: true,
+        },
+      },
+    },
+  });
+  const out = new Set<string>();
+  for (const skillId of new Set(skillIds)) {
+    /** When the latest practice with nothing right on the skill ended. */
+    let stoppedAt = -Infinity;
+    /** The latest answer on the skill that was right and the child's own, in a teaching sitting. */
+    let aloneAt = -Infinity;
+    for (const s of sittings) {
+      const plan = (s.plan ?? {}) as SittingPlan;
+      const own = s.attempts.filter((a) => a.skillId === skillId);
+      if (plan.extra) {
+        if (s.skillId === skillId && own.length && !own.some((a) => a.isCorrect))
+          stoppedAt = Math.max(stoppedAt, s.completedAt!.getTime());
+      } else {
+        for (const a of own)
+          if (a.isCorrect && ownWork(plan, a)) aloneAt = Math.max(aloneAt, a.answeredAt.getTime());
+      }
+    }
+    if (stoppedAt > -Infinity && aloneAt <= stoppedAt) out.add(skillId);
+  }
+  return out;
+}

@@ -29,6 +29,7 @@ export type Intended =
   | "questions-alone"
   | "memory-check"
   | "going-over-it"
+  | "earlier-idea"
   | "more-evidence"
   | "paused-for-request"
   | "none";
@@ -73,6 +74,8 @@ const EN: Words = {
     "questions-alone": () => "New questions without help, to see what can be done alone.",
     "memory-check": () => "A short check later, without hints, to see whether it stays.",
     "going-over-it": () => "Going over it again, then new questions without help.",
+    "earlier-idea": () =>
+      "An earlier idea first, because this builds on it. Then new questions on this without help.",
     "more-evidence": () =>
       "We don't know yet. Wraggies will ask a few more questions, of different kinds, before deciding.",
     "paused-for-request": () => "No new lessons on this for now (see the request below).",
@@ -119,6 +122,8 @@ const AF: Words = {
     "questions-alone": () => "Nuwe vrae sonder hulp, om te sien wat alleen gedoen kan word.",
     "memory-check": () => "Later 'n kort toets, sonder wenke, om te sien of dit bly.",
     "going-over-it": () => "Dit weer deurgaan, dan nuwe vrae sonder hulp.",
+    "earlier-idea": () =>
+      "Eers 'n vroeëre idee, want hierdie een bou daarop. Dan nuwe vrae hieroor sonder hulp.",
     "more-evidence": () =>
       "Ons weet nog nie. Wraggies sal eers nog 'n paar vrae van verskillende soorte vra voordat ons besluit.",
     "paused-for-request": () => "Vir nou geen nuwe lesse hieroor nie (sien die versoek hieronder).",
@@ -169,6 +174,13 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `We don't know yet whether ${n} can do this without help. Another explanation is still to be tried.`,
       next: "Another explanation when this comes up again.",
     },
+    earlierFirst: {
+      decision: (n) =>
+        `${n} can't do this without help yet. The check-ups suggest that an earlier idea is the reason, so we will teach that first.`,
+      status: (n) =>
+        `${n} can't do this without help yet. The check-ups suggest that an earlier idea is the reason.`,
+      next: "The earlier idea first. Then we check this again.",
+    },
     afterRevision: {
       decision: (n) =>
         `After going over it again, ${n} did not yet show this without help at the later check. We don't know yet why: there is not enough evidence to decide.`,
@@ -191,6 +203,13 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
       status: (n) =>
         `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. 'n Ander verduideliking moet nog probeer word.`,
       next: "'n Ander verduideliking wanneer dit weer opkom.",
+    },
+    earlierFirst: {
+      decision: (n) =>
+        `${n} kan dit nog nie sonder hulp doen nie. Die toetsies dui daarop dat 'n vroeëre idee die rede is, so ons leer dit eers.`,
+      status: (n) =>
+        `${n} kan dit nog nie sonder hulp doen nie. Die toetsies dui daarop dat 'n vroeëre idee die rede is.`,
+      next: "Eers die vroeëre idee. Dan kyk ons weer hierna.",
     },
     afterRevision: {
       decision: (n) =>

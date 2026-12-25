@@ -163,6 +163,50 @@ describe("A-B51-4 review: a request is not shown in the older form once consent 
     });
     expect(alone).toBe(0);
     expect(before.update?.request?.tried).toContain("has not yet shown it without help");
+    // Done alone in an EARLIER time on the same mix-up: "not yet" would be untrue, so it is not
+    // said. A time on another mix-up is another difficulty and changes nothing.
+    const now = await db.skillJourney.findFirstOrThrow({ where: { learnerProfileId: k.childId } });
+    const earlier = await db.skillJourney.create({
+      data: {
+        learnerProfileId: k.childId,
+        skillId: now.skillId,
+        packKey: now.packKey,
+        rulesVersion: now.rulesVersion,
+        poolVersion: now.poolVersion,
+        mixUp: "WHOLE_NUMBER_THINKING",
+        episode: 1,
+        open: null,
+        startedOn: new Date(NOW.getTime() - 60 * 86_400_000),
+        finishedAt: new Date(NOW.getTime() - 30 * 86_400_000),
+      },
+    });
+    await db.skillJourney.update({
+      where: { id: now.id },
+      data: { episode: 2, previousJourneyId: earlier.id },
+    });
+    await db.learningDecision.create({
+      data: {
+        journeyId: earlier.id,
+        learnerProfileId: k.childId,
+        seq: 0,
+        kind: "independent_confirmed",
+        day: 9,
+        decidedOn: earlier.startedOn,
+        evidence: [],
+        independentOnly: true,
+        note: "5 of 5",
+        rulesVersion: now.rulesVersion,
+      },
+    });
+    const tried = async () => {
+      const requested = (await boxes(k)).filter((b) => b.update?.request);
+      expect(requested).toHaveLength(1);
+      return requested[0].update!.request!.tried;
+    };
+    expect(await tried()).toContain("has not yet shown it without help");
+    await db.skillJourney.update({ where: { id: earlier.id }, data: { mixUp: MIX } });
+    expect(await tried()).toContain("has done this without help before");
+    expect(await tried()).not.toContain("not yet shown");
     await withdrawAccountConsent(db, k.parentId);
     const [after] = await boxes(k);
     const page = decode(html(after));
@@ -203,6 +247,48 @@ describe("D5: early warnings need standing consent (founder, 25 December 2026)",
     expect(after.headsUp).toBeNull();
     expect(html(after)).not.toContain('data-testid="journey-heads-up"');
     expect(html(after)).not.toContain(NOTHING);
+  });
+});
+
+describe("OQ344: early warnings need standing consent on the current engine too (founder, 25 December 2026)", () => {
+  /** A v4.3 journey answered wrong each day until the early warning really exists. */
+  async function warned(email: string) {
+    set({ ...OFF, EARLY_HELP: "true" });
+    const k = await withJourney(email, "Ivy");
+    let day = NOW;
+    let sessionId = k.sessionId;
+    for (let n = 0; n < 12 && !(await parentHeadsUps(db, k.parentId, k.childId)).length; n++) {
+      await driveSitting(db, k.learner, sessionId, day, {
+        answer: (q) => Object.keys(q.wrong)[0] ?? "0/1",
+      });
+      day = new Date(day.getTime() + 86_400_000);
+      const s = await startSkillSitting(db, k.learner, k.skill.id, day);
+      if (!s.ok) break;
+      sessionId = s.sessionId;
+    }
+    // Positive control: without a real warning the tests below would show nothing.
+    expect((await parentHeadsUps(db, k.parentId, k.childId)).length).toBeGreaterThan(0);
+    const [b] = await boxes(k);
+    expect(b.b51, "a v4.3 journey").toBeUndefined();
+    expect(html(b)).toContain('data-testid="journey-heads-up"');
+    return { k, before: b };
+  }
+
+  it("shown while consent stands; gone once the account consent is withdrawn, nothing else changed", async () => {
+    const { k, before } = await warned("v43early@example.com");
+    await withdrawAccountConsent(db, k.parentId);
+    const [after] = await boxes(k);
+    expect(html(after)).not.toContain('data-testid="journey-heads-up"');
+    expect(after).toEqual({ ...before, headsUp: null });
+  });
+
+  it("gone once the consent for this child alone is withdrawn", async () => {
+    const { k } = await warned("v43child@example.com");
+    await db.consentRecord.updateMany({
+      where: { learnerProfileId: k.childId, type: "child_data_processing" },
+      data: { withdrawnAt: NOW },
+    });
+    expect((await boxes(k))[0].headsUp).toBeNull();
   });
 });
 

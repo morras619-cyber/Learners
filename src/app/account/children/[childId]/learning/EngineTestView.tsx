@@ -18,6 +18,7 @@ export function EngineTestView({ s }: { s: FractionsSkillBrain }) {
   const p = r.next.pattern;
   return (
     <details
+      lang="en-ZA"
       className="rounded-lg border-2 border-dashed border-amber-500 bg-amber-50 p-3 text-sm"
       data-testid="engine-test-view"
     >
