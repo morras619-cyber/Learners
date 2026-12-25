@@ -19,6 +19,15 @@ vi.mock("@/db/client", async (importOriginal) => {
 vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
+/** The school dates are not switched on yet (LE5.04): a test passes them in. */
+const school = vi.hoisted(() => ({ period: null as unknown }));
+vi.mock("@/lib/day-kind", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/day-kind")>();
+  return {
+    ...real,
+    activeSchoolPeriod: (day: string) => school.period ?? real.activeSchoolPeriod(day),
+  };
+});
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) =>
@@ -175,6 +184,27 @@ describe("The parent's own pages in the parent's language", () => {
       expect(before).not.toContain("af-ZA");
     },
   );
+
+  it("calendar: no school dates until they are switched on; then the term or the holiday, in both languages (LE5.04, LE5.18)", async () => {
+    try {
+      for (const [language, term, holiday, official] of [
+        ["en", "Term 3: ", "School holiday. Term 4 starts on ", "independent school"],
+        ["af", "Kwartaal 3: ", "Skoolvakansie. Kwartaal 4 begin op ", "Onafhanklike skool"],
+      ] as const) {
+        switchTo(true, language);
+        school.period = null;
+        expect(await PAGES.calendar()).not.toContain('data-testid="school-dates"');
+        school.period = { kind: "term", term: 3, start: "2026-07-21", end: "2026-09-23" };
+        const inTerm = await PAGES.calendar();
+        expect(inTerm).toContain(term);
+        expect(inTerm).toContain(official);
+        school.period = { kind: "holiday", next: { term: 4, start: "2026-10-06" } };
+        expect(await PAGES.calendar()).toContain(holiday);
+      }
+    } finally {
+      school.period = null;
+    }
+  });
 
   it("consent, privacy and deletion stay English, are read out so, and say why", async () => {
     switchTo(true, "af");

@@ -28,6 +28,10 @@ vi.mock("@/lib/day-kind", async (importOriginal) => {
   return {
     ...real,
     activeDayKind: (day: string) => (holidays.on ? "school_holiday" : real.activeDayKind(day)),
+    activeSchoolPeriod: (day: string) =>
+      holidays.on
+        ? { kind: "holiday", next: { term: 4, start: "2026-10-06" } }
+        : real.activeSchoolPeriod(day),
   };
 });
 
@@ -228,10 +232,11 @@ describe("holidays in My Calendar (Q7-c)", () => {
     switchTo(true);
     const f = await child();
     await testIn(f, 6);
-    expect(await calendar()).not.toContain('data-testid="holiday"');
+    expect(await calendar()).not.toMatch(/data-testid="(holiday|school-period)"/);
     holidays.on = true;
     const html = await calendar();
     expect(html).toContain('data-testid="holiday"');
+    expect(html).toMatch(/School holiday\. Term 4 starts on [^<]*6 Oct/);
     expect(html).not.toContain('data-testid="calendar-study"');
     expect(html).not.toContain('data-testid="suggested-study"');
     // The recorded test itself stays.

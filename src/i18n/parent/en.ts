@@ -191,6 +191,12 @@ export const parentEn = {
     intro:
       "Tests, projects, homework, sport and school events, so nobody forgets. Your children see their own on their home screen and can tick homework and projects done.",
     addChildFirst: "Add a child first.",
+    schoolDates: "School dates",
+    term: (n: number, from: string, to: string) => `Term ${n}: ${from} to ${to}.`,
+    holiday: "School holiday.",
+    back: (n: number, day: string) => `Term ${n} starts on ${day}.`,
+    official:
+      "These are the official dates for government schools. An independent school's dates may differ. What the class is busy with can also be ahead of or behind the term.",
     addFor: (n: string) => `Add for ${n}`,
     planFor: (n: string) => `Study plan for ${n}`,
     reminders: "Reminders",

@@ -17,6 +17,7 @@ import {
 } from "@/learning/engine/__fixtures__/journeys";
 import { resetConfigForTests } from "@/lib/config";
 import { cardForPhone } from "@/lib/mobile-checkups";
+import { ENGINE_RULES } from "../rules";
 import { journeyCards, startExtraPractice, startSkillSitting } from "../sitting";
 import { practiceStopped } from "./practice-stop";
 
@@ -333,5 +334,27 @@ describe("switch off (v4.3, control)", () => {
     const r = await routes(k, later(0, 40));
     expect(r).toMatchObject(OPEN);
     expect(r.tutor).toBe(false);
+  });
+});
+
+describe("practice has a purpose, not a number of questions to reach (LE3.16)", () => {
+  it("a practice is short, every question can show the mix-up being worked on, and it proves nothing", async () => {
+    const k = await afterBadPractice("purpose@example.test", true);
+    const practice = await db.practiceSession.findFirstOrThrow({
+      where: {
+        learnerProfileId: k.childId,
+        kind: "journey",
+        plan: { path: ["extra"], equals: true },
+      },
+      include: { attempts: true },
+    });
+    const { items } = practice.plan as { items: { purpose: string; q: unknown }[] };
+    expect(practice.attempts).toHaveLength(ENGINE_RULES.extraPractice.questions);
+    expect(items.map((i) => i.purpose)).toEqual(practice.attempts.map(() => "extra-practice"));
+    for (const i of items) expect(JSON.stringify(i.q)).toContain(MIX);
+    // Everything right in practice moves nothing: only the Brain's own checks do.
+    const after = await db.skillJourney.findUniqueOrThrow({ where: { id: k.journey.id } });
+    expect(after.phase).toBe(k.journey.phase);
+    expect(["waiting_for_later_check", "finished"]).not.toContain(after.phase);
   });
 });

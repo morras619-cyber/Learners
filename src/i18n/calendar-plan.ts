@@ -7,6 +7,10 @@ const en = {
   goOver: "Go over all the topics",
   /** Only on a verified date (src/lib/day-kind.ts); never a guess. */
   holiday: "Holiday",
+  /** The school's term (LE5.04), beside what the class and the child are busy with. */
+  term: (n: number) => `School term ${n}`,
+  schoolHoliday: "School holiday",
+  back: (n: number, day: string) => `Term ${n} starts on ${day}.`,
   /** Always the same words: the app never says that a day was missed, or how many. */
   missedDay: "Missed a day? No problem. The plan changes by itself.",
 };
@@ -15,6 +19,9 @@ const af: CalendarPlanMessages = {
   suggested: "Voorgestelde studie",
   goOver: "Gaan deur al die onderwerpe",
   holiday: "Vakansie",
+  term: (n) => `Skoolkwartaal ${n}`,
+  schoolHoliday: "Skoolvakansie",
+  back: (n, day) => `Kwartaal ${n} begin op ${day}.`,
   missedDay: "’n Dag gemis? Geen probleem nie. Die plan verander vanself.",
 };
 export const calendarPlanMessagesFor = (language: string): CalendarPlanMessages =>

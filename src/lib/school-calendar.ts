@@ -127,6 +127,34 @@ export function verifiedDayKind(
   return isoWeekday(day) >= 6 ? "weekend" : "instructional";
 }
 
+/** The school term or holiday around a day, or null when no checked calendar says (LE5.04). */
+export type SchoolPeriod =
+  | { kind: "term"; term: TermNumber; start: string; end: string }
+  | { kind: "holiday"; next: { term: TermNumber; start: string } | null };
+
+/**
+ * The term a day is in, or the holiday and the term after it, from checked calendars only. A
+ * public holiday or weekend inside a term is still that term. The next term is null, never a
+ * guess, when its year is not in the app or not checked.
+ */
+export function verifiedSchoolPeriod(
+  day: string,
+  calendars: readonly SchoolCalendarYear[] = SCHOOL_CALENDARS,
+): SchoolPeriod | null {
+  assertCalendarDay(day);
+  const checked = calendars.filter((c) => c.status === "approved");
+  const year = Number(day.slice(0, 4));
+  if (!checked.some((c) => c.year === year)) return null;
+  const terms = checked
+    .filter((c) => c.year === year || c.year === year + 1)
+    .flatMap((c) => c.terms)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const now = terms.find((t) => day >= t.start && day <= t.end);
+  if (now) return { kind: "term", term: now.number, start: now.start, end: now.end };
+  const next = terms.find((t) => t.start > day);
+  return { kind: "holiday", next: next ? { term: next.number, start: next.start } : null };
+}
+
 /** Everything the app needs to know about one day. */
 export function dayInfo(day: string): DayInfo {
   const kind = dayKind(day);
