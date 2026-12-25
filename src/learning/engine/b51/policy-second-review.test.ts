@@ -7,9 +7,11 @@ import { describe, expect, it } from "vitest";
 import { decisionWords } from "../parent-words";
 import type { Trace } from "../policy";
 import { drive } from "../replay";
-import type { EngineEvent, EngineRequest } from "../types";
+import type { EarlierState, EngineEvent, EngineRequest } from "../types";
+import { failedStrategies, journeyWalk } from "./delivery";
 import { B51_NOT_YET_NOTES } from "./review";
 import { ENGINE_RULES_V43_B51 } from "./rules";
+import { EXPLANATION_A, EXPLANATION_B } from "./strategies";
 
 const B51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
 type Ask = Extract<EngineRequest, { type: "ask" }>;
@@ -30,6 +32,8 @@ function run(
   says: (n: Now) => Says,
   opts: Parameters<typeof drive>[4] = {},
   gap: (n: { day: number; checks: number }) => number = () => 1,
+  /** What the store says about an earlier idea at each visit, if anything. */
+  earlier: (n: { day: number; checks: number }) => EarlierState | undefined = () => undefined,
 ) {
   let day = 0;
   let started = false;
@@ -42,7 +46,8 @@ function run(
     if (req.type === "visit") {
       if (started) day = Math.max(day + gap({ day, checks }), req.notBefore ?? 0);
       started = true;
-      return { type: "visit", day };
+      const e = earlier({ day, checks });
+      return { type: "visit", day, ...(e && { earlier: e }) };
     }
     if (req.type === "session") {
       if (req.kind === "lesson") lessons.push({ method: req.method, day });
@@ -281,5 +286,158 @@ describe("any made-up child (2 000 random ones): what must always hold", () => {
     }
     expect(bad).toEqual([]);
     expect(requests).toBeGreaterThan(200); // not empty: help is still asked for
+  });
+});
+
+/** Both explanations failed for this child, as the history reader would count this journey. */
+function lockedOut(r: ReturnType<typeof run>, opts: Parameters<typeof drive>[4] = {}) {
+  const w = journeyWalk("MIX", B51, opts, r.events, null);
+  const failed = failedStrategies("child", [
+    {
+      journeyId: "j",
+      skill: "S",
+      focus: "MIX",
+      episode: 1,
+      deliveries: w.lessons.map((l) => ({
+        ...l,
+        level: "participation" as const,
+        sessionId: null,
+      })),
+      failurePoints: [
+        ...w.decisions
+          .filter((d) => d.kind === "parent-suggested")
+          .map((d) => ({ kind: "request" as const, day: d.day, order: d.order })),
+        ...w.reviews
+          .filter((v) => v.outcome === "c" && !v.setAside)
+          .map((v) => ({ kind: "not-improving-review" as const, day: v.day, order: v.order })),
+      ],
+      confirmed: w.decisions
+        .filter((d) => d.kind === "independent-confirmed")
+        .map((d) => ({ day: d.day, order: d.order })),
+      learningDays: w.learningDays,
+    },
+  ]).map((f) => f.strategy);
+  return failed.includes(EXPLANATION_A) && failed.includes(EXPLANATION_B);
+}
+
+describe("N1, N2 (third review): a child who practises seldom still gets help, or teaching", () => {
+  const rhythms: [string, number[]][] = [
+    ["every day", [1]],
+    ["weekdays", [1, 1, 1, 1, 3]],
+    ["twice a week", [3, 4]],
+    ["every 3 days", [3]],
+    ["every 6 days", [6]],
+    ["once a week", [7]],
+  ];
+  for (const [name, gaps] of rhythms)
+    for (const windowUsed of [0, 13])
+      it(`always wrong, ${name}, ${windowUsed} days used: a request, on enough checked alone`, () => {
+        let i = 0;
+        const r = run(
+          () => "MIX",
+          { windowUsed },
+          () => gaps[i++ % gaps.length],
+        );
+        const req = request(r.trace);
+        // Six weeks can pass before the first review (v4.3's own limit). Then nothing counts as
+        // failed, so teaching is offered again, and that journey, with the days carried on, asks.
+        if (!req) {
+          expect(r.trace.decisions.at(-1)!.kind).toBe("insufficient-recent-evidence");
+          expect(lockedOut(r, { windowUsed })).toBe(false);
+          const used = journeyWalk("MIX", B51, { windowUsed }, r.events, null).learningDays;
+          const next = run(
+            () => "MIX",
+            { windowUsed: windowUsed + used },
+            () => gaps[i++ % gaps.length],
+          );
+          expect(request(next.trace)).toBeDefined();
+          return;
+        }
+        const last = r.lessons.at(-1)!.day;
+        expect(alone(r.trace).filter((a) => a.day > last).length).toBeGreaterThanOrEqual(6);
+      });
+  it("the checks after the review go well: that review no longer counts against the explanations", () => {
+    const own = (n: Now) => n.req.purpose === "check" || n.req.purpose === "later-check";
+    // Never manages with hints; alone, the first checks go well, then nothing goes well.
+    const r = run((n) => (own(n) && n.checks < 6 ? (n.checks % 2 ? true : null) : "MIX"), {});
+    const set = r.trace.reviews!.filter((v) => v.outcome === "c" && v.setAside);
+    expect(set.length).toBeGreaterThan(0);
+  });
+  it("control: away for months in the middle of those checks: no request on old answers alone", () => {
+    const r = run(
+      () => "MIX",
+      {},
+      ({ checks }) => (checks === 2 ? 60 : 1),
+    );
+    expect(request(r.trace)).toBeUndefined();
+    expect(lockedOut(r)).toBe(false);
+  });
+  it("2 000 random children, every 1 to 7 days: never without teaching AND without a request", () => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const bad: string[] = [];
+    let requests = 0;
+    for (let i = 0; i < 2000; i++) {
+      const [p, h, every] = [rnd() * 0.6, rnd(), 1 + Math.floor(rnd() * 7)];
+      const opts = { windowUsed: [0, 13, 25][i % 3] };
+      const r = run(
+        (n) => (rnd() < (n.req.purpose === "check" ? p : h) ? true : "MIX"),
+        opts,
+        () => (i % 2 ? every : 1 + Math.floor(rnd() * 7)),
+      );
+      if (request(r.trace)) requests++;
+      else if (lockedOut(r, opts)) bad.push(`${i}: every ${every}, ${opts.windowUsed} used`);
+    }
+    expect(bad).toEqual([]);
+    expect(requests).toBeGreaterThan(200);
+  });
+});
+
+describe("S1 (third review): an earlier idea that shows only while the last checks are asked", () => {
+  it("no request while it is open; after it, this skill is checked alone again", () => {
+    let openFrom = -1;
+    const r = run(
+      () => "MIX",
+      {},
+      () => 1,
+      ({ day, checks }) => {
+        if (checks > 0 && openFrom < 0) openFrom = day;
+        if (openFrom < 0) return undefined;
+        return day < openFrom + 10 ? "open" : day < openFrom + 12 ? "reassess" : "reassessed";
+      },
+    );
+    const req = request(r.trace);
+    expect(openFrom).toBeGreaterThan(0);
+    expect(req).toBeDefined();
+    expect(req!.day).toBeGreaterThanOrEqual(openFrom + 12);
+    expect(r.trace.decisions.map((d) => d.note)).toContain(B51_NOT_YET_NOTES.earlierFirst);
+  });
+  it("2 000 random children with an idea that shows part-way: never a request while it is open", () => {
+    let seed = 11;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const bad: number[] = [];
+    let requests = 0;
+    for (let i = 0; i < 2000; i++) {
+      const [p, from, long] = [rnd() * 0.6, Math.floor(rnd() * 40), 3 + Math.floor(rnd() * 20)];
+      const r = run(
+        () => (rnd() < p ? true : "MIX"),
+        { windowUsed: [0, 13, 25][i % 3] },
+        () => 1 + Math.floor(rnd() * 3),
+        ({ day }) =>
+          day < from
+            ? undefined
+            : day < from + long
+              ? "open"
+              : day < from + long + 3
+                ? "reassess"
+                : "reassessed",
+      );
+      const req = request(r.trace);
+      if (!req) continue;
+      requests++;
+      if (req.day >= from && req.day < from + long) bad.push(i);
+    }
+    expect(bad).toEqual([]);
+    expect(requests).toBeGreaterThan(200);
   });
 });

@@ -347,11 +347,25 @@ export async function journeyCards(
     }
   }
 
+  // A finished journey on an earlier idea that another journey now waits for (FD-0067 3a): the
+  // "go back a step" plan teaches it again, so its old finished card must not take that step's
+  // place (review S2). Only "v4.3-b51" journeys wait like this.
+  const finishedOnly = [...bucket].filter(
+    ([, b]) => b.finished.length && !b.open.length && !b.offers.length,
+  );
+  const goBackTo = new Set<string>();
+  if (finishedOnly.length) {
+    const { waitingForEarlier } = await import("./b51/earlier-first");
+    for (const teach of (await waitingForEarlier(db, learner.id, skills, now)).values())
+      for (const t of teach) goBackTo.add(t.id);
+  }
+
   const today = todayInSA(now);
   const cards: JourneyCard[] = [];
   for (const s of skills) {
     const b = bucket.get(s.id);
     if (!b) continue;
+    if (goBackTo.has(s.id) && finishedOnly.some(([id]) => id === s.id)) continue;
     const base = {
       skillId: s.id,
       skillCode: s.code,

@@ -119,6 +119,12 @@ export type B51Review = {
   /** How many answers the review had (its evidence: t.answers up to here). */
   answers: number;
   reasons: string[];
+  /**
+   * An outcome (c) that did not end in a request: the checks alone asked before it went well
+   * enough, or could not be finished. It is then no longer "not improving", so it never counts as
+   * a failure of the explanations given (b51/history.ts).
+   */
+  setAside?: true;
 };
 
 export function newTrace(): Trace {
@@ -432,15 +438,18 @@ export function* journey(
    *     (RULES.some answers and days, b51/earlier-first.ts): a check may also be a question on a
    *     related skill, which this engine cannot see and which does not count for this.
    * "request": they did not go well either, or there was nothing to wait for. null: at least
-   * `progress.lowShare` right (v4.3's measure), so nothing is asked on them. "capped": six weeks.
+   * `progress.lowShare` right (v4.3's measure), so nothing is asked on them. "capped": these
+   * checks were not finished within six weeks of their own start. The teaching's six weeks do not
+   * end them: a child who practises once or twice a week still gets an answer (review N1).
    */
-  const originalAgain = function* (startOf: () => number): Gen<{
+  const originalAgain = function* (): Gen<{
     go: "request" | "capped" | null;
     got: { a: EngineAnswer; i: number; day: number }[];
     held: number;
   }> {
     const got: { a: EngineAnswer; i: number; day: number }[] = [];
     const days = new Set<number>();
+    const began = day;
     let held = 0;
     if (earlierGap !== "open" && earlierGap !== "reassess") return { go: "request", got, held };
     for (;;) {
@@ -456,7 +465,7 @@ export function* journey(
       }
       if (!arrived) day = yield* visit("teaching");
       if ((earlierGap as EarlierState | null) === "open") continue;
-      if (day - (startOf() + held) > R.calendarCapDays) return { go: "capped", got, held };
+      if (day - (began + held) > R.calendarCapDays) return { go: "capped", got, held };
       if (!days.has(day)) learn++;
       days.add(day);
       t.phase = "checking";
@@ -873,23 +882,40 @@ export function* journey(
       best = -1;
       return true;
     };
-    /** B (FD-0067 3a): whether a request may go now; null: teaching goes on instead. */
+    /**
+     * B (FD-0067 3a): whether a request may go now; null: teaching goes on instead. The review
+     * (c) is already decided, so its checks run to their end: the days they take are no part of
+     * the six weeks of teaching. Six weeks of their own without finishing: "capped", no request.
+     */
     const beforeRequest = function* (): Gen<"request" | "capped" | null> {
-      const r = yield* originalAgain(() => startDay);
-      startDay += r.held;
-      for (const c of r.got) checks.push(c);
-      if (r.got.length) checkedOn = day;
-      if (r.go !== "request") {
-        if (r.go === null) backToPractice();
-        return r.go;
-      }
+      const reviewed = t.reviews!.at(-1)!;
+      const began = day;
+      const go = yield* checkedAlone();
+      startDay += day - began;
+      if (go !== "request") reviewed.setAside = true;
+      if (go === null) backToPractice();
+      return go;
+    };
+    const checkedAlone = function* (): Gen<"request" | "capped" | null> {
       // Review E2: a child who cannot yet manage even with hints is never asked anything alone,
       // so nothing would be known about this skill without help. It is asked first: the same
       // `progress.recent` checks alone since the latest explanation as every other review needs.
-      const first = checks.length;
-      while (checks.length - lessonMark < R.progress.recent) {
+      const from = checks.length;
+      let began = day;
+      for (;;) {
+        // The earlier idea first; it can also show while these checks are asked (review S1).
+        if (earlierGap === "open" || earlierGap === "reassess") {
+          const before = day;
+          const r = yield* originalAgain();
+          began += day - before;
+          for (const c of r.got) checks.push(c);
+          if (r.got.length) checkedOn = day;
+          if (r.go !== "request") return r.go;
+        }
+        if (checks.length - lessonMark >= R.progress.recent) break;
         day = yield* nextDay();
-        if (day - startDay > R.calendarCapDays) return "capped";
+        if (day - began > R.calendarCapDays) return "capped";
+        if ((earlierGap as EarlierState | null) === "open") continue;
         learn++;
         checkDays++;
         checkedOn = day;
@@ -902,9 +928,8 @@ export function* journey(
             day,
           });
       }
-      if (checks.length === first || oneShare(latest()) < R.progress.lowShare) return "request";
+      if (checks.length === from || oneShare(latest()) < R.progress.lowShare) return "request";
       log("checked alone before a request: at least half right, so teaching goes on");
-      backToPractice();
       return null;
     };
     /** The checks alone went well enough: practice goes on with the lightest help. */
@@ -1145,8 +1170,12 @@ export function* journey(
     }
     // Review E3: away until after the six weeks: the latest answers are not recent, so nothing is
     // decided from them (never a request because a child was away).
+    // A child who practises once a week was not away: the gap must also be longer than this
+    // child's own usual ones (review N1).
+    const checkGaps = checks.slice(1).map((c, i) => c.day - checks[i].day);
+    const sinceLast = checks.length > 0 ? day - checks[checks.length - 1].day : 0;
     const away =
-      checks.length > 0 && day - checks[checks.length - 1].day >= R.retention.withoutPracticeDays;
+      sinceLast >= R.retention.withoutPracticeDays && sinceLast > Math.max(0, ...checkGaps);
     if (capped && windowReview && !away) {
       // B: teaching went on past the window end and reached the six-week limit. A chosen
       // explanation without its own fair try: we don't know yet. Improving: said so. But a chain
@@ -1584,11 +1613,11 @@ export function* journey(
               }
               // FD-0067 3a: the memory checks just taken are this skill checked alone, unless the
               // earlier idea is still open: it comes first, then this skill is checked again.
-              const from = day;
               const go =
                 r.outcome === "c" && earlierGap === "open"
-                  ? (yield* originalAgain(() => from)).go
+                  ? (yield* originalAgain()).go
                   : "request";
+              if (go !== "request") r.setAside = true;
               if (r.outcome === "c" && go === "request")
                 refer(
                   `after revision and support, ${calledForgetting() ? "not remembered" : "not shown alone"} at a later check: ${

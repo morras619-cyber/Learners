@@ -155,7 +155,8 @@ export function journeyWalk(
     lessons,
     offered: pending ? { strategy: pending, day } : null,
     decisions,
-    reviews,
+    // Read at the end: a review can be set aside by what the child did after it.
+    reviews: reviews.map((r, i) => ({ ...trace.reviews![i], order: r.order })),
     learningDays: visitDays.size,
     unreplayed,
   };

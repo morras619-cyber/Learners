@@ -96,3 +96,31 @@ day 12, and "never a check alone" before a request (the latter was marked "for r
 The v4.3, v4.4 and v4.5 standards did not change.
 
 **Not accepted until these corrections are independently verified.**
+
+## Third reviews (6f0fa8c, 25 December 2026)
+
+| Review      | Verdict on 6f0fa8c                                                            |
+| ----------- | ----------------------------------------------------------------------------- |
+| Technical   | ACCEPT WITH FIXES (two to fix before acceptance, one test, two small)         |
+| Educational | **REJECT**, one blocking finding, brought in by the second round's correction |
+
+Both reviews confirmed the second round's corrections, apart from the points below. Each was
+reproduced with a failing test first (11 of the new policy tests fail on 6f0fa8c).
+
+- **N1 (blocking).** A child who gets everything wrong and practises once or twice a week got no
+  request, and both explanations then counted as failed, so nothing was left. The checks alone that
+  follow a review (c) now run to their end instead of stopping at the teaching's six weeks (they
+  have six weeks of their own), and "away" means longer than the child's own usual gap.
+- **N2.** When those checks go well, or are never finished, the review is set aside and no longer
+  counts against the explanations.
+- **S1.** An earlier idea that shows only while those checks are asked is now taught and checked
+  first; no request goes out while it is open.
+- **S2.** An old finished card no longer hides the "go back a step" that a waiting journey needs.
+- **S3.** The recorded journeys use the rules the app stores (the pack's own), cover the missing
+  kinds (18 journeys) and check what the Brain asks next part-way.
+- **S4, N3.** Open questions 359 and 358. **N4** joins question 354.
+- **S5.** A third older assertion changed in the second round: in `b51/earlier-first.test.ts`,
+  "the original goes well" now also answers the later memory checks correctly, because failed memory
+  checks can lead to a request of their own.
+
+**Not accepted until these corrections are independently verified.**

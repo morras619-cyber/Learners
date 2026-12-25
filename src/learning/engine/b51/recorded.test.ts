@@ -9,20 +9,26 @@ import type { JourneyOptions } from "../policy";
 import { replay } from "../replay";
 import type { EngineEvent } from "../types";
 import recorded from "./__fixtures__/recorded-v43-b51.json";
-import { ENGINE_RULES_V43_B51 } from "./rules";
+import { grade6Fractions } from "@/learning/packs/grade6-fractions";
+
+/** The rules the app stores with a journey: the pack's own. */
+const RULES = grade6Fractions.b51Rules!;
 
 describe("recorded v4.3-b51 journeys replay to the same conclusions", () => {
-  it("the record belongs to these rules", () =>
-    expect(recorded.rules).toBe(ENGINE_RULES_V43_B51.version));
+  it("the record was made with exactly these rules", () =>
+    expect(JSON.parse(JSON.stringify(RULES))).toEqual(recorded.rules));
+  const plain = (x: unknown) => JSON.parse(JSON.stringify(x));
   for (const j of recorded.journeys)
     it(j.name, () => {
-      const r = replay(
-        "MIX",
-        ENGINE_RULES_V43_B51,
-        j.events as EngineEvent[],
-        j.opts as JourneyOptions,
-      );
-      expect(JSON.parse(JSON.stringify(r.trace.decisions))).toEqual(j.decisions);
-      expect(JSON.parse(JSON.stringify(r.outcome))).toEqual(j.outcome);
+      const events = j.events as EngineEvent[];
+      const r = replay(j.code, RULES, events, j.opts as JourneyOptions);
+      expect(plain(r.trace.decisions)).toEqual(j.decisions);
+      expect(plain(r.trace.reviews ?? [])).toEqual(j.reviews);
+      expect(plain(r.outcome)).toEqual(j.outcome);
+      for (const p of j.partWay) {
+        const at = replay(j.code, RULES, events.slice(0, p.events), j.opts as JourneyOptions);
+        expect(plain(at.next)).toEqual(p.next);
+        expect(at.trace.decisions.length).toBe(p.decisions);
+      }
     });
 });

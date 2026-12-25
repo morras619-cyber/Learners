@@ -277,9 +277,10 @@ export async function targetHistory(
         .filter((x) => x.kind === "parent-suggested")
         .map((x) => ({ kind: "request" as const, day: x.day, order: rawAt(x.order) })),
       // The engine's own checkpoint review: (c) is "not improving on sufficient evidence, nothing
-      // appropriate left" (its request is the decision above, at the same point).
+      // appropriate left" (its request is the decision above). Set aside: the checks alone asked
+      // after it did not lead to a request, so it is not a failure (review N1, N2).
       ...walk.reviews
-        .filter((r) => r.outcome === "c")
+        .filter((r) => r.outcome === "c" && !r.setAside)
         .map((r) => ({ kind: "not-improving-review" as const, day: r.day, order: rawAt(r.order) })),
       // A review recorded "not improving" on sufficient evidence (never outcome b).
       ...reviews

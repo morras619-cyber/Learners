@@ -245,5 +245,5 @@ export function b51NotYetWords(note: string, language: UpdateLanguage = "en"): N
 /** A memory check not passed, and why is not known (B51_WHY_UNKNOWN). DRAFT, as above. */
 export const whyUnknownWords = (n: string, check: string, language: UpdateLanguage = "en") =>
   language === "af"
-    ? `By die ${check} kon ${n} dit na 'n ruskans nog nie sonder hulp doen nie. Ons weet nog nie hoekom nie. Ons leer dit weer en kyk dan weer.`
+    ? `By die ${check} kon ${n} dit ná 'n ruskans nog nie sonder hulp doen nie. Ons weet nog nie hoekom nie. Ons leer dit weer en kyk dan weer.`
     : `At the ${check}, ${n} couldn't yet do this without help after a break. We don't know yet why. We will teach it again, then check again.`;

@@ -943,11 +943,15 @@ Corrections after the second reviews (25 December 2026; same status):
 - **A request rests on work alone.** Before any request, the skill was asked alone at least
   `progress.recent` (6) times since the latest explanation. A child who has only worked with help is
   asked alone first; if at least half (`progress.lowShare`) is right, teaching goes on.
+- **Those last questions are always finished** (third review). They take no part of the teaching's
+  six weeks and have six weeks of their own, so a child who practises once or twice a week still
+  gets an answer. When they go well, or are never finished, the review no longer counts as a failure
+  of the explanations. An earlier idea that shows meanwhile is taught and checked first.
 - **What worked is what is kept.** When "can do it alone" follows an explanation given later in the
   journey, that explanation is the one that worked, here and in the next episode.
 - **Being away is never a reason.** When the six weeks end because the child was away
-  (`retention.withoutPracticeDays`, 7, or more since the last answer alone): "not enough recent
-  practice", no request.
+  (`retention.withoutPracticeDays`, 7, or more since the last answer alone, and longer than any
+  usual gap of this child's): "not enough recent practice", no request.
 - **One answer is not a mix-up that is back.** `laterCheck.clearMixUp` (2) answers are. With one, or
   with signs of another mix-up: "we don't know yet why" (question 358).
 - **About half right is said as that,** never as "still improving".
