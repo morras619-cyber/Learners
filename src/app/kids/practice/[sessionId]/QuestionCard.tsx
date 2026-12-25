@@ -25,6 +25,7 @@ import {
   StatusRow,
 } from "@/components/kids/ui";
 import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
+import { hintOnOpening, keepHintNote, tabStore } from "@/components/kids/hint-note";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 
 type Props = {
@@ -48,6 +49,8 @@ type Props = {
   grade: number;
   /** Stage 49a: help still open on this question (after a reload). */
   help?: HelpView | null;
+  /** The server made this round a moment ago (its first question was never seen before). */
+  justStarted?: boolean;
 };
 
 /** The question on screen: the round's own, or a twin during help. */
@@ -107,7 +110,7 @@ export function NumberPad({
 }
 
 export function QuestionCard(props: Props) {
-  const { sessionId, index, total, buddy, startWithTutor } = props;
+  const { sessionId, index, total, buddy, startWithTutor, justStarted = false } = props;
   const m = messagesFor(props.language);
   const t = m.kids;
   const look = useQuestionLook();
@@ -128,7 +131,15 @@ export function QuestionCard(props: Props) {
   const { type, prompt, choices, visual, level } = q;
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
-  const hintUsed = useRef(false);
+  // Unknown counts as "with a hint", until the note in this tab says what happened.
+  const hintUsed = useRef(true);
+  useEffect(() => {
+    hintUsed.current = hintOnOpening(tabStore(), sessionId, index, justStarted);
+  }, [sessionId, index, justStarted]);
+  /** This question is over: the child has not seen the next one yet. */
+  const nextIsNew = () => {
+    if (index + 1 < total) keepHintNote(tabStore(), sessionId, index + 1, false);
+  };
   const [loadingLesson, startLoadingLesson] = useTransition();
   const router = useRouter();
   const [typed, setTyped] = useState("");
@@ -199,6 +210,7 @@ export function QuestionCard(props: Props) {
       return;
     }
     setHelp(null);
+    nextIsNew();
     setDone({ outcome: r.outcome, explained: r.explained, finished: r.finished });
     if (r.outcome === "got_it" || r.outcome === "twin_right") playRight();
     else if (r.outcome !== "shown") playTryAgain();
@@ -225,6 +237,7 @@ export function QuestionCard(props: Props) {
         playTryAgain();
         openHelp(r.help);
       } else if (r.ok) {
+        nextIsNew();
         setFeedback(r);
         if (r.levelUp) playLevelUp();
         else if (r.correct) playRight();
@@ -413,6 +426,7 @@ export function QuestionCard(props: Props) {
             aria-expanded={hintOpen}
             onClick={() => {
               hintUsed.current = true;
+              keepHintNote(tabStore(), sessionId, index, true);
               setHintOpen((o) => !o);
             }}
             className="flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"

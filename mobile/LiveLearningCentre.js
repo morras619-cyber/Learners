@@ -67,8 +67,9 @@ export default function LiveLearningCentre({
     diagnosticError?.token === token &&
     diagnosticError?.retry === retry;
 
-  const openSession = (id, code = subject) => {
-    setSession({ id, subjectCode: code });
+  // `fresh`: the server says it has just made this round; otherwise it is carried on.
+  const openSession = (id, code = subject, fresh = false) => {
+    setSession({ id, subjectCode: code, fresh: fresh === true });
     onPracticeChange?.(true);
   };
   const [starting, setStarting] = useState(false);
@@ -169,7 +170,7 @@ export default function LiveLearningCentre({
       const round = await api.startPractice(token, topic);
       if (round.version !== 1 || typeof round.sessionId !== "string")
         throw Error("invalid_response");
-      openSession(round.sessionId);
+      openSession(round.sessionId, subject, round.resumed === false);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
       else setStartError(true);
@@ -193,7 +194,7 @@ export default function LiveLearningCentre({
           : api.startMastery(token, topic));
       if (round.version !== 1 || typeof round.sessionId !== "string")
         throw Error("invalid_response");
-      openSession(round.sessionId);
+      openSession(round.sessionId, subject, round.resumed === false);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
       else if (e.message === "not_available") R((n) => n + 1);
@@ -293,6 +294,7 @@ export default function LiveLearningCentre({
         api={api}
         token={token}
         sessionId={sessionId}
+        fresh={session.fresh}
         entrySubject={session.subjectCode}
         lang={lang}
         buddy={buddy}

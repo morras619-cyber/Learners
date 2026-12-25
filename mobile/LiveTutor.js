@@ -79,7 +79,12 @@ export default function LiveTutor({
         } else if (n.kind === "topic") {
           const r = await api.startPractice(token, n.topicId);
           if (r?.version !== 1 || typeof r.sessionId !== "string") throw Error("invalid_response");
-          setOpen({ kind: "round", sessionId: r.sessionId, subjectCode: n.subjectCode });
+          setOpen({
+            kind: "round",
+            sessionId: r.sessionId,
+            fresh: r.resumed === false,
+            subjectCode: n.subjectCode,
+          });
         } else if (onOpenPractice) onOpenPractice();
         else onClose();
       } catch (e) {
@@ -184,6 +189,7 @@ export default function LiveTutor({
         api={api}
         token={token}
         sessionId={open.sessionId}
+        fresh={open.fresh}
         entrySubject={open.subjectCode}
         lang={lang}
         buddy={buddy}

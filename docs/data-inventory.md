@@ -92,13 +92,19 @@ key there.
   child signs in with a PIN without linking the phone again. How long: until the parent
   removes the phone or the account is deleted; the app deletes it the next time the server refuses it.
   It has no end date of its own (the website's cookie has 180 days).
-- `learners.practice.hints.v1`: for each unfinished practice its random ID and the number of the
-  question the child took a hint on, never the question or an answer. Why: after closing the app the
-  answer is still counted as "with a hint". How long: a practice's part goes when it is finished; the
-  whole entry goes when the child signs out or the phone is unlinked. When a child's session simply
-  ends (2 hours) it stays until then, so an unfinished question is still counted honestly.
+- `learners.practice.hints.v1`: for each unfinished practice (at most 20) its random ID, the number of
+  the question the child is at, and whether its hint was opened (yes or no), never the question or an
+  answer. Why: after closing the app the answer is still counted for what it was. How long: a
+  practice's part goes when it is finished; the whole entry goes when the child signs out or the phone
+  is unlinked. When a child's session simply ends (2 hours) it stays until then. Without a note the
+  app does not know, and that one answer counts as "with a hint"; the child is told nothing.
 
 The child's session token is kept in memory only.
+
+The website keeps the same kind of note in the browser tab (`wraggies.hint.v1`, session storage): the
+random ID of the practice on screen, the question's number, and whether its hint was opened. Why: a
+refresh must not turn an answer with a hint into one without. How long: the next question replaces it,
+and it goes when the tab is closed.
 
 ## Phone notifications (Stage 47)
 

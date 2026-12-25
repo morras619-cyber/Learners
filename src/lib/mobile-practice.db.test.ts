@@ -306,6 +306,24 @@ describe("phone practice: the website's engine, no answers before answering", ()
     expect(a.hintShown).toBe(!!v.current.tap.hint);
   });
 
+  it("an answer that does not say whether the hint was opened counts as supported", async () => {
+    const { token } = await phoneChild(6);
+    const id = await start(token, nstTopicId);
+    const kept: boolean[] = [];
+    const hints: boolean[] = [];
+    for (const [index, told] of [{}, { hintShown: false }].entries()) {
+      hints.push(!!(await view(token, id)).current.tap?.hint);
+      const right = await scriptedAnswer(db, id, index, true);
+      expect((await answer(token, id, { index, answer: right, ...told })).status).toBe(200);
+      const a = await db.attempt.findFirstOrThrow({
+        where: { practiceSessionId: id, questionIndex: index },
+      });
+      kept.push(a.hintShown);
+    }
+    expect(hints[0]).toBe(true);
+    expect(kept).toEqual([true, false]);
+  });
+
   it("refuses bad input, unknown sessions, and activities not offered yet", async () => {
     const { token } = await phoneChild(4);
     expect((await startRoute(post(token, { topicId: "nope" }))).status).toBe(400);

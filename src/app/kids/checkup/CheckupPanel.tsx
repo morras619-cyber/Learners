@@ -164,6 +164,7 @@ export async function CheckupPanel({
                   className="absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full bg-[#ece6d8]"
                   aria-hidden
                 />
+                {/* At the daily limit nothing more is offered here, as on the phone (question 435). */}
                 {p.steps.map((s) => {
                   const Icon = STEP_ICON[s.kind];
                   const label = stepLabel(s.kind, s.status, p.explanation);
@@ -181,7 +182,7 @@ export async function CheckupPanel({
                   );
                   return (
                     <li key={s.kind} className="relative">
-                      {s.status === "next" ? (
+                      {s.status === "next" && !d.checkups.dailyLimit ? (
                         <form action={startStepAction.bind(null, topicId, p.skillId, s.kind)}>
                           <button
                             type="submit"

@@ -1,8 +1,10 @@
 /**
- * Which question of an unfinished practice the child took a hint on, so an answer after closing the
- * app is still told to the server as "with a hint". One entry in the phone's own secure storage,
- * for all sessions together, because that storage cannot list its entries: a practice's part goes
- * when it is finished, and the whole entry when a child signs out or the phone is unlinked.
+ * The question a child is at in an unfinished practice, and whether its hint was opened, so an
+ * answer after closing the app is told to the server as it was. No note means "unknown", never "no
+ * hint": the note goes at sign-out, may be unreadable, or was one too many. One entry in the
+ * phone's own secure storage, for all sessions together, because that storage cannot list its
+ * entries: a practice's part goes when it is finished, and the whole entry when a child signs out
+ * or the phone is unlinked.
  * The caller supplies Expo SecureStore, never AsyncStorage.
  */
 const KEY = "learners.practice.hints.v1";
@@ -20,11 +22,17 @@ const read = (raw) => {
 };
 function createHintStorage(store) {
   const options = { keychainAccessible: store.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
-  /** [[session, question], ...], oldest first. Anything unreadable counts as nothing. */
+  /** [[session, question, hint opened: 1 or 0], ...], oldest first. Unreadable = no note. */
   const all = async () => {
     const v = read(await store.getItemAsync(KEY, options));
     return Array.isArray(v)
-      ? v.filter((x) => Array.isArray(x) && typeof x[0] === "string" && indexOk(x[1]))
+      ? v.filter(
+          (x) =>
+            Array.isArray(x) &&
+            typeof x[0] === "string" &&
+            indexOk(x[1]) &&
+            (x[2] === 0 || x[2] === 1),
+        )
       : [];
   };
   const write = (rows) =>
@@ -32,15 +40,22 @@ function createHintStorage(store) {
       ? store.setItemAsync(KEY, JSON.stringify(rows.slice(-MOST)), options)
       : store.deleteItemAsync(KEY, options);
   return {
-    /** The questions of this practice known to have had a hint. */
+    /** The note of this practice, { index, hint }, or null: nothing known. */
     async load(sessionId) {
-      const mine = (await all()).filter((x) => x[0] === sessionId).map((x) => x[1]);
-      const old = read(await store.getItemAsync(oldKey(sessionId), options));
-      return [...mine, ...(Array.isArray(old) ? old.filter(indexOk) : [])];
+      try {
+        const mine = (await all()).find((x) => x[0] === sessionId);
+        if (mine) return { index: mine[1], hint: mine[2] === 1 };
+        const old = read(await store.getItemAsync(oldKey(sessionId), options));
+        const last = Array.isArray(old) ? old.filter(indexOk).at(-1) : undefined;
+        return last === undefined ? null : { index: last, hint: true };
+      } catch {
+        return null;
+      }
     },
     /** Only the question the child is at matters: the ones before it are answered. */
-    async save(sessionId, index) {
-      await write([...(await all()).filter((x) => x[0] !== sessionId), [sessionId, index]]);
+    async save(sessionId, index, hint) {
+      const others = (await all()).filter((x) => x[0] !== sessionId);
+      await write([...others, [sessionId, index, hint ? 1 : 0]]);
       await store.deleteItemAsync(oldKey(sessionId), options);
     },
     async finish(sessionId) {

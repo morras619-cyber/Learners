@@ -25,18 +25,20 @@ function fixture() {
   };
 }
 
+const note = (index, hint) => ({ index, hint });
+
 test("one entry for all practices; a finished one's part goes, then the entry itself", async () => {
   const { values, hints } = fixture();
-  await hints.save("a", 2);
-  await hints.save("a", 5);
-  await hints.save("b", 0);
-  assert.deepEqual([await hints.load("a"), await hints.load("b")], [[5], [0]]);
+  await hints.save("a", 2, true);
+  await hints.save("a", 5, true);
+  await hints.save("b", 0, false);
+  assert.deepEqual([await hints.load("a"), await hints.load("b")], [note(5, true), note(0, false)]);
   assert.deepEqual([...values.keys()], [KEY]);
   await hints.finish("a");
-  assert.deepEqual([await hints.load("a"), await hints.load("b")], [[], [0]]);
+  assert.deepEqual([await hints.load("a"), await hints.load("b")], [null, note(0, false)]);
   await hints.finish("b");
   assert.equal(values.size, 0);
-  await hints.save("c", 1);
+  await hints.save("c", 1, true);
   await hints.clear();
   assert.equal(values.size, 0);
 });
@@ -44,23 +46,32 @@ test("one entry for all practices; a finished one's part goes, then the entry it
 test("the older entry of a practice is still read, and removed", async () => {
   const { values, hints } = fixture();
   values.set(OLD + "a", "[1,3]");
-  assert.deepEqual(await hints.load("a"), [1, 3]);
-  await hints.save("a", 3);
-  assert.deepEqual([[...values.keys()], await hints.load("a")], [[KEY], [3]]);
+  assert.deepEqual(await hints.load("a"), note(3, true));
+  await hints.save("a", 3, true);
+  assert.deepEqual([[...values.keys()], await hints.load("a")], [[KEY], note(3, true)]);
   values.set(OLD + "b", "[0]");
   await hints.finish("b");
   assert.deepEqual([...values.keys()], [KEY]);
 });
 
-test("something unreadable counts as nothing, and the entry never grows without end", async () => {
+test("unreadable is no note, not 'no hint', and the entry never grows without end", async () => {
   const { values, hints } = fixture();
-  for (const bad of ["{bad", "7", '[["a",-1],["a"],null]']) {
+  for (const bad of ["{bad", "7", '[["a",-1,0],["a"],null]', '[["a",0]]', '[["a",0,false]]']) {
     values.set(KEY, bad);
-    assert.deepEqual(await hints.load("a"), []);
+    assert.equal(await hints.load("a"), null);
   }
-  for (let i = 0; i < 40; i++) await hints.save(`00000000-0000-4000-8000-0000000000${i + 10}`, i);
+  const broken = createHintStorage({
+    getItemAsync: async () => {
+      throw Error("keystore");
+    },
+  });
+  assert.equal(await broken.load("a"), null);
+  const id = (i) => `00000000-0000-4000-8000-0000000000${i + 10}`;
+  for (let i = 0; i < 40; i++) await hints.save(id(i), i, i % 2 === 1);
   assert.ok(values.get(KEY).length < 2048, String(values.get(KEY).length));
-  assert.deepEqual(await hints.load("00000000-0000-4000-8000-000000000049"), [39]);
+  assert.deepEqual(await hints.load(id(39)), note(39, true));
+  // The 21st open practice pushes the oldest out: unknown, not "no hint".
+  assert.deepEqual([await hints.load(id(20)), await hints.load(id(19))], [note(20, false), null]);
 });
 
 const question = {
@@ -128,6 +139,121 @@ test("a real round: the hint is kept while it is open, told with the answer, and
   await app.close();
 });
 
+/** A practice of `total` questions on a pretend server that remembers what it was told. */
+function serverRound(sessionId, total = 3) {
+  const sent = [];
+  const api = {
+    practice: async () => {
+      const index = sent.length;
+      return index < total
+        ? view({ sessionId, index, total })
+        : view({ sessionId, index, total, completed: true, current: null });
+    },
+    answerPractice: async (_t, _s, body) => {
+      sent.push(body);
+      const finished = sent.length === total;
+      return { version: 1, correct: true, finished, correctAnswer: "4", workedStep: "" };
+    },
+  };
+  const open = (fresh) =>
+    render(
+      React.createElement(LivePractice, {
+        api,
+        token: "child",
+        sessionId,
+        fresh,
+        lang: 0,
+        buddy: buddies.lion,
+        onClose() {},
+        onExpired() {},
+      }),
+    );
+  return { sent, open, told: () => sent.map((b) => b.hintShown) };
+}
+const answer = async (app) => {
+  await app.tap("4");
+  await app.tap("Check answer");
+};
+const next = (app) => app.tap("Continue");
+
+test("a fresh round: every question starts as 'no hint', and stays so after closing the app", async () => {
+  stored.clear();
+  const r = serverRound("p1");
+  let app = await r.open(true);
+  assert.equal(stored.get(KEY), '[["p1",0,0]]');
+  await answer(app);
+  await next(app);
+  assert.equal(stored.get(KEY), '[["p1",1,0]]');
+  await app.close();
+  // Carried on: the note says the hint of question 2 was not opened.
+  app = await r.open(false);
+  await answer(app);
+  await next(app);
+  await app.tap("Hint");
+  await answer(app);
+  assert.deepEqual(r.told(), [false, false, true]);
+  assert.deepEqual(hintKeys(), []);
+  await app.close();
+});
+
+/** What can happen to the notes between opening the hint and carrying on. */
+const LOST = {
+  "the child signed out in between": () => stored.clear(),
+  "another child signed out on the shared phone, after a round of their own": async () => {
+    const theirs = await serverRound("p2").open(true);
+    assert.equal(JSON.parse(stored.get(KEY)).length, 2);
+    await theirs.close();
+    await createHintStorage({
+      getItemAsync: async (k) => stored.get(k) ?? null,
+      setItemAsync: async (k, v) => void stored.set(k, v),
+      deleteItemAsync: async (k) => void stored.delete(k),
+    }).clear();
+  },
+  "the storage became unreadable": () => stored.set(KEY, "{bad"),
+  "twenty other practices were opened": async () => {
+    for (let i = 0; i < 20; i++) await (await serverRound("other-" + i).open(true)).close();
+  },
+};
+for (const [what, lose] of Object.entries(LOST))
+  test(`no note is unknown, never "no hint": ${what}`, async () => {
+    stored.clear();
+    const r = serverRound("p1");
+    let app = await r.open(true);
+    await app.tap("Hint");
+    await app.close();
+    await lose();
+    // Carried on. The child sees an ordinary question; only the server is told.
+    app = await r.open(false);
+    assert.ok(!app.text().includes("Count on."));
+    assert.ok(app.buttons().some((b) => app.nameOf(b) === "Hint"));
+    await answer(app);
+    await next(app);
+    // From here on it is known again.
+    await answer(app);
+    await next(app);
+    await app.tap("Hint");
+    await answer(app);
+    assert.deepEqual(r.told(), [true, false, true]);
+    await app.close();
+  });
+
+test("only 'resumed: false' makes a round fresh, on every screen that opens one", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  for (const [file, starts] of [
+    ["LiveLearningCentre.js", 2],
+    ["LiveTutor.js", 1],
+    ["LiveCentres.js", 1],
+    ["Welcome.js", 2],
+  ]) {
+    const s = read(file);
+    assert.equal(s.match(/\.resumed === false/g)?.length, starts, file);
+    assert.match(s, /<LivePractice[^>]*\sfresh=\{(open|session)\.fresh\}/, file);
+  }
+  assert.match(read("LivePractice.js"), /fresh = false,/);
+});
+
 test("a child who signs out, and a phone that is unlinked, leave no hint behind", async () => {
   stored.clear();
   const child = { id: "c1", nickname: "Neo", gradeNumber: 6, avatarKey: "lion", language: "en" };
@@ -161,7 +287,7 @@ test("a child who signs out, and a phone that is unlinked, leave no hint behind"
     await app.type("PIN", "1234");
     await app.tap("Sign in");
     await app.layout();
-    stored.set(KEY, '[["p1",0]]');
+    stored.set(KEY, '[["p1",0,1]]');
   };
   await signIn();
   await app.tap("Sign out");

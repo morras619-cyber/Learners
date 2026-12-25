@@ -105,7 +105,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
   - `build_word`: the keys of the tapped tiles (`tap.options`), in order, separated by commas;
   - `spell`: the word typed on the letter keyboard (`wordLanguage` says which letters).
     An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
-- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). `timeTakenMs` is stored for the parent's minutes.
+- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). **Left out counts as `true`**: send `false` only when the phone knows the hint was not opened (it noted that when the question opened; a round is new only when its start answered `resumed: false`). `timeTakenMs` is stored for the parent's minutes.
 
 **Answer result** (`POST answer`): `{version, replayed, correct, correctAnswer, workedStep, tutor, finished, levelUp, xp?, help}`.
 
