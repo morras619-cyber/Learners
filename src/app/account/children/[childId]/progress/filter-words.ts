@@ -15,7 +15,7 @@ const EN = {
     string
   >,
   /** The groups are about now, whatever period is chosen. */
-  now: "Only topics practised in this period are shown. The labels say where your child is now, from all the work so far.",
+  now: "Only topics practised in this period. The labels are about now, from all the work so far.",
   nothing: (n: string) => `No practice answers of ${n} to show for this period. A break is fine.`,
   improvedNone: "Nothing to report for this choice. That does not mean nothing was learnt.",
   taughtNone: "No lessons to report for this choice.",
@@ -30,7 +30,7 @@ const AF: FilterWords = {
   allSubjects: "Alle vakke",
   period: "Tydperk",
   periods: { all: "Alles tot dusver", month: "Hierdie maand", week: "Hierdie week" },
-  now: "Net onderwerpe wat in hierdie tydperk geoefen is, word gewys. Die etikette sê waar u kind nou is, uit al die werk tot dusver.",
+  now: "Net onderwerpe wat in hierdie tydperk geoefen is. Die etikette is oor nou, uit al die werk tot dusver.",
   nothing: (n) =>
     `Geen oefenantwoorde van ${n} om vir hierdie tydperk te wys nie. 'n Blaaskans is reg.`,
   improvedNone: "Niks om vir hierdie keuse te vertel nie. Dit beteken nie dat niks geleer is nie.",

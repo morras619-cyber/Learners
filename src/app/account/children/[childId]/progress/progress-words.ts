@@ -111,7 +111,7 @@ const EN = {
       `${s(count, "written answer", "written answers")} from ${n} can only be checked by you.`,
     checkLink: "Check the answers",
     together: (n: string, x: string) =>
-      `If you like, ask ${n} to show you one example of this and talk about it: ${x}. A few minutes is enough. You do not have to.`,
+      `If you like, ask ${n} to show you one example of this and talk about it: ${x}. A few minutes is enough.`,
     chat: (n: string) => `If you like, ask ${n} to tell you about something new they learnt.`,
     nothing: "You do not need to do anything now.",
   },
@@ -228,7 +228,7 @@ const AF: ProgressWords = {
       `Net u kan ${s(count, "geskrewe antwoord", "geskrewe antwoorde")} van ${n} nagaan.`,
     checkLink: "Gaan die antwoorde na",
     together: (n, x) =>
-      `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}. 'n Paar minute is genoeg. U hoef nie.`,
+      `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}. 'n Paar minute is genoeg.`,
     chat: (n) => `As u wil, vra ${n} om u te vertel van iets nuuts wat hulle geleer het.`,
     nothing: "U hoef nou niks te doen nie.",
   },

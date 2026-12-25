@@ -23,11 +23,11 @@ import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { nextText, progressWords, youText } from "./progress-words";
 
-const SIGN: Record<Group, string> = { alone: "✓", learning: "↗", needs: "✎", unknown: "?" };
-const TILE: Record<Group, string> = {
+export const SIGN: Record<Group, string> = { alone: "✓", learning: "↗", needs: "✎", unknown: "?" };
+export const TILE: Record<Group, string> = {
   alone: "bg-green-700 text-white",
   learning: "bg-sky-700 text-white",
-  needs: "bg-amber-600 text-white",
+  needs: "bg-amber-600 text-zinc-950",
   unknown: "border-2 border-dashed border-zinc-500 bg-white text-zinc-900",
 };
 
@@ -38,10 +38,13 @@ const shortDay = (day: string, language: ParentLanguage) =>
 export const withLang = (href: string, language: ParentLanguage) =>
   language === "en" ? href : `${href}${href.includes("?") ? "&" : "?"}lang=${language}`;
 
+/** One box of the dashboard. */
+export const card = "flex flex-col gap-3 rounded-xl border border-zinc-300 bg-white p-4";
+
 export const linkButton =
   "flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 py-2 text-center text-lg font-semibold";
 
-function Sign({ group }: { group: Group }) {
+export function Sign({ group }: { group: Group }) {
   return (
     <span
       aria-hidden="true"
@@ -173,19 +176,22 @@ function Message({
   title,
   children,
   idPrefix = "",
+  urgent = false,
 }: {
   id: string;
   title: string;
   children: ReactNode;
   /** Where one page has the message more than once (one for each child). */
   idPrefix?: string;
+  /** A real request to the parent: it stands out. */
+  urgent?: boolean;
 }) {
   const headingId = `${idPrefix}msg-${id}`;
   return (
     <section
       aria-labelledby={headingId}
       data-testid={`msg-${id}`}
-      className="rounded-lg border-2 border-zinc-300 p-3"
+      className={`rounded-xl border p-4 ${urgent ? "border-amber-600 bg-amber-50" : "border-zinc-300 bg-white"}`}
     >
       <h3 id={headingId} className="text-lg font-bold">
         {title}
@@ -234,6 +240,10 @@ export function WhatNext({ p }: { p: ParentProgress }) {
   );
 }
 
+/** Only these two ask something of the parent; everything else is optional (parent-progress.ts). */
+export const asksParent = (p: Pick<ParentProgress, "youCan">) =>
+  p.youCan.kind === "asked" || p.youCan.kind === "check_answers";
+
 export function WhatYouCanDo({ p, idPrefix }: { p: ParentProgress; idPrefix?: string }) {
   const w = progressWords(p.language);
   const base = `/account/children/${p.child.id}`;
@@ -245,7 +255,7 @@ export function WhatYouCanDo({ p, idPrefix }: { p: ParentProgress; idPrefix?: st
         ? { href: `${base}/tests`, text: w.you.checkLink }
         : null;
   return (
-    <Message id="you" idPrefix={idPrefix} title={w.youTitle}>
+    <Message id="you" idPrefix={idPrefix} title={w.youTitle} urgent={asksParent(p)}>
       <p className="text-base">{youText(you, p.child.nickname, w)}</p>
       {link && (
         <Link

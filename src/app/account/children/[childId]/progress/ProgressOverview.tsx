@@ -1,141 +1,196 @@
 /**
- * LE8.03, LE8.11, LE8.35: the picture a parent sees first on "How it is going": where things stand
- * now, what got better (named), and, honestly, that there is no line over time yet (open question
- * 370). Plain HTML; every picture is repeated in words and reads without colour.
+ * LE8.03, LE8.11, LE8.35: the two pictures of the parent's dashboard. Plain HTML, no chart
+ * library; every picture is repeated in words and reads without colour.
+ *
+ * Improvement: each skill whose level went up in the Brain's own history, on the steps it took.
+ * It compares no marks and draws no line over time: which results may be compared waits for a
+ * teacher (open question 370), and the empty picture says so instead of inventing a trend.
+ *
+ * Where things stand now: each practised topic counted once, a bar for each subject.
  */
 import { displayTitle } from "@/components/kids/title";
 import {
   GROUPS,
   type Group,
+  type Improved,
   type ParentItem,
   type ParentProgress,
 } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { overviewWords } from "./overview-words";
+import { card, SIGN, Sign, TILE } from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
-const LOOK: Record<Group, { sign: string; bar: string }> = {
-  alone: { sign: "✓", bar: "bg-green-700 text-white" },
-  learning: { sign: "↗", bar: "bg-sky-700 text-white" },
-  needs: { sign: "✎", bar: "bg-amber-600 text-white" },
-  unknown: { sign: "?", bar: "border-2 border-dashed border-zinc-500 bg-white text-zinc-900" },
-};
+const NAMED = 3;
 
-/** One bar for everything practised, a part for each group, and the same counts in words. */
-function StatusBar({ items, language }: { items: ParentItem[]; language: ParentLanguage }) {
+/** One skill on its steps: a filled stop is seen, an open one is not there yet. */
+function Steps({
+  x,
+  nickname,
+  language,
+}: {
+  x: Improved;
+  nickname: string;
+  language: ParentLanguage;
+}) {
+  const o = overviewWords(language);
   const w = progressWords(language);
-  const parts = GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length })).filter(
-    ({ n }) => n > 0,
-  );
+  const date = pageWords(language).date(new Date(`${x.day}T12:00:00Z`));
+  const later = x.level === "remembers_it";
+  const stops = [
+    { name: o.steps.before, on: true, day: "" },
+    { name: o.steps.now, on: true, day: later ? "" : date },
+    { name: o.steps.later, on: later, day: later ? date : "" },
+  ];
   return (
-    <div data-testid="status-bar" className="flex flex-col gap-2">
-      <div aria-hidden="true" className="flex h-11 w-full gap-0.5 overflow-hidden rounded-lg">
-        {parts.map(({ g, n }) => (
-          <span
-            key={g}
-            className={`flex min-w-9 basis-0 items-center justify-center text-lg font-bold ${LOOK[g].bar}`}
-            style={{ flexGrow: n }}
-          >
-            {LOOK[g].sign}
+    <li data-testid="gain" className="flex flex-col gap-2">
+      <strong className="text-base">{displayTitle(x.title)}</strong>
+      <span aria-hidden="true" className="grid grid-cols-3 text-center text-sm">
+        {stops.map((s, i) => (
+          <span key={s.name} className="relative flex flex-col items-center gap-1">
+            {i > 0 && (
+              <span
+                className={`absolute top-3 right-1/2 h-0.5 w-full ${s.on ? "bg-green-700" : "bg-zinc-300"}`}
+              />
+            )}
+            <span
+              className={`relative flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold ${
+                s.on && i > 0
+                  ? "bg-green-700 text-white"
+                  : s.on
+                    ? "border-2 border-green-700 bg-white"
+                    : "border-2 border-zinc-300 bg-white"
+              }`}
+            >
+              {s.on && i > 0 && "✓"}
+            </span>
+            <span className={s.on ? "font-semibold" : "text-zinc-600"}>{s.name}</span>
+            {s.day && <span className="text-zinc-700">{s.day}</span>}
           </span>
         ))}
-      </div>
-      <ul className="grid grid-cols-1 gap-x-4 gap-y-1 text-base sm:grid-cols-2">
-        {parts.map(({ g, n }) => (
-          <li key={g} data-group={g} className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded font-bold ${LOOK[g].bar}`}
-            >
-              {LOOK[g].sign}
-            </span>
-            <span>
-              {w.group[g]}: <strong>{n}</strong>
-            </span>
-          </li>
-        ))}
-      </ul>
+      </span>
+      <span className="sr-only">{w.improved(nickname, displayTitle(x.title), date, x.level)}</span>
+    </li>
+  );
+}
+
+export function ImprovementChart({ p, none }: { p: ParentProgress; none: string }) {
+  const o = overviewWords(p.language);
+  const shown = p.improved.slice(0, NAMED);
+  const more = p.improved.length - shown.length;
+  return (
+    <section aria-labelledby="msg-improved" data-testid="msg-improved" className={card}>
+      <h2 id="msg-improved" className="text-xl font-bold">
+        {o.chart}
+      </h2>
+      {shown.length > 0 ? (
+        <ul className="flex flex-col gap-5">
+          {shown.map((x) => (
+            <Steps
+              key={`${x.title}-${x.day}`}
+              x={x}
+              nickname={p.child.nickname}
+              language={p.language}
+            />
+          ))}
+        </ul>
+      ) : (
+        <div
+          data-testid="no-change"
+          className="flex min-h-36 flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-zinc-50 p-4 text-center"
+        >
+          <strong className="text-lg">{o.noChange}</strong>
+          <p className="text-base text-zinc-700">{none}</p>
+        </div>
+      )}
+      {more > 0 && <p className="text-base text-zinc-700">{o.more(more)}</p>}
+      {p.subjects.length > 0 && (
+        <details data-testid="over-time" className="mt-auto text-sm text-zinc-700">
+          <summary className="flex min-h-12 cursor-pointer items-center underline">
+            {o.overTimeTitle}
+          </summary>
+          <p>{o.overTime}</p>
+        </details>
+      )}
+    </section>
+  );
+}
+
+const split = (items: ParentItem[]) =>
+  GROUPS.map((g) => ({ g, xs: items.filter((x) => x.group === g) })).filter(
+    ({ xs }) => xs.length > 0,
+  );
+
+/** One subject's bar: a part for each group, with its sign and its number. */
+function Bar({ items }: { items: ParentItem[] }) {
+  return (
+    <div aria-hidden="true" className="flex h-7 w-full gap-0.5">
+      {split(items).map(({ g, xs }) => (
+        <span
+          key={g}
+          className={`flex min-w-10 basis-0 items-center justify-center gap-0.5 rounded text-sm font-bold ${TILE[g]}`}
+          style={{ flexGrow: xs.length }}
+        >
+          {SIGN[g]} {xs.length}
+        </span>
+      ))}
     </div>
   );
 }
 
-function Step({ sign, text, look }: { sign: string; text: string; look: string }) {
-  return (
-    <span className={`flex items-center gap-1 rounded px-2 py-1 text-sm font-bold ${look}`}>
-      {sign} {text}
-    </span>
-  );
-}
-
-export function ProgressOverview({ p, none }: { p: ParentProgress; none: string }) {
+export function StatusNow({ p, nothing }: { p: ParentProgress; nothing: string }) {
   const w = progressWords(p.language);
   const o = overviewWords(p.language);
-  const date = (day: string) => pageWords(p.language).date(new Date(`${day}T12:00:00Z`));
-  const items = p.subjects.flatMap((s) => s.items);
-  const improved = p.improved.slice(0, 3);
+  const subjects = p.subjects.filter((s) => s.items.length > 0);
+  const items = subjects.flatMap((s) => s.items);
   return (
-    <section
-      aria-labelledby="overview"
-      data-testid="progress-overview"
-      className="flex flex-col gap-4 rounded-xl border-2 border-zinc-300 bg-white p-4"
-    >
-      <div className="flex flex-col gap-2">
-        <h2 id="overview" className="text-xl font-bold">
-          {o.title}
+    <section aria-labelledby="status" data-testid="status-now" className={card}>
+      <div>
+        <h2 id="status" className="text-xl font-bold">
+          {o.now}
         </h2>
-        {items.length > 0 && (
-          <>
-            <p className="text-base">{o.counted(items.length)}</p>
-            <StatusBar items={items} language={p.language} />
-          </>
-        )}
+        {items.length > 0 && <p className="text-sm text-zinc-700">{o.counted(items.length)}</p>}
       </div>
-
-      <section
-        aria-labelledby="msg-improved"
-        data-testid="msg-improved"
-        className="flex flex-col gap-2"
-      >
-        <h3 id="msg-improved" className="text-lg font-bold">
-          {w.improvedTitle}
-        </h3>
-        {improved.length === 0 ? (
-          <p className="rounded-lg border-2 border-dashed border-zinc-400 p-3 text-base">{none}</p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {improved.map((x) => {
-              const later = x.level === "remembers_it";
-              return (
-                <li key={`${x.title}-${x.day}`} className="rounded-lg bg-green-50 p-3 text-base">
-                  <span aria-hidden="true" className="mb-1 flex flex-wrap items-center gap-2">
-                    {later ? (
-                      <Step sign="✓" text={o.steps.now} look={LOOK.alone.bar} />
-                    ) : (
-                      <Step sign="·" text={o.steps.before} look="border-2 border-zinc-500" />
-                    )}
-                    →
-                    <Step
-                      sign={later ? "✓✓" : "✓"}
-                      text={later ? o.steps.later : o.steps.now}
-                      look={LOOK.alone.bar}
-                    />
+      {items.length === 0 ? (
+        <p className="text-base">{p.subjects.length > 0 ? w.noItems : nothing}</p>
+      ) : (
+        <>
+          <ul className="flex flex-col gap-2">
+            {subjects.map((s) => (
+              <li key={s.code} data-bar={s.code} className="flex flex-col gap-1 text-base">
+                {s.name}
+                <Bar items={s.items} />
+                {subjects.length > 1 && (
+                  <span className="sr-only">
+                    {split(s.items)
+                      .map(({ g, xs }) => `${w.group[g]}: ${xs.length}`)
+                      .join(", ")}
                   </span>
-                  {w.improved(p.child.nickname, displayTitle(x.title), date(x.day), x.level)}
-                </li>
-              );
-            })}
+                )}
+              </li>
+            ))}
           </ul>
-        )}
-      </section>
-
-      {items.length > 0 && (
-        <details data-testid="over-time" className="text-base">
-          <summary className="flex min-h-12 cursor-pointer items-center font-semibold">
-            {o.overTimeTitle} <span aria-hidden="true">&nbsp;▾</span>
-          </summary>
-          <p className="text-zinc-700">{o.overTime}</p>
-        </details>
+          <ul className="flex flex-col gap-3 border-t border-zinc-200 pt-3">
+            {split(items).map(({ g, xs }) => (
+              <li key={g} data-group={g} className="flex gap-2 text-base">
+                <Sign group={g as Group} />
+                <span className="min-w-0">
+                  {w.group[g]}: <strong>{xs.length}</strong>
+                  <span className="block text-sm text-zinc-700">
+                    {g === "unknown"
+                      ? o.few
+                      : xs
+                          .slice(0, NAMED)
+                          .map((x) => displayTitle(x.title))
+                          .join(" · ")}
+                    {g !== "unknown" && xs.length > NAMED && ` ${o.more(xs.length - NAMED)}`}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   );

@@ -3,15 +3,21 @@ import type { ComponentProps, ReactNode } from "react";
 export function Page({
   title,
   lang,
+  wide = false,
   children,
 }: {
   title: ReactNode;
   /** Only where the page is not in the site's default language (screen readers). */
   lang?: string;
+  /** For a dashboard: boxes side by side on a computer, one below the other on a phone. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   return (
-    <main lang={lang} className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
+    <main
+      lang={lang}
+      className={`mx-auto flex w-full flex-1 flex-col ${wide ? "max-w-5xl gap-4 p-4 sm:p-6" : "max-w-md gap-6 p-6"}`}
+    >
       <h1 className="text-3xl font-bold">{title}</h1>
       {children}
     </main>

@@ -98,22 +98,24 @@ for (const name of NAMES) {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     const parent: Record<string, string> = {};
-    for (const part of ["progress", "learning", "week", "month"]) {
+    for (const part of ["progress", "progress/details", "learning", "week", "month"]) {
       await page.goto(`/account/children/${ids[name]}/${part}`);
       parent[part] = await words(page);
-      await shot(page, `${name}-parent-${part}`);
+      await shot(page, `${name}-parent-${part.replace("/", "-")}`);
       expect(parent[part]).not.toMatch(/undefined|NaN|\bnull\b|struggl|behind|fail/i);
     }
     await page.goto(`/account/children/${ids[name]}/progress?lang=af`);
     await shot(page, `${name}-parent-progress-af`);
     const said = PARENT[name];
+    // What the parent reads on "How it is going" and on the details one tap behind it.
+    const going = `${parent.progress} ${parent["progress/details"]}`;
     const mine = (x: string | RegExp) => (typeof x === "string" ? x.replaceAll("X", name) : x);
     for (const x of said.say.map(mine))
-      if (typeof x === "string") expect(parent.progress).toContain(x);
-      else expect(parent.progress).toMatch(x);
-    for (const x of said.never.map(mine)) expect(parent.progress).not.toContain(x);
+      if (typeof x === "string") expect(going).toContain(x);
+      else expect(going).toMatch(x);
+    for (const x of said.never.map(mine)) expect(going).not.toContain(x);
     // Every one of them was taught in teaching sittings, so answers with help are never "none".
-    expect(parent.progress).toMatch(/With help: \d+ of [1-9]\d* right/);
+    expect(going).toMatch(/With help: \d+ of [1-9]\d* right/);
 
     await page.context().clearCookies();
     await openChild(page, name);

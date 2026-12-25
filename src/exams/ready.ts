@@ -265,16 +265,17 @@ export async function readyForTest(
   };
 }
 
-/** Cards for every child's tests and exams in the next CARD_DAYS days, nearest first. */
+/** Cards for every child's (or one child's) tests and exams in the next CARD_DAYS days, nearest first. */
 export async function upcomingReady(
   db: Db,
   parentId: string,
-  opts: { allowDraftContent: boolean; now?: Date; language?: Language },
+  opts: { allowDraftContent: boolean; now?: Date; language?: Language; childId?: string },
 ) {
   const children = await listChildren(db, parentId);
   const cards: ReadyCard[] = [];
   let showsDraft = false;
   for (const child of children) {
+    if (opts.childId && child.id !== opts.childId) continue;
     const data = await planFor(db, child, { ...opts, forParent: true });
     const until = addDays(data.today, CARD_DAYS);
     const ids = data.tests.filter((t) => t.day <= until).map((t) => t.eventId);
