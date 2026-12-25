@@ -20,12 +20,11 @@ import { getConfig } from "@/lib/config";
  * The Homework Helper (LE6): only with the intelligent homepage switch. Nothing the child types is
  * stored or logged. The right answer never leaves the server.
  */
-async function open() {
-  const { learner } = await requireChild();
+function open() {
   const { intelligentHome, allowDraftContent } = getConfig();
   // The methods are drafts until a teacher has reviewed them, like all draft content.
   if (!intelligentHome || !allowDraftContent) notFound();
-  return { learner, opts: { allowDraftContent } };
+  return { allowDraftContent };
 }
 // One character more than the limit, so a sum that is too long gets its own kind message.
 const SumText = z.string().transform((s) => s.slice(0, MAX_INPUT + 1));
@@ -36,13 +35,15 @@ const Answer = z.object({
 });
 
 export async function readSumAction(input: string): Promise<ReadResult> {
-  const { learner, opts } = await open();
+  const { learner } = await requireChild();
+  const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success ? readSum(getDb(), learner, sum.data, opts) : { ok: false, why: "not_maths" };
 }
 
 export async function exampleAction(input: string): Promise<ExampleResult> {
-  const { learner, opts } = await open();
+  const { learner } = await requireChild();
+  const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success
     ? exampleFor(getDb(), learner, sum.data, { ...opts, rng: Math.random })
@@ -50,7 +51,8 @@ export async function exampleAction(input: string): Promise<ExampleResult> {
 }
 
 export async function answerAction(input: z.infer<typeof Answer>): Promise<MarkResult> {
-  const { learner, opts } = await open();
+  const { learner } = await requireChild();
+  const opts = open();
   const parsed = Answer.safeParse(input);
   return parsed.success
     ? markFor(getDb(), learner, parsed.data, opts)
@@ -58,7 +60,8 @@ export async function answerAction(input: z.infer<typeof Answer>): Promise<MarkR
 }
 
 export async function practiceTopicAction(input: string) {
-  const { learner, opts } = await open();
+  const { learner } = await requireChild();
+  const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success ? practiceTopic(getDb(), learner, sum.data, opts) : null;
 }
