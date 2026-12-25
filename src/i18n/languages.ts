@@ -1,7 +1,6 @@
 /**
  * The languages a child can learn in. Each child has one (chosen by the parent); every
- * child screen, question and tutor explanation uses it. A parent chooses the language of their own
- * pages separately (src/lib/parent-language.ts).
+ * child screen, question and tutor explanation uses it. Parent screens are English for now.
  */
 export const LANGUAGES = ["en", "af"] as const;
 export type Language = (typeof LANGUAGES)[number];

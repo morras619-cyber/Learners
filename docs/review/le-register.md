@@ -10,7 +10,7 @@ This is the permanent register (LE9.03, LE9.36). Update it at every stage: chang
 
 - **For all other rows, tests were read, not run.** "Verified" means a named test exists that looks at the requirement. This audit did not see it pass.
 - Everything here is about software and invented children. Nothing shows yet that real children learn more.
-- "(switch)" means the row works only with `INTELLIGENT_HOME` or, where named, `B51_SLICE1` on. Both are off by default and refused in production. **Today's families would not see these parts.** 67 of the 134 verified rows need a switch.
+- "(switch)" means the row works only with `INTELLIGENT_HOME` or, where named, `B51_SLICE1` on. Both are off by default and refused in production. **Today's families would not see these parts.** 67 of the 137 verified rows need a switch.
 - "web" or "phone" is added where only one of them is covered. Phone server routes have database tests and the phone's logic has unit tests. No test opens a phone screen.
 - A verified row can still need its words approved, a teacher's view or a small addition. The "Missing" column says so.
 
@@ -34,11 +34,11 @@ This is the permanent register (LE9.03, LE9.36). Update it at every stage: chang
 | LE3     | 13      | 1      | 7      | 0     | 0     | 1      | 22      | 8 / 1 / 10 / 1 / 1 / 1         |
 | LE4     | 13      | 1      | 9      | 0     | 0     | 3      | 26      | 7 / 1 / 12 / 3 / 0 / 3         |
 | LE5     | 19      | 1      | 4      | 0     | 0     | 2      | 26      | 13 / 1 / 9 / 1 / 1 / 1         |
-| LE6     | 14      | 3      | 6      | 0     | 0     | 5      | 28      | 0 / 3 / 0 / 21 / 0 / 4         |
-| LE7     | 13      | 6      | 5      | 1     | 0     | 5      | 30      | 12 / 6 / 6 / 2 / 2 / 2         |
+| LE6     | 15      | 2      | 6      | 0     | 0     | 5      | 28      | 0 / 3 / 0 / 21 / 0 / 4         |
+| LE7     | 15      | 4      | 5      | 1     | 0     | 5      | 30      | 12 / 6 / 6 / 2 / 2 / 2         |
 | LE8     | 27      | 5      | 4      | 0     | 0     | 8      | 44      | 12 / 3 / 13 / 9 / 3 / 4        |
 | LE9     | 16      | 2      | 11     | 0     | 0     | 11     | 40      | 4 / 2 / 17 / 4 / 2 / 11        |
-| **All** | **134** | **20** | **55** | **1** | **0** | **40** | **250** | 65 / 18 / 84 / 42 / 10 / 31    |
+| **All** | **137** | **17** | **55** | **1** | **0** | **40** | **250** | 65 / 18 / 84 / 42 / 10 / 31    |
 
 ### Corrections to the earlier audit (before the update of the same day)
 
@@ -209,7 +209,7 @@ This is the permanent register (LE9.03, LE9.36). Update it at every stage: chang
 | LE6.19 | Protect checks                      | V (switch)                   | `homework.db.test.ts` "not while something the child must do alone is open today…"                                   | –                                                                                     |
 | LE6.20 | More formats and subjects           | P                            | Maths, one step, 14 kinds                                                                                            | BLOCKED (teacher review)                                                              |
 | LE6.21 | Bilingual recognition               | A (founder, teacher)         | Photo part held                                                                                                      | –                                                                                     |
-| LE6.22 | No paid outside AI                  | I                            | By absence: no outside call found                                                                                    | No guard test                                                                         |
+| LE6.22 | No paid outside AI                  | V                            | `src/guards.test.ts` "Nothing leaves for an outside AI or tracker"                                                   | Packages' own insides are not read by the test                                        |
 | LE6.23 | Protect inputs                      | V (switch), typed only       | `homework.test.ts` "takes no words at all, so no personal information"                                               | Photos: 04                                                                            |
 | LE6.24 | No AI chat or AI marking            | I                            | By absence                                                                                                           | –                                                                                     |
 | LE6.25 | Parent insight                      | A (founder, lawyer; 362c)    | None                                                                                                                 | –                                                                                     |
@@ -239,8 +239,8 @@ This is the permanent register (LE9.03, LE9.36). Update it at every stage: chang
 | LE7.16 | Discovery records           | A (founder, lawyer)      | None                                                                                  | –                                                                                                  |
 | LE7.17 | No dress-up economy         | A (founder, 320)         | Still live: `/kids/dress-up`, `src/lib/outfits.ts`. A removal plan is ready (A-DRS-1) | –                                                                                                  |
 | LE7.18 | Retire decorations          | A (founder, 252 and 320) | Still in the Pizza Shop                                                               | –                                                                                                  |
-| LE7.19 | No gambling or leaderboards | I                        | By absence                                                                            | No guard test                                                                                      |
-| LE7.20 | No streaks or pressure      | I                        | By absence; `session-end.db.test.ts` checks the words of one screen                   | No app-wide guard test                                                                             |
+| LE7.19 | No gambling or leaderboards | V                        | `src/guards.test.ts` "No streaks, leaderboards, chance or pressure"                   | The rewards themselves (XP, dress-up): founder (320)                                               |
+| LE7.20 | No streaks or pressure      | V                        | `src/guards.test.ts` "No streaks, leaderboards, chance or pressure"                   | The rewards themselves (XP, dress-up): founder (320)                                               |
 | LE7.21 | Game standard               | A (founder)              | `docs/standards/game-standard.md`                                                     | Approval (395)                                                                                     |
 | LE7.22 | Scenario generation         | V                        | `orders.test.ts` "answers recomputed independently…"                                  | –                                                                                                  |
 | LE7.23 | Bilingual, parity           | P                        | Both languages on the cards                                                           | Phone store builds. BLOCKED (founder)                                                              |
