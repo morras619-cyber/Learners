@@ -559,9 +559,10 @@ export async function parentProgress(
       status: box.view.status,
     })),
     // Full tests only: the short "Where are we?" check finds out where to start, it is no result.
+    // A practice exam (LE4.02) is not set beside other tests: its paper is another kind of paper.
     tests: tested.tests
       .flatMap((t) =>
-        t.completedAt && t.kind === "full" && t.marksTotal > 0
+        t.completedAt && t.kind === "full" && t.examTerm === null && t.marksTotal > 0
           ? [
               {
                 id: t.id,

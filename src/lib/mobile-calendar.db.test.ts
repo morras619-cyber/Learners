@@ -17,13 +17,16 @@ import { GET as calendarRoute } from "@/app/api/mobile/v1/calendar/route";
 import { POST as doneRoute } from "@/app/api/mobile/v1/calendar/done/route";
 import { GET as examsRoute, POST as startRoute } from "@/app/api/mobile/v1/exams/route";
 import { GET as subjectRoute } from "@/app/api/mobile/v1/exams/[code]/route";
+import { GET as examRoute } from "@/app/api/mobile/v1/exams/[code]/[term]/route";
 import { POST as studyDoneRoute } from "@/app/api/mobile/v1/study/done/route";
 import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
 import { POST as practiceRoute } from "@/app/api/mobile/v1/practice/route";
 import { GET as testRoute } from "@/app/api/mobile/v1/tests/[testId]/route";
+import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
+import { examStart } from "@/exams/practice-exam";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { addDays, createEvent, mondayOf, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
@@ -319,4 +322,99 @@ it("switch off: every route says not_available; signed out: unauthorized", async
     expect(r.status).toBe(404);
     expect(await r.json()).toEqual({ error: "not_available" });
   }
+});
+
+describe("the practice exam on the phone (LE4.02)", () => {
+  const exam = (kid: Kid, c: string, term: string) =>
+    examRoute(get(kid.token), { params: Promise.resolve({ code: c, term }) });
+  const start = (kid: Kid, subjectCode = "MATH", examTerm: unknown = 4) =>
+    startRoute(post(kid.token, { subjectCode, examTerm }));
+  const test = (kid: Kid, testId: string) => ({
+    view: () => json(testRoute(get(kid.token), { params: Promise.resolve({ testId }) })),
+    result: () => json(resultRoute(get(kid.token), { params: Promise.resolve({ testId }) })),
+  });
+
+  it("offers the same exams as the website, and says the same before starting", async () => {
+    const kid = await phoneChild();
+    const subject = await json(subjectRoute(get(kid.token), code("MATH")));
+    expect(subject.exams).toEqual([
+      { term: 2, title: "June practice exam", line: "The work of Terms 1 and 2" },
+      { term: 4, title: "End-of-year practice exam", line: "The whole year's work" },
+    ]);
+    const learner = await getChild(db, kid.parentId, kid.id);
+    const web = (await examStart(db, learner, "MATH", 4, opts))!.paper!;
+    const said = await json(exam(kid, "MATH", "4"));
+    expect(said.paper).toMatchObject({
+      questions: web.questions,
+      marks: web.marks,
+      minutes: web.minutes,
+      sections: web.sections,
+    });
+    expect(said.paper.lines).toContain(
+      "Your school's exam can be different. Ask your teacher what it is about.",
+    );
+    expect(said).toMatchObject({ showsDraft: true, carryOn: null });
+    expect(await db.practiceTest.count()).toBe(0);
+  });
+
+  it("opens it, carries on, and gives a result with no other paper beside it", async () => {
+    const kid = await phoneChild();
+    const response = await start(kid);
+    expect(response.status).toBe(201);
+    const { testId } = await response.json();
+    expect((await (await start(kid)).json()).testId).toBe(testId);
+    const { view, result } = test(kid, testId);
+    expect((await view()).exam).toMatchObject({ title: "End-of-year practice exam", marks: 1 });
+    for (let i = 0; i < 20; i++) {
+      if (i === 1) {
+        expect((await json(exam(kid, "MATH", "4"))).carryOn).toMatchObject({ testId, answered: 1 });
+        const centre = await json(examsRoute(get(kid.token)));
+        expect(centre.carryOn[0].title).toBe("End-of-year practice exam");
+      }
+      const answer = await scriptedTestAnswer(db, testId, i, true);
+      await submitTestAnswer(db, kid.id, { testId, index: i, answer });
+    }
+    expect(await result()).toMatchObject({
+      exam: { term: 4, title: "End-of-year practice exam" },
+      previous: null,
+    });
+    const again = await startRoute(post(kid.token, { againTestId: testId }));
+    expect(again.status).toBe(201);
+    const next = (await again.json()).testId;
+    expect(next).not.toBe(testId);
+    expect((await test(kid, next).view()).exam.title).toBe("End-of-year practice exam");
+    // Not another child's.
+    const other = await phoneChild();
+    expect(await test(other, next).view()).toEqual({ error: "not_found" });
+    expect((await startRoute(post(other.token, { againTestId: testId }))).status).toBe(404);
+  });
+
+  it("an ordinary practice test has none of the new fields", async () => {
+    const kid = await phoneChild();
+    const [topic] = await subjectTopics(kid);
+    const made = await startRoute(post(kid.token, { subjectCode: "MATH", topicIds: [topic.id] }));
+    const view = await test(kid, (await made.json()).testId).view();
+    expect(view).not.toHaveProperty("exam");
+  });
+
+  it("no exam: Grades 1-3, no pattern, a bad request, drafts off, or the switch off", async () => {
+    const kid = await phoneChild();
+    const small = await phoneChild(2);
+    expect((await exam(small, "MATH", "4")).status).toBe(404);
+    expect((await start(small)).status).toBe(404);
+    expect((await exam(kid, "MATH", "1")).status).toBe(404);
+    expect((await exam(kid, "MATH", "9")).status).toBe(404);
+    expect((await start(kid, "MATH", 9)).status).toBe(400);
+    expect((await start(kid, "MATH", "4")).status).toBe(400);
+    expect((await examRoute(get("wrong"), code("MATH") as never)).status).toBe(401);
+    vi.stubEnv("ALLOW_DRAFT_CONTENT", "false");
+    resetConfigForTests();
+    expect((await start(kid)).status).toBe(404);
+    switchTo(false);
+    for (const r of [await exam(kid, "MATH", "4"), await start(kid)]) {
+      expect(r.status).toBe(404);
+      expect(await r.json()).toEqual({ error: "not_available" });
+    }
+    expect(await db.practiceTest.count()).toBe(0);
+  });
 });

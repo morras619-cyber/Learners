@@ -99,7 +99,7 @@ time, after their dependencies are checked.
 - [Curriculum sources](sources/README.md) (CAPS, ATPs, DBE circulars) and
   [past papers](sources/past-papers.md)
 - [Research reference check](research/reference-check.md),
-  [exam blueprints](research/exam-blueprints.md)
+  [exam blueprints](research/exam-blueprints.md), [draft thinking levels](research/exam-thinking-levels.md)
 
 ## Archive (historical)
 

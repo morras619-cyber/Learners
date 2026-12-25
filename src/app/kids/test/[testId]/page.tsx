@@ -27,6 +27,7 @@ import { testResult, testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -162,6 +163,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const sketch = getConfig().intelligentHome;
   // A test chosen in the Exam Centre goes back there; every other test to the calendar.
   const centre = sketch && !view.onCalendar;
+  // LE4.02: a practice exam says so, and which part of the paper this question stands in.
+  const x = practiceExamMessagesFor(learner.language);
+  const name = view.exam ? x.name(view.exam.term) : (view.title ?? m.test.title);
   const backHref = centre ? "/kids/exams" : "/kids/calendar";
   const Fin = sketch ? SketchFinish : FinishCard;
   const primary = sketch ? sk.go : BTN_PRIMARY;
@@ -182,12 +186,12 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         <SketchActivityTop
           closeHref={backHref}
           closeLabel={m.kids.close}
-          subjectName={view.title ?? m.test.title}
+          subjectName={name}
           subjectCode={view.subjectCode ?? undefined}
         />
       ) : (
         <ActivityHeader
-          subject={view.title ?? m.test.title}
+          subject={name}
           subjectCode={view.subjectCode}
           closeHref="/kids/calendar"
           closeLabel={m.kids.close}
@@ -207,9 +211,14 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         {sketch ? (
           <>
             <ModeTag tone="alone" testId="step-kind" mode={view.kind}>
-              {view.kind === "check" ? m.test.checkTitle : m.test.title}
+              {view.kind === "check" ? m.test.checkTitle : view.exam ? x.heading : m.test.title}
             </ModeTag>
             {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
+            {view.exam?.section && view.exam.marks !== null && (
+              <p className="text-lg font-bold" data-testid="exam-section">
+                {view.exam.section} · {x.marks(view.exam.marks)}
+              </p>
+            )}
           </>
         ) : (
           view.index === 0 && <HelperBubble>{intro}</HelperBubble>
@@ -301,7 +310,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
   const again = r.eventId
     ? startTestAction.bind(null, r.eventId)
-    : centre && r.topicIds.length > 0
+    : centre && !r.exam && r.topicIds.length > 0
       ? anotherChosenTestAction.bind(null, r.id)
       : null;
   return frame(
@@ -379,6 +388,12 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             </Link>
           </p>
         </section>
+      )}
+      {/* Another practice exam goes to its calm start page first: how long, how many marks. */}
+      {r.exam && centre && (
+        <Link href={`/kids/exams/${r.subjectCode}/${r.exam.term}`} className={sk.other}>
+          {x.another}
+        </Link>
       )}
       {again && (
         <form action={again} className="w-full">
