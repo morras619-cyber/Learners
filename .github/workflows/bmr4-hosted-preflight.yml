@@ -23,11 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: f654be0eae9a93eba4e5584f04019f2325420a16
+          ref: e558321f6e3c8c00ac2d5113520e7e6565985fcb
           persist-credentials: false
       - name: Verify exact BMR3 candidate
         run: |
-          test "$(git rev-parse HEAD)" = "f654be0eae9a93eba4e5584f04019f2325420a16"
+          test "$(git rev-parse HEAD)" = "e558321f6e3c8c00ac2d5113520e7e6565985fcb"
           echo "Checked candidate: $(git rev-parse HEAD)"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
