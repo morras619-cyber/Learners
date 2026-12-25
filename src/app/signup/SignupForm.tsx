@@ -49,7 +49,8 @@ export function SignupForm() {
       // A problem on our side (e.g. the database is down) is not the visitor's fault.
       if (!error.status || error.status >= 500) return setError(SERVER_PROBLEM);
       // Opened at another address: the log-in page says so and links to the right one.
-      if (error.code === "INVALID_ORIGIN") return router.replace("/login?notice=other_address");
+      if (error.code === "INVALID_ORIGIN")
+        return router.replace("/login?notice=other_address&from=signup");
       return setError(MESSAGES[error.code ?? ""] ?? "Something went wrong. Please try again.");
     }
     setSentTo(email);

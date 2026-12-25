@@ -32,7 +32,10 @@ export function ForgotPasswordForm() {
         return setError("Too many tries. Please wait a minute and try again.");
       if (!error.status || error.status >= 500) return setError(SERVER_PROBLEM);
       // Opened at another address: the log-in page says so and links to the right one.
-      if (error.code === "INVALID_ORIGIN") return router.replace("/login?notice=other_address");
+      if (error.code === "INVALID_ORIGIN")
+        return router.replace("/login?notice=other_address&from=forgot");
+      // No reason given: not the app's own answer (a preview's own sign-in has run out).
+      if (!error.code) return setError("Please close this page, open it again and try once more.");
       return setError("Please check your email address.");
     }
     setSent(true);

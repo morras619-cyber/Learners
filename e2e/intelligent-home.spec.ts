@@ -1052,7 +1052,9 @@ test.describe("Homework Helper (LE6)", () => {
     await page.locator('a[href^="/account/children/"]').first().click();
     await page.getByRole("link", { name: "How the Homework Helper works" }).click();
     await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("712");
+    // The made-up email holds clock digits, which can be 712 by chance: only that is left out.
+    const words = (await page.locator("body").textContent()) ?? "";
+    expect(words.replaceAll(email, "")).not.toContain("712");
     await check(page, "how the homework helper works");
   });
 

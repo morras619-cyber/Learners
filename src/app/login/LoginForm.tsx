@@ -57,6 +57,12 @@ export function LoginForm() {
       }
       // Opened at another address (a preview has several): the password was not even looked at.
       if (error.code === "INVALID_ORIGIN") return router.replace("/login?notice=other_address");
+      if (error.code === "INVALID_EMAIL") return setError("Please check your email address.");
+      // Any other refusal (e.g. the preview's own sign-in has run out) never reached the password.
+      if (error.code !== "INVALID_EMAIL_OR_PASSWORD")
+        return setError(
+          "We could not check your password. Please close this page, open it again and log in.",
+        );
       return setError("That email and password do not match. Please try again.");
     }
     if (data && "twoFactorRedirect" in data && data.twoFactorRedirect) return setNeedsCode(true);

@@ -210,9 +210,13 @@ async function moveBack(sessionId: string, days: number) {
     });
 }
 
-/** Two days of check-ups, every answer wrong: enough evidence for next steps (never one day). */
-async function twoWrongCheckups(token: string, topicId: string) {
-  await moveBack(await wrongCheckup(token, topicId), 1);
+/**
+ * Three days of check-ups, every answer wrong: enough evidence for next steps (never one day).
+ * Two days give a skill only 4 sure answers of the 5 the rule needs; the rest was follow-ups,
+ * which come by chance.
+ */
+async function wrongCheckups(token: string, topicId: string) {
+  for (const days of [2, 1]) await moveBack(await wrongCheckup(token, topicId), days);
   return wrongCheckup(token, topicId);
 }
 
@@ -291,7 +295,7 @@ describe("phone check-ups", () => {
   it("opens next steps in order: lesson first, then practice with the help ladder", async () => {
     const kid = await phoneChild();
     const skill = await fractions();
-    const checkupId = await twoWrongCheckups(kid.token, skill.topicId);
+    const checkupId = await wrongCheckups(kid.token, skill.topicId);
     // Finished: the last answer earned XP; tomorrow for another check-up.
     const done = await (await checkupView(get(kid.token), sp(checkupId))).json();
     expect(done).toMatchObject({ completed: true, current: null });
@@ -513,7 +517,7 @@ describe("phone check-ups", () => {
   it("Afrikaans children get Afrikaans names; drafts off offers nothing", async () => {
     const kid = await phoneChild("af");
     const skill = await fractions();
-    await twoWrongCheckups(kid.token, skill.topicId);
+    await wrongCheckups(kid.token, skill.topicId);
     const steps = await (await stepsRoute(get(kid.token), tp(skill.topicId))).json();
     const names = steps.steps.map((p: { name: string }) => p.name);
     const af = await db.diagnosticSkill.findMany({
@@ -853,7 +857,7 @@ describe("parent insights adapter (no phone route until parent sign-in, D2)", ()
     const kid = await phoneChild();
     const other = await phoneChild();
     const skill = await fractions();
-    await twoWrongCheckups(kid.token, skill.topicId);
+    await wrongCheckups(kid.token, skill.topicId);
     await likelyMixUp(kid.childId, "FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS");
     await journeyStart(post(kid.token, { skillId: (await fractions()).id }));
     const opts = { allowDraftContent: true, teachingEngine: true };
