@@ -3,7 +3,6 @@ import type { InvitationLibrary } from "./types";
 
 export const invitationsAf: InvitationLibrary = {
   greetings: {
-    young: [(n) => `${n}, kom kyk!`, (n) => `${n}, kyk hier!`],
     middle: [(n) => `${n}, ek het iets vir ons`, (n) => `${n}, kyk net hier`],
     senior: [(n) => `${n}, hier is ’n idee`, (n) => `${n}, ’n voorstel vir jou`],
   },
@@ -71,7 +70,7 @@ export const invitationsAf: InvitationLibrary = {
       middle: [
         {
           hook: "Ek is nuuskierig oor hoe jy hieroor dink.",
-          purpose: (t) => `’n Paar vrae oor ${t}, sodat ek weet wat ons volgende doen.`,
+          purpose: (t) => `’n Paar vrae oor ${t}, sodat ek weet wat ons volgende kan doen.`,
           action: "Kom ons vind uit",
         },
         {
@@ -82,7 +81,7 @@ export const invitationsAf: InvitationLibrary = {
       ],
       senior: [
         {
-          hook: "Voor ons iets beplan, wil ek graag sien hoe jy dink.",
+          hook: "Ek wil graag sien hoe jy hieroor dink.",
           purpose: (t) => `’n Paar vrae oor ${t}, om te besluit wat volgende kom.`,
           action: "Begin",
         },
@@ -163,7 +162,7 @@ export const invitationsAf: InvitationLibrary = {
           action: "Ek probeer dit",
         },
         {
-          hook: "Hoe ver kan jy dit op jou eie vat?",
+          hook: "Neem jou tyd en probeer dit op jou eie manier.",
           purpose: (t) => `Werk op jou eie aan ${t}.`,
           action: "Ek probeer dit",
         },
@@ -189,19 +188,19 @@ export const invitationsAf: InvitationLibrary = {
           action: "Kom ons kyk",
         },
         {
-          hook: "Party dinge bly in jou kop. Is dit een van hulle?",
+          hook: "Sommige dinge bly ’n mens by. Hierdie ook?",
           purpose: (t) => `Kyk wat jy nog van ${t} onthou.`,
           action: "Kom ons kyk",
         },
       ],
       senior: [
         {
-          hook: "’n Ruk het verbygegaan. Hoeveel hiervan het by jou gebly?",
+          hook: "Dit is al ’n ruk gelede. Wat onthou jy nog?",
           purpose: (t) => `’n Paar vrae oor ${t}.`,
           action: "Kom ons kyk",
         },
         {
-          hook: "Wat jy later onthou, wys wat regtig by jou gebly het.",
+          hook: "Wat onthou jy as jy hieraan terugdink?",
           purpose: (t) => `Kyk wat jy nog van ${t} onthou.`,
           action: "Kom ons kyk",
         },
@@ -223,19 +222,19 @@ export const invitationsAf: InvitationLibrary = {
       middle: [
         {
           hook: "Hierdie een lyk anders. Wat sal jy daarmee doen?",
-          purpose: (_, s) => `Nuwe soorte vrae in ${s}.`,
+          purpose: (_, s) => `Vrae wat dalk anders lyk, in ${s}.`,
           action: "Ek probeer",
         },
         {
-          hook: "Hoe begin jy met iets wat jy nog nie gesien het nie?",
+          hook: "Waar begin jy as ’n vraag nuut lyk?",
           purpose: (_, s) => `Probeer iets nuuts in ${s}.`,
           action: "Ek probeer",
         },
       ],
       senior: [
         {
-          hook: "Jy het nog nie hierdie soort vraag teëgekom nie. Waar sal jy begin?",
-          purpose: (_, s) => `Onbekende vrae in ${s} om self deur te dink.`,
+          hook: "Hierdie vrae lyk dalk eers anders. Waar sal jy begin?",
+          purpose: (_, s) => `Vrae in ${s} om self deur te dink.`,
           action: "Ek probeer dit",
         },
         {
@@ -286,24 +285,26 @@ export const invitationsAf: InvitationLibrary = {
     test_preparation: {
       young: [
         {
-          hook: "Kom ons maak saam gereed!",
+          hook: "Kom ons berei saam voor!",
           purpose: (t, s) => `Vir jou toets in ${s}: ${t}.`,
+          short: (s) => `Jou toets: ${s}.`,
           action: "Kom ons oefen",
         },
         {
-          hook: "Ek help jou gereed maak!",
-          purpose: (t, s) => `Jou toets in ${s} kom: ${t}.`,
+          hook: "Ek help jou voorberei!",
+          purpose: (t, s) => `Jou toets in ${s}: ${t}.`,
+          short: (s) => `Jou toets: ${s}.`,
           action: "Kom ons oefen",
         },
       ],
       middle: [
         {
-          hook: "Daar is ’n toets op jou kalender. Sal ons saam gereed maak?",
+          hook: "Daar is ’n toets op jou kalender. Sal ons saam voorberei?",
           purpose: (t, s) => `Vir jou toets in ${s}: oefen ${t}.`,
           action: "Kom ons oefen",
         },
         {
-          hook: "Een onderwerp op ’n slag is ’n goeie manier om gereed te maak.",
+          hook: "Een onderwerp op ’n slag is ’n goeie manier om voor te berei.",
           purpose: (t, s) => `Een onderwerp vir jou toets in ${s}: ${t}.`,
           action: "Kom ons oefen",
         },
@@ -343,7 +344,7 @@ export const invitationsAf: InvitationLibrary = {
         {
           hook: "Het jy lus om iets uit te vind?",
           purpose: (t) => `Verken ${t} en kyk wat jy dink.`,
-          action: "Kom ons ontdek",
+          action: "Kom ons verken",
         },
       ],
       senior: [
@@ -353,7 +354,7 @@ export const invitationsAf: InvitationLibrary = {
           action: "Kom ons kyk",
         },
         {
-          hook: "Wat vang jou oog hier?",
+          hook: "Wat trek jou aandag hier?",
           purpose: (t) => `Verken ${t} teen jou eie pas.`,
           action: "Verken",
         },

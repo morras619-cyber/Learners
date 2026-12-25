@@ -19,6 +19,11 @@ export type Inviter = {
   day: string;
 };
 
+/** Grades 1-3: the most words on the whole note, besides its buttons (LE1.08). */
+export const YOUNG_WORDS = 12;
+const wordsIn = (text: string) =>
+  text.match(/[\p{L}\p{N}’'-]*[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu)?.length ?? 0;
+
 /** The same text always gives the same small number (FNV-1a): no randomness, no AI call. */
 function numberFor(text: string) {
   let h = 0x811c9dc5;
@@ -34,11 +39,16 @@ export function invitationFor(child: Inviter, purpose: Purpose, topic: string, s
   const n = numberFor(`${child.id}|${child.day}|${purpose}`);
   const options = library.words[purpose][group];
   const words = options[n % options.length];
-  const greetings = library.greetings[group];
+  const greetings = group === "young" ? null : library.greetings[group];
+  const full = words.purpose(topic, subject);
+  // Some topic names are a whole sentence (up to 13 words): then the youngest read the subject,
+  // and the topic's own page says the rest. The name itself is never shortened or reworded.
+  const long = group === "young" && wordsIn(`${words.hook} ${full}`) > YOUNG_WORDS;
   return {
-    ...(child.nickname && { greeting: greetings[(n >>> 8) % greetings.length](child.nickname) }),
+    ...(child.nickname &&
+      greetings && { greeting: greetings[(n >>> 8) % greetings.length](child.nickname) }),
     hook: words.hook,
-    purpose: words.purpose(topic, subject),
+    purpose: long ? (words.short?.(subject) ?? `${subject}.`) : full,
     action: words.action,
     other: library.other[group],
   };

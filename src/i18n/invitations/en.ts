@@ -3,7 +3,6 @@ import type { InvitationLibrary } from "./types";
 
 export const invitationsEn: InvitationLibrary = {
   greetings: {
-    young: [(n) => `${n}, come and see!`, (n) => `${n}, look here!`],
     middle: [(n) => `${n}, I have something for us`, (n) => `${n}, have a look at this`],
     senior: [(n) => `${n}, here's an idea`, (n) => `${n}, a suggestion for you`],
   },
@@ -71,7 +70,7 @@ export const invitationsEn: InvitationLibrary = {
       middle: [
         {
           hook: "I'm curious how you think about this.",
-          purpose: (t) => `A few questions about ${t}, so I know what to show you next.`,
+          purpose: (t) => `A few questions about ${t}, so I know what we can do next.`,
           action: "Let's find out",
         },
         {
@@ -82,7 +81,7 @@ export const invitationsEn: InvitationLibrary = {
       ],
       senior: [
         {
-          hook: "Before we plan anything, I'd like to see how you think.",
+          hook: "I'd like to see how you think about this.",
           purpose: (t) => `A few questions about ${t}, to decide what comes next.`,
           action: "Start",
         },
@@ -163,7 +162,7 @@ export const invitationsEn: InvitationLibrary = {
           action: "I'll try it",
         },
         {
-          hook: "How far can you take this by yourself?",
+          hook: "Take your time and try it your own way.",
           purpose: (t) => `Work on ${t} on your own.`,
           action: "I'll try it",
         },
@@ -196,12 +195,12 @@ export const invitationsEn: InvitationLibrary = {
       ],
       senior: [
         {
-          hook: "Some time has passed. How much of this has stayed with you?",
+          hook: "It has been a while. What do you still remember?",
           purpose: (t) => `A few questions about ${t}.`,
           action: "Let's see",
         },
         {
-          hook: "What you remember later shows what has really stayed with you.",
+          hook: "What comes to mind when you think back to this?",
           purpose: (t) => `See what you still remember about ${t}.`,
           action: "Let's see",
         },
@@ -223,19 +222,19 @@ export const invitationsEn: InvitationLibrary = {
       middle: [
         {
           hook: "This one looks different. What would you do with it?",
-          purpose: (_, s) => `New kinds of questions in ${s}.`,
+          purpose: (_, s) => `Questions that may look different, in ${s}.`,
           action: "I'll try",
         },
         {
-          hook: "How do you begin with something you have not seen before?",
+          hook: "Where do you begin when a question looks new?",
           purpose: (_, s) => `Try something new in ${s}.`,
           action: "I'll try",
         },
       ],
       senior: [
         {
-          hook: "You have not met this kind of question before. Where would you begin?",
-          purpose: (_, s) => `Unfamiliar questions in ${s} to think through yourself.`,
+          hook: "These questions may look different at first. Where would you begin?",
+          purpose: (_, s) => `Questions in ${s} to think through yourself.`,
           action: "I'll try it",
         },
         {
@@ -288,11 +287,13 @@ export const invitationsEn: InvitationLibrary = {
         {
           hook: "Let's get ready together!",
           purpose: (t, s) => `For your ${s} test: ${t}.`,
+          short: (s) => `Your test: ${s}.`,
           action: "Let's practise",
         },
         {
-          hook: "I can help you get ready!",
-          purpose: (t, s) => `Your ${s} test is coming: ${t}.`,
+          hook: "I can help you prepare!",
+          purpose: (t, s) => `Your ${s} test: ${t}.`,
+          short: (s) => `Your test: ${s}.`,
           action: "Let's practise",
         },
       ],

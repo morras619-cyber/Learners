@@ -33,7 +33,7 @@ import {
   submitJourneyHelp,
   submitSceneAction,
 } from "@/learning/engine/sitting";
-import { shownXp } from "@/lib/calm-rewards";
+import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import {
@@ -296,7 +296,7 @@ export async function mobileJourneyAnswer(request: Request, ctx: Ctx) {
       finished: r.finished,
       feedback: r.feedback,
       help: helpForPhone(r.help, learner.language),
-      xp: r.xp ?? null,
+      xp: rewardsHidden() ? null : (r.xp ?? null),
     });
   }
   if (r.reason === "already_answered" || r.reason === "not_found") {

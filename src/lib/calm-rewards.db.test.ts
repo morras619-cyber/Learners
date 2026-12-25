@@ -22,6 +22,8 @@ vi.mock("@/lib/child-session", async (importOriginal) => ({
 }));
 
 import { GET as checkupRoute } from "@/app/api/mobile/v1/checkups/[sessionId]/route";
+import { POST as checkupAnswer } from "@/app/api/mobile/v1/checkups/[sessionId]/answer/route";
+import { POST as journeyAnswer } from "@/app/api/mobile/v1/journeys/[sessionId]/answer/route";
 import { GET as practiceRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route";
 import { GET as profileRoute } from "@/app/api/mobile/v1/profile/route";
 import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
@@ -39,8 +41,13 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedDxAnswer, startCheckup, submitDx } from "@/diagnosis/checkup";
 import { startChosen } from "@/exams/centre";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
-import { checkupAnswers, driveSitting, skillRow } from "@/learning/engine/__fixtures__/journeys";
-import { startSkillSitting } from "@/learning/engine/sitting";
+import {
+  checkupAnswers,
+  driveSitting,
+  planItems,
+  skillRow,
+} from "@/learning/engine/__fixtures__/journeys";
+import { finishJourneyLesson, sittingView, startSkillSitting } from "@/learning/engine/sitting";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice, findLearnerSession } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
@@ -205,6 +212,70 @@ describe("no reward economy in the new experience", () => {
     calm(await page());
     await asBefore(page);
   }, 120_000);
+
+  // Independent review of 11333ac (M3): the reply to an answer on the phone carried the XP too.
+  it.each([true, false])(
+    "the phone's replies to check-up and journey answers (switch %s)",
+    async (on) => {
+      switchTo(on);
+      const f = await child();
+      const send = async (route: typeof checkupAnswer, sessionId: string, body: object) => {
+        const r = await route(
+          new Request("https://example.test/api", {
+            method: "POST",
+            headers: { authorization: `Bearer ${f.token}`, "content-type": "application/json" },
+            body: JSON.stringify(body),
+          }),
+          at({ sessionId }),
+        );
+        expect(r.status).toBe(200);
+        return (await r.json()) as { finished: boolean; xp: unknown };
+      };
+      /** The reply that finished the sitting; every earlier one is checked on the way. */
+      const lastReply = async (
+        next: (i: number) => Promise<{ finished: boolean; xp: unknown }>,
+      ) => {
+        for (let i = 0; i < 80; i++) {
+          const reply = await next(i);
+          if (on) expect(reply.xp).toBeNull();
+          if (reply.finished) return reply;
+        }
+        throw new Error("the sitting did not end");
+      };
+
+      const { topicId } = await skillRow(db, "FR6-EQUIV");
+      const s = await startCheckup(db, f.learner, topicId, opts);
+      if (!s.ok) throw new Error(s.reason);
+      const checkup = await lastReply(async (index) =>
+        send(checkupAnswer, s.sessionId, {
+          index,
+          answer: await scriptedDxAnswer(db, s.sessionId, index, "right"),
+        }),
+      );
+
+      const now = new Date();
+      const skill = await checkupAnswers(db, f.childId, "FR6-ADDSUB", now, {
+        answers: 6,
+        right: 0,
+        days: 3,
+        code: "ADDS_TOPS_AND_BOTTOMS",
+      });
+      const j = await startSkillSitting(db, f.learner, skill.id, now);
+      if (!j.ok) throw new Error(j.reason);
+      const lesson = (await sittingView(db, f.childId, j.sessionId))?.lesson;
+      if (lesson) await finishJourneyLesson(db, f.learner, j.sessionId, lesson, now);
+      const journey = await lastReply(async (index) =>
+        send(journeyAnswer, j.sessionId, {
+          index,
+          answer: (await planItems(db, j.sessionId))[index].q.answer,
+        }),
+      );
+      // Off: the XP is there, so the checks above mean something. On or off, it is recorded.
+      if (!on) for (const r of [checkup, journey]) expect(r.xp).not.toBeNull();
+      expect(await totalXp(db, f.childId)).toBeGreaterThan(0);
+    },
+    120_000,
+  );
 
   it("a practice test's result, website and phone", async () => {
     const f = await child();

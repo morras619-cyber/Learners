@@ -146,7 +146,13 @@ async function starsFor(db: Db | Prisma.TransactionClient, learnerId: string, no
 }
 
 /** What the game may see: questions and progress, never an answer it has not earned. */
-export async function gameView(db: Db, learner: Learner, gameId: string, now = new Date()) {
+export async function gameView(
+  db: Db,
+  learner: Learner,
+  gameId: string,
+  now = new Date(),
+  opts: { phone?: boolean } = {},
+) {
   const g = await ownGame(db, learner, gameId);
   if (!g) return null;
   const cards = cardsOf(g.orders);
@@ -156,6 +162,7 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
     where: { gameSessionId: g.id },
     select: { gameSlot: true, amount: true },
   });
+  const check = await checkState(db, learner, g, p, cards, now);
   return {
     version: 1,
     gameId: g.id,
@@ -181,10 +188,13 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
     })),
     total: ORDERS_PER_GAME,
     finished: g.finishedAt !== null,
-    stars: {
-      ...stars,
-      game: given.filter((x) => x.gameSlot !== "bonus").reduce((a, x) => a + x.amount, 0),
-    },
+    // LE1.09: no star total, and none to come (a limit of 0), with the intelligent homepage.
+    stars: rewardsHidden()
+      ? { total: 0, today: 0, dailyCap: 0, game: 0 }
+      : {
+          ...stars,
+          game: given.filter((x) => x.gameSlot !== "bonus").reduce((a, x) => a + x.amount, 0),
+        },
     // LE7.18: no decorations with the intelligent homepage. The stored choice is kept.
     skin: rewardsHidden() ? "original" : (g.skin ?? "original"),
     skins: rewardsHidden()
@@ -194,9 +204,16 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
           needs,
           unlocked: stars.total >= needs,
         })),
-    check: (await checkState(db, learner, g, p, cards, now)).state,
+    check:
+      opts.phone && check.state.kind === "practice" && check.held.size > 0
+        ? { kind: "none" as const }
+        : calmCheck(check.state),
   };
 }
+
+/** A finished check without its double stars, while rewards are hidden. */
+const calmCheck = (state: CheckState): CheckState =>
+  state.kind === "done" && rewardsHidden() ? { ...state, bonus: null } : state;
 
 // ---------------------------------------------------------------- start or carry on
 
@@ -531,15 +548,22 @@ async function checkState(
 
 /**
  * Asked again at the tap on "Practise with help" (LE7.09): does the child's latest finished game
- * still suggest practising this topic, by the same rests as the screen that offered it?
+ * still suggest practising this topic, by the same rests as the screen that offered it? Null: no.
+ * `held`: the Brain holds some of the topic's objectives today, which an ordinary round would
+ * not leave out.
  */
-export async function practiceSuggested(db: Db, learner: Learner, topicId: string, now?: Date) {
+export async function practiceSuggested(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  now?: Date,
+): Promise<{ held: boolean } | null> {
   const g = await db.gameSession.findFirst({
     where: { learnerProfileId: learner.id, game: "pizza", finishedAt: { not: null } },
     orderBy: { startedAt: "desc" },
   });
-  if (!g) return false;
-  const { state } = await checkState(
+  if (!g) return null;
+  const { state, held } = await checkState(
     db,
     learner,
     g,
@@ -547,7 +571,8 @@ export async function practiceSuggested(db: Db, learner: Learner, topicId: strin
     cardsOf(g.orders),
     now,
   );
-  return state.kind === "practice" && state.topicId === topicId;
+  if (state.kind !== "practice" || state.topicId !== topicId) return null;
+  return { held: held.size > 0 };
 }
 
 /**

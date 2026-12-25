@@ -152,10 +152,12 @@ describe("LE2.21: with the draft mascot library", () => {
     const plain = boardFor(view(purpose), topic, homeEn);
     const b = boardFor(view(purpose), topic, homeEn, inviter);
     expect(b.target).toBe(plain.target);
-    expect(b.invited).toMatch(/^Lindi, /);
+    // Grades 1 to 3: the page already says "Hi Lindi!", so the note does not repeat the name.
+    expect(b.mascot).toEqual({ greeting: undefined, other: invitationsEn.other.young });
+    const older = boardFor(view(purpose), topic, homeEn, { ...inviter, gradeNumber: 5 });
+    expect(older.mascot?.greeting).toMatch(/^Lindi, /);
     expect(invitationsEn.words[purpose].young.map((w) => w.hook)).toContain(b.title);
-    expect(b.other).toEqual(invitationsEn.other.young);
-    expect(plain.invited ?? plain.other).toBeUndefined();
+    expect(plain.mascot).toBeUndefined();
   });
 
   it("open work uses the resume words; nothing to offer keeps the approved plain board", () => {
