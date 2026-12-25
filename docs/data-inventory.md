@@ -171,6 +171,8 @@ Notes:
   generated from templates and contains no
   personal information; it is kept so answers can be marked on the server and shown to the
   parent later. The correct answers are never sent to the child's browser before they answer.
+  A round started from the Pizza Shop is marked `fromGame`, so "Practise again" keeps to what
+  the Brain rests or holds that day.
 - `attempts.answerGiven` is a number or the choice tapped. Children cannot type free text
   (a number box only accepts digits; anything else gets "Please type a number." and is not
   stored).

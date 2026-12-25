@@ -79,6 +79,10 @@ export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Op
   };
   // LE1.09: with the intelligent homepage no star is shown or sent; each is still recorded.
   const calm = rewardsHidden();
+  /** How the last check went. Calm: passed or not, no bonus; a good one is not sent to the phone,
+   * whose packed game would answer it with "Keep practising" (game.ts, calmCheck). */
+  const said = ({ passed, ...r }: NonNullable<Awaited<ReturnType<typeof lastCheckResult>>>) =>
+    !calm ? { previous: r } : opts.phone && passed ? {} : { previous: { ...r, bonus: 0, passed } };
   switch (call.op) {
     case "start": {
       const previous = await lastCheckResult(db, learner, now);
@@ -86,7 +90,7 @@ export async function pizzaCall(db: Db, learner: Learner, raw: unknown, opts: Op
       if (!started) return { status: 404, body: { error: "not_available" } };
       return view(started.gameId, {
         resumed: started.resumed,
-        ...(previous ? { previous: calm ? { ...previous, bonus: 0 } : previous } : {}),
+        ...(previous && said(previous)),
       });
     }
     case "view":

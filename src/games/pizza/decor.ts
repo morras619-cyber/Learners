@@ -29,6 +29,15 @@ export const STAR_WORDS: [string, string][] = [
   // Before the no-hints check.
   [" Do well and your order stars are doubled.", ""],
   [" Doen goed en jou bestelsterre word verdubbel.", ""],
+  // After the check: how it really went, which the server says apart from any bonus.
+  [
+    '(check.bonus ? "<p>" + icon(5) + " +" + check.bonus + t(" bonus stars!", " bonussterre!") + "</p>"',
+    '(check.passed ? "<p>" + t("Well done. You worked these out on your own.", "Mooi so. Jy het dit self uitgewerk.") + "</p>"',
+  ],
+  [
+    '(before.bonus ? "<p>" + icon(5) + " +" + before.bonus + t(" bonus stars!", " bonussterre!") + "</p>"',
+    '(before.passed ? "<p>" + t("Well done. You worked these out on your own.", "Mooi so. Jy het dit self uitgewerk.") + "</p>"',
+  ],
   // When the connection drops.
   ["Stars will be added when the connection is back.", "There is no connection just now."],
   ["Sterre word bygevoeg wanneer die verbinding terug is.", "Daar is nou geen verbinding nie."],

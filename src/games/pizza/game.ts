@@ -207,13 +207,20 @@ export async function gameView(
     check:
       opts.phone && check.state.kind === "practice" && check.held.size > 0
         ? { kind: "none" as const }
-        : calmCheck(check.state),
+        : calmCheck(check.state, opts.phone),
   };
 }
 
-/** A finished check without its double stars, while rewards are hidden. */
-const calmCheck = (state: CheckState): CheckState =>
-  state.kind === "done" && rewardsHidden() ? { ...state, bonus: null } : state;
+/**
+ * While rewards are hidden: a finished check without its double stars, but saying whether it went
+ * well. The game packed in the phone app only knows "bonus stars" or "Keep practising", which is
+ * untrue after a good check: there the shop just says "Well done!" (kind "none").
+ */
+function calmCheck(state: CheckState, phone?: boolean): CheckState {
+  if (state.kind !== "done" || !rewardsHidden()) return state;
+  const passed = state.correct >= CHECK_PASS;
+  return phone && passed ? { kind: "none" } : { ...state, bonus: null, passed };
+}
 
 // ---------------------------------------------------------------- start or carry on
 
@@ -447,7 +454,14 @@ type CheckState =
   | { kind: "practice"; topicId: string }
   | { kind: "offered"; topicId: string }
   | { kind: "started"; sessionId: string }
-  | { kind: "done"; sessionId: string; correct: number; bonus: number | null };
+  | {
+      kind: "done";
+      sessionId: string;
+      correct: number;
+      bonus: number | null;
+      /** While rewards are hidden: whether the check went well, said apart from any bonus. */
+      passed?: boolean;
+    };
 
 /** The topic whose maths the child played most (evidence cards only), for the check or practice. */
 async function checkTopic(db: Db, g: { grade: number }, cards: Stored[]) {
@@ -671,7 +685,7 @@ export async function lastCheckResult(db: Db, learner: Learner, now = new Date()
   });
   if (!last?.checkSessionId) return null;
   const r = await claimBonus(db, learner, last.id, now);
-  return "error" in r ? null : { correct: r.correct, bonus: r.bonus };
+  return "error" in r ? null : { correct: r.correct, bonus: r.bonus, passed: r.passed };
 }
 
 // ---------------------------------------------------------------- decorations

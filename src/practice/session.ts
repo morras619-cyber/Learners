@@ -139,6 +139,8 @@ type Plan = {
   topicIds?: string[];
   /** Draft content was allowed when the round started (twin questions follow the same rule). */
   allowDraft?: boolean;
+  /** The round came from the Pizza Shop (LE7.09): "Practise again" keeps to today's holds. */
+  fromGame?: true;
   /** Stage 49a: help after a wrong first answer that is still open (server only). */
   pending?: PendingHelp;
   /**
@@ -227,10 +229,25 @@ export async function hasPracticeQuestions(
   learner: Learner,
   topicId: string,
   allowDraft: boolean,
+  /** Objectives not to ask today, as in startPractice. */
+  held?: ReadonlySet<string>,
 ) {
   if (!z.uuid().safeParse(topicId).success) return false;
   const found = await db.question.findFirst({
-    where: practiceQuestionWhere(learner, [topicId], allowDraft),
+    where: {
+      AND: [
+        practiceQuestionWhere(learner, [topicId], allowDraft),
+        ...(held?.size
+          ? [
+              {
+                objectiveId: { notIn: [...held] },
+                // Puzzles are never part of an ordinary round (isPuzzle).
+                NOT: { templateKey: { startsWith: "puzzle." } },
+              },
+            ]
+          : []),
+      ],
+    },
     select: { id: true },
   });
   return found !== null;
@@ -263,13 +280,21 @@ export async function startPractice(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date; size?: RoundSize },
+  opts: {
+    allowDraftContent: boolean;
+    rng?: Rng;
+    now?: Date;
+    size?: RoundSize;
+    fromGame?: boolean;
+    /** Objectives not to ask today (planner/held-objectives.ts); none left: no round. */
+    heldObjectives?: ReadonlySet<string>;
+  },
 ) {
   if (!z.uuid().safeParse(topicId).success) return null;
   const size = opts.size === SHORT_SESSION_LENGTH ? SHORT_SESSION_LENGTH : SESSION_LENGTH;
   // Puzzles are their own activity (Stage 34): never part of an ordinary round.
   const questions = (await practiceQuestions(db, learner, topicId, opts.allowDraftContent)).filter(
-    (q) => !isPuzzle(q),
+    (q) => !isPuzzle(q) && !opts.heldObjectives?.has(q.objectiveId),
   );
   return createSession(db, learner, topicId, questions, { ...opts, size, activity: "round" });
 }
@@ -300,6 +325,7 @@ export async function createSession(
     noHints?: boolean;
     fixedLevel?: Level;
     allowDraftContent?: boolean;
+    fromGame?: boolean;
   },
 ) {
   const rng = opts.rng ?? Math.random;
@@ -368,6 +394,7 @@ export async function createSession(
     ...(opts.fixedLevel && { fixedLevel: opts.fixedLevel }),
     topicIds: [...new Set(questions.map((q) => q.objective.topicId))],
     allowDraft: !!opts.allowDraftContent,
+    ...(opts.fromGame && { fromGame: true as const }),
   };
   const session = await db.practiceSession.create({
     data: {
@@ -634,6 +661,8 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     activity: s.activity,
     /** Memory and mastery challenges: no Hint and no "Show me how" before answering. */
     noHints: !!plan.noHints,
+    /** Started from the Pizza Shop: its check, or practice after a hard game. */
+    fromGame: s.activity === "game_check" || !!plan.fromGame,
     /** The challenge's pass mark (mastery challenge): at most one wrong. */
     passMark: s.activity === "mastery" ? Math.max(1, plan.items.length - MASTERY_MAX_WRONG) : null,
     showsDraft: plan.showsDraft,
