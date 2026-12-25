@@ -81,7 +81,12 @@ async function kid(email: string, earlierRight = 5) {
 type Kid = Awaited<ReturnType<typeof kid>>;
 
 /** A sitting on each day one can start, until `until`. Gives that day. */
-async function drive(k: Kid, answer: (q: Q) => string, until: (day: number) => Promise<boolean>, days = 60) {
+async function drive(
+  k: Kid,
+  answer: (q: Q) => string,
+  until: (day: number) => Promise<boolean>,
+  days = 60,
+) {
   for (let d = 0; d < days; d++) {
     if (await until(d)) return d;
     const s = await startSkillSitting(db, k.sit, k.skillId, at(d));
