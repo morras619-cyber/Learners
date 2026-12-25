@@ -1164,7 +1164,7 @@ export async function practiceTestReport(
           covers: plan.paper.covers,
           schoolMarks: plan.paper.schoolMarks,
           leftOut: plan.paper.leftOut,
-          notAsked: plan.paper.notAskedTopicIds.map((id) => titles.get(id) ?? ""),
+          notAsked: (plan.paper.notAskedTopicIds ?? []).map((id) => titles.get(id) ?? ""),
           missingSections: plan.paper.missingSections.map((x) => x[language]),
           otherTermSections: plan.paper.otherTermSections.map((x) => x[language]),
           sections: plan.paper.sections.map((s) => {

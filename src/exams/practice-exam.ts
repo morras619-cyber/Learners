@@ -353,7 +353,7 @@ export async function examStart(
       otherTermSections: paper.otherTermSections.map((x) => x[language]),
       missingTopics: plan.missingTopicIds.flatMap((id) => titles.get(id) ?? []),
       /** Some topic of these terms is not asked (no reason and no name: it may be resting). */
-      notEveryTopic: plan.missingTopicIds.length + paper.notAskedTopicIds.length > 0,
+      notEveryTopic: plan.missingTopicIds.length + (paper.notAskedTopicIds?.length ?? 0) > 0,
       leftOut: paper.leftOut,
     },
   };
