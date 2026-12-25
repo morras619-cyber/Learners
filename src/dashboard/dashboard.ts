@@ -13,7 +13,7 @@ import type { Db } from "@/db/client";
 import { namesForParent } from "@/curriculum/browse";
 import { getChild } from "@/lib/learners";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
-import { closedByApp } from "@/learning/engine/own-work";
+import { closedByApp, type SittingPlan } from "@/learning/engine/own-work";
 import { journeyTaught } from "@/learning/fractions-brain";
 
 type Level = MasteryResult["level"];
@@ -270,6 +270,23 @@ export async function childProgress(
 }
 
 /**
+ * Did the child really take part in the teaching of this sitting? One only opened and left, or
+ * closed by the app, is no teaching to tell a parent about.
+ */
+function tookPart(x: {
+  kind: string;
+  plan: unknown;
+  completedAt: Date | null;
+  _count: { attempts: number };
+}) {
+  const finished = x.completedAt !== null && !closedByApp(x.plan);
+  if (x.kind === "lesson") return finished;
+  if (x.kind === "guided") return x._count.attempts > 0;
+  const sceneDone = !!(x.plan as SittingPlan | null)?.scene?.done;
+  return journeyTaught(x.plan) && (x._count.attempts > 0 || sceneDone || finished);
+}
+
+/**
  * One child's practice in a period, for the parent's week and month pages: how often, how long,
  * which topics, how many shop games and practice tests were finished, and how many sittings had
  * teaching in them. Counts only. Same family check as above.
@@ -295,7 +312,12 @@ export async function practicePeriod(
         kind: { in: ["lesson", "guided", "journey"] },
         startedAt: inPeriod,
       },
-      select: { kind: true, plan: true },
+      select: {
+        kind: true,
+        plan: true,
+        completedAt: true,
+        _count: { select: { attempts: true } },
+      },
     }),
   ]);
   const topics = await db.topic.findMany({
@@ -309,7 +331,7 @@ export async function practicePeriod(
     topics,
     games,
     tests,
-    taught: taught.filter((x) => x.kind !== "journey" || journeyTaught(x.plan)).length,
+    taught: taught.filter(tookPart).length,
   };
 }
 

@@ -202,6 +202,11 @@ own checks.
   question 351 and the curriculum filter were accepted. Four sentences for parents went further than
   the records and were corrected with tests: a test card said "Ready" while the Brain said still
   hard; a week with only a practice test read "did not practise"; an earlier month with teaching
-  read "no lessons"; and two hard sessions on one afternoon read "over several days". Whether two
-  sessions on ONE day may be called "needs more teaching" at all follows the existing rule (at least
-  two sessions, never one) and was not changed.
+  read "no lessons"; and two hard sessions on one afternoon read "over several days". The rule behind
+  "needs more teaching" was not changed: at least two sessions and most answers wrong, so one good
+  and one bad session on one day can be enough. A teacher should confirm that.
+- **59b3340 (re-check of those corrections): ACCEPT with the switches off; ACCEPT WITH FIXES with
+  them on.** All four were closed. The corrections had brought in smaller faults of their own, fixed
+  next: a sentence sent parents to the wrong page for test marks; a sitting only opened counted as
+  teaching; a journey on an older curriculum version could disappear; "not practised yet" was said
+  of a topic with check-up work; and one month could list a lesson but not mention other teaching.

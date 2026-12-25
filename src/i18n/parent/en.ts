@@ -287,6 +287,8 @@ export const parentEn = {
       needs_work: ": mistakes over at least two sessions, so the plan gives it more time.",
       too_early: ": only one session so far. We never judge a topic from one session.",
     },
+    /** With INTELLIGENT_HOME, where the Brain's evidence counts too. */
+    tooEarlyHome: ": not enough work yet to say. We never judge a topic from one session.",
     change: "Change the test",
   },
 

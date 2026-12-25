@@ -18,7 +18,8 @@ const EN = {
   games: (n: string, count: number) =>
     `${n} finished ${count === 1 ? "1 Pizza Shop game" : `${count} Pizza Shop games`}. We count it as play, not as proof of learning.`,
   tests: (n: string, count: number) =>
-    `${n} finished ${count === 1 ? "1 practice test" : `${count} practice tests`}. The marks are on the calendar page.`,
+    `${n} finished ${count === 1 ? "1 practice test" : `${count} practice tests`}.`,
+  testsLink: "See the practice tests",
   taught: (count: number) =>
     `Wraggies taught in ${count === 1 ? "1 session" : `${count} sessions`} here.`,
   taughtElsewhere:
@@ -41,7 +42,8 @@ const AF: PeriodWords = {
   games: (n, count) =>
     `${n} het ${count === 1 ? "1 Pizzawinkel-speletjie" : `${count} Pizzawinkel-speletjies`} klaargemaak. Ons tel dit as speel, nie as bewys van leer nie.`,
   tests: (n, count) =>
-    `${n} het ${count === 1 ? "1 oefentoets" : `${count} oefentoetse`} klaargemaak. Die punte is op die kalenderbladsy.`,
+    `${n} het ${count === 1 ? "1 oefentoets" : `${count} oefentoetse`} klaargemaak.`,
+  testsLink: "Sien die oefentoetse",
   taught: (count) =>
     `Wraggies het in ${count === 1 ? "1 sessie" : `${count} sessies`} hier onderrig gegee.`,
   taughtElsewhere:

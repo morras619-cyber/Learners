@@ -47,7 +47,7 @@ async function Ready({ params }: { params: Promise<{ eventId: string }> }) {
           {(["ready", "nearly", "needs_work", "too_early"] as const).map((r) => (
             <Fragment key={r}>
               <strong>{t.words[r]}</strong>
-              {t.means[r]}{" "}
+              {r === "too_early" && getConfig().intelligentHome ? t.tooEarlyHome : t.means[r]}{" "}
             </Fragment>
           ))}
         </p>

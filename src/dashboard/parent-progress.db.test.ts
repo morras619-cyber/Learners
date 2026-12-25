@@ -614,6 +614,10 @@ describe("Nothing the records do not support (independent review, 25 December 20
       expect(en).toContain("Neo finished 1 practice test.");
       expect(en).not.toContain("There is nothing of Neo");
       expect(await read(of, f, "af")).toContain("Neo het 1 oefentoets klaargemaak.");
+      const html = renderToStaticMarkup(
+        createElement(WeekView, await of(db, f.parentId, f.childId, opts())),
+      );
+      expect(html).toContain(`href="/account/children/${f.childId}/tests"`);
     }
     expect(await read(parentWeek, f, "en", { week: "2027-02-22" })).toContain(
       "There is nothing of Neo to show for this week.",
@@ -648,8 +652,73 @@ describe("Nothing the records do not support (independent review, 25 December 20
     expect(en).toContain("How that teaching is going is on");
     const af = await read(parentMonth, f, "af", { ...later, month: "2027-03" });
     expect(af).not.toContain("Geen lesse hierdie maand nie.");
+    // A lesson listed in the same month does not hide the other teaching (N5).
+    const row = month.p.journeys[0];
+    const lesson = {
+      subject: "MATH",
+      title: "X",
+      record: {
+        idea: "x",
+        taughtAt: NOW,
+        before: { right: 0, answers: 0 },
+        anotherDay: { right: 0, answers: 0 },
+        later: null,
+        verdict: "not_checked_another_day",
+      },
+    };
+    expect(row).toBeDefined();
+    const both = renderToStaticMarkup(
+      createElement(WeekView, {
+        ...month,
+        taught: 2,
+        lessons: [lesson] as unknown as typeof month.lessons,
+      }),
+    );
+    expect(both).toContain("Wraggies taught in 2 sessions here.");
     // A month without teaching still says so.
     expect((await parentMonth(db, f.parentId, f.childId, { ...opts(), ...later })).taught).toBe(0);
+  });
+
+  it("teaching that was only opened, never done, is not called teaching", async () => {
+    const f = await family();
+    const { id: skillId, topicId } = await skillRow(db, "FR6-ADDSUB");
+    const opened = { learnerProfileId: f.childId, topicId, skillId, startedAt: NOW };
+    await db.practiceSession.createMany({
+      data: [
+        { ...opened, kind: "lesson" },
+        { ...opened, kind: "guided" },
+        { ...opened, kind: "journey", plan: { scene: { done: false }, items: [] } },
+        // Closed by the app, unfinished (question 351).
+        { ...opened, kind: "journey", completedAt: NOW, plan: { lesson: true, end: "closed" } },
+      ],
+    });
+    expect((await parentWeek(db, f.parentId, f.childId, opts())).taught).toBe(0);
+    expect(await read(parentWeek, f, "en")).toContain("There is nothing of Neo to show");
+    await db.practiceSession.create({ data: { ...opened, kind: "lesson", completedAt: NOW } });
+    expect((await parentWeek(db, f.parentId, f.childId, opts())).taught).toBe(1);
+  });
+
+  it("a journey begun under an older curriculum version stays on the parent's page", async () => {
+    const f = await family();
+    await checkupAnswers(db, f.childId, "FR6-ADDSUB", NOW, {
+      answers: 6,
+      right: 0,
+      days: 3,
+      code: "ADDS_TOPS_AND_BOTTOMS",
+    });
+    await checkupAnswers(db, f.childId, "FR5-EQUIV", NOW, { answers: 5, right: 5, days: 3 });
+    const { id } = await skillRow(db, "FR6-ADDSUB");
+    expect((await startSkillSitting(db, f.learner, id, NOW)).ok).toBe(true);
+    const active = await db.curriculumVersion.findMany({ where: { isActive: true } });
+    const ids = { id: { in: active.map((v) => v.id) } };
+    await db.curriculumVersion.updateMany({ where: ids, data: { isActive: false } });
+    try {
+      const p = await parentProgress(db, f.parentId, f.childId, opts());
+      expect(p.journeys).toHaveLength(1);
+      expect(p.journeys[0].title).not.toBe("");
+    } finally {
+      await db.curriculumVersion.updateMany({ where: ids, data: { isActive: true } });
+    }
   });
 
   it("two hard sessions on one afternoon are never called 'several days'", async () => {
@@ -664,7 +733,32 @@ describe("Nothing the records do not support (independent review, 25 December 20
         createElement(ProgressView, { p: { ...p, language, subjects } }),
       );
       expect(page).not.toMatch(/several days|verskeie dae/i);
-      expect(page).toMatch(/hard more than once|meer as een keer moeilik/);
+      expect(page).toMatch(/not right yet, so it needs|nog nie reg nie, so dit/);
+    }
+  });
+
+  it("check-up work without ordinary practice is never 'not practised yet'", async () => {
+    const f = await family();
+    await checkupAnswers(db, f.childId, "FR6-ADDSUB", NOW, { answers: 6, right: 6, days: 3 });
+    const { topicId } = await skillRow(db, "FR6-ADDSUB");
+    await createEvent(
+      db,
+      f.parentId,
+      f.childId,
+      {
+        kind: "test",
+        title: "T",
+        date: "2027-03-12",
+        subjectCode: "MATH",
+        topicIds: [topicId],
+      },
+      { allowDraftContent: true, now: NOW },
+    );
+    for (const language of ["en", "af"] as const) {
+      const o = { allowDraftContent: true, now: NOW, language };
+      const { cards } = await upcomingReady(db, f.parentId, o);
+      expect(cards[0].topics[0]).toMatchObject({ readiness: "too_early", tried: true });
+      expect(cards[0].sentence).toMatch(/cannot judge yet|nog nie kan oordeel/);
     }
   });
 

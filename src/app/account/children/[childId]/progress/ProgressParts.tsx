@@ -268,7 +268,8 @@ export function Teaching({
 }: {
   lessons: Taught[];
   journeys: Journey[];
-  none: string;
+  /** What to say when nothing is listed (null: the page says it itself). */
+  none: string | null;
   p: ParentProgress;
 }) {
   const w = progressWords(p.language);
@@ -278,7 +279,7 @@ export function Teaching({
       <h2 id="taught" className="text-xl font-bold">
         {w.taughtTitle}
       </h2>
-      {lessons.length + journeys.length === 0 && <p className="text-base">{none}</p>}
+      {lessons.length + journeys.length === 0 && none && <p className="text-base">{none}</p>}
       <ul className="flex flex-col gap-2 text-base">
         {journeys.map((j, i) => (
           <li key={`j${i}`} data-testid="taught-journey" className="rounded-lg bg-zinc-50 p-3">

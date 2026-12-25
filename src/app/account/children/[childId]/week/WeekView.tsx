@@ -38,7 +38,8 @@ export function WeekView(d: ParentWeek) {
   const practised =
     d.sessions > 0 || d.answers.length > 0 || d.games > 0 || d.tests > 0 || d.taught > 0;
   const journeys = now ? p.journeys.filter((j) => j.open) : [];
-  const listed = d.lessons.length + journeys.length > 0;
+  // Teaching that the list below leaves out: a journey is told as one story on the other page.
+  const unlisted = d.taught > d.lessons.length;
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
@@ -88,7 +89,13 @@ export function WeekView(d: ParentWeek) {
           )}
           {d.tests > 0 && (
             <p className="text-base" data-testid="tests">
-              {periodWords(p.language).tests(p.child.nickname, d.tests)}
+              {periodWords(p.language).tests(p.child.nickname, d.tests)}{" "}
+              <Link
+                href={`${base}/tests`}
+                className="inline-flex min-h-12 items-center text-blue-700 underline"
+              >
+                {periodWords(p.language).testsLink}
+              </Link>
             </p>
           )}
           {d.games > 0 && (
@@ -99,12 +106,14 @@ export function WeekView(d: ParentWeek) {
           <Teaching
             lessons={d.lessons}
             journeys={journeys}
-            none={d.taught > 0 ? periodWords(p.language).taught(d.taught) : words.taughtNone}
+            none={d.taught > 0 ? null : words.taughtNone}
             p={p}
           />
-          {d.taught > 0 && !listed && (
+          {unlisted && (
             <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">
-              {periodWords(p.language).taughtElsewhere}
+              {periodWords(p.language).taught(d.taught)}
+              {p.lessons.length + p.journeys.length > 0 &&
+                ` ${periodWords(p.language).taughtElsewhere}`}
             </p>
           )}
         </>

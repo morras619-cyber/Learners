@@ -333,7 +333,9 @@ export async function parentProgress(
   const journeySubjects = new Map(
     (
       await db.diagnosticSkill.findMany({
-        where: { code: { in: boxes.map((b) => b.code) }, curriculumVersion: { isActive: true } },
+        where: { code: { in: boxes.map((b) => b.code) } },
+        // The active curriculum last, so its subject wins; an older journey still has one.
+        orderBy: { curriculumVersion: { isActive: "asc" } },
         select: { code: true, topic: { select: { subject: { select: { code: true } } } } },
       })
     ).map((s) => [s.code, s.topic.subject.code]),

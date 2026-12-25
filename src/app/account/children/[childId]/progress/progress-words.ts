@@ -31,7 +31,8 @@ const EN = {
   groupMeans: {
     alone: (n: string) => `${n} has shown this without help, more than once.`,
     learning: (n: string) => `${n} is learning this, but cannot yet do all of it alone.`,
-    needs: () => "This was hard more than once, so it needs more teaching. That is normal.",
+    needs: () =>
+      "Several answers on this were not right yet, so it needs more teaching. That is normal.",
     unknown: () => "There are too few answers to say. This is not a problem.",
   } as Record<Group, (n: string) => string>,
   nothingYet: (n: string) =>
@@ -146,7 +147,8 @@ const AF: ProgressWords = {
   groupMeans: {
     alone: (n) => `${n} het dit al meer as een keer sonder hulp gewys.`,
     learning: (n) => `${n} leer dit nou, maar kan nog nie alles alleen doen nie.`,
-    needs: () => "Dit was meer as een keer moeilik, so dit het nog onderrig nodig. Dit is normaal.",
+    needs: () =>
+      "Verskeie antwoorde hieroor was nog nie reg nie, so dit het nog onderrig nodig. Dit is normaal.",
     unknown: () => "Daar is te min antwoorde om iets te sê. Dit is nie 'n probleem nie.",
   },
   nothingYet: (n) =>

@@ -147,7 +147,7 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
  */
 function withBrain(r: Readiness, x: Pick<PlanTopic, "brain" | "evidence" | "held">): Readiness {
   if (x.brain && x.evidence === "difficult") return "needs_work";
-  if (x.brain && r === "not_started") return "too_early";
+  if (x.brain && r === "not_started") return x.evidence === "strong" ? "nearly" : "too_early";
   return r === "ready" && (x.held || (x.brain && x.evidence !== "strong")) ? "nearly" : r;
 }
 
@@ -184,6 +184,7 @@ async function cardsFromPlan(
         title: x.title,
         practise: x.practise,
         ...(x.held && { resting: true }),
+        ...((x.brain || marks?.triedOnly?.has(x.id)) && { tried: true }),
         readiness: withBrain(
           readiness({
             ...mastery.get(x.id)!,

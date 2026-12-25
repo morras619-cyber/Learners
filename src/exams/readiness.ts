@@ -72,6 +72,8 @@ export type ReadyTopic = {
   practise: boolean;
   /** The Educational Brain rests this topic now, so nothing is planned on it (LE5 section 4). */
   resting?: boolean;
+  /** Work the Brain or a test has seen, so the sentence never says "not practised yet". */
+  tried?: boolean;
 };
 
 /** "Friday", "tomorrow", "today" or "Friday 12 June" (more than a week away), for a "YYYY-MM-DD". */
@@ -137,6 +139,13 @@ export function planSentence(input: SentenceInput): string {
           ? `${n} more short ${n === 1 ? "session is" : "sessions are"} planned before ${when}`
           : `there are no study days left for ${work.length === 1 ? "it" : "them"} before ${when}`),
     );
+  } else if (notYet.some((t) => t.tried)) {
+    const n = planned(notYet);
+    parts.push(
+      n > 0
+        ? `${n} short ${n === 1 ? "session is" : "sessions are"} planned on the topics we cannot judge yet`
+        : `it is too early to judge ${notYet.length === 1 ? "one topic" : `${notYet.length} topics`}, and there are no study days left for ${notYet.length === 1 ? "it" : "them"}`,
+    );
   } else if (notYet.length > 0) {
     const n = planned(notYet);
     parts.push(
@@ -184,6 +193,12 @@ function planSentenceAf({ today, testDay, topics: all, sessions, rehearsal }: Se
       (n > 0
         ? `nog ${n} kort ${n === 1 ? "sessie is" : "sessies is"} voor ${when} beplan`
         : `daar is geen studiedae voor ${when} daarvoor oor nie`);
+  } else if (notYet.some((t) => t.tried)) {
+    const n = planned(notYet);
+    first =
+      n > 0
+        ? `${n} kort ${n === 1 ? "sessie" : "sessies"} is beplan vir die onderwerpe waaroor ons nog nie kan oordeel nie`
+        : `Dit is te vroeg om oor ${notYet.length === 1 ? "een onderwerp" : `${notYet.length} onderwerpe`} te oordeel, en daar is geen studiedae daarvoor oor nie`;
   } else if (notYet.length > 0) {
     const n = planned(notYet);
     first =

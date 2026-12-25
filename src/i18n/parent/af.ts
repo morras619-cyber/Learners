@@ -306,6 +306,8 @@ export const parentAf: ParentWords = {
       needs_work: ": foute oor ten minste twee sessies, so die plan gee dit meer tyd.",
       too_early: ": net een sessie tot dusver. Ons oordeel nooit 'n onderwerp op een sessie nie.",
     },
+    tooEarlyHome:
+      ": nog nie genoeg werk om te sê nie. Ons oordeel nooit 'n onderwerp op een sessie nie.",
     change: "Verander die toets",
   },
 

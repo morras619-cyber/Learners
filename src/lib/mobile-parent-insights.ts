@@ -58,8 +58,9 @@ export async function parentLearningInsights(
       await db.diagnosticSkill.findMany({
         where: {
           code: { in: rows.filter((r) => !r.mixUp).map((r) => r.skillCode) },
-          curriculumVersion: { isActive: true },
         },
+        // The active curriculum last, so its name wins; an older journey still has one.
+        orderBy: { curriculumVersion: { isActive: "asc" } },
         select: { code: true, name: true },
       })
     ).map((k) => [k.code, k.name]),
