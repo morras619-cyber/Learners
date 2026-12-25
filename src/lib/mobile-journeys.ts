@@ -33,6 +33,7 @@ import {
   submitJourneyHelp,
   submitSceneAction,
 } from "@/learning/engine/sitting";
+import { shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import {
@@ -143,7 +144,7 @@ export async function sittingForPhone(
     ...(view.canStop && { canStop: true }),
     ...(view.stopped && { stopped: true }),
     completed: view.completed,
-    xpEarned: view.xpEarned,
+    xpEarned: shownXp(view.xpEarned),
     /** The explanation to read before any question (1, or 2 for "another way"), or null. */
     lessonExplanation: view.lesson,
     lesson: view.scene ? null : lesson,

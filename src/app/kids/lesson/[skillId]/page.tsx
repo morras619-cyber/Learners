@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { lessonFor } from "@/diagnosis/checkup";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -77,17 +78,7 @@ async function Lesson({
   const steps = (
     <div lang={lesson.english ? "en" : undefined} className="contents">
       <LessonSteps
-        teacher={
-          sketch ? (
-            <Buddy
-              avatarKey={learner.avatarKey}
-              hat={learner.outfitHat}
-              background={learner.outfitBackground}
-              mood="happy"
-              size="md"
-            />
-          ) : undefined
-        }
+        teacher={sketch ? <Buddy {...buddyOf(learner)} mood="happy" size="md" /> : undefined}
         skillId={lesson.skillId}
         title={lesson.title}
         steps={lesson.steps}

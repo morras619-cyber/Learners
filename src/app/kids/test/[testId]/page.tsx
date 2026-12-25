@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type ComponentProps, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Check } from "@/components/kids/icons";
@@ -31,6 +31,7 @@ import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
@@ -62,8 +63,22 @@ function ResultLines({ r, m }: { r: Result; m: Messages }) {
         : m.test.lastTime(r.previous.marksAwarded, r.previous.marksTotal),
     );
   }
-  if (r.xpEarned === 0) lines.push(m.kids.dailyCapReached(XP_DAILY_CAP));
+  if (r.xpEarned === 0 && !rewardsHidden()) lines.push(m.kids.dailyCapReached(XP_DAILY_CAP));
   return lines;
+}
+
+/** The end card in either look. The new experience shows no XP (LE1.09). */
+function Finish({
+  sketch,
+  earnedLabel,
+  xpEarned,
+  ...card
+}: ComponentProps<typeof FinishCard> & { sketch: boolean }) {
+  return sketch ? (
+    <SketchFinish {...card} />
+  ) : (
+    <FinishCard {...card} earnedLabel={earnedLabel} xpEarned={xpEarned} />
+  );
 }
 
 function Review({ r, m }: { r: Result; m: Messages }) {
@@ -150,11 +165,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const language = toLanguage(learner.language);
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   // The calm Sketchbook look with the intelligent homepage switch (FD-0077, LE4.19): a formal
   // sitting stays calm and structured, the buddy still and neutral beside each question, with
   // no hints and nothing that changes with the answer. Looks only: the questions, the gentle
@@ -163,7 +174,6 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   // A test chosen in the Exam Centre goes back there; every other test to the calendar.
   const centre = sketch && !view.onCalendar;
   const backHref = centre ? "/kids/exams" : "/kids/calendar";
-  const Fin = sketch ? SketchFinish : FinishCard;
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
   const frame = (children: ReactNode) =>
@@ -247,19 +257,20 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
-        <Fin
+        <Finish
+          sketch={sketch}
           title={m.test.checkTitle}
           heading={m.test.checkDone}
           lines={[
             m.test.checkNext,
-            ...(r.xpEarned === 0 ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
+            ...(r.xpEarned === 0 && !sketch ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
           ]}
           earnedLabel={m.kids.youEarned}
           xpEarned={r.xpEarned}
           buddy={<Buddy {...buddy} mood="happy" size="md" />}
         >
           {null}
-        </Fin>
+        </Finish>
         {/* LE5.02: with the switch on, today's session is in My Calendar, so one way there. */}
         {!sketch && (
           <Link href="/kids/study" className={primary}>
@@ -307,7 +318,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {header}
-      <Fin
+      <Finish
+        sketch={sketch}
         title={m.test.done}
         heading={
           r.marksTotal > waitingMarks(r)
@@ -353,7 +365,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             </ul>
           </div>
         )}
-      </Fin>
+      </Finish>
       <Review r={r} m={m} />
       {nextOn && (
         <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">

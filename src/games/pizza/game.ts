@@ -22,6 +22,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { topicFilter } from "@/curriculum/browse";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { classTopicIds } from "@/lib/class-topics";
+import { rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { createSession, questionsForTopics, totalXp } from "@/practice/session";
 import { awardXp, startOfSaDay, XP_DAILY_CAP } from "@/practice/xp";
@@ -184,12 +185,15 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
       ...stars,
       game: given.filter((x) => x.gameSlot !== "bonus").reduce((a, x) => a + x.amount, 0),
     },
-    skin: g.skin ?? "original",
-    skins: Object.entries(SKINS).map(([key, needs]) => ({
-      key,
-      needs,
-      unlocked: stars.total >= needs,
-    })),
+    // LE7.18: no decorations with the intelligent homepage. The stored choice is kept.
+    skin: rewardsHidden() ? "original" : (g.skin ?? "original"),
+    skins: rewardsHidden()
+      ? []
+      : Object.entries(SKINS).map(([key, needs]) => ({
+          key,
+          needs,
+          unlocked: stars.total >= needs,
+        })),
     check: (await checkState(db, learner, g, p, cards, now)).state,
   };
 }
@@ -526,6 +530,27 @@ async function checkState(
 }
 
 /**
+ * Asked again at the tap on "Practise with help" (LE7.09): does the child's latest finished game
+ * still suggest practising this topic, by the same rests as the screen that offered it?
+ */
+export async function practiceSuggested(db: Db, learner: Learner, topicId: string, now?: Date) {
+  const g = await db.gameSession.findFirst({
+    where: { learnerProfileId: learner.id, game: "pizza", finishedAt: { not: null } },
+    orderBy: { startedAt: "desc" },
+  });
+  if (!g) return false;
+  const { state } = await checkState(
+    db,
+    learner,
+    g,
+    progressOf(g.progress),
+    cardsOf(g.orders),
+    now,
+  );
+  return state.kind === "practice" && state.topicId === topicId;
+}
+
+/**
  * Start the fresh check after a good game: 5 new questions on the same skill, from the ordinary
  * question bank and marking, with no hints. Started at most once per game.
  */
@@ -636,6 +661,7 @@ export async function chooseSkin(db: Db, learner: Learner, raw: unknown) {
   if (!input.success) return { error: "invalid_request" as const };
   const g = await ownGame(db, learner, input.data.gameId);
   if (!g) return { error: "not_found" as const };
+  if (rewardsHidden()) return { error: "locked" as const };
   if ((await totalXp(db, learner.id)) < SKINS[input.data.skin]) return { error: "locked" as const };
   await db.gameSession.update({ where: { id: g.id }, data: { skin: input.data.skin } });
   return { skin: input.data.skin };

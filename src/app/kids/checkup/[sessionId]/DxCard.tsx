@@ -45,7 +45,8 @@ type Props = {
   question: DxScreenQuestion;
   language: string;
   grade: number;
-  xp: number;
+  /** The child's XP, or null to show none (LE1.09: the intelligent homepage). */
+  xp: number | null;
   /** Stage 49a: help still open on this question (after a reload). */
   help?: DxHelpView | null;
   /** A teaching sitting's own server actions (I3); the check-up's by default. */
@@ -305,7 +306,7 @@ export function DxCard({
       {total === null ? (
         <div className="flex w-full items-center justify-between gap-2">
           <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
-          <XpBadge xp={xp} label={`${xp} XP`} />
+          {xp !== null && <XpBadge xp={xp} label={`${xp} XP`} />}
         </div>
       ) : (
         <StatusRow
@@ -314,7 +315,7 @@ export function DxCard({
           total={total}
           text={t.questionOf(index + 1, total)}
           label={t.progress}
-          xp={xp}
+          xp={xp ?? undefined}
         />
       )}
       {supported && (

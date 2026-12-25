@@ -22,6 +22,7 @@ import {
   FinishCard,
 } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
@@ -30,7 +31,7 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { displayTitle } from "@/components/kids/title";
-import { SubjectIcon, StarIcon } from "@/components/kids/icons";
+import { SubjectIcon } from "@/components/kids/icons";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchClose, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
@@ -45,11 +46,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const t = m.kids;
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const topic = await topicForLearner(getDb(), view.topic.id, opts);
@@ -117,10 +114,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const finishLines = [
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-    ...(view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
+    // LE1.09: the new experience has no XP line at all, so no line about its limit either.
+    ...(view.xpEarned > 0 || sketch ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];
   const unlocks =
-    !view.current && (await Unlocks({ learnerId: learner.id, earned: view.xpEarned, m }));
+    !view.current &&
+    !sketch &&
+    (await Unlocks({ learnerId: learner.id, earned: view.xpEarned, m }));
   const finishActions = (
     <>
       {unlocks}
@@ -219,7 +219,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4">
               {activityLabel}
               {question ?? (
-                // The end of the round on a taped note: the score, the XP, what next.
+                // The end of the round on a taped note: the score and what next.
                 <section
                   className={`${sk.taped} flex w-full flex-col items-center gap-3 text-center`}
                 >
@@ -238,14 +238,6 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                       {l}
                     </p>
                   ))}
-                  {view.xpEarned > 0 && (
-                    <p className="flex flex-col items-center gap-1">
-                      <span className="text-lg font-semibold text-zinc-600">{t.youEarned}</span>
-                      <span className={`${sk.mark} flex items-center gap-2 text-3xl font-black`}>
-                        <StarIcon className="h-8 w-8" />+{view.xpEarned} XP
-                      </span>
-                    </p>
-                  )}
                   <p data-testid="good-stop" className="text-xl font-semibold text-zinc-700">
                     {end.goodStop}
                   </p>

@@ -34,6 +34,7 @@ import { messagesFor } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { addDays, childCalendar, todayInSA } from "@/lib/calendar";
+import { shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -41,7 +42,6 @@ import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { practiceWithheld, testOffer } from "@/lib/test-offers";
-import { XP_DAILY_CAP } from "@/practice/xp";
 
 const VERSION = 1;
 const invalid = () => mobileJson({ error: "invalid_request" }, 400);
@@ -266,7 +266,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
       title: r.title,
       kind: r.kind,
       eventId: r.eventId,
-      xpEarned: r.xpEarned,
+      xpEarned: shownXp(r.xpEarned),
       showsDraft: r.showsDraft,
     });
   }
@@ -285,7 +285,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
     waitingCount: r.waitingCount,
     previous: r.previous,
     eventId: r.eventId,
-    xpEarned: r.xpEarned,
+    xpEarned: shownXp(r.xpEarned),
     showsDraft: r.showsDraft,
     onPaper: r.onPaper,
     answers: r.answers.map((a) => ({
@@ -345,7 +345,6 @@ async function afterTest(
               : m.test.lastTime(before.marksAwarded, before.marksTotal),
           ]
         : []),
-      ...(r.xpEarned === 0 ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
       good.length === 0
         ? w.finished
         : `${went.allRight.length > 0 ? w.allRight : w.someRight} ${good.join("; ")}`,

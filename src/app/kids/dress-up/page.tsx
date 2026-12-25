@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Buddy } from "@/components/kids/Buddy";
 import { getDb } from "@/db/client";
+import { rewardsHidden } from "@/lib/calm-rewards";
 import { requireChild } from "@/lib/child-session";
 import { BACKGROUNDS, backgroundFor, HATS } from "@/lib/outfits";
 import { totalXp } from "@/practice/session";
@@ -28,6 +30,8 @@ function ChosenTick() {
 }
 
 async function DressUp({ searchParams }: { searchParams: Promise<{ changed?: string }> }) {
+  // LE7.17: the new experience has no dress-up. Nothing stored is changed (question 320).
+  if (rewardsHidden()) redirect("/kids/home");
   const { changed } = await searchParams;
   const { learner } = await requireChild();
   const m = messagesFor(learner.language);

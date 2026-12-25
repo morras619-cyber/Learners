@@ -1,0 +1,41 @@
+import "server-only";
+import { redirect } from "next/navigation";
+import { getDb } from "@/db/client";
+import type { Candidate } from "@/learning/planner/types";
+import type { TutorStep } from "@/learning/tutor";
+import type { requireChild } from "@/lib/child-session";
+import { getConfig } from "@/lib/config";
+import { hasPracticeQuestions } from "@/practice/session";
+import { startCheckupAction, startStepAction } from "../checkup/actions";
+import { startExtraPracticeAction, startJourneyAction } from "../journey/actions";
+import { startPracticeAction } from "../practice/actions";
+
+type Learner = Awaited<ReturnType<typeof requireChild>>["learner"];
+
+/**
+ * Opens an activity the planner has just named, through its existing start action, with all of
+ * that action's own checks (rests, open check-ups, stops, content status). Used by the home
+ * board and by "Practise this" after a Pizza Shop game, so both open the same thing.
+ */
+export async function openActivity(learner: Learner, activity: Candidate) {
+  const topicPage = `/kids/topics/${activity.topicId}`;
+  // Where the Brain leads, its own step says exactly what to open (brain-v43.ts).
+  if (activity.source.startsWith("brain:")) {
+    const step = activity.detail as TutorStep | undefined;
+    switch (step?.kind) {
+      case "checkup":
+        return startCheckupAction(step.topicId);
+      case "journey":
+        return startJourneyAction(step.topicId, step.skillId);
+      case "step":
+        return startStepAction(step.topicId, step.skillId, step.step);
+      case "practice":
+        return startExtraPracticeAction(step.topicId, step.skillId);
+    }
+    redirect(topicPage);
+  }
+  // A class topic or a coming test: one ordinary practice round on the topic.
+  if (await hasPracticeQuestions(getDb(), learner, activity.topicId, getConfig().allowDraftContent))
+    return startPracticeAction(activity.topicId);
+  redirect(topicPage);
+}
