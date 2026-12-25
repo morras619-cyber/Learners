@@ -92,6 +92,13 @@ const en = {
   // Steps the app's own worked examples do not have words for yet
   thenDo: "Then do this part:",
   leftToRight: "Signs that are equally strong: work from left to right.",
+  /** 20 × 5: "2 tens × 5". `zeros`: 1 for tens, 2 for hundreds, 3 for thousands. */
+  roundTimes: (n: S, digit: number, zeros: number, by: S) => {
+    const many = ["tens", "hundreds", "thousands"][zeros - 1];
+    const mine = `${digit} ${digit === 1 ? many.slice(0, -1) : many}`;
+    return `${n} is ${mine}. How many ${many} is ${mine} × ${by}?`;
+  },
+  bothRound: (part: S) => `Start with ${part}. Then put back the zeros you left out.`,
   startWith: (part: S) => `Start with this part: ${part}`,
   samePlaces: "Write both with the same number of decimal places. Then compare.",
   compareIdea: "Make the parts the same size first. Then compare.",
@@ -267,6 +274,13 @@ const af: HomeworkKindWords = {
 
   thenDo: "Doen dan hierdie deel:",
   leftToRight: "Tekens wat ewe sterk is: werk van links na regs.",
+  roundTimes: (n, digit, zeros, by) => {
+    const many = ["tiene", "honderde", "duisende"][zeros - 1];
+    const one = ["tien", "honderd", "duisend"][zeros - 1];
+    const mine = `${digit} ${digit === 1 ? one : many}`;
+    return `${n} is ${mine}. Hoeveel ${many} is ${mine} × ${by}?`;
+  },
+  bothRound: (part) => `Begin met ${part}. Sit dan die nulle terug wat jy uitgelaat het.`,
   startWith: (part) => `Begin met hierdie deel: ${part}`,
   samePlaces: "Skryf altwee met ewe veel desimale plekke. Vergelyk dan.",
   compareIdea: "Maak eers die dele ewe groot. Vergelyk dan.",

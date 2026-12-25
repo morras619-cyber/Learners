@@ -29,11 +29,13 @@ import { storySum, support, YOUNG_LIMIT, YOUNG_TABLES, type Family } from "./fam
 import {
   exampleMore,
   hintMore,
+  languageOf,
   moreAnswerKind,
   solveMore,
   startMore,
   type MoreHint,
 } from "./help-more";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { isMore, showDecimal, showMore, writeMore } from "./kinds";
 import { BELOW_ZERO_FROM, readHomework, samePlaces, type Decimal, type Sum } from "./read";
 
@@ -246,7 +248,7 @@ export function workedExample(
     }
     case "multiply": {
       const tables = YOUNG_TABLES[grade];
-      const [a, b] = tables
+      const pair = tables
         ? findPair(
             () => {
               const own = Math.max(sum.a, sum.b);
@@ -254,14 +256,19 @@ export function workedExample(
               const p: [number, number] = [youngFactor(t, own), t];
               return tables.includes(sum.b) ? p : [p[1], p[0]];
             },
-            (a, b) => a * b !== sum.a * sum.b && support({ kind: "multiply", a, b }, grade).ok,
+            (a, b) =>
+              a * b !== sum.a * sum.b &&
+              ![a, b].some(isRound) &&
+              support({ kind: "multiply", a, b }, grade).ok,
             () => true,
           )
         : findPair(
             () => [withDigits(rng, digits(sum.a)), withDigits(rng, digits(sum.b))],
-            (a, b) => a * b !== sum.a * sum.b,
+            (a, b) => a * b !== sum.a * sum.b && ![a, b].some(isRound),
             (a, b) => a > 1 && b > 1,
           );
+      // 25 × 4, not 4 × 25: the drawing breaks up the first number ("Break 4 into 4").
+      const [a, b] = pair[0] <= 10 && pair[1] > 10 ? [pair[1], pair[0]] : pair;
       return {
         prompt: `${f(a)} × ${f(b)} = ?`,
         steps: explain({ kind: "multiply", a, b }, m).steps,
@@ -293,6 +300,7 @@ export function workedExample(
         (d, q) =>
           q !== q0 &&
           q > 1 &&
+          !isRound(q) &&
           support({ kind: "divide", a: d * q, b: d }, grade).ok &&
           d * q <= Math.max(limit === Number.MAX_SAFE_INTEGER ? 9999 : limit, 0),
         (d, q) => digits(d * q) === digits(sum.a),
@@ -564,6 +572,28 @@ export function onlyDifferentPlace(a: number, b: number): number | null {
   return diff.length === 1 ? diff[0] : null;
 }
 
+/** 20, 300, 5 000: one digit and zeros. Breaking these up by place value says nothing. */
+const isRound = (n: number) => n > 10 && placeParts(n).length === 1;
+
+/** Starting a × or a word sum's ×: break up what can be broken up, else work with the tens. */
+function startTimes(a: number, b: number, m: Messages): string {
+  const k = homeworkKindsFor(languageOf(m));
+  const parts = (n: number) =>
+    placeParts(n)
+      .map((p) => f(p.value))
+      .join(" + ");
+  const [small, big] = [Math.min(a, b), Math.max(a, b)];
+  if (big <= 10) return m.tutor.rowsOf(f(a), f(b));
+  const digit = (n: number) => Number(String(n)[0]);
+  if (isRound(big) && small <= 10)
+    return k.roundTimes(f(big), digit(big), String(big).length - 1, f(small));
+  if (isRound(a) && isRound(b)) return k.bothRound(`${digit(a)} × ${digit(b)}`);
+  const loose = [a, b].filter((n) => n > 10 && !isRound(n));
+  return loose.length === 2
+    ? m.tutor.breakBoth(f(a), parts(a), f(b), parts(b))
+    : m.tutor.breakFactor(f(loose[0]), parts(loose[0]));
+}
+
 /** After a second wrong try: how to start the child's OWN sum. Never the answer. */
 export function startHint(sum: Sum, family: Family, m: Messages): { say: string; show?: string } {
   if (isMore(sum)) return startMore(sum, m);
@@ -584,10 +614,7 @@ export function startHint(sum: Sum, family: Family, m: Messages): { say: string;
     case "subtract":
       return { say: m.tutor.subStart(f(sum.a), f(sum.b)) };
     case "multiply":
-      if (sum.a <= 10 && sum.b <= 10) return { say: m.tutor.rowsOf(f(sum.a), f(sum.b)) };
-      return sum.a >= 10 && sum.b >= 10
-        ? { say: m.tutor.breakBoth(f(sum.a), parts(sum.a), f(sum.b), parts(sum.b)) }
-        : { say: m.tutor.breakFactor(f(Math.max(sum.a, sum.b)), parts(Math.max(sum.a, sum.b))) };
+      return { say: startTimes(sum.a, sum.b, m) };
     case "divide":
       return { say: m.mq.howManyFit(f(sum.b), f(sum.a)) };
     case "fraction-add":
