@@ -751,7 +751,9 @@ test.describe("switch on", () => {
     await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
     await expect(page.getByTestId("msg-next")).toBeVisible();
     // A brand-new child: nothing is claimed, and nothing alarming is said.
-    await expect(page.locator("main")).not.toContainText(/struggl|weak|behind|fail/i);
+    await expect(
+      page.getByRole("main").filter({ has: page.getByTestId("msg-next") }),
+    ).not.toContainText(/struggl|weak|behind|fail/i);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(0);
