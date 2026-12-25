@@ -745,6 +745,7 @@ test.describe("switch on", () => {
     await page.goto(`/account/children/${childId}/class`);
     await page.getByLabel("Mathematics").selectOption({ index: 2 });
     await page.getByRole("button", { name: /Save/ }).click();
+    await expect(page.getByText(/[Ss]aved\.$/)).toBeVisible();
     await page.goto(`/account/calendar/add/${childId}`);
     const field = (label: string) =>
       page.getByLabel(label, { exact: true }).filter({ visible: true });

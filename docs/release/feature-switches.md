@@ -40,3 +40,13 @@ column is needed, and the feature's pages and phone routes refuse a direct visit
 | `EXPO_PUBLIC_LIVING_MASCOT` | Animated teachers                                | Off in store builds until the founder's phone check |
 
 The phone app has no copy of the server switches: it asks the server, so both always agree.
+
+## Two cautions about `B51_SLICE1`
+
+- **Going back is by the switch, never by older code.** Older versions cannot read the journeys made
+  under it (question 352).
+- **Turning it off keeps each open journey on its own rules,** but the "stop for now" of ordinary
+  practice and the second-failed-explanation guard are then off for those journeys too.
+
+With `INTELLIGENT_HOME`, "Ready for the test?" and the study plan count only questions new to the
+child. Without it they read the marks as Stage 47 always did (question 361).
