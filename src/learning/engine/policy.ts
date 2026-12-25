@@ -1170,12 +1170,8 @@ export function* journey(
     }
     // Review E3: away until after the six weeks: the latest answers are not recent, so nothing is
     // decided from them (never a request because a child was away).
-    // A child who practises once a week was not away: the gap must also be longer than this
-    // child's own usual ones (review N1).
-    const checkGaps = checks.slice(1).map((c, i) => c.day - checks[i].day);
     const sinceLast = checks.length > 0 ? day - checks[checks.length - 1].day : 0;
-    const away =
-      sinceLast >= R.retention.withoutPracticeDays && sinceLast > Math.max(0, ...checkGaps);
+    const away = sinceLast >= R.retention.withoutPracticeDays;
     if (capped && windowReview && !away) {
       // B: teaching went on past the window end and reached the six-week limit. A chosen
       // explanation without its own fair try: we don't know yet. Improving: said so. But a chain
@@ -1622,7 +1618,9 @@ export function* journey(
                 refer(
                   `after revision and support, ${calledForgetting() ? "not remembered" : "not shown alone"} at a later check: ${
                     !mixUpBack && left.length
-                      ? "no teaching approved for forgetting is left to try here"
+                      ? calledForgetting()
+                        ? "no teaching approved for forgetting is left to try here"
+                        : "why is not known yet, and no teaching approved for that is left to try here"
                       : "no approved teaching is left to try here"
                   } (review q107)`,
                 );

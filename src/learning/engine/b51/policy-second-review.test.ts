@@ -393,6 +393,59 @@ describe("N1, N2 (third review): a child who practises seldom still gets help, o
   });
 });
 
+describe("P1 (fourth review): a break never leads to a request on old answers", () => {
+  /** The newest answer alone before the request was this many days old. */
+  const age = (r: ReturnType<typeof run>) => {
+    const req = request(r.trace);
+    return req && req.day - Math.max(...alone(r.trace).map((a) => a.day));
+  };
+  it("two holidays: no request on the day of return (right with help, half right alone)", () => {
+    const bad: string[] = [];
+    let ended = 0;
+    for (const windowUsed of [0, 13, 25])
+      for (const first of [3, 4, 6, 8])
+        for (let second = first + 2; second <= 24; second += 2)
+          for (const of of [3, 4]) {
+            let left = [first, second];
+            const own = (n: Now) => n.req.purpose === "check";
+            const r = run(
+              (n) => (own(n) ? (n.checks % of < of - 2 ? true : "MIX") : true),
+              { windowUsed },
+              ({ checks }) => {
+                if (left.length === 0 || checks < left[0]) return 1;
+                left = left.slice(1);
+                return 21;
+              },
+            );
+            ended++;
+            const old = age(r) ?? 0;
+            if (old >= 7) bad.push(`${windowUsed} used, away at ${first} and ${second}: ${old}`);
+          }
+    expect(ended).toBeGreaterThan(100);
+    expect(bad).toEqual([]);
+  });
+  it("2 000 random children who often take breaks: never on an answer 7 or more days old", () => {
+    let seed = 23;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const bad: string[] = [];
+    let requests = 0;
+    for (let i = 0; i < 2000; i++) {
+      const [p, h, often] = [rnd() * 0.6, rnd(), rnd() * 0.15];
+      const r = run(
+        (n) => (rnd() < (n.req.purpose === "check" ? p : h) ? true : "MIX"),
+        { windowUsed: [0, 13, 25][i % 3] },
+        () => (rnd() < often ? 7 + Math.floor(rnd() * 25) : 1 + Math.floor(rnd() * 2)),
+      );
+      const old = age(r);
+      if (old === undefined) continue;
+      requests++;
+      if (old >= 7) bad.push(`${i}: ${old} days`);
+    }
+    expect(bad).toEqual([]);
+    expect(requests).toBeGreaterThan(200);
+  });
+});
+
 describe("S1 (third review): an earlier idea that shows only while the last checks are asked", () => {
   it("no request while it is open; after it, this skill is checked alone again", () => {
     let openFrom = -1;

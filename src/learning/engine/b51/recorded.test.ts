@@ -17,6 +17,8 @@ const RULES = grade6Fractions.b51Rules!;
 describe("recorded v4.3-b51 journeys replay to the same conclusions", () => {
   it("the record was made with exactly these rules", () =>
     expect(JSON.parse(JSON.stringify(RULES))).toEqual(recorded.rules));
+  it("the record holds reviews that were set aside", () =>
+    expect(JSON.stringify(recorded.journeys)).toContain('"setAside":true'));
   const plain = (x: unknown) => JSON.parse(JSON.stringify(x));
   for (const j of recorded.journeys)
     it(j.name, () => {

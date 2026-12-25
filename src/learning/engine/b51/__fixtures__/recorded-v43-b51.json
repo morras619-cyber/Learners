@@ -9547,6 +9547,1435 @@
       }
     },
     {
+      "name": "the last checks before a request go well: that review is set aside",
+      "code": "MIX",
+      "opts": {},
+      "events": [
+        { "type": "visit", "day": 0 },
+        { "type": "visit", "day": 1 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 2 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 3 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 4 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 5 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 6 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 7 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 8 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 9 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 10 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 11 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 12 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 13 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 14 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 15 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 16 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 17 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 18 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 19 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": true,
+            "notSure": false,
+            "misconception": null,
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 20 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": true,
+            "notSure": false,
+            "misconception": null,
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 21 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": true,
+            "notSure": false,
+            "misconception": null,
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 22 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        { "type": "help-again", "correct": false },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "help-again", "correct": false },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 23 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        { "type": "help-again", "correct": false },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "help-again", "correct": false },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 24 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "help-again", "correct": false },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "help-again", "correct": false },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        }
+      ],
+      "partWay": [
+        {
+          "events": 28,
+          "next": { "type": "session", "day": 8, "kind": "guided", "support": "example" },
+          "decisions": 0
+        },
+        {
+          "events": 57,
+          "next": { "type": "visit", "notBefore": null, "reason": "teaching" },
+          "decisions": 0
+        },
+        {
+          "events": 86,
+          "next": {
+            "type": "ask",
+            "day": 20,
+            "purpose": "check",
+            "activity": "independent",
+            "kind": "new",
+            "hintBefore": false,
+            "exampleBefore": false,
+            "exampleHidden": false,
+            "helpAfterWrong": false
+          },
+          "decisions": 0
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "parent-suggested",
+          "day": 24,
+          "evidence": [56, 57, 60, 61, 64, 65],
+          "note": "no clear progress in the teaching window"
+        }
+      ],
+      "reviews": [
+        {
+          "point": "day-12",
+          "day": 18,
+          "outcome": "c",
+          "improving": false,
+          "sufficient": true,
+          "remaining": [],
+          "chosen": null,
+          "answers": 48,
+          "reasons": [
+            "no appropriate approved strategy remains",
+            "the child is not improving in the latest checks alone",
+            "the evidence is sufficient",
+            "another way (early help) is not read by the engine here"
+          ],
+          "setAside": true
+        },
+        {
+          "point": "window-end",
+          "day": 24,
+          "outcome": "c",
+          "improving": false,
+          "sufficient": true,
+          "remaining": [],
+          "chosen": null,
+          "answers": 66,
+          "reasons": [
+            "no appropriate approved strategy remains",
+            "the child is not improving in the latest checks alone",
+            "the evidence is sufficient",
+            "another way (early help) is not read by the engine here"
+          ]
+        }
+      ],
+      "outcome": {
+        "worked": null,
+        "bEffect": null,
+        "explanationsTried": ["A", "B"],
+        "copyingNoticed": false,
+        "lowestRung": "hint-after-wrong",
+        "verifiedDay": null,
+        "decisions": [],
+        "laterChecks": [],
+        "retaught": false,
+        "practisedAgain": false,
+        "revised": false,
+        "referred": { "day": 24, "why": "no clear progress in the teaching window" },
+        "notYetConfirmed": false,
+        "insufficientRecentEvidence": false,
+        "missedChecks": 0,
+        "lastTeachingDay": 24
+      }
+    },
+    {
+      "name": "the last checks before a request are never finished",
+      "code": "MIX",
+      "opts": {},
+      "events": [
+        { "type": "visit", "day": 0 },
+        { "type": "visit", "day": 1 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 2 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 3 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 4 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 5 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 6 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 7 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 8 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 9 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 10 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 11 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 12 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 13 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 14 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 15 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 16 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 17 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "procedural"
+          }
+        },
+        { "type": "visit", "day": 18 },
+        { "type": "session" },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "application"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f0",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 19 },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f1",
+            "category": "procedural"
+          }
+        },
+        {
+          "type": "ask",
+          "answer": {
+            "correct": false,
+            "notSure": false,
+            "misconception": "MIX",
+            "form": "f2",
+            "category": "application"
+          }
+        },
+        { "type": "visit", "day": 79 }
+      ],
+      "partWay": [
+        {
+          "events": 21,
+          "next": {
+            "type": "ask",
+            "day": 6,
+            "purpose": "after-explain",
+            "activity": "independent",
+            "kind": "new",
+            "hintBefore": false,
+            "exampleBefore": false,
+            "exampleHidden": false,
+            "helpAfterWrong": false
+          },
+          "decisions": 0
+        },
+        {
+          "events": 43,
+          "next": { "type": "session", "day": 11, "kind": "guided", "support": "example" },
+          "decisions": 0
+        },
+        {
+          "events": 64,
+          "next": {
+            "type": "ask",
+            "day": 15,
+            "purpose": "practice",
+            "activity": "guided",
+            "kind": "same-as-example",
+            "hintBefore": false,
+            "exampleBefore": true,
+            "exampleHidden": false,
+            "helpAfterWrong": false
+          },
+          "decisions": 0
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "insufficient-recent-evidence",
+          "day": 79,
+          "evidence": [],
+          "note": "not enough practice within six weeks"
+        }
+      ],
+      "reviews": [
+        {
+          "point": "day-12",
+          "day": 18,
+          "outcome": "c",
+          "improving": false,
+          "sufficient": true,
+          "remaining": [],
+          "chosen": null,
+          "answers": 48,
+          "reasons": [
+            "no appropriate approved strategy remains",
+            "the child is not improving in the latest checks alone",
+            "the evidence is sufficient",
+            "another way (early help) is not read by the engine here"
+          ],
+          "setAside": true
+        }
+      ],
+      "outcome": {
+        "worked": null,
+        "bEffect": null,
+        "explanationsTried": ["A", "B"],
+        "copyingNoticed": false,
+        "lowestRung": "example",
+        "verifiedDay": null,
+        "decisions": [],
+        "laterChecks": [],
+        "retaught": false,
+        "practisedAgain": false,
+        "revised": false,
+        "referred": null,
+        "notYetConfirmed": true,
+        "insufficientRecentEvidence": true,
+        "missedChecks": 0,
+        "lastTeachingDay": 18
+      }
+    },
+    {
       "name": "late for a memory check",
       "code": "MIX",
       "opts": {},

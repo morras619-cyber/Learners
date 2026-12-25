@@ -66,6 +66,13 @@ const children: Record<string, Child> = {
     right: (n) => n.purpose !== "check",
     gap: (n) => (n.checks === 4 ? 60 : 1),
   },
+  "the last checks before a request go well: that review is set aside": {
+    right: (n) => n.purpose === "check" && n.checks < 6 && n.checks % 2 === 1,
+  },
+  "the last checks before a request are never finished": {
+    right: () => false,
+    gap: (n) => (n.checks === 2 ? 60 : 1),
+  },
   "late for a memory check": { right: () => true, gap: (n) => (n.checks >= 6 ? 20 : 1) },
   "practised elsewhere now and then": {
     right: (n) => n.b,

@@ -110,17 +110,38 @@ reproduced with a failing test first (11 of the new policy tests fail on 6f0fa8c
 - **N1 (blocking).** A child who gets everything wrong and practises once or twice a week got no
   request, and both explanations then counted as failed, so nothing was left. The checks alone that
   follow a review (c) now run to their end instead of stopping at the teaching's six weeks (they
-  have six weeks of their own), and "away" means longer than the child's own usual gap.
+  have six weeks of their own).
 - **N2.** When those checks go well, or are never finished, the review is set aside and no longer
   counts against the explanations.
 - **S1.** An earlier idea that shows only while those checks are asked is now taught and checked
   first; no request goes out while it is open.
 - **S2.** An old finished card no longer hides the "go back a step" that a waiting journey needs.
 - **S3.** The recorded journeys use the rules the app stores (the pack's own), cover the missing
-  kinds (18 journeys) and check what the Brain asks next part-way.
+  kinds (20 journeys) and check what the Brain asks next part-way.
 - **S4, N3.** Open questions 359 and 358. **N4** joins question 354.
 - **S5.** A third older assertion changed in the second round: in `b51/earlier-first.test.ts`,
   "the original goes well" now also answers the later memory checks correctly, because failed memory
   checks can lead to a request of their own.
 
 **Not accepted until these corrections are independently verified.**
+
+## Fourth educational review (a4ce415, 25 December 2026): ACCEPT WITH FIXES
+
+For the bounded Grade 6 fractions slice behind its off switch. AI review, not teacher approval.
+N1, N2, S1 and the Afrikaans wording are closed: 0 of 1,500 random children were left without both
+teaching and a request over up to 8 journeys (269 on 6f0fa8c).
+
+- **P1 (fix before activation), corrected.** The third round had made "away" longer than the
+  child's longest earlier gap, so one holiday switched the protection off for the next: a request
+  could go out on the day of return, on old answers. The extra condition is removed; two tests that
+  failed before now pass, and N1 stays closed without it.
+- **P2, P3.** Children who practise seldom, and the parent's words for them: question 360.
+- A break in the middle of the last questions: question 355 item 7.
+
+## Fourth technical review (a4ce415, 25 December 2026): ACCEPT WITH FIXES
+
+S1, S2, S3 and S5 are closed; S4 is question 359. v4.3, v4.4 and v4.5 behaved the same in 6,000
+random journeys each. No request while an earlier idea was open (0 of 9,883; 72 on 6f0fa8c).
+
+- **T1 (fix before acceptance), corrected.** The same fault as P1, found independently.
+- **T2, corrected.** The recorded journeys now hold two with a review set aside.
