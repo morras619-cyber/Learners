@@ -11,22 +11,25 @@ import sk from "@/components/sketch/sketch.module.css";
 import { messagesFor } from "@/i18n";
 import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
 import { htmlLang, toLanguage } from "@/i18n/languages";
-import { addDays, childCalendar, formatDay, mondayOf, todayInSA } from "@/lib/calendar";
+import {
+  addDays,
+  childCalendar,
+  formatDay,
+  mondayOf,
+  weekToShow,
+  WEEKS_AHEAD,
+  todayInSA,
+} from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
 import { todaysSession } from "@/lib/study";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { getConfig } from "@/lib/config";
 import { activeDayKind, isHoliday } from "@/lib/day-kind";
-import { canPracticeTest, checkOffer } from "@/exams/practice-test";
-import { eventPracticeHeld } from "@/learning/planner/test-holds";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "../study/StudySession";
 import { EventCard, whenWords } from "./EventCard";
 
 export const metadata: Metadata = { title: "My calendar - Wraggies" };
-
-/** How many weeks ahead the child can page. */
-const WEEKS_AHEAD = 8;
 
 async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
   const { learner } = await requireChild();
@@ -37,11 +40,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const thisMonday = mondayOf(today);
   // The week to show: this week, or a Monday up to 8 weeks ahead (or the week before).
   const { week } = await searchParams;
-  const asked = week && /^\d{4}-\d{2}-\d{2}$/.test(week) ? mondayOf(week) : thisMonday;
-  const monday =
-    asked < addDays(thisMonday, -7) || asked > addDays(thisMonday, WEEKS_AHEAD * 7)
-      ? thisMonday
-      : asked;
+  const monday = weekToShow(week, today);
   const sunday = addDays(monday, 6);
   // Subject names in the child's language. Only the child's own events.
   const { subjects } = await subjectsForGrade(

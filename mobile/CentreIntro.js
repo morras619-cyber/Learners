@@ -2,6 +2,8 @@ import React from "react";
 import { View, Text, Image, StyleSheet } from "react-native";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { usePageLayout } from "./PageScene";
+import { useLiveConnection } from "./liveConnection";
+import LiveCentre, { LIVE_CENTRES } from "./LiveCentres";
 const art = {
   homework: require("./assets/adventure/homework.webp"),
   exams: require("./assets/adventure/exams.webp"),
@@ -10,7 +12,26 @@ const art = {
   club: require("./assets/adventure/club.webp"),
   calendar: require("./assets/adventure/plan.webp"),
 };
-export default function CentreIntro({ centre, lang, children, calendar = false, live = false }) {
+/**
+ * A centre's page. Signed in to a server, My Calendar, My Plan and the Exam Centre are the real
+ * thing (LiveCentres.js); every other centre, and the preview app, says it is not connected yet.
+ */
+export default function CentreIntro(props) {
+  const { centre, lang, children, calendar = false, live = false } = props;
+  const connection = useLiveConnection();
+  const page = calendar ? "calendar" : centre[0];
+  if (!live || children || !connection || !LIVE_CENTRES.includes(page)) return <Card {...props} />;
+  return (
+    <LiveCentre
+      key={page}
+      page={page}
+      connection={connection}
+      lang={lang}
+      intro={(content) => <Card {...props}>{content}</Card>}
+    />
+  );
+}
+function Card({ centre, lang, children, calendar = false, live = false }) {
   const { split, short } = usePageLayout();
   const t = (a, b) => (lang ? b : a);
   const key = calendar ? "calendar" : centre[0];

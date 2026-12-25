@@ -408,6 +408,25 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 
 **Authorisation (all practice and test routes).** `Authorization: Bearer <child session token>` from `POST session`. Every query is limited to the signed-in child: another child's session, test or event, even a brother's or sister's in the same family, is answered with 404 as if it did not exist (tested for a sibling and for another family on every test route, including replaying the owner's exact answer). No token, or an expired one: 401 `unauthorized`. These routes return 404 in production until the phone app is approved for production use.
 
+### My Calendar, study plan and Exam Centre (#67 Q6-b)
+
+The website's own calendar, study plan and Exam Centre for the phone. **Only with the intelligent homepage switch** (`INTELLIGENT_HOME`, off by default, refused in production): with it off every route below answers 404 `not_available` and the phone shows its "not connected yet" page. Tests are taken through the `tests` routes above.
+
+| Route                                  | What it does                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `GET calendar?week=YYYY-MM-DD`         | One week (`days`, Monday first), today's study session (`study`, or `null`), `previousWeek` and `nextWeek` (`null` at the end) |
+| `POST calendar/done` `{eventId, done}` | The child ticks their own homework or project. 404 `not_found` for anything else                                               |
+| `POST study/done` `{}`                 | "I did it" on a day with only school-book revision. 404 `not_available` on any other day                                       |
+| `GET exams`                            | Tests coming up, tests to carry on with, every subject, finished tests (no marks)                                              |
+| `GET exams/{code}`                     | The subject's topics that can be in a practice test now, by term                                                               |
+| `POST exams` `{subjectCode, topicIds}` | 201 `{testId}`: a practice test on the child's own choice (1 to 40 topics)                                                     |
+| `POST exams` `{againTestId}`           | 201 `{testId}`: another one like their own earlier test, new questions first                                                   |
+
+- `days[].events` are what a parent recorded; `days[].suggested` is the study plan's suggestion and is always shown as such. Suggestions are only for coming days: a day that went by is never sent as missed.
+- A topic the Brain rests is not listed, not planned and not startable. The phone gets `not_available` and no reason; it says "Choose other topics for now".
+- With the switch on, `GET tests` and `POST tests` follow the same rests (`canPractise: false`, `openTestId: null`, 404 `not_available`). The "Where are we?" check keeps its own rule.
+- `days[].holiday` is always `false` until the founder allows the app to read verified dates (`src/lib/day-kind.ts`).
+
 ### Check-ups, next steps and lessons (built 13 December 2026, Priority 2; session token)
 
 Source: `src/lib/mobile-checkups.ts`; tests: `src/lib/mobile-p2.db.test.ts` (real phone sessions through the real route files, made-up families only). Each route calls the website's own diagnosis engine (`src/diagnosis/checkup.ts`, `src/diagnosis/report.ts`, as `src/app/kids/checkup/actions.ts` and the child's topic, check-up and lesson pages use it): the same question choice, follow-up questions, marking, mix-up detection, help ladder, evidence rules, step order, stickers and XP. The phone marks nothing and decides nothing. Today only Grade 6 Common Fractions has a check-up; every other topic answers 404 `not_available` (the topic page simply shows no check-up). The content is a draft: `showsDraft` is `true`, so show the prototype banner, and with drafts switched off (the production rule) none of it is offered (tested).

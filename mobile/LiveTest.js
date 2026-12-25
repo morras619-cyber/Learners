@@ -1,0 +1,246 @@
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
+import { ActivityIndicator, Text, TextInput, View } from "react-native";
+import { Action, s } from "./LiveCheckup";
+import { Question } from "./LivePractice";
+const { WORDS } = require("./planWords.cjs");
+const { testView, resultView, waitingMarks } = require("./planView.cjs");
+const TYPED = ["empty", "too_long", "not_allowed", "long_number"];
+
+/** A typed or on-paper answer. The server checks and marks it; only its size is limited here. */
+function WrittenQuestion({ written, w, busy, problem, submitLabel, onAnswer }) {
+  const [text, setText] = useState("");
+  const onPaper = written.format === "on_paper";
+  return (
+    <View style={s.stack}>
+      <Text style={s.heading}>{written.prompt}</Text>
+      <Text style={s.body}>{w.worth(written.marks)}</Text>
+      {onPaper ? (
+        <Text style={s.body}>{w.onPaperNow}</Text>
+      ) : (
+        <TextInput
+          style={[s.input, written.format === "written" && { minHeight: 130, fontSize: 19 }]}
+          accessibilityLabel={w.yourAnswerHere}
+          placeholder={w.yourAnswerHere}
+          value={text}
+          onChangeText={setText}
+          editable={!busy}
+          multiline={written.format === "written"}
+          maxLength={written.maxLength}
+          autoCorrect={false}
+          spellCheck={false}
+        />
+      )}
+      {!!problem && (
+        <Text accessibilityLiveRegion="polite" style={s.label}>
+          {problem}
+        </Text>
+      )}
+      <Action
+        primary
+        label={onPaper ? w.wroteOnPaper : submitLabel}
+        disabled={busy}
+        onPress={() => onAnswer(onPaper ? "" : text)}
+      />
+    </View>
+  );
+}
+
+/** One answer afterwards: what the child said and, where it helps, the right answer. */
+function AnswerCard({ a, w }) {
+  const typed = a.writtenFormat !== null;
+  return (
+    <View style={s.card}>
+      <Text style={s.label}>{a.prompt}</Text>
+      {a.writtenFormat === "on_paper" ? (
+        <Text style={s.body}>{w.writtenOnPaper}</Text>
+      ) : (
+        <Text style={s.body}>
+          {typed ? w.youWrote : w.youSaid} {a.given}
+        </Text>
+      )}
+      <Text style={s.body}>
+        {a.markedBy === "waiting" ? w.waiting : w.marksGot(a.marksAwarded, a.marks)}
+      </Text>
+      {!!a.right && (
+        <Text style={s.body}>
+          {typed ? w.goodAnswer : w.rightAnswer} {a.right}
+        </Text>
+      )}
+      {!!a.workedStep && <Text style={s.body}>{a.workedStep}</Text>}
+    </View>
+  );
+}
+
+/**
+ * A practice test or the "Where are we?" check on the phone: no hints, nothing about right or
+ * wrong until the end, no running clock (the minutes are only a guide). Every answer is stored by
+ * the server as it is given, so leaving and carrying on later loses nothing.
+ */
+export default function LiveTest({ api, token, testId, lang, onClose, onAgain, onExpired }) {
+  const t = (en, af) => (lang ? af : en);
+  const w = WORDS[lang ? 1 : 0].test;
+  const study = WORDS[lang ? 1 : 0].study;
+  const [view, setView] = useState(null);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [problem, setProblem] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [reload, setReload] = useState(0);
+  const inFlight = useRef(false);
+  const failed = useEffectEvent((e) => {
+    if (e.message === "unauthorized") onExpired();
+    else setError(e.message);
+  });
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const next = testView(await api.test(token, testId), testId);
+        const done = next.completed ? resultView(await api.testResult(token, testId), testId) : null;
+        if (!live) return;
+        setView(next);
+        setResult(done);
+        setProblem("");
+      } catch (e) {
+        if (live) failed(e);
+      } finally {
+        if (live) {
+          inFlight.current = false;
+          setBusy(false);
+        }
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, [api, token, testId, reload]);
+
+  const answer = async (value) => {
+    if (inFlight.current || value === null) return;
+    inFlight.current = true;
+    setBusy(true);
+    setProblem("");
+    try {
+      await api.answerTest(token, testId, { index: view.index, answer: value });
+      // The next question, or the result, always comes from the server.
+      setReload((n) => n + 1);
+    } catch (e) {
+      inFlight.current = false;
+      setBusy(false);
+      if (e.message === "unauthorized") onExpired();
+      else if (TYPED.includes(e.message)) setProblem(w.typed[e.message]);
+      else setError(e.message);
+    }
+  };
+
+  const check = view?.kind === "check";
+  const last = view && view.index === view.total - 1;
+  const submitLabel = last ? w.finish : w.next;
+  return (
+    <View style={s.root}>
+      <View style={s.top}>
+        <Action label={t("Back", "Terug")} onPress={onClose} disabled={busy} />
+        <Text accessibilityRole="header" style={[s.heading, { flex: 1 }]}>
+          {check ? w.checkTitle : w.title}
+        </Text>
+      </View>
+      {view?.showsDraft && (
+        <Text style={s.notice}>
+          {t(
+            "Prototype - content not yet teacher-reviewed",
+            "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
+          )}
+        </Text>
+      )}
+      {error ? (
+        <View style={s.card} accessibilityLiveRegion="polite">
+          <Text style={s.body}>
+            {t(
+              "We can't open this now. Your answers are safe.",
+              "Ons kan dit nie nou oopmaak nie. Jou antwoorde is veilig.",
+            )}
+          </Text>
+          <Action
+            primary
+            label={t("Try again", "Probeer weer")}
+            onPress={() => {
+              setError("");
+              setReload((n) => n + 1);
+            }}
+          />
+        </View>
+      ) : !view ? (
+        <ActivityIndicator accessibilityLabel={t("Loading", "Laai")} />
+      ) : result ? (
+        <>
+          <View style={s.card}>
+            <Text style={s.heading}>{check ? w.checkDone : w.done}</Text>
+            {check ? (
+              <Text style={s.body}>{w.checkNext}</Text>
+            ) : (
+              <>
+                <Text style={s.label}>{w.marksGot(result.marksAwarded, result.marksTotal)}</Text>
+                {waitingMarks(result) > 0 && (
+                  <Text style={s.body}>{w.waitingMarks(waitingMarks(result))}</Text>
+                )}
+              </>
+            )}
+            <Action primary label={t("Back", "Terug")} onPress={onClose} />
+            {!check && onAgain && <Action label={w.again} onPress={() => onAgain(testId)} />}
+          </View>
+          {!check && (
+            <>
+              {result.onPaper?.length > 0 && (
+                <View style={s.card}>
+                  <Text style={s.label}>{w.onPaper}</Text>
+                  {result.onPaper.map((line) => (
+                    <Text key={line} style={s.body}>
+                      {line}
+                    </Text>
+                  ))}
+                </View>
+              )}
+              <Text accessibilityRole="header" style={s.heading}>
+                {w.yourAnswers}
+              </Text>
+              {result.answers.map((a) => (
+                <AnswerCard key={a.index} a={a} w={w} />
+              ))}
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          {view.index === 0 && (
+            <Text style={s.body}>
+              {check ? w.checkIntro : `${w.noHints} ${study.minutes(view.minutes)}.`}
+            </Text>
+          )}
+          <Text style={s.body}>
+            {t("Question", "Vraag")} {view.index + 1} / {view.total}
+          </Text>
+          {view.current.type === "written" ? (
+            <WrittenQuestion
+              key={view.index}
+              written={view.current.written}
+              w={w}
+              busy={busy}
+              problem={problem}
+              submitLabel={submitLabel}
+              onAnswer={answer}
+            />
+          ) : (
+            <Question
+              key={view.index}
+              question={view.current}
+              lang={lang}
+              busy={busy}
+              submitLabel={submitLabel}
+              onAnswer={answer}
+            />
+          )}
+        </>
+      )}
+    </View>
+  );
+}

@@ -359,6 +359,18 @@ export async function childCalendar(db: Db, learnerId: string, from: string, to:
   return occurrencesFor(db, learnerId, from, to);
 }
 
+/** How many weeks ahead a child can page. */
+export const WEEKS_AHEAD = 8;
+
+/** The Monday a child's calendar shows: the asked week (last week to 8 weeks on), else this one. */
+export function weekToShow(week: string | undefined, today: string) {
+  const thisMonday = mondayOf(today);
+  const asked = week && /^\d{4}-\d{2}-\d{2}$/.test(week) ? mondayOf(week) : thisMonday;
+  return asked < addDays(thisMonday, -7) || asked > addDays(thisMonday, WEEKS_AHEAD * 7)
+    ? thisMonday
+    : asked;
+}
+
 /** The child ticks or unticks their own project or homework. */
 export async function setDoneByChild(db: Db, learnerId: string, eventId: string, done: boolean) {
   if (!z.uuid().safeParse(eventId).success) return false;

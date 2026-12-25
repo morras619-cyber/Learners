@@ -1,0 +1,467 @@
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
+import { ActivityIndicator, Text, View } from "react-native";
+import { Action, s } from "./LiveCheckup";
+import LivePractice from "./LivePractice";
+import LiveTest from "./LiveTest";
+const { WORDS } = require("./planWords.cjs");
+const {
+  calendarView,
+  examsView,
+  examSubjectView,
+  whenWords,
+  dayWords,
+  toggle,
+} = require("./planView.cjs");
+
+/** The centres that have a live page. The others keep their "Not connected yet." card. */
+export const LIVE_CENTRES = ["calendar", "plan", "exams"];
+
+/** Today's session from the one study plan: topics to practise, a test or the quick check. */
+function Study({ data, w, busy, act }) {
+  const study = data.study;
+  if (!study) return null;
+  const when = whenWords(study.testDay, data.today, w);
+  return (
+    <View style={s.card}>
+      <Text accessibilityRole="header" style={s.heading}>
+        {w.study.title}
+      </Text>
+      {study.kind === "test_day" ? (
+        <Text style={s.label}>{w.study.goodLuck}</Text>
+      ) : (
+        <>
+          <Text style={s.body}>{w.study.forTest(study.testTitle, when)}</Text>
+          <Text style={s.label}>
+            {study.subjectName} · {w.study.minutes(study.minutes)}
+          </Text>
+          {!study.bookOnly && (
+            <Text style={s.body}>{w.study.rounds(study.roundsDone, study.rounds)}</Text>
+          )}
+          {study.done && <Text style={s.label}>{w.study.done}</Text>}
+          {study.kind === "review" && (
+            <Text style={s.body}>{study.canPractise ? w.test.today : w.study.review}</Text>
+          )}
+        </>
+      )}
+      {study.check && (
+        <>
+          <Text style={s.body}>{w.test.checkIntro}</Text>
+          <Action
+            label={study.check.continueTestId ? w.test.checkContinue : w.test.checkStart}
+            disabled={busy}
+            onPress={() => act.check(study.eventId, study.check)}
+          />
+        </>
+      )}
+      {study.canPractise && (
+        <Action
+          primary
+          label={w.test.start}
+          disabled={busy}
+          onPress={() => act.test(study.eventId)}
+        />
+      )}
+      {study.kind === "test_day" && study.topics.length > 0 && (
+        <Text style={s.body}>{w.study.warmUp}</Text>
+      )}
+      {study.topics.map((topic) =>
+        topic.practise ? (
+          <Action
+            key={topic.id}
+            label={topic.title}
+            disabled={busy}
+            onPress={() => act.practise(topic.id, study.subjectCode)}
+          />
+        ) : (
+          <Text key={topic.id} style={s.body}>
+            {w.study.book}: {topic.title}
+          </Text>
+        ),
+      )}
+      {study.bookOnly && !study.done && study.kind !== "test_day" && (
+        <Action primary label={w.study.didIt} disabled={busy} onPress={act.studyDone} />
+      )}
+    </View>
+  );
+}
+
+function CalendarEvent({ event, w, busy, act }) {
+  const times = [event.startTime, event.endTime].filter(Boolean).join(" – ");
+  return (
+    <View style={s.stack}>
+      <Text style={s.label}>{event.title}</Text>
+      <Text style={s.body}>
+        {[w.kinds[event.kind] ?? w.kinds.other, event.subjectName, times]
+          .filter(Boolean)
+          .join(" · ")}
+      </Text>
+      {event.canTick && (
+        <Action
+          label={event.done ? w.done : w.tapDone}
+          selected={event.done}
+          disabled={busy}
+          onPress={() => act.tick(event.id, !event.done)}
+        />
+      )}
+      {event.check && (
+        <Action
+          label={event.check.continueTestId ? w.test.checkContinue : w.test.checkStart}
+          disabled={busy}
+          onPress={() => act.check(event.id, event.check)}
+        />
+      )}
+      {event.canPractise && (
+        <Action label={w.test.start} disabled={busy} onPress={() => act.test(event.id)} />
+      )}
+    </View>
+  );
+}
+
+/** Suggested study is always labelled, apart from the dates a grown-up recorded. */
+const Suggested = ({ day, w }) =>
+  day.suggested.map((x, i) => (
+    <Text key={i} style={s.body}>
+      {w.plan.suggested}: {x.subjectName}
+      {" · "}
+      {x.kind === "review" ? w.plan.goOver : x.topics.join(", ")}
+    </Text>
+  ));
+
+function Calendar({ data, plan, w, lang, busy, act }) {
+  // Today's session belongs to this week, as on the website.
+  const thisWeek = data.days.some((d) => d.day === data.today);
+  const days = plan ? data.days.filter((d) => d.suggested.length > 0) : data.days;
+  return (
+    <>
+      {thisWeek && <Study data={data} w={w} busy={busy} act={act} />}
+      {plan && !(thisWeek && data.study) && !days.length && <Text style={s.label}>{w.free}</Text>}
+      {days.map((d) => (
+        <View key={d.day} style={s.card}>
+          <Text accessibilityRole="header" style={s.label}>
+            {d.day === data.today ? w.today + " · " : ""}
+            {dayWords(d.day, lang)}
+          </Text>
+          {d.holiday && <Text style={s.body}>{w.plan.holiday}</Text>}
+          {!plan &&
+            d.events.map((e) => <CalendarEvent key={e.id} event={e} w={w} busy={busy} act={act} />)}
+          <Suggested day={d} w={w} />
+          {!plan && !d.holiday && !d.events.length && !d.suggested.length && (
+            <Text style={s.body}>{w.free}</Text>
+          )}
+        </View>
+      ))}
+      {days.some((d) => d.suggested.length > 0) && (
+        <Text style={s.body}>{w.plan.missedDay}</Text>
+      )}
+      {data.previousWeek && (
+        <Action label={w.prevWeek} disabled={busy} onPress={() => act.week(data.previousWeek)} />
+      )}
+      {data.nextWeek && (
+        <Action label={w.nextWeek} disabled={busy} onPress={() => act.week(data.nextWeek)} />
+      )}
+    </>
+  );
+}
+
+const Heading = ({ children }) => (
+  <Text accessibilityRole="header" style={s.heading}>
+    {children}
+  </Text>
+);
+
+function Exams({ data, w, busy, act }) {
+  const e = w.exams;
+  return (
+    <>
+      {data.carryOn.length > 0 && (
+        <View style={s.card}>
+          <Heading>{e.carryOn}</Heading>
+          {data.carryOn.map((x) => (
+            <Action
+              key={x.testId}
+              primary
+              disabled={busy}
+              label={`${x.title} · ${e.answered(x.answered, x.total)}`}
+              onPress={() => act.open(x.testId)}
+            />
+          ))}
+        </View>
+      )}
+      {data.coming.length > 0 && (
+        <View style={s.card}>
+          <Heading>{e.comingUp}</Heading>
+          {data.coming.map((x) => (
+            <View key={x.eventId} style={s.stack}>
+              <Text style={s.label}>{x.title}</Text>
+              <Text style={s.body}>
+                {[x.subjectName, whenWords(x.day, data.today, w)].filter(Boolean).join(" · ")}
+              </Text>
+              {x.canPractise && (
+                <Action label={w.test.start} disabled={busy} onPress={() => act.test(x.eventId)} />
+              )}
+            </View>
+          ))}
+        </View>
+      )}
+      {data.canChooseTest && (
+        <View style={s.card}>
+          <Heading>{e.choose}</Heading>
+          {data.subjects.map((x) => (
+            <Action
+              key={x.code}
+              label={x.name}
+              disabled={busy}
+              onPress={() => act.subject(x.code)}
+            />
+          ))}
+        </View>
+      )}
+      {data.done.length > 0 && (
+        <View style={s.card}>
+          <Heading>{e.done}</Heading>
+          {data.done.map((x) => (
+            <Action
+              key={x.testId}
+              label={x.title}
+              disabled={busy}
+              onPress={() => act.open(x.testId)}
+            />
+          ))}
+        </View>
+      )}
+    </>
+  );
+}
+
+/** One subject: tick topics for a practice test, or practise one of them. Always the child's choice. */
+function ExamSubject({ data, w, busy, act, refused }) {
+  const e = w.exams;
+  const [chosen, setChosen] = useState([]);
+  const topics = data.terms.flatMap((term) => term.topics);
+  return (
+    <View style={s.card}>
+      <Text accessibilityRole="header" style={s.heading}>
+        {data.subject.name}
+      </Text>
+      {!topics.length ? (
+        <Text style={s.body}>{e.nothingHere}</Text>
+      ) : (
+        <>
+          <Text style={s.body}>{e.yourChoice}</Text>
+          <Text style={s.label}>{e.pickTopics}</Text>
+          {topics.map((x) => (
+            <Action
+              key={x.id}
+              label={(chosen.includes(x.id) ? "✓ " : "") + x.title}
+              selected={chosen.includes(x.id)}
+              disabled={busy}
+              onPress={() => setChosen((old) => toggle(old, x.id))}
+            />
+          ))}
+          {refused && (
+            <Text accessibilityLiveRegion="polite" style={s.label}>
+              {e.notNow}
+            </Text>
+          )}
+          <Action
+            primary
+            label={e.startTest}
+            disabled={busy || !chosen.length}
+            onPress={() => act.chosen({ subjectCode: data.subject.code, topicIds: chosen })}
+          />
+          {chosen.length === 1 && (
+            <Action
+              label={e.practise}
+              disabled={busy}
+              onPress={() => act.practise(chosen[0], data.subject.code)}
+            />
+          )}
+        </>
+      )}
+    </View>
+  );
+}
+
+/**
+ * The live page of My Calendar, My Plan or the Exam Centre. The server plans, chooses and marks;
+ * this only shows its reply and sends the child's taps. `intro` wraps the lists in the centre's
+ * own card; with nothing inside, that card says "Not connected yet." (the feature is switched off).
+ */
+export default function LiveCentre({ page, connection, lang, intro }) {
+  const { api, token, buddy, onExpired } = connection;
+  const t = (en, af) => (lang ? af : en);
+  const w = WORDS[lang ? 1 : 0];
+  const [data, setData] = useState(null);
+  const [subject, setSubject] = useState(null);
+  const [week, setWeek] = useState(null);
+  const [open, setOpen] = useState(null);
+  const [error, setError] = useState("");
+  const [refused, setRefused] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [reload, setReload] = useState(0);
+  const inFlight = useRef(false);
+  const failed = useEffectEvent((e) => {
+    if (e.message === "unauthorized") onExpired();
+    else setError(e.message);
+  });
+  useEffect(() => {
+    let live = true;
+    (page === "exams" ? api.exams(token).then(examsView) : api.calendar(token, week).then(calendarView))
+      .then((next) => {
+        if (live) setData(next);
+      })
+      .catch((e) => {
+        if (live) failed(e);
+      });
+    return () => {
+      live = false;
+    };
+  }, [api, token, page, week, reload]);
+
+  const refresh = () => {
+    setError("");
+    setReload((n) => n + 1);
+  };
+  /** One request at a time; "not available now" is never an error message. */
+  const run = async (action) => {
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setBusy(true);
+    setRefused(false);
+    try {
+      await action();
+    } catch (e) {
+      if (e.message === "unauthorized") onExpired();
+      else if (e.message === "not_available" || e.message === "not_found") {
+        setRefused(true);
+        setReload((n) => n + 1);
+      } else setError(e.message);
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
+  };
+  const openTest = (reply) => {
+    if (reply?.version !== 1 || typeof reply.testId !== "string") throw Error("invalid_response");
+    setOpen({ testId: reply.testId });
+  };
+  const act = {
+    week: setWeek,
+    open: (testId) => setOpen({ testId }),
+    test: (eventId) => run(async () => openTest(await api.startTest(token, eventId))),
+    check: (eventId, check) =>
+      check.continueTestId
+        ? setOpen({ testId: check.continueTestId })
+        : run(async () => openTest(await api.startTest(token, eventId, "check"))),
+    chosen: (body) => run(async () => openTest(await api.startChosenTest(token, body))),
+    again: (againTestId) =>
+      run(async () => openTest(await api.startChosenTest(token, { againTestId }))),
+    subject: (code) => run(async () => setSubject(examSubjectView(await api.examSubject(token, code)))),
+    practise: (topicId, subjectCode) =>
+      run(async () => {
+        const round = await api.startPractice(token, topicId);
+        if (round?.version !== 1 || typeof round.sessionId !== "string")
+          throw Error("invalid_response");
+        setOpen({ sessionId: round.sessionId, subjectCode });
+      }),
+    tick: (eventId, done) =>
+      run(async () => {
+        await api.calendarDone(token, eventId, done);
+        refresh();
+      }),
+    studyDone: () =>
+      run(async () => {
+        await api.studyDone(token);
+        refresh();
+      }),
+  };
+  const close = () => {
+    setOpen(null);
+    refresh();
+  };
+
+  if (open?.testId)
+    return (
+      <LiveTest
+        key={open.testId}
+        api={api}
+        token={token}
+        testId={open.testId}
+        lang={lang}
+        onClose={close}
+        onAgain={page === "exams" ? act.again : undefined}
+        onExpired={onExpired}
+      />
+    );
+  if (open?.sessionId)
+    return (
+      <LivePractice
+        key={open.sessionId}
+        api={api}
+        token={token}
+        sessionId={open.sessionId}
+        entrySubject={open.subjectCode}
+        lang={lang}
+        buddy={buddy}
+        onClose={close}
+        onExpired={onExpired}
+      />
+    );
+  if (error === "not_available") return intro(null);
+  return intro(
+    <View style={s.stack}>
+      {error ? (
+        <View style={s.card} accessibilityLiveRegion="polite">
+          <Text style={s.body}>
+            {t("We can't open this now.", "Ons kan dit nie nou oopmaak nie.")}
+          </Text>
+          <Action primary label={t("Try again", "Probeer weer")} onPress={refresh} />
+        </View>
+      ) : !data ? (
+        <ActivityIndicator accessibilityLabel={t("Loading", "Laai")} />
+      ) : (
+        <>
+          {data.showsDraft && (
+            <Text style={s.notice}>
+              {t(
+                "Prototype - content not yet teacher-reviewed",
+                "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie",
+              )}
+            </Text>
+          )}
+          {page !== "exams" ? (
+            <Calendar
+              data={data}
+              plan={page === "plan"}
+              w={w}
+              lang={lang}
+              busy={busy}
+              act={act}
+            />
+          ) : subject ? (
+            <>
+              <Action
+                label={t("Back", "Terug")}
+                disabled={busy}
+                onPress={() => {
+                  setSubject(null);
+                  setRefused(false);
+                }}
+              />
+              <ExamSubject
+                key={subject.subject.code}
+                data={subject}
+                w={w}
+                busy={busy}
+                act={act}
+                refused={refused}
+              />
+            </>
+          ) : (
+            <Exams data={data} w={w} busy={busy} act={act} />
+          )}
+        </>
+      )}
+    </View>,
+  );
+}

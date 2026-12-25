@@ -120,6 +120,7 @@ export function Question({
   mathsDesk = false,
   board,
   onBoard,
+  submitLabel,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
@@ -322,7 +323,7 @@ export function Question({
         </Pressable>
       ) : !reading && (
         <Button
-          label={t("Check answer", "Kontroleer antwoord")}
+          label={submitLabel || t("Check answer", "Kontroleer antwoord")}
           variant="primary"
           disabled={busy || encoded === null}
           onPress={() => onAnswer(encoded, hint)}

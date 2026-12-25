@@ -1,0 +1,40 @@
+import { createRequire } from "node:module";
+import { describe, expect, it } from "vitest";
+import { messagesFor } from ".";
+import { calendarPlanMessagesFor } from "./calendar-plan";
+import { examCentreMessagesFor } from "./exam-centre";
+
+const { WORDS } = createRequire(import.meta.url)("../../mobile/planWords.cjs") as {
+  WORDS: Record<string, unknown>[];
+};
+
+/** Every phone word must be the website's word; functions are compared by what they say. */
+function same(phone: unknown, web: unknown, where: string) {
+  if (typeof phone === "function") {
+    for (const args of [
+      [1, 1],
+      [2, 5],
+    ])
+      expect((phone as (...a: number[]) => string)(...args), where).toBe(
+        (web as (...a: number[]) => string)(...args),
+      );
+  } else if (typeof phone === "string") expect(phone, where).toBe(web);
+  else
+    for (const [k, v] of Object.entries(phone as object))
+      same(v, (web as Record<string, unknown>)?.[k], `${where}.${k}`);
+}
+
+describe("the phone says what the website says (calendar, study, Exam Centre, tests)", () => {
+  it.each([
+    [0, "en"],
+    [1, "af"],
+  ])("language %i (%s)", (i, language) => {
+    const m = messagesFor(language);
+    const { study, plan, test, exams, ...calendar } = WORDS[i];
+    same(calendar, m.calendar, "calendar");
+    same(study, m.study, "study");
+    same(plan, calendarPlanMessagesFor(language), "plan");
+    same(test, m.test, "test");
+    same(exams, examCentreMessagesFor(language), "exams");
+  });
+});

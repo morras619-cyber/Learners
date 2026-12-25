@@ -35,6 +35,11 @@ const knownErrors = new Set([
   "no_lesson",
   "not_asked",
   "already_given",
+  "empty",
+  "too_long",
+  "not_allowed",
+  "long_number",
+  "not_finished",
 ]);
 function createMobileApi(base, fetcher = fetch) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
@@ -121,6 +126,19 @@ function createMobileApi(base, fetcher = fetch) {
         return { status: e.status || 0, body: { error: e.message } };
       }
     },
+    // My Calendar, the study plan, the Exam Centre and practice tests (#67 Q6-b).
+    calendar: (token, week) =>
+      call("/calendar" + (week ? "?week=" + encodeURIComponent(week) : ""), token),
+    calendarDone: (token, eventId, done) => call("/calendar/done", token, { eventId, done }),
+    studyDone: (token) => call("/study/done", token, {}),
+    exams: (token) => call("/exams", token),
+    examSubject: (token, code) => call("/exams/" + encodeURIComponent(code), token),
+    startChosenTest: (token, body) => call("/exams", token, body),
+    startTest: (token, eventId, kind = "full") => call("/tests", token, { eventId, kind }),
+    test: (token, id) => call("/tests/" + encodeURIComponent(id), token),
+    answerTest: (token, id, body) =>
+      call("/tests/" + encodeURIComponent(id) + "/answer", token, body),
+    testResult: (token, id) => call("/tests/" + encodeURIComponent(id) + "/result", token),
     welcome: (token) => call("/welcome", token),
     welcomePicks: (token, picks) => call("/welcome", token, picks),
     welcomeFirst: (token) => call("/welcome/first", token),
