@@ -408,8 +408,11 @@ export const SLICE_MEASURED: readonly {
       "v4.5 asc": ["Lerato-B"],
       "v4.5 desc": ["Lerato-B"],
       // Observed 25 December 2026: the same child and measure as v4.3.
-      "v4.3-b51 asc": ["Lerato-B"],
-      "v4.3-b51 desc": ["Lerato-B"],
+      // Was Lerato-B until the question 299 correction (25 December 2026): the practice stop now
+      // also holds across that child's two journeys on one skill, and in the changed course of
+      // the months no completed sitting is exposure only (sittings were examined, none found).
+      "v4.3-b51 asc": [],
+      "v4.3-b51 desc": [],
     },
   },
 ];
