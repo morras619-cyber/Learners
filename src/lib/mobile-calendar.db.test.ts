@@ -18,12 +18,18 @@ import { POST as doneRoute } from "@/app/api/mobile/v1/calendar/done/route";
 import { GET as examsRoute, POST as startRoute } from "@/app/api/mobile/v1/exams/route";
 import { GET as subjectRoute } from "@/app/api/mobile/v1/exams/[code]/route";
 import { POST as studyDoneRoute } from "@/app/api/mobile/v1/study/done/route";
+import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
+import { POST as practiceRoute } from "@/app/api/mobile/v1/practice/route";
 import { GET as testRoute } from "@/app/api/mobile/v1/tests/[testId]/route";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { addDays, createEvent, mondayOf, todayInSA } from "@/lib/calendar";
+import { setClassTopic } from "@/lib/class-topics";
+import { learnerOptions } from "@/curriculum/browse";
+import { homeMessagesFor } from "@/i18n/home";
+import { homeBoard } from "@/learning/planner/home";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
@@ -239,6 +245,61 @@ describe("the phone's Exam Centre", () => {
     for (const body of [{}, { subjectCode: "MATH", topicIds: [] }, { againTestId: "x" }, []])
       expect((await startRoute(post(kid.token, body))).status).toBe(400);
     expect((await subjectRoute(get(kid.token), code("NOPE"))).status).toBe(404);
+  });
+});
+
+describe("the phone's Start learning button (GET next)", () => {
+  const next = (kid: Kid) => json(nextRoute(get(kid.token)));
+  const board = async (kid: Kid) => {
+    const learner = (await getChild(db, kid.parentId, kid.id))!;
+    const device = await db.familyDevice.findFirstOrThrow({ where: { userId: kid.parentId } });
+    return homeBoard(db, device.id, learner, homeMessagesFor("en"), opts);
+  };
+
+  it("opens the same invitation as the website's board, in the same words", async () => {
+    const kid = await phoneChild();
+    // A class topic the Brain does not lead yet: ordinary practice, in any subject.
+    const topic = await db.topic.findFirstOrThrow({
+      where: {
+        subject: { code: "ENGHL" },
+        grade: { number: 6 },
+        kind: "topic",
+        objectives: { some: { questions: { some: { source: "authored" } } } },
+      },
+    });
+    const learner = (await getChild(db, kid.parentId, kid.id))!;
+    expect(await setClassTopic(db, kid.id, topic.id, learnerOptions(learner, true))).toBe(true);
+    const web = await board(kid);
+    const phone = await next(kid);
+    expect(web.target).toBe(`/kids/topics/${topic.id}`);
+    expect(phone).toMatchObject({
+      next: { kind: "topic", topicId: topic.id },
+      board: { title: web.title, line: web.mission, action: web.action },
+    });
+    // The phone's own route can open it.
+    expect((await practiceRoute(post(kid.token, { topicId: topic.id }))).status).toBeLessThan(300);
+
+    // Switch off: the tutor alone, with no board, as before.
+    switchTo(false);
+    const before = await next(kid);
+    expect(before.board).toBeUndefined();
+    expect(before.next.kind).toBe("checkup");
+  });
+
+  it("where the Brain leads, the tutor's own step; what it rests is left out with no reason", async () => {
+    const kid = await phoneChild();
+    const { skillId } = await referredJourney(db, kid.id, new Date());
+    const phone = await next(kid);
+    expect(phone.next.kind).toBe("checkup");
+    expect(phone.next.skillId).not.toBe(skillId);
+    expect(JSON.stringify(phone)).not.toMatch(/resting|excluded|grown_up|pending|stopped/);
+    expect(phone.board.line).toBe((await board(kid)).mission);
+  });
+
+  it("nothing when the parent switched suggestions off", async () => {
+    const kid = await phoneChild();
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
+    expect(await next(kid)).toMatchObject({ next: { kind: "none" }, showsDraft: false });
   });
 });
 

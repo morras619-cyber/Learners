@@ -15,7 +15,7 @@ import type { HomeMessages } from "@/i18n/home-en";
 import { missionsOn } from "@/missions/mission";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
-import { isHoliday, type Situation } from "./types";
+import { isHoliday, type Candidate, type Situation } from "./types";
 import { childView, type ChildView } from "./view";
 
 /** What the wooden board shows. */
@@ -132,18 +132,38 @@ export async function homeBoard(
   m: HomeMessages,
   opts: FactsOpts,
 ): Promise<Board> {
+  return (await homeInvitation(db, deviceId, child, m, opts)).board;
+}
+
+/**
+ * The same board with, for the server only, the activity behind it (null: nothing to invite to).
+ * The phone's Start learning button (src/lib/mobile-tutor.ts) opens that activity, so the phone
+ * and the website always invite to the same thing.
+ */
+export async function homeInvitation(
+  db: Db,
+  deviceId: string,
+  child: Child,
+  m: HomeMessages,
+  opts: FactsOpts,
+): Promise<{ board: Board; activity: Candidate | null }> {
+  const none = { board: boardFor(null, null, m), activity: null };
   try {
     // Defence in depth: requireChild already turns away an unlinked phone.
     const parentId = await parentOf(db, deviceId);
-    if (!parentId) return boardFor(null, null, m);
-    const view = childView(plan(await plannerFacts(db, parentId, child.id, opts), "home"));
+    if (!parentId) return none;
+    const p = plan(await plannerFacts(db, parentId, child.id, opts), "home");
+    const view = childView(p);
     const id = view.invitation?.topicId;
     const topic = id
       ? await topicForLearner(db, id, learnerOptions(child, opts.allowDraftContent))
       : null;
-    return boardFor(view, topic && { title: topic.title, subjectName: topic.subject.name }, m);
+    return {
+      board: boardFor(view, topic && { title: topic.title, subjectName: topic.subject.name }, m),
+      activity: topic ? p.primary : null,
+    };
   } catch (error) {
     console.error("intelligent home: falling back to the plain board", error);
-    return boardFor(null, null, m);
+    return none;
   }
 }

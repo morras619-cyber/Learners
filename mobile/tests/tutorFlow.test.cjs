@@ -27,6 +27,17 @@ test("accepts each kind of next step and refuses anything else", () => {
     assert.throws(() => tutorNext(bad), /invalid_response/);
 });
 
+test("the shared planner's invitation: the website board's own words, and practice on a topic", () => {
+  const board = { title: "Want to practise?", line: "Practise: Poems", action: "Practise" };
+  const invited = tutorNext({ ...reply({ kind: "topic", topicId }), board });
+  assert.deepEqual(tutorWords(invited, 0), { status: board.line, label: board.action, go: true });
+  const none = { title: "Nothing waiting", line: "Choose anything you like", action: "Choose" };
+  assert.equal(tutorWords(tutorNext({ ...reply({ kind: "none" }), board: none }), 0).go, false);
+  // Never without the board (the switch is off), and never with broken words.
+  assert.throws(() => tutorNext(reply({ kind: "topic", topicId })), /invalid_response/);
+  assert.throws(() => tutorNext({ ...invited, board: { title: "x" } }), /invalid_response/);
+});
+
 test("different evidence gives different words; never a label such as 'needs help'", () => {
   const fresh = tutorWords(reply({ kind: "checkup", topicId, resume: false, why: "discover" }), 0);
   const taught = tutorWords(

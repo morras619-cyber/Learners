@@ -5,6 +5,7 @@ import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
 import LiveCheckup, { Action, s } from "./LiveCheckup";
 import LiveLesson from "./LiveLesson";
+import LivePractice from "./LivePractice";
 import LiveSession from "./LiveSession";
 const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 
@@ -54,6 +55,10 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
             const lesson = await api.lesson(token, n.skillId, r.explanation);
             setOpen({ kind: "lesson", skillId: n.skillId, lesson });
           } else setOpen({ kind: "session", source: "step", sessionId: r.sessionId });
+        } else if (n.kind === "topic") {
+          const r = await api.startPractice(token, n.topicId);
+          if (r?.version !== 1 || typeof r.sessionId !== "string") throw Error("invalid_response");
+          setOpen({ kind: "round", sessionId: r.sessionId, subjectCode: n.subjectCode });
         } else onOpenPractice();
       } catch (e) {
         // Something changed since the button was drawn (done for today, wait): ask again.
@@ -136,6 +141,20 @@ export default function LiveTutor({ api, token, lang, buddy, onClose, onExpired,
         token={token}
         topicId={open.topicId}
         sessionId={open.sessionId}
+        lang={lang}
+        buddy={buddy}
+        onExpired={onExpired}
+        onClose={finished}
+      />
+    );
+  if (open?.kind === "round")
+    return (
+      <LivePractice
+        key={open.sessionId}
+        api={api}
+        token={token}
+        sessionId={open.sessionId}
+        entrySubject={open.subjectCode}
         lang={lang}
         buddy={buddy}
         onExpired={onExpired}

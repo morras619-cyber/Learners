@@ -4,9 +4,14 @@
 // anything and never sees an answer. Words come from the website's journey and help messages
 // (src/i18n/journey-*.ts, en.ts / af.ts "help"); the few new lines need a language review.
 
-const KINDS = ["none", "checkup", "journey", "step", "practice", "rest"];
+// "topic": everyday practice on a topic, only with the intelligent homepage switch.
+const KINDS = ["none", "checkup", "journey", "step", "practice", "rest", "topic"];
 const STEPS = ["lesson", "guided", "independent", "retest"];
 const id = (v) => typeof v === "string" && v.length > 0 && v.length <= 64;
+
+/** The website board's own words, sent with the planner's invitation. */
+const boardOk = (b) =>
+  !!b && [b.title, b.line, b.action].every((x) => typeof x === "string" && x && x.length <= 300);
 
 /** The /next reply, checked. Anything unexpected is "invalid_response" (never guessed at). */
 function tutorNext(data) {
@@ -19,7 +24,8 @@ function tutorNext(data) {
     (!["journey", "step", "practice"].includes(n.kind) || id(n.skillId)) &&
     (n.kind !== "step" || (STEPS.includes(n.step) && [1, 2].includes(n.explanation))) &&
     (data.skillName === null || typeof data.skillName === "string") &&
-    typeof data.showsDraft === "boolean";
+    typeof data.showsDraft === "boolean" &&
+    (data.board === undefined ? n.kind !== "topic" : boardOk(data.board));
   if (!ok) throw Error("invalid_response");
   return data;
 }
@@ -50,6 +56,13 @@ function dayText(value, lang) {
 function tutorWords(data, lang) {
   const t = (en, af) => (lang ? af : en);
   const n = data.next;
+  // The shared planner's invitation says the same on the phone as on the website's board.
+  if (data.board)
+    return {
+      status: data.board.line,
+      label: data.board.action,
+      go: n.kind !== "none",
+    };
   const skill = data.skillName || t("Fractions", "Breuke");
   const start = t("Start learning", "Begin leer");
   switch (n.kind) {

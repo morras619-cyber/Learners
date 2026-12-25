@@ -574,6 +574,8 @@ Show the steps one at a time; on the last, `POST lessons/{skillId}/complete` wit
 | `practice` | `topicId`, `skillId`, `why: "until"`, `on` (day the journey continues, or null)                           | `POST journeys/extra {skillId}` (never evidence)                                                                 |
 | `rest`     | `topicId`, `on`                                                                                           | "Done for today"; the button opens the Practice Centre                                                           |
 
+**With the intelligent homepage switch** (`INTELLIGENT_HOME`, off by default, refused in production) the shared planner decides instead, exactly as on the website's board and for every subject. `next` can then also be `{kind: "topic", topicId, subjectCode}` (everyday practice: `POST practice {topicId}`), and the reply carries `board: {title, line, action}`: the website board's own words, which the phone shows. With nothing to invite to (also when the parent switched suggestions off) `next` is `{kind: "none"}`. No reason is ever sent.
+
 The phone decides nothing: every route it opens checks everything again. `skillName` is in the child's language. The tutor never reads the `mastery` table. No label such as "needs help", no score.
 
 ### The child's welcome (built 18 December 2026; session token)
