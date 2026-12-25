@@ -35,7 +35,7 @@ keys; and no claim of understanding from thin evidence.
 
 After these: all v4.3-b51 suites and the demonstration again, then a targeted re-review.
 
-## Fixed after the reviews, with tests (not yet re-reviewed)
+## Fixed after the reviews, with tests
 
 - After consent is withdrawn, a finished journey showed the older request, which asks the parent to
   teach. It now shows no request.
@@ -47,6 +47,13 @@ After these: all v4.3-b51 suites and the demonstration again, then a targeted re
   truthfully in English and Afrikaans (the Afrikaans needs a human reviewer).
 - "Planned next" kept naming an explanation already given.
 - A journey closed by a request on the same skill could tell the parent there was nothing to do.
+
+The technical reviewer re-checked these fixes (623a091): **ACCEPT WITH FIXES**. Its two code points
+are fixed: the phone's card now also says that the child stopped, and "done this before" also counts
+earlier times on the same difficulty (no test covers the earlier-time case yet). Still open: status and history lines after consent is
+withdrawn (question 353); the phone app must hide "Practise more" when `stopped` is set; and the
+test that extra practice is refused after a stop has no control showing it would otherwise start
+(question 336). The educational reviewer has not re-checked anything yet.
 
 ## Newer-engine suite for v4.3-b51 (run locally: GitHub CI does not run it)
 

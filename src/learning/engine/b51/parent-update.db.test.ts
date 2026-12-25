@@ -157,6 +157,12 @@ describe("A-B51-4 review: a request is not shown in the older form once consent 
     const [before] = await boxes(k);
     expect(before.update?.request).toBeTruthy();
     expect(html(before)).toContain('data-testid="update-request"');
+    // Done alone in this or an earlier time: the sentence says so; never done alone: "not yet".
+    const alone = await db.learningDecision.count({
+      where: { learnerProfileId: k.childId, kind: "independent_confirmed" },
+    });
+    expect(alone).toBe(0);
+    expect(before.update?.request?.tried).toContain("has not yet shown it without help");
     await withdrawAccountConsent(db, k.parentId);
     const [after] = await boxes(k);
     const page = decode(html(after));

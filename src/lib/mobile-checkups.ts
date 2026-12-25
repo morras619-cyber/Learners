@@ -127,6 +127,8 @@ export function cardForPhone(c: JourneyCard, language: Language) {
     on: c.on,
     memoryCheck: c.memoryCheck,
     finished: c.finished,
+    // G7: the child stopped here today: the phone offers no "Practise more". Absent otherwise.
+    ...(c.stopped && { stopped: true as const }),
   };
 }
 

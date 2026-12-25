@@ -135,7 +135,15 @@ export async function parentJourneyBoxes(
       phase: r.phase,
       finished: r.finished,
       requested: r.decisions.some((d) => d.kind === "parent_suggested"),
-      confirmedBefore: r.decisions.some((d) => d.kind === "independent_confirmed"),
+      // This time or an earlier time on the same difficulty: "not yet shown" must be true of both.
+      confirmedBefore: rows.some(
+        (x) =>
+          x.skillCode === r.skillCode &&
+          x.mixUp === r.mixUp &&
+          x.basis === r.basis &&
+          x.episode <= r.episode &&
+          x.decisions.some((d) => d.kind === "independent_confirmed"),
+      ),
       closedAtRequest: r.closedReason === "closed_at_request",
       before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
       answers: r.answers,

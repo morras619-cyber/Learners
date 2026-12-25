@@ -24,6 +24,7 @@ import { resetConfigForTests } from "@/lib/config";
 import { withdrawAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { tutorNextStep } from "@/learning/tutor";
+import { cardForPhone } from "@/lib/mobile-checkups";
 import {
   checkupAnswers,
   makeFamily,
@@ -154,6 +155,9 @@ describe("G7: the child's stop has no side effects (AC7)", () => {
       (c) => c.skillId === k.skill.id,
     );
     expect(card).toMatchObject({ state: "wait", stopped: true });
+    // The phone is told too; a card that was not stopped has no such field.
+    expect(cardForPhone(card!, "en")).toMatchObject({ state: "wait", stopped: true });
+    expect(cardForPhone({ ...card!, stopped: undefined }, "en")).not.toHaveProperty("stopped");
     // A-B51-4 review: no "practise more" on the skill either: not on the card, not on the server,
     // not from the tutor (below); so there is still only one unfinished sitting.
     expect(await startExtraPractice(db, k.learner, k.skill.id, later)).toEqual({
