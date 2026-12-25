@@ -375,6 +375,16 @@ test.describe("switch on", () => {
     }
     await expect(another).toBeVisible();
     await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    // LE1.06: what was worked on, a good place to stop, and at most one step from the planner.
+    await expect(page.getByTestId("worked-on").filter({ visible: true })).toContainText(
+      /multiplication/i,
+    );
+    await expect(page.getByTestId("good-stop").filter({ visible: true })).toBeVisible();
+    expect(await page.getByTestId("next-step").filter({ visible: true }).count()).toBeLessThan(2);
+    await expect(page.getByRole("link", { name: "Stop for now" })).toHaveAttribute(
+      "href",
+      "/kids/home",
+    );
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(wide, "finish 390px").toBeLessThanOrEqual(390);
     // Ink buttons stay button-sized, never stretched into tall blocks.

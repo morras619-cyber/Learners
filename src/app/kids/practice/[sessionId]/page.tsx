@@ -25,6 +25,11 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
+import { homeMessagesFor } from "@/i18n/home";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
+import { subjectInvitation } from "@/learning/planner/home";
+import { topicsWorkedOn } from "@/practice/session-end";
+import { displayTitle } from "@/components/kids/title";
 import { SubjectIcon, StarIcon } from "@/components/kids/icons";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchClose, SketchPage } from "@/components/sketch/SketchPage";
@@ -33,7 +38,7 @@ import sk from "@/components/sketch/sketch.module.css";
 export const metadata: Metadata = { title: "Practice - Wraggies" };
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const { sessionId } = await params;
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
@@ -91,14 +96,34 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const sketch = getConfig().intelligentHome;
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
+  // LE1.06, LE2.13: the end says what was worked on and that stopping is fine. Going on is at most
+  // one step from the shared planner (its rests and rules), said last and never pushed.
+  const end = sessionEndMessagesFor(learner.language);
+  const done = sketch && !view.current;
+  const worked = done ? await topicsWorkedOn(getDb(), learner.id, view.sessionId, opts) : [];
+  const next = done
+    ? await subjectInvitation(
+        getDb(),
+        deviceId,
+        learner,
+        view.topic.subject.code,
+        homeMessagesFor(learner.language),
+        {
+          allowDraftContent: getConfig().allowDraftContent,
+          topicIds: worked.map((t) => t.id),
+        },
+      )
+    : null;
   const finishLines = [
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
     ...(view.xpEarned > 0 ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];
+  const unlocks =
+    !view.current && (await Unlocks({ learnerId: learner.id, earned: view.xpEarned, m }));
   const finishActions = (
     <>
-      <Unlocks learnerId={learner.id} earned={view.xpEarned} m={m} />
+      {unlocks}
       {inMission && (
         <Link href={`/kids/mission?after=${view.sessionId}`} className={primary}>
           {m.mission.backToAdventure}
@@ -115,14 +140,29 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           {a.starLabel}
         </p>
       )}
+      {done && (
+        <Link href="/kids/home" className={primary}>
+          {end.stop}
+        </Link>
+      )}
+      {next && (
+        <div data-testid="next-step" className="flex w-full flex-col items-center gap-2">
+          <p className="text-lg font-semibold text-zinc-700">
+            {end.ifMore} {next.mission}
+          </p>
+          <Link href={next.target} className={quiet}>
+            {next.action}
+          </Link>
+        </div>
+      )}
       {again && (
         <form action={again.action} className="w-full">
-          <button type="submit" className={inMission ? quiet : primary}>
+          <button type="submit" className={inMission || done ? quiet : primary}>
             {again.label}
           </button>
         </form>
       )}
-      <Link href={subjectHref} className={again ? quiet : primary}>
+      <Link href={subjectHref} className={again || done ? quiet : primary}>
         {mixed ? a.backToSubject : t.chooseAnotherTopic}
       </Link>
       <SoundToggle language={learner.language} />
@@ -188,6 +228,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   <h1 className="text-2xl font-extrabold text-[#1b2540]">
                     {t.youGot(view.correctCount, view.total)}
                   </h1>
+                  {worked.length > 0 && (
+                    <p data-testid="worked-on" className="text-xl font-semibold text-zinc-700">
+                      {end.workedOn} {worked.map((t) => displayTitle(t.title)).join("; ")}
+                    </p>
+                  )}
                   {finishLines.map((l) => (
                     <p key={l} className="text-xl font-semibold text-zinc-700">
                       {l}
@@ -201,6 +246,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                       </span>
                     </p>
                   )}
+                  <p data-testid="good-stop" className="text-xl font-semibold text-zinc-700">
+                    {end.goodStop}
+                  </p>
                   <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>
                 </section>
               )}
