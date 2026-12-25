@@ -131,7 +131,7 @@ export const pageWordsAf: PageWords = {
   ),
   onlyFractions: "Dit is vir eers net vir Graad 6-breuke.",
   otherJourneys: "Ander leerreise",
-  backToReport: "Terug na die toets-jouself-verslag (nog net in Engels)",
+  backToReport: "Terug na die toets-jouself-verslag",
 
   how: {
     title: "Hoe ons besluit",

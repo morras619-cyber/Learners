@@ -21,6 +21,10 @@ function files(dir: string): string[] {
 }
 const rel = (p: string) => path.relative(APP, p).split(path.sep).join("/");
 
+/** A file's code without its comments: a check that is only commented about does not count. */
+const code = (p: string) =>
+  readFileSync(p, "utf8").replace(/\/\*[^]*?\*\/|(^|[^:"'`])\/\/.*$/gm, "$1");
+
 /** Exported functions in a "use server" file, with their bodies (up to the next export). */
 function serverActions(source: string) {
   const parts = source.split(/^export async function /m).slice(1);
@@ -46,6 +50,15 @@ const PUBLIC_PAGES: Record<string, string> = {
   "kids/app.webmanifest/route.ts": "Stage 41: the public 'Wraggies Kids' app description",
 };
 
+/** Pages that share one loader: the loader itself must check who is signed in, before all else. */
+const SHARED_LOADERS: Record<string, { file: string; starts: RegExp }> = {
+  "progressPage(": {
+    file: "account/children/[childId]/progress/progress-data.ts",
+    starts:
+      /export async function progressPage\([^{]*\{ childId: string \}[^{]*\{\s*const parent = await requireParent\(\);/,
+  },
+};
+
 const all = files(APP);
 
 describe("every server action checks who is signed in", () => {
@@ -54,7 +67,7 @@ describe("every server action checks who is signed in", () => {
   );
   it("finds the server actions", () => expect(actionFiles.length).toBeGreaterThanOrEqual(5));
   for (const f of actionFiles) {
-    for (const a of serverActions(readFileSync(f, "utf8"))) {
+    for (const a of serverActions(code(f))) {
       it(`${rel(f)}: ${a.name}`, () => {
         if (ACTION_EXCEPTIONS[a.name]) return;
         expect(a.body, `${a.name} must call requireParent/requireAdmin/requireChild`).toMatch(
@@ -72,13 +85,28 @@ describe("every private page and data route checks who is signed in", () => {
   it("finds the private pages", () => expect(privatePages.length).toBeGreaterThanOrEqual(10));
   for (const f of privatePages) {
     it(rel(f), () => {
-      const src = readFileSync(f, "utf8");
+      const src = code(f);
       if (PUBLIC_PAGES[rel(f)]) {
         expect(src).not.toMatch(/getDb\(|@\/db\//);
         return;
       }
       if (PAGE_EXCEPTIONS[rel(f)]) {
         expect(src).toMatch(/getDeviceToken\(/);
+        return;
+      }
+      const shared = Object.keys(SHARED_LOADERS).find((call) => src.includes(`await ${call}`));
+      if (shared) {
+        const { file, starts } = SHARED_LOADERS[shared];
+        // The page must use that very loader, not another function of the same name.
+        const name = shared.slice(0, -1);
+        const from = src.match(
+          new RegExp(`import \\{[^}]*\\b${name}\\b[^}]*\\} from "([^"]+)";`),
+        )?.[1];
+        expect(from, `${name} must be imported`).toBeDefined();
+        const loader = path.join(APP, file);
+        expect(`${path.resolve(path.dirname(f), from!)}.ts`).toBe(loader);
+        expect(src).not.toMatch(new RegExp(`(function|const|let) ${name}\\b`));
+        expect(code(loader)).toMatch(starts);
         return;
       }
       expect(src).toMatch(CHECKS);
@@ -97,13 +125,18 @@ const MOBILE_DEVICE_ROUTES: Record<string, RegExp> = {
   "api/mobile/v1/session/login/route.ts": /\bmobileChildLogin\b/,
   "api/mobile/v1/session/logout/route.ts": /\bmobileChildLogout\b/,
 };
+/**
+ * The parent area on the phone (LE8.01): a separate, stricter rule. Every handler starts with
+ * mobileParent, which takes only the website's own parent sign-in, and never a child's.
+ */
+const PARENT_ROUTE = /^api\/mobile\/v1\/parent\//;
 
 describe("every phone route checks who is signed in", () => {
   const mobileRoutes = all.filter((f) => /^api\/mobile\/.*route\.ts$/.test(rel(f)));
   it("finds the phone routes", () => expect(mobileRoutes.length).toBeGreaterThanOrEqual(7));
   for (const f of mobileRoutes) {
     it(rel(f), () => {
-      const src = readFileSync(f, "utf8");
+      const src = code(f);
       const device = MOBILE_DEVICE_ROUTES[rel(f)];
       if (device) {
         expect(src).toMatch(device);
@@ -118,12 +151,28 @@ describe("every phone route checks who is signed in", () => {
         }),
       ];
       expect(handlers.length, "a phone route must export a handler").toBeGreaterThan(0);
-      for (const handler of handlers)
+      if (PARENT_ROUTE.test(rel(f))) {
+        for (const handler of handlers) {
+          expect(handler, "phone parent routes must call mobileParent").toMatch(
+            /^[^{]*\{\s*const auth = await mobileParent\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
+          );
+          expect(handler).not.toMatch(/mobileLearner|journeyLearner|requireChild|getChildToken/);
+        }
+        expect(src, "to read only").not.toMatch(/\b(POST|PUT|PATCH|DELETE)\b/);
+        return;
+      }
+      for (const handler of handlers) {
+        expect(handler, "a child's route never opens the parent area").not.toMatch(
+          /mobileParent\(/,
+        );
         expect(handler, "phone data routes must call mobileLearner (or journeyLearner)").toMatch(
           /^[^{]*\{\s*const auth = await (mobileLearner|journeyLearner)\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
         );
+      }
     });
   }
+  it("finds the phone's parent routes", () =>
+    expect(mobileRoutes.filter((f) => PARENT_ROUTE.test(rel(f)))).toHaveLength(9));
 });
 
 /**

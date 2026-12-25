@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimalArt } from "@/components/kids/animals/AnimalArt";
+import type { Language } from "@/i18n/languages";
+import { childFormWords } from "@/i18n/parent/child-form";
 import { AVATARS } from "@/lib/avatars";
 
 /**
@@ -17,7 +19,16 @@ const CIRCLES = [
   "bg-brand-orange/30",
 ];
 
-export function BuddyPicker({ initial, error }: { initial?: string; error?: string }) {
+export function BuddyPicker({
+  initial,
+  error,
+  language = "en",
+}: {
+  initial?: string;
+  error?: string;
+  language?: Language;
+}) {
+  const t = childFormWords(language);
   const track = useRef<HTMLDivElement>(null);
   const start = AVATARS.some((a) => a.key === initial) ? initial! : AVATARS[0].key;
   const [chosen, setChosen] = useState(start);
@@ -82,11 +93,11 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
   return (
     // min-w-0: a fieldset otherwise grows to fit the whole slider and widens the page.
     <fieldset className="flex min-w-0 flex-col gap-2">
-      <legend className="sr-only">Choose your buddy</legend>
+      <legend className="sr-only">{t.buddy}</legend>
       <div className="overflow-hidden rounded-3xl shadow-sm">
         <div className="bg-brand-teal px-4 pt-4 pb-5 text-center text-white" aria-hidden="true">
-          <p className="text-2xl font-extrabold">Choose your buddy</p>
-          <p className="text-sm">Pick a character to be your learning buddy in Wraggies.</p>
+          <p className="text-2xl font-extrabold">{t.buddy}</p>
+          <p className="text-sm">{t.buddyHint}</p>
         </div>
         <div className="bg-brand-cream relative overflow-hidden py-4">
           <button
@@ -94,7 +105,7 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
             className={`${arrow} left-2`}
             onClick={() => choose(index - 1)}
             disabled={index === 0}
-            aria-label="Previous buddy"
+            aria-label={t.previous}
           >
             ‹
           </button>
@@ -103,7 +114,7 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
             className={`${arrow} right-2`}
             onClick={() => choose(index + 1)}
             disabled={index === AVATARS.length - 1}
-            aria-label="Next buddy"
+            aria-label={t.next}
           >
             ›
           </button>
@@ -113,6 +124,7 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
           >
             {AVATARS.map((a, i) => {
               const on = a.key === chosen;
+              const label = t.buddies[a.key] ?? a.label;
               return (
                 <label
                   key={a.key}
@@ -126,7 +138,7 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
                     checked={on}
                     onChange={() => choose(i)}
                     className="peer sr-only"
-                    aria-label={a.label}
+                    aria-label={label}
                   />
                   <span
                     className={`flex size-40 items-end justify-center rounded-full ${CIRCLES[i % CIRCLES.length]} transition-[opacity,transform] duration-300 motion-reduce:transition-none ${on ? "" : "scale-[0.8] opacity-60"} peer-focus-visible:outline-4 peer-focus-visible:outline-blue-700`}
@@ -138,7 +150,7 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
                       on ? "border-brand-yellow bg-white" : "border-transparent"
                     }`}
                   >
-                    {a.label}
+                    {label}
                     {on && <span aria-hidden="true"> ✓</span>}
                   </span>
                 </label>
@@ -155,11 +167,10 @@ export function BuddyPicker({ initial, error }: { initial?: string; error?: stri
           </div>
         </div>
       </div>
-      <p className="text-sm text-zinc-600">
-        Swipe or use the arrows to see all {AVATARS.length}. The buddy in the middle is chosen. Your
-        child taps it to log in, and it keeps them company while they learn.
-      </p>
-      {error ? <p className="text-sm font-semibold text-red-800">{error}</p> : null}
+      <p className="text-sm text-zinc-600">{t.buddyHow(AVATARS.length)}</p>
+      {error ? (
+        <p className="text-sm font-semibold text-red-800">{t.errors[error] ?? error}</p>
+      ) : null}
     </fieldset>
   );
 }

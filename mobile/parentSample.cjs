@@ -1,0 +1,597 @@
+/**
+ * A made-up family for looking at the parent area in a preview build (LE8.01). Nobody here is
+ * real, nothing is stored and nothing is sent. The replies have the shape the server's own
+ * functions return (src/lib/mobile-parent.ts); tests/parentArea.test.cjs checks every one.
+ * Never in a store build: scripts/review/store-bundle-scan.cjs lists this file.
+ */
+const TODAY = "2027-03-03";
+const add = (day, n) =>
+  new Date(Date.parse(day + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+
+const SUBJECTS = {
+  MATH: ["Mathematics", "Wiskunde"],
+  ENGHL: ["English Home Language", "Engels Huistaal"],
+};
+// One line for each thing practised: [day, right alone, alone, right with help, with help].
+const ITEMS = [
+  [
+    "m1",
+    "MATH",
+    ["Whole numbers", "Heelgetalle"],
+    "alone",
+    [
+      ["2027-02-09", 4, 5, 1, 2],
+      ["2027-02-23", 5, 5, 0, 0],
+      ["2027-03-02", 3, 4, 0, 0],
+    ],
+  ],
+  [
+    "m2",
+    "MATH",
+    ["Equivalent fractions", "Ekwivalente breuke"],
+    "alone",
+    [
+      ["2027-02-16", 3, 3, 2, 3],
+      ["2027-02-26", 3, 3, 0, 0],
+    ],
+  ],
+  [
+    "m3",
+    "MATH",
+    ["Adding fractions", "Breuke optel"],
+    "alone",
+    [
+      ["2027-02-18", 2, 4, 3, 4],
+      ["2027-03-02", 3, 3, 0, 0],
+    ],
+  ],
+  [
+    "m4",
+    "MATH",
+    ["Multiplication", "Vermenigvuldiging"],
+    "alone",
+    [
+      ["2027-02-11", 6, 7, 0, 0],
+      ["2027-02-25", 5, 6, 0, 0],
+    ],
+  ],
+  [
+    "m5",
+    "MATH",
+    ["Division", "Deling"],
+    "learning",
+    [
+      ["2027-02-24", 3, 6, 2, 3],
+      ["2027-03-01", 4, 6, 1, 1],
+    ],
+  ],
+  [
+    "m6",
+    "MATH",
+    ["Decimal fractions", "Desimale breuke"],
+    "needs",
+    [
+      ["2027-02-17", 1, 5, 2, 4],
+      ["2027-03-02", 1, 4, 2, 3],
+    ],
+  ],
+  ["m7", "MATH", ["Symmetry", "Simmetrie"], "unknown", [["2027-02-10", 1, 2, 0, 0]]],
+  [
+    "e1",
+    "ENGHL",
+    ["Reading comprehension", "Leesbegrip"],
+    "alone",
+    [
+      ["2027-02-12", 5, 6, 0, 0],
+      ["2027-02-26", 6, 7, 0, 0],
+    ],
+  ],
+  ["e2", "ENGHL", ["Verbs", "Werkwoorde"], "learning", [["2027-03-01", 3, 6, 1, 2]]],
+];
+const TESTS = [
+  ["t1", "MATH", "2027-02-05", 11, 20, 0],
+  ["t2", "MATH", "2027-02-19", 14, 20, 0],
+  ["t3", "MATH", "2027-03-01", 13, 20, 0],
+  ["t4", "ENGHL", "2027-02-22", 15, 25, 0],
+  ["t5", "ENGHL", "2027-03-02", 12, 25, 2],
+];
+const IMPROVED = [
+  ["MATH", ["Adding fractions", "Breuke optel"], "2027-03-02", "can_do_alone"],
+  ["MATH", ["Equivalent fractions", "Ekwivalente breuke"], "2027-02-26", "remembers_it"],
+];
+const LESSONS = [
+  [
+    "MATH",
+    ["Adding fractions", "Breuke optel"],
+    "2027-02-18",
+    [1, 4],
+    [3, 3],
+    "improved_after_teaching",
+  ],
+  ["MATH", ["Division", "Deling"], "2027-02-24", [2, 5], [0, 0], "not_checked_another_day"],
+];
+const FAMILY = [
+  { id: "sample-neo", nickname: "Neo", avatarKey: "lion", grade: 6 },
+  { id: "sample-lwazi", nickname: "Lwazi", avatarKey: "elephant", grade: 6 },
+  { id: "sample-zanele", nickname: "Zanele", avatarKey: "rabbit", grade: 3 },
+];
+const EVENTS = [
+  ["ev1", "sample-neo", "homework", ["Maths page 12", "Wiskunde bladsy 12"], 1, null, 0, false],
+  ["ev2", "sample-neo", "test", ["Fractions test", "Breuketoets"], 5, "MATH", 3, false],
+  ["ev3", "sample-lwazi", "sport", ["Soccer", "Sokker"], 2, null, 0, true],
+  [
+    "ev4",
+    "sample-zanele",
+    "project",
+    ["My family poster", "Plakkaat oor my gesin"],
+    9,
+    null,
+    0,
+    false,
+  ],
+];
+
+function sampleParent() {
+  const at = (af) => (pair) => pair[af ? 1 : 0];
+  const familyFor = () =>
+    FAMILY.map(({ id, nickname, avatarKey }) => ({ id, nickname, avatarKey }));
+  const childOf = (id) => {
+    const c = FAMILY.find((x) => x.id === id);
+    if (!c) throw Error("not_found");
+    return c;
+  };
+  const sum = (rows) =>
+    rows.reduce(
+      (t, [, r, n, hr, hn]) => ({
+        own: { right: t.own.right + r, of: t.own.of + n },
+        helped: { right: t.helped.right + hr, of: t.helped.of + hn },
+      }),
+      { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
+    );
+  const isNeo = (c) => c.id === "sample-neo";
+  const isLwazi = (c) => c.id === "sample-lwazi";
+  /** Neo's topics between two days (everything when no first day is given). */
+  const work = (c, w, from, to, subject) =>
+    !isNeo(c)
+      ? []
+      : ITEMS.filter((x) => !subject || x[1] === subject).flatMap(
+          ([id, code, title, group, rows]) => {
+            const mine = rows.filter(([day]) => (!from || day >= from) && (!to || day <= to));
+            return mine.length ? [{ id, code, title: w(title), group, rows: mine }] : [];
+          },
+        );
+  const between = (from, to) => (day) => (!from || day >= from) && (!to || day <= to);
+  const improved = (c, w, from, to, subject) =>
+    (isNeo(c) ? IMPROVED : [])
+      .filter((x) => (!subject || x[0] === subject) && between(from, to)(x[2]))
+      .map(([, title, day, level]) => ({ title: w(title), day, level }));
+  const lessons = (c, w, from, to, subject) =>
+    (isNeo(c) ? LESSONS : [])
+      .filter((x) => (!subject || x[0] === subject) && between(from, to)(x[2]))
+      .map(([, title, day, b, a, verdict]) => ({
+        title: w(title),
+        day,
+        before: { right: b[0], of: b[1] },
+        after: { right: a[0], of: a[1] },
+        verdict,
+        stillRight: false,
+      }));
+  const box = (w) => ({
+    about: w(["dividing by a fraction", "deel deur 'n breuk"]),
+    status: w([
+      "Lwazi has had three short lessons on this, each in a different way. It is still hard alone.",
+      "Lwazi het drie kort lesse hieroor gehad, elkeen op 'n ander manier. Dit is nog moeilik alleen.",
+    ]),
+  });
+  const journeys = (c, w) =>
+    isLwazi(c)
+      ? [
+          {
+            title: w(["Dividing fractions", "Breuke deel"]),
+            label: "Waiting",
+            status: box(w).status,
+          },
+        ]
+      : [];
+  const youCan = (c, w) =>
+    isNeo(c)
+      ? { kind: "check_answers", count: 2 }
+      : isLwazi(c)
+        ? { kind: "asked", title: w(["Dividing fractions", "Breuke deel"]) }
+        : { kind: "nothing" };
+  const nextFor = (c, w) =>
+    isNeo(c)
+      ? { kind: "offer", purpose: "teach", title: w(["Decimal fractions", "Desimale breuke"]) }
+      : { kind: "none", situation: isLwazi(c) ? "nothing_due" : "first_login" };
+  const readyCard = (w) => ({
+    eventId: "ev2",
+    childId: "sample-neo",
+    title: w(["Fractions test", "Breuketoets"]),
+    kind: "test",
+    day: add(TODAY, 5),
+    subjectName: w(SUBJECTS.MATH),
+    ready: 2,
+    topics: [
+      {
+        id: "m6",
+        title: w(["Decimal fractions", "Desimale breuke"]),
+        readiness: "needs_work",
+        practise: true,
+      },
+      {
+        id: "m2",
+        title: w(["Equivalent fractions", "Ekwivalente breuke"]),
+        readiness: "ready",
+        practise: true,
+      },
+      {
+        id: "m3",
+        title: w(["Adding fractions", "Breuke optel"]),
+        readiness: "ready",
+        practise: true,
+      },
+    ],
+  });
+  const events = (w, days) =>
+    EVENTS.filter((e) => e[4] < days).map(
+      ([id, childId, kind, title, inDays, code, topics, weekly]) => ({
+        id,
+        day: add(TODAY, inDays),
+        kind,
+        title: w(title),
+        subjectName: code && w(SUBJECTS[code]),
+        startTime: kind === "sport" ? "15:00" : null,
+        endTime: kind === "sport" ? "16:00" : null,
+        topics,
+        weekly,
+        done: false,
+        child: familyFor().find((c) => c.id === childId),
+      }),
+    );
+  const period = (kind, p, w, af) => {
+    const c = childOf(p.childId);
+    const month = kind === "month";
+    const first = month ? TODAY.slice(0, 8) + "01" : "2027-03-01";
+    const asked = month ? p.month && `${p.month}-01` : p.week;
+    const oldest = month ? "2027-02-01" : "2027-02-08";
+    const from = asked && asked >= oldest && asked <= first ? asked : first;
+    const to = month ? add(from === first ? "2027-04-01" : first, -1) : add(from, 6);
+    const items = work(c, w, from, to);
+    const now = from === first;
+    const days = new Set(items.flatMap((x) => x.rows.map((r) => r[0])));
+    const mine = lessons(c, w, from, to);
+    return {
+      version: 1,
+      language: af ? "af" : "en",
+      showsDraft: true,
+      child: { id: c.id, nickname: c.nickname, grade: c.grade },
+      kind,
+      from,
+      to,
+      before: from > oldest ? (month ? oldest : add(from, -7)) : null,
+      after: now ? null : month ? first : add(from, 7),
+      sessions: days.size,
+      minutes: days.size * 14,
+      games: isNeo(c) && now ? 1 : 0,
+      tests: isNeo(c) ? TESTS.filter((t) => between(from, to)(t[2])).length : 0,
+      taught: mine.length,
+      topics: items.map((x) => ({ id: x.id, title: x.title, subject: w(SUBJECTS[x.code]) })),
+      answers: sum(items.flatMap((x) => x.rows)),
+      improved: improved(c, w, from, to),
+      lessons: mine,
+      journeys: now ? journeys(c, w) : [],
+      toldElsewhere: !!mine.length || isLwazi(c),
+      next: now ? nextFor(c, w) : null,
+      youCan: now ? youCan(c, w) : null,
+    };
+  };
+  const testRow = (w, [id, code, day, marks, of, waiting]) => ({
+    id,
+    kind: "full",
+    title: w(SUBJECTS[code]),
+    subjectName: w(SUBJECTS[code]),
+    day,
+    time: "16:20",
+    completed: true,
+    answered: 20,
+    total: 20,
+    marks,
+    of,
+    waiting,
+  });
+
+  const pages = {
+    home: (_p, w) => ({
+      version: 1,
+      today: TODAY,
+      showsDraft: true,
+      children: FAMILY.map((c) => ({
+        ...c,
+        locked: false,
+        lastActive: isNeo(c)
+          ? { day: "2027-03-02", time: "16:40" }
+          : isLwazi(c)
+            ? { day: "2027-02-26", time: "17:05" }
+            : null,
+        learning: {
+          groups: ["alone", "learning", "needs", "unknown"].map((group) => ({
+            group,
+            count: work(c, w).filter((x) => x.group === group).length,
+          })),
+          youCan: youCan(c, w),
+        },
+      })),
+      coming: [readyCard(w)],
+      reminders: events(w, 8).slice(0, 1),
+    }),
+    progress: (p, w, af) => {
+      const c = childOf(p.childId);
+      const subject = isNeo(c) && SUBJECTS[p.subject] ? p.subject : null;
+      const span = ["month", "week"].includes(p.period) ? p.period : "all";
+      const from = span === "all" ? null : "2027-03-01";
+      const all = work(c, w);
+      const items = work(c, w, from, null, subject);
+      const order = ["alone", "learning", "needs", "unknown"];
+      const codes = [...new Set(all.map((x) => x.code))];
+      return {
+        version: 1,
+        language: af ? "af" : "en",
+        today: TODAY,
+        showsDraft: true,
+        child: { id: c.id, nickname: c.nickname, grade: c.grade },
+        family: familyFor(),
+        filter: { subject, period: span },
+        choices: codes.map((code) => ({ code, name: w(SUBJECTS[code]) })),
+        tests: (isNeo(c) ? TESTS : [])
+          .filter((t) => (!subject || t[1] === subject) && between(from)(t[2]))
+          .map(([id, code, day, marks, of, waiting]) => ({
+            id,
+            subject: code,
+            subjectName: w(SUBJECTS[code]),
+            day,
+            marks,
+            of,
+            waiting,
+          }))
+          .sort((a, b) => a.day.localeCompare(b.day)),
+        improved: improved(c, w, from, null, subject),
+        subjects: codes
+          .filter((code) => items.some((x) => x.code === code))
+          .map((code) => ({
+            code,
+            name: w(SUBJECTS[code]),
+            practised: {
+              done: all.filter((x) => x.code === code).length,
+              of: code === "MATH" ? 32 : 18,
+            },
+            items: items
+              .filter((x) => x.code === code)
+              .sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group))
+              .map((x) => ({ id: x.id, title: x.title, group: x.group, answers: sum(x.rows) })),
+          })),
+        answers: sum(items.flatMap((x) => x.rows)),
+        next: nextFor(c, w),
+        youCan: youCan(c, w),
+        coming: isNeo(c) ? [readyCard(w)] : [],
+        lessons: lessons(c, w, from, null, subject),
+        journeys: journeys(c, w),
+        moreJourneys: false,
+      };
+    },
+    week: (p, w, af) => period("week", p, w, af),
+    month: (p, w, af) => period("month", p, w, af),
+    lessons: (p, w, af) => {
+      const c = childOf(p.childId);
+      return {
+        version: 1,
+        language: af ? "af" : "en",
+        showsDraft: true,
+        child: { id: c.id, nickname: c.nickname },
+        lessons: isLwazi(c)
+          ? [
+              {
+                ...box(w),
+                episode: 1,
+                label: "Waiting",
+                steps: [],
+                next: w([
+                  "This part rests for a while. Lwazi can do everything else.",
+                  "Hierdie deel rus 'n rukkie. Lwazi kan alles anders doen.",
+                ]),
+                practice: "",
+                headsUp: null,
+                update: null,
+                asked: {
+                  text: w([
+                    "A few minutes with a grown-up may help more than another lesson on the screen.",
+                    "'n Paar minute saam met 'n grootmens kan dalk meer help as nog 'n les op die skerm.",
+                  ]),
+                  doTogether: w([
+                    "Cut a slice of bread in half, then share one half between two people. How much does each get?",
+                    "Sny 'n sny brood in die helfte en deel dan een helfte tussen twee mense. Hoeveel kry elkeen?",
+                  ]),
+                },
+                nothingToDo: false,
+                timeline: [
+                  { on: w(["19 Feb", "19 Feb."]), text: w(["First lesson.", "Eerste les."]) },
+                  {
+                    on: w(["26 Feb", "26 Feb."]),
+                    text: w(["Third lesson, with pictures.", "Derde les, met prente."]),
+                  },
+                ],
+                seenElsewhere: [],
+              },
+            ]
+          : [],
+      };
+    },
+    tests: (p, w) => {
+      const c = childOf(p.childId);
+      return {
+        version: 1,
+        today: TODAY,
+        child: { id: c.id, nickname: c.nickname },
+        tests: isNeo(c)
+          ? [...TESTS].sort((a, b) => b[2].localeCompare(a[2])).map((t) => testRow(w, t))
+          : [],
+      };
+    },
+    test: (p, w, af) => {
+      const c = childOf(p.childId);
+      const t = isNeo(c) && TESTS.find((x) => x[0] === p.testId);
+      if (!t) throw Error("not_found");
+      const row = testRow(w, t);
+      const marked = (index, prompt, given, right, workedStep) => ({
+        index,
+        prompt: w(prompt),
+        given: w(given),
+        right: w(right),
+        correct: given[0] === right[0],
+        workedStep: w(workedStep),
+        marks: 1,
+        marksAwarded: given[0] === right[0] ? 1 : 0,
+        markedBy: "app",
+        nearMiss: null,
+        written: null,
+      });
+      const waiting = (index, prompt, given, right, pointsEn) => ({
+        ...marked(index, prompt, given, right, ["", ""]),
+        correct: false,
+        marks: pointsEn.length,
+        marksAwarded: null,
+        markedBy: "waiting",
+        written: {
+          onPaper: false,
+          accept: [],
+          points: [],
+          pointsEn,
+          pointsTicked: [],
+          reasonNeedsFirst: false,
+          spellingCounts: false,
+        },
+      });
+      const same = (x) => [x, x];
+      const answers =
+        t[1] === "MATH"
+          ? [
+              marked(0, same("3/4 + 1/4 = ?"), same("4/8"), same("1"), [
+                "The parts are the same size, so add the tops only: 4/4 = 1.",
+                "Die dele is ewe groot, so tel net die bo-getalle op: 4/4 = 1.",
+              ]),
+              marked(1, same("6 × 7 = ?"), same("42"), same("42"), same("6 × 7 = 42")),
+            ]
+          : [
+              marked(
+                0,
+                ["Where did the boy leave his bag?", "Waar het die seun sy tas gelos?"],
+                ["At home", "By die huis"],
+                ["At home", "By die huis"],
+                ["Paragraph 1 says it.", "Paragraaf 1 sê dit."],
+              ),
+            ];
+      if (row.waiting > 0)
+        answers.push(
+          waiting(
+            1,
+            ["Why did the boy go back home?", "Hoekom het die seun teruggegaan huis toe?"],
+            ["Because he forgot his bag.", "Omdat hy sy tas vergeet het."],
+            ["He had left his bag at home.", "Hy het sy tas by die huis gelos."],
+            ["He went back", "for his bag"],
+          ),
+          waiting(
+            2,
+            ["How do you think he felt?", "Hoe dink jy het hy gevoel?"],
+            ["Worried", "Bekommerd"],
+            ["Worried, because he was late.", "Bekommerd, omdat hy laat was."],
+            ["A feeling that fits", "a reason from the story"],
+          ),
+        );
+      return {
+        version: 1,
+        language: af ? "af" : "en",
+        today: TODAY,
+        showsDraft: true,
+        child: { id: c.id, nickname: c.nickname },
+        id: row.id,
+        title: row.title,
+        subjectName: row.subjectName,
+        shapedLike: null,
+        day: row.day,
+        time: row.time,
+        completed: true,
+        total: 20,
+        marks: row.marks,
+        of: row.of,
+        minutes: 30,
+        minutesTaken: 26,
+        metBefore: 0,
+        perTopic: [
+          {
+            id: "x",
+            title: w(["All topics", "Alle onderwerpe"]),
+            marks: row.marks,
+            of: row.of,
+            notAnswered: 0,
+          },
+        ],
+        workOnNext: [],
+        mixUps: [],
+        onPaper: [],
+        missingTopics: [],
+        answers,
+      };
+    },
+    ready: (p, w) => {
+      if (p.eventId !== "ev2") throw Error("not_found");
+      const card = readyCard(w);
+      return {
+        version: 1,
+        today: TODAY,
+        showsDraft: true,
+        child: { id: "sample-neo", nickname: "Neo" },
+        event: { id: "ev2", title: card.title, day: card.day },
+        card: {
+          ...card,
+          sentence: w([
+            "Neo is ready for two of the three topics. The plan gives decimal fractions more time.",
+            "Neo is gereed vir twee van die drie onderwerpe. Die plan gee desimale breuke meer tyd.",
+          ]),
+          shortOfDays: false,
+          check: { got: 6, of: 10, waiting: 0 },
+          rehearsal: null,
+          metBefore: 0,
+        },
+        help: {
+          topic: w(["Decimal fractions", "Desimale breuke"]),
+          questions: [
+            {
+              question: w(["Which is more: 0,5 or 0,25?", "Watter een is meer: 0,5 of 0,25?"]),
+              choices: ["0,5", "0,25"],
+              answer: "0,5",
+            },
+          ],
+          watchOut: null,
+        },
+      };
+    },
+    calendar: (p, w) => {
+      const weeks = p.weeks === "12" ? 12 : 4;
+      return {
+        version: 1,
+        today: TODAY,
+        weeks,
+        children: familyFor(),
+        items: events(w, weeks * 7).sort((a, b) => a.day.localeCompare(b.day)),
+        reminders: events(w, 8).slice(0, 1),
+      };
+    },
+  };
+  return {
+    /** The same call the parent area makes of any source: a screen's name and its choices. */
+    async load(name, { language, ...params }) {
+      const af = language === "af";
+      return pages[name](params, at(af), af);
+    },
+  };
+}
+module.exports = { sampleParent, SAMPLE_CHILDREN: FAMILY.map((c) => c.id), TODAY };

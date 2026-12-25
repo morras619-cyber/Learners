@@ -43,7 +43,8 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
-import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { WHAT_WE_ASK } from "@/i18n/parent/child-form";
+import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, eventFormChoices, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -54,15 +55,20 @@ import EditEventPage from "./calendar/event/[eventId]/page";
 import ReadyPage from "./calendar/event/[eventId]/ready/page";
 import CalendarPage from "./calendar/page";
 import StudyPlanPage from "./calendar/plan/[childId]/page";
+import CheckupPage from "./children/[childId]/checkup/page";
 import ClassPage from "./children/[childId]/class/page";
+import EditChildPage from "./children/[childId]/edit/page";
 import { englishIn, partsOf, textsOf } from "./children/[childId]/learning/bilingual-check";
 import HomeworkHelperPage from "./children/[childId]/homework/page";
+import MissionsPage from "./children/[childId]/missions/page";
 import ChildPage from "./children/[childId]/page";
 import ProgressPage from "./children/[childId]/progress/page";
 import TestsPage from "./children/[childId]/tests/page";
+import NewChildPage from "./children/new/page";
 import { setParentLanguageAction } from "./language-action";
 import NotificationsPage from "./notifications/page";
 import AccountPage from "./page";
+import LinkPhonePage from "./phones/new/page";
 
 const db = testDb();
 state.db = db;
@@ -106,6 +112,32 @@ beforeAll(async () => {
     },
     { allowDraftContent: true },
   );
+  // A check-up report with something in it: a mix-up, a skill that needs help, one that is fine.
+  const ago = (days: number) => new Date(Date.now() - days * 86_400_000);
+  await checkupAnswers(db, f.childId, "FR6-ADDSUB", ago(1), {
+    answers: 8,
+    right: 1,
+    days: 4,
+    code: "ADDS_TOPS_AND_BOTTOMS",
+  });
+  await checkupAnswers(db, f.childId, "FR5-ADDSUB", ago(1), { answers: 6, right: 1, days: 3 });
+  await checkupAnswers(db, f.childId, "FR6-EQUIV", ago(1), { answers: 8, right: 8, days: 4 });
+  await db.learnerProfile.update({
+    where: { id: f.childId },
+    data: { pinLockedUntil: new Date(Date.now() + 86_400_000) },
+  });
+  for (const [day, done] of [
+    [1, true],
+    [2, false],
+  ] as const)
+    await db.dailyMission.create({
+      data: {
+        learnerProfileId: f.childId,
+        day: new Date(`${addDays(todayInSA(), -day)}T00:00:00Z`),
+        steps: [],
+        completedAt: done ? ago(day) : null,
+      },
+    });
   eventId = (await db.calendarEvent.findFirstOrThrow({ where: { learnerProfileId: f.childId } }))
     .id;
 }, 600_000);
@@ -136,6 +168,11 @@ const PAGES: Record<string, () => Promise<string>> = {
   tests: () => inside(TestsPage(props())),
   class: () => inside(ClassPage(props())),
   notifications: () => inside(NotificationsPage(props())),
+  newChild: () => inside(NewChildPage()),
+  editChild: () => inside(EditChildPage(props())),
+  linkPhone: () => inside(LinkPhonePage()),
+  checkup: () => inside(CheckupPage(props())),
+  missions: () => inside(MissionsPage(props({ notice: "on" }))),
   progress: () => renderPage(ProgressPage(props())),
   homework: () => renderPage(HomeworkHelperPage(props())),
 };
@@ -171,7 +208,11 @@ describe("The parent's own pages in the parent's language", () => {
       "p@example.test",
       "Afrikaans",
       "Sport",
-    ]);
+      // The language choice names each language in itself, and a panda is a panda.
+      "English",
+      "Panda",
+    ]).filter((x) => !/^Do\. \d+ \S+$/.test(x)); // "Do. 24 Des.": Donderdag
+
     expect(
       leaks.filter((x) => !names.some((n) => x.includes(n)) && /[a-z]/i.test(x)).join("\n"),
     ).toBe("");
@@ -217,6 +258,11 @@ describe("The parent's own pages in the parent's language", () => {
     expect(textsOf(home)).toContain(note);
     expect(home).toMatch(/<div lang="en-ZA"[^]*What you agreed to/);
     expect(textsOf(await PAGES.child())).toContain(note);
+    // Adding a child: what we store, and the consent sentence.
+    const add = await PAGES.newChild();
+    expect(add).toContain(`<span lang="en-ZA">${WHAT_WE_ASK}</span>`);
+    expect(add).toMatch(/<span lang="en-ZA">I am this child/);
+    expect(textsOf(add).filter((x) => x === note)).toHaveLength(2);
     switchTo(true);
     expect(textsOf(await PAGES.home())).not.toContain(note);
   });

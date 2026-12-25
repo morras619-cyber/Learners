@@ -128,7 +128,7 @@ export const parentAf: ParentWords = {
     checkups: "Toets-jouself",
     checkupsHow:
       "Kort toetse wat kyk watter deel van 'n onderwerp moeilik is, en hoekom. Ons sê eers iets wanneer daar genoeg bewyse is.",
-    checkupsLink: "Sien wat die kort toetse wys (nog net in Engels)",
+    checkupsLink: "Sien wat die kort toetse wys",
     recent: "Onlangs gedoen",
     nothing: "Nog niks nie.",
     activity: {
@@ -166,7 +166,7 @@ export const parentAf: ParentWords = {
         ? `Oefentoetsuitslae (${s(toCheck, "antwoord", "antwoorde")} om na te gaan)`
         : "Oefentoetsuitslae",
     addEvent: "Voeg 'n toets, projek of sport by die kalender",
-    edit: "Wysig profiel of verander PIN (nog net in Engels)",
+    edit: "Wysig profiel of verander PIN",
   },
 
   suggestions: {
@@ -175,7 +175,7 @@ export const parentAf: ParentWords = {
     turn: (on) => (on ? "Skakel voorstelle af" : "Skakel voorstelle aan"),
     note: (n) =>
       `Af: Wraggies stel nie voor wat volgende kom nie, nie op ${n} se tuisblad of enige ander plek nie, en ${n} kies self. Die studieplan, kalender, toetse en elke onderwerp bly dieselfde.`,
-    earlier: "Vorige daaglikse missies (nog net in Engels)",
+    earlier: "Vorige daaglikse missies",
   },
 
   calendar: {
@@ -252,6 +252,13 @@ export const parentAf: ParentWords = {
     suggestionHow:
       'Uit die skoolplan: die onderwerpe van die kwartaal waarmee die klas besig is, tot by die onderwerp wat as "nou in die klas" gemerk is. Die skool besluit wat in die toets is, so kyk eers na die klas se kennisgewing.',
     tickThese: "Merk hierdie, en gaan dit dan na",
+  },
+  titles: {
+    addChild: "Voeg 'n kind by",
+    childProfile: "Kindprofiel",
+    linkPhone: "Koppel 'n kind se foon",
+    checkup: "Toets-jouself",
+    missions: "Daaglikse missies",
   },
   errors: {
     "Please choose a date.": "Kies asseblief 'n datum.",

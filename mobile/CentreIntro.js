@@ -13,7 +13,7 @@ const art = {
   calendar: require("./assets/adventure/plan.webp"),
 };
 /**
- * A centre's page. Signed in to a server, My Calendar, My Plan and the Exam Centre are the real
+ * A centre's page. Signed in to a server, My Calendar (with the study plan in it) and the Exam Centre are the real
  * thing (LiveCentres.js); every other centre, and the preview app, says it is not connected yet.
  */
 export default function CentreIntro(props) {

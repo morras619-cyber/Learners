@@ -24,6 +24,7 @@ import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
 import { gradeYearQuestions } from "@/lib/grade-year";
 import { parentLanguage } from "@/lib/parent-language";
+import { logServerError } from "@/lib/server-log";
 import { requireParent } from "@/lib/session";
 import { logoutAction, withdrawConsentAction } from "./actions";
 import { EventLine } from "./calendar/EventLine";
@@ -78,7 +79,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
           const o = { language, allowDraftContent, teachingEngine };
           learning.set(c.id, await parentProgress(db, parent.userId, c.id, o));
         } catch (error) {
-          console.error("account page: no learning summary to show", error);
+          logServerError(error, { event: "account_page_learning" });
         }
       }),
     );

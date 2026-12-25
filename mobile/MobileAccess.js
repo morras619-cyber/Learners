@@ -10,6 +10,7 @@ import LiveLearner from "./LiveLearner";
 import { LiveConnection } from "./liveConnection";
 import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
+const { studyInCalendar } = require("./model.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
 const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
@@ -151,6 +152,7 @@ export default function MobileAccess({
       try {
         const p = await api.profile(r.sessionToken);
         if (!active.current) return;
+        studyInCalendar(p.studyInCalendar === true);
         session.current = r.sessionToken;
         setSessionToken(r.sessionToken);
         F(p.profile);

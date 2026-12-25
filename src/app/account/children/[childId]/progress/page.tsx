@@ -8,6 +8,7 @@ import { parentLanguage } from "@/lib/parent-language";
 import { progressPage } from "./progress-data";
 import { ProgressView } from "./ProgressView";
 import { progressWords } from "./progress-words";
+import { logServerError } from "@/lib/server-log";
 
 type Props = PageProps<"/account/children/[childId]/progress">;
 
@@ -24,7 +25,7 @@ async function Progress({ params, searchParams }: Props) {
     language,
     childId: view.p.child.id,
   }).catch((error) => {
-    console.error("parent progress: no coming tests to show", error);
+    logServerError(error, { event: "parent_progress_page" });
     return { cards: [], showsDraft: false };
   });
   const p = { ...view.p, showsDraft: view.p.showsDraft || tests.showsDraft };

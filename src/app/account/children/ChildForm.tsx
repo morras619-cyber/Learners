@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Alert, Button, Field } from "@/components/ui";
-import { LANGUAGES, LANGUAGE_NAMES } from "@/i18n/languages";
+import { LANGUAGES, LANGUAGE_NAMES, type Language } from "@/i18n/languages";
+import { parentWords } from "@/i18n/parent";
+import { childFormWords } from "@/i18n/parent/child-form";
 import { ART_FORMS, ART_FORM_NAMES, ART_FORMS_GRADE } from "@/curriculum/art-forms";
 import type { FormState } from "./actions";
 import { BuddyPicker } from "./BuddyPicker";
@@ -11,6 +13,7 @@ import { BuddyPicker } from "./BuddyPicker";
 type Props = {
   action: (prev: FormState, form: FormData) => Promise<FormState>;
   mode: "new" | "edit";
+  language?: Language;
   initial?: {
     nickname: string;
     gradeNumber: number | string;
@@ -21,18 +24,21 @@ type Props = {
   };
 };
 
-function FieldError({ message }: { message?: string }) {
-  return message ? <p className="text-sm font-semibold text-red-800">{message}</p> : null;
+/** The server says what is wrong in English; shown in the parent's language where we have it. */
+function FieldError({ message, language }: { message?: string; language: Language }) {
+  if (!message) return null;
+  const text = childFormWords(language).errors[message] ?? message;
+  return <p className="text-sm font-semibold text-red-800">{text}</p>;
 }
 
-export function ChildForm({ action, mode, initial }: Props) {
+export function ChildForm({ action, mode, initial, language = "en" }: Props) {
   const [state, formAction, pending] = useActionState(action, undefined);
   const e = state?.errors ?? {};
   const shown = state?.values ?? initial;
   return (
     <ChildFormFields
       key={JSON.stringify(state ?? null)}
-      {...{ formAction, pending, mode, e, shown }}
+      {...{ formAction, pending, mode, e, shown, language }}
     />
   );
 }
@@ -43,39 +49,41 @@ function ChildFormFields({
   mode,
   e,
   shown,
+  language,
 }: {
   formAction: (form: FormData) => void;
   pending: boolean;
   mode: Props["mode"];
   e: Record<string, string>;
   shown: Props["initial"];
+  language: Language;
 }) {
+  const t = childFormWords(language);
+  const englishOnly = parentWords(language).englishOnly;
   // The art-form choice is only shown for Grade 7 (Creative Arts is part of Life Skills before).
   const [grade, setGrade] = useState(String(shown?.gradeNumber ?? ""));
   return (
     // noValidate: our own, clearer messages are shown instead of the browser's.
     // key: React clears a form after each submit; remounting refills what was typed.
     <form action={formAction} className="flex flex-col gap-5" noValidate>
-      {Object.keys(e).length > 0 && (
-        <Alert kind="error">Please fix the highlighted parts below.</Alert>
-      )}
+      {Object.keys(e).length > 0 && <Alert kind="error">{t.fix}</Alert>}
 
       <div className="flex flex-col gap-1">
         <Field
-          label="Nickname"
+          label={t.nickname}
           id="nickname"
           defaultValue={shown?.nickname}
           maxLength={30}
           autoComplete="off"
-          hint="A first name or nickname only - no surname. Your child will see this."
+          hint={t.nicknameHint}
           required
         />
-        <FieldError message={e.nickname} />
+        <FieldError message={e.nickname} language={language} />
       </div>
 
       <div className="flex flex-col gap-1">
         <label htmlFor="gradeNumber" className="text-base font-semibold">
-          Grade
+          {t.grade}
         </label>
         <select
           id="gradeNumber"
@@ -86,23 +94,20 @@ function ChildFormFields({
           required
         >
           <option value="" disabled>
-            Choose a grade
+            {t.chooseGrade}
           </option>
           {[1, 2, 3, 4, 5, 6, 7].map((g) => (
             <option key={g} value={g}>
-              Grade {g}
+              {t.gradeN(g)}
             </option>
           ))}
         </select>
-        <FieldError message={e.gradeNumber} />
+        <FieldError message={e.gradeNumber} language={language} />
       </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-base font-semibold">Learning language</legend>
-        <p className="text-sm text-zinc-600">
-          Questions, the tutor and your child&apos;s screens use this language. You can change it
-          later.
-        </p>
+        <legend className="mb-1 text-base font-semibold">{t.learningLanguage}</legend>
+        <p className="text-sm text-zinc-600">{t.learningLanguageHint}</p>
         <div className="grid grid-cols-2 gap-2">
           {LANGUAGES.map((l) => (
             <label
@@ -120,15 +125,12 @@ function ChildFormFields({
             </label>
           ))}
         </div>
-        <FieldError message={e.language} />
+        <FieldError message={e.language} language={language} />
       </fieldset>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-base font-semibold">Language subjects</legend>
-        <p className="text-sm text-zinc-600">
-          At school your child takes one Home Language and one First Additional Language. Your child
-          only sees these two language subjects.
-        </p>
+        <legend className="mb-1 text-base font-semibold">{t.subjects}</legend>
+        <p className="text-sm text-zinc-600">{t.subjectsHint}</p>
         <div className="flex flex-col gap-2">
           {LANGUAGES.map((l) => (
             <label
@@ -143,22 +145,20 @@ function ChildFormFields({
                 className="size-5 shrink-0"
               />
               <span>
-                <span className="font-semibold">{LANGUAGE_NAMES[l]} Home Language</span>
+                <span className="font-semibold">{t.home[l]}</span>
                 <br />
-                {LANGUAGE_NAMES[l === "en" ? "af" : "en"]} First Additional Language
+                {t.additional[l === "en" ? "af" : "en"]}
               </span>
             </label>
           ))}
         </div>
-        <FieldError message={e.homeLanguage} />
+        <FieldError message={e.homeLanguage} language={language} />
       </fieldset>
 
       {grade === String(ART_FORMS_GRADE) && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-1 text-base font-semibold">Creative Arts (choose two)</legend>
-          <p className="text-sm text-zinc-600">
-            In Grade 7 your child takes two of the four art forms. Your child only sees these two.
-          </p>
+          <legend className="mb-1 text-base font-semibold">{t.arts}</legend>
+          <p className="text-sm text-zinc-600">{t.artsHint}</p>
           <div className="grid grid-cols-2 gap-2">
             {ART_FORMS.map((a) => (
               <label
@@ -172,22 +172,24 @@ function ChildFormFields({
                   defaultChecked={shown?.artForms?.includes(a)}
                   className="size-5 shrink-0"
                 />
-                {ART_FORM_NAMES[a]}
+                {language === "af" ? parentWords(language).child.artNames[a] : ART_FORM_NAMES[a]}
               </label>
             ))}
           </div>
-          <FieldError message={e.artForms} />
+          <FieldError message={e.artForms} language={language} />
         </fieldset>
       )}
 
-      <BuddyPicker initial={shown?.avatarKey} error={e.avatarKey} />
+      <BuddyPicker initial={shown?.avatarKey} error={e.avatarKey} language={language} />
 
       {mode === "new" && (
         <>
-          <PinFields errors={e} />
+          <PinFields errors={e} language={language} />
+          {/* The consent sentence stays English until a lawyer has checked an Afrikaans one. */}
+          {englishOnly && <p className="text-sm text-zinc-700">{englishOnly}</p>}
           <label className="flex items-start gap-3 text-base">
             <input type="checkbox" name="consent" className="mt-1 size-6 shrink-0" />
-            <span>
+            <span lang={englishOnly ? "en-ZA" : undefined}>
               I am this child&apos;s parent or legal guardian, and I agree to Wraggies storing their
               nickname, grade, picture and practice results as described in the{" "}
               <Link href="/privacy" className="text-blue-700 underline" target="_blank">
@@ -196,37 +198,44 @@ function ChildFormFields({
               .
             </span>
           </label>
-          <FieldError message={e.consent} />
+          <FieldError message={e.consent} language={language} />
         </>
       )}
 
       <Button type="submit" disabled={pending}>
-        {mode === "new" ? "Add child" : "Save changes"}
+        {mode === "new" ? t.add : t.save}
       </Button>
     </form>
   );
 }
 
-export function PinFields({ errors }: { errors: Record<string, string> }) {
+export function PinFields({
+  errors,
+  language = "en",
+}: {
+  errors: Record<string, string>;
+  language?: Language;
+}) {
+  const t = childFormWords(language);
   return (
     <>
       <div className="flex flex-col gap-1">
         <Field
-          label="PIN (4 numbers)"
+          label={t.pin}
           id="pin"
           type="password"
           inputMode="numeric"
           pattern="[0-9]{4}"
           maxLength={4}
           autoComplete="new-password"
-          hint="Your child types this to log in. Choose something they can remember."
+          hint={t.pinHint}
           required
         />
-        <FieldError message={errors.pin} />
+        <FieldError message={errors.pin} language={language} />
       </div>
       <div className="flex flex-col gap-1">
         <Field
-          label="Type the PIN again"
+          label={t.pinAgain}
           id="pinConfirm"
           type="password"
           inputMode="numeric"
@@ -235,7 +244,7 @@ export function PinFields({ errors }: { errors: Record<string, string> }) {
           autoComplete="new-password"
           required
         />
-        <FieldError message={errors.pinConfirm} />
+        <FieldError message={errors.pinConfirm} language={language} />
       </div>
     </>
   );
@@ -243,20 +252,19 @@ export function PinFields({ errors }: { errors: Record<string, string> }) {
 
 export function ResetPinForm({
   action,
+  language = "en",
 }: {
   action: (prev: FormState, form: FormData) => Promise<FormState>;
+  language?: Language;
 }) {
+  const t = childFormWords(language);
   const [state, formAction, pending] = useActionState(action, undefined);
   return (
     <form action={formAction} className="flex flex-col gap-4" noValidate>
-      {state?.done && (
-        <Alert kind="info">
-          New PIN saved. The profile is unlocked and your child has been logged out.
-        </Alert>
-      )}
-      <PinFields errors={state?.errors ?? {}} />
+      {state?.done && <Alert kind="info">{t.pinSaved}</Alert>}
+      <PinFields errors={state?.errors ?? {}} language={language} />
       <Button type="submit" disabled={pending}>
-        Save new PIN
+        {t.savePin}
       </Button>
     </form>
   );

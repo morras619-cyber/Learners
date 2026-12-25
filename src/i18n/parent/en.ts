@@ -257,6 +257,14 @@ export const parentEn = {
     tickThese: "Tick these, then check them",
   },
   /** Messages the server sends back in English, by their English words (none in English). */
+  /** The titles of pages whose other words are in their own files next to this one. */
+  titles: {
+    addChild: "Add a child",
+    childProfile: "Child profile",
+    linkPhone: "Link a child's phone",
+    checkup: "Check-up",
+    missions: "Daily missions",
+  },
   errors: {} as Record<string, string>,
 
   ready: {
