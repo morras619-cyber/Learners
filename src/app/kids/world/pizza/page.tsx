@@ -6,7 +6,9 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { BackButton, HelperBubble, TopBar } from "@/components/kids/ui";
+import { withoutDecor } from "@/games/pizza/decor";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { rewardsHidden } from "@/lib/calm-rewards";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { KidsPage } from "../../KidsPage";
@@ -42,7 +44,7 @@ async function Pizza({ searchParams }: { searchParams: Promise<{ topic?: string 
       </TopBar>
       {html ? (
         <PizzaFrame
-          html={html}
+          html={rewardsHidden() ? withoutDecor(html) : html}
           topicId={topic.success ? topic.data : null}
           title={af ? "Pizzawinkel-speletjie" : "Pizza Shop game"}
         />

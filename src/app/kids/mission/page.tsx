@@ -21,6 +21,7 @@ import { getDb } from "@/db/client";
 import { messagesFor, type Messages } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { nextUnlock } from "@/lib/outfits";
 import {
@@ -140,11 +141,7 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
   if (!view) redirect("/kids/home");
   const m = messagesFor(learner.language);
   const t = m.mission;
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   const { after } = await searchParams;
   const reaction = await stepReaction(getDb(), learner.id, after);
 

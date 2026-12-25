@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { homeAf } from "@/i18n/home-af";
 import { homeEn, type HomeMessages } from "@/i18n/home-en";
+import { invitationsEn } from "@/i18n/invitations/en";
 import { boardFor, DESTINATIONS_ANCHOR } from "./home";
 import type { Purpose, Situation } from "./types";
 import type { ChildView } from "./view";
@@ -136,4 +137,31 @@ it("the six destinations carry the approved LE2 names", () => {
     "My kalender",
     "My vordering",
   ]);
+});
+
+describe("LE2.21: with the draft mascot library", () => {
+  const inviter = {
+    id: "c-1",
+    gradeNumber: 2,
+    language: "en",
+    nickname: "Lindi",
+    day: "2027-03-01",
+  };
+
+  it.each(PURPOSES)("%s: the same place to go, in the mascot's words", (purpose) => {
+    const plain = boardFor(view(purpose), topic, homeEn);
+    const b = boardFor(view(purpose), topic, homeEn, inviter);
+    expect(b.target).toBe(plain.target);
+    expect(b.invited).toMatch(/^Lindi, /);
+    expect(invitationsEn.words[purpose].young.map((w) => w.hook)).toContain(b.title);
+    expect(b.other).toEqual(invitationsEn.other.young);
+    expect(plain.invited ?? plain.other).toBeUndefined();
+  });
+
+  it("open work uses the resume words; nothing to offer keeps the approved plain board", () => {
+    const b = boardFor(view("teach", true), topic, homeEn, inviter);
+    expect(invitationsEn.words.resume.young.map((w) => w.hook)).toContain(b.title);
+    expect(boardFor(null, null, homeEn, inviter)).toEqual(boardFor(null, null, homeEn));
+    expect(boardFor(view("teach"), null, homeEn, inviter).target).toBe(DESTINATIONS_ANCHOR);
+  });
 });

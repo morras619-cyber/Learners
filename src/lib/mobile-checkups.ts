@@ -45,6 +45,7 @@ import { guardPlans, lessonAllowed, lessonWay } from "@/learning/engine/b51/guar
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
 import { checkupFocus } from "@/learning/tutor";
+import { shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -280,7 +281,7 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
     total: view.total,
     index: view.index,
     completed: view.completed,
-    xpEarned: view.xpEarned,
+    xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
     help: helpForPhone(view.help, language),
     rightWithHelp: view.rightWithHelp,

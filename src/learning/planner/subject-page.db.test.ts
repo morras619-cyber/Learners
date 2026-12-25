@@ -26,6 +26,7 @@ import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
+import { invitationsEn } from "@/i18n/invitations/en";
 import { homeEn } from "@/i18n/home-en";
 import { plannerFacts } from "./facts";
 import { plan } from "./plan";
@@ -126,6 +127,9 @@ describe("the subject page's invitation", () => {
     expect(topicIn(invitation)).toBe(step.primary!.topicId);
     expect(step.primary!.purpose).not.toBe("teach");
     expect(invitation).not.toContain(homeEn.invitation.teach.title.replace("'", "&#x27;"));
+    // Nor in the draft mascot library's words, which this page speaks with here.
+    for (const w of Object.values(invitationsEn.words.teach).flat())
+      expect(invitation).not.toContain(w.hook.replaceAll("'", "&#x27;"));
     expect(html).not.toMatch(/rest(s|ing)\b|paused|grown-up/i);
   });
 

@@ -15,6 +15,7 @@
  */
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import { shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -49,7 +50,6 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { topicsWorkedOn } from "@/practice/session-end";
-import { XP_DAILY_CAP } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 
 const VERSION = 1;
@@ -361,6 +361,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...view,
+    xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
     help: withTwinText(view.help, language),
     ...(end && { end }),
@@ -369,7 +370,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
 
 /**
  * The calm end of a round (LE1.06), in the website's own words (its practice page): what was
- * worked on, that this is a good place to stop, and at most the planner's one step, said last.
+ * worked on (no XP line, LE1.09), that this is a good place to stop, and at most the planner's one step, said last.
  * Null with the intelligent homepage switch off: the phone then ends a round as before.
  */
 async function roundEnd(
@@ -398,7 +399,6 @@ async function roundEnd(
         ? [`${w.workedOn} ${worked.map((t) => displayTitle(t.title)).join("; ")}`]
         : []),
       ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-      ...(view.xpEarned > 0 ? [] : [m.kids.dailyCapReached(XP_DAILY_CAP)]),
     ],
     goodStop: w.goodStop,
     stop: w.stop,

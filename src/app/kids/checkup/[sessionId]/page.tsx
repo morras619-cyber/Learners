@@ -14,6 +14,7 @@ import { KidsPage } from "../../KidsPage";
 import { DxCard } from "./DxCard";
 import { ActivityHeader, BTN_PRIMARY, FinishCard } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
@@ -37,11 +38,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const dx = m.dx.ui;
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   const heading =
     view.kind === "checkup"
       ? dx.checkupTitle
@@ -53,7 +50,8 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const topic = await topicForLearner(getDb(), view.topic.id, opts);
-  const xp = await totalXp(getDb(), learner.id);
+  // LE1.09: no XP beside the questions in the new experience.
+  const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topic.id}`;
 
   // After "show what you learnt": what happens next for this skill (Stage 24d). Kind words
@@ -144,8 +142,6 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
                 <SketchFinish
                   title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
                   lines={finishLines}
-                  earnedLabel={m.kids.youEarned}
-                  xpEarned={view.xpEarned}
                   buddy={<Buddy {...buddy} mood="happy" size="md" />}
                 >
                   {stickerNote}

@@ -7,6 +7,7 @@ import { Buddy } from "@/components/kids/Buddy";
 import { Visual } from "@/components/kids/Visual";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { formatStoredDay } from "@/lib/calendar";
 import { messagesFor } from "@/i18n";
@@ -71,17 +72,14 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   const m = messagesFor(learner.language);
   const j = journeyMessagesFor(learner.language);
   const language = toLanguage(learner.language);
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   const topic = await topicForLearner(
     getDb(),
     view.topicId,
     learnerOptions(learner, getConfig().allowDraftContent),
   );
-  const xp = await totalXp(getDb(), learner.id);
+  // LE1.09: no XP beside the questions in the new experience.
+  const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topicId}`;
   // A-B51-3 (G7): a sitting the child stopped today: back to the topic, nothing to answer.
   if (view.stopped) redirect(topicHref);
@@ -206,8 +204,6 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
                   <SketchFinish
                     title={notYet ? j.goodTry : m.kids.greatWork}
                     lines={finishLines}
-                    earnedLabel={m.kids.youEarned}
-                    xpEarned={view.xpEarned}
                     buddy={<Buddy {...buddy} mood="happy" size="md" />}
                   >
                     <Link href={topicHref} className={sk.go}>

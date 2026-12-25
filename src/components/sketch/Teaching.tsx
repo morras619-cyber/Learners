@@ -61,21 +61,20 @@ export function ModeTag({
   );
 }
 
-/** The end of an activity on a taped note: the buddy, what happened, the XP, what next. */
+/**
+ * The end of an activity on a taped note: the buddy, what happened, what next. No XP
+ * line and nothing to unlock (LE1.09): this look exists only with the intelligent homepage.
+ */
 export function SketchFinish({
   title,
   heading,
   lines,
-  earnedLabel,
-  xpEarned,
   buddy,
   children,
 }: {
   title: string;
   heading?: string;
   lines: string[];
-  earnedLabel: string;
-  xpEarned: number;
   buddy: ReactNode;
   children: ReactNode;
 }) {
@@ -89,14 +88,6 @@ export function SketchFinish({
           {l}
         </p>
       ))}
-      {xpEarned > 0 && (
-        <p className="flex flex-col items-center gap-1">
-          <span className="text-lg font-semibold text-zinc-600">{earnedLabel}</span>
-          <span className={`${sk.mark} flex items-center gap-2 text-3xl font-black`}>
-            <StarIcon className="h-8 w-8" />+{xpEarned} XP
-          </span>
-        </p>
-      )}
       <div className="mt-2 flex w-full flex-col gap-3">{children}</div>
     </section>
   );

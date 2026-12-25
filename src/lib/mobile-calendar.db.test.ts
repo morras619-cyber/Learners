@@ -37,6 +37,7 @@ import { homeBoard } from "@/learning/planner/home";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
+import { inviterFor } from "@/lib/inviter";
 import { createChild, getChild } from "@/lib/learners";
 import { todaysSession } from "@/lib/study";
 
@@ -267,7 +268,10 @@ describe("the phone's Start learning button (GET next)", () => {
   const board = async (kid: Kid) => {
     const learner = (await getChild(db, kid.parentId, kid.id))!;
     const device = await db.familyDevice.findFirstOrThrow({ where: { userId: kid.parentId } });
-    return homeBoard(db, device.id, learner, homeMessagesFor("en"), opts);
+    // As the website's home page asks for it (src/app/kids/home/page.tsx).
+    const inviter = inviterFor(learner);
+    expect(inviter).toBeDefined();
+    return homeBoard(db, device.id, learner, homeMessagesFor("en"), { ...opts, inviter });
   };
 
   it("opens the same invitation as the website's board, in the same words", async () => {
