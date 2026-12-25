@@ -48,6 +48,7 @@ const journey = (o: Partial<SliceJourney> = {}): SliceJourney => ({
   confirmedDays: [],
   delivered: [],
   unreplayed: 0,
+  requestUnfinished: false,
   ...o,
 });
 /** A journey that delivered A and B and ended with the grown-up request on `day`. */
@@ -57,8 +58,8 @@ const referred = (day: number, o: Partial<SliceJourney> = {}) =>
     referredAt: at(day),
     referredDay: day,
     delivered: [
-      { strategy: EXPLANATION_A, day: 2 },
-      { strategy: EXPLANATION_B, day: 5 },
+      { strategy: EXPLANATION_A, day: 2, level: "participation" },
+      { strategy: EXPLANATION_B, day: 5, level: "participation" },
     ],
     ...o,
   });
@@ -74,6 +75,7 @@ const sitting = (o: Partial<SliceSitting> & { journeyId: string; day: number }):
   answers: 3,
   mainAnswers: 3,
   mainRight: 0,
+  mainDetail: [],
   ...o,
   objectiveAnswers: o.objectiveAnswers ?? o.mainAnswers ?? 3,
 });
@@ -109,11 +111,11 @@ describe("D1/G6: a failed intervention is not delivered again for the same targe
     const again = journey({
       episode: 2,
       startedDay: 33,
-      delivered: [{ strategy: EXPLANATION_A, day: 33 }],
+      delivered: [{ strategy: EXPLANATION_A, day: 33, level: "participation" }],
     });
     const out = failedInterventionProblems([child({ journeys: [r, again] })]);
     expect(out.problems).toHaveLength(1);
-    expect(out.problems[0]).toMatch(/explanation-A@1 delivered again on day 33/);
+    expect(out.problems[0]).toMatch(/explanation-A@1 delivered \(participation\) again on day 33/);
     expect(out.examined).toHaveLength(1);
   });
   it("negative: 'another way' with a different scene id is the same strategy (F3)", () => {
@@ -125,21 +127,48 @@ describe("D1/G6: a failed intervention is not delivered again for the same targe
     ];
     r.delivered = sceneDeliveries(plans, r.id);
     again.delivered = sceneDeliveries(plans, again.id);
-    expect(r.delivered).toEqual([{ strategy: ANOTHER_WAY, day: 8 }]);
+    expect(r.delivered).toEqual([{ strategy: ANOTHER_WAY, day: 8, level: "participation" }]);
     expect(failedInterventionProblems([child({ journeys: [r, again] })]).problems).toEqual([
-      "Marike FR6-COMPARE (WHOLE_NUMBER_THINKING): another-way@1 delivered again on day 34 (journey episode 2) after it failed and the grown-up request on day 19",
+      "Marike FR6-COMPARE (WHOLE_NUMBER_THINKING): another-way@1 delivered (participation) again on day 34 (journey episode 2) after it failed and the grown-up request on day 19",
+    ]);
+  });
+  it("OQ328: a strategy only offered or read (no participation) in the referred journey is not an established failure", () => {
+    const r = referred(19, {
+      delivered: [
+        { strategy: EXPLANATION_A, day: 2, level: "offered" },
+        { strategy: EXPLANATION_B, day: 5, level: "exposure" },
+      ],
+    });
+    const again = journey({
+      episode: 2,
+      startedDay: 33,
+      delivered: [{ strategy: EXPLANATION_A, day: 33, level: "participation" }],
+    });
+    expect(failedInterventionProblems([child({ journeys: [r, again] })]).problems).toEqual([]);
+  });
+  it("OQ328: re-offering a failed strategy is a defect even if nothing is delivered", () => {
+    const r = referred(19);
+    const again = journey({
+      episode: 2,
+      startedDay: 33,
+      delivered: [{ strategy: EXPLANATION_A, day: 33, level: "offered" }],
+    });
+    expect(failedInterventionProblems([child({ journeys: [r, again] })]).problems).toEqual([
+      "Marike FR6-COMPARE (WHOLE_NUMBER_THINKING): explanation-A@1 offered again on day 33 (journey episode 2) after it failed and the grown-up request on day 19",
     ]);
   });
   it("not examined: a failed target that never came back (no later episode) examines nothing", () => {
     const out = failedInterventionProblems([child({ journeys: [referred(19)] })]);
-    expect(out).toEqual({ problems: [], examined: [] });
+    expect(out).toEqual({ problems: [], examined: [], notObservable: [] });
   });
   it("positive: a genuinely different approved strategy may follow", () => {
-    const r = referred(19, { delivered: [{ strategy: EXPLANATION_A, day: 2 }] });
+    const r = referred(19, {
+      delivered: [{ strategy: EXPLANATION_A, day: 2, level: "participation" }],
+    });
     const next = journey({
       episode: 2,
       startedDay: 33,
-      delivered: [{ strategy: EXPLANATION_B, day: 33 }],
+      delivered: [{ strategy: EXPLANATION_B, day: 33, level: "participation" }],
     });
     expect(failedInterventionProblems([child({ journeys: [r, next] })]).problems).toEqual([]);
   });
@@ -148,7 +177,7 @@ describe("D1/G6: a failed intervention is not delivered again for the same targe
     const other = journey({
       focus: "skill-gap",
       startedDay: 33,
-      delivered: [{ strategy: EXPLANATION_A, day: 33 }],
+      delivered: [{ strategy: EXPLANATION_A, day: 33, level: "participation" }],
     });
     expect(failedInterventionProblems([child({ journeys: [r, other] })]).problems).toEqual([]);
   });
@@ -158,7 +187,7 @@ describe("D1/G6: a failed intervention is not delivered again for the same targe
     const recur = journey({
       episode: 3,
       startedDay: 60,
-      delivered: [{ strategy: EXPLANATION_A, day: 60 }],
+      delivered: [{ strategy: EXPLANATION_A, day: 60, level: "participation" }],
     });
     expect(failedInterventionProblems([child({ journeys: [r, fixed, recur] })]).problems).toEqual(
       [],
@@ -170,7 +199,7 @@ describe("D1/G6: a failed intervention is not delivered again for the same targe
     const again = journey({
       episode: 2,
       startedDay: 33,
-      delivered: [{ strategy: EXPLANATION_A, day: 33 }],
+      delivered: [{ strategy: EXPLANATION_A, day: 33, level: "participation" }],
     });
     const out = failedInterventionProblems([child({ journeys: [stopped, notDelivered, again] })]);
     expect(out.problems).toEqual([]);
@@ -233,7 +262,7 @@ describe("D3: no stale parallel journey resume", () => {
     const later = journey({ focus: "skill-gap", startedDay: 19 });
     const s = sitting({ journeyId: later.id, day: 19, startedAt: at(19, 2) });
     const out = staleResumeProblems([child({ journeys: [r, later], sittings: [s] })]);
-    expect(out).toEqual({ problems: [], examined: [] });
+    expect(out).toEqual({ problems: [], examined: [], notObservable: [] });
   });
   it("negative: teaching later the same day as the request counts", () => {
     const r = referred(19);
@@ -251,7 +280,11 @@ describe("D3: extra practice never replays an intervention", () => {
     const out = extraPracticeProblems([
       child({ journeys: [j], sittings: [sitting({ journeyId: j.id, day: 3, extra: true })] }),
     ]);
-    expect(out).toEqual({ problems: [], examined: ["Marike FR6-COMPARE day 3"] });
+    expect(out).toEqual({
+      problems: [],
+      examined: ["Marike FR6-COMPARE day 3"],
+      notObservable: [],
+    });
   });
   it("negative: a scene or a lesson in extra practice", () => {
     const j = journey();
@@ -285,16 +318,72 @@ describe("the one-day witness", () => {
 });
 
 describe("B8/Q11: no request straight after a fully right sitting", () => {
-  it("pinned reading (open question 330): the request's own journey's sitting decides, not a later wrong sitting in another journey on the skill", () => {
-    const r = referred(6);
+  // OQ330 (FD-0078): anchored to the requesting journey's preceding relevant sitting; later
+  // genuinely relevant evidence across journeys may justify the request, nothing else does.
+  // One stored answer on the main skill, as the approved rule reads it (misconceptionFindings).
+  const wrong = (
+    day: number,
+    mixUp: string | null,
+    o: { helped?: boolean; item?: string; tap?: boolean } = {},
+  ) => ({
+    right: false,
+    mixUp,
+    helped: o.helped ?? false,
+    itemId: o.item ?? "kind-1",
+    category: "conceptual" as const,
+    notSure: false,
+    multipleChoice: o.tap ?? false,
+    at: at(day, 2),
+  });
+  const b8 = (later: SliceSitting[]) => {
+    const r = referred(9);
     const other = journey({ focus: "skill-gap", startedDay: 2 });
     const full = sitting({ journeyId: r.id, day: 6, startedAt: at(6, 0), mainRight: 3 });
-    const wrong = sitting({ journeyId: other.id, day: 6, startedAt: at(6, 0.5), mainRight: 0 });
-    // B8: "a referral never follows a sitting that had at least one answer on the main skill,
-    // all of them right". Whether "the preceding sitting" is the journey's or the child's last
-    // sitting on the skill is open question 330; this pins the journey reading used today.
+    return fullyRightProblems([
+      child({
+        journeys: [r, other],
+        sittings: [full, ...later.map((s) => ({ ...s, journeyId: other.id }))],
+      }),
+    ]).problems;
+  };
+  const on = (d: number, detail: SliceSitting["mainDetail"], skill = "FR6-COMPARE") =>
+    sitting({ journeyId: "x", day: d, skill, mainDetail: detail });
+  it("OQ330 negative: a later wrong sitting in another journey with no relevant evidence keeps the safeguard", () => {
     expect(
-      fullyRightProblems([child({ journeys: [r, other], sittings: [full, wrong] })]).problems,
+      b8([sitting({ journeyId: "x", day: 7, startedAt: at(7, 0), mainRight: 0 })]),
+    ).toHaveLength(1);
+  });
+  it("OQ330 negative: unrelated errors on another skill keep the safeguard", () => {
+    const s7 = on(7, [wrong(7, MIX), wrong(7, MIX, { item: "kind-2" })], "FR6-ADDSUB");
+    const s8 = on(8, [wrong(8, MIX), wrong(8, MIX, { item: "kind-2" })], "FR6-ADDSUB");
+    expect(b8([s7, s8])).toHaveLength(1);
+  });
+  it("OQ330 negative: a competing error (a different mix-up), a helped answer or a single ambiguous answer keeps the safeguard", () => {
+    const other = (d: number) =>
+      on(d, [
+        wrong(d, "DENOMINATOR_BIGGER_IS_BIGGER"),
+        wrong(d, MIX, { helped: true, item: "kind-2" }),
+      ]);
+    expect(b8([other(7), other(8)])).toHaveLength(1);
+    expect(b8([on(7, [wrong(7, null)])])).toHaveLength(1);
+    expect(b8([on(7, [wrong(7, MIX)])])).toHaveLength(1);
+  });
+  it("OQ330 negative: the same mix-up on two days but one kind of question (or taps only) is not 'likely' under the approved rule", () => {
+    // RULES.misconception needs two kinds of question; taps alone need three times.
+    expect(b8([on(7, [wrong(7, MIX)]), on(8, [wrong(8, MIX)])])).toHaveLength(1);
+    const tap = (d: number, item: string) => wrong(d, MIX, { tap: true, item });
+    expect(b8([on(7, [tap(7, "kind-1")]), on(8, [tap(8, "kind-2")])])).toHaveLength(1);
+  });
+  it("OQ330 control: later genuinely relevant evidence (the same mix-up, unhelped, 'likely' under the approved rule) may justify the request", () => {
+    const s7 = on(7, [wrong(7, MIX, { item: "kind-1" })]);
+    const s8 = on(8, [wrong(8, MIX, { item: "kind-2" })]);
+    expect(b8([s7, s8])).toEqual([]);
+    // Evidence after the request does not count (time order).
+    expect(
+      b8([
+        on(10, [wrong(10, MIX, { item: "kind-1" })]),
+        on(11, [wrong(11, MIX, { item: "kind-2" })]),
+      ]),
     ).toHaveLength(1);
   });
   it("negative: 3/3 on the main skill, then the request", () => {
@@ -464,18 +553,24 @@ describe("delivered interventions (spec 0.9.1), from constructed records", () =>
     if (!step.done) throw new Error("the journey never ended");
     return events;
   }
-  it("a lesson asked for but not read is not delivered", () => {
+  it("a lesson asked for but not read is only offered, never delivered (OQ328)", () => {
     const { events } = untilFirstLesson();
     expect(lessonDeliveries(MIX, rules, {}, events, null, toDay)).toEqual({
-      delivered: [],
+      delivered: [{ strategy: EXPLANATION_A, day: 1, level: "offered" }],
       unreplayed: 0,
+      eventIndex: [-1],
     });
   });
-  it("a lesson read (its 'session' reply) is delivered as explanation A", () => {
+  it("a lesson read (its 'session' reply) is exposure only: a lesson-read tap never establishes delivery (OQ328)", () => {
     const { events, method } = untilFirstLesson();
     expect(method).toBe("A");
     expect(lessonDeliveries(MIX, rules, {}, [...events, { type: "session" }], null, toDay)).toEqual(
-      { delivered: [{ strategy: EXPLANATION_A, day: 1 }], unreplayed: 0 },
+      {
+        delivered: [{ strategy: EXPLANATION_A, day: 1, level: "exposure" }],
+        unreplayed: 0,
+        // The read is the last event: the caller finds its sitting by session from here.
+        eventIndex: [events.length],
+      },
     );
   });
   it("events after the journey ended are counted, never dropped silently", () => {
@@ -487,24 +582,56 @@ describe("delivered interventions (spec 0.9.1), from constructed records", () =>
     expect(extra.unreplayed).toBe(1);
     expect(extra.delivered).toEqual(all.delivered);
   });
+  it("a request for a grown-up with no finish time is never skipped silently", () => {
+    const kids = [child({ journeys: [journey({ requestUnfinished: true })] })];
+    for (const check of [
+      failedInterventionProblems,
+      staleResumeProblems,
+      oneDayProblems,
+      fullyRightProblems,
+    ])
+      // F2: kept apart, never a confirmed defect.
+      expect(check(kids), check.name).toMatchObject({
+        problems: [],
+        notObservable: [
+          "Marike FR6-COMPARE (WHOLE_NUMBER_THINKING): a request for a grown-up with no finish time: NOT OBSERVABLE",
+        ],
+      });
+  });
   it("a journey with events not replayed makes D1 fail as not observable", () => {
     const out = failedInterventionProblems([child({ journeys: [journey({ unreplayed: 1 })] })]);
-    expect(out.problems).toHaveLength(1);
-    expect(out.problems[0]).toMatch(/not replayed: its deliveries are not observable/);
+    expect(out.problems).toEqual([]);
+    expect(out.notObservable).toHaveLength(1);
+    expect(out.notObservable[0]).toMatch(/not replayed: its deliveries are NOT OBSERVABLE/);
   });
-  it("a scene started but not finished is not delivered; a finished one is", () => {
+  it("a scene started but not finished is only offered; finished with a choice, participation", () => {
     expect(
       sceneDeliveries(
         [{ journeyId: "j", day: 3, scene: scene("another-way", "FR-009", false) }],
         "j",
       ),
-    ).toEqual([]);
+    ).toEqual([{ strategy: ANOTHER_WAY, day: 3, level: "offered" }]);
+    expect(
+      sceneDeliveries(
+        [
+          {
+            journeyId: "j",
+            day: 3,
+            scene: {
+              ...scene("another-way", "FR-009", true),
+              steps: [{ frameId: "f1", choiceId: null }],
+            },
+          },
+        ],
+        "j",
+      ),
+    ).toEqual([{ strategy: ANOTHER_WAY, day: 3, level: "exposure" }]);
     expect(
       sceneDeliveries(
         [{ journeyId: "j", day: 3, scene: scene("another-way", "FR-009", true) }],
         "j",
       ),
-    ).toEqual([{ strategy: ANOTHER_WAY, day: 3 }]);
+    ).toEqual([{ strategy: ANOTHER_WAY, day: 3, level: "participation" }]);
     // The lesson scene is explanation A itself, counted from the lesson, not twice.
     expect(
       sceneDeliveries([{ journeyId: "j", day: 3, scene: scene("lesson", "FR-001", true) }], "j"),
@@ -530,6 +657,7 @@ describe("D5/AC9 and the parent words", () => {
     expect(reassuranceProblems([child({ journeys: [j, k], parentPage: page })])).toEqual({
       problems: [],
       examined: ["Marike FR6-COMPARE"],
+      notObservable: [],
     });
   });
   it("banned words are caught; plain wording passes", () => {

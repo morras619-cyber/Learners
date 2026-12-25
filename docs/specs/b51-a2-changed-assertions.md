@@ -62,65 +62,170 @@ How A-B51-2 applies it:
 | 4   | Spec 0.9.3 P-a: "every question answered; the help needed did not rise; no repeated mix-up after help" (would call an all-wrong, uncoded block productive).                                                 | D4: precedence voluntary stop, zero-right (B2), repeated errors, then positive observed task-specific performance with appropriate support; unclear gives P-e. Supported success is never independent evidence.                                                                                                                                                    | `practice-block-cases.test.ts` pins the D4 case table (`__fixtures__/practice-block-cases.ts`) as data. No classifier exists and G4 stays off, so the classifier is **not yet testable**.                                                                                                                                                                 | Row 7 ("one practice a day") and blocker 2 stay unchanged (D4: "keep existing one-practice-per-day rule and run-wide test until separately approved, verified replacement").         |
 | 5   | Spec 0.2 row 2 ("the daily cap on practice becomes no more of an unproductive method"), and the row 7 practice-cap amendment.                                                                               | D4: not implemented in slice 1; the existing rule stays.                                                                                                                                                                                                                                                                                                           | None (nothing changes).                                                                                                                                                                                                                                                                                                                                   | Row 7, blocker 2 and its baseline (`v4.3 baseline: at most one practice a day`).                                                                                                     |
 | 6   | Old AC8b ("at window end ... no request while an appropriate intervention remains") and 0.7's referral measures (missed referral by window count across delivered pairs).                                   | D2 A (review checkpoints; outcome precedence; scored against independently labelled scenarios on every route) and D6 (the window counts from the first cycle in the current unresolved episode, never reset by changing method).                                                                                                                                   | **Not yet testable**: no checkpoint review record exists, and no labels have been written by an author who is not the implementer. Not reported as a pass.                                                                                                                                                                                                | The engine's day-12 and window-end routes and their existing tests (`policy.v43.test.ts` and others) stay unchanged.                                                                 |
-| 7   | Old AC9 ("Nothing for you to do" never appears while R1, R2, R3, (ii) or (iii) holds) and 0.7's referral-scoring text.                                                                                      | D5: "Nothing for you to do" is not a default; awareness and a formal request are kept apart; no default reassurance.                                                                                                                                                                                                                                               | `D5/AC9: the parent page never says 'Nothing for you to do now' for a journey whose heads-up it shows` (slice).                                                                                                                                                                                                                                           | B7's earlier-day heads-up (row 10, blocker 4) stays as it is.                                                                                                                        |
+| 7   | Old AC9 ("Nothing for you to do" never appears while R1, R2, R3, (ii) or (iii) holds) and 0.7's referral-scoring text.                                                                                      | D5: "Nothing for you to do" is not a default; awareness and a formal request are kept apart; no default reassurance.                                                                                                                                                                                                                                               | `D5/AC9: the parent page never says 'Nothing for you to do now' for a journey whose heads-up it shows` (slice); `D5/OQ327: the parent page never shows the unconditional 'Nothing for you to do now' default` (slice, and read every day in routes; FD-0078).                                                                                             | B7's earlier-day heads-up (row 10, blocker 4) stays as it is.                                                                                                                        |
 | 8   | Spec Q11 (open): does B8 cover right answers given with help?                                                                                                                                               | Execution boundary: "Q11 supported fully-right sitting prompts reconsideration not mastery".                                                                                                                                                                                                                                                                       | `B8/Q11: no request for a grown-up straight after a sitting whose answers on the main skill were all right` (helped or not, read per skill; the latest completed sitting with answers on the main skill). Fails today on v4.4 and v4.5 (below); Naledi's v4.5 case is insufficient evidence (not reproduced).                                             | B8's "Today" rows in the spec and `docs/review/engine-comparison-2026-12-22.md`.                                                                                                     |
 
-## What the new tests observe today (simulated, seed 20270301, drafts off)
+## What the new tests observe today (simulated, seed 20270301, drafts off, round 4)
 
-Simulated results only. "Fails" means the test records a #51 defect that A-B51-3 must fix behind
-its off switch; it runs unchanged outside the CI gate. "Not observable" means the test fails
-because it saw nothing to judge: never a pass, never a confirmed defect. The guard
-(`b51-slice1.db.test.ts`) pins the written lists; matching each run's failures to those lists
-is done by hand (A-B51-2 did it for every run reported here). Verdicts: D1, D3, B8 and D5 are
-"confirmed"; G8 is "measured" (open question 329).
+Simulated results only, every row read from the round-4 run (`er4-20270301`), not carried
+over. "Fails" means the test records a #51 defect that A-B51-3 must fix behind its off switch;
+it runs unchanged outside the CI gate. **NOT OBSERVABLE (not a confirmed defect)** means the
+test saw nothing to judge: never a pass, never a confirmed defect. "Measured" (G8) is pinned
+as a measure, not as a defect (OQ329, FD-0078).
 
-| Test                                                     | v4.3 (default)                      | v4.4                                    | v4.5                                                                     |
-| -------------------------------------------------------- | ----------------------------------- | --------------------------------------- | ------------------------------------------------------------------------ |
-| D1/G6 failed intervention not delivered again (slice)    | fails: Marike, Thando, Lerato-B     | fails: Marike, Thando, Lerato-B         | fails: Lerato, Marike, Thando, Naledi                                    |
-| D3 no stale parallel journey resume (slice)              | fails: Lerato-B                     | fails: Lerato-B                         | fails: Marike, Lerato-B                                                  |
-| D3 extra practice never replays an intervention (slice)  | passes (control)                    | passes                                  | passes                                                                   |
-| one-day witness (slice)                                  | passes (control)                    | passes                                  | passes                                                                   |
-| B8/Q11 no request after a fully right sitting (slice)    | passes                              | fails: Naledi, Kagiso                   | fails: Kagiso                                                            |
-| G8 participation, not exposure only (slice; measured)    | fails: Lerato-B                     | fails: Marike, Thando, Lerato-B, Naledi | fails: Lerato-B                                                          |
-| D5/AC9 no "Nothing for you to do now" beside a heads-up  | fails: Marike, Thando, Lerato-B     | not observable (no heads-up at the end) | fails: Lerato-B                                                          |
-| parent words (slice; skill name, mix-up, "try together") | passes                              | passes                                  | passes                                                                   |
-| v4.3 gate variants of D1, D3, D5 (other children)        | observe nothing today (pinned)      | (no gate)                               | (no gate)                                                                |
-| D1/G6 journey route, during the rest (routes)            | fails                               | fails                                   | passes (a sitting, nothing failed)                                       |
-| D1/G6 journey route, after the rest, own family (routes) | fails (explanation A again)         | fails (explanation A again)             | asc fails (A again); desc not observable (6 sittings, nothing delivered) |
-| D1/G6 check-up lesson route, during and after (routes)   | fails (opens explanation 1)         | fails (opens explanation 1)             | fails (opens explanation 1)                                              |
-| D5/AC9 read every day, one child (routes)                | fails (day 6 to the request)        | not observable (no heads-up on any day) | asc passes; desc not observable                                          |
-| retries and concurrent starts (routes)                   | passes (one sitting, open journeys) | passes                                  | passes                                                                   |
-| D3 extra-practice route (routes)                         | not observable: refused, pinned     | not observable: refused, pinned         | not observable: refused, pinned                                          |
-| another family's data; consent withdrawn (routes)        | passes                              | passes                                  | passes                                                                   |
-| B2 persistence after more than 40 later sittings         | fails                               | not run                                 | not run                                                                  |
+| Test                                                          | v4.3 (default)                                         | v4.4                                       | v4.5                                                                                                          |
+| ------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| D1/G6 failed intervention not delivered again (slice)         | fails: Marike, Thando, Lerato-B                        | fails: Marike, Thando, Lerato-B            | fails: Lerato, Marike, Thando, Naledi                                                                         |
+| D3 no stale parallel journey resume (slice)                   | fails: Lerato-B                                        | fails: Lerato-B                            | fails: Marike, Lerato-B                                                                                       |
+| D3 extra practice never replays an intervention (slice)       | passes                                                 | passes                                     | passes                                                                                                        |
+| one-day witness (slice)                                       | passes                                                 | passes                                     | passes                                                                                                        |
+| B8/Q11 no request after a fully right sitting (slice)         | passes                                                 | fails: Naledi, Kagiso                      | fails: Kagiso                                                                                                 |
+| G8 exposure-only sittings (slice; measured, not a defect)     | measured: Lerato-B                                     | measured: Marike, Thando, Lerato-B, Naledi | measured: Lerato-B                                                                                            |
+| D5/AC9 no "Nothing for you to do now" beside a heads-up       | fails: Marike, Thando, Lerato-B                        | NOT OBSERVABLE (no heads-up at the end)    | fails: Lerato-B                                                                                               |
+| D5/OQ327 no unconditional default line (slice)                | fails: Sipho, Marike, Thando, Lerato-B, Naledi, Kagiso | fails: Sipho, Lerato, Ayo, Naledi          | fails: Sipho, Lerato, Lerato-B, Ayo, Naledi                                                                   |
+| parent words (slice)                                          | passes                                                 | passes                                     | passes                                                                                                        |
+| v4.3 gate variants of D1, D3, D5, D5/OQ327 (other children)   | tripwires: observe nothing today (pinned)              | (no gate)                                  | (no gate)                                                                                                     |
+| D1/G6 journey route, during the rest (routes)                 | fails (a failed explanation again)                     | fails (a failed explanation again)         | NOT OBSERVABLE for the referred target: all 6 sittings ran in a parallel journey on another focus (see below) |
+| D1/G6 journey route, after the rest, own family (routes)      | fails                                                  | fails                                      | fails (explanation A or B again in episode 2)                                                                 |
+| D1/G6 route offer, check-up lesson, during and after (routes) | fails (offers explanation 1 = A; an offer)             | fails (offers explanation 1)               | fails (offers explanation 1)                                                                                  |
+| D5/AC9 read every day (routes)                                | fails (day 6 to the request)                           | NOT OBSERVABLE (no heads-up on any day)    | NOT OBSERVABLE (no heads-up on any day)                                                                       |
+| D5/OQ327 read every day (routes)                              | fails (days 2 to the request)                          | fails (days 2-5)                           | fails (asc days 1-6, desc days 1-3)                                                                           |
+| control: no teaching on the skill the next day (routes)       | passes                                                 | passes                                     | passes                                                                                                        |
+| retries and concurrent starts (routes)                        | fails: one tap throws                                  | fails: one tap throws                      | passes (both taps return)                                                                                     |
+| D3 extra-practice route (routes)                              | NOT OBSERVABLE: refused (`not_available`), pinned      | NOT OBSERVABLE: refused, pinned            | NOT OBSERVABLE: refused, pinned                                                                               |
+| another family's data; consent withdrawn (routes)             | passes                                                 | passes                                     | passes                                                                                                        |
+| B2 persistence after more than 40 later sittings              | fails (both orders)                                    | not run                                    | not run                                                                                                       |
 
-Counts: the slice's known-defect file fails 28 of 40 tests, the route file 30 of 62; the
-v4.3 gate and the guards pass 28 of 28.
+**Round-3 changes from round 2.**
 
-**Round 2 changes.** G8 counts only answers on the sitting's objective (its own skill, or the
-earlier skill its journey steps back to). That adds Lerato-B under v4.3, and Marike, Thando and
-Naledi under v4.4; their sittings were not inspected by hand. The after-rest journey probe now
-runs in a family with no probe during the rest and drives up to 6 sittings: explanation A is
-delivered again in episode 2 on v4.3, v4.4 and v4.5 asc (the earlier "passes" came from the
-during-rest probe having already moved the journey on).
+- The during-rest journey probe drives up to 6 sittings and needs something offered or
+  delivered (B1).
+- A lesson read with no answer is exposure, not a failed delivery (OQ328).
+- The retries test records every tap (N7). Under v4.3 and v4.4, one of two simultaneous taps
+  throws a unique-constraint error (`skill_journeys_previousJourneyId_key`, `store.ts`). The
+  data stays whole, but the route fails a tap (open question 337).
 
-**B8 is reproduced.** Read as review F6 asks (the latest completed sitting of the journey with
-answers on the main skill), the spec's recorded v4.4 Naledi day 6 and v4.5 Kagiso day 3
-failures appear, with Kagiso on v4.4 as well. Naledi's v4.5 day-3 case did not reproduce
-(insufficient evidence for that case). Which sitting is "the preceding sitting" is open
-question 330.
+**Round-4 changes (review F1-F13).**
 
-**D3, v4.5, fewer children.** With "open at the request" read strictly (started before the
-request), Lerato, Thando and Naledi drop out. Not inspected by hand (a limit).
+- **F5 found a probe defect, now fixed.** The journey probe always gave fresh evidence of
+  WHOLE_NUMBER_THINKING. Under v4.5 the referred journey is often the skill-gap one, so that
+  evidence started or fed a journey on another target, which says nothing about the referred
+  one. The probe now gives evidence of the referred journey's own target. With that, the v4.5
+  after-rest probes fail (a confirmed D1 defect: explanation A or B delivered again in episode 2) on all three seeds. In round 3 they were NOT OBSERVABLE.
+- **v4.5 during the rest.** The logged sittings show all 6 sittings ran in another journey on
+  the skill with another focus (episode 1), and nothing was offered on the referred target. So
+  D1 stays NOT OBSERVABLE for the referred target. On seeds 20270302 and 20270303 (the "started"
+  flag was added for those runs), that other journey started on or before the request day. In
+  two cases (20270302 asc, 20270303 desc) it started days before the request (1 March against
+  6 March). That journey was open at the request and resumed teaching or practice on the skill
+  during the rest: the D3 stale-resume pattern, seen on the route. No route test asserts it yet;
+  the slice D3 check pins it for other children (proposed: a route-level D3 assertion,
+  open question 338). Same-day starts cannot be ordered from the stored date alone.
+- **F2.** NOT OBSERVABLE lines (an unfinished request, events not replayed) are a separate list
+  with their own assertion, never a confirmed problem. No pinned child changed.
+- **F3.** B8's later evidence uses the approved `misconceptionFindings` (status "likely"), not a
+  re-coded rule. No pinned child changed.
+- **F4.** Every probe drives all 6 sittings.
+- **F6.** A lesson read counts as participation only through the sitting it was read in (by
+  session: the first answer stored after the read). No pinned child changed.
+- **F13.** Explanation 1 maps to A, 2 to B; anything else is NOT OBSERVABLE.
 
-**The check-up lesson route.** `startPlannedStep` opens explanation 1 for the main skill during
-and after the rest under all three versions. Explanation 1 is the journey's explanation A
-(`sitting.ts`); whether it is the same strategy is open question 326, and whether opening (not
-reading) counts as delivered is open question 328.
+**Counts, seed 20270301 (round 4).**
 
-**The v4.3 gate variants of D1, D3 and D5 observe nothing.** They are pinned to examine nothing
-(`GATE_EXAMINED_TODAY`), named "observes nothing today" in their titles, and fail as soon as
-they observe something. They are not evidence that the behaviour is right for anyone.
+- engine-regression (both files): 112 tests, 70 failed, 42 passed. In five columns:
+  - 62 confirmed defects;
+  - 26 passing tests that observe behaviour;
+  - 6 setup checks ("every family reaches the request": needed, but they observe no #51 rule);
+  - 4 G8 measures;
+  - 14 NOT OBSERVABLE (8 failing, and the 6 openly pinned extra-practice refusals).
+- db gate and guards (`b51-slice1.db.test.ts`, `known-defects-guard.db.test.ts`): 30 of 30 pass on each seed: 22 observing (8 slice checks, 2 G8 measures, 12 guard tests) plus 8 tripwires (D1, D3, D5 and D5/OQ327 gate variants times 2 orders). Tripwires never count as passing controls.
+
+**Per seed** (both engine-regression files and the db gate; pinned lists stay seed 20270301):
+
+| Seed     | ER failed / passed | Confirmed | Passing, observing | Setup | G8 measures  | NOT OBSERVABLE | db gate + guards |
+| -------- | ------------------ | --------- | ------------------ | ----- | ------------ | -------------- | ---------------- |
+| 20270301 | 70 / 42            | 62        | 26                 | 6     | 4            | 14             | 30 / 30 pass     |
+| 20270302 | 72 / 40            | 60        | 26                 | 6     | 4 (2 differ) | 16             | 30 / 30 pass     |
+| 20270303 | 70 / 42            | 62        | 26                 | 6     | 4            | 14             | 30 / 30 pass     |
+
+The route results are the same on all three seeds. The slice children differ by seed as
+follows (the check script's differences; the pins stay seed 20270301):
+
+- **20270302**:
+  - D1 v4.3 and D5/AC9 v4.3 without Lerato-B;
+  - D3 v4.5: Lerato, Lerato-B, Thando;
+  - D5/OQ327 v4.3 without Lerato-B, v4.5 with Thando;
+  - D5/AC9 v4.5 NOT OBSERVABLE (no heads-up at the end);
+  - G8 v4.5 measures Thando as well as Lerato-B.
+- **20270303**:
+  - D1 v4.5 without Naledi;
+  - D3 v4.5: Lerato-B, Marike, Naledi, Thando;
+  - D5/AC9 v4.3 without Lerato-B;
+  - D5/OQ327 v4.4 with Lerato-B.
+
+Hypothesis, not inspected: the seed changes which question each child is shown, so
+different children reach each situation. No case was inspected by hand (a limit). Lerato-B's D5/AC9 v4.3 case appears on seed
+20270301 only. The v4.3 gate passes on all three seeds.
+
+**Matching a run to the pins (N2).** Read-only:
+
+```
+npx vitest run --project engine-regression \
+  src/learning/engine-regression/b51-slice1.engine-regression.test.ts \
+  src/learning/engine-regression/b51-routes.engine-regression.test.ts \
+  --reporter=default --reporter=json --outputFile.json=<report.json>
+npx tsx --tsconfig tsconfig.json scripts/review/b51-known-defects-check.ts <report.json> [--seed N]
+```
+
+On every seed it exits 1 on a fault:
+
+- a skipped, todo or other status;
+- a missing file;
+- a confirmed slice failure whose message does not name its children.
+
+On the pinned seed it also exits 1 when:
+
+- a pinned failure passes, or an unpinned test fails;
+- a pinned name is missing;
+- an expected pass (`B51_EXPECTED_PASSING`, 42 names) is missing, skipped or failing, or an
+  unpinned test passes;
+- a column count or the total differs from `B51_PINNED_COUNTS` (112 tests);
+- a pinned failure changes label, confirmed to NOT OBSERVABLE or back;
+- a slice failure names other children than the pinned ones.
+
+Columns:
+
+- confirmed defects;
+- passing tests that observe behaviour;
+- setup checks (the 6 "every family reaches the request" tests: needed, but they observe no #51
+  rule);
+- G8 measures;
+- NOT OBSERVABLE.
+
+It was checked against planted reports, each of which exited 1: round 3's four (a pinned failure
+passing, an unpinned failure, a missing name, different children), and round 4's six (a skipped
+control, a todo, a deleted control, a failure that does not name its children, a flipped pass, a
+label flip). On another seed (`B51_SEED=20270302` or `20270303`) differences are printed only;
+faults still exit 1.
+
+**B8 (OQ330, FD-0078).** The check is anchored to the requesting journey's latest completed
+sitting with answers on the main skill. Later evidence on the same skill clears the safeguard
+only if it is genuinely relevant: unhelped wrong answers with the journey's mix-up, meeting
+`RULES.misconception` times and days, in time order, before the request. The unit tests hold
+negative controls (an unrelated skill, a different mix-up, helped answers, a single ambiguous
+answer, answers after the request) and one relevant-evidence control. The run's children are
+unchanged.
+
+**G8 inspected (OQ329).** Marike, Thando and Naledi under v4.4 asc have FR6-COMPARE teaching
+sittings on days 3, 21 and 39 whose only item, after the explanation, is answered on
+FR6-EQUIV. Lerato-B has two after-explanation items on FR6-MIXED and two completed sittings with
+no items (a lesson read only). These are measured, not confirmed defects; whether the FR6-EQUIV
+item counts as the objective goes to teacher review.
+
+**The check-up lesson route (OQ326, OQ328).** `startPlannedStep` offers explanation 1 during
+and after the rest under all three versions. Explanation 1 is the same approved lesson as the
+journey's explanation A (`lessonFor`, way 1, the same lesson page). The tests count the offer
+as a route defect and never as a delivery.
 
 ## Unchanged historical evidence (kept exactly as it is)
 
@@ -154,16 +259,20 @@ they observe something. They are not evidence that the behaviour is right for an
   scenario. The test is titled "not observable today" and pins that refusal openly; neither
   "nothing replayed" nor "extra practice stays available" is observed.
 - D2 checkpoint outcomes (a)-(d), labelled scenarios, unnecessary and missed requests (D2, D6).
-- D4 practice-block classifier (G4 off in slice 1). The partial-progress case waits for open
-  question 325 (P-a or P-e); A-B51-3 must not build against P-a until it is answered.
+- D4 practice-block classifier (G4 off in slice 1). The case table follows FD-0078 (OQ325);
+  a supported-only P-a control is not added, because the table cannot express the observed
+  reasoning it would need.
+- **Parent assistance (FD-0078):** no code path offers an optional parent-child activity or
+  records a decline, so no test asserts it. It is a requirement of the separate future item
+  (not slice 1, not A-B51-3).
 - G5 parent-update fields ("delivered" versus "intended", the honest-limitation suggestion).
 - Q3: the optional non-modal reassessment offer on the topic page.
 - **B2-B4 edge cases:** sittings with identical timestamps, and completed versus unfinished
   sittings in the bad-day memory. B2 persistence (more than 40 later sittings) runs on v4.3
   only; on v4.4 and v4.5 it is not run.
-- **D5, the default line:** whether "Nothing for you to do now." on a journey with no heads-up
-  breaches D5 is open question 327. The tests check only the line beside a heads-up: at the
-  end of the month (slice) and at the end of every day for one child (routes).
+- **D5 wording:** the exact English and Afrikaans no-action line, and when a review outcome
+  justifies it, go to language and parent-experience review (OQ327); no code computes a review
+  outcome today, so only the unconditional default is tested.
 - The 14-day boundary (spec Q8) and a restart of the process: the engine rebuilds every journey
   from its stored record, but no test restarts a server.
 - Withdrawal of consent: the tests show no device can sign a child in once the parent
@@ -174,4 +283,4 @@ they observe something. They are not evidence that the behaviour is right for an
   `mobileStartJourney`, `mobileStartStep` and the extra-practice pair) are not called: the tests
   call the server functions they share (`startSkillSitting`, `startPlannedStep`,
   `startExtraPractice`).
-- P6-P9 and the other two seeds (20270302, 20270303) were not rerun for this slice.
+- P6-P9 were rerun in round 4 (`pool-and-help` and `step-back-and-replay` engine-regression files): P6, P8 (v4.3), P7 (v4.4) and P9 (v4.5) fail exactly as recorded in `docs/review/engine-comparison-2026-12-22.md`; the v4.3 version check and the P9 normal-path control pass.

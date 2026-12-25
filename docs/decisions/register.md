@@ -950,3 +950,57 @@ they are next relied on.
   `docs/mobile/oneapp-content-compatibility.md`.
 - Limitations: no production release and no additional educational engine activation authorised.
   Final verification evidence is reported before merging.
+
+### FD-0078 · #51 open questions 325-330 resolved; parent assistance refined
+
+- Date: 24 December 2026 · Category: educational engine (#51) · Status: Approved educational
+  direction. Source: the founder-approved recommendations in
+  [#51 comment 8045006599](https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8045006599).
+- Scope: approved educational direction, not test acceptance, release approval or scope
+  expansion. FD-0076 and the earlier #51 implementation clarifications stand except where this
+  entry resolves them explicitly.
+- Decision (the six open questions):
+  1. **OQ325, D4 productive practice.** Precedence P-d voluntary stop, P-c nothing right (B2),
+     P-b the same error again after help, then P-a only with positive, relevant, observed
+     task-specific performance under appropriate, non-escalating support; otherwise P-e. No
+     mandatory first-try-right answer. Partial progress is P-a only if the items are
+     comparable, fresh where applicable and independence is genuinely established. All right
+     after light help alone is P-e. P-a means an optional next block, never mastery or proof of
+     independent improvement. No new threshold. G4 and multi-block practice stay off; the
+     one-practice-a-day protection and its tests stay.
+  2. **OQ326, strategy identity.** Register the approved substantive strategy and version per
+     target, not the scene id. A check-up explanation equals journey explanation A only where
+     content and approach equivalence is established; unresolved identity is uncertain and never
+     a way around failed-strategy protection.
+  3. **OQ327, D5 parent words.** Remove the unconditional "Nothing for you to do now" default
+     wherever the parent projection uses it. A no-action message only when the current review
+     outcome justifies it. Exact English and Afrikaans wording goes to language and
+     parent-experience review. Awareness stays separate from a qualified-help request.
+  4. **OQ328, D1 delivery.** Opening, a route returning content, an acknowledgement or a
+     lesson-read tap never establishes a completed intervention. Offered, opened or exposure;
+     participation; supported performance; and eligible independent evidence are kept apart.
+     Incomplete or unobservable delivery is not an established failure. A prohibited
+     failed-strategy offer or start is a route defect even if nothing is delivered. P9 replay
+     controls stay.
+  5. **OQ329, G8.** Exposure-only reading, listening or watching is permitted and not
+     automatically a defect. It is measured apart from participation; a defect is a missing
+     required guided action, or exposure falsely credited as teaching, understanding or
+     mastery. Widened witnesses are inspected before any defect status.
+  6. **OQ330, B8.** Anchored to the preceding relevant sitting of the requesting journey;
+     later genuinely relevant evidence across journeys is considered in time order. Later
+     unrelated errors, a new journey id, a single ambiguous answer or a different mix-up never
+     remove the safeguard. A fully right sitting, even supported, needs reconsideration before a
+     request. No threshold.
+- Decision (parent assistance). The founder's words: "we should try our utmost best to assist
+  the kid before we ask the parent to talk to a teacher. We could also suggest an activity and
+  if they parents do not want to do it, we can suggest talking to a teacher." Wraggies makes its
+  best evidence-informed effort first (teaching, adaptation, prerequisite support, reassessment,
+  voluntary practice), with no mandatory sequence, no arbitrary deadline and no repeated failed
+  strategy. A brief, reviewed, curriculum-aligned optional parent-child activity may be offered;
+  the parent may decline or ignore it, with no response gate, penalty, lost access or evidence
+  credit. Declining alone never establishes a need for referral, and necessary qualified help is
+  never delayed for it.
+- Implementation: A-B51-2 tests and fixtures (`src/learning/engine-regression/`), spec
+  `docs/specs/b51-behaviour-specification.md` 0.9.12, open questions 325-330 marked resolved.
+  The optional parent-child activity is a separate future item, tracked on the private
+  dashboard (to be added there as its own item). It is not in slice 1, and A-B51-3 does not build it.
