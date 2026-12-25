@@ -21,6 +21,7 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { topicFilter } from "@/curriculum/browse";
 import { challengeRests } from "@/learning/planner/practice-rests";
+import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { classTopicIds } from "@/lib/class-topics";
 import { rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
@@ -536,8 +537,19 @@ async function checkState(
   if (g.checkSessionId) {
     const s = await db.practiceSession.findUnique({
       where: { id: g.checkSessionId },
-      select: { completedAt: true, attempts: { select: { isCorrect: true } } },
+      select: {
+        topicId: true,
+        plan: true,
+        completedAt: true,
+        attempts: { select: { isCorrect: true } },
+      },
     });
+    if (s && !s.completedAt) {
+      // Begun before the Brain rested the topic or held a skill it still asks: it waits, like an
+      // unfinished test or challenge. Nothing is deleted; it is back when the rest is over.
+      const held = await checkRests(db, learner, s.topicId, playedCodes(cards), now);
+      if (!held || stillAsksHeld(s.plan, s.attempts.length, held)) return only({ kind: "none" });
+    }
     if (!s?.completedAt) return only({ kind: "started", sessionId: g.checkSessionId });
     const bonus = await db.xpLedger.findFirst({
       where: { gameSessionId: g.id, gameSlot: "bonus" },
@@ -596,9 +608,9 @@ export async function practiceSuggested(
 export async function startCheck(db: Db, learner: Learner, gameId: string, opts: Opts) {
   const g = await ownGame(db, learner, gameId);
   if (!g) return null;
-  if (g.checkSessionId) return g.checkSessionId;
   const cards = cardsOf(g.orders);
   const { state, held } = await checkState(db, learner, g, progressOf(g.progress), cards, opts.now);
+  if (state.kind === "started" || state.kind === "done") return state.sessionId;
   if (state.kind !== "offered") return null;
   const { topicId } = state;
   const all = (await questionsForTopics(db, learner, [topicId], opts.allowDraftContent)).filter(

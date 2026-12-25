@@ -129,4 +129,21 @@ describe("the Pizza Shop's check follows the Brain's rests (question 390)", () =
     expect(await check(f.learner, second)).toEqual({ kind: "none" });
     expect((await call(f.learner, { op: "check", gameId: second })).status).toBe(409);
   }, 600_000);
+
+  it("a check begun before the rest waits too, and is back when nothing holds it", async () => {
+    const { learner } = await makeFamily(db, "pizza-begun@example.test");
+    const { topicId } = await skillRow(db, SKILL);
+    const gameId = await played(learner, topicId);
+    const { sessionId } = (await call(learner, { op: "check", gameId })).body;
+    expect(await check(learner, gameId)).toEqual({ kind: "started", sessionId });
+
+    await referredJourney(db, learner.id, NOW);
+    expect(await check(learner, gameId)).toEqual({ kind: "none" });
+    expect((await call(learner, { op: "check", gameId })).status).toBe(409);
+    // Nothing was deleted, and without the rest (switch off) the same check carries on.
+    expect(await db.practiceSession.count({ where: { id: sessionId } })).toBe(1);
+    setSwitches("false");
+    expect(await check(learner, gameId)).toEqual({ kind: "started", sessionId });
+    expect((await call(learner, { op: "check", gameId })).body.sessionId).toBe(sessionId);
+  }, 600_000);
 });
