@@ -5,7 +5,7 @@ name: CI
 #   scope      decides "full" or "light" (light = documentation and graphics only, work branches)
 #   static     format, lint, typecheck                 (always)
 #   unit       vitest unit project                     (full)
-#   db         vitest db project in 5 shards           (full)
+#   db         vitest db project in 8 shards           (full)
 #   e2e        production build + Playwright           (full)
 #   ci-result  one status, green only when every job this level needs passed
 # integration, main, a new branch's first push, pull requests from forks and manual runs are ALWAYS
@@ -115,7 +115,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     services:
       postgres:
         image: postgres:17-alpine
@@ -133,7 +133,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx vitest run --project db --shard=${{ matrix.shard }}/5
+      - run: npx vitest run --project db --shard=${{ matrix.shard }}/8
 
   e2e:
     needs: scope
