@@ -16,7 +16,6 @@ import {
 } from "@/curriculum/browse";
 import { topicDiagnosis } from "@/diagnosis/report";
 import { messagesFor } from "@/i18n";
-import { topicsOfPlan } from "@/exams/practice-test";
 import { restingTopics } from "@/exams/resting";
 import { homeMessagesFor } from "@/i18n/home";
 import { homeworkMessagesFor } from "@/i18n/homework";
@@ -58,23 +57,29 @@ type Opts = { allowDraftContent: boolean; now?: Date };
 /** Tries on one sum before we stop and point to a teacher or grown-up (nothing is recorded). */
 export const TRIES = 3;
 
-export type Refusal = Problem | "later_grade" | "check_open" | "in_practice";
+export type Refusal = Problem | "later_grade" | "check_open" | "test_open" | "in_practice";
 
 const plain = (t: string) => t.replace(/[=?□\s\u00a0\u202f]/g, "");
 
 /**
- * Is something open today that the child must do without help? A challenge, the shop's check or a
- * practice test the Brain holds for now is not shown to the child, so "finish it first" would ask
- * the impossible: it does not count here, and its own sums stay refused (inOpenPractice).
+ * Is something open today that the child must do without help? A test always counts, also one the
+ * Brain rests for now: it still takes answers from an open tab, and its questions cannot be
+ * recognised one by one. A challenge or the shop's check that waits is hidden from the child, so
+ * "finish it first" would ask the impossible: it does not count here, and its own sums stay
+ * refused (inOpenPractice).
  */
-async function checkOpen(db: Db, child: HomeworkChild, opts: Opts, now: Date): Promise<boolean> {
-  const childId = child.id;
+async function checkOpen(
+  db: Db,
+  child: HomeworkChild,
+  opts: Opts,
+  now: Date,
+): Promise<"check_open" | "test_open" | null> {
   const open = {
-    learnerProfileId: childId,
+    learnerProfileId: child.id,
     completedAt: null,
     startedAt: { gte: startOfSaDay(now) },
   };
-  const [sessions, tests] = await Promise.all([
+  const [sessions, test] = await Promise.all([
     db.practiceSession.findMany({
       where: {
         ...open,
@@ -83,38 +88,29 @@ async function checkOpen(db: Db, child: HomeworkChild, opts: Opts, now: Date): P
           { kind: "practice", activity: { in: ["memory", "mastery", "game_check"] } },
         ],
       },
-      select: {
-        kind: true,
-        topicId: true,
-        plan: true,
-        _count: { select: { attempts: true } },
-      },
+      select: { kind: true, topicId: true, plan: true, _count: { select: { attempts: true } } },
     }),
-    db.practiceTest.findMany({
-      where: open,
-      select: { plan: true, _count: { select: { answers: true } } },
-    }),
+    db.practiceTest.findFirst({ where: open, select: { id: true } }),
   ]);
-  // Check-ups and teaching sittings are always shown to the child: they always count.
-  if (sessions.some((s) => s.kind !== "practice")) return true;
-  const rounds = [
-    ...sessions.map((s) => ({ topics: [s.topicId], plan: s.plan, answered: s._count.attempts })),
-    ...tests.map((t) => ({
-      topics: topicsOfPlan(t.plan),
-      plan: t.plan,
-      answered: t._count.answers,
-    })),
-  ];
-  if (rounds.length === 0) return false;
-  const { allowDraftContent } = opts;
+  // Check-ups and teaching sittings are always shown to the child.
+  if (sessions.some((s) => s.kind !== "practice")) return "check_open";
+  if (test) return "test_open";
+  if (sessions.length === 0) return null;
+  const rounds = sessions.map((s) => ({
+    // A memory challenge asks from more than one topic.
+    topics: (s.plan as { topicIds?: string[] } | null)?.topicIds ?? [s.topicId],
+    plan: s.plan,
+    answered: s._count.attempts,
+  }));
   const topicIds = [...new Set(rounds.flatMap((r) => r.topics))];
   const [resting, held] = await Promise.all([
-    restingTopics(db, child, topicIds, { allowDraftContent, now }),
+    restingTopics(db, child, topicIds, { allowDraftContent: opts.allowDraftContent, now }),
     heldObjectives(db, child, topicIds, now),
   ]);
-  return rounds.some(
+  const shown = rounds.some(
     (r) => !r.topics.some((id) => resting.has(id)) && !stillAsksHeld(r.plan, r.answered, held),
   );
+  return shown ? "check_open" : null;
 }
 
 const signsOnly = (t: string) =>
@@ -134,18 +130,15 @@ async function inOpenPractice(
   family: Family,
   now: Date,
 ): Promise<boolean> {
-  const open = {
-    learnerProfileId: childId,
-    completedAt: null,
-    startedAt: { gte: startOfSaDay(now) },
-  };
-  const rounds = [
-    ...(await db.practiceSession.findMany({
-      where: { ...open, kind: { in: ["practice", "guided"] } },
-      select: { plan: true },
-    })),
-    ...(await db.practiceTest.findMany({ where: open, select: { plan: true } })),
-  ];
+  const rounds = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: childId,
+      completedAt: null,
+      startedAt: { gte: startOfSaDay(now) },
+      kind: { in: ["practice", "guided"] },
+    },
+    select: { plan: true },
+  });
   const own = new Set(["of", "van"].map((of) => plain(showSum(sum, of))));
   // A question the app words in its own way: the same kind of question with the same numbers.
   const shown = showSum(sum, "of");
@@ -186,7 +179,8 @@ export async function allowed(
   if (!read.ok) return { ok: false, why: read.problem };
   const s = support(read.sum, child.gradeNumber);
   if (!s.ok) return { ok: false, why: s.why };
-  if (await checkOpen(db, child, opts, now)) return { ok: false, why: "check_open" };
+  const open = await checkOpen(db, child, opts, now);
+  if (open) return { ok: false, why: open };
   if (await inOpenPractice(db, child.id, read.sum, s.family, now))
     return { ok: false, why: "in_practice" };
   return { ok: true, sum: read.sum, family: s.family };

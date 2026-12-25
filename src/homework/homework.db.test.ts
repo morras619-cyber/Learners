@@ -206,10 +206,10 @@ describe("the Homework Helper (LE6)", () => {
         learnerProfileId: childId,
         subjectId: topic.subjectId,
         minutes: 20,
-        plan: { items: [], missingTopicIds: [] },
+        plan: {},
       },
     });
-    expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "check_open" });
+    expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "test_open" });
   }, 60_000);
 
   it("a check the Brain holds, which the child cannot see, does not block help; its own sums do", async () => {
@@ -218,11 +218,7 @@ describe("the Homework Helper (LE6)", () => {
       where: { code: "FR6-ADDSUB" },
       select: { topicId: true, topic: { select: { subjectId: true } } },
     });
-    const asks = (topicId: string) => ({
-      items: [{ topicId, prompt: "24 + 13 = ?", choices: [] }],
-      missingTopicIds: [],
-    });
-    const plan = asks(skill.topicId);
+    const plan = { items: [{ topicId: skill.topicId, prompt: "24 + 13 = ?", choices: [] }] };
     const mine = { learnerProfileId: childId, plan };
     const s = await db.practiceSession.create({
       data: { ...mine, topicId: skill.topicId, kind: "practice", activity: "game_check" },
@@ -233,20 +229,29 @@ describe("the Homework Helper (LE6)", () => {
     // It is still open in the background: its own question gets no help here.
     expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "in_practice" });
 
-    // A practice test on the resting topic waits in the same way; one on another topic blocks.
-    await db.practiceSession.delete({ where: { id: s.id } });
-    const { subjectId } = skill.topic;
-    const t = await db.practiceTest.create({ data: { ...mine, subjectId, minutes: 20 } });
-    expect(await readSumAction("31 + 25")).toMatchObject({ ok: true });
-    expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "in_practice" });
+    // A memory challenge that asks from the resting topic too is hidden just the same.
     const other = await db.topic.findFirstOrThrow({
-      where: { id: { not: skill.topicId }, subjectId, diagnosticSkills: { none: {} } },
+      where: { subjectId: skill.topic.subjectId, diagnosticSkills: { none: {} } },
     });
-    await db.practiceTest.update({
-      where: { id: t.id },
-      data: { plan: asks(other.id) },
+    await db.practiceSession.update({
+      where: { id: s.id },
+      data: {
+        topicId: other.id,
+        activity: "memory",
+        plan: { ...plan, topicIds: [other.id, skill.topicId] },
+      },
     });
-    expect(await readSumAction("31 + 25")).toEqual({ ok: false, why: "check_open" });
+    expect(await readSumAction("31 + 25")).toMatchObject({ ok: true });
+
+    // An open test always waits for the child alone, also on a resting topic, whatever its kind.
+    await db.practiceSession.delete({ where: { id: s.id } });
+    for (const kind of ["full", "check"] as const) {
+      const t = await db.practiceTest.create({
+        data: { ...mine, subjectId: skill.topic.subjectId, minutes: 20, kind },
+      });
+      expect(await readSumAction("31 + 25")).toEqual({ ok: false, why: "test_open" });
+      await db.practiceTest.delete({ where: { id: t.id } });
+    }
   }, 60_000);
 
   it("another child's open check-up does not stop this child", async () => {

@@ -339,7 +339,7 @@ describe("a way on when the app cannot help (LE6.08)", () => {
       const m = homeworkNextFor(lang);
       for (const why of ["later_grade", "too_big", "not_yet"] as const)
         expect(wayOn(why, m)).toEqual({ href: "/kids/subjects/MATH", say: m.topics });
-      for (const why of ["check_open", "in_practice"] as const)
+      for (const why of ["check_open", "test_open", "in_practice"] as const)
         expect(wayOn(why, m)?.href).toBe("/kids/home");
       expect(wayOn("not_maths", m)).toBeNull();
       expect(wayOn("answer_typed", m)).toBeNull();

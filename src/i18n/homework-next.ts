@@ -35,7 +35,8 @@ export const homeworkNextFor = (language: unknown): HomeworkNextMessages =>
  * to look at the typed sum again.
  */
 export function wayOn(why: Refusal, m: HomeworkNextMessages): { href: string; say: string } | null {
-  if (why === "check_open" || why === "in_practice") return { href: "/kids/home", say: m.open };
+  if (why === "check_open" || why === "test_open" || why === "in_practice")
+    return { href: "/kids/home", say: m.open };
   if (why === "later_grade" || why === "too_big" || why === "not_yet")
     return { href: "/kids/subjects/MATH", say: m.topics };
   return null;
