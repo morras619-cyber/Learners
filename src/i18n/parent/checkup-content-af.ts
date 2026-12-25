@@ -190,6 +190,53 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
     tryTogether:
       "Deel 24 lekkers (of bone) in 4 gelyke groepe. Hoeveel is in 3 van die groepe? Dit is 3/4 van 24.",
   },
+  "ADD3-TO400": {
+    workOnNext:
+      "Optelling en aftrekking tot 400: breek die getalle op. 156 + 78: 100, dan 50 + 70 = 120, dan 6 + 8 = 14, saam 234.",
+    tryTogether:
+      "Gebruik speelgeld: maak R156 en R78 met R100-note, R10-note en R1-munte. Sit dit bymekaar. Ruil tien R1-munte vir 'n R10-noot om. Hoeveel is dit?",
+  },
+  "ADD3-TO99": {
+    workOnNext:
+      "Optelling en aftrekking tot 99: vir 27 + 15, tel die tiene en die ene op. Tien van die 12 ene maak 'n nuwe tien: 4 tiene en 2 ene, 42.",
+    tryTogether:
+      "Maak bondels van tien met strooitjies of vuurhoutjies. Bou 27 en sit 15 by. Kan daar 'n nuwe bondel gemaak word? Neem dan weer 15 weg.",
+  },
+  "DIV4-2BY1": {
+    workOnNext:
+      "Deling van 'n 2-syfergetal: vir 56 ÷ 4, deel eers die 5 tiene uit (1 elk, 1 tien bly oor), maak die tien wat oorbly oop, en deel dan 16 ene uit (4 elk): 14. Kontroleer: 4 × 14 = 56.",
+    tryTogether:
+      "Neem 5 bondels van tien strooitjies en 6 los strooitjies. Deel dit tussen 4 mense uit: eers die bondels, maak dan die laaste bondel oop. Hoeveel kry elke mens?",
+  },
+  "DIV4-FACTS": {
+    workOnNext: "Deelfeite: vir 28 ÷ 4, dink '4 maal wat gee 28?'. 4 × 7 = 28, so 28 ÷ 4 = 7.",
+    tryTogether:
+      "Pak 18 bone in 3 gelyke rye. Sê al die feite wat julle kan sien: 3 × 6 = 18, 18 ÷ 3 = 6, 18 ÷ 6 = 3. Probeer dan 20 bone in 4 rye.",
+  },
+  "FRA5-OFNUM": {
+    workOnNext:
+      "Breuke van 'n getal: die noemer sê hoeveel gelyke dele daar is, die teller sê hoeveel daarvan geneem word. 3/4 van 20: een kwart is 20 ÷ 4 = 5, so drie kwarte is 15.",
+    tryTogether:
+      "Pak 12 botteldoppies in 3 gelyke rye. Een ry is 1/3 van 12. Hoeveel is 2/3 van 12? Probeer 1/4 en 3/4 van dieselfde 12.",
+  },
+  "DIV5-SHARE": {
+    workOnNext:
+      "Deling in gelyke dele: 48 ÷ 3. Deel eers die 4 tiene uit (1 elk, 1 tien bly oor), maak daardie tien oop, en deel dan 18 ene uit (6 elk): 16 elk. Of dink 10 × 3 = 30 en 6 × 3 = 18, so 16 drieë maak 48.",
+    tryTogether:
+      "Deel 48 droë bone in 3 gelyke hopies. Raai eers hoeveel in een hopie is. Tel dan een hopie en maal dit met 3 om te kontroleer.",
+  },
+  "FUN7-RULE": {
+    workOnNext:
+      "Reëls: wanneer die inset met 1 groter word, kyk met hoeveel die uitset groter word. Met daardie getal word die inset gemaal. Kyk dan wat nog bygetel moet word. Toets die reël op elke kolom van die tabel.",
+    tryTogether:
+      "Maak saam 'n taxi-reël: R10 om in te klim, dan R3 vir elke kilometer. Skryf die koste vir 1, 2, 3 en 4 km neer. Wat sal 20 km kos?",
+  },
+  "PAT7-STEP": {
+    workOnNext:
+      "Patrone: kyk na die verskil tussen getalle langs mekaar. In 7, 11, 15, 19 is dit altyd 4, so die volgende getal is 23.",
+    tryTogether:
+      "Bou 'n patroon met bone: 4, 8, 12, 16. Vra: wat verander elke keer? Hoeveel bone sal in die volgende een wees, en in die tiende een?",
+  },
 };
 
 /** Named as a thing, not "Tel ... bymekaar": that would read as an instruction to do it wrong. */

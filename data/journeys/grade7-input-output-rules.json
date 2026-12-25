@@ -28,7 +28,7 @@
       "objectiveCodes": ["G7-T2-05-01", "G7-T2-05-02", "G7-T2-04-01"],
       "earlier": ["PAT7-STEP"],
       "learnAfter": [],
-      "workOnNext": "Rules: when the input grows by 1, see how much the output grows. That number multiplies the input. Then see what must still be added. Test the rule on every column.",
+      "workOnNext": "Rules: when the input grows by 1, see how much the output grows. That number multiplies the input. Then see what must still be added. Test the rule on every column of the table.",
       "tryTogether": "Make a taxi rule together: R10 to get in, then R3 for every kilometre. Write the cost for 1, 2, 3 and 4 km. What will 20 km cost?",
       "source": {
         "page": 2,
@@ -51,7 +51,7 @@
       "objectiveCodes": ["G7-T2-04-01", "G6-T2-03-03"],
       "earlier": [],
       "learnAfter": [],
-      "workOnNext": "Patterns: look at the difference between neighbours. In 7, 11, 15, 19 it is always 4, so the next number is 23.",
+      "workOnNext": "Patterns: look at the difference between numbers next to each other. In 7, 11, 15, 19 it is always 4, so the next number is 23.",
       "tryTogether": "Build a pattern with beans: 4, 8, 12, 16. Ask: what changes each time? How many beans will be in the next one, and in the tenth one?",
       "source": {
         "page": 2,
