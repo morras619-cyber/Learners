@@ -38,6 +38,7 @@ import {
   type MemorySitting,
   type ParentClaimView,
 } from "./corrected-checks";
+import { decisionMoments, type ChronologyRow } from "./chronology";
 import { EVIDENCE_KINDS } from "@/diagnosis/checkup";
 import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import { repeatable, stableOrder } from "./__fixtures__/repeatable";
@@ -190,6 +191,8 @@ export type Answer = {
   item: string;
   /** The sitting (practice session record) it was answered in. */
   sitting: string;
+  /** Its place in that sitting (`Attempt.questionIndex`): orders one sitting's answers. */
+  questionIndex: number;
 };
 
 export type Journey = {
@@ -201,6 +204,8 @@ export type Journey = {
   mixUp: string | null;
   events: unknown;
   decisions: { kind: string; evidence: number[]; independentOnly: boolean; decidedOn: Date }[];
+  /** The stored row itself, decisions included (OQ333: replayed by chronology.ts). */
+  record: ChronologyRow;
 };
 
 export type Run = {
@@ -354,6 +359,7 @@ async function runVersionOnce(
         mixUp: j.mixUp,
         events: j.events,
         decisions: j.decisions,
+        record: j,
       })),
     );
     const attempts = await db.attempt.findMany({
@@ -419,6 +425,7 @@ async function runVersionOnce(
             (a.shown as { prompt?: unknown } | null)?.prompt ?? a.shown,
           )}`,
           sitting: a.practiceSessionId,
+          questionIndex: a.questionIndex,
         };
       }),
     );
@@ -1350,7 +1357,17 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
         category: a.category,
         couldShow: a.couldShow,
         item: a.item,
+        sitting: a.sitting,
+        questionIndex: a.questionIndex,
       });
+      // OQ333 (FD-0082): every stored answer's time and place in its sitting, for the order of
+      // each decision against the answers (chronology.ts).
+      const ordered = new Map(
+        answers.map((a) => [
+          a.id,
+          { id: a.id, at: a.at.getTime(), sitting: a.sitting, questionIndex: a.questionIndex },
+        ]),
+      );
       const target = answers.filter((a) => a.skill === "FR6-ADDSUB").map(toClaim);
       // Every answer she gave, on any skill: a fresh check question repeats none of them.
       const exposures = answers.map(toClaim);
@@ -1373,9 +1390,11 @@ function engineStandardOrder(version: EngineVersion, order: Order, seed: Seed, s
           const a = all.get(e.attemptId ?? "");
           return a ? toClaim(a) : null;
         });
+        // Each decision's moment from a checked replay (OQ333); legacy-ambiguous is a finding.
+        const chronology = decisionMoments(j.record, ordered);
         problems.push(
           ...claimProblems(
-            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions, asked },
+            { skill: j.skill, basis: j.basis, mixUp: j.mixUp, decisions, asked, chronology },
             target,
             exposures,
           ),

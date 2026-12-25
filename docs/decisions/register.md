@@ -1101,7 +1101,7 @@ they are next relied on.
 
 ### FD-0081 · OQ332: the checker accepts the approved slip-then-clean path, nothing more
 
-- Date: 25 December 2026 · Category: educational evidence · Status: Approved (direction); implementation in progress.
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved (direction); implemented in 0e80d40 (independently reviewed, GitHub CI green).
 - Source: the founder approved ChatGPT's recommendation, recorded on #51 (comment 8050242035), and
   confirmed it in the overnight work instructions of 25 December 2026.
 - Decision: correct the mismatch between `corrected-checks.ts` and the existing approved verify
