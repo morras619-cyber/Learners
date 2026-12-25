@@ -9,6 +9,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { examCentre, examTopics, startChosen } from "@/exams/centre";
+import { examStart, startExam } from "@/exams/practice-exam";
 import { submitTestAnswer, testView } from "@/exams/practice-test";
 import {
   DAY,
@@ -291,6 +292,44 @@ describe("a request made by the improved Brain holds the topic for tests and stu
     expect(await offered(at(0))).toEqual([]);
     // Nothing is deleted: tomorrow it is there again.
     expect(await offered(at(1))).toEqual([t.id]);
+  }, 600_000);
+
+  it("a practice exam leaves out a skill the child stopped, says no reason, and asks it again later", async () => {
+    const k = await kid("exam@example.test");
+    const learner = await getChild(db, k.parentId, k.childId);
+    const mine = (
+      await db.diagnosticSkillObjective.findMany({ where: { skillId: k.skillId } })
+    ).map((r) => r.objectiveId);
+    const { term } = await db.topic.findUniqueOrThrow({
+      where: { id: k.topicId },
+      include: { term: true },
+    });
+    const paperTerm = term.number <= 2 ? 2 : 4;
+    /** What 12 papers of that day ask, each begun so that the next is a new one. */
+    const asked = async (now: Date) => {
+      const ids = new Set<string>();
+      for (let n = 0; n < 12; n++) {
+        const id = (await startExam(db, learner, "MATH", paperTerm, opts(now)))!;
+        const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id } });
+        for (const i of (plan as { items: { objectiveId: string }[] }).items)
+          ids.add(i.objectiveId);
+        await submitTestAnswer(db, k.childId, { testId: id, index: 0, answer: "0" });
+      }
+      await db.practiceTest.deleteMany({ where: { learnerProfileId: k.childId } });
+      return ids;
+    };
+    const s = await startSkillSitting(db, k.sit, k.skillId, at(0));
+    if (!s.ok) throw new Error("no sitting");
+    await stopJourneySitting(db, k.childId, s.sessionId, at(0));
+    expect((await heldObjectives(db, learner, [k.topicId], at(0))).size).toBeGreaterThan(0);
+    const during = await asked(at(0));
+    for (const id of mine) expect(during).not.toContain(id);
+    expect((await examStart(db, learner, "MATH", paperTerm, opts(at(0))))!.paper!.leftOut).toBe(
+      true,
+    );
+    // Control: tomorrow the hold is over, and the same papers do ask it.
+    const after = await asked(at(1));
+    expect(mine.some((id) => after.has(id))).toBe(true);
   }, 600_000);
 
   it("a topic left out because it is held is never reported as having no questions (review D4)", async () => {

@@ -10,14 +10,20 @@ Sources: CAPS Mathematics Grades 4-6 (2011), Table 4.2, page 296; CAPS Mathemati
 
 Every sum is made by a template, and one template always asks for the same kind of thinking. So each template has one level, matched to the table's descriptors and examples:
 
-| Level              | Matched to (from the table)                                                                        | Our templates, for example                       |
-| ------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Knowledge          | straight recall, facts, vocabulary, rounding, direct use of a formula, next numbers, prime factors | place value, naming shapes, factors, area        |
-| Routine procedures | well-known procedures, simple applications with perhaps many steps, the mean, x + 4 = 10           | the four operations, word problems, percentages  |
-| Complex procedures | rules and relationships, a ratio of ages                                                           | ratio and rate, shape patterns, shape properties |
-| Problem solving    | unseen problems that are not routine                                                               | balance, code-breaker and number-square puzzles  |
+| Level              | Matched to (from the table)                                                                        | Our templates, for example                      |
+| ------------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Knowledge          | straight recall, facts, vocabulary, rounding, direct use of a formula, next numbers, prime factors | place value, naming shapes, factors, area       |
+| Routine procedures | well-known procedures, simple applications with perhaps many steps, the mean, x + 4 = 10           | the four operations, word problems, percentages |
+| Complex procedures | rules and relationships                                                                            | shape patterns                                  |
+| Problem solving    | unseen problems that are not routine                                                               | code-breaker and number-square puzzles          |
 
-Three templates have no level: number of outcomes, sharing equally and the number chain.
+Seven templates have no level. Four have no clear place in the table: chance, number of outcomes, sharing equally and the number chain. Three wait for a teacher (question 411), because each could belong to two levels:
+
+- **Ratio and rate:** the table's complex example is a ratio of ages, but our rate question ("2 pens cost R10. How much do 5 pens cost?") is two well-known steps.
+- **Missing side or angle from a shape's properties:** it can be one fact recalled ("all sides are equal") or reasoning from a property.
+- **Balance puzzle:** it is meant as an unseen problem, but it is solved like x + 4 = 10, the table's routine example, and a child meets the same kind many times.
+
+**Volume** is Knowledge (direct use of a formula), also when the child counts cubes, while counting squares for area is Routine. The two should probably match; a teacher decides.
 
 **Weak points for the teacher to look at:** one template covers easy and hard numbers, a one-step and a two-step word problem have the same level, and there are very few problem-solving questions. A paper therefore usually has less problem solving than the pattern asks for.
 

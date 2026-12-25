@@ -20,7 +20,7 @@ import {
   startPracticeTest,
   testScope,
 } from "./practice-test";
-import { examChoices, startExam } from "./practice-exam";
+import { examBlueprint, examChoices, startExam } from "./practice-exam";
 import { restingTopics } from "./resting";
 
 type Learner = Parameters<typeof startPracticeTest>[1];
@@ -74,6 +74,9 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     coming,
     carryOn: mine.carryOn.filter(
       (t) =>
+        // A practice exam of the child's grade now, not of last year's.
+        (t.examTerm === null ||
+          t.blueprintId === examBlueprint(t.subjectCode, learner.gradeNumber, t.examTerm)?.id) &&
         !t.topicIds.some((id) => resting.has(id)) &&
         !t.leftObjectiveIds.some((id) => waiting.has(id)),
     ),

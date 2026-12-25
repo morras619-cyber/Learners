@@ -46,9 +46,10 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
 import { SUBJECTS } from "./blueprints";
-import { examTopics } from "./centre";
+import { examCentre, examTopics } from "./centre";
 import { examBlueprint, examChoices, examStart, startExam } from "./practice-exam";
 import {
+  practiceTestReport,
   readPlan,
   scriptedTestAnswer,
   startChosenTest,
@@ -215,7 +216,8 @@ describe("the child's own choice, said calmly", () => {
     const start = await startPage("MATH", 4);
     expect(start).toMatch(/20 questions · \d+ marks · About \d+ minutes/);
     expect(start).toContain("End-of-year practice exam");
-    expect(start).toContain("The whole year&#x27;s work");
+    expect(start).toContain("Questions from the whole year&#x27;s work.");
+    expect(start).toContain("Not every topic is in this paper.");
     expect(start).toContain("Your school&#x27;s exam can be different.");
     expect(start).toContain("This one is shorter.");
     expect(start).toContain("Not now");
@@ -320,19 +322,61 @@ describe("who gets no practice exam", () => {
   });
 });
 
+describe("a child who changes grade or language", () => {
+  const now = async (parentId: string, childId: string, data: object) => {
+    await db.learnerProfile.update({ where: { id: childId }, data });
+    const learner = await getChild(db, parentId, childId);
+    state.learner = learner;
+    return learner;
+  };
+  it("gets this grade's paper, never last year's, opened or begun", async () => {
+    const { learner, childId, parentId } = await child(6);
+    const begun = (await startExam(db, learner, "MATH", 4, opts))!;
+    await answer(learner, begun, 0);
+    const untouched = (await startExam(db, learner, "MATH", 4, opts))!;
+    expect(untouched).not.toBe(begun);
+    expect((await examStart(db, learner, "MATH", 4, opts))!.carryOn!.testId).toBe(begun);
+    const seven = await now(parentId, childId, { gradeNumber: 7 });
+    expect((await examStart(db, seven, "MATH", 4, opts))!.carryOn).toBeNull();
+    expect((await examCentre(db, seven, opts)).carryOn).toEqual([]);
+    const paper = (await startExam(db, seven, "MATH", 4, opts))!;
+    expect([begun, untouched]).not.toContain(paper);
+    expect((await planOf(paper)).blueprint!.id).toBe("MATH-G7-EXAM");
+  });
+  it("gets an untouched paper in the language of now; a begun one stays as it was", async () => {
+    const { learner, childId, parentId } = await child(6);
+    const begun = (await startExam(db, learner, "MATH", 4, opts))!;
+    await answer(learner, begun, 0);
+    const untouched = (await startExam(db, learner, "MATH", 4, opts))!;
+    const af = await now(parentId, childId, { language: "af" });
+    const paper = (await startExam(db, af, "MATH", 4, opts))!;
+    expect(paper).not.toBe(untouched);
+    expect((await planOf(paper)).language).toBe("af");
+    expect((await examStart(db, af, "MATH", 4, opts))!.carryOn!.testId).toBe(begun);
+  });
+});
+
 describe("the Brain's rests", () => {
   it("leaves a resting topic out without a reason; an open paper with it is not offered", async () => {
     const { learner, childId } = await child();
-    const before = (await startExam(db, learner, "MATH", 4, opts))!;
-    await answer(learner, before, 0);
+    // Several begun papers, so that one surely asks the topic that is going to rest.
+    const papers: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      papers.push((await startExam(db, learner, "MATH", 4, opts))!);
+      await answer(learner, papers[i], 0);
+    }
+    expect((await examStart(db, learner, "MATH", 4, opts))!.carryOn).not.toBeNull();
     const { topicId } = await referredJourney(db, childId, new Date());
-    // The fixture's topic must be work this paper asks.
-    const had = (await planOf(before)).items.some((i) => i.topicId === topicId);
+    const had: string[] = [];
+    for (const id of papers)
+      if ((await planOf(id)).items.some((i) => i.topicId === topicId)) had.push(id);
+    expect(had.length).toBeGreaterThan(0);
+    await db.practiceTest.deleteMany({ where: { id: { in: papers, notIn: had } } });
     const start = (await examStart(db, learner, "MATH", 4, opts))!;
     expect(start.paper!.leftOut).toBe(true);
-    if (had) expect(start.carryOn).toBeNull();
+    expect(start.carryOn).toBeNull();
     const after = (await startExam(db, learner, "MATH", 4, opts))!;
-    expect(after).not.toBe(before);
+    expect(papers).not.toContain(after);
     const plan = await planOf(after);
     expect(plan.items.some((i) => i.topicId === topicId)).toBe(false);
     expect(plan.missingTopicIds).not.toContain(topicId);
@@ -435,7 +479,9 @@ describe("after the paper", () => {
     expect(html).toContain("Marks per part");
     expect(html).toContain("Kinds of thinking (draft)");
     expect(html).toContain("No teacher has checked them yet.");
-    expect(html).toMatch(/Knowledge: \d+ of 20 marks \(the pattern asks for about 25%\)/);
+    expect(html).toMatch(/Knowledge: \d+ of 20 marks \(the pattern asks for about 5 of 20\)/);
+    expect(html.split('data-testid="exam-report"')[1].split("</section>")[0]).not.toContain("%");
+    expect(html).toContain("Topics of these terms that were not asked in this paper:");
     // Low marks on this paper give no "work on next" list.
     expect(html).not.toContain('id="work-on"');
     const list = await renderPage(
@@ -457,6 +503,74 @@ describe("after the paper", () => {
     state.parentId = other.parentId;
     await expect(reportPage(childId, exam)).rejects.toMatchObject(missing);
     expect(parentId).not.toBe(other.parentId);
+  });
+
+  it("names every topic of the year for the parent: asked, not asked or without questions", async () => {
+    const { learner, childId, parentId } = await child();
+    const exam = (await startExam(db, learner, "MATH", 4, opts))!;
+    const { items, paper, missingTopicIds } = await planOf(exam);
+    const asked = new Set(items.map((i) => i.topicId));
+    expect(paper!.notAskedTopicIds.length).toBeGreaterThan(0);
+    for (const id of paper!.notAskedTopicIds) expect(asked).not.toContain(id);
+    const all = (await examTopics(db, learner, "MATH", opts))!.terms.flatMap((t) => t.topics);
+    const named = [...asked, ...paper!.notAskedTopicIds, ...missingTopicIds];
+    for (const t of all) expect(named, t.title).toContain(t.id);
+    const report = (await practiceTestReport(db, parentId, childId, exam, opts))!;
+    expect(report.exam!.notAsked).toHaveLength(paper!.notAskedTopicIds.length);
+    expect(report.exam!.notAsked).not.toContain("");
+  });
+
+  it("a topic with no questions is named, to the child and the parent, never as ticked", async () => {
+    const { learner, childId } = await child();
+    const first = (await planOf((await startExam(db, learner, "NST", 4, opts))!)).items[0].topicId;
+    await db.practiceTest.deleteMany();
+    const questions = await db.question.findMany({
+      where: { objective: { topicId: first } },
+      select: { id: true, status: true },
+    });
+    const { title } = await db.topic.findUniqueOrThrow({ where: { id: first } });
+    const ids = questions.map((q) => q.id);
+    await db.question.updateMany({ where: { id: { in: ids } }, data: { status: "retired" } });
+    try {
+      expect((await examStart(db, learner, "NST", 4, opts))!.paper!.missingTopics).toContain(title);
+      expect(await startPage("NST", 4)).toContain("These topics have no questions in the app yet:");
+      const exam = (await startExam(db, learner, "NST", 4, opts))!;
+      expect((await planOf(exam)).paper!.notAskedTopicIds).not.toContain(first);
+      const html = await reportPage(childId, exam);
+      expect(html).toContain("These topics have no questions in the app yet (revise");
+      expect(html).not.toContain("ticked topics");
+    } finally {
+      for (const status of new Set(questions.map((q) => q.status)))
+        await db.question.updateMany({
+          where: { id: { in: questions.filter((q) => q.status === status).map((q) => q.id) } },
+          data: { status },
+        });
+    }
+  });
+
+  it("one wrong tap in an exam names no kind of mistake; an ordinary test still does", async () => {
+    const { learner, childId, parentId } = await child();
+    const [topic] = (await examTopics(db, learner, "NST", opts))!.terms.flatMap((t) => t.topics);
+    const exam = (await startExam(db, learner, "NST", 4, opts))!;
+    const plain = (await startChosenTest(
+      db,
+      learner,
+      { subjectCode: "NST", topicIds: [topic.id] },
+      opts,
+    ))!;
+    for (const id of [exam, plain]) {
+      await finish(learner, id, false);
+      await db.practiceTestAnswer.updateMany({
+        where: { practiceTestId: id, questionIndex: 0 },
+        data: { misconceptionCode: "SOME_MIX_UP" },
+      });
+    }
+    const mixUps = async (id: string) =>
+      (await practiceTestReport(db, parentId, childId, id, opts))!.mixUps;
+    expect(await mixUps(exam)).toEqual([]);
+    expect(await reportPage(childId, exam)).not.toContain('id="mix-ups"');
+    expect((await mixUps(plain)).length).toBeGreaterThan(0);
+    expect(await reportPage(childId, plain)).toContain('id="mix-ups"');
   });
 
   it("follows the pattern's thinking mix as far as the questions allow", async () => {
