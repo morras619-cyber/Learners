@@ -12,6 +12,10 @@ import { describe, expect, it, vi } from "vitest";
 
 // The next-engine test view (never in the real app) reads the app's settings: not needed here.
 vi.mock("./EngineTestView", () => ({ EngineTestView: () => null }));
+// The switch that keeps the choice (INTELLIGENT_HOME) needs a request; it has its own test in
+// src/app/account/parent-language.db.test.ts. Here the plain ?lang links are shown and tested.
+vi.mock("@/components/ParentLanguage", () => ({ ParentLanguageSwitch: () => null }));
+vi.mock("@/lib/config", () => ({ getConfig: () => ({ intelligentHome: false }) }));
 
 import { LearningDecisionKind } from "@/generated/prisma/enums";
 import type { Level, Missing, NextStep } from "@/learning/brain";

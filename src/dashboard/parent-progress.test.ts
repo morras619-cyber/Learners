@@ -11,7 +11,7 @@ import {
 import type { Level } from "@/learning/brain";
 import type { Purpose, Situation } from "@/learning/planner/types";
 import { improvedOn, youCan, type ParentSubject } from "./parent-progress";
-import { weekAsked } from "./parent-week";
+import { monthAsked, monthsOn, weekAsked } from "./parent-week";
 
 const u = (level: Level, history: [string, Level][], pattern = "none") =>
   ({ level, pattern, history: history.map(([day, l]) => ({ day, level: l })) }) as never;
@@ -114,5 +114,23 @@ describe("the words", () => {
     expect(all).not.toMatch(
       /%|per ?cent|persent|master|proven|bewys het|diagnos|struggl|sukkel|weak|swak|fail|druip|because|omdat|thanks to|danksy|undefined/i,
     );
+  });
+});
+
+describe("the month asked for (LE8.15)", () => {
+  const today = "2027-03-03";
+  it.each([
+    [undefined, "2027-03-01"],
+    ["2027-02", "2027-02-01"],
+    ["2026-09", "2026-09-01"],
+    ["2026-08", "2027-03-01"], // too long ago
+    ["2027-04", "2027-03-01"], // not yet
+    ["2027-13", "2027-03-01"],
+    ["2027-2", "2027-03-01"],
+  ])("%s -> %s", (month, first) => expect(monthAsked(month, today)).toBe(first));
+
+  it("moves over the end of a year", () => {
+    expect(monthsOn("2027-01-01", -1)).toBe("2026-12-01");
+    expect(monthsOn("2026-12-01", 1)).toBe("2027-01-01");
   });
 });

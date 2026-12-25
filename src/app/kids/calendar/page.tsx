@@ -5,6 +5,7 @@ import { getDb } from "@/db/client";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { displayTitle } from "@/components/kids/title";
+import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
@@ -21,10 +22,12 @@ import {
   todayInSA,
 } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
+import { deviceMayNotify } from "@/lib/push";
 import { todaysSession } from "@/lib/study";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { getConfig } from "@/lib/config";
 import { activeDayKind, isHoliday } from "@/lib/day-kind";
+import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "../study/StudySession";
 import { EventCard, whenWords } from "./EventCard";
@@ -32,7 +35,7 @@ import { EventCard, whenWords } from "./EventCard";
 export const metadata: Metadata = { title: "My calendar - Wraggies" };
 
 async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const m = messagesFor(learner.language);
   const c = m.calendar;
   const db = getDb();
@@ -88,6 +91,10 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       : null;
   // Later study days only: a day that has gone by is never shown as missed or still to do.
   const suggested = (study?.plan ?? []).filter((d) => d.day > today && d.kind !== "test_day");
+  // LE5.20: the only place a child can say yes to the reminder the parent switched on for this
+  // phone (it was on the old home page). Gone once the phone has said yes.
+  const pushKey = sketch ? getConfig().push?.publicKey : undefined;
+  const mayNotify = pushKey ? await deviceMayNotify(db, deviceId) : null;
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
   const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
   const quiet = sketch ? sk.other : BTN_QUIET;
@@ -228,6 +235,24 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           )}
         </nav>
       </section>
+
+      {pushKey && mayNotify && !mayNotify.subscribed && (
+        <section
+          className={`${sk.card} flex w-full flex-col gap-3 text-left`}
+          aria-labelledby="reminder"
+          data-testid="calendar-reminder"
+        >
+          <h2 id="reminder" className="text-xl font-bold">
+            {m.kids.notify.title}
+          </h2>
+          <PushButton
+            publicKey={pushKey}
+            save={addDevicePhoneAction}
+            className={sk.go}
+            labels={{ ...m.kids.notify, turnOn: m.kids.notify.allow }}
+          />
+        </section>
+      )}
     </div>,
   );
 }

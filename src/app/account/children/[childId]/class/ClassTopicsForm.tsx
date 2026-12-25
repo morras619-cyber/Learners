@@ -2,6 +2,8 @@
 
 import { useActionState } from "react";
 import { Alert, Button } from "@/components/ui";
+import type { Language } from "@/i18n/languages";
+import { inWords, parentWords } from "@/i18n/parent";
 import type { ClassTopicsState } from "./actions";
 
 type Subject = {
@@ -14,15 +16,19 @@ type Subject = {
 export function ClassTopicsForm({
   action,
   subjects,
+  language = "en",
 }: {
   action: (prev: ClassTopicsState, form: FormData) => Promise<ClassTopicsState>;
   subjects: Subject[];
+  language?: Language;
 }) {
+  const w = parentWords(language);
+  const t = w.class;
   const [state, formAction, pending] = useActionState(action, undefined);
   return (
     <form action={formAction} className="flex flex-col gap-5">
-      {state?.saved && <Alert kind="info">Saved.</Alert>}
-      {state?.error && <Alert kind="error">{state.error}</Alert>}
+      {state?.saved && <Alert kind="info">{t.saved}</Alert>}
+      {state?.error && <Alert kind="error">{inWords(state.error, language)}</Alert>}
       {subjects.map((s) => (
         <div key={s.code} className="flex flex-col gap-1">
           <label htmlFor={`subject-${s.code}`} className="text-base font-semibold">
@@ -34,12 +40,12 @@ export function ClassTopicsForm({
             defaultValue={s.marked ?? ""}
             className="min-h-12 w-full rounded-lg border-2 border-zinc-400 bg-white px-3 text-base"
           >
-            <option value="">Not chosen</option>
+            <option value="">{t.none}</option>
             {s.terms.map((term) => (
-              <optgroup key={term.number} label={`Term ${term.number}`}>
-                {term.topics.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.title} (Week{/^\d+$/.test(t.weeks) ? "" : "s"} {t.weeks})
+              <optgroup key={term.number} label={w.term(term.number)}>
+                {term.topics.map((topic) => (
+                  <option key={topic.id} value={topic.id}>
+                    {topic.title} {t.weeks(topic.weeks)}
                   </option>
                 ))}
               </optgroup>
@@ -48,7 +54,7 @@ export function ClassTopicsForm({
         </div>
       ))}
       <Button type="submit" disabled={pending}>
-        Save
+        {t.save}
       </Button>
     </form>
   );

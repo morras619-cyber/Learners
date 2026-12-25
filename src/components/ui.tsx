@@ -5,7 +5,7 @@ export function Page({
   lang,
   children,
 }: {
-  title: string;
+  title: ReactNode;
   /** Only where the page is not in the site's default language (screen readers). */
   lang?: string;
   children: ReactNode;

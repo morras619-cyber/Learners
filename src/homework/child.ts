@@ -14,14 +14,26 @@ import {
   topicsForSubject,
 } from "@/curriculum/browse";
 import { messagesFor } from "@/i18n";
+import { homeMessagesFor } from "@/i18n/home";
 import { homeworkMessagesFor } from "@/i18n/homework";
+import { subjectInvitation } from "@/learning/planner/home";
+import { challengeRests } from "@/learning/planner/practice-rests";
+import { getConfig } from "@/lib/config";
 import type { Rng } from "@/practice/numbers";
 import { practiceQuestionWhere } from "@/practice/session";
 import type { TemplateKey } from "@/practice/templates";
 import { startOfSaDay } from "@/practice/xp";
 import type { Step } from "@/practice/tutor";
 import { FAMILIES, support, type Family } from "./families";
-import { answerKind, markOwn, showSum, startHint, workedExample, type AnswerKind } from "./help";
+import {
+  answerKind,
+  freshSum,
+  markOwn,
+  showSum,
+  startHint,
+  workedExample,
+  type AnswerKind,
+} from "./help";
 import { readHomework, type Problem, type Sum } from "./read";
 
 export type HomeworkChild = {
@@ -133,6 +145,36 @@ export async function exampleFor(
   return { ok: true, ...workedExample(a.sum, a.family, child.gradeNumber, opts.rng, m) };
 }
 
+/**
+ * LE6.17: after help, a fresh sum of the same kind that the child does alone. `sum` is what the
+ * marker reads (markFor); nothing is stored, so it can never be evidence about the child. Null
+ * when there is no fitting new sum. `seen`: the examples already shown on this screen.
+ */
+export type FreshResult =
+  { ok: true; sum: string; shown: string; answer: AnswerKind } | { ok: false; why: Refusal } | null;
+export async function freshFor(
+  db: Db,
+  child: HomeworkChild,
+  input: { sum: string; seen?: readonly string[] },
+  opts: Opts & { rng: Rng },
+): Promise<FreshResult> {
+  const a = await allowed(db, child, input.sum, opts);
+  if (!a.ok) return a;
+  const m = messagesFor(child.language);
+  const of = homeworkMessagesFor(child.language).of;
+  const seen = [...(input.seen ?? [])];
+  for (let i = 0; i < 5; i++) {
+    const fresh = freshSum(a.sum, a.family, child.gradeNumber, opts.rng, m, seen);
+    if (!fresh) return null;
+    const shown = showSum(fresh, of);
+    // Never a sum that waits in the child's own open practice round.
+    if (!(await inOpenPractice(db, child.id, fresh, opts.now ?? new Date())))
+      return { ok: true, sum: shown, shown, answer: answerKind(fresh, child.gradeNumber) };
+    seen.push(shown);
+  }
+  return null;
+}
+
 export type MarkResult =
   | { ok: false; why: Refusal }
   | { ok: true; status: "unreadable" | "right"; say: string }
@@ -168,14 +210,16 @@ export async function markFor(
 }
 
 /**
- * The topic page in the child's own grade that practises this kind of sum: the class topic if it
- * does, else the first such topic of the year. Only a link: the topic page keeps all its own rules.
+ * The topic page in the child's own grade that practises this kind of sum (LE6.11): the one the
+ * planner invites to, if it does; else the class topic, else the first such topic of the year.
+ * A topic the Brain rests today, or whose fitting skills all wait, is never named. Only a link:
+ * the topic page keeps all its own rules. `deviceId` lets the planner check whose child this is.
  */
 export async function practiceTopic(
   db: Db,
   child: HomeworkChild,
   input: string,
-  opts: Opts,
+  opts: Opts & { deviceId?: string },
 ): Promise<{ id: string; title: string } | null> {
   const a = await allowed(db, child, input, opts);
   if (!a.ok) return null;
@@ -191,10 +235,17 @@ export async function practiceTopic(
         { templateKey: { in: taught.map((t) => t.key as string) } },
       ],
     },
-    select: { templateKey: true, params: true, objective: { select: { topicId: true } } },
+    select: { templateKey: true, params: true, objective: { select: { id: true, topicId: true } } },
   });
+  const { intelligentHome } = getConfig();
+  const rests = intelligentHome
+    ? await challengeRests(db, child, { subjectCode: "MATH" }, opts)
+    : { resting: new Set<string>(), heldObjectives: new Set<string>() };
   const fits = new Set(
     rows
+      .filter(
+        (r) => !rests.resting.has(r.objective.topicId) && !rests.heldObjectives.has(r.objective.id),
+      )
       .filter((r) =>
         taught.some(
           (t) =>
@@ -204,8 +255,18 @@ export async function practiceTopic(
       )
       .map((r) => r.objective.topicId),
   );
+  if (fits.size === 0) return null;
+  const invited =
+    intelligentHome && opts.deviceId
+      ? await subjectInvitation(db, opts.deviceId, child, "MATH", homeMessagesFor(child.language), {
+          allowDraftContent: opts.allowDraftContent,
+          now: opts.now,
+          topicIds: [...fits],
+        })
+      : null;
+  const first = order.filter((t) => invited?.target === `/kids/topics/${t}`);
   const inClass = (await classTopicsForLearner(db, child.id, lo)).map((t) => t.topicId);
-  const id = [...inClass, ...order].find((t) => fits.has(t));
+  const id = [...first, ...inClass, ...order].find((t) => fits.has(t));
   if (!id) return null;
   const topic = await topicForLearner(db, id, lo);
   return topic && { id, title: topic.title };

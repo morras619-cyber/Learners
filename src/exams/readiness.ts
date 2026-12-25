@@ -20,6 +20,9 @@ export const RULES = {
 
 export type Readiness = "ready" | "nearly" | "needs_work" | "not_started" | "too_early";
 
+/** The parent's own language (LE8.25). English unless a page asks for Afrikaans. */
+type Lang = "en" | "af";
+
 export const READINESS_WORDS: Record<Readiness, string> = {
   ready: "Ready",
   nearly: "Nearly there",
@@ -70,15 +73,16 @@ export type ReadyTopic = {
 };
 
 /** "Friday", "tomorrow", "today" or "Friday 12 June" (more than a week away), for a "YYYY-MM-DD". */
-export function dayName(day: string, today: string) {
+export function dayName(day: string, today: string, language: Lang = "en") {
+  const locale = language === "af" ? "af-ZA" : "en-ZA";
   const d = new Date(`${day}T00:00:00Z`);
   const t = new Date(`${today}T00:00:00Z`);
   const days = Math.round((d.getTime() - t.getTime()) / 86_400_000);
-  if (days === 0) return "today";
-  if (days === 1) return "tomorrow";
-  const weekday = new Intl.DateTimeFormat("en-ZA", { weekday: "long", timeZone: "UTC" }).format(d);
+  if (days === 0) return language === "af" ? "vandag" : "today";
+  if (days === 1) return language === "af" ? "môre" : "tomorrow";
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(d);
   if (days < 7) return weekday;
-  const date = new Intl.DateTimeFormat("en-ZA", {
+  const date = new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
     timeZone: "UTC",
@@ -86,23 +90,27 @@ export function dayName(day: string, today: string) {
   return `${weekday} ${date}`;
 }
 
-const list = (words: string[]) =>
+const list = (words: string[], and = "and") =>
   words.length <= 1
     ? (words[0] ?? "")
-    : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+    : `${words.slice(0, -1).join(", ")} ${and} ${words[words.length - 1]}`;
+
+type SentenceInput = {
+  today: string;
+  testDay: string;
+  topics: ReadyTopic[];
+  sessions: Map<string, number>;
+  rehearsal: string | null;
+  language?: Lang;
+};
 
 /**
  * One plain sentence about what the app is doing, for the parent. `sessions` counts the study
  * sessions still planned per topic before the test; `rehearsal` is the day of the dress
  * rehearsal (null when there is none left).
  */
-export function planSentence(input: {
-  today: string;
-  testDay: string;
-  topics: ReadyTopic[];
-  sessions: Map<string, number>;
-  rehearsal: string | null;
-}): string {
+export function planSentence(input: SentenceInput): string {
+  if (input.language === "af") return planSentenceAf(input);
   const { today, testDay, sessions, rehearsal } = input;
   const topics = input.topics.filter((t) => !t.resting);
   const resting = input.topics.filter((t) => t.resting);
@@ -142,6 +150,53 @@ export function planSentence(input: {
   if (rehearsalWords) parts.push(rehearsalWords);
   const sentence = parts.join(", and ");
   return `${sentence[0].toUpperCase()}${sentence.slice(1)}.${rests && ` ${rests}`}`;
+}
+
+/**
+ * The same sentence in Afrikaans, case for case (draft: a first-language reader must check it).
+ * After "en" the verb moves to the end or the subject behind it, so it is written out in full
+ * instead of being glued together from English parts.
+ */
+function planSentenceAf({ today, testDay, topics: all, sessions, rehearsal }: SentenceInput) {
+  const topics = all.filter((t) => !t.resting);
+  const resting = all.filter((t) => t.resting);
+  if (testDay === today) return "Die toets is vandag. Net 'n kort opwarming is beplan.";
+  const when = dayName(testDay, today, "af");
+  const names = (ts: ReadyTopic[]) =>
+    list(
+      ts.map((t) => t.title),
+      "en",
+    );
+  const planned = (ts: ReadyTopic[]) => ts.reduce((s, t) => s + (sessions.get(t.id) ?? 0), 0);
+  const rests = resting.length
+    ? `${names(resting)} rus vir eers, so niks word daarvoor beplan nie.`
+    : "";
+  if (topics.length === 0 && rests) return rests;
+  const work = topics.filter((t) => t.readiness === "needs_work");
+  const notYet = topics.filter((t) => t.readiness === "not_started" || t.readiness === "too_early");
+  let first: string;
+  if (work.length > 0) {
+    const n = planned(work);
+    first =
+      `${names(work)} het nog werk nodig: ` +
+      (n > 0
+        ? `nog ${n} kort ${n === 1 ? "sessie is" : "sessies is"} voor ${when} beplan`
+        : `daar is geen studiedae voor ${when} daarvoor oor nie`);
+  } else if (notYet.length > 0) {
+    const n = planned(notYet);
+    first =
+      n > 0
+        ? `${n} kort ${n === 1 ? "sessie" : "sessies"} is beplan vir die onderwerpe wat nog nie geoefen is nie`
+        : `${notYet.length === 1 ? "Een onderwerp is" : `${notYet.length} onderwerpe is`} nog nie geoefen nie, en daar is geen studiedae daarvoor oor nie`;
+  } else if (topics.length > 0 && topics.every((t) => t.readiness === "ready")) {
+    first = "Elke onderwerp lyk gereed; kort opknappings hou dit so";
+  } else {
+    first = `Oefening gaan voor ${when} met elke onderwerp voort`;
+  }
+  const last = rehearsal
+    ? `, en die kleedrepetisie is ${rehearsal === today ? "vandag" : dayName(rehearsal, today, "af").replace(/^(?!môre)/, "op ")}`
+    : "";
+  return `${first}${last}.${rests && ` ${rests}`}`;
 }
 
 /** True when the plan has fewer study days than the topics that are not ready need. */

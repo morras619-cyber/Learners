@@ -87,4 +87,38 @@ describe("the parent's sentence", () => {
       planSentence({ today, testDay: today, topics, sessions: new Map(), rehearsal: null }),
     ).toMatch(/^The test is today/);
   });
+
+  it("says the same in Afrikaans, case for case (LE8.25)", () => {
+    const say = (over: Partial<Parameters<typeof planSentence>[0]>) =>
+      planSentence({
+        today,
+        testDay: "2027-03-12",
+        topics: [topic("Breuke", "needs_work"), topic("Tyd", "ready")],
+        sessions: new Map([["Breuke", 2]]),
+        rehearsal: null,
+        language: "af",
+        ...over,
+      });
+    expect(say({ rehearsal: "2027-03-10" })).toBe(
+      "Breuke het nog werk nodig: nog 2 kort sessies is voor Vrydag beplan, en die kleedrepetisie is op Woensdag.",
+    );
+    expect(say({ sessions: new Map(), testDay: "2027-03-09" })).toBe(
+      "Breuke het nog werk nodig: daar is geen studiedae voor môre daarvoor oor nie.",
+    );
+    expect(say({ rehearsal: today })).toMatch(/en die kleedrepetisie is vandag\.$/);
+    expect(say({ rehearsal: "2027-03-09" })).toMatch(/en die kleedrepetisie is môre\.$/);
+    expect(say({ topics: [topic("a", "not_started")] })).toBe(
+      "Een onderwerp is nog nie geoefen nie, en daar is geen studiedae daarvoor oor nie.",
+    );
+    expect(say({ topics: [topic("a", "ready")] })).toBe(
+      "Elke onderwerp lyk gereed; kort opknappings hou dit so.",
+    );
+    expect(say({ topics: [topic("a", "nearly")] })).toBe(
+      "Oefening gaan voor Vrydag met elke onderwerp voort.",
+    );
+    expect(say({ topics: [{ ...topic("a", "nearly"), resting: true }] })).toBe(
+      "a rus vir eers, so niks word daarvoor beplan nie.",
+    );
+    expect(say({ testDay: today })).toMatch(/^Die toets is vandag/);
+  });
 });

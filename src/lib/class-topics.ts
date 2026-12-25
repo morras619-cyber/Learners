@@ -56,9 +56,11 @@ export async function classTopicChoices(
   parentId: string,
   childId: string,
   allowDraftContent: boolean,
+  /** The parent's language, not the child's. */
+  language: "en" | "af" = "en",
 ) {
   const child = await getChild(db, parentId, childId);
-  const opts = { ...learnerOptions(child, allowDraftContent), language: undefined };
+  const opts = { ...learnerOptions(child, allowDraftContent), language };
   const marked = await classTopicIds(db, child.id);
   const { subjects } = await subjectsForGrade(db, opts);
   const out = [];

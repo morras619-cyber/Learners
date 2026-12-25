@@ -61,6 +61,8 @@ export type ParentSubject = {
   items: ParentItem[];
   /** Every answer in the subject, also on topics about which nothing can be said yet. */
   answers: Answer[];
+  /** Topics practised at all, of the topics Wraggies has for the grade: a count, no judgement. */
+  practised: { done: number; of: number };
 };
 /** The Brain's level for a skill went up, and is still there. */
 export type Improved = { subject: string; title: string; day: string; level: Level };
@@ -195,7 +197,7 @@ export function lessonsTaught(s: Pick<FractionsSkillBrain, "code" | "input">) {
 
 export type ParentProgress = {
   language: ParentLanguage;
-  child: { id: string; nickname: string };
+  child: { id: string; nickname: string; grade: number };
   showsDraft: boolean;
   subjects: ParentSubject[];
   improved: Improved[];
@@ -296,8 +298,21 @@ export async function parentProgress(
     ];
     if (items.length === 0 && answers.length === 0) return [];
     const n = subjectNames.find((x) => x.code === s.code);
+    // LE8.06: how much of the plan was practised at all. A count, never a judgement.
+    const done = new Set([
+      ...s.items.map((x) => x.topicId),
+      ...[...practice, ...sittings].flatMap((a) =>
+        s.topicIds.includes(a.topicId) ? [a.topicId] : [],
+      ),
+    ]).size;
     return [
-      { code: s.code, name: (af ? n?.names[0]?.name : null) ?? n?.name ?? "", items, answers },
+      {
+        code: s.code,
+        name: (af ? n?.names[0]?.name : null) ?? n?.name ?? "",
+        items,
+        answers,
+        practised: { done, of: s.topicIds.length },
+      },
     ];
   });
 
@@ -344,7 +359,7 @@ export async function parentProgress(
 
   return {
     language: o.language,
-    child: { id: child.id, nickname: child.nickname },
+    child: { id: child.id, nickname: child.nickname, grade: child.gradeNumber },
     showsDraft:
       progress.showsDraft ||
       lessons.length > 0 ||

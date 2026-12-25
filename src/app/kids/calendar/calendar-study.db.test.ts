@@ -7,7 +7,11 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ db: undefined as unknown, learner: undefined as unknown }));
+const state = vi.hoisted(() => ({
+  db: undefined as unknown,
+  learner: undefined as unknown,
+  deviceId: "none",
+}));
 vi.mock("server-only", () => ({}));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
@@ -15,7 +19,7 @@ vi.mock("@/db/client", async (importOriginal) => {
 });
 vi.mock("@/lib/child-session", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/child-session")>()),
-  requireChild: async () => ({ learner: state.learner, deviceId: "none" }),
+  requireChild: async () => ({ learner: state.learner, deviceId: state.deviceId }),
 }));
 
 const holidays = vi.hoisted(() => ({ on: false }));
@@ -33,7 +37,9 @@ import { displayTitle } from "@/components/kids/title";
 import { addDays, createEvent, dayToDate, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
+import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
+import { addDevicePhone, setDeviceNotify } from "@/lib/push";
 import { saveAvailability, todaysSession } from "@/lib/study";
 import { renderPage } from "../__fixtures__/render-page";
 import StudyPage from "../study/page";
@@ -230,5 +236,43 @@ describe("holidays in My Calendar (Q7-c)", () => {
     expect(html).not.toContain('data-testid="suggested-study"');
     // The recorded test itself stays.
     expect(html).toContain("Big test");
+  });
+});
+
+describe("reminders can be allowed from My Calendar (LE5.20)", () => {
+  const card = 'data-testid="calendar-reminder"';
+  beforeEach(() => {
+    vi.stubEnv("VAPID_PUBLIC_KEY", `B${"a".repeat(86)}`);
+    vi.stubEnv("VAPID_PRIVATE_KEY", "a".repeat(43));
+    switchTo(true);
+  });
+  afterEach(() => {
+    state.deviceId = "none";
+  });
+
+  it("only on a phone the parent switched on, until the phone has said yes", async () => {
+    const f = await child();
+    const { device } = await createFamilyDevice(db, f.parentId);
+    state.deviceId = device.id;
+    expect(await calendar()).not.toContain(card);
+    await setDeviceNotify(db, f.parentId, device.id, { on: true, time: "16:00" });
+    expect(await calendar()).toContain(card);
+    expect(text(await calendar())).toContain("Your grown-up turned on a daily reminder");
+    // Another phone of the family that was not switched on shows nothing.
+    state.deviceId = (await createFamilyDevice(db, f.parentId)).device.id;
+    expect(await calendar()).not.toContain(card);
+
+    state.deviceId = device.id;
+    const yes = {
+      endpoint: "https://push.example.com/send/calendar",
+      keys: { p256dh: "B".repeat(87), auth: "a".repeat(22) },
+    };
+    expect(await addDevicePhone(db, device.id, yes)).toBe(true);
+    expect(await calendar()).not.toContain(card);
+    // The phone's address was lost (or reminders were stopped): the child can say yes again.
+    await db.pushSubscription.deleteMany({ where: { familyDeviceId: device.id } });
+    expect(await calendar()).toContain(card);
+    switchTo(false);
+    expect(await calendar()).not.toContain(card);
   });
 });

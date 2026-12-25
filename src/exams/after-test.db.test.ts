@@ -12,8 +12,13 @@ const state = vi.hoisted(() => ({
   learner: undefined as unknown,
   deviceId: "none",
   parentId: "",
+  /** The parent's kept language (LE8.25). */
+  language: undefined as string | undefined,
 }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => state.language && { value: state.language } }),
+}));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
@@ -389,6 +394,15 @@ describe("fresh papers", () => {
     expect(part(await parentPage(f.childId, id), "met-before")).toMatch(
       /^\d+ of these questions (was|were) not new to Lindi/,
     );
+    // LE8.25: the same report in the parent's own language, whatever the child's is.
+    state.language = "af";
+    const af = await parentPage(f.childId, id);
+    state.language = undefined;
+    expect(part(af, "met-before")).toMatch(/^\d+ van hierdie vrae was nie vir Lindi nuut nie/);
+    for (const w of ["Punte per onderwerp", "Elke antwoord", "Lindi se antwoord:"])
+      expect(af).toContain(w);
+    for (const w of ["Marks per topic", "Every answer", "right answer:", "Delete this"])
+      expect(af).not.toContain(w);
     const view = (await testView(db, f.childId, id))!;
     expect((await db.practiceTest.findUniqueOrThrow({ where: { id } })).questionCount).toBe(
       view.total,

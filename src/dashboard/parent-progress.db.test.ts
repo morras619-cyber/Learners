@@ -10,6 +10,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 const state = vi.hoisted(() => ({ db: undefined as unknown, parentId: "", email: "" }));
 vi.mock("server-only", () => ({}));
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
@@ -23,6 +24,7 @@ import ChildPage from "@/app/account/children/[childId]/page";
 import { ProgressView } from "@/app/account/children/[childId]/progress/ProgressView";
 import ProgressPage from "@/app/account/children/[childId]/progress/page";
 import { WeekView } from "@/app/account/children/[childId]/week/WeekView";
+import MonthPage from "@/app/account/children/[childId]/month/page";
 import WeekPage from "@/app/account/children/[childId]/week/page";
 import { englishIn, textsOf } from "@/app/account/children/[childId]/learning/bilingual-check";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
@@ -37,7 +39,7 @@ import { ChildNotFoundError, getChild } from "@/lib/learners";
 import { childProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
 import { parentProgress, progressGlance, tally } from "./parent-progress";
-import { parentWeek } from "./parent-week";
+import { parentMonth, parentWeek } from "./parent-week";
 
 const db = testDb();
 state.db = db;
@@ -393,6 +395,66 @@ describe("The week", () => {
   });
 });
 
+describe("The month, the shop games and 'practised so far' (LE8.15, LE8.19, LE8.06)", () => {
+  const month = async (f: { childId: string; parentId: string }, l: "en" | "af", asked?: string) =>
+    renderToStaticMarkup(
+      createElement(
+        WeekView,
+        await parentMonth(db, f.parentId, f.childId, { ...opts(l), month: asked }),
+      ),
+    );
+  const playGame = (childId: string, finishedAt: Date | null) =>
+    db.gameSession.create({
+      data: {
+        learnerProfileId: childId,
+        game: "pizza",
+        grade: 6,
+        term: 1,
+        orders: [],
+        progress: {},
+        startedAt: NOW,
+        finishedAt,
+      },
+    });
+
+  it("only that month's work and games; counts, in both languages, never a claim", async () => {
+    const f = await family();
+    const { parts } = await practise(f.childId, [0, 40]);
+    await playGame(f.childId, NOW);
+    await playGame(f.childId, null); // stopped early: not counted, and not mentioned
+    const now = await parentMonth(db, f.parentId, f.childId, opts());
+    expect(now).toMatchObject({ kind: "month", after: null, games: 1, sessions: parts });
+    const en = await month(f, "en");
+    expect(en).toContain(
+      "Neo finished 1 Pizza Shop game. We count it as play, not as proof of learning.",
+    );
+    expect(en).toContain('data-testid="msg-next"');
+    const af = await month(f, "af");
+    expect(englishIn(af, en, ["Neo"])).toEqual([]);
+    for (const page of [en, af]) expect(words(page)).not.toMatch(FORBIDDEN);
+    // An earlier month has its own work, no game, and asks nothing.
+    const before = await month(f, "en", now.before!.slice(0, 7));
+    expect(before).not.toContain('data-testid="games"');
+    expect(before).not.toContain('data-testid="msg-next"');
+    // The week shows the same game, once.
+    expect((await week(f.childId, f.parentId, "en")).match(/data-testid="games"/g)).toHaveLength(1);
+  });
+
+  it("practised so far: topics practised of the topics there are, with both numbers", async () => {
+    const f = await family();
+    await practise(f.childId, [1]);
+    const [maths] = (await parentProgress(db, f.parentId, f.childId, opts())).subjects;
+    expect(maths.practised.done).toBe(1);
+    expect(maths.practised.of).toBeGreaterThan(10);
+    expect(await html(f.childId, f.parentId)).toContain(
+      `Practised so far: 1 of the ${maths.practised.of} topics Wraggies has for Grade 6.`,
+    );
+    expect(await html(f.childId, f.parentId, "af")).toContain(
+      `Tot dusver geoefen: 1 van die ${maths.practised.of} onderwerpe`,
+    );
+  });
+});
+
 describe("English and Afrikaans", () => {
   it("the same groups and numbers, and no English on the Afrikaans pages", async () => {
     const f = await family();
@@ -457,7 +519,9 @@ describe("One subject and one period (LE8.37)", () => {
     const both = await open(f.childId, { subject: "MATH", period: "week", lang: "af" });
     expect(own(both.replace(/ van /g, " of "))).toBe(`${2 * parts} of ${5 * parts}`);
     expect(both).toContain(`href="${base}?subject=MATH&amp;period=month&amp;lang=af"`);
-    expect(both).toContain(`href="${base}?subject=MATH&amp;period=week"`); // English, same choice
+    // The other language, with the same choice (kept for every parent page: LE8.25).
+    expect(both).toContain(`name="back" value="${base}?subject=MATH&amp;period=week"`);
+    expect(both).toContain('name="language" value="en"');
     expect(words(both)).not.toMatch(FORBIDDEN);
     expect(
       englishIn(both, await open(f.childId, { subject: "MATH", period: "week" }), ["Neo"]),
@@ -506,6 +570,7 @@ describe("Only this parent's own child", () => {
     for (const read of [
       () => parentProgress(db, a.parentId, b.childId, opts()),
       () => parentWeek(db, a.parentId, b.childId, opts()),
+      () => parentMonth(db, a.parentId, b.childId, opts()),
       () => progressGlance(db, a.parentId, b.childId, { allowDraftContent: true }),
     ])
       await expect(read()).rejects.toBeInstanceOf(ChildNotFoundError);
@@ -514,7 +579,7 @@ describe("Only this parent's own child", () => {
       params: Promise.resolve({ childId: b.childId }),
       searchParams: Promise.resolve({}),
     };
-    for (const page of [ProgressPage, WeekPage])
+    for (const page of [ProgressPage, WeekPage, MonthPage])
       await expect(renderPage(page(props))).rejects.toMatchObject({
         digest: expect.stringContaining("404"),
       });
@@ -539,6 +604,12 @@ describe("The switch", () => {
     const account = await renderToAccount();
     expect(account).toContain(`href="/account/children/${f.childId}/progress"`);
     expect(account).toContain('data-testid="group-picture"');
+    // LE8.05: one thing the parent can do, in the same words as on "How it is going".
+    const you = (html: string) =>
+      html.split('data-testid="msg-you"')[1]?.match(/<p[^>]*>(.*?)<\/p>/)?.[1];
+    expect(you(account)).toBeTruthy();
+    expect(you(account)).toBe(you(await renderPage(ProgressPage(props(f.childId)))));
+    expect(account.match(/data-testid="msg-you"/g)).toHaveLength(1);
     const child = await childPage(f.childId);
     expect(child).toContain(`href="/account/children/${f.childId}/week"`);
     expect(child).not.toContain("What do these labels mean?");
@@ -549,11 +620,17 @@ describe("The switch", () => {
     await practise(f.childId, [4, 1], { now: new Date() });
     as(f.parentId);
     switchTo(false);
-    for (const page of [ProgressPage(props(f.childId)), WeekPage(props(f.childId))])
+    for (const page of [
+      ProgressPage(props(f.childId)),
+      WeekPage(props(f.childId)),
+      MonthPage(props(f.childId)),
+    ])
       await expect(renderPage(page)).rejects.toMatchObject({
         digest: expect.stringContaining("404"),
       });
-    expect(await renderToAccount()).not.toContain("/progress");
+    const account = await renderToAccount();
+    expect(account).not.toContain("/progress");
+    expect(account).not.toContain('data-testid="msg-you"');
     const child = await childPage(f.childId);
     expect(child).toContain("What do these labels mean?");
     expect(child).not.toContain("/week");

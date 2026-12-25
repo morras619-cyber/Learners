@@ -25,8 +25,8 @@ import { placesOf } from "@/practice/place-names";
 import type { GeneratedQuestion } from "@/practice/template-kit";
 import { generateQuestion, type TemplateKey } from "@/practice/templates";
 import { explain, placeParts, type Step } from "@/practice/tutor";
-import { YOUNG_LIMIT, YOUNG_TABLES, type Family } from "./families";
-import { samePlaces, type Decimal, type Sum } from "./read";
+import { support, YOUNG_LIMIT, YOUNG_TABLES, type Family } from "./families";
+import { readHomework, samePlaces, type Decimal, type Sum } from "./read";
 
 const dec = (d: Decimal) => (d.places === 0 ? f(d.units) : shortOrFull(d));
 /** As the child wrote it: 3,40 stays 3,40. */
@@ -317,6 +317,35 @@ export function workedExample(
     if (x.kind === "decimal") return text === shortDecimal(x.d.units, x.d.places);
     return text === m.mq.remainder(f(x.q), f(x.r));
   }
+}
+
+/** Only the sum: "What is 3/4 of 20?" and "3/4 of 20 = ?" are both "3/4 of 20". */
+const onlySum = (prompt: string) => prompt.replace(/^\D+|\D+$/g, "");
+const bare = (prompt: string) => onlySum(prompt).replace(/[\s\u00a0\u202f]/g, "");
+
+/**
+ * LE6.17: a fresh sum of the same kind for the child to do alone, made by the same maker as the
+ * example (so the numbers suit the grade) and never one of the `seen` prompts. Null when no such
+ * sum was found; the screen then leaves the offer out.
+ */
+export function freshSum(
+  sum: Sum,
+  family: Family,
+  grade: number,
+  rng: Rng,
+  m: Messages,
+  seen: readonly string[] = [],
+): Sum | null {
+  const known = new Set(seen.map(bare));
+  for (let i = 0; i < 100; i++) {
+    const { prompt } = workedExample(sum, family, grade, rng, m);
+    if (known.has(bare(prompt))) continue;
+    const read = readHomework(onlySum(prompt));
+    if (!read.ok) continue;
+    const s = support(read.sum, grade);
+    if (s.ok && s.family === family) return read.sum;
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------------------------

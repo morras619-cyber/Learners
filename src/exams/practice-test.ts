@@ -20,7 +20,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { learnerOptions, topicFilter } from "@/curriculum/browse";
+import { learnerOptions, namesForParent, topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
@@ -974,7 +974,12 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
 // ─── For the parent ───
 
 /** A child's practice tests, newest first. */
-export async function practiceTestsForParent(db: Db, parentId: string, childId: string) {
+export async function practiceTestsForParent(
+  db: Db,
+  parentId: string,
+  childId: string,
+  language: Language = "en",
+) {
   const child = await getChild(db, parentId, childId);
   const tests = await db.practiceTest.findMany({
     where: { learnerProfileId: child.id },
@@ -991,13 +996,18 @@ export async function practiceTestsForParent(db: Db, parentId: string, childId: 
       minutes: true,
       kind: true,
       plan: true,
-      subject: { select: { name: true } },
+      subject: { select: { code: true, name: true } },
       calendarEvent: { select: { title: true } },
     },
   });
+  const names = await namesForParent(db, [], { language, allowDraftContent: false });
   return {
     child,
-    tests: tests.map(({ plan, ...t }) => ({ ...t, total: readPlan(plan).items.length })),
+    tests: tests.map(({ plan, ...t }) => ({
+      ...t,
+      subject: { name: names.subjects.get(t.subject.code) ?? t.subject.name },
+      total: readPlan(plan).items.length,
+    })),
   };
 }
 
@@ -1010,13 +1020,16 @@ export async function practiceTestReport(
   parentId: string,
   childId: string,
   testId: string,
+  /** The parent's language, not the child's. */
+  opts: { language?: Language; allowDraftContent: boolean } = { allowDraftContent: false },
 ) {
+  const language = opts.language ?? "en";
   const child = await getChild(db, parentId, childId);
   if (!z.uuid().safeParse(testId).success) return null;
   const t = await db.practiceTest.findFirst({
     where: { id: testId, learnerProfileId: child.id },
     include: {
-      subject: { select: { name: true } },
+      subject: { select: { code: true, name: true } },
       calendarEvent: { select: { id: true, title: true, date: true } },
     },
   });
@@ -1024,13 +1037,14 @@ export async function practiceTestReport(
   const plan = readPlan(t.plan);
   const answers = await answersOf(db, t.id);
   const topicIds = [...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds])];
+  const names = await namesForParent(db, topicIds, opts);
   const titles = new Map(
     (
       await db.topic.findMany({
         where: { id: { in: topicIds } },
         select: { id: true, title: true },
       })
-    ).map((x) => [x.id, x.title]),
+    ).map((x) => [x.id, names.topics.get(x.id) ?? x.title]),
   );
   const perTopic = [...new Set(plan.items.map((i) => i.topicId))].map((id) => {
     const mine = answers.filter((a) => a.topicId === id);
@@ -1045,11 +1059,12 @@ export async function practiceTestReport(
       marksChecked: mine.reduce((s, a) => s + (a.marksAwarded === null ? 0 : a.marks), 0),
     };
   });
-  // Mix-ups: the explanation written with the question (English for the parent).
+  // Mix-ups: the explanation written with the question (in the parent's language).
   const mixUps = new Map<string, number>();
   for (const a of answers) {
     if (!a.misconceptionCode) continue;
-    const text = plan.items[a.index].mixUps?.[a.misconceptionCode]?.en ?? a.misconceptionCode;
+    const text =
+      plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? a.misconceptionCode;
     mixUps.set(text, (mixUps.get(text) ?? 0) + 1);
   }
   const minutesTaken = t.completedAt
@@ -1059,7 +1074,7 @@ export async function practiceTestReport(
     child,
     test: {
       id: t.id,
-      subjectName: t.subject.name,
+      subjectName: names.subjects.get(t.subject.code) ?? t.subject.name,
       eventTitle: t.calendarEvent?.title ?? null,
       startedAt: t.startedAt,
       completed: !!t.completedAt,
@@ -1070,7 +1085,7 @@ export async function practiceTestReport(
       waitingCount: t.waitingCount,
       minutes: t.minutes,
       minutesTaken,
-      blueprintTitle: plan.blueprint?.title.en ?? null,
+      blueprintTitle: plan.blueprint?.title[language] ?? null,
       showsDraft: plan.showsDraft,
     },
     perTopic,
@@ -1079,7 +1094,7 @@ export async function practiceTestReport(
         p.answered >= 2 && p.marksChecked > 0 && p.marksAwarded / p.marksChecked < WORK_ON_BELOW,
     ),
     mixUps: [...mixUps.entries()].map(([text, count]) => ({ text, count })),
-    onPaper: plan.onPaper.map((x) => x.en),
+    onPaper: plan.onPaper.map((x) => x[language]),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
     /** Answers to questions the child had met before (own-work.ts): the marks stay as they are. */
     metBefore: (await repeatedInTests(db, child.id, [t.id])).get(t.id)!.size,

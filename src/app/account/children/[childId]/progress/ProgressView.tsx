@@ -26,6 +26,7 @@ import {
 } from "./ProgressParts";
 import { filterWords } from "./filter-words";
 import { ProgressOverview } from "./ProgressOverview";
+import { periodWords } from "../week/period-words";
 import { progressWords } from "./progress-words";
 
 const EVERYTHING: ProgressFilter = { subject: null, period: "all" };
@@ -137,6 +138,11 @@ export function ProgressView({
         {p.subjects.map((s) => (
           <div key={s.code} className="flex flex-col gap-2" data-subject={s.code}>
             <h3 className="text-lg font-bold">{s.name}</h3>
+            {filter.period === "all" && (
+              <p className="text-sm text-zinc-700" data-testid="so-far">
+                {periodWords(p.language).soFar(s.practised.done, s.practised.of, p.child.grade)}
+              </p>
+            )}
             {s.items.length === 0 ? (
               <p className="text-base">{w.noItems}</p>
             ) : (
@@ -175,6 +181,9 @@ export function ProgressView({
 
       <Link href={withLang(`${base}/week`, p.language)} className={linkButton}>
         {w.week.link}
+      </Link>
+      <Link href={withLang(`${base}/month`, p.language)} className={linkButton}>
+        {periodWords(p.language).month.link}
       </Link>
       {(p.journeys.length > 0 || p.lessons.length > 0) && (
         <Link href={withLang(`${base}/learning`, p.language)} className={linkButton}>

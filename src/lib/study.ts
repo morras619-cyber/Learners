@@ -13,6 +13,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { ownProgress, repeatedInTests } from "@/exams/own-work";
 import { heldTopics } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
+import { brainStudyNeed } from "@/practice/child-progress";
 import { topicsWithPracticeQuestions } from "@/practice/session";
 import {
   REPEAT_KINDS,
@@ -120,14 +121,20 @@ export async function setStudyDay(
 // ─── The plan ───
 
 /** `dayKindOf`: holidays are not switched on yet (day-kind.ts); tests pass the verified dates. */
-export type PlanOpts = { allowDraftContent: boolean; now?: Date; dayKindOf?: DayKindOf };
+export type PlanOpts = {
+  allowDraftContent: boolean;
+  now?: Date;
+  dayKindOf?: DayKindOf;
+  /** For the parent's own view only: names in the parent's language (English when not given). */
+  language?: "en" | "af";
+};
 
-/** Worked out for one child, with English names (parent) or the child's language (child). */
+/** Worked out for one child, with names in the parent's language (parent) or the child's language (child). */
 export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forParent: boolean }) {
   const today = todayInSA(opts.now);
   const options = {
     ...learnerOptions(learner, opts.allowDraftContent),
-    ...(opts.forParent ? { language: undefined } : {}),
+    ...(opts.forParent ? { language: opts.language ?? "en" } : {}),
   };
   const availability = await availabilityFor(db, learner.id);
   const events = await db.calendarEvent.findMany({
@@ -155,6 +162,21 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
     learner.id,
     events.flatMap((e) => e.topics.map((t) => t.topicId)),
   );
+  // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
+  // needs, so the plan and My Progress never disagree. Other topics stay as they are.
+  if (getConfig().intelligentHome) {
+    const need = await brainStudyNeed(
+      db,
+      learner,
+      [...new Set(events.flatMap((e) => e.topics.map((t) => t.topicId)))],
+      opts,
+    );
+    for (const [topicId, n] of need)
+      evidence.set(topicId, {
+        evidence: n.evidence,
+        lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
+      });
+  }
   const checks = await checkResults(
     db,
     learner.id,

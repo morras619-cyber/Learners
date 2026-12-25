@@ -553,8 +553,8 @@ test.describe("switch on", () => {
 
     await logIn(page, email);
     await page.getByRole("link", { name: /Lindi/ }).first().click();
-    await page.getByRole("button", { name: "Turn daily missions off" }).click();
-    await expect(page.getByRole("button", { name: "Turn daily missions on" })).toBeVisible();
+    await page.getByRole("button", { name: "Turn suggestions off" }).click();
+    await expect(page.getByRole("button", { name: "Turn suggestions on" })).toBeVisible();
 
     // The child is still signed in on this device.
     await page.goto("/kids/home");
@@ -848,10 +848,22 @@ test.describe("switch on", () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(0);
-    await page.getByTestId("page-language").getByRole("link", { name: "Afrikaans" }).click();
+    // LE8.25: a button, because the choice is kept for all the parent's pages.
+    await page.getByRole("button", { name: "Afrikaans" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Hoe dit gaan" })).toBeVisible();
     await page.getByRole("link", { name: "Sien die week" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Een week" })).toBeVisible();
+    await page.goto("/account");
+    await expect(page.getByRole("heading", { level: 1, name: "U rekening" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "U kinders" })).toBeVisible();
+    await page.goto("/account/calendar");
+    await expect(page.getByRole("heading", { level: 1, name: "Kalender" })).toBeVisible();
+    await page.getByRole("link", { name: "Voeg by vir Lindi" }).click();
+    await expect(page.getByLabel("Wat is dit?")).toBeVisible();
+    // And back to English, on the page the parent is on.
+    await page.goto("/account");
+    await page.getByRole("button", { name: "English" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Your account" })).toBeVisible();
   });
 
   test("My Calendar opens the child's calendar", async ({ page }) => {
@@ -900,8 +912,55 @@ test.describe("Homework Helper (LE6)", () => {
     await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
     await check(page, "homework helper, finished");
     await page.screenshot({ path: "test-results/homework-done.png", fullPage: true });
+    // LE6.17: a new sum, alone; no example until the child has had a try.
+    await page.getByRole("button", { name: "Now try a new one on your own" }).click();
+    await expect(page.getByRole("heading", { name: "On your own" })).toBeVisible();
+    await expect(page.getByTestId("homework-sum")).not.toContainText("345 + 267");
+    await expect(page.getByRole("button", { name: "Show me one like it" })).toHaveCount(0);
+    await page.getByLabel("My answer").fill("1");
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByRole("button", { name: "Show me one like it" })).toBeVisible();
+    const fresh = (await page.getByTestId("homework-sum").innerText()).replace(/[^\d+]/g, "");
+    const [a, b] = fresh.split("+").map(Number);
+    await page.getByLabel("My answer").fill(String(a + b));
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
     await page.getByRole("button", { name: "Another sum" }).click();
     await expect(page.getByLabel("Type one sum from your homework")).toHaveValue("");
+    // LE6.08: a sum it cannot help with leads somewhere.
+    await page.getByLabel("Type one sum from your homework").fill("1/2 ÷ 3");
+    await page.getByRole("button", { name: "Look at my sum" }).click();
+    await page.getByRole("link", { name: "See my Maths topics" }).click();
+    await expect(page).toHaveURL(/\/kids\/subjects\/MATH$/);
+  });
+
+  // LE9.19: an Afrikaans child, and the Afrikaans parent of that child, in one journey.
+  test("an Afrikaans child does homework; the parent reads the month in Afrikaans", async ({
+    page,
+  }) => {
+    const email = await childAtHome(page, "ihomeworkaf", "6", true);
+    await page.goto("/kids/homework");
+    await page.getByLabel("Tik een som uit jou huiswerk").fill("345 + 267");
+    await page.getByRole("button", { name: "Kyk na my som" }).click();
+    await page.getByRole("button", { name: "Ja, help my" }).click();
+    await expect(page.getByText("Een soos joune")).toBeVisible();
+    await page.getByRole("button", { name: "Maak toe", exact: true }).click();
+    await page.getByLabel("My antwoord").fill("612");
+    await page.getByRole("button", { name: "Kyk na my antwoord" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("Jy het dit uitgewerk");
+    await expect(
+      page.getByRole("button", { name: "Probeer nou ’n nuwe een op jou eie" }),
+    ).toBeVisible();
+
+    // The parent: Afrikaans is remembered, and homework is nowhere counted as learning.
+    await page.context().clearCookies();
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/account$/);
+    await page.getByRole("button", { name: "Afrikaans", exact: true }).click();
+    await page.locator('a[href*="/progress"]').filter({ visible: true }).first().click();
+    await page.getByRole("link", { name: "Sien die maand" }).click();
+    await expect(page.getByRole("heading", { name: "Een maand" })).toBeVisible();
+    await expect(page.getByTestId("answers")).toHaveCount(0);
   });
 });
 

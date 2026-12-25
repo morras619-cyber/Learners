@@ -15,8 +15,15 @@ import type { MarkResult, Refusal } from "@/homework/child";
 import type { AnswerKind } from "@/homework/help";
 import { MAX_INPUT } from "@/homework/read";
 import { homeworkMessagesFor, type HomeworkMessages } from "@/i18n/homework";
+import { homeworkNextFor, wayOn } from "@/i18n/homework-next";
 import type { Step } from "@/practice/tutor";
-import { answerAction, exampleAction, practiceTopicAction, readSumAction } from "./actions";
+import {
+  answerAction,
+  exampleAction,
+  freshAction,
+  practiceTopicAction,
+  readSumAction,
+} from "./actions";
 
 /** The signs a phone's number keyboard may not have, for the grades that use them. */
 const signsFor = (grade: number, of: string) => [
@@ -50,8 +57,15 @@ export function HomeworkDesk({
   buddy: TutorBuddy;
 }) {
   const h = homeworkMessagesFor(language);
+  const n = homeworkNextFor(language);
   const [text, setText] = useState("");
   const [sorry, setSorry] = useState<string | null>(null);
+  /** Where the child can go when the app cannot help with this sum. */
+  const [way, setWay] = useState<ReturnType<typeof wayOn>>(null);
+  /** A fresh sum, tried without an example first (LE6.17). Never kept, never counted. */
+  const [alone, setAlone] = useState(false);
+  const [noFresh, setNoFresh] = useState(false);
+  const [seen, setSeen] = useState<string[]>([]);
   /** The sum as the app read it, waiting for the child's yes. */
   const [read, setRead] = useState<{ shown: string; answer: AnswerKind } | null>(null);
   const [helping, setHelping] = useState(false);
@@ -72,16 +86,21 @@ export function HomeworkDesk({
     setTries(0);
     setTopic(null);
     setSorry(null);
+    setWay(null);
+    setAlone(false);
+    setNoFresh(false);
   };
   const refused = (why: Refusal) => {
     again();
     setSorry(refusal(why, h));
+    setWay(wayOn(why, n));
   };
   const sign = (s: string) => {
     const el = box.current;
     const [from, to] = [el?.selectionStart ?? text.length, el?.selectionEnd ?? text.length];
     setText((text.slice(0, from) + s + text.slice(to)).slice(0, MAX_INPUT));
     setSorry(null);
+    setWay(null);
     requestAnimationFrame(() => {
       el?.focus();
       el?.setSelectionRange(from + s.length, from + s.length);
@@ -99,8 +118,23 @@ export function HomeworkDesk({
       const r = await exampleAction(text);
       if (!r.ok) return refused(r.why);
       setHelping(true);
+      setAlone(false);
+      setSeen((s) => [...s, r.prompt].slice(-50));
       setExample({ prompt: r.prompt, steps: r.steps });
-      setTopic(await practiceTopicAction(text));
+      if (!topic) setTopic(await practiceTopicAction(text));
+    });
+  const tryNew = () =>
+    start(async () => {
+      const r = await freshAction({ sum: text, seen: [...seen, read!.shown].slice(-50) });
+      if (!r) return setNoFresh(true);
+      if (!r.ok) return refused(r.why);
+      setText(r.sum);
+      setSeen((s) => [...s, r.shown].slice(-50));
+      setRead({ shown: r.shown, answer: r.answer });
+      setParts(["", "", ""]);
+      setMarked(null);
+      setTries(0);
+      setAlone(true);
     });
 
   const [a, b, c] = parts.map((p) => p.trim());
@@ -162,6 +196,7 @@ export function HomeworkDesk({
             onChange={(e) => {
               setText(e.target.value);
               setSorry(null);
+              setWay(null);
             }}
           />
         </label>
@@ -180,6 +215,14 @@ export function HomeworkDesk({
         >
           {sorry}
         </p>
+        {way && (
+          <div className="flex flex-col gap-2" data-testid="homework-way-on">
+            <p className="text-base font-semibold">{n.wayOn}</p>
+            <Link className={sk.other} href={way.href}>
+              {way.say}
+            </Link>
+          </div>
+        )}
         <button type="submit" className={sk.check} disabled={busy}>
           {h.read}
         </button>
@@ -209,17 +252,20 @@ export function HomeworkDesk({
   return (
     <section aria-labelledby="your-turn" className="flex flex-col gap-4">
       <h2 id="your-turn" className="text-xl font-bold">
-        {h.yourTurn}
+        {alone ? n.alone : h.yourTurn}
       </h2>
       <p className={`${sk.card} text-center text-4xl font-black`} data-testid="homework-sum">
         <FractionText text={read.shown} />
       </p>
       {!finished && (
         <>
-          <p className="text-base font-semibold">{h.exampleWhy}</p>
-          <button type="button" className={sk.other} onClick={show} disabled={busy}>
-            {h.showAnother}
-          </button>
+          <p className="text-base font-semibold">{alone ? n.aloneNote : h.exampleWhy}</p>
+          {/* Alone first; help is there again as soon as the child has had a try. */}
+          {(!alone || tries > 0) && (
+            <button type="button" className={sk.other} onClick={show} disabled={busy}>
+              {alone ? n.showOne : h.showAnother}
+            </button>
+          )}
         </>
       )}
       {!finished && (
@@ -255,6 +301,7 @@ export function HomeworkDesk({
             <p>
               <FractionText text={marked.say} />
             </p>
+            {alone && marked.status === "right" && tries === 0 && <p>{n.didAlone}</p>}
             {marked.status === "wrong" && marked.show && (
               <p className="text-2xl whitespace-pre-line">
                 <FractionText text={marked.show} />
@@ -265,9 +312,14 @@ export function HomeworkDesk({
       </div>
       {finished && (
         <div className={sk.choices}>
+          {marked.status === "right" && !alone && !noFresh && (
+            <button type="button" className={sk.go} onClick={tryNew} disabled={busy}>
+              {n.tryNew}
+            </button>
+          )}
           <button
             type="button"
-            className={sk.go}
+            className={marked.status === "right" && !alone && !noFresh ? sk.other : sk.go}
             onClick={() => {
               again();
               setText("");
@@ -275,9 +327,13 @@ export function HomeworkDesk({
           >
             {h.another}
           </button>
-          {topic && (
+          {topic ? (
             <Link className={sk.other} href={`/kids/topics/${topic.id}`}>
               {h.practise}: {displayTitle(topic.title)}
+            </Link>
+          ) : (
+            <Link className={sk.other} href="/kids/subjects/MATH">
+              {n.topics}
             </Link>
           )}
         </div>

@@ -1,19 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import {
+  InLanguage,
+  ParentLanguageSwitch,
+  ParentText,
+  parentTitle,
+} from "@/components/ParentLanguage";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { parentWords } from "@/i18n/parent";
 import { addDays, familyCalendar, formatDay } from "@/lib/calendar";
 import { EventLine } from "./EventLine";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Calendar - Wraggies" };
-
-const NOTICES: Record<string, string> = {
-  added: "Added to the calendar.",
-  saved: "Changes saved.",
-  deleted: "Event deleted.",
-};
+export const generateMetadata = () => parentTitle((w) => w.calendar.title);
 
 async function Calendar({
   searchParams,
@@ -22,20 +23,24 @@ async function Calendar({
 }) {
   const { notice, weeks } = await searchParams;
   const parent = await requireParent();
+  const language = await parentLanguage();
+  const w = parentWords(language);
+  const t = w.calendar;
   const showWeeks = weeks === "12" ? 12 : 4;
   // Only this parent's own children and their events.
-  const cal = await familyCalendar(getDb(), parent.userId, { days: showWeeks * 7 });
+  const cal = await familyCalendar(getDb(), parent.userId, { days: showWeeks * 7, language });
   const days = [...new Set(cal.items.map((i) => i.day))];
   return (
-    <>
-      {notice && NOTICES[notice] && <Alert kind="info">{NOTICES[notice]}</Alert>}
-      <p className="text-base">
-        Tests, projects, homework, sport and school events, so nobody forgets. Your children see
-        their own on their home screen and can tick homework and projects done.
-      </p>
+    <InLanguage language={language}>
+      <ParentLanguageSwitch
+        language={language}
+        back={`/account/calendar${showWeeks === 12 ? "?weeks=12" : ""}`}
+      />
+      {notice && t.notices[notice] && <Alert kind="info">{t.notices[notice]}</Alert>}
+      <p className="text-base">{t.intro}</p>
 
       {cal.children.length === 0 ? (
-        <p className="text-base text-zinc-700">Add a child first.</p>
+        <p className="text-base text-zinc-700">{t.addChildFirst}</p>
       ) : (
         <div className="flex flex-col gap-2">
           {cal.children.map((c) => (
@@ -44,7 +49,7 @@ async function Calendar({
               href={`/account/calendar/add/${c.id}`}
               className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
             >
-              Add for {c.nickname}
+              {t.addFor(c.nickname)}
             </Link>
           ))}
           {cal.children.map((c) => (
@@ -53,7 +58,7 @@ async function Calendar({
               href={`/account/calendar/plan/${c.id}`}
               className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
             >
-              Study plan for {c.nickname}
+              {t.planFor(c.nickname)}
             </Link>
           ))}
         </div>
@@ -62,12 +67,12 @@ async function Calendar({
       {cal.reminders.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="reminders">
           <h2 id="reminders" className="text-xl font-bold">
-            Reminders
+            {t.reminders}
           </h2>
           <ul className="flex flex-col gap-2">
             {cal.reminders.map((r) => (
               <li key={`${r.id}-${r.day}`}>
-                <EventLine item={r} today={cal.today} />
+                <EventLine item={r} today={cal.today} language={language} />
               </li>
             ))}
           </ul>
@@ -76,21 +81,21 @@ async function Calendar({
 
       <section className="flex flex-col gap-3" aria-labelledby="coming-up">
         <h2 id="coming-up" className="text-xl font-bold">
-          Next {showWeeks} weeks
+          {t.nextWeeks(showWeeks)}
         </h2>
-        {days.length === 0 && <p className="text-base text-zinc-700">Nothing on the calendar.</p>}
+        {days.length === 0 && <p className="text-base text-zinc-700">{t.nothing}</p>}
         {days.map((day) => (
           <div key={day} className="flex flex-col gap-2">
             <h3 className="text-base font-bold">
-              {day === cal.today ? "Today, " : ""}
-              {formatDay(day)}
+              {day === cal.today ? `${w.today}, ` : ""}
+              {formatDay(day, language)}
             </h3>
             <ul className="flex flex-col gap-2">
               {cal.items
                 .filter((i) => i.day === day)
                 .map((i) => (
                   <li key={`${i.id}-${i.child.nickname}`}>
-                    <EventLine item={i} today={cal.today} />
+                    <EventLine item={i} today={cal.today} language={language} />
                   </li>
                 ))}
             </ul>
@@ -98,25 +103,27 @@ async function Calendar({
         ))}
         {showWeeks === 4 ? (
           <Link href="/account/calendar?weeks=12" className="min-h-12 text-blue-700 underline">
-            Show the next 12 weeks
+            {t.show12}
           </Link>
         ) : (
-          <p className="text-sm text-zinc-600">Up to {formatDay(addDays(cal.today, 83))}.</p>
+          <p className="text-sm text-zinc-600">
+            {t.upTo(formatDay(addDays(cal.today, 83), language))}
+          </p>
         )}
-        <p className="text-xs text-zinc-600">Past events are removed 3 months after their date.</p>
+        <p className="text-xs text-zinc-600">{t.removed}</p>
       </section>
-    </>
+    </InLanguage>
   );
 }
 
 export default function CalendarPage({ searchParams }: PageProps<"/account/calendar">) {
   return (
-    <Page title="Calendar">
+    <Page title={<ParentText of={(w) => w.calendar.title} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <Calendar searchParams={searchParams as Promise<{ notice?: string; weeks?: string }>} />
       </Suspense>
       <Link href="/account" className="min-h-12 text-blue-700 underline">
-        Back to your account
+        <ParentText of={(w) => w.backToAccount} />
       </Link>
     </Page>
   );

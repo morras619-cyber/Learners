@@ -81,6 +81,46 @@ const namesIn = (opts: Options) => ({
   where: { language: nameLanguage(opts), status: { in: visibleStatuses(opts.allowDraftContent) } },
 });
 
+/**
+ * LE8.25: the names of topics and subjects in the parent's language, for parent pages that read
+ * them with other data. Empty in English; a name missing here keeps its English. Nothing is
+ * translated: only the names already loaded with the curriculum, and draft names only where
+ * drafts may be shown.
+ */
+export async function namesForParent(
+  db: Db,
+  topicIds: string[],
+  opts: { language?: string; allowDraftContent: boolean },
+) {
+  const topics = new Map<string, string>();
+  const subjects = new Map<string, string>();
+  if (!opts.language || opts.language === "en") return { topics, subjects };
+  const [topicNames, subjectNames] = await Promise.all([
+    db.topic.findMany({
+      where: { id: { in: [...new Set(topicIds)] } },
+      select: {
+        id: true,
+        names: {
+          where: {
+            language: opts.language,
+            status: { in: visibleStatuses(opts.allowDraftContent) },
+          },
+          select: { title: true },
+        },
+      },
+    }),
+    db.subject.findMany({
+      select: {
+        code: true,
+        names: { where: { language: opts.language }, select: { name: true } },
+      },
+    }),
+  ]);
+  for (const t of topicNames) if (t.names[0]) topics.set(t.id, t.names[0].title);
+  for (const s of subjectNames) if (s.names[0]) subjects.set(s.code, s.names[0].name);
+  return { topics, subjects };
+}
+
 /** Subjects that have at least one visible topic for this grade. */
 export async function subjectsForGrade(db: Db, opts: Options) {
   const language = nameLanguage(opts);
