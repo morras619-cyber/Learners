@@ -127,7 +127,8 @@
         "en": "Everyone gets the same number: divide.",
         "af": "Almal kry ewe veel: deel."
       },
-      "beyondLink": "Grade 4 sharing stories with 2-digit totals to 99 and answers to 40, inside 'Division of at least a two-digit number by a one-digit number' (p.3); the question-template file's sample for this objective stops at 9 × 9 = 81."
+      "beyondLink": "Grade 4 sharing stories with 2-digit totals to 99 and answers to 40, inside 'Division of at least a two-digit number by a one-digit number' (p.3); the question-template file's sample for this objective stops at 9 × 9 = 81.",
+      "only": "two-digit-dividend"
     },
     {
       "id": "j-g4d-div-check",
@@ -170,7 +171,8 @@
         "en": "Share the rand equally: divide.",
         "af": "Deel die rand gelykop: deel."
       },
-      "beyondLink": "Grade 4 sharing stories with 2-digit totals to 99 and answers to 40, inside 'Division of at least a two-digit number by a one-digit number' (p.3); the question-template file's sample for this objective stops at 9 × 9 = 81."
+      "beyondLink": "Grade 4 sharing stories with 2-digit totals to 99 and answers to 40, inside 'Division of at least a two-digit number by a one-digit number' (p.3); the question-template file's sample for this objective stops at 9 × 9 = 81.",
+      "only": "two-digit-dividend"
     },
     {
       "id": "j-g4d-measure",
@@ -187,7 +189,8 @@
       "hint": {
         "en": "Equal pieces or equal parts: divide.",
         "af": "Gelyke stukke of gelyke dele: deel."
-      }
+      },
+      "only": "two-digit-dividend"
     },
     {
       "id": "j-g4d-facts",
@@ -292,6 +295,38 @@
     "5 × 8",
     "40 + 8",
     "48 ÷ 8"
+  ],
+  "lessonFacts": [
+    "50 + 6 = 56",
+    "10 + 6 = 16",
+    "16 ÷ 4 = 4",
+    "56 ÷ 4 = 14",
+    "10 + 4 = 14",
+    "20 + 4 = 24",
+    "24 ÷ 3 = 8",
+    "54 ÷ 3 = 18",
+    "10 + 8 = 18",
+    "10 × 4 = 40",
+    "20 × 4 = 80",
+    "92 − 80 = 12",
+    "3 × 4 = 12",
+    "20 + 3 = 23",
+    "92 ÷ 4 = 23",
+    "10 × 6 = 60",
+    "78 − 60 = 18",
+    "3 × 6 = 18",
+    "10 + 3 = 13",
+    "78 ÷ 6 = 13",
+    "4 × 7 = 28",
+    "6 + 6 = 12",
+    "12 + 6 = 18",
+    "18 + 6 = 24",
+    "1 × 6 = 6",
+    "2 × 6 = 12",
+    "4 × 6 = 24",
+    "5 × 8 = 40",
+    "40 + 8 = 48",
+    "48 ÷ 8 = 6"
   ],
   "lessons": [
     {

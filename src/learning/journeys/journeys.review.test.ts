@@ -251,12 +251,37 @@ describe("batch 3 audit (25 December 2026)", () => {
   it("4. Grade 7: no question a lesson answers", () => {
     const { file } = journeyByKey("grade7-input-output-rules");
     expect(isLessonQuestion("If x = 4, what is 3x + 10?", file.lessonQuestions!)).toBe(true);
-    expect(isLessonQuestion("If x = 5, what is 3x + 10?", file.lessonQuestions!)).toBe(false);
+    expect(isLessonQuestion("If x = 4, what is 3x + 11?", file.lessonQuestions!)).toBe(false);
     expect(isLessonQuestion("As x = 4, wat is 3x + 10?", file.lessonQuestions!)).toBe(true);
-    each("j-g7r-formula", (q) => expect(q.prompt).not.toMatch(/x = 4,.* 3x \+ 10\?/));
+    each("j-g7r-formula", (q) => expect(q.prompt).not.toMatch(/3x \+ 10\?|2x \+ 15\?/));
     each("j-g7r-next", (q) => expect(q.prompt).not.toContain("7, 11, 15, 19, □"));
     const said = file.lessons.flatMap((l) => l.screens.map((s) => s.en)).join(" ");
     expect(said).not.toMatch(/× 6 = 30/);
+  });
+  it("re-check: Grade 4 and 5 sharing stories divide 10 or more, with an answer of 2 or more", () => {
+    for (const id of ["j-g4d-story", "j-g4d-story-money", "j-g4d-measure", "j-g5f-share-story"])
+      each(id, (q) => {
+        const [n, d, ans] = nums(q.workedStep);
+        expect(n, q.prompt).toBeGreaterThanOrEqual(10);
+        expect(ans, q.prompt).toBeGreaterThanOrEqual(2);
+        expect([n / d, String(ans)]).toEqual([ans, q.answer]);
+      });
+  });
+  it("re-check: no question on a result the lessons show", () => {
+    each("j-g3b-tens-ones", (q) => expect(q.prompt).not.toMatch(/\b(25|27|28|42|43|78) =/));
+    each("j-g3b-change", (q) => {
+      const [a, b, paid] = nums(q.prompt);
+      expect(a + b, q.prompt).toBeGreaterThan(99);
+      expect(paid).toBe(200);
+    });
+    for (const id of ["j-g5f-of", "j-g5f-words", "j-g5f-check", "j-g5f-story", "j-g5f-story-money"])
+      each(id, (q) => expect(nums(q.workedStep)[2], q.prompt).toBeGreaterThanOrEqual(2));
+    each("j-g7r-times-table", (q) => {
+      const v = q.visual as unknown as { columns: string[][] };
+      expect(v.columns[0]).not.toEqual(["1", "6"]);
+    });
+    for (const id of ["j-g7r-table", "j-g7r-table-far", "j-g7r-times-table"])
+      expect(ask(id, 1, "af").hint).toMatch(/Invoer is die insetwaarde, uitvoer die uitsetwaarde/);
   });
   it("5. Grade 7: both lessons show × then + and + then ×, and patterns going up and down", () => {
     const { file } = journeyByKey("grade7-input-output-rules");

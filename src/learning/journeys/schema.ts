@@ -90,10 +90,12 @@ export const JourneyFormSchema = z
      *     "percent-of": a percentage of an amount through a fraction or 10% (25% = 1/4. 8 ÷ 4 = 2.);
      *   - only "change": percentage questions that increase or decrease an amount, not "x% of y";
      *   - only "non-unit": a fraction of a number that needs more than one part (3/4, never 1/4),
-     *     so dividing by the denominator alone is never right (audit, 25 December 2026);
-     *     "two-digit-dividend": a division fact with a dividend of 10 or more and an answer of 2
-     *     or more; "two-or-more-groups": a times-table fact that never says "1 groups of 7";
-     *     "past-99": at least one number is bigger than 99;
+     *     of a number bigger than the denominator, so dividing by the denominator alone, or copying
+     *     the numerator, is never right (audit, 25 December 2026);
+     *     "two-digit-dividend": a division (a fact or a story) of 10 or more with an answer of 2 or
+     *     more; "two-or-more-groups": a times-table fact that never says "1 groups of 7";
+     *     "past-99": at least one number is bigger than 99; "total-past-99": two prices of more
+     *     than R99 together, for change questions;
      *   - beyondLink: why this kind may go past the question-template file's sample range for
      *     its objective (for teacher review).
      */
@@ -107,6 +109,7 @@ export const JourneyFormSchema = z
         "two-digit-dividend",
         "two-or-more-groups",
         "past-99",
+        "total-past-99",
       ])
       .optional(),
     /**
@@ -179,9 +182,14 @@ export const JourneyFileSchema = z.object({
     .default([]),
   /**
    * Whole questions the lessons answer that are not one calculation, as parts that must all be
-   * in the question ("x = 4" and "3x + 10"; "7, 11, 15, 19"): never asked.
+   * in the question or its worked step ("3x + 10"; "7, 11, 15, 19"): never asked.
    */
   lessonQuestions: z.array(z.array(z.string().min(3)).min(1)).optional(),
+  /**
+   * Every one-step result the lessons show, in words or in a picture ("27 + 15 = 42"): no
+   * question uses it, nor the same fact turned around (15 + 27, 42 − 15, 42 − 27).
+   */
+  lessonFacts: z.array(z.string().regex(/^\d+ [+−×÷] \d+ = \d+$/)).optional(),
   lessons: z.array(JourneyLessonSchema).min(2),
   /** Open questions for the teacher reviewers (never shown to children or parents). */
   teacherReview: z.array(z.string().min(10)).default([]),
