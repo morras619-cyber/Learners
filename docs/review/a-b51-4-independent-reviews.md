@@ -210,3 +210,14 @@ own checks.
   next: a sentence sent parents to the wrong page for test marks; a sitting only opened counted as
   teaching; a journey on an older curriculum version could disappear; "not practised yet" was said
   of a topic with check-up work; and one month could list a lesson but not mention other teaching.
+- **e558321 (last re-check): ACCEPT with the switches off, and ACCEPT with them on for made-up
+  children in the preview.** All six points were closed. Four small points stay open, to be done with
+  the next change to these pages and before real families:
+  - with every skill strong, one ordinary practice briefly lowers the test card from "Nearly there"
+    to "Too early to tell" (two bring "Ready"); it errs on the careful side;
+  - the current week can point to the other page for teaching that is already listed;
+  - that pointer can appear for a guided sitting the other page does not tell about;
+  - the explanation of "Nearly there" speaks of two practice sessions, also for a child who showed it
+    in check-ups.
+  - Before a second curriculum version with the same skill codes is loaded: decide which name an
+    older journey shows.

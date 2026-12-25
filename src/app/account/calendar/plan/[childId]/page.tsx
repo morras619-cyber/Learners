@@ -89,9 +89,7 @@ async function Plan({
                     {t.resting(x.title)}
                   </p>
                 ))}
-              {test.topics.length === 0 && (
-                <p className="text-base text-zinc-700">{t.noTopics}</p>
-              )}
+              {test.topics.length === 0 && <p className="text-base text-zinc-700">{t.noTopics}</p>}
               {days.length <= 1 && test.topics.some((x) => !x.held) && (
                 <p className="text-base text-zinc-700">{t.noDays}</p>
               )}
