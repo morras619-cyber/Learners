@@ -25,6 +25,10 @@ async function familyWith(page: Page, tag: string, grade = 6, afrikaans = false)
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(String(grade));
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  // Grade 7 does two of the four art forms, and the parent must say which.
+  if (grade === 7)
+    for (const art of ["Drama", "Music"])
+      await page.getByRole("checkbox", { name: art, exact: true }).check();
   await page.locator("label", { hasText: "Elephant" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");
