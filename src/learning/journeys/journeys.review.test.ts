@@ -138,10 +138,46 @@ describe("batch 2 (22 December 2026): review lessons applied up front", () => {
       "grade5-multiply-3-by-2-digit",
       "grade6-add-subtract-6-digit",
       "grade7-percentages",
+      "grade3-add-subtract-to-400",
+      "grade4-divide-2-by-1-digit",
+      "grade5-fractions-of-numbers",
+      "grade7-input-output-rules",
     ]) {
       const j = journeyByKey(key);
       const target = j.file.skills.find((s) => s.kind === "target")!.code;
       expect(j.pack.earlierSkill(target), key).not.toBeNull();
+    }
+  });
+});
+
+describe("batch 3 (25 December 2026): review lessons applied up front", () => {
+  const numbers = (t: string) => (joined(t).match(/\d+/g) ?? []).map(Number);
+  it("Grade 7 table questions never use the lessons' own rules (+ 10 and + 15)", () => {
+    for (const id of ["j-g7r-table", "j-g7r-table-far"])
+      for (let seed = 1; seed <= 300; seed++) {
+        const [, , add] = /(\d+) × □ \+ (\d+)/.exec(ask(id, seed).workedStep)!;
+        expect(Number(add)).toBeGreaterThanOrEqual(1);
+        expect(Number(add)).toBeLessThanOrEqual(9);
+      }
+  });
+  it("Grade 4 and 5 sharing leaves nothing over, by a one-digit number", () => {
+    for (const id of ["j-g4d-div", "j-g4d-div-check", "j-g4d-story", "j-g5f-div", "j-g5f-story"])
+      for (let seed = 1; seed <= 300; seed++) {
+        const q = ask(id, seed);
+        const [n, d] = numbers(q.prompt);
+        expect(d, q.prompt).toBeLessThanOrEqual(9);
+        expect(n / d, q.prompt).toBe(Number(q.answer));
+      }
+  });
+  it("Grade 3 adding shows its parts, and taking away shows the check by adding back", () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const add = ask("j-g3b-add", seed);
+      const [a, b] = numbers(add.prompt);
+      expect(a + b).toBe(Number(add.answer));
+      expect(add.workedStep, add.prompt).toMatch(/ \+ /);
+      const sub = ask("j-g3b-sub", seed);
+      const [x, y] = numbers(sub.prompt);
+      expect(joined(sub.workedStep)).toContain(`Check: ${x - y} + ${y} = ${x}.`);
     }
   });
 });

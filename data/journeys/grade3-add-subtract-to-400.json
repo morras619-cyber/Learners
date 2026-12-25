@@ -1,0 +1,779 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade3-add-subtract-to-400",
+    "label": "Grade 3 adding and taking away to 400, skill gaps only (DRAFT, for teacher review)",
+    "grades": [3],
+    "poolVersion": "j3b-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G3-T2-08",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 3",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_3.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
+  },
+  "note": "DRAFT, for founder and teacher review (batch 3, data-driven journey, 25 December 2026). One skill gap from Grade 3 Term 2 'Calculations (context-free)' (2023/24 ATP Grade 3, Term 2, p.5: 'Addition and subtraction to 400 (+, -, =, □)'), with Grade 3 Term 1 addition and subtraction to 99 (p.2) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A breaks numbers into hundreds, tens and ones; lesson B jumps to round numbers and, for taking away, counts up the gap. The page names 'building up and breaking down', 'number lines' and 'rounding off in tens' as strategies. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Every number a child sees is 400 or less. Division (p.5) was tried first and left out: its answers are so small that a made-up guesser sometimes looked as if the lesson had worked. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "skills": [
+    {
+      "code": "ADD3-TO400",
+      "kind": "target",
+      "gradeLabel": "Grade 3",
+      "name": "Adding and taking away to 400",
+      "description": "Adds and takes away numbers to 400 (156 + 78, 345 − 128), also when the ones or tens make a new ten or hundred, and solves short stories about them.",
+      "childName": "Add and take away to 400",
+      "childNameAf": "Tel op en trek af tot 400",
+      "objectiveCodes": ["G3-T2-08-05", "G3-T2-07-04", "G3-T2-07-02"],
+      "earlier": ["ADD3-TO99"],
+      "learnAfter": [],
+      "workOnNext": "Adding and taking away to 400: break the numbers up. 156 + 78: 100, then 50 + 70 = 120, then 6 + 8 = 14, together 234.",
+      "tryTogether": "Use play money: make R156 and R78 with R100 notes, R10 notes and R1 coins. Put them together. Swap ten R1 coins for a R10 note. How much is it?",
+      "source": {
+        "page": 5,
+        "quote": "Addition and subtraction to 400 (+, -, =, □)"
+      },
+      "range": {
+        "max": 400,
+        "basis": "ATP Grade 3 Term 2 p.5: 'Addition and subtraction to 400 (+, -, =, □)': no number is bigger than 400."
+      },
+      "transfer": [
+        {
+          "form": "j-g3b-change",
+          "note": "Two prices and the change from the money paid: the ATP's 'Solve money problems involving totals & change' (p.5), two steps in a new setting that the journey's teaching and checks never use."
+        }
+      ]
+    },
+    {
+      "code": "ADD3-TO99",
+      "kind": "earlier",
+      "gradeLabel": "Grade 3 (adding and taking away, Term 1)",
+      "name": "Adding and taking away to 99",
+      "description": "Adds and takes away 2-digit numbers (27 + 15, 43 − 15) by making a new ten or opening a ten.",
+      "childName": "Add and take away to 99",
+      "childNameAf": "Tel op en trek af tot 99",
+      "objectiveCodes": ["G3-T1-08-06", "G3-T1-07-01", "G3-T1-06-03"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Adding and taking away to 99: for 27 + 15, add the tens and the ones. Ten of the 12 ones make a new ten: 4 tens and 2 ones, 42.",
+      "tryTogether": "Make bundles of ten from straws or matches. Build 27 and add 15. Can you make a new bundle? Then take 15 away again.",
+      "source": {
+        "page": 2,
+        "quote": "Addition and subtraction to 99 (+, -, =, □)"
+      },
+      "range": {
+        "max": 99,
+        "basis": "ATP Grade 3 Term 1 p.2: 'Addition and subtraction to 99 (+, -, =, □)'."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g3b-add",
+      "skill": "ADD3-TO400",
+      "category": "procedural",
+      "objectiveCode": "G3-T2-08-05",
+      "template": "add",
+      "params": {
+        "min": 20,
+        "max": 200
+      },
+      "hint": {
+        "en": "Add hundreds, then tens, then ones.",
+        "af": "Tel honderde op, dan tiene, dan ene."
+      },
+      "picture": "none"
+    },
+    {
+      "id": "j-g3b-sub",
+      "skill": "ADD3-TO400",
+      "category": "procedural",
+      "objectiveCode": "G3-T2-08-05",
+      "template": "subtract",
+      "params": {
+        "min": 20,
+        "max": 400
+      },
+      "hint": {
+        "en": "Take away one part at a time.",
+        "af": "Trek een deel op 'n slag af."
+      },
+      "picture": "none",
+      "worked": "inverse"
+    },
+    {
+      "id": "j-g3b-story",
+      "skill": "ADD3-TO400",
+      "category": "application",
+      "objectiveCode": "G3-T2-07-04",
+      "template": "word-problem",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 400
+      },
+      "hint": {
+        "en": "Do you put together or take away?",
+        "af": "Sit jy dit bymekaar of neem jy weg?"
+      }
+    },
+    {
+      "id": "j-g3b-box",
+      "skill": "ADD3-TO400",
+      "category": "conceptual",
+      "objectiveCode": "G3-T2-08-05",
+      "use": "recheck",
+      "template": "missing-number",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 400
+      },
+      "hint": {
+        "en": "Is the box the whole, or a part?",
+        "af": "Is die blokkie die hele getal, of 'n deel?"
+      },
+      "worked": "inverse"
+    },
+    {
+      "id": "j-g3b-story-money",
+      "skill": "ADD3-TO400",
+      "category": "application",
+      "objectiveCode": "G3-T2-07-04",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 400,
+        "money": true
+      },
+      "hint": {
+        "en": "Is there more money now, or less?",
+        "af": "Is daar nou meer geld, of minder?"
+      }
+    },
+    {
+      "id": "j-g3b-change",
+      "skill": "ADD3-TO400",
+      "category": "application",
+      "objectiveCode": "G3-T2-07-02",
+      "use": "recheck",
+      "template": "money",
+      "params": {
+        "max": 200,
+        "change": true
+      },
+      "hint": {
+        "en": "First add the prices. Then find the change.",
+        "af": "Tel eers die pryse op. Kry dan die kleingeld."
+      }
+    },
+    {
+      "id": "j-g3b-to99",
+      "skill": "ADD3-TO99",
+      "category": "procedural",
+      "objectiveCode": "G3-T1-08-06",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 99,
+        "ops": ["+", "−"]
+      },
+      "hint": {
+        "en": "Tens first, then ones.",
+        "af": "Eers die tiene, dan die ene."
+      },
+      "worked": "inverse"
+    },
+    {
+      "id": "j-g3b-box99",
+      "skill": "ADD3-TO99",
+      "category": "conceptual",
+      "objectiveCode": "G3-T1-08-06",
+      "use": "recheck",
+      "template": "missing-number",
+      "params": {
+        "ops": ["+"],
+        "max": 99
+      },
+      "hint": {
+        "en": "How many more make the total?",
+        "af": "Hoeveel meer maak die totaal?"
+      }
+    },
+    {
+      "id": "j-g3b-story99",
+      "skill": "ADD3-TO99",
+      "category": "application",
+      "objectiveCode": "G3-T1-07-01",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 99
+      },
+      "hint": {
+        "en": "Do you put together or take away?",
+        "af": "Sit jy dit bymekaar of neem jy weg?"
+      }
+    },
+    {
+      "id": "j-g3b-tens-ones",
+      "skill": "ADD3-TO99",
+      "category": "conceptual",
+      "objectiveCode": "G3-T1-06-03",
+      "use": "recheck",
+      "template": "expand-number",
+      "params": {
+        "min": 10,
+        "max": 99
+      },
+      "hint": {
+        "en": "How many tens? How many ones?",
+        "af": "Hoeveel tiene? Hoeveel ene?"
+      }
+    }
+  ],
+  "lessonExamples": [
+    "50 + 70",
+    "6 + 8",
+    "100 + 120 + 14",
+    "156 + 78",
+    "345 − 100",
+    "245 − 20",
+    "225 − 8",
+    "345 − 128",
+    "150 + 35",
+    "148 + 37",
+    "178 + 2",
+    "180 + 20",
+    "200 + 100",
+    "2 + 20 + 100",
+    "300 − 178",
+    "27 + 15",
+    "43 − 15",
+    "47 + 25",
+    "62 − 25"
+  ],
+  "lessons": [
+    {
+      "skill": "ADD3-TO400",
+      "explanation": 1,
+      "representation": "a place-value chart with the parts of each number",
+      "strategy": "break numbers into hundreds, tens and ones; add the same parts, or take away one part at a time",
+      "screens": [
+        {
+          "en": "156 + 78. Break up both numbers.",
+          "af": "156 + 78. Breek albei getalle op.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [156, 78]
+          }
+        },
+        {
+          "en": "156 = 100 + 50 + 6. That is three parts.",
+          "af": "156 = 100 + 50 + 6. Dit is drie dele.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [100, 50, 6]
+          }
+        },
+        {
+          "en": "78 = 70 + 8. That is two parts.",
+          "af": "78 = 70 + 8. Dit is twee dele.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [70, 8]
+          }
+        },
+        {
+          "en": "Add the tens: 50 + 70 = 120.",
+          "af": "Tel die tiene op: 50 + 70 = 120.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [120]
+          }
+        },
+        {
+          "en": "Add the ones: 6 + 8 = 14.",
+          "af": "Tel die ene op: 6 + 8 = 14.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [14]
+          }
+        },
+        {
+          "en": "Put together: 100 + 120 + 14 = 234.",
+          "af": "Sit saam: 100 + 120 + 14 = 234.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [100, 120, 14]
+          }
+        },
+        {
+          "en": "So 156 + 78 = 234. No part got lost.",
+          "af": "Dus 156 + 78 = 234. Geen deel het weggeraak nie.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [234]
+          }
+        },
+        {
+          "en": "Now 345 − 128. Break up only 128.",
+          "af": "Nou 345 − 128. Breek net 128 op.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [345, 128]
+          }
+        },
+        {
+          "en": "128 = 100 + 20 + 8. Take away each part.",
+          "af": "128 = 100 + 20 + 8. Trek elke deel af.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [100, 20, 8]
+          }
+        },
+        {
+          "en": "345 − 100 = 245. Then 245 − 20 = 225.",
+          "af": "345 − 100 = 245. Dan 245 − 20 = 225.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [245, 225]
+          }
+        },
+        {
+          "en": "Last part: 225 − 8 = 217.",
+          "af": "Laaste deel: 225 − 8 = 217.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [217]
+          }
+        },
+        {
+          "en": "So 345 − 128 = 217. All of 128 is gone.",
+          "af": "Dus 345 − 128 = 217. Die hele 128 is weg.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [217]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD3-TO400",
+      "explanation": 2,
+      "representation": "a table of jumps from one number to the next",
+      "strategy": "jump to a round number first; for taking away, count up the gap between the numbers",
+      "screens": [
+        {
+          "en": "Another way. 148 is close to 150.",
+          "af": "Nog 'n manier. 148 is naby 150.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["148 + 2", "150"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["148 + 2", "150"]]
+          }
+        },
+        {
+          "en": "148 + 37: first jump 2 to 150.",
+          "af": "148 + 37: spring eers 2 tot by 150.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["148 + 2", "150"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["148 + 2", "150"]]
+          }
+        },
+        {
+          "en": "37 is 2 and 35. So 35 is left.",
+          "af": "37 is 2 en 35. Dus bly 35 oor.",
+          "picture": {
+            "kind": "table",
+            "top": "Parts",
+            "bottom": "Total",
+            "columns": [["2 + 35", "37"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Dele",
+            "bottom": "Totaal",
+            "columns": [["2 + 35", "37"]]
+          }
+        },
+        {
+          "en": "Then 150 + 35 = 185. Round numbers are easier.",
+          "af": "Dan 150 + 35 = 185. Ronde getalle is makliker.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["150 + 35", "185"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["150 + 35", "185"]]
+          }
+        },
+        {
+          "en": "So 148 + 37 = 185.",
+          "af": "Dus 148 + 37 = 185.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["148 + 37", "185"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["148 + 37", "185"]]
+          }
+        },
+        {
+          "en": "Now 300 − 178. How big is the gap?",
+          "af": "Nou 300 − 178. Hoe groot is die gaping?",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["300 − 178", null]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["300 − 178", null]]
+          }
+        },
+        {
+          "en": "Count up. 178 + 2 = 180. 180 + 20 = 200.",
+          "af": "Tel aan. 178 + 2 = 180. 180 + 20 = 200.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [
+              ["178 + 2", "180"],
+              ["180 + 20", "200"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [
+              ["178 + 2", "180"],
+              ["180 + 20", "200"]
+            ]
+          }
+        },
+        {
+          "en": "One more jump: 200 + 100 = 300.",
+          "af": "Nog een sprong: 200 + 100 = 300.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["200 + 100", "300"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["200 + 100", "300"]]
+          }
+        },
+        {
+          "en": "Add the jumps: 2 + 20 + 100 = 122.",
+          "af": "Tel die spronge op: 2 + 20 + 100 = 122.",
+          "picture": {
+            "kind": "table",
+            "top": "Jumps",
+            "bottom": "Total",
+            "columns": [
+              ["2", "2"],
+              ["+", "+"],
+              ["20", "20"],
+              ["+", "+"],
+              ["100", "100"],
+              ["=", "="],
+              ["", "122"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Spronge",
+            "bottom": "Totaal",
+            "columns": [
+              ["2", "2"],
+              ["+", "+"],
+              ["20", "20"],
+              ["+", "+"],
+              ["100", "100"],
+              ["=", "="],
+              ["", "122"]
+            ]
+          }
+        },
+        {
+          "en": "So 300 − 178 = 122. That is the gap.",
+          "af": "Dus 300 − 178 = 122. Dit is die gaping.",
+          "picture": {
+            "kind": "table",
+            "top": "Jump",
+            "bottom": "We reach",
+            "columns": [["300 − 178", "122"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Sprong",
+            "bottom": "Ons kom by",
+            "columns": [["300 − 178", "122"]]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD3-TO99",
+      "explanation": 1,
+      "representation": "bundles of ten sticks and loose sticks",
+      "strategy": "make a new ten from ten ones, or open a ten when there are too few ones",
+      "screens": [
+        {
+          "en": "27 + 15. Here are 27 sticks.",
+          "af": "27 + 15. Hier is 27 stokkies.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 7
+          }
+        },
+        {
+          "en": "That is 2 tens and 7 ones.",
+          "af": "Dit is 2 tiene en 7 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 7
+          }
+        },
+        {
+          "en": "Add 15: now 3 tens and 12 ones.",
+          "af": "Sit 15 by: nou 3 tiene en 12 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 3,
+            "ones": 12
+          }
+        },
+        {
+          "en": "Ten loose ones make one new ten.",
+          "af": "Tien los ene maak een nuwe tien.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 3,
+            "ones": 12
+          }
+        },
+        {
+          "en": "Now 4 tens and 2 ones. So 27 + 15 = 42.",
+          "af": "Nou 4 tiene en 2 ene. Dus 27 + 15 = 42.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 2
+          }
+        },
+        {
+          "en": "Now 43 − 15. Here are 43 sticks.",
+          "af": "Nou 43 − 15. Hier is 43 stokkies.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 3
+          }
+        },
+        {
+          "en": "We must take five ones. There are 3 ones.",
+          "af": "Ons moet vyf ene wegneem. Daar is 3 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 3
+          }
+        },
+        {
+          "en": "Open one ten: 3 tens and 13 ones.",
+          "af": "Maak een tien oop: 3 tiene en 13 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 3,
+            "ones": 13
+          }
+        },
+        {
+          "en": "Take away 15: 2 tens and 8 ones stay.",
+          "af": "Neem 15 weg: 2 tiene en 8 ene bly.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 8
+          }
+        },
+        {
+          "en": "So 43 − 15 = 28.",
+          "af": "Dus 43 − 15 = 28.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 8
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD3-TO99",
+      "explanation": 2,
+      "representation": "jumps of ten and small jumps on a number line",
+      "strategy": "keep the first number whole and jump the second number: tens first, then to a round ten, then the rest",
+      "screens": [
+        {
+          "en": "Another way: jump on a number line.",
+          "af": "Nog 'n manier: spring op 'n getallelyn.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [47, 57, 67],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "47 + 25. Start on 47.",
+          "af": "47 + 25. Begin by 47.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [47, null, null],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "25 is 20 and 5. Jump 10 twice.",
+          "af": "25 is 20 en 5. Spring 10, twee maal.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [47, 57, 67],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Jump 3 to get to 70.",
+          "af": "Spring 3 tot by 70.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [67, 70],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "5 is 3 and 2. Jump 2 more.",
+          "af": "5 is 3 en 2. Spring nog 2.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [70, 72],
+            "step": 2,
+            "forwards": true
+          }
+        },
+        {
+          "en": "We are on 72. So 47 + 25 = 72.",
+          "af": "Ons is by 72. Dus 47 + 25 = 72.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [70, 72],
+            "step": 2,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now 62 − 25. Start on 62.",
+          "af": "Nou 62 − 25. Begin by 62.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [62, null, null],
+            "step": 10,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Jump back 10 twice. We are on 42.",
+          "af": "Spring 10 terug, twee maal. Ons is by 42.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [62, 52, 42],
+            "step": 10,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Jump back 2 to get to 40.",
+          "af": "Spring 2 terug tot by 40.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [42, 40],
+            "step": 2,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Jump back 3 more. We are on 37.",
+          "af": "Spring nog 3 terug. Ons is by 37.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 37],
+            "step": 3,
+            "forwards": false
+          }
+        },
+        {
+          "en": "So 62 − 25 = 37.",
+          "af": "Dus 62 − 25 = 37.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 37],
+            "step": 3,
+            "forwards": false
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A breaks numbers into hundreds, tens and ones; lesson B jumps to a round number and counts up the gap when taking away. Both are strategies the ATP page names. Are these the two a Grade 3 teacher would choose?",
+    "Lesson B shows the jumps in a table, because the app's lesson number line stops at 100. Is a table concrete enough for Grade 3, or should this wait for a number line to 400?",
+    "Lesson A shows parts in a place-value chart, not hundreds bundles: the lesson stick picture stops at 5 tens. The earlier skill's lesson does use sticks. Enough 'concrete first' for this step?",
+    "Lesson A has 12 short screens (one sum to add, one to take away). Better as two lessons?",
+    "The questions are drawn at random (adding: two numbers of 20 to 200), so some are easy and some cross a ten and a hundred. Should every question cross a ten?",
+    "The transfer question (two prices, then change) has two steps. Fair after this journey?",
+    "Division to 50 (p.5) is a big Grade 3 need, but nearly all its answers are 1 to 12, and a guesser then sometimes gets 3 of 4 right. Which kind of question should show division understanding in Grade 3 (a tapped picture of equal groups, for example)?",
+    "First-language reviewer to confirm all Afrikaans ('gaping', 'ronde getal', 'spring ... terug', 'neem weg')."
+  ]
+}

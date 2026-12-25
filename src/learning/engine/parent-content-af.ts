@@ -41,6 +41,14 @@ export const SKILL_NAMES_AF: Readonly<Record<string, string>> = {
   "OPS7-ORDER": "Berekeninge met al vier bewerkings in die regte volgorde",
   "PCT7-CHANGE": "Persentasies van bedrae en persentasietoename of -afname",
   "FRA7-OF": "Breuke van heelgetalle",
+  "ADD3-TO400": "Optelling en aftrekking tot 400",
+  "ADD3-TO99": "Optelling en aftrekking tot 99",
+  "DIV4-2BY1": "Deling van 'n 2-syfergetal deur 'n 1-syfergetal",
+  "DIV4-FACTS": "Deelfeite uit die maaltafels",
+  "FRA5-OFNUM": "Breuke van heelgetalle",
+  "DIV5-SHARE": "Deling om een gelyke deel te kry",
+  "FUN7-RULE": "Reëls vir invoer- en uitvoerwaardes",
+  "PAT7-STEP": "Getalpatrone met 'n konstante verskil en eenstapreëls",
 };
 
 /** A parent's Afrikaans name for a skill; else the child's Afrikaans name from the database. */
