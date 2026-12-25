@@ -2,6 +2,7 @@ import { WRAGGIES } from "./brandTheme";
 // Development-only visual QA. No account, network, persistence or grading.
 import React, { useState } from "react";
 import PizzaShopPreview from "./PizzaShopPreview";
+import ParentAreaPreview from "./ParentAreaPreview";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -191,6 +192,7 @@ function DiarySample({ fixture, onClose }) {
 export default function DiaryPreviewLauncher({ onClose }) {
   const [connected, setConnected] = useState(false);
   const [pizza, setPizza] = useState(false);
+  const [parentArea, setParentArea] = useState(false);
   const [selected, setSelected] = useState(null);
   const [poetrySubject, setPoetrySubject] = useState("featured");
   const [informationSubject, setInformationSubject] = useState("enghl");
@@ -198,6 +200,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [storyGrade, setStoryGrade] = useState("1");
   const [dramaSubject, setDramaSubject] = useState("enghl");
   if (pizza) return <PizzaShopPreview onClose={() => setPizza(false)} />;
+  if (parentArea) return <ParentAreaPreview onClose={() => setParentArea(false)} />;
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
   if (selected?.dramaEntry) return <DramaSample key={selected.dramaEntry.passageId} entry={selected.dramaEntry} onClose={() => setSelected(null)} />;
   if (selected?.storyEntry) return <StorySample key={selected.storyEntry.passageId} entry={selected.storyEntry} onClose={() => setSelected(null)} />;
@@ -212,6 +215,9 @@ export default function DiaryPreviewLauncher({ onClose }) {
         <Text style={s.title}>Pizza Shop · V2 playtest</Text>
         <Text style={s.body}>Original offline game. Sample play only; no learner results or rewards are recorded by Wraggies.</Text>
         <Action label="Play Pizza Shop / Speel Pizzawinkel" onPress={() => setPizza(true)} />
+        <Text style={s.title}>Parent area · sample family</Text>
+        <Text style={s.body}>What a parent will read. Made-up children only; there is no parent sign-in on the phone yet.</Text>
+        <Action label="Open the parent area / Maak die ouergedeelte oop" onPress={() => setParentArea(true)} />
         <Text style={s.body}>Diary and poetry device check — no login required. Real curriculum samples, no account data or saved results.</Text>
         {[...fixtures].sort((a, b) => rank(a) - rank(b)).map((f) => {
           const e = entries.find((entry) => entry.source === f.source && entry.key === f.key);
