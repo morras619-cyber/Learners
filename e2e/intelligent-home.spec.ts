@@ -18,6 +18,10 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  // Grade 7 parents choose two Creative Arts forms; the form refuses fewer.
+  if (grade === "7")
+    for (const name of ["Drama", "Visual Arts"])
+      await page.getByRole("checkbox", { name, exact: true }).check();
   await page.locator("label", { hasText: "Elephant" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");
@@ -374,7 +378,12 @@ test.describe("switch on", () => {
           .catch(() => undefined);
       else if (await box.count()) {
         await box.fill("12");
-        await page.getByRole("button", { name: "Check" }).filter({ visible: true }).click();
+        // The same as above: the box can go while the last answer is still being marked.
+        await page
+          .getByRole("button", { name: "Check" })
+          .filter({ visible: true })
+          .click({ timeout: 2_000 })
+          .catch(() => undefined);
       } else if (await show.count()) await show.click();
       else if (await fresh.count()) await fresh.first().click();
       await page.waitForTimeout(250);
