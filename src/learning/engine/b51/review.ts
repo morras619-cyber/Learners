@@ -135,5 +135,6 @@ export function changeForParent(
 export const B51_NOT_YET_NOTES = {
   thin: "not enough evidence to decide yet; not yet confirmed",
   lessonLeft: "an approved explanation is still to be given; not yet confirmed",
+  earlierFirst: "an earlier idea is taught and checked first; not yet confirmed",
   afterRevision: "not remembered after revision; not enough evidence to decide yet",
 } as const;

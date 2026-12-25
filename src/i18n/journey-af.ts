@@ -9,6 +9,7 @@ export const journeyAf: JourneyMessages = {
   start: "Kom ons leer dit",
   resume: "Gaan aan",
   ready: "Vandag se leerwerk",
+  earlierFirst: "Eers iets wat hiermee help.",
   waitTomorrow: "Klaar vir vandag. Kom môre terug.",
   waitOn: (date: string) => `Volgende keer: ${date}`,
   memoryOn: (date: string) => `Op ${date} kyk ons wat jy onthou.`,

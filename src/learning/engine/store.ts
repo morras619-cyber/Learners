@@ -51,7 +51,13 @@ const Answer = z.object({
 });
 /** One stored event: an engine event, plus (for answers) the id of the app's answer record. */
 export const StoredEvent = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("visit"), day: z.number().int().min(0).max(100_000) }),
+  z.object({
+    type: z.literal("visit"),
+    day: z.number().int().min(0).max(100_000),
+    // "v4.3-b51" only (FD-0067 3a): the earlier gap's state that day (b51/earlier-first.ts).
+    // Written by the server only.
+    earlier: z.enum(["open", "reassess", "reassessed", "unavailable"]).optional(),
+  }),
   z.object({ type: z.literal("session") }),
   z.object({ type: z.literal("ask"), answer: Answer, attemptId: z.uuid().optional() }),
   z.object({ type: z.literal("help-again"), correct: z.boolean() }),

@@ -238,6 +238,8 @@ export async function tutorNextStep(
         !c.stopped &&
         // B2, B3 (B51_SLICE1): only this skill right alone lifts the stop below.
         !c.practiceStopped &&
+        // FD-0067 3a: an earlier idea first (B51_SLICE1): its planned step is offered instead.
+        c.pause !== "earlier-first" &&
         !practice.doneToday &&
         !practice.noneRight.has(c.skillId),
     )

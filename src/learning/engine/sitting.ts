@@ -64,6 +64,7 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { earlierOnVisit } from "./b51/earlier-first";
 import { practiceStopped } from "./b51/practice-stop";
 import { servesTeaching } from "./b51/purpose";
 import { ownWork, teachingShownIn } from "./own-work";
@@ -248,7 +249,7 @@ export type JourneyCard = {
   finished: FinishedWord | null;
   /** v4.5, for "wait" only, when set: the daily question limit was reached, or a rest after a
    * lesson before practice. Absent otherwise. */
-  pause?: "daily-limit" | "rest";
+  pause?: "daily-limit" | "rest" | "earlier-first";
   /** "v4.3-b51" (G7), for "wait" only: the child stopped here today. No more practice on this
    * skill is offered or recommended today. Absent otherwise. */
   stopped?: true;
@@ -443,7 +444,8 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
     on: dateOfDay(row.startedOn, v.on),
     memoryCheck: v.why === "memory-check",
     /** v4.5: why the child waits, when it is the daily limit or a rest after a lesson. */
-    pause: v.why === "daily-limit" || v.why === "rest" ? v.why : undefined,
+    pause:
+      v.why === "daily-limit" || v.why === "rest" || v.why === "earlier-first" ? v.why : undefined,
     row,
   };
 }
@@ -455,7 +457,10 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
  * and checks out of the hours just after a lesson ("rest": BRAIN_RULES.afterTeaching).
  */
 async function today(
-  db: Pick<Db, "practiceSession" | "attempt" | "learnerProfile">,
+  db: Pick<
+    Db,
+    "practiceSession" | "attempt" | "learnerProfile" | "diagnosticSkill" | "skillLesson"
+  >,
   learnerId: string,
   row: JourneyRow,
   now: Date,
@@ -482,7 +487,9 @@ async function today(
   }).length;
   if (done >= perDay) return { ok: false as const, on: day + 1, why: "tomorrow" as const };
   const events = engineEventsOf(pos.events);
-  const v = visitToday(row.mixUp, rules, events, opts, day);
+  // FD-0067 3a ("v4.3-b51" only): the earlier gap's state goes into today's visit.
+  const visit = b51Of(rules) ? await earlierOnVisit(db, learnerId, row.skillId, now) : {};
+  const v = { ...visitToday(row.mixUp, rules, events, opts, day, visit), visit };
   if (!v.ok || !sameDayOf(rules)) return v;
   // v4.5: never past the child's daily limit (a new sitting may ask up to sittingMax).
   if (!(await sittingFitsToday(db, learnerId, now)))
@@ -647,6 +654,7 @@ export async function startSitting(
       const visits: StoredEvent[] = Array.from({ length: v.visits }, () => ({
         type: "visit" as const,
         day,
+        ...v.visit,
       }));
       const after = await appendEventsIn(tx, learner.id, row.id, row.eventCount, visits, now, {
         requireAttemptIds: true,

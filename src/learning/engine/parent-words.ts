@@ -13,6 +13,8 @@
 import type { LearningDecisionKind } from "@/generated/prisma/client";
 import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
 import { b51NotYetWords } from "./b51/parent-update-words";
+import { B51_NOT_YET_NOTES } from "./b51/review";
+import type { EngineRequest } from "./types";
 import { PARENT_WORDS_AF } from "./parent-words-af";
 
 export type ParentDecision = {
@@ -51,6 +53,8 @@ export type ParentJourneyInput = {
   decisions: ParentDecision[];
   answers: { day: number; correct: boolean; helped: boolean; purpose?: string }[];
   observations: { seenOn: Date }[];
+  /** A-B51-3: what a "v4.3-b51" journey asks for next. */
+  b51?: { next: EngineRequest | null };
   /** v4.5: the rules version and what was observed when the journey started. */
   rulesVersion?: string;
   observed?: {
@@ -524,7 +528,17 @@ export function journeyForParent(
   // Founder, 11 December 2026 (option 2): when the questions or rules change, an unfinished
   // journey is closed and the child starts afresh. It reached no conclusion, so none is claimed.
   const closed = j.closedReason === "questions_changed";
-  switch (closed ? "closed" : j.phase) {
+  // FD-0067 3a ("v4.3-b51"): this skill waits until the earlier idea is taught and checked.
+  const waits =
+    !closed && j.b51?.next?.type === "visit" && j.b51.next.reason === "earlier-first"
+      ? b51NotYetWords(B51_NOT_YET_NOTES.earlierFirst, language)
+      : null;
+  switch (closed ? "closed" : waits ? "earlier-first" : j.phase) {
+    case "earlier-first":
+      label = "Waiting";
+      status = waits!.status(name);
+      next = waits!.next;
+      break;
     case "closed":
       label = "Stopped early";
       status = say.closed.status(name);

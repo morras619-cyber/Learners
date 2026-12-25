@@ -34,7 +34,9 @@ export function JourneyCardItem({
     card.state === "wait" && card.pause
       ? card.pause === "daily-limit"
         ? j.dailyLimit
-        : j.restFirst
+        : card.pause === "earlier-first"
+          ? j.earlierFirst
+          : j.restFirst
       : card.state === "wait" && card.on
         ? card.memoryCheck
           ? j.memoryOn(formatStoredDay(card.on, language))

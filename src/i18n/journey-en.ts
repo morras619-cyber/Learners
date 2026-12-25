@@ -8,6 +8,7 @@ export const journeyEn = {
   start: "Let's learn this",
   resume: "Carry on",
   ready: "Today's learning",
+  earlierFirst: "First, something that helps with this one.",
   waitTomorrow: "Done for today. Come back tomorrow.",
   waitOn: (date: string) => `Next time: ${date}`,
   memoryOn: (date: string) => `On ${date}, let's see what you remember.`,
