@@ -38,7 +38,7 @@ import {
   startQuick,
 } from "@/practice/activities";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
-import { restingTopics } from "@/learning/planner/practice-rests";
+import { challengeRests } from "@/learning/planner/practice-rests";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
@@ -165,8 +165,8 @@ export function mobileStart(kind: Kind) {
     const db = getDb();
     // #67 gap 13: with the intelligent homepage switch, a challenge never asks about a topic the
     // Brain rests today (the same rests as practice tests, planner decision 1, #38).
-    const awake = async (on: Parameters<typeof restingTopics>[2]) =>
-      intelligentHome ? { ...opts, resting: await restingTopics(db, learner, on, opts) } : opts;
+    const awake = async (on: Parameters<typeof challengeRests>[2]) =>
+      intelligentHome ? { ...opts, ...(await challengeRests(db, learner, on, opts)) } : opts;
     let sessionId: string | null = null;
     let match: Parameters<typeof untouchedStart>[3];
     let begin: () => Promise<string | null>;

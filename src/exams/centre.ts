@@ -8,6 +8,7 @@
  */
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
+import { heldObjectives } from "@/learning/planner/held-objectives";
 import { heldTopics, testPracticeHeld } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
 import { TOPIC_KINDS, childCalendar, addDays, todayInSA } from "@/lib/calendar";
@@ -63,7 +64,7 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
       subjectCode: e.subject?.code ?? null,
       canTest:
         !e.topics.some((t) => resting.has(t.id)) &&
-        (await canPracticeTest(db, learner, e.id, opts.allowDraftContent)),
+        (await canPracticeTest(db, learner, e.id, opts.allowDraftContent, opts.now)),
     });
   return {
     today,
@@ -84,7 +85,13 @@ export async function examTopics(db: Db, learner: Learner, subjectCode: string, 
   );
   if (!data) return null;
   const ids = data.terms.flatMap((t) => t.topics.map((x) => x.id));
-  const askable = await topicsWithPracticeQuestions(db, learner, ids, opts.allowDraftContent);
+  const askable = await topicsWithPracticeQuestions(
+    db,
+    learner,
+    ids,
+    opts.allowDraftContent,
+    await heldObjectives(db, learner, ids, opts.now),
+  );
   const resting = await held(db, learner, [...askable], opts);
   return {
     subject: data.subject,

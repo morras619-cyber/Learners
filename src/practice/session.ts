@@ -245,15 +245,17 @@ export async function topicsWithPracticeQuestions(
   learner: Learner,
   topicIds: string[],
   allowDraft: boolean,
+  /** Objectives left out (a practice test never asks these today). */
+  without: ReadonlySet<string> = new Set(),
 ) {
   const ids = topicIds.filter((id) => z.uuid().safeParse(id).success);
   if (ids.length === 0) return new Set<string>();
   const rows = await db.question.findMany({
     where: practiceQuestionWhere(learner, ids, allowDraft),
-    select: { objective: { select: { topicId: true } } },
+    select: { objectiveId: true, objective: { select: { topicId: true } } },
     distinct: ["objectiveId"],
   });
-  return new Set(rows.map((r) => r.objective.topicId));
+  return new Set(rows.filter((r) => !without.has(r.objectiveId)).map((r) => r.objective.topicId));
 }
 
 /** Start a session; returns its id, or null if there is nothing to practise. */

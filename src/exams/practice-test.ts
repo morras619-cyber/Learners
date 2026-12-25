@@ -26,6 +26,7 @@ import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { dateToDay, daysBetween, todayInSA } from "@/lib/calendar";
+import { heldObjectives } from "@/learning/planner/held-objectives";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { shuffle, type Rng } from "@/practice/numbers";
@@ -392,8 +393,20 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
         topics.map((t) => t.id),
         opts.allowDraftContent,
       );
+  // Question 363: nothing on a skill that waits for an earlier idea, or was stopped for today. The
+  // short "Where are we?" check stays as approved (Stage 47).
+  const held = isCheck
+    ? new Set<string>()
+    : await heldObjectives(
+        db,
+        learner,
+        topics.map((t) => t.id),
+        opts.now,
+      );
   // Practice-only questions ("not examinable" in the plan) never go into a test.
-  const questions = [...tapQuestions, ...written].filter((q) => inTests(q.content));
+  const questions = [...tapQuestions, ...written].filter(
+    (q) => inTests(q.content) && !held.has(q.objectiveId),
+  );
   if (questions.length === 0) return null;
 
   const byTopic = new Map<string, typeof questions>();
@@ -1173,19 +1186,17 @@ export async function canPracticeTest(
   learner: Learner,
   eventId: string,
   allowDraftContent: boolean,
+  now?: Date,
 ) {
   const event = await db.calendarEvent.findFirst({
     where: { id: eventId, learnerProfileId: learner.id, kind: { in: ["test", "exam"] } },
     select: { topics: { select: { topicId: true } } },
   });
   if (!event || event.topics.length === 0) return false;
-  const qs = await questionsForTopics(
-    db,
-    learner,
-    event.topics.map((t) => t.topicId),
-    allowDraftContent,
-  );
-  return qs.length > 0;
+  const topicIds = event.topics.map((t) => t.topicId);
+  const held = await heldObjectives(db, learner, topicIds, now);
+  const qs = await questionsForTopics(db, learner, topicIds, allowDraftContent);
+  return qs.some((q) => !held.has(q.objectiveId));
 }
 
 /** A right or wrong answer to one question, as the child would send it (demo data and tests). */

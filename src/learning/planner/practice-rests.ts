@@ -8,18 +8,24 @@ import { z } from "zod";
 import { learnerOptions, topicFilter } from "@/curriculum/browse";
 import type { Db } from "@/db/client";
 import { tutorStepInTopic } from "../tutor";
+import { heldObjectives } from "./held-objectives";
 import { heldTopics } from "./test-holds";
 
 type Learner = Parameters<typeof tutorStepInTopic>[1] & Parameters<typeof learnerOptions>[0];
 
-/** The resting topics among one subject's topics, or for one topic, that this child may see. */
-export async function restingTopics(
+/**
+ * What a challenge leaves out on these topics today, for the website and the phone alike: the
+ * resting topics, and the objectives held while an earlier idea is taught or a skill is stopped
+ * (held-objectives.ts, question 363).
+ */
+export async function challengeRests(
   db: Db,
   learner: Learner,
   on: { subjectCode: string } | { topicId: string },
   opts: { allowDraftContent: boolean; now?: Date },
-): Promise<ReadonlySet<string>> {
-  if ("topicId" in on && !z.uuid().safeParse(on.topicId).success) return new Set();
+): Promise<{ resting: ReadonlySet<string>; heldObjectives: ReadonlySet<string> }> {
+  if ("topicId" in on && !z.uuid().safeParse(on.topicId).success)
+    return { resting: new Set(), heldObjectives: new Set() };
   const topics = await db.topic.findMany({
     where: {
       AND: [
@@ -30,8 +36,11 @@ export async function restingTopics(
     },
     select: { id: true },
   });
-  return heldTopics(
-    topics.map((t) => t.id),
-    (topicId, pausedOut) => tutorStepInTopic(db, learner, topicId, { ...opts, pausedOut }),
-  );
+  const ids = topics.map((t) => t.id);
+  return {
+    resting: await heldTopics(ids, (topicId, pausedOut) =>
+      tutorStepInTopic(db, learner, topicId, { ...opts, pausedOut }),
+    ),
+    heldObjectives: await heldObjectives(db, learner, ids, opts.now),
+  };
 }

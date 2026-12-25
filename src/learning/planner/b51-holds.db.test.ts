@@ -16,11 +16,14 @@ import {
   makeFamily,
   skillRow,
 } from "@/learning/engine/__fixtures__/journeys";
-import { journeyCards, startSkillSitting } from "@/learning/engine/sitting";
+import { journeyCards, startSkillSitting, stopJourneySitting } from "@/learning/engine/sitting";
 import { createEvent } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { todaysSession } from "@/lib/study";
+import { startMastery, startMemory, startQuick } from "@/practice/activities";
+import { heldObjectives } from "./held-objectives";
+import { challengeRests } from "./practice-rests";
 import { eventPracticeHeld } from "./test-holds";
 
 const db = testDb();
@@ -189,13 +192,110 @@ describe("a request made by the improved Brain holds the topic for tests and stu
     });
   }, 600_000);
 
-  it("an earlier idea is taught first: no request, so no hold, and no test counts as teaching", async () => {
+  it("question 363: an earlier idea is taught first, so tests and challenges leave out only that skill", async () => {
     const k = await kid("earlier@example.test", 0);
     const end = await drive(k, wrong, async (day) => {
       const cards = await journeyCards(db, k.sit, k.topicId, at(day));
       return cards.some((c) => c.skillId === k.skillId && c.pause === "earlier-first");
     });
     expect(await decisions(k)).not.toContain("parent_suggested");
-    expect(await doors(k, at(end))).toMatchObject({ recordedTestHeld: false });
+    await onlyTheSkillIsLeftOut(k, at(end));
+  }, 600_000);
+
+  it("question 363: a skill the child stopped today is left out today, and is back tomorrow", async () => {
+    const k = await kid("stopped@example.test");
+    const s = await startSkillSitting(db, k.sit, k.skillId, at(0));
+    if (!s.ok) throw new Error("no sitting");
+    expect((await stopJourneySitting(db, k.childId, s.sessionId, at(0))).ok).toBe(true);
+    await onlyTheSkillIsLeftOut(k, at(0));
+    expect((await heldObjectives(db, k.sit, [k.topicId], at(1))).size).toBe(0);
+  }, 600_000);
+
+  it("with either switch off, or for another child, nothing is left out", async () => {
+    const k = await kid("off@example.test");
+    const s = await startSkillSitting(db, k.sit, k.skillId, at(0));
+    if (!s.ok) throw new Error("no sitting");
+    await stopJourneySitting(db, k.childId, s.sessionId, at(0));
+    const other = await kid("off-other@example.test");
+    expect((await heldObjectives(db, k.sit, [k.topicId], at(0))).size).toBe(1);
+    expect((await heldObjectives(db, other.sit, [k.topicId], at(0))).size).toBe(0);
+    for (const name of ["INTELLIGENT_HOME", "B51_SLICE1"]) {
+      vi.stubEnv(name, "false");
+      resetConfigForTests();
+      expect((await heldObjectives(db, k.sit, [k.topicId], at(0))).size, name).toBe(0);
+      vi.stubEnv(name, "true");
+    }
   }, 600_000);
 });
+
+/** The topic stays open; a test on it asks its other skills and never this one. */
+async function onlyTheSkillIsLeftOut(k: Kid, now: Date) {
+  const mine = (
+    await db.diagnosticSkillObjective.findMany({
+      where: { skillId: k.skillId },
+      select: { objectiveId: true },
+    })
+  ).map((r) => r.objectiveId);
+  expect(mine.length).toBeGreaterThan(0);
+  expect([...(await heldObjectives(db, k.sit, [k.topicId], now))].sort()).toEqual(mine.sort());
+  const seen = await doors(k, now);
+  expect(seen).toMatchObject({
+    recordedTestHeld: false,
+    listed: true,
+    start: { ok: true },
+    otherStart: { ok: true },
+  });
+  // Ten tests, so that chance does not hide it: without the hold this skill would be asked.
+  const learner = await getChild(db, k.parentId, k.childId);
+  const asked = new Set<string>();
+  for (let n = 0; n < 10; n++) {
+    const t = await startChosen(
+      db,
+      learner,
+      { subjectCode: "MATH", topicIds: [k.topicId] },
+      opts(now),
+    );
+    if (!t.ok) throw new Error("no test");
+    const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: t.testId } });
+    for (const i of (plan as { items: { objectiveId: string }[] }).items) asked.add(i.objectiveId);
+  }
+  expect(asked.size).toBeGreaterThan(1);
+  for (const id of mine) expect(asked).not.toContain(id);
+
+  // Challenges (question 373): practised long ago, this skill would come first in a memory round.
+  const all = await db.objective.findMany({
+    where: { topicId: { in: [k.topicId, k.other] }, questions: { some: {} } },
+    select: { id: true },
+  });
+  for (const o of all)
+    await db.mastery.upsert({
+      where: { learnerProfileId_objectiveId: { learnerProfileId: k.childId, objectiveId: o.id } },
+      update: { attemptsCount: 10, lastPractisedAt: new Date(now.getTime() - 20 * DAY) },
+      create: {
+        learnerProfileId: k.childId,
+        objectiveId: o.id,
+        attemptsCount: 10,
+        correctCount: 9,
+        sessionsCount: 2,
+        lastPractisedAt: new Date(now.getTime() - 20 * DAY),
+      },
+    });
+  const rests = await challengeRests(db, learner, { subjectCode: "MATH" }, opts(now));
+  for (const start of [
+    () => startQuick(db, learner, "MATH", { ...opts(now), ...rests }),
+    () => startMemory(db, learner, { subjectCode: "MATH" }, { ...opts(now), ...rests }),
+  ]) {
+    const id = await start();
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id: id! } });
+    const ids = (s.plan as { items: { objectiveId: string }[] }).items.map((i) => i.objectiveId);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const o of mine) expect(ids).not.toContain(o);
+  }
+  // A mastery challenge speaks about the whole topic, so it waits today.
+  expect(
+    await startMastery(db, learner, k.topicId, {
+      ...opts(now),
+      ...(await challengeRests(db, learner, { topicId: k.topicId }, opts(now))),
+    }),
+  ).toBeNull();
+}

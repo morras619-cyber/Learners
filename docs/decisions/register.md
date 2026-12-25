@@ -1198,3 +1198,34 @@ they are next relied on.
 - Open question 346: the parent's learning page must work in English and Afrikaans before release.
 - Open question 348 (what teaching suits forgetting) goes to a teacher. Open question 353 (what a
   parent sees after withdrawing consent) goes to legal and privacy review.
+
+### FD-0087 · Open question 363: practice tests while an earlier idea is taught, or after a stop
+
+- Date: 25 December 2026 · Category: assessment · Status: Approved (product direction);
+  implemented behind `INTELLIGENT_HOME` and `B51_SLICE1`; not accepted until independently verified.
+- Source: issue #70, comment 8066309449, written up by ChatGPT from the repository owner's account,
+  which quotes the founder: "Yes I agree with these recommendations." Not yet repeated by the
+  founder in the development chat; listed for confirmation in the morning report.
+- Decision: a practice test leaves out the objectives that depend on an earlier idea still being
+  taught, and a skill stopped for today; other topics and unrelated learning stay open. No
+  subject-wide lock and no invented number.
+- How: `src/learning/planner/held-objectives.ts` reads the Brain's own cards; the topic stays open
+  and only that skill's objectives are left out. The approved short "Where are we?" check (open
+  question 331a) is unchanged. A practice test begun before the stop can still be finished.
+
+### FD-0088 · Open question 373: the same limits for quick, memory and mastery challenges
+
+- Date: 25 December 2026 · Category: assessment · Status: Approved (product direction);
+  implemented on the website and the phone behind the same switches; not accepted until
+  independently verified. Source: the same comment.
+- Decision: the challenges follow the same Brain decisions as practice tests, on both. Ordinary
+  practice that the child picks stays open: no wider rest is added without its own decision.
+- How: `challengeRests` (`src/learning/planner/practice-rests.ts`), used by both. A mastery challenge
+  speaks about a whole topic, so it waits while any skill of that topic is held.
+
+### FD-0089 · Open question 372: the four groups on the parent's progress page
+
+- Date: 25 December 2026 · Category: parent wording · Status: Approved in English; the Afrikaans
+  still needs a first-language review. Source: the same comment.
+- Decision: "Can do alone", "Getting there", "Needs more teaching", "We don't know yet". A child who
+  has not been assessed is never called struggling, and no group implies mastery without evidence.
