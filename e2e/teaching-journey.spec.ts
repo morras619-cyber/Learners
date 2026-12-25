@@ -166,5 +166,18 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
   await journey.screenshot({ path: test.info().outputPath("parent-journey-box.png") });
   await testView.screenshot({ path: test.info().outputPath("parent-engine-test-view.png") });
   await page.screenshot({ path: test.info().outputPath("parent-journey.png"), fullPage: true });
+  await expect(page).toHaveTitle("What Wraggies knows - Wraggies");
   await check(page, "parent learning page with a journey");
+
+  // OQ346: the same page in Afrikaans, chosen by the parent on the page itself.
+  await page.getByRole("link", { name: "Afrikaans" }).click();
+  await expect(page).toHaveURL(/\/learning\?lang=af$/);
+  await expect(page.getByRole("heading", { name: "Wat Wraggies weet" })).toBeVisible();
+  await expect(journey.getByTestId("journey-nothing-to-do")).toHaveText(
+    "U hoef nou niks te doen nie.",
+  );
+  await expect(journey.getByText(/Op 1 dag hieraan gewerk sedert/)).toBeVisible();
+  await expect(page).toHaveTitle("Wat Wraggies weet - Wraggies");
+  await page.screenshot({ path: test.info().outputPath("parent-journey-af.png"), fullPage: true });
+  await check(page, "parent learning page in Afrikaans");
 });

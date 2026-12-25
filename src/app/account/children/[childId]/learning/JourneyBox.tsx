@@ -1,11 +1,13 @@
 /**
  * I4: a teaching journey on the parent's "What Wraggies knows" page. The words come from
- * src/learning/engine/parent-words.ts (draft wording, for the founder's approval).
+ * src/learning/engine/parent-words.ts (draft wording, for the founder's approval). In Afrikaans
+ * (OQ346) the box itself is already Afrikaans (parent-box-af.ts); `language` chooses the headings.
  */
 import type { ParentJourneyBox } from "@/learning/engine/parent-boxes";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import type { ParentUpdate } from "@/learning/engine/b51/parent-update";
-import type { ParentJourneyView } from "@/learning/engine/parent-words";
+import type { ParentJourneyView, ParentLanguage } from "@/learning/engine/parent-words";
+import { pageWords } from "./page-words";
 
 const LABEL_STYLE: Record<ParentJourneyView["label"], string> = {
   Learning: "bg-sky-100 text-sky-950",
@@ -68,12 +70,12 @@ export function JourneyBox({
   update,
   b51,
   closedAtRequest,
-}: JourneyBoxProps) {
+  language = "en",
+}: JourneyBoxProps & { language?: ParentLanguage }) {
+  const w = pageWords(language).journey;
   return (
     <div className="rounded-lg border-2 border-sky-600 p-3" data-testid="journey">
-      <h4 className="font-bold">
-        {episode > 1 ? `Teaching again (time ${episode})` : "Teaching"}: {mixUpText}
-      </h4>
+      <h4 className="font-bold">{w.heading(episode, mixUpText)}</h4>
       {headsUp && (
         <div className="mt-2 rounded-lg bg-sky-50 p-3" data-testid="journey-heads-up">
           <p className="font-bold">{headsUp.title}</p>
@@ -88,7 +90,7 @@ export function JourneyBox({
           className={`rounded-full px-3 py-1 font-semibold ${LABEL_STYLE[view.label]}`}
           data-testid="journey-label"
         >
-          {view.label}
+          {w.label[view.label]}
         </span>
       </p>
       <p className="mt-2" data-testid="journey-status">
@@ -106,7 +108,7 @@ export function JourneyBox({
         </ul>
       )}
       <p className="mt-1">
-        <strong>Next:</strong> {view.next}
+        <strong>{w.next}</strong> {view.next}
       </p>
       <p className="mt-1 text-sm text-zinc-700">{view.practice}</p>
       {update ? (
@@ -114,24 +116,22 @@ export function JourneyBox({
         <UpdateSection u={update} />
       ) : view.parentAsked ? (
         <div className="mt-2 rounded-lg bg-amber-50 p-3" data-testid="journey-parent-asked">
-          <p className="font-bold">Please help with this</p>
+          <p className="font-bold">{w.askedTitle}</p>
           <p>{view.parentAsked}</p>
           <p className="mt-1">
-            <strong>Try together:</strong> {doTogether}
+            <strong>{w.tryTogether}</strong> {doTogether}
           </p>
-          <p className="mt-1 text-sm">If it keeps being hard, a chat with the teacher can help.</p>
+          <p className="mt-1 text-sm">{w.askedTeacher}</p>
         </div>
       ) : !showsNothingToDo({ b51, closedAtRequest, update, view }) ? null : (
         // OQ327: never on a "v4.3-b51" journey (no review outcome there justifies it).
         <p className="mt-2 text-sm" data-testid="journey-nothing-to-do">
-          Nothing for you to do now.
+          {w.nothingToDo}
         </p>
       )}
       {view.timeline.length > 0 && (
         <details className="mt-2">
-          <summary className="min-h-12 cursor-pointer py-3 font-semibold">
-            What has happened so far
-          </summary>
+          <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.timeline}</summary>
           <ol className="flex list-decimal flex-col gap-1 pl-6" data-testid="journey-timeline">
             {view.timeline.map((t, i) => (
               <li key={i}>
