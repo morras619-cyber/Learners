@@ -175,6 +175,36 @@ type JPlan = {
   stoppedAt?: string;
 };
 
+/**
+ * Saves a sitting's plan inside the answer's transaction (review N-F2b). The plan was read
+ * before the transaction, so a stop (G7) may have landed meanwhile: the child's `stopped` and
+ * `stoppedAt` on the row now are kept, and the write happens only if the row's plan is still
+ * the one just read (one fresh read and retry), so a stop is never lost. Nothing else changes:
+ * the plan written is exactly the one given whenever no stop landed (every other version).
+ */
+async function writePlan(
+  tx: Pick<Db, "practiceSession">,
+  sessionId: string,
+  plan: JPlan,
+  data: { completedAt?: Date } = {},
+) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const cur = await tx.practiceSession.findUnique({
+      where: { id: sessionId },
+      select: { plan: true },
+    });
+    if (!cur) break;
+    const was = readPlan(cur.plan);
+    const keep = was.stopped ? { stopped: was.stopped, stoppedAt: was.stoppedAt } : {};
+    const { count } = await tx.practiceSession.updateMany({
+      where: { id: sessionId, plan: { equals: cur.plan as Prisma.InputJsonValue } },
+      data: { ...data, plan: asJson({ ...plan, ...keep }) },
+    });
+    if (count === 1) return;
+  }
+  throw new JourneyChangedError();
+}
+
 /** G7: the sitting was stopped by the child on the South African day of `now`. */
 const stoppedToday = (plan: JPlan, now: Date) =>
   !!plan.stopped && !!plan.stoppedAt && todayInSA(new Date(plan.stoppedAt)) === todayInSA(now);
@@ -814,7 +844,7 @@ async function advance(
     // "help-again" is opened by the answer that led to it (submitJourneyAnswer).
     throw new SittingError("Help was asked for without a wrong answer.");
   }
-  await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
+  await writePlan(tx, sessionId, plan);
   return { finished: false };
 }
 
@@ -1029,10 +1059,7 @@ export async function parentHeadsUps(
 async function completeSitting(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan, now: Date) {
   plan.support = undefined;
   plan.example = undefined;
-  await tx.practiceSession.update({
-    where: { id: sessionId },
-    data: { completedAt: now, plan: asJson(plan) },
-  });
+  await writePlan(tx, sessionId, plan, { completedAt: now });
   const xp = await awardXp(
     tx,
     ctx.learnerId,
@@ -1078,7 +1105,7 @@ async function nextExtra(
     ...(chosen.repeat && { repeat: true }),
     q: dxOf(chosen),
   });
-  await tx.practiceSession.update({ where: { id: sessionId }, data: { plan: asJson(plan) } });
+  await writePlan(tx, sessionId, plan);
   return { finished: false };
 }
 
@@ -1235,7 +1262,7 @@ async function keepCurrentVisible(
         const was = now && readPlan(now.plan).items[index];
         if (!now || now.completedAt || now._count.attempts !== index || was?.key !== item.key)
           throw new JourneyChangedError();
-        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        await writePlan(tx, s.id, plan);
         return;
       }
       throw new SittingError("No visible question is left for this sitting.");
@@ -1373,13 +1400,13 @@ export async function submitJourneyAnswer(
           const guessOnly =
             q.type === "multiple_choice" && q.choices.length - plan.pending.ruledOut.length <= 1;
           if (!guessOnly) {
-            await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+            await writePlan(tx, s.id, plan);
             return { finished: false, helpExplained: false };
           }
           const twin = twinFor(ctx, plan, item);
           if (twin) {
             plan.pending = { ...plan.pending, step: "twin", ruledOut: [], given: null, twin };
-            await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+            await writePlan(tx, s.id, plan);
             return { finished: false, helpExplained: false };
           }
           plan.pending = undefined;
@@ -1422,7 +1449,7 @@ export async function submitJourneyAnswer(
             return { ...(await advance(tx, ctx, s.id, plan, done, now)), helpExplained: true };
           }
         }
-        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        await writePlan(tx, s.id, plan);
         return { finished: false, helpExplained: false };
       }
       const ctx = await contextFor(tx, learner, row, content, s.id, now);
@@ -1572,7 +1599,7 @@ export async function submitJourneyHelp(
         },
       });
       if (next) {
-        await tx.practiceSession.update({ where: { id: s.id }, data: { plan: asJson(plan) } });
+        await writePlan(tx, s.id, plan);
         return;
       }
       // Extra practice: the engine never hears about it.

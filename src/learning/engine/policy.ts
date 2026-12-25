@@ -859,7 +859,7 @@ export function* journey(
           recent.filter((c) => c.a.correct).length / recent.length <= R.progress.flatShare;
         if ((cannotWithHints || flat) && B) {
           // A-B51-3 (D2): day 12 is a review, not a deadline. (c): the request, as v4.3 words
-          // it. (a) or (b): teaching goes on, with no further day-12 review this episode.
+          // it. (a) or (b): teaching goes on, with no further day-12 review in this window.
           day12Reviewed = true;
           const r = review(
             "day-12",

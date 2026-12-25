@@ -24,8 +24,14 @@ import { resetConfigForTests } from "@/lib/config";
 import { withdrawAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { tutorNextStep } from "@/learning/tutor";
-import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import {
+  checkupAnswers,
+  makeFamily,
+  planItems,
+  skillRow,
+} from "@/learning/engine/__fixtures__/journeys";
+import {
+  finishJourneyLesson,
   journeyCards,
   sittingView,
   startSitting,
@@ -282,5 +288,52 @@ describe("G7: the stop never overwrites a plan that changed meanwhile (review F2
     const after = await db.practiceSession.findUniqueOrThrow({ where: { id: k.sessionId } });
     expect(after.plan).toEqual(before.plan);
     expect(after.completedAt).toEqual(done);
+  });
+});
+
+describe("G7: an answer racing a stop never wipes the stop (review N-F2b)", () => {
+  it("the stop lands after the answer read the sitting, before it is saved: the sitting stays stopped", async () => {
+    const k = await underWay("race-answer@example.com", "Hal");
+    const at = new Date(NOW.getTime() + 60_000);
+    expect(await finishJourneyLesson(db, k.learner, k.sessionId, 1, at)).toBeTruthy();
+    const q = (await planItems(db, k.sessionId))[0];
+    const stopAt = new Date(NOW.getTime() + 120_000);
+    // The answer reads the sitting first (outside its transaction); the stop commits just as
+    // the answer's transaction opens, so the answer then saves a plan read before the stop.
+    let raced = false;
+    const racing = new Proxy(db, {
+      get(target, prop, receiver) {
+        const v = Reflect.get(target, prop, receiver);
+        if (prop !== "$transaction") return v;
+        return async (...args: unknown[]) => {
+          if (!raced) {
+            raced = true;
+            expect(await stopJourneySitting(db, k.childId, k.sessionId, stopAt)).toEqual({
+              ok: true,
+            });
+          }
+          return (v as (...a: unknown[]) => Promise<unknown>).apply(target, args);
+        };
+      },
+    }) as typeof db;
+    const r = await submitJourneyAnswer(
+      racing,
+      k.learner,
+      { sessionId: k.sessionId, index: 0, answer: q.q.answer },
+      stopAt,
+    );
+    expect(raced).toBe(true);
+    // The answer is recorded as it was given (evidence unchanged) ...
+    expect(r.ok).toBe(true);
+    const s = await db.practiceSession.findUniqueOrThrow({
+      where: { id: k.sessionId },
+      include: { attempts: true },
+    });
+    expect(s.attempts).toHaveLength(1);
+    // ... and the stop is kept: nothing more today.
+    const plan = s.plan as { stopped?: boolean; stoppedAt?: string };
+    expect(plan.stopped).toBe(true);
+    expect(plan.stoppedAt).toBe(stopAt.toISOString());
+    expect((await sittingView(db, k.childId, k.sessionId, stopAt))?.stopped).toBe(true);
   });
 });

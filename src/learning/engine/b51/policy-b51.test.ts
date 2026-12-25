@@ -14,6 +14,7 @@ import type { Trace } from "../policy";
 import { ENGINE_RULES } from "../rules";
 import { drive } from "../replay";
 import type { EngineEvent, EngineRequest } from "../types";
+import { B51_NOT_YET_NOTES } from "./review";
 import { ENGINE_RULES_V43_B51 } from "./rules";
 
 const V43 = { ...ENGINE_RULES, entryQuestions: 0 };
@@ -212,6 +213,81 @@ function parentBox(trace: Trace, rulesVersion: string) {
 }
 
 describe("day 12 in each teaching window (review F5)", () => {
+  it("(b) at the first day 12, verified, forgets, flat again: the re-teach window has its own day-12 review (fails without the reset)", () => {
+    // The independent re-review's made-up child (T-F5): wrong and one kind of question until
+    // day 18 (so the first day-12 review is (b) and teaching goes on); right from day 19 with
+    // two visits a day (verified inside the window); every later check and every answer after
+    // the first later check wrong. Without the per-window reset, the re-teach window had no
+    // day-12 review and the request came only at its end (parent-suggested on day 50).
+    const goodFrom = 19;
+    const oneKindUntil = 18;
+    const perDay = 2;
+    let laterChecks = 0;
+    let n = 0;
+    let day = -1;
+    let visitsToday = 0;
+    const respond = (req: EngineRequest): EngineEvent => {
+      if (req.type === "visit") {
+        const want = Math.max(day + 1, req.notBefore ?? 0);
+        if (
+          day >= goodFrom &&
+          laterChecks === 0 &&
+          visitsToday < perDay &&
+          (req.notBefore ?? 0) <= day
+        ) {
+          visitsToday++;
+          return { type: "visit", day };
+        }
+        day = want;
+        visitsToday = 1;
+        return { type: "visit", day };
+      }
+      if (req.type === "session") return { type: "session" };
+      if (req.type === "help-again") return { type: "help-again", correct: false };
+      if (req.purpose === "later-check") laterChecks++;
+      const ok = laterChecks === 0 && req.purpose !== "later-check" && req.day >= goodFrom;
+      const category =
+        req.day <= oneKindUntil
+          ? "procedural"
+          : req.kind === "application" || n++ % 2
+            ? "application"
+            : "procedural";
+      return {
+        type: "ask",
+        answer: {
+          correct: ok,
+          notSure: false,
+          misconception: ok ? null : "MIX",
+          form: `f${n % 3}`,
+          category,
+        },
+      };
+    };
+    const y = drive("MIX", { ...B51, entryQuestions: 0 }, respond, 50_000);
+    expect(y.trace.decisions.map((d) => [d.kind, d.day])).toEqual([
+      ["independent-confirmed", 21],
+      ["forgotten", 28],
+      ["retaught", 29],
+      ["parent-suggested", 41],
+    ]);
+    const reviews = y.trace.reviews ?? [];
+    expect(reviews.map((r) => [r.point, r.day, r.outcome])).toEqual([
+      ["day-12", 18, "b"],
+      ["day-12", 41, "c"],
+    ]);
+    const day12 = reviews.filter((r) => r.point === "day-12");
+    expect(day12.length).toBe(2);
+    const retaughtOn = y.trace.decisions.find((d) => d.kind === "retaught")!.day;
+    expect(day12[1].day).toBeGreaterThan(retaughtOn);
+    expect(day12[1].day - retaughtOn).toBeLessThan(ENGINE_RULES.window);
+    expect(day12[1].outcome).toBe("c");
+    expect(y.trace.decisions.at(-1)).toMatchObject({
+      kind: "parent-suggested",
+      day: day12[1].day,
+    });
+  });
+
+  // Note: this one passes without the reset too (no (a)/(b) review in its first window).
   it("verified, forgets, flat again by day 12 of the re-teach window: that window has its own day-12 review", () => {
     let laterChecks = 0;
     let n = 0;
@@ -299,6 +375,32 @@ describe("pinned as it stands, for review (review F7: record only, not a judgeme
 });
 
 describe("parent words for a review's 'not yet confirmed' (review F3)", () => {
+  it("the 'explanation still to give' and 'after revision' notes: their own words, never 'improving' (N-F3b)", () => {
+    const y = drive(
+      "MIX",
+      B51,
+      kid(() => false, true),
+    );
+    const last = y.trace.decisions.at(-1)!;
+    const withNote = (note: string): Trace => ({ ...y.trace, decisions: [{ ...last, note }] });
+    const left = parentBox(withNote(B51_NOT_YET_NOTES.lessonLeft), "v4.3-b51");
+    expect(left.html).not.toMatch(/improv/i);
+    expect(left.view.status).toBe(
+      "We don't know yet whether Neo can do this without help. Another explanation is still to be tried.",
+    );
+    expect(left.view.timeline.at(-1)?.text).toBe(left.view.status);
+    expect(left.view.next).toBe("Another explanation when this comes up again.");
+    const revised = parentBox(withNote(B51_NOT_YET_NOTES.afterRevision), "v4.3-b51");
+    expect(revised.html).not.toMatch(/improv/i);
+    expect(revised.view.status).toBe(
+      "Neo did not yet show this without help at the later check. We don't know yet why.",
+    );
+    expect(revised.view.timeline.at(-1)?.text).toMatch(
+      /^After going over it again, Neo did not yet show this without help at the later check\./,
+    );
+    expect(revised.view.next).toBe("More questions on this later, to find out.");
+  });
+
   it("a rendered outcome-(b) journey never says 'improving'; v4.3's own wording is unchanged", () => {
     const y = drive(
       "MIX",

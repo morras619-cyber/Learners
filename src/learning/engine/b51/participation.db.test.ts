@@ -44,6 +44,8 @@ type Sit = {
   sceneChoice?: boolean;
   right: boolean[];
   purpose: "after-explain" | "practice" | "check";
+  /** The plan's `end` ("closed": D3 closed the sitting unfinished, endOpenSittings). */
+  end?: string;
 };
 
 /** A journey on `rulesVersion` with one completed sitting per day, as listed. */
@@ -78,6 +80,7 @@ async function journeyWith(learnerId: string, rulesVersion: string, sits: Sit[])
         purpose: s.teaching === "lesson" ? "after-explain" : s.purpose,
       })),
       shownKeys: [],
+      ...(s.end && { end: s.end }),
       ...(s.teaching === "scene" && {
         scene: {
           why: "another-way",
@@ -170,6 +173,22 @@ describe("exposure falsely credited: early help (G8, under v4.3-b51 only)", () =
     const h = await journeyEarlyHelp(db, kid, id);
     expect(h!.sinceTaught).toBe(1);
     expect(h!.changeExplanation).toBe(false);
+  });
+
+  it("review F4: a lesson sitting D3 closed part-way ('closed') is not taught; control without the mark", async () => {
+    const closedLast: Sit[] = [
+      ...sits.slice(0, 3),
+      { teaching: "lesson", right: [false, false], purpose: "after-explain", end: "closed" },
+    ];
+    const kid = await makeChild("b51-closed@example.com", "Gil");
+    const h = await journeyEarlyHelp(db, kid, await journeyWith(kid, B51, closedLast));
+    expect(h!.sinceTaught).toBe(4);
+    expect(h!.changeExplanation).toBe(true);
+    const kid2 = await makeChild("b51-notclosed@example.com", "Hana");
+    const open = closedLast.map((x) => ({ ...x, end: undefined }));
+    const h2 = await journeyEarlyHelp(db, kid2, await journeyWith(kid2, B51, open));
+    expect(h2!.sinceTaught).toBe(1);
+    expect(h2!.changeExplanation).toBe(false);
   });
 
   it("v4.3 is unchanged: the same exposure-only scene still counts as taught there", async () => {
