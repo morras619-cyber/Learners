@@ -64,7 +64,9 @@ import type { Position } from "./replay";
 import type { Purpose, Support, EngineOutcome } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
+import { practiceStopped } from "./b51/practice-stop";
 import { servesTeaching } from "./b51/purpose";
+import { ownWork, teachingShownIn } from "./own-work";
 import { b51Of } from "./b51/rules";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
@@ -72,7 +74,6 @@ import { replay } from "./replay";
 import { BRAIN_RULES } from "@/learning/brain";
 import { earlyHelp, type SittingResult } from "@/learning/early-help";
 import { getChild } from "@/lib/learners";
-import { independence } from "@/learning/independence";
 import {
   anotherSceneFor,
   currentFrame,
@@ -251,6 +252,9 @@ export type JourneyCard = {
   /** "v4.3-b51" (G7), for "wait" only: the child stopped here today. No more practice on this
    * skill is offered or recommended today. Absent otherwise. */
   stopped?: true;
+  /** Skills guarded by B51_SLICE1, for "wait" only: the last practice had nothing right, so no
+   * more practice until the child gets this skill right alone (b51/practice-stop.ts). */
+  practiceStopped?: true;
 };
 
 /** What a finished journey may say to a child (F6). Never "mastered" or "struggling". */
@@ -390,6 +394,20 @@ export async function journeyCards(
       const outcome = historyOf(b.finished[0])?.outcome;
       if (outcome) cards.push({ ...base, state: "finished", finished: finishedWord(outcome) });
     }
+  }
+  // The stop after a practice with nothing right (B2, B3), on every route that offers or starts
+  // practice: the cards, the tutor (which reads the cards) and startExtraPractice below.
+  const waiting = cards.filter((c) => c.state === "wait");
+  if (waiting.length && getConfig().b51Slice1) {
+    // Loaded here: guard.ts reads history.ts, which reads this file.
+    const { guarded } = await import("./b51/guard");
+    const held = await practiceStopped(
+      db,
+      learner.id,
+      waiting.filter((c) => guarded(c.skillCode)).map((c) => c.skillId),
+      now,
+    );
+    for (const c of waiting) if (held.has(c.skillId)) c.practiceStopped = true;
   }
   return cards;
 }
@@ -951,27 +969,11 @@ const resultsOf = (
     // Teaching SHOWN in the sitting (exposure included): v4.3's rule, and always the evidence
     // rule's "afterTeaching", so an answer after exposure-only teaching is never the child's
     // own (independence.ts, unchanged; never loosened under v4.3-b51).
-    const teachingShown =
-      !!r.plan.scene?.done || r.plan.items.some((i) => i.purpose === "after-explain");
+    const teachingShown = teachingShownIn(r.plan);
     const taught =
       journey && participationOnlyOf(journey) ? taughtWithParticipation(r, journey) : teachingShown;
-    // The one rule (src/learning/independence.ts), as brain.ts applies it: guided practice is
-    // a supported activity ("teaching, never proof", types.ts); a hint offered or opened, a
-    // worked example in the sitting, teaching earlier in the same sitting, or a question asked
-    // before (repeat) also makes a first try supported. Help tries are not attempts here.
-    const own = r.attempts.filter((a) => {
-      const item = r.plan.items[a.questionIndex];
-      const shown = (a.shown ?? {}) as { exampleShown?: boolean };
-      return independence({
-        attempt: "first",
-        hintBefore: a.hintShown || !!item?.hintBefore,
-        exampleBefore: !!shown.exampleShown || !!item?.exampleShown || !!r.plan.example,
-        supportedActivity:
-          !item || item.purpose === "practice" || item.purpose === "extra-practice",
-        familiar: !!item?.repeat,
-        afterTeaching: teachingShown,
-      }).independent;
-    });
+    // The child's own, unaided first tries (own-work.ts: the one independence rule).
+    const own = r.attempts.filter((a) => ownWork(r.plan, a));
     return {
       day: todayInSA(r.at),
       answered: r.attempts.length,
@@ -1170,6 +1172,8 @@ export async function startExtraPractice(
   if (card.pause) return { ok: false, reason: "not_available" };
   // G7: the child stopped on this skill today: no more practice on it today (no pressure).
   if (card.stopped) return { ok: false, reason: "not_available" };
+  // The last practice here had nothing right: teaching first (b51/practice-stop.ts).
+  if (card.practiceStopped) return { ok: false, reason: "not_available" };
   // v4.5: extra practice is more questions: never past the daily limit.
   const left = await questionsLeftToday(db, learner.id, now);
   if (left !== null && left < ENGINE_RULES.extraPractice.questions)
