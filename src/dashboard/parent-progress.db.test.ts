@@ -349,6 +349,78 @@ describe("English and Afrikaans", () => {
   });
 });
 
+describe("One subject and one period (LE8.37)", () => {
+  const open = async (childId: string, q: Record<string, string> = {}) =>
+    renderPage(
+      ProgressPage({ params: Promise.resolve({ childId }), searchParams: Promise.resolve(q) }),
+    );
+  const subjectsOn = (page: string) => [...page.matchAll(/data-subject="(\w+)"/g)].map((m) => m[1]);
+  const own = (page: string) =>
+    page.match(/data-answers="own".*?<\/p>/)![0].match(/\d+ of \d+/)?.[0];
+
+  it("plain links; the groups stay about now, only the work shown changes", async () => {
+    const f = await family();
+    const now = new Date();
+    // Over two sessions long ago: "can do alone"; nothing at all in this month.
+    const { parts } = await practise(f.childId, [80, 70], { now });
+    as(f.parentId);
+    const all = await open(f.childId);
+    expect(subjectsOn(all)).toEqual(["MATH"]);
+    expect(own(all)).toBe(`${10 * parts} of ${10 * parts}`);
+    const base = `/account/children/${f.childId}/progress`;
+    for (const href of [`${base}?period=week`, `${base}?period=month`])
+      expect(all).toContain(`href="${href}"`);
+    const week = await open(f.childId, { period: "week" });
+    expect(subjectsOn(week)).toEqual([]);
+    expect(week).toContain("did not practise this in this period. A break is fine.");
+    expect(week).toContain('data-testid="msg-next"');
+    expect(week).toContain('data-testid="msg-you"');
+    // Something today: only that is counted, and the choice stays in the other links.
+    await practise(f.childId, [0], { now, right: 2 });
+    const both = await open(f.childId, { subject: "MATH", period: "week", lang: "af" });
+    expect(own(both.replace(/ van /g, " of "))).toBe(`${2 * parts} of ${5 * parts}`);
+    expect(both).toContain(`href="${base}?subject=MATH&amp;period=month&amp;lang=af"`);
+    expect(both).toContain(`href="${base}?subject=MATH&amp;period=week"`); // English, same choice
+    expect(words(both)).not.toMatch(FORBIDDEN);
+    expect(
+      englishIn(both, await open(f.childId, { subject: "MATH", period: "week" }), ["Neo"]),
+    ).toEqual([]);
+  });
+
+  it("with more than one subject: each is a link, and the others' work is left out", async () => {
+    const f = await family();
+    await practise(f.childId, [4, 1]);
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    const science = { ...p.subjects[0], code: "NST", name: "Science" };
+    const page = renderToStaticMarkup(
+      createElement(ProgressView, {
+        p: { ...p, subjects: [...p.subjects, science] },
+        filter: { subject: "NST", period: "all" },
+        today: todayInSA(NOW),
+      }),
+    );
+    expect(subjectsOn(page)).toEqual(["NST"]);
+    const base = `/account/children/${f.childId}/progress`;
+    for (const href of [base, `${base}?subject=MATH`, `${base}?subject=NST&amp;period=month`])
+      expect(page).toContain(`href="${href}"`);
+    expect(page).toMatch(/<strong aria-current="true"[^>]*>Science</);
+    expect(page).toContain("That does not mean nothing was learnt.");
+  });
+
+  it("a made-up subject or period shows everything; never another family's child", async () => {
+    const f = await family();
+    await practise(f.childId, [4, 1], { now: new Date() });
+    as(f.parentId);
+    const odd = await open(f.childId, { subject: "NOPE", period: "1 OR 1=1" });
+    expect(odd).toBe(await open(f.childId));
+    const other = await family("Sipho");
+    as(other.parentId);
+    await expect(open(f.childId, { subject: "MATH" })).rejects.toMatchObject({
+      digest: expect.stringContaining("404"),
+    });
+  });
+});
+
 describe("Only this parent's own child", () => {
   it("another family's child is not found, on every function and page", async () => {
     const a = await family("Lindi");

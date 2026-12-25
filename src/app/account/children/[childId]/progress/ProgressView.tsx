@@ -6,6 +6,12 @@
 import Link from "next/link";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import type { ParentProgress } from "@/dashboard/parent-progress";
+import {
+  filterProgress,
+  PERIODS,
+  type Period,
+  type ProgressFilter,
+} from "@/dashboard/progress-filter";
 import { LanguageLinks } from "../learning/LanguageLinks";
 import { pageWords } from "../learning/page-words";
 import {
@@ -19,16 +25,70 @@ import {
   WhatYouCanDo,
   withLang,
 } from "./ProgressParts";
+import { filterWords } from "./filter-words";
 import { progressWords } from "./progress-words";
 
-export function ProgressView({ p }: { p: ParentProgress }) {
+const EVERYTHING: ProgressFilter = { subject: null, period: "all" };
+
+/** The page's own address with a choice in it: a plain link, nothing stored. */
+function hrefOf(base: string, f: ProgressFilter) {
+  const q = new URLSearchParams();
+  if (f.subject) q.set("subject", f.subject);
+  if (f.period !== "all") q.set("period", f.period);
+  return q.size > 0 ? `${base}?${q}` : base;
+}
+
+/** One row of the choice (LE8.37): the chosen one in bold, the others as links. */
+function Choice({
+  label,
+  options,
+}: {
+  label: string;
+  options: { key: string; name: string; href: string; on: boolean }[];
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 text-base">
+      <span>{label}:</span>
+      {options.map((o) =>
+        o.on ? (
+          <strong key={o.key} aria-current="true" className="flex min-h-12 items-center">
+            {o.name}
+          </strong>
+        ) : (
+          <Link
+            key={o.key}
+            href={o.href}
+            className="flex min-h-12 min-w-12 items-center text-blue-700 underline"
+          >
+            {o.name}
+          </Link>
+        ),
+      )}
+    </div>
+  );
+}
+
+export function ProgressView({
+  p: all,
+  filter = EVERYTHING,
+  today = "",
+}: {
+  p: ParentProgress;
+  filter?: ProgressFilter;
+  /** "YYYY-MM-DD" in South Africa: needed only for a period. */
+  today?: string;
+}) {
+  const p = filterProgress(all, filter, today);
+  const fw = filterWords(p.language);
+  const filtered = filter.subject !== null || filter.period !== "all";
   const w = progressWords(p.language);
   const note = pageWords(p.language).wordingNote;
   const base = `/account/children/${p.child.id}`;
+  const to = (f: ProgressFilter) => withLang(hrefOf(`${base}/progress`, f), p.language);
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
-      <LanguageLinks language={p.language} href={`${base}/progress`} />
+      <LanguageLinks language={p.language} href={hrefOf(`${base}/progress`, filter)} />
       {note && (
         <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
           {note}
@@ -36,7 +96,35 @@ export function ProgressView({ p }: { p: ParentProgress }) {
       )}
       <h2 className="text-2xl font-bold">{p.child.nickname}</h2>
 
-      <WhatImproved improved={p.improved.slice(0, 3)} none={w.improvedNone} p={p} />
+      {all.subjects.length > 0 && (
+        <nav aria-label={fw.show} data-testid="progress-filter" className="flex flex-col">
+          {all.subjects.length > 1 && (
+            <Choice
+              label={fw.subject}
+              options={[null, ...all.subjects].map((s) => ({
+                key: s?.code ?? "all",
+                name: s?.name ?? fw.allSubjects,
+                href: to({ ...filter, subject: s?.code ?? null }),
+                on: filter.subject === (s?.code ?? null),
+              }))}
+            />
+          )}
+          <Choice
+            label={fw.period}
+            options={PERIODS.map((period: Period) => ({
+              key: period,
+              name: fw.periods[period],
+              href: to({ ...filter, period }),
+              on: filter.period === period,
+            }))}
+          />
+        </nav>
+      )}
+      <WhatImproved
+        improved={p.improved.slice(0, 3)}
+        none={filtered ? fw.improvedNone : w.improvedNone}
+        p={p}
+      />
       <WhatNext p={p} />
       <WhatYouCanDo p={p} />
 
@@ -44,7 +132,12 @@ export function ProgressView({ p }: { p: ParentProgress }) {
         <h2 id="subjects" className="text-xl font-bold">
           {w.subjects}
         </h2>
-        {p.subjects.length === 0 && <p className="text-base">{w.nothingYet(p.child.nickname)}</p>}
+        {all.subjects.length === 0 && <p className="text-base">{w.nothingYet(p.child.nickname)}</p>}
+        {filter.period !== "all" && (
+          <p className="text-sm text-zinc-700">
+            {p.subjects.length > 0 ? fw.now : fw.nothing(p.child.nickname)}
+          </p>
+        )}
         {p.subjects.map((s) => (
           <div key={s.code} className="flex flex-col gap-2" data-subject={s.code}>
             <h3 className="text-lg font-bold">{s.name}</h3>
@@ -72,7 +165,12 @@ export function ProgressView({ p }: { p: ParentProgress }) {
         <Answers answers={p.subjects.flatMap((s) => s.answers)} language={p.language} />
       )}
 
-      <Teaching lessons={p.lessons.slice(0, 5)} journeys={p.journeys} none={w.taughtNone} p={p} />
+      <Teaching
+        lessons={p.lessons.slice(0, 5)}
+        journeys={p.journeys}
+        none={filtered ? fw.taughtNone : w.taughtNone}
+        p={p}
+      />
 
       <Link href={withLang(`${base}/week`, p.language)} className={linkButton}>
         {w.week.link}

@@ -836,6 +836,11 @@ test.describe("switch on", () => {
     await page.locator('a[href$="/progress"]').first().click();
     await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
     await expect(page.getByTestId("msg-next")).toBeVisible();
+    // LE8.37: no choice of subject or period while there is nothing to choose from; an address
+    // with a period still opens the page, and what the parent can do is never filtered away.
+    await expect(page.getByTestId("progress-filter")).toHaveCount(0);
+    await page.goto(`${page.url()}?period=week&subject=MATH`);
+    await expect(page.getByTestId("msg-you").filter({ visible: true })).toBeVisible();
     // A brand-new child: nothing is claimed, and nothing alarming is said.
     await expect(
       page.getByRole("main").filter({ has: page.getByTestId("msg-next") }),

@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Page } from "@/components/ui";
 import { parentProgress } from "@/dashboard/parent-progress";
+import { readFilter } from "@/dashboard/progress-filter";
 import { getDb } from "@/db/client";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
@@ -38,7 +40,7 @@ async function Progress({ params, searchParams }: Props) {
   });
   return (
     <Page title={progressWords(language).title} lang={htmlLang(language)}>
-      <ProgressView p={p} />
+      <ProgressView p={p} filter={readFilter(await searchParams, p)} today={todayInSA()} />
     </Page>
   );
 }
