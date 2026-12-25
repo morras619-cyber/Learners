@@ -119,8 +119,8 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
           "v4.4 desc": ["Marike", "Thando", "Lerato-B", "Naledi"],
           "v4.5 asc": ["Lerato-B"],
           "v4.5 desc": ["Lerato-B"],
-          "v4.3-b51 asc": ["Lerato-B"],
-          "v4.3-b51 desc": ["Lerato-B"],
+          "v4.3-b51 asc": [],
+          "v4.3-b51 desc": [],
         },
       },
     ]);
