@@ -5,7 +5,7 @@
     "production": null
   },
   "verified": {
-    "preview": "fdc06fd7 imported on integration fe6c572 (23 December 2026): read-only preflight run 51449440834 shows the imported content version; founder signed in with the test family on the integration branch address.",
+    "preview": "b8f5eab8 imported on integration 2ba73a2 (25 December 2026, 21:10 UTC): read-only preflight run 51848518132, after the build, shows the imported content version, 39 migrations and 23,423 questions. The founder has not yet confirmed sign-in on this version.",
     "production": null
   }
 }

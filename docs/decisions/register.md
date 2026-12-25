@@ -1299,3 +1299,7 @@ they are next relied on.
 - Not authorised: commercial release, real families, production database changes, the issue #20
   migrations. This is not final acceptance of the application; the remaining LE1 to LE9 work,
   including the redesigned parent dashboard, continues.
+- Carried out (25 December 2026): recovery time `2026-12-25T21:07:20Z` posted, pull request #72 merged
+  at 21:07 UTC (`2ba73a2`), and the hosted content version read back as `b8f5eab8` by the read-only
+  check (run 51848518132). Switching `INTELLIGENT_HOME` on in Vercel is the founder's own step and is
+  not yet confirmed.
