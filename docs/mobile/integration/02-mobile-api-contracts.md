@@ -696,6 +696,15 @@ After `POST lesson-done {explanation: 1}` (real reply): `{"version":1,"done":tru
 
 Codes such as `overall`, `word` and `level` are worded on the phone exactly as the website's parent pages word them (`src/app/account/children/[childId]/checkup/page.tsx` and `/learning/page.tsx`).
 
+### Parent area (LE8.01; built, **switched off, and no way in from the phone**)
+
+Read-only `GET` routes under `/api/mobile/v1/parent/`: `home`, `calendar?weeks=4|12`, `events/{eventId}/ready`, and for one child `children/{childId}/` + `progress?subject=&period=all|month|week`, `week?week=YYYY-MM-DD`, `month?month=YYYY-MM`, `lessons`, `tests`, `tests/{testId}`. All take `?language=en|af`. Every reply has `version: 1`; its exact shape is checked by `CHECKS` in `mobile/parentView.cjs`, and the figures come from the website's own functions (`src/lib/mobile-parent.ts`).
+
+- `404 not_available` unless `MOBILE_PARENT_AREA` **and** `INTELLIGENT_HOME` are on. Both are off by default and refused in production.
+- Only the website's own parent sign-in counts, with current consent (`403 consent_needed` without it). Any `Authorization` header is refused with 401, so a child's session or a linked phone's token can never open these routes.
+- Another family's child, test or event: `404 not_found`.
+- The phone app does not call them. How a parent signs in on the phone (D2) is open question 430; the app shows the screens only in a preview build, with a made-up family (`mobile/parentSample.cjs`).
+
 **Authorisation (check-up, lesson and journey routes).** As for practice: the signed-in child only. Another family's child and a brother or sister get 404 on every check-up, help, lesson and journey route, and nothing is stored (tested); no token or a made-up one gets 401.
 
 ## Principles (for routes still to build)
