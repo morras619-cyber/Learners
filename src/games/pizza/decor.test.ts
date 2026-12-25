@@ -29,7 +29,11 @@ const game = unzip(
   readFileSync("mobile/assets/games/pizza-shop/Wraggies-Pizza-Shop-V2-integration.zip"),
   "Wraggies-V2.html",
 );
-const page = game + readFileSync("scripts/pizza-preview/connected.js", "utf8");
+// Both overlays the build script adds (scripts/prepare-pizza-preview.py).
+const page = ["connected.js", "quick-prep.js"].reduce(
+  (html, file) => html + readFileSync(`scripts/pizza-preview/${file}`, "utf8"),
+  game,
+);
 const times = (text: string, part: string) => text.split(part).length - 1;
 
 it("finds each of the game's star words exactly once", () => {
@@ -59,10 +63,12 @@ it("hides the Decor and star button, and leaves no other words about stars to se
     "One star per order",
     "Your stars unlock new styles",
     "Jou sterre sluit nuwe style oop",
-    // Only when the server sends a bonus or a reached limit, which it never does now.
-    " bonus stars!",
+    // Only when the server sends a reached limit, which it never does now.
     "That’s today’s stars!",
     "Dis vandag se sterre!",
   ];
+  // A good check and one that did not go well each get their own words.
+  expect(times(calm, "Well done. You worked these out on your own.")).toBe(2);
+  expect(times(calm, "Keep practising. You are getting there!")).toBe(2);
   expect(left.filter((text) => !KNOWN.some((k) => text.includes(k)))).toEqual([]);
 });
