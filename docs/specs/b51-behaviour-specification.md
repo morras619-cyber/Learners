@@ -841,6 +841,78 @@ a scene shown or moved through without a choice, navigation and time are exposur
 exposure nor participation is ever supported or independent understanding: those stay with the
 existing evidence rules (`src/learning/independence.ts`, `RULES.verify`), unchanged.
 
+#### 0.9.12 Open questions 325-330 and parent assistance (FD-0078, 24 December 2026)
+
+Source: the founder-approved recommendations in
+[#51 comment 8045006599](https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8045006599),
+recorded as FD-0078. Approved educational direction, not test acceptance, release approval or
+scope expansion. FD-0076 (0.9.11) and the earlier clarifications stand except where this
+section resolves them.
+
+**Resolved policy.**
+
+- **OQ325 (D4).** Precedence P-d, P-c, P-b, then P-a only with positive, relevant, observed
+  task-specific performance under appropriate, non-escalating support; otherwise P-e. No
+  mandatory first-try-right answer. Partial progress is P-a only with comparable items, fresh
+  where applicable, and independence genuinely established; all right after light help alone
+  is P-e. P-a is an optional next block, never mastery or independent evidence. No threshold.
+- **OQ326 (G1a).** Strategy identity is the approved substantive strategy and version per
+  target, not the scene id. A check-up explanation equals journey explanation A only where
+  equivalence is established; unresolved identity is uncertain and never bypasses protection.
+- **OQ327 (D5).** The unconditional "Nothing for you to do now" default is removed wherever the
+  parent projection uses it; a no-action line only when the current review outcome justifies
+  it. Awareness stays separate from a qualified-help request.
+- **OQ328 (D1).** Offered, opened or exposure; participation; supported performance; and
+  eligible independent evidence are kept apart. Opening, a returned lesson, an acknowledgement
+  or a lesson-read tap never establishes delivery. A prohibited failed-strategy offer or start
+  is a route defect even if nothing is delivered. P9 replay controls stay.
+- **OQ329 (G8).** Exposure-only is permitted, measured apart, and not a defect by itself.
+- **OQ330 (B8).** Anchored to the preceding relevant sitting of the requesting journey; later
+  genuinely relevant evidence across journeys is considered in time order; unrelated errors, a
+  new journey id, a single ambiguous answer or a different mix-up never remove the safeguard.
+- **Parent assistance.** Wraggies makes its best evidence-informed effort to help first, with
+  no mandatory sequence, arbitrary deadline or repeated failed strategy. An optional,
+  reviewed, curriculum-aligned parent-child activity may be offered; declining or ignoring it
+  carries no gate, penalty, lost access or evidence credit, and declining alone never
+  establishes a need for referral. Necessary qualified help is never delayed for it.
+
+**How A-B51-2 applies it (tests and fixtures).**
+
+- 325: the D4 table (`__fixtures__/practice-block-cases.ts`) pins partial progress with the
+  conditions shown as P-a and without them as P-e; all right after light help as P-e; an
+  answer-giving negative control as P-e; the full precedence in one test.
+- 326: "another way" is one strategy per target; check-up explanation 1 is counted as journey
+  explanation A because both are the same approved lesson content (`lessonFor`, way 1, the same
+  lesson page). This is read from the code, not teacher-verified.
+- 327: a new slice check and a per-day route check fail wherever the default line is shown.
+- 328: deliveries carry a level (offered, exposure, participation). Only participation is an
+  established failure; re-offering a failed strategy at any level is a defect. The check-up
+  lesson probes are titled as route offers, never deliveries.
+- 329: G8 is a measure (`SLICE_MEASURED`), not a defect list.
+- 330: B8 reads later relevant evidence (the same mix-up, unhelped, meeting
+  `RULES.misconception` times and days) in time order, with unrelated, competing-error,
+  helped, single-ambiguous and after-the-request negative controls.
+
+**Pending A-B51-3 implementation.** The classifier for D4 blocks (G4 off), strategy register
+(G1a), parent-page wording without the default, delivery levels in the engine, B8 reconsideration
+before a request. A-B51-3 test requirement (OQ329, "exposure falsely credited"): an engine must
+not advance or close a teaching cycle, or record a strategy as delivered or failed, on a sitting
+that held exposure only (no answer on its objective, no scene choice). No slice-1 test observes
+this today: the engine's cycle state is not read by the slice checks.
+
+**Teacher or language review.** Exact English and Afrikaans parent wording (327); whether the
+after-explanation question on FR6-EQUIV in an FR6-COMPARE sitting counts as the objective (329,
+the v4.4 witnesses); the equivalence of check-up explanation 1 and journey explanation A (326).
+
+**Unavailable observations.** A supported-only P-a block (needs observed reasoning the fixture
+cannot express); a parent declining an optional activity (no code path exists today, so no test
+asserts it: recorded as a requirement of the future item); every NOT OBSERVABLE test in
+`docs/specs/b51-a2-changed-assertions.md`.
+
+**Held content.** G2, G3, G4, R2 and the urgent scope stay held. The optional parent-child
+reinforcement activity is a separate future item (content, experience and verification). It is
+not in slice 1, and A-B51-3 does not build it.
+
 ## 1. What does not change
 
 - Marking.

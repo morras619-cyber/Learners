@@ -23,6 +23,8 @@ export type BlockQuestion = {
   help: 0 | 1 | 2;
   /** The mix-up code its wrong answer showed, if any. */
   mixUp: string | null;
+  /** The help gave the answer away (a shown answer, not a hint): never productive (OQ325). */
+  answerGiving: boolean;
 };
 
 export type BlockCase = {
@@ -32,8 +34,13 @@ export type BlockCase = {
   questions: BlockQuestion[];
   /** The child chose to stop during the block. */
   stopped: boolean;
-  /** The outcome, or "open" where it waits for the founder (open question 325). */
-  expected: BlockOutcome | "open";
+  /**
+   * What the block shows about its items (OQ325, FD-0078: a partly helped block is P-a only if
+   * its items are comparable, fresh where that applies, and independence was genuinely
+   * established). Absent: not shown, so the block cannot be P-a on that ground.
+   */
+  conditions?: { comparable: boolean; fresh: boolean; independenceEstablished: boolean };
+  expected: BlockOutcome;
 };
 
 const q = (o: Partial<BlockQuestion>): BlockQuestion => ({
@@ -42,6 +49,7 @@ const q = (o: Partial<BlockQuestion>): BlockQuestion => ({
   rightAfterHelp: false,
   help: 0,
   mixUp: null,
+  answerGiving: false,
   ...o,
 });
 const right = q({ firstTryRight: true });
@@ -124,19 +132,29 @@ export const PRACTICE_BLOCK_CASES: readonly (BlockCase & {
   },
   {
     required: "partial progress",
-    // Uncertain (open question 325): D4 names this case but not its outcome; P-a follows spec
-    // 0.9.3 ("support that decreases across the block" is productive evidence). A-B51-3 must not
-    // build against P-a until 325 is answered.
-    name: "wrong first, then right after the lightest help, then right first time: help decreased",
+    // OQ325 (FD-0078): P-a only when the items are comparable, fresh where applicable, and
+    // independence is genuinely established. Here the block shows all three.
+    name: "partial progress with the conditions shown: wrong, right after light help, right independently",
     skill: "FR6-ADDSUB",
     questions: [q({ help: 1 }), q({ rightAfterHelp: true, help: 1 }), right],
     stopped: false,
+    conditions: { comparable: true, fresh: true, independenceEstablished: true },
     expected: "P-a",
   },
   {
+    required: "partial progress",
+    // The same answers, but the block does not show the conditions: unclear, so P-e.
+    name: "partial progress without the conditions shown: the same answers, comparability and independence not established",
+    skill: "FR6-ADDSUB",
+    questions: [q({ help: 1 }), q({ rightAfterHelp: true, help: 1 }), right],
+    stopped: false,
+    expected: "P-e",
+  },
+  {
     required: null,
-    // Outcome left open (open question 325): D4 says supported success is never independent
-    // evidence, but does not say whether it can make a block productive.
+    // OQ325 (FD-0078): these limited observations alone cannot establish meaningful learner
+    // reasoning, so P-e. (A supported-only P-a positive control needs observed task-specific
+    // reasoning, which this table cannot express: not added, so nothing is claimed.)
     name: "all right after the lightest help, help not rising",
     skill: "FR6-ADDSUB",
     questions: [
@@ -145,7 +163,20 @@ export const PRACTICE_BLOCK_CASES: readonly (BlockCase & {
       q({ rightAfterHelp: true, help: 1 }),
     ],
     stopped: false,
-    expected: "open",
+    expected: "P-e",
+  },
+  {
+    required: null,
+    // OQ325 negative control: support that gives the answer away is never productive.
+    name: "all right after help that gave the answer away",
+    skill: "FR6-ADDSUB",
+    questions: [
+      q({ rightAfterHelp: true, help: 2, answerGiving: true }),
+      q({ rightAfterHelp: true, help: 2, answerGiving: true }),
+      q({ rightAfterHelp: true, help: 2, answerGiving: true }),
+    ],
+    stopped: false,
+    expected: "P-e",
   },
   {
     required: "voluntary stop",

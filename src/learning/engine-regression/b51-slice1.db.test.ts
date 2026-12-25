@@ -17,12 +17,14 @@ import {
   SLICE_CHECK_TITLES,
   GATE_EXAMINED_TODAY,
   GATE_OBSERVES_NOTHING_TODAY,
+  SLICE_MEASURED,
+  PINNED_SEED,
   SLICE_KNOWN_DEFECTS,
   SLICE_SCENARIOS,
   SLICE_SEED,
   sliceSuite,
 } from "./b51-slice1";
-import { DEFAULT_ENGINE, ORDERS, PERSONAS } from "./standard";
+import { DEFAULT_ENGINE, ORDERS, PERSONAS, SEEDS } from "./standard";
 
 for (const order of ORDERS) sliceSuite(DEFAULT_ENGINE, order, { knownDefects: "gate" });
 
@@ -31,8 +33,11 @@ const root = path.resolve(here, "../../..");
 const source = (file: string) => readFileSync(path.join(here, file), "utf8");
 
 describe("A-B51-2 guard: the slice's checks and known defects", () => {
-  it("the slice has exactly these checks, on seed 20270301, every version and tie order", () => {
-    expect(SLICE_SEED).toBe(20270301);
+  it("the slice has exactly these checks, pinned for seed 20270301, every version and tie order", () => {
+    // The lists are pinned for the standard's first seed; B51_SEED may pick another of its
+    // seeds for a reported (unpinned) run.
+    expect(PINNED_SEED).toBe(SEEDS[0]);
+    expect(SEEDS).toContain(SLICE_SEED);
     expect([...SLICE_SCENARIOS]).toEqual([
       "v4.3 asc",
       "v4.3 desc",
@@ -47,9 +52,10 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
       "D3: extra practice never replays an intervention (no lesson or scene in it)",
       "one-day witness: no request for a grown-up on the first day a difficulty on the skill was observed",
       "B8/Q11: no request for a grown-up straight after a sitting whose answers on the main skill were all right",
-      "G8: every completed teaching or practice sitting holds a child action",
+      "G8 (measured, not a defect until inspected): the children with exposure-only completed sittings match the pinned measure",
       "D5/AC9: the parent page never says 'Nothing for you to do now' for a journey whose heads-up it shows",
       "parent words: the learning page never uses a banned word (standards section 5)",
+      "D5/OQ327: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
     ]);
   });
 
@@ -61,21 +67,31 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
         notObservable: d.notObservable ?? [],
       })),
     ).toEqual(PINNED_SLICE_DEFECTS);
-    // Every listed defect carries its verdict (G8 is a measure whose defect status is open
-    // question 329; the others are confirmed against an approved decision).
-    expect(SLICE_KNOWN_DEFECTS.map((d) => d.verdict)).toEqual([
-      "confirmed",
-      "confirmed",
-      "confirmed",
-      "measured",
-      "confirmed",
+    // Every listed defect is confirmed against an approved decision; G8 is a measure, not a
+    // defect (OQ329, FD-0078), pinned apart in SLICE_MEASURED.
+    expect(SLICE_KNOWN_DEFECTS.map((d) => d.verdict)).toEqual(
+      PINNED_SLICE_DEFECTS.map(() => "confirmed"),
+    );
+    expect(SLICE_MEASURED.map((m) => ({ title: m.title, children: m.children }))).toEqual([
+      {
+        title: SLICE_CHECK_TITLES[5],
+        children: {
+          "v4.3 asc": ["Lerato-B"],
+          "v4.3 desc": ["Lerato-B"],
+          "v4.4 asc": ["Marike", "Thando", "Lerato-B", "Naledi"],
+          "v4.4 desc": ["Marike", "Thando", "Lerato-B", "Naledi"],
+          "v4.5 asc": ["Lerato-B"],
+          "v4.5 desc": ["Lerato-B"],
+        },
+      },
     ]);
-    // The gate variants that observe nothing today (D1, D3, D5), pinned and named in titles.
+    // The gate variants that observe nothing today (D1, D3, D5, D5/OQ327), pinned and named in titles.
     expect(GATE_EXAMINED_TODAY).toEqual([]);
     expect(GATE_OBSERVES_NOTHING_TODAY).toEqual([
       SLICE_CHECK_TITLES[0],
       SLICE_CHECK_TITLES[1],
       SLICE_CHECK_TITLES[6],
+      SLICE_CHECK_TITLES[8],
     ]);
     const names = PERSONAS.map((p) => p.name);
     for (const d of SLICE_KNOWN_DEFECTS) {
@@ -178,18 +194,6 @@ const PINNED_SLICE_DEFECTS = [
     notObservable: [],
   },
   {
-    title: "G8: every completed teaching or practice sitting holds a child action",
-    fails: {
-      "v4.3 asc": ["Lerato-B"],
-      "v4.3 desc": ["Lerato-B"],
-      "v4.4 asc": ["Marike", "Thando", "Lerato-B", "Naledi"],
-      "v4.4 desc": ["Marike", "Thando", "Lerato-B", "Naledi"],
-      "v4.5 asc": ["Lerato-B"],
-      "v4.5 desc": ["Lerato-B"],
-    },
-    notObservable: [],
-  },
-  {
     title:
       "D5/AC9: the parent page never says 'Nothing for you to do now' for a journey whose heads-up it shows",
     fails: {
@@ -200,36 +204,61 @@ const PINNED_SLICE_DEFECTS = [
     },
     notObservable: ["v4.4 asc", "v4.4 desc"],
   },
+  {
+    title:
+      "D5/OQ327: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
+    fails: {
+      "v4.3 asc": ["Sipho", "Marike", "Thando", "Lerato-B", "Naledi", "Kagiso"],
+      "v4.3 desc": ["Sipho", "Marike", "Thando", "Lerato-B", "Naledi", "Kagiso"],
+      "v4.4 asc": ["Sipho", "Lerato", "Ayo", "Naledi"],
+      "v4.4 desc": ["Sipho", "Lerato", "Ayo", "Naledi"],
+      "v4.5 asc": ["Sipho", "Lerato", "Lerato-B", "Ayo", "Naledi"],
+      "v4.5 desc": ["Sipho", "Lerato", "Lerato-B", "Ayo", "Naledi"],
+    },
+    notObservable: [],
+  },
 ];
 const PINNED_ROUTE_DEFECTS = [
   "A-B51-2 B2 persistence: engine v4.3 (the default), ties asc, drafts off > the bad-day stop still holds after more than 40 later sittings on other skills",
   "A-B51-2 B2 persistence: engine v4.3 (the default), ties desc, drafts off > the bad-day stop still holds after more than 40 later sittings on other skills",
-  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
-  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
   "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
-  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
-  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > D5/OQ327, read every day: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
+  "A-B51-2 routes: v4.3, ties asc, drafts off, founder approval applied > retries and concurrent starts: both taps return, giving one sitting and one open journey per target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
   "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
-  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
-  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > D5/OQ327, read every day: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
+  "A-B51-2 routes: v4.3, ties desc, drafts off, founder approval applied > retries and concurrent starts: both taps return, giving one sitting and one open journey per target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
   "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
-  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
-  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the journey start route during the rest: with fresh evidence of the same mix-up, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > D5/OQ327, read every day: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
+  "A-B51-2 routes: v4.4, ties asc, drafts off, founder approval applied > retries and concurrent starts: both taps return, giving one sitting and one open journey per target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
   "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
-  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > D5/OQ327, read every day: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
+  "A-B51-2 routes: v4.4, ties desc, drafts off, founder approval applied > retries and concurrent starts: both taps return, giving one sitting and one open journey per target",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
   "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
-  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route after the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the check-up lesson route during the rest never opens an explanation that failed for this target",
-  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the journey start route after the rest (its own family, no probe during the rest): with fresh evidence, it never delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.5, ties asc, drafts off, founder approval applied > D5/OQ327, read every day: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route after the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6 route offer, the check-up lesson route during the rest: it never offers an explanation that failed for this target (an offer, not a delivery)",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the journey route after the rest: with fresh evidence, it never offers or delivers a strategy that failed for this target",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D1/G6, the journey route during the rest: with fresh evidence of the same mix-up, it never offers or delivers a strategy that failed for this target",
   "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D5/AC9, read every day: the parent page never says 'Nothing for you to do now' beside a heads-up, and uses no banned word",
+  "A-B51-2 routes: v4.5, ties desc, drafts off, founder approval applied > D5/OQ327, read every day: the parent page never shows the unconditional 'Nothing for you to do now' default (no review outcome justifies it today)",
 ];
