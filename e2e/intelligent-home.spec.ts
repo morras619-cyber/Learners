@@ -940,6 +940,70 @@ test.describe("Homework Helper (LE6)", () => {
     await expect(page).toHaveURL(/\/kids\/subjects\/MATH$/);
   });
 
+  test("a word sum in parts, a sum with steps, and the grown-up's page about it", async ({
+    page,
+  }) => {
+    const email = await childAtHome(page, "ihomeworkpick");
+    await page.goto("/kids/homework");
+    // LE6.03: the child says what happens, what we know and what must be found.
+    await page.getByRole("button", { name: "A word sum" }).click();
+    await page.getByLabel("Some go away").check();
+    await page.getByLabel("How many at the start").fill("712");
+    await page.getByLabel("How many go away").fill("395");
+    await page.getByLabel("How many for each one?").check();
+    await check(page, "homework helper, a word sum");
+    await page.getByRole("button", { name: "Look at my question" }).click();
+    await expect(page.getByTestId("homework-message")).toContainText("don't fit together");
+    await page.getByLabel("How many are left?").check();
+    await page.getByRole("button", { name: "Look at my question" }).click();
+    await expect(page.getByTestId("homework-sum")).toContainText("How many go away: 395");
+    await page.getByRole("button", { name: "Yes, help me" }).click();
+    await expect(page.getByText("One like yours")).toBeVisible();
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    const which = page.getByRole("group", { name: "Which sum will you do?" });
+    await which.getByRole("button", { name: "+" }).click();
+    await page.getByLabel("My answer").fill("317");
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("Which sum fits?");
+    await check(page, "homework helper, which sum");
+    await page.screenshot({ path: "test-results/homework-story.png", fullPage: true });
+    await which.getByRole("button", { name: "−" }).click();
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
+    await page.getByRole("button", { name: "Another sum" }).click();
+
+    // Two different sums with steps go wrong: the topic is offered, from this open page only.
+    const box = page.getByLabel("Type one sum from your homework");
+    for (const [sum, wrong] of [
+      ["3 + 4 x 2", "14"],
+      ["2 + 5 x 3", "21"],
+    ]) {
+      await expect(page.getByTestId("homework-repeat")).toHaveCount(0);
+      await box.fill(sum);
+      await page.getByRole("button", { name: "Look at my sum" }).click();
+      await page.getByRole("button", { name: "Yes, help me" }).click();
+      await page.getByRole("button", { name: "Close", exact: true }).click();
+      await page.getByLabel("My answer").fill(wrong);
+      await page.getByRole("button", { name: "Check my answer" }).click();
+      await expect(page.getByTestId("homework-feedback")).toContainText("Which part comes first?");
+      if (sum.startsWith("2")) break;
+      await page.getByLabel("My answer").fill("11");
+      await page.getByRole("button", { name: "Check my answer" }).click();
+      await page.getByRole("button", { name: "Another sum" }).click();
+    }
+    await expect(page.getByTestId("homework-repeat")).toBeVisible();
+
+    // LE6.25: the parent reads how it works; nothing about this child's homework is there.
+    await page.context().clearCookies();
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/account$/);
+    await page.locator('a[href^="/account/children/"]').first().click();
+    await page.getByRole("link", { name: "How the Homework Helper works" }).click();
+    await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("712");
+    await check(page, "how the homework helper works");
+  });
+
   // LE9.19: an Afrikaans child, and the Afrikaans parent of that child, in one journey.
   test("an Afrikaans child does homework; the parent reads the month in Afrikaans", async ({
     page,

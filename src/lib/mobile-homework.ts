@@ -5,14 +5,33 @@
  * round. The right answer never leaves the server, nothing the child types is stored or logged,
  * and using it is never evidence about the child.
  *
+ * An app that sends `version: 2` also gets the newer kinds (a word sum in parts, < > =, numbers below
+ * 0), the picture data of each step, the app's own lesson, a fresh sum and the repeat within one
+ * visit. An older app keeps exactly the answers it knows: a kind it has no boxes for is refused
+ * with kind words. The reply itself stays version 1, which older apps check for.
+ *
  * Only with the intelligent homepage switch and where drafts may be shown, like the website.
  */
 import { z } from "zod";
 import { displayTitle } from "@/components/kids/title";
 import { getDb } from "@/db/client";
-import { exampleFor, markFor, practiceTopic, readSum, type Refusal } from "@/homework/child";
+import {
+  exampleFor,
+  freshFor,
+  lessonFor,
+  markFor,
+  practiceTopic,
+  readSum,
+  type Refusal,
+} from "@/homework/child";
+import { formsFor } from "@/homework/forms";
+import type { AnswerKind } from "@/homework/help";
 import { MAX_INPUT } from "@/homework/read";
+import { signsFor } from "@/homework/signs";
+import { REPEAT_FROM } from "@/homework/visit";
 import { homeworkMessagesFor, type HomeworkMessages } from "@/i18n/homework";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { homeworkNextFor } from "@/i18n/homework-next";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -25,28 +44,35 @@ const sum = z
   .string()
   .max(600)
   .transform((s) => s.slice(0, MAX_INPUT + 1));
+/** Sent by an app that knows the newer kinds. */
+const version = z.literal(2).optional();
 const Ask = z.discriminatedUnion("do", [
-  z.object({ do: z.literal("read"), sum }).strict(),
-  z.object({ do: z.literal("example"), sum }).strict(),
+  z.object({ do: z.literal("read"), sum, version }).strict(),
+  z.object({ do: z.literal("example"), sum, version }).strict(),
+  z
+    .object({
+      do: z.literal("fresh"),
+      sum,
+      seen: z.array(z.string().max(300)).max(50),
+      version,
+    })
+    .strict(),
   z
     .object({
       do: z.literal("answer"),
       sum,
       answer: z.string().max(24),
       tries: z.number().int().min(0).max(99),
+      // How many sums of this kind went wrong in this visit, this one included: counted by the
+      // open screen only, never stored (LE6.18).
+      missed: z.number().int().min(0).max(99).optional(),
+      version,
     })
     .strict(),
 ]);
 
-/** The signs a phone's number keyboard may not have, for the grades that use them (as the web). */
-export const homeworkSigns = (grade: number, of: string) => [
-  "+",
-  "−",
-  ...(grade >= 2 ? ["×"] : []),
-  ...(grade >= 3 ? ["÷"] : []),
-  ...(grade >= 4 ? ["/", ` ${of} `] : []),
-  ...(grade >= 6 ? ["%", ","] : []),
-];
+/** Answer boxes every app version has. */
+const FIRST_KINDS: readonly AnswerKind[] = ["whole", "remainder", "fraction", "decimal"];
 
 const refusal = (why: Refusal, h: HomeworkMessages) =>
   why === "later_grade"
@@ -78,14 +104,25 @@ export async function mobileHomework(request: Request) {
   const h = homeworkMessagesFor(language);
   const { ask, extraKeys, read, isThis, yes, no, exampleTitle, showAnother, exampleWhy } = h;
   const { yourTurn, answer, whole, top, bottom, leftOver, check, another, practise } = h;
+  const k = homeworkKindsFor(language);
+  const { pickTitle, back, know, mustFind, choose, look, which, minus, lesson, repeat } = k;
+  const { tryNew, alone, aloneNote, showOne, didAlone } = homeworkNextFor(language);
   return mobileJson({
     version: VERSION,
     words: {
       ...{ ask, extraKeys, read, isThis, yes, no, exampleTitle, showAnother, exampleWhy },
       ...{ yourTurn, answer, whole, top, bottom, leftOver, check, another, practise },
     },
-    signs: homeworkSigns(gradeNumber, h.of),
+    signs: signsFor(gradeNumber, h.of),
     maxLength: MAX_INPUT,
+    // For version 2: questions picked in parts, sent as "#kind:value:value" (forms.ts).
+    forms: formsFor(gradeNumber, language),
+    moreWords: {
+      ...{ pickTitle, back, know, mustFind, choose, look, isThisQuestion: k.isThis, which, minus },
+      ...{ lesson, repeat, tryNew, alone, aloneNote, showOne, didAlone },
+    },
+    // From Grade 4 sharing may leave something over.
+    leftOver: gradeNumber >= 4,
     // The help is a draft until a teacher has reviewed it.
     showsDraft: true,
   });
@@ -94,6 +131,7 @@ export async function mobileHomework(request: Request) {
 /**
  * POST homework {do, sum, ...}: "read" gives the sum back to confirm, "example" one like it with
  * other numbers (and a topic to practise), "answer" says whether the child's own answer is right.
+ * "fresh" gives a new one to do alone (null when there is none left).
  * `ok: false` with kind words when the helper cannot help with this now.
  */
 export async function mobileHomeworkAsk(request: Request) {
@@ -113,10 +151,33 @@ export async function mobileHomeworkAsk(request: Request) {
     });
 
   const ask = input.data;
+  const newer = ask.version === 2;
+  // An older app has no boxes for this answer.
+  const older = async (question: string) => {
+    if (newer) return null;
+    const r = await readSum(db, learner, question, opts);
+    return r.ok && !FIRST_KINDS.includes(r.answer) ? no("not_yet") : null;
+  };
   if (ask.do === "read") {
     const r = await readSum(db, learner, ask.sum, opts);
     if (!r.ok) return no(r.why);
-    return mobileJson({ version: VERSION, ok: true, shown: r.shown, answer: r.answer });
+    const { shown, answer, kind } = r;
+    if (!newer && !FIRST_KINDS.includes(answer)) return no("not_yet");
+    return mobileJson({
+      version: VERSION,
+      ok: true,
+      shown,
+      answer,
+      ...(newer ? { kind } : {}),
+    });
+  }
+  const refused = await older(ask.sum);
+  if (refused) return refused;
+  if (ask.do === "fresh") {
+    const r = await freshFor(db, learner, ask, { ...opts, rng: Math.random });
+    if (r && !r.ok) return no(r.why);
+    const fresh = r && { sum: r.sum, shown: r.shown, answer: r.answer };
+    return mobileJson({ version: VERSION, ok: true, fresh });
   }
   if (ask.do === "example") {
     const r = await exampleFor(db, learner, ask.sum, { ...opts, rng: Math.random });
@@ -126,12 +187,16 @@ export async function mobileHomeworkAsk(request: Request) {
       version: VERSION,
       ok: true,
       prompt: r.prompt,
-      steps: r.steps.map(stepOf),
+      steps: r.steps.map((s) => (newer ? { ...stepOf(s), scene: s.scene } : stepOf(s))),
       topic: topic && { id: topic.id, title: displayTitle(topic.title) },
+      ...(newer ? { lesson: await lessonFor(db, learner, ask.sum, opts) } : {}),
     });
   }
   const r = await markFor(db, learner, ask, opts);
   if (!r.ok) return no(r.why);
+  // The same kind again within this visit: the topic to practise, unless the Brain rests it.
+  const again = newer && r.status === "wrong" && (ask.missed ?? 0) >= REPEAT_FROM;
+  const topic = again ? await practiceTopic(db, learner, ask.sum, opts) : null;
   // Named one by one, so nothing the helper may add later slips through to the phone.
   return mobileJson({
     version: VERSION,
@@ -140,5 +205,13 @@ export async function mobileHomeworkAsk(request: Request) {
     say: r.say,
     show: r.status === "wrong" ? (r.show ?? null) : null,
     finished: r.status === "right" || (r.status === "wrong" && r.last),
+    ...(newer
+      ? {
+          repeat: topic && {
+            say: homeworkKindsFor(learner.language).repeat,
+            topic: { id: topic.id, title: displayTitle(topic.title) },
+          },
+        }
+      : {}),
   });
 }

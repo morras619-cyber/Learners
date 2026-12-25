@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * The Homework Helper's one screen (LE6): type a sum, say it is the right one, see one like it with
+ * The Homework Helper's one screen (LE6): type a sum (or pick its parts), say it is the right one, see one like it with
  * other numbers, then work out your own. The right answer is never sent here. Nothing is kept: a
- * reload starts again.
+ * reload starts again. Two sums of one kind that went wrong are noticed here only (visit.ts).
  */
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
@@ -11,29 +11,26 @@ import { Tutor, type TutorBuddy } from "@/components/kids/Tutor";
 import { displayTitle } from "@/components/kids/title";
 import { FractionText } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
-import type { MarkResult, Refusal } from "@/homework/child";
+import type { LessonOffer, MarkResult, Refusal } from "@/homework/child";
+import { formsFor } from "@/homework/forms";
 import type { AnswerKind } from "@/homework/help";
 import { MAX_INPUT } from "@/homework/read";
+import { signsFor } from "@/homework/signs";
+import { isRepeat, wrongTry, type Visit } from "@/homework/visit";
 import { homeworkMessagesFor, type HomeworkMessages } from "@/i18n/homework";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { homeworkNextFor, wayOn } from "@/i18n/homework-next";
 import type { Step } from "@/practice/tutor";
 import {
   answerAction,
   exampleAction,
   freshAction,
+  lessonAction,
   practiceTopicAction,
   readSumAction,
 } from "./actions";
-
-/** The signs a phone's number keyboard may not have, for the grades that use them. */
-const signsFor = (grade: number, of: string) => [
-  "+",
-  "−",
-  ...(grade >= 2 ? ["×"] : []),
-  ...(grade >= 3 ? ["÷"] : []),
-  ...(grade >= 4 ? ["/", ` ${of} `] : []),
-  ...(grade >= 6 ? ["%", ","] : []),
-];
+import { startStepAction } from "../checkup/actions";
+import { FormButtons, PickQuestion, pickedText, type Picked } from "./PickQuestion";
 
 const refusal = (why: Refusal, h: HomeworkMessages) =>
   why === "later_grade"
@@ -47,6 +44,10 @@ const refusal = (why: Refusal, h: HomeworkMessages) =>
 type Marked = Extract<MarkResult, { ok: true }>;
 type Example = { prompt: string; steps: Step[] };
 
+/** Short sums large; a question in words smaller, on its own lines. */
+const sumSize = (shown: string) =>
+  /[\n?]/.test(shown) || shown.length > 24 ? "text-2xl whitespace-pre-line" : "text-4xl";
+
 export function HomeworkDesk({
   language,
   grade,
@@ -58,7 +59,12 @@ export function HomeworkDesk({
 }) {
   const h = homeworkMessagesFor(language);
   const n = homeworkNextFor(language);
+  const k = homeworkKindsFor(language);
+  /** What is in the typing box, and the parts the child picked instead of typing. */
   const [text, setText] = useState("");
+  const [picked, setPicked] = useState<Picked | null>(null);
+  /** The question we are busy with, as the server reads it. */
+  const [sum, setSum] = useState("");
   const [sorry, setSorry] = useState<string | null>(null);
   /** Where the child can go when the app cannot help with this sum. */
   const [way, setWay] = useState<ReturnType<typeof wayOn>>(null);
@@ -67,13 +73,19 @@ export function HomeworkDesk({
   const [noFresh, setNoFresh] = useState(false);
   const [seen, setSeen] = useState<string[]>([]);
   /** The sum as the app read it, waiting for the child's yes. */
-  const [read, setRead] = useState<{ shown: string; answer: AnswerKind } | null>(null);
+  const [read, setRead] = useState<{ shown: string; answer: AnswerKind; kind: string } | null>(
+    null,
+  );
   const [helping, setHelping] = useState(false);
   const [example, setExample] = useState<Example | null>(null);
   const [parts, setParts] = useState(["", "", ""]);
+  /** The sign the child picks: which sum fits the story, or < = >. */
+  const [chosen, setChosen] = useState("");
   const [marked, setMarked] = useState<Marked | null>(null);
   const [tries, setTries] = useState(0);
   const [topic, setTopic] = useState<{ id: string; title: string } | null>(null);
+  const [lesson, setLesson] = useState<LessonOffer | null>(null);
+  const [visit, setVisit] = useState<Visit>({});
   const [busy, start] = useTransition();
   const box = useRef<HTMLInputElement>(null);
 
@@ -82,9 +94,11 @@ export function HomeworkDesk({
     setHelping(false);
     setExample(null);
     setParts(["", "", ""]);
+    setChosen("");
     setMarked(null);
     setTries(0);
     setTopic(null);
+    setLesson(null);
     setSorry(null);
     setWay(null);
     setAlone(false);
@@ -106,53 +120,67 @@ export function HomeworkDesk({
       el?.setSelectionRange(from + s.length, from + s.length);
     });
   };
-  const look = () =>
+  const look = (question: string) =>
     start(async () => {
       setSorry(null);
-      const r = await readSumAction(text);
-      if (r.ok) setRead({ shown: r.shown, answer: r.answer });
+      setSum(question);
+      const r = await readSumAction(question);
+      if (r.ok) setRead({ shown: r.shown, answer: r.answer, kind: r.kind });
       else refused(r.why);
     });
   const show = () =>
     start(async () => {
-      const r = await exampleAction(text);
+      const r = await exampleAction(sum);
       if (!r.ok) return refused(r.why);
       setHelping(true);
       setAlone(false);
       setSeen((s) => [...s, r.prompt].slice(-50));
       setExample({ prompt: r.prompt, steps: r.steps });
-      if (!topic) setTopic(await practiceTopicAction(text));
+      if (!topic) setTopic(await practiceTopicAction(sum));
+      if (!lesson) setLesson(await lessonAction(sum));
     });
   const tryNew = () =>
     start(async () => {
-      const r = await freshAction({ sum: text, seen: [...seen, read!.shown].slice(-50) });
+      const r = await freshAction({ sum, seen: [...seen, read!.shown].slice(-50) });
       if (!r) return setNoFresh(true);
       if (!r.ok) return refused(r.why);
-      setText(r.sum);
+      setSum(r.sum);
       setSeen((s) => [...s, r.shown].slice(-50));
-      setRead({ shown: r.shown, answer: r.answer });
+      setRead({ shown: r.shown, answer: r.answer, kind: read!.kind });
       setParts(["", "", ""]);
+      setChosen("");
       setMarked(null);
       setTries(0);
       setAlone(true);
     });
 
   const [a, b, c] = parts.map((p) => p.trim());
-  const answer =
-    read?.answer === "fraction"
-      ? [a, b || c ? `${b}/${c}` : ""].filter(Boolean).join(" ")
-      : read?.answer === "remainder"
-        ? b
-          ? `${a} r ${b}`
-          : a
-        : a;
+  const withLeftOver = b ? `${a} r ${b}` : a;
+  /** What the child's boxes and buttons say, as one answer. */
+  const answer = (() => {
+    switch (read?.answer) {
+      case "fraction":
+        return [a, b || c ? `${b}/${c}` : ""].filter(Boolean).join(" ");
+      case "remainder":
+        return withLeftOver;
+      case "compare":
+        return chosen;
+      case "story":
+        return chosen && a ? `${chosen} ${chosen === "÷" ? withLeftOver : a}` : "";
+      default:
+        return a;
+    }
+  })();
   const check = () =>
     start(async () => {
-      const r = await answerAction({ sum: text, answer, tries });
+      const r = await answerAction({ sum, answer, tries });
       if (!r.ok) return refused(r.why);
       setMarked(r);
-      if (r.status === "wrong") setTries(tries + 1);
+      if (r.status !== "wrong") return;
+      setTries(tries + 1);
+      setVisit((v) => wrongTry(v, read!.kind, sum));
     });
+  const repeat = marked?.status === "wrong" && read !== null && isRepeat(visit, read.kind);
   const finished = marked?.status === "right" || (marked?.status === "wrong" && marked.last);
 
   const field = (i: number, label: string, size = "") => (
@@ -165,77 +193,148 @@ export function HomeworkDesk({
         maxLength={11}
         value={parts[i]}
         onChange={(e) => {
-          setParts(parts.map((p, k) => (k === i ? e.target.value : p)));
+          const typed = e.target.value;
+          // A minus sign always goes in front, wherever the cursor was.
+          const value =
+            read?.answer === "integer" && /[-−]/.test(typed)
+              ? `−${typed.replace(/[-−]/g, "")}`
+              : typed;
+          setParts(parts.map((p, j) => (j === i ? value : p)));
           setMarked(null);
         }}
       />
     </label>
   );
 
+  /** One sign out of a few, as big buttons. */
+  const signChoice = (label: string, signs: string[]) => (
+    <div role="group" aria-label={label} className="flex flex-col gap-2">
+      <p className="text-base font-bold">{label}</p>
+      <div className="grid grid-cols-4 gap-2">
+        {signs.map((s) => (
+          <button
+            key={s}
+            type="button"
+            aria-pressed={chosen === s}
+            className={`${sk.key} ${chosen === s ? "outline-4 outline-offset-2 outline-teal-800" : ""}`}
+            onClick={() => {
+              setChosen(s);
+              setMarked(null);
+            }}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  const forms = formsFor(grade, language);
+  const form = picked && forms.find((f) => f.id === picked.form);
+  const wayOnCard = way && (
+    <div className="flex flex-col gap-2" data-testid="homework-way-on">
+      <p className="text-base font-semibold">{n.wayOn}</p>
+      <Link className={sk.other} href={way.href}>
+        {way.say}
+      </Link>
+    </div>
+  );
+
+  if (!read && picked && form)
+    return (
+      <div className="flex flex-col gap-4">
+        <PickQuestion
+          form={form}
+          picked={picked}
+          k={k}
+          busy={busy}
+          sorry={sorry}
+          onChange={(p) => {
+            setPicked(p);
+            setSorry(null);
+            setWay(null);
+          }}
+          onBack={() => {
+            setPicked(null);
+            setSorry(null);
+            setWay(null);
+          }}
+          onLook={() => look(pickedText(picked))}
+        />
+        {wayOnCard}
+      </div>
+    );
+
   if (!read)
     return (
-      <form
-        className="flex flex-col gap-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          look();
-        }}
-      >
-        <label className="flex flex-col gap-2 text-xl font-bold">
-          {h.ask}
-          <input
-            ref={box}
-            className={sk.answerInput}
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            inputMode="decimal"
-            maxLength={MAX_INPUT}
-            value={text}
-            aria-describedby={sorry ? "homework-sorry" : undefined}
-            onChange={(e) => {
-              setText(e.target.value);
-              setSorry(null);
-              setWay(null);
-            }}
-          />
-        </label>
-        <div role="group" aria-label={h.extraKeys} className="grid grid-cols-4 gap-2">
-          {signsFor(grade, h.of).map((s) => (
-            <button key={s} type="button" className={sk.key} onClick={() => sign(s)}>
-              {s.trim()}
-            </button>
-          ))}
-        </div>
-        <p
-          id="homework-sorry"
-          role="status"
-          className={sorry ? `${sk.card} text-lg font-bold` : ""}
-          data-testid="homework-message"
+      <div className="flex flex-col gap-6">
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            look(text);
+          }}
         >
-          {sorry}
-        </p>
-        {way && (
-          <div className="flex flex-col gap-2" data-testid="homework-way-on">
-            <p className="text-base font-semibold">{n.wayOn}</p>
-            <Link className={sk.other} href={way.href}>
-              {way.say}
-            </Link>
+          <label className="flex flex-col gap-2 text-xl font-bold">
+            {h.ask}
+            <input
+              ref={box}
+              className={sk.answerInput}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              inputMode="decimal"
+              maxLength={MAX_INPUT}
+              value={text}
+              aria-describedby={sorry ? "homework-sorry" : undefined}
+              onChange={(e) => {
+                setText(e.target.value);
+                setSorry(null);
+                setWay(null);
+              }}
+            />
+          </label>
+          <div role="group" aria-label={h.extraKeys} className="grid grid-cols-4 gap-2">
+            {signsFor(grade, h.of).map((s) => (
+              <button key={s} type="button" className={sk.key} onClick={() => sign(s)}>
+                {s.trim()}
+              </button>
+            ))}
           </div>
-        )}
-        <button type="submit" className={sk.check} disabled={busy}>
-          {h.read}
-        </button>
-      </form>
+          <p
+            id="homework-sorry"
+            role="status"
+            className={sorry ? `${sk.card} text-lg font-bold` : ""}
+            data-testid="homework-message"
+          >
+            {sorry}
+          </p>
+          {wayOnCard}
+          <button type="submit" className={sk.check} disabled={busy}>
+            {h.read}
+          </button>
+        </form>
+        <FormButtons
+          forms={forms}
+          k={k}
+          onPick={(p) => {
+            setPicked(p);
+            setSorry(null);
+            setWay(null);
+          }}
+        />
+      </div>
     );
 
   if (!helping)
     return (
       <section aria-labelledby="is-this" className="flex flex-col gap-4">
         <h2 id="is-this" className="text-xl font-bold">
-          {h.isThis}
+          {picked ? k.isThis : h.isThis}
         </h2>
-        <p className={`${sk.card} text-center text-4xl font-black`} data-testid="homework-sum">
+        <p
+          className={`${sk.card} text-center ${sumSize(read.shown)} font-black`}
+          data-testid="homework-sum"
+        >
           <FractionText text={read.shown} />
         </p>
         <div className={sk.choices}>
@@ -254,7 +353,10 @@ export function HomeworkDesk({
       <h2 id="your-turn" className="text-xl font-bold">
         {alone ? n.alone : h.yourTurn}
       </h2>
-      <p className={`${sk.card} text-center text-4xl font-black`} data-testid="homework-sum">
+      <p
+        className={`${sk.card} text-center ${sumSize(read.shown)} font-black`}
+        data-testid="homework-sum"
+      >
         <FractionText text={read.shown} />
       </p>
       {!finished && (
@@ -287,6 +389,37 @@ export function HomeworkDesk({
               {field(0, h.answer)}
               {field(1, h.leftOver)}
             </div>
+          ) : read.answer === "compare" ? (
+            signChoice(k.choose, ["<", "=", ">"])
+          ) : read.answer === "story" ? (
+            <>
+              {signChoice(
+                k.which,
+                ["+", "−", "×", "÷"].filter((s) => signsFor(grade, h.of).includes(s)),
+              )}
+              <div className="grid grid-cols-2 gap-2">
+                {field(0, h.answer)}
+                {/* From Grade 4 sharing may leave something over (as with typed sums). */}
+                {chosen === "÷" && grade >= 4 && field(1, h.leftOver)}
+              </div>
+            </>
+          ) : read.answer === "integer" ? (
+            <div className="grid grid-cols-[4rem_1fr] items-end gap-2">
+              <button
+                type="button"
+                className={`${sk.key} min-h-16`}
+                aria-label={k.minus}
+                aria-pressed={/^[-−]/.test(parts[0])}
+                onClick={() => {
+                  const now = parts[0].trim();
+                  setParts([/^[-−]/.test(now) ? now.slice(1) : `−${now}`, "", ""]);
+                  setMarked(null);
+                }}
+              >
+                −
+              </button>
+              {field(0, h.answer)}
+            </div>
           ) : (
             field(0, h.answer)
           )}
@@ -310,6 +443,31 @@ export function HomeworkDesk({
           </div>
         )}
       </div>
+      {/* The same kind went wrong more than once this visit; only this open screen knows (LE6.18). */}
+      {repeat && (topic || lesson) && (
+        <div
+          className={`${sk.card} flex flex-col gap-3 text-lg font-bold`}
+          data-testid="homework-repeat"
+        >
+          <p>{k.repeat}</p>
+          {topic && !finished && (
+            <Link className={sk.other} href={`/kids/topics/${topic.id}`}>
+              {h.practise}: {displayTitle(topic.title)}
+            </Link>
+          )}
+        </div>
+      )}
+      {/* The app's own lesson for this, when the child's plan has it next (LE6.12). */}
+      {lesson && (marked?.status === "wrong" || finished) && (
+        <button
+          type="button"
+          className={sk.other}
+          disabled={busy}
+          onClick={() => start(() => startStepAction(lesson.topicId, lesson.skillId, "lesson"))}
+        >
+          {k.lesson}: {lesson.title}
+        </button>
+      )}
       {finished && (
         <div className={sk.choices}>
           {marked.status === "right" && !alone && !noFresh && (
@@ -323,6 +481,7 @@ export function HomeworkDesk({
             onClick={() => {
               again();
               setText("");
+              setPicked(null);
             }}
           >
             {h.another}
