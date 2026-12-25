@@ -10,6 +10,7 @@ import {
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { parentWords } from "@/i18n/parent";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { practiceTestsForParent } from "@/exams/practice-test";
 import { getConfig } from "@/lib/config";
@@ -62,8 +63,10 @@ async function Tests({
               >
                 <span className="font-bold">
                   {test.kind === "check" ? t.quick : ""}
-                  {test.calendarEvent?.title ?? test.subject.name} ·{" "}
-                  {formatDay(test.startedAt, new Date(), language)} {formatTime(test.startedAt)}
+                  {test.examTerm !== null
+                    ? practiceExamMessagesFor(language).name(test.examTerm)
+                    : (test.calendarEvent?.title ?? test.subject.name)}{" "}
+                  · {formatDay(test.startedAt, new Date(), language)} {formatTime(test.startedAt)}
                 </span>
                 <span>
                   {test.subject.name} ·{" "}
