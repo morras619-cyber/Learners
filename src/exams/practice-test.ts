@@ -55,6 +55,7 @@ import {
   type WrittenView,
 } from "@/questions/written";
 import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
+import { repeatedInTests } from "./own-work";
 
 export const TEST_LENGTH = 20;
 /**
@@ -345,7 +346,7 @@ export async function startChosenTest(
  */
 async function metQuestions(db: Db, learnerId: string, questionIds: string[]) {
   const where = { questionId: { in: questionIds } };
-  const [inTest, inPractice] = await Promise.all([
+  const [inTest, inPractice, afterHelp] = await Promise.all([
     db.practiceTestAnswer.findMany({
       where: { ...where, practiceTest: { learnerProfileId: learnerId } },
       select: { questionId: true },
@@ -356,8 +357,14 @@ async function metQuestions(db: Db, learnerId: string, questionIds: string[]) {
       select: { questionId: true },
       distinct: ["questionId"],
     }),
+    // The second question after help (Stage 49a) was shown to the child too.
+    db.helpTry.findMany({
+      where: { ...where, learnerProfileId: learnerId },
+      select: { questionId: true },
+      distinct: ["questionId"],
+    }),
   ]);
-  return new Set([...inTest, ...inPractice].map((r) => r.questionId));
+  return new Set([...inTest, ...inPractice, ...afterHelp].map((r) => r.questionId));
 }
 
 /** Choose the questions and store the test. */
@@ -935,6 +942,8 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     previous,
     eventId: t.calendarEventId,
     topicIds: topicIdsOf(readPlan(t.plan)),
+    /** Chosen topics the app had no questions on (LE4.23). */
+    missingTopicIds: readPlan(t.plan).missingTopicIds,
     xpEarned: t.xpEntries.reduce((s, x) => s + x.amount, 0),
     showsDraft: readPlan(t.plan).showsDraft,
     onPaper: readPlan(t.plan).onPaper.map((x) => x[readPlan(t.plan).language]),
@@ -1052,6 +1061,8 @@ export async function practiceTestReport(
     mixUps: [...mixUps.entries()].map(([text, count]) => ({ text, count })),
     onPaper: plan.onPaper.map((x) => x.en),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
+    /** Answers to questions the child had met before (own-work.ts): the marks stay as they are. */
+    metBefore: (await repeatedInTests(db, child.id, [t.id])).get(t.id)!.size,
     answers,
   };
 }

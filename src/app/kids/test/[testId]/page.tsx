@@ -18,9 +18,14 @@ import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { ModeTag, SketchActivityTop, SketchFinish } from "@/components/sketch/Teaching";
 import sk from "@/components/sketch/sketch.module.css";
+import { displayTitle } from "@/components/kids/title";
+import { learnerOptions, topicTitles } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
+import { topicsAfterTest } from "@/exams/after-test";
+import { repeatedInTests } from "@/exams/own-work";
 import { testResult, testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
+import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
@@ -267,9 +272,13 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
       </div>,
     );
   }
-  // LE4, one Brain: what the planner says may come next in this subject, as an offer. It does not
-  // read the mark, and nothing here says what the child can or cannot do.
+  // LE4, one Brain: what the planner says may come next in this subject, as an offer: first on a
+  // topic where not every answer was right yet, if the planner offers one (never on a rest).
+  // Nothing here says what the child can or cannot do.
   const e = examCentreMessagesFor(learner.language);
+  const w = afterTestMessagesFor(learner.language);
+  const { allowDraftContent } = getConfig();
+  const went = topicsAfterTest(r.answers);
   const next = sketch
     ? await subjectInvitation(
         db,
@@ -277,9 +286,19 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         learner,
         r.subjectCode,
         homeMessagesFor(learner.language),
-        { allowDraftContent: getConfig().allowDraftContent, topicIds: r.topicIds },
+        { allowDraftContent, topicIds: r.topicIds, notYetIds: went.notYet },
       )
     : null;
+  const [titles, met] = sketch
+    ? await Promise.all([
+        topicTitles(db, r.topicIds, learnerOptions(learner, allowDraftContent)),
+        repeatedInTests(db, learner.id, [r.id]).then((x) => x.get(r.id)!.size),
+      ])
+    : [new Map<string, string>(), 0];
+  const names = (ids: string[]) => ids.flatMap((id) => displayTitle(titles.get(id) ?? "") || []);
+  const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
+  const notAsked = names(r.missingTopicIds);
+  const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
   const again = r.eventId
     ? startTestAction.bind(null, r.eventId)
     : centre && r.topicIds.length > 0
@@ -300,6 +319,30 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         xpEarned={r.xpEarned}
         buddy={<Buddy {...buddy} mood="happy" size="md" />}
       >
+        {sketch && (
+          <div className="w-full text-left text-lg text-zinc-700" data-testid="went-well">
+            {good.length === 0 ? (
+              w.finished
+            ) : (
+              <>
+                <span className="font-bold">
+                  {went.allRight.length > 0 ? w.allRight : w.someRight}
+                </span>{" "}
+                {good.join("; ")}
+              </>
+            )}
+          </div>
+        )}
+        {met > 0 && (
+          <p className="w-full text-left text-lg text-zinc-700" data-testid="met-before">
+            {w.metBefore(met)}
+          </p>
+        )}
+        {notAsked.length > 0 && (
+          <p className="w-full text-left text-lg text-zinc-700" data-testid="not-asked">
+            <span className="font-bold">{w.notAsked}</span> {notAsked.join("; ")}. {w.useBook}
+          </p>
+        )}
         {r.onPaper.length > 0 && (
           <div className="w-full text-left text-lg text-zinc-700">
             <p className="font-bold">{m.test.onPaper}</p>
@@ -312,6 +355,11 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         )}
       </Fin>
       <Review r={r} m={m} />
+      {nextOn && (
+        <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">
+          {w.notYet(displayTitle(titles.get(nextOn) ?? ""))}
+        </p>
+      )}
       {next && (
         <section
           className={`${sk.taped} w-full text-left`}

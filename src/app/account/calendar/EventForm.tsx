@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Alert, Button } from "@/components/ui";
+import { Alert, Button, SecondaryButton } from "@/components/ui";
 import type { EventFormState } from "./actions";
 
 type Kind = "test" | "exam" | "project" | "homework" | "sport" | "school_event" | "other";
@@ -54,6 +54,7 @@ export function EventForm({
   initial,
   subjects,
   others = [],
+  suggested,
   submitLabel,
   idPrefix,
 }: {
@@ -64,6 +65,8 @@ export function EventForm({
   subjects: Subject[];
   /** The parent's other children, who can get the same sport or school event. */
   others?: { id: string; nickname: string }[];
+  /** LE5.08: per subject, topics the school plan suggests (test-scope.ts). Not given: not shown. */
+  suggested?: Record<string, string[]>;
   submitLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -77,6 +80,7 @@ export function EventForm({
       initial={state?.values ?? initial}
       subjects={subjects}
       others={others}
+      suggested={suggested}
       submitLabel={submitLabel}
       p={idPrefix}
     />
@@ -90,6 +94,7 @@ function Fields({
   initial,
   subjects,
   others,
+  suggested,
   submitLabel,
   p,
 }: {
@@ -100,6 +105,7 @@ function Fields({
   initial: EventFormValues;
   subjects: Subject[];
   others: { id: string; nickname: string }[];
+  suggested?: Record<string, string[]>;
   submitLabel: string;
 }) {
   const [v, setV] = useState(initial);
@@ -283,6 +289,16 @@ function Fields({
           <p className="text-sm text-zinc-600">
             Tick the topics from the class notice. This helps plan revision later.
           </p>
+          {suggested && (
+            <TestScope
+              kind={v.kind}
+              ticked={v.topicIds.length}
+              topics={subject.terms
+                .flatMap((t) => t.topics)
+                .filter((t) => suggested[subject.code]?.includes(t.id))}
+              onTick={(topicIds) => setV({ ...v, topicIds })}
+            />
+          )}
           {subject.terms.map((term) => (
             <details
               key={term.number}
@@ -377,5 +393,58 @@ function Fields({
         {submitLabel}
       </Button>
     </form>
+  );
+}
+
+/**
+ * LE5.08: whose scope it is. What the parent ticks is the parent's choice; what the school plan
+ * suggests is only a suggestion until the parent ticks it and saves. Suggesting stores nothing.
+ */
+function TestScope({
+  kind,
+  ticked,
+  topics,
+  onTick,
+}: {
+  kind: Kind;
+  ticked: number;
+  topics: { id: string; title: string }[];
+  onTick: (topicIds: string[]) => void;
+}) {
+  if (ticked > 0)
+    return (
+      <p className="text-base font-semibold" data-scope="chosen" role="status">
+        You chose {ticked} topic{ticked === 1 ? "" : "s"}. Only the topics you tick and save are
+        used.
+      </p>
+    );
+  return (
+    <>
+      <p className="text-base" data-scope="unknown" role="status">
+        We don&apos;t know yet what the {kind} covers. Until you choose, nothing is planned for it.
+      </p>
+      {/* An exam may cover more than one term: nothing is suggested until OQ374 is answered. */}
+      {kind === "test" && topics.length > 0 && (
+        <section
+          className="flex flex-col gap-2 rounded-lg border-2 border-dashed border-zinc-500 p-3"
+          data-testid="scope-suggestion"
+        >
+          <p className="font-semibold">A suggestion, not confirmed</p>
+          <p className="text-sm text-zinc-700">
+            From the school plan: the topics of the term the class is busy with, up to the topic
+            marked &quot;in class now&quot;. The school decides what is in the test, so check the
+            class notice first.
+          </p>
+          <ul className="list-disc pl-5 text-base">
+            {topics.map((t) => (
+              <li key={t.id}>{t.title}</li>
+            ))}
+          </ul>
+          <SecondaryButton type="button" onClick={() => onTick(topics.map((t) => t.id))}>
+            Tick these, then check them
+          </SecondaryButton>
+        </section>
+      )}
+    </>
   );
 }

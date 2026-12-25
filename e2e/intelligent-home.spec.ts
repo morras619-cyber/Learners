@@ -172,6 +172,47 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/\/kids\/exams$/);
   });
 
+  test("a finished practice test says what went well and what may come next (LE4.16)", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    await childAtHome(page, "ihomeafter", "5");
+    await page.goto("/kids/exams/MATH");
+    await page.getByRole("checkbox").first().check();
+    await page.getByRole("button", { name: "Start a practice test" }).click();
+    await expect(page).toHaveURL(/\/kids\/test\//);
+    const done = page.getByText("Test done!").filter({ visible: true });
+    for (let i = 1; i <= 25; i++) {
+      const status = page
+        .getByText(new RegExp(`^Question ${i} of \\d+$`))
+        .filter({ visible: true });
+      await expect(status.or(done).first()).toBeVisible();
+      if (await done.isVisible()) break;
+      const pad = page.getByTestId("number-pad").filter({ visible: true });
+      const answers = page.getByTestId("choices").filter({ visible: true }).getByRole("button");
+      if (await pad.isVisible()) {
+        await pad.getByRole("button", { name: "1", exact: true }).click();
+        await page
+          .getByRole("button", { name: /^(Next|Finish)$/ })
+          .filter({ visible: true })
+          .click();
+      } else await answers.first().click();
+    }
+    await expect(done).toBeVisible();
+    await expect(page.getByTestId("went-well").filter({ visible: true })).toBeVisible();
+    const next = page.getByTestId("next-step").filter({ visible: true });
+    await expect(next.getByRole("heading", { name: "What next?" })).toBeVisible();
+    await expect(next.locator('a[href^="/kids/topics/"]')).toHaveCount(1);
+    await expect(next.getByRole("link", { name: "Or choose something else" })).toBeVisible();
+    await expect(page.getByText("%")).toHaveCount(0);
+    await page.setViewportSize({ width: 320, height: 700 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      "result fits 320px",
+    ).toBeLessThanOrEqual(320);
+    await check(page, "practice test result with the switch on");
+  });
+
   test("Learn & Practise opens every subject for the grade, each a real link", async ({ page }) => {
     await childAtHome(page, "ihomesubj", "4");
     await page.getByRole("button", { name: "Learn & Practise", exact: true }).click();
@@ -334,6 +375,16 @@ test.describe("switch on", () => {
     }
     await expect(another).toBeVisible();
     await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    // LE1.06: what was worked on, a good place to stop, and at most one step from the planner.
+    await expect(page.getByTestId("worked-on").filter({ visible: true })).toContainText(
+      /multiplication/i,
+    );
+    await expect(page.getByTestId("good-stop").filter({ visible: true })).toBeVisible();
+    expect(await page.getByTestId("next-step").filter({ visible: true }).count()).toBeLessThan(2);
+    await expect(page.getByRole("link", { name: "Stop for now" })).toHaveAttribute(
+      "href",
+      "/kids/home",
+    );
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(wide, "finish 390px").toBeLessThanOrEqual(390);
     // Ink buttons stay button-sized, never stretched into tall blocks.
@@ -600,8 +651,12 @@ test.describe("switch on", () => {
     await field("Short name").fill("Maths test");
     await field("Date").fill(inDays(5));
     await field("Subject").selectOption({ label: "Mathematics" });
+    // LE5.08: not known until the parent chooses; with no class topic nothing is suggested.
+    await expect(page.getByText("We don't know yet what the test covers.")).toBeVisible();
+    await expect(page.getByTestId("scope-suggestion")).toHaveCount(0);
     await page.getByText("Term 1", { exact: true }).click();
     await page.getByRole("checkbox").first().check();
+    await expect(page.getByText("You chose 1 topic.")).toBeVisible();
     await page.getByRole("button", { name: "Add to the calendar" }).click();
     await expect(page.getByText("Added to the calendar.")).toBeVisible();
     await page.goto("/account");
@@ -676,6 +731,33 @@ test.describe("switch on", () => {
     }
     // After an answer the buddy has still not reacted: nothing says right or wrong.
     await expectQuietBuddy(page);
+  });
+
+  test("a parent confirms a suggested test scope by ticking and saving it (LE5.08)", async ({
+    page,
+  }) => {
+    const email = await childAtHome(page, "ihomescope", "6");
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/account/);
+    await page.goto("/account/calendar");
+    const add = page.getByRole("link", { name: "Add for Lindi" });
+    const childId = (await add.getAttribute("href"))!.split("/").pop()!;
+    await page.goto(`/account/children/${childId}/class`);
+    await page.getByLabel("Mathematics").selectOption({ index: 2 });
+    await page.getByRole("button", { name: /Save/ }).click();
+    await page.goto(`/account/calendar/add/${childId}`);
+    const field = (label: string) =>
+      page.getByLabel(label, { exact: true }).filter({ visible: true });
+    await field("Short name").fill("Maths test");
+    await field("Subject").selectOption({ label: "Mathematics" });
+    const box = page.getByTestId("scope-suggestion").filter({ visible: true });
+    await expect(box.getByText("A suggestion, not confirmed")).toBeVisible();
+    await expect(page.locator('input[name="topicIds"]:checked')).toHaveCount(0);
+    await box.getByRole("button", { name: "Tick these, then check them" }).click();
+    await expect(box).toHaveCount(0);
+    await expect(page.getByText(/^You chose \d+ topics?\./)).toBeVisible();
+    await page.getByRole("button", { name: "Add to the calendar" }).click();
+    await expect(page.getByText(/\d+ topics? you chose/).first()).toBeVisible();
   });
 
   test("the child picker and PIN in the Sketchbook look; the PIN rules are unchanged (SK-5)", async ({
@@ -754,6 +836,11 @@ test.describe("switch on", () => {
     await page.locator('a[href$="/progress"]').first().click();
     await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
     await expect(page.getByTestId("msg-next")).toBeVisible();
+    // LE8.37: no choice of subject or period while there is nothing to choose from; an address
+    // with a period still opens the page, and what the parent can do is never filtered away.
+    await expect(page.getByTestId("progress-filter")).toHaveCount(0);
+    await page.goto(`${page.url()}?period=week&subject=MATH`);
+    await expect(page.getByTestId("msg-you").filter({ visible: true })).toBeVisible();
     // A brand-new child: nothing is claimed, and nothing alarming is said.
     await expect(
       page.getByRole("main").filter({ has: page.getByTestId("msg-next") }),

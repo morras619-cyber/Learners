@@ -63,11 +63,13 @@ export type ParentSubject = {
   answers: Answer[];
 };
 /** The Brain's level for a skill went up, and is still there. */
-export type Improved = { title: string; day: string; level: Level };
+export type Improved = { subject: string; title: string; day: string; level: Level };
 /** A lesson outside a teaching journey, and what the child showed alone before and after it. */
-export type Taught = { title: string; record: TeachingRecord<string> };
+export type Taught = { subject: string; title: string; record: TeachingRecord<string> };
 /** A teaching journey, in the words the parent already sees on "What Wraggies knows". */
 export type Journey = {
+  /** The subject's code; "" where the skill's subject is not one of the child's. */
+  subject: string;
   title: string;
   open: boolean;
   label: JourneyBoxProps["view"]["label"];
@@ -300,7 +302,7 @@ export async function parentProgress(
   });
 
   const skills = progress.subjects.flatMap((s) =>
-    s.items.flatMap((x) => (x.skill ? [x.skill] : [])),
+    s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
   );
   const boxes = [
     ...learning.topics.flatMap((t) =>
@@ -312,6 +314,15 @@ export async function parentProgress(
       k.journeys.map((box) => ({ code: k.code, title: k.name, box })),
     ),
   ];
+  // For the parent's subject filter (LE8.37): the subject of each journey's skill.
+  const journeySubjects = new Map(
+    (
+      await db.diagnosticSkill.findMany({
+        where: { code: { in: boxes.map((b) => b.code) } },
+        select: { code: true, topic: { select: { subject: { select: { code: true } } } } },
+      })
+    ).map((s) => [s.code, s.topic.subject.code]),
+  );
   // A journey keeps its own account of its answers (the Brain does not read them), so a skill
   // with a journey never gets a second, different verdict from teaching-record.ts.
   const inJourney = new Set(boxes.map((b) => b.code));
@@ -325,7 +336,9 @@ export async function parentProgress(
   const lessons = o.allowDraftContent
     ? skills
         .filter((s) => !inJourney.has(s.code))
-        .flatMap((s) => lessonsTaught(s).map((record) => ({ title: skillName(s), record })))
+        .flatMap((s) =>
+          lessonsTaught(s).map((record) => ({ subject: s.subject, title: skillName(s), record })),
+        )
         .sort((a, b) => b.record.taughtAt.getTime() - a.record.taughtAt.getTime())
     : [];
 
@@ -344,11 +357,14 @@ export async function parentProgress(
     improved: skills
       .flatMap((s) => {
         const day = improvedOn(s.understanding);
-        return day ? [{ title: skillName(s), day, level: s.understanding.level }] : [];
+        return day
+          ? [{ subject: s.subject, title: skillName(s), day, level: s.understanding.level }]
+          : [];
       })
       .sort((a, b) => b.day.localeCompare(a.day)),
     lessons,
-    journeys: boxes.map(({ title, box }) => ({
+    journeys: boxes.map(({ code, title, box }) => ({
+      subject: journeySubjects.get(code) ?? "",
       title,
       open: box.view.label !== "Finished" && box.view.label !== "Stopped early",
       label: box.view.label,

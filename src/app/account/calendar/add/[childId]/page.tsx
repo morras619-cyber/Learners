@@ -9,6 +9,7 @@ import { eventFormChoices, todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { requireParent } from "@/lib/session";
+import { suggestedScopes } from "@/lib/test-scope";
 import { createEventAction } from "../../actions";
 import { EventForm } from "../../EventForm";
 
@@ -48,6 +49,7 @@ async function AddEvent({ params }: { params: Promise<{ childId: string }> }) {
           reminderDaysBefore: "2",
         }}
         subjects={data.subjects}
+        suggested={getConfig().intelligentHome ? await suggestedScopes(getDb(), data) : undefined}
         others={data.others}
         submitLabel="Add to the calendar"
       />
