@@ -375,12 +375,16 @@ describe("the practice exam on the phone (LE4.02)", () => {
       sections: web.sections,
     });
     expect(said.paper.lines).toContain(
-      "Your school's exam can be different. Ask your teacher what it is about.",
-    );
-    expect(said.paper.lines).toContain(
-      "This is only practice. It does not tell you what will be in your school's exam.",
+      "This is only practice. Your school's exam can be different. Ask your teacher what it is about.",
     );
     expect(said.paper.lines).toContain("Not every topic is in this paper.");
+    // How it works, in a list of its own and nowhere else.
+    expect(said.paper.tips).toEqual([
+      "Take your time. The clock never stops you.",
+      "Every answer is saved. You can stop and come back.",
+      "There are no hints. You see your marks at the end.",
+    ]);
+    expect(said.paper.lines).not.toContain(said.paper.tips[2]);
     // Nothing else is sent: no question and no answer.
     expect(Object.keys(said).sort()).toEqual([
       "carryOn",
@@ -398,9 +402,17 @@ describe("the practice exam on the phone (LE4.02)", () => {
       "minutes",
       "questions",
       "sections",
+      "tips",
     ]);
     expect(said).toMatchObject({ showsDraft: true, carryOn: null });
     expect(await db.practiceTest.count()).toBe(0);
+  });
+
+  it("says which parts are on paper, without calling it the real test", async () => {
+    const kid = await phoneChild();
+    const { lines } = (await json(exam(kid, "SSH", "4"))).paper;
+    expect(lines.join(" ")).toContain("The draft pattern we follow also has parts on paper.");
+    expect(lines.join(" ")).not.toContain("real test");
   });
 
   it("names a topic with no questions, as the website does", async () => {
@@ -470,7 +482,7 @@ describe("the practice exam on the phone (LE4.02)", () => {
     const said = await json(exam(kid, "MATH", "4"));
     expect(said.title).toBe("Jaareinde-oefeneksamen");
     expect(said.paper.lines).toContain(
-      "Dit is net oefening. Dit sê nie vir jou wat in jou skool se eksamen gaan wees nie.",
+      "Dit is net oefening. Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
     );
   });
 

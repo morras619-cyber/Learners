@@ -250,6 +250,9 @@ describe("the child's own choice, said calmly", () => {
     const page = await testPage(id);
     expect(page).toContain("End-of-year practice exam");
     expect(page).toContain('data-testid="exam-section"');
+    // Never "just like the real test": the pattern is a draft.
+    expect(page).toContain("There are no hints. You see your marks at the end.");
+    expect(page).not.toContain("real test");
     await answer(learner, id, 0);
     expect((await testView(db, learner.id, id))!.index).toBe(1);
     const start = await startPage("MATH", 4);
@@ -433,6 +436,25 @@ describe("after the paper", () => {
     const worn = (await examStart(db, learner, code, 4, opts))!.paper!;
     expect(worn.metBefore).toBe(worn.questions);
     expect(await startPage(code, 4)).toContain(`You have seen ${worn.metBefore} of these`);
+  });
+
+  it("says which parts are on paper without calling it the real test, and marks once", async () => {
+    const { learner } = await child();
+    const words = "The draft pattern we follow also has parts on paper.";
+    const start = await startPage("SSH", 4);
+    expect(start).toContain(words);
+    const id = (await startExam(db, learner, "SSH", 4, opts))!;
+    const { items } = await planOf(id);
+    for (const [i, item] of items.entries()) {
+      // A written question says its marks beside the answer; a tap question beside its part.
+      const line = (await testPage(id)).match(/data-testid="exam-section">(.*?)<\/p>/)![1];
+      expect(/\d+ marks?$/.test(line), line).toBe(!item.written);
+      await answer(learner, id, i);
+    }
+    expect(items.some((i) => i.written) && items.some((i) => !i.written)).toBe(true);
+    const result = await testPage(id);
+    expect(result).toContain(words);
+    for (const html of [start, result]) expect(html).not.toContain("real test");
   });
 
   it("says no comparison with another paper, on either side, and concludes nothing", async () => {

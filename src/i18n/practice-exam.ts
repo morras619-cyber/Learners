@@ -25,11 +25,14 @@ const en = {
   minutes: (n: number) => `About ${n} minutes`,
   shorter: (of: number) => `The pattern we follow has ${of} marks. This one is shorter.`,
   /** Honest about what it is not: never the school's paper, never a prediction. */
-  onlyPractice: "This is only practice. It does not tell you what will be in your school's exam.",
-  notTheRealOne: "Your school's exam can be different. Ask your teacher what it is about.",
+  notTheRealOne:
+    "This is only practice. Your school's exam can be different. Ask your teacher what it is about.",
   takeYourTime: "Take your time. The clock never stops you.",
   saved: "Every answer is saved. You can stop and come back.",
   noHints: "There are no hints. You see your marks at the end.",
+  /** The pattern is a draft, so this says nothing about "the real test". */
+  onPaper:
+    "The draft pattern we follow also has parts on paper. They are not in this practice exam:",
   parts: "In this paper",
   metBefore: (n: number) =>
     n === 1
@@ -94,12 +97,13 @@ const af: PracticeExamMessages = {
   marks: (n) => (n === 1 ? "1 punt" : `${n} punte`),
   minutes: (n) => `Omtrent ${n} minute`,
   shorter: (of) => `Die patroon wat ons volg, het ${of} punte. Hierdie een is korter.`,
-  onlyPractice:
-    "Dit is net oefening. Dit sê nie vir jou wat in jou skool se eksamen gaan wees nie.",
-  notTheRealOne: "Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
+  notTheRealOne:
+    "Dit is net oefening. Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
   takeYourTime: "Vat jou tyd. Die horlosie keer jou nooit nie.",
   saved: "Elke antwoord word gestoor. Jy kan ophou en later terugkom.",
   noHints: "Daar is geen wenke nie. Jy sien jou punte aan die einde.",
+  onPaper:
+    "Die konsep-patroon wat ons volg, het ook dele op papier. Hulle is nie in hierdie oefeneksamen nie:",
   parts: "In hierdie vraestel",
   metBefore: (n) =>
     n === 1

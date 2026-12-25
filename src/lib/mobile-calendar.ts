@@ -15,7 +15,6 @@ import { getDb } from "@/db/client";
 import { displayTitle } from "@/components/kids/title";
 import { canChooseTest, examCentre, examTopics, startAnother, startChosen } from "@/exams/centre";
 import { examStart, startExam } from "@/exams/practice-exam";
-import { messagesFor } from "@/i18n";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import {
   addDays,
@@ -293,16 +292,12 @@ export async function mobileExamStart(request: Request, ctx: ExamCtx) {
           ? [`${x.otherTerms} ${paper.otherTermSections.join("; ")}.`]
           : []),
         ...(paper.leftOut ? [x.leftOut] : []),
-        ...(paper.onPaper.length > 0
-          ? [`${messagesFor(learner.language).test.onPaper} ${paper.onPaper.join("; ")}.`]
-          : []),
+        ...(paper.onPaper.length > 0 ? [`${x.onPaper} ${paper.onPaper.join("; ")}.`] : []),
         ...(paper.schoolMarks > paper.marks ? [x.shorter(paper.schoolMarks)] : []),
-        x.onlyPractice,
         x.notTheRealOne,
-        x.takeYourTime,
-        x.saved,
-        x.noHints,
       ],
+      // How it works: a short list of its own, as on the website.
+      tips: [x.takeYourTime, x.saved, x.noHints],
     },
     showsDraft: true,
   });

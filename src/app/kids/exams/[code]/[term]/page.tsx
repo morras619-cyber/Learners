@@ -119,11 +119,10 @@ async function Start({ params }: Props) {
               {paper.leftOut && <p>{x.leftOut}</p>}
               {paper.onPaper.length > 0 && (
                 <p>
-                  {m.test.onPaper} {paper.onPaper.join("; ")}.
+                  {x.onPaper} {paper.onPaper.join("; ")}.
                 </p>
               )}
               {paper.schoolMarks > paper.marks && <p>{x.shorter(paper.schoolMarks)}</p>}
-              <p>{x.onlyPractice}</p>
               <p>{x.notTheRealOne}</p>
             </section>
             <ul className="flex w-full list-disc flex-col gap-1 pl-6 text-left text-lg font-bold">

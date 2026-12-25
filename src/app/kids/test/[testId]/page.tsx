@@ -213,7 +213,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   );
 
   if (!view.completed && view.current) {
-    const intro = view.kind === "check" ? m.test.checkIntro : m.test.noHints;
+    const intro =
+      view.kind === "check" ? m.test.checkIntro : view.exam ? x.noHints : m.test.noHints;
     return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
@@ -226,7 +227,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
             {view.exam?.section && view.exam.marks !== null && (
               <p className="text-lg font-bold" data-testid="exam-section">
-                {view.exam.section} · {x.marks(view.exam.marks)}
+                {/* A written question says its own marks, beside the answer. */}
+                {view.exam.section}
+                {!view.current.written && ` · ${x.marks(view.exam.marks)}`}
               </p>
             )}
           </>
@@ -366,7 +369,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         )}
         {r.onPaper.length > 0 && (
           <div className="w-full text-left text-lg text-zinc-700">
-            <p className="font-bold">{m.test.onPaper}</p>
+            <p className="font-bold">{r.exam ? x.onPaper : m.test.onPaper}</p>
             <ul className="list-disc pl-6">
               {r.onPaper.map((x) => (
                 <li key={x}>{x}</li>
