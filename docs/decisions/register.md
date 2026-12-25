@@ -1283,3 +1283,19 @@ they are next relied on.
   activating an unapproved curriculum, and the active-version filter in `store.ts`. Rehearsals on
   throwaway local databases. The migrations stay out of `integration`, because an approved build
   there applies every migration it finds.
+
+### FD-0094 · The combined version may go to the preview, and its new screens may be tested there
+
+- Date: 25 December 2026 · Category: integration, activation · Status: Approved, with conditions.
+- Source: the founder in the development chat: "Approved. I authorise: …".
+- Decision: the existing preview database may be updated to content version
+  `b8f5eab8bd3a4794984a9e3e0a48597f6a20565a4a6b1b40b65d33596fb69e7b`; pull request #72 may merge into
+  `integration` once the database's identity is confirmed, the recovery time is recorded and all
+  required checks pass; `INTELLIGENT_HOME` may then be turned on in the permanent preview, for made-up
+  learners only, after the deployment has been verified.
+- Recovery: the existing six-hour Neon history. No extra branch, infrastructure or cost.
+- Still off until their own conditions are met: the improved Brain, knowledge transfer and every
+  other separately controlled feature.
+- Not authorised: commercial release, real families, production database changes, the issue #20
+  migrations. This is not final acceptance of the application; the remaining LE1 to LE9 work,
+  including the redesigned parent dashboard, continues.
