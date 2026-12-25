@@ -22,8 +22,24 @@ import {
 } from "@/curriculum/browse";
 import { topicContent } from "@/diagnosis/checkup";
 import { classTopicIds } from "@/lib/class-topics";
+import { restingTopics } from "@/learning/planner/practice-rests";
+import { getConfig } from "@/lib/config";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { hasPracticeQuestions } from "@/practice/session";
+
+/**
+ * #67 gap 13: with the intelligent homepage switch the phone also shows the challenges, left out
+ * where the Brain rests a topic today. Null with the switch off: the phone then shows none, and
+ * the older `offers` and `activities` stay exactly as they were.
+ */
+async function restsFor(
+  db: Db,
+  learner: MobileLearner,
+  on: Parameters<typeof restingTopics>[2],
+  allowDraftContent: boolean,
+) {
+  return getConfig().intelligentHome ? restingTopics(db, learner, on, { allowDraftContent }) : null;
+}
 
 /** The signed-in child, exactly as findLearnerSession returns it for both apps. */
 export type MobileLearner = {
@@ -60,6 +76,16 @@ export async function mobileSubject(
   const marked = (await classTopicIds(db, learner.id)).get(data.subject.code) ?? null;
   const allTopics = data.terms.flatMap((term) => term.topics);
   const offers = await subjectOffers(db, learner, data.subject.code, { allowDraftContent });
+  const resting = await restsFor(
+    db,
+    learner,
+    { subjectCode: data.subject.code },
+    allowDraftContent,
+  );
+  const challenges =
+    resting && resting.size > 0
+      ? await subjectOffers(db, learner, data.subject.code, { allowDraftContent, resting })
+      : offers;
   const stars = await masteryStars(
     db,
     learner.id,
@@ -70,6 +96,7 @@ export async function mobileSubject(
     subject: { code: data.subject.code, name: data.subject.name },
     inClassTopicId: allTopics.some((t) => t.id === marked) ? marked : null,
     offers: { quick: offers.quick, memory: offers.memory },
+    ...(resting && { challenges: { quick: challenges.quick, memory: challenges.memory } }),
     terms: data.terms.map((term) => ({
       number: term.number,
       topics: term.topics.map((t) => ({
@@ -97,6 +124,7 @@ export async function mobileTopic(
   const hasCheckup = !!(await topicContent(db, learner, topic.id, allowDraftContent));
   const inClass = (await classTopicIds(db, learner.id)).get(topic.subject.code) === topic.id;
   const offers = await topicOffers(db, learner, topic.id, { allowDraftContent });
+  const resting = await restsFor(db, learner, { topicId: topic.id }, allowDraftContent);
   return {
     version: 1,
     topic: {
@@ -121,6 +149,12 @@ export async function mobileTopic(
       masteryTriedToday: offers.masteryTriedToday,
       puzzles: offers.puzzle,
     },
+    ...(resting && {
+      challenges: {
+        mastery: offers.mastery && !resting.has(topic.id),
+        masteryTriedToday: offers.masteryTriedToday,
+      },
+    }),
     star: offers.star,
     inClass,
     showsDraft: topic.showsDraft,

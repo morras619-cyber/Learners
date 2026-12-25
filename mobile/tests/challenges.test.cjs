@@ -1,0 +1,32 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {
+  CHALLENGES,
+  subjectChallenges,
+  masteryState,
+  finishTitle,
+  isChallenge,
+} = require("../challengeWords.cjs");
+
+test("a challenge shows only when the server offers it (older servers and the switch off: none)", () => {
+  assert.deepEqual(subjectChallenges({ challenges: { quick: true, memory: true } }), ["quick", "memory"]);
+  assert.deepEqual(subjectChallenges({ challenges: { quick: false, memory: true } }), ["memory"]);
+  // `offers` alone is the older contract: nothing new appears on the phone.
+  assert.deepEqual(subjectChallenges({ offers: { quick: true, memory: true } }), []);
+  assert.deepEqual(subjectChallenges(null), []);
+  assert.equal(masteryState({ challenges: { mastery: true, masteryTriedToday: false } }), "ready");
+  assert.equal(masteryState({ challenges: { mastery: false, masteryTriedToday: true } }), "tomorrow");
+  assert.equal(masteryState({ activities: { mastery: true } }), null);
+});
+
+test("the end says what happened: a mastery challenge not passed is never called done", () => {
+  const end = (activity, correctCount, passMark = null) => ({ activity, correctCount, passMark });
+  assert.equal(finishTitle(end("mastery", 6, 7), 0), CHALLENGES[0].masteryNotYet);
+  assert.equal(finishTitle(end("mastery", 7, 7), 1), CHALLENGES[1].masteryPassed);
+  assert.equal(finishTitle(end("mastery", 8), 0), CHALLENGES[0].masteryNotYet);
+  assert.equal(finishTitle(end("memory", 3), 0), "You remembered 3 things from earlier!");
+  assert.equal(finishTitle(end("round", 3), 0), null);
+  assert.equal(finishTitle(end("quick", 3), 0), null);
+  assert.equal(isChallenge({ activity: "memory" }), true);
+  assert.equal(isChallenge({ activity: "quick" }), false);
+});

@@ -45,7 +45,17 @@ type Learner = {
   homeLanguage: string;
   artForms: string[];
 };
-type Opts = { allowDraftContent: boolean; now?: Date; rng?: Rng };
+type Opts = {
+  allowDraftContent: boolean;
+  now?: Date;
+  rng?: Rng;
+  /** Topics the Brain rests now (planner/practice-rests.ts): no question comes from them. */
+  resting?: ReadonlySet<string>;
+};
+
+/** Without the resting topics. */
+const awake = (topicIds: string[], { resting }: Opts) =>
+  resting ? topicIds.filter((id) => !resting.has(id)) : topicIds;
 
 const SubjectCode = z.string().regex(/^[A-Z]{2,10}$/);
 
@@ -133,7 +143,10 @@ async function memoryObjectives(db: Db, learnerId: string, topicIds: string[], n
 /** The subject page and home screen: can this child start a quick or memory challenge? */
 export async function subjectOffers(db: Db, learner: Learner, subjectCode: string, opts: Opts) {
   const now = opts.now ?? new Date();
-  const topics = await visibleTopicIds(db, learner, subjectCode, opts.allowDraftContent);
+  const topics = awake(
+    await visibleTopicIds(db, learner, subjectCode, opts.allowDraftContent),
+    opts,
+  );
   if (topics.length === 0) return { quick: false, memory: false };
   const done = await practised(db, learner.id, topics);
   const quickTopics = new Set(done.map((d) => d.objective.topicId));
@@ -215,7 +228,7 @@ export async function topicOffers(db: Db, learner: Learner, topicId: string, opt
     masteryStars(db, learner.id, [topicId]),
   ]);
   return {
-    mastery: ready && !today?.completedAt,
+    mastery: ready && !today?.completedAt && !opts.resting?.has(topicId),
     masteryTriedToday: !!today?.completedAt,
     star: stars.has(topicId),
     puzzle: questions.some(isPuzzle),
@@ -276,7 +289,10 @@ function masteryQuestions(
 
 export async function startQuick(db: Db, learner: Learner, subjectCode: string, opts: Opts) {
   const rng = opts.rng ?? Math.random;
-  const topics = await visibleTopicIds(db, learner, subjectCode, opts.allowDraftContent);
+  const topics = awake(
+    await visibleTopicIds(db, learner, subjectCode, opts.allowDraftContent),
+    opts,
+  );
   if (topics.length === 0) return null;
   const done = new Set((await practised(db, learner.id, topics)).map((d) => d.objective.topicId));
   if (done.size < RULES.quick.minTopics) return null;
@@ -312,11 +328,12 @@ export async function startMemory(
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
   const single = "topicId" in on;
-  const topics = single
+  const visible = single
     ? (await visibleTopic(db, learner, on.topicId, opts.allowDraftContent))
       ? [on.topicId]
       : []
     : await visibleTopicIds(db, learner, on.subjectCode, opts.allowDraftContent);
+  const topics = awake(visible, opts);
   if (topics.length === 0) return null;
   const old = await memoryObjectives(db, learner.id, topics, now);
   if (old.length < (single ? 1 : RULES.memory.minObjectives)) return null;
@@ -357,6 +374,7 @@ export async function startMastery(db: Db, learner: Learner, topicId: string, op
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
   if (!(await visibleTopic(db, learner, topicId, opts.allowDraftContent))) return null;
+  if (opts.resting?.has(topicId)) return null;
   // Once a day: an unfinished one carries on; a finished one waits until tomorrow.
   const today = await masteryToday(db, learner.id, topicId, now);
   if (today) return today.completedAt ? null : today.id;

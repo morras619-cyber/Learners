@@ -10,6 +10,7 @@ import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
+const { CHALLENGES, finishTitle, isChallenge } = require("./challengeWords.cjs");
 const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 
@@ -610,6 +611,9 @@ export default function LivePractice({
           )}
         </Text>
       )}
+      {ready && !view.completed && isChallenge(view) && !readingShown && !deskShown && (
+        <Text style={s.body}>{CHALLENGES[lang ? 1 : 0].noHints}</Text>
+      )}
       {!!error && (
         <View style={s.card}>
           <Text accessibilityRole="alert" style={s.body}>
@@ -626,7 +630,8 @@ export default function LivePractice({
         <View style={s.card}>
           <BuddyPortrait buddy={buddy} excited style={s.mascot} />
           <Text style={s.heading}>
-            {t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
+            {finishTitle(view, lang) ||
+              t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
           </Text>
           <Text style={s.label}>{view.xpEarned} XP</Text>
           <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
