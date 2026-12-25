@@ -67,6 +67,9 @@ export interface SubjectPack {
   /** A-B51-3 (issue #51 first slice, "v4.3-b51"): new journeys when config's `b51Slice1` is on
    * (off by default everywhere, refused in production). Absent: the pack never uses it. */
   b51Rules?: EngineRules;
+  /** "v4.3-b51-transfer": the same with the transfer check, when config's `b51Transfer` is on too
+   * (off by default everywhere, refused in production). */
+  b51TransferRules?: EngineRules;
   /** Every rules version a stored journey of this pack may have (includes `rules`). */
   ruleVersions: readonly EngineRules[];
   /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own

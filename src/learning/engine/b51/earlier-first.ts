@@ -23,7 +23,7 @@ import { ownWork, teachingShownIn, type SittingPlan } from "../own-work";
 import type { EarlierState } from "../types";
 import { packFor } from "@/learning/packs";
 import { lessonWay } from "./guard";
-import { ENGINE_RULES_V43_B51 } from "./rules";
+import { B51_VERSIONS } from "./rules";
 
 type ReadDb = Pick<Db, "practiceSession" | "learnerProfile" | "diagnosticSkill" | "skillLesson">;
 type Session = {
@@ -244,7 +244,7 @@ export async function waitingForEarlier(
       learnerProfileId: learnerId,
       skillId: { in: mine.map((s) => s.id) },
       open: true,
-      rulesVersion: ENGINE_RULES_V43_B51.version,
+      rulesVersion: { in: [...B51_VERSIONS] },
     },
   });
   if (!rows.length) return out;

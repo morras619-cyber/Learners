@@ -50,7 +50,7 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
-import { b51Of } from "./b51/rules";
+import { b51Of, transferOf } from "./b51/rules";
 import { sufficient as enoughEvidence } from "./b51/choose";
 import {
   B51_NOT_YET_NOTES,
@@ -182,6 +182,8 @@ export function* journey(
   const S = sameDayOf(R);
   /** A-B51-3's first slice (absent before "v4.3-b51": every v4.3 path below is unchanged). */
   const B = b51Of(R);
+  /** The transfer check (v4.4, v4.5 and "v4.3-b51-transfer"); null: this version has none. */
+  const TR = transferOf(R);
   const band: Band = opts.band ?? "intermediate";
   /** v4.5: days with a lesson. Checks alone never fall on them (same day = "after teaching"). */
   const lessonDays = new Set<number>();
@@ -561,7 +563,7 @@ export function* journey(
   };
   /** v4.4: the transfer check: unfamiliar questions alone, its own conclusion (decision 270). */
   const transferCheck = function* (): Gen<void> {
-    const T = V!.transfer;
+    const T = TR!;
     const met = new Set(t.answers.map((a) => a.form));
     t.phase = "checking";
     const got: { a: EngineAnswer; i: number }[] = [];
@@ -1426,7 +1428,7 @@ export function* journey(
     // v4.4: the transfer check once, after the first "can do it alone": on the next later day,
     // or, if that day is the memory check's, straight after the memory check.
     let transferAfter = false;
-    if (V && !transferTaken && opts.transferForms?.length === 0) {
+    if (TR && !transferTaken && opts.transferForms?.length === 0) {
       // The pack has no question tagged for transfer that this journey has not used: no
       // transfer claim can be made (never "shown").
       transferTaken = true;
@@ -1434,7 +1436,7 @@ export function* journey(
       log("transfer check: not available yet for this skill");
       decide("transfer-not-available", [], "no unfamiliar transfer questions for this skill yet");
     }
-    if (V && transfer === null && !transferTaken) {
+    if (TR && transfer === null && !transferTaken) {
       transferTaken = true;
       day = yield* nextDay();
       if (day < firstDue) {
@@ -1643,7 +1645,7 @@ export function* journey(
 
   if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");
   t.phase = "finished";
-  const v44 = V ? { transfer, stepBacks, switchedEarly } : {};
+  const v44 = V ? { transfer, stepBacks, switchedEarly } : TR ? { transfer } : {};
   return {
     ...v44,
     worked,

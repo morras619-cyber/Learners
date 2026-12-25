@@ -969,6 +969,17 @@ Corrections after the second reviews (25 December 2026; same status):
 Outstanding: a transfer check (question 357) is required before final release approval. No claim of
 transfer is made.
 
+**Update, 25 December 2026 (question 357).** The transfer check is built as its own rules version,
+`v4.3-b51-transfer` (switch `B51_TRANSFER`, off everywhere, refused in production and without
+`B51_SLICE1`). It is the slice's rules plus the numbers of v4.4's transfer check (3 questions, 2
+right, founder decision 270); nothing else differs. Up to "can do it alone" both versions decide
+exactly the same (2,000 made-up children, `b51/transfer.test.ts`), and the result of the transfer
+check changes no other decision. Real sittings: `b51/transfer.db.test.ts`. Four results: shown, not
+shown, not enough evidence, not available. Two of the ten teachable mix-ups in the pack have no question
+of a new kind on their own skill, so they end in "not available". Whether the questions really test
+transfer is for a teacher (questions 274 and 357). Not activated; it needs an independent review
+and the founder's approval.
+
 ## 1. What does not change
 
 - Marking.

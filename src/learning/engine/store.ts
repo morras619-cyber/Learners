@@ -32,7 +32,7 @@ import { checkupMixUps, checkupSkillGap, type CheckupSkillGap } from "@/diagnosi
 import { lessonFor, topicContent } from "@/diagnosis/checkup";
 import { RULES } from "@/diagnosis/evidence";
 import type { EngineRules } from "./rules";
-import { b51Of } from "./b51/rules";
+import { b51Of, transferOf } from "./b51/rules";
 import { EXPLANATION_A, EXPLANATION_B } from "./b51/strategies";
 import { bandOf, sameDayOf } from "./same-day-rules";
 import type { SubjectPack } from "./pack";
@@ -222,7 +222,8 @@ export function newJourneyRules(pack: SubjectPack): EngineRules {
   const c = getConfig();
   // A-B51-3: the first slice of issue #51 ("v4.3-b51"), only where the switch is on and the pack
   // has it. Config refuses B51_SLICE1 together with RETEACH_V44. Off: exactly as before.
-  if (c.b51Slice1 && pack.b51Rules) return pack.b51Rules;
+  if (c.b51Slice1 && pack.b51Rules)
+    return (c.b51Transfer && pack.b51TransferRules) || pack.b51Rules;
   // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
   if (c.reteachV44 && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
   return c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;
@@ -342,11 +343,11 @@ export function positionOf(row: JourneyRow): Position & { events: StoredRecord[]
  */
 export const optionsOf = (row: JourneyRow, rules: EngineRules): JourneyOptions => ({
   start: row.startMethod === "A" || row.startMethod === "B" ? row.startMethod : null,
+  // Transfer needs questions the pack tags for it (decision 270); the skill is the one the
+  // journey started on (observed, written once), so replay always rebuilds the same.
+  ...(transferOf(rules) && { transferForms: transferFormsOf(row) }),
   ...(rules.reteach && {
     stepBack: !!row.stepBackSkill,
-    // Transfer needs questions the pack tags for it (decision 270); the skill is the one the
-    // journey started on (observed, written once), so replay always rebuilds the same.
-    transferForms: transferFormsOf(row),
     prerequisiteFirst:
       !!row.stepBackSkill && Observed.safeParse(row.observed).data?.earlier === "starts_earlier",
   }),

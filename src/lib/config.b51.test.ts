@@ -67,3 +67,20 @@ describe("parseConfig: B51_SLICE1 (A-B51-3)", () => {
     expect(() => parseConfig({ ...dev, B51_SLICE1: "yes" })).toThrow(/B51_SLICE1/);
   });
 });
+
+describe("parseConfig: B51_TRANSFER (question 357, FD-0086)", () => {
+  const both = { B51_SLICE1: "true", B51_TRANSFER: "true" };
+  it("is off by default everywhere, also when the slice is on", () => {
+    for (const env of [dev, test, preview, prod]) expect(parseConfig(env).b51Transfer).toBe(false);
+    expect(parseConfig({ ...dev, B51_SLICE1: "true" }).b51Transfer).toBe(false);
+    expect(parseConfig({ ...preview, ...both })).toMatchObject({
+      b51Slice1: true,
+      b51Transfer: true,
+    });
+  });
+  it("is refused in production, and anywhere without the slice", () => {
+    expect(() => parseConfig({ ...prod, ...both })).toThrow(/B51_TRANSFER is true in production/);
+    for (const env of [dev, test, preview])
+      expect(() => parseConfig({ ...env, B51_TRANSFER: "true" })).toThrow(/without B51_SLICE1/);
+  });
+});
