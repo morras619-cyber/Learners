@@ -188,6 +188,12 @@ export function SeenChart({
   const items = p.subjects.flatMap((s) => s.items);
   const answers = p.subjects.flatMap((s) => s.answers);
   const steps = items.some((x) => x.steps);
+  // A child who can do a skill alone never reads "no skill shown alone yet", whatever the period.
+  const [nothing, note] = !steps
+    ? [o.noChange, none]
+    : items.some((x) => x.steps && x.group === "alone")
+      ? [o.noneNew, o.noneNewNote]
+      : [o.noneAlone, o.noneAloneNote];
   // What is not all right is never cut short.
   const again = items.flatMap((x) => [
     ...(x.slippedSince ? [{ title: x.title, day: x.slippedSince, say: o.slipped }] : []),
@@ -254,8 +260,8 @@ export function SeenChart({
           data-testid="no-change"
           className="flex min-h-36 flex-1 flex-col items-center justify-center gap-1 rounded-lg bg-zinc-50 p-4 text-center"
         >
-          <strong className="text-lg">{steps ? o.noneAlone : o.noChange}</strong>
-          <p className="text-base text-zinc-700">{steps ? o.noneAloneNote : none}</p>
+          <strong className="text-lg">{nothing}</strong>
+          <p className="text-base text-zinc-700">{note}</p>
         </div>
       )}
       {(p.subjects.length > 0 || p.tests.length > 0) && (
@@ -319,6 +325,7 @@ export function StatusNow({
         <h2 id="status" className="text-xl font-bold">
           {o.now}
         </h2>
+        {items.some((x) => x.steps) && <p className="text-sm text-zinc-700">{o.bySkill}</p>}
       </div>
       {items.length === 0 ? (
         <p className="text-base">{p.subjects.length > 0 ? w.noItems : nothing}</p>

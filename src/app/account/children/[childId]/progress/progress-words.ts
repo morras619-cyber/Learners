@@ -45,7 +45,7 @@ const EN = {
   answers: "Answers",
   alone: "Alone",
   helped: "With help",
-  right: (right: number, of: number) => (of === 0 ? "no answers yet" : `${right} of ${of} right`),
+  right: (right: number, of: number) => (of === 0 ? "no answers" : `${right} of ${of} right`),
   key: { right: "right", notYet: "not right yet" },
   answersNote:
     "Alone: a first try, with no help, on a question that was new. With help: everything else, such as after a hint, after a lesson that day, or a question seen before. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
@@ -170,12 +170,12 @@ const AF: ProgressWords = {
   answers: "Antwoorde",
   alone: "Alleen",
   helped: "Met hulp",
-  right: (right, of) => (of === 0 ? "nog geen antwoorde nie" : `${right} van ${of} reg`),
+  right: (right, of) => (of === 0 ? "geen antwoorde nie" : `${right} van ${of} reg`),
   key: { right: "reg", notYet: "nog nie reg nie" },
   answersNote:
     "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les daardie dag, of 'n vraag wat al gesien is. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
 
-  improvedTitle: "Kan dit nou self doen",
+  improvedTitle: "Nou self gewys",
   improved: (n, x, day, level) =>
     level === "remembers_it"
       ? `${x}: ${n} het dit met 'n latere kontrole steeds onthou (${day}).`

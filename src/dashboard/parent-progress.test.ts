@@ -19,6 +19,7 @@ import {
   type ParentSubject,
   requests,
   slippedSince,
+  stillKept,
   youCan,
 } from "./parent-progress";
 import { monthAsked, monthsOn, weekAsked } from "./parent-week";
@@ -50,6 +51,14 @@ describe("what was shown alone", () => {
 });
 
 describe("the days on the steps", () => {
+  it("a good later check does not outlive a poorer one", () => {
+    const brain = (day: string, passed: boolean) => ({ day, passed, right: 1, of: 3 });
+    expect(stillKept("2026-12-12", null)).toBe(true);
+    expect(stillKept("2026-12-12", brain("2026-12-20", false))).toBe(false);
+    expect(stillKept("2026-12-12", brain("2026-12-05", false))).toBe(true);
+    expect(stillKept("2026-12-12", brain("2026-12-20", true))).toBe(true);
+  });
+
   it("'shown alone' never carries a day after 'still knows it'", () => {
     expect(aloneBefore("2026-12-04", "2026-12-18")).toBe("2026-12-04");
     expect(aloneBefore("2026-12-18", "2026-12-12")).toBeNull();

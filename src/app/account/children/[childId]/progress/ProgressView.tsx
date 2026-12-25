@@ -113,7 +113,7 @@ export function ProgressView({
     <>
       <ProgressTop p={all} filter={filter} family={family} page="progress" />
       {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
-      {urgent && <WhatYouCanDo p={p} level={2} />}
+      {urgent && <WhatYouCanDo p={p} level={2} allSubjects={allSubjects} />}
       <div className="grid gap-4 md:grid-cols-2">
         <StatusNow
           p={p}

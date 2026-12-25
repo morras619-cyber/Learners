@@ -131,6 +131,14 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     expect(followed).not.toContain('data-testid="answer-bars"');
   });
 
+  it("a chosen period never says 'no skill shown alone yet' of a skill that can be done alone", () => {
+    const items = [{ ...item("Halves", "alone"), steps: true }];
+    const html = page({ subjects: [{ code: "MATH", name: "Maths", items, answers: [] }] });
+    expect(html).toContain("No skill newly shown alone");
+    expect(html).not.toContain("No skill shown alone yet");
+    expect(html).toContain("Fractions are counted skill by skill.");
+  });
+
   it("says it when a skill shown alone went back, and gives 'getting there' no rising arrow", () => {
     const items = [{ ...item("Halves", "learning"), steps: true, slippedSince: "2026-12-09" }];
     const html = page({ subjects: [{ code: "MATH", name: "Maths", items, answers: [] }] });

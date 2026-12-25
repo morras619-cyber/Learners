@@ -153,6 +153,16 @@ export function improvedOn(u: FractionsSkillBrain["understanding"]): string | nu
     : null;
 }
 
+/** How a teaching sitting's later check ended: still there, or not. */
+const KEPT = ["remembered", "late_check_passed"] as const;
+const NOT_KEPT = ["forgotten", "late_check_failed", "not_shown_while_practising"] as const;
+
+/** A sitting's good check stands only while the Brain saw no poorer one on that day or later. */
+export const stillKept = (
+  day: string,
+  brain: FractionsSkillBrain["understanding"]["laterCheck"],
+): boolean => !brain || brain.passed || brain.day < day;
+
 /**
  * The day to show at "shown alone", beside a teaching sitting's later check. The Brain may count
  * the skill as shown alone only after that check; "alone 18 Dec, still knows it 12 Dec" would make
@@ -457,25 +467,32 @@ export async function parentProgress(
   // The Brain does not read a journey's answers, so it cannot know that the journey's own later
   // checks went well. Without this the overview said "not seen yet" where the details say "still
   // there at the later checks". Not while the skill is being taught again.
-  const kept = new Map<string, string>();
-  const again = new Set<string>();
-  for (const j of await db.skillJourney.findMany({
-    where: { learnerProfileId: child.id, skillId: { in: skills.map((s) => s.skillId) } },
+  // The latest check decides: a skill remembered once and forgotten since is not "still known".
+  const mine = { learnerProfileId: child.id, skillId: { in: skills.map((s) => s.skillId) } };
+  const checks = await db.learningDecision.findMany({
+    where: { journey: mine, kind: { in: [...KEPT, ...NOT_KEPT] } },
+    orderBy: [{ decidedOn: "asc" }, { journey: { episode: "asc" } }, { seq: "asc" }],
     select: {
-      open: true,
-      skill: { select: { code: true } },
-      decisions: {
-        where: { kind: { in: ["remembered", "late_check_passed"] } },
-        orderBy: { decidedOn: "desc" },
-        take: 1,
-        select: { decidedOn: true },
-      },
+      kind: true,
+      decidedOn: true,
+      journey: { select: { skill: { select: { code: true } } } },
     },
-  })) {
-    if (j.open) again.add(j.skill.code);
-    const day = j.decisions[0]?.decidedOn.toISOString().slice(0, 10);
-    if (day && day > (kept.get(j.skill.code) ?? "")) kept.set(j.skill.code, day);
-  }
+  });
+  const lastCheck = new Map(checks.map((c) => [c.journey.skill.code, c]));
+  const again = new Set(
+    (
+      await db.skillJourney.findMany({
+        where: { ...mine, open: true },
+        select: { skill: { select: { code: true } } },
+      })
+    ).map((j) => j.skill.code),
+  );
+  const keptSince = (s: { code: string; understanding: FractionsSkillBrain["understanding"] }) => {
+    const check = lastCheck.get(s.code);
+    if (!check || again.has(s.code) || !KEPT.some((k) => k === check.kind)) return undefined;
+    const day = check.decidedOn.toISOString().slice(0, 10);
+    return stillKept(day, s.understanding.laterCheck) ? day : undefined;
+  };
   const aloneNow = new Set(
     progress.subjects.flatMap((s) =>
       s.items.flatMap((x) => (x.skill && x.state === "alone" ? [x.skill.code] : [])),
@@ -519,7 +536,7 @@ export async function parentProgress(
     improved: skills
       .flatMap((s) => {
         const day = improvedOn(s.understanding);
-        const keptOn = again.has(s.code) ? undefined : kept.get(s.code);
+        const keptOn = keptSince(s);
         return day
           ? [
               {

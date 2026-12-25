@@ -19,6 +19,10 @@ const EN = {
   againSays: (x: string, day: string) => `${x}: not all right yet at a later check (${day}).`,
   slipped: (x: string, day: string) =>
     `${x}: shown alone on ${day}, but not in the latest answers.`,
+  /** Some skill is shown alone already, only not newly in this choice. */
+  noneNew: "No skill newly shown alone",
+  noneNewNote: "What was shown alone before is under “Can do alone”.",
+  bySkill: "Fractions are counted skill by skill.",
   overTimeTitle: "Why is there no line over time?",
   overTime:
     "The questions differ from week to week and from test to test, so a line could show a change that is not real. We will draw one when results can be compared fairly.",
@@ -69,6 +73,9 @@ const AF: OverviewWords = {
   again: "Om weer na te kyk",
   againSays: (x, day) => `${x}: met 'n latere kontrole nog nie heeltemal reg nie (${day}).`,
   slipped: (x, day) => `${x}: op ${day} self gewys, maar nie in die jongste antwoorde nie.`,
+  noneNew: "Geen vaardigheid nuut self gewys nie",
+  noneNewNote: "Wat voorheen self gewys is, staan onder “Kan dit alleen doen”.",
+  bySkill: "Breuke word vaardigheid vir vaardigheid getel.",
   overTimeTitle: "Hoekom is daar nie 'n grafieklyn nie?",
   overTime:
     "Die vrae verskil van week tot week en van toets tot toets, en so 'n lyn kan 'n verandering wys wat nie werklik is nie. Ons sal een teken wanneer resultate regverdig vergelyk kan word.",
@@ -85,7 +92,7 @@ const AF: OverviewWords = {
       : `${n} toetse het geskrewe antwoorde wat u moet nagaan.`,
   alsoTested: (names) => `Ook getoets: ${names}.`,
   allTests: "Sien al die oefentoetse",
-  skills: "Kan dit nou self doen",
+  skills: "Nou self gewys",
   now: "Hoe dit nou staan",
   practised: (n, of) => `${n} van ${of} onderwerpe geoefen`,
   more: (n) => `en nog ${n}`,

@@ -291,10 +291,13 @@ export function WhatYouCanDo({
   p,
   idPrefix,
   level,
+  allSubjects,
 }: {
   p: ParentProgress;
   idPrefix?: string;
   level?: 2 | 3;
+  /** Said when one subject is chosen: a request is never filtered away. */
+  allSubjects?: string;
 }) {
   const w = progressWords(p.language);
   const base = `/account/children/${p.child.id}`;
@@ -307,6 +310,7 @@ export function WhatYouCanDo({
   const all = [p.youCan, ...p.alsoAsked];
   return (
     <Message id="you" idPrefix={idPrefix} title={w.youTitle} urgent={asksParent(p)} level={level}>
+      {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
       {all.map((you, i) => {
         // Skills one after the other lead to the same page: one link after the last of them.
         const link = linkFor(you);

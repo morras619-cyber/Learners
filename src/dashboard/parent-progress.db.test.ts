@@ -230,7 +230,7 @@ describe("How it is going", () => {
     const page = await html(f.childId, f.parentId);
     expect(groups(page)).toEqual([]);
     expect(page).toContain("Too early to say anything about a topic here.");
-    expect(words(page)).toContain("Alone: no answers yet");
+    expect(words(page)).toContain("Alone: no answers");
   });
 
   it("a lesson, then right alone on other days: 'after the lesson', with both numbers", async () => {
@@ -322,10 +322,31 @@ describe("How it is going", () => {
       ["remembers_it", "2027-03-01"],
     ]);
     // Being taught again: the older check is no longer said of it.
-    await journey(true, first.id, []);
-    expect(
-      shown(await parentProgress(db, f.parentId, f.childId, opts())).map(([level]) => level),
-    ).toEqual(["can_do_alone"]);
+    const second = await journey(true, first.id, []);
+    const levels = async () =>
+      shown(await parentProgress(db, f.parentId, f.childId, opts())).map(([level]) => level);
+    expect(await levels()).toEqual(["can_do_alone"]);
+    await db.skillJourney.update({
+      where: { id: second.id },
+      data: { open: null, finishedAt: checkedOn, phase: "finished" },
+    });
+    expect(await levels()).toEqual(["remembers_it"]);
+    // Forgotten at a later check since: the older good check no longer counts.
+    await db.learningDecision.create({
+      data: {
+        journeyId: second.id,
+        learnerProfileId: f.childId,
+        seq: 0,
+        kind: "forgotten",
+        day: 30,
+        decidedOn: new Date("2027-03-02"),
+        evidence: [],
+        independentOnly: true,
+        note: "test",
+        rulesVersion: "v4.3",
+      },
+    });
+    expect(await levels()).toEqual(["can_do_alone"]);
     // The teaching record waits for a teacher's review: never without the draft setting.
     const noDrafts = await parentProgress(db, f.parentId, f.childId, {
       ...opts(),
@@ -354,7 +375,7 @@ describe("How it is going", () => {
     expect(all).toEqual({ own: { right: 1, of: 1 }, helped: { right: 3, of: 4 } });
     const item = p.subjects.flatMap((x) => x.items).find((x) => tally(x.answers).helped.of > 0);
     if (item) expect(tally(item.answers)).toEqual(all);
-    expect(await html(f.childId, f.parentId)).not.toContain("With help:</strong> no answers yet");
+    expect(await html(f.childId, f.parentId)).not.toContain("With help:</strong> no answers");
     // The week: a child who only did teaching sittings did practise.
     const w = await parentWeek(db, f.parentId, f.childId, opts());
     expect(tally(w.answers)).toEqual(all);
