@@ -323,6 +323,8 @@ export const parentEn = {
     topics: (n: number) => s(n, "topic", "topics"),
     changeTopics: "change topics",
     resting: (x: string) => `${x} is resting for now, so nothing is planned on it.`,
+    noTopics:
+      "The topics chosen for this test are no longer in the app. Open the test in the calendar to choose its topics again.",
     noDays: "No study days are left before this test. Add an extra day below if you like.",
     book: " (revise from the school book: no practice in the app yet)",
     hard: " · extra time: found hard",

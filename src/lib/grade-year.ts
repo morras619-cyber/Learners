@@ -4,9 +4,8 @@
  *
  * A grade never changes by itself. Only the parent's answer changes it, and only from the grade
  * the question was asked about (so a repeated or late answer changes nothing twice). The answer,
- * and "ask me later", are kept as audit-log rows (the year, the grade before and after, the choice:
- * ids and numbers only), which is also how we know the question was answered this year. No new
- * table: nothing here is stored about the child beyond the grade the parent already sets.
+ * and "ask me later", are kept as audit-log rows that hold only the year, which is also how we know
+ * the question was answered this year. No new table: nothing here is stored about the child beyond the grade the parent already sets.
  *
  * Learning records stay where they are: answers belong to objectives, and objectives to their own
  * grade, so a child's Grade 5 work stays Grade 5 work after they move to Grade 6.

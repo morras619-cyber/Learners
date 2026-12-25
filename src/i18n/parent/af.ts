@@ -342,6 +342,8 @@ export const parentAf: ParentWords = {
     topics: (n) => s(n, "onderwerp", "onderwerpe"),
     changeTopics: "verander onderwerpe",
     resting: (x) => `${x} rus vir eers, so niks word daarvoor beplan nie.`,
+    noTopics:
+      "Die onderwerpe wat vir hierdie toets gekies is, is nie meer in die toep nie. Maak die toets in die kalender oop om weer onderwerpe te kies.",
     noDays:
       "Daar is geen studiedae oor voor hierdie toets nie. Voeg hieronder 'n ekstra dag by as u wil.",
     book: " (hersien uit die skoolboek: nog geen oefening in die toep nie)",

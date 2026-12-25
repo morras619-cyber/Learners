@@ -79,7 +79,9 @@ describe("question 351: a sitting the app closed is not one the child finished",
 
     const h = skillHistory(await loadTopicHistory(db, k.childId, k.skill.topicId), k.skill.id);
     // Last active: when it was finished, or no sign at all from a sitting the app closed.
-    expect(activity(h.history).lastActive).toEqual(finished ? k.ended : null);
+    expect(activity({ ...h.history, sessions: h.childEnded }).lastActive).toEqual(
+      finished ? k.ended : null,
+    );
     // Its end still counts as teaching time, the careful side: an answer alone soon after is
     // not taken for understanding.
     expect(h.history.sessions.map((x) => x.completedAt)).toEqual([k.ended]);

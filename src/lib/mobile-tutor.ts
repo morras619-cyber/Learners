@@ -34,7 +34,7 @@ export async function phoneNext(
   const { board, activity } = (await missionsOn(db, learner.id))
     ? await homeInvitation(db, deviceId, learner, m, { allowDraftContent })
     : { board: boardFor(null, null, m), activity: null };
-  return { next: launchOf(activity), board };
+  return { next: withoutReason(launchOf(activity)), board };
 }
 
 /** One step from the planner as the phone gets it: the board's words, and what the button opens. */

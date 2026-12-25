@@ -47,16 +47,18 @@ export type TopicEvidence = {
   levels: ("getting_started" | "building_confidence" | "strong")[];
   /** The existing cautious "weak topic" flag on any of its objectives. */
   needsPractice: boolean;
-  /** Marks on this topic in the latest finished dress rehearsal for this test: checked marks, on
-   * questions the child had not met before (src/exams/own-work.ts). */
+  /** Marks on this topic in the latest finished dress rehearsal for this test: checked marks
+   * (which ones count: src/exams/ready-evidence.ts). */
   test: { got: number; of: number } | null;
+  /** In that dress rehearsal every question on this topic was one the child had met before. */
+  triedOnly?: boolean;
 };
 
 export function readiness(e: TopicEvidence): Readiness {
   if (e.test && e.test.of >= RULES.minTestMarks && e.test.got / e.test.of >= RULES.readyTestShare) {
     return "ready";
   }
-  if (e.sessions === 0) return "not_started";
+  if (e.sessions === 0) return e.triedOnly ? "too_early" : "not_started";
   if (e.sessions < RULES.minSessions) return "too_early";
   if (e.needsPractice) return "needs_work";
   if (e.levels.length > 0 && e.levels.every((l) => l !== "getting_started")) return "ready";

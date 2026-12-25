@@ -36,6 +36,9 @@ beforeAll(async () => {
 beforeEach(async () => {
   await db.user.deleteMany();
   await db.learnerProfile.deleteMany();
+  // Question 361: only with this switch (ready-evidence.ts). The last test covers "off".
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  resetConfigForTests();
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -148,7 +151,8 @@ describe("a dress rehearsal", () => {
 
     await metBefore(f.child.id, topicId, testId);
     const repeated = await card(f, eventId);
-    expect(repeated.topics[0].readiness).not.toBe("ready");
+    // Tried, so never "not started".
+    expect(repeated.topics[0].readiness).toBe("too_early");
     // The mark itself is untouched, for the parent and for the child.
     const { got, of, metBefore: met } = repeated.dressRehearsal!;
     expect([got, of]).toEqual([fresh.dressRehearsal!.got, fresh.dressRehearsal!.of]);
@@ -252,4 +256,17 @@ it("a topic the Brain rests is never called Ready (switch on)", async () => {
       },
     });
   expect((await card(f, eventId)).topics[0]).toMatchObject({ resting: true, readiness: "nearly" });
+});
+
+it("switch off: everything is read as Stage 47 always did (question 361, FD-0079)", async () => {
+  vi.stubEnv("INTELLIGENT_HOME", "false");
+  resetConfigForTests();
+  const f = await family();
+  const { eventId, topicId } = await mathsTest(f);
+  const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+  await take(f, testId, () => true);
+  await metBefore(f.child.id, topicId, testId);
+  const c = await card(f, eventId);
+  expect(c.topics[0].readiness).toBe("ready");
+  expect(c.dressRehearsal!.metBefore).toBe(0);
 });

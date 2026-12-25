@@ -10,7 +10,7 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
-import { ownProgress, repeatedInTests } from "@/exams/own-work";
+import { notCountedInTests, progressForReady } from "@/exams/ready-evidence";
 import { heldTopics } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
 import { brainStudyNeed } from "@/practice/child-progress";
@@ -301,7 +301,7 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
       },
     },
   });
-  const repeated = await repeatedInTests(
+  const repeated = await notCountedInTests(
     db,
     learnerId,
     tests.map((t) => t.id),
@@ -330,8 +330,8 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
 
 /** How sure we are about each topic, from the existing cautious progress rules (mastery). */
 async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
-  // Only the child's own work on questions new to them (Q6-c, src/exams/own-work.ts).
-  const rows = await ownProgress(db, learnerId, topicIds);
+  // Which answers count: question 361, src/exams/ready-evidence.ts.
+  const rows = await progressForReady(db, learnerId, topicIds);
   const out = new Map<string, { evidence: Evidence; lastPractised: string | null }>();
   for (const id of new Set(topicIds)) {
     const mine = rows.filter((r) => r.topicId === id && r.level !== "not_started");
