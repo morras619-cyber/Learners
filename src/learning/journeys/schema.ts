@@ -29,6 +29,11 @@ const CODE = z.string().regex(/^[A-Z0-9-]{3,20}$/);
 const FORM_ID = z.string().regex(/^[a-z0-9-]{3,40}$/);
 const Words = z.object({ en: z.string().min(2), af: z.string().min(2) });
 
+/** A change story with the two prices and the amount paid, in that order. */
+const CHANGE_STORY = /^[^{}\d]*\{a\}[^{}\d]*\{b\}[^{}\d]*\{p\}[^{}\d]*$/;
+/** A story with {f} and {n} once each and no number of its own. */
+const STORY = /^(?=[^{]*\{[fn]\}[^{]*\{[fn]\}[^{]*$)(?=.*\{f\})(?=.*\{n\})\D+$/;
+
 const LessonVisual = LessonStepSchema.shape.visual.unwrap();
 
 export const JourneySkillSchema = z.object({
@@ -86,12 +91,41 @@ export const JourneyFormSchema = z
      *     the inverse operation as the way to find or check (□ − 2 093 = 6 266: □ = 6 266 + 2 093);
      *     "percent-of": a percentage of an amount through a fraction or 10% (25% = 1/4. 8 ÷ 4 = 2.);
      *   - only "change": percentage questions that increase or decrease an amount, not "x% of y";
+     *   - only "non-unit": a fraction of a number that needs more than one part (3/4, never 1/4),
+     *     of a number bigger than the denominator, so dividing by the denominator alone, or copying
+     *     the numerator, is never right (audit, 25 December 2026);
+     *     "two-digit-dividend": a division (a fact or a story) of 10 or more with an answer of 2 or
+     *     more; "two-or-more-groups": a times-table fact that never says "1 groups of 7";
+     *     "past-99": at least one number is bigger than 99; "change-prices": change from two
+     *     prices of R40 or more each, more than R99 together; "ten-or-more-groups": a division
+     *     with an answer of 10 or more;
      *   - beyondLink: why this kind may go past the question-template file's sample range for
      *     its objective (for teacher review).
      */
     picture: z.enum(["plain", "none"]).optional(),
-    only: z.enum(["crosses-ten", "two-digit-factors", "change"]).optional(),
-    worked: z.enum(["break-second", "steps", "percent-change", "inverse", "percent-of"]).optional(),
+    only: z
+      .enum([
+        "crosses-ten",
+        "two-digit-factors",
+        "change",
+        "non-unit",
+        "two-digit-dividend",
+        "two-or-more-groups",
+        "past-99",
+        "change-prices",
+        "ten-or-more-groups",
+      ])
+      .optional(),
+    /**
+     * A "fraction of a number" question told as a short story: one of these is drawn, and {f}
+     * and {n} become the fraction and the whole number. A money question about change is told
+     * the same way, with things that can cost these prices: {a} and {b} are the prices, {p} the
+     * amount paid. The template still computes the answer.
+     */
+    story: z.array(Words).min(1).max(6).optional(),
+    worked: z
+      .enum(["break-second", "steps", "percent-change", "inverse", "percent-of", "add-prices"])
+      .optional(),
     beyondLink: z.string().min(20).optional(),
   })
   .refine((f) => !!f.generator !== !!f.template, {
@@ -101,6 +135,19 @@ export const JourneyFormSchema = z
   .refine((f) => !f.generator || (!f.picture && !f.only && !f.worked), {
     error: "picture, only and worked are for template forms",
   })
+  .refine((f) => !f.story || ["fraction-of", "money"].includes(f.template ?? ""), {
+    error: "story is for fraction-of and money forms",
+  })
+  .refine(
+    (f) =>
+      (f.story ?? []).every((w) =>
+        [w.en, w.af].every((x) => (f.template === "money" ? CHANGE_STORY : STORY).test(x)),
+      ),
+    {
+      error:
+        "a story needs {f} and {n} (money: {a}, {b}, {p}) once each, in both languages, and no other number",
+    },
+  )
   .refine((f) => !f.generator || f.id === f.generator, {
     error: "a generator form's id is the generator key",
   });
@@ -148,6 +195,16 @@ export const JourneyFileSchema = z.object({
   lessonExamples: z
     .array(z.string().regex(/^\d{1,3}(?: \d{3})*(?: [+−×÷] \d{1,3}(?: \d{3})*)+$/))
     .default([]),
+  /**
+   * Whole questions the lessons answer that are not one calculation, as parts that must all be
+   * in the question or its worked step ("3x + 10"; "7, 11, 15, 19"): never asked.
+   */
+  lessonQuestions: z.array(z.array(z.string().min(3)).min(1)).optional(),
+  /**
+   * Every one-step result the lessons show, in words or in a picture ("27 + 15 = 42"): no
+   * question uses it, nor the same fact turned around (15 + 27, 42 − 15, 42 − 27).
+   */
+  lessonFacts: z.array(z.string().regex(/^\d+ [+−×÷] \d+ = \d+$/)).optional(),
   lessons: z.array(JourneyLessonSchema).min(2),
   /** Open questions for the teacher reviewers (never shown to children or parents). */
   teacherReview: z.array(z.string().min(10)).default([]),

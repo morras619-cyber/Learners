@@ -40,8 +40,9 @@ import { seededRng } from "@/practice/numbers";
 import { leakOf } from "@/practice/picture-leaks";
 import { checkTemplateParams, generateQuestion, isTemplateKey } from "@/practice/templates";
 import { QUESTIONS_NEEDED } from "@/learning/packs/grade6-fractions";
-import { mentions } from "./forms";
+import { factFamily, isLessonQuestion, mentions } from "./forms";
 import type { Journey } from "./load";
+import { shownFacts } from "./shown-facts";
 
 /** The documented ceiling for Grades 1-3 (grade-range-guards.test.ts, KABV and 2023/24 ATP). */
 export const GRADE_CEILING: Readonly<Record<number, number>> = { 1: 100, 2: 200, 3: 1000 };
@@ -260,6 +261,15 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
     for (const e of file.lessonExamples)
       if (!inLessons.has(e)) p.push(`lessonExample ${e} is not in a lesson`);
   }
+  const families = (file.lessonFacts ?? []).flatMap(factFamily);
+  for (const e of file.lessonFacts ?? []) {
+    const [sum, result] = e.split(" = ");
+    if (worked(sum) !== num(result)) p.push(`lessonFacts: ${e} is wrong`);
+  }
+  if (file.lessonFacts)
+    for (const e of shownFacts(file))
+      if (!families.includes(e.split(" = ")[0]))
+        p.push(`lesson shows ${e}: missing from lessonFacts`);
   const links = readLinks(grade);
   const leaks = new Set<string>();
   for (const f of file.forms) {
@@ -274,6 +284,15 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
         const leak = f.template ? leakOf(f.template, q as never) : answerInPicture(q);
         if (leak)
           leaks.add(`form ${form}: the picture shows the answer before answering (${leak})`);
+        if (
+          f.template &&
+          isLessonQuestion(`${q.prompt} | ${q.workedStep}`, file.lessonQuestions ?? [])
+        )
+          p.push(`form ${f.id}: asks a question a lesson answers: ${q.prompt}`);
+        if (f.template)
+          for (const e of families)
+            if (mentions(`${q.prompt} | ${q.workedStep}`.replace(/R(?=\d)/g, ""), e))
+              p.push(`form ${f.id}: asks a result a lesson shows: ${e}`);
         if (f.template && lang === "en")
           for (const e of file.lessonExamples)
             if (mentions(`${q.prompt} | ${q.workedStep}`, e))
