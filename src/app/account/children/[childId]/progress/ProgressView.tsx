@@ -1,6 +1,6 @@
 /**
  * LE8 (#67 gap 15): "How it is going", as the parent sees it. Display only: page.tsx reads the
- * data for the signed-in parent. Short first (three messages and one picture a subject); the
+ * data for the signed-in parent. The picture first, then short messages and each subject; the
  * detail opens only when the parent wants it (LE8.41, LE8.43).
  */
 import Link from "next/link";
@@ -20,12 +20,12 @@ import {
   Item,
   linkButton,
   Teaching,
-  WhatImproved,
   WhatNext,
   WhatYouCanDo,
   withLang,
 } from "./ProgressParts";
 import { filterWords } from "./filter-words";
+import { ProgressOverview } from "./ProgressOverview";
 import { progressWords } from "./progress-words";
 
 const EVERYTHING: ProgressFilter = { subject: null, period: "all" };
@@ -120,11 +120,7 @@ export function ProgressView({
           />
         </nav>
       )}
-      <WhatImproved
-        improved={p.improved.slice(0, 3)}
-        none={filtered ? fw.improvedNone : w.improvedNone}
-        p={p}
-      />
+      <ProgressOverview p={p} none={filtered ? fw.improvedNone : w.improvedNone} />
       <WhatNext p={p} />
       <WhatYouCanDo p={p} />
 
