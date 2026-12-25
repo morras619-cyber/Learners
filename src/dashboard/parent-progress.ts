@@ -1,0 +1,382 @@
+/**
+ * LE8 (#67 gap 15): how a child is getting on, for the parent who signed in. Behind
+ * INTELLIGENT_HOME (off by default; refused in production).
+ *
+ * It works out nothing about learning itself. Everything comes from what already decides:
+ * - what the child can do alone, is learning, or we cannot tell: the SAME source as the child's
+ *   own My Progress (src/practice/child-progress.ts): the Learning Brain for Grade 6 fractions,
+ *   the approved progress rules elsewhere;
+ * - answers alone and answers with help: the one independence rule (independence.ts);
+ * - how teaching went: the teaching journeys' own words, or teaching-record.ts for a lesson
+ *   outside a journey;
+ * - what comes next: the one shared planner.
+ *
+ * Family scope: getChild first; another family's child throws ChildNotFoundError. Read-only.
+ */
+import "server-only";
+import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
+import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
+import { visibleStatuses } from "@/curriculum/status";
+import type { Db } from "@/db/client";
+import { saDay } from "@/diagnosis/evidence";
+import { practiceAnswers } from "@/exams/own-work";
+import { answersToCheck } from "@/exams/practice-test";
+import { classifyAnswers, type Level } from "@/learning/brain";
+import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
+import { skillNameAf } from "@/learning/engine/parent-content-af";
+import type { ParentLanguage } from "@/learning/engine/parent-words";
+import type { FractionsSkillBrain } from "@/learning/fractions-brain";
+import { plannerFacts } from "@/learning/planner/facts";
+import { plan } from "@/learning/planner/plan";
+import type { Purpose, Situation } from "@/learning/planner/types";
+import { teachingRecord, type TeachingRecord } from "@/learning/teaching-record";
+import { todayInSA } from "@/lib/calendar";
+import { getChild } from "@/lib/learners";
+import { missionsOn } from "@/missions/mission";
+import { learningProgress } from "@/practice/child-progress";
+
+/** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
+export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
+export type Group = (typeof GROUPS)[number];
+
+/** One answer. `own`: first try, no help, a question new to the child. */
+export type Answer = { at: Date; correct: boolean; own: boolean };
+export type Count = { right: number; of: number };
+export type Tally = { own: Count; helped: Count };
+
+const count = (xs: readonly Answer[]): Count => ({
+  right: xs.filter((x) => x.correct).length,
+  of: xs.length,
+});
+export const tally = (xs: readonly Answer[]): Tally => ({
+  own: count(xs.filter((x) => x.own)),
+  helped: count(xs.filter((x) => !x.own)),
+});
+
+export type ParentItem = { id: string; title: string; group: Group; answers: Answer[] };
+export type ParentSubject = {
+  code: string;
+  name: string;
+  items: ParentItem[];
+  /** Every answer in the subject, also on topics about which nothing can be said yet. */
+  answers: Answer[];
+};
+/** The Brain's level for a skill went up, and is still there. */
+export type Improved = { title: string; day: string; level: Level };
+/** A lesson outside a teaching journey, and what the child showed alone before and after it. */
+export type Taught = { title: string; record: TeachingRecord<string> };
+/** A teaching journey, in the words the parent already sees on "What Wraggies knows". */
+export type Journey = {
+  title: string;
+  open: boolean;
+  label: JourneyBoxProps["view"]["label"];
+  status: string;
+};
+
+/** What the one planner would offer next, with the name of what it is about. */
+export type Next =
+  | { kind: "offer"; purpose: Purpose; title: string; testDay?: string }
+  | { kind: "none"; situation: Situation }
+  | { kind: "off" }
+  | { kind: "unavailable" };
+
+/** What the parent can do: a real request first, then an optional idea, else nothing. */
+export type YouCan =
+  | { kind: "asked"; title: string }
+  | { kind: "check_answers"; count: number }
+  | { kind: "try_together"; title: string }
+  | { kind: "chat" }
+  | { kind: "nothing" };
+
+const RANK: Level[] = ["not_enough_evidence", "getting_it", "can_do_alone", "remembers_it"];
+
+/** The Brain's own history: did the level go UP to where it is now? (Never from "not enough".) */
+export function improvedOn(u: FractionsSkillBrain["understanding"]): string | null {
+  const [before, last] = u.history.slice(-2);
+  if (!last || last.level !== u.level || u.pattern === "pattern") return null;
+  if (last.level !== "can_do_alone" && last.level !== "remembers_it") return null;
+  return RANK.indexOf(before.level) >= 1 && RANK.indexOf(before.level) < RANK.indexOf(last.level)
+    ? last.day
+    : null;
+}
+
+const answersOf = (s: FractionsSkillBrain): Answer[] => [
+  ...classifyAnswers(s.input.history, s.input.familiar).map((use, i) => {
+    const a = s.input.history.answers[i];
+    return { at: a.at, correct: a.correct, own: use === "independent" };
+  }),
+  ...s.input.history.helpTries
+    .filter((t) => !t.gaveUp)
+    .map((t) => ({ at: t.at, correct: t.correct, own: false })),
+];
+
+/**
+ * The lessons on one skill, newest first, each with its own record. A day of teaching is one
+ * lesson; answers after the next day of teaching belong to that one.
+ */
+export function lessonsTaught(s: Pick<FractionsSkillBrain, "code" | "input">) {
+  const { history, familiar } = s.input;
+  const teaching = history.sessions
+    .filter((x) => x.kind === "lesson" || x.kind === "guided" || x.kind === "journey")
+    .sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime());
+  const days = [...new Set(teaching.map((x) => saDay(x.startedAt)))];
+  const uses = classifyAnswers(history, familiar);
+  const answers = history.answers.map((a, i) => ({
+    at: a.at,
+    correct: a.correct,
+    independent: uses[i] === "independent",
+  }));
+  return days
+    .flatMap((day, i) => {
+      const lesson = teaching.find(
+        (x) => x.kind === "lesson" && x.completedAt && saDay(x.startedAt) === day,
+      );
+      if (!lesson) return [];
+      const next = teaching.find((x) => saDay(x.startedAt) === days[i + 1]);
+      return [
+        teachingRecord(
+          {
+            idea: s.code,
+            taughtAt: lesson.startedAt,
+            explanations: [],
+            checks: [],
+            stopped: false,
+            retry: null,
+          },
+          answers,
+          next?.startedAt ?? null,
+        ),
+      ];
+    })
+    .reverse();
+}
+
+export type ParentProgress = {
+  language: ParentLanguage;
+  child: { id: string; nickname: string };
+  showsDraft: boolean;
+  subjects: ParentSubject[];
+  improved: Improved[];
+  lessons: Taught[];
+  journeys: Journey[];
+  next: Next;
+  youCan: YouCan;
+};
+
+export type ParentProgressOpts = {
+  language: ParentLanguage;
+  allowDraftContent: boolean;
+  teachingEngine: boolean;
+  now?: Date;
+};
+
+export async function parentProgress(
+  db: Db,
+  parentId: string,
+  childId: string,
+  o: ParentProgressOpts,
+): Promise<ParentProgress> {
+  const child = await getChild(db, parentId, childId);
+  const now = o.now ?? new Date();
+  const af = o.language === "af";
+  const drafts = { allowDraftContent: o.allowDraftContent };
+  const [progress, learning, toCheck, planned] = await Promise.all([
+    learningProgress(db, child, drafts),
+    learningPageData(db, parentId, childId, {
+      language: o.language,
+      today: todayInSA(now),
+      allowDraftContent: o.allowDraftContent,
+      teachingEngine: o.teachingEngine,
+      now,
+    }),
+    answersToCheck(db, parentId, childId),
+    whatNext(db, parentId, childId, { ...drafts, now }),
+  ]);
+  const topicIds = progress.subjects.flatMap((s) => s.topicIds);
+  const practice = await practiceAnswers(db, child.id, topicIds);
+
+  // Names in the PARENT's language (the child's own language chooses only what counts).
+  const nextTopic = planned.kind === "offer" ? planned.topicId : null;
+  const shown = [
+    ...new Set([
+      ...progress.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
+      ...(nextTopic ? [nextTopic] : []),
+    ]),
+  ];
+  const [topics, subjectNames, nextSkill] = await Promise.all([
+    db.topic.findMany({
+      where: { id: { in: shown } },
+      select: {
+        id: true,
+        title: true,
+        status: true,
+        names: {
+          where: { language: "af", status: { in: visibleStatuses(o.allowDraftContent) } },
+          select: { title: true, status: true },
+        },
+      },
+    }),
+    db.subject.findMany({
+      where: { code: { in: progress.subjects.map((s) => s.code) } },
+      select: { code: true, name: true, names: { where: { language: "af" } } },
+    }),
+    planned.kind === "offer" && planned.skillId
+      ? db.diagnosticSkill.findUnique({
+          where: { id: planned.skillId },
+          select: { code: true, name: true, childNameAf: true },
+        })
+      : null,
+  ]);
+  const topicName = (id: string) => {
+    const t = topics.find((x) => x.id === id);
+    return (af ? t?.names[0]?.title : null) ?? t?.title ?? "";
+  };
+  const skillName = (s: { code: string; name: string; childNameAf: string }) =>
+    af ? skillNameAf(s.code, s.childNameAf) : s.name;
+
+  const subjects = progress.subjects.flatMap((s): ParentSubject[] => {
+    const items = s.items.map((x) => ({
+      id: x.id,
+      title: x.skill ? skillName(x.skill) : topicName(x.topicId),
+      group: x.needsTeaching ? ("needs" as const) : x.state,
+      answers: x.skill ? answersOf(x.skill) : practice.filter((p) => p.topicId === x.topicId),
+    }));
+    items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
+    const answers = [
+      ...practice.filter((p) => s.topicIds.includes(p.topicId)),
+      ...s.items.flatMap((x) => (x.skill ? answersOf(x.skill) : [])),
+    ];
+    if (items.length === 0 && answers.length === 0) return [];
+    const n = subjectNames.find((x) => x.code === s.code);
+    return [
+      { code: s.code, name: (af ? n?.names[0]?.name : null) ?? n?.name ?? "", items, answers },
+    ];
+  });
+
+  const skills = progress.subjects.flatMap((s) =>
+    s.items.flatMap((x) => (x.skill ? [x.skill] : [])),
+  );
+  const boxes = [
+    ...learning.topics.flatMap((t) =>
+      t.skills.flatMap((s) =>
+        learning.journeysOf(s).map((box) => ({ code: s.code, title: skillName(s), box })),
+      ),
+    ),
+    ...learning.others.flatMap((k) =>
+      k.journeys.map((box) => ({ code: k.code, title: k.name, box })),
+    ),
+  ];
+  // A journey keeps its own account of its answers (the Brain does not read them), so a skill
+  // with a journey never gets a second, different verdict from teaching-record.ts.
+  const inJourney = new Set(boxes.map((b) => b.code));
+  const aloneNow = new Set(
+    progress.subjects.flatMap((s) =>
+      s.items.flatMap((x) => (x.skill && x.state === "alone" ? [x.skill.code] : [])),
+    ),
+  );
+  // Teaching-record's own rule (plan 8.4): not shown to a parent before the teacher's review, so
+  // only where drafts are allowed (never the default in production) and with the draft banner.
+  const lessons = o.allowDraftContent
+    ? skills
+        .filter((s) => !inJourney.has(s.code))
+        .flatMap((s) => lessonsTaught(s).map((record) => ({ title: skillName(s), record })))
+        .sort((a, b) => b.record.taughtAt.getTime() - a.record.taughtAt.getTime())
+    : [];
+
+  return {
+    language: o.language,
+    child: { id: child.id, nickname: child.nickname },
+    showsDraft:
+      progress.showsDraft ||
+      lessons.length > 0 ||
+      boxes.length > 0 ||
+      topics.some(
+        (t) => t.status !== "approved" || (af && t.names[0] && t.names[0].status !== "approved"),
+      ) ||
+      nextSkill !== null,
+    subjects,
+    improved: skills
+      .flatMap((s) => {
+        const day = improvedOn(s.understanding);
+        return day ? [{ title: skillName(s), day, level: s.understanding.level }] : [];
+      })
+      .sort((a, b) => b.day.localeCompare(a.day)),
+    lessons,
+    journeys: boxes.map(({ title, box }) => ({
+      title,
+      open: box.view.label !== "Finished" && box.view.label !== "Stopped early",
+      label: box.view.label,
+      status: box.view.status,
+    })),
+    next:
+      planned.kind === "offer"
+        ? {
+            kind: "offer",
+            purpose: planned.purpose,
+            title: nextSkill ? skillName(nextSkill) : topicName(planned.topicId),
+            ...(planned.testDay && { testDay: planned.testDay }),
+          }
+        : planned,
+    // An old request is not repeated once the child can do that skill alone.
+    youCan: youCan(
+      boxes.filter((b) => !aloneNow.has(b.code)),
+      toCheck,
+      subjects,
+    ),
+  };
+}
+
+/** Only the picture, for the family's list of children: the same groups from the same source. */
+export async function progressGlance(
+  db: Db,
+  parentId: string,
+  childId: string,
+  o: { allowDraftContent: boolean },
+): Promise<{ id: string; group: Group }[]> {
+  const child = await getChild(db, parentId, childId);
+  const { subjects } = await learningProgress(db, child, o);
+  return subjects
+    .flatMap((s) => s.items)
+    .map((x) => ({ id: x.id, group: x.needsTeaching ? ("needs" as const) : x.state }))
+    .sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
+}
+
+type Planned =
+  | { kind: "offer"; purpose: Purpose; topicId: string; skillId?: string; testDay?: string }
+  | Exclude<Next, { kind: "offer" }>;
+
+/** The one planner's answer for the home screen, exactly what the child would be invited to. */
+async function whatNext(
+  db: Db,
+  parentId: string,
+  childId: string,
+  o: { allowDraftContent: boolean; now: Date },
+): Promise<Planned> {
+  try {
+    const p = plan(await plannerFacts(db, parentId, childId, o), "home");
+    // The parent's own switch: the home then offers no topic (planner/home.ts).
+    if (!(await missionsOn(db, childId))) return { kind: "off" };
+    if (!p.primary) return { kind: "none", situation: p.situation };
+    const { purpose, topicId, skillId, testDay } = p.primary;
+    return { kind: "offer", purpose, topicId, skillId, testDay };
+  } catch (error) {
+    console.error("parent progress: no next step to show", error);
+    return { kind: "unavailable" };
+  }
+}
+
+/** Only a real request asks something of the parent; everything else is optional. */
+export function youCan(
+  boxes: readonly { title: string; box: JourneyBoxProps }[],
+  toCheck: number,
+  subjects: readonly ParentSubject[],
+): YouCan {
+  const asked = boxes.find(({ box }) => (box.update ? box.update.request : box.view.parentAsked));
+  if (asked) return { kind: "asked", title: asked.title };
+  if (toCheck > 0) return { kind: "check_answers", count: toCheck };
+  const needs = subjects.flatMap((s) => s.items).find((x) => x.group === "needs");
+  if (needs) return { kind: "try_together", title: needs.title };
+  // OQ327: where a journey may not say "nothing to do", neither may this page.
+  if (boxes.some(({ box }) => !showsNothingToDo(box))) return { kind: "chat" };
+  return { kind: "nothing" };
+}

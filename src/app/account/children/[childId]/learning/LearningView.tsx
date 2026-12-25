@@ -7,12 +7,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { htmlLang, LANGUAGE_NAMES, LANGUAGES } from "@/i18n/languages";
 import type { Level, Missing, NextStep } from "@/learning/brain";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { EngineTestView } from "./EngineTestView";
+import { LanguageLinks } from "./LanguageLinks";
 import { JourneyBox, type JourneyBoxProps } from "./JourneyBox";
 import { pageWords, type PageWords } from "./page-words";
 
@@ -168,35 +168,6 @@ function Skill({
   );
 }
 
-/** English | Afrikaans, each named in itself. A plain link (?lang=af): nothing is stored. */
-function LanguageLinks({ language, childId }: { language: ParentLanguage; childId: string }) {
-  return (
-    <nav
-      aria-label={pageWords(language).languageLabel}
-      className="flex items-center gap-4 text-base"
-      data-testid="page-language"
-    >
-      <span>{pageWords(language).languageLabel}:</span>
-      {LANGUAGES.map((l) =>
-        l === language ? (
-          <strong key={l} aria-current="true" lang={htmlLang(l)}>
-            {LANGUAGE_NAMES[l]}
-          </strong>
-        ) : (
-          <Link
-            key={l}
-            href={`/account/children/${childId}/learning${l === "en" ? "" : `?lang=${l}`}`}
-            lang={htmlLang(l)}
-            className="flex min-h-12 min-w-12 items-center text-blue-700 underline"
-          >
-            {LANGUAGE_NAMES[l]}
-          </Link>
-        ),
-      )}
-    </nav>
-  );
-}
-
 export type LearningViewProps = {
   language: ParentLanguage;
   child: { id: string; nickname: string };
@@ -233,7 +204,7 @@ export function LearningView({
   return (
     <>
       {showsDraft && <PrototypeBanner language={language} />}
-      <LanguageLinks language={language} childId={child.id} />
+      <LanguageLinks language={language} href={`/account/children/${child.id}/learning`} />
       {w.wordingNote && (
         <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
           {w.wordingNote}

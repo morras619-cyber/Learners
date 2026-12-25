@@ -14,13 +14,30 @@ import type { Db } from "@/db/client";
 import { checkupTopicIds } from "@/diagnosis/checkup";
 import { ownProgress, type OwnProgress } from "@/exams/own-work";
 import type { SkillBrain } from "@/learning/brain";
-import { BRAIN_GRADES, fractionsBrain } from "@/learning/fractions-brain";
+import { BRAIN_GRADES, fractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { WEAK } from "./mastery";
 import { practiceQuestionWhere } from "./session";
 
 export type ProgressState = "alone" | "learning" | "unknown";
 export type ProgressItem = { id: string; topicId: string; title: string; state: ProgressState };
 export type SubjectProgress = { code: string; name: string; items: ProgressItem[] };
+
+/**
+ * The same item for the parent's page (src/dashboard/parent-progress.ts), which reads this one
+ * source too. The child's page never gets these extra parts.
+ */
+export type LearningItem = ProgressItem & {
+  /** The existing cautious flags say more teaching or practice is needed: never one bad day. */
+  needsTeaching: boolean;
+  /** Grade 6 fractions: the Brain's own conclusions on this skill. */
+  skill: FractionsSkillBrain | null;
+};
+export type LearningSubject = {
+  code: string;
+  name: string;
+  items: LearningItem[];
+  topicIds: string[];
+};
 
 /** One topic, from its objectives' progress. Null: not practised yet, so nothing is said. */
 export function topicState(
@@ -50,7 +67,23 @@ export function skillState(
 type Child = Parameters<typeof learnerOptions>[0] & { id: string; language: string };
 const ORDER: ProgressState[] = ["alone", "learning", "unknown"];
 
+/** What the child's own page may have: subjects with something to say, and no reasons. */
 export async function childProgress(db: Db, child: Child, opts: { allowDraftContent: boolean }) {
+  const { subjects, showsDraft } = await learningProgress(db, child, opts);
+  return {
+    subjects: subjects
+      .filter((s) => s.items.length > 0)
+      .map(({ code, name, items }): SubjectProgress => ({
+        code,
+        name,
+        items: items.map(({ id, topicId, title, state }) => ({ id, topicId, title, state })),
+      })),
+    showsDraft,
+  };
+}
+
+/** Every subject of the child, with what the existing rules can say about it (may be nothing). */
+export async function learningProgress(db: Db, child: Child, opts: { allowDraftContent: boolean }) {
   const options = learnerOptions(child, opts.allowDraftContent);
   const { subjects } = await subjectsForGrade(db, options);
   const lists = (
@@ -71,9 +104,10 @@ export async function childProgress(db: Db, child: Child, opts: { allowDraftCont
     practisable.set(q.objective.topicId, (practisable.get(q.objective.topicId) ?? 0) + 1);
 
   let showsDraft = false;
-  const out: SubjectProgress[] = [];
+  const out: LearningSubject[] = [];
   for (const l of lists) {
-    const items: ProgressItem[] = [];
+    const items: LearningItem[] = [];
+    const topicIds = l.terms.flatMap((t) => t.topics.map((x) => x.id));
     for (const topic of l.terms.flatMap((t) => t.topics)) {
       const skills = (brains.get(topic.id)?.skills ?? []).flatMap((s) => {
         const state = skillState(s);
@@ -83,19 +117,31 @@ export async function childProgress(db: Db, child: Child, opts: { allowDraftCont
       });
       if (skills.length > 0) {
         for (const { name, s, state } of skills)
-          items.push({ id: s.skillId, topicId: topic.id, title: name, state });
+          items.push({
+            id: s.skillId,
+            topicId: topic.id,
+            title: name,
+            state,
+            needsTeaching: state === "learning" && s.understanding.pattern === "pattern",
+            skill: s,
+          });
         continue;
       }
-      const state = topicState(
-        rows.filter((r) => r.topicId === topic.id),
-        practisable.get(topic.id) ?? 0,
-      );
-      if (state) items.push({ id: topic.id, topicId: topic.id, title: topic.title, state });
+      const mine = rows.filter((r) => r.topicId === topic.id);
+      const state = topicState(mine, practisable.get(topic.id) ?? 0);
+      if (state)
+        items.push({
+          id: topic.id,
+          topicId: topic.id,
+          title: topic.title,
+          state,
+          needsTeaching: state === "learning" && mine.some((r) => r.needsPractice),
+          skill: null,
+        });
     }
-    if (items.length === 0) continue;
-    showsDraft ||= l.showsDraft;
+    if (items.length > 0) showsDraft ||= l.showsDraft;
     items.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
-    out.push({ code: l.subject.code, name: l.subject.name, items });
+    out.push({ code: l.subject.code, name: l.subject.name, items, topicIds });
   }
   return { subjects: out, showsDraft };
 }

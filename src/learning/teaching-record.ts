@@ -32,8 +32,9 @@ export const TEACHING_RULES = {
 export type Explanation = "A" | "B";
 
 /** One time an idea was taught (one full teaching sequence, plan 6.1). */
-export type TeachingEpisode = {
-  idea: Idea;
+export type TeachingEpisode<What extends string = Idea> = {
+  /** What was taught: an idea, or a whole skill where only the skill is recorded. */
+  idea: What;
   taughtAt: Date;
   /** In the order shown: A, or A then B. */
   explanations: readonly Explanation[];
@@ -55,8 +56,8 @@ const count = (xs: readonly IdeaAnswer[]): Count => ({
   days: new Set(xs.map((x) => saDay(x.at))).size,
 });
 
-export type TeachingRecord = {
-  idea: Idea;
+export type TeachingRecord<What extends string = Idea> = {
+  idea: What;
   taughtAt: Date;
   before: Count & { gapShown: boolean };
   during: {
@@ -84,11 +85,11 @@ export type TeachingRecord = {
  * idea; `nextTaught` is when this idea was next taught (answers after that belong to the next
  * record).
  */
-export function teachingRecord(
-  ep: TeachingEpisode,
+export function teachingRecord<What extends string = Idea>(
+  ep: TeachingEpisode<What>,
   ideaAnswers: readonly IdeaAnswer[],
   nextTaught: Date | null = null,
-): TeachingRecord {
+): TeachingRecord<What> {
   const R = TEACHING_RULES;
   const alone = [...ideaAnswers]
     .filter((a) => a.independent)
@@ -110,7 +111,7 @@ export function teachingRecord(
   const needWrong = R.later.questions - R.later.passRight + 1;
 
   const gapShown = wrongBefore >= R.gapBefore;
-  let verdict: TeachingRecord["verdict"] = "not_checked_another_day";
+  let verdict: TeachingRecord<What>["verdict"] = "not_checked_another_day";
   if (right4 >= R.anotherDay.right) verdict = "improved_after_teaching";
   else if (wrong4 > R.anotherDay.of - R.anotherDay.right) verdict = "not_improved_yet";
   if (!gapShown && verdict === "improved_after_teaching") verdict = "no_gap_before";

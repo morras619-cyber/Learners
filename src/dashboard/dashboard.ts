@@ -262,7 +262,7 @@ export type WeeklySummary = {
     nickname: string;
     sessions: number;
     minutes: number;
-    topicsPractised: { title: string; subject: string }[];
+    topicsPractised: { topicId: string; title: string; subject: string }[];
     needsPractice: { title: string; subject: string }[];
   }[];
 };
@@ -289,7 +289,7 @@ export async function weeklySummary(
         const [topics, weak] = await Promise.all([
           db.topic.findMany({
             where: { id: { in: [...week.topicIds] } },
-            select: { title: true, subject: { select: { name: true } } },
+            select: { id: true, title: true, subject: { select: { name: true } } },
             orderBy: { sortOrder: "asc" },
           }),
           db.topic.findMany({
@@ -311,7 +311,7 @@ export async function weeklySummary(
           nickname: c.nickname,
           sessions: week.sessions,
           minutes: toMinutes(week.timeMs),
-          topicsPractised: topics.map(plain),
+          topicsPractised: topics.map((t) => ({ topicId: t.id, ...plain(t) })),
           needsPractice: weak.map(plain),
         };
       }),

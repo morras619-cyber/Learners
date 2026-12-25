@@ -17,6 +17,8 @@ import { requireParent } from "@/lib/session";
 import { checkupTopicIds } from "@/diagnosis/report";
 import { missionsOn } from "@/missions/mission";
 import { answersToCheck } from "@/exams/practice-test";
+import { linkButton } from "./progress/ProgressParts";
+import { progressWords } from "./progress/progress-words";
 import { MissionsSwitch } from "./missions/MissionsSwitch";
 import { readWithChildNote } from "@/questions/read-aloud";
 
@@ -48,6 +50,8 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
   });
   const now = new Date();
   const { child } = p;
+  const { intelligentHome } = getConfig();
+  const words = progressWords("en"); // this page is in English
   const locked = child.pinLockedUntil && child.pinLockedUntil > now;
   const hasCheckups =
     (await checkupTopicIds(getDb(), child, getConfig().allowDraftContent)).length > 0;
@@ -116,7 +120,23 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
         </Alert>
       )}
 
-      {p.suggestions.length > 0 && (
+      {intelligentHome && (
+        // LE8: one account of the learning (the same source as the child's My Progress), so the
+        // older "Topics" labels and pointers below are left out, never shown beside it.
+        <section className="flex flex-col gap-2" aria-labelledby="how-going">
+          <h2 id="how-going" className="text-xl font-bold">
+            {words.title}
+          </h2>
+          <Link href={`/account/children/${child.id}/progress`} className={linkButton}>
+            {words.open(child.nickname)}
+          </Link>
+          <Link href={`/account/children/${child.id}/week`} className={linkButton}>
+            {words.week.link}
+          </Link>
+        </section>
+      )}
+
+      {!intelligentHome && p.suggestions.length > 0 && (
         <section className="flex flex-col gap-2">
           <h2 className="text-xl font-bold">Worth practising together</h2>
           <ul className="flex flex-col gap-2">
@@ -138,67 +158,69 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
         </section>
       )}
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Topics</h2>
-        {p.subjects.length === 0 && (
-          <p className="text-base text-zinc-700">
-            {child.nickname} has not practised any topics yet.
-          </p>
-        )}
-        {p.subjects.map((s) => (
-          <div key={s.name} className="flex flex-col gap-2">
-            <h3 className="text-lg font-semibold">{s.name}</h3>
-            {s.terms.map((t) => (
-              <div key={t.number} className="flex flex-col gap-1">
-                <h4 className="text-base font-semibold text-zinc-700">Term {t.number}</h4>
-                <ul className="flex flex-col gap-1">
-                  {t.topics.map((topic) => (
-                    <li
-                      key={topic.id}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-zinc-300 p-3"
-                    >
-                      <span className="text-base">
-                        {topic.title}
-                        {topic.masteryStar && (
-                          <span className="block text-sm font-semibold text-amber-800">
-                            ★ Mastery challenge done
-                          </span>
-                        )}
-                      </span>
-                      <span
-                        className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${LEVEL_STYLES[topic.level] ?? ""}`}
+      {!intelligentHome && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold">Topics</h2>
+          {p.subjects.length === 0 && (
+            <p className="text-base text-zinc-700">
+              {child.nickname} has not practised any topics yet.
+            </p>
+          )}
+          {p.subjects.map((s) => (
+            <div key={s.name} className="flex flex-col gap-2">
+              <h3 className="text-lg font-semibold">{s.name}</h3>
+              {s.terms.map((t) => (
+                <div key={t.number} className="flex flex-col gap-1">
+                  <h4 className="text-base font-semibold text-zinc-700">Term {t.number}</h4>
+                  <ul className="flex flex-col gap-1">
+                    {t.topics.map((topic) => (
+                      <li
+                        key={topic.id}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-zinc-300 p-3"
                       >
-                        {topic.label}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        ))}
-        <details className="text-sm text-zinc-700">
-          <summary className="min-h-12 cursor-pointer py-3 font-semibold">
-            What do these labels mean?
-          </summary>
-          <ul className="flex list-disc flex-col gap-1 pl-6">
-            <li>
-              <strong>Getting started</strong>: has begun this topic. Early days.
-            </li>
-            <li>
-              <strong>Building confidence</strong>: getting at least half right over several
-              questions.
-            </li>
-            <li>
-              <strong>Strong</strong>: most answers right, over at least 2 separate sessions.
-            </li>
-          </ul>
-          <p className="mt-2">
-            A topic only moves up when every part {child.nickname} has practised gets there. Labels
-            are based on practice in this app only.
-          </p>
-        </details>
-      </section>
+                        <span className="text-base">
+                          {topic.title}
+                          {topic.masteryStar && (
+                            <span className="block text-sm font-semibold text-amber-800">
+                              ★ Mastery challenge done
+                            </span>
+                          )}
+                        </span>
+                        <span
+                          className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${LEVEL_STYLES[topic.level] ?? ""}`}
+                        >
+                          {topic.label}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+          <details className="text-sm text-zinc-700">
+            <summary className="min-h-12 cursor-pointer py-3 font-semibold">
+              What do these labels mean?
+            </summary>
+            <ul className="flex list-disc flex-col gap-1 pl-6">
+              <li>
+                <strong>Getting started</strong>: has begun this topic. Early days.
+              </li>
+              <li>
+                <strong>Building confidence</strong>: getting at least half right over several
+                questions.
+              </li>
+              <li>
+                <strong>Strong</strong>: most answers right, over at least 2 separate sessions.
+              </li>
+            </ul>
+            <p className="mt-2">
+              A topic only moves up when every part {child.nickname} has practised gets there.
+              Labels are based on practice in this app only.
+            </p>
+          </details>
+        </section>
+      )}
 
       {hasCheckups && (
         <section className="flex flex-col gap-2" aria-labelledby="checkups">

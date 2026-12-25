@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
+import { progressGlance } from "@/dashboard/parent-progress";
 import { formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { upcomingReady } from "@/exams/ready";
@@ -20,6 +21,8 @@ import { logoutAction, withdrawConsentAction } from "./actions";
 import { EventLine } from "./calendar/EventLine";
 import { ReadyCard } from "./calendar/ReadyCard";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
+import { GroupPicture, linkButton } from "./children/[childId]/progress/ProgressParts";
+import { progressWords } from "./children/[childId]/progress/progress-words";
 import { GradeYearCard } from "./children/GradeYearCard";
 
 export const metadata: Metadata = { title: "Your account - Wraggies" };
@@ -67,6 +70,18 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
     // A-CAL-2: the January grade question; a grade never changes without the parent's answer.
     gradeYearQuestions(db, parent.userId),
   ]);
+  // LE8.03: learning first on each child's card, before sessions and time (INTELLIGENT_HOME).
+  const { intelligentHome, allowDraftContent } = getConfig();
+  const glances = new Map(
+    intelligentHome
+      ? await Promise.all(
+          children.map(
+            async (c) =>
+              [c.id, await progressGlance(db, parent.userId, c.id, { allowDraftContent })] as const,
+          ),
+        )
+      : [],
+  );
   const now = new Date();
 
   return (
@@ -131,15 +146,29 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                   Locked (too many wrong PINs). Open Progress to set a new PIN.
                 </p>
               )}
+              {glances.has(c.id) && (
+                <div className="flex flex-col gap-2">
+                  {glances.get(c.id)!.length > 0 && (
+                    <GroupPicture items={glances.get(c.id)!} language="en" />
+                  )}
+                  <Link href={`/account/children/${c.id}/progress`} className={linkButton}>
+                    {progressWords("en").open(c.nickname)}
+                  </Link>
+                </div>
+              )}
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
                 <dt className="text-zinc-700">Last active</dt>
                 <dd>{formatLastActive(c.lastActiveAt, now)}</dd>
-                <dt className="text-zinc-700">Sessions this week</dt>
-                <dd>{c.thisWeek.sessions}</dd>
-                <dt className="text-zinc-700">Time this week</dt>
-                <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
-                <dt className="text-zinc-700">Topics this week</dt>
-                <dd>{c.thisWeek.topics}</dd>
+                {!intelligentHome && (
+                  <>
+                    <dt className="text-zinc-700">Sessions this week</dt>
+                    <dd>{c.thisWeek.sessions}</dd>
+                    <dt className="text-zinc-700">Time this week</dt>
+                    <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
+                    <dt className="text-zinc-700">Topics this week</dt>
+                    <dd>{c.thisWeek.topics}</dd>
+                  </>
+                )}
               </dl>
             </li>
           ))}

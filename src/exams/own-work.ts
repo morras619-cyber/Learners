@@ -181,3 +181,63 @@ export async function ownProgress(
     };
   });
 }
+
+export type PracticeAnswer = { topicId: string; at: Date; correct: boolean; own: boolean };
+
+/**
+ * Every everyday-practice answer in these topics, each marked as the child's own work or not, by
+ * the same rule as above. "Not own" is a hint, an example, a try after help, or a question they
+ * had met before. For the parent's page, which shows the two apart. "Show me the answer" is not a try.
+ */
+export async function practiceAnswers(
+  db: Db,
+  learnerId: string,
+  topicIds: string[],
+): Promise<PracticeAnswer[]> {
+  const inTopics = {
+    practiceSession: { kind: "practice" as const },
+    objective: { topicId: { in: topicIds } },
+  };
+  const [attempts, tries] = await Promise.all([
+    db.attempt.findMany({
+      where: { learnerProfileId: learnerId, ...inTopics },
+      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+      select: {
+        id: true,
+        questionId: true,
+        shown: true,
+        isCorrect: true,
+        answeredAt: true,
+        hintShown: true,
+        exampleShown: true,
+        objective: { select: { topicId: true } },
+      },
+    }),
+    db.helpTry.findMany({
+      where: { learnerProfileId: learnerId, gaveUp: false, attempt: inTopics },
+      select: {
+        isCorrect: true,
+        answeredAt: true,
+        attempt: { select: { objective: { select: { topicId: true } } } },
+      },
+    }),
+  ]);
+  const own = await independentFlags(db, learnerId, attempts);
+  return [
+    ...attempts.map((a, i) => ({
+      topicId: a.objective.topicId,
+      at: a.answeredAt,
+      correct: a.isCorrect,
+      own:
+        own[i] &&
+        a.hintShown === independentAnswer.hintShown &&
+        a.exampleShown === independentAnswer.exampleShown,
+    })),
+    ...tries.map((t) => ({
+      topicId: t.attempt.objective.topicId,
+      at: t.answeredAt,
+      correct: t.isCorrect,
+      own: false,
+    })),
+  ];
+}
