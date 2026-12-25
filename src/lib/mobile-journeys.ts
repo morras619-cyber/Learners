@@ -28,6 +28,7 @@ import {
   sittingView,
   startExtraPractice,
   startSkillSitting,
+  stopJourneySitting,
   submitJourneyAnswer,
   submitJourneyHelp,
   submitSceneAction,
@@ -138,6 +139,9 @@ export async function sittingForPhone(
     skillName: view.skillName,
     showsDraft: view.showsDraft,
     index: view.index,
+    // A-B51-3 (G7; only on a "v4.3-b51" journey's sitting, so every other payload is unchanged).
+    ...(view.canStop && { canStop: true }),
+    ...(view.stopped && { stopped: true }),
     completed: view.completed,
     xpEarned: view.xpEarned,
     /** The explanation to read before any question (1, or 2 for "another way"), or null. */
@@ -328,6 +332,20 @@ export async function mobileJourneyHelp(request: Request, ctx: Ctx) {
     help: helpForPhone(r.help, learner.language),
     finished: r.finished,
   });
+}
+
+/**
+ * POST journeys/{sessionId}/stop (A-B51-3, G7): the child stops the sitting under way. Only the
+ * signed-in child's own sitting; no side effects (stopJourneySitting). Not on a "v4.3-b51"
+ * journey: "not_available", as before the slice.
+ */
+export async function mobileJourneyStop(request: Request, ctx: Ctx) {
+  const auth = await journeyLearner(request);
+  if (!auth.ok) return auth.response;
+  const sessionId = await sessionIdOf(ctx);
+  if (!sessionId) return notFound();
+  const r = await stopJourneySitting(getDb(), auth.session.learner.id, sessionId);
+  return r.ok ? mobileJson({ version: VERSION, stopped: true }) : refused(r.reason);
 }
 
 /**

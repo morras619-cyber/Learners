@@ -14,9 +14,7 @@ import {
   type NextStep,
   type Pattern,
 } from "@/learning/brain";
-import { headsUpWords, journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
-import { parentHeadsUps } from "@/learning/engine/sitting";
-import { parentJourneys } from "@/learning/engine/store";
+import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { parentFractionsBrain, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
@@ -213,50 +211,16 @@ async function Learning({ params }: { params: Promise<{ childId: string }> }) {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
-  // I4: the teaching journeys (only where the teaching engine runs: never in production).
-  const rows = config.teachingEngine ? await parentJourneys(db, parent.userId, childId) : [];
-  // Early help (founder decision 1): a gentle note on hard journeys, never in production.
-  const headsUps = await parentHeadsUps(db, parent.userId, childId);
-  const mixUps = await db.misconception.findMany({
-    where: { code: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) } },
-    select: { code: true, parentText: true, doTogether: true },
-  });
   const today = todayInSA();
-  const ended = (j: JourneyBoxProps) =>
-    j.view.label === "Finished" || j.view.label === "Stopped early";
-  const journeysOf = (code: string, skillName: string): JourneyBoxProps[] =>
-    rows
-      .filter((r) => r.skillCode === code)
-      .map((r) => {
-        const m = r.mixUp ? mixUps.find((x) => x.code === r.mixUp) : undefined;
-        return {
-          // Decision 268: a skill-gap journey says the cause is not known yet (no mix-up named).
-          mixUpText: journeyFocusWords(
-            r.basis,
-            skillName.toLowerCase(),
-            r.mixUp ? (m?.parentText ?? r.mixUp) : null,
-          ),
-          doTogether:
-            m?.doTogether ?? "Work through a few examples together, away from the screen.",
-          // A round stopped because the questions changed is not counted as a time taught.
-          episode:
-            rows.filter(
-              (x) =>
-                x.skillCode === r.skillCode &&
-                x.mixUp === r.mixUp &&
-                x.basis === r.basis &&
-                x.episode < r.episode &&
-                !x.closedReason,
-            ).length + 1,
-          view: journeyForParent(r, child.nickname, today),
-          headsUp: (() => {
-            const h = headsUps.find((x) => x.journeyId === r.id);
-            return h ? headsUpWords(child.nickname, skillName, h.anotherWay, h.note) : null;
-          })(),
-        };
-      })
-      // Open journeys first, then the finished or stopped ones.
-      .sort((a, b) => Number(ended(a)) - Number(ended(b)));
+  // The one parent projection (A-B51-3, F2): the same boxes as before, built in one place.
+  const { rows, boxesOf: journeysOf } = await parentJourneyBoxes(
+    db,
+    parent.userId,
+    childId,
+    child.nickname,
+    today,
+    { teachingEngine: config.teachingEngine },
+  );
   // Skill-gap journeys on skills outside Grade 6 fractions (D1, D2, D3: DRAFT, for teacher
   // review): shown in their own section with the skill's name, so no journey is hidden.
   const shown = new Set(topics.flatMap((t) => t.skills.map((s) => s.code)));

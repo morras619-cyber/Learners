@@ -12,6 +12,7 @@
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
 import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
+import { b51NotYetWords } from "./b51/parent-update-words";
 
 export type ParentDecision = {
   kind: LearningDecisionKind;
@@ -42,7 +43,9 @@ export type ParentJourneyInput = {
   startedOn: Date;
   nextDueOn: Date | null;
   finished: boolean;
-  /** "questions_changed": closed unfinished because the questions or rules changed. */
+  /** "questions_changed": closed unfinished because the questions or rules changed;
+   * "closed_at_request" (A-B51-3, D3): closed because another journey on the skill asked for
+   * help. */
   closedReason?: string | null;
   decisions: ParentDecision[];
   answers: { day: number; correct: boolean; helped: boolean; purpose?: string }[];
@@ -268,7 +271,11 @@ export function decisionWords(
     case "late_check_failed":
       return `A later check, done late, didn't go well yet. We're teaching it again.`;
     case "not_yet_confirmed":
-      return `${name} is still improving. We don't know yet whether ${name} can do this without help, so practice continues.`;
+      // A-B51-3 (review F3): a "v4.3-b51" checkpoint review's own note, in its own words.
+      return (
+        b51NotYetWords(d.note)?.decision(name) ??
+        `${name} is still improving. We don't know yet whether ${name} can do this without help, so practice continues.`
+      );
     case "insufficient_recent_evidence":
       return "There hasn't been enough recent practice to say anything about this. We don't know yet.";
     case "copying_noticed":
@@ -332,6 +339,8 @@ export function journeyForParent(
   language: "en" | "af" = "en",
 ): ParentJourneyView {
   const last = j.decisions.at(-1);
+  // A-B51-3 (review F3): a "v4.3-b51" review's "not yet confirmed" never says "improving".
+  const b51NotYet = last?.kind === "not_yet_confirmed" ? b51NotYetWords(last.note) : null;
   const asked = [...j.decisions].reverse().find((d) => d.kind === "parent_suggested");
   // The same words for the day as the child's screen (formatStoredDay), so they agree (B2).
   const due = j.nextDueOn ? formatStoredDay(j.nextDueOn) : null;
@@ -379,6 +388,13 @@ export function journeyForParent(
       break;
     case "finished":
       label = "Finished";
+      // A-B51-3 (D3): closed because another part of this skill asked for help. It reached no
+      // conclusion of its own, so none is claimed (never "stopped early", never "completed").
+      if (j.closedReason === "closed_at_request") {
+        status = `We've paused this part for now: a grown-up has been asked to help with this skill (see the other note on it). Nothing ${name} did here is lost.`;
+        next = "No new lessons on this part for now.";
+        break;
+      }
       // v4.4's early pause (after explanations A and B) names what happened; it never claims
       // that every kind of help was tried (adversarial review, 23 December 2026).
       status = asked
@@ -394,12 +410,13 @@ export function journeyForParent(
               : last?.kind === "insufficient_recent_evidence"
                 ? "We don't know yet: there wasn't enough recent practice to tell."
                 : last?.kind === "not_yet_confirmed"
-                  ? `${name} is improving, but we don't know yet whether ${name} can do this without help.`
+                  ? (b51NotYet?.status(name) ??
+                    `${name} is improving, but we don't know yet whether ${name} can do this without help.`)
                   : `This journey has ended.`;
       next = asked
         ? "See below for how you can help."
         : last?.kind === "not_yet_confirmed"
-          ? "More practice will help; we'll start again from what helped."
+          ? (b51NotYet?.next ?? "More practice will help; we'll start again from what helped.")
           : j.basis === "skill_gap"
             ? "Nothing more for now. If this gets hard again, we'll start again from what helped."
             : "Nothing more for now. If the mix-up shows again, we'll start again from what helped.";

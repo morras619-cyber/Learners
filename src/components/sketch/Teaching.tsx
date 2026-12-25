@@ -13,15 +13,18 @@ export function SketchActivityTop({
   closeLabel,
   subjectName,
   subjectCode,
+  closeAction,
 }: {
   closeHref: string;
   closeLabel: string;
+  /** A-B51-3 (G7): closing stops the sitting for today instead of following the link. */
+  closeAction?: () => Promise<void>;
   subjectName?: string;
   subjectCode?: string;
 }) {
   return (
     <div className={sk.top}>
-      <SketchClose href={closeHref} label={closeLabel} />
+      <SketchClose href={closeHref} label={closeLabel} action={closeAction} />
       {subjectName && (
         <p className={sk.eyebrow}>
           {subjectCode && <SubjectIcon code={subjectCode} className="h-7 w-7" />}

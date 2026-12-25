@@ -989,6 +989,60 @@ they are next relied on.
   screens".
 - Limitations: looks only; no Educational Brain decision, evidence or marking rule changes.
 
+### FD-0078 · #51 open questions 325-330 resolved; parent assistance refined
+
+- Date: 24 December 2026 · Category: educational engine (#51) · Status: Approved educational
+  direction. Source: the founder-approved recommendations in
+  [#51 comment 8045006599](https://github.com/morras619-cyber/Learners/issues/51#issuecomment-8045006599).
+- Scope: approved educational direction, not test acceptance, release approval or scope
+  expansion. FD-0076 and the earlier #51 implementation clarifications stand except where this
+  entry resolves them explicitly.
+- Decision (the six open questions):
+  1. **OQ325, D4 productive practice.** Precedence P-d voluntary stop, P-c nothing right (B2),
+     P-b the same error again after help, then P-a only with positive, relevant, observed
+     task-specific performance under appropriate, non-escalating support; otherwise P-e. No
+     mandatory first-try-right answer. Partial progress is P-a only if the items are
+     comparable, fresh where applicable and independence is genuinely established. All right
+     after light help alone is P-e. P-a means an optional next block, never mastery or proof of
+     independent improvement. No new threshold. G4 and multi-block practice stay off; the
+     one-practice-a-day protection and its tests stay.
+  2. **OQ326, strategy identity.** Register the approved substantive strategy and version per
+     target, not the scene id. A check-up explanation equals journey explanation A only where
+     content and approach equivalence is established; unresolved identity is uncertain and never
+     a way around failed-strategy protection.
+  3. **OQ327, D5 parent words.** Remove the unconditional "Nothing for you to do now" default
+     wherever the parent projection uses it. A no-action message only when the current review
+     outcome justifies it. Exact English and Afrikaans wording goes to language and
+     parent-experience review. Awareness stays separate from a qualified-help request.
+  4. **OQ328, D1 delivery.** Opening, a route returning content, an acknowledgement or a
+     lesson-read tap never establishes a completed intervention. Offered, opened or exposure;
+     participation; supported performance; and eligible independent evidence are kept apart.
+     Incomplete or unobservable delivery is not an established failure. A prohibited
+     failed-strategy offer or start is a route defect even if nothing is delivered. P9 replay
+     controls stay.
+  5. **OQ329, G8.** Exposure-only reading, listening or watching is permitted and not
+     automatically a defect. It is measured apart from participation; a defect is a missing
+     required guided action, or exposure falsely credited as teaching, understanding or
+     mastery. Widened witnesses are inspected before any defect status.
+  6. **OQ330, B8.** Anchored to the preceding relevant sitting of the requesting journey;
+     later genuinely relevant evidence across journeys is considered in time order. Later
+     unrelated errors, a new journey id, a single ambiguous answer or a different mix-up never
+     remove the safeguard. A fully right sitting, even supported, needs reconsideration before a
+     request. No threshold.
+- Decision (parent assistance). The founder's words: "we should try our utmost best to assist
+  the kid before we ask the parent to talk to a teacher. We could also suggest an activity and
+  if they parents do not want to do it, we can suggest talking to a teacher." Wraggies makes its
+  best evidence-informed effort first (teaching, adaptation, prerequisite support, reassessment,
+  voluntary practice), with no mandatory sequence, no arbitrary deadline and no repeated failed
+  strategy. A brief, reviewed, curriculum-aligned optional parent-child activity may be offered;
+  the parent may decline or ignore it, with no response gate, penalty, lost access or evidence
+  credit. Declining alone never establishes a need for referral, and necessary qualified help is
+  never delayed for it.
+- Implementation: A-B51-2 tests and fixtures (`src/learning/engine-regression/`), spec
+  `docs/specs/b51-behaviour-specification.md` 0.9.12, open questions 325-330 marked resolved.
+  The optional parent-child activity is a separate future item, tracked on the private
+  dashboard (to be added there as its own item). It is not in slice 1, and A-B51-3 does not build it.
+
 ### FD-0079 · Sketchbook step 4: screenshots, visual design and functional decisions approved
 
 - Date: 24 December 2026 · Category: visual approval; product direction · Status: In force.
@@ -1044,3 +1098,57 @@ they are next relied on.
   one application through the candidate → integration route. No new major redesign assignment now.
 - Limitations: no merge to main, deployment or activation. Full CI on the exact final candidate
   before integration remains mandatory. All review, activation and release gates remain in force.
+
+### FD-0081 · OQ332: the checker accepts the approved slip-then-clean path, nothing more
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved (direction); implementation in progress.
+- Source: the founder approved ChatGPT's recommendation, recorded on #51 (comment 8050242035), and
+  confirmed it in the overnight work instructions of 25 December 2026.
+- Decision: correct the mismatch between `corrected-checks.ts` and the existing approved verify
+  rule in `policy.ts` (firstBlock 5, growBy 1, extendBy 4, minDays 2, minForms 2). An extension is
+  allowed only after exactly one wrong answer in the current eligible block, with no target
+  misconception in that block and the wrong answer not marked "not sure"; every extension answer
+  must be right. The checker accepts only that exact path with a complete fresh independent
+  extension.
+- Not changed: the engine's evidence requirements and thresholds. No new threshold. The wrong
+  answer stays wrong and in the evidence trail, with no mastery credit. A repeated
+  misconception, "not sure", a helped answer, an incomplete or wrong extension, more than one
+  wrong answer, or unknown provenance never passes. Where the records cannot show the needed
+  provenance, the checker reports "insufficient" rather than assume it.
+- Tests: a genuine positive control and negative controls for each excluded case, including the
+  exact extension boundary and a wrong answer inside the extension. v4.3 seed pins, known-defect
+  guards and unrelated assertions stay as they are.
+- Limitations: no merge, deployment, activation or engine change; ChatGPT reviews the result.
+
+### FD-0082 · OQ333: reliable order of answers and decisions (approved direction)
+
+- Date: 25 December 2026 · Category: educational evidence · Status: Approved direction; bounded
+  design follow-up, not a blocker for A-B51-2 or A-B51-3.
+- Source: #51 comment 8050242035, approved by the founder.
+- Decision: educational decisions need a durable, unambiguous order against the answers they
+  rest on, distinct from calendar day, replay time and record ids, consistent across routes,
+  retries, concurrent submissions and resumed sessions. Legacy ambiguous records are never given
+  a made-up order. Until a replacement is verified, the two simulated tie orders and the cautious
+  ambiguity handling stay required.
+- Next: first inspect whether existing storage can support it. If a schema change is needed,
+  present a bounded proposal (migration, backfill, compatibility, tests) for review under the
+  existing migration and approval rules. Not approval for a hosted migration or broad rewrite.
+
+### FD-0083 · A-B51-3 Step 10: D3 and D5 replacement checks for v4.3-b51
+
+- Date: 25 December 2026 · Category: educational evidence, parent reporting · Status: Approved;
+  implementation in progress. No merge, deployment or activation is authorised.
+- Source: the founder's written approval of the presented replacements, 25 December 2026.
+- Decision, D3 (failed-intervention protection): for v4.3-b51 only, two older rows (the 14-day
+  rest, and its automatic restart) are replaced by checks that genuinely failed strategies are
+  not repeated on the target, by the approved strategy identity, participation and failure
+  criteria; not every strategy delivered in an unsuccessful cycle counts as failed; previously
+  effective strategies and genuine recurrence are preserved; voluntary, low-pressure
+  reassessment and valid due memory checks stay open; missed referrals are found independently
+  of the Brain's own referrals. A learner's choice cannot be seen in the simulation: it stays
+  NOT OBSERVABLE and is verified by the route tests.
+- Decision, D5 (parental reporting): the shared display rule and the four additional checks,
+  with independent assertions on the page a parent actually sees, so one fault cannot pass both.
+  Early warnings and updates need standing consent. Reports stay truthful and uncertain where
+  they must be, and keep delivered apart from intended teaching, in English and Afrikaans.
+- Not changed: the v4.3, v4.4 and v4.5 standards, pins and counts.

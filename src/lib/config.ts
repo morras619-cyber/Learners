@@ -109,6 +109,16 @@ export type AppConfig = {
    */
   intelligentHome: boolean;
   /**
+   * A-B51-3, the first Grade 6 fractions slice of issue #51 (FD-0076 D1-D6, FD-0078): NEW
+   * journeys of a pack that has them use the rules version "v4.3-b51" (v4.3 plus failed-strategy
+   * protection, review checkpoints and participation-only delivery). OFF by default in every
+   * environment until A-B51-4 verifies it and the founder activates it (A-B51-5). Controlled
+   * synthetic testing only, never real children: production refuses to start with it, and so
+   * does any environment with RETEACH_V44=true as well (v4.3-b51 builds on v4.3, not v4.4).
+   * Off, new journeys get exactly the pack's v4.3 rules. Journeys keep the rules they started with.
+   */
+  b51Slice1: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -159,6 +169,7 @@ const envSchema = z.object({
   RETEACH_V44: booleanString.optional(),
   TEACHING_V45: booleanString.optional(),
   INTELLIGENT_HOME: booleanString.optional(),
+  B51_SLICE1: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -266,6 +277,20 @@ export function parseConfig(env: Env): AppConfig {
         "independently verified and the founder approves it (A-PLN-2, issue #38).",
     );
   }
+  // A-B51-3: the first slice of issue #51 is off and refused in production until A-B51-5.
+  if (isProduction && e.B51_SLICE1) {
+    problems.push(
+      "B51_SLICE1 is true in production. The first Grade 6 fractions slice of issue #51 is for " +
+        "controlled synthetic testing only until it is verified (A-B51-4) and the founder " +
+        "activates it (A-B51-5).",
+    );
+  }
+  if (e.B51_SLICE1 && e.RETEACH_V44) {
+    problems.push(
+      "B51_SLICE1 and RETEACH_V44 are both true. The first slice of issue #51 builds on engine " +
+        "v4.3, not v4.4: switch one of them off.",
+    );
+  }
   if (isProduction && e.MAIL_TRANSPORT === "memory") {
     problems.push("MAIL_TRANSPORT=memory is only for tests; production must send real email.");
   }
@@ -313,6 +338,8 @@ export function parseConfig(env: Env): AppConfig {
     teachingV45: e.TEACHING_V45 ?? false,
     // A-PLN-2 (#38): off until verified and approved.
     intelligentHome: e.INTELLIGENT_HOME ?? false,
+    // A-B51-3: off by default everywhere until A-B51-5.
+    b51Slice1: e.B51_SLICE1 ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

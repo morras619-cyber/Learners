@@ -41,6 +41,7 @@ import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/re
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
+import { guardPlans, lessonAllowed, lessonWay } from "@/learning/engine/b51/guard";
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
 import { checkupFocus } from "@/learning/tutor";
@@ -126,6 +127,8 @@ export function cardForPhone(c: JourneyCard, language: Language) {
     on: c.on,
     memoryCheck: c.memoryCheck,
     finished: c.finished,
+    // G7: the child stopped here today: the phone offers no "Practise more". Absent otherwise.
+    ...(c.stopped && { stopped: true as const }),
   };
 }
 
@@ -170,17 +173,22 @@ export async function childTopicSteps(
       firstTime: d.checkups.finished === 0 && !d.checkups.unfinished,
     },
     journeys: cards.map((c) => cardForPhone(c, language)),
-    steps: d.plans
-      .filter((p) => !inJourney.has(p.skillId))
-      .map((p) => ({
-        skillId: p.skillId,
-        name: language === "af" ? p.childNameAf : p.childName,
-        why: p.why === "first" ? null : p.why,
-        whyText: why(p),
-        // Which explanation the lesson step opens (2 = "Learn it another way").
-        explanation: p.explanation,
-        steps: p.steps.map((s) => ({ kind: s.kind, status: s.status })),
-      })),
+    // A-B51-3 (review B2; off unless B51_SLICE1): the same guarded plans as the web panel.
+    steps: (
+      await guardPlans(
+        db,
+        learner.id,
+        d.plans.filter((p) => !inJourney.has(p.skillId)),
+      )
+    ).map((p) => ({
+      skillId: p.skillId,
+      name: language === "af" ? p.childNameAf : p.childName,
+      why: p.why === "first" ? null : p.why,
+      whyText: why(p),
+      // Which explanation the lesson step opens (2 = "Learn it another way").
+      explanation: p.explanation,
+      steps: p.steps.map((s) => ({ kind: s.kind, status: s.status })),
+    })),
   };
 }
 
@@ -522,11 +530,16 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
   if (!auth.ok) return auth.response;
   const skillId = await uuidParam(ctx, "skillId");
   if (!skillId) return notFound();
-  const way = new URL(request.url).searchParams.get("way") === "2" ? 2 : 1;
+  const asked = new URL(request.url).searchParams.get("way") === "2" ? 2 : 1;
   const learner = auth.session.learner;
   const db = getDb();
+  // A-B51-3 (G6; off unless B51_SLICE1): never an explanation that failed for this child.
+  const way = await lessonWay(db, learner.id, skillId, asked);
+  if (way === null) return refused("not_available");
   const lesson = await lessonFor(db, learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) return notFound();
+  if (!(await lessonAllowed(db, learner.id, skillId, lesson.explanation)))
+    return refused("not_available");
   // A skill a teaching journey is teaching gets its lessons from the journey alone, so the
   // engine decides when the second explanation comes ("B helped" must rest on B coming then).
   if ((await journeySkillIds(db, learner, lesson.topicId)).has(skillId))
@@ -557,6 +570,9 @@ export async function mobileLessonDone(request: Request, ctx: Params<"skillId">)
   // The lesson really shown: a skill without a second explanation shows the first one.
   const lesson = await lessonFor(db, learner, skillId, allowDraftContent, input.data.explanation);
   if (!lesson) return notFound();
+  // A-B51-3 (G6; off unless B51_SLICE1): a failed explanation is never recorded as read.
+  if (!(await lessonAllowed(db, learner.id, skillId, lesson.explanation)))
+    return refused("not_available");
   if ((await journeySkillIds(db, learner, lesson.topicId)).has(skillId))
     return refused("in_journey");
   // The same "finished" sent again after a lost reply: already recorded, so nothing more.

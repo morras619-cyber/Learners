@@ -15,10 +15,26 @@ import {
   finishJourneyLesson,
   startExtraPractice,
   startSkillSitting,
+  stopJourneySitting,
   submitJourneyAnswer,
   submitJourneyHelp,
 } from "@/learning/engine/sitting";
 import { pretendDayPassed, previewDayShiftOn } from "@/learning/engine/preview-day";
+
+/**
+ * A-B51-3 (G7): the child closes a "v4.3-b51" journey sitting: it stops for today, with no side
+ * effects, and the child goes back to the topic. Only the child's own sitting.
+ */
+export async function stopJourneyAction(topicId: string, sessionId: string) {
+  const { learner } = await requireChild();
+  if (!getConfig().teachingEngine) notFound();
+  const ids = z
+    .object({ topicId: z.uuid(), sessionId: z.uuid() })
+    .safeParse({ topicId, sessionId });
+  if (!ids.success) notFound();
+  await stopJourneySitting(getDb(), learner.id, ids.data.sessionId);
+  redirect(`/kids/topics/${ids.data.topicId}`);
+}
 
 /** The child taps a skill's journey card: carry on, or start today's sitting. */
 export async function startJourneyAction(topicId: string, skillId: string) {

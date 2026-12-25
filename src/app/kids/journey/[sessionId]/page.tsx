@@ -17,7 +17,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
 import { DxCard } from "../../checkup/[sessionId]/DxCard";
-import { journeyAnswerAction, journeyHelpAction } from "../actions";
+import { journeyAnswerAction, journeyHelpAction, stopJourneyAction } from "../actions";
 import { PreviewDayButton } from "../PreviewDayButton";
 import {
   ActivityHeader,
@@ -83,6 +83,12 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   );
   const xp = await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topicId}`;
+  // A-B51-3 (G7): a sitting the child stopped today: back to the topic, nothing to answer.
+  if (view.stopped) redirect(topicHref);
+  // A-B51-3 (G7, "v4.3-b51" journeys only): closing stops the sitting for today, in both looks.
+  const closeAction = view.canStop
+    ? stopJourneyAction.bind(null, view.topicId, view.sessionId)
+    : undefined;
   const day = (d: Date) => formatStoredDay(d, language);
   const end = view.end;
   // A day that did not go well yet: "Good try!", no confetti (review B6).
@@ -152,6 +158,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
             <SketchActivityTop
               closeHref={topicHref}
               closeLabel={m.kids.close}
+              closeAction={closeAction}
               subjectName={topic?.subject.name}
               subjectCode={topic?.subject.code}
             />
@@ -227,6 +234,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
           subjectCode={topic?.subject.code}
           closeHref={topicHref}
           closeLabel={m.kids.close}
+          closeAction={closeAction}
         />
         {view.showsDraft && <PrototypeBanner language={language} />}
         <h1 className="text-brand-teal w-full text-left text-lg leading-snug font-extrabold">

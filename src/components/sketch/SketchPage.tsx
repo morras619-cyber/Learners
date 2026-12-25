@@ -26,7 +26,24 @@ export function SketchBack({ href, label }: { href: string; label: string }) {
 }
 
 /** The ✕ at the top of a question screen: leave and come back later. */
-export function SketchClose({ href, label }: { href: string; label: string }) {
+export function SketchClose({
+  href,
+  label,
+  action,
+}: {
+  href: string;
+  label: string;
+  /** A-B51-3 (G7): the same button posts this action (stop for today) instead of the link. */
+  action?: () => Promise<void>;
+}) {
+  if (action)
+    return (
+      <form action={action}>
+        <button type="submit" className={sk.close} aria-label={label}>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </form>
+    );
   return (
     <Link href={href} className={sk.close} aria-label={label}>
       <span aria-hidden="true">✕</span>

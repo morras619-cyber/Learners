@@ -73,7 +73,7 @@ export function JourneyCardItem({
           </button>
         </form>
       )}
-      {card.state === "wait" && !card.pause && (
+      {card.state === "wait" && !card.pause && !card.stopped && (
         <form action={startExtraPracticeAction.bind(null, topicId, card.skillId)}>
           <button type="submit" className={BUTTON}>
             <IconTile tone="yellow">

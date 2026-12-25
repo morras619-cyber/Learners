@@ -168,12 +168,18 @@ export function ActivityHeader({
   subjectCode,
   closeHref,
   closeLabel,
+  closeAction,
 }: {
   subject?: string;
   subjectCode?: string;
   closeHref: string;
   closeLabel: string;
+  /** A-B51-3 (G7): the close control posts this action instead of following the link (the
+   * same button, the same label). Absent: the link, exactly as before. */
+  closeAction?: () => Promise<void>;
 }) {
+  const closeClass =
+    "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/30 active:bg-white/20";
   return (
     <div className="relative -mx-4 -mt-4 mb-6 self-stretch">
       <div className="bg-brand-teal flex items-center gap-2 px-4 pt-4 pb-3">
@@ -184,13 +190,17 @@ export function ActivityHeader({
             <span className="max-w-28 truncate">{subject}</span>
           </span>
         )}
-        <Link
-          href={closeHref}
-          aria-label={closeLabel}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/30 active:bg-white/20"
-        >
-          <Close className="h-6 w-6" />
-        </Link>
+        {closeAction ? (
+          <form action={closeAction}>
+            <button type="submit" aria-label={closeLabel} className={closeClass}>
+              <Close className="h-6 w-6" />
+            </button>
+          </form>
+        ) : (
+          <Link href={closeHref} aria-label={closeLabel} className={closeClass}>
+            <Close className="h-6 w-6" />
+          </Link>
+        )}
       </div>
       <svg
         viewBox="0 0 400 24"

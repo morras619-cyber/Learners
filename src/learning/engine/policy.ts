@@ -50,6 +50,9 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
+import { b51Of } from "./b51/rules";
+import { sufficient as enoughEvidence } from "./b51/choose";
+import { B51_NOT_YET_NOTES, improvingOf, reviewCheckpoint, type ReviewOutcome } from "./b51/review";
 import {
   SUPPORTS,
   type EngineAnswer,
@@ -83,6 +86,32 @@ export type Trace = {
   rung: Support | null;
   /** Days of sittings on this skill in other open journeys ("elsewhere" events), in order. */
   elsewhere: number[];
+  /**
+   * A-B51-3 ("v4.3-b51" only; D2, D6): the checkpoint reviews, in order. Kept apart from
+   * `decisions` (they are not learning conclusions, and the store saves decisions by count).
+   * Absent for every other rules version.
+   */
+  reviews?: B51Review[];
+};
+
+/** A-B51-3: one checkpoint review the engine recorded (spec 0.9.2; FD-0076 D2). */
+export type B51Review = {
+  point: "day-12" | "window-end" | "q107";
+  day: number;
+  /** (a) continue, (b) gather evidence ("we don't know yet"), (c) a qualified-support request.
+   * (d) is never returned (R2 inactive). */
+  outcome: Exclude<ReviewOutcome, "d">;
+  /** v4.3's own measure on the current trajectory (see the checkpoint). */
+  improving: boolean;
+  /** RULES.some on the journey's answers alone. */
+  sufficient: boolean;
+  /** The journey's explanations still to give (not failed before, not given yet). */
+  remaining: Method[];
+  /** The explanation given next on (a), if any. */
+  chosen: Method | null;
+  /** How many answers the review had (its evidence: t.answers up to here). */
+  answers: number;
+  reasons: string[];
 };
 
 export function newTrace(): Trace {
@@ -111,6 +140,19 @@ export type JourneyOptions = {
   transferForms?: readonly string[];
   /** v4.5: the CAPS phase of the pack's grade (fixed for the journey): question counts. */
   band?: Band;
+  /**
+   * A-B51-3 ("v4.3-b51" only; G6, FD-0076 D1): explanations that failed before for this child
+   * and target (b51/delivery.ts), from the journey's start review. They are not given again.
+   * Ignored by every other rules version.
+   */
+  exclude?: readonly Method[];
+  /**
+   * A-B51-3 ("v4.3-b51" only; D6): learning days already used in the target's current
+   * unresolved chain before this journey (from its start review). The teaching window counts
+   * from the chain's first cycle, so a new journey id or another method never resets it. The
+   * six-week cap is unchanged. Ignored by every other rules version.
+   */
+  windowUsed?: number;
 };
 
 /** The journey for one skill. `code` is the suspected mix-up (null if none was seen). */
@@ -125,6 +167,8 @@ export function* journey(
   const V = R.reteach;
   /** v4.5's same-day teaching (absent before v4.5: every v4.4 path below is unchanged). */
   const S = sameDayOf(R);
+  /** A-B51-3's first slice (absent before "v4.3-b51": every v4.3 path below is unchanged). */
+  const B = b51Of(R);
   const band: Band = opts.band ?? "intermediate";
   /** v4.5: days with a lesson. Checks alone never fall on them (same day = "after teaching"). */
   const lessonDays = new Set<number>();
@@ -295,6 +339,56 @@ export function* journey(
     log(`call in a parent or teacher: ${why}`);
     decide("parent-suggested", evidence, why);
   };
+  // ─── A-B51-3 ("v4.3-b51" only; D2): checkpoint reviews, never deadlines ───
+  /** D2: one day-12 review per teaching window (reset by each teachDaily, review F5); after
+   * (a) or (b) the teaching goes on to that window's end. */
+  let day12Reviewed = false;
+  /** The journey's own explanations still to give: not failed before (start review), not given
+   * yet in this journey. "Another way" is early help in the sittings: the engine does not see
+   * it (an honest limit, recorded in the review's reasons). */
+  const remainingLessons = (): Method[] =>
+    (["A", "B"] as const).filter((m) => !opts.exclude?.includes(m) && lessons[m] === 0);
+  /**
+   * Outcome (b) "too thin to decide" (spec 0.9.2): RULES.some (5 answers, 2 days, 2 kinds) on
+   * the journey's answers, helped ones included, never extra practice (never evidence). A child
+   * who cannot manage even with hints never reaches the checks alone, so reading unhelped
+   * answers only would keep such a child on (b) for ever, with no honest limitation (a missed
+   * referral, 0.9.2 measures). Whether helped answers should count here: teacher review.
+   */
+  const evidenceEnough = () => {
+    const xs = t.answers.filter((a) => a.purpose !== "extra-practice");
+    return enoughEvidence({
+      answers: xs.length,
+      days: new Set(xs.map((a) => a.day)).size,
+      categories: new Set(xs.map((a) => a.category)).size,
+    });
+  };
+  const review = (point: B51Review["point"], improving: boolean, remaining: Method[]) => {
+    const sufficient = evidenceEnough();
+    const r = reviewCheckpoint({
+      point,
+      humanNeed: false,
+      remaining: remaining.length > 0,
+      improving,
+      sufficient,
+    });
+    const rec: B51Review = {
+      point,
+      day,
+      outcome: r.outcome,
+      improving,
+      sufficient,
+      remaining,
+      // (a) because an explanation remains, and the child is not improving: it is given next.
+      chosen: r.outcome === "a" && !improving && remaining.length ? remaining[0] : null,
+      answers: t.answers.length,
+      reasons: [...r.reasons, "another way (early help) is not read by the engine here"],
+    };
+    (t.reviews ??= []).push(rec);
+    log(`review at ${point}: outcome ${rec.outcome} (${r.reasons.join("; ")})`);
+    return rec;
+  };
+
   /** v4.4: pause and tell the parent (the referral route, with the reason). */
   const pause = (why: string, evidence: number[]) =>
     refer(`${why}: pause and tell the parent`, evidence);
@@ -417,8 +511,10 @@ export function* journey(
   // explanation that worked before (A is already first; B first means B, then A).
   t.phase = "explaining";
   // v4.4: one round of A, then B (never A twice).
-  const order: Method[] =
+  const order0: Method[] =
     start === "B" ? ["B", "A"] : V || !R.bCredit.repeatA ? ["A", "B"] : ["A", "A", "B"];
+  // A-B51-3: never an explanation that failed before for this target.
+  const order = B ? order0.filter((m) => !opts.exclude?.includes(m)) : order0;
   const aRounds: number[] = [];
   /** Extra practice sessions before the B round started (B is credited only with none since). */
   let extrasBeforeB = 0;
@@ -506,6 +602,11 @@ export function* journey(
       } else if (start === "B") {
         worked = "B";
         decide("explanation-worked", ev, "explanation B worked again, checked afresh");
+      } else if (B && aRounds.length === 0) {
+        // F13: no A round in this journey (A failed before for this target): B worked, but
+        // "B helped" (B better than A here) cannot be claimed with no A to compare.
+        worked = "B";
+        decide("explanation-worked", ev, "explanation B worked (A was not given this time)");
       } else if (
         aRounds.every((x) => x <= R.bCredit.aMaxRight) &&
         extras === extrasBeforeB &&
@@ -621,6 +722,8 @@ export function* journey(
     let rung = startRung;
     let stuck = 0;
     let best = -1;
+    // Review F5: each window (the first, and each re-teach after forgetting) has its own day 12.
+    day12Reviewed = false;
     const checks: { a: EngineAnswer; i: number; day: number }[] = [];
     let blockStart = 0;
     let need: number = R.verify.firstBlock;
@@ -748,12 +851,41 @@ export function* journey(
         }
       }
 
-      if (learn - startLearn >= R.progress.earliestDay) {
+      if (learn - startLearn >= R.progress.earliestDay && !(B && day12Reviewed)) {
         const cannotWithHints = rung < R.practice.lowestRung && stuck >= 4;
         const recent = checks.slice(-R.progress.recent);
         const flat =
           recent.length >= R.progress.recent &&
           recent.filter((c) => c.a.correct).length / recent.length <= R.progress.flatShare;
+        if ((cannotWithHints || flat) && B) {
+          // A-B51-3 (D2): day 12 is a review, not a deadline. (c): the request, as v4.3 words
+          // it. (a) or (b): teaching goes on, with no further day-12 review in this window.
+          day12Reviewed = true;
+          const r = review(
+            "day-12",
+            improvingOf(
+              R,
+              checks.map((c) => ({ correct: c.a.correct })),
+            ),
+            remainingLessons(),
+          );
+          if (r.outcome !== "c") {
+            if (r.chosen) {
+              // (a) with an explanation still to give: it is given at the next sitting.
+              const d2 = yield* visit("teaching");
+              if (d2 - startDay > R.calendarCapDays) {
+                day = d2;
+                capped = true;
+                break;
+              }
+              if (d2 > day) learn++;
+              day = d2;
+              yield* session({ kind: "lesson", method: r.chosen });
+              if (!explanationsTried.includes(r.chosen)) explanationsTried.push(r.chosen);
+            }
+            continue;
+          }
+        }
         if (cannotWithHints || flat) {
           if (copySign) copyingNoticed = true;
           refer(
@@ -783,7 +915,25 @@ export function* journey(
       recent.length > 0 &&
       (share(recent) >= R.progress.goodShare ||
         (earlier.length > 0 && share(recent) >= share(earlier) + R.progress.gain));
-    if (
+    if (B) {
+      // A-B51-3 (D2): the window end is a review. Improving counts partial improvement (v4.3's
+      // own "keep practising" measures); no practice at all is "not enough evidence" (b).
+      const partly = improving || (recent.length > 0 && share(recent) >= R.progress.lowShare);
+      const r = review("window-end", partly, remainingLessons());
+      if (r.outcome !== "c") {
+        log(`window over: review outcome ${r.outcome}: not yet confirmed, no request`);
+        decide(
+          "not-yet-confirmed",
+          recent.map((c) => c.i),
+          r.outcome === "b"
+            ? B51_NOT_YET_NOTES.thin
+            : partly
+              ? "still improving; not yet confirmed"
+              : B51_NOT_YET_NOTES.lessonLeft,
+        );
+        return "not yet";
+      }
+    } else if (
       learn === startLearn ||
       improving ||
       (recent.length > 0 && share(recent) >= R.progress.lowShare)
@@ -825,7 +975,11 @@ export function* journey(
   // 2. Daily practice with checks (a light start if an explanation worked).
   t.phase = "practising";
   const firstRung = improvedAfterExplaining ? R.practice.lowestRung : 0;
-  if (!paused && verified(yield* teachDaily(firstRung, R.window)) && !worked) worked = "practice";
+  // A-B51-3 (D6): the window counts from the first cycle of the current unresolved chain, so
+  // learning days an earlier journey in the chain used are not given again (never below none).
+  const firstWindow = B ? Math.max(0, R.window - (opts.windowUsed ?? 0)) : R.window;
+  if (!paused && verified(yield* teachDaily(firstRung, firstWindow)) && !worked)
+    worked = "practice";
 
   /**
    * One memory check: due on day `due`, on time until `windowEnd`. It is the first thing the
@@ -1078,12 +1232,28 @@ export function* journey(
       } else {
         // Question 107: revise first; a parent only if it is still not remembered after that.
         revised = true;
-        if ((yield* teachAgain("revision-needed")) && !(yield* remembers()))
-          refer(
-            calledForgetting()
-              ? "still forgets after revision and support: regular revision with a parent helps"
-              : "still not shown alone after revision and support: regular revision with a parent helps",
-          );
+        if ((yield* teachAgain("revision-needed")) && !(yield* remembers())) {
+          if (B) {
+            // A-B51-3 (D2, question 107 as amended; F6): a review. (c): a request that never
+            // asks a parent to revise or teach; otherwise no request, the limit said honestly.
+            const r = review("q107", false, []);
+            if (r.outcome === "c")
+              refer(
+                calledForgetting()
+                  ? "after revision and support, not remembered at a later check: no approved teaching is left to try here (review q107)"
+                  : "after revision and support, not shown alone at a later check: no approved teaching is left to try here (review q107)",
+              );
+            else {
+              notYetConfirmed = true;
+              decide("not-yet-confirmed", [], B51_NOT_YET_NOTES.afterRevision);
+            }
+          } else
+            refer(
+              calledForgetting()
+                ? "still forgets after revision and support: regular revision with a parent helps"
+                : "still not shown alone after revision and support: regular revision with a parent helps",
+            );
+        }
       }
     }
   }
