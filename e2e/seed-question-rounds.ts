@@ -5,7 +5,7 @@
  * maths template ("order-numbers") or a tap format ("choose_one"); "fullest" stands for the kinds
  * with the longest answers and the longest words, and one of every tap format; "typed" for the
  * three longest questions answered on the number pad, "pictures" for picture answers. A kind the grade
- * does not have is left out. Prints the rounds. Refuses to run in production.
+ * does not have is left out; "id:..." is one question of the question files. Prints the rounds. Refuses to run in production.
  *   npx tsx e2e/seed-question-rounds.ts <child id> <activity> <kind> [<kind> ...]
  */
 import { createDb } from "@/db/client";
@@ -95,6 +95,7 @@ async function main() {
       return found.length > 0 ? [most(found, (x) => fullness(x.v))] : [];
     };
     const chosen = kinds.flatMap((kind) => {
+      if (kind.startsWith("id:")) return inBank.filter((x) => x.q.authoredKey === kind.slice(3));
       if (kind === "typed") return typed();
       if (kind === "pictures") return pictures();
       if (kind !== "fullest") return fullestOf(kind);

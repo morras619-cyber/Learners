@@ -47,6 +47,8 @@ export type WordKind = (typeof WORD_KINDS)[number];
 
 /** What the rules need to know about a question. Server only: it has the right answer in it. */
 export type Ask = {
+  /** The question's id in its file: subject lessons go by it (src/practice/subjects). */
+  id?: string;
   subject: string;
   grade: number;
   /** The language the question is written in. */

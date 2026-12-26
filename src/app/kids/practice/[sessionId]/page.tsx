@@ -92,6 +92,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     !!view.current &&
     (await wordLessonOffered(getDb(), learner.id, sessionId, {
       drafts: getConfig().allowDraftContent,
+      pictures: true,
     }));
   const m = messagesFor(learner.language);
   const t = m.kids;

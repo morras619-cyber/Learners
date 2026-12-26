@@ -114,7 +114,10 @@ async function withLesson<T extends AnswerResult | HelpResult>(
       : r;
   return {
     ...r,
-    twinLesson: await wordLessonOffered(getDb(), learnerId, at.sessionId, { drafts }),
+    twinLesson: await wordLessonOffered(getDb(), learnerId, at.sessionId, {
+      drafts,
+      pictures: true,
+    }),
   };
 }
 
@@ -146,7 +149,10 @@ export async function wordLessonAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
   // openWordLesson checks the session belongs to THIS child and records that they had help.
-  return openWordLesson(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
+  return openWordLesson(getDb(), learner.id, sessionId, {
+    drafts: getConfig().allowDraftContent,
+    pictures: true,
+  });
 }
 
 /** "Show me how": a worked example like the current question (never the question itself). */
