@@ -8,7 +8,8 @@ judged it. Counts come from `scripts/review/practice-help-inventory.ts`; run it 
 maths questions have help that says what to find but not how. Of the hand-written hints, about 1 in 5
 gives a way to work; most only point somewhere.
 
-Six drafts of better help are ready to look at (section 6). **Nothing else has been changed.**
+Drafts of better help are ready to look at (section 6): 21 of the 37 weak maths kinds, and five Natural
+Sciences and Technology hints. **Nothing else has been changed**, and every draft still waits for a teacher.
 
 ## 1. Where a child meets help
 
@@ -69,7 +70,30 @@ code), so one table holds for both languages.
 | **All** | **454**     | **514**        | **86**           | **1 054** | **57%**   |
 
 By question kind: 62 teach how, 29 say only what, 8 give the answer. The table shows the help
-**before** the drafts in section 6.
+**before** the drafts in section 6. That is still what a real child would get, because drafts are off for
+real use.
+
+How many of the weak links have a draft now (counted from the question files, 26 December 2026):
+
+| Grade   | Weak links | With a draft | Still weak, even with drafts on |
+| ------- | ---------- | ------------ | ------------------------------- |
+| 1       | 176        | 172          | 4                               |
+| 2       | 150        | 144          | 6                               |
+| 3       | 137        | 132          | 5                               |
+| 4       | 25         | 20           | 5                               |
+| 5       | 33         | 26           | 7                               |
+| 6       | 45         | 30           | 15                              |
+| 7       | 34         | 12           | 22                              |
+| **All** | **600**    | **536**      | **64**                          |
+
+"With a draft" means that a lesson exists. It does not mean that the lesson is good: no teacher has read it.
+**Grade 7 is still the weakest:** 22 of its 34 weak links have no draft.
+
+The 16 kinds with no draft, most links first: `decimal-calc` 8; `fraction-decimal-percent`, `symmetry`,
+`position`, `name-solid` 6 each; `solid-properties`, `name-lines` 5 each; `share-equally`, `shape-pattern` 4
+each; `squares-cubes`, `transformation` 3 each; `prime-factors`, `outcomes`, `decimal-compare` 2 each;
+`simplify-fraction`, `circle-part` 1 each. The shape kinds need other pictures than the tutor can draw
+now, and `decimal-calc` is eight different methods in one kind.
 
 ## 4. Hand-written questions: counts
 
@@ -112,7 +136,7 @@ Each has one proposed outcome. IDs are for tracking under #67 and #51.
 
 | ID    | Finding                                                                                                                                                                           | Outcome                                                                                                                    |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| PH-01 | 37 of the 99 maths kinds say only what to find or give the answer. They cover 600 of 1 054 links.                                                                                 | **Fix**: five kinds drafted (section 6); the rest after the founder's feedback                                             |
+| PH-01 | 37 of the 99 maths kinds say only what to find or give the answer. They cover 600 of 1 054 links.                                                                                 | **Fix**: 21 kinds drafted, 536 links (section 6); 16 kinds and 64 links left                                               |
 | PH-02 | Adding and subtracting big numbers: the help for 276 403 − 146 332 says "Start at 276 403 and count back 146 332". No child can do that.                                          | **Fix**: drafted. The example has three digits and opens or swaps in the same way as the child's sum                       |
 | PH-03 | After the second mistake the child sees the steps for their own question. For most kinds those are still the old, weak steps.                                                     | **Test**: drafted for putting numbers in order only, on the website. **Open question**: do the same for the other kinds?   |
 | PH-04 | In all other subjects, the help after a first mistake is the hint the child may already have read. There is no second way.                                                        | **Open question**: needs a small new field and a place on the screen                                                       |
@@ -132,18 +156,18 @@ Each has one proposed outcome. IDs are for tracking under #67 and #51.
 
 Chosen by how often a child meets them, then by how little today's help teaches.
 
-| #   | Kind                                                          | How often                                                     | Why                                                                      | Draft now?                   |
-| --- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------- |
-| 1   | "Read the sentence. Which word makes sense?" (missing word)   | About 2 100 hints say only this or nearly this, Grades 1 to 3 | The task again, not a way to do it                                       | No                           |
-| 2   | Compare two numbers (`compare-symbol`)                        | 98 links, Grades 1-3 and 5-7                                  | Says what the words or signs mean, not how to see which number is bigger | No (same method as draft 1)  |
-| 3   | Just before, after, between, more, less (`number-neighbours`) | 76 links, Grades 1-3                                          | "Look at the numbers in order"                                           | **Draft 2**                  |
-| 4   | Add and subtract (`add-subtract-within`)                      | 49 links, Grades 1-6                                          | "Count back", even for 146 332                                           | **Draft 3**                  |
-| 5   | Put numbers in order (`order-numbers`)                        | 49 links, Grades 1-3, 5, 6                                    | The founder's example                                                    | **Draft 1**                  |
-| 6   | Story sums (`word-problem`, `measure-story`)                  | 62 links, Grades 1-6                                          | Names the sum; does not show how the story becomes that sum              | **Draft 5** (`word-problem`) |
-| 7   | Missing number (`missing-number`)                             | 34 links, Grades 1-6                                          | "Use the opposite operation": which one, and why?                        | No                           |
-| 8   | Break up a number (`expand-number`)                           | 34 links, Grades 1-3, 5, 6                                    | One step, and it is the answer                                           | No                           |
-| 9   | Number names (`number-names`)                                 | 26 links, Grades 1-3                                          | One step, and it is the answer                                           | No                           |
-| 10  | Read the clock and time passed (`read-clock`, `time-passed`)  | 22 links, Grades 2-6                                          | Says which hand is which; not how to count the minutes                   | No                           |
+| #   | Kind                                                          | How often                                                     | Why                                                                      | Draft now?          |
+| --- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------- |
+| 1   | "Read the sentence. Which word makes sense?" (missing word)   | About 2 100 hints say only this or nearly this, Grades 1 to 3 | The task again, not a way to do it                                       | No                  |
+| 2   | Compare two numbers (`compare-symbol`)                        | 98 links, Grades 1-3 and 5-7                                  | Says what the words or signs mean, not how to see which number is bigger | **Draft 7**         |
+| 3   | Just before, after, between, more, less (`number-neighbours`) | 76 links, Grades 1-3                                          | "Look at the numbers in order"                                           | **Draft 2**         |
+| 4   | Add and subtract (`add-subtract-within`)                      | 49 links, Grades 1-6                                          | "Count back", even for 146 332                                           | **Draft 3**         |
+| 5   | Put numbers in order (`order-numbers`)                        | 49 links, Grades 1-3, 5, 6                                    | The founder's example                                                    | **Draft 1**         |
+| 6   | Story sums (`word-problem`, `measure-story`)                  | 62 links, Grades 1-6                                          | Names the sum; does not show how the story becomes that sum              | **Drafts 5 and 12** |
+| 7   | Missing number (`missing-number`)                             | 34 links, Grades 1-6                                          | "Use the opposite operation": which one, and why?                        | **Draft 8**         |
+| 8   | Break up a number (`expand-number`)                           | 34 links, Grades 1-3, 5, 6                                    | One step, and it is the answer                                           | **Draft 9**         |
+| 9   | Number names (`number-names`)                                 | 26 links, Grades 1-3                                          | One step, and it is the answer                                           | **Draft 10**        |
+| 10  | Read the clock and time passed (`read-clock`, `time-passed`)  | 22 links, Grades 2-6                                          | Says which hand is which; not how to count the minutes                   | **Draft 11**        |
 
 Fractions (`add-subtract-fractions`, draft 4) has only 5 links but is the hardest step in Grades 5 to 7:
 "First make the bottom numbers the same: 12" does not say how, or why.
@@ -151,9 +175,9 @@ Fractions (`add-subtract-fractions`, draft 4) has only 5 links but is the hardes
 "How often" is counted from the question bank. There are no real children yet, so nobody knows how often
 "Show me how" is really opened.
 
-## 6. The six drafts
+## 6. The drafts
 
-Drafts 1 to 5 work on the website, but not in the phone app (PH-11), and **only where draft content may be shown** (the setting
+The maths drafts (1 to 5 and 7 to 16) work on the website, but not in the phone app (PH-11), and **only where draft content may be shown** (the setting
 `ALLOW_DRAFT_CONTENT`; it is off for real use). With it off, the help is exactly as before.
 
 | Draft | Kind                                       | First way                                                                       | Second way ("Show me another way")            | Band               |
@@ -167,6 +191,23 @@ Drafts 1 to 5 work on the website, but not in the phone app (PH-11), and **only 
 | 5     | Story sums                                 | What do we know? See it as a bar, rows or rounds. Then the sum, and a check     | Jumps on a number line                        | Both               |
 | 6     | Five Natural Sciences and Technology hints | Words only: `docs/drafts/practice-hints-nst-draft.md`                           | Something to try or picture                   | Intermediate       |
 
+The second set (26 December 2026), after the founder's directive to keep improving the help. Pages are
+pages of the PDF files (the printed number is 4 or 5 lower): FP = Foundation Phase, IP = Intermediate
+Phase, SP = Senior Phase Mathematics.
+
+| Draft | Kinds                                                                   | First way                                                                | Second way                                                 | CAPS                          |
+| ----- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------------------------- |
+| 7     | Compare two numbers (`compare-symbol`)                                  | Match one to one; count; bigger: digits place by place                   | Count; sticks; a number line                               | FP 62, 79, 105                |
+| 8     | Missing number (`missing-number`)                                       | A bar: the whole, the part we know, the part we look for                 | Jumps from the part we know; × and ÷: groups or doubling   | FP 47, 63-65; IP 25, 44       |
+| 9     | Break up a number (`expand-number`)                                     | Tens and ones with sticks; bigger: a place value table                   | Take the known part away; number cards                     | FP 21, 62, 79; IP 19          |
+| 10    | Number names (`number-names`)                                           | Hear the parts of the name (six-ty two), then write them                 | Count in tens, then ones                                   | FP 45, 62, 79                 |
+| 11    | Read the clock; how long (`read-clock`, `time-passed`, `time-interval`) | Short hand, then long hand in fives; full rounds; through the full hours | Quarters on a bar; 15, 30 and 45 as places; a time line    | FP 34, 74; IP 32, 60          |
+| 12    | Measuring stories (`measure-story`)                                     | Bars: what is put on, taken away, or repeated                            | Walk along the scale of the jug, tape or balance           | FP 36-37, 75-76; IP 30-32     |
+| 13    | Money (`money`)                                                         | Put the prices together, then count up to the money paid                 | Pay for one thing at a time                                | FP 48, 63                     |
+| 14    | Patterns (`number-pattern`, `puzzle.number-chain`, `table-rule`)        | How do two neighbours change? Test it on every pair                      | Numbers under each other, the middle, or a rule and a jump | FP 29, 52-53, 68-69; IP 23-24 |
+| 15    | Graphs (`read-bar-graph`, `read-double-bar-graph`, `read-pictograph`)   | From the top of the bar across; count pictures in the size of the key    | Climb line by line; match one to one; how many lines       | FP 40, 60; IP 35-36, 62       |
+| 16    | Percentages (`percent-of`)                                              | Build it from easy ones: half, 10%, 1%                                   | So many equal parts of a bar; the new price in parts       | IP 21; SP 22, 53-54           |
+
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.
 
@@ -178,6 +219,17 @@ how to start, never the answer. Code works out every number.
 | 4     | Add the tops and add the bottoms                            | Is 1/2 + 1/4 more or less than 1? How do you know without working it out? |
 | 5     | A word such as "more" always means add                      | Make up a story for 15 − 7                                                |
 
+| 7 | The number with the bigger digit is bigger (9 > 12) | Make the biggest and the smallest number with the cards 3, 0 and 7 |
+| 8 | See + and add the two numbers you see | Write a story for 8 + □ = 13. What does the box stand for? |
+| 9 | The 4 in 42 is worth 4 | "I have 3 ones and 5 tens. What is my number?" |
+| 10 | Write what you hear: sixty-two is 602 | Which is wrong: fifty 50, fifteen 51, five 5? Say why |
+| 11 | The short hand is close to 11, so it is 11:35 | Draw the two hands for a time before a story starts |
+| 12 | Always add the two numbers | Two stories, one sum: which story fits 12 − 5? |
+| 13 | The change is the price | "I paid R20 and got R6 back. What could I have bought?" |
+| 14 | Look only at the first two numbers | A row with one wrong number: which one spoils the pattern? |
+| 15 | One picture is always one child | Draw the row for 15 when one picture is 5 |
+| 16 | 20% means take away 20 | Is 50% of 40 more or less than 25% of 100? Say how you know |
+
 These checks are a design. They are not built. A right answer straight after the help is still not proof of
 understanding.
 
@@ -188,12 +240,20 @@ understanding.
 - Lessons and check-ups (the teaching engine, journeys, Grade 6 fractions ideas) are outside this audit.
 - Draft 3 uses three digits at most. For a bigger sum the last step says that each next place works the
   same way; the example does not show thousands.
-- About 1 in 20 questions of the five kinds have no draft and keep the steps from before: very small
-  numbers in Grade 1 (every example would show the answer), PH-13 and PH-14.
+- About 1 in 20 questions of the first five kinds have no draft and keep the steps from before: very small
+  numbers in Grade 1 (every example would show the answer), PH-13 and PH-14. In the second set, the same
+  happens for the number names one and two, and for a few questions with a very small number range.
+- Long numbers get a shorter example (`expand-number` and `compare-symbol`: four digits; `measure-story`:
+  three). The last step says how to start, not how the longer number goes on.
+- `compare-symbol` is the one kind where the child's answer (a sign, or "more than") does stand in the
+  example. There are only three possible answers, so the lesson always says it both ways round.
+- Percentages other than 5, 10, 12, 15, 20, 25, 30, 40, 50 and 75 keep the steps from before. None is asked now.
+- On a 390 x 664 phone the drafts were looked at in the new screen where the child does the steps
+  (not merged when this was written). In the older screen, some long steps still scroll a little.
 - Draft 4 does not show how to simplify an answer.
 - Draft lessons still move on with "Next". Two steps ask the child to decide first, but no answer is taken.
-- The methods follow the objective's own wording and number range. A CAPS page for each method still has to
-  be added by the CAPS specialist.
+- The methods follow the objective's own wording and number range. The CAPS pages of drafts 7 to 16 were
+  looked up by the writer; the CAPS specialist still has to check them, and to add those of drafts 1 to 5.
 - The drafts were never read by a teacher, by a first-language Afrikaans speaker, or by a child.
 - Nobody can say yet that the drafts help children learn.
 

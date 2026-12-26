@@ -8,7 +8,7 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { HOW_TO_KINDS, howToLesson } from "@/practice/how-to";
 import { questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
-import type { Step } from "@/practice/tutor";
+import type { Scene, Step } from "@/practice/tutor";
 import { describeScene } from "./scene-words";
 import { Tutor } from "./Tutor";
 
@@ -72,6 +72,16 @@ describe("the words for a picture", () => {
     if (typeof words === "string") expect(describeScene(scene, "en", true)).toBe(words);
     else expect(describeScene(scene, "en", true)).toMatch(words);
     expect(describeScene(scene, "af", true)).not.toBe("");
+  });
+
+  it("a rectangle in parts says each part, and an empty part never says its answer", () => {
+    const scene: Scene = { kind: "area", rowParts: [9], colParts: [10, 8], filled: 1 };
+    expect(describeScene(scene, "en")).toBe(
+      "Rectangle in parts. 9 times 10: 90. 9 times 8: not filled in yet.",
+    );
+    expect(describeScene(scene, "af")).toBe(
+      "Reghoek in dele. 9 keer 10: 90. 9 keer 8: nog nie ingevul nie.",
+    );
   });
 
   it("every picture in every drafted lesson has them; numbers only shown are never said early", () => {
