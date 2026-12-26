@@ -227,6 +227,8 @@ export type DoStep = Step & {
   /** A question the lesson asks itself, and the picture it is asked about. */
   choose?: Choose;
   before?: Pic;
+  /** The same thing over and over: after this many taps the rest follows by itself. */
+  taps?: number;
   /** Another number or another look, not a change to the picture before: nothing goes away. */
   fresh?: boolean;
 };
@@ -899,7 +901,8 @@ export function actsFor(
     const end = finish(act.frames[act.frames.length - 1]);
     const frames = [...(grade >= 7 ? act.frames.slice(0, 1) : act.frames.slice(0, -1)), end];
     const all = frames.length - 1;
-    return { ...act, frames, taps: all > MAX_TAPS ? TAPS_WHEN_MANY : all };
+    const taps = Math.min(all > MAX_TAPS ? TAPS_WHEN_MANY : all, s.taps ?? all);
+    return { ...act, frames, taps };
   });
   // Too many screens: one tap fewer where there are most, until it fits. One tap always stays.
   const done = acts.flatMap((a) => (a?.kind === "tap" ? [a] : []));

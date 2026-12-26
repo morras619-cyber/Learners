@@ -8,6 +8,7 @@ import { pick, randomInt, shuffle } from "../numbers";
 import { ask } from "./kit-3";
 import { words8 } from "./kit-8";
 import type { Scene } from "../tutor";
+import type { DoStep } from "./act";
 import {
   biggest,
   f,
@@ -376,48 +377,81 @@ export function howToTable(s: Setting): HowTo | null {
   const check = shuffle(s.rng, [3, 4])[0];
   const list = (xs: number[]) => xs.map(f).join(", ");
   const top = say(w.outputs(list(outputs), f(a)), openJumps(outputs));
-  // First the table as it stands; then the child makes the jumps from output to output.
-  // The child decides what comes out, before the lesson says it.
   const t8 = words8(s).table;
+  // First the table as it stands, and the child decides how far a jump is; then makes the jumps.
   const start = say(t8.look, rows(null));
-  const out = ask(
-    s.rng,
-    t8.askOut(f(x)),
-    f(at(x)),
-    [
-      [f(at(4) + 1), t8.onlyOne(f(a))],
-      far ? [f(at(5)), t8.tooSoon(f(at(5)), f(x))] : [f(at(6)), t8.tooFar],
-      ...(b && far ? [[f(a * x), t8.noAdd(`${f(x)} × ${f(a)}`, f(b))] as [string, string]] : []),
-    ].slice(b && far ? 1 : 0) as [string, string][],
-  );
-  const byRule = [
-    start,
-    top,
-    point(say(w.soTimes(f(a)), rows(null)), {
+  const arcs = (text: string): DoStep =>
+    point(say(text, rows(null)), {
       on: "cols",
       cols: [0, 1],
       jumps: [
         { row: "top", from: 0, to: 1, text: "+1" },
         { row: "bottom", from: 0, to: 1, text: `+${f(a)}` },
       ],
-    }),
-    point(
-      say(
-        b ? w.testAdd(`1 × ${f(a)} = ${f(a)}`, f(at(1)), f(b)) : w.test(`1 × ${f(a)} = ${f(a)}`),
-        rows(null),
-      ),
-      { on: "cols", cols: [0], text: work(1) },
+    });
+  const howBig: Partial<DoStep> = {
+    before: rows(null),
+    ...ask(s.rng, t8.askStep, f(a), [
+      ["1", t8.topRow],
+      b ? [f(at(1)), t8.firstOne] : [f(2 * a), t8.twoJumps],
+    ]),
+  };
+  const out: Partial<DoStep> = {
+    before: rows(null),
+    ...ask(
+      s.rng,
+      t8.askOut(f(x)),
+      f(at(x)),
+      far
+        ? [
+            [f(at(5)), t8.tooSoon(f(at(5)), f(x))],
+            b ? [f(a * x), t8.noAdd(`${f(x)} × ${f(a)}`, f(b))] : [f(x + a), t8.addsOnly(f(a))],
+          ]
+        : [
+            [f(at(4) + 1), t8.onlyOne(f(a))],
+            [f(at(6)), t8.tooFar],
+          ],
     ),
+  };
+  // As the second way the answer is known: then which rule it is, and why not another one.
+  const plusOnly = a + b - 1;
+  const whichRule: Partial<DoStep> = {
+    before: rows(null),
+    ...ask(s.rng, t8.askRule, `× ${f(a)}${b ? ` + ${f(b)}` : ""}`, [
+      [`+ ${f(plusOnly)}`, t8.onlyFirst(`2 + ${f(plusOnly)} = ${f(2 + plusOnly)}`, f(at(2)))],
+      ...(b
+        ? [
+            [`× ${f(a + b)}`, t8.onlyFirst(`2 × ${f(a + b)} = ${f(2 * (a + b))}`, f(at(2)))] as [
+              string,
+              string,
+            ],
+          ]
+        : []),
+    ]),
+  };
+  const byRule: DoStep[] = [
+    start,
+    ...(far ? [{ ...arcs(w.soTimes(f(a))), ...howBig }, top] : [top, arcs(w.soTimes(f(a)))]),
+    {
+      ...point(
+        say(
+          b ? w.testAdd(`1 × ${f(a)} = ${f(a)}`, f(at(1)), f(b)) : w.test(`1 × ${f(a)} = ${f(a)}`),
+          rows(null),
+        ),
+        { on: "cols", cols: [0], text: work(1) },
+      ),
+      ...(far ? {} : whichRule),
+    },
     point(say(w.testLast(work(check)), rows(null)), {
       on: "cols",
       cols: [check - 1],
       text: work(check),
     }),
-    { ...say(w.use(f(x), work(x)), rows(f(at(x)))), before: rows(null), ...out },
+    { ...say(w.use(f(x), work(x)), rows(f(at(x)))), ...(far ? out : {}) },
     yours(w.yoursRule),
   ];
   const k = x - 4;
-  const byStep = far
+  const byStep: DoStep[] = far
     ? [
         start,
         top,
@@ -426,24 +460,30 @@ export function howToTable(s: Setting): HowTo | null {
           cols: [3, 4],
           jumps: [{ row: "top", from: 3, to: 4, text: `+${f(k)}` }],
         }),
-        point(say(w.farUp(`${f(k)} × ${f(a)} = ${f(k * a)}`), rows(null)), {
-          on: "cols",
-          cols: [3, 4],
-          jumps: [
-            { row: "top", from: 3, to: 4, text: `+${f(k)}` },
-            { row: "bottom", from: 3, to: 4, text: `+${f(k * a)}` },
-          ],
-        }),
+        {
+          ...point(say(w.farUp(`${f(k)} × ${f(a)} = ${f(k * a)}`), rows(null)), {
+            on: "cols",
+            cols: [3, 4],
+            jumps: [
+              { row: "top", from: 3, to: 4, text: `+${f(k)}` },
+              { row: "bottom", from: 3, to: 4, text: `+${f(k * a)}` },
+            ],
+          }),
+          ...ask(s.rng, t8.askFar(f(k)), `${f(k)} × ${f(a)}`, [
+            [`${f(k)} + ${f(a)}`, t8.addNotTimes(f(a))],
+            [`${f(x)} × ${f(a)}`, t8.fromStart(f(x), f(k))],
+          ]),
+        },
         // Shown: the jumps from output to output were the child's own.
         fresh(say(w.farAdd(`${f(at(4))} + ${f(k * a)} = ${f(at(x))}`), openJumps([at(4), at(x)]))),
         yours(w.yoursFar),
       ]
     : [
         start,
+        { ...arcs(t8.stepIs(f(at(1)), f(at(2)), f(a))), ...howBig },
         top,
         {
           ...say(w.oneMore(f(x), f(a), `${f(at(4))} + ${f(a)} = ${f(at(x))}`), rows(f(at(x)))),
-          before: rows(null),
           ...out,
         },
         yours(w.yoursUp),

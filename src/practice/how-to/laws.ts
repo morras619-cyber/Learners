@@ -20,7 +20,7 @@ import {
   type Part,
 } from "./draw";
 import { search, upTo, type HowTo, type Setting } from "./kit";
-import { ask, show } from "./kit-3";
+import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { under } from "./under";
 import { words8 } from "./kit-8";
@@ -143,7 +143,13 @@ function plusZero(s: Setting, first: boolean, own: number, asSum: boolean): Made
     ],
     another: [
       along(w.lineStart(N), 0),
-      along(w.lineStay, 1, { tap: w.tapJump }),
+      along(w.lineStay, 1, {
+        before: upToLit(line, 0),
+        ...ask(s.rng, w.askStay, "+ 0", [
+          ["+ 1", w.goesTo(f(n + 1))],
+          ["+ 10", w.goesTo(f(n + 10))],
+        ]),
+      }),
       along(w.lineIs(sum), 1),
       yours,
     ],
@@ -191,7 +197,7 @@ function timesOne(s: Setting, first: boolean, own: number): Made {
   // The child's own way round first, with the question; then turned round.
   const plates = (begin: string, more: Partial<DoStep>): DoStep[] => [
     a(begin + w.onesStart(N), 0),
-    a(w.onesDone, n, { tap: w.tapOne }),
+    a(w.onesDone, n, { tap: w.tapOne, taps: 2 }),
     a(w.oneIs(`${N} × 1 = ${N}`), n, more),
     show(w.yoursOne),
   ];
@@ -202,11 +208,13 @@ function timesOne(s: Setting, first: boolean, own: number): Made {
     show(w.yoursOne),
   ];
   const turned = `${w.turnFirst} `;
+  // Not "how many?" again: is turning round allowed, and why?
+  const still = askEither(w.askTurned, [w.yes, w.no], 0, w.turnedTip);
   return {
     given,
     answer: N,
     steps: first ? group("", question) : plates("", question),
-    another: first ? plates(turned, {}) : group(turned, {}),
+    another: first ? plates(turned, still) : group(turned, still),
   };
 }
 
@@ -381,8 +389,17 @@ function turnRound(s: Setting, op: "+" | "×"): Made | null {
         0,
       ),
       plus
-        ? at(w.walkSame(B, A, f(total)), 1, { tap: w.tapWalk })
-        : at(w.addSame(right, `${adding(a, b)} = ${f(total)}`), 1, { tap: w.tapSum }),
+        ? at(w.walkSame(B, A, f(total)), 1, {
+            before: upToLit(second, 0),
+            ...askEither(w.askEnd, [w.yes, w.no], 0, w.sameSteps),
+          })
+        : at(w.addSame(right, `${adding(a, b)} = ${f(total)}`), 1, {
+            before: upToLit(second, 0),
+            ...ask(s.rng, w.askAdding(right), adding(a, b), [
+              [adding(b, a), w.otherAdding(given)],
+              [`${A} + ${B}`, w.onlyOnce],
+            ]),
+          }),
       // What the other sign gives is written under the picture.
       under(at(w.notMinus(x, y, f(n)), 1), `${x} = ${f(n)}`),
       show(w.yoursTurn),
@@ -396,12 +413,13 @@ function moveBrackets(s: Setting, op: "+" | "×"): Made {
   const w = words8(s).laws;
   const plus = op === "+";
   // The last two make ten, so moving the brackets is worth the trouble.
-  const b = plus ? randomInt(s.rng, 3, 7) : pick(s.rng, [2, 5]);
+  // 5 and 5 would make "Where is the 5?" untrue.
+  const b = plus ? pick(s.rng, [3, 4, 6, 7]) : pick(s.rng, [2, 5]);
   const c = plus ? 10 - b : 10 / b;
   const a = plus
     ? search(() => {
         const x = randomInt(s.rng, 5, 8);
-        return x + b === 10 || x === b ? null : x;
+        return x + b === 10 || x === b || x === c ? null : x;
       })!
     : pick(s.rng, [3, 4, 6]);
   const [A, B, C] = [a, b, c].map(f);
@@ -483,6 +501,12 @@ function moveBrackets(s: Setting, op: "+" | "×"): Made {
     another: [
       at(w.workStart(`${f(one)} ${op} ${C} = ${total}`), 0),
       at(w.workSame(`${A} ${op} ${f(two)} = ${total}`), 1, { tap: w.tapWork }),
+      under(
+        at(w.workWhy, 1, {
+          ...askEither(w.askWhyTotal, [w.allThere, w.bracketsNothing], 0, w.bracketsTip),
+        }),
+        `${given} = ${right}`,
+      ),
       show(w.yoursRing),
     ],
   };
@@ -573,7 +597,14 @@ function breakUp(s: Setting): Made {
     another: [
       at(w.bags(A, T, U), 0),
       at(w.counted(`${A} × ${T} = ${tens}`, `${A} × ${U} = ${ones}`), 2, { tap: w.tapBags }),
-      at(w.forgotIs(`${A} × ${T} + ${U}`, `${tens} + ${ones} = ${total}`), 2),
+      at(w.forgotIs(`${A} × ${T} + ${U}`, `${tens} + ${ones} = ${total}`), 2, {
+        ...askEither(
+          w.askForgot(`${A} × ${T} + ${U}`),
+          [w.forgot, w.nothing],
+          0,
+          w.forgotTip(f(a * 10 + u), total),
+        ),
+      }),
       show(w.yoursSplit),
     ],
   };
