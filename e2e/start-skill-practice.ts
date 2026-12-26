@@ -1,8 +1,7 @@
 /**
- * For the browser tests only: start "practise with hints" for a made-up Grade 6 child, (questions with choices moved to the front, so the
- * first two have them), and say which place holds a wrong answer to the first and the
- * right answer to the second. Refuses to run in
- * production.
+ * For the browser tests only: start "practise with hints" for a made-up Grade 6 child, with the
+ * questions that have choices moved to the front, and say which place holds a wrong answer to the
+ * first question and the right answer to the second. Refuses to run in production.
  *   npx tsx e2e/start-skill-practice.ts <child id>
  */
 import { createDb } from "@/db/client";

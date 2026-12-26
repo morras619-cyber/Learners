@@ -719,7 +719,8 @@ test("practise with hints on a dropped connection: the explanation still comes (
 
   // Right, and the reply is lost: the child still hears it was right, and it counts once.
   await button(page, /^Next/).click();
-  await expect(visible(page.getByTestId("prompt"))).not.toHaveText(prompt);
+  // The next question may be worded the same, so wait for the last result to go.
+  await expect(page.locator("[data-result]")).toHaveCount(0);
   await twice(page, () => choices.nth(round.right).click());
   await expect(visible(page.locator("[data-result=right]"))).toBeVisible();
   expect(stored(page)).toMatchObject({ answered: 2, correct: 1 });

@@ -1203,6 +1203,18 @@ export async function submitDx(
   }
 }
 
+/**
+ * A typed number without spaces between its digits or zeros in front of a whole part ("007" is
+ * "7", "2 01/02" is "2 1/2"). Zeros after a point stay: 1.05 is not 1.5.
+ */
+export function tidyNumber(text: string): string {
+  const x = text.trim().replace(/\s+/g, " ");
+  return (/^[-\d .,]+$/.test(x) ? x.replace(/ /g, "") : x).replace(
+    /(^-?|\/ ?| (?=\d+ ?\/))0+(?=\d)/g,
+    "$1",
+  );
+}
+
 /** Was exactly this the answer on record? ("?" is "I'm not sure yet".) */
 export function sameDxAnswer(
   q: DxQuestion,
@@ -1307,9 +1319,8 @@ export async function recordedDxTry(
     const marked = twin ? null : markDx(at.q, sent);
     // A twin is kept without its kind of answer: it must read the same, apart from spaces and
     // zeros in front ("07" was stored as "7").
-    const tidy = (x: string) => x.replace(/\s+/g, " ").replace(/\b0+(?=\d)/g, "");
     const same = twin
-      ? tidy(sent) === tidy(t.answerGiven)
+      ? tidyNumber(sent) === tidyNumber(t.answerGiven)
       : marked?.ok && marked.answerGiven === t.answerGiven;
     if (!same) return null;
   }
