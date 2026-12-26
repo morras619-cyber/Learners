@@ -1631,8 +1631,7 @@ const selfWord = (e: {
     tell(
       "The same person twice? Use the word with 'self' or 'selves'.",
       "I → my[self]",
-      "he → him[self]",
-      "she → her[self]",
+      "he → him[self], she → her[self]",
       "it → it[self]",
       "we → our[selves]",
       "they → them[selves]",
