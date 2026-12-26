@@ -129,7 +129,10 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         <ul className="flex flex-col gap-3">
           {children.map((c) => (
             <li key={c.id} className="flex flex-col gap-2 rounded-lg border-2 border-zinc-300 p-3">
-              <Link href={`/account/children/${c.id}`} className="flex min-h-14 items-center gap-3">
+              <Link
+                href={`/account/children/${c.id}`}
+                className="flex min-h-14 flex-wrap items-center gap-x-3"
+              >
                 <span className="text-4xl" aria-hidden>
                   {avatarFor(c.avatarKey).emoji}
                 </span>

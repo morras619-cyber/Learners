@@ -359,12 +359,13 @@ export function Tutor({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
+  // items-start: on a short screen the card grows and scrolls; stretched, its Next button was cut off.
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="tutor-title"
-      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60 p-2 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b3f3b]/60 p-2 backdrop-blur-[2px]"
     >
       <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-4 overflow-hidden rounded-[32px] shadow-2xl">
         <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 pt-4 pb-4 text-white">

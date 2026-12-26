@@ -144,7 +144,7 @@ export function ProgressTop({
             )}
           </nav>
         ) : (
-          <p className="flex items-center gap-2 text-lg">
+          <p className="flex flex-wrap items-center gap-x-2 text-lg">
             {me && face(me.avatarKey)} <strong>{p.child.nickname}</strong>
             <span className="text-base text-zinc-700">{o.grade(p.child.grade)}</span>
           </p>

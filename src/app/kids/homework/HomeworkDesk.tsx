@@ -6,7 +6,8 @@
  * reload starts again. Two sums of one kind that went wrong are noticed here only (visit.ts).
  */
 import Link from "next/link";
-import { useRef, useState, useTransition } from "react";
+import { useRef, useState } from "react";
+import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { Tutor, type TutorBuddy } from "@/components/kids/Tutor";
 import { displayTitle } from "@/components/kids/title";
 import { FractionText } from "@/components/kids/ui";
@@ -86,7 +87,7 @@ export function HomeworkDesk({
   const [topic, setTopic] = useState<{ id: string; title: string } | null>(null);
   const [lesson, setLesson] = useState<LessonOffer | null>(null);
   const [visit, setVisit] = useState<Visit>({});
-  const [busy, start] = useTransition();
+  const { pending: busy, lost, send: start } = useSend();
   const box = useRef<HTMLInputElement>(null);
 
   const again = () => {
@@ -260,6 +261,7 @@ export function HomeworkDesk({
           }}
           onLook={() => look(pickedText(picked))}
         />
+        <AnswerWait pending={busy} lost={lost} language={language} />
         {wayOnCard}
       </div>
     );
@@ -312,6 +314,7 @@ export function HomeworkDesk({
           <button type="submit" className={sk.check} disabled={busy}>
             {h.read}
           </button>
+          <AnswerWait pending={busy} lost={lost} language={language} />
         </form>
         <FormButtons
           forms={forms}
@@ -345,6 +348,7 @@ export function HomeworkDesk({
             {h.no}
           </button>
         </div>
+        <AnswerWait pending={busy} lost={lost} language={language} />
       </section>
     );
 
@@ -428,6 +432,7 @@ export function HomeworkDesk({
           </button>
         </form>
       )}
+      <AnswerWait pending={busy} lost={lost} language={language} />
       <div role="status" data-testid="homework-feedback">
         {marked && (
           <div className={`${sk.card} flex flex-col gap-2 text-lg font-bold`}>

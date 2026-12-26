@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { AnswerWait, connectionLost, useSend } from "@/components/kids/AnswerWait";
 import { playRight, playTryAgain } from "@/components/kids/sounds";
 import { messagesFor } from "@/i18n";
 import { reasonMessagesFor } from "@/i18n/reason";
@@ -169,7 +170,9 @@ export function DxCard({
   const router = useRouter();
   // The calm Sketchbook look, inside <CalmSketchLook>; null keeps the old look.
   const look = useQuestionLook();
-  const [pending, startTransition] = useTransition();
+  const { pending, lost, send: sending, moveOn } = useSend();
+  /** The next question, or this one as the server has it. */
+  const refresh = () => moveOn(() => router.refresh());
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   // Stage 49a: the open help step, the question on screen (a twin during help), how help ended.
@@ -212,7 +215,7 @@ export function DxCard({
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
-      else router.refresh();
+      else refresh();
       return;
     }
     if (r.outcome === "twin" && r.help) {
@@ -230,15 +233,17 @@ export function DxCard({
   function chooseReason(code: ReasonCode | null) {
     if (pending || reasonGiven) return;
     setReasonGiven(code ? "chosen" : "skipped");
-    startTransition(async () => {
-      await reasonAction({ sessionId, index, code });
+    sending(async () => {
+      await reasonAction({ sessionId, index, code }).catch((e) => {
+        if (!connectionLost(e)) throw e;
+      });
     });
   }
 
   /** "Show me the answer": the help ends at once. */
   function giveUp() {
     if (pending || !help) return;
-    startTransition(async () => {
+    sending(async () => {
       handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
     });
   }
@@ -246,7 +251,7 @@ export function DxCard({
   function send(answer: string, notSure = false) {
     if (pending || done || helpDone) return;
     setMessage(null);
-    startTransition(async () => {
+    sending(async () => {
       if (help) {
         handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
         return;
@@ -264,7 +269,7 @@ export function DxCard({
         }
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
-      else router.refresh();
+      else refresh();
     });
   }
 
@@ -663,7 +668,7 @@ export function DxCard({
               <button
                 type="button"
                 autoFocus
-                onClick={() => router.refresh()}
+                onClick={refresh}
                 className={look?.next ?? BTN_PRIMARY}
               >
                 {done.finished ? t.seeResults : t.next}
@@ -720,17 +725,13 @@ export function DxCard({
               <FractionText text={helpDone.explained.workedStep} />
             </p>
           </div>
-          <button
-            type="button"
-            autoFocus
-            onClick={() => router.refresh()}
-            className={look?.next ?? BTN_PRIMARY}
-          >
+          <button type="button" autoFocus onClick={refresh} className={look?.next ?? BTN_PRIMARY}>
             {helpDone.finished ? t.seeResults : t.next}
           </button>
         </div>
       )}
       <SavedNote text={t.progressSaved} />
+      <AnswerWait pending={pending} lost={lost} language={language} />
     </div>
   );
 }

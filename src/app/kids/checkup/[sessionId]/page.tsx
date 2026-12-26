@@ -91,7 +91,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
 
   const card = view.current ? (
     <DxCard
-      key={view.index}
+      key={`${view.index}-${view.help?.step ?? ""}`}
       sessionId={view.sessionId}
       kind={view.kind}
       index={view.index}

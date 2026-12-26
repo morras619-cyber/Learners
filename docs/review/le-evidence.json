@@ -1,5 +1,5 @@
 {
-  "asOf": "df978d0",
+  "asOf": "0b6814e",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -31,6 +31,12 @@
       "date": "2026-12-23",
       "green": "same",
       "integration": "same"
+    },
+    "e2e/devices.spec.ts": {
+      "commit": "0b6814e",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
       "commit": "793e879",
@@ -174,18 +180,6 @@
       "commit": "a5629bb",
       "date": "2026-12-26",
       "green": "changed",
-      "integration": "new"
-    },
-    "scripts/review/le4-exam-analysis.test.ts": {
-      "commit": "b332c1d",
-      "date": "2026-12-26",
-      "green": "new",
-      "integration": "new"
-    },
-    "scripts/review/le5-review-times.test.ts": {
-      "commit": "b41829e",
-      "date": "2026-12-26",
-      "green": "new",
       "integration": "new"
     },
     "src/app/account/children/[childId]/learning/bilingual.db.test.ts": {
