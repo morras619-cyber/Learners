@@ -180,3 +180,16 @@ body {
     opacity: 0;
   }
 }
+
+/* "One moment...": only on slow data, while the page is not ready for taps yet (AnswerWait.tsx).
+   No movement: it is there or it is not. */
+.getting-ready {
+  visibility: hidden;
+  animation: getting-ready 0.01s 1.5s forwards;
+}
+
+@keyframes getting-ready {
+  to {
+    visibility: visible;
+  }
+}

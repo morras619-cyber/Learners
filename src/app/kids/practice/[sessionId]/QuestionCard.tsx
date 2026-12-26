@@ -4,6 +4,7 @@ import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
+import { ChoiceText } from "@/components/kids/ChoiceText";
 import { choiceColumns } from "@/components/kids/choice-columns";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
@@ -203,11 +204,15 @@ export function QuestionCard(props: Props) {
     if (h.step === "twin") setQ(h.twin);
   }
 
-  function handleHelp(r: HelpResult) {
+  function handleHelp(r: HelpResult, resend: boolean) {
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else refresh();
+      else {
+        // Lost on the way and on record by now: the next question is still unseen in this tab.
+        if (resend) nextIsNew();
+        refresh();
+      }
       return;
     }
     if (r.outcome === "twin" && r.help) {
@@ -225,9 +230,11 @@ export function QuestionCard(props: Props) {
   function send(answer: string) {
     if (pending || feedback || done) return;
     setMessage(null);
+    lessonSend.clear();
+    const resend = lost;
     sending(async () => {
       if (help) {
-        handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
+        handleHelp(await helpAction({ sessionId, index, step: help.step, answer, resend }), resend);
         return;
       }
       const r = await answerAction({
@@ -237,6 +244,7 @@ export function QuestionCard(props: Props) {
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
         // Stage 49a: a hint opened (even if closed again) makes this answer "supported".
         hintShown: hintUsed.current,
+        resend,
       });
       if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
@@ -252,15 +260,23 @@ export function QuestionCard(props: Props) {
         if (!r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else refresh(); // already answered (e.g. another tap) - show the current question
+      else {
+        if (resend) nextIsNew();
+        refresh();
+      } // already answered (e.g. another tap) - show the current question
     });
   }
 
   /** "Show me the answer": the help ends at once. */
   function giveUp() {
     if (pending || !help) return;
+    lessonSend.clear();
+    const resend = lost;
     sending(async () => {
-      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
+      handleHelp(
+        await helpAction({ sessionId, index, step: help.step, gaveUp: true, resend }),
+        resend,
+      );
     });
   }
 
@@ -532,7 +548,7 @@ export function QuestionCard(props: Props) {
                 onClick={() => send(String(i))}
                 className={`${look?.choice ?? CHOICE} text-3xl ${tried ? "line-through opacity-40" : ""}`}
               >
-                <FractionText text={c} />
+                <ChoiceText text={c} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
               </button>
             );
@@ -675,7 +691,7 @@ export function QuestionCard(props: Props) {
 
       <AnswerWait
         pending={pending || loadingLesson}
-        lost={lost || lessonSend.lost}
+        lost={answering && (lost || lessonSend.lost)}
         language={props.language}
       />
       <SavedNote text={t.progressSaved} />

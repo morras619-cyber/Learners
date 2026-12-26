@@ -1025,25 +1025,27 @@ export function MathsPicture({ v }: { v: MathsVisual; m: Messages }) {
       );
     case "table":
       return (
-        <table className="border-collapse text-lg">
-          <tbody>
-            {[v.top, v.bottom].map((head, row) => (
-              <tr key={row}>
-                <th className="border-2 border-zinc-700 bg-zinc-100 px-2 py-1 text-left whitespace-nowrap">
-                  {head}
-                </th>
-                {v.columns.map((c, i) => (
-                  <td
-                    key={i}
-                    className={`border-2 border-zinc-700 px-2 py-1 text-center font-bold whitespace-nowrap ${c[row] === null ? "bg-rose-50" : ""}`}
-                  >
-                    {c[row] ?? "?"}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="max-w-full overflow-x-auto">
+          <table className="border-collapse text-lg">
+            <tbody>
+              {[v.top, v.bottom].map((head, row) => (
+                <tr key={row}>
+                  <th className="border-2 border-zinc-700 bg-zinc-100 px-2 py-1 text-left whitespace-nowrap">
+                    {head}
+                  </th>
+                  {v.columns.map((c, i) => (
+                    <td
+                      key={i}
+                      className={`border-2 border-zinc-700 px-2 py-1 text-center font-bold whitespace-nowrap ${c[row] === null ? "bg-rose-50" : ""}`}
+                    >
+                      {c[row] ?? "?"}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     case "barGraph":
       return <BarGraph bars={v.bars} step={v.step} legend={v.legend} />;
@@ -1062,20 +1064,22 @@ export function MathsPicture({ v }: { v: MathsVisual; m: Messages }) {
       );
     case "tally":
       return (
-        <table className="border-collapse text-base">
-          <tbody>
-            {v.rows.map((r) => (
-              <tr key={r.label}>
-                <th className="border-2 border-zinc-600 px-2 py-1 text-left font-semibold">
-                  {r.label}
-                </th>
-                <td className="border-2 border-zinc-600 px-2 py-1">
-                  <TallyMarks count={r.count} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="max-w-full overflow-x-auto">
+          <table className="border-collapse text-base">
+            <tbody>
+              {v.rows.map((r) => (
+                <tr key={r.label}>
+                  <th className="border-2 border-zinc-600 px-2 py-1 text-left font-semibold">
+                    {r.label}
+                  </th>
+                  <td className="border-2 border-zinc-600 px-2 py-1">
+                    <TallyMarks count={r.count} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
     case "pie":
       return <Pie slices={v.slices} />;

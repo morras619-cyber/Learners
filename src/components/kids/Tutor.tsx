@@ -191,80 +191,84 @@ function Chart({
   const places = Math.max(...scene.numbers.map((n) => String(n).length));
   const order = Array.from({ length: places }, (_, i) => places - 1 - i);
   return (
-    <table className="border-collapse text-3xl font-bold">
-      <thead>
-        <tr>
-          {order.map((p) => (
-            <th
-              key={p}
-              className={`border-2 border-zinc-300 px-3 py-1 text-lg ${PLACE_BG[p]} ${
-                p === scene.highlight ? "outline-4 outline-yellow-400" : ""
-              }`}
-            >
-              {headings[p]}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {scene.numbers.map((n, r) => {
-          const digits = String(n).padStart(places, " ");
-          return (
-            <tr key={r}>
-              {order.map((p, i) => (
-                <td
-                  key={p}
-                  className={`border-2 border-zinc-300 px-3 py-1 text-center ${
-                    p === scene.highlight ? "tutor-pop bg-yellow-200" : ""
-                  }`}
-                >
-                  {digits[i].trim()}
-                </td>
-              ))}
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="max-w-full overflow-x-auto">
+      <table className="border-collapse text-3xl font-bold">
+        <thead>
+          <tr>
+            {order.map((p) => (
+              <th
+                key={p}
+                className={`border-2 border-zinc-300 px-3 py-1 text-lg ${PLACE_BG[p]} ${
+                  p === scene.highlight ? "outline-4 outline-yellow-400" : ""
+                }`}
+              >
+                {headings[p]}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {scene.numbers.map((n, r) => {
+            const digits = String(n).padStart(places, " ");
+            return (
+              <tr key={r}>
+                {order.map((p, i) => (
+                  <td
+                    key={p}
+                    className={`border-2 border-zinc-300 px-3 py-1 text-center ${
+                      p === scene.highlight ? "tutor-pop bg-yellow-200" : ""
+                    }`}
+                  >
+                    {digits[i].trim()}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 function Area({ scene }: { scene: Extract<Scene, { kind: "area" }> }) {
   let cell = 0;
   return (
-    <table className="border-collapse text-xl font-bold">
-      <thead>
-        <tr>
-          <th className="p-1 text-zinc-500">×</th>
-          {scene.colParts.map((c, i) => (
-            <th key={i} className="p-1 text-blue-700">
-              {f(c)}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {scene.rowParts.map((r, ri) => (
-          <tr key={ri}>
-            <th className="p-1 text-orange-700">{f(r)}</th>
-            {scene.colParts.map((c, ci) => {
-              cell++;
-              const done = cell <= scene.filled;
-              return (
-                <td
-                  key={ci}
-                  className={`min-w-20 border-4 border-zinc-400 px-2 py-3 text-center ${
-                    done ? "bg-green-100" : "bg-white"
-                  } ${cell === scene.filled ? "tutor-pop" : ""}`}
-                >
-                  {done ? f(r * c) : ""}
-                </td>
-              );
-            })}
+    <div className="max-w-full overflow-x-auto">
+      <table className="border-collapse text-xl font-bold">
+        <thead>
+          <tr>
+            <th className="p-1 text-zinc-500">×</th>
+            {scene.colParts.map((c, i) => (
+              <th key={i} className="p-1 text-blue-700">
+                {f(c)}
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {scene.rowParts.map((r, ri) => (
+            <tr key={ri}>
+              <th className="p-1 text-orange-700">{f(r)}</th>
+              {scene.colParts.map((c, ci) => {
+                cell++;
+                const done = cell <= scene.filled;
+                return (
+                  <td
+                    key={ci}
+                    className={`min-w-20 border-4 border-zinc-400 px-2 py-3 text-center ${
+                      done ? "bg-green-100" : "bg-white"
+                    } ${cell === scene.filled ? "tutor-pop" : ""}`}
+                  >
+                    {done ? f(r * c) : ""}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

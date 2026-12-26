@@ -87,10 +87,11 @@ export function HomeworkDesk({
   const [topic, setTopic] = useState<{ id: string; title: string } | null>(null);
   const [lesson, setLesson] = useState<LessonOffer | null>(null);
   const [visit, setVisit] = useState<Visit>({});
-  const { pending: busy, lost, send: start } = useSend();
+  const { pending: busy, lost, send: start, clear } = useSend();
   const box = useRef<HTMLInputElement>(null);
 
   const again = () => {
+    clear();
     setRead(null);
     setHelping(false);
     setExample(null);

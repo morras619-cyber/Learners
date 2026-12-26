@@ -737,6 +737,85 @@ export async function answeredResult(
   return { ...base, ...explained(item, plan.language), help: null };
 }
 
+/** Is this the answer a twin already has on record? (The twin itself is stored without its key.) */
+function sameTwinAnswer(shown: StoredTwin, sent: string, given: string) {
+  if (shown.choices) return shown.choices[Number(sent)] === given;
+  if (!shown.format) return String(parseWholeNumber(sent)) === given;
+  // Ticks and pairs are stored sorted; a word in small letters.
+  const parts = (x: string) => x.trim().toLowerCase().split(",").sort().join(",");
+  return shown.format === "choose_all" || shown.format === "match"
+    ? parts(sent) === parts(given)
+    : sent.trim().toLowerCase() === given.toLowerCase();
+}
+type StoredTwin = {
+  choices?: string[] | null;
+  format?: string;
+  correctAnswer: string;
+  workedStep: string;
+};
+
+/**
+ * The same for a try after help, or "Show me the answer": what was recorded for that step, when
+ * its reply never reached the child. Records and marks nothing. Only while it is the child's
+ * last answered question, and never for a different answer than the recorded one. A twin has its
+ * answer and worked step again, but not the tutor's steps: those are not stored.
+ */
+export async function helpedResult(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+): Promise<HelpResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const slot = plan.items[input.index];
+  if (!slot || input.index !== s._count.attempts - 1)
+    return { ok: false, reason: "already_answered" };
+  const tries = await db.helpTry.findMany({
+    where: { attempt: { practiceSessionId: s.id, questionIndex: input.index } },
+  });
+  const t = tries.find((x) => x.step === input.step);
+  if (!t || (input.step === "again" && tries.length > 1))
+    return { ok: false, reason: "already_answered" };
+  const item = served(slot);
+  const twin = t.step === "twin" ? (t.shown as StoredTwin) : null;
+  if (!t.gaveUp && !input.gaveUp) {
+    const sent = input.answer ?? "";
+    const marked = twin ? null : markVariant(item, sent);
+    const same = twin
+      ? sameTwinAnswer(twin, sent, t.answerGiven)
+      : marked?.ok && marked.answerGiven === t.answerGiven;
+    if (!same) return { ok: false, reason: "already_answered" };
+  }
+  const open = plan.pending?.index === input.index;
+  return {
+    ok: true,
+    outcome: t.gaveUp
+      ? "shown"
+      : twin
+        ? t.isCorrect
+          ? "twin_right"
+          : "twin_wrong"
+        : t.isCorrect
+          ? "got_it"
+          : open
+            ? "twin"
+            : "explained",
+    explained: twin
+      ? {
+          correctAnswer:
+            twin.choices || twin.format
+              ? twin.correctAnswer
+              : formatNumber(Number(twin.correctAnswer)),
+          workedStep: twin.workedStep,
+          tutor: null,
+        }
+      : explained(item, plan.language),
+    help: open ? helpView(plan, slot, null) : null,
+    finished: !open && input.index === plan.items.length - 1,
+  };
+}
+
 /** Mark an answer to a question (the same rules for practice and practice tests). */
 export function markVariant(
   item: Variant,

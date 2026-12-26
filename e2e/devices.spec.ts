@@ -8,6 +8,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import type { Stored } from "./stored-answers";
 import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 // One worker, in order: one family for the whole file.
@@ -119,7 +120,13 @@ async function layoutProblems(page: Page, forChild: boolean) {
       if (over > 0) found.push(`the page is ${over}px wider than the screen`);
       const shown = (el: Element) =>
         el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-      const say = (el: Element) => `${el.tagName} "${(el.textContent ?? "").trim().slice(0, 40)}"`;
+      // The home invitation is held to a few lines on purpose (see KNOWN).
+      const held = (el: Element) =>
+        el.closest("[data-board]") && getComputedStyle(el).webkitLineClamp !== "none"
+          ? "the held invitation: "
+          : "";
+      const say = (el: Element) =>
+        `${held(el)}${el.tagName} "${(el.textContent ?? "").trim().slice(0, 40)}"`;
       const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n = words.nextNode(); n; n = words.nextNode()) {
         const el = n.parentElement!;
@@ -274,6 +281,14 @@ test("homework on a dropped connection: the sum stays in the box (LE9.26)", asyn
   await context.setOffline(false);
   await button(page, "Look at my sum").click();
   await expect(page.getByTestId("homework-sum")).toContainText("345 + 267");
+  // A lost "Yes" says so; after "No" that line is gone.
+  await context.setOffline(true);
+  await button(page, "Yes, help me").click();
+  await expect(waitNote(page)).toBeVisible();
+  await context.setOffline(false);
+  await button(page, /^No/).click();
+  await expect(box).toBeVisible();
+  await expect(waitNote(page)).toHaveCount(0);
   await context.close();
 });
 
@@ -372,7 +387,7 @@ test("the parent's main pages fit every size (LE9.26)", async ({ browser }) => {
  * Known and still open: the home invitation is held to three lines, so that its two buttons stay on
  * the first screen of a phone (LE2.16). With text twice as large a long sentence ends in "...".
  */
-const KNOWN = /^\/kids\/home: words cut off at the top or bottom: P /;
+const KNOWN = /^\/kids\/home: words cut off at the top or bottom: the held invitation: /;
 
 test("text twice as large: nothing is cut off or out of reach (LE9.26)", async ({ browser }) => {
   test.setTimeout(90_000);
@@ -401,6 +416,21 @@ test("text twice as large: nothing is cut off or out of reach (LE9.26)", async (
       });
     const found = [...(await layoutProblems(page, false)), await reachable(target(page))];
     for (const f of found) if (f && !KNOWN.test(`${path}: ${f}`)) all.push(`${path}: ${f}`);
+    await page.context().close();
+  }
+  // A question, in practice and in a practice test: what a child reads most.
+  for (const [name, start] of [
+    ["practice question", async (p: Page) => startPractice(p).then(() => closeExample(p))],
+    ["practice test question", startTest],
+  ] as const) {
+    const page = await openAs(browser, child);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await start(page);
+    await expect(answers(page).last()).toBeVisible();
+    await settled(page);
+    await doubleText(page);
+    const found = [...(await layoutProblems(page, false)), await reachable(answers(page).last())];
+    for (const f of found) if (f) all.push(`${name}: ${f}`);
     await page.context().close();
   }
   expect(all, all.join("\n")).toEqual([]);
@@ -480,8 +510,9 @@ test("a cheap phone on slow data: screens work, and a slow answer is sent once (
   await expect(page.getByText(/^Question 1 of \d+$/)).toBeVisible();
 
   const sent = countSends(page);
-  // The question can be read before the phone has finished getting it ready; a tap in those seconds
-  // does nothing yet, so a child taps again. The first tap that works shows a calm word.
+  // The question can be read before the phone has finished getting it ready. A calm line says so; a
+  // tap in those seconds does nothing yet, so a child taps again. The first tap that works shows a calm word.
+  await expect(page.getByTestId("getting-ready")).toBeVisible();
   await timed(
     "practice test, until a tap on an answer works",
     () =>
@@ -506,6 +537,8 @@ test("a cheap phone on slow data: screens work, and a slow answer is sent once (
     () => expect(page.getByText(/^Question 2 of \d+$/)).toBeVisible(slow),
   );
   expect(sent.count, "the answer was sent once").toBe(1);
+  expect(stored(page)).toMatchObject({ answered: 1, attempts: [{ index: 0 }] });
+  await expect(page.getByTestId("getting-ready")).toHaveCount(0);
   await expect(waitNote(page)).toHaveCount(0);
 
   // Measurements, not limits: this computer slowed down, not a real phone.
@@ -526,59 +559,138 @@ async function loseNextReply(page: Page) {
   });
 }
 
-test("a dropped connection: the answer is not lost and not counted twice (LE9.26)", async ({
+/** What the server has on record for the round on screen (its address ends in the round's id). */
+function stored(page: Page): Stored {
+  const id = new URL(page.url()).pathname.split("/").pop()!;
+  const out = execFileSync("npx", ["tsx", "e2e/stored-answers.ts", id], { encoding: "utf8" });
+  return JSON.parse(out.trim().split("\n").pop()!) as Stored;
+}
+
+/** Send this practice answer: a number to type, or the place of a choice. */
+async function sendAnswer(page: Page, answer: string) {
+  const pad = visible(page.getByTestId("number-pad"));
+  const choices = visible(page.getByTestId("choices"));
+  await expect(pad.or(choices)).toBeVisible();
+  if (await pad.isVisible()) {
+    await page.getByLabel("Your answer").filter({ visible: true }).fill(answer);
+    await button(page, "Check answer").click();
+  } else await choices.getByRole("button").nth(Number(answer)).click();
+}
+
+/** Do it twice: the first reply is lost, the second time the same thing is sent again. */
+async function twice(page: Page, act: () => Promise<void>) {
+  await loseNextReply(page);
+  await act();
+  await expect(waitNote(page)).toContainText("Tap again to send it");
+  await calm(page);
+  await act();
+  await expect(waitNote(page)).toHaveCount(0);
+  await page.unrouteAll();
+}
+
+test("a practice test on a dropped connection: one answer each, nothing typed is lost (LE9.26)", async ({
   browser,
 }) => {
-  test.setTimeout(120_000);
   const page = await openAs(browser, child);
-  const context = page.context();
-
-  // A practice test. The answer cannot leave the phone: calm words, the same question, and what
-  // was typed is still there. Back online, the same tap sends it.
+  // The answer cannot leave the phone: calm words, the same question, and what was typed is still
+  // there. Back online, the same tap sends it.
   await startTest(page);
   await expect(page.getByText(/^Question 1 of \d+$/)).toBeVisible();
-  const prompt = await visible(page.getByTestId("prompt")).innerText();
-  await context.setOffline(true);
+  const prompt = (await visible(page.getByTestId("prompt")).textContent())!;
+  await page.context().setOffline(true);
   await giveAnswer(page);
-  await expect(waitNote(page)).toContainText("Please try again");
+  await expect(waitNote(page)).toContainText("Tap again to send it");
   await calm(page);
-  await expect(visible(page.getByTestId("prompt"))).toHaveText(prompt);
-  const pad = visible(page.getByTestId("number-pad"));
-  if (await pad.isVisible())
+  expect(await visible(page.getByTestId("prompt")).textContent()).toBe(prompt);
+  if (await visible(page.getByTestId("number-pad")).isVisible())
     await expect(page.getByLabel("Your answer").filter({ visible: true })).toHaveValue("1");
-  await context.setOffline(false);
+  expect(stored(page).attempts).toHaveLength(0);
+  await page.context().setOffline(false);
   await giveAnswer(page);
   await expect(page.getByText(/^Question 2 of \d+$/)).toBeVisible();
   await expect(waitNote(page)).toHaveCount(0);
 
-  // The server has the answer but the reply is lost. Sending it again moves on by one only.
-  await loseNextReply(page);
-  await giveAnswer(page);
-  await expect(waitNote(page)).toContainText("Please try again");
-  await calm(page);
-  await giveAnswer(page);
+  // The server has the answer but the reply is lost: sending it again moves on by one only.
+  await twice(page, () => giveAnswer(page));
   await expect(page.getByText(/^Question 3 of \d+$/)).toBeVisible();
-  await page.unrouteAll();
+  const kept = stored(page);
+  expect(kept.attempts.map((a) => a.index)).toEqual([0, 1]);
+  expect(kept.answered).toBe(2);
+  expect(kept.correct).toBe(kept.attempts.filter((a) => a.right).length);
+  await page.context().close();
+});
 
-  // Practice: the same, whether the answer was right (the next question) or not (help to try again).
+test("practice on a dropped connection: the child still sees how it went, and it counts once (LE9.26)", async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const page = await openAs(browser, child);
   await startPractice(page);
   await closeExample(page);
-  await loseNextReply(page);
-  await giveAnswer(page);
-  await expect(waitNote(page)).toContainText("Please try again");
-  await giveAnswer(page);
-  const helped = visible(page.getByTestId("help-again"));
-  const second = visible(page.getByText(/^Question 2 of \d+$/));
-  await expect(helped.or(second)).toBeVisible();
-  // And the child can carry on from there.
-  if (await helped.isVisible()) {
-    await button(page, "Show me the answer").click();
-    await button(page, /^Next/).click();
-    await expect(second).toBeVisible();
-  }
-  await page.unrouteAll();
+  const question = (n: number) => visible(page.getByText(new RegExp(`^Question ${n} of \\d+$`)));
+  const result = visible(page.locator("[data-result]"));
+  const next = () => button(page, /^Next/).click();
 
-  // A teaching sitting: the same, on a question answered alone.
+  // Right: the child is told so, the second time.
+  const one = stored(page).next!.right;
+  await twice(page, () => sendAnswer(page, one));
+  await expect(result).toHaveAttribute("data-result", "right");
+  expect(stored(page)).toMatchObject({ answered: 1, correct: 1, attempts: [{ right: true }] });
+  await next();
+  await expect(question(2)).toBeVisible();
+
+  // Wrong: help comes, and the first try stays the only one that counts.
+  const two = stored(page).next!.wrong;
+  await twice(page, () => sendAnswer(page, two));
+  const showAnswer = button(page, "Show me the answer");
+  await expect(showAnswer).toBeVisible();
+  await expect(question(2)).toBeVisible();
+  expect(stored(page)).toMatchObject({ answered: 2, correct: 1 });
+
+  // "Show me the answer": the answer and why, not just the next question.
+  await twice(page, () => showAnswer.click());
+  await expect(result).toHaveAttribute("data-outcome", "shown");
+  await expect(visible(page.getByTestId("right-answer"))).toBeVisible();
+  expect(stored(page).attempts[1]).toMatchObject({ right: false, tries: 1 });
+  await next();
+  await expect(question(3)).toBeVisible();
+
+  // Another answer the second time: the first one stands, and no result is made up.
+  const three = stored(page).next!;
+  await loseNextReply(page);
+  await sendAnswer(page, three.right);
+  await expect(waitNote(page)).toBeVisible();
+  await sendAnswer(page, three.wrong);
+  await expect(question(4)).toBeVisible();
+  await page.unrouteAll();
+  const kept = stored(page);
+  expect(kept).toMatchObject({ answered: 3, correct: 2 });
+  expect(kept.attempts.map((a) => [a.index, a.right])).toEqual([
+    [0, true],
+    [1, false],
+    [2, true],
+  ]);
+  // The new question's hint is known to be unopened, so an answer alone counts as alone.
+  const note = () =>
+    page.evaluate(
+      (id) => sessionStorage.getItem(`wraggies.hint.v1.${id}`),
+      page.url().split("/").pop(),
+    );
+  expect(await note()).toBe("[3,false]");
+
+  // "Show me how" that could not come says so, and that is gone once the child answers.
+  await page.context().setOffline(true);
+  await button(page, "Show me how").click();
+  await expect(waitNote(page)).toBeVisible();
+  await page.context().setOffline(false);
+  await sendAnswer(page, kept.next!.right);
+  await expect(result).toHaveAttribute("data-result", "right");
+  await expect(waitNote(page)).toHaveCount(0);
+  await page.context().close();
+});
+
+test("a teaching sitting on a dropped connection carries on (LE9.26)", async ({ browser }) => {
+  const page = await openAs(browser, child);
   await page.goto(topicPath);
   const card = visible(page.getByTestId("journey-cards").getByRole("button"));
   await card.click();
@@ -591,18 +703,20 @@ test("a dropped connection: the answer is not lost and not counted twice (LE9.26
   }
   const question = visible(page.getByTestId("prompt"));
   const asked = (await question.textContent())!;
-  await loseNextReply(page);
-  await notSure.click();
-  await expect(waitNote(page)).toContainText("Please try again");
+  await twice(page, () => notSure.click());
+  // The child reads the same kind words as always, then moves on.
+  await expect(visible(page.locator("[data-result=saved]"))).toBeVisible();
+  await expect(page.locator("[data-result=right], [data-result=wrong]")).toHaveCount(0);
+  await button(page, /^(Next|See my results)$/).click();
+  const finished = link(page, "Back to the topic");
+  await expect(async () => {
+    const now = (await finished.isVisible()) ? "" : await question.textContent({ timeout: 500 });
+    expect(now).not.toBe(asked);
+  }).toPass();
+  await expect(page).toHaveURL(/\/kids\/journey\//);
+  await expect(finished.or(question).first()).toBeVisible();
   await calm(page);
-  expect(await question.textContent()).toBe(asked);
-  await notSure.click();
-  // Moved on: another question, or the end of today's sitting.
-  await expect(page.getByTestId("prompt").filter({ visible: true, hasText: asked })).toHaveCount(0);
-  await expect(waitNote(page)).toHaveCount(0);
-  await calm(page);
-  await page.unrouteAll();
-  await context.close();
+  await page.context().close();
 });
 
 // Last, because the child logs out here.

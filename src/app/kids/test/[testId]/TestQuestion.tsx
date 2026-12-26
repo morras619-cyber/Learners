@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
+import { ChoiceText } from "@/components/kids/ChoiceText";
 import { choiceColumns } from "@/components/kids/choice-columns";
 import { Check } from "@/components/kids/icons";
 import { BTN_CHECK, CHOICE, FractionText, HelperBubble, StatusRow } from "@/components/kids/ui";
@@ -187,7 +188,7 @@ export function TestQuestion(props: Props) {
               onClick={() => send(String(i))}
               className={`${look?.choice ?? CHOICE} text-3xl`}
             >
-              <FractionText text={c} />
+              <ChoiceText text={c} />
             </button>
           ))}
         </div>

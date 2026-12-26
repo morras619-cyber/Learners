@@ -6,11 +6,11 @@ import { toLanguage } from "./languages";
 
 const en = {
   wait: "One moment...",
-  lost: "The internet stopped for a moment. That's okay. Please try again.",
+  lost: "The internet stopped for a moment. Don't worry. Tap again to send it.",
 };
 const af: typeof en = {
   wait: "Net 'n oomblik...",
-  lost: "Die internet het 'n oomblik gestop. Dis reg so. Probeer asseblief weer.",
+  lost: "Die internet het 'n oomblik gestop. Moenie bekommer nie. Tik weer om dit te stuur.",
 };
 
 export const answerWaitFor = (language: string) => (toLanguage(language) === "af" ? af : en);

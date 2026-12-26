@@ -1203,6 +1203,157 @@ export async function submitDx(
   }
 }
 
+/** Was exactly this the answer on record? ("?" is "I'm not sure yet".) */
+export function sameDxAnswer(
+  q: DxQuestion,
+  sent: { answer: string; notSure?: boolean },
+  onRecord: { answerGiven: string; notSure: boolean },
+) {
+  if (sent.notSure || onRecord.notSure) return !!sent.notSure === onRecord.notSure;
+  const marked = markDx(q, sent.answer);
+  return marked.ok && marked.answerGiven === onRecord.answerGiven;
+}
+
+/**
+ * The result of an answer already given, for a child whose reply was lost on the way. Records and
+ * marks nothing: right or wrong is what was stored, a check-up still says nothing about it, and
+ * while help is open the answer stays secret. XP is not repeated: it was given once.
+ */
+export async function answeredDx(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; answer: string; notSure?: boolean },
+  opts: { allowDraftContent: boolean },
+): Promise<DxAnswerResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const kind = s.kind as DxKind;
+  const item = plan.items[input.index];
+  if (!item || input.index !== s._count.attempts - 1)
+    return { ok: false, reason: "already_answered" };
+  const a = await db.attempt.findUnique({
+    where: {
+      practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: input.index },
+    },
+    include: { _count: { select: { helpTries: true } } },
+  });
+  if (!a || a._count.helpTries > 0 || !sameDxAnswer(item.q, input, a))
+    return { ok: false, reason: "already_answered" };
+  const finished = input.index === plan.items.length - 1;
+  if (plan.pending)
+    return {
+      ok: true,
+      finished,
+      feedback: { correct: false, correctAnswer: "", workedStep: "", mixUp: null },
+      help: dxHelpView(plan, kind),
+    };
+  const { reasonAsks, reasons } = planReasons(plan);
+  const codes =
+    reasonAsks.includes(input.index) &&
+    !reasons.some((r) => r.index === input.index) &&
+    reasonsShowable(opts.allowDraftContent)
+      ? checkupReasonChoices(item)
+      : null;
+  return {
+    ok: true,
+    finished,
+    help: null,
+    reasonAsk: codes && { choices: reasonChoiceLabels(codes, plan.language) },
+    feedback:
+      kind === "guided" || kind === "independent"
+        ? {
+            correct: a.isCorrect,
+            correctAnswer: answerLabel(item.q),
+            workedStep: item.q.workedStep,
+            mixUp:
+              kind === "guided" && !a.isCorrect
+                ? mixUpText(plan.language, a.misconceptionCode)
+                : null,
+          }
+        : null,
+  };
+}
+
+/** The twin as a help try keeps it: enough to explain it again. */
+type StoredDxTwin = {
+  choices: { key: string; label: string }[] | null;
+  correctAnswer: string;
+  workedStep: string;
+};
+
+/**
+ * The recorded result of a try after help (also in a teaching sitting), or null when nothing on
+ * record fits: another step, or a different answer than the one kept.
+ */
+export async function recordedDxTry(
+  db: Db,
+  at: { sessionId: string; learnerId: string; q: DxQuestion; language: DxPlan["language"] },
+  input: { index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+  /** The help step still open on this question, if any. */
+  help: DxHelpView | null,
+): Promise<Omit<Extract<DxHelpResult, { ok: true }>, "finished"> | null> {
+  const tries = await db.helpTry.findMany({
+    where: {
+      learnerProfileId: at.learnerId,
+      attempt: { practiceSessionId: at.sessionId, questionIndex: input.index },
+    },
+  });
+  const t = tries.find((x) => x.step === input.step);
+  if (!t || (input.step === "again" && tries.length > 1)) return null;
+  const twin = t.step === "twin" ? (t.shown as StoredDxTwin) : null;
+  if (!t.gaveUp && !input.gaveUp) {
+    const sent = (input.answer ?? "").trim();
+    const marked = twin ? null : markDx(at.q, sent);
+    // A twin is kept without its kind of answer: spaces aside, it must read the same.
+    const same = twin
+      ? sent.replace(/\s+/g, " ") === t.answerGiven
+      : marked?.ok && marked.answerGiven === t.answerGiven;
+    if (!same) return null;
+  }
+  return {
+    ok: true,
+    outcome: t.gaveUp
+      ? "shown"
+      : twin
+        ? t.isCorrect
+          ? "twin_right"
+          : "twin_wrong"
+        : t.isCorrect
+          ? "got_it"
+          : help
+            ? "twin"
+            : "explained",
+    explained: {
+      correctAnswer: twin
+        ? (twin.choices?.find((c) => c.key === twin.correctAnswer)?.label ?? twin.correctAnswer)
+        : answerLabel(at.q),
+      workedStep: twin ? twin.workedStep : at.q.workedStep,
+      mixUp: t.isCorrect ? null : mixUpText(at.language ?? "en", t.misconceptionCode),
+    },
+    help,
+  };
+}
+
+/** The same as `answeredDx`, for a try after help or "Show me the answer". */
+export async function helpedDx(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+): Promise<DxHelpResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const item = plan.items[input.index];
+  if (!item || input.index !== s._count.attempts - 1)
+    return { ok: false, reason: "already_answered" };
+  const help = dxHelpView(plan, s.kind as DxKind);
+  const at = { sessionId: s.id, learnerId, q: item.q, language: plan.language };
+  const r = await recordedDxTry(db, at, input, help);
+  if (!r) return { ok: false, reason: "already_answered" };
+  return { ...r, finished: !help && input.index === plan.items.length - 1 };
+}
+
 export type ReasonResult =
   | { ok: true }
   | { ok: false; reason: "not_found" | "not_asked" | "already_given" | "bad_choice" | "busy" };
