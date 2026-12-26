@@ -63,7 +63,7 @@ In candidate, Integrated, Founder-tested, Ready for release, Held, Blocked. No p
 4. Branch `rc/brain` (two commits ahead of the candidate).
 5. `src/curriculum/release-candidate-d1-d3.db.test.ts`. Still open in the archived status: the
    engine (`src/learning/engine/store.ts`) asks for draft content before it uses v4.4.
-6. `data/journeys/` (seventeen journey files, drafts); checks in `src/learning/journeys/`.
+6. `data/journeys/` (fourteen journey files, drafts); checks in `src/learning/journeys/`.
 7. `mobile/teaching/`; `scripts/review/mtl-boundary.test.ts`; workflow `candidate-mtl-library`.
 8. `src/learning/early-help.ts` and its test; `src/lib/config.ts`: `EARLY_HELP` is on by default
    everywhere (FD-0040; corrected 24 December 2026, A-SAF-6).

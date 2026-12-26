@@ -558,6 +558,11 @@ describe("what the parent reads", () => {
     const phoneWeek = await parentWeekPage(db, f.parentId, f.childId, { ...opts(), now });
     expect(phoneWeek?.answers).toEqual(tally(week.answers));
     expect([phoneWeek?.from, phoneWeek?.to]).toEqual([week.from, week.to]);
+    // Sent to the overall page only for a journey that this week's page does not show itself.
+    expect(week.after).toBeNull();
+    expect(phoneWeek?.toldElsewhere).toBe(
+      week.taught > week.lessons.length && week.p.journeys.some((j) => !j.open),
+    );
   });
 
   it("no mix-up is ever told with 'struggles', on any page or in the insights", async () => {

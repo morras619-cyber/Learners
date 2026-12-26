@@ -35,6 +35,7 @@ import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { familyCalendar, todayInSA } from "@/lib/calendar";
 import { ChildNotFoundError, listChildren } from "@/lib/learners";
 import { logServerError } from "@/lib/server-log";
+import { toldElsewhere } from "@/lib/told-elsewhere";
 
 const VERSION = 1;
 
@@ -262,8 +263,13 @@ const periodOf = (d: ParentWeek) => {
     improved: improvedOf(d.improved),
     lessons: lessonsOf(d.lessons),
     journeys: now ? journeysOf(d.p, true) : [],
-    /** Teaching the list above leaves out is told on the child's own page. */
-    toldElsewhere: d.p.lessons.length + d.p.journeys.length > 0,
+    /** Teaching the lists above leave out is told on the child's own page (as on the website). */
+    toldElsewhere: toldElsewhere({
+      taught: d.taught,
+      lessons: d.lessons,
+      shown: now ? d.p.journeys.filter((j) => j.open) : [],
+      all: d.p.journeys,
+    }),
     // About now, so an earlier week or month leaves them out.
     next: now ? named(d.p.next) : null,
     youCan: now ? named(d.p.youCan) : null,

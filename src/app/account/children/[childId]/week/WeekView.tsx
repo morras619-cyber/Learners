@@ -19,7 +19,7 @@ import {
   withLang,
 } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
-import { toldElsewhere } from "./elsewhere";
+import { toldElsewhere } from "@/lib/told-elsewhere";
 import { periodWords } from "./period-words";
 
 export function WeekView(d: ParentWeek) {

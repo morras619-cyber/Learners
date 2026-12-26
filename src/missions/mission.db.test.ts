@@ -342,6 +342,24 @@ describe("starting, carrying on and swapping", () => {
     expect((s.plan as { items: unknown[] }).items).toHaveLength(5);
   });
 
+  it("a step promised this morning still opens after the parent changes the child's languages", async () => {
+    const { child } = await family("a@example.com");
+    const inEnglishFal = await db.topic.findFirstOrThrow({
+      where: {
+        grade: { number: child.gradeNumber },
+        subject: { code: "ENGFAL" },
+        curriculumVersion: { isActive: true },
+        objectives: { some: { questions: { some: { source: "authored" } } } },
+      },
+    });
+    await todaysMission(db, child, opts);
+    await setSteps(child.id, [{ kind: "remember", topic: topicRef(inEnglishFal), size: 5 }]);
+    // English is this child's Home Language now, so English First Additional is no longer taken.
+    const now = { ...child, homeLanguage: "en" };
+    expect(await startPractice(db, now, inEnglishFal.id, opts)).toBeNull();
+    expect(await startStep(db, now, 0, opts)).toMatchObject({ ok: true, to: "session" });
+  });
+
   it("opens the check-up for Fix a mix-up and refuses a step that is not there", async () => {
     const { child } = await family("a@example.com");
     const [a] = await mathsTopics(1);

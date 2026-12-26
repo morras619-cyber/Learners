@@ -1,6 +1,6 @@
 /** The pointer to the other page is only there when that page has more to tell. */
 import { describe, expect, it } from "vitest";
-import { toldElsewhere } from "./elsewhere";
+import { toldElsewhere } from "./told-elsewhere";
 
 const open = { open: true };
 const finished = { open: false };
