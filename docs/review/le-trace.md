@@ -19,7 +19,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | Id | Requirement | Built | Verified | Kind of evidence | Needs switch | Group | Waits for | CAR1 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | LE1.01 | Guide, keep choice | Yes | Yes, by a named test | Software, invented children | `INTELLIGENT_HOME` | - | - | LEX-02, EXP-05, EXP-06 (closed) |
-| LE1.02 | Welcoming first login | Yes | Yes, by a named test | Software, invented children | - | - | - | EXP-07 |
+| LE1.02 | Welcoming first login | Yes | Yes, by a named test | Software, invented children | `INTELLIGENT_HOME` | - | - | EXP-07 |
 | LE1.03 | Recommendation + six destinations | Yes | Yes, by a named test | Software, invented children | `INTELLIGENT_HOME` | - | - | NAV-02 |
 | LE1.04 | Homework, Calendar, Exam Centre accessible | Yes | Yes, by a named test | Software, invented children | `INTELLIGENT_HOME` | - | - | GFX-11 |
 | LE1.05 | Shared intelligence | Partly | The built part | Software, invented children | - | Build now, one part waits | Which test answers count, and the gap in days (361) | EDI-27, ASM-16, ASM-17 (gap) |
@@ -160,7 +160,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE7.04 | Direct access | Yes | Yes, by a named test | Software, invented children | - | - | - | EXP-01 (same) |
 | LE7.05 | Pizza Shop as flagship | Yes | Yes, by a named test | Software, invented children | - | - | - | EXP-01 (same) |
 | LE7.06 | Reuse | Yes | Yes, by a named test | Software, invented children | - | - | - | EXP-01, EXP-04 (same) |
-| LE7.07 | Curriculum fit | Yes | Yes, by a named test | Software, invented children | - | - | - | EXP-03 (same) |
+| LE7.07 | Curriculum fit | Partly | The built part | Software, invented children | - | Built or planned, people must judge | Teacher: do the orders match what CAPS asks in each term | EXP-03 (same) |
 | LE7.08 | Varied experiences | Partly | The built part | Software, invented children | - | Waits as a whole | Founder: lift "no new games" | EXP-13 (same) |
 | LE7.09 | Brain link | Yes | Yes, by a named test | Software, invented children | `INTELLIGENT_HOME` | - | - | EXP-01, EDI-27 (partly) |
 | LE7.10 | Choice | Yes | Yes, by a named test | Software, invented children | `INTELLIGENT_HOME` | - | - | NAV-02, EXP-01 (partly) |
@@ -278,9 +278,9 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `e11430e` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `2e8a060` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
-**In short:** 194 rows name a test file. Of the 137 verified rows among them, 126 have every named file in that run, unchanged. The other 11 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 58 rows, older for 115, and not there for 21.
+**In short:** 194 rows name a test file. Of the 136 verified rows among them, 125 have every named file in that run, unchanged. The other 11 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 58 rows, older for 115, and not there for 21.
 
 **56 rows name no test file:** LE1.05, LE2.01, LE2.10, LE2.13, LE2.15, LE2.18, LE2.19, LE2.20, LE2.24, LE3.10, LE3.14, LE3.19, LE3.21, LE4.06, LE4.24, LE4.25, LE5.06, LE5.26, LE6.04, LE6.21, LE6.26, LE7.02, LE7.08, LE7.14, LE7.15, LE7.16, LE7.21, LE7.23, LE7.25, LE7.26, LE7.28, LE8.12, LE8.18, LE8.28, LE8.32, LE8.43, LE8.44, LE9.01, LE9.05, LE9.08, LE9.11, LE9.16, LE9.17, LE9.18, LE9.20, LE9.21, LE9.22, LE9.28, LE9.30, LE9.32, LE9.33, LE9.34, LE9.35, LE9.38, LE9.39, LE9.40. Verified among them: LE9.01.
 
@@ -288,7 +288,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | Id | Test files, with the last commit that changed each | In the last full run? | On integration | Settings | Limits |
 | --- | --- | --- | --- | --- | --- |
 | LE1.01 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25; `home.test.ts` c468f35, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE1.02 | `plan.test.ts` efa6a27, 2026-12-24; `mobile-welcome.db.test.ts` 2addaaa, 2026-12-22 | Yes, all | Same | Default | On the phone from Grade 4; the website's welcome needs `INTELLIGENT_HOME` |
+| LE1.02 | `plan.test.ts` efa6a27, 2026-12-24; `mobile-welcome.db.test.ts` 2addaaa, 2026-12-22 | Yes, all | Same | `INTELLIGENT_HOME` on | on the phone (Grades 4-7); website V (switch). On the phone from Grade 4; the website's welcome needs `INTELLIGENT_HOME` |
 | LE1.03 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web. Homework Helper says "Coming soon" where drafts are off, on purpose. Phone: see LE2.14 |
 | LE1.04 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. Phone: `src/lib/mobile-same-as-web.db.test.ts` "the Homework Helper on the phone" |
 | LE1.05 | Names no test file | - | - | Default | Practice-test answers are compared with the Brain's view by `test-answers-shadow.db.test.ts`, called by no screen. Using them waits for a teacher (361) |
@@ -296,7 +296,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE1.07 | `holidays.db.test.ts` 911b1a6, 2026-12-25; `notify.db.test.ts` 52e9e94, 2026-12-25 | Yes, all | Same | Default | Holiday rule is not switched on: `activeDayKind` always says "unknown". BLOCKED (founder). |
 | LE1.08 | `young-readers.spec.ts` 997b0e0, 2026-12-08; `grade-groups.db.test.ts` c468f35, 2026-12-25; `centre.db.test.ts` 18fa18b, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch). Question and lesson screens and the phone's own layout are the same for every grade. BLOCKED (teacher: what younger children should see, 401; audio for non-readers, #63) |
 | LE1.09 | `after-game.db.test.ts` dc83368, 2026-12-25; `decor.test.ts` dc83368, 2026-12-25; `calm-rewards.db.test.ts` 24e3e0f, 2026-12-26 | Yes, all | Not there yet | `INTELLIGENT_HOME` on | (switch). Lowered from V after independent review. The game packed in the phone app still draws a star counter (now always 0), "+0" after an order, "half a star" with help and "your order stars are doubled" before the check; that needs a new packed game (402). Today's families still see XP, stars and dress-up (switch off) |
-| LE1.10 | `earlier-first.db.test.ts` 1694b16, 2026-12-25; `practice-stop.db.test.ts` c6d0e92, 2026-12-25; `stop.db.test.ts` 1694b16, 2026-12-25 | Yes, all | Newer here | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch: B51_SLICE1). The default Brain (v4.3) keeps its known, pinned defects until the founder activates the corrected one (A-B51-5) |
+| LE1.10 | `earlier-first.db.test.ts` 1694b16, 2026-12-25; `practice-stop.db.test.ts` c6d0e92, 2026-12-25; `stop.db.test.ts` 1694b16, 2026-12-25 | Yes, all | Newer here | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch: B51_SLICE1). The default Brain (v4.3) keeps its known, pinned defects until the founder activates the corrected one (A-B51-5). One of them: the default Brain gives the same explanation twice before it tries another |
 | LE2.01 | Names no test file | - | - | Default | (founder). Founder to confirm this row is superseded |
 | LE2.02 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE2.03 | `home.test.ts` c468f35, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web. Phone: LE2.14 |
@@ -310,7 +310,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE2.11 | `phone-plan-words.test.ts` 9fda941, 2026-12-25; `home.test.ts` c468f35, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch). First-language review of new words (372, 376) |
 | LE2.12 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE2.13 | Names no test file | - | - | Default | Holiday part BLOCKED (founder, as LE1.07) |
-| LE2.14 | `childScreens.test.cjs` 955f480, 2026-12-25; `journeyCards.test.cjs` 931bf30, 2026-12-25; `topicSteps.test.cjs` 931bf30, 2026-12-25 | Not part of it: `childScreens.test.cjs`, `journeyCards.test.cjs`, `topicSteps.test.cjs` | Not there yet | Default | The calendar bar on the phone home still says "School calendar not connected yet.", and two buttons are 44 wide or high: in approved, pinned home files (434). Not tried on a real phone. The reminder a child says yes to is on the website only |
+| LE2.14 | `childScreens.test.cjs` 955f480, 2026-12-25; `journeyCards.test.cjs` 931bf30, 2026-12-25; `topicSteps.test.cjs` 931bf30, 2026-12-25 | Not part of it: `childScreens.test.cjs`, `journeyCards.test.cjs`, `topicSteps.test.cjs` | Not there yet | Default | The calendar bar on the phone home still says "School calendar not connected yet.", and two buttons are 44 wide or high: in approved, pinned home files (434). Not tried on a real phone. The reminder a child says yes to is on the website only. The teaching board, highlighting and the chalkboard are phone only; the "Never gave up" sticker is website only |
 | LE2.15 | Names no test file | - | - | Default | Usability with learners. BLOCKED (founder) |
 | LE2.16 | `le-parent.spec.ts` 257cda1, 2026-12-25 | Yes, all | Not there yet | `INTELLIGENT_HOME` on | (switch). Whether children find it inviting is untested |
 | LE2.17 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
@@ -321,14 +321,14 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE2.22 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE2.23 | `home.test.ts` c468f35, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE2.24 | Names no test file | - | - | Default | (real users) |
-| LE3.01 | `open-invitation.db.test.ts` 8a092c6, 2026-12-25; `subject-page.db.test.ts` 08fe21a, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server |
+| LE3.01 | `open-invitation.db.test.ts` 8a092c6, 2026-12-25; `subject-page.db.test.ts` 08fe21a, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. Moving on by itself after a finished topic (FD-0064, point 4) is not built |
 | LE3.02 | `curriculum.spec.ts` c7ac78c, 2026-12-23; `mobile-curriculum.db.test.ts` 42045e4, 2026-12-12 | Yes, all | Same | Default | Software and invented children only |
 | LE3.03 | `subject-page.db.test.ts` 08fe21a, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web. Its link opens the topic page, not the activity itself (the home opens the activity) |
-| LE3.04 | `plan.test.ts` efa6a27, 2026-12-24; `class-topics.db.test.ts` b58ec80, 2026-12-04 | Yes, all | Same | Default | Software and invented children only |
+| LE3.04 | `plan.test.ts` efa6a27, 2026-12-24; `class-topics.db.test.ts` b58ec80, 2026-12-04 | Yes, all | Same | Default | Moving on by itself after a finished topic (FD-0064, point 4) is not built |
 | LE3.05 | `activities.spec.ts` 00671a3, 2026-12-08; `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25; `mobile-challenges.db.test.ts` 97b1766, 2026-12-25 | Yes, all | Newer here | Default | Software and invented children only |
 | LE3.06 | `brain.test.ts` 2d5dd30, 2026-12-08 | Yes, all | Same | Default | Shown for Grade 6 fractions only; other topics follow the ordinary practice rules |
 | LE3.07 | `brain.test.ts` 2d5dd30, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
-| LE3.08 | `why.test.ts` 4094825, 2026-12-22 | Yes, all | Same | Default | Software and invented children only |
+| LE3.08 | `why.test.ts` 4094825, 2026-12-22 | Yes, all | Same | Default | Tested for the ideas in Grade 6 fractions only |
 | LE3.09 | `teaching-journey.spec.ts` 87a7a38, 2026-12-25; `guided-journey.db.test.ts` af81105, 2026-12-22 | Yes, all | Same | Default | Only Grade 6 fractions and fourteen draft journeys (four of them new: Grades 3, 4, 5 and 7, Term 2). BLOCKED (teacher approval of content) |
 | LE3.10 | Names no test file | - | - | Default | BLOCKED (teacher approval of content) |
 | LE3.11 | `history.db.test.ts` c5a0bd6, 2026-12-25; `participation.db.test.ts` b8b0437, 2026-12-25 | Yes, all | Same | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch: B51_SLICE1). Grade 6 fractions slice only |
@@ -350,7 +350,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE4.05 | `le4-exam-analysis.test.ts` b332c1d, 2026-12-26; `exam-paper.test.ts` daaded0, 2026-12-25 | Yes: `exam-paper.test.ts`. New since: `le4-exam-analysis.test.ts` | Not there yet | Default | (teacher, founder). Teacher: are the patterns and terms right? (412) The analysis found 8 points that do not match the documents (EMS and Technology Grade 7 among them); none is corrected yet. We hold no paper after 2015, and none outside Mathematics and languages |
 | LE4.06 | Names no test file | - | - | Default | Teacher review |
 | LE4.07 | `exam-paper.test.ts` daaded0, 2026-12-25; `practice-exam.db.test.ts` abc7816, 2026-12-25 | Yes, all | Not there yet | Default | Levels not checked by a teacher (411). Most Social Sciences questions and every other subject have no level |
-| LE4.08 | `written-answers.db.test.ts` b5170d4, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
+| LE4.08 | `written-answers.db.test.ts` b5170d4, 2026-12-08 | Yes, all | Same | Default | Only three written questions in total for Grades 4 and 5 |
 | LE4.09 | `after-test.db.test.ts` 5509e6c, 2026-12-25; `centre.db.test.ts` 18fa18b, 2026-12-25; `practice-exam.db.test.ts` abc7816, 2026-12-25 | Yes, all | Newer here | Default | What makes two papers comparable. BLOCKED only for that claim (teacher, close to 370) |
 | LE4.10 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web |
 | LE4.11 | `practice-test.db.test.ts` 1ad323b, 2026-12-06; `mobile-p1.db.test.ts` 7ec473d, 2026-12-25 | Yes, all | Same | Default | Software and invented children only |
@@ -360,7 +360,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE4.15 | `centre.db.test.ts` 18fa18b, 2026-12-25 | Yes, all | Newer here | Default | Check-ups that look for the cause exist for few topics. BLOCKED (teacher approval of content) |
 | LE4.16 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25; `after-test.db.test.ts` 5509e6c, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. Leads to a topic or check-up; the answers do not reach the Brain (LE4.03; 361). Words and the ordering rule await the founder and a teacher (376) |
 | LE4.17 | `own-work.db.test.ts` 295dc85, 2026-12-25 | Yes, all | Same | Default | Comparing two results. BLOCKED (teacher, 370) |
-| LE4.18 | `stage46.spec.ts` d5aae7a, 2026-12-08; `marking-lock.test.ts` 5fd6866, 2026-12-12 | Yes, all | Same | Default | Software and invented children only |
+| LE4.18 | `stage46.spec.ts` d5aae7a, 2026-12-08; `marking-lock.test.ts` 5fd6866, 2026-12-12 | Yes, all | Same | Default | The memo and accepted answers of written questions are not under the marking lock |
 | LE4.19 | `planView.test.cjs` 9fda941, 2026-12-25; `practice-test.db.test.ts` 1ad323b, 2026-12-06 | Yes: `practice-test.db.test.ts`. Not part of it: `planView.test.cjs` | Newer here | Default | 823 written questions with a picture word are not checked for pictures that give answers away (#25) |
 | LE4.20 | `timing-is-not-evidence.db.test.ts` 4bc6769, 2026-12-24 | Yes, all | Same | Default | Software and invented children only |
 | LE4.21 | `parent-language.db.test.ts` 18fa18b, 2026-12-25; `after-test.db.test.ts` 5509e6c, 2026-12-25; `ready.db.test.ts` bdb1d70, 2026-12-08 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web. The points of a marking guide stay English (394) |
@@ -418,7 +418,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE6.21 | Names no test file | - | - | Default | (founder, teacher) |
 | LE6.22 | `guards.test.ts` f3e2599, 2026-12-25 | Yes, all | Newer here | Default | Packages' own insides are not read by the test |
 | LE6.23 | `homework.test.ts` bee3bec, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), typed only. Photos: 04 |
-| LE6.24 | `guards.test.ts` f3e2599, 2026-12-25 | Yes, all | Newer here | Default | Software and invented children only |
+| LE6.24 | `guards.test.ts` f3e2599, 2026-12-25 | Yes, all | Newer here | Default | The check for free-text boxes reads the website's code only |
 | LE6.25 | `parent-language.db.test.ts` 18fa18b, 2026-12-25 | Yes, all | Newer here | Default | Whether help was used is not stored (founder, lawyer; 362c) |
 | LE6.26 | Names no test file | - | - | Default | (teacher, real users) |
 | LE6.27 | `homework.db.test.ts` bee3bec, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. Pictures of the method on the phone (381) |
@@ -429,7 +429,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE7.04 | `pizza-shop.spec.ts` 1e5e352, 2026-12-22; `pizza-game.test.ts` 24e3e0f, 2026-12-26 | Yes, all | Newer here | Default | web. Not yet seen on the hosted website; before 26 December it said "not ready here yet" |
 | LE7.05 | `pizza-shop.spec.ts` 1e5e352, 2026-12-22; `pizza-game.test.ts` 24e3e0f, 2026-12-26 | Yes, all | Newer here | Default | web. Not yet seen on the hosted website; before 26 December it said "not ready here yet" |
 | LE7.06 | `pizza-bridge.test.cjs` 4768d9d, 2026-12-18; `game.db.test.ts` c6161e1, 2026-12-22 | Yes: `game.db.test.ts`. Not part of it: `pizza-bridge.test.cjs` | Same | Default | Software and invented children only |
-| LE7.07 | `orders.test.ts` 6d0c217, 2026-12-18 | Yes, all | Same | Default | The entries exist; no teacher has reviewed them |
+| LE7.07 | `orders.test.ts` 6d0c217, 2026-12-18 | Yes, all | Same | Default | The entries exist; no teacher has reviewed them. The test does not show the fit with CAPS |
 | LE7.08 | Names no test file | - | - | Default | BLOCKED (founder: no new games) |
 | LE7.09 | `after-game.db.test.ts` dc83368, 2026-12-25; `check-rests.db.test.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch, web). Independent review found that a partly held topic could still start, and a second look that a sitting could begin alone and that "Practise again" kept no hold; all fixed and tested, the last two not yet reviewed again. A child's own "Start" on the topic page still opens every skill (founder, 403). On the phone the button still opens ordinary practice, so there a partly held topic gets no offer at all (402) |
 | LE7.10 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
@@ -437,7 +437,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE7.12 | `game.db.test.ts` c6161e1, 2026-12-22 | Yes, all | Same | Default | Software and invented children only |
 | LE7.13 | `game.db.test.ts` c6161e1, 2026-12-22 | Yes, all | Same | Default | Software and invented children only |
 | LE7.14 | Names no test file | - | - | Default | BLOCKED (teacher review) |
-| LE7.15 | Names no test file | - | - | Default | BLOCKED (founder freeze, FD-0022) |
+| LE7.15 | Names no test file | - | - | Default | BLOCKED (founder freeze, FD-0022). FD-0022 was replaced by FD-0092 on 25 December 2026; new games stay paused |
 | LE7.16 | Names no test file | - | - | Default | (founder, lawyer) |
 | LE7.17 | `calm-rewards.db.test.ts` 24e3e0f, 2026-12-26 | Yes, all | Not there yet | `INTELLIGENT_HOME` on | (switch). Still live with the switch off. Retiring it for good: founder and lawyer (320) |
 | LE7.18 | `after-game.db.test.ts` dc83368, 2026-12-25 | Yes, all | Not there yet | `INTELLIGENT_HOME` on | (switch). The website's copy of the real game was opened by hand in a browser with made-up replies; no browser test does this. The phone's shop still shows its Decor button, now with nothing behind it (402). Founder (252, 320) |
@@ -498,7 +498,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE8.43 | Names no test file | - | - | Default | Not tested with parents |
 | LE8.44 | Names no test file | - | - | Default | (real users) |
 | LE9.01 | Names no test file | - | - | Default | A document, not yet read by an independent reviewer |
-| LE9.02 | `le-trace.test.ts` a5629bb, 2026-12-26 | Changed since: `le-trace.test.ts` | Not there yet | Default | Acceptance checks, founder decisions and issues are linked by hand (`le-trace.md` section 4), not yet confirmed by an independent reader. The older specifications are not linked row by row. Some CAR1 findings do not fit a verified row: `le-trace.md` section 3 |
+| LE9.02 | `le-trace.test.ts` a5629bb, 2026-12-26 | Changed since: `le-trace.test.ts` | Not there yet | Default | Acceptance checks, decisions and issues are linked by hand (`le-trace.md` section 4). The older specifications are linked and read by an independent AI reader (`le9-older-specifications.md`); some long ones only in part, and the 250 links to CAR1 were not redone |
 | LE9.03 | `le-trace.test.ts` a5629bb, 2026-12-26 | Changed since: `le-trace.test.ts` | Not there yet | Default | The acceptance check is the evidence named here, not a separate column |
 | LE9.04 | `le-trace.test.ts` a5629bb, 2026-12-26 | Changed since: `le-trace.test.ts` | Not there yet | Default | Software and invented children only |
 | LE9.05 | Names no test file | - | - | Default | BLOCKED (teacher) |
