@@ -29,6 +29,13 @@ describe("the word for a skill on the check-up page (M4)", () => {
     expect(skillGroup({ id: "s", word: "needs_help" }, "t", known("t", "alone"))).toBe("needs");
     expect(skillGroup({ id: "s", word: "not_checked" }, "t", known("t", "alone"))).toBe("unknown");
   });
+  it("stays 'we don't know yet' where the check-up does not know the skill, whatever the topic says", () => {
+    for (const word of ["not_checked", "not_enough_evidence"] as const)
+      for (const topic of ["needs", "unknown", "learning", "alone"] as const)
+        expect(skillGroup({ id: "s", word }, "t", known("t", topic))).toBe("unknown");
+    // A word for the skill itself still comes first.
+    expect(skillGroup({ id: "s", word: "not_checked" }, "t", known("s", "needs"))).toBe("needs");
+  });
   it("without either, the check-up's own word", () => {
     expect(skillGroup({ id: "s", word: "learnt" }, "t", p({}))).toBe("alone");
   });

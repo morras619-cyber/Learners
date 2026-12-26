@@ -35,7 +35,8 @@ type ReportSkill = TopicDiagnosis["skills"][number];
 
 /**
  * The word for one skill. Where "How it is going" follows the skill itself, that is the word. Where
- * it only has a word for the whole topic, the more careful of that word and the check-up's stands.
+ * it only has a word for the whole topic, the more careful of that word and the check-up's stands;
+ * but where the check-up does not know the skill yet, a word for the topic says nothing about it.
  */
 export function skillGroup(
   s: Pick<ReportSkill, "id" | "word">,
@@ -47,7 +48,7 @@ export function skillGroup(
   if (own) return own.group;
   const topic = items.find((x) => x.id === topicId);
   const mine = FROM_CHECKUP[s.word];
-  return topic ? CAREFUL.find((g) => g === mine || g === topic.group)! : mine;
+  return topic && mine !== "unknown" ? CAREFUL.find((g) => g === mine || g === topic.group)! : mine;
 }
 
 function Topic({
@@ -70,6 +71,12 @@ function Topic({
     .map((s) => ({ s, group: skillGroup(s, d.topic.id, p) }));
   const known = skills.filter((x) => x.group !== "unknown");
   const unknown = skills.filter((x) => x.group === "unknown");
+  // Nothing to try at home for a skill of which the page says "We don't know yet".
+  const nextPlan = d.plans[0];
+  const notKnown = unknown.some(
+    ({ s }) => s.id === nextPlan?.skillId || s.childName === nextPlan?.stepBackFor?.childName,
+  );
+  const workOnNext = notKnown ? null : d.workOnNext;
   const answered = skills.filter(({ s }) => s.evidence.answers > 0);
   const plans = d.plans.filter((x) => !inJourney.has(x.skillId));
   return (
@@ -115,15 +122,15 @@ function Topic({
           <p>{t.list(unknown.map(({ s }) => displayTitle(s.name)))}</p>
         </Fold>
       )}
-      {(d.workOnNext || d.wordProblems.flagged) && (
+      {(workOnNext || d.wordProblems.flagged) && (
         <Fold title={c.tryAtHome} testId="work-on-next">
-          {d.workOnNext && (
+          {workOnNext && (
             <>
               <p>
-                {d.workOnNext.stepBack && t.stepBack}
-                {d.workOnNext.text}
+                {workOnNext.stepBack && t.stepBack}
+                {workOnNext.text}
               </p>
-              <p>{d.workOnNext.tryTogether}</p>
+              <p>{workOnNext.tryTogether}</p>
             </>
           )}
           {d.wordProblems.flagged && (
@@ -134,11 +141,11 @@ function Topic({
           )}
         </Fold>
       )}
-      {(d.findings.length > 0 || d.workOnNext?.mixUp) && (
+      {(d.findings.length > 0 || workOnNext?.mixUp) && (
         <Fold title={t.misunderstandings} testId="findings">
-          {d.workOnNext?.mixUp && !d.findings.some((f) => f.name === d.workOnNext!.mixUp!.name) && (
+          {workOnNext?.mixUp && !d.findings.some((f) => f.name === workOnNext.mixUp!.name) && (
             <p>
-              <strong>{d.workOnNext.mixUp.name}.</strong> {mixUpForParent(d.workOnNext.mixUp.text)}
+              <strong>{workOnNext.mixUp.name}.</strong> {mixUpForParent(workOnNext.mixUp.text)}
             </p>
           )}
           {d.findings.map((f) => (

@@ -227,7 +227,12 @@ Notes:
   MIF1.2 (20 December 2026): a lesson row is written when the child opens the lesson, with no
   finish time until it is read to the end (opening the same explanation again that day, within the
   6-hour teaching window, writes nothing new, and duplicates from retries are removed), so the
-  Brain knows which later answers that day came straight after teaching. No new field. Each
+  Brain knows which later answers that day came straight after teaching. No new field.
+  26 December 2026: "Let's look at one together" (one worked example, offered on the day a
+  check-up is finished when there is no next step yet) is an opened lesson too: when the child
+  opens it, one such lesson row is written for each skill the example teaches, with `plan`
+  `{"together": true}` and no finish time. Nothing the child does in it is stored. The parent's
+  export shows it as `lookedAtTogether`. No new field. Each
   check-up answer also stores `attempts.diagnosticItemId` and `attempts.skillId` (which
   question and skill), `attempts.category` (idea, calculation, word problem or mix-up check),
   `attempts.misconceptionCode` (which common mix-up a wrong answer matches, a fixed code such as
