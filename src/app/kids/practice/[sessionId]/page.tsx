@@ -38,6 +38,7 @@ import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { roundEnding } from "@/practice/round-ending";
+import { mendRound } from "@/practice/mend-round";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
 import { childTopicName } from "@/lib/topic-name";
@@ -65,6 +66,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const waits = await waitsToday(getLearnerDb(), learner, sessionId);
   if (waits) redirect(`/kids/topics/${waits}?resting=1`);
   // Only this child's own sessions; anything else is "not found".
+  await mendRound(getLearnerDb(), learner.id, sessionId);
   const view = await practiceView(getLearnerDb(), learner.id, sessionId);
   if (!view) notFound();
   // Opened again on the second question: the first one's steps teach how, as they did before.

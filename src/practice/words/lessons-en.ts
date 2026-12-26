@@ -23,6 +23,7 @@ import {
   type WordStep,
 } from "./lesson";
 import type { PictureWord } from "@/questions/pictures";
+import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "en", fits, reply);
 
@@ -1937,4 +1938,5 @@ export const LESSONS_EN: WordLesson[] = [
   ...pluralY,
   ...stories,
   ...why,
+  ...LANGUAGE_LESSONS_EN,
 ];

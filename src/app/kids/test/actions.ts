@@ -3,7 +3,8 @@
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getLearnerDb } from "@/db/learner-db";
-import { startPracticeTest, submitTestAnswer, type TestAnswerResult } from "@/exams/practice-test";
+import { startPracticeTest } from "@/exams/practice-test";
+import { submitTypedAnswer, type TypedAnswerResult } from "@/exams/typed-answer";
 import { openTestToday, startCheckToday } from "@/exams/where-are-we";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
@@ -56,7 +57,7 @@ const AnswerInput = z.object({
 
 export async function testAnswerAction(
   input: z.infer<typeof AnswerInput>,
-): Promise<TestAnswerResult> {
+): Promise<TypedAnswerResult> {
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
@@ -66,6 +67,6 @@ export async function testAnswerAction(
     "ended"
   )
     return { ok: false, reason: "not_found" };
-  // submitTestAnswer checks the test belongs to THIS child.
-  return submitTestAnswer(getLearnerDb(), learner.id, parsed.data);
+  // submitTypedAnswer checks the test belongs to THIS child.
+  return submitTypedAnswer(getLearnerDb(), learner.id, parsed.data);
 }

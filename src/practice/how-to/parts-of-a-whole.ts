@@ -77,9 +77,11 @@ export function howToNameFraction(s: Setting): HowTo | null {
       show(w.nameFirst(f(d), nameOf(1, d)), named),
       show(
         w.sayNames(
-          upTo(1, n)
+          // The picture names every part; the sentence only how it goes on.
+          (n > 3 ? [1, 2, n] : upTo(1, n))
             .map((k) => nameOf(k, d))
-            .join(", "),
+            .join(", ")
+            .replace(/, (?=[^,]*$)/, n > 3 ? " … " : ", "),
         ),
         upToLit(named, n),
         {

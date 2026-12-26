@@ -21,6 +21,7 @@ import {
   tok,
   upTo,
 } from "./kit";
+import { placeWords } from "@/i18n/how-to";
 import { inColumns } from "./columns";
 import type { HowTo, Setting } from "./kit";
 
@@ -182,7 +183,7 @@ function smallJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   const stops = upTo(x, answer);
   const swapped = isSwapped(s, add);
   return [
-    say(swapped ? h.swap(f(x), f(y)) : add ? h.bigFirst(f(x)) : h.back(f(x)), jumps(stops, 0)),
+    say(swapped ? h.swap(f(x)) : add ? h.bigFirst(f(x)) : h.back(f(x)), jumps(stops, 0)),
     say(h.first(f(x), f(stops[1])), jumps(stops, 1)),
     ...(y > 1 ? [say(h.jumps(y, list(stops.slice(1))), jumps(stops))] : []),
     say(h.so(text(x, add ? "+" : "−", y)), jumps(stops)),
@@ -225,7 +226,7 @@ function splitJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   if (left > 0) stops.push(before + dir * k);
   if (ones > 0) stops.push(answer);
   const swapped = isSwapped(s, add) && x > y;
-  const steps: Step[] = swapped ? [say(h.swap(f(x), f(y)), jumps(stops, 0))] : [];
+  const steps: Step[] = swapped ? [say(h.swap(f(x)), jumps(stops, 0))] : [];
   if (parts.length > 1)
     steps.push(say(h.split(f(y), parts.map(f).join(" + "), add), jumps(stops, 0)));
   else if (!swapped) steps.push(say(add ? h.bigFirst(f(x)) : h.back(f(x)), jumps(stops, 0)));
@@ -340,11 +341,11 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
       noTens = true;
       top[0] -= 100;
       top[1] += 100;
-      steps.push(say(`${few} ${h.noTens}`, work(0)));
+      steps.push(say(h.noTens, work(0)));
     } else if (!big) steps.push(say(few, sticks(x)));
     top[1] -= 10;
     top[2] += 10;
-    if (!big) steps.push(say(h.opened(top[1] / 10, top[2], f(x)), sticks(x, 10)));
+    if (!big) steps.push(say(h.opened(top[1] / 10, top[2]), sticks(x, 10)));
     else
       steps.push(
         say(
@@ -428,7 +429,13 @@ function yours(s: Setting, add: boolean, noTens: boolean): string {
   return add ? h.yoursAdd : noTens ? h.yoursNoTens : h.yoursOpen;
 }
 
-export function howToAddSubtract(s: Setting): HowTo | null {
+export function howToAddSubtract(own: Setting): HowTo | null {
+  // "Ones" up to Grade 3, "units" from Grade 4.
+  const { near, sum } = own.h;
+  const h = { ...own.h, near: placeWords(near, own.grade), sum: placeWords(sum, own.grade) };
+  return addSubtract({ ...own, h });
+}
+function addSubtract(s: Setting): HowTo | null {
   const add = s.own.prompt.includes("+");
   if (!add && !s.own.prompt.includes("−")) return null;
   const own = numbersIn(s.own.prompt);

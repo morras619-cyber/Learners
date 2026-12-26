@@ -40,6 +40,7 @@ import { createChild } from "@/lib/learners";
 import { numbersIn } from "@/practice/how-to/kit";
 import { leakOf } from "@/practice/picture-leaks";
 import { scriptedAnswer, scriptedHelpAnswer, SESSION_LENGTH } from "@/practice/session";
+import { givesAway } from "@/practice/why/gives-away";
 
 const db = testDb();
 state.db = db;
@@ -338,13 +339,13 @@ describe("phone practice: the website's engine, no answers before answering", ()
     // As before, for an app that only shows words: no words that point at a picture.
     expect(example.steps.length).toBeGreaterThan(0);
     const said = example.steps.map((s: { say: string }) => s.say).join(" ");
-    expect(said).not.toContain(howToEn.order.shorter("|", "|").split("|")[0]);
-    expect(said).not.toContain("Now you try");
+    expect(said).not.toContain(howToEn.order.shorter("|").split("|")[0]);
+    expect(said).not.toMatch(/Now you\b/);
     // The lesson: pictures, something to do, a second way, back to the child's own question.
     const { lesson } = example;
     expect(lesson).toMatchObject({ band: "middle", yours: true, heading: "An example" });
     expect(lesson.ways).toHaveLength(2);
-    expect(lesson.ways[0][0].say).toContain(howToEn.order.shorter("|", "|").split("|")[0]);
+    expect(lesson.ways[0][0].say).toContain(howToEn.order.shorter("|").split("|")[0]);
     for (const way of lesson.ways) {
       expect(way.some((s: { show: unknown }) => s.show)).toBe(true);
     }
@@ -414,9 +415,20 @@ describe("phone practice: the website's engine, no answers before answering", ()
         for (const secret of SECRET_KEYS.filter((k) => k !== "mark"))
           expect(keys(example).has(secret), secret).toBe(false);
         onlyLessonMarks(example, where);
-        expect(example.prompt, where).not.toBe(own.prompt);
-        expect(example.lesson.prompt, where).not.toBe(own.prompt);
         const answer = plain(String(own.answer));
+        // "What is 1 less than 2?": every example would say its answer, 1. Then the lesson is about
+        // how to begin the child's own question (firstMoves in why/example.ts), without the answer.
+        if (example.prompt === own.prompt) {
+          const says = (example.lesson.ways as { say: string }[][]).flat().map((x) => x.say);
+          expect(says.length, where).toBeGreaterThan(0);
+          expect(givesAway(says, { templateKey: key, answer: String(own.answer) }), where).toBe(
+            false,
+          );
+          expect(answer.length, where).toBe(1);
+          await db.practiceSession.delete({ where: { id } });
+          continue;
+        }
+        expect(example.lesson.prompt, where).not.toBe(own.prompt);
         type Step = { say: string; act?: { say: string; options?: { text: string }[] } };
         for (const way of example.lesson.ways as Step[][]) {
           // The last step is the child's own question again: how to start, not the answer.
@@ -495,7 +507,9 @@ describe("phone practice: the website's engine, no answers before answering", ()
       if (res.status !== 201) continue;
       const { sessionId: id } = await res.json();
       const v = await view(token, id);
-      if (v.wordLesson && !v.noHints) return id as string;
+      // A question with two choices has no second try: one is wrong, so the other is the answer.
+      const choices = (await planOf(id)).items[0].tap?.options.length;
+      if (v.wordLesson && !v.noHints && choices !== 2) return id as string;
       await db.practiceSession.delete({ where: { id } });
     }
     throw new Error("No round starts with a word lesson");

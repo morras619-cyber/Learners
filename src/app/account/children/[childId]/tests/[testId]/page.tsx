@@ -8,8 +8,9 @@ import { getDb } from "@/db/client";
 import type { Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
+import { checkedMarks, waitingWords } from "@/i18n/waiting-answers";
 import { formatDay, formatTime } from "@/dashboard/format";
-import { practiceTestReport } from "@/exams/practice-test";
+import { checkedTestReport } from "@/exams/checked-answers";
 import { draftThinkingMix } from "@/exams/thinking-mix";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -17,7 +18,7 @@ import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { checkAnswerAction, deleteTestAction } from "../actions";
 
-type Answer = NonNullable<Awaited<ReturnType<typeof practiceTestReport>>>["answers"][number];
+type Answer = NonNullable<Awaited<ReturnType<typeof checkedTestReport>>>["answers"][number];
 
 /**
  * A written answer (Stage 46): the child's answer, the marking guide (model answer and the
@@ -129,9 +130,10 @@ async function Report({
   const language = await parentLanguage();
   const t = parentWords(language).report;
   const marks = parentWords(language).tests.marks;
+  const ww = waitingWords(language);
   const { notice } = await searchParams;
   // Only this parent's own children and their tests; anything else is "not found".
-  const r = await practiceTestReport(getDb(), parent.userId, childId, testId, {
+  const r = await checkedTestReport(getDb(), parent.userId, childId, testId, {
     language,
     allowDraftContent: getConfig().allowDraftContent,
   }).catch((e) => {
@@ -166,7 +168,7 @@ async function Report({
         </p>
         <p className="text-2xl font-bold">
           {test.completed
-            ? marks(test.marksAwarded, test.marksTotal)
+            ? checkedMarks(language, marks, test.marksAwarded, test.marksChecked, waiting.length)
             : t.notFinished(r.answers.length, test.total)}
         </p>
         {test.completed && waiting.length > 0 && (
@@ -236,7 +238,10 @@ async function Report({
                 {exam.sections.map((s) => (
                   <li key={s.title}>
                     {s.title} {x.parent.ofSchool(s.schoolMarks)}:{" "}
-                    <strong>{marks(s.marksAwarded, s.marksChecked)}</strong>
+                    <strong>
+                      {checkedMarks(language, marks, s.marksAwarded, s.marksChecked, s.waiting)}
+                    </strong>
+                    {test.completed && s.waiting > 0 && ` · ${ww.waiting(s.waiting)}`}
                   </li>
                 ))}
               </ul>
@@ -268,7 +273,11 @@ async function Report({
         <ul className="flex flex-col gap-2">
           {r.perTopic.map((p) => (
             <li key={p.id} className="rounded-lg border-2 border-zinc-300 p-3 text-base">
-              {p.title}: <strong>{marks(p.marksAwarded, p.marksChecked)}</strong>
+              {p.title}:{" "}
+              <strong>
+                {checkedMarks(language, marks, p.marksAwarded, p.marksChecked, p.waiting)}
+              </strong>
+              {test.completed && p.waiting > 0 && ` · ${ww.waiting(p.waiting)}`}
               {p.answered < p.questions && t.notAnswered(p.questions - p.answered)}
             </li>
           ))}
@@ -293,17 +302,28 @@ async function Report({
         </section>
       )}
 
-      {r.workOnNext.length > 0 && (
+      {test.completed && r.workOnNext.length + r.notKnownYet.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="work-on">
           <h2 id="work-on" className="text-xl font-bold">
             {t.next}
           </h2>
-          <ul className="list-disc pl-5 text-base">
-            {r.workOnNext.map((p) => (
-              <li key={p.id}>{p.title}</li>
-            ))}
-          </ul>
-          <p className="text-sm text-zinc-700">{t.nextNote(name)}</p>
+          {r.workOnNext.length > 0 && (
+            <>
+              <ul className="list-disc pl-5 text-base">
+                {r.workOnNext.map((p) => (
+                  <li key={p.id}>{p.title}</li>
+                ))}
+              </ul>
+              <p className="text-sm text-zinc-700">
+                {t.nextNote(name)} {ww.restsOn}
+              </p>
+            </>
+          )}
+          {r.notKnownYet.length > 0 && (
+            <p className="text-base" data-testid="not-known-yet">
+              {ww.notKnown(r.notKnownYet.map((p) => p.title).join("; "))}
+            </p>
+          )}
         </section>
       )}
 
