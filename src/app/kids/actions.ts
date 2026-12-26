@@ -1,7 +1,6 @@
 "use server";
 
 import { redirect, unstable_rethrow } from "next/navigation";
-import { z } from "zod";
 import { getDb } from "@/db/client";
 import {
   clearChildCookie,
@@ -11,6 +10,7 @@ import {
 } from "@/lib/child-session";
 import { childLogin, endLearnerSession } from "@/lib/family-device";
 import { getConfig } from "@/lib/config";
+import { PinSchema } from "@/lib/pin";
 import { previewErrorText } from "@/components/PreviewError";
 
 /** `message` names the words to show (in the child's language, see src/i18n). */
@@ -39,8 +39,10 @@ export async function pinLoginAction(
 }
 
 async function pinLogin(childId: string, form: FormData): Promise<PinState> {
-  const pin = z.string().max(10).safeParse(form.get("pin"));
-  const result = await childLogin(getDb(), await getDeviceToken(), childId, pin.data ?? "");
+  // Not four numbers: it cannot be the PIN, so it does not use up a try (as on the phone).
+  const pin = PinSchema.safeParse(form.get("pin"));
+  if (!pin.success) return { message: "pinWrong" };
+  const result = await childLogin(getDb(), await getDeviceToken(), childId, pin.data);
   if (result.ok) {
     await setChildCookie(result.sessionToken, result.expiresAt);
     redirect("/kids/home");

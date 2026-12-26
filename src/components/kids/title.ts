@@ -19,3 +19,22 @@ export function displayTitle(title: string): string {
     return out;
   });
 }
+
+/**
+ * The names of a list of topics as a child sees them. The ATP sometimes gives two topics of one
+ * term the same name ("Time" and "Time"): they are different work, so they get a number, and the
+ * child can tell which one they opened. Nothing is reworded.
+ */
+export function distinctTitles(
+  topics: readonly { id: string; title: string }[],
+  nameOf: (title: string) => string = displayTitle,
+) {
+  const names = topics.map((t) => nameOf(t.title));
+  return new Map(
+    topics.map((t, i) => {
+      const same = names.filter((n) => n === names[i]).length;
+      const nth = names.slice(0, i + 1).filter((n) => n === names[i]).length;
+      return [t.id, same > 1 ? `${names[i]} (${nth})` : names[i]];
+    }),
+  );
+}

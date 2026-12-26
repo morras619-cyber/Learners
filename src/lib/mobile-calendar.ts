@@ -12,7 +12,7 @@
 import { z } from "zod";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { canChooseTest, examCentre, examTopics, startAnother, startChosen } from "@/exams/centre";
 import {
   addDays,
@@ -109,7 +109,7 @@ export async function mobileCalendar(request: Request) {
         .map((d) => ({
           subjectName: d.test.subject.name,
           kind: d.kind,
-          topics: d.topics.map((t) => displayTitle(t.title)),
+          topics: d.topics.map((t) => childTopicName(learner)(t.title)),
         })),
     })),
     study: s && {
@@ -126,7 +126,7 @@ export async function mobileCalendar(request: Request) {
       bookOnly: s.bookOnly,
       topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map((t) => ({
         id: t.id,
-        title: displayTitle(t.title),
+        title: childTopicName(learner)(t.title),
         practise: t.practise,
       })),
       canPractise: mine.canTest,
@@ -226,7 +226,7 @@ export async function mobileExamSubject(request: Request, ctx: SubjectCtx) {
       number: t.number,
       topics: t.topics.map((x) => ({
         id: x.id,
-        title: displayTitle(x.title),
+        title: childTopicName(learner)(x.title),
         inClass: x.id === inClass,
       })),
     })),

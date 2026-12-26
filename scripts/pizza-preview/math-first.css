@@ -67,6 +67,9 @@ dialog[data-maths-first="1"] {
   }
   .mf-card .mf-help { grid-column: 1 / -1; margin: 6px 0; }
 }
+/* Four choices stand two by two, so none falls outside the card on a phone or in landscape. */
+.mf-card .mf-choices:has(.mf-choice:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,112px));justify-content:center}
+.mf-card .mf-choice{min-width:0}
 /* Connected overlay: after the worked answer, the right choice is ringed for the child to tap. */
 .mf-choice.mf-shown{outline:4px solid #31ccac;outline-offset:2px}
 /* While a maths question is open, the order ticket waits: the order is made from the question once it is solved. */

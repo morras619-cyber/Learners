@@ -17,7 +17,7 @@ import { getDb } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
@@ -326,7 +326,8 @@ async function afterTest(
     topicTitles(db, r.topicIds, learnerOptions(learner, allowDraftContent)),
     repeatedInTests(db, learner.id, [r.id]).then((x) => x.get(r.id)!.size),
   ]);
-  const names = (ids: string[]) => ids.flatMap((id) => displayTitle(titles.get(id) ?? "") || []);
+  const names = (ids: string[]) =>
+    ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
   const notAsked = names(r.missingTopicIds);
   // Marks still waiting for a grown-up are said apart, never counted as wrong.
@@ -351,7 +352,7 @@ async function afterTest(
       ...(met > 0 ? [w.metBefore(met)] : []),
       ...(notAsked.length > 0 ? [`${w.notAsked} ${notAsked.join("; ")}. ${w.useBook}`] : []),
     ],
-    notYet: nextOn ? w.notYet(displayTitle(titles.get(nextOn) ?? "")) : null,
+    notYet: nextOn ? w.notYet(childTopicName(learner)(titles.get(nextOn) ?? "")) : null,
     next: next && { ...next, title: examCentreMessagesFor(learner.language).next },
   };
 }

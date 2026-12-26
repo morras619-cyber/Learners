@@ -8,7 +8,19 @@ import type { Scene } from "../tutor";
 import { countUpJumps } from "../tutor";
 import { f, jumps, lines, numbersIn, say, search, tok, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bar, forward, gaps, openJumps, plus, words2, yours } from "./kit-2";
+import {
+  bar,
+  bothKnown,
+  forward,
+  gaps,
+  openJumps,
+  passesTen,
+  plus,
+  point,
+  takeInParts,
+  words2,
+  yours,
+} from "./kit-2";
 
 const NOTES = [5, 10, 20, 50, 100, 200, 500, 1000];
 
@@ -22,7 +34,6 @@ export function howToMoney(s: Setting): HowTo | null {
   const w = words2(s).money;
   const box = words2(s).box;
   const cost = ownA + ownB;
-  const crossing = (a: number, b: number) => (a % 10) + (b % 10) > 9;
   // As much money as in the child's story, at most R200.
   const paid = change ? Math.min(200, ownPaid) : null;
   const picked = search(() => {
@@ -41,7 +52,7 @@ export function howToMoney(s: Setting): HowTo | null {
       b === ownB
     )
       return null;
-    if (cost > 10 && crossing(a, b) !== crossing(ownA, ownB)) return null;
+    if (cost > 10 && passesTen(a, b) !== passesTen(ownA, ownB)) return null;
     // The note must be the one that is really needed, and the change not too long to count.
     if (paid && (NOTES.find((n) => n > t) !== paid || countUpJumps(t, paid).length > 4))
       return null;
@@ -53,7 +64,7 @@ export function howToMoney(s: Setting): HowTo | null {
   // Start on the bigger price: the order does not change the total.
   const [largest, little] = [Math.max(a, b), Math.min(a, b)];
   const path = forward(largest, little);
-  const ones = little <= 6 && !crossing(a, b);
+  const ones = little <= 6 && !passesTen(a, b);
   const stops = ones ? upTo(largest, t) : path;
   const prices: Scene = {
     kind: "visual",
@@ -72,19 +83,24 @@ export function howToMoney(s: Setting): HowTo | null {
     return {
       prompt: q.totalCost(one, f(a), two, f(b)),
       answer: f(t),
-      steps: [...pay, say(w.total(f(t)), bar(t, a)), yours(w.yoursTotal)],
+      steps: [...pay, bothKnown(say(w.total(f(t)), bar(t, a))), yours(w.yoursTotal)],
       another: [
-        say(w.start(f(largest)), jumps(stops, 0)),
-        say(
-          ones ? w.onwardOnes(f(little)) : w.onward(f(little), plus(gaps(stops))),
-          jumps(stops, 0),
+        point(say(w.start(f(largest)), jumps(stops, 0)), { on: "start" }),
+        point(
+          say(
+            ones
+              ? w.onwardOnes(f(little))
+              : w.onward(f(little), stops.length > 2 ? plus(gaps(stops)) : undefined),
+            jumps(stops, 0),
+          ),
+          { on: "far", text: `+${f(little)}` },
         ),
         ...(ones
           ? [say(box.jumps(little, stops.slice(1).map(f).join(", ")), jumps(stops))]
           : stops
               .slice(1)
               .map((x, i) => say(box.jump(f(x - stops[i]), f(x)), jumps(stops, i + 1)))),
-        say(w.landed(f(t)), jumps(stops)),
+        point(say(w.landed(f(t)), jumps(stops)), { on: "land" }),
         yours(w.yoursLine),
       ],
     };
@@ -93,6 +109,18 @@ export function howToMoney(s: Setting): HowTo | null {
   const up = countUpJumps(t, paid);
   const hops = gaps(up);
   const left = paid - a;
+  /** Pay in parts: nobody takes 43 from 100 in one leap. */
+  const payFor = (all: string, inParts: string, price: number, from: number) => {
+    const sums = takeInParts(from, price);
+    return bothKnown(
+      say(
+        sums.length > 1
+          ? w.payParts(inParts, sums.slice(0, -1).join(", "), sums.at(-1)!)
+          : w.payAll(all, sums[0]),
+        bar(from, price),
+      ),
+    );
+  };
   return {
     prompt: q.change(one, f(a), two, f(b), f(paid)),
     answer: f(c),
@@ -103,15 +131,18 @@ export function howToMoney(s: Setting): HowTo | null {
       ...(hops.length > 1
         ? [
             ...hops.map((h, i) => say(box.jump(f(h), f(up[i + 1])), openJumps(up, i + 1))),
-            say(w.changeIs(`${plus(hops)} = ${f(c)}`, f(c)), openJumps(up)),
+            point(say(w.changeIs(`${plus(hops)} = ${f(c)}`, f(c)), openJumps(up)), {
+              on: "span",
+              text: f(c),
+            }),
           ]
         : [say(w.changeOne(f(c)), openJumps(up))]),
       yours(w.yoursChange),
     ],
     another: [
       say(w.note(f(paid)), lines([tok(`R${f(paid)}`, "tens")])),
-      say(w.first(f(a), `${f(paid)} − ${f(a)} = ${f(left)}`), bar(paid, a)),
-      say(w.second(f(b), `${f(left)} − ${f(b)} = ${f(c)}`), bar(left, b)),
+      payFor(w.first(f(a)), w.firstParts(f(a)), a, paid),
+      payFor(w.second(f(b)), w.secondParts(f(b)), b, left),
       say(w.check(`${f(a)} + ${f(b)} + ${f(c)} = ${f(paid)}`, f(paid)), openJumps([0, a, t, paid])),
       yours(w.yoursNote),
     ],

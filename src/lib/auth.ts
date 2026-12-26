@@ -20,7 +20,7 @@ import { z } from "zod";
 import { getDb, type Db } from "@/db/client";
 import { getConfig, type AppConfig } from "./config";
 import { removeFamilyData } from "./account-deletion";
-import { audit } from "./audit";
+import { audit, type AuditAction } from "./audit";
 import { giveAccountConsent } from "./consent";
 import { sendMail } from "./mail";
 import {
@@ -48,6 +48,40 @@ export const SignUpConsentSchema = z.object({
   acceptTerms: z.literal(true),
   acceptPrivacy: z.literal(true),
 });
+
+/**
+ * Where a signed-in parent's own password is checked. The library's limits work per IP address
+ * and only for web requests, not when our own code calls the library (security review, 26 December
+ * 2026), so these also have a limit per parent, counted in the hook below for both.
+ */
+const PASSWORD_CHECKS = new Set([
+  "/delete-user",
+  "/change-password",
+  "/verify-password",
+  "/two-factor/enable",
+  "/two-factor/disable",
+  "/two-factor/get-totp-uri",
+  "/two-factor/generate-backup-codes",
+]);
+
+/**
+ * Two names the audit log's own list does not have yet: src/lib/audit.ts is read by the seed, so a
+ * change there would make a new content version. Move them there with the next one.
+ */
+type PasswordAction = "account.delete_failed" | "auth.password_check_failed";
+
+/** Written down with IDs and a reason only. */
+const auditPasswordCheck = (db: Db, path: string, userId: string, reason: string) =>
+  audit(db, {
+    action: (path === "/delete-user"
+      ? "account.delete_failed"
+      : "auth.password_check_failed") satisfies PasswordAction as string as AuditAction,
+    actorType: "parent",
+    actorUserId: userId,
+    targetType: "user",
+    targetId: userId,
+    metadata: { reason },
+  });
 
 export function createAuth(db: Db, cfg: AppConfig) {
   const options = {
@@ -254,6 +288,21 @@ export function createAuth(db: Db, cfg: AppConfig) {
             });
           }
         }
+        if (PASSWORD_CHECKS.has(ctx.path)) {
+          const session = await getSessionFromCtx(ctx).catch(() => null);
+          // Deleting has its own count. The password is not looked at once the tries are used up.
+          const key = ctx.path === "/delete-user" ? "delete" : "password";
+          if (
+            session &&
+            !(await hitRateLimit(db, `${key}:${session.user.id}`, LIMITS.passwordChecksPerParent))
+          ) {
+            await auditPasswordCheck(db, ctx.path, session.user.id, "TOO_MANY_TRIES");
+            throw new APIError("TOO_MANY_REQUESTS", {
+              message: "Too many tries. Please wait 15 minutes.",
+              code: "TOO_MANY_TRIES",
+            });
+          }
+        }
         if (ctx.path === "/sign-out") {
           // Record who is logging out before the session is removed.
           const session = await getSessionFromCtx(ctx).catch(() => null);
@@ -269,6 +318,14 @@ export function createAuth(db: Db, cfg: AppConfig) {
         }
       }),
       after: createAuthMiddleware(async (ctx) => {
+        if (PASSWORD_CHECKS.has(ctx.path)) {
+          const returned = ctx.context.returned;
+          if (returned instanceof APIError && returned.body?.code === "INVALID_PASSWORD") {
+            const session = await getSessionFromCtx(ctx).catch(() => null);
+            if (session)
+              await auditPasswordCheck(db, ctx.path, session.user.id, "INVALID_PASSWORD");
+          }
+        }
         if (ctx.path === "/sign-in/email") {
           const returned = ctx.context.returned;
           if (returned instanceof APIError) {

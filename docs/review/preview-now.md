@@ -1,4 +1,4 @@
-# The branch `preview-now`: what you can see, and what waits
+# The preview without a database change: what you can see, and what waits
 
 Made on 26 December 2026, so that the calmer screens can be seen on the permanent preview now. The preview's database holds one approved version of the questions and rules (it starts with `b8f5eab8`). This branch uses exactly that version and changes nothing in the database. Everything new is a draft: checked by software and AI only, not yet by a teacher or a child.
 
@@ -9,6 +9,16 @@ Made on 26 December 2026, so that the calmer screens can be seen on the permanen
 - **Ends of rounds, check-ups and lessons:** honest and short. No stars, XP or unlocks in the new experience, also in the Pizza Shop on the website.
 - **Home and other child pages:** the calm look by grade group, the mascot's new words, the Exam Centre, tests, calendar, My Progress and more kinds of sums in the Homework Helper.
 - **Parent pages:** the calmer overview, week, month, learning and family pages, in English and Afrikaans.
+
+Added in the second update (branch `preview-now-2`, 26 December 2026):
+
+- **Question screens:** after a first mistake, one short line on how to start. The question stays in sight. A check-up has no "of 12" any more, because its length follows from the answers.
+- **"Show me how":** more pictures that point at what is said, explanations that say why, and a "Use your clue" lesson for written questions. The phone app shows these lessons too.
+- **End of a check-up:** the next step is offered only when there is one. Else one lesson to look at together, on that day only. It is written down as an opened lesson, so answers soon after it count as "after teaching".
+- **Six places for the child:** calmer calendar, Exam Centre, subjects, My Progress and Pizza Shop. With the new look, topics with nothing to do in the app are no longer offered. Friendlier topic names for young children.
+- **Parent pages:** what the child did (questions, subjects, check-ups), a calmer check-up page, and one word for one skill on every page.
+- **Safety:** a PIN try is counted before the PIN is checked, and there is a limit on password tries, also for deleting the account.
+- **"Prototype" notice:** at the top and the foot of every child page, and inside full-screen lessons.
 
 Marking, what counts as a child's own work, when a topic rests, and who may see what are the same as on the live version.
 

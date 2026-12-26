@@ -30,7 +30,7 @@ import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
-import { createEvent, todayInSA } from "@/lib/calendar";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
@@ -143,10 +143,10 @@ describe("getting ready without a calendar event", () => {
     const topics = await topicsOf(learner);
     expect(topics.length).toBeGreaterThan(3);
     const page = await subjectPage("MATH");
-    for (const t of topics) {
-      expect(page).toContain(`value="${t.id}"`);
-      expect(page).toContain(`href="/kids/topics/${t.id}"`);
-    }
+    for (const t of topics) expect(page).toContain(`value="${t.id}"`);
+    // Here a child ticks; practising a topic is under Learn & Practise. One term is open.
+    expect(page).not.toContain('href="/kids/topics/');
+    expect(page.match(/<details[^>]* open=/g)).toHaveLength(1);
     expect(page).toContain("You choose the topics.");
     expect(page).toContain("not yet teacher-reviewed");
     // Nothing is ticked for the child.
@@ -203,11 +203,30 @@ describe("getting ready without a calendar event", () => {
   });
 
   it("a Grade 2 child practises topics: no test to start themselves", async () => {
-    const { learner } = await child(2);
+    const { learner, parentId, childId } = await child(2);
+    // Nothing recorded: one sentence and the way to Learn, never a list of subjects.
     const html = await centre();
-    // It says where the child came from, so that Back leads here again.
-    expect(html).toContain('href="/kids/subjects/MATH?from=exams"');
-    expect(html).not.toContain('href="/kids/exams/MATH"');
+    expect(html).toContain('data-testid="no-test"');
+    expect(html).toContain('href="/kids/home#subjects"');
+    expect(html).not.toMatch(/href="\/kids\/(subjects|exams)\//);
+    // A test a grown-up recorded is what the page is for.
+    const [first] = await topicsOf(learner);
+    await createEvent(
+      db,
+      parentId,
+      childId,
+      {
+        kind: "test",
+        title: "Number test",
+        date: addDays(todayInSA(), 3),
+        subjectCode: "MATH",
+        topicIds: [first.id],
+      },
+      opts,
+    );
+    const recorded = await centre();
+    expect(recorded).toContain("Number test");
+    expect(recorded).not.toContain('data-testid="no-test"');
     const topic = await db.topic.findFirstOrThrow({
       where: { subject: { code: "MATH" }, grade: { number: 2 }, kind: "topic" },
     });

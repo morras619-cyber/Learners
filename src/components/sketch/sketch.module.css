@@ -431,6 +431,11 @@
       box-shadow 160ms ease;
   }
 
+  /* A closed term's notes wait: they are pinned on when the child opens it. */
+  :global(details:not([open])) .note {
+    animation: none;
+  }
+
   .grid > li:nth-child(1) .note {
     animation-delay: 120ms;
   }
@@ -905,18 +910,9 @@
   color: var(--ink-soft);
 }
 
-/* One topic to tick, with its own Practise link beside it (Exam Centre). */
+/* One topic to tick (Exam Centre). */
 .pick {
   display: flex;
-  /* Big text: the link goes under the topic, never off the screen. */
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.pick label {
-  display: flex;
-  flex: 1;
   align-items: center;
   gap: 12px;
   min-height: 56px;
@@ -929,7 +925,12 @@
   cursor: pointer;
 }
 
-.pick label:has(input:checked) {
+.pick span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pick:has(input:checked) {
   border-color: var(--ink);
   background: #eaf7f1;
 }
@@ -947,16 +948,22 @@
   font-weight: 700;
 }
 
-.pick a {
-  display: flex;
-  align-items: center;
-  min-width: 48px;
+/* Grade 7: the same rows, closer together. */
+.paper[data-grades="senior"] .pick {
   min-height: 48px;
-  padding: 0 10px;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--ink);
-  text-decoration: underline;
+  padding: 4px 12px;
+  border-width: 1.5px;
+  font-size: 17px;
+}
+
+/* The page's one button, always in view while the list above it moves. */
+.stay {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: -4px;
+  padding: 10px 4px 14px;
+  background: linear-gradient(transparent, var(--paper) 10px);
 }
 
 /* A suggested study day (LE5 section 2): dashed, never like a recorded school date. */
@@ -995,7 +1002,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   text-align: center;
 }
 
@@ -1005,8 +1012,9 @@
 
 .pinAvatar {
   display: flex;
-  width: 120px;
-  height: 120px;
+  width: 72px;
+  height: 72px;
+  flex: none;
   align-items: center;
   justify-content: center;
   border: 3px solid var(--ink);
@@ -1081,7 +1089,7 @@
 }
 
 /* The term stays a heading for screen readers, on one line with the small arrow. */
-.term > summary h2 {
+.term > summary :is(h2, h3) {
   display: inline;
   margin: 0;
   font: inherit;
@@ -1118,6 +1126,11 @@
 
 .paper[data-grades="young"] .note {
   min-height: 140px;
+}
+
+/* A term of many names: no empty paper above a short one. */
+.paper[data-grades="young"] .short .note {
+  min-height: 104px;
 }
 
 .paper[data-grades="young"] .note > svg {
@@ -1227,5 +1240,156 @@
   .paper[data-grades="senior"] .taped,
   .paper[data-grades="senior"] .grid > li .note {
     animation: none;
+  }
+}
+
+/* The short "Prototype" word at the top of a page, as on the home page; the full notice is at
+   the foot of the same page. */
+.draftWord {
+  flex: none;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--highlight);
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* As wide as the page's own content above it. */
+.page > .foot {
+  max-width: none;
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Something that opens with a tap and is not the page's own work (topics done in class only,
+   what is in a paper, the week for the youngest). */
+.more {
+  border-top: 2px dashed rgba(16, 91, 86, 0.35);
+}
+
+.more > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.more > summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-right: 10px;
+  border-block: 6px solid transparent;
+  border-inline-start: 9px solid currentColor;
+}
+
+.more[open] > summary::before {
+  rotate: 90deg;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.names {
+  margin: 4px 0 12px;
+  padding-left: 22px;
+  list-style: disc;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Grade 7: a whole term as one compact list, to look over and choose from freely. */
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0 0 12px;
+  list-style: none;
+}
+
+.rows a,
+.rows .row {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1.5px solid rgba(16, 91, 86, 0.2);
+  padding: 6px 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rows a > :first-child {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
+}
+
+.rows a:hover {
+  background: rgba(255, 217, 154, 0.35);
+}
+
+@media (min-width: 600px) {
+  .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rows small {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.rows .row {
+  margin: 0;
+}
+
+.rows .row > :first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.rows span small {
+  display: block;
+}
+
+/* A short phone (a browser with its bars open): the question, the keys and Check together. */
+@media (max-height: 700px) and (orientation: portrait) {
+  .key,
+  .paper[data-grades="young"] .key {
+    min-height: 50px;
+  }
+
+  .answerInput {
+    min-height: 54px;
+    font-size: 32px;
+  }
+
+  .check {
+    min-height: 54px;
+  }
+
+  .paper:not([data-grades="young"]) .questionText {
+    font-size: clamp(20px, 5.2vw, 26px);
   }
 }

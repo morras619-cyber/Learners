@@ -3,8 +3,9 @@
  * and own condition fit, and when nothing in it gives the child's question away.
  */
 import { pick, type Rng } from "../numbers";
+import { clueLesson } from "./clue";
 import { wordKind, type Ask, type WordKind } from "./kinds";
-import type { Card, WordLesson } from "./lesson";
+import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
 import { LESSONS_EN } from "./lessons-en";
 
@@ -17,7 +18,7 @@ const flat = (s: string) =>
 
 /** Every card a child can tap in the lesson. */
 export const cardsOf = (l: WordLesson): Card[] =>
-  [...l.steps, ...(l.another ?? [])].flatMap((s) => s.act?.cards ?? []);
+  [...l.steps, ...(l.another ?? [])].flatMap((s) => (s.act && "cards" in s.act ? s.act.cards : []));
 /** Every word a child can read in it. */
 export const textOf = (l: WordLesson): string =>
   [
@@ -38,19 +39,20 @@ const ABOUT_LAST: WordKind[] = ["same-letters", "sound-in", "rhyme", "syllables"
  */
 export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   // "Put the words in order" is the task, not the question: there the cards decide.
-  if (kind !== "sentence-order" && flat(q.prompt) === flat(l.prompt)) return true;
-  if (kind === "true-false" || kind === "read-true") return false;
+  if (kind !== "sentence-order" && !kind.startsWith("order-") && flat(q.prompt) === flat(l.prompt))
+    return true;
+  if (kind === "true-parts" || kind === "true-all" || kind === "read-true") return false;
   const right = q.right.map(flat).filter(Boolean);
   const theirs = [
     ...right,
     ...(ABOUT_LAST.includes(kind) ? [lastWord(q.prompt)] : []),
-    ...(kind === "sound-first" || kind === "sound-last" ? [lastWord(q.prompt)] : []),
+    ...(kind === "sound-first" || kind === "sound-last" || kind === "sound-in" ? [soundOf(q)] : []),
   ];
   if (l.about && theirs.includes(flat(l.about))) return true;
   const cards = cardsOf(l);
   if (kind === "syllables") return cards.some((c) => c.fits && right.includes(flat(c.text)));
   if (kind === "gap-who" || kind === "gap-when")
-    return l.steps.some((s) => s.act?.cards.some((c) => c.fits && right.includes(flat(c.text))));
+    return cards.some((c) => c.fits && right.includes(flat(c.text)));
   // Letters to build with are the same few letters in every word: only the word itself counts.
   if (kind !== "make-word" && cards.some((c) => right.includes(flat(c.text)))) return true;
   // Order and match have no single right option: the lesson must not be about the same cards.
@@ -66,6 +68,8 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
 export function lessonsFor(q: Ask): WordLesson[] {
   const kind = wordKind(q);
   if (!kind) return [];
+  // Made from the question itself: it only has to be there, not to be different from it.
+  if (kind === "clue") return [clueLesson(q)].filter((l) => l !== null);
   const band = q.grade <= 3 ? "1-3" : "4-7";
   return (q.language === "af" ? LESSONS_AF : LESSONS_EN).filter(
     (l) => l.kind === kind && l.band === band && (l.when?.(q) ?? true) && !givesAway(l, q, kind),

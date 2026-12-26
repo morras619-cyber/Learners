@@ -10,7 +10,7 @@ import { SoundToggle } from "@/components/kids/SoundToggle";
 import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
 import { practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
-import { ownQuestionSteps } from "@/practice/show-me-how";
+import { firstMoveFor, hasDraftLesson, ownQuestionSteps } from "@/practice/show-me-how";
 import { wordLessonOffered } from "@/practice/words/open";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
@@ -35,7 +35,7 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { topicsWorkedOn } from "@/practice/session-end";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { SketchActivityTop } from "@/components/sketch/Teaching";
@@ -46,6 +46,7 @@ export const metadata: Metadata = { title: "Practice - Wraggies" };
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner, deviceId } = await requireChild();
+  const topicName = childTopicName(learner);
   const { sessionId } = await params;
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
@@ -64,6 +65,17 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           ),
         }
       : view.help;
+  const lessons = { drafts: getConfig().allowDraftContent };
+  // Opened again after a first mistake: the same tip as before.
+  const firstMove =
+    getConfig().intelligentHome && view.help?.step === "again"
+      ? await firstMoveFor(getDb(), learner.id, sessionId, lessons)
+      : null;
+  // Calm: only a real lesson opens by itself on a new topic. The old steps wait for a tap.
+  const startWithTutor =
+    view.startWithTutor &&
+    (!getConfig().intelligentHome ||
+      (await hasDraftLesson(getDb(), learner.id, sessionId, lessons)));
   const wordLesson =
     !!view.current &&
     (await wordLessonOffered(getDb(), learner.id, sessionId, {
@@ -146,7 +158,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     : null;
   const finishLines = [
     // Stage 49a: answers put right after help, apart from the first-try score.
-    ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+    ...(view.rightWithHelp > 0
+      ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
+      : []),
     // LE1.09: the new experience has no XP line at all, so no line about its limit either.
     ...(view.xpEarned > 0 || sketch ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];
@@ -189,15 +203,19 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         </div>
       )}
       {done ? (
-        // Calm: one main action. The rest are quiet words.
-        <div className={sk.quietLinks}>
-          {again && (
-            <form action={again.action}>
-              <button type="submit">{again.label}</button>
-            </form>
-          )}
-          <Link href={subjectHref}>{mixed ? a.backToSubject : t.chooseAnotherTopic}</Link>
-        </div>
+        // Calm: one main action and at most one other: the planner's step, else this round again,
+        // else the subject. The cross at the top still leads to the topic or subject.
+        !next && (
+          <div className={sk.quietLinks}>
+            {again ? (
+              <form action={again.action}>
+                <button type="submit">{again.label}</button>
+              </form>
+            ) : (
+              <Link href={subjectHref}>{mixed ? a.backToSubject : t.chooseAnotherTopic}</Link>
+            )}
+          </div>
+        )
       ) : (
         <>
           {again && (
@@ -230,7 +248,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       level={view.current.level}
       buddy={buddy}
       language={learner.language}
-      startWithTutor={view.startWithTutor}
+      startWithTutor={startWithTutor}
+      firstMove={firstMove}
       noHints={view.noHints}
       grade={learner.gradeNumber}
       help={help}
@@ -290,7 +309,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   <h1 className="text-2xl font-extrabold text-[#1b2540]">{score}</h1>
                   {worked.length > 0 && (
                     <p data-testid="worked-on" className="text-lg font-semibold text-zinc-700">
-                      {end.workedOn} {worked.map((t) => displayTitle(t.title)).join("; ")}
+                      {end.workedOn} {worked.map((t) => topicName(t.title)).join("; ")}
                     </p>
                   )}
                   {finishLines.map((l) => (

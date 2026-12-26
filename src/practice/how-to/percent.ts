@@ -5,11 +5,12 @@
  * way: a percentage is so many equal parts, on a bar.
  */
 import { pick } from "../numbers";
-import type { Scene, Step } from "../tutor";
+import type { Scene } from "../tutor";
+import type { DoStep } from "./act";
 import { gcd } from "@/diagnosis/fractions";
 import { f, numbersIn, say, search, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { blocks, words2, yours } from "./kit-2";
+import { blocks, point, words2, yours } from "./kit-2";
 
 /** The easy percentages on the way to each one, and the amounts that keep every step whole. */
 const PATHS: Record<number, { via: number[]; unit: number }> = {
@@ -79,14 +80,16 @@ export function howToPercent(s: Setting): HowTo | null {
     return w.times(f(v), f(v / 10), `${f(v / 10)} × ${f(at(10, amount))} = ${x}`);
   };
   const end = kind === "up" ? amount + part : amount - part;
-  const steps: Step[] = [
+  const off = (text: string) =>
+    point(say(text, table(9)), { on: "cols", cols: [0, path.via.length] });
+  const steps: DoStep[] = [
     say(w.whole(f(p), rand(amount)), table(0)),
     ...path.via.map((v, i) => say(line(v), table(i + 1))),
     ...(kind === "of"
       ? []
       : kind === "up"
-        ? [say(w.up(`${f(amount)} + ${f(part)} = ${f(end)}`), table(9))]
-        : [say(w.down(`${f(amount)} − ${f(part)} = ${f(end)}`), table(9))]),
+        ? [off(w.up(`${f(amount)} + ${f(part)} = ${f(end)}`))]
+        : [off(w.down(`${f(amount)} − ${f(part)} = ${f(end)}`))]),
     yours(kind === "of" ? w.yoursOf : w.yoursPrice),
   ];
 
@@ -94,22 +97,32 @@ export function howToPercent(s: Setting): HowTo | null {
   const all = kind === "up" ? d + n : d - n;
   // What goes off the price is orange; what is asked for, or stays, is blue.
   const shown = kind === "down" ? blocks(d, all, n) : blocks(d, n);
-  const another: Step[] = [
+  const another: DoStep[] = [
     say(w.parts(f(p), f(n), f(d)), shown),
-    say(w.cut(f(d), `${f(amount)} ÷ ${f(d)} = ${f(one)}`), shown),
+    point(say(w.cut(f(d), `${f(amount)} ÷ ${f(d)} = ${f(one)}`), shown), {
+      on: "one",
+      text: f(one),
+    }),
     ...(kind === "of"
       ? [
           n === 1
-            ? say(w.takeOne(f(part)), shown)
-            : say(w.take(f(n), `${f(n)} × ${f(one)} = ${f(part)}`), shown),
+            ? point(say(w.takeOne(f(part)), shown), { on: "part", n, text: f(part) })
+            : point(say(w.take(f(n), `${f(n)} × ${f(one)} = ${f(part)}`), shown), {
+                on: "part",
+                n,
+                text: `${f(n)} × ${f(one)} = ${f(part)}`,
+              }),
         ]
       : [
           kind === "up"
             ? say(w.newUp(f(d), f(n), f(all)), blocks(all, d, n))
-            : say(w.newDown(f(d), f(n), f(all)), shown),
-          say(
-            w.newPrice(`${f(all)} × ${f(one)} = ${f(end)}`),
-            kind === "up" ? blocks(all, d, n) : shown,
+            : point(say(w.newDown(f(d), f(n), all), shown), { on: "part", n: all, text: "" }),
+          point(
+            say(
+              w.newPrice(`${f(all)} × ${f(one)} = ${f(end)}`),
+              kind === "up" ? blocks(all, d, n) : shown,
+            ),
+            { on: "part", n: all, text: `${f(all)} × ${f(one)} = ${f(end)}` },
           ),
         ]),
     yours(w.yoursParts),

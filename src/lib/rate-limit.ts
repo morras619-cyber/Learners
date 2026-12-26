@@ -11,12 +11,16 @@ export type Limit = { max: number; windowSeconds: number };
 export const LIMITS = {
   /** PIN tries on one family device, across all its children. */
   pinPerDevice: { max: 20, windowSeconds: 15 * 60 },
+  /** Correct log-ins on one family device: far more than a family needs, but not without end. */
+  childLoginPerDevice: { max: 120, windowSeconds: 15 * 60 },
   /** Data downloads per parent. */
   exportPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Phone-link codes a parent can make (Stage 41). */
   linkCodesPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Tries to use a phone-link code, for everyone together (no IP addresses stored). */
   linkCodeTries: { max: 120, windowSeconds: 10 * 60 },
+  /** Tries of a signed-in parent's own password, to delete the account or change its log-in. */
+  passwordChecksPerParent: { max: 5, windowSeconds: 15 * 60 },
   /** Password-reset emails per parent account, whoever asks (so nobody can flood an inbox). */
   passwordResetPerParent: { max: 3, windowSeconds: 60 * 60 },
 } satisfies Record<string, Limit>;
@@ -38,6 +42,20 @@ export async function hitRateLimit(db: Db, key: string, limit: Limit, now = new 
     RETURNING "count"`;
   await maybePruneRateLimits(db, now);
   return rows[0].count <= limit.max;
+}
+
+/**
+ * Gives back the one try counted by the `hitRateLimit` of the same moment, for a request that
+ * turned out to be allowed work and not a guess (a correct PIN). It takes off exactly one, never
+ * below 0, and only in the window that try was counted in, so it can never reset a count.
+ * Not awaited here: put it in the transaction of the work itself.
+ */
+export function refundRateLimit(db: Db, key: string, limit: Limit, now: Date) {
+  const nowMs = BigInt(now.getTime());
+  const windowStart = nowMs - BigInt(limit.windowSeconds * 1000);
+  return db.$executeRaw`
+    UPDATE "app"."rate_limits" SET "count" = GREATEST("count" - 1, 0)
+    WHERE "key" = ${`app:${key}`} AND "lastRequest" <= ${nowMs} AND "lastRequest" > ${windowStart}`;
 }
 
 /**

@@ -32,7 +32,7 @@ const makeChild = (gradeNumber: number, nickname = "Lindi") =>
   db.learnerProfile.create({ data: { nickname, gradeNumber, avatarKey: "lion", pinHash: "x" } });
 
 /** A round whose first question is a hand-written "choose one" with a lesson. */
-async function wordRound(subject = "ENGHL", grade = 2, language = "en") {
+async function wordRound(subject = "ENGHL", grade = 2, language = "en", format = "choose_one") {
   const child = await makeChild(grade);
   const topics = await db.topic.findMany({
     where: {
@@ -51,7 +51,7 @@ async function wordRound(subject = "ENGHL", grade = 2, language = "en") {
     );
     if (!id) continue;
     const first = (await planOf(id)).items[0].tap;
-    if (first?.format === "choose_one" && (await wordLessonOffered(db, child.id, id, on)))
+    if (first?.format === format && (await wordLessonOffered(db, child.id, id, on)))
       return { child, id };
     await db.practiceSession.delete({ where: { id } });
   }
@@ -145,6 +145,22 @@ describe("openWordLesson", () => {
     expect(await wordLessonOffered(db, child.id, id, on)).toBe(false);
     expect(await openWordLesson(db, child.id, id, on)).toBeNull();
     expect((await planOf(id)).exampleBefore).toBeUndefined();
+  });
+
+  it("a clue lesson is built from the child's own question, never says what is right, and is help", async () => {
+    const { child, id } = await wordRound("LS", 3, "en", "choose_all");
+    const lesson = await openWordLesson(db, child.id, id, on);
+    expect(lesson).toMatchObject({ own: true, language: "en" });
+    const { tap, mark } = (await planOf(id)).items[0];
+    const acts = lesson!.steps.flatMap((s) => (s.act ? [s.act] : []));
+    const judge = acts.find((a) => a.kind === "judge");
+    if (judge?.kind !== "judge") throw new Error("nothing to weigh");
+    expect(judge.items.map((i) => i.text).sort()).toEqual(tap!.options.map((o) => o.text).sort());
+    // What leaves the server names no answer: no marks, no "fits", no answer keys.
+    const sent = JSON.stringify(lesson);
+    expect(sent).not.toMatch(/"(fits|right|answer|correct|mark)"/);
+    expect(mark!.answer).toBeDefined();
+    expect((await planOf(id)).exampleBefore).toEqual([0]);
   });
 
   it("an Afrikaans language subject is taught in Afrikaans, whatever the child's app is in", async () => {

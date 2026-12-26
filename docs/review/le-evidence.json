@@ -1,5 +1,5 @@
 {
-  "asOf": "684cff2",
+  "asOf": "b5866bb",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -33,19 +33,19 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "2d910a7",
+      "commit": "b5866bb",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
-      "commit": "793e879",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "5baa0fc",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "2d910a7",
+      "commit": "dc84f8c",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -63,10 +63,10 @@
       "integration": "changed"
     },
     "e2e/pizza-shop.spec.ts": {
-      "commit": "1e5e352",
-      "date": "2026-12-22",
-      "green": "same",
-      "integration": "same"
+      "commit": "5baa0fc",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/privacy.spec.ts": {
       "commit": "c7ac78c",
@@ -219,9 +219,9 @@
       "integration": "changed"
     },
     "src/app/kids/home/grade-groups.db.test.ts": {
-      "commit": "c468f35",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "87d7b95",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "src/app/kids/home/open-invitation.db.test.ts": {
@@ -261,7 +261,7 @@
       "integration": "same"
     },
     "src/dashboard/parent-progress.db.test.ts": {
-      "commit": "45669cd",
+      "commit": "8b2f65f",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -285,9 +285,9 @@
       "integration": "same"
     },
     "src/exams/centre.db.test.ts": {
-      "commit": "18fa18b",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "8ca76bf",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/exams/own-work.db.test.ts": {
@@ -321,8 +321,8 @@
       "integration": "same"
     },
     "src/games/pizza/check-rests.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
+      "commit": "a98d43b",
+      "date": "2026-12-25",
       "green": "changed",
       "integration": "same"
     },
@@ -585,8 +585,8 @@
       "integration": "same"
     },
     "src/learning/planner/b51-holds.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
+      "commit": "fa9dd1a",
+      "date": "2026-12-25",
       "green": "changed",
       "integration": "same"
     },
@@ -603,8 +603,8 @@
       "integration": "changed"
     },
     "src/learning/planner/plan.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
+      "commit": "efa6a27",
+      "date": "2026-12-24",
       "green": "same",
       "integration": "same"
     },
@@ -675,8 +675,8 @@
       "integration": "same"
     },
     "src/lib/config.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
+      "commit": "fcf17cf",
+      "date": "2026-12-24",
       "green": "changed",
       "integration": "same"
     },
@@ -717,7 +717,7 @@
       "integration": "same"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "b5866bb",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -729,15 +729,15 @@
       "integration": "same"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "b5866bb",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-same-as-web.db.test.ts": {
-      "commit": "53125d6",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "93490de",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-welcome.db.test.ts": {
@@ -783,14 +783,14 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
+      "commit": "ffbb4c3",
+      "date": "2026-12-25",
       "green": "changed",
       "integration": "same"
     },
     "src/practice/session-end.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
+      "commit": "7725f89",
+      "date": "2026-12-25",
       "green": "changed",
       "integration": "same"
     },

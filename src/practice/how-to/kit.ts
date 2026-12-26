@@ -4,9 +4,18 @@ import type { HowToMessages } from "@/i18n/how-to-en";
 import { formatNumber as f, type Rng } from "../numbers";
 import { placesOf } from "../place-names";
 import type { Scene, Step, Tone, Token } from "../tutor";
+import type { Visual } from "../visuals";
+import type { DoStep } from "./act";
 
 /** The child's own question: what it asks and its answer (server only, used to stay clear of it). */
-export type Own = { prompt: string; choices?: string[]; answer: string; says: string[] };
+export type Own = {
+  prompt: string;
+  choices?: string[];
+  answer: string;
+  says: string[];
+  /** The picture on the child's question card, if there is one. */
+  visual?: Visual;
+};
 export type Setting = {
   own: Own;
   params: unknown;
@@ -18,8 +27,11 @@ export type Setting = {
 };
 /** The child's grade and words: enough to say something about their own question. */
 export type Words = Pick<Setting, "grade" | "m" | "h">;
-/** A fresh, smaller example worked in two different ways. `answer` is the example's own answer. */
-export type HowTo = { prompt: string; answer: string; steps: Step[]; another: Step[] };
+/**
+ * A fresh, smaller example worked in two different ways. `answer` is the example's own answer.
+ * `another` is empty where there is no honest second way (a clock on the hour).
+ */
+export type HowTo = { prompt: string; answer: string; steps: DoStep[]; another: DoStep[] };
 
 /**
  * An empty place as wide as one digit: three thin spaces (3 x 200) are exactly one digit (600) in

@@ -11,91 +11,59 @@
  * Grades 1 to 3: bigger things, fewer words, one question. Grade 7: no character, a thing is done
  * once and not piece by piece, and the hand that points waits.
  */
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { toLanguage } from "@/i18n/languages";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
-import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
+import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
-import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
-import { actsFor, blocksOf, type Act, type HandsOn, type Pic } from "@/practice/how-to/act";
-import type { Step } from "@/practice/tutor";
+import { actsFor, pictureOf, type DoStep, type HandsOn, type Pic } from "@/practice/how-to/act";
+import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
-import { describeScene } from "./scene-words";
+import { askWords, describePic, replyWords } from "./lesson-words";
 import type { TutorBuddy } from "./Tutor";
 import { AnswerKeys, Picture } from "./TutorPics";
+import { OwnPicture } from "./OwnPicture";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
 
-export function describePic(pic: Pic, language: string, sayOnes: boolean): string {
-  const p = doItMessagesFor(language).picture;
-  const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
-    p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
-  switch (pic.kind) {
-    case "sharing":
-      return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
-    case "grouping": {
-      const done = Math.min(pic.total, pic.made * pic.size);
-      const loose = pic.total - done;
-      const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
-      return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
-    }
-    case "blocks":
-      return `${pic.text}. ${inBlocks(pic.blocks)}`;
-    case "areaGap":
-      return "";
-    default: {
-      const blocks = blocksOf(pic);
-      const words = describeScene(pic, language, sayOnes).replace(
-        /□/g,
-        howToMessagesFor(language).picture.gap,
-      );
-      return blocks ? `${words}. ${inBlocks(blocks)}` : words;
-    }
-  }
-}
-
-/** What the child is asked to do, in one short line. */
-export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessages): string {
-  if (act.kind === "tap") return words.tap[act.ask](act.n ?? "");
-  const q = act.question;
-  switch (act.ask) {
-    case "box":
-      return q
-        ? q.includes("□")
-          ? `${q.replace(/ /g, "\u00a0")} ${words.pick.box}`
-          : q
-        : words.pick.box;
-    case "near":
-      return words.pick.near(q ?? "");
-    case "digit":
-      return `${q} ${words.tapIt}`;
-    case "find":
-      return q ? `${q} ${words.tapIt}` : words.pick.find;
-    default:
-      return words.pick[act.ask];
-  }
-}
-
 type Props = {
   heading: string;
   prompt: string;
-  steps: Step[];
-  another?: Step[];
+  steps: DoStep[];
+  /** The second way; empty where there is none. */
+  another?: DoStep[];
   onesHeading?: string;
   buddy: TutorBuddy;
   language: string;
   handsOn: HandsOn;
   /** The child's question on the screen behind, shown again at "Now you". */
   own?: string;
+  /** The picture of that question (a clock, a graph, a table): shown again too. */
+  ownVisual?: VisualData | null;
+  /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
+  example?: boolean;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
 
 export function TutorDo(props: Props) {
-  const { heading, prompt, another, onesHeading, buddy, language, handsOn, own, onClose } = props;
+  const {
+    heading,
+    prompt,
+    another,
+    onesHeading,
+    buddy,
+    language,
+    handsOn,
+    own,
+    ownVisual,
+    onClose,
+  } = props;
   const m = messagesFor(language);
   const ui = m.tutorUi;
   const howTo = howToMessagesFor(language);
@@ -106,7 +74,7 @@ export function TutorDo(props: Props) {
 
   const [second, setSecond] = useState(false);
   const steps = second && another ? another : props.steps;
-  const yours = another !== undefined;
+  const yours = another !== undefined && !props.example;
   const acts = useMemo(
     // The second way works out the same example: its answers are known, so it only acts out.
     () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
@@ -122,15 +90,14 @@ export function TutorDo(props: Props) {
   const last = i === steps.length - 1;
   const act = acts[i];
   const todo = act && act.kind !== "look" && !done.includes(i) ? act : null;
-  const mine =
-    yours &&
-    (last ||
-      (step.scene.kind === "lines" &&
-        step.scene.lines.length === 1 &&
-        step.scene.lines[0][0]?.text === own));
+  const isOwn =
+    step.scene.kind === "lines" &&
+    step.scene.lines.length === 1 &&
+    step.scene.lines[0][0]?.text === own;
+  const mine = yours && (last || isOwn);
   const empty = step.scene.kind === "lines" && step.scene.lines.length === 0;
   const final: Pic = !act
-    ? step.scene
+    ? pictureOf(step)
     : act.kind === "look"
       ? act.pic
       : act.kind === "tap"
@@ -138,10 +105,12 @@ export function TutorDo(props: Props) {
         : act.after;
   const pic = !todo ? final : todo.kind === "tap" ? todo.frames[frame] : todo.pic;
   const wrong = todo?.kind === "pick" ? todo.options[tried[tried.length - 1]] : undefined;
+  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
+  const longest = Math.max(...[...props.steps, ...(another ?? [])].map((s) => s.say.length));
   const say = !todo
     ? step.say
-    : wrong?.why
-      ? words.why[wrong.why](wrong.n ?? "", wrong.m ?? "")
+    : wrong
+      ? (replyWords(wrong, words) ?? askWords(todo, words))
       : askWords(todo, words);
   const headings = [...placeShortOf(m)];
   if (onesHeading) headings[0] = onesHeading;
@@ -222,8 +191,6 @@ export function TutorDo(props: Props) {
     }
   }
 
-  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
-  const longest = Math.max(...[...props.steps, ...(another ?? [])].map((x) => x.say.length));
   const picture = empty ? "" : describePic(pic, language, onesHeading !== undefined);
   const keys = act?.kind === "pick" && !act.spots ? act : null;
   return (
@@ -321,7 +288,16 @@ export function TutorDo(props: Props) {
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
-            {empty ? (
+            {mine && own && ownVisual && (empty || isOwn) ? (
+              <div data-testid="own-question" className="flex w-full flex-col gap-1.5 self-stretch">
+                <p
+                  className={`text-center leading-tight font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-base" : own.length < 30 ? "text-2xl" : "text-lg"}`}
+                >
+                  <FractionText text={own} />
+                </p>
+                <OwnPicture visual={ownVisual} language={language} />
+              </div>
+            ) : empty ? (
               mine && own ? (
                 <p
                   className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-2xl" : "text-4xl"}`}
@@ -364,7 +340,7 @@ export function TutorDo(props: Props) {
             />
           )}
 
-          {last && another && !doing && (
+          {last && another && another.length > 0 && !doing && (
             <button type="button" onClick={() => restart(!second)} className={BTN_QUIET}>
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
@@ -426,6 +402,8 @@ export function TutorDo(props: Props) {
             )}
           </div>
         </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );

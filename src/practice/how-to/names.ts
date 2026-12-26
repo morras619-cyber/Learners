@@ -6,6 +6,7 @@
  */
 import { randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
+import type { DoStep } from "./act";
 import {
   biggest,
   cap,
@@ -21,7 +22,7 @@ import {
   upTo,
 } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { blocks, bundles, chart, digitsOf, partsOf, words2, yours } from "./kit-2";
+import { blocks, bundles, chart, digitsOf, partsOf, point, starRows, words2, yours } from "./kit-2";
 
 /** The child's number, and whether they must write it in words. */
 export function readName(s: Setting): { n: number; toWords: boolean } | null {
@@ -54,19 +55,28 @@ export function howToNames(s: Setting): HowTo | null {
     another,
   });
   const word = (n: number): Scene => line(name(n));
+  /** The word, with the piece in it that the step talks about. */
+  const wordAt = (text: string, n: number, piece: string, last = true): DoStep => {
+    const from = last ? name(n).lastIndexOf(piece) : 0;
+    return from < 0
+      ? say(text, word(n))
+      : point(say(text, word(n)), { on: "piece", from, to: from + piece.length });
+  };
+  /** Five and teen do not make "fiveteen". (Eighteen only drops a t: you cannot hear it.) */
+  const changes = (o: number, n: number) =>
+    name(n) !== `${name(o)}${w.teen}`.replace("tt", "t") && o !== 8;
 
   if (own.n <= 10) {
     // Counting past the child's own number on a track would show it: stay below it.
     const n = toWords || own.n === 0 ? pickN(() => true, 3, 9) : pickN(() => true, 2, own.n - 1);
     if (n === null) return null;
-    const stars: Scene = { kind: "visual", visual: { kind: "objects", count: n, thing: "star" } };
     if (!toWords)
       return out(
         n,
         [
           say(w.read(name(n)), word(n)),
-          say(w.putOut(name(n)), stars),
-          say(w.countThem(f(n), name(n)), stars),
+          starRows(w.putOut(name(n)), n, { on: "count" }),
+          starRows(w.countThem(f(n), name(n)), n, { on: "all", text: f(n) }),
           yours(w.yoursWord),
         ],
         [
@@ -78,12 +88,19 @@ export function howToNames(s: Setting): HowTo | null {
       );
     return out(
       n,
-      [say(w.countOut, stars), say(w.last(name(n), f(n)), stars), yours(w.yoursCount)],
       [
-        say(w.letter(f(n), name(n), name(n)[0]), word(n)),
-        say(w.ending(name(n), name(n).at(-1)!), word(n)),
-        yours(w.yoursLetter),
+        starRows(w.countOut, n),
+        starRows(w.last(name(n), f(n)), n, { on: "count" }),
+        yours(w.yoursCount),
       ],
+      // The word for 1 does not start with the sound you hear, so the letters do not help there.
+      own.n === 1
+        ? []
+        : [
+            wordAt(w.letter(f(n), name(n), name(n)[0]), n, name(n)[0], false),
+            wordAt(w.ending(name(n), name(n).at(-1)!), n, name(n).at(-1)!),
+            yours(w.yoursLetter),
+          ],
     );
   }
 
@@ -95,15 +112,15 @@ export function howToNames(s: Setting): HowTo | null {
     const byParts = toWords
       ? [
           say(w.see(f(n), parts(n)), sticks(n)),
-          say(w.teenSay(name(o), name(n)), word(n)),
-          say(w.teenEnd, word(n)),
+          say((changes(o, n) ? w.teenChanges : w.teenSay)(name(o), name(n)), word(n)),
+          wordAt(w.teenEnd, n, w.teen),
           yours(special ? w.yoursSpecial : w.yoursTeenSay),
         ]
       : [
           say(w.teenFrom(name(n), name(o)), word(n)),
           say(w.teenMake(o), sticks(n)),
           say(w.teenWrite(f(n)), chart([n])),
-          say(w.teenEnd, word(n)),
+          wordAt(w.teenEnd, n, w.teen),
           yours(special ? w.yoursSpecial : w.yoursTeen),
         ];
     const byCounting = [
@@ -160,7 +177,10 @@ export function howToNames(s: Setting): HowTo | null {
         n,
         [
           say(w.see(f(n), parts(n)), sticks(n)),
-          say(round ? w.sayTens(k, t) : w.say(k, t, r, o), sticks(n)),
+          point(say(round ? w.sayTens(k, t) : w.say(k, t, r, o), sticks(n)), {
+            on: "called",
+            names: round ? [t] : [t, o],
+          }),
           ...(round ? [] : [say(w.join(name(n)), word(n))]),
           say(w.readBack(k), chart([n], 1)),
           yours(w.yoursSay),
@@ -189,7 +209,12 @@ export function howToNames(s: Setting): HowTo | null {
   };
   const n =
     pickN(
-      (x) => shape(x) === shape(own.n) && x % 100 !== own.n % 100 && x % 10 !== 1 && x % 100 < 60,
+      (x) =>
+        shape(x) === shape(own.n) &&
+        digitsOf(x).h !== digitsOf(own.n).h &&
+        x % 100 !== own.n % 100 &&
+        x % 10 !== 1 &&
+        x % 100 < 60,
       100,
       499,
     ) ?? pickN((x) => shape(x) === shape(own.n), 100, 999);
@@ -209,7 +234,10 @@ export function howToNames(s: Setting): HowTo | null {
       ],
       [
         say(w.sticks(parts(n)), bundles(n)),
-        say(w.bigBundles(hundreds), bundles(h * 100)),
+        point(say(w.bigBundles(hundreds), bundles(h * 100)), {
+          on: "called",
+          names: [hundreds],
+        }),
         say(rest ? w.smallRest(name(rest)) : w.noSmall, bundles(rest || n)),
         say(w.all(name(n)), word(n)),
         yours(w.yoursPicture),
@@ -228,8 +256,8 @@ export function howToNames(s: Setting): HowTo | null {
   return out(
     n,
     [
-      say(w.hundred(hundreds, f(h * 100)), word(n)),
-      say(rest ? w.rest(name(rest), f(rest)) : w.noRest, word(n)),
+      wordAt(w.hundred(hundreds, f(h * 100)), n, hundreds, false),
+      rest ? wordAt(w.rest(name(rest), f(rest)), n, name(rest)) : say(w.noRest, word(n)),
       ...(rest
         ? [
             say(

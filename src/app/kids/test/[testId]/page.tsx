@@ -18,7 +18,7 @@ import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { ModeTag, SketchActivityTop, SketchFinish } from "@/components/sketch/Teaching";
 import sk from "@/components/sketch/sketch.module.css";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { learnerOptions, topicTitles } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
 import { topicsAfterTest } from "@/exams/after-test";
@@ -318,7 +318,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         repeatedInTests(db, learner.id, [r.id]).then((x) => x.get(r.id)!.size),
       ])
     : [new Map<string, string>(), 0];
-  const names = (ids: string[]) => ids.flatMap((id) => displayTitle(titles.get(id) ?? "") || []);
+  const names = (ids: string[]) =>
+    ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
   const notAsked = names(r.missingTopicIds);
   const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
@@ -384,7 +385,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
       <Review r={r} m={m} />
       {nextOn && (
         <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">
-          {w.notYet(displayTitle(titles.get(nextOn) ?? ""))}
+          {w.notYet(childTopicName(learner)(titles.get(nextOn) ?? ""))}
         </p>
       )}
       {next && (

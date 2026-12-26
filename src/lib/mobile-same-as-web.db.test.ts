@@ -495,9 +495,13 @@ describe("the Homework Helper on the phone", () => {
       const web = words(html);
       expect(web).toContain(data.words.ask);
       expect(web).toContain(data.words.read);
-      const group = html.split('role="group"')[1].split("</div>")[0];
-      const keys = [...group.matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((x) => x[1]);
-      expect(data.signs.map((s: string) => s.trim())).toEqual(keys);
+      // The website puts the seldom-used signs in a second group ("More signs"): together the same.
+      const groups = html.split('role="group"').slice(1);
+      const keys = groups.flatMap((g) =>
+        [...g.split("</div>")[0].matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((x) => x[1]),
+      );
+      expect(keys).toHaveLength(data.signs.length);
+      expect(new Set(keys)).toEqual(new Set(data.signs.map((s: string) => s.trim())));
     }
   }, 120_000);
 

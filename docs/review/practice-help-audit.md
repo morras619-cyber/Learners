@@ -8,8 +8,9 @@ judged it. Counts come from `scripts/review/practice-help-inventory.ts`; run it 
 maths questions have help that says what to find but not how. Of the hand-written hints, about 1 in 5
 gives a way to work; most only point somewhere.
 
-Drafts of better help are ready to look at (section 6): 21 of the 37 weak maths kinds, and five Natural
-Sciences and Technology hints. **Nothing else has been changed**, and every draft still waits for a teacher.
+Drafts of better help are ready to look at (section 6): 21 of the 37 weak maths kinds, times tables, a line
+that says why for every maths kind, and five Natural Sciences and Technology hints. **Nothing else has been
+changed**, and every draft still waits for a teacher.
 
 ## 1. Where a child meets help
 
@@ -134,26 +135,28 @@ is a rough count by length.
 
 Each has one proposed outcome. IDs are for tracking under #67 and #51.
 
-| ID    | Finding                                                                                                                                                                                                                               | Outcome                                                                                                                    |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| PH-01 | 37 of the 99 maths kinds say only what to find or give the answer. They cover 600 of 1 054 links.                                                                                                                                     | **Fix**: 21 kinds drafted, 536 links (section 6); 16 kinds and 64 links left                                               |
-| PH-02 | Adding and subtracting big numbers: the help for 276 403 − 146 332 says "Start at 276 403 and count back 146 332". No child can do that.                                                                                              | **Fix**: drafted. Columns from Grade 5; the example opens or swaps in the same way as the child's sum                      |
-| PH-03 | After the second mistake the child sees the steps for their own question. For most kinds those are still the old, weak steps.                                                                                                         | **Test**: drafted for putting numbers in order only, on the website. **Open question**: do the same for the other kinds?   |
-| PH-04 | In all other subjects, the help after a first mistake is the hint the child may already have read. There is no second way.                                                                                                            | **Open question**: needs a small new field and a place on the screen                                                       |
-| PH-05 | One sentence, "Read the sentence. Which word makes sense?", is the hint of 930 English questions; "Lees die sin. Watter woord pas?" of 664 Afrikaans ones. It is the task itself.                                                     | **Fix** later: a real way to test a word in a sentence, per kind of word                                                   |
-| PH-06 | The same kind of hint sometimes sits on the wrong question: ENGHL-G2-T3-02-11-Q6 ("Kabelo and Tumi \_\_\_ a dog") gets a spelling hint, but the child must choose have or has.                                                        | **Fix** later: a content reviewer reads the shared hints of each objective                                                 |
-| PH-07 | About 100 hints contain the answer. The rules miss some: NST-G6-T1-01-01-Q4, "It is a kind of sugar", where only one choice has "sugar" in it.                                                                                        | **Fix**: draft hints in `docs/drafts/practice-hints-nst-draft.md`; then the others                                         |
-| PH-08 | In Grades 4 to 7, most hints of the content subjects point only. A hint such as "Four purposes." or "It is pure." does not help a child who is stuck.                                                                                 | **Teacher review**: a teacher reads a sample per subject before rewriting                                                  |
-| PH-09 | Small language slips in the maths steps: "1 weeks = 7 days", "A equilateral triangle", "colour 1 parts", "1 year(s)".                                                                                                                 | **Fix** later: these words are in frozen files, so they need their own change                                              |
-| PH-10 | On a small phone the Afrikaans "Volgende" button broke into "Volgend / e" on every step.                                                                                                                                              | **Fix**: done in `src/components/kids/Tutor.tsx`                                                                           |
-| PH-11 | The phone app shows only the words of a step: no picture, and no second way (`mobile/LivePractice.js`). Words that point at a picture would point at nothing.                                                                         | **Fix**: the phone keeps the steps from before. **Open question**: draw the pictures in the phone app                      |
-| PH-12 | Every picture in the tutor was hidden from a screen reader, and each new step was put in a new live region, which is often not read out.                                                                                              | **Fix**: each picture has words now, and the live region stays. **Teacher review**: listen to it with a real screen reader |
-| PH-13 | × and ÷ stories with a number above 10 (247 ÷ 19): a small picture shows the meaning, not a method.                                                                                                                                   | **Fix**: those keep the steps from before. **Open question**: which written method, per grade?                             |
-| PH-14 | Fractions with different bottom numbers where a whole must be opened (3 1/4 − 1 2/3) have no draft.                                                                                                                                   | **Fix**: those keep the steps from before. **Open question**: write that lesson                                            |
-| PH-15 | The app says "units" and the table says U in Grades 1 to 3; the drafts now say "ones" and O. The child's own question still says U.                                                                                                   | **Teacher review**: which word do the schools use, in both languages?                                                      |
-| PH-16 | A separate maths review of the drafts (AI) found six serious and thirteen medium points: examples that missed the child's difficulty, counting back over 403 − 398, number lines without pieces, a "?" over a number the child knows. | **Fix** and **Test**: done, see "third round" in `src/practice/how-to/how-to.test.ts`                                      |
-| PH-17 | Grade 3 subtraction now starts with jumps; opening a hundred is the second way. The review found opening a hundred in the CAPS notes for Grade 4 only.                                                                                | **Teacher review**: is this the order schools use?                                                                         |
-| PH-18 | The jump pictures are not to scale: −40 and −1 are drawn equally long.                                                                                                                                                                | **Teacher review**: is an empty number line fine, or must the big jump be longer?                                          |
+| ID    | Finding                                                                                                                                                                                                                               | Outcome                                                                                                                                                                                                                           |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PH-01 | 37 of the 99 maths kinds say only what to find or give the answer. They cover 600 of 1 054 links.                                                                                                                                     | **Fix**: 21 kinds drafted, 536 links (section 6); 16 kinds and 64 links left                                                                                                                                                      |
+| PH-02 | Adding and subtracting big numbers: the help for 276 403 − 146 332 says "Start at 276 403 and count back 146 332". No child can do that.                                                                                              | **Fix**: drafted. Columns from Grade 5; the example opens or swaps in the same way as the child's sum                                                                                                                             |
+| PH-03 | After the second mistake the child sees the steps for their own question. For most kinds those are still the old, weak steps.                                                                                                         | **Test**: drafted for putting numbers in order only, on the website. **Open question**: do the same for the other kinds?                                                                                                          |
+| PH-04 | In all other subjects, the help after a first mistake is the hint the child may already have read. There is no second way.                                                                                                            | **Open question**: needs a small new field and a place on the screen                                                                                                                                                              |
+| PH-05 | One sentence, "Read the sentence. Which word makes sense?", is the hint of 930 English questions; "Lees die sin. Watter woord pas?" of 664 Afrikaans ones. It is the task itself.                                                     | **Fix** later: a real way to test a word in a sentence, per kind of word                                                                                                                                                          |
+| PH-06 | The same kind of hint sometimes sits on the wrong question: ENGHL-G2-T3-02-11-Q6 ("Kabelo and Tumi \_\_\_ a dog") gets a spelling hint, but the child must choose have or has.                                                        | **Fix** later: a content reviewer reads the shared hints of each objective                                                                                                                                                        |
+| PH-07 | About 100 hints contain the answer. The rules miss some: NST-G6-T1-01-01-Q4, "It is a kind of sugar", where only one choice has "sugar" in it.                                                                                        | **Fix**: draft hints in `docs/drafts/practice-hints-nst-draft.md`; then the others                                                                                                                                                |
+| PH-08 | In Grades 4 to 7, most hints of the content subjects point only. A hint such as "Four purposes." or "It is pure." does not help a child who is stuck.                                                                                 | **Teacher review**: a teacher reads a sample per subject before rewriting                                                                                                                                                         |
+| PH-09 | Small language slips in the maths steps: "1 weeks = 7 days", "A equilateral triangle", "colour 1 parts", "1 year(s)".                                                                                                                 | **Fix** later: these words are in frozen files, so they need their own change                                                                                                                                                     |
+| PH-10 | On a small phone the Afrikaans "Volgende" button broke into "Volgend / e" on every step.                                                                                                                                              | **Fix**: done in `src/components/kids/Tutor.tsx`                                                                                                                                                                                  |
+| PH-11 | The phone app shows only the words of a step: no picture, and no second way (`mobile/LivePractice.js`). Words that point at a picture would point at nothing.                                                                         | **Fix**: the phone app plays the same hands-on lessons and word lessons as the website (`mobile/HandsOnLesson.js`, `mobile/WordLesson.js`, `mobile/sceneParts/`). **Open question**: try it on a real iPhone, also with VoiceOver |
+| PH-12 | Every picture in the tutor was hidden from a screen reader, and each new step was put in a new live region, which is often not read out.                                                                                              | **Fix**: each picture has words now, and the live region stays. **Teacher review**: listen to it with a real screen reader                                                                                                        |
+| PH-13 | × and ÷ stories with a number above 10 (247 ÷ 19): a small picture shows the meaning, not a method.                                                                                                                                   | **Fix**: those keep the steps from before. **Open question**: which written method, per grade?                                                                                                                                    |
+| PH-14 | Fractions with different bottom numbers where a whole must be opened (3 1/4 − 1 2/3) have no draft.                                                                                                                                   | **Fix**: those keep the steps from before. **Open question**: write that lesson                                                                                                                                                   |
+| PH-15 | The app says "units" and the table says U in Grades 1 to 3; the drafts now say "ones" and O. The child's own question still says U.                                                                                                   | **Teacher review**: which word do the schools use, in both languages?                                                                                                                                                             |
+| PH-16 | A separate maths review of the drafts (AI) found six serious and thirteen medium points: examples that missed the child's difficulty, counting back over 403 − 398, number lines without pieces, a "?" over a number the child knows. | **Fix** and **Test**: done, see "third round" in `src/practice/how-to/how-to.test.ts`                                                                                                                                             |
+| PH-17 | Grade 3 subtraction now starts with jumps; opening a hundred is the second way. The review found opening a hundred in the CAPS notes for Grade 4 only.                                                                                | **Teacher review**: is this the order schools use?                                                                                                                                                                                |
+| PH-18 | The jump pictures are not to scale: −40 and −1 are drawn equally long.                                                                                                                                                                | **Teacher review**: is an empty number line fine, or must the big jump be longer?                                                                                                                                                 |
+| PH-19 | In the child's own question the long hand covered a number on the clock. In the lesson it no longer does.                                                                                                                             | **Fixed** in the lesson; the question screen itself is for the visual designer                                                                                                                                                    |
+| PH-20 | Patterns with jumps that grow, and pictographs where one picture is 1: are they right for these grades?                                                                                                                               | **Teacher review**                                                                                                                                                                                                                |
 
 ### The ten to fix first
 
@@ -180,7 +183,7 @@ Fractions (`add-subtract-fractions`, draft 4) has only 5 links but is the hardes
 
 ## 6. The drafts
 
-The maths drafts (1 to 5 and 7 to 16) work on the website, but not in the phone app (PH-11), and **only where draft content may be shown** (the setting
+The maths drafts (1 to 5 and 7 to 16) work on the website and in the phone app (PH-11), and **only where draft content may be shown** (the setting
 `ALLOW_DRAFT_CONTENT`; it is off for real use). With it off, the help is exactly as before.
 
 | Draft | Kind                                       | First way                                                                                                                                                                                       | Second way ("Show me another way")                        | Band               |
@@ -198,18 +201,54 @@ The second set (26 December 2026), after the founder's directive to keep improvi
 pages of the PDF files (the printed number is 4 or 5 lower): FP = Foundation Phase, IP = Intermediate
 Phase, SP = Senior Phase Mathematics.
 
-| Draft | Kinds                                                                   | First way                                                                | Second way                                                 | CAPS                          |
-| ----- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------------------------- |
-| 7     | Compare two numbers (`compare-symbol`)                                  | Match one to one; count; bigger: digits place by place                   | Count; sticks; a number line                               | FP 62, 79, 105                |
-| 8     | Missing number (`missing-number`)                                       | A bar: the whole, the part we know, the part we look for                 | Jumps from the part we know; × and ÷: groups or doubling   | FP 47, 63-65; IP 25, 44       |
-| 9     | Break up a number (`expand-number`)                                     | Tens and ones with sticks; bigger: a place value table                   | Take the known part away; number cards                     | FP 21, 62, 79; IP 19          |
-| 10    | Number names (`number-names`)                                           | Hear the parts of the name (six-ty two), then write them                 | Count in tens, then ones                                   | FP 45, 62, 79                 |
-| 11    | Read the clock; how long (`read-clock`, `time-passed`, `time-interval`) | Short hand, then long hand in fives; full rounds; through the full hours | Quarters on a bar; 15, 30 and 45 as places; a time line    | FP 34, 74; IP 32, 60          |
-| 12    | Measuring stories (`measure-story`)                                     | Bars: what is put on, taken away, or repeated                            | Walk along the scale of the jug, tape or balance           | FP 36-37, 75-76; IP 30-32     |
-| 13    | Money (`money`)                                                         | Put the prices together, then count up to the money paid                 | Pay for one thing at a time                                | FP 48, 63                     |
-| 14    | Patterns (`number-pattern`, `puzzle.number-chain`, `table-rule`)        | How do two neighbours change? Test it on every pair                      | Numbers under each other, the middle, or a rule and a jump | FP 29, 52-53, 68-69; IP 23-24 |
-| 15    | Graphs (`read-bar-graph`, `read-double-bar-graph`, `read-pictograph`)   | From the top of the bar across; count pictures in the size of the key    | Climb line by line; match one to one; how many lines       | FP 40, 60; IP 35-36, 62       |
-| 16    | Percentages (`percent-of`)                                              | Build it from easy ones: half, 10%, 1%                                   | So many equal parts of a bar; the new price in parts       | IP 21; SP 22, 53-54           |
+| Draft | Kinds                                                                   | First way                                                                | Second way                                                         | CAPS                                        |
+| ----- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------- |
+| 7     | Compare two numbers (`compare-symbol`)                                  | Match one to one; count; bigger: digits place by place                   | Count; sticks; a number line                                       | FP 62, 79, 105                              |
+| 8     | Missing number (`missing-number`)                                       | A bar: the whole, the part we know, the part we look for                 | Jumps from the part we know; × and ÷: groups or doubling           | FP 47, 63-65; IP 25, 44                     |
+| 9     | Break up a number (`expand-number`)                                     | Tens and ones with sticks; bigger: a place value table                   | Take the known part away; number cards                             | FP 21, 62, 79; IP 19                        |
+| 10    | Number names (`number-names`)                                           | Hear the parts of the name (six-ty two), then write them                 | Count in tens, then ones                                           | FP 45, 62, 79                               |
+| 11    | Read the clock; how long (`read-clock`, `time-passed`, `time-interval`) | Short hand, then long hand in fives; full rounds; through the full hours | Quarters on a bar; 15, 30 and 45 as places; a time line            | FP 34, 74; IP 32, 60                        |
+| 12    | Measuring stories (`measure-story`)                                     | Bars: what is put on, taken away, or repeated                            | Walk along the scale of the jug, tape or balance                   | FP 36-37, 75-76; IP 30-32                   |
+| 13    | Money (`money`)                                                         | Put the prices together, then count up to the money paid                 | Pay for one thing at a time                                        | FP 48, 63                                   |
+| 14    | Patterns (`number-pattern`, `puzzle.number-chain`, `table-rule`)        | How do two neighbours change? Test it on every pair                      | Numbers under each other, the middle, or a rule and a jump         | FP 29, 52-53, 68-69; IP 23-24               |
+| 15    | Graphs (`read-bar-graph`, `read-double-bar-graph`, `read-pictograph`)   | From the top of the bar across; count pictures in the size of the key    | Climb line by line; match one to one; how many lines               | FP 40, 60; IP 35-36, 62                     |
+| 16    | Percentages (`percent-of`)                                              | Build it from easy ones: half, 10%, 1%                                   | So many equal parts of a bar; the new price in parts               | IP 21; SP 22, 53-54                         |
+| 17    | Times tables, × and ÷ (`times-table`, 29 links)                         | Fill equal groups, then one count for each group; ÷: make the groups     | The dots as rows, turned a quarter turn: 4 × 2 = 2 × 4; ÷ undoes × | ATP Gr 2 p. 2, 8; Gr 3 p. 2, 7; Gr 4-5 p. 1 |
+
+After a separate maths review and a language review (both AI, 26 December 2026) this changed:
+
+- At "Your question" the child sees the picture of their own question (clock, graph, table), in every draft.
+  It is as big as the free space on a 390 x 664 phone allows; letters stay 12 px or more.
+- In the second set no two steps next to each other show the same picture: each step points at what it says
+  (a ring, one bright bar, a dotted line to the side, a number under each picture). A test keeps it so. The
+  first five kinds still have such pairs (open question for their author).
+- Times tables got a lesson after an independent walk through the app: before, it only said "Count in 2s".
+
+### The line under the answer: why it is right
+
+The stored line often gave no reason ("6 − 3: Count in order: 6 − 3 = 3"), or was untrue for some numbers
+("Work without the comma" where there is no comma). Stored questions stay as they are. Where drafts are
+allowed, `src/practice/why` now writes the explanation from the question's own numbers, and the example for
+a number law is about the same law as the child's question. Counted over 42 160 random questions, all 99
+kinds, both languages (`scripts/review/why-survey.ts 20`):
+
+| Fault                                | Before | After |
+| ------------------------------------ | ------ | ----- |
+| Any of these                         | 16 902 | 0     |
+| Only repeats the question and answer | 15 532 | 0     |
+| "The answer is", without the sum     | 160    | 0     |
+| Does not get to the answer           | 460    | 0     |
+| Not true for these numbers           | 248    | 0     |
+| "1 weeks", "place(s)"                | 706    | 0     |
+
+A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
+(teacher-review). The phone app, test results and parent pages still show the stored lines, and
+questions such as "How many months are in 1 year(s)?" are stored text (open questions).
+
+- On the clock one hand is bright and the other pale. The child taps the numbers while counting in fives.
+- A time on the hour and the word for 1 have one way only: no honest second way was found.
+- In bar graphs the example has the same steps on the side as the child's graph, except when the child's
+  answer is exactly one step (then "every line is 100" would give it away).
 
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.
@@ -221,17 +260,16 @@ how to start, never the answer. Code works out every number.
 | 3     | Always take the small digit from the big one (52 − 38 = 26) | A finished sum with that mistake: is it right? Say why                    |
 | 4     | Add the tops and add the bottoms                            | Is 1/2 + 1/4 more or less than 1? How do you know without working it out? |
 | 5     | A word such as "more" always means add                      | Make up a story for 15 − 7                                                |
-
-| 7 | The number with the bigger digit is bigger (9 > 12) | Make the biggest and the smallest number with the cards 3, 0 and 7 |
-| 8 | See + and add the two numbers you see | Write a story for 8 + □ = 13. What does the box stand for? |
-| 9 | The 4 in 42 is worth 4 | "I have 3 ones and 5 tens. What is my number?" |
-| 10 | Write what you hear: sixty-two is 602 | Which is wrong: fifty 50, fifteen 51, five 5? Say why |
-| 11 | The short hand is close to 11, so it is 11:35 | Draw the two hands for a time before a story starts |
-| 12 | Always add the two numbers | Two stories, one sum: which story fits 12 − 5? |
-| 13 | The change is the price | "I paid R20 and got R6 back. What could I have bought?" |
-| 14 | Look only at the first two numbers | A row with one wrong number: which one spoils the pattern? |
-| 15 | One picture is always one child | Draw the row for 15 when one picture is 5 |
-| 16 | 20% means take away 20 | Is 50% of 40 more or less than 25% of 100? Say how you know |
+| 7     | The number with the bigger digit is bigger (9 > 12)         | Make the biggest and the smallest number with the cards 3, 0 and 7        |
+| 8     | See + and add the two numbers you see                       | Write a story for 8 + □ = 13. What does the box stand for?                |
+| 9     | The 4 in 42 is worth 4                                      | "I have 3 ones and 5 tens. What is my number?"                            |
+| 10    | Write what you hear: sixty-two is 602                       | Which is wrong: fifty 50, fifteen 51, five 5? Say why                     |
+| 11    | The short hand is close to 11, so it is 11:35               | Draw the two hands for a time before a story starts                       |
+| 12    | Always add the two numbers                                  | Two stories, one sum: which story fits 12 − 5?                            |
+| 13    | The change is the price                                     | "I paid R20 and got R6 back. What could I have bought?"                   |
+| 14    | Look only at the first two numbers                          | A row with one wrong number: which one spoils the pattern?                |
+| 15    | One picture is always one child                             | Draw the row for 15 when one picture is 5                                 |
+| 16    | 20% means take away 20                                      | Is 50% of 40 more or less than 25% of 100? Say how you know               |
 
 These checks are a design. They are not built. A right answer straight after the help is still not proof of
 understanding.

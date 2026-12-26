@@ -14,6 +14,7 @@ import { placesOf } from "../place-names";
 import type { GeneratedQuestion } from "../template-kit";
 import { valueOf } from "../maths/kit";
 import type { Step } from "../tutor";
+import { pictureOf, type DoStep } from "./act";
 import { HOW_TO_KINDS, howToLesson, SAYS_BOTH_WAYS } from "./index";
 import { cap, f, numbersIn, type HowTo } from "./kit";
 import { passesTen, shapeOf } from "./add-subtract";
@@ -40,6 +41,7 @@ function lessonFor(own: GeneratedQuestion, row: Row, lang: "en" | "af", seed: nu
       choices: own.type === "multiple_choice" ? own.choices : undefined,
       answer: String(own.answer),
       says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
+      visual: own.visual,
     },
     params: row.params,
     grade: row.grade,
@@ -164,6 +166,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
         if (own.type === "multiple_choice" && kind === "order-numbers")
           expect(both(lesson).map(said).join("\n")).not.toContain(answer);
         for (const steps of both(lesson)) {
+          if (steps.length === 0) continue; // no honest second way (how-to-2.test.ts says where)
           expect(steps.length).toBeGreaterThanOrEqual(3);
           expect(steps.length).toBeLessThanOrEqual(10);
           for (const s of steps)
@@ -175,8 +178,10 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
             ).toBeLessThanOrEqual(30);
         }
         // A different picture or method, not the same steps in other words.
+        if (lesson.another.length === 0) continue;
         expect(said(lesson.another)).not.toBe(said(lesson.steps));
-        const pictures = (steps: Step[]) => new Set(steps.map((s) => JSON.stringify(s.scene)));
+        const pictures = (steps: DoStep[]) =>
+          new Set(steps.map((s) => JSON.stringify(pictureOf(s))));
         const [a, b] = both(lesson).map(pictures);
         expect([...b].filter((x) => !a.has(x)).length).toBeGreaterThan(0);
       }
@@ -365,7 +370,7 @@ describe("second round of corrections (26 December 2026)", () => {
             steps
               .slice(0, -1)
               .filter((s) => !JSON.stringify(s.scene).includes(JSON.stringify(own.prompt)))
-              .flatMap((s) => printedIn(s.scene)),
+              .flatMap((s) => printedIn(pictureOf(s))),
           );
           for (const t of [lesson.prompt, lesson.answer, ...printed].map(plain)) {
             checked++;

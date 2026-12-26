@@ -130,7 +130,9 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
   const pictures = tap.options.some((o) => o.emoji);
   // Calm: sentences start at the left, as in a book; short words stay in the middle.
   const sentences = look && !pictures && tap.options.some((o) => o.text.length > 28);
-  const cols = twoShort ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
+  // Grades 1 to 3: two pictures in a row, big enough to tap and to see.
+  const two = twoShort || (pictures && look?.grades === "young");
+  const cols = two ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
   return (
     <div className={`grid w-full gap-3 ${cols}`} data-testid="choices">
       {tap.options.map((o) => {
@@ -154,7 +156,9 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
 }
 
 function ChooseAll({ tap, pending, onSend, t }: Props) {
-  const words = useQuestionLook() ? LONG_WORDS : "";
+  const look = useQuestionLook();
+  const words = look ? LONG_WORDS : "";
+  const two = look?.grades === "young" && tap.options.some((o) => o.emoji);
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (k: string) =>
     setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
@@ -167,7 +171,10 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
       }}
     >
       <p className={NOTE}>{t.tapAll}</p>
-      <div className="grid w-full grid-cols-1 gap-3" data-testid="choices">
+      <div
+        className={`grid w-full gap-3 ${two ? "grid-cols-2" : "grid-cols-1"}`}
+        data-testid="choices"
+      >
         {tap.options.map((o) => {
           const on = picked.includes(o.key);
           return (
@@ -176,7 +183,7 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => toggle(o.key)}
-              className={`${TAP} flex items-center gap-3 px-4 text-left text-xl ${words} ${
+              className={`${TAP} flex items-center gap-3 ${two ? "px-2 text-lg" : "px-4 text-left text-xl"} ${words} ${
                 on ? TAP_CHOSEN : TAP_IDLE
               }`}
             >

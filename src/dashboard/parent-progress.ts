@@ -30,13 +30,14 @@ import { answerUsesOf } from "@/learning/answer-uses-of";
 import { ACTIVITY_KINDS, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
 import { plan } from "@/learning/planner/plan";
-import type { Purpose, Situation } from "@/learning/planner/types";
+import type { ChosenBy, Purpose, Situation } from "@/learning/planner/types";
 import { teachingRecord, type TeachingRecord } from "@/learning/teaching-record";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
 import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
+import { activityOf, checkupsDone, type Activity, type CheckupsDone } from "./parent-activity";
 import { tellApart } from "./tell-apart";
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
@@ -129,7 +130,15 @@ export type TestResult = {
 
 /** What the one planner would offer next, with the name of what it is about. */
 export type Next =
-  | { kind: "offer"; purpose: Purpose; title: string; testDay?: string; allAlone?: true }
+  | {
+      kind: "offer";
+      purpose: Purpose;
+      title: string;
+      testDay?: string;
+      allAlone?: true;
+      /** Another skill or topic still needs more teaching, and which rule put this one first. */
+      before?: { title: string; chosenBy: ChosenBy | null };
+    }
   | { kind: "none"; situation: Situation }
   | { kind: "off" }
   | { kind: "unavailable" };
@@ -351,6 +360,10 @@ export type ParentProgress = {
   tests: TestResult[];
   next: Next;
   youCan: YouCan;
+  /** What was done, in counts; null when no question was answered yet. */
+  activity: Activity | null;
+  /** Finished check-ups, one entry for each topic, the latest first. */
+  checkups: CheckupsDone[];
   /** Every other real request, after the one in `youCan`: none may be hidden behind the first. */
   alsoAsked: YouCan[];
 };
@@ -372,7 +385,7 @@ export async function parentProgress(
   const now = o.now ?? new Date();
   const af = o.language === "af";
   const drafts = { allowDraftContent: o.allowDraftContent };
-  const [progress, learning, toCheck, planned, tested] = await Promise.all([
+  const [progress, learning, toCheck, planned, tested, activity, checkups] = await Promise.all([
     learningProgress(db, child, drafts),
     learningPageData(db, parentId, childId, {
       language: o.language,
@@ -384,6 +397,8 @@ export async function parentProgress(
     answersToCheck(db, parentId, childId),
     whatNext(db, parentId, childId, { ...drafts, now }),
     practiceTestsForParent(db, parentId, childId, o.language),
+    activityOf(db, child.id, { language: o.language, now }),
+    checkupsDone(db, child.id),
   ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
   const inBrain = new Set(
@@ -414,6 +429,7 @@ export async function parentProgress(
     ...new Set([
       ...progress.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
       ...(nextTopic ? [nextTopic] : []),
+      ...checkups.map((c) => c.topicId),
     ]),
   ];
   const [topics, subjectNames, nextSkill] = await Promise.all([
@@ -509,6 +525,16 @@ export async function parentProgress(
     .filter((x) => x.topicId === nextTopic);
   const nextAllAlone =
     inNextTopic.length > 0 && inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
+
+  // "Needs more teaching" beside another next step asks why (walk review, M5).
+  const needing = progress.subjects.flatMap((s) => s.items).filter((x) => x.needsTeaching);
+  const isNext = (x: (typeof needing)[number]) =>
+    planned.kind === "offer" &&
+    (planned.skillId && x.id !== x.topicId
+      ? x.id === planned.skillId
+      : x.topicId === planned.topicId);
+  const other = planned.kind === "offer" && !needing.some(isNext) ? needing[0] : undefined;
+  const before = other && subjects.flatMap((s) => s.items).find((x) => x.id === other.id);
 
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
@@ -658,8 +684,11 @@ export async function parentProgress(
             title: nextSkill ? skillName(nextSkill) : topicName(planned.topicId),
             ...(planned.testDay && { testDay: planned.testDay }),
             ...(nextAllAlone && { allAlone: true as const }),
+            ...(before && { before: { title: before.title, chosenBy: planned.chosenBy } }),
           }
         : planned,
+    activity,
+    checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),
     // An old request is not repeated once the child can do that skill alone.
     youCan: youCan(notAlone, toCheck, subjects),
     alsoAsked: requests(notAlone, toCheck).slice(1),
@@ -667,7 +696,14 @@ export async function parentProgress(
 }
 
 type Planned =
-  | { kind: "offer"; purpose: Purpose; topicId: string; skillId?: string; testDay?: string }
+  | {
+      kind: "offer";
+      purpose: Purpose;
+      topicId: string;
+      skillId?: string;
+      testDay?: string;
+      chosenBy: ChosenBy | null;
+    }
   | Exclude<Next, { kind: "offer" }>;
 
 /** The one planner's answer for the home screen, exactly what the child would be invited to. */
@@ -683,7 +719,7 @@ async function whatNext(
     if (!(await missionsOn(db, childId))) return { kind: "off" };
     if (!p.primary) return { kind: "none", situation: p.situation };
     const { purpose, topicId, skillId, testDay } = p.primary;
-    return { kind: "offer", purpose, topicId, skillId, testDay };
+    return { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy };
   } catch (error) {
     logServerError(error, { event: "parent_progress_next" });
     return { kind: "unavailable" };
