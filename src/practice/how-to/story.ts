@@ -95,7 +95,10 @@ export function howToStory(s: Setting): HowTo | null {
     );
     const [ownFirst, ownSecond] = numbersIn(s.own.prompt);
     const ownStops = add ? viaTen(ownFirst, ownFirst + ownSecond) : viaTen(ownSecond, ownFirst);
-    const yoursLine = say(ownStops.length > 2 ? h.yoursTen : h.yoursFar);
+    // R203 + R6 885 is the same story as R8 + R6, but nobody jumps that far on a line.
+    const big =
+      Math.max(ownFirst, ownSecond) > 20 && (s.grade > 3 ? h.yoursBigWhy : h.yoursBig)(op === "+");
+    const yoursLine = say(big || (ownStops.length > 2 ? h.yoursTen : h.yoursFar));
     if (add) {
       const sum = `${f(part)} + ${f(other)} = ${f(whole)}`;
       const picture: Scene = { kind: "bar", d: whole, a: part, b: other };
@@ -109,7 +112,7 @@ export function howToStory(s: Setting): HowTo | null {
           say(h.addPicture(f(part), f(other)), picture),
           say(h.addWhy(sum), picture),
           say(h.addCheck(f(whole), f(part)), line(sum)),
-          say(h.yoursBar),
+          say(big || h.yoursBar),
         ],
         another: [
           say(h.onFrom(f(part), f(other)), jumps(stops, 0)),
@@ -131,7 +134,7 @@ export function howToStory(s: Setting): HowTo | null {
         say(h.subPicture(f(whole), f(part)), picture),
         bothKnown(say(h.subWhy(sum), picture)),
         say(h.subCheck(`${f(other)} + ${f(part)} = ${f(whole)}`), line(sum)),
-        say(h.yoursBar),
+        say(big || h.yoursBar),
       ],
       another: [
         // The child knows where it ends; the jump is what we look for. So no "?" at the end.
@@ -222,10 +225,7 @@ export function howToStory(s: Setting): HowTo | null {
               sharers,
               left === 1,
             )
-          : [
-              h.shareWhy(f(r), sharers),
-              ...(signs ? [h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`)] : []),
-            ].join(" "),
+          : h.shareWhy(f(r), sharers, signs ? `${f(n)} ÷ ${f(k)} = ${f(r)}` : ""),
         n,
       ),
       say(h.shareCheck(back), line(back)),

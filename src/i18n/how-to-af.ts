@@ -216,7 +216,7 @@ export const howToAf: HowToMessages = {
     different: (x, y, add) =>
       `${x} en ${y} is nie ewe groot nie. Ons kan nog nie ${add ? "bymekaartel" : "aftrek"} nie.`,
     cut: (piece, k, names) => `Sny elke ${piece} in ${k} gelyke stukke: ${names}.`,
-    sameAmount: (x, y) => `Dus is ${x} net so veel soos ${y}, net kleiner gesny.`,
+    sameAmount: (x, y) => `Dus is ${x} net soveel soos ${y}, net kleiner gesny.`,
     addPieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} en ${y} maak ${t}.`,
     takePieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} min ${y} is ${t}.`,
     yoursCut: "Probeer nou self. Is die stukke ewe groot? Indien nie, sny tot hulle ewe groot is.",
@@ -300,13 +300,17 @@ export const howToAf: HowToMessages = {
     timesPicture: (b) => `Teken 'n ry vir elke groep. Sit ${b} in elke ry.`,
     timesWhy: (b, s) => `Elke ry is dieselfde. Tel ${b} by vir elke ry: ${s}.`,
     timesSign: (s) => `Die kort manier om dit te skryf, is ${s}.`,
+    yoursBig: (add) =>
+      `Nou jou storie. ${add ? "Tel plek vir plek bymekaar" : "Trek plek vir plek af"}.`,
+    yoursBigWhy: (add) =>
+      `Nou jou storie. Die stappe is dieselfde. ${add ? "Tel plek vir plek bymekaar" : "Trek plek vir plek af"}.`,
     yoursTimes: "Nou jou storie. Hoeveel groepe? Hoeveel in elke groep?",
     shareKnow: (n, k, who) => `Ons weet twee dinge: ${n} om te deel, en ${k} ${who.many}.`,
     shareRound: (k, who) =>
       `Gee vir elke ${who.one} 1. Daardie rondte gebruik ${k}. Elke blokkie is een rondte.`,
     shareAgain: (r, n) => `Gaan weer rond totdat al ${n} op is. Dit is ${r} rondtes.`,
-    shareWhy: (r, who) =>
-      `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
+    shareWhy: (r, who, sum) =>
+      sum ? `Elke ${who.one} kry dus ${r}: ${sum}.` : `Elke ${who.one} kry dus ${r}.`,
     shareUntil: (r, left) =>
       `Gaan weer rond: ${r} rondtes. Nou bly ${left} oor. Dit is te min vir nog 'n rondte.`,
     shareLeft: (dealt, r, left, who) =>
@@ -316,9 +320,8 @@ export const howToAf: HowToMessages = {
     shareStop: (at, n, left) =>
       `Jy is by ${at}. Nog 'n sprong gaan verby ${n}. Daar bly dus ${left} oor.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
-    yoursShare: "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes kan jy maak?",
-    yoursLeft:
-      "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes? Te min vir nog een? Stop: dit is wat oorbly.",
+    yoursShare: "Nou jou storie. Gee elkeen 1, oor en oor.",
+    yoursLeft: "Nou jou storie. Deel uit in rondtes. Wat bly oor?",
     upFrom: (part, whole) => `Begin by die ${part} wat weg is. Hoe ver is dit tot by ${whole}?`,
     onFrom: (a, b) => `Begin by ${a}. Ons moet ${b} verder gaan.`,
     jumpTo: (k, to) => `Spring ${k}. Jy land op ${to}.`,

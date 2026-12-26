@@ -257,7 +257,7 @@ export const howTo4Af: HowTo4Messages = {
     equalParts: (d) => `Albei stroke het ${d} dele. Al die dele is dus ewe groot.`,
     tapColour: "Tik op elke strook om die dele in te kleur.",
     colour: (a, b) => `${a} is hier gekleur, en ${b} in die ander een.`,
-    moreParts: (big) => `Die dele is ewe groot, so meer dele is meer: ${big}.`,
+    moreParts: (big) => `Die dele is ewe groot. Dus is meer dele ook meer: ${big}.`,
     yoursSame: "Is jou dele ewe groot? Kyk na die onderste getalle. Tel dan die dele.",
     lineSame: (d) => `'n Ander manier: 'n getallelyn. Van 0 tot 1 is daar ${d} gelyke treë.`,
     tapLine: "Tik om albei op die lyn te sit.",

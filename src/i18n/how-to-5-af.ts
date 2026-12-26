@@ -26,7 +26,7 @@ export const howTo5Af: HowTo5Messages = {
     sum: (sum, total) => `${sum}. Dit is dus ${total} cm reg rondom.`,
     pairs: (first, second, total) =>
       `Sit gelyke sye saam om dit maklik te maak: ${first} en ${second}. Weer ${total}.`,
-    equal: (sum) => `Al die sye is ewe lank. Maal is dus vinniger: ${sum}.`,
+    equal: (sum) => `Al die sye is ewe lank. Vermenigvuldig is dus vinniger: ${sum}.`,
     twoFirst: (first, all) => `Tel eers twee sye bymekaar: ${first}. Dan die laaste een: ${all}.`,
     yours: "Begin by een hoek. Tel elke sy een keer by, tot jy terug is. Gelyke sye tel ook.",
     string: "'n Ander manier: 'n tou lê om die vorm. Ons trek dit reguit.",
@@ -49,20 +49,20 @@ export const howTo5Af: HowTo5Messages = {
     inRow: (short) => `Elke boonste ry het ${short}. Ons hoef dus nie elke blokkie te tel nie.`,
     tapRow: "Tik op elke ry om dit te tel.",
     total: (top, sum) => `Die boonste rye: ${top}. Dan die onderste ry: ${sum}.`,
-    yours: "Is al jou rye ewe lank? Maal dan. As een langer is, tel dit apart by.",
+    yours: "Is al jou rye ewe lank? Vermenigvuldig dan. As een langer is, tel dit apart by.",
     altPlain: (rows, cols) => `${rows} rye van ${cols} blokkies. Rye getel: {n}.`,
     altUp: (cols, rows) => `${cols} kolomme van ${rows} blokkies. Kolomme getel: {n}.`,
     askRow: "Hoeveel blokkies is daar in een ry?",
     countAgain: "Sit jou vinger op die eerste blokkie. Tel net daardie ry.",
     everyRow: (n) => `Elke ry het ${n}. Ons hoef dus nie elke blokkie te tel nie.`,
     rowsOf: (rows, n, sum) => `${rows} rye van ${n}: ${sum}.`,
-    yoursPlain: "Hoeveel blokkies is daar in een van jou rye? Hoeveel rye is daar? Maal dit.",
+    yoursPlain: "Hoeveel blokkies is daar in een van jou rye? Hoeveel rye is daar? Vermenigvuldig.",
     columns: "'n Ander manier: tel van bo na onder, een kolom op 'n slag.",
     tapColumn: "Tik op elke kolom om dit te tel.",
     columnsOf: (cols, n, sum) => `${cols} kolomme van ${n}: ${sum}.`,
     bothWays: (sum) => `Dit is dieselfde blokkies, dus is die antwoord dieselfde: ${sum}.`,
     yoursColumns:
-      "Hoeveel blokkies is daar in een van jou kolomme? Hoeveel kolomme is daar? Maal dit.",
+      "Hoeveel blokkies is daar in een van jou kolomme? Hoeveel kolomme is daar? Vermenigvuldig.",
     fill: "'n Ander manier: maak die leë hoek vol. Dan is al die rye ewe lank.",
     tapFill: "Tik om die hoek vol te maak.",
     full: (sum) => `Nou is dit 'n hele reghoek: ${sum}.`,
@@ -85,7 +85,7 @@ export const howTo5Af: HowTo5Messages = {
     times: (b, l, sum) => `${b} rye van ${l} blokkies. Ons het dus ${sum} nodig.`,
     split: (first, second, sum) => `Breek dit op: ${first} en ${second}. Saam is dit ${sum} cm².`,
     known: (sum, all) => `${sum}. So ${all} blokkies van 1 cm bedek dit. Ons skryf ${all} cm².`,
-    yours: "Hoeveel blokkies pas langs een sy? En hoeveel sulke rye is daar? Maal dit.",
+    yours: "Hoeveel blokkies pas langs een sy? En hoeveel sulke rye is daar? Vermenigvuldig.",
     cut: "'n Ander manier: sny die reghoek eers in twee maklike stukke.",
     tapCut: "Tik om te sny. Tik dan op elke stuk.",
     pieces: (l, one, two, first, second) =>
@@ -101,13 +101,14 @@ export const howTo5Af: HowTo5Messages = {
     wholeOne: "Dit is die hele reghoek: albei driehoeke. Ons het net een.",
     twice: "Dit is twee keer die reghoek. Die driehoek is kleiner as die reghoek.",
     halfOf: (sum) => `Die driehoeke is gelyk. Ons s'n is dus die helfte: ${sum} cm².`,
-    yoursHalf: "Maal eers die basis en die hoogte: dit is die reghoek. Wat is die helfte daarvan?",
+    yoursHalf:
+      "Vermenigvuldig eers die basis met die hoogte: dit is die reghoek. Wat is die helfte daarvan?",
     fold: "'n Ander manier: sny die boonste deel af, halfpad boontoe.",
     tapTurn: "Tik om te sny. Tik dan om die boonste stuk om te draai.",
     turned: (l, h) => `Niks gaan verlore nie. Nou is dit 'n reghoek van ${l} cm by ${h} cm.`,
     low: (sum) => `Dit is net half so hoog soos die driehoek: ${sum} cm².`,
     yoursTurn:
-      "Halveer eers jou hoogte. Maal dit dan met die basis. (Of halveer die basis, as dit makliker is.)",
+      "Halveer eers jou hoogte. Vermenigvuldig dit dan met die basis. (Of halveer die basis, as dit makliker is.)",
   },
 
   // ---------- Heelgetalle (Graad 7) ----------
@@ -292,14 +293,14 @@ export const howTo5Af: HowTo5Messages = {
     altTries: "Getalle wat een vir een probeer word.",
     altWork: "Die som, een lyn op 'n slag.",
     squareName: (n) =>
-      `Die klein 2 sê: gebruik ${n} twee keer in 'n maalsom. Dit maak 'n vierkant.`,
+      `Die klein 2 sê: gebruik ${n} twee keer in 'n vermenigvuldigsom. Dit maak 'n vierkant.`,
     askSmall: (n, small) => `Watter som beteken ${n}${small}?`,
     notDouble: (n, sum) => `Dit is ${n} twee keer bymekaar: net ${sum}, net twee rye.`,
     notPlus: "Die klein 2 word nie bygetel nie. Dit sê hoeveel keer ons die getal gebruik.",
     squareMeans: (sum) => `${sum}: net soveel rye as wat daar blokkies in 'n ry is.`,
     tapRows: "Tik om die rye by te sit.",
     rows: (n, sum) => `${n} rye van ${n}: ${sum}.`,
-    yoursSquare: "Hoeveel rye het joune? En hoeveel is in elke ry? Maal dit.",
+    yoursSquare: "Hoeveel rye het joune? En hoeveel is in elke ry? Vermenigvuldig.",
     knownSquare: (sum) => `'n Ander manier: begin met 'n vierkant wat jy ken: ${sum}.`,
     tapGrow: "Tik om dit een groter te maak.",
     grow: (n) => `'n Nuwe kolom van ${n}, 'n nuwe ry van ${n}, en 1 in die hoek.`,
@@ -322,7 +323,8 @@ export const howTo5Af: HowTo5Messages = {
     sideIs: (n, root) => `Tel een sy: ${n} blokkies. So ${root} is ${n}.`,
     yoursBuild:
       "Teken 'n vierkant en maak dit groter. Hoe lank is die sy as dit genoeg blokkies het?",
-    cubeName: (n) => `Die klein 3 sê: gebruik ${n} drie keer in 'n maalsom. Dit maak 'n kubus.`,
+    cubeName: (n) =>
+      `Die klein 3 sê: gebruik ${n} drie keer in 'n vermenigvuldigsom. Dit maak 'n kubus.`,
     notTriple: (n, sum) => `Dit is ${n} drie keer bymekaar: net ${sum}.`,
     onlyLayer: "Dit is net een laag. 'n Kubus is ook hoog.",
     cubeMeans: (sum) => `${sum}: lank, breed en hoog.`,
@@ -337,12 +339,12 @@ export const howTo5Af: HowTo5Messages = {
     together: (sum, cube, all) => `Saam: ${sum}. So ${cube} is ${all}.`,
     soIs: (cube, all) => `So ${cube} is ${all}.`,
     yoursTwoSteps:
-      "Maal eers twee van hulle. Maal daardie antwoord dan nog een keer. Breek dit op as dit groot is.",
+      "Vermenigvuldig eers twee van hulle. Vermenigvuldig daardie antwoord dan nog een keer. Breek dit op as dit groot is.",
     cubeRootBack: (n) =>
       `Die teken ∛ vra terug: watter getal maak ${n} as jy dit drie keer gebruik?`,
     twoOnly: "Dit is 'n vierkant: net lank en breed. Die klein 3 vra ook vir hoog.",
-    notThird: "Dit is 'n derde daarvan. 'n Kubus is 'n maalsom.",
-    cubeRootMeans: (n) => `Dieselfde getal, drie keer in 'n maalsom, moet ${n} wees.`,
+    notThird: "Dit is 'n derde daarvan. 'n Kubus is 'n vermenigvuldigsom.",
+    cubeRootMeans: (n) => `Dieselfde getal, drie keer in 'n vermenigvuldigsom, moet ${n} wees.`,
     triedCubes: (n, all) => `Ons stop by ${n}, want dit maak presies ${all}.`,
     yoursCubeRoot:
       "Begin met 'n klein getal en gebruik dit drie keer. Te min? Probeer die volgende getal.",
@@ -369,9 +371,9 @@ export const howTo5Af: HowTo5Messages = {
       `${xs.join(" en ")} is nie ${xs.length > 1 ? "priemgetalle" : "'n priemgetal"} nie. Ons verdeel dus verder.`,
     isDone: (a, b) => `${a} en ${b} is albei priemgetalle. Niks kan verder verdeel word nie.`,
     allPrime: (ps) => `Die geles is almal priemgetalle: ${ps.join(", ")}.`,
-    product: (sum) => `Maal om te kontroleer: ${sum}. Elkeen tel, ook as dit weer kom.`,
+    product: (sum) => `Vermenigvuldig om te kontroleer: ${sum}. Elkeen tel, ook as dit weer kom.`,
     yours:
-      "Kontroleer twee dinge: is elke getal daarin 'n priemgetal? En maal hulle tot jou getal?",
+      "Kontroleer twee dinge: is elke getal daarin 'n priemgetal? Vermenigvuldig hulle. Kry jy jou getal?",
     ladder: "'n Ander manier: hou aan deel deur die kleinste priemgetal wat pas: 2, 3, 5, 7 ...",
     tapDivide: "Tik om te deel.",
     divided: (p) =>

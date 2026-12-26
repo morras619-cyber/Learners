@@ -332,13 +332,17 @@ export const howToEn = {
     timesPicture: (b: S) => `Draw a row for each group. Put ${b} in every row.`,
     timesWhy: (b: S, s: S) => `Each row is the same. Add ${b} for each row: ${s}.`,
     timesSign: (s: S) => `The short way to write that is ${s}.`,
+    /** The example is small; the child's own story has numbers in the tens, hundreds or more. */
+    yoursBig: (add: boolean) => `Now your story. ${add ? "Add" : "Take away"} place by place.`,
+    yoursBigWhy: (add: boolean) =>
+      `Now your story. The steps are the same. ${add ? "Add" : "Take away"} place by place.`,
     yoursTimes: "Now your story. How many groups? How many in each group?",
     shareKnow: (n: S, k: S, who: Who) => `We know two things: ${n} to share, and ${k} ${who.many}.`,
     shareRound: (k: S, who: Who) =>
       `Give each ${who.one} 1. That round uses ${k}. Each box is one round.`,
     shareAgain: (r: S, n: S) => `Go round again until all ${n} are gone. That is ${r} rounds.`,
-    shareWhy: (r: S, who: Who) =>
-      `Each round gives each ${who.one} 1. So ${r} rounds means ${r} each.`,
+    shareWhy: (r: S, who: Who, sum: S) =>
+      sum ? `So each ${who.one} gets ${r}: ${sum}.` : `So each ${who.one} gets ${r}.`,
     // Something is left over.
     shareUntil: (r: S, left: S, one: boolean) =>
       `Go round again: ${r} rounds. Now ${left} ${one ? "is" : "are"} left. That is too few for one more round.`,
@@ -349,9 +353,8 @@ export const howToEn = {
     shareStop: (at: S, n: S, left: S, one: boolean) =>
       `You are at ${at}. One more jump goes past ${n}. So ${left} ${one ? "is" : "are"} left over.`,
     shareCheck: (s: S) => `Check: give them all back. ${s}.`,
-    yoursShare: "Now your story. Give everyone 1. That is one round. How many rounds can you make?",
-    yoursLeft:
-      "Now your story. Give everyone 1. That is one round. How many rounds? Too few for one more? Stop: those are left over.",
+    yoursShare: "Now your story. Give everyone 1, again and again.",
+    yoursLeft: "Now your story. Share in rounds. What is left over?",
     upFrom: (part: S, whole: S) => `Start at the ${part} that is gone. How far is it to ${whole}?`,
     onFrom: (a: S, b: S) => `Start at ${a}. We must go ${b} further.`,
     jumpTo: (k: S, to: S) => `Jump ${k}. You land on ${to}.`,

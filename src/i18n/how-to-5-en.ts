@@ -302,7 +302,8 @@ export const howTo5En = {
     altCube: (n: S) => `Layers of ${n} by ${n} blocks on top of each other. Layers added: {n}.`,
     altTries: "Numbers that are tried one by one.",
     altWork: "The sum, one line at a time.",
-    squareName: (n: S) => `The small 2 says: use ${n} twice in a times sum. It makes a square.`,
+    squareName: (n: S) =>
+      `The small 2 says: use ${n} twice in a multiplication. It makes a square.`,
     askSmall: (n: S, small: S) => `Which sum does ${n}${small} mean?`,
     notDouble: (n: S, sum: S) => `That is ${n} twice added: only ${sum}, just two rows.`,
     notPlus: "The small 2 is not added. It tells how many times we use the number.",
@@ -332,7 +333,8 @@ export const howTo5En = {
     sideIs: (n: S, root: S) => `Count one side: ${n} squares. So ${root} is ${n}.`,
     yoursBuild:
       "Draw a square and make it bigger. How long is its side when it has enough squares?",
-    cubeName: (n: S) => `The small 3 says: use ${n} three times in a times sum. It makes a cube.`,
+    cubeName: (n: S) =>
+      `The small 3 says: use ${n} three times in a multiplication. It makes a cube.`,
     notTriple: (n: S, sum: S) => `That is ${n} three times added: only ${sum}.`,
     onlyLayer: "That is only one layer. A cube is also high.",
     cubeMeans: (sum: S) => `${sum}: long, wide and high.`,
@@ -351,8 +353,8 @@ export const howTo5En = {
     cubeRootBack: (n: S) =>
       `The sign ∛ asks back: which number makes ${n} when you use it three times?`,
     twoOnly: "That is a square: only long and wide. The small 3 also asks for high.",
-    notThird: "That is a third of it. A cube is a times sum.",
-    cubeRootMeans: (n: S) => `The same number, three times in a times sum, must be ${n}.`,
+    notThird: "That is a third of it. A cube is a multiplication.",
+    cubeRootMeans: (n: S) => `The same number, three times in a multiplication, must be ${n}.`,
     triedCubes: (n: S, all: S) => `We stop at ${n}, because that makes exactly ${all}.`,
     yoursCubeRoot:
       "Begin with a small number and use it three times. Too little? Try the next number.",
@@ -381,7 +383,7 @@ export const howTo5En = {
     allPrime: (ps: S[]) => `The yellow ones are all prime: ${ps.join(", ")}.`,
     product: (sum: S) =>
       `Check by multiplying: ${sum}. Every prime counts, also when it comes again.`,
-    yours: "Two checks: is every number in it prime? And do they multiply to your number?",
+    yours: "Two checks: is every number in it prime? Multiply them. Do you get your number?",
     ladder: "Another way: keep dividing by the smallest prime that fits: 2, 3, 5, 7 ...",
     tapDivide: "Tap to divide.",
     divided: (p: S) =>
