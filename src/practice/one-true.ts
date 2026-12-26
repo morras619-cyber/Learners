@@ -15,23 +15,34 @@ export function digitStandsOnce(prompt: string): boolean {
   return number.split(digit).length === 2;
 }
 
-/** Shapes with a wider name that is just as true, by the name of the picture. */
+/**
+ * Other names that are just as true of a picture. A square is a rectangle and a rhombus as well;
+ * a rhombus is also a kite (two pairs of equal sides next to each other); a triangle with three
+ * equal sides has two equal sides (CAPS Senior Phase Mathematics, p. 46: "at least two").
+ */
 const WIDER: Record<string, readonly string[]> = {
-  square: ["irregularQuadrilateral", "parallelogram"],
+  square: ["irregularQuadrilateral", "parallelogram", "rectangle", "rhombus", "kite"],
   rectangle: ["irregularQuadrilateral", "parallelogram"],
-  rhombus: ["irregularQuadrilateral", "parallelogram"],
+  rhombus: ["irregularQuadrilateral", "parallelogram", "kite"],
   parallelogram: ["irregularQuadrilateral"],
   kite: ["irregularQuadrilateral"],
   trapezium: ["irregularQuadrilateral"],
+  equilateralTriangle: ["triangle", "isoscelesTriangle"],
+  isoscelesTriangle: ["triangle"],
+  scaleneTriangle: ["triangle"],
+  rightTriangle: ["triangle"],
 };
 
 export type Named = { answer?: string; choices?: readonly string[]; visual?: Visual | null };
 
 /** The names, other than the asked one, that are true of this question as well. */
-export function widerNames({ visual: v }: Named, { mq }: Messages): string[] {
+export function widerNames({ visual: v, answer }: Named, { mq }: Messages): string[] {
   const names: Record<string, string> = mq.shapeName;
   if (v?.kind === "shape") return (WIDER[v.shape] ?? []).map((s) => names[s]);
-  return v?.kind === "circle" && v.part === "diameter" ? [mq.circlePart.chord] : [];
+  if (v?.kind === "circle") return v.part === "diameter" ? [mq.circlePart.chord] : [];
+  if (v?.kind === "solid") return v.solid === "cube" ? [mq.solidName.rectangularPrism] : [];
+  // "A triangle has sides of 9 cm, 9 cm, 9 cm." has no picture.
+  return answer === names.equilateralTriangle ? [names.isoscelesTriangle] : [];
 }
 
 /** The kinds of question that ask for a name. */
