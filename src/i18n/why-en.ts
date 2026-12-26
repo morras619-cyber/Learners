@@ -147,18 +147,19 @@ export const whyEn = {
   stopAt: (ans: S) => `Stop at the circle. It is ${ans}.`,
 
   // Shapes
+  // Not "square corners" beside another shape: that would say the name of a square.
   round: "It has one round edge. It has no straight sides and no corners.",
   square: "All 4 sides are equal. It has 4 square corners.",
   rectangle:
-    "It has 4 straight sides and 4 square corners. Two sides are longer than the other two.",
+    "It has 4 straight sides. Its corners are like those of a page. Two sides are longer than the other two.",
   parallelogram:
-    "Both pairs of opposite sides are parallel. The sides are not all equal, and the corners are not square.",
-  rhombus: "All 4 sides are equal. Its corners are not square.",
+    "Both pairs of opposite sides are parallel. The sides are not all equal, and the corners are not like those of a page.",
+  rhombus: "All 4 sides are equal. Its corners are not like those of a page.",
   trapezium: "It has 4 sides. Only one pair of opposite sides is parallel.",
   kite: "It has two equal long sides next to each other, and two equal short sides next to each other.",
   sidesName: (n: S, name: S) => `A shape with ${n} straight sides is ${article(name)}.`,
   fourSided:
-    "The sides are not all equal and the corners are not square. So it has no other name here.",
+    "The sides are not all equal and the corners are not like those of a page. So it has no other name here.",
   thatIs: (name: S) => `We call that ${article(name)}.`,
   countEach: (list: S, corners: boolean) =>
     `Count each ${corners ? "corner" : "side"} once: ${list}.`,

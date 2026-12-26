@@ -133,7 +133,7 @@ test("a Grade 7 child writes Life Orientation answers; the parent checks them", 
         await box.fill("me@home");
         await next.click();
         await expect(
-          kid.getByText("Use only letters, numbers and ordinary punctuation."),
+          kid.getByText("Leave out phone numbers and email addresses. They are private."),
         ).toBeVisible();
         await box.fill("He can say no firmly and walk away to find other friends.");
         await shot(kid, info, "1-child-writes");

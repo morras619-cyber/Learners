@@ -3,8 +3,8 @@
  * works from what the child sees (the question, the picture, the choices), never from the answer
  * the template gave. Used only by checks, never while a child practises.
  *
- * Names are judged by the picture too: a square is also a quadrilateral, a diameter is also a
- * chord, a cube is also a rectangular prism.
+ * Names are judged by the picture too: a square is also a rectangle, a rhombus and a kite, a
+ * diameter is also a chord, a cube is also a rectangular prism.
  */
 import type { Messages } from "@/i18n/en";
 import { digitOfPrompt } from "./one-true";
@@ -182,9 +182,9 @@ export function trueChoices(key: string, q: Asked, m: Messages): string[] | null
     case "name-shape": {
       if (v?.kind !== "shape") return null;
       const also: Record<string, string[]> = {
-        square: ["rectangle", "parallelogram", "rhombus", "irregularQuadrilateral"],
+        square: ["rectangle", "parallelogram", "rhombus", "kite", "irregularQuadrilateral"],
         rectangle: ["parallelogram", "irregularQuadrilateral"],
-        rhombus: ["parallelogram", "irregularQuadrilateral"],
+        rhombus: ["parallelogram", "kite", "irregularQuadrilateral"],
         parallelogram: ["irregularQuadrilateral"],
         kite: ["irregularQuadrilateral"],
         trapezium: ["irregularQuadrilateral"],
@@ -205,14 +205,23 @@ export function trueChoices(key: string, q: Asked, m: Messages): string[] | null
       const ok = [names[v.part], ...(v.part === "diameter" ? [names.chord] : [])];
       return some((c) => ok.includes(c));
     }
-    case "triangle-type":
-      // Three equal sides are also two equal sides.
-      return nums.length === 3 && nums[0] === nums[1] && nums[1] === nums[2] && nums[0] !== 60
-        ? some(
-            (c) =>
-              c === m.mq.shapeName.equilateralTriangle || c === m.mq.shapeName.isoscelesTriangle,
-          )
-        : null;
+    case "triangle-type": {
+      const name: Record<string, string> = m.mq.shapeName;
+      const [a, b, c] = nums.slice(-3).sort((x, y) => x - y);
+      // Angles of 60°, 60°, 60° ask for acute, right-angled or obtuse: one of the three is true.
+      if (/°/.test(text)) {
+        const { acute, right, obtuse } = m.mq.triangleByAngle;
+        const is = c < 90 ? acute : c === 90 ? right : obtuse;
+        return some((x) => x === is);
+      }
+      return some(
+        (x) =>
+          (x === name.equilateralTriangle && a === c) ||
+          (x === name.isoscelesTriangle && (a === b || b === c)) ||
+          (x === name.scaleneTriangle && a !== b && b !== c) ||
+          (x === name.rightTriangle && a * a + b * b === c * c),
+      );
+    }
     default:
       return sameValue(choices);
   }
@@ -226,6 +235,3 @@ function sameValue(choices: readonly string[]): string[] | null {
   );
   return twins.length ? twins : null;
 }
-
-/** Names where more than one is true and the best-known one is meant. For a teacher to settle. */
-export const BEST_NAME_MEANT = ["name-shape", "name-solid", "triangle-type"];

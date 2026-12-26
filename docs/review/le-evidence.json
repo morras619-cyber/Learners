@@ -1,5 +1,5 @@
 {
-  "asOf": "cd93dbe",
+  "asOf": "4c71633",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -45,7 +45,7 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "dc84f8c",
+      "commit": "011c52d",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -87,10 +87,10 @@
       "integration": "same"
     },
     "e2e/stage46.spec.ts": {
-      "commit": "d5aae7a",
-      "date": "2026-12-08",
-      "green": "same",
-      "integration": "same"
+      "commit": "4c71633",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/stage47.spec.ts": {
       "commit": "c07896b",

@@ -8,7 +8,7 @@ import { SESSION_LENGTH, templateVariant } from "./session";
 import { SETTINGS } from "./true-draws";
 
 type Row = { templateKey: string; params: never; objectiveCode: string };
-const rows = SETTINGS as Row[];
+const rows = SETTINGS as unknown as Row[];
 const topics = [...new Set(rows.map((r) => r.objectiveCode.split("-").slice(0, 3).join("-")))];
 const inTopic = (t: string) => rows.filter((r) => r.objectiveCode.startsWith(`${t}-`));
 
