@@ -104,6 +104,8 @@ const STATES = ["alone", "learning", "unknown"];
 function progressView(data) {
   if (data?.version !== 1) bad();
   list(data.subjects, (x) => text(x?.code) && text(x.name) && Array.isArray(x.items));
+  // An older server does not send what the child did lately.
+  if (data.did && (!text(data.did.title) || !Array.isArray(data.did.lines) || !data.did.lines.every(text))) bad();
   for (const x of data.subjects)
     list(x.items, (i) => text(i?.id) && text(i.topicId) && STATES.includes(i.state) && text(i.says));
   return data;
