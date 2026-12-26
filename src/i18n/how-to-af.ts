@@ -215,7 +215,7 @@ export const howToAf: HowToMessages = {
       `${x} en ${y} is nie ewe groot nie. Ons kan nog nie ${add ? "bymekaartel" : "aftrek"} nie.`,
     cut: (piece, k, names) =>
       `Sny elke ${piece} in ${k} gelyke stukke. Nou is die stukke ${names}.`,
-    sameAmount: (x, y) => `Dus is ${x} net so veel soos ${y}. Dit is net kleiner gesny.`,
+    sameAmount: (x, y) => `Dus is ${x} net soveel soos ${y}. Dit is net kleiner gesny.`,
     addPieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} en ${y} maak ${t}.`,
     takePieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} min ${y} is ${t}.`,
     yoursCut: "Probeer nou self. Is die stukke ewe groot? Indien nie, sny tot hulle ewe groot is.",
@@ -304,6 +304,8 @@ export const howToAf: HowToMessages = {
     shareRound: (k, who) =>
       `Gee vir elke ${who.one} 1. Daardie rondte gebruik ${k}. Elke blokkie is een rondte.`,
     shareAgain: (r, n) => `Gaan weer rond totdat al ${n} op is. Dit is ${r} rondtes.`,
+    shareStop: (r, over) =>
+      `Gaan weer rond. ${r} rondtes, en dan bly ${over} oor: te min vir nog 'n rondte.`,
     shareWhy: (r, who) =>
       `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
@@ -330,6 +332,9 @@ export const howToAf: HowToMessages = {
     yoursFar: "Nou jou storie. Teken 'n lyn. Waar begin jy? Hoe ver moet jy gaan?",
     yoursPast: "Gaan die volgende sprong verby jou getal? Stop. Wat oorbly, is die res.",
     groupJumps: (b, a) => `Elke groep is een sprong van ${b}. Maak ${a} spronge.`,
+    shareJumpsLeft: (k, n) =>
+      `Een rondte is 'n sprong van ${k}. Spring totdat die volgende sprong verby ${n} sou gaan.`,
+    jumpsLeft: (n, over) => `Die volgende sprong gaan verby ${n}. Dus bly ${over} in die doos.`,
     shareJumps: (k, n) => `Een rondte is 'n sprong van ${k}. Spring tot by ${n}.`,
     countJumps: (r, who) => `Tel die spronge: ${r}. Elke ${who.one} kry dus ${r}.`,
     yoursJumps: "Nou jou storie. Hoe groot is een sprong?",

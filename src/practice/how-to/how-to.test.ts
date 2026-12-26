@@ -361,7 +361,11 @@ describe("the other kinds: the example is the child's kind of question, and righ
           ? a - b
           : says.startsWith("Equal")
             ? a * b
-            : a / b;
+            : Math.floor(a / b);
+      if (says.startsWith("Shar") || own.prompt.includes("any left over"))
+        expect(a % b > 0, `${own.prompt} -> ${lesson.prompt}`).toBe(
+          own.prompt.includes("any left over"),
+        );
       expect(Number(lesson.answer), lesson.prompt).toBe(value);
       expect(Math.max(a, b, +lesson.answer)).toBeLessThanOrEqual(
         (row.params as { max: number }).max,

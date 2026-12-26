@@ -167,40 +167,47 @@ export function howToStory(s: Setting): HowTo | null {
   const kids = (params?.divisors ?? params?.tables ?? [2, 3, 4, 5]).filter(
     (d) => d >= 2 && d <= 5 && 2 * d <= cap,
   );
+  const [ownThings, ownKids] = numbersIn(s.own.prompt);
+  // Something stays over in the child's story? Then in this one too.
+  const rest = !money && ownThings % ownKids > 0;
   const make = (equal: boolean) => () => {
     const k = pick(rng, kids.length ? kids : [2]);
     const r = randomInt(rng, 2, Math.max(2, Math.min(5, Math.floor(cap / k))));
-    return k * r <= cap && (equal || k !== r) && notOwn(r) ? { k, r } : null;
+    const over = rest ? randomInt(rng, 1, k - 1) : 0;
+    if (over && (over === r || over === k || !notOwn(over))) return null;
+    return k * r + over <= cap && (equal || k !== r) && notOwn(r) ? { k, r, over } : null;
   };
   const got = search(make(false)) ?? search(make(true));
   if (!got) return null;
-  const { k, r } = got;
-  const n = k * r;
-  const back = `${Array.from({ length: k }, () => f(r)).join(" + ")} = ${f(n)}`;
+  const { k, r, over } = got;
+  const n = k * r + over;
+  const back = `${[...Array.from({ length: k }, () => r), ...(over ? [over] : [])].map(f).join(" + ")} = ${f(n)}`;
   const sharers = money ? h.friends : h.children;
   const rounds = (total: number): Scene => ({ kind: "groups", total, size: k });
   // The picture is dealing, one each per round, not making groups of k.
   const deal = (text: string, total: number): DoStep => ({ ...say(text, rounds(total)), share: k });
   const stops = Array.from({ length: r + 1 }, (_, i) => i * k);
-  const [ownThings, ownKids] = numbersIn(s.own.prompt);
-  const left = ownThings % ownKids > 0 ? [say(h.yoursLeft)] : [];
+  const left = rest ? [say(h.yoursLeft)] : [];
   return {
-    prompt: money ? m.mq.storyShareMoney(f(n), f(k)) : m.mq.storyShare(f(n), thing, f(k)),
+    prompt: money
+      ? m.mq.storyShareMoney(f(n), f(k))
+      : (over ? m.mq.storyShareLeft : m.mq.storyShare)(f(n), thing, f(k)),
     answer: String(r),
     steps: [
       say(h.shareKnow(amount(n), f(k), sharers), two(n, k)),
       deal(money ? h.moneyRound(f(k)) : h.shareRound(f(k), sharers), k),
-      deal(h.shareAgain(f(r), f(n)), n),
+      deal(over ? h.shareStop(f(r), f(over)) : h.shareAgain(f(r), f(n)), n),
       deal(h.shareWhy(f(r), sharers), n),
-      ...(signs ? [deal(h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`), n)] : []),
+      ...(signs ? [deal(h.timesSign(`${f(n - over)} ÷ ${f(k)} = ${f(r)}`), n)] : []),
       say(h.shareCheck(back), line(back)),
       say(h.yoursShare),
       ...left,
     ],
     another: [
-      say(h.shareJumps(f(k), f(n)), jumps(stops, 0, true)),
+      say((over ? h.shareJumpsLeft : h.shareJumps)(f(k), f(n)), jumps(stops, 0, true)),
       ...stops.slice(1).map((x, i) => say(h.jumpTo(f(k), f(x)), jumps(stops, i + 1, true))),
       say(h.countJumps(f(r), sharers), jumps(stops)),
+      ...(over ? [say(h.jumpsLeft(f(n), f(over)), jumps(stops))] : []),
       say(h.yoursJumps),
       ...(left.length ? [say(h.yoursPast)] : []),
     ],

@@ -105,7 +105,8 @@ export const howTo2En = {
     leftOver: (s: S) => `How much do we still need? ${s}.`,
     restFits: (a: S, r: S, ar: S, x: S) =>
       `${a} × ${r} = ${ar}. So 10 groups and ${r} groups: that is ${x}.`,
-    yoursTen: "Now you try. Start with 10 groups, or 100. How much do you still need?",
+    yoursTen:
+      "Now you try. Start with 10 groups of the number you know. How much do you still need?",
     double: (a: S) => `One group is ${a}. Double it again and again, and keep a table.`,
     findGroups: (c: S, k: S, made: S, more: S, rest: number) =>
       `We need ${c}. ${k} groups make ${made}. ${more} more is ${count(rest, "group", "groups")}.`,
@@ -171,7 +172,7 @@ export const howTo2En = {
     standsOnes: (d: S, place: S) =>
       `The ${d} is in the place of the ${place}. There it is worth just ${d}.`,
     yoursSticks:
-      "Now your number. How many tens? How many ones? Which part is missing? Tens end in 0.",
+      "Now your number. How many tens? How many ones? Which part is missing? The tens part ends in 0.",
     madeOf: (n: S) => `What is ${n} made of?`,
     teen: (o: number) => `1 ten and ${count(o, "one", "ones")}`,
     teenSo: (n: S, parts: S) => `Put them together again. ${n} is ${parts}.`,

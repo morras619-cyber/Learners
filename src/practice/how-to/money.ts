@@ -53,7 +53,7 @@ export function howToMoney(s: Setting): HowTo | null {
       b === ownB
     )
       return null;
-    if (cost > 10 && passesTen(a, b) !== passesTen(ownA, ownB)) return null;
+    if (cost >= 10 && passesTen(a, b) !== passesTen(ownA, ownB)) return null;
     // The note must be the one that is really needed, and the change not too long to count.
     if (paid && (NOTES.find((n) => n > t) !== paid || countUpJumps(t, paid).length > 4))
       return null;

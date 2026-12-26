@@ -31,6 +31,7 @@ import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
 import { howToTimes } from "./times";
+import { asHard, LESSONS } from "../why/like";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -73,8 +74,12 @@ export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   if (!make) return null;
   const open = SAYS_BOTH_WAYS.includes(templateKey);
   // Never the child's own question, or their answer anywhere in the example: try other numbers.
-  for (let i = 0; i < 40; i++) {
+  // A carry, an exchange or a remainder stays in (why/like.ts), wherever such numbers can be found.
+  // Tiny numbers often give nothing: only the kinds with that rule look for long.
+  const hard = LESSONS.has(templateKey) ? 350 : 0;
+  for (let i = 0; i < hard + 40; i++) {
     const x = make(s);
+    if (x && i < hard && !asHard(templateKey, s.own, x)) continue;
     if (x && x.prompt !== s.own.prompt && (open || !showsAnswer(x, s.own)))
       return { ...x, steps: calm(x.steps), another: calm(x.another) };
   }

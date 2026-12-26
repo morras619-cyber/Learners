@@ -98,7 +98,8 @@ export const howTo2Af: HowTo2Messages = {
       `Probeer eers 10: ${a} × 10 = ${ten}. Ons soek ${c}, dus is die blokkie meer as 10.`,
     leftOver: (s) => `Hoeveel het ons nog nodig? ${s}.`,
     restFits: (a, r, ar, x) => `${a} × ${r} = ${ar}. Dus 10 groepe en ${r} groepe: dit is ${x}.`,
-    yoursTen: "Probeer nou self. Begin met 10 groepe, of 100. Hoeveel het jy nog nodig?",
+    yoursTen:
+      "Probeer nou self. Begin met 10 groepe van die getal wat jy ken. Hoeveel het jy nog nodig?",
     double: (a) => `Een groep is ${a}. Verdubbel dit oor en oor, en hou 'n tabel.`,
     findGroups: (c, k, made, more, rest) =>
       `Ons soek ${c}. ${k} groepe maak ${made}. Nog ${more} is ${count(rest, "groep", "groepe")}.`,
@@ -163,7 +164,7 @@ export const howTo2Af: HowTo2Messages = {
     standsOnes: (d, place) =>
       `Die ${d} is op die plek van die ${place}. Daar is dit net ${d} werd.`,
     yoursSticks:
-      "Nou jou getal. Hoeveel tiene? Hoeveel ene? Watter deel ontbreek? Tiene eindig op 0.",
+      "Nou jou getal. Hoeveel tiene? Hoeveel ene? Watter deel ontbreek? Die deel met die tiene eindig op 0.",
     madeOf: (n) => `Waaruit bestaan ${n}?`,
     teen: (o) => `1 tien en ${count(o, "een", "ene")}`,
     teenSo: (n, parts) => `Sit hulle weer bymekaar. ${n} is ${parts}.`,
@@ -216,7 +217,7 @@ export const howTo2Af: HowTo2Messages = {
     teenSay: (d, w) => `Dink aan ${d} en tien. Saam sê ons: ${w}.`,
     teen: "tien",
     teenChanges: (d, w) => `Dink aan ${d} en tien. Die naam verander 'n bietjie: ${w}.`,
-    yoursTeenSay: "Nou jou getal. Dink aan die ene en tien. Klink die naam 'n bietjie anders?",
+    yoursTeenSay: "Nou jou getal. Sê eers die ene. Sê dan tien. Party name verander 'n bietjie.",
     onFromTen: "Begin by tien. Steek een vinger op vir elke getal wat jy verder tel.",
     onTo: (o, w, n) => `Ná ${count(o, "vinger", "vingers")} sê jy ${w}. Dit is ${n}.`,
     yoursOn: "Probeer nou self. Begin by tien en tel aan, met jou vingers.",
@@ -226,7 +227,7 @@ export const howTo2Af: HowTo2Messages = {
     worthTens: (t, k) => `${t} is ${k} tiene en geen ene nie.`,
     write: (n) => `Ons sê die ene eerste, maar ons skryf die tiene eerste: ${n}.`,
     writeZero: (n) => `Skryf die tiene. Daar is geen ene nie, skryf dus 'n 0: ${n}.`,
-    notThis: (x, k, r) => `Moet dit nie omdraai nie. ${x} is ${k} tiene en ${r} ene.`,
+    notThis: (x, k, r) => `Moenie dit omdraai nie. ${x} is ${k} tiene en ${r} ene.`,
     noZeroLost: (k, w) => `Sonder die 0 sien jy net ${k}. Dit is nie ${w} nie.`,
     yoursSplit: "Nou jou woord. Watter deel sê die tiene? Skryf dit eerste.",
     see: (n, parts) => `Maak ${n} met stokkies: ${parts}.`,
@@ -509,7 +510,7 @@ export const howTo2Af: HowTo2Messages = {
     key1: "Die sleutel sê: een prentjie is een kind.",
     key: (per) => `Die sleutel sê: een prentjie is ${per} kinders, nie 1 nie.`,
     row: (x, k) => `Soek die ry van ${x}. Tel die prentjies: ${k}.`,
-    countIn: (per, run) => `Moet dus nie in ene tel nie. Tel in ${inThe(per)}: ${run}.`,
+    countIn: (per, run) => `Moenie in ene tel nie. Tel in ${inThe(per)}: ${run}.`,
     yoursRow: "Nou jou grafiek. Soek die ry. Tel die prentjies. Wat is een prentjie werd?",
     dots: (x) => `Teken 'n ster vir elke prentjie in die ry van ${x}. Sit 5 in 'n ry.`,
     five: (left, n) => `'n Vol ry is 5. Dan nog ${left}. Dit is ${n}.`,

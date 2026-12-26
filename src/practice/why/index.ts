@@ -30,22 +30,39 @@ export type Asked = {
 /** `steps` only where the drawn steps must change too; else the stored pictures stay. */
 export type Why = { workedStep: string; steps?: TutorLine[] };
 
-/** The sums in a sentence, for the picture next to it: "29 + 9 = 38". */
-const sumsIn = (say: string) =>
-  [...say.matchAll(/[\d√∛(][^:;.]*?=[^:;.]*?(?=[.;]|, (?:because|want) |, (?=[\d√∛(])|$)/g)].map(
-    (x) => x[0].trim(),
-  );
+/** 25, R25, 2,5, 3/4, 2 1/3, 4², √9, 25%, −3, (7 + 2), 3 kg 20 g or □: one piece of a sum. */
+const UNIT = String.raw`(?: (?:mm|cm|m|km|g|kg|mℓ|ℓ|kℓ)(?!\p{L}))`;
+const WHOLE = String.raw`\d+(?:[ \u00a0]\d{3}(?!\d))*`;
+const PIECE = String.raw`(?:\(?(?:−(?=\d))?[√∛]?R?${WHOLE}(?:,\d+)?(?:[ \u00a0]\d+\/\d+|\/\d+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*%?\)?(?:${UNIT}(?: ${WHOLE}${UNIT})?)?|□)`;
+const SUM = new RegExp(
+  String.raw`(?<![\p{L}\d,/%]|[+−×÷=] |\d[ \u00a0]|\d kg |\d m |\d cm |\d km |\d ℓ )${PIECE}(?: [+−×÷] ${PIECE})*(?: = ${PIECE}(?: [+−×÷] ${PIECE})*)+(?![\d/])`,
+  "gu",
+);
+/**
+ * The sums in a sentence, for the picture next to it: "29 + 9 = 38". Whole sums and nothing else:
+ * never half a sentence, and the R stays on both sides.
+ */
+export const sumsIn = (say: string) => [...say.matchAll(SUM)].map((x) => x[0].trim());
 
-export function whyFor(q: Asked, language: string | undefined): Why | null {
+/** The reasons one by one. `grade`: Grades 1 to 3 get the short words. */
+export function whySays(q: Asked, language: string | undefined, grade?: number): string[] | null {
   const m = messagesFor(language);
   const w = m.places[0] === "eenhede" ? whyAf : whyEn;
   const make = Object.hasOwn(KINDS, q.templateKey) ? KINDS[q.templateKey] : null;
-  const says = make?.({ ...q, m, mq: m.mq, w });
+  return make?.({ ...q, m, mq: m.mq, w, grade }) ?? null;
+}
+
+export function whyFor(q: Asked, language: string | undefined, grade?: number): Why | null {
+  const says = whySays(q, language, grade);
   if (!says?.length) {
     const stored = storedReasons(q);
     return stored && { workedStep: stored.join(" ") };
   }
-  const one = q.facts?.kind === "divide" && q.answer === "1"; // the drawn steps say "1 jumps"
+  // Drawn steps that say nothing: "1 jumps", "Break 20 into 20".
+  const round = (n: number) => n > 9 && n % 10 === 0;
+  const one =
+    (q.facts?.kind === "divide" && q.answer === "1") ||
+    (q.facts?.kind === "multiply" && (round(q.facts.a) || round(q.facts.b)));
   const pictures =
     !one && (q.facts?.kind !== "steps" || q.facts.steps.some((s) => s.visual ?? s.anim));
   if (pictures) return { workedStep: says.join(" ") };
