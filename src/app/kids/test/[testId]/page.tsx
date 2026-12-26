@@ -23,7 +23,8 @@ import { learnerOptions, topicTitles } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
 import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
-import { testResult, testView } from "@/exams/practice-test";
+import { checkedTestResult } from "@/exams/checked-answers";
+import { testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
@@ -45,7 +46,7 @@ import { TestQuestion } from "./TestQuestion";
 
 export const metadata: Metadata = { title: "Practice test - Wraggies" };
 
-type Result = NonNullable<Awaited<ReturnType<typeof testResult>>>;
+type Result = NonNullable<Awaited<ReturnType<typeof checkedTestResult>>>;
 
 /** Marks still waiting for a grown-up to check (Stage 46). */
 const waitingMarks = (r: Result) =>
@@ -275,7 +276,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     );
   }
 
-  const r = await testResult(db, learner.id, testId);
+  const r = await checkedTestResult(db, learner.id, testId);
   if (!r) notFound();
   if (r.kind === "check") {
     // Stage 47: no score for the "Where are we?" check; it only shapes the study plan.

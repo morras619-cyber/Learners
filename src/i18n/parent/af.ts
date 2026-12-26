@@ -303,7 +303,7 @@ export const parentAf: ParentWords = {
     check: "Waar staan ons?-toets",
     rehearsal: "Kleedrepetisie",
     marks: (got, of, waiting) =>
-      `${got} uit ${of}${waiting > 0 ? ` (${waiting} moet nog nagegaan word)` : ""}`,
+      `${of === 0 && waiting > 0 ? "Nog geen punte nie" : `${got} uit ${of}`}${waiting > 0 ? ` (${s(waiting, "antwoord", "antwoorde")} moet nog nagegaan word)` : ""}`,
     metBefore: (marks, n) =>
       `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
     short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",

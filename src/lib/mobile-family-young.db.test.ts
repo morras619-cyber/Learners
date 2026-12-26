@@ -987,7 +987,10 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
         metBefore: metBefore.length,
       };
       const { progress } = seen.testParent[language];
-      expect(progress.tests).toMatchObject([{ ...row, marks: right, waiting }]);
+      expect(progress.tests).toMatchObject([
+        // What waits is not in "out of" yet: it is not lost marks.
+        { ...row, marks: right, of: marks(marked), waiting },
+      ]);
       expect(progress.youCan).toEqual({ kind: "check_answers", count: waiting });
       // After the parent's own marking the mark is final, and nothing more is asked.
       const after = seen.testMarked[language].progress;
@@ -1022,8 +1025,10 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
     expect(asked.length).toBeLessThanOrEqual(20);
     const { progress, tests } = parentRead.Kagiso[LAST_DAY].en;
     expect(tests.tests.map((t: Reply) => t.id)).toContain(testId);
+    const checked = result.answers.filter((a: Reply) => a.markedBy !== "waiting");
     expect(tests.tests.find((t: Reply) => t.id === testId)).toMatchObject({
-      ...{ title: result.exam.title, marks: result.marksAwarded, of: result.marksTotal },
+      ...{ title: result.exam.title, marks: result.marksAwarded },
+      of: checked.reduce((n: number, a: Reply) => n + a.marks, 0),
       waiting: asked.filter((a: Asked) => a.waits).length,
     });
     // Never set beside the other tests, and History, never practised, has no line anywhere.
