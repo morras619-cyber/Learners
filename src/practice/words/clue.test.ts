@@ -36,6 +36,13 @@ describe("clueLesson", () => {
   it("holds every answer next to the clue once, and shows the hint once in each way", () => {
     for (const { q, l } of shown) {
       const judge = l.steps.flatMap((s) => (s.act?.kind === "judge" ? [s.act] : []));
+      // Every screen has something to look at or to do, and the last one something to do.
+      for (const way of [l.steps, l.another ?? l.steps]) {
+        expect(way.every((s) => s.show || s.act)).toBe(true);
+        expect(way.at(-1)!.act).toBeDefined();
+      }
+      // "Does it fit?" cannot be asked of a clue that is a question.
+      if (q.format === "true_false") expect(l.steps[1].say).toMatch(/be right\?|reg wees\?/);
       expect(judge).toHaveLength(1);
       expect(judge[0].clue).toBe(q.hint);
       expect(judge[0].items.map((i) => i.text)).toEqual(

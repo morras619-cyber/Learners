@@ -298,7 +298,13 @@ const RHYME_ALL = /^(which words rhyme with \S+\?|watter woorde rym met \S+\?)$/
 const OLD_NEW = /\b(oldest|newest|earliest|oudste|nuutste|vroegste)\b/i;
 const YEAR = /\b1\d{3}\b|\b20\d{2}\b/;
 /** "All birds can fly": one example that does not fit is enough. */
-const ALL_NEVER = /^(all|every|only|alle|elke|slegs|net)\b|\b(never|always|nooit|altyd)\b/i;
+const ALL_NEVER = /^(all|every|alle|elke)\b|\b(never|always|nooit|altyd)\b/i;
+/**
+ * Not what that lesson explains: "only" turns the test round (look for one of the OTHERS that also
+ * can), "for ever" is a length of time, and in "even if" and "because" the word is not the claim.
+ */
+const NOT_ALL_NEVER =
+  /\b(only|slegs|net|vir altyd)\b|\b(even if|selfs|because|omdat)\b.*\b(never|always|nooit|altyd)\b/i;
 /** Two facts in one sentence. */
 const TWO_PARTS =
   /,? (and|but) (it|they|he|she|we|you|is|are|can|has|have)\b|,? (en|maar) (dit|hulle|hy|sy|ons|jy|is|kan|het)\b/i;
@@ -359,7 +365,7 @@ export function wordKind(q: Ask): WordKind | null {
     return CLAPS.test(p) && q.options.every((o) => /^\d$/.test(o)) ? "syllables" : null;
   }
   if (q.format === "true_false") {
-    if (ALL_NEVER.test(p)) return "true-all";
+    if (ALL_NEVER.test(p) && !NOT_ALL_NEVER.test(p)) return "true-all";
     // "Buying goods and selling them is called trading": one fact, however long.
     return TWO_PARTS.test(p) && !/^(om|wanneer|as|when|if)\b/i.test(p) ? "true-parts" : "clue";
   }

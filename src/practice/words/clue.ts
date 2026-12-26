@@ -64,59 +64,61 @@ export function clueState(q: Ask): "ok" | "other" | "short" | "gives" | "long" {
 const EN = {
   title: "Use your clue",
   about: "What is this about? Find the most important word.",
-  answerFirst: "The clue is a question. Answer it in your head first.",
-  readClue: "Read the clue slowly. What does it tell you?",
-  sentence: "Does the clue fit the sentence?",
+  sentence: "Think about the clue. Can the sentence be right?",
   each: "Read the question and the clue. Could this be an answer?",
   yes: "Yes",
   no: "No",
   unsure: "Not sure",
-  agree: "You say it fits. Now read the sentence once more, slowly.",
-  against: "You say it does not fit. Which word in the sentence is the problem?",
-  open: "That is fine. Which word in the sentence is the clue about?",
+  agree: "You say it can be right. Now read the sentence once more, slowly.",
+  against: "You say it cannot be right. Which word is the problem?",
+  open: "That is fine. Choose, then read why. That is how you learn it.",
   keep: "Keep it. Now the next one.",
   aside: "Put it aside. Now the next one.",
   leave: "That is fine. Leave it, and look at the next one.",
   kept: "You kept:",
-  none: "You kept none. Which one can you not cross out?",
-  one: "You kept one. Read it with the question. Does it make sense?",
-  many: "You kept more than one. Which one answers the question best?",
-  allKept: "Look at what you kept. Can you give a reason for each one?",
+  none: "You kept none. That is fine. Which one fits the question best?",
+  one: "Does this one answer the question? Not sure? Choose, then read why.",
+  many: "Which one answers the question best? Not sure? Choose, then read why.",
+  allKept: "Can you give a reason for each one? Not sure? Choose, then read why.",
   first: "Which one does the clue help you with first?",
-  start: "Start there. Which partner goes with it?",
+  start: "Start there. Which one goes with it?",
   pair: "Say the pair with the clue. Does it make sense? Then do the others.",
-  end: "Still not sure? That is fine. Choose, then read why. That is how you learn it.",
   cover: "Another way: do not look at the answers yet. What would you say?",
-  look: "Now look at the answers. Which one is closest to yours?",
+  have: "I have an answer",
+  notYet: "Not yet",
+  look: "When you go back, look at the answers. Which one is closest to yours?",
+  think: "Read the clue again. What does it make you think of?",
 };
 const AF: typeof EN = {
   title: "Gebruik jou leidraad",
   about: "Waaroor gaan dit? Soek die belangrikste woord.",
-  answerFirst: "Die leidraad is 'n vraag. Beantwoord dit eers in jou kop.",
-  readClue: "Lees die leidraad stadig. Wat sê dit vir jou?",
-  sentence: "Pas die leidraad by die sin?",
+  sentence: "Dink aan die leidraad. Kan die sin reg wees?",
   each: "Lees die vraag en die leidraad. Kan dit 'n antwoord wees?",
   yes: "Ja",
   no: "Nee",
   unsure: "Nie seker nie",
-  agree: "Jy sê dit pas. Lees die sin nog een keer, stadig.",
-  against: "Jy sê dit pas nie. Watter woord in die sin is die probleem?",
-  open: "Dis reg so. Oor watter woord in die sin gaan die leidraad?",
+  agree: "Jy sê dit kan reg wees. Lees die sin nog een keer, stadig.",
+  against: "Jy sê dit kan nie reg wees nie. Watter woord is die probleem?",
+  open: "Dis reg so. Kies, en lees dan hoekom. So leer jy dit.",
   keep: "Hou dit. Kyk nou na die volgende een.",
   aside: "Sit dit eenkant. Kyk nou na die volgende een.",
   leave: "Dis reg so. Los dit, en kyk na die volgende een.",
   kept: "Jy het gehou:",
-  none: "Jy het niks gehou nie. Watter een kan jy nie uitskakel nie?",
-  one: "Jy het een gehou. Lees dit saam met die vraag. Maak dit sin?",
-  many: "Jy het meer as een gehou. Watter een beantwoord die vraag die beste?",
-  allKept: "Kyk wat jy gehou het. Kan jy vir elkeen 'n rede gee?",
+  none: "Jy het niks gehou nie. Dis reg so. Watter een pas die beste by die vraag?",
+  one: "Pas hierdie een by die vraag? Nie seker nie? Kies, en lees dan hoekom.",
+  many: "Watter een pas die beste? Nie seker nie? Kies, en lees dan hoekom.",
+  allKept: "Kan jy vir elkeen 'n rede gee? Nie seker nie? Kies, en lees dan hoekom.",
   first: "Met watter een help die leidraad jou eerste?",
-  start: "Begin daar. Watter maat pas daarby?",
+  start: "Begin daar. Watter een pas daarby?",
   pair: "Sê die paar saam met die leidraad. Maak dit sin? Doen dan die ander.",
-  end: "Nog nie seker nie? Dis reg so. Kies, en lees dan hoekom. So leer jy dit.",
   cover: "Nog 'n manier: moenie nou al na die antwoorde kyk nie. Wat sou jy sê?",
-  look: "Kyk nou na die antwoorde. Watter een is die naaste aan joune?",
+  have: "Ek het 'n antwoord",
+  notYet: "Nog nie",
+  look: "Kyk na die antwoorde wanneer jy teruggaan. Watter een is die naaste aan joune?",
+  think: "Lees weer die leidraad. Waaraan laat dit jou dink?",
 };
+/** One answer is wanted: the child can answer before looking at the choices. */
+const ONE_ANSWER: Ask["format"][] = ["choose_one", "best_explanation", "word_bank"];
 
 /** How many lines a text takes when a line holds so many letters. */
 function lines(text: string, room: number) {
@@ -153,7 +155,9 @@ function tooTall(q: Ask): boolean {
   const about = q.format === "true_false" ? 0 : 25 * lines(q.prompt, 32) + 8;
   const items = q.format === "true_false" ? [q.prompt] : q.options;
   const picture = q.pictures?.some(Boolean) ? 60 : 0;
-  const kept = 57 + sum(items.map((o) => 29 * lines(o, 30)));
+  // The last screen also has the button for the other way.
+  const kept =
+    (ONE_ANSWER.includes(q.format) ? 113 : 57) + sum(items.map((o) => 29 * lines(o, 30)));
   // At the end the clue makes room for the answers the child kept (all of them, at the most).
   return about + Math.max(clue + most(items.map(big)) + 32 + picture + 70, kept) > ROOM;
 }
@@ -166,7 +170,6 @@ export function clueLesson(q: Ask): WordLesson | null {
     ...(q.pictures?.[i] && { emoji: q.pictures[i] }),
     ...(q.pictures?.[i] && q.hideWords && { hideText: true }),
   }));
-  const sayClue = /\?\s*$/.test(q.hint) ? t.answerFirst : t.readClue;
   const base = { kind: "judge" as const, clue: q.hint, kept: t.kept };
   const buttons = (yes: string, no: string, unsure: string) => [
     { text: t.yes, reply: yes, keep: true },
@@ -200,25 +203,26 @@ export function clueLesson(q: Ask): WordLesson | null {
           ? { none: t.none, one: t.allKept, many: t.allKept }
           : { none: t.none, one: t.one, many: t.many },
     };
-  const ask =
-    q.format === "true_false"
-      ? `${sayClue} ${t.sentence}`
-      : q.format === "match"
-        ? t.first
-        : t.each;
+  const ask = q.format === "true_false" ? t.sentence : q.format === "match" ? t.first : t.each;
+  // The last step is the one with something to do: no screen holds only a sentence.
   const steps: WordStep[] = [
     { say: t.about, show: [q.prompt], ...(q.picture && { emoji: q.picture }) },
     { say: ask, act: judge },
-    { say: t.end },
   ];
+  const answerFirst: Judge = {
+    ...base,
+    items: [{ text: q.prompt }],
+    buttons: [
+      { text: t.have, reply: t.look },
+      { text: t.notYet, reply: t.think },
+    ],
+  };
   return {
     kind: "clue",
     band: q.grade <= 3 ? "1-3" : "4-7",
     prompt: t.title,
     steps,
     // Answering first, before the choices can pull: only where one answer is wanted.
-    ...(["choose_one", "best_explanation", "word_bank"].includes(q.format) && {
-      another: [{ say: t.cover, show: [q.prompt], clue: q.hint }, { say: t.look }, { say: t.end }],
-    }),
+    ...(ONE_ANSWER.includes(q.format) && { another: [{ say: t.cover, act: answerFirst }] }),
   };
 }

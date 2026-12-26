@@ -218,9 +218,9 @@ const when: WordLesson[] = [
       tryOut(
         "It is over. Now try each word in the gap.",
         [
-          card("climb", false, "We climb is for now, or for every day. Yesterday is over."),
+          card("climb", false, "'We climb' is for now, or for every day. Yesterday is over."),
           card("climbed", true, "Yes! It is over, so: climbed."),
-          card("will climb", false, "Will climb still has to happen. Yesterday is over."),
+          card("will climb", false, "'Will climb' still has to happen. Yesterday is over."),
         ],
         "Yesterday we ___ up the hill.",
       ),
@@ -252,7 +252,7 @@ const when: WordLesson[] = [
       tryOut(
         "It must still come. Now try each word in the gap.",
         [
-          card("washed", false, "Washed is over. Tomorrow must still come."),
+          card("washed", false, "'Washed' is over. Tomorrow must still come."),
           card("will wash", true, "Yes! It must still come, so: will wash."),
           card("washing", false, "Washing needs a helper word: Dad is washing the car."),
         ],
@@ -874,7 +874,7 @@ const find: WordLesson[] = [
     check: tell("Check: where does she fly it? At the beach. It fits.", "at the [beach]"),
     keys: "Where does she [fly] her [kite]?",
     again: [
-      card("Zanele has a red kite.", false, "Kite is here, but fly is not. Read on."),
+      card("Zanele has a red kite.", false, "'Kite' is here, but 'fly' is not. Read on."),
       card("She flies it at the beach.", true, "Flies is like fly. The answer is close by."),
       card("Her dog runs after it.", false, "No fly and no kite here."),
     ],
@@ -891,7 +891,7 @@ const find: WordLesson[] = [
     check: tell("Check: who helps Dad? Musa. It fits.", "[Musa] helps him."),
     keys: "Who [helps] [Dad]?",
     again: [
-      card("Dad bakes bread on Saturday.", false, "Dad is here, but helps is not. Read on."),
+      card("Dad bakes bread on Saturday.", false, "'Dad' is here, but 'helps' is not. Read on."),
       card("The bread smells good.", false, "No Dad and no helps here."),
       card("Musa helps him.", true, "Helps is here. The answer is close by."),
     ],
@@ -1253,8 +1253,8 @@ const all = (e: {
   band: e.band,
   prompt: `True or false? ${e.prompt}`,
   steps: [
-    tell(`The word '${e.word}' leaves no one out. So one that does not fit is enough.`, e.ask),
-    tryOut("Test some real ones. Tap each one.", e.tries),
+    tell(`The word '${e.word}' means every one. One that does not fit makes it false.`, e.ask),
+    tryOut("Test some examples. Tap each one.", e.tries),
     tell(e.so),
     tell("Now you. Look for one that does not fit. None? Then it can be true."),
   ],
@@ -1433,7 +1433,7 @@ const stories: WordLesson[] = [
         "Look for years first. The smallest year is the longest ago.",
         "[1860]  →  1994  →  2010",
       ),
-      inOrder("No years here? Ask: what did people have at that time? Oldest first.", [
+      inOrder("No years? Which one did people use first? Tap it.", [
         card("an ox wagon", true, "Yes. There is no engine. Animals pull it."),
         card(
           "a steam train",
@@ -1746,7 +1746,7 @@ const tense: WordLesson[] = [
         card("Kabo played chess.", true, "'Played' shows it is over. No time word is needed."),
       ]),
       tell("So look at the verb, not only at the time word.", "yesterday + play[ed]"),
-      tell("Now you. Underline the verb in each sentence. Which one shows it is over?"),
+      tell("Now you. Find the verb in each sentence. Which one shows it is over?"),
     ],
     another: [
       tryOut(
@@ -1769,10 +1769,10 @@ const tense: WordLesson[] = [
     when: (q) => askedTense(q.prompt) === "future",
     steps: [
       tell(
-        "Future tense: it must still happen. English uses 'will' before the plain verb.",
+        "Future tense: it has not happened yet. English uses 'will' before the plain verb.",
         "[will] + play",
       ),
-      tryOut("Look at the verb in each one. Must it still come?", [
+      tryOut("Look at the verb in each one. Is it still to come?", [
         card("Kabo played chess.", false, "'Played' shows that it is over."),
         card(
           "Kabo will play chess.",
@@ -1829,7 +1829,9 @@ const speech: WordLesson[] = [
         "am → [was]",
         '" "  →  [that]',
       ),
-      tell("Now you. Who is 'I' or 'we' in your sentence? Then move the verb one step back."),
+      tell(
+        "Now you. Who is 'I' or 'we' in your sentence? Then change the verb: 'am' becomes 'was'.",
+      ),
     ],
     another: [
       tell("Another way: act it out. Musa tells you this. Tomorrow you tell a friend."),

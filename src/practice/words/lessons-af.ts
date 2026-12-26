@@ -91,16 +91,16 @@ const when: WordLesson[] = [
     prompt: "Gister ___ ons teen die bult uitgeklim.",
     steps: [
       tryOut("Wanneer gebeur dit? Tik op die woord wat sê wanneer.", [
-        card("ons", false, "The word 'ons' sê wie dit doen. Ek soek wanneer."),
+        card("ons", false, "Die woord 'ons' sê wie dit doen. Ek soek wanneer."),
         card("Gister", true, "Ja. Gister is die dag voor vandag. Dit is verby."),
         card("die bult", false, "'Die bult' sê waar. Ek soek wanneer."),
       ]),
       tryOut(
         "Dit is verby. Probeer nou elke woord in die gaping.",
         [
-          card("sal", false, "The word 'sal' is vir iets wat nog kom. Gister is verby."),
+          card("sal", false, "Die woord 'sal' is vir iets wat nog kom. Gister is verby."),
           card("het", true, "Ja! Dit is verby: het, en later in die sin uitgeklim."),
-          card("gaan", false, "The word 'gaan' is vir iets wat nog kom. Gister is verby."),
+          card("gaan", false, "Die woord 'gaan' is vir iets wat nog kom. Gister is verby."),
         ],
         "Gister ___ ons teen die bult uitgeklim.",
       ),
@@ -126,14 +126,14 @@ const when: WordLesson[] = [
     steps: [
       tryOut("Wanneer gebeur dit? Tik op die woord wat sê wanneer.", [
         card("Môre", true, "Ja. Môre is die dag ná vandag. Dit moet nog kom."),
-        card("Pa", false, "The word 'Pa' sê wie dit doen. Ek soek wanneer."),
+        card("Pa", false, "Die woord 'Pa' sê wie dit doen. Ek soek wanneer."),
         card("die motor", false, "'Die motor' sê wat hy was. Ek soek wanneer."),
       ]),
       tryOut(
         "Dit moet nog kom. Probeer nou elke woord in die gaping.",
         [
-          card("het", false, "The word 'het' is vir iets wat verby is: Pa het die motor gewas."),
-          card("is", false, "The word 'is' wys nie dat dit nog moet kom nie."),
+          card("het", false, "Die woord 'het' is vir iets wat verby is: Pa het die motor gewas."),
+          card("is", false, "Die woord 'is' wys nie dat dit nog moet kom nie."),
           card("sal", true, "Ja! Die woord 'sal' is vir iets wat nog kom."),
         ],
         "Môre ___ Pa die motor was.",
@@ -739,9 +739,13 @@ const find: WordLesson[] = [
     check: tell("Kyk weer: waar speel hulle? In die park. Dit pas.", "in die [park]"),
     keys: "Waar [speel] Mia met haar [hond]?",
     again: [
-      card("Mia het 'n bruin hond.", false, "Hond is hier, maar speel nie. Lees verder."),
+      card(
+        "Mia het 'n bruin hond.",
+        false,
+        "Die woord 'hond' is hier, maar 'speel' nie. Lees verder.",
+      ),
       card("Hulle speel in die park.", true, "Speel is hier. Die antwoord is naby."),
-      card("Die hond is baie moeg.", false, "Hond is hier, maar speel nie."),
+      card("Die hond is baie moeg.", false, "Die woord 'hond' is hier, maar 'speel' nie."),
     ],
   }),
   readFind({
@@ -756,7 +760,7 @@ const find: WordLesson[] = [
     check: tell("Kyk weer: wie help vir Pa? Sipho. Dit pas.", "[Sipho] help hom."),
     keys: "Wie [help] vir [Pa]?",
     again: [
-      card("Pa was die motor.", false, "Pa is hier, maar help nie. Lees verder."),
+      card("Pa was die motor.", false, "Die woord 'Pa' is hier, maar 'help' nie. Lees verder."),
       card("Die water is koud.", false, "Nie Pa nie, en ook nie help nie."),
       card("Sipho help hom.", true, "Help is hier. Die antwoord is naby."),
     ],
@@ -834,7 +838,7 @@ const find: WordLesson[] = [
       card(
         "Thabo en sy tante plant spinasie in ou bande.",
         false,
-        "Spinasie is hier, maar niemand gee nog water nie. Lees verder.",
+        "Die woord 'spinasie' is hier, maar niemand gee nog water nie. Lees verder.",
       ),
       card(
         "Hulle maak dit nat met reënwater uit 'n tenk.",
@@ -1066,7 +1070,11 @@ const readTrue: WordLesson[] = [
     steps: [
       tell("Soek die woorde wat saak maak.", "Besoekers [mag nie] die eende [voer] nie."),
       inTheText("Watter sin wys of dit waar is?", [
-        card("Die dam het eende en ganse.", false, "Eende is hier, maar niks oor kos nie."),
+        card(
+          "Die dam het eende en ganse.",
+          false,
+          "Die woord 'eende' is hier, maar niks oor kos nie.",
+        ),
         card(
           "Hou asseblief jou brood vir jouself.",
           true,
@@ -1118,8 +1126,8 @@ const all = (e: {
   band: e.band,
   prompt: `Waar of onwaar? ${e.prompt}`,
   steps: [
-    tell(`Die woord '${e.word}' laat niks uit nie. Een wat nie pas nie, is dus genoeg.`, e.ask),
-    tryOut("Toets 'n paar regtes. Tik op elkeen.", e.tries),
+    tell(`Die woord '${e.word}' beteken elkeen. Een wat nie pas nie, maak die sin onwaar.`, e.ask),
+    tryOut("Toets 'n paar voorbeelde. Tik op elkeen.", e.tries),
     tell(e.so),
     tell("Nou jy. Soek een wat nie pas nie. Kry jy niks? Dan kan dit waar wees."),
   ],
@@ -1275,7 +1283,11 @@ const stories: WordLesson[] = [
         "Sam het die hek gesluit. [Vroeër] het hy die hond kos gegee. [Toe] hardloop hy na die bus.",
         "Wat het eerste gebeur? Kyk na 'vroeër' en 'toe'.",
         [
-          card("Sam gee die hond kos.", true, "Ja. Die woord 'vroeër' sit dit eerste."),
+          card(
+            "Sam gee die hond kos.",
+            true,
+            "Ja. Die woord 'vroeër' wys dat dit eerste gebeur het.",
+          ),
           card(
             "Sam sluit die hek.",
             true,
@@ -1291,7 +1303,7 @@ const stories: WordLesson[] = [
         ],
       ),
       tell(
-        "'n Teks kan laat vertel wat vroeg gebeur het. Kyk dus na die tydwoorde.",
+        "'n Teks kan later vertel wat eerste gebeur het. Kyk dus na die tydwoorde.",
         "[voor]   [ná]   [toe]   [vroeër]",
       ),
       tell("Nou jy. Soek elke kaart in jou teks. Kyk dan na die tydwoorde."),
@@ -1306,7 +1318,7 @@ const stories: WordLesson[] = [
         "Soek eers jaartalle. Die kleinste jaartal is die langste gelede.",
         "[1860]  →  1994  →  2010",
       ),
-      inOrder("Geen jaartalle nie? Vra: wat het mense toe gehad? Oudste eerste.", [
+      inOrder("Geen jaartalle nie? Wat het mense eerste gebruik? Tik daarop.", [
         card("'n ossewa", true, "Ja. Daar is geen enjin nie. Diere trek dit."),
         card(
           "'n stoomtrein",
@@ -1374,11 +1386,7 @@ const order: WordLesson[] = [
     steps: [
       tell("Soek die begin: die kaart wat eerste kan gebeur."),
       inOrder("Tik op die kaarte in volgorde. Vra: kan dit nou al gebeur?", [
-        card(
-          "'n Pyp bars onder die pad.",
-          true,
-          "Dit begin alles. Niks hoef voor dit te gebeur nie.",
-        ),
+        card("'n Pyp bars onder die pad.", true, "Dit begin alles. Niks hoef eers te gebeur nie."),
         card(
           "'n Buurvrou bel die munisipaliteit.",
           true,
@@ -1522,7 +1530,7 @@ const job = (e: {
   another: [
     tryOut(e.swap, e.swaps, e.frame),
     tell(`Hierdie woorde doen dieselfde werk daar. Dus is hulle almal ${e.names}.`),
-    tell("Nou jy. Ruil jou woord om vir een wat jy ken. Werk die sin nog?"),
+    tell("Nou jy. Ruil jou woord om vir een wat jy ken. Is dit nog 'n goeie sin?"),
   ],
 });
 const wordClass: WordLesson[] = [
@@ -1576,8 +1584,12 @@ const wordClass: WordLesson[] = [
     board: "watter soort [bus]?",
     tries: [
       card("stadig", false, "'Stadig' sê hoe die bus stop. Dit gaan oor die werkwoord."),
-      card("ou", true, "Watter soort bus? 'n Ou bus. Dit gaan oor die naamwoord."),
-      card("bus", false, "'Bus' is die naamwoord self. Ons soek die woord wat daarvan vertel."),
+      card("ou", true, "Watter soort bus? 'n Ou bus. Dit gaan oor die selfstandige naamwoord."),
+      card(
+        "bus",
+        false,
+        "'Bus' is die selfstandige naamwoord self. Ons soek die woord wat daarvan vertel.",
+      ),
       card("stop", false, "'Stop' sê wat die bus doen. Dit sê nie watter soort nie."),
     ],
     swap: "Nog 'n manier: ruil dit om. Watter woord kan in die plek van 'ou' kom?",
@@ -1587,7 +1599,7 @@ const wordClass: WordLesson[] = [
       card("sing", false, "Die sing bus? Dit is iets wat 'n mens doen. Dit pas nie."),
       card("vol", true, "Dit pas. 'Vol' vertel ook van die bus."),
     ],
-    yours: "Nou jy. Soek eers die naamwoord. Watter woord sê watter soort?",
+    yours: "Nou jy. Soek eers die selfstandige naamwoord. Watter woord sê watter soort?",
   }),
   job({
     what: "adverb",
@@ -1705,7 +1717,7 @@ const speech: WordLesson[] = [
       tell("Nou jy. Wie is 'ek' of 'ons' in jou sin? Sit dan die werkwoord aan die einde."),
     ],
     another: [
-      tell("Nog 'n manier: speel dit. Musa sê dit vir jou, en jy vertel dit vir 'n maat."),
+      tell("Nog 'n manier: speel dit uit. Musa sê dit vir jou, en jy vertel dit vir 'n maat."),
       tryOut("Wat sê jy vir jou maat?", [
         card("Ek is laat.", false, "Jou maat dink dat jy laat is."),
         card("Hy is laat.", true, "Jou maat weet dit is Musa. Met 'dat' word dit: dat hy laat is."),
@@ -1735,7 +1747,7 @@ const speech: WordLesson[] = [
         "Kyk na drie dinge: die dubbelpunt, die aanhalingstekens en die hoofletter.",
         'sê[: "E]k is laat[."]',
       ),
-      tell("Nou jy. Sien 'n spraakborrel. Watter presiese woorde is daarin?"),
+      tell("Nou jy. Dink aan 'n spraakborrel. Watter presiese woorde is daarin?"),
     ],
   },
 ];
@@ -1747,17 +1759,9 @@ const pluralAf: WordLesson[] = [
     band: "1-3",
     prompt: "Watter meervoud is reg gespel?",
     steps: [
-      tell(
-        "Klap die woord. Is die klank lank of kort?",
-        "boot: boo-te  (lank)",
-        "pot: pot-te  (kort)",
-      ),
+      tell("Sê die woord stadig. Is die klank lank of kort?", "b[oo]t: lank", "p[o]t: kort"),
       tryOut("Een boot, twee ... Die klank is lank. Tik op een.", [
-        card(
-          "boote",
-          false,
-          "Klap: boo-te. 'n Lang klank aan die einde van 'n lettergreep kry een o.",
-        ),
+        card("boote", false, "Klap: bo-te. Hier is een o te veel."),
         card("bote", true, "Klap: bo-te. Een o is genoeg. Dit klink nog lank."),
         card("botte", false, "Klap: bot-te. Nou is die klank kort. Dit is nie meer 'boot' nie."),
       ]),

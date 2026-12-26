@@ -201,7 +201,7 @@ export function WordTutor({
             </div>
           </div>
 
-          {last && lesson.another && (
+          {last && ready && lesson.another && (
             <button
               type="button"
               onClick={() => {

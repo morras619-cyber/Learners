@@ -7,6 +7,7 @@ import { askedQuestions } from "./bank";
 import { cardsOf, lessonsFor, textOf, wordLesson } from "./choose";
 import type { WordKind } from "./kinds";
 import type { WordLesson, WordStep } from "./lesson";
+import { withBoard } from "./open";
 import { LESSONS_AF } from "./lessons-af";
 import { LESSONS_EN } from "./lessons-en";
 
@@ -205,6 +206,32 @@ describe("next to every question in the question files", () => {
       expect(q.right[0]).not.toMatch(/stel voor| if | of |klaar is met/);
       expect(q.prompt).not.toMatch(/Jy is laat/);
     }
+  });
+
+  it("Afrikaans lessons have no English in them", () => {
+    for (const l of LESSONS_AF) expect(textOf(l)).not.toMatch(/\b(The|the|word is|sentence)\b/);
+  });
+
+  it("the lesson about 'all' stays away from only, for ever, even if and just like", () => {
+    const all = bank.filter((q) => lessonsFor(q).some((l) => l.kind === "true-all"));
+    expect(all.length).toBeGreaterThan(50);
+    for (const q of all)
+      expect(q.prompt).not.toMatch(/\b(only|net|slegs|vir altyd|even if|selfs|because it was)\b/i);
+    const ids = all.map((q) => q.id);
+    for (const id of ["NST-G5-T3-02-04-Q7", "LS-G5-T1-01-05-Q6", "NST-G4-T3-04-05-Q1"])
+      expect(ids).not.toContain(id);
+  });
+
+  it("no screen of a lesson holds only a sentence, and the last one has the child's question", () => {
+    for (const q of bank)
+      for (const l of lessonsFor(q))
+        for (const way of [l.steps, l.another ?? []]) {
+          const seen = withBoard(way, l.prompt, q);
+          expect(seen.every((s) => s.show?.length || s.act || s.emoji)).toBe(true);
+          const last = way.at(-1);
+          if (last && !last.act && !last.show && !last.emoji && q.prompt.length <= 160)
+            expect(seen.at(-1)!.show).toEqual([q.prompt]);
+        }
   });
 
   it("I and you have their own word, and the lesson says so", () => {

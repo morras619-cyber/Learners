@@ -290,7 +290,9 @@ export function JudgeAct({
         )}
       </div>
       {item && (
-        <div className="grid grid-cols-3 gap-2">
+        <div
+          className={act.buttons.length > 2 ? "grid grid-cols-3 gap-2" : "grid grid-cols-2 gap-2"}
+        >
           {act.buttons.map((b) => (
             <button key={b.text} type="button" onClick={() => decide(b)} className={wide}>
               {b.text}

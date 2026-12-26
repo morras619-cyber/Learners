@@ -114,6 +114,23 @@ export async function wordLessonOffered(
   return !!now && lessonsFor(now.ask).length > 0;
 }
 
+/**
+ * No screen holds only a sentence. "Now you" stands beside the child's own question; a step in
+ * between keeps what the child has just found; a first step shows the example's question.
+ */
+export function withBoard(steps: WordStep[], example: string, q: Ask): WordStep[] {
+  let seen = [example];
+  return steps.map((step, i) => {
+    if (step.act?.kind === "judge" || step.emoji) return step;
+    if (step.act) seen = step.act.cards.filter((c) => c.fits).map((c) => c.text);
+    else if (step.show) seen = step.show;
+    else if (i === steps.length - 1 && i > 0 && q.prompt.length <= 160)
+      return { ...step, show: [q.prompt], ...(q.picture && { emoji: q.picture }) };
+    else return { ...step, show: seen };
+    return step;
+  });
+}
+
 function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   return steps.map(({ act, ...step }) => {
     if (!act) return step;
@@ -149,8 +166,10 @@ export async function openWordLesson(
       language: now.ask.language,
       prompt: lesson.prompt,
       ...(lesson.kind === "clue" && { own: true as const }),
-      steps: screenSteps(lesson.steps, rng),
-      ...(lesson.another && { another: screenSteps(lesson.another, rng) }),
+      steps: screenSteps(withBoard(lesson.steps, lesson.prompt, now.ask), rng),
+      ...(lesson.another && {
+        another: screenSteps(withBoard(lesson.another, lesson.prompt, now.ask), rng),
+      }),
     };
   }
   return null;
