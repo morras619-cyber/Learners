@@ -14,6 +14,7 @@ import { Tutor } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
 import { WordTutor } from "@/components/kids/WordTutor";
 import { workedSteps } from "@/components/kids/worked-steps";
+import { helpEndMessagesFor } from "@/i18n/help-end";
 import { messagesFor } from "@/i18n";
 import { questionCalmFor } from "@/i18n/question-calm";
 import { firstMove as firstMoveIn } from "@/practice/first-move";
@@ -859,7 +860,7 @@ export function QuestionCard(props: Props) {
                     ? h.twinRight
                     : done.outcome === "shown"
                       ? h.shown
-                      : h.twinWrong}
+                      : helpEndMessagesFor(props.language).stillNotRight}
               </span>
             </p>
             {!doneRight && (
