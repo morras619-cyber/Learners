@@ -272,7 +272,8 @@ export function filterCandidates(
  * lesson or a score.
  *  - The parent's class topic decides the pace: nothing comes next while it is not done.
  *  - With no class topic, it starts from the first done topic in the sequence, never from the one
- *    checked last, so a later check-up does not move the child about.
+ *    checked last. An earlier topic that is not done does not stop this, unless it has a step
+ *    today: that step leads, and the next topic waits, so a due check-up does not move it on.
  *  - A topic that is done, held, or without practice is passed over.
  *  - It adds nothing past a topic that has its own step (which is offered already), or where the
  *    Brain only has nothing due today: that topic is not done yet.
@@ -286,15 +287,15 @@ export function nextTopic(
   const said = (id: string) => facts.brain.filter((a) => a.topicId === id);
   const done = (t: SequenceTopic) => said(t.topicId).some((a) => a.advice === "done");
   const held = (t: SequenceTopic) => said(t.topicId).some((a) => a.advice === "hold");
+  const hasStep = (t: SequenceTopic) => eligible.some((c) => c.topicId === t.topicId);
   const underWay = (t: SequenceTopic) =>
-    !done(t) &&
-    (eligible.some((c) => c.topicId === t.topicId) ||
-      (!held(t) && said(t.topicId).some((a) => a.advice !== "not_led")));
+    !done(t) && (hasStep(t) || (!held(t) && said(t.topicId).some((a) => a.advice !== "not_led")));
   const sequence = facts.sequences?.[subjectCode] ?? [];
   const inClass = facts.classTopics[subjectCode];
-  const at = sequence.findIndex((t) => (inClass ? t.topicId === inClass : done(t) || underWay(t)));
+  const at = sequence.findIndex((t) => (inClass ? t.topicId === inClass : done(t)));
   const from = sequence[at];
   if (!from || !done(from)) return null;
+  if (!inClass && sequence.slice(0, at).some(hasStep)) return null;
   for (const topic of sequence.slice(at + 1)) {
     if (underWay(topic)) return null;
     if (!done(topic) && !held(topic) && topic.hasPractice) return { topic, from };
@@ -435,7 +436,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
 
   // FD-0064 behaviour 4: one next topic for each subject with a finished topic.
   const eligible = [...filtered.eligible];
-  for (const code of Object.keys(facts.sequences ?? {}).filter(inScope)) {
+  for (const code of facts.subjects.filter(inScope)) {
     const found = nextTopic(facts, code, filtered.eligible);
     if (!found) continue;
     // The calendar's term is the default recommendation; learning ahead is the child's own choice

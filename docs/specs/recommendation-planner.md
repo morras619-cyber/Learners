@@ -75,7 +75,10 @@ Built behind `INTELLIGENT_HOME`, for the home, the subject page, the end of a se
   its own, or where the Brain only has nothing due today, no next topic is added.
 - The parent's class topic leads while it has something to offer, and is never changed by the app.
   Once it is done, the child goes on from there. With no class topic, the next topic is the first
-  gap after the first finished topic in the plan, so it does not move with the latest check-up.
+  gap after the first finished topic in the plan. An earlier topic that is not done does not stop
+  this. On a day such a topic has a step, that step leads and no next topic is added, so the next
+  topic does not move with a check-up that is due.
+- After a round or a test on the next topic, it still waits behind whatever the Brain has due.
 - A next topic in a later term than both the calendar's and the finished topic's is added only
   inside the subject the child chose, not on the home. The Brain's own steps are not limited by term.
 - It is an ordinary practice invitation in the existing words. At the end of the year's sequence no

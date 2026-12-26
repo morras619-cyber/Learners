@@ -40,7 +40,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
 import { plannerFacts } from "./facts";
-import { homeInvitation } from "./home";
+import { homeInvitation, subjectStep } from "./home";
 import { plan } from "./plan";
 
 const db = testDb();
@@ -214,6 +214,24 @@ describe("the next topic after one the Brain calls done", () => {
     const carryOn = await surfaces(open);
     expect(carryOn.ids).toEqual(everywhere(decimals));
     expect(carryOn.home.activity).toMatchObject({ inProgress: true });
+  }, 240_000);
+
+  it("after a round on the next topic, a memory check that is due elsewhere still leads", async () => {
+    const kid = await child(4);
+    let due = true;
+    vi.spyOn(tutor, "tutorStepInTopic").mockImplementation(async (_db, _kid, topicId) =>
+      topicId === fourLater && due
+        ? { kind: "journey", topicId, skillId: "made-up", why: "memory_check" }
+        : { kind: "rest", topicId, on: null, why: "well_done" },
+    );
+    const step = async (ids: { topicIds?: string[]; notYetIds?: string[] }) =>
+      (await subjectStep(db, kid.deviceId, kid.learner, "MATH", homeEn, { ...opts, ...ids }))
+        ?.activity;
+    for (const ids of [{ topicIds: [fourNext] }, { notYetIds: [fourNext] }])
+      expect(await step(ids)).toMatchObject({ topicId: fourLater, purpose: "retention_check" });
+    // Nothing else due: the next topic, in its own place.
+    due = false;
+    expect(await step({ topicIds: [fourNext] })).toMatchObject({ source: "next_topic" });
   }, 240_000);
 
   it("a class topic that is not done always leads", async () => {

@@ -605,6 +605,34 @@ describe("FD-0064 behaviour 4: after a finished topic, the next one in the seque
     ]);
   });
 
+  it("an earlier topic that is not done, with nothing due today, does not stop the next one", () => {
+    // Grade 5: multiplication (A) can never be called done today, fractions (B) is.
+    const p = plan(after([today(A), done(B)]), "home");
+    expect(p.primary).toMatchObject({ topicId: C, source: "next_topic" });
+    // On a day it has something due, that leads.
+    const due = plan(after([checkup(A, "more_evidence"), done(B)]), "home");
+    expect(due.primary).toMatchObject({ topicId: A, kind: "checkup" });
+  });
+
+  it("answers only for the child's own subjects, in their order", () => {
+    const eng = [
+      { topicId: "e-1", approved: true, hasPractice: true, term: 1 },
+      { topicId: "e-2", approved: true, hasPractice: true, term: 1 },
+    ];
+    const e1 = topic("e-1", "ENG_HL", { kind: "rest", topicId: "e-1", on: null, why: "well_done" });
+    const f = after([done(A), e1], {
+      subjects: ["ENG_HL", "MATH"],
+      sequences: { MATH: seq(), ENG_HL: eng },
+    });
+    const ids = (x: typeof f) => {
+      const p = plan(x, "home");
+      return [p.primary, ...p.alternatives].map((c) => c?.topicId);
+    };
+    expect(ids(f)).toEqual(["e-2", B]);
+    expect(ids({ ...f, subjects: ["MATH"] })).toEqual([B]);
+    expect(plan({ ...f, subjects: ["MATH"] }, "home").excluded).toEqual([]);
+  });
+
   it("does not move with the latest check: the earliest gap after the first done topic", () => {
     for (const brain of [
       [done(A), done(C)],
