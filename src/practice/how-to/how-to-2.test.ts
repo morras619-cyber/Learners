@@ -549,4 +549,56 @@ describe("corrections after the maths review", () => {
         expect(String(own.answer)).toMatch(/o'clock|:00|^one$/);
       }
   });
+
+  it("no two steps next to each other have the same picture: every step points at its words", () => {
+    const SMALL = 4;
+    for (const kind of SECOND)
+      for (const { lesson, lang } of lessons(kind, SMALL, ["en", "af"]))
+        for (const steps of both(lesson))
+          steps.slice(1, -1).forEach((s, i) => {
+            const [was, now] = [steps[i], s].map((x) => JSON.stringify(pictureOf(x)));
+            expect(now, `${kind} ${lang}: ${steps[i].say} || ${s.say}`).not.toBe(was);
+          });
+  });
+
+  it("what a picture points out is what the step says", () => {
+    let seen = 0;
+    for (const kind of SECOND)
+      for (const { lesson } of lessons(kind, 4))
+        for (const [i, s] of both(lesson).flat().entries()) {
+          const { mark } = pictureOf(s);
+          if (!mark || !("text" in mark) || !mark.text) continue;
+          seen++;
+          // Said now, or just before ("There is nothing left over").
+          const said = numbersIn(`${both(lesson).flat()[i - 1]?.say ?? ""} ${s.say}`);
+          for (const n of numbersIn(mark.text)) {
+            // One more goes in (+1); one thing in each part; a rule as one line.
+            if (mark.on === "each" || mark.on === "cols") continue;
+            expect(said, `${s.say} / ${mark.text}`).toContain(n);
+          }
+        }
+    expect(seen).toBeGreaterThan(200);
+  });
+
+  it("a graph points: the bar that is asked, then the side, then across to the number", () => {
+    let seen = 0;
+    for (const { lesson } of lessons("read-bar-graph", 20)) {
+      const p = lesson.steps.map(pictureOf);
+      if (p[0].kind !== "graph" || !p[0].askBar) continue;
+      seen++;
+      const [bar] = p[0].lit!;
+      const { graph } = p[0];
+      expect(lesson.steps[0].say).toContain(graph.bars[bar.bar].label);
+      for (const x of p.slice(0, 4)) expect(x).toMatchObject({ kind: "graph", lit: [bar] });
+      expect(p[1]).toMatchObject({ side: 2 });
+      expect(numbersIn(lesson.steps[1].say)).toEqual([graph.step]);
+      expect(p[2]).toMatchObject({ guides: true });
+      expect(numbersIn(lesson.steps[2].say)).toEqual([graph.bars[bar.bar].value]);
+      // The second way keeps the counted boxes while it multiplies.
+      const last = pictureOf(lesson.another.at(-2)!);
+      expect(last).toMatchObject({ kind: "graphPiece", guide: true, from: 0 });
+      if (last.kind === "graphPiece") expect(last.counted).toBe(last.to);
+    }
+    expect(seen).toBeGreaterThan(20);
+  });
 });

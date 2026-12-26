@@ -51,6 +51,7 @@ const en = {
     land: () => "Tap where you land.",
     fives: () => "Count in 5s. Tap the next number.",
     line: () => "Count the lines. Tap the next one.",
+    side: () => "Look at the numbers on the side. Tap the next one.",
   } satisfies Record<TapAsk, (n: S) => S>,
 
   pick: {
@@ -58,6 +59,8 @@ const en = {
     digit: "Tap the digit.",
     differ: "Start at the left. Tap the first place where the digits are different.",
     find: "Keep counting. Tap your next number.",
+    /** After "Find Pears at the bottom." */
+    bar: "Tap its bar.",
     near: (n: S) => `Which one is ${n} closer to? Tap it.`,
   },
   /** Added to the step's own question when the answer is in the picture. */
@@ -83,6 +86,7 @@ const en = {
     countUp: (n, m) => `Count up from 0. You say ${n} before ${m}. So ${n} is smaller.`,
     half: (n, m) => `Halfway is ${m}. On which side of halfway is ${n}?`,
     notNext: () => "Go one number at a time. Read the question at the top again.",
+    otherBar: (n) => `That is the bar of ${n}. Look at the names under the bars.`,
   } satisfies Record<Why, Reply>,
 
   picture: {
@@ -134,6 +138,7 @@ const af: DoItMessages = {
     land: () => "Tik waar jy land.",
     fives: () => "Tel in 5'e. Tik op die volgende getal.",
     line: () => "Tel die lyne. Tik op die volgende een.",
+    side: () => "Kyk na die getalle aan die kant. Tik op die volgende een.",
   },
 
   pick: {
@@ -141,6 +146,7 @@ const af: DoItMessages = {
     digit: "Tik op die syfer.",
     differ: "Begin links. Tik op die eerste plek waar die syfers verskil.",
     find: "Tel verder. Tik op jou volgende getal.",
+    bar: "Tik op sy staaf.",
     near: (n) => `Naaste aan watter een is ${n}? Tik daarop.`,
   },
   tapIt: "Tik daarop.",
@@ -165,6 +171,7 @@ const af: DoItMessages = {
     countUp: (n, m) => `Tel van 0 af. Jy sê ${n} voor ${m}. Dus is ${n} kleiner.`,
     half: (n, m) => `Halfpad is ${m}. Aan watter kant van halfpad is ${n}?`,
     notNext: () => "Gaan een getal op 'n slag. Lees weer die vraag bo.",
+    otherBar: (n) => `Dit is die staaf van ${n}. Kyk na die name onder die stawe.`,
   },
 
   picture: {

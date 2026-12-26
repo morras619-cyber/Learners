@@ -216,6 +216,10 @@ Phase, SP = Senior Phase Mathematics.
 After a separate maths review and a language review (both AI, 26 December 2026) this changed:
 
 - At "Your question" the child sees the picture of their own question (clock, graph, table), in every draft.
+  It is as big as the free space on a 390 x 664 phone allows; letters stay 12 px or more.
+- In kinds 6 to 21 no two steps next to each other show the same picture: each step points at what it says
+  (a ring, one bright bar, a dotted line to the side, a number under each picture). A test keeps it so. The
+  first five kinds still have such pairs (open question for their author).
 - On the clock one hand is bright and the other pale. The child taps the numbers while counting in fives.
 - A time on the hour and the word for 1 have one way only: no honest second way was found.
 - In bar graphs the example has the same steps on the side as the child's graph, except when the child's

@@ -157,6 +157,15 @@ body {
 .tutor-pop {
   animation: tutor-pop 0.45s ease-out both;
 }
+/* A dotted line that grows from the top of a bar to the side. */
+@keyframes tutor-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.tutor-grow {
+  animation: tutor-grow 0.9s ease-in-out both;
+}
 .tutor-draw {
   stroke-dasharray: 1;
   animation: tutor-draw 0.7s ease-in-out both;
@@ -190,6 +199,7 @@ body {
   [data-band] .act-hand,
   .act-hint,
   .tutor-pop,
+  .tutor-grow,
   .tutor-draw {
     animation: none;
   }

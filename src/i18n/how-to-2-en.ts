@@ -587,6 +587,8 @@ export const howTo2En = {
     parts: (total: S, a: S, b: S) => `The whole is ${total}. The parts are ${a} and ${b}.`,
     piece: (x: S, run: S) => `Counted on the bar of ${x}: ${run}.`,
     times: (run: S) => `Under the line: ${run}.`,
+    shown: (run: S) => `Pointed out: ${run}.`,
+    joined: (run: S) => `Bars end to end: ${run}. All of it is a question mark.`,
   },
 };
 

@@ -564,5 +564,7 @@ export const howTo2Af: HowTo2Messages = {
     parts: (total, a, b) => `Die geheel is ${total}. Die dele is ${a} en ${b}.`,
     piece: (x, run) => `Getel op die staaf van ${x}: ${run}.`,
     times: (run) => `Onder die lyn: ${run}.`,
+    shown: (run) => `Uitgewys: ${run}.`,
+    joined: (run) => `Stawe punt aan punt: ${run}. Die geheel is 'n vraagteken.`,
   },
 };

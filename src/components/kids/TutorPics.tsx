@@ -5,10 +5,12 @@
  * manipulatives): real cubes, ones turquoise, tens yellow, hundreds lavender.
  */
 import type { CSSProperties, ReactNode } from "react";
+import { messagesFor } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
-import { blocksOf, type Blocks, type Pic, type TapAsk } from "@/practice/how-to/act";
+import { blocksOf, type Blocks, type Mark, type Pic, type TapAsk } from "@/practice/how-to/act";
 import type { Token, Tone } from "@/practice/tutor";
-import { GraphPiece, LessonClock, Parts } from "./LessonPics";
+import { GraphPiece, LessonGraph, PictoSvg, TableSvg, Under, POINT, wide } from "./LessonGraphs";
+import { Bracket, Joined, LessonClock, Parts, Stars } from "./LessonPics";
 import { ScenePicture } from "./Tutor";
 import { Check } from "./icons";
 import { FractionText } from "./ui";
@@ -119,17 +121,20 @@ const at = (x: number, y: number): CSSProperties => ({
 });
 
 function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }) {
-  const { stops, labels, shown, notes, hideLast } = pic;
+  const { stops, labels, shown, notes, hideLast, mark } = pic;
   const last = stops.length - 1;
   const back = stops[last] < stops[0];
-  const whole = Math.abs(stops[last] - stops[0]) || 1;
+  const [low, top] = [Math.min(...stops), Math.max(...stops)];
+  const whole = top - low || 1;
+  // A jump too far and then back again ("125, that is 25 too much"): only true distances work.
+  const turns = low < Math.min(stops[0], stops[last]) || top > Math.max(stops[0], stops[last]);
   const pad = 26;
   const room = LINE - 2 * pad;
   const sizes = stops.slice(1).map((s, i) => Math.abs(s - stops[i]));
   // True distances where they can be seen; else equal ones, with a break in the long jumps.
-  const real = Math.min(...sizes) / whole >= 40 / room || new Set(sizes).size === 1;
-  const share = (i: number) => (real ? Math.abs(stops[i] - stops[0]) / whole : i / last);
-  const x = (i: number) => pad + room * (back ? 1 - share(i) : share(i));
+  const real = turns || Math.min(...sizes) / whole >= 40 / room || new Set(sizes).size === 1;
+  const share = (i: number) => (real ? (stops[i] - low) / whole : back ? 1 - i / last : i / last);
+  const x = (i: number) => pad + room * share(i);
   const longest = Math.max(...stops.map((s) => f(s).length));
   const gap = Math.min(...sizes.map((_, i) => Math.abs(x(i + 1) - x(i))));
   const size = Math.min(28, Math.max(15, (gap - 4) / (longest * 0.6)));
@@ -144,7 +149,7 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
   const next = hit ? shown + 1 : -1;
   return (
     <div className="relative" style={lineBox}>
-      <svg viewBox={`0 0 ${LINE} ${HIGH}`} className="h-full w-full" aria-hidden>
+      <svg viewBox={`0 0 ${LINE} ${HIGH}`} className="h-full w-full overflow-visible" aria-hidden>
         <line
           x1={4}
           y1={Y}
@@ -218,6 +223,68 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
             </g>
           );
         })}
+        {mark?.on === "count" &&
+          labels.slice(0, shown).map((_, i) => {
+            const r = Math.max(9, Math.min(13, gap * 0.42));
+            return (
+              <g key={i} className="tutor-pop">
+                <circle cx={middle(i)} cy={Y - high * 0.42} r={r} fill={POINT} />
+                <text
+                  x={middle(i)}
+                  y={Y - high * 0.42 + 4.8}
+                  textAnchor="middle"
+                  fontSize={Math.max(12, r * 1.2)}
+                  fontWeight={800}
+                  fill="white"
+                >
+                  {i + 1}
+                </text>
+              </g>
+            );
+          })}
+        {(mark?.on === "start" || mark?.on === "land") && (
+          <NumberRing
+            x={x(mark.on === "start" ? 0 : shown)}
+            y={Y + 50 + (two && (mark.on === "start" ? 0 : shown) % 2 ? size + 4 : 0)}
+            text={f(stops[mark.on === "start" ? 0 : shown])}
+            size={size}
+          />
+        )}
+        {mark?.on === "far" && (
+          <g className="tutor-pop">
+            <path
+              d={`M${x(shown)} ${Y - 26} H${x(last) + (back ? 12 : -12)}`}
+              stroke={POINT}
+              strokeWidth={3.5}
+              strokeDasharray="1 8"
+              strokeLinecap="round"
+            />
+            <path
+              d={
+                back ? `M${x(last)} ${Y - 26} l12 -7 v14 Z` : `M${x(last)} ${Y - 26} l-12 -7 v14 Z`
+              }
+              fill={POINT}
+            />
+            <text
+              x={(x(shown) + x(last)) / 2}
+              y={Y - 38}
+              textAnchor="middle"
+              fontSize={26}
+              fontWeight={800}
+              fill={POINT}
+            >
+              {mark.text}
+            </text>
+          </g>
+        )}
+        {mark?.on === "span" && (
+          <Bracket
+            from={x(0)}
+            to={x(shown)}
+            y={Y + 66 + (two ? size + 4 : 0) + (notes ? 18 : 0)}
+            text={mark.text}
+          />
+        )}
         {/* Where the child is now. */}
         <circle
           r={9}
@@ -238,6 +305,24 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
         />
       )}
     </div>
+  );
+}
+
+/** A ring round one number of the line. */
+function NumberRing({ x, y, text, size }: { x: number; y: number; text: string; size: number }) {
+  const w = Math.max(size * 1.2, wide(text, size)) + 12;
+  return (
+    <rect
+      x={x - w / 2}
+      y={y - size * 1.02}
+      width={w}
+      height={size * 1.4}
+      rx={12}
+      fill="none"
+      stroke={POINT}
+      strokeWidth={3}
+      className="tutor-pop"
+    />
   );
 }
 
@@ -265,7 +350,7 @@ function Ruler({
       : undefined;
   return (
     <div className="relative" style={lineBox}>
-      <svg viewBox={`0 0 ${LINE} ${HIGH}`} className="h-full w-full" aria-hidden>
+      <svg viewBox={`0 0 ${LINE} ${HIGH}`} className="h-full w-full overflow-visible" aria-hidden>
         <line
           x1={pad}
           y1={Y}
@@ -287,6 +372,10 @@ function Ruler({
               stroke="#52525b"
               strokeWidth={3}
             />
+          ))}
+        {pic.mark?.on === "spans" &&
+          pic.mark.spans.map((s) => (
+            <Bracket key={s.from} from={x(s.from)} to={x(s.to)} y={Y + 64} text={s.text} />
           ))}
         {/* A mark without a label is only a small line. */}
         {pic.marks
@@ -479,12 +568,28 @@ function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: P
   const rows = last.kind === "dots" ? last.rows : pic.rows;
   const px = Math.floor(Math.min(30, 280 / pic.cols - 6, 270 / rows - 8));
   const split = hit?.ask === "split";
+  const { mark } = pic;
   return (
-    <div className="relative flex flex-col gap-2">
+    <div
+      className={`relative flex flex-col gap-2 ${mark?.on === "all" ? "items-center rounded-2xl p-2 ring-4 ring-[#c2410c]" : ""}`}
+    >
       {times(rows, (r) => {
         const there = r < pic.rows;
         return (
-          <div key={`${r}-${there}`} className="relative">
+          <div
+            key={`${r}-${there}`}
+            className={`relative ${mark?.on === "split" && r === mark.n ? "mt-5" : ""} ${
+              mark?.on === "row" && r === 0 ? "rounded-xl p-1 ring-4 ring-[#c2410c]" : ""
+            }`}
+          >
+            {(mark?.on === "rows" || (mark?.on === "row" && r === 0)) && (
+              <b
+                aria-hidden
+                className="tutor-pop absolute top-1/2 -left-8 -translate-y-1/2 text-2xl text-[#c2410c]"
+              >
+                {mark.on === "row" ? mark.text : r + 1}
+              </b>
+            )}
             <div
               aria-hidden
               className={`flex justify-center gap-1.5 ${there ? "tutor-pop" : "opacity-20"}`}
@@ -511,6 +616,7 @@ function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: P
         );
       })}
       {hit && split && <Tap hit={hit} className="-inset-3" />}
+      <Under text={mark?.on === "all" ? mark.text : undefined} />
     </div>
   );
 }
@@ -519,6 +625,8 @@ function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: P
 
 function Bar({ pic, hit }: { pic: Extract<Pic, { kind: "bar" }>; hit?: Hit }) {
   const rest = pic.d - pic.a - pic.b;
+  const { mark } = pic;
+  const ringed = mark?.on === "part" ? mark.n : mark?.on === "one" ? 1 : 0;
   return (
     <div className="w-full px-2">
       <div className="relative">
@@ -528,10 +636,19 @@ function Bar({ pic, hit }: { pic: Extract<Pic, { kind: "bar" }>; hit?: Hit }) {
               key={i}
               className={`flex-1 border-r-[3px] border-zinc-700 transition-colors duration-300 last:border-r-0 motion-reduce:transition-none ${
                 i < pic.a ? "bg-blue-500" : i < pic.a + pic.b ? "bg-orange-400" : "bg-white"
-              }`}
-            />
+              } flex items-center justify-center text-2xl font-extrabold text-zinc-950`}
+            >
+              {mark?.on === "rest" && i >= pic.a + pic.b ? i - pic.a - pic.b + 1 : ""}
+            </span>
           ))}
         </div>
+        {ringed > 0 && (
+          <span
+            aria-hidden
+            className="tutor-pop absolute -top-2 -bottom-2 -left-2 rounded-2xl border-4 border-[#c2410c]"
+            style={{ width: `calc(${(ringed / pic.d) * 100}% + 14px)` }}
+          />
+        )}
         {hit && <Tap hit={hit} className="-inset-2 rounded-3xl" />}
       </div>
       {/* How many in each part, so the colour is never the only clue. */}
@@ -540,13 +657,27 @@ function Bar({ pic, hit }: { pic: Extract<Pic, { kind: "bar" }>; hit?: Hit }) {
         {pic.b > 0 && <span style={{ flex: pic.b }}>{f(pic.b)}</span>}
         {rest > 0 && <span style={{ flex: rest }}>&nbsp;</span>}
       </div>
+      {mark && "text" in mark && (
+        <Under text={mark.on === "one" ? `1 → ${mark.text}` : mark.text} />
+      )}
     </div>
   );
 }
 
 type Strip = { n: number; d: number; label?: string };
 const STRIP = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-orange", "bg-brand-teal"];
-function Strips({ strips, last, hit }: { strips: Strip[]; last: Pic; hit?: Hit }) {
+function Strips({
+  strips,
+  last,
+  hit,
+  each,
+}: {
+  strips: Strip[];
+  last: Pic;
+  hit?: Hit;
+  /** A number in every piece. */
+  each?: string;
+}) {
   const after =
     last.kind === "visual" && last.visual.kind === "fractionStrips" ? last.visual.strips : strips;
   const target = after.findIndex((x, i) => strips[i]?.d !== x.d);
@@ -564,8 +695,10 @@ function Strips({ strips, last, hit }: { strips: Strip[]; last: Pic; hit?: Hit }
                   key={`${x.d}-${i}`}
                   className={`tutor-pop flex-1 border-r-2 border-zinc-600 last:border-r-0 ${
                     i < x.n ? STRIP[k % STRIP.length] : "bg-white"
-                  }`}
-                />
+                  } flex items-center justify-center text-3xl font-extrabold text-[#c2410c]`}
+                >
+                  {each}
+                </span>
               ))}
             </div>
             {hit?.ask === "cut" && k === target && <Tap hit={hit} className="-inset-1.5" />}
@@ -588,7 +721,26 @@ function Strips({ strips, last, hit }: { strips: Strip[]; last: Pic; hit?: Hit }
 
 // ---------- Tens and ones ----------
 
-function Sticks({ tens, ones, hit, big }: { tens: number; ones: number; hit?: Hit; big: boolean }) {
+function Sticks({
+  tens,
+  ones,
+  hit,
+  big,
+  called,
+}: {
+  tens: number;
+  ones: number;
+  hit?: Hit;
+  big: boolean;
+  /** The name of the tens and of the ones. */
+  called?: string[];
+}) {
+  const under = (i: number) =>
+    called?.[i] && (
+      <b aria-hidden className="tutor-pop w-full text-center text-2xl text-[#c2410c]">
+        {called[i]}
+      </b>
+    );
   const high = big ? "h-24" : "h-20";
   const onTens = hit && ["openTen", "addTens", "takeTens"].includes(hit.ask);
   const stick = (k: number) => (
@@ -604,6 +756,7 @@ function Sticks({ tens, ones, hit, big }: { tens: number; ones: number; hit?: Hi
               <span className="absolute top-1/2 -right-0.5 -left-0.5 h-3 -translate-y-1/2 rounded bg-rose-500" />
             </span>
           ))}
+          {under(0)}
           {hit && onTens && <Tap hit={hit} className="-inset-2" />}
         </div>
       )}
@@ -619,6 +772,7 @@ function Sticks({ tens, ones, hit, big }: { tens: number; ones: number; hit?: Hi
               ))}
             </span>
           ))}
+          {under(1)}
           {hit && !onTens && <Tap hit={hit} className="-inset-2" />}
         </div>
       )}
@@ -767,20 +921,28 @@ function Lines({
         style={{ fontSize: blocks ? Math.min(size, blocks.hundreds > 5 ? 26 : 30) : size }}
       >
         {pic.lines.map((line, i) => (
-          <Line key={i} line={line} />
+          <Line key={i} line={line} mark={pic.mark} />
         ))}
       </div>
       {blocks && <BlockRow blocks={blocks} hit={hit} />}
     </div>
   );
 }
-const Line = ({ line }: { line: Token[] }) => (
+const Line = ({ line, mark }: { line: Token[]; mark?: Mark }) => (
   <p className="flex flex-wrap items-center justify-center gap-x-[0.25em] gap-y-1">
     {line.map((t, i) => {
       const [before, after] = t.text.split("□");
       return (
         <span key={`${i}-${t.text}`} className={after === undefined ? TONE[t.tone ?? "plain"] : ""}>
-          {after === undefined ? (
+          {mark?.on === "piece" ? (
+            <>
+              {t.text.slice(0, mark.from)}
+              <mark className="rounded-lg bg-yellow-200 px-0.5 text-inherit">
+                {t.text.slice(mark.from, mark.to)}
+              </mark>
+              {t.text.slice(mark.to)}
+            </>
+          ) : after === undefined ? (
             <FractionText text={t.text} />
           ) : (
             <>
@@ -813,51 +975,66 @@ function Chart({
   const byDigit =
     spots && spots.labels.length === pic.numbers.length && pic.highlight !== undefined;
   const text = places > 5 ? "text-3xl" : "text-4xl";
+  const { mark } = pic;
+  const later = (p: number) =>
+    mark?.on === "later" && pic.highlight !== undefined && p < pic.highlight;
   return (
-    <div className="flex w-full justify-center gap-1">
-      {times(places, (c) => {
-        const p = places - 1 - c;
-        const lit = p === pic.highlight;
-        const cells = pic.numbers.map((n, r) => {
-          const d = String(n).at(-1 - p) ?? "";
-          return (
-            <span
-              key={r}
-              className={`flex h-14 items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
-            >
-              {byDigit && lit && spots ? (
-                <Spot spots={spots} i={r}>
+    <div className="w-full">
+      <div className="relative flex w-full justify-center gap-1">
+        {times(places, (c) => {
+          const p = places - 1 - c;
+          const lit = p === pic.highlight;
+          const cells = pic.numbers.map((n, r) => {
+            const d = String(n).at(-1 - p) ?? "";
+            return (
+              <span
+                key={r}
+                className={`flex h-14 items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
+              >
+                {byDigit && lit && spots ? (
+                  <Spot spots={spots} i={r}>
+                    <span aria-hidden>{d}</span>
+                  </Spot>
+                ) : (
                   <span aria-hidden>{d}</span>
-                </Spot>
-              ) : (
-                <span aria-hidden>{d}</span>
+                )}
+              </span>
+            );
+          });
+          return (
+            <div
+              key={p}
+              className={`relative flex max-w-20 min-w-0 flex-1 flex-col gap-0.5 overflow-visible rounded-2xl p-1 ${lit ? "bg-yellow-400" : "bg-zinc-200"} ${later(p) ? "opacity-30" : ""} ${
+                mark?.on === "left" && c === 0 ? "ring-4 ring-[#c2410c]" : ""
+              }`}
+            >
+              <span
+                aria-hidden
+                className={`py-1 text-center text-base font-extrabold ${
+                  mark?.on === "names"
+                    ? "rounded-xl bg-[#ffedd5] text-[#c2410c] ring-2 ring-[#c2410c]"
+                    : "text-zinc-700"
+                }`}
+              >
+                {headings[p]}
+              </span>
+              {cells}
+              {hit && p === target && <Tap hit={hit} className="-inset-1" />}
+              {spots && !byDigit && (
+                <button
+                  type="button"
+                  data-act="spot"
+                  aria-label={headings[p]}
+                  disabled={spots.tried.includes(c)}
+                  onClick={() => spots.onPick(c)}
+                  className="absolute inset-0 rounded-2xl ring-2 ring-[#8b80e8] disabled:bg-white/60"
+                />
               )}
-            </span>
+            </div>
           );
-        });
-        return (
-          <div
-            key={p}
-            className={`relative flex max-w-20 min-w-0 flex-1 flex-col gap-0.5 overflow-visible rounded-2xl p-1 ${lit ? "bg-yellow-400" : "bg-zinc-200"}`}
-          >
-            <span aria-hidden className="py-1 text-center text-base font-extrabold text-zinc-700">
-              {headings[p]}
-            </span>
-            {cells}
-            {hit && p === target && <Tap hit={hit} className="-inset-1" />}
-            {spots && !byDigit && (
-              <button
-                type="button"
-                data-act="spot"
-                aria-label={headings[p]}
-                disabled={spots.tried.includes(c)}
-                onClick={() => spots.onPick(c)}
-                className="absolute inset-0 rounded-2xl ring-2 ring-[#8b80e8] disabled:bg-white/60"
-              />
-            )}
-          </div>
-        );
-      })}
+        })}
+      </div>
+      <Under text={mark?.on === "worth" ? mark.text : undefined} />
     </div>
   );
 }
@@ -867,43 +1044,69 @@ function Area({
   colParts,
   filled,
   gap,
+  mark,
 }: {
   rowParts: number[];
   colParts: number[];
   filled: number;
   gap: boolean;
+  mark?: Mark;
 }) {
   return (
-    <div
-      aria-hidden
-      className="grid w-full items-center gap-1.5 text-center text-2xl font-extrabold"
-      style={{ gridTemplateColumns: `auto repeat(${colParts.length}, minmax(0, 1fr))` }}
-    >
-      <span className="text-zinc-500">×</span>
-      {colParts.map((c, i) => (
-        <span key={i} className="text-[#aa5003]">
-          {f(c)}
-        </span>
-      ))}
-      {rowParts.map((r, ri) => [
-        <span key={`r${ri}`} className="pr-1 text-[#006d70]">
-          {f(r)}
-        </span>,
-        ...colParts.map((c, ci) => {
-          const cell = ri * colParts.length + ci;
-          const done = cell < filled;
-          return (
-            <span
-              key={`${ri}-${ci}-${done}`}
-              className={`flex min-h-20 items-center justify-center rounded-xl border-4 ${
-                done ? "border-green-500 bg-green-100" : "border-zinc-300 bg-white"
-              } ${cell === filled - 1 ? "tutor-pop" : ""}`}
-            >
-              {done ? f(r * c) : gap && cell === filled ? <Box /> : ""}
-            </span>
-          );
-        }),
-      ])}
+    <div className="w-full">
+      {mark?.on === "heads" && (
+        <div
+          aria-hidden
+          className="tutor-pop ml-8 text-center text-3xl font-extrabold text-[#c2410c]"
+        >
+          {mark.text}
+          <div className="mx-6 mb-1 h-3 rounded-t-lg border-4 border-b-0 border-[#c2410c]" />
+        </div>
+      )}
+      <div
+        aria-hidden
+        className="grid w-full items-center gap-1.5 text-center text-2xl font-extrabold"
+        style={{ gridTemplateColumns: `auto repeat(${colParts.length}, minmax(0, 1fr))` }}
+      >
+        <span className="text-zinc-500">×</span>
+        {colParts.map((c, i) => (
+          <span key={i} className="text-[#aa5003]">
+            {f(c)}
+          </span>
+        ))}
+        {rowParts.map((r, ri) => [
+          <span key={`r${ri}`} className="pr-1 text-[#006d70]">
+            {f(r)}
+          </span>,
+          ...colParts.map((c, ci) => {
+            const cell = ri * colParts.length + ci;
+            const done = cell < filled;
+            return (
+              <span
+                key={`${ri}-${ci}-${done}`}
+                className={`flex min-h-20 items-center justify-center rounded-xl border-4 ${
+                  done ? "border-green-500 bg-green-100" : "border-zinc-300 bg-white"
+                } ${cell === filled - 1 ? "tutor-pop" : ""} ${
+                  mark?.on === "open" && cell === filled
+                    ? "border-dashed border-[#c2410c]! text-[#c2410c]"
+                    : ""
+                }`}
+              >
+                {done ? (
+                  f(r * c)
+                ) : mark?.on === "open" && cell === filled ? (
+                  mark.text
+                ) : gap && cell === filled ? (
+                  <Box />
+                ) : (
+                  ""
+                )}
+              </span>
+            );
+          }),
+        ])}
+      </div>
+      <Under text={mark?.on === "all" ? mark.text : undefined} />
     </div>
   );
 }
@@ -923,7 +1126,42 @@ export function Picture(props: Props) {
         />
       );
     case "parts":
-      return <Parts total={pic.total} part={pic.part} />;
+      return <Parts pic={pic} />;
+    case "joined":
+      return <Joined parts={pic.parts} />;
+    case "stars":
+      return <Stars pic={pic} />;
+    case "graph":
+      return (
+        <LessonGraph
+          pic={pic}
+          ring={ring}
+          spot={
+            spots &&
+            ((i, style) => (
+              <button
+                key={i}
+                type="button"
+                data-act="spot"
+                aria-label={spots.labels[i]}
+                disabled={spots.tried.includes(i)}
+                onClick={() => spots.onPick(i)}
+                style={style}
+                className="absolute rounded-2xl ring-2 ring-[#8b80e8] ring-inset active:bg-[#8b80e8]/20 disabled:bg-white/70"
+              />
+            ))
+          }
+        />
+      );
+    case "picto":
+      return (
+        <PictoSvg
+          graph={pic.graph}
+          emoji={messagesFor(language).mq.thingEmoji[pic.graph.thing]}
+          size={{ w: 340, h: 170 }}
+          look={pic}
+        />
+      );
     case "graphPiece":
       return <GraphPiece pic={pic} tapping={!!hit} ring={ring} />;
     case "jumps":
@@ -957,9 +1195,25 @@ export function Picture(props: Props) {
       return <Area {...pic} gap />;
     case "visual":
       if (pic.visual.kind === "bundles" && !pic.visual.hundreds)
-        return <Sticks tens={pic.visual.tens} ones={pic.visual.ones} hit={hit} big={big} />;
+        return (
+          <Sticks
+            tens={pic.visual.tens}
+            ones={pic.visual.ones}
+            hit={hit}
+            big={big}
+            called={pic.mark?.on === "called" ? pic.mark.names : undefined}
+          />
+        );
+      if (pic.visual.kind === "table") return <TableSvg table={pic.visual} mark={pic.mark} />;
       if (pic.visual.kind === "fractionStrips")
-        return <Strips strips={pic.visual.strips} last={last} hit={hit} />;
+        return (
+          <Strips
+            strips={pic.visual.strips}
+            last={last}
+            hit={hit}
+            each={pic.mark?.on === "each" ? pic.mark.text : undefined}
+          />
+        );
   }
   return (
     <div className="relative w-full">
@@ -967,6 +1221,7 @@ export function Picture(props: Props) {
         {pic.kind !== "groups" && (
           <ScenePicture scene={pic} headings={headings} language={language} />
         )}
+        <Under text={pic.mark?.on === "called" ? pic.mark.names.join(" ") : undefined} />
       </div>
       {hit && <Tap hit={hit} className="-inset-2" />}
     </div>

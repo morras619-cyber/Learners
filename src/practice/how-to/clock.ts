@@ -9,7 +9,7 @@ import type { Scene } from "../tutor";
 import type { DoStep, Pic } from "./act";
 import { f, line, say, search, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { drawn, ruler, words2, yours } from "./kit-2";
+import { drawn, point, ruler, words2, yours } from "./kit-2";
 
 export type Time = { h: number; min: number };
 const hour12 = (h: number) => ((h - 1 + 1200) % 12) + 1;
@@ -198,6 +198,7 @@ export function howToTimePassed(s: Setting): HowTo | null {
     at(
       k === 1 ? w.round(said(start + 2)) : w.again(f(k), said(start + 2 * k)),
       time(start + 2 * k),
+      { turns: k },
     ),
   );
 
@@ -213,23 +214,33 @@ export function howToTimePassed(s: Setting): HowTo | null {
   const early = start % 2 === 1;
   const lateHalf = (start + length) % 2 === 1;
   const whole = Math.floor((start + length) / 2) - Math.ceil(start / 2);
+  type Span = { from: number; to: number; text: string };
+  const spans = (list: Span[]) => ({ on: "spans" as const, spans: list });
+  const firstHalf = { from: start / 2, to: from + 1, text: "1/2" };
+  const lastHalf = { from: to - 1, to: (start + length) / 2, text: "1/2" };
+  const spaces = upTo(1, whole).map((k) => {
+    const at = Math.ceil(start / 2) + k;
+    return { from: at - 1, to: at, text: f(k) };
+  });
   return {
     prompt: q.howLongParty(said(start), said(start + length)),
     answer: long,
     steps: [
       at(w.start(said(start)), time(start)),
       ...rounds,
-      ...(half ? [at(w.halfMore(said(start + length)), time(start + length))] : []),
-      at(w.total(full, half, long), time(start + length)),
+      ...(half
+        ? [at(w.halfMore(said(start + length)), time(start + length), { turns: full + 0.5 })]
+        : []),
+      at(w.total(full, half, long), time(start + length), { turns: length / 2, tally: true }),
       yours(w.yoursRounds),
     ],
     another: [
       say(w.line, ruler(from, to, hours)),
       say(w.mark, party),
-      ...(early ? [say(w.toHour(f(hour12(from + 1))), party)] : []),
-      say(w.spaces(whole), party),
-      ...(lateHalf ? [say(w.halfSpace, party)] : []),
-      ...(early && lateHalf ? [say(w.twoHalves, party)] : []),
+      ...(early ? [point(say(w.toHour(f(hour12(from + 1))), party), spans([firstHalf]))] : []),
+      point(say(w.spaces(whole), party), spans(spaces)),
+      ...(lateHalf ? [point(say(w.halfSpace, party), spans([lastHalf]))] : []),
+      ...(early && lateHalf ? [point(say(w.twoHalves, party), spans([firstHalf, lastHalf]))] : []),
       say(w.soLong(long), line(long)),
       yours(w.yoursLine),
     ],

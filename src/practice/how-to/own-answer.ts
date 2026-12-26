@@ -11,7 +11,14 @@ export function printedIn(scene: Pic): string[] {
     case "clock":
       return scene.rim.map((x) => String(x.n));
     case "parts":
-      return [scene.total, scene.part, scene.total - scene.part].map(String);
+      return [scene.total, scene.part, ...(scene.open ? [] : [scene.total - scene.part])].map(
+        String,
+      );
+    case "joined":
+      return scene.parts.map((x) => x.label);
+    case "graph":
+    case "picto":
+      return graphText(scene.graph);
     case "graphPiece": {
       // Lines are counted 1, 2, 3; in the numbers of the graph the bar is read out.
       const { worth, from, to, graph } = scene;

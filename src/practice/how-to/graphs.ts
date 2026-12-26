@@ -9,12 +9,23 @@
  */
 import type { HowTo2Messages } from "@/i18n/how-to-2-en";
 import { pick, randomInt, shuffle } from "../numbers";
-import type { Scene, Step } from "../tutor";
+import type { Scene } from "../tutor";
 import type { Visual } from "../visuals";
-import type { DoStep } from "./act";
+import type { DoStep, Pic } from "./act";
 import { biggest, f, lines, numbersIn, say, search, tok, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bar, blocks, drawn, bothKnown, openJumps, plus, words2, yours } from "./kit-2";
+import {
+  bar,
+  blocks,
+  bothKnown,
+  drawn,
+  openJumps,
+  plus,
+  point,
+  starRows,
+  words2,
+  yours,
+} from "./kit-2";
 
 type Row = { label: string; k: number };
 type Ask = "value" | "difference" | "total";
@@ -101,6 +112,7 @@ function piece(
   a: { label: string; second: boolean; from: number; to: number },
   counted = 0,
   worth?: number,
+  guide = false,
 ): DoStep {
   const visual = (graph as Extract<Scene, { kind: "visual" }>).visual as Graph;
   return drawn(say(text, graph), {
@@ -112,8 +124,26 @@ function piece(
     to: a.to,
     counted,
     ...(worth ? { worth } : {}),
+    ...(guide ? { guide } : {}),
   });
 }
+
+type Bars = Extract<Pic, { kind: "graph" }>;
+/** The graph, and what the step points at in it. */
+const show = (text: string, graph: Scene, look: Omit<Bars, "kind" | "graph">): DoStep =>
+  drawn(say(text, graph), {
+    kind: "graph",
+    graph: (graph as Extract<Scene, { kind: "visual" }>).visual as Graph,
+    ...look,
+  });
+type Rows = Extract<Pic, { kind: "picto" }>;
+const showRows = (text: string, graph: Scene, look: Omit<Rows, "kind" | "graph">): DoStep =>
+  drawn(say(text, graph), {
+    kind: "picto",
+    graph: (graph as Extract<Scene, { kind: "visual" }>).visual as Rows["graph"],
+    showKey: true,
+    ...look,
+  });
 
 const adding = (values: number[]) =>
   values.slice(1).map((v, i) => {
@@ -141,28 +171,30 @@ function onBars(
   const [a, b] = rows;
   const [x, y] = [a.k * unit, b.k * unit];
   const times = (k: number) => `${f(k)} × ${f(unit)} = ${f(k * unit)}`;
+  const place = (r: Row) => ({ bar: order.indexOf(r), second });
   if (ask === "value") {
+    const lit = [place(a)];
     const whole = { label: a.label, second, from: 0, to: a.k };
     // Counting in the numbers of the graph may not pass the child's own answer: then count lines.
     const passes = unit > 1 && upTo(1, a.k).some((i) => i * unit === mine);
     return {
       steps: [
-        say(w.find(a.label), graph),
-        say(w.side(f(unit)), graph),
-        say(w.across(f(x)), graph),
-        say(w.soMany(a.label, f(x)), graph),
+        show(w.find(a.label), graph, { lit, askBar: true }),
+        show(w.side(f(unit)), graph, { lit, side: 2 }),
+        show(w.across(f(x)), graph, { lit, guides: true }),
+        show(w.soMany(a.label, f(x)), graph, { lit, guides: true, tops: true }),
         yours(w.yoursRead),
       ],
       another: [
-        say(w.side(f(unit)), graph),
+        show(w.side(f(unit)), graph, { side: 2 }),
         ...(passes
           ? [
               piece(w.climbLines(a.label, f(a.k)), graph, whole, a.k),
-              say(w.eachLine(f(unit), times(a.k)), graph),
+              piece(w.eachLine(f(unit), times(a.k)), graph, whole, a.k, undefined, true),
             ]
           : [
               piece(w.climb(a.label, counted(a.k, unit)), graph, whole, a.k, unit > 1 ? unit : 0),
-              say(w.top(f(x)), graph),
+              piece(w.top(f(x)), graph, whole, a.k, unit > 1 ? unit : 0, true),
             ]),
         yours(w.yoursClimb),
       ],
@@ -170,7 +202,10 @@ function onBars(
   }
   if (ask === "difference") {
     const extra = { label: a.label, second, from: b.k, to: a.k };
-    const read = say(w.both(a.label, f(x), b.label, f(y)), graph);
+    const read = show(w.both(a.label, f(x), b.label, f(y)), graph, {
+      lit: [place(a), place(b)],
+      guides: true,
+    });
     return {
       steps: [
         read,
@@ -192,16 +227,23 @@ function onBars(
   if (sums.some((t) => numbersIn(t).includes(mine)) || k === mine) return null;
   return {
     steps: [
-      say(w.all(order.map((r) => `${r.label} ${f(r.k * unit)}`).join(", ")), graph),
+      show(w.all(order.map((r) => `${r.label} ${f(r.k * unit)}`).join(", ")), graph, {
+        lit: order.map(place),
+        tops: true,
+      }),
       say(w.add(sums.join(", ")), written(sums)),
       yours(w.yoursAll),
     ],
     another: [
-      say(w.lines(plus(order.map((r) => r.k)), f(k)), graph),
-      say(
-        w.eachLine(f(unit), `${f(k)} × ${f(unit)} = ${f(k * unit)}`),
-        written([`${f(k)} × ${f(unit)} = ${f(k * unit)}`]),
-      ),
+      show(w.lines(plus(order.map((r) => r.k)), f(k)), graph, {
+        lit: order.map(place),
+        boxes: true,
+      }),
+      // The boxes stay: they are what is multiplied.
+      point(show(w.eachLine(f(unit), times(k)), graph, { lit: order.map(place), boxes: true }), {
+        on: "all",
+        text: times(k),
+      }),
       yours(w.yoursLines),
     ],
   };
@@ -250,7 +292,7 @@ export function howToPictograph(s: Setting): HowTo | null {
   const mine = Number(s.own.answer);
   const per = ownPer === 1 ? 1 : sizeFor(ownPer, ask, mine, [2, 5, 10]);
   const thing = pick(s.rng, ["apple", "star", "ball", "flower"] as const);
-  const key = say(per === 1 ? w.key1 : w.key(f(per)));
+  const key = per === 1 ? w.key1 : w.key(f(per));
   for (let i = 0; i < 40; i++) {
     const rows = makeRows(s, per, ask, ask === "total" ? 4 : 7);
     if (!rows) return null;
@@ -265,44 +307,48 @@ export function howToPictograph(s: Setting): HowTo | null {
       },
     });
     const graph = picture(order);
-    const keyed: Step = { ...key, scene: graph };
+    const keyed = showRows(key, graph, { key: true });
     const [a, b] = rows;
     const [x, y] = [a.k * per, b.k * per];
+    const [ra, rb] = [order.indexOf(a), order.indexOf(b)];
     // One picture for one child: the first step says so, in words.
     const key1 = per === 1 ? "" : ` ${q.pictoKey(q.thingEmoji[thing], f(per))}`;
     const head = `${w.other} ${q.favouriteFruit}${key1}`;
     if (ask === "value") {
       const up = per === 1 ? graph : climb(s, 0, a.k, per);
       if (!up) continue;
-      const stars: Scene = {
-        kind: "visual",
-        visual: { kind: "objects", count: a.k, thing: "star" },
-      };
       return {
         prompt: `${head}\n${q.graphValue(a.label)}`,
         answer: f(x),
         steps: [
           keyed,
-          say(w.row(a.label, f(a.k)), picture([a])),
+          showRows(w.row(a.label, f(a.k)), graph, { lit: [ra], under: "count" }),
           ...(per === 1 ? [] : [say(w.countIn(f(per), counted(a.k, per)), up)]),
-          say(w.soMany(a.label, f(x)), graph),
+          showRows(w.soMany(a.label, f(x)), graph, { lit: [ra], totals: "value" }),
           yours(w.yoursRow),
         ],
         another:
           per === 1
             ? [
-                say(w.dots(a.label), stars),
-                say(
-                  a.k < 5 ? w.fewFive(f(a.k)) : a.k === 5 ? w.fullFive : w.five(f(a.k - 5), f(a.k)),
-                  stars,
-                ),
-                say(w.soMany(a.label, f(x)), graph),
+                starRows(w.dots(a.label), a.k),
+                a.k < 5
+                  ? starRows(w.fewFive(f(a.k)), a.k, { on: "count" })
+                  : a.k === 5
+                    ? starRows(w.fullFive, a.k, { on: "all", text: f(5) })
+                    : starRows(w.five(f(a.k - 5), f(a.k)), a.k, { on: "five" }),
+                showRows(w.soMany(a.label, f(x)), graph, { lit: [ra], totals: "value" }),
                 yours(w.yoursDots),
               ]
             : [
-                say(w.row(a.label, f(a.k)), picture([a])),
-                say(w.timesKey(`${f(a.k)} × ${f(per)} = ${f(x)}`), picture([a])),
-                say(w.checkRow(a.label, f(x), b.label, f(y)), picture([a, b])),
+                showRows(w.row(a.label, f(a.k)), graph, { lit: [ra], under: "count" }),
+                showRows(w.timesKey(`${f(a.k)} × ${f(per)} = ${f(x)}`), graph, {
+                  lit: [ra],
+                  under: "each",
+                }),
+                showRows(w.checkRow(a.label, f(x), b.label, f(y)), graph, {
+                  lit: [ra, rb],
+                  totals: "value",
+                }),
                 yours(w.yoursKey),
               ],
       };
@@ -314,14 +360,18 @@ export function howToPictograph(s: Setting): HowTo | null {
         prompt: `${head}\n${q.graphDifference(a.label, b.label)}`,
         answer: f(x - y),
         steps: [
-          say(w.pair(a.label, b.label), two),
-          say(w.noPartner(f(extra), a.label), two),
-          say(per === 1 ? w.worth1(f(extra)) : w.worth(f(per), counted(extra, per), f(x - y)), two),
+          showRows(w.pair(a.label, b.label), two, {}),
+          showRows(w.noPartner(f(extra), a.label), two, { lit: [0], from: b.k }),
+          showRows(
+            per === 1 ? w.worth1(f(extra)) : w.worth(f(per), counted(extra, per), f(x - y)),
+            two,
+            { lit: [0], from: b.k, under: per === 1 ? "count" : "worth" },
+          ),
           yours(w.yoursPair),
         ],
         another: [
           keyed,
-          say(w.rows(a.label, f(x), b.label, f(y)), graph),
+          showRows(w.rows(a.label, f(x), b.label, f(y)), graph, { lit: [ra, rb], totals: "value" }),
           say(w.same(f(y)), bar(x, y)),
           bothKnown(say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y))),
           yours(w.yoursMinus),
@@ -337,16 +387,15 @@ export function howToPictograph(s: Setting): HowTo | null {
       answer: f(k * per),
       steps: [
         keyed,
-        say(w.everyRow(order.map((r) => `${r.label} ${f(r.k * per)}`).join(", ")), graph),
+        showRows(w.everyRow(order.map((r) => `${r.label} ${f(r.k * per)}`).join(", ")), graph, {
+          totals: "value",
+        }),
         say(w.add(sums.join(", ")), written(sums)),
         yours(w.yoursRows),
       ],
       another: [
-        say(w.allPictures(`${plus(ks)} = ${f(k)}`), graph),
-        say(
-          w.timesKey(`${f(k)} × ${f(per)} = ${f(k * per)}`),
-          written([`${f(k)} × ${f(per)} = ${f(k * per)}`]),
-        ),
+        showRows(w.allPictures(`${plus(ks)} = ${f(k)}`), graph, { totals: "count" }),
+        showRows(w.timesKey(`${f(k)} × ${f(per)} = ${f(k * per)}`), graph, { under: "each" }),
         yours(w.yoursPictures),
       ],
     };
@@ -394,22 +443,24 @@ export function howToDoubleBarGraph(s: Setting): HowTo | null {
       },
     };
     const blue = g === 0;
-    const key = say(w.colours(groups[0], groups[1]), graph);
+    const key = show(w.colours(groups[0], groups[1]), graph, { key: true });
     const [a] = rows;
     if (ask === "difference") {
       const [x, y] = [a.k * unit, rows[1].k * unit];
       const extra = { label: a.label, second: !blue, from: rows[1].k, to: a.k };
-      const read = say(
+      const lit = [false, true].map((second) => ({ bar: order.indexOf(a), second }));
+      const read = show(
         blue
           ? w.twoBars(groups[0], f(x), groups[1], f(y))
           : w.twoBars(groups[0], f(y), groups[1], f(x)),
         graph,
+        { lit, guides: true },
       );
       return {
         prompt: `${w.other} ${q.favouriteFruitTwoGrades}\n${q.doubleBarBetween(a.label)}`,
         answer: f(x - y),
         steps: [
-          say(w.findTwo(a.label), graph),
+          show(w.findTwo(a.label), graph, { lit }),
           read,
           piece(gapWords(w, a.k - rows[1].k, unit), graph, extra, a.k - rows[1].k),
           yours(w.yoursGap),
@@ -431,16 +482,19 @@ export function howToDoubleBarGraph(s: Setting): HowTo | null {
         answer: f(rows.reduce((n, r) => n + r.k, 0) * unit),
         steps: [
           key,
-          say(
+          show(
             w.onlyColour(group, blue, order.map((r) => `${r.label} ${f(r.k * unit)}`).join(", ")),
             graph,
+            { lit: order.map((_, bar) => ({ bar, second: !blue })), tops: true },
           ),
           ...made.steps.slice(1, -1),
           yours(w.yoursColours),
         ],
         another: [key, ...made.another.slice(0, -1), yours(w.yoursColours)],
       };
-    const which = say(w.colour(group, a.label, blue), graph);
+    const which = show(w.colour(group, a.label, blue), graph, {
+      lit: [{ bar: order.indexOf(a), second: !blue }],
+    });
     return {
       prompt: `${w.other} ${q.favouriteFruitTwoGrades}\n${q.doubleBarValue(group, a.label)}`,
       answer: f(a.k * unit),

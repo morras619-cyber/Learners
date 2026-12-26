@@ -87,7 +87,8 @@ describe("every lesson", () => {
       const acts = actsFor(steps, grade, { ask, yours });
       const where = `${c.key} grade ${grade} ${c.lang}`;
       expect(acts.length).toBe(steps.length);
-      expect(doing(acts[0]), where).toBe(false); // first: I show you
+      // First: I show you. Only in a bar graph the child can find the bar that is asked.
+      if (doing(acts[0])) expect(acts[0], where).toMatchObject({ kind: "pick", ask: "bar" });
       if (yours) expect(doing(acts[acts.length - 1]), where).toBe(false); // last: the child's own
       expect(acts.filter(doing).length, where).toBeLessThanOrEqual(maxActs(grade));
       const picks = acts.filter((a) => a?.kind === "pick");
@@ -108,6 +109,12 @@ describe("every lesson", () => {
         }
         questions++;
         const texts = a.options.map((o) => plain(o.text));
+        if (a.ask === "bar" && a.pic.kind === "graph") {
+          // Every bar can be tapped; before that no bar is lit, and the reply names the wrong one.
+          expect(texts, where).toEqual(a.pic.graph.bars.map((b) => plain(b.label)));
+          expect(a.pic.lit, where).toBeUndefined();
+          for (const o of a.options) if (o.why) expect(o.n).toBe(o.text);
+        }
         expect(a.options.length, where).toBeGreaterThanOrEqual(2);
         expect(
           a.options.findIndex((o) => !o.why),

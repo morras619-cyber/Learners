@@ -6,7 +6,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Pic } from "@/practice/how-to/act";
 import { formatNumber as f } from "@/practice/numbers";
-import { barGraphPlot, BarGraph } from "./MathsVisual";
+import { INK, POINT, Under, wide } from "./LessonGraphs";
 
 /** The ring to tap, placed by the picture. */
 type Ring = (className: string, style?: CSSProperties) => ReactNode;
@@ -23,14 +23,17 @@ const spot = (minutes: number, far: number) => {
 export function LessonClock({
   pic,
   next,
-  ring,
+  ring = () => null,
+  tight = false,
 }: {
   pic: Extract<Pic, { kind: "clock" }>;
   /** The minute mark the child taps now. */
   next?: number;
-  ring: Ring;
+  ring?: Ring;
+  /** The face alone, as big as its box. */
+  tight?: boolean;
 }) {
-  const { hour, minute, focus, rim } = pic;
+  const { hour, minute, focus, rim, turns = 0, tally } = pic;
   const { mid, r, size } = FACE;
   // Both hands end before the numbers, so no hand covers the number that is spoken about.
   const [hx, hy] = spot(((hour % 12) + minute / 60) * 5, 32);
@@ -39,8 +42,32 @@ export function LessonClock({
   const last = rim[rim.length - 1];
   const hand = (which: "short" | "long") => (focus && focus !== which ? 0.18 : 1);
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[min(17.5rem,39dvh)]">
-      <svg viewBox={`0 0 ${size} ${size}`} className="h-full w-full" aria-hidden>
+    <div
+      className={`relative mx-auto aspect-square ${tight ? "h-full max-w-full" : "w-full max-w-[min(17.5rem,39dvh)]"}`}
+    >
+      <svg
+        viewBox={
+          tight ? `${mid - r - 3} ${mid - r - 3} ${2 * r + 6} ${2 * r + 6}` : `0 0 ${size} ${size}`
+        }
+        className="h-full w-full"
+        aria-hidden
+      >
+        {/* Every round the long hand has made is one ring; half a round is half a ring. */}
+        {times(Math.ceil(turns), (k) => {
+          const far = r + 7 + k * 8;
+          const [bx, by] = [mid, mid + far];
+          const whole = k + 1 <= turns;
+          return (
+            <g key={k} className={k === Math.ceil(turns) - 1 && !tally ? "tutor-pop" : undefined}>
+              <path
+                d={`M${mid} ${mid - far} A${far} ${far} 0 0 1 ${bx} ${by}${whole ? ` A${far} ${far} 0 0 1 ${mid} ${mid - far}` : ""}`}
+                fill="none"
+                stroke={k % 2 ? "#0b7a75" : POINT}
+                strokeWidth={4.5}
+              />
+            </g>
+          );
+        })}
         <circle cx={mid} cy={mid} r={r} fill="white" stroke="#27272a" strokeWidth={4} />
         {times(60, (i) => {
           const five = i % 5 === 0;
@@ -95,6 +122,25 @@ export function LessonClock({
           data-hand="long"
         />
         <circle cx={mid} cy={mid} r={5} fill="#18181b" />
+        {tally &&
+          times(Math.ceil(turns), (k) => {
+            const y = mid - 22 + k * 24 - (Math.ceil(turns) - 1) * 12 + 22;
+            return (
+              <g key={k} className="tutor-pop">
+                <circle cx={mid} cy={y} r={11.5} fill={k % 2 ? "#0b7a75" : POINT} />
+                <text
+                  x={mid}
+                  y={y + 5}
+                  textAnchor="middle"
+                  fontSize={14}
+                  fontWeight={800}
+                  fill="white"
+                >
+                  {k + 1 <= turns ? k + 1 : "½"}
+                </text>
+              </g>
+            );
+          })}
         {/* The fives are all printed; of the single minutes only the one where the counting stops. */}
         {rim
           .filter((x) => x.n % 5 === 0 || x === last)
@@ -125,86 +171,148 @@ export function LessonClock({
   );
 }
 
-/** The whole on top, both parts below it, each with its number. */
-export function Parts({ total, part }: { total: number; part: number }) {
+/** The whole on top, both parts below it, each with its number (a "?" while it is not known). */
+export function Parts({ pic }: { pic: Extract<Pic, { kind: "parts" }> }) {
+  const { total, part, open, ring } = pic;
   const share = Math.max(15, Math.min(85, (part / total) * 100));
   const box = "flex items-center justify-center rounded-lg border-4";
+  const lit = (which: "part" | "rest") =>
+    ring === which ? "ring-4 ring-[#c2410c] ring-offset-2" : ring ? "opacity-50" : "";
   return (
-    <div aria-hidden className="mx-auto flex w-full max-w-xs flex-col gap-1 text-lg font-bold">
-      <div className={`${box} h-12 border-zinc-700 bg-green-100`}>{f(total)}</div>
-      <div className="flex h-12 gap-1">
-        <span className={`${box} border-blue-500 bg-blue-100`} style={{ width: `${share}%` }}>
+    <div aria-hidden className="mx-auto flex w-full max-w-xs flex-col gap-2 text-xl font-bold">
+      <div className={`${box} h-14 border-zinc-700 bg-green-100`}>{f(total)}</div>
+      <div className="flex h-14 gap-2">
+        <span
+          className={`${box} border-blue-500 bg-blue-100 ${lit("part")}`}
+          style={{ width: `${share}%` }}
+        >
           {f(part)}
         </span>
-        <span className={`${box} tutor-pop flex-1 border-orange-400 bg-orange-50`}>
-          {f(total - part)}
+        <span
+          className={`${box} flex-1 border-orange-400 bg-orange-50 ${open ? "border-dashed" : "tutor-pop"} ${lit("rest")}`}
+        >
+          {open ? "?" : f(total - part)}
         </span>
       </div>
     </div>
   );
 }
 
-export function GraphPiece({
-  pic,
-  tapping,
-  ring,
-}: {
-  pic: Extract<Pic, { kind: "graphPiece" }>;
-  tapping: boolean;
-  ring: Ring;
-}) {
-  const { graph, bar, second, from, to, counted, worth } = pic;
-  const { W, H, y, box } = barGraphPlot(graph.bars, graph.step);
-  const { x, w } = box(bar, second);
-  const top = (line: number) => y(line * graph.step);
-  const high = top(0) - top(1);
+/** Both amounts end to end: one long bar. */
+export function Joined({ parts }: { parts: { n: number; label: string }[] }) {
+  const total = parts.reduce((a, p) => a + p.n, 0);
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <div aria-hidden>
-        <BarGraph bars={graph.bars} step={graph.step} legend={graph.legend} />
-      </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
-        {times(counted, (i) => (
-          <g key={i} className={i === counted - 1 ? "tutor-pop" : undefined}>
-            <rect
-              x={x}
-              y={top(from + i + 1)}
-              width={w}
-              height={high}
-              fill="#ffedd5"
-              stroke="#c2410c"
-              strokeWidth={1.5}
+    <div aria-hidden className="mx-auto w-full max-w-xs text-lg font-bold">
+      <p className="text-center text-3xl font-extrabold text-[#c2410c]">?</p>
+      <div className="mb-2 h-3 rounded-t-lg border-4 border-b-0 border-[#c2410c]" />
+      <div className="flex">
+        {parts.map((p, i) => (
+          <span
+            key={i}
+            className="tutor-pop text-center"
+            style={{ flex: Math.max(p.n / total, 0.2) }}
+          >
+            <span
+              className={`block h-14 border-4 border-zinc-700 ${i ? "border-l-0 bg-orange-300" : "bg-sky-400"}`}
             />
-            <text
-              x={x + w / 2}
-              y={top(from + i + 1) + high / 2 + 4.5}
-              textAnchor="middle"
-              fontSize={13}
-              fontWeight={800}
-              fill="#18181b"
-            >
-              {f(worth ? (from + i + 1) * worth : i + 1)}
+            {p.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Stars in rows of five, with what the step counts. */
+export function Stars({ pic }: { pic: Extract<Pic, { kind: "stars" }> }) {
+  const { n, mark } = pic;
+  const rows = Math.ceil(n / 5);
+  const s = Math.min(46, 190 / rows);
+  const w = 5 * s + 60;
+  // The stars that are counted already stand in a ring; the rest get numbers.
+  const done = mark?.on === "ten" ? 2 : mark?.on === "five" ? 1 : 0;
+  const numbered = mark?.on === "count" || done > 0;
+  return (
+    <div className="mx-auto w-full" style={{ maxWidth: w * 1.05 }}>
+      <svg viewBox={`-4 -4 ${w} ${rows * s + 8}`} className="block w-full" aria-hidden>
+        {done > 0 && (
+          <g>
+            <rect
+              x={-1}
+              y={-1}
+              width={5 * s + 2}
+              height={done * s}
+              rx={12}
+              fill="#ffedd5"
+              stroke={POINT}
+              strokeWidth={3}
+            />
+            <text x={5 * s + 10} y={(done * s) / 2 + 8} fontSize={24} fontWeight={800} fill={POINT}>
+              {5 * done}
             </text>
           </g>
-        ))}
-        {/* The piece that is spoken about. */}
-        <rect
-          x={x - 2}
-          y={top(to) - 2}
-          width={w + 4}
-          height={top(from) - top(to) + 4}
-          rx={3}
-          fill="none"
-          stroke="#c2410c"
-          strokeWidth={3}
-          strokeDasharray="6 4"
-        />
-      </svg>
-      {tapping &&
-        ring("h-12 w-14 -translate-1/2", {
-          left: `${((x + w / 2) / W) * 100}%`,
-          top: `${((top(from + counted + 1) + high / 2) / H) * 100}%`,
+        )}
+        {times(n, (i) => {
+          const [x, y] = [((i % 5) + 0.5) * s, (Math.floor(i / 5) + 0.5) * s];
+          const k = i - 5 * done;
+          return (
+            <g key={i}>
+              <text x={x} y={y + s * 0.27} textAnchor="middle" fontSize={s * 0.74}>
+                ⭐
+              </text>
+              {numbered && k >= 0 && (
+                <text
+                  x={x}
+                  y={y + s * 0.15}
+                  textAnchor="middle"
+                  fontSize={Math.max(13, s * 0.34)}
+                  fontWeight={800}
+                  fill={INK}
+                >
+                  {k + 1}
+                </text>
+              )}
+            </g>
+          );
         })}
+      </svg>
+      <Under text={mark?.on === "all" ? mark.text : undefined} />
     </div>
+  );
+}
+
+/** A bracket under a piece of a number line, with how long it is. */
+export function Bracket({
+  from,
+  to,
+  y,
+  text,
+}: {
+  from: number;
+  to: number;
+  y: number;
+  text: string;
+}) {
+  const [a, b] = from < to ? [from, to] : [to, from];
+  const half = text === "1/2" ? "½" : text;
+  return (
+    <g className="tutor-pop">
+      <path
+        d={`M${a + 2} ${y - 7} V${y} H${b - 2} V${y - 7}`}
+        fill="none"
+        stroke={POINT}
+        strokeWidth={3}
+      />
+      <text
+        x={Math.max(wide(half, 20) / 2, (a + b) / 2)}
+        y={y + 21}
+        textAnchor="middle"
+        fontSize={21}
+        fontWeight={800}
+        fill={POINT}
+      >
+        {half}
+      </text>
+    </g>
   );
 }

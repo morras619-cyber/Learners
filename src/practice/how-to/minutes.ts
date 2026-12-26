@@ -8,7 +8,7 @@ import { randomInt } from "../numbers";
 import type { Scene } from "../tutor";
 import { f, say, search } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { drawn, openJumps, words2, yours } from "./kit-2";
+import { drawn, openJumps, point, words2, yours } from "./kit-2";
 import type { DoStep } from "./act";
 
 const digital = (t: number) =>
@@ -63,13 +63,14 @@ export function howToTimeInterval(s: Setting): HowTo | null {
     const scene = openJumps(stops, shown) as Extract<Scene, { kind: "jumps" }>;
     return drawn(say(text, scene), { ...scene, notes: times.map(t) });
   };
+  const all = { on: "span" as const, text: f(long) };
   const line = (): HowTo["steps"] => {
     if (Math.floor(a / 60) === Math.floor(b / 60)) {
       const [x, y] = [a % 60, b % 60];
       return [
         say(w.sameHour, face(a)),
         timed(w.minuteJump(f(x), f(y), f(long)), [x, y], [a, b]),
-        timed(w.soLong(f(long)), [x, y], [a, b]),
+        point(timed(w.soLong(f(long)), [x, y], [a, b]), all),
         yours(w.yoursSame),
       ];
     }
@@ -96,10 +97,13 @@ export function howToTimeInterval(s: Setting): HowTo | null {
     if (pieces[2]) steps.push(timed(w.rest(t(to), t(b), f(pieces[2])), stops, times, ++shown));
     const parts = pieces.filter((x) => x > 0);
     steps.push(
-      timed(
-        parts.length > 1 ? w.add(`${parts.map(f).join(" + ")} = ${f(long)}`) : w.justHours,
-        stops,
-        times,
+      point(
+        timed(
+          parts.length > 1 ? w.add(`${parts.map(f).join(" + ")} = ${f(long)}`) : w.justHours,
+          stops,
+          times,
+        ),
+        all,
       ),
       yours(pieces[0] ? w.yoursPieces : w.yoursFull),
     );
@@ -133,7 +137,7 @@ export function howToTimeInterval(s: Setting): HowTo | null {
   );
   const another: HowTo["another"] = [
     rounds
-      ? at(w.wholeFirst(t(a), t(mid), hoursText(rounds), minutes(rounds)), mid)
+      ? at(w.wholeFirst(t(a), t(mid), hoursText(rounds), minutes(rounds)), mid, { turns: rounds })
       : at(w.noRound(t(a)), a),
     ...(rest ? [hand] : []),
     at(
@@ -141,6 +145,7 @@ export function howToTimeInterval(s: Setting): HowTo | null {
         ? w.together(`${f(rounds * 60)} + ${f(rest)} = ${f(long)}`)
         : w.soLong(f(long)),
       b,
+      rest ? {} : { turns: rounds, tally: true },
     ),
     yours(rounds ? w.yoursHand : w.yoursTurn),
   ];
