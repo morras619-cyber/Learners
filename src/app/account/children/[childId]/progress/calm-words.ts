@@ -3,11 +3,14 @@
  * all the text"). One line each; what is longer stands behind a fold, in progress-words.ts. DRAFT,
  * same wording rules as there, for the founder and a first-language Afrikaans reviewer.
  */
+import type { Activity } from "@/dashboard/parent-activity";
 import type { Next, YouCan } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
-import type { Purpose } from "@/learning/planner/types";
+import type { ChosenBy, Purpose } from "@/learning/planner/types";
 
+const list = (xs: string[], and: string) =>
+  xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`;
 type Offer = (n: string, x: string, day: string | null) => string;
 
 const EN = {
@@ -16,7 +19,7 @@ const EN = {
     resume: (_n, x) => `Carry on with ${x}.`,
     diagnose: (n, x) => `A few questions to see where ${n} is with ${x}.`,
     teach: (_n, x) => `A short lesson on ${x}.`,
-    independent_check: (n, x) => `Let ${n} try ${x} alone.`,
+    independent_check: (n, x) => `${n} can try ${x} alone.`,
     retention_check: (n, x) => `A short check: does ${n} still know ${x}?`,
     transfer_check: (_n, x) => `A new kind of question on ${x}.`,
     practice: (_n, x) => `Practice on ${x}.`,
@@ -63,6 +66,33 @@ const EN = {
   draftAfrikaans: null as string | null,
   shownAlone: (day: string) => `alone, ${day}`,
   stillKnows: (day: string) => `remembers it, ${day}`,
+  /** What was done, never how well. */
+  activity: (a: Activity) =>
+    `${a.today ? "Today" : "So far"}: ${a.questions} ${a.questions === 1 ? "question" : "questions"} in ${list(a.subjects, "and")}.`,
+  checkUpsDone: (n: string, times: number, questions: number, day: string) =>
+    times === 1
+      ? `${n} did a check-up on ${day}: ${questions} questions.`
+      : `${n} did ${times} check-ups, the last on ${day}: ${questions} questions in all.`,
+  checkUpOn: (x: string, day: string, questions: number) =>
+    `Check-up on ${day}: ${questions} questions on ${x}.`,
+  /** Why the next step is not about the skill that needs more teaching: the planner's own rule. */
+  whyFirst: {
+    open_work: "It was already started, so it comes first.",
+    class_topic: "It is the class topic now, so it comes first.",
+    brain_priority: null,
+    brain_order: null,
+  } as Record<ChosenBy, string | null>,
+  alsoNeeds: (x: string) => `${x} still needs more teaching too.`,
+  /** The check-up page; its longer words are in src/i18n/parent/checkup.ts. */
+  noCheckUp: (n: string) => `${n} has not finished a check-up yet.`,
+  canCheck: "No check-up yet:",
+  tryAtHome: "Something to try together, if you like",
+  numbers: "What the check-up answers showed",
+  sameWords:
+    'The word for each skill is the same as on "How it is going". It looks at all the work, so it can be more careful than these check-up answers.',
+  unknownMeans: `"We don't know yet" means we have not seen enough answers, on enough different days, to say anything fair. It is not a bad result.`,
+  beforeAfter: (k: number) =>
+    `"Before" and "after" numbers only appear once there are at least ${k} answers on each side.`,
   topics: (n: number) => (n === 1 ? "1 topic practised" : `${n} topics practised`),
   devices: (n: number) => (n === 1 ? "1 phone or tablet set up" : `${n} phones or tablets set up`),
   howPhones: "How does this work?",
@@ -75,7 +105,7 @@ const AF: CalmWords = {
     resume: (_n, x) => `Gaan aan met ${x}.`,
     diagnose: (n, x) => `'n Paar vrae om te sien waar ${n} nou is met ${x}.`,
     teach: (_n, x) => `'n Kort les oor ${x}.`,
-    independent_check: (n, x) => `Laat ${n} dit alleen probeer: ${x}.`,
+    independent_check: (n, x) => `${n} kan dit alleen probeer: ${x}.`,
     retention_check: (n, x) => `'n Kort kontrole: weet ${n} dit nog? ${x}.`,
     transfer_check: (_n, x) => `'n Nuwe soort vraag oor ${x}.`,
     practice: (_n, x) => `Oefening met ${x}.`,
@@ -118,6 +148,30 @@ const AF: CalmWords = {
   draftAfrikaans: "Konsep: die Afrikaans word nog nagegaan.",
   shownAlone: (day) => `alleen, ${day}`,
   stillKnows: (day) => `onthou dit, ${day}`,
+  activity: (a) =>
+    `${a.today ? "Vandag" : "Tot dusver"}: ${a.questions} ${a.questions === 1 ? "vraag" : "vrae"} in ${list(a.subjects, "en")}.`,
+  checkUpsDone: (n, times, questions, day) =>
+    times === 1
+      ? `${n} het op ${day} 'n toets-jouself gedoen: ${questions} vrae.`
+      : `${n} het al ${times} keer 'n toets-jouself gedoen, laas op ${day}: altesaam ${questions} vrae.`,
+  checkUpOn: (x, day, questions) => `Toets-jouself op ${day}: ${questions} vrae oor ${x}.`,
+  whyFirst: {
+    open_work: "Dit is reeds begin, dus kom dit eerste.",
+    class_topic: "Dit is nou die klas se onderwerp, dus kom dit eerste.",
+    brain_priority: null,
+    brain_order: null,
+  },
+  alsoNeeds: (x) => `Dit het ook nog onderrig nodig: ${x}.`,
+  noCheckUp: (n) => `${n} het nog nie 'n toets-jouself klaargemaak nie.`,
+  canCheck: "Nog geen toets-jouself nie:",
+  tryAtHome: "Iets om saam te probeer, as u wil",
+  numbers: "Wat die antwoorde gewys het",
+  sameWords:
+    'Die woord by elke vaardigheid is dieselfde as op "Hoe dit gaan". Dit kyk na al die werk, daarom kan dit versigtiger wees as hierdie antwoorde.',
+  unknownMeans:
+    '"Ons weet nog nie" beteken ons het nog nie genoeg antwoorde, op genoeg verskillende dae, gesien om iets billiks te sê nie. Dit is nie \'n slegte uitslag nie.',
+  beforeAfter: (k) =>
+    `Die getalle vir "vooraf" en "daarna" verskyn eers wanneer daar ten minste ${k} antwoorde aan elke kant is.`,
   topics: (n) => (n === 1 ? "1 onderwerp geoefen" : `${n} onderwerpe geoefen`),
   devices: (n) => (n === 1 ? "1 foon of tablet opgestel" : `${n} fone of tablette opgestel`),
   howPhones: "Hoe werk dit?",

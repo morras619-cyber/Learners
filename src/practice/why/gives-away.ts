@@ -6,6 +6,7 @@
 import type { Pic } from "../how-to/act";
 import { printedIn } from "../how-to/own-answer";
 import type { Step } from "../tutor";
+import type { Visual } from "../visuals";
 
 const plain = (t: string) => t.replace(/\u00a0/g, " ");
 /** Whole numbers, decimals and fractions as they are printed; a power is a thing of its own. */
@@ -44,6 +45,23 @@ export function givesAway(texts: string[], own: { templateKey: string; answer: s
   return texts.some((t) => whole.test(plain(t)));
 }
 
+/** What a picture prints next to its lines. (The letters next to the bars are names.) */
+function drawnIn(v: Visual): string[] {
+  switch (v.kind) {
+    case "bars":
+      return [];
+    case "shape":
+      return v.sideLabels ?? [];
+    case "cuboid":
+      return v.cubes ? [] : [v.l, v.w, v.h].map(String);
+    case "flow":
+      // "× 5" prints a 5.
+      return [v.input ?? "", v.output ?? "", ...v.ops];
+    default:
+      return printedIn({ kind: "visual", visual: v });
+  }
+}
+
 /** Every text a child can read in an example. */
 export const readableIn = (x: { prompt: string; steps: Step[] }): string[] => [
   x.prompt,
@@ -51,6 +69,8 @@ export const readableIn = (x: { prompt: string; steps: Step[] }): string[] => [
     s.say,
     ...(s.scene.kind === "lines"
       ? s.scene.lines.map((l) => l.map((t) => t.text).join(" "))
-      : printedIn(s.scene as Pic)),
+      : s.scene.kind === "visual"
+        ? drawnIn(s.scene.visual)
+        : printedIn(s.scene as Pic)),
   ]),
 ];

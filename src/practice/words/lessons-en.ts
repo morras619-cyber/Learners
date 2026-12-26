@@ -5,11 +5,14 @@
  * The rules are checked by lessons.test.ts. lessons-af.ts is written on its own, not translated.
  */
 import type { Ask } from "./kinds";
+import { askedClass, askedTense } from "./kinds";
 import {
   asksFeeling,
   card,
   emoji,
+  atText,
   inOrder,
+  sentences,
   inTheText,
   pic,
   soundOf,
@@ -47,7 +50,7 @@ function gapWord(e: {
     another: [
       tell("Another way: do not look at the words yet. Think of your own word.", e.frame),
       tryOut(e.ownWord, e.again, e.frame),
-      tell("Now you. Cover the words. Which word do you want there?"),
+      tell("Now you. Which word in the sentence gives a clue? Use it."),
     ],
   };
 }
@@ -100,7 +103,7 @@ const isAre = (e: {
   steps: [
     tryOut(`This sentence is about ${e.who}. One, or more than one?`, e.count),
     tryOut("Now try each word in the gap.", e.tries, e.frame),
-    tell("One goes with is. More than one goes with are.", "one: [is]", "more than one: [are]"),
+    tell("One: is. More than one: are.", "one: [is]", "more than one: [are]", "I [am], you [are]"),
     tell("Now you. What is your sentence about? One, or more than one?"),
   ],
   another: [
@@ -132,18 +135,18 @@ const who: WordLesson[] = [
     who: "the birds",
     frame: "The birds ___ small.",
     count: [
-      card("one", false, "Look at the end: birds has an s. So there are more."),
-      card("more than one", true, "Yes. The s in birds tells us there are more."),
+      card("one", false, "Think of the picture: many birds, not one."),
+      card("more than one", true, "Yes. Birds means more than one bird."),
     ],
     tries: [
-      card("is", false, "Is goes with one: the bird is small. We have more birds."),
-      card("are", true, "Yes! Are goes with more than one."),
-      card("am", false, "Am goes only with I: I am small."),
+      card("is", false, "The word 'is' is for one: the bird is small."),
+      card("are", true, "Yes! The word 'are' is for more than one."),
+      card("am", false, "The word 'am' goes only with I: I am small."),
     ],
     swap: [
-      card("it", false, "It is for one thing. We have more birds."),
+      card("it", false, "The word 'it' is for one thing. We have many birds."),
       card("they", true, "Yes. The birds: they."),
-      card("she", false, "She is for one girl or woman."),
+      card("she", false, "The word 'she' is for one girl or woman."),
     ],
     after: "[They are] small.",
   }),
@@ -152,17 +155,17 @@ const who: WordLesson[] = [
     frame: "The soup ___ hot.",
     count: [
       card("one", true, "Yes. It is one pot of soup."),
-      card("more than one", false, "There is no s at the end of soup. It is one."),
+      card("more than one", false, "Think of the picture: one pot of soup."),
     ],
     tries: [
-      card("are", false, "Are goes with more than one: the plates are hot."),
-      card("am", false, "Am goes only with I: I am hot."),
-      card("is", true, "Yes! Is goes with one."),
+      card("are", false, "The word 'are' is for more than one: the plates are hot."),
+      card("am", false, "The word 'am' goes only with I: I am hot."),
+      card("is", true, "Yes! The word 'is' is for one."),
     ],
     swap: [
       card("it", true, "Yes. The soup: it."),
-      card("they", false, "They is for more than one."),
-      card("he", false, "He is for a boy or man. Soup is a thing."),
+      card("they", false, "The word 'they' is for more than one."),
+      card("he", false, "The word 'he' is for a boy or man. Soup is a thing."),
     ],
     after: "[It is] hot.",
   }),
@@ -171,7 +174,7 @@ const who: WordLesson[] = [
     frame: "The boy ___ to the shop.",
     count: [
       card("one", true, "Yes. One boy."),
-      card("more than one", false, "Boy has no s at the end. There is one boy."),
+      card("more than one", false, "The boy is one child."),
     ],
     tries: [
       card("run", false, "The boys run. But we have only one boy."),
@@ -184,8 +187,8 @@ const who: WordLesson[] = [
     who: "The girls",
     frame: "The girls ___ on the stage.",
     count: [
-      card("one", false, "Girls has an s at the end. There are more girls."),
-      card("more than one", true, "Yes. The s in girls tells us there are more."),
+      card("one", false, "Girls means more than one girl."),
+      card("more than one", true, "Yes. Girls means more than one girl."),
     ],
     tries: [
       card("dances", false, "One girl dances. But we have more girls."),
@@ -209,15 +212,15 @@ const when: WordLesson[] = [
     steps: [
       tryOut("When does it happen? Tap the word that tells when.", [
         card("Yesterday", true, "Yes. Yesterday is the day before today. It is over."),
-        card("we", false, "We tells who does it. I want to know when."),
-        card("the hill", false, "The hill tells where. I want to know when."),
+        card("we", false, "The word 'we' tells who does it. I want to know when."),
+        card("the hill", false, "'The hill' tells where. I want to know when."),
       ]),
       tryOut(
         "It is over. Now try each word in the gap.",
         [
-          card("climb", false, "We climb is for now, or for every day. Yesterday is over."),
+          card("climb", false, "'We climb' is for now, or for every day. Yesterday is over."),
           card("climbed", true, "Yes! It is over, so: climbed."),
-          card("will climb", false, "Will climb still has to happen. Yesterday is over."),
+          card("will climb", false, "'Will climb' still has to happen. Yesterday is over."),
         ],
         "Yesterday we ___ up the hill.",
       ),
@@ -242,14 +245,14 @@ const when: WordLesson[] = [
     prompt: "Tomorrow Dad ___ the car.",
     steps: [
       tryOut("When does it happen? Tap the word that tells when.", [
-        card("Dad", false, "Dad tells who does it. I want to know when."),
+        card("Dad", false, "The word 'Dad' tells who does it. I want to know when."),
         card("Tomorrow", true, "Yes. Tomorrow is the day after today. It must still come."),
-        card("the car", false, "The car tells what. I want to know when."),
+        card("the car", false, "'The car' tells what. I want to know when."),
       ]),
       tryOut(
         "It must still come. Now try each word in the gap.",
         [
-          card("washed", false, "Washed is over. Tomorrow must still come."),
+          card("washed", false, "'Washed' is over. Tomorrow must still come."),
           card("will wash", true, "Yes! It must still come, so: will wash."),
           card("washing", false, "Washing needs a helper word: Dad is washing the car."),
         ],
@@ -274,14 +277,17 @@ const when: WordLesson[] = [
 
 /** "One lunch, two lunches", but not "one pie, two pies": there only an s is added. */
 const addsEs = (q: Ask) =>
-  q.right[0]?.toLowerCase() === `${/^one (\S+),/i.exec(q.prompt)?.[1].toLowerCase()}es`;
+  q.right[0]?.toLowerCase() ===
+  `${/^one (\S+),/i.exec(q.prompt)?.[1].toLowerCase() ?? /of ['"]?(\p{L}+)/iu.exec(q.prompt)?.[1].toLowerCase()}es`;
+/** "Mangoes": -es without the extra beat that the lesson about es listens for. */
+const endsInO = (q: Ask) => /oe?s$/i.test(q.right[0] ?? "");
 const many: WordLesson[] = [
   {
     kind: "gap-many",
     band: "1-3",
     prompt: "One drum, three ___.",
     about: "drum",
-    when: (q) => !addsEs(q),
+    when: (q) => !addsEs(q) && !endsInO(q),
     steps: [
       { ...tell("Three is more than one. The word must change at the end."), emoji: "🥁🥁🥁" },
       tryOut(
@@ -301,7 +307,7 @@ const many: WordLesson[] = [
     band: "1-3",
     prompt: "One lunch, two ___.",
     about: "lunch",
-    when: addsEs,
+    when: (q) => addsEs(q) && !endsInO(q),
     steps: [
       tell("Two is more than one. The word must change at the end.", "one lunch", "two [?]"),
       tryOut(
@@ -543,7 +549,7 @@ const last: WordLesson[] = [
       p("hand", true, "Ha-n-d. First n, then d. Yes!"),
       p("sun", false, "Su-n. I hear n, but no d after it."),
     ],
-    (q) => letters(q).length === 2 && !ONE_SOUND.includes(letters(q)),
+    (q) => /^[^aeiouy]{2}$/.test(letters(q)) && !ONE_SOUND.includes(letters(q)),
   ),
 ];
 
@@ -718,7 +724,7 @@ const sentence: WordLesson[] = [
     ],
     another: [
       tryOut("Another way: ask who. Who is it about?", [
-        card("dog", true, "Yes. The dog. I put the before dog."),
+        card("dog", true, "Yes. The dog. I put 'The' before 'dog'."),
         card("sleeps", false, "Sleeps is what he does. I ask who."),
         card("outside.", false, "Outside is where. I ask who."),
       ]),
@@ -870,7 +876,7 @@ const find: WordLesson[] = [
     check: tell("Check: where does she fly it? At the beach. It fits.", "at the [beach]"),
     keys: "Where does she [fly] her [kite]?",
     again: [
-      card("Zanele has a red kite.", false, "Kite is here, but fly is not. Read on."),
+      card("Zanele has a red kite.", false, "'Kite' is here, but 'fly' is not. Read on."),
       card("She flies it at the beach.", true, "Flies is like fly. The answer is close by."),
       card("Her dog runs after it.", false, "No fly and no kite here."),
     ],
@@ -887,7 +893,7 @@ const find: WordLesson[] = [
     check: tell("Check: who helps Dad? Musa. It fits.", "[Musa] helps him."),
     keys: "Who [helps] [Dad]?",
     again: [
-      card("Dad bakes bread on Saturday.", false, "Dad is here, but helps is not. Read on."),
+      card("Dad bakes bread on Saturday.", false, "'Dad' is here, but 'helps' is not. Read on."),
       card("The bread smells good.", false, "No Dad and no helps here."),
       card("Musa helps him.", true, "Helps is here. The answer is close by."),
     ],
@@ -984,7 +990,7 @@ const readWhy: WordLesson[] = [
     prompt: "How does Sam feel?",
     when: asksFeeling,
     steps: [
-      inTheText("The story does not say it. It gives clues. Tap a clue.", [
+      inTheText("This story does not say it. It gives clues. Tap a clue.", [
         card("It is dark.", true, "A clue. The dark can be a little scary."),
         card("Sam hears a loud bang.", true, "A clue. A loud bang can give you a fright."),
         card("He runs to Mom and holds her hand.", true, "A clue. He wants to feel safe."),
@@ -994,7 +1000,7 @@ const readWhy: WordLesson[] = [
         card("hungry", false, "I see no food in the story. No clue for that."),
         card("scared", true, "Dark, a bang, and he holds Mom. Yes, all the clues fit."),
       ]),
-      tell("Now your story. Which words are clues? Then choose."),
+      tell("Now you. First look: does the text say it? If not, find the clues."),
     ],
     another: [
       tell("Another way: be Sam. It is dark. Bang! What do you do?"),
@@ -1011,7 +1017,7 @@ const readWhy: WordLesson[] = [
     prompt: "Why does Lerato leave her shoes outside?",
     when: (q) => !asksFeeling(q),
     steps: [
-      inTheText("The story does not say because. Look for a clue.", [
+      inTheText("This story does not say why. It gives clues. Tap a clue.", [
         card("Lerato walks home in the rain.", true, "A clue. Rain makes the ground wet."),
         card("Her shoes are full of mud.", true, "A clue. Mud makes a floor dirty."),
         card("She leaves them outside.", false, "This is what she does. I want to know why."),
@@ -1025,7 +1031,7 @@ const readWhy: WordLesson[] = [
         ),
         card("She has no other shoes.", false, "The story does not say that. No clue."),
       ]),
-      tell("Now your story. Find the clue. Then ask: so why?"),
+      tell("Now you. First look: does the text say it? If not, find the clues."),
     ],
     another: [
       tell("Another way: be Lerato. Your shoes are full of mud. You walk inside."),
@@ -1043,7 +1049,7 @@ const readWhy: WordLesson[] = [
     when: (q) => !asksFeeling(q),
     steps: [
       tell(
-        "No sentence says because. The writer leaves clues for you to put together.",
+        "This text does not say it straight out. The writer leaves clues.",
         "clue + what I know = answer",
       ),
       inTheText("Tap a sentence that is a clue.", [
@@ -1068,7 +1074,7 @@ const readWhy: WordLesson[] = [
         ),
         card("She was tired of the wind.", false, "The text has no wind in it."),
       ]),
-      tell("Now you. For each answer ask: which words in the text show this?"),
+      tell("Now you. First look: does the text say it? If not, find the clues."),
     ],
     another: [
       tryOut(
@@ -1094,7 +1100,7 @@ const readWhy: WordLesson[] = [
     when: asksFeeling,
     steps: [
       tell(
-        "The writer does not name the feeling. You see it in what he does.",
+        "This writer does not name the feeling. You see it in what he does.",
         "what he does + what I know = answer",
       ),
       inTheText("Tap a sentence that is a clue.", [
@@ -1111,7 +1117,7 @@ const readWhy: WordLesson[] = [
         card("upset", true, "Quiet, and no supper. All the clues support it."),
         card("sleepy", false, "He stands at the window. No words say that he is tired."),
       ]),
-      tell("Now you. What does the person do or say? What does that show?"),
+      tell("Now you. First look: does the text say it? If not, find the clues."),
     ],
     another: [
       tell("Another way: test one answer. If he were proud, what would he do?"),
@@ -1142,6 +1148,25 @@ const readTrue: WordLesson[] = [
       tell("Now put them under each other. Look at each word.", "in a [box]", "in a [tree]"),
       tell("Box and tree are not the same. So it is false."),
       tell("Now you. Find the sentence. Then look at each word."),
+    ],
+  },
+  {
+    kind: "read-true",
+    band: "1-3",
+    prompt: "True or false? Tumi has hens.",
+    steps: [
+      inTheText("First find the sentence about the same thing.", [
+        card("They lay eggs every day.", false, "This is about eggs. Who has the hens?"),
+        card("Tumi has two hens.", true, "Yes. This is about Tumi and her hens."),
+        card("The hens sleep in a box.", false, "This is about sleep. Who has the hens?"),
+      ]),
+      tell(
+        "Now put them under each other. Do they agree?",
+        "Tumi has two [hens].",
+        "Tumi has [hens].",
+      ),
+      tell("Two hens are hens. They agree. So it is true."),
+      tell("Now you. Find the sentence. Do they agree?"),
     ],
   },
   {
@@ -1196,155 +1221,252 @@ const readTrue: WordLesson[] = [
   },
 ];
 
-const chooseAll: WordLesson[] = [
-  {
-    kind: "choose-all",
+/**
+ * True or false, only where the sentence itself shows how to test it: two facts in one sentence, or
+ * all / only / never. Half of these examples are true: "find what is wrong" is not the lesson.
+ */
+const parts = (e: {
+  band: "1-3" | "4-7";
+  prompt: string;
+  cut: string;
+  tries: Card[];
+  so: string;
+  sum: string;
+}): WordLesson => ({
+  kind: "true-parts",
+  band: e.band,
+  prompt: `True or false? ${e.prompt}`,
+  steps: [
+    tell("This sentence has two facts. Cut it in two.", e.cut),
+    tryOut(
+      "Test each part alone. Tap a part.",
+      e.tries.map((c) => ({ ...c, mark: c.fits ? "yes" : "no" })),
+    ),
+    tell(e.so, e.sum),
+    tell("Now you. Cut your sentence in two. Test each part."),
+  ],
+});
+/** In a false sentence the card to find breaks it; in a true one, the others do not count. */
+const signOf = (c: Card, holds: boolean): Pick<Card, "mark"> =>
+  holds ? (c.fits ? { mark: "yes" } : {}) : { mark: c.fits ? "no" : "yes" };
+const all = (e: {
+  band: "1-3" | "4-7";
+  prompt: string;
+  /** Is the sentence true? */
+  holds: boolean;
+  word: string;
+  ask: string;
+  tries: Card[];
+  so: string;
+}): WordLesson => ({
+  kind: "true-all",
+  band: e.band,
+  prompt: `True or false? ${e.prompt}`,
+  steps: [
+    tell(`The word '${e.word}' means every one. One that does not fit makes it false.`, e.ask),
+    tryOut(
+      "Test some examples. Tap each one.",
+      e.tries.map((c) => ({ ...c, ...signOf(c, e.holds) })),
+    ),
+    tell(e.so),
+    tell("Now you. Look for one that does not fit. None? Then it can be true."),
+  ],
+});
+const truth: WordLesson[] = [
+  parts({
     band: "1-3",
-    prompt: "Which ones can fly?",
-    steps: [
-      tryOut("More than one can be right. Ask about each one: can it fly?", [
-        p("bird", true, "Can a bird fly? Yes. Keep it. But do not stop yet."),
-        p("fish", false, "Can a fish fly? No. It swims."),
-        p("butterfly", true, "Can a butterfly fly? Yes. Keep it too."),
-        p("dog", false, "Can a dog fly? No. It runs."),
-      ]),
-      tell("I keep every yes. I asked about each one.", "yes: bird, butterfly", "no: fish, dog"),
-      tell("Now you. Ask about each one: yes or no?"),
+    prompt: "A cow gives milk, and it lays eggs.",
+    cut: "A cow gives milk / it lays eggs",
+    tries: [
+      card("A cow gives milk", true, "True. But test the other part too."),
+      card("it lays eggs", false, "Hens lay eggs. A cow does not. This part is false."),
     ],
-  },
-  {
-    kind: "choose-all",
+    so: "One part is false. So the whole sentence is false.",
+    sum: "true + [false] = false",
+  }),
+  parts({
     band: "1-3",
-    prompt: "Which ones are cold?",
-    steps: [
-      tryOut("More than one can be right. Ask about each one: is it cold?", [
-        p("fire", false, "Is fire cold? No. It burns."),
-        p("ice cream", true, "Is ice cream cold? Yes. Keep it. But do not stop yet."),
-        p("snowman", true, "Is a snowman cold? Yes. Keep it too."),
-        p("sun", false, "Is the sun cold? No. It is very hot."),
-      ]),
-      tell("I keep every yes. I asked about each one.", "yes: ice cream, snowman", "no: fire, sun"),
-      tell("Now you. Ask about each one: yes or no?"),
+    prompt: "A frog can jump, and it can swim.",
+    cut: "A frog can jump / it can swim",
+    tries: [
+      card("A frog can jump", true, "True. But test the other part too."),
+      card("it can swim", true, "True. A frog swims in a pond."),
     ],
-  },
-  {
-    kind: "choose-all",
+    so: "Both parts are true. So the whole sentence is true.",
+    sum: "true + true = [true]",
+  }),
+  parts({
     band: "4-7",
-    prompt: "Which of these melt in the hot sun? Tap all of them.",
-    steps: [
-      tell(
-        "This is not about the best one. Make one yes-or-no question and use it every time.",
-        "Does it [melt] in the hot sun?",
-      ),
-      tryOut("Ask it about each one.", [
-        card("butter", true, "Yes, it gets soft and runny. Keep it, and go on."),
-        card("a brick", false, "It gets hot, but it stays hard. Hot is not the same as melted."),
-        card("chocolate", true, "Yes, it gets soft and sticks to your hand. Keep it."),
-        card("a glass jar", false, "The sun is not hot enough to melt glass. No."),
-      ]),
-      tell("One yes changes nothing for the next one. Test them all."),
-      tell("Read the question again. If it says not, keep the ones with a no.", "[not] = keep no"),
-      tell("Now you. Turn your question into one yes-or-no question."),
+    prompt: "Penguins are birds, and they can fly.",
+    cut: "Penguins are birds / they can fly",
+    tries: [
+      card("Penguins are birds", true, "They have feathers and lay eggs. True. Go on."),
+      card("they can fly", false, "They swim with their wings. They cannot fly. False."),
     ],
-    another: [
-      tell(
-        "Another way: first say what the main word means.",
-        "melt: something hard turns runny from heat",
-      ),
-      tryOut("Test two new things with that meaning.", [
-        card("a candle in a flame", true, "Hard wax turns runny. That is what melt means."),
-        card("wood in a fire", false, "It turns to ash. It does not turn runny, so it burns."),
-      ]),
-      tell("Now you. What does the main word in your question mean?"),
-    ],
-  },
-  {
-    kind: "choose-all",
+    so: "Every part must be true. One false part makes the whole sentence false.",
+    sum: "true + [false] = false",
+  }),
+  parts({
     band: "4-7",
-    prompt: "Which of these are tools? Choose all.",
-    steps: [
-      tell(
-        "This is not about the best one. Make one yes-or-no question and use it every time.",
-        "Do people use it to do a [job]?",
-      ),
-      tryOut("Ask it about each one.", [
-        card("a hammer", true, "Yes, you hit nails with it. Keep it, and go on."),
-        card("a puddle", false, "Nobody works with a puddle. No."),
-        card("a spade", true, "Yes, you dig with it. Keep it."),
-        card("a nail", false, "A nail stays in the wood. The hammer does the work. No."),
-      ]),
-      tell("One yes changes nothing for the next one. Test them all."),
-      tell("Read the question again. If it says not, keep the ones with a no.", "[not] = keep no"),
-      tell("Now you. Turn your question into one yes-or-no question."),
+    prompt: "Whales live in the sea, but they breathe air.",
+    cut: "Whales live in the sea / they breathe air",
+    tries: [
+      card("Whales live in the sea", true, "True. But that is only one part. Go on."),
+      card("they breathe air", true, "They come up to breathe. It sounds strange, but it is true."),
     ],
-    another: [
-      tell(
-        "Another way: first say what the main word means.",
-        "tool: a thing you hold to do a job",
-      ),
-      tryOut("Test two new things with that meaning.", [
-        card("a paintbrush", true, "You hold it, and you paint with it. It is a tool."),
-        card("wet paint", false, "You use it up. You do not work with it like a tool."),
-      ]),
-      tell("Now you. What does the main word in your question mean?"),
+    so: "Both parts are true, so the sentence is true. Strange is not the same as false.",
+    sum: "true + true = [true]",
+  }),
+  all({
+    band: "1-3",
+    prompt: "All fruit is red.",
+    holds: false,
+    word: "all",
+    ask: "[All] fruit is red.",
+    tries: [
+      p("cherries", false, "Cherries are red. That fits. Look at more fruit."),
+      p("banana", true, "A banana is fruit, and it is yellow. It does not fit!"),
+      p("tomato", false, "A tomato is red. That fits. Look at more."),
     ],
-  },
+    so: "One yellow banana is enough. The sentence is false.",
+  }),
+  all({
+    band: "1-3",
+    prompt: "All birds have feathers.",
+    holds: true,
+    word: "all",
+    ask: "[All] birds have feathers.",
+    tries: [
+      card("a hen", true, "A hen is a bird. It has feathers. It fits."),
+      card("an owl", true, "An owl is a bird. It has feathers. It fits."),
+      card("a dog", false, "No feathers. But a dog is not a bird. It does not count."),
+    ],
+    so: "Every bird fits. I find none that does not. The sentence is true.",
+  }),
+  all({
+    band: "4-7",
+    prompt: "All birds can fly.",
+    holds: false,
+    word: "all",
+    ask: "[All] birds can fly.",
+    tries: [
+      card("an eagle", false, "An eagle flies. It fits, so it does not help me yet."),
+      card("an ostrich", true, "An ostrich is a bird and cannot fly. It does not fit!"),
+      card("a dove", false, "A dove flies. It fits, so it does not help me yet."),
+    ],
+    so: "One bird that does not fit is enough. The sentence is false.",
+  }),
+  all({
+    band: "4-7",
+    prompt: "All insects have six legs.",
+    holds: true,
+    word: "all",
+    ask: "[All] insects have six legs.",
+    tries: [
+      card("an ant", true, "An ant is an insect. It has six legs. It fits."),
+      card("a bee", true, "A bee is an insect. It has six legs. It fits."),
+      card("a spider", false, "Eight legs! But a spider is not an insect. It does not count."),
+    ],
+    so: "Every insect fits. So it is true. The word 'all' does not mean false.",
+  }),
 ];
 
-const trueFalse: WordLesson[] = [
+/** Cards about a text: the order is in the text, not in the child's head. */
+const stories: WordLesson[] = [
   {
-    kind: "true-false",
+    kind: "order-story",
     band: "1-3",
-    prompt: "True or false? All fruit is red.",
+    prompt: "Put the story in order.",
     steps: [
-      tryOut("Think of real fruit you know. Is it red? Tap one.", [
-        p("tomato", false, "A tomato is red. But one is not enough. Look at more."),
-        p("banana", true, "A banana is yellow! That is fruit, and it is not red."),
-        p("cherries", false, "Cherries are red. But look at more."),
-      ]),
-      tell("One yellow banana breaks it. So the sentence is false."),
-      tell("Now you. Think of a real one. Does the sentence fit?"),
-    ],
-    another: [
-      tell("Another way: cut a sentence in two.", "A cow gives milk / and lays eggs."),
-      tryOut("Is each piece true? Tap one.", [
-        card("A cow gives milk", false, "True. But I must check the next piece too."),
-        card("and lays eggs", true, "Hens lay eggs. This piece is wrong, so it is all false."),
-      ]),
-      tell("Now you. Check each piece of your sentence."),
+      tell(
+        "The order is in the story. So go back to the story.",
+        ...sentences("Palesa drops her lunch. A boy sees it. He gives her half of his bread."),
+      ),
+      atText(
+        "Palesa drops her lunch. A boy sees it. He gives her half of his bread.",
+        "Find each card in the story. Tap the one that comes first.",
+        [
+          card("Palesa has no lunch.", true, "Yes. The story starts with her lunch."),
+          card(
+            "A boy sees her.",
+            true,
+            "Yes. This is in the middle.",
+            "Look back. What happens before he sees her?",
+          ),
+          card(
+            "They share the bread.",
+            true,
+            "Yes. This is the end.",
+            "Look back. This is at the end of the story.",
+          ),
+        ],
+      ),
+      tell("Now you. Read your story again. Put your finger on each card's part."),
     ],
   },
   {
-    kind: "true-false",
+    kind: "order-story",
     band: "4-7",
-    prompt: "True or false? Penguins are birds, and they can fly.",
+    prompt: "Put the events in order.",
     steps: [
       tell(
-        "A sentence can hold more than one fact. Cut it into parts.",
-        "Penguins are birds / and they can fly",
+        "The order is in the text. Go back and find each card there.",
+        ...sentences(
+          "Sam locked the gate. [Before that] he had fed the dog. [Then] he ran for the bus.",
+        ),
       ),
-      tryOut("Test each part alone.", [
-        card("Penguins are birds", false, "They have feathers and lay eggs. True. Go on."),
-        card("they can fly", true, "Their wings are flippers for swimming. This part is false."),
-      ]),
+      atText(
+        "Sam locked the gate. [Before that] he had fed the dog. [Then] he ran for the bus.",
+        "Which one happened first? Watch the words 'before' and 'then'.",
+        [
+          card("Sam feeds the dog.", true, "Yes. The words 'before that' put this first."),
+          card(
+            "Sam locks the gate.",
+            true,
+            "Yes. The text tells it first, but it happened second.",
+            "The text starts here. But read on: 'before that' ...",
+          ),
+          card(
+            "Sam runs for the bus.",
+            true,
+            "Yes. The word 'then' shows that it came after.",
+            "The word 'then' shows that this came later.",
+          ),
+        ],
+      ),
       tell(
-        "Every part must be true. One false part makes the whole sentence false.",
-        "true + [false] = false",
+        "A text can tell something late that happened early. So watch the time words.",
+        "[before]   [after]   [then]   [earlier]",
       ),
-      tell("Watch for big words too. They are easy to break.", "[all]  [only]  [never]  [always]"),
-      tell("Now you. Cut your sentence into parts. Test each one."),
+      tell("Now you. Find each card in your text. Then look at the time words."),
     ],
-    another: [
+  },
+  {
+    kind: "order-dates",
+    band: "4-7",
+    prompt: "Put these from oldest to newest.",
+    steps: [
       tell(
-        "Another way: try to break it. Look for one example that does not fit.",
-        "[All] birds can fly.",
+        "Look for years first. The smallest year is the longest ago.",
+        "[1860]  →  1994  →  2010",
       ),
-      tryOut("Which bird breaks this sentence?", [
-        card("an eagle", false, "An eagle flies. It fits, so it breaks nothing."),
-        card("an ostrich", true, "An ostrich is a bird and cannot fly. The sentence breaks."),
-        card("a dove", false, "A dove flies. It fits, so it breaks nothing."),
+      inOrder("No years? Which one did people use first? Tap it.", [
+        card("an ox wagon", true, "Yes. There is no engine. Animals pull it."),
+        card(
+          "a steam train",
+          true,
+          "Yes. Now there is an engine, but it runs on coal.",
+          "It has an engine. What did people use before engines?",
+        ),
+        card(
+          "a jet plane",
+          true,
+          "Yes. This is the newest.",
+          "This one is much newer. What came long before it?",
+        ),
       ]),
-      tell("Now you. Can you find one example that breaks it?"),
+      tell("Look at the question again. Does it start with the oldest, or the newest?"),
+      tell("Now you. Any years on the cards? Put those in order first."),
     ],
   },
 ];
@@ -1416,7 +1538,6 @@ const order: WordLesson[] = [
         ),
       ]),
       tell("Check it with so: it broke, so she phoned, so they dug, so they fixed it."),
-      tell("If the cards have years, put the years in order. They are your best clue."),
       tell("Now you. Which card needs nothing before it?"),
     ],
     another: [
@@ -1434,52 +1555,6 @@ const order: WordLesson[] = [
       ]),
       tell("Then take the next card. Does it go before, between or after?"),
       tell("Now you. Start with two cards you are sure of."),
-    ],
-  },
-];
-
-const match: WordLesson[] = [
-  {
-    kind: "match",
-    band: "1-3",
-    prompt: "Match each animal to its home.",
-    steps: [
-      tryOut("Start with the one you know best. I know bird. Where does it live?", [
-        card("nest", true, "A bird lives in a nest. Sure! That one is used now."),
-        card("kennel", false, "A kennel is for a pet that barks."),
-        card("hive", false, "A hive is full of honey. Not for a bird."),
-      ]),
-      tryOut("Two homes are left. Where does the dog live?", [
-        card("hive", false, "Honey and stings? Not for a dog."),
-        card("kennel", true, "Yes, a dog sleeps in a kennel."),
-      ]),
-      tell("One pair is left. Check it too: does it make sense?", "bee – hive"),
-      tell("Now you. Which pair do you know best? Start there."),
-    ],
-  },
-  {
-    kind: "match",
-    band: "4-7",
-    prompt: "Match each person to what they work with.",
-    steps: [
-      tell(
-        "Do not go from top to bottom. Start with the pair you are most sure of.",
-        "a vet  /  a mechanic  /  an optician",
-      ),
-      tryOut("I am sure of the mechanic. What does he work with?", [
-        card("engines", true, "Yes. He fixes cars. Now engines is used."),
-        card("eyes", false, "Eyes are for someone who tests how you see."),
-        card("sick animals", false, "Sick animals go to someone else."),
-      ]),
-      tryOut("Two are left. What does the vet work with?", [
-        card("eyes", false, "A vet can look at a dog's eyes. But another card fits a vet better."),
-        card("sick animals", true, "Yes. That is what a vet does all day."),
-      ]),
-      tell(
-        "The last pair is not free. Test it too. If it is wrong, an earlier pair is wrong.",
-        "an optician – eyes",
-      ),
-      tell("Now you. Which pair are you most sure of?"),
     ],
   },
 ];
@@ -1556,6 +1631,288 @@ const why: WordLesson[] = [
   },
 ];
 
+/**
+ * Grammar, Grades 4 to 7. A word has a class because of its JOB in the sentence, so each lesson asks
+ * for the job first, and the second way swaps the word: another word with the same job fits there.
+ */
+const LINE = "The old bus stops slowly.";
+const job = (e: {
+  what: "noun" | "verb" | "adjective" | "adverb";
+  ask: string;
+  board: string;
+  tries: Card[];
+  swap: string;
+  frame: string;
+  swaps: Card[];
+  yours: string;
+}): WordLesson => ({
+  kind: "word-class",
+  band: "4-7",
+  prompt: `Which word is the ${e.what}? '${LINE}'`,
+  when: (q) => askedClass(q.prompt) === e.what,
+  steps: [
+    tell(e.ask, e.board),
+    tryOut("Ask it about each word. What is its job here?", e.tries),
+    tell("A word gets its name from its job in the sentence, not from how it looks.", LINE),
+    tell(e.yours),
+  ],
+  another: [
+    tryOut(e.swap, e.swaps, e.frame),
+    tell(`These words do the same job there. So they are all ${e.what}s.`),
+    tell("Now you. Swap your word for one you are sure of. Does the sentence still work?"),
+  ],
+});
+const wordClass: WordLesson[] = [
+  job({
+    what: "noun",
+    ask: "A noun names a person, place, thing or idea. Ask: does this word name something?",
+    board: "Does it [name] something?",
+    tries: [
+      card("old", false, "'Old' tells what kind of bus. It does not name the thing."),
+      card("bus", true, "The bus. It names the thing we talk about. Noun."),
+      card("stops", false, "'Stops' tells what the bus does here. That is another job."),
+      card("slowly", false, "'Slowly' tells how it stops. It names nothing."),
+    ],
+    swap: "Another way: swap it. Which word can take the place of 'bus'?",
+    frame: "The old ___ stops slowly.",
+    swaps: [
+      card("train", true, "It fits. 'Train' names a thing too."),
+      card("quickly", false, "The old quickly stops? It names nothing. It does not fit."),
+      card("man", true, "It fits. 'Man' names a person."),
+    ],
+    yours: "Now you. Which word names a person, place, thing or idea?",
+  }),
+  job({
+    what: "verb",
+    ask: "A verb tells what someone or something does or is. Test: say it with 'yesterday'.",
+    board: "yesterday it [ ... ]",
+    tries: [
+      card("old", false, "'Old' tells what kind of bus. Yesterday it olded? No."),
+      card("bus", false, "'Bus' names the thing. It does not tell what happens."),
+      card("stops", true, "Yesterday it stopped. The word changes with the time. Verb."),
+      card("slowly", false, "'Slowly' tells how. It stays the same yesterday and today."),
+    ],
+    swap: "Another way: swap it. Which word can take the place of 'stops'?",
+    frame: "The old bus ___ slowly.",
+    swaps: [
+      card("turns", true, "It fits. 'Turns' tells what the bus does."),
+      card("yellow", false, "The old bus yellow slowly? Nothing happens. It does not fit."),
+      card("moves", true, "It fits. 'Moves' tells what the bus does."),
+    ],
+    yours: "Now you. Say it for yesterday, then for tomorrow. Which word changes?",
+  }),
+  job({
+    what: "adjective",
+    ask: "An adjective tells more about a noun. Find the noun, then ask: what kind?",
+    board: "what kind of [bus]?",
+    tries: [
+      card("slowly", false, "'Slowly' tells how it stops. It is about the verb, not the bus."),
+      card("old", true, "What kind of bus? An old bus. It is about the noun. Adjective."),
+      card("bus", false, "'Bus' is the noun. We want the word that tells about it."),
+      card("stops", false, "'Stops' tells what the bus does. It is not what kind."),
+    ],
+    swap: "Another way: swap it. Which word can take the place of 'old'?",
+    frame: "The ___ bus stops slowly.",
+    swaps: [
+      card("red", true, "It fits. 'Red' also tells what kind of bus."),
+      card("sings", false, "The sings bus? That is an action. It does not fit."),
+      card("full", true, "It fits. 'Full' also tells about the bus."),
+    ],
+    yours: "Now you. Find the noun first. Which word tells what kind?",
+  }),
+  job({
+    what: "adverb",
+    ask: "Most adverbs tell about the verb. Find the verb, then ask: how, when or where?",
+    board: "stops: [how?]  [when?]  [where?]",
+    tries: [
+      card("old", false, "'Old' tells about the bus. The bus is a noun, not a verb."),
+      card("stops", false, "'Stops' is the verb. We want the word that tells about it."),
+      card("slowly", true, "How does it stop? Slowly. It is about the verb. Adverb."),
+      card("bus", false, "'Bus' names the thing. It does not tell how, when or where."),
+    ],
+    swap: "Another way: swap it. Which word can take the place of 'slowly'?",
+    frame: "The old bus stops ___.",
+    swaps: [
+      card("here", true, "It fits. 'Here' tells where it stops. No -ly, still an adverb!"),
+      card("happy", false, "The old bus stops happy? 'Happy' tells about a noun."),
+      card("today", true, "It fits. 'Today' tells when it stops."),
+    ],
+    yours: "Now you. Does your question want how, when or where? Ask the verb only that.",
+  }),
+];
+
+const tense: WordLesson[] = [
+  {
+    kind: "tense",
+    band: "4-7",
+    prompt: "Kabo plays chess. Which sentence is in the past tense?",
+    when: (q) => askedTense(q.prompt) === "past",
+    steps: [
+      tell("Past tense: it is over. Most verbs change.", "play → play[ed]", "go → [went]"),
+      tryOut("Look at the verb in each one. Is it over?", [
+        card("Kabo will play chess.", false, "'Will' shows that it must still come."),
+        card(
+          "Kabo plays chess yesterday.",
+          false,
+          "'Yesterday' is past, but the verb 'plays' did not change. They must agree.",
+        ),
+        card("Kabo played chess.", true, "'Played' shows it is over. No time word is needed."),
+      ]),
+      tell("So look at the verb, not only at the time word.", "yesterday + play[ed]"),
+      tell("Now you. Find the verb in each sentence. Which one shows it is over?"),
+    ],
+    another: [
+      tryOut(
+        "Another way: use your ear. Which verb fits after 'Last week Kabo ...'?",
+        [
+          card("plays", false, "Last week Kabo plays? That does not sound right."),
+          card("played", true, "Last week Kabo played. That is the past form."),
+          card("will play", false, "Last week he will play? It cannot be over and still come."),
+        ],
+        "Last week Kabo ___ chess.",
+      ),
+      tell("Some verbs change inside, so say them aloud.", "swim → [swam]", "take → [took]"),
+      tell("Now you. Say 'Last week ...' with each verb."),
+    ],
+  },
+  {
+    kind: "tense",
+    band: "4-7",
+    prompt: "Kabo plays chess. Which sentence is in the future tense?",
+    when: (q) => askedTense(q.prompt) === "future",
+    steps: [
+      tell(
+        "Future tense: it has not happened yet. English uses 'will' before the plain verb.",
+        "[will] + play",
+      ),
+      tryOut("Look at the verb in each one. Is it still to come?", [
+        card("Kabo played chess.", false, "'Played' shows that it is over."),
+        card(
+          "Kabo will play chess.",
+          true,
+          "'Will' and the plain verb 'play'. It must still come.",
+        ),
+        card(
+          "Kabo will played chess.",
+          false,
+          "After 'will' the verb stays plain: play, not played.",
+        ),
+      ]),
+      tell("Now you. Look for 'will'. Is the verb after it plain?"),
+    ],
+    another: [
+      tell("Another way: put each sentence on a time line.", "played ← now → [will play]"),
+      tryOut("Which words go to the right of 'now'?", [
+        card("plays every day", false, "That is a habit. It happens now, again and again."),
+        card("will play", true, "Yes. That side still has to happen."),
+        card("played", false, "That is to the left. It is over."),
+      ]),
+      tell("Now you. Where does each of your sentences go on the line?"),
+    ],
+  },
+];
+
+const speech: WordLesson[] = [
+  {
+    kind: "speech-indirect",
+    band: "4-7",
+    prompt: 'Musa said, "I am late." Change it to indirect speech.',
+    steps: [
+      tell("Now YOU tell what Musa said. You do not copy his words.", '"I am late."  →  he ... '),
+      tryOut("Which sentence tells it in the right way?", [
+        card(
+          "Musa said that I am late.",
+          false,
+          "Now it says that you are late! 'I' was Musa. So: he.",
+        ),
+        card(
+          "Musa said that he was late.",
+          true,
+          "'I' became 'he', and 'am' became 'was'. No quotation marks.",
+        ),
+        card(
+          "Musa said, he was late.",
+          false,
+          "The comma is for his own words. Use 'that', or nothing.",
+        ),
+      ]),
+      tell(
+        "Check three things: who, the verb, and the marks.",
+        "I → [he]",
+        "am → [was],  like → [liked]",
+        "will → [would]",
+        '" "  →  [that]',
+      ),
+      tell(
+        "Now you. Who is 'I' or 'we' in your sentence? Then change the verb: 'am' becomes 'was'.",
+      ),
+    ],
+    another: [
+      tell("Another way: act it out. Musa tells you this. Tomorrow you tell a friend."),
+      tryOut("What do you say to your friend?", [
+        card("I was late.", false, "Your friend thinks that you were late."),
+        card(
+          "He was late.",
+          true,
+          "Your friend knows it is Musa, and that it is over. Put 'Musa said that' in front.",
+        ),
+      ]),
+      tell("Now you. Be the messenger. How would you tell it a day later?"),
+    ],
+  },
+  {
+    kind: "speech-direct",
+    band: "4-7",
+    prompt: "Musa said that he was late. Change it to direct speech.",
+    steps: [
+      tell(
+        "Direct speech is like a speech bubble: the exact words from his mouth.",
+        'Musa: " ... "',
+      ),
+      tryOut("Which one shows his exact words?", [
+        card(
+          'Musa said, "He was late."',
+          false,
+          "Would Musa say 'he' about himself? No, he says 'I'.",
+        ),
+        card(
+          'Musa said, "I am late."',
+          true,
+          "His own words, in quotation marks. This is what we would hear.",
+        ),
+        card(
+          "Musa said I am late.",
+          false,
+          "The words are right, but the quotation marks are gone.",
+        ),
+      ]),
+      tell(
+        "Check three things: a comma, the marks, and a capital letter.",
+        'said[, "I] am late[."]',
+      ),
+      tell("Now you. Picture a speech bubble. Which exact words are in it?"),
+    ],
+  },
+];
+
+const storyPlural = (band: "1-3" | "4-7"): WordLesson => ({
+  kind: "plural-y",
+  band,
+  prompt: "What is the plural of story?",
+  about: "story",
+  steps: [
+    tell("Look at the letter just before the y.", "sto[r]y"),
+    tryOut("R is not a, e, i, o or u. What happens to the y then?", [
+      card("storys", false, "After r, the y cannot stay before the s."),
+      card("stories", true, "The y changes to i, and then we add es."),
+      card("storyes", false, "The y did not change. It must become i first."),
+    ]),
+    tell("After a, e, o or u the y stays.", "boy → boy[s]", "story → stor[ies]"),
+    tell("Now you. Which letter comes before the y?"),
+  ],
+});
+const pluralY = [storyPlural("1-3"), storyPlural("4-7")];
+
 export const LESSONS_EN: WordLesson[] = [
   ...gaps,
   ...who,
@@ -1572,9 +1929,12 @@ export const LESSONS_EN: WordLesson[] = [
   ...find,
   ...readWhy,
   ...readTrue,
-  ...chooseAll,
-  ...trueFalse,
   ...order,
-  ...match,
+  ...truth,
+  ...wordClass,
+  ...tense,
+  ...speech,
+  ...pluralY,
+  ...stories,
   ...why,
 ];

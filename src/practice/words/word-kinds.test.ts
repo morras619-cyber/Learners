@@ -37,11 +37,11 @@ describe("wordKind", () => {
       },
     ],
     [
-      "true-false",
+      "true-all",
       { subject: "NST", grade: 5, format: "true_false", prompt: "All metals are magnetic." },
     ],
     [
-      "choose-all",
+      "clue",
       {
         subject: "LS",
         format: "choose_all",
@@ -50,7 +50,7 @@ describe("wordKind", () => {
       },
     ],
     [
-      "match",
+      "clue",
       {
         subject: "NST",
         grade: 5,
@@ -65,22 +65,12 @@ describe("wordKind", () => {
 
   it.each<[string, Partial<Ask>]>([
     [
-      "a fact with a choice of one",
-      {
-        subject: "NST",
-        grade: 6,
-        prompt: "What is the largest planet?",
-        options: ["Jupiter", "Mars", "Earth"],
-        right: ["Jupiter"],
-      },
-    ],
-    [
-      "grammar in Grade 6",
+      "a finer class than the four",
       {
         grade: 6,
-        prompt: "Which word is an adverb?",
-        options: ["quickly", "table", "red"],
-        right: ["quickly"],
+        prompt: "Which word is a proper noun?",
+        options: ["Durban", "table", "red"],
+        right: ["Durban"],
       },
     ],
     [
@@ -150,7 +140,7 @@ describe("wordKind", () => {
         hint: "Listen.",
       },
     ],
-  ])("says nothing about %s", (_, q) => {
+  ])("says nothing sure about %s", (_, q) => {
     expect(wordKind(ask(q))).toBeNull();
   });
 });

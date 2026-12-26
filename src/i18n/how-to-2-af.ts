@@ -139,6 +139,8 @@ export const howTo2Af: HowTo2Messages = {
     inOneRow: (k, u, c) => `Daar is ${k} in elke ry: ${u} × ${k} = ${c}.`,
     undo: (k, u, c) =>
       `× en ÷ maak mekaar ongedaan. ${u} × ${k} = ${c}, dus is ${c} ÷ ${u} = ${k}.`,
+    inverse: (k, u, c) =>
+      `× en ÷ is omgekeerde bewerkings. ${u} × ${k} = ${c}, dus is ${c} ÷ ${u} = ${k}.`,
     yoursUndo:
       "Probeer nou self. Dink aan ×. Hoeveel groepe van die tweede getal maak die eerste getal?",
   },

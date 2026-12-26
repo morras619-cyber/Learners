@@ -2,17 +2,21 @@ import PracticeDesk from "./PracticeDesk";
 import { WRAGGIES } from "./brandTheme";
 import BuddyPortrait from "./BuddyPortrait";
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import * as SecureStore from "expo-secure-store";
 import ReadingComprehension, { HintPill } from "./ReadingComprehension";
+import HandsOnLesson from "./HandsOnLesson";
+import WordLesson from "./WordLesson";
+import { Words } from "./sceneParts/kit";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
 const { CHALLENGES, finishTitle, roundNotYet, celebrates, isChallenge } = require("./challengeWords.cjs");
 const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
+const { playable, playableWords } = require("./sceneParts/lessonState.cjs");
 const { offeredStep, WORDS: TUTOR } = require("./tutorFlow.cjs");
 const { createHintStorage } = require("./hintStorage.cjs");
 const hints = createHintStorage(SecureStore);
@@ -86,10 +90,15 @@ function Choice({ soft, label, onPress, disabled, selected, mark, position }) {
     </Pressable>
   );
 }
-function Explanation({ value }) {
+// A finished question. With a lesson from the server its steps are played, with pictures; without
+// one (an older server, or drafts off) they are written out as before.
+function Explanation({ value, onSteps }) {
+  const steps = onSteps ? playable(value?.lesson) : null;
+  // Steps without one picture say no more than the lines here.
+  const lesson = steps?.ways.flat().some((step) => step.show || step.act) ? steps : null;
   const lines = [
     ...new Set(
-      [value?.workedStep, ...(value?.tutor || []).map((step) => step.say)]
+      [value?.workedStep, ...((!lesson && value?.tutor) || []).map((step) => step.say)]
         .filter(Boolean)
         .map((line) => line.trim()),
     ),
@@ -102,6 +111,9 @@ function Explanation({ value }) {
           {line}
         </Text>
       ))}
+      {lesson && (
+        <Button variant="guide" label={lesson.words.open} onPress={() => onSteps(lesson)} />
+      )}
     </View>
   ) : null;
 }
@@ -123,6 +135,10 @@ export function Question({
   showsDraft,
   topic,
   exampleSeen,
+  // How to start, from the lesson the child has just worked through ("Start with the ones.").
+  firstMove,
+  // Opens the lesson for a hand-written question, where the server has one.
+  onWordLesson,
   mathsDesk = false,
   board,
   onBoard,
@@ -144,6 +160,18 @@ export function Question({
       ? (question.choices || []).map((value, i) => ({ key: String(i), text: value }))
       : tap?.options || [];
   const encoded = answerFor(question, { keys, text, pairs });
+  const firstMoveRef = useRef(null);
+  useEffect(() => {
+    if (!firstMove) return;
+    const timer = setTimeout(() => {
+      if (firstMoveRef.current)
+        AccessibilityInfo.sendAccessibilityEvent?.(firstMoveRef.current, "focus");
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [firstMove]);
+  const wordLessonButton = !!onWordLesson && !noHints && (
+    <Button label={t("Show me how", "Wys my hoe")} variant="guide" disabled={busy} onPress={onWordLesson} />
+  );
   const select = (key) =>
     setKeys((old) =>
       multi ? (old.includes(key) ? old.filter((k) => k !== key) : [...old, key]) : [key],
@@ -187,6 +215,12 @@ export function Question({
       {assisted && help?.step === "again" && !!help.hint && (
         <View style={reading ? s.hintPanel : undefined}>
           <Text style={s.body}>{help.hint}</Text>
+        </View>
+      )}
+      {assisted && help?.step === "again" && wordLessonButton}
+      {!!firstMove && (
+        <View ref={firstMoveRef} accessible accessibilityLabel={firstMove} style={s.firstMove}>
+          <Words text={firstMove} size={18} family="NunitoSans_700Bold" />
         </View>
       )}
       {question.type === "numeric" || format === "spell" ? (
@@ -305,6 +339,7 @@ export function Question({
       {hint && !noHints && !help && !!tap?.hint && (
         <View style={reading ? s.hintPanel : undefined}>
           <Text style={s.body}>{tap.hint}</Text>
+          {wordLessonButton}
         </View>
       )}
       {!noHints && question.type !== "tap" && (!help || help.canShowExample) && (
@@ -430,6 +465,9 @@ export default function LivePractice({
   const [example, setExample] = useState(null);
   const [exampleSeen, setExampleSeen] = useState(false);
   const [exampleStep, setExampleStep] = useState(0);
+  // The lesson being played over the question: {hands} (maths) or {words} (hand-written).
+  const [lesson, setLesson] = useState(null);
+  const [firstMove, setFirstMove] = useState("");
   const [revision, setRevision] = useState(0);
   const [reload, setReload] = useState(0);
   const [ready, setReady] = useState(false);
@@ -467,8 +505,12 @@ export default function LivePractice({
             if (intro.version !== 1 || !Array.isArray(intro.steps) || !intro.steps.length)
               throw Error("invalid_response");
             if (live) {
-              setExampleStep(0);
-              setExample(intro);
+              const hands = playable(intro.lesson);
+              if (hands) setLesson({ hands });
+              else {
+                setExampleStep(0);
+                setExample(intro);
+              }
               setExampleSeen(true);
             }
           } catch (e) {
@@ -497,6 +539,8 @@ export default function LivePractice({
     setFeedback(null);
     setExampleSeen(false);
     setExample(null);
+    setLesson(null);
+    setFirstMove("");
     setRevision((n) => n + 1);
     setReload((n) => n + 1);
   };
@@ -533,22 +577,39 @@ export default function LivePractice({
       if (!result.help) unseen.current = view.index + 1;
       if (result.finished && !result.help) await forgetHints(sessionId);
       setExample(null);
+      setFirstMove("");
       setFeedback(result);
       if (result.help) {
         setExampleSeen(false);
-        setView((old) => ({ ...old, help: result.help }));
+        setView((old) => ({ ...old, help: result.help, wordLesson: result.wordLesson === true }));
         setRevision((n) => n + 1);
       }
     });
   const showExample = () =>
     run(async () => {
-      const data = await api.examplePractice(token, sessionId);
+      const data = await api.examplePractice(token, sessionId).catch((e) => {
+        // The word lesson is not there any more: the child just carries on with the question.
+        if (e.message !== "not_available" || question?.type !== "tap") throw e;
+        setView((old) => ({ ...old, wordLesson: false }));
+      });
+      if (!data) return;
       if (data.version !== 1 || !Array.isArray(data.steps) || !data.steps.length)
         throw Error("invalid_response");
-      setExampleStep(0);
-      setExample(data);
+      const hands = playable(data.lesson);
+      const words = playableWords(data.wordLesson);
+      if (hands) setLesson({ hands });
+      else if (words) setLesson({ words });
+      else {
+        setExampleStep(0);
+        setExample(data);
+      }
       setExampleSeen(true);
     });
+  const closeLesson = (first) => {
+    setLesson(null);
+    // Only the lesson about an example ends with how to start on this question.
+    if (first && !lesson?.own) setFirstMove(first);
+  };
   const question = view?.help?.step === "twin" ? view.help.twin : view?.current;
   const reading = question
     ? readingLayout(question, {
@@ -689,7 +750,10 @@ export default function LivePractice({
       )}
       {ready && (!view.completed || view.help) && (
         <>
-          {view.noHints === false && !example && view.help?.step === "twin" && <Explanation value={view.help.first} />}
+          {view.noHints === false && !example && view.help?.step === "twin" && (
+            <Explanation value={view.help.first}
+              onSteps={(hands) => setLesson({ hands, own: view.current?.prompt })} />
+          )}
           {example && (
             <View style={s.teaching}>
               {mathsDesk ? (
@@ -739,7 +803,8 @@ export default function LivePractice({
                   ? t("Well done!", "Mooi so!")
                   : t("Here is how.", "Hier is hoe.")}
               </Text>
-              <Explanation value={feedback.explained || feedback} />
+              <Explanation value={feedback.explained || feedback}
+                onSteps={(hands) => setLesson({ hands, own: question?.prompt })} />
               <Button
                 variant="primary"
                 label={t("Continue", "Gaan voort")}
@@ -763,6 +828,8 @@ export default function LivePractice({
                 })
               }
               exampleSeen={exampleSeen}
+              firstMove={firstMove}
+              onWordLesson={view.wordLesson === true && question.type === "tap" ? showExample : undefined}
               busy={busy}
               lang={lang}
               hidden={!!example}
@@ -779,11 +846,17 @@ export default function LivePractice({
           ) : null}
         </>
       )}
+      {lesson?.hands && (
+        <HandsOnLesson lesson={lesson.hands} own={lesson.own || question?.prompt} buddy={buddy} lang={lang}
+          onClose={closeLesson} />
+      )}
+      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} onClose={closeLesson} />}
     </View>
   );
 }
 const s = StyleSheet.create({
   guide:{minHeight:48,flexDirection:"row",alignItems:"center",gap:8},
+  firstMove:{backgroundColor:"#FFF8E1",borderColor:"#FFC83D",borderWidth:1,borderRadius:16,padding:12},
   guideLabel:{color:WRAGGIES.teal,fontSize:18,fontFamily:"NunitoSans_700Bold"},
   deskRoot: {padding:0, gap:0, backgroundColor:"#fffaf2",flex:0,flexGrow:1},
   deskHeader:{paddingHorizontal:12, backgroundColor:WRAGGIES.teal,minHeight:50},

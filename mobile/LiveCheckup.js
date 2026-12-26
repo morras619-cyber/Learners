@@ -247,8 +247,8 @@ export default function LiveCheckup({
           <Text style={s.heading}>{t("Thank you for trying!", "Dankie dat jy probeer het!")}</Text>
           <Text style={s.body}>
             {t(
-              "Check-up finished. Come back to see your next steps.",
-              "Klaar! Kom terug om jou volgende stappe te sien.",
+              "Check-up finished. We will look a little more another day.",
+              "Klaar! Ons kyk 'n ander dag weer 'n bietjie verder.",
             )}
           </Text>
           <Action primary label={t("Finish", "Klaar")} onPress={onClose} disabled={busy} />

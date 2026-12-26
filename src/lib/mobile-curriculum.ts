@@ -13,7 +13,7 @@
  * active curriculum version, approval status and the child's language are decided once, on the
  * server, by the same code for both apps. Nothing here adds or removes a curriculum rule.
  */
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import type { Db } from "@/db/client";
 import {
   learnerOptions,
@@ -29,6 +29,7 @@ import { inviterFor } from "@/lib/inviter";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { hasPracticeQuestions } from "@/practice/session";
+import { topicsWithWork } from "@/practice/topics-with-work";
 
 /**
  * #67 gap 13: with the intelligent homepage switch the phone also shows the challenges, left out
@@ -101,18 +102,30 @@ export async function mobileSubject(
     learner.id,
     allTopics.map((t) => t.id),
   );
+  // As on the website's subject page: only topics with something to do (with the switch).
+  const work = getConfig().intelligentHome
+    ? await topicsWithWork(
+        db,
+        learner,
+        allTopics.map((t) => t.id),
+        allowDraftContent,
+      )
+    : null;
+  const terms = data.terms
+    .map((term) => ({ ...term, topics: term.topics.filter((t) => !work || work.has(t.id)) }))
+    .filter((term) => !work || term.topics.length > 0);
   return {
     version: 1,
     subject: { code: data.subject.code, name: data.subject.name },
-    inClassTopicId: allTopics.some((t) => t.id === marked) ? marked : null,
+    inClassTopicId: terms.some((x) => x.topics.some((t) => t.id === marked)) ? marked : null,
     offers: { quick: offers.quick, memory: offers.memory },
     ...(rests && { challenges: { quick: challenges.quick, memory: challenges.memory } }),
     ...(invitation && { invitation }),
-    terms: data.terms.map((term) => ({
+    terms: terms.map((term) => ({
       number: term.number,
       topics: term.topics.map((t) => ({
         id: t.id,
-        title: displayTitle(t.title),
+        title: childTopicName(learner)(t.title),
         weeks: t.weeks,
         inClass: t.id === marked,
         star: stars.has(t.id),
@@ -142,7 +155,7 @@ export async function mobileTopic(
     version: 1,
     topic: {
       id: topic.id,
-      title: displayTitle(topic.title),
+      title: childTopicName(learner)(topic.title),
       subject: topic.subject,
       term: topic.term.number,
     },

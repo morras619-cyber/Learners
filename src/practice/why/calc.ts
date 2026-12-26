@@ -37,7 +37,9 @@ export function addWhy(w: W, a: number, b: number): string[] {
   }
   if (round(small) && big % size(small) === 0 && small >= 10) {
     const [p, k] = [size(small), small / size(small)];
-    return [...turned, w.stepsOf(f(k), f(p), list(upTo(k).map((i) => big + i * p)), true)];
+    const run =
+      k === 1 ? `${f(big)} + ${f(p)} = ${f(big + p)}` : list(upTo(k).map((i) => big + i * p));
+    return [...turned, w.stepsOf(f(k), f(p), run, true)];
   }
   const top = Math.max(String(a).length, String(b).length);
   const places = upTo(top).map((i) => 10 ** (top - i));
@@ -46,9 +48,13 @@ export function addWhy(w: W, a: number, b: number): string[] {
     .map((p) => [digit(a, p), digit(b, p)])
     .filter(([x, y]) => x > 0 && y > 0)
     .map(([x, y]) => `${f(x)} + ${f(y)} = ${f(x + y)}`);
+  const alone = places
+    .filter((p) => !digit(a, p) !== !digit(b, p))
+    .map((p) => digit(a, p) + digit(b, p));
   const sums = places.map((p) => digit(a, p) + digit(b, p)).filter((x) => x > 0);
   return [
     ...(both.length ? [w.samePlaces(both.join(", "))] : []),
+    ...(both.length && alone.length ? [w.onlyOne(alone.map(f))] : []),
     ...(sums.length > 1 ? [w.together(`${plus(sums)} = ${f(a + b)}`)] : []),
   ];
 }
@@ -70,7 +76,8 @@ export function subWhy(w: W, a: number, b: number): string[] {
   if (round(b)) {
     const p = size(b);
     const k = b / p;
-    return [w.stepsOf(f(k), f(p), list(upTo(k).map((i) => a - i * p)), false)];
+    const run = k === 1 ? `${f(a)} − ${f(p)} = ${f(a - p)}` : list(upTo(k).map((i) => a - i * p));
+    return [w.stepsOf(f(k), f(p), run, false)];
   }
   let at = a;
   const sums = parts(b).map((x) => {
@@ -167,7 +174,10 @@ export function orderWhy(w: W, expression: string): { steps: string[]; answer: n
   let at = expression.trim();
   const steps: string[] = [];
   const said = new Set<string>();
-  const tell = (why: "brackets" | "powersFirst" | "timesFirst" | "leftToRight", sums: string) => {
+  const tell = (
+    why: "brackets" | "powersFirst" | "powersThen" | "timesFirst" | "leftToRight",
+    sums: string,
+  ) => {
     steps.push(said.has(why) ? w.then(sums) : w[why](sums));
     said.add(why);
   };
@@ -218,7 +228,7 @@ export function orderWhy(w: W, expression: string): { steps: string[]; answer: n
     }
     const sums = powers();
     if (sums.length) {
-      tell("powersFirst", sums.join(". "));
+      tell(steps.length ? "powersThen" : "powersFirst", sums.join(". "));
       continue;
     }
     const s = next(at);

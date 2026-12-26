@@ -144,6 +144,8 @@ export const howTo2En = {
     inOneRow: (k: S, u: S, c: S) => `There are ${k} in every row: ${u} × ${k} = ${c}.`,
     undo: (k: S, u: S, c: S) =>
       `× and ÷ undo each other. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
+    inverse: (k: S, u: S, c: S) =>
+      `× and ÷ are inverse operations. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
     yoursUndo:
       "Now you try. Think of ×. How many groups of the second number make the first number?",
   },

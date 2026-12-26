@@ -42,7 +42,7 @@ import {
 import { FractionPies } from "@/components/kids/FractionPies";
 import { BACKGROUNDS, HATS, nextUnlock } from "@/lib/outfits";
 import type { ReactNode } from "react";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { EventCard, whenWords } from "../calendar/EventCard";
 import { todaysSession } from "@/lib/study";
@@ -52,6 +52,7 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
+import { pizzaGameReady } from "@/games/pizza/payload";
 import { invitationLibrary } from "@/i18n/invitations";
 import { gradeGroup } from "@/lib/grade-group";
 import { inviterFor } from "@/lib/inviter";
@@ -88,6 +89,7 @@ async function invitedBoard(deviceId: string, learner: Learner, h: HomeMessages)
 
 async function ChildHome() {
   const { learner, deviceId } = await requireChild();
+  const topicName = childTopicName(learner);
   const m = messagesFor(learner.language);
   // A-PLN-2 (#38): the intelligent homepage, off unless INTELLIGENT_HOME is set (never in
   // production). Off, every line below behaves exactly as before.
@@ -165,9 +167,16 @@ async function ChildHome() {
           buddyName={buddyName(m, learner.avatarKey)}
           greeting={t.hi(learner.nickname)}
           grades={grades}
-          ready={words.ready}
           grade={t.grade(learner.gradeNumber)}
           {...board}
+          subject={
+            grades === "young" && board.subject
+              ? {
+                  name: board.subject.name,
+                  icon: <SubjectIcon code={board.subject.code} className="h-11 w-11" />,
+                }
+              : undefined
+          }
           calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
           calendarDue={due.length > 0}
           warning={showsDraft && m.prototype}
@@ -177,7 +186,7 @@ async function ChildHome() {
           pinned={words.pinned}
           le2={destinations(
             h,
-            getConfig().pizzaShop,
+            getConfig().pizzaShop && (await pizzaGameReady()),
             childProgressMessagesFor(learner.language).note,
             // Draft help: only where drafts may be shown (the page itself checks the same).
             getConfig().allowDraftContent ? homeworkMessagesFor(learner.language).note : null,
@@ -323,9 +332,7 @@ async function ChildHome() {
               >
                 <span className="relative z-10 flex max-w-[62%] flex-col items-start gap-1">
                   <span className="text-base font-bold text-white/80">{hero.subjectName}</span>
-                  <span className="text-2xl leading-tight font-black">
-                    {displayTitle(hero.title)}
-                  </span>
+                  <span className="text-2xl leading-tight font-black">{topicName(hero.title)}</span>
                   <span className="text-brand-teal mt-3 flex min-h-11 items-center gap-1.5 rounded-full bg-white px-4 text-lg font-extrabold shadow-md">
                     {t.continueBtn} <ArrowRight className="h-5 w-5" />
                   </span>
@@ -338,7 +345,11 @@ async function ChildHome() {
           {moreInClass.length > 0 && (
             <ListSection title={t.inClassNow} icon={<PinIcon className="h-7 w-7" />}>
               {moreInClass.map((c) => (
-                <TopicRow key={c.topicId} item={c} accent="green" />
+                <TopicRow
+                  key={c.topicId}
+                  item={{ ...c, title: topicName(c.title) }}
+                  accent="green"
+                />
               ))}
             </ListSection>
           )}
@@ -346,7 +357,7 @@ async function ChildHome() {
           {moreSteps.length > 0 && (
             <ListSection title={m.dx.ui.nextSteps} icon={<ClipboardIcon className="h-7 w-7" />}>
               {moreSteps.map((i) => (
-                <TopicRow key={i.topicId} item={i} />
+                <TopicRow key={i.topicId} item={{ ...i, title: topicName(i.title) }} />
               ))}
             </ListSection>
           )}
@@ -514,7 +525,7 @@ function TopicRow({ item, accent }: { item: Item; accent?: Accent }) {
         </IconTile>
         <span className="flex-1">
           <span className="block text-base font-semibold text-zinc-500">{item.subjectName}</span>
-          {displayTitle(item.title)}
+          {item.title}
         </span>
         <Chevron className="h-6 w-6 text-zinc-400" />
       </Link>
@@ -532,7 +543,11 @@ async function activeJourneys(learner: Learner) {
     if (!cards.length) continue;
     const topic = await topicForLearner(db, id, learnerOptions(learner, allowDraftContent));
     for (const card of cards)
-      out.push({ card, topicId: id, topicName: topic ? displayTitle(topic.title) : undefined });
+      out.push({
+        card,
+        topicId: id,
+        topicName: topic ? childTopicName(learner)(topic.title) : undefined,
+      });
   }
   return out;
 }
@@ -561,7 +576,7 @@ async function nextStepTopics(learner: Learner): Promise<Item[]> {
 export default function KidsHomePage() {
   return (
     <main className="bg-brand-cream w-full">
-      <Suspense fallback={<p className="text-xl">Loading...</p>}>
+      <Suspense fallback={<p className="text-xl">...</p>}>
         <ErrorOnPreview render={() => ChildHome()} />
       </Suspense>
     </main>

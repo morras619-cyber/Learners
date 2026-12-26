@@ -1,6 +1,6 @@
 /**
- * The one door to "Show me how" on the website. (The phone app cannot draw these pictures or show a
- * second way yet, so src/lib/mobile-practice.ts keeps the steps from session.ts.) It first asks session.ts for the
+ * The one door to "Show me how" on the website and in the phone app (src/lib/mobile-practice.ts,
+ * which sends the same lesson as plain data). It first asks session.ts for the
  * example exactly as before: that checks the round belongs to this child, refuses rounds without
  * hints, and records that the child had help (so the answer counts as supported). Only then, and
  * only where draft content may be shown, a draft lesson that teaches how takes its place
@@ -16,6 +16,7 @@ import { numbersIn, type Setting } from "./how-to/kit";
 import { orderOwn } from "./how-to/order";
 import type { Level } from "./levels";
 import type { Rng } from "./numbers";
+import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
 import { whyFor } from "./why";
@@ -36,28 +37,22 @@ export type Example = {
 type Plan = {
   items: (Shown & { questionId: string; variants?: Shown[]; level?: number })[];
   language?: string;
-  pending?: { index: number; step: string };
+  pending?: { index: number; step: string; exampleShown?: boolean };
+  exampleBefore?: number[];
+  noHints?: boolean;
 };
 
-export async function showMeHow(
-  db: Db,
-  learnerId: string,
-  sessionId: string,
-  opts: { drafts: boolean; rng?: Rng },
-): Promise<Example | null> {
-  const rng = opts.rng ?? Math.random;
-  const example = await tutorExample(db, learnerId, sessionId, rng);
-  if (!example || !opts.drafts) return example;
-  // Scoped by the child again: this query never trusts the one above.
+/** The question in front of this child, and the draft lesson for it (if there is one). Only reads. */
+async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) {
   const s = await db.practiceSession.findFirst({
     where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },
     select: { plan: true, _count: { select: { attempts: true } } },
   });
-  if (!s) return example;
+  if (!s) return null;
   const plan = s.plan as unknown as Plan;
   const slot = plan.items[plan.pending?.step === "again" ? plan.pending.index : s._count.attempts];
   const own = slot?.variants ? slot.variants[(slot.level ?? 1) - 1] : slot;
-  if (!own?.prompt || own.answer === undefined) return example;
+  if (!own?.prompt || own.answer === undefined) return null;
   const question = await db.question.findUnique({
     where: { id: slot.questionId },
     select: {
@@ -66,7 +61,7 @@ export async function showMeHow(
       objective: { select: { topic: { select: { grade: { select: { number: true } } } } } },
     },
   });
-  if (!question?.templateKey) return example;
+  if (!question?.templateKey) return null;
   const grade = question.objective.topic.grade.number;
   const h = howToMessagesFor(plan.language);
   const setting: Setting = {
@@ -84,23 +79,86 @@ export async function showMeHow(
     h,
   };
   const lesson = howToLesson(question.templateKey, setting);
+  const key = question.templateKey;
+  /**
+   * For a kind without a lesson: another question of the same kind, with a true "why". Is there none
+   * without the child's own answer in it? Then how to work out the question itself. Never nothing.
+   */
+  const fresh = (): Pick<Example, "heading" | "prompt" | "steps"> =>
+    freshExample(key, setting, (slot.level ?? 1) as Level, own, plan.language) ?? {
+      heading: setting.m.tutorUi.yourQuestion,
+      prompt: setting.own.prompt,
+      steps: firstMoves(key, setting, own, plan.language),
+    };
+  const index = plan.pending?.step === "again" ? plan.pending.index : s._count.attempts;
+  /** session.ts wrote down that this child had help with this question. */
+  const helped =
+    plan.pending?.step === "again"
+      ? !!plan.pending.exampleShown
+      : !plan.pending && !!plan.exampleBefore?.includes(index);
+  const answer = own.answer;
+  const pending = plan.pending?.step;
+  return { lesson, fresh, helped, grade, answer, prompt: own.prompt, h, pending };
+}
+
+export async function showMeHow(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  opts: { drafts: boolean; rng?: Rng },
+): Promise<Example | null> {
+  const rng = opts.rng ?? Math.random;
+  const example = await tutorExample(db, learnerId, sessionId, rng);
+  if (!opts.drafts) return example;
+  // Scoped by the child again: this query never trusts the one above.
+  const draft = await draftFor(db, learnerId, sessionId, rng);
+  if (!draft) return example;
+  // Null can mean "no example of this kind differs from the answer", after the help was written
+  // down. Then the child gets the lesson all the same; every other null stays null.
+  if (!example && !draft.helped) return null;
+  const { lesson, grade, answer, h } = draft;
   if (!lesson) {
-    const { language } = plan;
-    const level = (slot.level ?? 1) as Level;
-    const same = freshExample(question.templateKey, setting, level, own, language);
-    if (same) return { ...same, handsOn: handsOn(same.steps, grade, false, own.answer) };
-    // Never the usual example instead: it was not checked for the child's own answer.
-    const steps = firstMoves(question.templateKey, setting, own, language);
-    if (!steps.length) return null;
-    return { heading: setting.m.tutorUi.yourQuestion, prompt: own.prompt, steps };
+    const same = draft.fresh();
+    return { ...same, handsOn: handsOn(same.steps, grade, false, answer) };
   }
   return {
     prompt: lesson.prompt,
     steps: lesson.steps,
     another: lesson.another,
-    handsOn: handsOn(lesson.steps, grade, true, own.answer),
+    handsOn: handsOn(lesson.steps, grade, true, answer),
     ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}),
   };
+}
+
+/**
+ * Is there a real draft lesson for the question on screen, not only the template's old steps? The
+ * calm screens open a lesson by themselves only then; otherwise the child starts with the question.
+ */
+export async function hasDraftLesson(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  opts: { drafts: boolean; rng?: Rng },
+): Promise<boolean> {
+  if (!opts.drafts) return false;
+  return !!(await draftFor(db, learnerId, sessionId, opts.rng ?? Math.random))?.lesson;
+}
+
+/**
+ * After a first mistake: how to start, from the draft lesson for this question (its closing line).
+ * Null without a lesson. A try after help is never the child's own, whatever is shown, so nothing
+ * is recorded here; the lesson itself still is, when it is opened.
+ */
+export async function firstMoveFor(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  opts: { drafts: boolean; rng?: Rng },
+): Promise<string | null> {
+  if (!opts.drafts) return null;
+  const draft = await draftFor(db, learnerId, sessionId, opts.rng ?? Math.random);
+  if (draft?.pending !== "again" || !draft.lesson) return null;
+  return safeMove(draft.lesson.steps, draft);
 }
 
 type HasTutor = { correctAnswer: string; workedStep: string; tutor: Step[] | null };

@@ -125,7 +125,9 @@ export function EventCard({
         </form>
       )}
       {check && <CheckButton eventId={event.id} check={check} m={m} sketch={sketch} />}
-      {canTest && (
+      {/* One thing to do at a time in the Sketchbook look: the quick check, then the practice
+          test (which the Exam Centre always offers too). */}
+      {canTest && !(sketch && check) && (
         <form action={startTestAction.bind(null, event.id)}>
           <button
             type="submit"

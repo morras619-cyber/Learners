@@ -101,13 +101,13 @@ function host(name) {
   return hosts.get(name);
 }
 
-function mount(root, fail) {
+function mount(root, fail, caught = fail) {
   const top = new Part("DIV");
   // The caller's `root` is read through the same `children` list.
   Object.defineProperty(root, "children", { get: () => top.children });
   const shown = reactDom.exports.createRoot(top, {
     onUncaughtError: fail,
-    onCaughtError: fail,
+    onCaughtError: caught,
     onRecoverableError: fail,
   });
   return (element) => shown.render(element);

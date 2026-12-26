@@ -23,7 +23,10 @@ describe("the layout of the answers", () => {
 
   it("calm look: whole answers on one line, or one under the other and easy to compare", () => {
     expect(calmChoices(["12", "14", "16", "18"]).columns).toBe("grid-cols-2");
-    expect(calmChoices(["<", "=", ">"]).columns).toBe("grid-cols-1");
+    // Three very short answers share a row; otherwise three go one under the other.
+    expect(calmChoices(["<", "=", ">"]).columns).toBe("grid-cols-3");
+    expect(calmChoices(["23", "13", "130"]).columns).toBe("grid-cols-3");
+    expect(calmChoices(["2 313", "13", "130"]).columns).toBe("grid-cols-1");
     // Every piece fits beside another, but the whole list does not: "16, 18, 21," / "19".
     const short = calmChoices(["16, 18, 21, 19", "16, 18, 19, 21", "21, 19", "18, 16"]);
     expect(short).toEqual({ columns: "grid-cols-1", words: "text-3xl" });

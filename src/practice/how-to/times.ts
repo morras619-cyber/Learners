@@ -75,7 +75,7 @@ export function howToTimes(s: Setting): HowTo | null {
         array(w.inRows(total, size)),
         point(turn(w.turnShare(size)), { on: "row", text: "?" }),
         point(fresh(turn(w.inOneRow(groups, size, total))), { on: "row", text: groups }),
-        filledIn(w.undo(groups, size, total), prompt, answer),
+        filledIn((s.grade <= 3 ? w.undo : w.inverse)(groups, size, total), prompt, answer),
         yours(w.yoursUndo),
       ],
     };

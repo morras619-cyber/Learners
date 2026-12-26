@@ -22,6 +22,10 @@ export const whyEn = {
   close: (b: S, a: S, list: S, steps: number) =>
     `${b} and ${a} are close. Count on from ${b}: ${list}. That is ${steps} ${steps === 1 ? "step" : "steps"}.`,
   samePlaces: (sums: S) => `Add what is in the same place: ${sums}.`,
+  onlyOne: (all: S[], many = all.length > 1, nums = all.join(" and ")) =>
+    many
+      ? `Nothing is added to ${nums}: they stay as they are.`
+      : `Nothing is added to ${nums}: it stays as it is.`,
   together: (sum: S) => `Put the parts together: ${sum}.`,
   inParts: (n: S, sums: S) => `Take ${n} away in parts: ${sums}.`,
   stepsOf: (k: S, size: S, list: S, on: boolean) =>
@@ -59,8 +63,14 @@ export const whyEn = {
   comesTogether: "They come together, so we add.",
   goesAway: "Some goes away, so we subtract.",
   equalGroups: (a: S, b: S) => `There are ${a} equal groups of ${b}.`,
-  sharedOut: (n: S, k: S) => `We share ${n} equally between ${k}.`,
-  cutUp: (n: S, k: S) => `We cut ${n} into ${k} equal parts.`,
+  sharedOut: (n: S, k: S) =>
+    `${n} is shared equally between ${k}. Give each child 1: that uses ${k}.`,
+  roundsEach: (q: S) =>
+    q === "1"
+      ? "That is 1 round, so each child gets 1."
+      : `That is ${q} rounds, so each child gets ${q}.`,
+  cutUp: (n: S, k: S) => `We make ${k} equal parts of ${n}. Put 1 in each part: that uses ${k}.`,
+  eachPartHas: (q: S) => `Every group puts 1 in each part. So each part is ${q}.`,
   giveOut: (k: S, list: S, each: number) =>
     `Give everyone 1: that round uses ${k}. Count the rounds: ${list}. That is ${each} ${each === 1 ? "round" : "rounds"}, so everyone gets ${each}.`,
   leftInBox: (r: S) =>
@@ -106,6 +116,8 @@ export const whyEn = {
     h === "1" ? `1 big bundle is ${sum}.` : `${h} big bundles are ${sum}.`,
   loose: (n: S) => (n === "1" ? "There is 1 loose stick." : `There are ${n} loose sticks.`),
   nameParts: (n: S, parts: S) => `Break up ${n}: ${parts}.`,
+  tensOnes: (n: S, t: S, o: S, ten: S) =>
+    `${n} is ${t} ${t === "1" ? "ten" : "tens"} and ${o} ${o === "1" ? "one" : "ones"}. ${t} ${t === "1" ? "ten is" : "tens are"} ${ten}: ${ten} + ${o} = ${n}.`,
   isCalled: (n: S, word: S) => `${n} is ${word}.`,
   zeroName: (word: S) => `0 means nothing at all. We say ${word}.`,
   countedWord: (n: S, words: S) => `Count to ${n} aloud: ${words}.`,
@@ -121,12 +133,13 @@ export const whyEn = {
   // Shapes
   round: "It has one round edge. It has no straight sides and no corners.",
   square: "It has 4 straight sides that are all equal, and 4 square corners.",
-  rectangle: "It has 4 straight sides and 4 square corners. Opposite sides are equal.",
+  rectangle:
+    "It has 4 straight sides and 4 square corners. The long sides and the short sides are not equal.",
   parallelogram:
-    "It has 4 sides. Both pairs of opposite sides are parallel. Its corners are not square.",
+    "Both pairs of opposite sides are parallel. The sides are not all equal, and the corners are not square.",
   rhombus: "All 4 sides are equal. Its corners are not square.",
   trapezium: "It has 4 sides. Only one pair of opposite sides is parallel.",
-  kite: "It has two pairs of equal sides. The equal sides are next to each other.",
+  kite: "It has two equal long sides next to each other, and two equal short sides next to each other.",
   sidesName: (n: S, name: S) => `A shape with ${n} straight sides is ${article(name)}.`,
   fourSided:
     "The sides are not all equal and the corners are not square. So it has no other name here.",
@@ -134,6 +147,7 @@ export const whyEn = {
   countEach: (list: S, corners: boolean) =>
     `Count each ${corners ? "corner" : "side"} once: ${list}.`,
   lookSolid: (hint: S) => `Look at it: ${hint}.`,
+  notCube: "They are not all the same size, so it is not a cube.",
   solidEnds: (ends: S, round: S, sum: S) =>
     `The two ends: ${ends}. Round the sides: ${round}. ${sum}.`,
   solidEdges: (a: S, b: S, sum: S) =>
@@ -147,6 +161,16 @@ export const whyEn = {
     n === 1
       ? "There is just 1 way to fold it so that the halves fit exactly."
       : `There are ${n} ways to fold it so that the halves fit exactly.`,
+  foldBoth:
+    "Fold it upright and flat through the middle: 2. Fold it from corner to corner: 2 more.",
+  foldFlat:
+    "Fold it upright and flat through the middle. From corner to corner the halves do not fit.",
+  foldCorners: "Fold it from corner to corner, both ways.",
+  foldTop: "Fold it from the top point straight down, so that left falls on right.",
+  foldOdd: (n: S) =>
+    `Fold from each corner to the middle of the side opposite it. There are ${n} corners.`,
+  foldEven: (half: S, sum: S) =>
+    `Fold from corner to opposite corner: ${half}. Fold from middle of a side to middle of the opposite side: ${half}. ${sum}.`,
   rowsCount: (list: S) => `Count the coloured squares in each row: ${list}.`,
   oneLayer: (sum: S, one: boolean) => `The bottom layer: ${sum} ${one ? "cube" : "cubes"}.`,
   layers: (h: S, sum: S) =>
@@ -182,7 +206,8 @@ export const whyEn = {
   shortPast: (h: S) => `The short hand has passed ${h}.`,
   shortNearly: (h: S) => `The short hand is nearly at ${h}.`,
   soTime: (t: S) => `So it is ${t}.`,
-  hoursOn: (chain: S) => `Count the hours: ${chain}.`,
+  hoursOn: (from: S, list: S) => `Start at ${from}. Count each hour that goes by: ${list}.`,
+  noFullHour: "No full hour goes by. It is only half an hour.",
   soLong: (length: S) => `That makes ${length}.`,
   toHour: (a: S, b: S, n: S) => `From ${a} to ${b} is ${n} minutes.`,
   fullHours: (a: S, b: S, sum: S) => `From ${a} to ${b} are full hours: ${sum} minutes.`,
@@ -210,6 +235,14 @@ export const whyEn = {
   sameHour: (a: S, b: S, sum: S) => `Only the minutes change, from ${a} to ${b}: ${sum}.`,
   restOfHour: (a: S, sum: S) => `An hour has 60 minutes and ${a} are gone: ${sum}.`,
   remember: (fact: S) => `This one is good to remember: ${fact}.`,
+  everyBig: (big: S, per: S, small: S) => `Every ${big} is ${per} ${small}.`,
+  soManyBig: (n: S, big: S, sum: S, small: S) =>
+    `${n} ${big} is ${n} times as much: ${sum} ${small}.`,
+  partOfBig: (fr: S, big: S, d: S, one: S, all: S) =>
+    `For ${fr} ${big}, cut 1 ${big} into ${d} equal parts: ${one}.${all}`,
+  takeSome: (k: S, sum: S) => ` Take ${k} of them: ${sum}.`,
+  fillsBig: (per: S, small: S, big: S) => `It takes ${per} ${small} to make 1 ${big}.`,
+  howOften: (per: S, n: S, sum: S) => `So see how many times ${per} fits into ${n}: ${sum}.`,
   dayParts: "A new day starts at 00:00. Noon is 12:00.",
   afterNoon: (h: S, sum: S) =>
     `${h} p.m. is ${h} ${h === "1" ? "hour" : "hours"} after noon: ${sum}`,
@@ -225,16 +258,39 @@ export const whyEn = {
   samePieces: (one: S) => `The pieces are all the same size: every piece is ${one}.`,
   soMore: (a: S, b: S, big: S) => `${a} pieces are more than ${b}. So ${big} is bigger.`,
   smallerParts: (k: S) => `Cut every part into ${k} equal smaller parts.`,
+  whereFrom: (sum: S, k: S) => `${sum}. So cut every part into ${k} equal smaller parts.`,
   stillSame: (eq: S) => `There are more parts now, but they are smaller. It stays as much: ${eq}.`,
   countThem: (list: S) => `Count the small parts: ${list}.`,
   joinParts: (k: S) =>
     `Put every ${k} small parts together as 1 bigger part. Then there are fewer parts.`,
+  dividesBoth: (k: S, n: S, d: S) => `${k} is the biggest number that divides both ${n} and ${d}.`,
   fewerParts: (sums: S, eq: S) => `${sums}. It stays as much: ${eq}.`,
   asFractions: (eqs: S) => `Write everything as pieces: ${eqs}.`,
   makeSame: (eqs: S) => `Cut them into pieces of the same size: ${eqs}.`,
   countPieces: (sum: S, ans: S) => `Now count the pieces: ${sum}. That is ${ans}.`,
   sameAs: (a: S, b: S) => `${a} is as much as ${b}.`,
   soItIs: (x: S) => `So it is ${x}.`,
+  tryPrimes: (list: S, n: S, many: boolean) =>
+    many
+      ? `Try the small primes: ${list}. None of them divides ${n} exactly.`
+      : `Try ${list}. It does not divide ${n} exactly.`,
+  enoughTried: (sum: S, n: S) => `${sum} is already more than ${n}, so we can stop.`,
+  goesIn: (x: S, op: S) => `${x} goes in. The box says ${op}.`,
+  nextBox: (x: S, op: S) => `${x} goes into the next box. It says ${op}.`,
+  otherCircle: {
+    centre: "It is one point, not a line. Every point on the edge is equally far from it.",
+    radius: "It stops at the centre, so it is half of a diameter.",
+    diameter: "From the centre it is a radius to each side.",
+    circumference: "It does not cross the circle: it is the edge, all the way round.",
+    chord: "A diameter does go through the centre.",
+  } as Record<S, S>,
+  otherLines: {
+    parallel: "However far you draw them, they do not cross.",
+    perpendicular: "Put the corner of a page where they meet: it fits.",
+    segment: "It stops at both ends, so you can measure how long it is.",
+    ray: "Look for the end that stops, and the end that goes on.",
+    line: "It has no end point at all, so you cannot measure how long it is.",
+  } as Record<S, S>,
   divideBoth: (k: S, eq: S) => `Divide top and bottom by ${k}: ${eq}.`,
   wholes: (all: S, k: number, left: S) =>
     `${all} is ${k} ${k === 1 ? "whole" : "wholes"}${left && `, and ${left} is left`}.`,
@@ -295,6 +351,7 @@ export const whyEn = {
     `${n} is ${x} + ${y}. So ${a} groups of ${n} is ${a} groups of ${x} and ${a} groups of ${y}.`,
   brackets: (sum: S) => `Brackets belong together, so do them first: ${sum}.`,
   powersFirst: (sums: S) => `Do powers and roots first. ${sums}.`,
+  powersThen: (sums: S) => `Then do the powers and roots: ${sums}.`,
   because: (eq: S, why: S) => `${eq}, because ${why}`,
   timesFirst: (sum: S) => `× and ÷ make or share groups. Do that before + and −: ${sum}.`,
   leftToRight: (sum: S) => `Work from left to right: ${sum}.`,
@@ -336,6 +393,7 @@ export const whyEn = {
     `Go from the top of the bar of ${label} straight to the side: ${n}.`,
   picturesOf: (label: S, k: number, per: S, sum: S) =>
     `${label} has ${k} ${k === 1 ? "picture" : "pictures"}, and each one is worth ${per}: ${sum}.`,
+  tallyLoose: (label: S, k: S) => `${label}: there is no full bundle of 5. Count the marks: ${k}.`,
   oneEach: (label: S, k: S) =>
     `${label} has ${k === "1" ? "1 picture" : `${k} pictures`}. Each one is 1. So ${k}.`,
   tallyOf: (label: S, sum: S) =>

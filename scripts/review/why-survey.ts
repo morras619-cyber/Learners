@@ -15,9 +15,9 @@ import type { GeneratedQuestion } from "@/practice/template-kit";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { howToLesson } from "@/practice/how-to";
 import { whyFor } from "@/practice/why";
-import { freshExample } from "@/practice/why/example";
+import { firstMoves, freshExample } from "@/practice/why/example";
 import { givesAway, readableIn } from "@/practice/why/gives-away";
-import { faultsIn, type Fault } from "@/practice/why/check";
+import { exampleFaults, faultsIn, type Fault } from "@/practice/why/check";
 
 const PER = Number(process.argv[2]) || 20;
 const SEED = Number(process.argv.find((a) => a.startsWith("--seed="))?.slice(7)) || 0;
@@ -30,6 +30,9 @@ type Count = {
   shown: number;
   none: number;
   leaks: number;
+  /** Neither an example nor first steps. */
+  empty: number;
+  seen: Record<string, number>;
   examples: string[];
 };
 const kinds: Record<string, Count> = {};
@@ -50,6 +53,8 @@ for (let grade = 1; grade <= 7; grade++) {
       shown: 0,
       none: 0,
       leaks: 0,
+      empty: 0,
+      seen: {},
       examples: [],
     });
     for (const lang of ["en", "af"])
@@ -94,9 +99,18 @@ for (let grade = 1; grade <= 7; grade++) {
         };
         if (!howToLesson(q.templateKey, setting)) {
           const example = freshExample(q.templateKey, setting, level, asked, lang);
-          if (!example) count.none++;
-          else {
+          if (!example) {
+            count.none++;
+            if (!firstMoves(q.templateKey, setting, asked, lang).length) count.empty++;
+          } else {
             count.shown++;
+            for (const x of exampleFaults(example, asked, text)) {
+              count.seen[x] = (count.seen[x] ?? 0) + 1;
+              if (count.examples.length < 3)
+                count.examples.push(
+                  `example ${x}: ${g.prompt.replace(/\n/g, " / ")} || ${example.prompt.replace(/\n/g, " / ")} || ${example.steps.map((s) => s.say).join(" ")}`,
+                );
+            }
             if (givesAway(readableIn(example), asked)) {
               count.leaks++;
               if (count.examples.length < 3)
@@ -121,7 +135,7 @@ const show = (c: Count["before"]) =>
 const all = Object.entries(kinds).sort((a, b) => (b[1].before.any ?? 0) - (a[1].before.any ?? 0));
 for (const [key, c] of all) {
   console.log(
-    `${key} | ${c.n} | new ${c.replaced} | before: ${show(c.before)} | after: ${show(c.after)} | examples ${c.shown}, with the answer ${c.leaks}, none ${c.none}`,
+    `${key} | ${c.n} | new ${c.replaced} | before: ${show(c.before)} | after: ${show(c.after)} | examples ${c.shown}, with the answer ${c.leaks}, none ${c.none}, empty ${c.empty}, ${show(c.seen)}`,
   );
   if (LIST) for (const e of c.examples) console.log(`    ${e}`);
 }
@@ -129,8 +143,8 @@ const total = (pick: (c: Count) => number) => all.reduce((s, [, c]) => s + pick(
 console.log(
   `\n${all.length} kinds, ${total((c) => c.n)} questions. With a fault: ${total((c) => c.before.any ?? 0)} before, ${total((c) => c.after.any ?? 0)} after. Kinds with a fault: ${all.filter(([, c]) => c.before.any).length} before, ${all.filter(([, c]) => c.after.any).length} after.`,
 );
-for (const f of ["circular", "hidden", "unfinished", "false", "empty", "plural"] as const)
+for (const f of ["circular", "hidden", "unfinished", "false", "empty", "both", "plural"] as const)
   console.log(`${f}: ${total((c) => c.before[f] ?? 0)} -> ${total((c) => c.after[f] ?? 0)}`);
 console.log(
-  `Examples: ${total((c) => c.shown)}. With the child's own answer in it: ${total((c) => c.leaks)}. No safe example: ${total((c) => c.none)}.`,
+  `Examples: ${total((c) => c.shown)}. With the child's own answer in it: ${total((c) => c.leaks)}. No safe example: ${total((c) => c.none)}, and then no steps either: ${total((c) => c.empty)}.\nExamples without the picture: ${total((c) => c.seen.picture ?? 0)}, without the choices: ${total((c) => c.seen.choices ?? 0)}, about another task: ${total((c) => c.seen.task ?? 0)}.`,
 );
