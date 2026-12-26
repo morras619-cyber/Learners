@@ -286,6 +286,8 @@ function seen(d, w, lang) {
   const items = d.subjects.flatMap((s) => s.items);
   const steps = items.some((x) => x.steps);
   const answered = d.answers.own.of + d.answers.helped.of > 0;
+  // A child taught step by step in another skill never reads that only fractions are (LE9.19).
+  const taught = d.journeys.length > 0 || d.moreJourneys;
   const shown = d.improved.slice(0, NAMED);
   const again = items.flatMap((x) => [
     ...(x.slippedSince ? [o.slipped(x.title, shortDay(x.slippedSince, lang))] : []),
@@ -299,7 +301,7 @@ function seen(d, w, lang) {
       ? [o.noneNew, period === "all" ? o.noneNewNote : o.noneNewPeriod]
       : [o.noneAlone, o.noneAloneNote];
   return {
-    about: steps ? o.stepsFor : answered ? o.noSteps : null,
+    about: steps ? o.stepsFor : answered && !taught ? o.noSteps : null,
     shown,
     more: d.improved.length - shown.length,
     again,

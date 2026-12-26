@@ -194,6 +194,8 @@ export function SeenChart({
   const items = p.subjects.flatMap((s) => s.items);
   const answers = p.subjects.flatMap((s) => s.answers);
   const steps = items.some((x) => x.steps);
+  // A child taught step by step in another skill never reads that only fractions are (LE9.19).
+  const about = steps ? o.stepsFor : before.journeys.length === 0 && o.noSteps;
   // A child who can do a skill alone never reads "no skill shown alone yet", whatever the period.
   const [nothing, note] = !steps
     ? [o.noChange, none]
@@ -212,9 +214,7 @@ export function SeenChart({
         <h2 id="msg-improved" className="text-xl font-bold">
           {o.chart}
         </h2>
-        {(steps || answers.length > 0) && (
-          <p className="text-sm text-zinc-700">{steps ? o.stepsFor : o.noSteps}</p>
-        )}
+        {about && (steps || answers.length > 0) && <p className="text-sm text-zinc-700">{about}</p>}
       </div>
       {shown.length > 0 && (
         <div>

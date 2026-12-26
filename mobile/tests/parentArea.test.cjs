@@ -229,6 +229,8 @@ const progress = (o = {}, items = []) => ({
   choices: [],
   improved: [],
   tests: [],
+  journeys: [],
+  moreJourneys: false,
   answers: { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
   subjects: items.length ? [{ code: "MATH", name: "Maths", items }] : [],
   ...o,
@@ -247,6 +249,11 @@ const answers = { own: { right: 3, of: 5 }, helped: { right: 0, of: 0 } };
 test("what we have seen: a child not followed step by step sees the answers, never 'too early'", () => {
   const x = v.seen(progress({ answers }, [skill({ steps: false })]), WORDS[0], 0);
   assert.deepEqual([x.answers, x.empty, x.about], [true, null, WORDS[0].overview.noSteps]);
+  // Not of a child taught in steps: "only in Grade 6 fractions" would not be true.
+  for (const o of [{ journeys: [{}] }, { moreJourneys: true }]) {
+    const taught = v.seen(progress({ answers, ...o }, [skill({ steps: false })]), WORDS[0], 0);
+    assert.deepEqual([taught.answers, taught.about], [true, null]);
+  }
   const nothing = v.seen(progress(), WORDS[0], 0);
   assert.deepEqual([nothing.answers, nothing.about, nothing.overTime], [false, null, false]);
   assert.equal(nothing.empty[0], "Nothing to show here yet");

@@ -63,6 +63,23 @@ async function masteryByTopic(db: Db, learnerId: string, topicIds: string[]) {
 }
 
 /**
+ * Topics the child answered in a check-up or a lesson. Everyday practice is counted above; without
+ * this a parent read "Not started yet" of a topic taught for weeks (LE9.19).
+ */
+async function workedOn(db: Db, learnerId: string, topicIds: string[]) {
+  const skills = await db.diagnosticSkill.findMany({
+    where: {
+      topicId: { in: topicIds },
+      attempts: {
+        some: { learnerProfileId: learnerId, practiceSession: { kind: { not: "practice" } } },
+      },
+    },
+    select: { topicId: true },
+  });
+  return new Set(skills.map((s) => s.topicId));
+}
+
+/**
  * The latest finished practice test of each kind for these events. The score is the test's own;
  * the marks per topic, which can make a topic "Ready", leave out what ready-evidence.ts leaves out.
  */
@@ -163,8 +180,9 @@ async function cardsFromPlan(
 ) {
   const tests = data.tests.filter((t) => eventIds.includes(t.eventId));
   const topicIds = [...new Set(tests.flatMap((t) => t.topics.map((x) => x.id)))];
-  const [mastery, practice] = await Promise.all([
+  const [mastery, worked, practice] = await Promise.all([
     masteryByTopic(db, child.id, topicIds),
+    workedOn(db, child.id, topicIds),
     testsFor(
       db,
       child.id,
@@ -178,18 +196,21 @@ async function cardsFromPlan(
       for (const x of d.topics) sessions.set(x.id, (sessions.get(x.id) ?? 0) + 1);
     }
     const marks = practice.get(t.eventId);
+    // Tried, but nothing to say yet. What the Brain knows of a topic is read by withBrain instead.
+    const triedOnly = (x: PlanTopic) =>
+      !!marks?.triedOnly?.has(x.id) || (!x.brain && worked.has(x.id));
     const topics: ReadyTopic[] = t.topics
       .map((x) => ({
         id: x.id,
         title: x.title,
         practise: x.practise,
         ...(x.held && { resting: true }),
-        ...((x.brain || marks?.triedOnly?.has(x.id)) && { tried: true }),
+        ...((x.brain || triedOnly(x)) && { tried: true }),
         readiness: withBrain(
           readiness({
             ...mastery.get(x.id)!,
             test: marks?.fullByTopic?.get(x.id) ?? null,
-            triedOnly: marks?.triedOnly?.has(x.id),
+            triedOnly: triedOnly(x),
           }),
           x,
         ),
