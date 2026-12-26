@@ -50,6 +50,8 @@ import {
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
+import { withFairTwins } from "@/practice/fair-twin";
+import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
@@ -82,6 +84,8 @@ const TopicStart = z
   .object({
     topicId: z.uuid(),
     size: z.union([z.literal(SESSION_LENGTH), z.literal(SHORT_SESSION_LENGTH)]).optional(),
+    /** The child's own finished check-up this follows: then today's rests and holds are kept. */
+    after: z.uuid().optional(),
   })
   .strict();
 const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
@@ -208,9 +212,15 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size } = input.data;
+      const { topicId, size, after } = input.data;
       match = { topicId, size };
-      begin = () => startPractice(db, learner, topicId, { ...opts, size });
+      if (after) {
+        rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
+        begin = async () => {
+          const r = await practiseAfterCheckup(db, learner, after, opts);
+          return r?.topicId === topicId ? r.sessionId : null;
+        };
+      } else begin = () => startPractice(db, learner, topicId, { ...opts, size });
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
       if (!input.success) return invalid();
@@ -505,7 +515,11 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
       help: await openHelpStep(learner, at, r.help),
       ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
-  const result = await submitAnswer(db, learnerId, { sessionId, ...input.data });
+  const result = await submitAnswer(
+    await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
+    learnerId,
+    { sessionId, ...input.data },
+  );
   if (result.ok) return reply(false, result);
   if (result.reason === "already_answered" || result.reason === "not_found") {
     // The same answer sent again (the first reply was lost), or the round already finished:
@@ -531,7 +545,11 @@ export async function mobileHelp(request: Request, ctx: Ctx) {
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const { learner } = auth.session;
-  const result = await submitHelp(getDb(), learner.id, { sessionId, ...input.data });
+  const result = await submitHelp(
+    await withFairTwins(getDb(), learner.id, { sessionId, index: input.data.index }),
+    learner.id,
+    { sessionId, ...input.data },
+  );
   if (!result.ok) return refused(result.reason);
   const at = { sessionId, index: input.data.index };
   return mobileJson({

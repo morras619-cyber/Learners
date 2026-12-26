@@ -97,6 +97,21 @@ export async function togetherTopic(db: Db, learner: Learner, sessionId: string,
   return skills.some((s) => inJourney.has(s.id)) ? null : done.topicId;
 }
 
+/** Was this child's lesson on the topic already opened today? Then the screen goes on from it. */
+export async function lookedTogether(db: Db, learnerId: string, topicId: string, now = new Date()) {
+  const row = await db.practiceSession.findFirst({
+    where: {
+      learnerProfileId: learnerId,
+      topicId,
+      kind: "lesson",
+      startedAt: { gte: new Date(`${saDay(now)}T00:00:00+02:00`), lte: now },
+      plan: { equals: { together: true } },
+    },
+    select: { id: true },
+  });
+  return row !== null;
+}
+
 /** A lesson and the skills it teaches. Nothing is recorded here: openTogether does that. */
 export async function lookTogether(
   db: Db,
