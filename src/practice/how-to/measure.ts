@@ -14,10 +14,12 @@ import {
   fewStops,
   forward,
   gaps,
+  bothKnown,
   openJumps,
   partsOf,
   passesTen,
   plus,
+  takeInParts,
   words2,
   yours,
 } from "./kit-2";
@@ -118,12 +120,17 @@ function join(s: Setting, own: Story): HowTo | null {
         say(w.twoParts(q(r), q(p)), two),
         say(w.join[kind], two),
         ...byPlace,
-        say(w.sameUnit(unit, q(t)), bar(t, r)),
+        bothKnown(say(w.sameUnit(unit, q(t)), bar(t, r))),
         yours(w.yoursJoin),
       ],
       another: [
         say(more === r ? w.scale[kind](q(r)) : w.bigger(q(more)), jumps(stops, 0)),
-        say(one ? w.moveOnes(q(less)) : w.moveOn(q(less), plus(gaps(stops))), jumps(stops, 0)),
+        say(
+          one
+            ? w.moveOnes(q(less))
+            : w.moveOn(q(less), stops.length > 2 ? plus(gaps(stops)) : undefined),
+          jumps(stops, 0),
+        ),
         ...(one
           ? [say(box.jumps(less, stops.slice(1).map(f).join(", ")), jumps(stops))]
           : stops
@@ -139,21 +146,12 @@ function join(s: Setting, own: Story): HowTo | null {
   const one = r <= 6 && !passesTen(p, r);
   const up = one ? upTo(p, t) : fewStops(p, t);
   const back = `${f(r)} + ${f(p)} = ${f(t)}`;
-  let at = t;
-  // To the ten first when the ones run out: 72 − 25 is 72 − 20, − 2, − 3.
-  const cuts = partsOf(p).flatMap((v) =>
-    v < 10 && t % 10 < v && t % 10 > 0 ? [t % 10, v - (t % 10)] : [v],
-  );
-  const down = cuts.map((v) => {
-    const text = `${f(at)} − ${f(v)} = ${f(at - v)}`;
-    at -= v;
-    return text;
-  });
+  const down = takeInParts(t, p);
   const byBar = [
     say(w.whole(q(t), q(p)), bar(t, p)),
     say(w.leftOver, bar(t, p)),
     say(down.length > 1 ? w.takeParts(down.join(", ")) : w.takeIt(down[0]), sums(...down)),
-    say(w.checkBack(q(r), back), bar(t, p)),
+    bothKnown(say(w.checkBack(q(r), back), bar(t, p))),
     yours(w.yoursJoin),
   ];
   const few = p <= 6 && t % 10 >= p;

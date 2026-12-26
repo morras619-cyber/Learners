@@ -49,6 +49,8 @@ const en = {
     findDigit: (n) => `Find the ${n}. Tap it.`,
     gap: () => "Tap the gap.",
     land: () => "Tap where you land.",
+    fives: () => "Count in 5s. Tap the next number.",
+    line: () => "Count the lines. Tap the next one.",
   } satisfies Record<TapAsk, (n: S) => S>,
 
   pick: {
@@ -130,6 +132,8 @@ const af: DoItMessages = {
     findDigit: (n) => `Soek die ${n}. Tik daarop.`,
     gap: () => "Tik op die gaping.",
     land: () => "Tik waar jy land.",
+    fives: () => "Tel in 5'e. Tik op die volgende getal.",
+    line: () => "Tel die lyne. Tik op die volgende een.",
   },
 
   pick: {

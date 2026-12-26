@@ -106,7 +106,7 @@ export function howToPercent(s: Setting): HowTo | null {
       : [
           kind === "up"
             ? say(w.newUp(f(d), f(n), f(all)), blocks(all, d, n))
-            : say(w.newDown(f(d), f(n), f(all)), shown),
+            : say(w.newDown(f(d), f(n), all), shown),
           say(
             w.newPrice(`${f(all)} × ${f(one)} = ${f(end)}`),
             kind === "up" ? blocks(all, d, n) : shown,

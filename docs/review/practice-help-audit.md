@@ -154,6 +154,8 @@ Each has one proposed outcome. IDs are for tracking under #67 and #51.
 | PH-16 | A separate maths review of the drafts (AI) found six serious and thirteen medium points: examples that missed the child's difficulty, counting back over 403 − 398, number lines without pieces, a "?" over a number the child knows. | **Fix** and **Test**: done, see "third round" in `src/practice/how-to/how-to.test.ts`                                      |
 | PH-17 | Grade 3 subtraction now starts with jumps; opening a hundred is the second way. The review found opening a hundred in the CAPS notes for Grade 4 only.                                                                                | **Teacher review**: is this the order schools use?                                                                         |
 | PH-18 | The jump pictures are not to scale: −40 and −1 are drawn equally long.                                                                                                                                                                | **Teacher review**: is an empty number line fine, or must the big jump be longer?                                          |
+| PH-19 | In the child's own question the long hand still covers a number on the clock (the lesson clock is fixed).                                                                                                                             | **Open question** for the visual designer                                                                                  |
+| PH-20 | Patterns with jumps that grow, and pictographs where one picture is 1: are they right for these grades?                                                                                                                               | **Teacher review**                                                                                                         |
 
 ### The ten to fix first
 
@@ -211,6 +213,14 @@ Phase, SP = Senior Phase Mathematics.
 | 15    | Graphs (`read-bar-graph`, `read-double-bar-graph`, `read-pictograph`)   | From the top of the bar across; count pictures in the size of the key    | Climb line by line; match one to one; how many lines       | FP 40, 60; IP 35-36, 62       |
 | 16    | Percentages (`percent-of`)                                              | Build it from easy ones: half, 10%, 1%                                   | So many equal parts of a bar; the new price in parts       | IP 21; SP 22, 53-54           |
 
+After a separate maths review and a language review (both AI, 26 December 2026) this changed:
+
+- At "Your question" the child sees the picture of their own question (clock, graph, table), in every draft.
+- On the clock one hand is bright and the other pale. The child taps the numbers while counting in fives.
+- A time on the hour and the word for 1 have one way only: no honest second way was found.
+- In bar graphs the example has the same steps on the side as the child's graph, except when the child's
+  answer is exactly one step (then "every line is 100" would give it away).
+
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.
 
@@ -221,17 +231,16 @@ how to start, never the answer. Code works out every number.
 | 3     | Always take the small digit from the big one (52 − 38 = 26) | A finished sum with that mistake: is it right? Say why                    |
 | 4     | Add the tops and add the bottoms                            | Is 1/2 + 1/4 more or less than 1? How do you know without working it out? |
 | 5     | A word such as "more" always means add                      | Make up a story for 15 − 7                                                |
-
-| 7 | The number with the bigger digit is bigger (9 > 12) | Make the biggest and the smallest number with the cards 3, 0 and 7 |
-| 8 | See + and add the two numbers you see | Write a story for 8 + □ = 13. What does the box stand for? |
-| 9 | The 4 in 42 is worth 4 | "I have 3 ones and 5 tens. What is my number?" |
-| 10 | Write what you hear: sixty-two is 602 | Which is wrong: fifty 50, fifteen 51, five 5? Say why |
-| 11 | The short hand is close to 11, so it is 11:35 | Draw the two hands for a time before a story starts |
-| 12 | Always add the two numbers | Two stories, one sum: which story fits 12 − 5? |
-| 13 | The change is the price | "I paid R20 and got R6 back. What could I have bought?" |
-| 14 | Look only at the first two numbers | A row with one wrong number: which one spoils the pattern? |
-| 15 | One picture is always one child | Draw the row for 15 when one picture is 5 |
-| 16 | 20% means take away 20 | Is 50% of 40 more or less than 25% of 100? Say how you know |
+| 7     | The number with the bigger digit is bigger (9 > 12)         | Make the biggest and the smallest number with the cards 3, 0 and 7        |
+| 8     | See + and add the two numbers you see                       | Write a story for 8 + □ = 13. What does the box stand for?                |
+| 9     | The 4 in 42 is worth 4                                      | "I have 3 ones and 5 tens. What is my number?"                            |
+| 10    | Write what you hear: sixty-two is 602                       | Which is wrong: fifty 50, fifteen 51, five 5? Say why                     |
+| 11    | The short hand is close to 11, so it is 11:35               | Draw the two hands for a time before a story starts                       |
+| 12    | Always add the two numbers                                  | Two stories, one sum: which story fits 12 − 5?                            |
+| 13    | The change is the price                                     | "I paid R20 and got R6 back. What could I have bought?"                   |
+| 14    | Look only at the first two numbers                          | A row with one wrong number: which one spoils the pattern?                |
+| 15    | One picture is always one child                             | Draw the row for 15 when one picture is 5                                 |
+| 16    | 20% means take away 20                                      | Is 50% of 40 more or less than 25% of 100? Say how you know               |
 
 These checks are a design. They are not built. A right answer straight after the help is still not proof of
 understanding.

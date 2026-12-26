@@ -54,6 +54,9 @@ export function howToNames(s: Setting): HowTo | null {
     another,
   });
   const word = (n: number): Scene => line(name(n));
+  /** Five and teen do not make "fiveteen". (Eighteen only drops a t: you cannot hear it.) */
+  const changes = (o: number, n: number) =>
+    name(n) !== `${name(o)}${w.teen}`.replace("tt", "t") && o !== 8;
 
   if (own.n <= 10) {
     // Counting past the child's own number on a track would show it: stay below it.
@@ -79,11 +82,14 @@ export function howToNames(s: Setting): HowTo | null {
     return out(
       n,
       [say(w.countOut, stars), say(w.last(name(n), f(n)), stars), yours(w.yoursCount)],
-      [
-        say(w.letter(f(n), name(n), name(n)[0]), word(n)),
-        say(w.ending(name(n), name(n).at(-1)!), word(n)),
-        yours(w.yoursLetter),
-      ],
+      // The word for 1 does not start with the sound you hear, so the letters do not help there.
+      own.n === 1
+        ? []
+        : [
+            say(w.letter(f(n), name(n), name(n)[0]), word(n)),
+            say(w.ending(name(n), name(n).at(-1)!), word(n)),
+            yours(w.yoursLetter),
+          ],
     );
   }
 
@@ -95,7 +101,7 @@ export function howToNames(s: Setting): HowTo | null {
     const byParts = toWords
       ? [
           say(w.see(f(n), parts(n)), sticks(n)),
-          say(w.teenSay(name(o), name(n)), word(n)),
+          say((changes(o, n) ? w.teenChanges : w.teenSay)(name(o), name(n)), word(n)),
           say(w.teenEnd, word(n)),
           yours(special ? w.yoursSpecial : w.yoursTeenSay),
         ]
@@ -189,7 +195,12 @@ export function howToNames(s: Setting): HowTo | null {
   };
   const n =
     pickN(
-      (x) => shape(x) === shape(own.n) && x % 100 !== own.n % 100 && x % 10 !== 1 && x % 100 < 60,
+      (x) =>
+        shape(x) === shape(own.n) &&
+        digitsOf(x).h !== digitsOf(own.n).h &&
+        x % 100 !== own.n % 100 &&
+        x % 10 !== 1 &&
+        x % 100 < 60,
       100,
       499,
     ) ?? pickN((x) => shape(x) === shape(own.n), 100, 999);

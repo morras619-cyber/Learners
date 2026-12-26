@@ -11,7 +11,7 @@
  *
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
-import type { Step } from "../tutor";
+import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
@@ -62,7 +62,7 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  */
 export const SAYS_BOTH_WAYS = ["compare-symbol"];
 
-const calm = (steps: Step[]): Step[] =>
+const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
 
 /** The draft lesson for this kind of question, or null: then the template's own lesson is used. */

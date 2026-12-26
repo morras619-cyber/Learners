@@ -17,6 +17,7 @@ import { orderOwn } from "./how-to/order";
 import type { Rng } from "./numbers";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
+import type { Visual } from "./visuals";
 
 export type Example = {
   prompt: string;
@@ -28,7 +29,13 @@ export type Example = {
   handsOn?: HandsOn;
 };
 
-type Shown = { prompt?: string; choices?: string[]; answer?: string; facts?: Facts };
+type Shown = {
+  prompt?: string;
+  choices?: string[];
+  answer?: string;
+  facts?: Facts;
+  visual?: Visual;
+};
 type Plan = {
   items: (Shown & { questionId: string; variants?: Shown[]; level?: number })[];
   language?: string;
@@ -71,6 +78,7 @@ export async function showMeHow(
       choices: own.choices,
       answer: own.answer,
       says: own.facts?.kind === "steps" ? own.facts.steps.map((x) => x.say) : [],
+      visual: own.visual,
     },
     params: question.params,
     grade,
