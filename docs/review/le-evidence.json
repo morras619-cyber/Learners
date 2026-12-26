@@ -1,5 +1,5 @@
 {
-  "asOf": "bae75ad",
+  "asOf": "e8130bd",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -369,15 +369,15 @@
       "integration": "changed"
     },
     "src/homework/homework.db.test.ts": {
-      "commit": "c7c0f96",
+      "commit": "c15d661",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/homework/homework.test.ts": {
-      "commit": "bee3bec",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "14e916a",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/homework/kinds.test.ts": {
@@ -771,7 +771,7 @@
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "fb48ad9",
+      "commit": "3a14332",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
