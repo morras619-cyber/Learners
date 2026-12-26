@@ -21,8 +21,8 @@ vi.mock("@/lib/session", () => ({
 }));
 /** The school dates are not switched on yet (LE5.04): a test passes them in. */
 const school = vi.hoisted(() => ({ period: null as unknown }));
-vi.mock("@/lib/day-kind", async (importOriginal) => {
-  const real = await importOriginal<typeof import("@/lib/day-kind")>();
+vi.mock("@/lib/school-period", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/school-period")>();
   return {
     ...real,
     activeSchoolPeriod: (day: string) => school.period ?? real.activeSchoolPeriod(day),

@@ -13,7 +13,7 @@ import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { EngineTestView } from "./EngineTestView";
-import { needsTeaching, skillState } from "@/practice/brain-states";
+import { skillState } from "@/practice/child-progress";
 import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
 import { progressWords } from "../progress/progress-words";
@@ -198,7 +198,7 @@ function Skill({
                 {w.level[u.level]}
               </span>
               {/* The same words as on "How it is going" for the same skill. */}
-              {needsTeaching(s, skillState(s)) && (
+              {u.pattern === "pattern" && skillState(s) === "learning" && (
                 <span className="text-sm font-semibold">{progressWords(language).group.needs}</span>
               )}
             </span>

@@ -11,7 +11,6 @@ import { getDb } from "@/db/client";
 import { canChooseTest, examTopics } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
-import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { classTopicIds } from "@/lib/class-topics";
@@ -36,7 +35,6 @@ async function Subject({ params, searchParams }: Props) {
   if (!canChooseTest(learner)) redirect(`/kids/subjects/${data.subject.code}?from=exams`);
   const m = messagesFor(learner.language);
   const e = examCentreMessagesFor(learner.language);
-  const x = practiceExamMessagesFor(learner.language);
   const inClass = (await classTopicIds(db, learner.id)).get(data.subject.code);
   const words = note === "pick" ? e.pickOne : note === "other" ? e.notNow : null;
   return (
@@ -56,24 +54,6 @@ async function Subject({ params, searchParams }: Props) {
           <p role="status" className={`${sk.card} text-lg font-bold`}>
             {words}
           </p>
-        )}
-        {/* LE4.02: a whole practice exam, only if the child wants one. Its page says how long. */}
-        {data.exams.length > 0 && data.terms.length > 0 && (
-          <section aria-labelledby="practice-exam" className="flex w-full flex-col gap-3 text-left">
-            <h2 id="practice-exam" className={sk.heading}>
-              <mark>{x.heading}</mark>
-            </h2>
-            <p className="text-lg font-bold">{x.onlyIfYouWant}</p>
-            {data.exams.map((exam) => (
-              <Link
-                key={exam.term}
-                href={`/kids/exams/${data.subject.code}/${exam.term}`}
-                className={`${sk.other} w-full`}
-              >
-                {x.name(exam.term)} · {x.covers(exam.covers)}
-              </Link>
-            ))}
-          </section>
         )}
         {data.terms.length === 0 ? (
           <>

@@ -2,7 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
-import { pizzaAction, practiseAfterGameAction } from "./actions";
+import { startPracticeAction } from "@/app/kids/practice/actions";
+import { pizzaAction } from "./actions";
 
 const OPS = new Set(["start", "view", "answer", "help", "served", "check", "skin"]);
 const KEYS = new Set(["op", "gameId", "slot", "choiceId", "value", "skin"]);
@@ -48,7 +49,7 @@ export function PizzaFrame({
           router.push(`/kids/practice/${m.sessionId}`);
         if (m.kind === "practice" && typeof m.topicId === "string" && UUID.test(m.topicId)) {
           const topic = m.topicId;
-          startTransition(() => practiseAfterGameAction(topic));
+          startTransition(() => startPracticeAction(topic));
         }
         return;
       }

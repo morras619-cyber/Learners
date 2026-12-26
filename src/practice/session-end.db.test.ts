@@ -35,7 +35,6 @@ import { createChild, getChild } from "@/lib/learners";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { startMemory } from "./activities";
 import { seededRng } from "./numbers";
-import { JUST_STARTED_MS, justStarted } from "./just-started";
 import { scriptedAnswer, startPractice, submitAnswer } from "./session";
 
 const db = testDb();
@@ -203,21 +202,5 @@ describe("the end of a round", () => {
     switchTo(true);
     await child();
     await expect(page(id)).rejects.toMatchObject({ digest: expect.stringContaining("404") });
-  });
-});
-
-describe("a round that has only just started (the website's hint note)", () => {
-  it("is this child's own, untouched and seconds old; anything else is carried on", async () => {
-    const f = await child();
-    const [a] = await topics();
-    const at = new Date();
-    const later = (ms: number) => new Date(at.getTime() + ms);
-    const id = await round(f.learner, a.id, at, 0);
-    expect(await justStarted(db, f.childId, id, later(1000))).toBe(true);
-    expect(await justStarted(db, f.childId, id, later(JUST_STARTED_MS + 1))).toBe(false);
-    const other = await child();
-    expect(await justStarted(db, other.childId, id, later(1000))).toBe(false);
-    await play(f.learner, id, at, 1);
-    expect(await justStarted(db, f.childId, id, later(1000))).toBe(false);
   });
 });

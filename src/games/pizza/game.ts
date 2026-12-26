@@ -21,7 +21,6 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { topicFilter } from "@/curriculum/browse";
 import { challengeRests } from "@/learning/planner/practice-rests";
-import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { classTopicIds } from "@/lib/class-topics";
 import { rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
@@ -205,10 +204,7 @@ export async function gameView(
           needs,
           unlocked: stars.total >= needs,
         })),
-    check:
-      opts.phone && check.state.kind === "practice" && check.held.size > 0
-        ? { kind: "none" as const }
-        : calmCheck(check.state, opts.phone),
+    check: calmCheck(check.state, opts.phone),
   };
 }
 
@@ -537,19 +533,8 @@ async function checkState(
   if (g.checkSessionId) {
     const s = await db.practiceSession.findUnique({
       where: { id: g.checkSessionId },
-      select: {
-        topicId: true,
-        plan: true,
-        completedAt: true,
-        attempts: { select: { isCorrect: true } },
-      },
+      select: { completedAt: true, attempts: { select: { isCorrect: true } } },
     });
-    if (s && !s.completedAt) {
-      // Begun before the Brain rested the topic or held a skill it still asks: it waits, like an
-      // unfinished test or challenge. Nothing is deleted; it is back when the rest is over.
-      const held = await checkRests(db, learner, s.topicId, playedCodes(cards), now);
-      if (!held || stillAsksHeld(s.plan, s.attempts.length, held)) return only({ kind: "none" });
-    }
     if (!s?.completedAt) return only({ kind: "started", sessionId: g.checkSessionId });
     const bonus = await db.xpLedger.findFirst({
       where: { gameSessionId: g.id, gameSlot: "bonus" },
@@ -573,44 +558,15 @@ async function checkState(
 }
 
 /**
- * Asked again at the tap on "Practise with help" (LE7.09): does the child's latest finished game
- * still suggest practising this topic, by the same rests as the screen that offered it? Null: no.
- * `held`: the Brain holds some of the topic's objectives today, which an ordinary round would
- * not leave out.
- */
-export async function practiceSuggested(
-  db: Db,
-  learner: Learner,
-  topicId: string,
-  now?: Date,
-): Promise<{ held: boolean } | null> {
-  const g = await db.gameSession.findFirst({
-    where: { learnerProfileId: learner.id, game: "pizza", finishedAt: { not: null } },
-    orderBy: { startedAt: "desc" },
-  });
-  if (!g) return null;
-  const { state, held } = await checkState(
-    db,
-    learner,
-    g,
-    progressOf(g.progress),
-    cardsOf(g.orders),
-    now,
-  );
-  if (state.kind !== "practice" || state.topicId !== topicId) return null;
-  return { held: held.size > 0 };
-}
-
-/**
  * Start the fresh check after a good game: 5 new questions on the same skill, from the ordinary
  * question bank and marking, with no hints. Started at most once per game.
  */
 export async function startCheck(db: Db, learner: Learner, gameId: string, opts: Opts) {
   const g = await ownGame(db, learner, gameId);
   if (!g) return null;
+  if (g.checkSessionId) return g.checkSessionId;
   const cards = cardsOf(g.orders);
   const { state, held } = await checkState(db, learner, g, progressOf(g.progress), cards, opts.now);
-  if (state.kind === "started" || state.kind === "done") return state.sessionId;
   if (state.kind !== "offered") return null;
   const { topicId } = state;
   const all = (await questionsForTopics(db, learner, [topicId], opts.allowDraftContent)).filter(

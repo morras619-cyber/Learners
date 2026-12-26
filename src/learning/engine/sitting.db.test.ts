@@ -21,9 +21,7 @@ import diagnostics from "../../../data/diagnostics/grade6_fractions.json";
 import checkKinds from "../../../data/engine/grade6-fractions-check-kinds.json";
 import { positionOf } from "./store";
 import {
-  answeredJourney,
   finishJourneyLesson,
-  helpedJourney,
   journeyCards,
   sittingView,
   startExtraPractice,
@@ -114,36 +112,6 @@ function wrongOf(q: DxQuestion): string {
   if (q.type === "multiple_choice") return q.choices.find((c) => c.key !== q.answer)!.key;
   if (q.type === "numeric") return String(Number(q.answer) + 1);
   return q.answer === "1/9" ? "1/8" : "1/9";
-}
-
-/** Wrong again, with another answer than wrongOf (a choice already tried cannot be tapped). */
-function secondWrong(q: DxQuestion): string {
-  if (q.type === "multiple_choice")
-    return q.choices.filter((c) => c.key !== q.answer)[1]?.key ?? q.answer;
-  return q.type === "numeric" ? String(Number(q.answer) + 2) : "1/7";
-}
-
-/** How often each kind of result was given back after a lost reply. */
-const givenBack: Record<string, number> = {};
-/** LE9.26: sent again, an answer gets its first result back; nothing is stored, nobody else sees. */
-async function sameAgain<R extends { ok: boolean }>(
-  first: R,
-  again: () => Promise<R>,
-  kind: string,
-) {
-  const all = async () =>
-    JSON.stringify([
-      await db.practiceSession.findMany({ orderBy: { id: "asc" } }),
-      await db.skillJourney.findMany({ orderBy: { id: "asc" } }),
-      await db.helpTry.count(),
-      await db.attempt.count(),
-    ]);
-  const was = await all();
-  const { xp: _xp, ...expected } = first as R & { xp?: unknown };
-  void _xp;
-  expect(await again()).toEqual(expected);
-  expect(await all()).toBe(was);
-  givenBack[kind] = (givenBack[kind] ?? 0) + 1;
 }
 
 /** One sitting through the screens' own server functions. Null when there is none today. */
@@ -579,70 +547,6 @@ describe("extra practice (founder decision after the I3 report)", () => {
     // Still "come back tomorrow", and tomorrow's journey sitting is not blocked.
     expect((await journeyCards(db, kid, skill.topicId, NOW))[0].state).toBe("wait");
     expect(await sit(kid, skill.id, at(1), right)).not.toBeNull();
-  });
-
-  it("gives every result again after a lost reply, stores nothing, and tells nobody else", async () => {
-    const kid = await makeChild("x4@example.com", "Lebo");
-    const other = await makeChild("x5@example.com", "Musa");
-    const skill = await checkup(kid.id, "FR6-ADDSUB", "ADDS_TOPS_AND_BOTTOMS");
-    // A sitting that finds out (never marked), then extra practice (marked, with help).
-    for (const kind of ["journey", "extra"] as const) {
-      const r =
-        kind === "journey"
-          ? await startSkillSitting(db, kid, skill.id, NOW)
-          : await startExtraPractice(db, kid, skill.id, NOW);
-      if (!r.ok) throw new Error(r.reason);
-      const { sessionId } = r;
-      for (let n = 0; n < 60; n++) {
-        const v = (await sittingView(db, kid.id, sessionId))!;
-        if (v.completed) break;
-        if (v.lesson) {
-          await finishJourneyLesson(db, kid, sessionId, v.lesson, NOW);
-          continue;
-        }
-        const item = await itemOf(sessionId, v.index);
-        if (v.help) {
-          const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
-          const twin = (s.plan as unknown as { pending: { twin?: { q: DxQuestion } } }).pending
-            .twin;
-          const step = v.help.step;
-          // Question 1: wrong again, then the twin. Question 2: "Show me the answer".
-          const input = {
-            sessionId,
-            index: v.index,
-            step,
-            ...(v.index === 0
-              ? { answer: twin ? twin.q.answer : secondWrong(item.q) }
-              : { gaveUp: true }),
-          };
-          const h = await submitJourneyHelp(db, kid, input, NOW);
-          if (!h.ok) throw new Error(h.reason);
-          await sameAgain(h, () => helpedJourney(db, kid.id, input), `help ${h.outcome}`);
-          expect(await helpedJourney(db, other.id, input)).toMatchObject({ ok: false });
-          continue;
-        }
-        const input = {
-          sessionId,
-          index: v.index,
-          answer: v.index < 2 ? wrongOf(item.q) : item.q.answer,
-        };
-        const a = await submitJourneyAnswer(db, kid, input, NOW);
-        if (!a.ok) throw new Error(a.reason);
-        if (kind === "journey") expect(a.feedback).toBeNull();
-        await sameAgain(
-          a,
-          () => answeredJourney(db, kid.id, input),
-          `${kind} ${a.help ? "help" : a.feedback ? "marked" : "unmarked"}`,
-        );
-        expect(await answeredJourney(db, other.id, input)).toMatchObject({ ok: false });
-        expect(
-          await answeredJourney(db, kid.id, { ...input, answer: "?", notSure: true }),
-        ).toMatchObject({ ok: false });
-      }
-    }
-    expect(Object.keys(givenBack)).toEqual(
-      expect.arrayContaining(["journey unmarked", "extra help", "extra marked", "help shown"]),
-    );
   });
 
   it("is refused for another family's child and when switched off", async () => {

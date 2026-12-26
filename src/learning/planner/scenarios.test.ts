@@ -36,21 +36,8 @@ describe("#38 scenarios (synthetic Brain advice)", () => {
       "home",
     );
     expect(p.primary).toMatchObject({ topicId: "c" });
-    // The next topic in the sequence is known now, so nothing is recorded as "not built" any more.
-    const seq = ["a", "b", "c", "d"].map((topicId) => ({
-      topicId,
-      approved: true,
-      hasPractice: true,
-      term: 1,
-    }));
-    const done = {
-      ...facts([t("a", { advice: "done" }), t("b", { advice: "done" })]),
-      sequences: { MATH: seq },
-      termNow: 1,
-    };
-    expect(plan(done, "home").primary).toMatchObject({ topicId: "c", source: "next_topic" });
-    // The end of the sequence: nothing is invented.
-    const all = plan({ ...done, sequences: { MATH: seq.slice(0, 2) } }, "home");
+    expect(p.pending).toContain("next_topic_after_completion");
+    const all = plan(facts([t("a", { advice: "done" }), t("b", { advice: "done" })]), "home");
     expect(all.situation).toBe("completed");
     expect(all.primary).toBeNull();
   });

@@ -21,8 +21,13 @@ import { RULES as SKILL } from "@/diagnosis/evidence";
 import { MAX_SKILLS_IN_PLAN } from "@/diagnosis/report";
 import { COMING_DAYS } from "@/exams/centre";
 import { MIX_UP_MIN, SUPPER_QUESTIONS } from "@/exams/help-tonight";
-import { CHECK_LENGTH, MAX_PARENT_CHECKS, TEST_LENGTH } from "@/exams/limits";
-import { CHECK_MIN_NOTICE_DAYS, CHECK_OFFER_UNTIL_DAYS } from "@/exams/practice-test";
+import {
+  CHECK_LENGTH,
+  CHECK_MIN_NOTICE_DAYS,
+  CHECK_OFFER_UNTIL_DAYS,
+  MAX_PARENT_CHECKS,
+  TEST_LENGTH,
+} from "@/exams/practice-test";
 import { RULES as READINESS } from "@/exams/readiness";
 import { CARD_DAYS } from "@/exams/ready";
 import { TRIES } from "@/homework/child";

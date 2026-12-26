@@ -27,7 +27,6 @@ import { testResult, testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
-import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
@@ -176,9 +175,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const sketch = getConfig().intelligentHome;
   // A test chosen in the Exam Centre goes back there; every other test to the calendar.
   const centre = sketch && !view.onCalendar;
-  // LE4.02: a practice exam says so, and which part of the paper this question stands in.
-  const x = practiceExamMessagesFor(learner.language);
-  const name = view.exam ? x.name(view.exam.term) : (view.title ?? m.test.title);
+  const name = view.title ?? m.test.title;
   const backHref = centre ? "/kids/exams" : "/kids/calendar";
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
@@ -208,7 +205,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         >
           {asking && (
             <ModeTag tone="alone" testId="step-kind" mode={view.kind}>
-              {view.kind === "check" ? m.test.checkTitle : view.exam ? x.heading : m.test.title}
+              {view.kind === "check" ? m.test.checkTitle : m.test.title}
             </ModeTag>
           )}
         </SketchActivityTop>
@@ -225,8 +222,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   );
 
   if (!view.completed && view.current) {
-    const intro =
-      view.kind === "check" ? m.test.checkIntro : view.exam ? x.noHints : m.test.noHints;
+    const intro = view.kind === "check" ? m.test.checkIntro : m.test.noHints;
     // Stage 47: the "Where are we?" check has no clock.
     const clock = view.kind !== "check" && (
       <GentleClock
@@ -241,16 +237,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         {header}
         <h1 className="sr-only">{sketch ? name : m.test.title}</h1>
         {sketch ? (
-          <>
-            {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
-            {view.exam?.section && view.exam.marks !== null && (
-              <p className="text-lg font-bold" data-testid="exam-section">
-                {/* A written question says its own marks, beside the answer. */}
-                {view.exam.section}
-                {!view.current.written && ` · ${x.marks(view.exam.marks)}`}
-              </p>
-            )}
-          </>
+          <>{view.index === 0 && <p className="text-lg font-bold">{intro}</p>}</>
         ) : (
           view.index === 0 && <HelperBubble>{intro}</HelperBubble>
         )}
@@ -337,7 +324,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
   const again = r.eventId
     ? startTestAction.bind(null, r.eventId)
-    : centre && !r.exam && r.topicIds.length > 0
+    : centre && r.topicIds.length > 0
       ? anotherChosenTestAction.bind(null, r.id)
       : null;
   // Fewer than half of the marks: the same honest result, with no celebration around it.
@@ -385,7 +372,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         )}
         {r.onPaper.length > 0 && (
           <div className="w-full text-left text-lg text-zinc-700">
-            <p className="font-bold">{r.exam ? x.onPaper : m.test.onPaper}</p>
+            <p className="font-bold">{m.test.onPaper}</p>
             <ul className="list-disc pl-6">
               {r.onPaper.map((x) => (
                 <li key={x}>{x}</li>
@@ -419,12 +406,6 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             </Link>
           </p>
         </section>
-      )}
-      {/* Another practice exam goes to its calm start page first: how long, how many marks. */}
-      {r.exam && centre && (
-        <Link href={`/kids/exams/${r.subjectCode}/${r.exam.term}`} className={sk.other}>
-          {x.another}
-        </Link>
       )}
       {again && (
         <form action={again} className="w-full">

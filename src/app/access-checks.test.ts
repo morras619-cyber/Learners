@@ -125,11 +125,6 @@ const MOBILE_DEVICE_ROUTES: Record<string, RegExp> = {
   "api/mobile/v1/session/login/route.ts": /\bmobileChildLogin\b/,
   "api/mobile/v1/session/logout/route.ts": /\bmobileChildLogout\b/,
 };
-/**
- * The parent area on the phone (LE8.01): a separate, stricter rule. Every handler starts with
- * mobileParent, which takes only the website's own parent sign-in, and never a child's.
- */
-const PARENT_ROUTE = /^api\/mobile\/v1\/parent\//;
 
 describe("every phone route checks who is signed in", () => {
   const mobileRoutes = all.filter((f) => /^api\/mobile\/.*route\.ts$/.test(rel(f)));
@@ -151,28 +146,13 @@ describe("every phone route checks who is signed in", () => {
         }),
       ];
       expect(handlers.length, "a phone route must export a handler").toBeGreaterThan(0);
-      if (PARENT_ROUTE.test(rel(f))) {
-        for (const handler of handlers) {
-          expect(handler, "phone parent routes must call mobileParent").toMatch(
-            /^[^{]*\{\s*const auth = await mobileParent\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
-          );
-          expect(handler).not.toMatch(/mobileLearner|journeyLearner|requireChild|getChildToken/);
-        }
-        expect(src, "to read only").not.toMatch(/\b(POST|PUT|PATCH|DELETE)\b/);
-        return;
-      }
       for (const handler of handlers) {
-        expect(handler, "a child's route never opens the parent area").not.toMatch(
-          /mobileParent\(/,
-        );
         expect(handler, "phone data routes must call mobileLearner (or journeyLearner)").toMatch(
           /^[^{]*\{\s*const auth = await (mobileLearner|journeyLearner)\(request\);\s+if \(!auth\.ok\) return auth\.response;/,
         );
       }
     });
   }
-  it("finds the phone's parent routes", () =>
-    expect(mobileRoutes.filter((f) => PARENT_ROUTE.test(rel(f)))).toHaveLength(9));
 });
 
 /**

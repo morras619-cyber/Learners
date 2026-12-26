@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeDayKind, activeSchoolPeriod, isHoliday } from "./day-kind";
+import { activeDayKind, isHoliday } from "./day-kind";
 import {
   calendarForYear,
   daysBetweenInclusive,
@@ -7,6 +7,7 @@ import {
   verifiedSchoolPeriod,
 } from "./school-calendar";
 import { SCHOOL_CALENDARS, type SchoolCalendarYear } from "./school-calendar-data";
+import { activeSchoolPeriod } from "./school-period";
 
 describe("verified day kinds (LE5.18, #67 Q7-c)", () => {
   it("knows the gazetted 2026 and 2027 holidays, weekends in a holiday included", () => {

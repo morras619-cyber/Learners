@@ -8,8 +8,7 @@ import { describe, expect, it } from "vitest";
 import { generateAny } from "@/diagnosis/registry";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
-import { runJourney } from "./fingerprint";
-import { breakSecond, isLessonQuestion } from "./forms";
+import { breakSecond } from "./forms";
 import { JOURNEYS, journeyByKey } from "./load";
 import { leakOf } from "@/practice/picture-leaks";
 import { answerInPicture } from "./validate";
@@ -139,183 +138,11 @@ describe("batch 2 (22 December 2026): review lessons applied up front", () => {
       "grade5-multiply-3-by-2-digit",
       "grade6-add-subtract-6-digit",
       "grade7-percentages",
-      "grade3-add-subtract-to-400",
-      "grade4-divide-2-by-1-digit",
-      "grade5-fractions-of-numbers",
-      "grade7-input-output-rules",
     ]) {
       const j = journeyByKey(key);
       const target = j.file.skills.find((s) => s.kind === "target")!.code;
       expect(j.pack.earlierSkill(target), key).not.toBeNull();
     }
-  });
-});
-
-describe("batch 3 (25 December 2026): review lessons applied up front", () => {
-  const numbers = (t: string) => (joined(t).match(/\d+/g) ?? []).map(Number);
-  it("Grade 7 table questions never use the lessons' own rules (+ 10 and + 15)", () => {
-    for (const id of ["j-g7r-table", "j-g7r-table-far"])
-      for (let seed = 1; seed <= 300; seed++) {
-        const [, , add] = /(\d+) × □ \+ (\d+)/.exec(ask(id, seed).workedStep)!;
-        expect(Number(add)).toBeGreaterThanOrEqual(1);
-        expect(Number(add)).toBeLessThanOrEqual(9);
-      }
-  });
-  it("Grade 4 and 5 sharing leaves nothing over, by a one-digit number", () => {
-    for (const id of [
-      "j-g4d-div",
-      "j-g4d-div-check",
-      "j-g4d-story",
-      "j-g5f-div",
-      "j-g5f-share-story",
-    ])
-      for (let seed = 1; seed <= 300; seed++) {
-        const q = ask(id, seed);
-        const [n, d] = numbers(q.prompt);
-        expect(d, q.prompt).toBeLessThanOrEqual(9);
-        expect(n / d, q.prompt).toBe(Number(q.answer));
-      }
-  });
-  it("Grade 3 adding shows its parts, and taking away shows the check by adding back", () => {
-    for (let seed = 1; seed <= 200; seed++) {
-      const add = ask("j-g3b-add", seed);
-      const [a, b] = numbers(add.prompt);
-      expect(a + b).toBe(Number(add.answer));
-      expect(add.workedStep, add.prompt).toMatch(/ \+ /);
-      const sub = ask("j-g3b-sub", seed);
-      const [x, y] = numbers(sub.prompt);
-      expect(joined(sub.workedStep)).toContain(`Check: ${x - y} + ${y} = ${x}.`);
-    }
-  });
-});
-
-describe("batch 3 audit (25 December 2026)", () => {
-  const nums = (t: string) => (joined(t).match(/\d+/g) ?? []).map(Number);
-  const each = (id: string, check: (q: ReturnType<typeof ask>, lang: "en" | "af") => void) => {
-    for (let seed = 1; seed <= 1500; seed++)
-      for (const lang of ["en", "af"] as const) check(ask(id, seed, lang), lang);
-  };
-
-  it("1. Grade 5: a child who only divides by the denominator is never counted as able", () => {
-    const j = journeyByKey("grade5-fractions-of-numbers");
-    const divideOnly = (c: { question: ReturnType<typeof ask>; form: string }) => {
-      const q = c.question;
-      const step = /^(\d+) ÷ (\d+) = (\d+), (?:and|en) /.exec(joined(q.workedStep));
-      return step && q.type === "numeric" ? step[3] : q.answer; // right everywhere else
-    };
-    for (let seed = 1; seed <= 400; seed++) {
-      const { trace } = runJourney(
-        j.pack,
-        "FRA5-OFNUM",
-        divideOnly as never,
-        seed,
-        seed % 2 ? "af" : "en",
-        true,
-      );
-      const kinds = trace.decisions.map((d) => d.kind as string);
-      expect(kinds).not.toContain("independent-confirmed");
-      expect(kinds.filter((k) => k.startsWith("remembered"))).toEqual([]);
-      expect(kinds).not.toContain("explanation-worked");
-    }
-  }, 120_000);
-  it("1. Grade 5: every fraction question needs more than one part, stories too", () => {
-    for (const id of ["j-g5f-of", "j-g5f-words", "j-g5f-check", "j-g5f-story", "j-g5f-story-money"])
-      each(id, (q) => {
-        const [n, d, one, , k, ans] = nums(q.workedStep);
-        expect([one * d, one * k, String(ans)]).toEqual([n, ans, q.answer]);
-        expect(k, q.prompt).toBeGreaterThanOrEqual(2);
-        expect(d, q.prompt).toBeGreaterThanOrEqual(3);
-        if (id !== "j-g5f-words") expect(q.prompt).toContain(`${k}/${d}`);
-        expect(joined(q.prompt)).toMatch(new RegExp(`(?<!\\d)${n}(?!\\d)`));
-        expect(q.prompt).not.toMatch(/[{}]/);
-      });
-  });
-  it("2. Grade 7 Afrikaans says insetwaarde and uitsetwaarde", () => {
-    const { file } = journeyByKey("grade7-input-output-rules");
-    const words = [
-      ...file.skills.map((s) => s.childNameAf),
-      ...file.lessons.flatMap((l) => l.screens.map((s) => s.af)),
-    ].join(" ");
-    expect(words).toMatch(/insetwaarde/);
-    expect(words).not.toMatch(/invoer|uitvoer/i);
-  });
-  it("3. Grade 4: inverse questions divide 10 or more; no '1 groups of'", () => {
-    each("j-g4d-inverse", (q) => {
-      const [, n, d] = /^(\d+) ÷ (\d+) = □$/.exec(q.prompt)!;
-      expect(Number(n)).toBeGreaterThanOrEqual(10);
-      expect(Number(n) / Number(d)).toBe(Number(q.answer));
-    });
-    for (const id of ["j-g4d-inverse", "j-g4d-facts", "j-g5f-facts"])
-      each(id, (q) => expect(q.workedStep).not.toMatch(/\b1 (groups|groepe)\b/));
-  });
-  it("4. Grade 7: no question a lesson answers", () => {
-    const { file } = journeyByKey("grade7-input-output-rules");
-    expect(isLessonQuestion("If x = 4, what is 3x + 10?", file.lessonQuestions!)).toBe(true);
-    expect(isLessonQuestion("If x = 4, what is 3x + 11?", file.lessonQuestions!)).toBe(false);
-    expect(isLessonQuestion("As x = 4, wat is 3x + 10?", file.lessonQuestions!)).toBe(true);
-    each("j-g7r-formula", (q) => expect(q.prompt).not.toMatch(/3x \+ 10\?|2x \+ 15\?/));
-    each("j-g7r-next", (q) => expect(q.prompt).not.toContain("7, 11, 15, 19, □"));
-    const said = file.lessons.flatMap((l) => l.screens.map((s) => s.en)).join(" ");
-    expect(said).not.toMatch(/× 6 = 30/);
-  });
-  it("re-check: Grade 4 and 5 sharing stories divide 10 or more, with an answer of 2 or more", () => {
-    for (const id of ["j-g4d-story", "j-g4d-story-money", "j-g4d-measure", "j-g5f-share-story"])
-      each(id, (q) => {
-        const [n, d, ans] = nums(q.workedStep);
-        expect(n, q.prompt).toBeGreaterThanOrEqual(10);
-        expect(ans, q.prompt).toBeGreaterThanOrEqual(2);
-        expect([n / d, String(ans)]).toEqual([ans, q.answer]);
-      });
-  });
-  it("re-check: no question on a result the lessons show", () => {
-    each("j-g3b-tens-ones", (q) => expect(q.prompt).not.toMatch(/\b(25|27|28|42|43|78) =/));
-    each("j-g3b-change", (q) => {
-      const [a, b, paid] = nums(q.prompt);
-      expect(a + b, q.prompt).toBeGreaterThan(99);
-      expect(paid).toBe(200);
-    });
-    each("j-g3b-change", (q, lang) => {
-      const [a, b, paid] = nums(q.prompt);
-      expect(Math.min(a, b), q.prompt).toBeGreaterThanOrEqual(40);
-      expect(q.prompt).not.toMatch(/pen|ruler|apple|juice|pie|appel|sappie|liniaal|pastei/);
-      expect(joined(q.workedStep)).toBe(
-        `R${a} + R${b} = R${a + b}. R${paid} − R${a + b} = R${q.answer} ${lang === "en" ? "change" : "kleingeld"}.`,
-      );
-      expect(paid - a - b).toBe(Number(q.answer));
-    });
-    each("j-g4d-div-check", (q) => expect(Number(q.answer)).toBeGreaterThanOrEqual(10));
-    for (const id of ["j-g5f-of", "j-g5f-words", "j-g5f-check", "j-g5f-story", "j-g5f-story-money"])
-      each(id, (q) => expect(nums(q.workedStep)[2], q.prompt).toBeGreaterThanOrEqual(2));
-    each("j-g7r-times-table", (q) => {
-      const v = q.visual as unknown as { columns: string[][] };
-      expect(v.columns[0]).not.toEqual(["1", "6"]);
-    });
-    const tables = new Set<string>();
-    each("j-g7r-times-table", (q) => void tables.add(q.workedStep.replace(/^.*?(?=\d)/, "")));
-    expect(tables.size).toBeGreaterThanOrEqual(2 * 35); // English and Afrikaans
-    for (const id of ["j-g7r-table", "j-g7r-table-far", "j-g7r-times-table"])
-      expect(ask(id, 1, "af").hint).toMatch(/Invoer is die insetwaarde, uitvoer die uitsetwaarde/);
-  });
-  it("5. Grade 7: both lessons show × then + and + then ×, and patterns going up and down", () => {
-    const { file } = journeyByKey("grade7-input-output-rules");
-    for (const l of file.lessons) {
-      const said = l.screens.map((s) => s.en).join(" ");
-      if (l.skill === "FUN7-RULE") {
-        expect(said).toMatch(/flow diagram/);
-        expect(said).toMatch(l.explanation === 1 ? /4 × 5 = 20.*4 \+ 3 = 7/ : /8 \+ 2 = 10.*8 × 6/);
-      } else expect(said).toMatch(l.explanation === 1 ? /22 − 6 = 16/ : /90 − 4 × 8 = 58/);
-    }
-  });
-  it("6. Grade 3: adding and taking away to 400 always has a number past 99", () => {
-    for (const id of ["j-g3b-add", "j-g3b-sub", "j-g3b-box", "j-g3b-story", "j-g3b-story-money"])
-      each(id, (q) => {
-        const all = [...nums(q.prompt), Number(q.answer)];
-        expect(Math.max(...all), q.prompt).toBeGreaterThan(99);
-        expect(Math.max(...all), q.prompt).toBeLessThanOrEqual(400);
-      });
-  });
-  it("7. Grade 3: change questions never pay with R500", () => {
-    each("j-g3b-change", (q) => expect(Math.max(...nums(q.prompt))).toBeLessThanOrEqual(200));
   });
 });
 

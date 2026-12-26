@@ -11,7 +11,6 @@ import { getDb } from "@/db/client";
 import { canChooseTest, examCentre } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
-import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { formatDay } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
@@ -32,11 +31,9 @@ async function Centre() {
   const lang = toLanguage(learner.language);
   const data = await examCentre(getDb(), learner, { allowDraftContent });
   const nameOf = (code: string | null) => data.subjects.find((s) => s.code === code)?.name;
-  /** A recorded test's own name, a practice exam's name, or the subject. */
-  const titleOf = (t: { title: string | null; subjectCode: string; examTerm: number | null }) =>
-    t.examTerm !== null
-      ? `${nameOf(t.subjectCode) ?? ""} · ${practiceExamMessagesFor(learner.language).name(t.examTerm)}`
-      : (t.title ?? nameOf(t.subjectCode) ?? m.test.title);
+  /** A recorded test's own name, or the subject. */
+  const titleOf = (t: { title: string | null; subjectCode: string }) =>
+    t.title ?? nameOf(t.subjectCode) ?? m.test.title;
   return (
     <SketchPage grades={gradeGroup(learner.gradeNumber)}>
       <div lang={htmlLang(learner.language)} className="contents">

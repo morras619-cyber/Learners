@@ -26,7 +26,8 @@ import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { ACTIVITY_KINDS, answerUsesOf, type FractionsSkillBrain } from "@/learning/fractions-brain";
+import { answerUsesOf } from "@/learning/answer-uses-of";
+import { ACTIVITY_KINDS, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
 import { plan } from "@/learning/planner/plan";
 import type { Purpose, Situation } from "@/learning/planner/types";
@@ -388,10 +389,15 @@ export async function parentProgress(
   const inBrain = new Set(
     progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
   );
-  const [practice, inJourneys, inChecks, repeated] = await Promise.all([
+  const [practice, inJourneys, inChecks, codes, repeated] = await Promise.all([
     practiceAnswers(db, child.id, topicIds),
     sittingAnswers(db, child.id),
     checkAnswers(db, child.id, inBrain),
+    // Each test's subject as a code, for the subject links (the parent's list has only its name).
+    db.practiceTest.findMany({
+      where: { learnerProfileId: child.id },
+      select: { id: true, subject: { select: { code: true } } },
+    }),
     repeatedInTests(
       db,
       child.id,
@@ -399,6 +405,7 @@ export async function parentProgress(
     ),
   ]);
 
+  const codeOf = new Map(codes.map((t) => [t.id, t.subject.code]));
   const sittings = [...inJourneys, ...inChecks];
 
   // Names in the PARENT's language (the child's own language chooses only what counts).
@@ -456,7 +463,7 @@ export async function parentProgress(
   const subjects = progress.subjects.flatMap((s): ParentSubject[] => {
     const items = s.items.map((x) => ({
       id: x.id,
-      title: x.skill || x.taught ? skillName((x.skill ?? x.taught)!) : topicName(x.topicId),
+      title: x.skill ? skillName(x.skill) : topicName(x.topicId),
       group: x.needsTeaching ? ("needs" as const) : x.state,
       ...(x.skill?.understanding.laterCheck?.passed === false && {
         notYetLater: x.skill.understanding.laterCheck.day,
@@ -468,9 +475,7 @@ export async function parentProgress(
         }),
       answers: x.skill
         ? [...answersOf(x.skill), ...sittings.filter((a) => a.skill === x.skill?.code)]
-        : x.taught
-          ? sittings.filter((a) => a.skill === x.taught?.code)
-          : practice.filter((p) => p.topicId === x.topicId),
+        : practice.filter((p) => p.topicId === x.topicId),
     }));
     items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
     const answers = [
@@ -498,14 +503,12 @@ export async function parentProgress(
     ];
   });
 
-  // The routine check-up also comes when everything in the topic is already shown alone. One skill
-  // taught step by step is not the topic: without the topic's own item nothing is said of all of it.
+  // The routine check-up also comes when everything in the topic is already shown alone.
   const inNextTopic = progress.subjects
     .flatMap((s) => s.items)
     .filter((x) => x.topicId === nextTopic);
   const nextAllAlone =
-    inNextTopic.some((x) => !x.taught) &&
-    inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
+    inNextTopic.length > 0 && inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
 
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
@@ -629,14 +632,13 @@ export async function parentProgress(
       status: box.view.status,
     })),
     // Full tests only: the short "Where are we?" check finds out where to start, it is no result.
-    // A practice exam (LE4.02) is not set beside other tests: its paper is another kind of paper.
     tests: tested.tests
       .flatMap((t) =>
-        t.completedAt && t.kind === "full" && t.examTerm === null && t.marksTotal > 0
+        t.completedAt && t.kind === "full" && t.marksTotal > 0
           ? [
               {
                 id: t.id,
-                subject: t.subject.code,
+                subject: codeOf.get(t.id) ?? "",
                 subjectName: t.subject.name,
                 at: t.completedAt,
                 marks: t.marksAwarded,

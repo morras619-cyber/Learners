@@ -25,31 +25,6 @@ import {
 
 type Excluded = Plan["excluded"][number];
 
-/** One topic of the recommended sequence. */
-export type SequenceTopic = {
-  topicId: string;
-  approved: boolean;
-  /** It has practice questions this child may do. */
-  hasPractice: boolean;
-  term: number;
-};
-
-/**
- * What FD-0064 behaviour 4 needs besides the other facts. All optional: absent means no next topic
- * is known, and none is invented. (Here and not in types.ts, because the curriculum import's
- * fingerprint covers types.ts and brain-v43.ts, and this must not cause a new import.)
- */
-export type SequenceFacts = {
-  /**
-   * For each subject with a topic the Brain calls done: the child's topics in the recommended
-   * sequence (term, then the teaching plan's order), only those they may see.
-   */
-  sequences?: Record<string, SequenceTopic[]>;
-  /** The calendar's term now: a default recommendation, never a restriction (FD-0064). */
-  termNow?: number;
-};
-type Facts = PlannerFacts & SequenceFacts;
-
 /** What the Brain holds: a topic, a skill, or one teaching method on a skill. */
 export type Held = {
   topicId: string;
@@ -267,52 +242,13 @@ export function filterCandidates(
 }
 
 /**
- * FD-0064 behaviour 4: once the Brain itself says a topic is done, the next topic of the same
- * subject in the recommended sequence, or null. Only the Brain's "done" counts, never a finished
- * lesson or a score.
- *  - The parent's class topic decides the pace: nothing comes next while it is not done.
- *  - With no class topic, it starts from the first done topic in the sequence, never from the one
- *    checked last. An earlier topic that is not done does not stop this, unless it has a step
- *    today: that step leads, and the next topic waits, so a due check-up does not move it on.
- *  - A topic that is done, held, or without practice is passed over.
- *  - It adds nothing past a topic that has its own step (which is offered already), or where the
- *    Brain only has nothing due today: that topic is not done yet.
- * `eligible` is what passed the safety filter.
- */
-export function nextTopic(
-  facts: Facts,
-  subjectCode: string,
-  eligible: readonly Candidate[],
-): { topic: SequenceTopic; from: SequenceTopic } | null {
-  const said = (id: string) => facts.brain.filter((a) => a.topicId === id);
-  const done = (t: SequenceTopic) => said(t.topicId).some((a) => a.advice === "done");
-  const held = (t: SequenceTopic) => said(t.topicId).some((a) => a.advice === "hold");
-  const hasStep = (t: SequenceTopic) => eligible.some((c) => c.topicId === t.topicId);
-  const underWay = (t: SequenceTopic) =>
-    !done(t) && (hasStep(t) || (!held(t) && said(t.topicId).some((a) => a.advice !== "not_led")));
-  const sequence = facts.sequences?.[subjectCode] ?? [];
-  const inClass = facts.classTopics[subjectCode];
-  const at = sequence.findIndex((t) => (inClass ? t.topicId === inClass : done(t)));
-  const from = sequence[at];
-  if (!from || !done(from)) return null;
-  if (!inClass && sequence.slice(0, at).some(hasStep)) return null;
-  for (const topic of sequence.slice(at + 1)) {
-    if (underWay(topic)) return null;
-    if (!done(topic) && !held(topic) && topic.hasPractice) return { topic, from };
-  }
-  return null;
-}
-
-/**
  * Step 3: the choice, using only what the founder approved in FD-0064:
  *  - open work is not interrupted: it is the invitation, but never forced (the class topic and
  *    everything else stay as direct choices);
  *  - otherwise the class topic leads, even from another term;
  *  - retention checks and difficulties are kept as choices, and never block classroom learning;
  *  - with no class topic, the Brain's own order stands, retention checks included (no new
- *    universal order is frozen);
- *  - the next topic after a finished one comes last: it leads only when nothing else can, and
- *    never changes the order of the Brain's own steps.
+ *    universal order is frozen).
  * Two undecided orders are recorded, not invented.
  */
 function choose(input: Candidate[]) {
@@ -383,7 +319,7 @@ function situationOf(
 }
 
 /** The plan for one surface. `subjectCode` scopes the "subject" surface to the child's choice. */
-export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan {
+export function plan(facts: PlannerFacts, surface: Surface, subjectCode?: string): Plan {
   if (surface === "subject" && !subjectCode)
     throw new Error('plan(): the "subject" surface needs the chosen subject');
   const inScope = (code: string) => surface !== "subject" || code === subjectCode;
@@ -431,43 +367,11 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   )
     pending.push("test_topic_not_led");
   if (facts.dayKind === "unknown") pending.push("holiday_calendar_inactive");
+  if (completed) pending.push("next_topic_after_completion");
   // No required invitation on a school holiday (LE1.07, LE5 section 8); every eligible choice stays open (voluntary).
   const holiday = isHoliday(facts.dayKind) && surface !== "subject";
 
-  // FD-0064 behaviour 4: one next topic for each subject with a finished topic.
-  const eligible = [...filtered.eligible];
-  for (const code of facts.subjects.filter(inScope)) {
-    const found = nextTopic(facts, code, filtered.eligible);
-    if (!found) continue;
-    // The calendar's term is the default recommendation; learning ahead is the child's own choice
-    // (here: having chosen the subject), so this step is not added on the home. The Brain's own
-    // steps are not touched by it.
-    if (found.topic.term > Math.max(facts.termNow ?? 0, found.from.term) && surface !== "subject") {
-      // The one part still undecided: whether the home itself may lead into a later term.
-      pending.push("next_topic_after_completion");
-      continue;
-    }
-    const { topicId, approved } = found.topic;
-    const safe = filterCandidates(
-      [
-        {
-          kind: "practice",
-          purpose: "practice",
-          subjectCode: code,
-          topicId,
-          classTopic: false,
-          source: "next_topic",
-          approved,
-        },
-      ],
-      facts,
-      held,
-    );
-    eligible.push(...safe.eligible);
-    excluded.push(...safe.excluded);
-  }
-
-  const chosen = choose(eligible);
+  const chosen = choose(filtered.eligible);
   pending.push(...chosen.pending);
   const primary = holiday ? null : chosen.primary;
   return {
@@ -475,10 +379,10 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
     surface,
     situation: situationOf(primary, facts, excluded, completed, nothingDue, holiday),
     primary,
-    alternatives: holiday ? eligible : chosen.alternatives,
+    alternatives: holiday ? filtered.eligible : chosen.alternatives,
     excluded,
     pending: [...new Set(pending)],
-    showsTestCard: eligible.some((c) => c.purpose === "test_preparation"),
+    showsTestCard: filtered.eligible.some((c) => c.purpose === "test_preparation"),
     chosenBy: holiday ? null : chosen.chosenBy,
     conflicts: holiday ? [] : chosen.conflicts,
     forAdults,

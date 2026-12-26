@@ -232,14 +232,13 @@ describe("review fixes (assessment and architecture reviews, 24 December 2026)",
     expect(p.pending).toContain("assessment_vs_other_order");
   });
 
-  it("a finished topic with no next topic known: completed, and nothing invented", () => {
+  it("a finished topic records the next-topic rule as not built yet", () => {
     const p = plan(
       facts([{ topicId: "t", subjectCode: "MATH", approved: true, brain: "v4.3", advice: "done" }]),
       "home",
     );
     expect(p.situation).toBe("completed");
-    expect(p.primary).toBeNull();
-    expect(p.excluded).toEqual([]);
+    expect(p.pending).toContain("next_topic_after_completion");
   });
 
   it("the Brain's launch detail reaches the candidate unchanged (the planner never reads it)", () => {

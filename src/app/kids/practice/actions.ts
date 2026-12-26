@@ -7,7 +7,6 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import {
   answeredResult,
-  helpedResult,
   startPractice,
   submitAnswer,
   submitHelp,
@@ -150,7 +149,6 @@ const HelpInput = z.object({
   step: z.enum(["again", "twin"]),
   answer: z.string().max(50).optional(),
   gaveUp: z.boolean().optional(),
-  resend: z.boolean().optional(),
 });
 
 /** Stage 49a: a try after help, or "Show me the answer". */
@@ -162,7 +160,5 @@ export async function helpAction(
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitHelp checks the session belongs to THIS child and that this help step is open.
   const r = await submitHelp(getDb(), learner.id, parsed.data);
-  if (parsed.data.resend && !r.ok && r.reason === "already_answered")
-    return ownSteps(learner.id, parsed.data, await helpedResult(getDb(), learner.id, parsed.data));
   return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
 }

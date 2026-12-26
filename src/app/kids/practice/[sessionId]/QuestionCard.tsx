@@ -36,7 +36,6 @@ import {
   StatusRow,
 } from "@/components/kids/ui";
 import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
-import { dropHintNote, hintOnOpening, keepHintNote, tabStore } from "@/components/kids/hint-note";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { useFirstOfVisit } from "@/components/sketch/Visit";
 
@@ -61,8 +60,6 @@ type Props = {
   grade: number;
   /** Stage 49a: help still open on this question (after a reload). */
   help?: HelpView | null;
-  /** The server made this round a moment ago (its first question was never seen before). */
-  justStarted?: boolean;
   /** A draft strategy lesson fits the question on screen (src/practice/words). */
   wordLesson?: boolean;
 };
@@ -156,7 +153,7 @@ function Passage({
 }
 
 export function QuestionCard(props: Props) {
-  const { sessionId, index, total, buddy, startWithTutor, justStarted = false } = props;
+  const { sessionId, index, total, buddy, startWithTutor } = props;
   const m = messagesFor(props.language);
   const t = m.kids;
   const look = useQuestionLook();
@@ -203,16 +200,7 @@ export function QuestionCard(props: Props) {
   const [hasWordLesson, setHasWordLesson] = useState(!!props.wordLesson);
   const [wordLesson, setWordLesson] = useState<WordLessonView | null>(null);
   const [hintSeen, setHintSeen] = useState(false);
-  // Unknown counts as "with a hint", until the note in this tab says what happened.
-  const hintUsed = useRef(true);
-  useEffect(() => {
-    hintUsed.current = hintOnOpening(tabStore(), sessionId, index, justStarted);
-  }, [sessionId, index, justStarted]);
-  /** This question is over: the child has not seen the next one yet. */
-  const nextIsNew = () => {
-    if (index + 1 < total) keepHintNote(tabStore(), sessionId, index + 1, false);
-    else dropHintNote(tabStore(), sessionId);
-  };
+  const hintUsed = useRef(false);
   const lessonSend = useSend();
   const loadingLesson = lessonSend.pending;
   const router = useRouter();
@@ -304,15 +292,11 @@ export function QuestionCard(props: Props) {
     if (h.step === "twin") setQ(h.twin);
   }
 
-  function handleHelp(r: HelpResult & { twinLesson?: boolean }, resend: boolean) {
+  function handleHelp(r: HelpResult & { twinLesson?: boolean }) {
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else {
-        // Lost on the way and on record by now: the next question is still unseen in this tab.
-        if (resend) nextIsNew();
-        refresh();
-      }
+      else refresh();
       return;
     }
     if (r.outcome === "twin" && r.help) {
@@ -321,7 +305,6 @@ export function QuestionCard(props: Props) {
       return;
     }
     setHelp(null);
-    nextIsNew();
     setDone({ outcome: r.outcome, explained: r.explained, finished: r.finished });
     if (r.outcome === "got_it" || r.outcome === "twin_right") playRight();
     else if (r.outcome !== "shown") playTryAgain();
@@ -334,7 +317,7 @@ export function QuestionCard(props: Props) {
     const resend = lost;
     sending(async () => {
       if (help) {
-        handleHelp(await helpAction({ sessionId, index, step: help.step, answer, resend }), resend);
+        handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
         return;
       }
       const r = await answerAction({
@@ -351,7 +334,6 @@ export function QuestionCard(props: Props) {
         playTryAgain();
         openHelp(r.help, r.twinLesson);
       } else if (r.ok) {
-        nextIsNew();
         setFeedback(r);
         if (r.levelUp) playLevelUp();
         else if (r.correct) playRight();
@@ -361,10 +343,7 @@ export function QuestionCard(props: Props) {
         if (!look && !r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else {
-        if (resend) nextIsNew();
-        refresh();
-      } // already answered (e.g. another tap) - show the current question
+      else refresh(); // already answered (e.g. another tap) - show the current question
     });
   }
 
@@ -372,12 +351,8 @@ export function QuestionCard(props: Props) {
   function giveUp() {
     if (pending || !help) return;
     lessonSend.clear();
-    const resend = lost;
     sending(async () => {
-      handleHelp(
-        await helpAction({ sessionId, index, step: help.step, gaveUp: true, resend }),
-        resend,
-      );
+      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
     });
   }
 
@@ -429,7 +404,6 @@ export function QuestionCard(props: Props) {
             aria-expanded={hintOpen}
             onClick={() => {
               hintUsed.current = true;
-              keepHintNote(tabStore(), sessionId, index, true);
               setHintOpen((o) => !o);
               setHintSeen(true);
             }}

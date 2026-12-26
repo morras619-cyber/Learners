@@ -62,8 +62,6 @@ describe("server error log", () => {
 describe("pages that hold a family's work never log a raw error", () => {
   // A raw error can carry a name, an answer or a database address: logServerError redacts it.
   it.each([
-    "src/lib/mobile-parent.ts",
-    "src/lib/mobile-parent-api.ts",
     "src/app/account/page.tsx",
     "src/app/account/children/[childId]/progress/page.tsx",
     "src/app/account/children/[childId]/progress/details/page.tsx",

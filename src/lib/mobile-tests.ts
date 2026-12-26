@@ -32,7 +32,6 @@ import {
 } from "@/exams/practice-test";
 import { messagesFor } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
-import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { addDays, childCalendar, todayInSA } from "@/lib/calendar";
 import { shownXp } from "@/lib/calm-rewards";
@@ -218,13 +217,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
         visualText: view.current.visual ? describeVisual(view.current.visual, m) : null,
       }
     : null;
-  // LE4.02: only a practice exam has this: its name, and the part this question stands in.
-  const exam = view.exam && {
-    title: practiceExamMessagesFor(auth.session.learner.language).name(view.exam.term),
-    section: view.exam.section,
-    marks: view.exam.marks,
-  };
-  return mobileJson({ version: VERSION, ...view, ...(exam && { exam }), current });
+  return mobileJson({ version: VERSION, ...view, current });
 }
 
 /**
@@ -281,12 +274,6 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...(after && { after }),
-    ...(r.exam && {
-      exam: {
-        term: r.exam.term,
-        title: practiceExamMessagesFor(auth.session.learner.language).name(r.exam.term),
-      },
-    }),
     id: r.id,
     subjectCode: r.subjectCode,
     title: r.title,

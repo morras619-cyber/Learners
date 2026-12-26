@@ -8,15 +8,13 @@ import { requireChild } from "@/lib/child-session";
 import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
 import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
-import { hasPracticeQuestions, practiceView, totalXp } from "@/practice/session";
+import { practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
 import { ownQuestionSteps } from "@/practice/show-me-how";
 import { wordLessonOffered } from "@/practice/words/open";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
-import { restedOpts } from "../rested-opts";
-import { practiseAgainAfterGameAction } from "../../world/pizza/actions";
 import { QuestionCard } from "./QuestionCard";
 import {
   ActivityHeader,
@@ -36,7 +34,6 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
-import { justStarted } from "@/practice/just-started";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { displayTitle } from "@/components/kids/title";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -46,13 +43,6 @@ import { Visit } from "@/components/sketch/Visit";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Practice - Wraggies" };
-
-/** Is there anything to practise on this topic that the Brain does not rest or hold today? */
-async function somethingLeft(learner: Parameters<typeof restedOpts>[0], topicId: string) {
-  const { allowDraftContent, resting, heldObjectives } = await restedOpts(learner, topicId);
-  if (resting?.has(topicId)) return false;
-  return hasPracticeQuestions(getDb(), learner, topicId, allowDraftContent, heldObjectives);
-}
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner, deviceId } = await requireChild();
@@ -122,14 +112,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         ? { action: startPuzzlesAction.bind(null, view.topic.id), label: a.morePuzzles }
         : activity === "memory"
           ? null
-          : getConfig().intelligentHome && view.fromGame
-            ? !view.current && (await somethingLeft(learner, view.topic.id))
-              ? {
-                  action: practiseAgainAfterGameAction.bind(null, view.topic.id),
-                  label: t.practiseAgain,
-                }
-              : null
-            : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
+          : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
 
   const closeHref =
     activity === "game_check"
@@ -232,7 +215,6 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       )}
     </>
   );
-  const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
   const question = view.current && (
     <QuestionCard
       // The help step too: after a lost reply the page comes back with help the card did not have.
@@ -252,7 +234,6 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       noHints={view.noHints}
       grade={learner.gradeNumber}
       help={help}
-      justStarted={fresh}
       wordLesson={wordLesson}
     />
   );

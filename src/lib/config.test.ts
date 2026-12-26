@@ -200,20 +200,6 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     expect(() => parseConfig({ ...prod, INTELLIGENT_HOME: "true" })).toThrow(/INTELLIGENT_HOME/);
   });
 
-  it("MOBILE_PARENT_AREA is off everywhere by default and refused in production (D2 is open)", () => {
-    for (const env of [
-      { ...base, APP_ENV: "development" },
-      { ...base, APP_ENV: "test" },
-      preview,
-      prod,
-    ])
-      expect(parseConfig(env).mobileParentArea).toBe(false);
-    expect(parseConfig({ ...preview, MOBILE_PARENT_AREA: "true" }).mobileParentArea).toBe(true);
-    expect(() => parseConfig({ ...prod, MOBILE_PARENT_AREA: "true" })).toThrow(
-      /MOBILE_PARENT_AREA/,
-    );
-  });
-
   // FD-0069: engines v4.4 and v4.5 are off by default (v4.3 is the stable default) and refused
   // in production; config.reteach.test.ts holds their full checks.
   it.each([

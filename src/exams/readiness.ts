@@ -50,8 +50,7 @@ export type TopicEvidence = {
   /** Marks on this topic in the latest finished dress rehearsal for this test: checked marks
    * (which ones count: src/exams/ready-evidence.ts). */
   test: { got: number; of: number } | null;
-  /** Worked on, with nothing to judge by: only questions met before in that dress rehearsal, or
-   * only a check-up or lesson so far. */
+  /** In that dress rehearsal every question on this topic was one the child had met before. */
   triedOnly?: boolean;
 };
 

@@ -7,9 +7,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { awardSticker } from "@/learning/stickers";
 import {
-  answeredDx,
   completeLesson,
-  helpedDx,
   openLesson,
   recordCheckupReason,
   startCheckup,
@@ -103,8 +101,6 @@ const AnswerInput = z.object({
   answer: z.string().max(50),
   notSure: z.boolean().optional(),
   hintShown: z.boolean().optional(),
-  /** The last send was lost on the way: if it did arrive, give back what was recorded. */
-  resend: z.boolean().optional(),
 });
 
 export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promise<DxAnswerResult> {
@@ -117,8 +113,6 @@ export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promis
   // Stage 49b: a finished skill session may earn the "Never gave up" sticker (a cosmetic
   // reward for persistence; the end screen shows it).
   if (r.ok && r.finished) await awardSticker(getDb(), learner, parsed.data.sessionId, opts);
-  if (parsed.data.resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return answeredDx(getDb(), learner.id, parsed.data, opts);
   return r;
 }
 
@@ -128,7 +122,6 @@ const HelpInput = z.object({
   step: z.enum(["again", "twin"]),
   answer: z.string().max(50).optional(),
   gaveUp: z.boolean().optional(),
-  resend: z.boolean().optional(),
 });
 
 /** Stage 49a: a try after help in fractions practice, or "Show me the answer". */
@@ -137,12 +130,9 @@ export async function dxHelpAction(input: z.infer<typeof HelpInput>): Promise<Dx
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitDxHelp checks the session belongs to THIS child and that this help step is open.
-  const r = await submitDxHelp(getDb(), learner.id, parsed.data, {
+  return submitDxHelp(getDb(), learner.id, parsed.data, {
     allowDraftContent: getConfig().allowDraftContent,
   });
-  if (parsed.data.resend && !r.ok && r.reason === "already_answered")
-    return helpedDx(getDb(), learner.id, parsed.data);
-  return r;
 }
 
 const ReasonInput = z.object({

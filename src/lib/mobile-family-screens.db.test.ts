@@ -3,8 +3,7 @@
  * everything it opens) runs here with nothing made up between it and the server. Every request the
  * app sends goes to the real route (src/app/api/mobile/v1), every reply goes through the app's own
  * reply checks, and four made-up children live their weeks by tapping the buttons they see.
- * The other three family files (mobile-family-journey, -young and -languages) hold what the server
- * says; mobile/tests/childScreens.test.cjs holds the screens with made-up replies. This one holds
+ * mobile/tests/childScreens.test.cjs holds the screens with made-up replies. This one holds
  * what a child READS when the two are put together.
  *
  *   Mieke, Grade 2, in Afrikaans: right only with help. A grown-up is asked, and the skill rests.
@@ -592,9 +591,9 @@ beforeAll(async () => {
   percentNames.push(...new Set(called.filter((x) => PERCENT.test(x))));
   untranslated.sort((a, b) => b.length - a.length);
   const switches = {
-    // As in mobile-family-journey.db.test.ts: off by default, and refused in production.
+    // Off by default, and refused in production.
     ...{ RETEACH_V44: "true", TEACHING_ENGINE: "true", INTELLIGENT_HOME: "true" },
-    ...{ MOBILE_PARENT_AREA: "true", ALLOW_DRAFT_CONTENT: "true" },
+    ALLOW_DRAFT_CONTENT: "true",
     ...{ TEACHING_V45: "false", B51_SLICE1: "false", B51_TRANSFER: "false" },
   };
   for (const [name, on] of Object.entries(switches)) vi.stubEnv(name, on);

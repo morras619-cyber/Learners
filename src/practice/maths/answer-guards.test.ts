@@ -151,18 +151,3 @@ describe.each(FILES)("%s never offers a second right answer", (name) => {
     120_000,
   );
 });
-
-describe("a rate question", () => {
-  it("never asks for the price it already gives", () => {
-    let seen = 0;
-    for (const m of [en, af])
-      for (let seed = 1; seed <= 500; seed++) {
-        const q = generateQuestion("ratio-rate", { kinds: ["rate"], max: 100 }, seededRng(seed), m);
-        const [given, , wanted] = (q.prompt.match(/\d+/g) ?? []).map(Number);
-        expect(wanted, q.prompt).toBeGreaterThan(1);
-        expect(wanted, q.prompt).not.toBe(given);
-        seen++;
-      }
-    expect(seen).toBe(1000);
-  });
-});

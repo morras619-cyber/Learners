@@ -97,11 +97,6 @@ describe("the D2 skill-gap pack", () => {
       // Term 1 batch 2 (22 December 2026).
       "grade6-add-subtract-6-digit",
       "grade7-percentages",
-      // Batch 3, Term 2 (25 December 2026).
-      "grade3-add-subtract-to-400",
-      "grade4-divide-2-by-1-digit",
-      "grade5-fractions-of-numbers",
-      "grade7-input-output-rules",
     ]);
     expect(packFor(SKILL)).toBe(p);
     expect(packByKey("grade6-decimals")).toBe(p);

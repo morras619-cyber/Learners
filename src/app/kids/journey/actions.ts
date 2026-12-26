@@ -12,9 +12,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import type { DxAnswerResult, DxHelpResult } from "@/diagnosis/checkup";
 import {
-  answeredJourney,
   finishJourneyLesson,
-  helpedJourney,
   startExtraPractice,
   startSkillSitting,
   stopJourneySitting,
@@ -70,8 +68,6 @@ const AnswerInput = z.object({
   answer: z.string().max(50),
   notSure: z.boolean().optional(),
   hintShown: z.boolean().optional(),
-  /** The last send was lost on the way: if it did arrive, give back what was recorded. */
-  resend: z.boolean().optional(),
 });
 
 export async function journeyAnswerAction(
@@ -80,11 +76,7 @@ export async function journeyAnswerAction(
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!getConfig().teachingEngine || !parsed.success) return { ok: false, reason: "not_found" };
-  const r = await submitJourneyAnswer(getDb(), learner, parsed.data);
-  // Refused: it is on record already, or the sitting ended with it.
-  if (parsed.data.resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return answeredJourney(getDb(), learner.id, parsed.data);
-  return r;
+  return submitJourneyAnswer(getDb(), learner, parsed.data);
 }
 
 const HelpInput = z.object({
@@ -93,17 +85,13 @@ const HelpInput = z.object({
   step: z.enum(["again", "twin"]),
   answer: z.string().max(50).optional(),
   gaveUp: z.boolean().optional(),
-  resend: z.boolean().optional(),
 });
 
 export async function journeyHelpAction(input: z.infer<typeof HelpInput>): Promise<DxHelpResult> {
   const { learner } = await requireChild();
   const parsed = HelpInput.safeParse(input);
   if (!getConfig().teachingEngine || !parsed.success) return { ok: false, reason: "not_found" };
-  const r = await submitJourneyHelp(getDb(), learner, parsed.data);
-  if (parsed.data.resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return helpedJourney(getDb(), learner.id, parsed.data);
-  return r;
+  return submitJourneyHelp(getDb(), learner, parsed.data);
 }
 
 /** The child read the sitting's lesson to the end. */

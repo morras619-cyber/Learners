@@ -28,6 +28,12 @@ vi.mock("@/lib/day-kind", async (importOriginal) => {
   return {
     ...real,
     activeDayKind: (day: string) => (holidays.on ? "school_holiday" : real.activeDayKind(day)),
+  };
+});
+vi.mock("@/lib/school-period", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/school-period")>();
+  return {
+    ...real,
     activeSchoolPeriod: (day: string) =>
       holidays.on
         ? { kind: "holiday", next: { term: 4, start: "2026-10-06" } }

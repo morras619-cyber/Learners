@@ -84,11 +84,8 @@ const Answer = z
     // A number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word (as the website).
     answer: z.string().max(50),
     timeTakenMs: z.number().min(0).max(86_400_000).optional(),
-    /**
-     * The child opened the question's hint before answering (makes the answer supported). Not told means
-     * we do not know, so it counts as supported: never more independent than the evidence.
-     */
-    hintShown: z.boolean().default(true),
+    /** The child opened the question's hint before answering (makes the answer supported). */
+    hintShown: z.boolean().optional(),
   })
   .strict();
 
@@ -282,7 +279,7 @@ export async function mobileOpenPractice(request: Request) {
   for (const r of rows) {
     // A challenge that would still ask what the Brain rests or holds waits (question 373); the
     // child's own practice rounds always carry on.
-    if (intelligentHome && ["quick", "memory", "mastery", "game_check"].includes(r.activity)) {
+    if (intelligentHome && ["quick", "memory", "mastery"].includes(r.activity)) {
       const on = { subjectCode: r.topic.subject.code };
       const rests = await challengeRests(db, learner, on, { allowDraftContent });
       if (asksRested(r, r._count.attempts, rests)) continue;

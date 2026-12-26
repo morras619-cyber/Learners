@@ -10,10 +10,8 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "@/practice/numbers";
 import {
-  answeredDx,
   dxView,
   fairDxTwin,
-  helpedDx,
   scriptedDxAnswer,
   scriptedDxHelp,
   startCheckup,
@@ -316,117 +314,6 @@ describe("help, then try again, in fractions practice (Stage 49a)", () => {
     expect(r.ok).toBe(true);
     expect((await plan(sessionId)).pending).toBeUndefined();
     expect(await db.helpTry.count()).toBe(0);
-  });
-});
-
-describe("a reply that was lost on the way (LE9.26)", () => {
-  const none = { ok: false, reason: "already_answered" };
-  /** Everything stored: giving a result back must change none of it. */
-  const stored = async () =>
-    JSON.stringify([
-      await db.practiceSession.findMany(),
-      await db.attempt.findMany(),
-      await db.helpTry.findMany({ orderBy: { step: "asc" } }),
-      await db.xpLedger.findMany(),
-    ]);
-  type Sent = Parameters<typeof answeredDx>[2];
-
-  it("gives a practice answer its same result again, right or wrong, and records nothing", async () => {
-    const { child, sessionId } = await practice();
-    const other = await makeChild("Lwazi");
-    const rightOne = await scriptedDxAnswer(db, sessionId, 0, "right");
-    for (const input of [
-      { sessionId, index: 0, answer: rightOne },
-      { sessionId, index: 1, answer: await scriptedDxAnswer(db, sessionId, 1, "wrong") },
-      { sessionId, index: 2, answer: "?", notSure: true },
-    ] satisfies Sent[]) {
-      expect(await answeredDx(db, child.id, input, DRAFTS)).toEqual(none); // not on record yet
-      const { ...first } = await submitDx(db, child.id, input, at(1 + input.index));
-      if (!first.ok) throw new Error(first.reason);
-      const was = await stored();
-      const back = await answeredDx(db, child.id, input, DRAFTS);
-      expect(back).toMatchObject({
-        ok: true,
-        finished: first.finished,
-        feedback: first.feedback,
-        help: first.help,
-      });
-      expect(await stored()).toBe(was);
-      expect(await answeredDx(db, other.id, input, DRAFTS)).toMatchObject({ ok: false });
-      // Not the answer on record: no result.
-      const differs = { ...input, notSure: !input.notSure, answer: rightOne };
-      expect(await answeredDx(db, child.id, differs, DRAFTS)).toEqual(none);
-    }
-  });
-
-  it("gives back every kind of help result as first said", async () => {
-    const seen = new Set<string>();
-    for (const w of ["gaveUp", "right", "twin right", "twin wrong"]) {
-      const { child, sessionId } = await practice();
-      const other = await makeChild("Lwazi");
-      await wrongFirst(child.id, sessionId, 0);
-      for (let n = 0; ; n++) {
-        const s = await scriptedDxHelp(
-          db,
-          sessionId,
-          w === "right" || (n > 0 && w === "twin right"),
-        );
-        if (!s) break;
-        const input = { sessionId, ...s, ...(w === "gaveUp" && { gaveUp: true, answer: "" }) };
-        const first = await submitDxHelp(db, child.id, input, at(3 + n));
-        if (!first.ok) throw new Error(first.reason);
-        const was = await stored();
-        expect(await helpedDx(db, child.id, input)).toEqual(first);
-        expect(await stored()).toBe(was);
-        expect(await helpedDx(db, other.id, input)).toEqual({ ok: false, reason: "not_found" });
-        if (!input.gaveUp)
-          expect(await helpedDx(db, child.id, { ...input, answer: "987" })).toEqual(none);
-        seen.add(first.outcome);
-      }
-    }
-    expect([...seen]).toEqual(
-      expect.arrayContaining(["shown", "twin", "twin_right", "twin_wrong"]),
-    );
-  });
-
-  it("knows a typed twin answer again when it had zeros in front", async () => {
-    for (const skill of Object.keys(skillIds).filter((c) => c.startsWith("FR6-"))) {
-      const { child, sessionId } = await practice("guided", skill);
-      await wrongFirst(child.id, sessionId, 0);
-      const again = (await scriptedDxHelp(db, sessionId, false))!;
-      if (again.step === "again") await submitDxHelp(db, child.id, { sessionId, ...again }, at(3));
-      const twin = await scriptedDxHelp(db, sessionId, true);
-      const kind = (await plan(sessionId)).pending?.twin?.q.type;
-      if (twin?.step !== "twin" || kind === "multiple_choice") continue;
-      const input = { sessionId, ...twin, answer: twin.answer.replace(/\d+/g, "0$&") };
-      const first = await submitDxHelp(db, child.id, input, at(4));
-      if (!first.ok) throw new Error(first.reason);
-      expect(first.outcome).toBe("twin_right");
-      expect(await helpedDx(db, child.id, input)).toEqual(first);
-      // Another number is still another answer.
-      const other = { ...input, answer: input.answer.replace(/\d+/, "$&0") };
-      expect(await helpedDx(db, child.id, other)).toEqual(none);
-      return;
-    }
-    throw new Error("no typed twin found");
-  });
-
-  it("a check-up still says nothing about right or wrong", async () => {
-    const child = await makeChild();
-    const r = await startCheckup(db, learnerOf(child), fractionsId, at(0));
-    if (!r.ok) throw new Error(r.reason);
-    const input = {
-      sessionId: r.sessionId,
-      index: 0,
-      answer: await scriptedDxAnswer(db, r.sessionId, 0, "wrong"),
-    };
-    await submitDx(db, child.id, input, at(1));
-    expect(await answeredDx(db, child.id, input, DRAFTS)).toMatchObject({
-      ok: true,
-      feedback: null,
-      help: null,
-      reasonAsk: null,
-    });
   });
 });
 

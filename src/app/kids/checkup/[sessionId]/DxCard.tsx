@@ -256,29 +256,20 @@ export function DxCard({
   /** "Show me the answer": the help ends at once. */
   function giveUp() {
     if (pending || !help) return;
-    const resend = lost;
     sending(async () => {
-      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true, resend }));
+      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
     });
   }
 
   function send(answer: string, notSure = false) {
     if (pending || done || helpDone) return;
     setMessage(null);
-    const resend = lost;
     sending(async () => {
       if (help) {
-        handleHelp(await helpAction({ sessionId, index, step: help.step, answer, resend }));
+        handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
         return;
       }
-      const r = await answerAction({
-        sessionId,
-        index,
-        answer,
-        notSure,
-        hintShown: showHint,
-        resend,
-      });
+      const r = await answerAction({ sessionId, index, answer, notSure, hintShown: showHint });
       if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
         playTryAgain();
