@@ -1,0 +1,192 @@
+/**
+ * The round the planner offers on a topic the child finds hard (FD-0098, #146): never simply the
+ * same round again. It is "Show me first" (lesson-first.ts), short, on the parts of the topic that
+ * were hard; session.ts marks and records it as always. There are three ways:
+ *  - "lesson": the lesson of the first question opens by itself;
+ *  - "second_way": the same, beginning with the lesson's second way;
+ *  - "smaller": the lesson and every question at the easiest level, for a child who works above it.
+ * Which way comes next is the planner's (learning/planner/plan.ts, `nextHelp`). Opening the lesson
+ * counts as help with that question, exactly as "Show me how" always does, and it can be closed at
+ * once. The lessons are drafts: where drafts are off there is no lesson way.
+ */
+import type { Prisma } from "@/generated/prisma/client";
+import type { Db } from "@/db/client";
+import { toLanguage } from "@/i18n/languages";
+import type { HelpWay } from "@/learning/planner/plan";
+import type { Learner } from "@/diagnosis/checkup";
+import { HOW_TO_KINDS } from "./how-to";
+import { LEVELS } from "./levels";
+import { startWithLesson } from "./lesson-first";
+import type { Rng } from "./numbers";
+import {
+  isPuzzle,
+  questionsForTopics,
+  SHORT_SESSION_LENGTH,
+  tapVariant,
+  type PracticeQuestion,
+} from "./session";
+import { wordLessonsFor } from "./words/open";
+import { startOfSaDay } from "./xp";
+
+type Opts = {
+  allowDraftContent: boolean;
+  /** What the Brain holds today (planner/held-objectives.ts, practice-rests.ts). */
+  heldObjectives?: ReadonlySet<string>;
+  resting?: ReadonlySet<string>;
+  now?: Date;
+  rng?: Rng;
+};
+
+/** The extra fields of such a round's plan; the rest of the plan is session.ts's own. */
+type HelpPlan = { helpWay: HelpWay; secondWay?: true };
+
+const EASIEST = LEVELS[0];
+
+/** The lesson for this question, if there is one: no lesson, one way, or two ways. */
+function waysToTeach(q: PracticeQuestion, subject: string, learner: Learner, drafts: boolean) {
+  if (!drafts) return 0;
+  // A maths lesson always comes with its second way (how-to/kit.ts).
+  if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey) ? 2 : 0;
+  const shown = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
+  const lessons = wordLessonsFor(shown, subject, learner.gradeNumber);
+  return lessons.length === 0 ? 0 : lessons.some((l) => l.another?.length) ? 2 : 1;
+}
+
+/** What may be asked on the topic today, and what each way could begin with. */
+async function material(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  hard: ReadonlySet<string>,
+  opts: Opts,
+) {
+  const topic = await db.topic.findUnique({
+    where: { id: topicId },
+    select: { subject: { select: { code: true } } },
+  });
+  if (!topic) return null;
+  const all = (await questionsForTopics(db, learner, [topicId], opts.allowDraftContent)).filter(
+    (q) => !isPuzzle(q) && !opts.heldObjectives?.has(q.objectiveId),
+  );
+  if (all.length === 0) return null;
+  const about = all.filter((q) => hard.has(q.objectiveId));
+  // Hand-written questions are asked once each: a few of those are filled up from the topic.
+  const enough = about.some((q) => q.source !== "authored") || about.length >= SHORT_SESSION_LENGTH;
+  const questions = enough ? about : [...about, ...all.filter((q) => !about.includes(q))];
+  const teach = (q: PracticeQuestion) =>
+    waysToTeach(q, topic.subject.code, learner, opts.allowDraftContent);
+  const levels = await db.mastery.findMany({
+    where: {
+      learnerProfileId: learner.id,
+      objectiveId: { in: questions.map((q) => q.objectiveId) },
+    },
+    select: { objectiveId: true, difficultyLevel: true },
+  });
+  const above = new Set(
+    levels.filter((l) => l.difficultyLevel > EASIEST).map((l) => l.objectiveId),
+  );
+  const easier = questions.filter(
+    (q) => !!q.templateKey && above.has(q.objectiveId) && teach(q) > 0,
+  );
+  return { all, questions, teach, easier };
+}
+
+/** The ways to help that exist for this child on this topic today, or null: nothing to ask. */
+export async function helpWaysHere(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  hard: ReadonlySet<string>,
+  opts: Opts,
+): Promise<HelpWay[] | null> {
+  const m = await material(db, learner, topicId, hard, opts);
+  if (!m) return null;
+  const most = Math.max(...m.questions.map(m.teach));
+  return [
+    ...(most >= 1 ? (["lesson"] as const) : []),
+    ...(most >= 2 ? (["second_way"] as const) : []),
+    ...(m.easier.length > 0 ? (["smaller"] as const) : []),
+  ];
+}
+
+const isId = (id: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+
+/**
+ * Starts the round, or goes on with today's unfinished one on the topic. Null when that way is not
+ * there (any more). `learner` must belong to the signed-in session; `hard` are the objectives it is
+ * about (planner/difficulty.ts).
+ */
+export async function startHelpRound(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  way: HelpWay,
+  hard: ReadonlySet<string>,
+  opts: Opts,
+): Promise<string | null> {
+  if (!isId(topicId) || opts.resting?.has(topicId)) return null;
+  const now = opts.now ?? new Date();
+  const begun = await helpRounds(db, learner.id, { topicId, since: startOfSaDay(now) });
+  const open = begun.find((r) => !r.finished);
+  if (open) return open.id;
+
+  const m = await material(db, learner, topicId, hard, opts);
+  if (!m) return null;
+  const may = new Set((way === "smaller" ? m.easier : m.questions).map((q) => q.objectiveId));
+  const leftOut = m.all.map((q) => q.objectiveId).filter((id) => !may.has(id));
+  const id = await startWithLesson(db, learner, topicId, {
+    ...opts,
+    heldObjectives: new Set([...(opts.heldObjectives ?? []), ...leftOut]),
+    size: SHORT_SESSION_LENGTH,
+    suits: (q) => m.teach(q) >= (way === "second_way" ? 2 : 1),
+    ...(way === "smaller" && { fixedLevel: EASIEST }),
+  });
+  if (!id) return null;
+  const mine = { id, learnerProfileId: learner.id };
+  const { plan } = await db.practiceSession.findFirstOrThrow({
+    where: mine,
+    select: { plan: true },
+  });
+  const extra: HelpPlan = {
+    helpWay: way,
+    ...(way === "second_way" && { secondWay: true }),
+  };
+  await db.practiceSession.updateMany({
+    where: mine,
+    data: { plan: { ...(plan as Prisma.JsonObject), ...extra } },
+  });
+  return id;
+}
+
+/** This child's help rounds, oldest first, with how many first answers were right. */
+export async function helpRounds(
+  db: Db,
+  learnerId: string,
+  on: { topicId?: string; since?: Date } = {},
+) {
+  const rows = await db.$queryRaw<
+    {
+      id: string;
+      topicId: string;
+      way: HelpWay;
+      startedAt: Date;
+      finished: boolean;
+      answered: number;
+      right: number;
+    }[]
+  >`
+    SELECT s.id, s."topicId", s.plan->>'helpWay' AS way, s."startedAt",
+           s."completedAt" IS NOT NULL AS finished,
+           count(a.id)::int AS answered,
+           (count(a.id) FILTER (WHERE a."isCorrect"))::int AS right
+    FROM app.practice_sessions s
+    LEFT JOIN app.attempts a ON a."practiceSessionId" = s.id
+    WHERE s."learnerProfileId" = ${learnerId}::uuid
+      AND s.kind = 'practice'
+      AND s.plan ? 'helpWay'
+    GROUP BY s.id
+    ORDER BY s."startedAt" ASC`;
+  return rows.filter(
+    (r) => (!on.topicId || r.topicId === on.topicId) && (!on.since || r.startedAt >= on.since),
+  );
+}

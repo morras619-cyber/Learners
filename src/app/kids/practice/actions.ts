@@ -19,7 +19,7 @@ import {
 import { withFairTwins } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
-import { startWithLesson } from "@/practice/lesson-first";
+import { startLessonRound } from "@/learning/planner/start-help";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
 
@@ -32,10 +32,11 @@ export async function startPracticeAction(topicId: string) {
   redirect(`/kids/practice/${id}`);
 }
 
-/** "Show me first": the same round, with the lesson of its first question open. */
+/** "Show me first": a round that begins with its lesson, in the way the planner offers now. */
 export async function startWithLessonAction(topicId: string) {
-  const { learner } = await requireChild();
-  const id = await startWithLesson(getDb(), learner, topicId, await restedOpts(learner, topicId));
+  const { learner, deviceId } = await requireChild();
+  const { allowDraftContent } = getConfig();
+  const id = await startLessonRound(getDb(), deviceId, learner, topicId, { allowDraftContent });
   if (!id) return startPracticeAction(topicId);
   redirect(`/kids/practice/${id}`);
 }

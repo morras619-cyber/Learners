@@ -1,0 +1,38 @@
+/**
+ * "Show me first" on a topic (practice/lesson-first.ts). When the planner has a way of helping for
+ * this topic now, the round begins in that way, so the button and the invitation always open the
+ * same thing; otherwise it is the ordinary lesson-first round. The website and the phone both start
+ * it here. Give the signed-in child and their own phone or browser.
+ */
+import type { Db } from "@/db/client";
+import { getChild } from "@/lib/learners";
+import { startHelpRound } from "@/practice/help-round";
+import { startWithLesson } from "@/practice/lesson-first";
+import type { RoundSize } from "@/practice/session";
+import { hardObjectives } from "./difficulty";
+import { parentOf, topicHelp } from "./home";
+import { challengeRests } from "./practice-rests";
+
+type Child = Parameters<typeof topicHelp>[2] & Parameters<typeof startWithLesson>[1];
+
+export async function startLessonRound(
+  db: Db,
+  deviceId: string,
+  child: Child,
+  topicId: string,
+  opts: { allowDraftContent: boolean; now?: Date; size?: RoundSize },
+): Promise<string | null> {
+  const { size, ...rest } = opts;
+  const now = opts.now ?? new Date();
+  const rests = await challengeRests(db, child, { topicId }, { ...rest, now });
+  const help = await topicHelp(db, deviceId, child, topicId, { ...rest, now });
+  const parentId = help?.way && (await parentOf(db, deviceId));
+  if (help?.way && parentId) {
+    const own = await getChild(db, parentId, child.id);
+    const hard = await hardObjectives(db, own, topicId, { ...rest, now });
+    const id = await startHelpRound(db, child, topicId, help.way, hard, { ...rest, ...rests, now });
+    if (id) return id;
+  }
+  if (rests.resting.has(topicId)) return null;
+  return startWithLesson(db, child, topicId, { ...rest, ...rests, size });
+}

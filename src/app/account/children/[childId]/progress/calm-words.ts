@@ -7,7 +7,8 @@ import type { Activity } from "@/dashboard/parent-activity";
 import type { Next, YouCan } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
-import type { ChosenBy, Purpose } from "@/learning/planner/types";
+import type { Reason } from "@/learning/planner/plan";
+import type { Purpose } from "@/learning/planner/types";
 
 const list = (xs: string[], and: string) =>
   xs.length <= 1 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} ${and} ${xs[xs.length - 1]}`;
@@ -78,10 +79,14 @@ const EN = {
   /** Why the next step is not about the skill that needs more teaching: the planner's own rule. */
   whyFirst: {
     open_work: "It was already started, so it comes first.",
+    test_very_soon: "There is a test on it very soon, so it comes first.",
     class_topic: "It is the class topic now, so it comes first.",
+    difficulty: null,
+    hard_round: null,
+    look_back: "It is a short look back at older work.",
     brain_priority: null,
     brain_order: null,
-  } as Record<ChosenBy, string | null>,
+  } as Record<Reason, string | null>,
   alsoNeeds: (x: string) => `${x} still needs more teaching too.`,
   /** The check-up page; its longer words are in src/i18n/parent/checkup.ts. */
   noCheckUp: (n: string) => `${n} has not finished a check-up yet.`,
@@ -157,7 +162,11 @@ const AF: CalmWords = {
   checkUpOn: (x, day, questions) => `Toets-jouself op ${day}: ${questions} vrae oor ${x}.`,
   whyFirst: {
     open_work: "Dit is reeds begin, dus kom dit eerste.",
+    test_very_soon: "Daar is baie gou 'n toets daaroor, dus kom dit eerste.",
     class_topic: "Dit is nou die klas se onderwerp, dus kom dit eerste.",
+    difficulty: null,
+    hard_round: null,
+    look_back: "Dit is 'n kort terugkyk na ouer werk.",
     brain_priority: null,
     brain_order: null,
   },
@@ -194,7 +203,7 @@ export const shortYou = (you: YouCan, n: string, w: CalmWords) =>
     ? you.teacher
       ? w.askedTeacher(n, you.title)
       : w.asked(you.title)
-    : you.kind === "try_together"
+    : you.kind === "try_together" && !you.tried
       ? w.together(n, you.title)
       : you.kind === "chat"
         ? w.chat(n)

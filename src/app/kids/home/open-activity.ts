@@ -8,7 +8,7 @@ import { getConfig } from "@/lib/config";
 import { hasPracticeQuestions } from "@/practice/session";
 import { startCheckupAction, startStepAction } from "../checkup/actions";
 import { startExtraPracticeAction, startJourneyAction } from "../journey/actions";
-import { startPracticeAction } from "../practice/actions";
+import { startMemoryAction, startPracticeAction, startWithLessonAction } from "../practice/actions";
 
 type Learner = Awaited<ReturnType<typeof requireChild>>["learner"];
 
@@ -34,6 +34,10 @@ export async function openActivity(learner: Learner, activity: Candidate) {
     }
     redirect(topicPage);
   }
+  // Help on a topic begins with teaching, never with the same round again; looking back is the
+  // memory challenge (FD-0098).
+  if (activity.source === "difficulty") return startWithLessonAction(activity.topicId);
+  if (activity.source === "look_back") return startMemoryAction(activity.subjectCode);
   // A class topic or a coming test: one ordinary practice round on the topic.
   if (await hasPracticeQuestions(getDb(), learner, activity.topicId, getConfig().allowDraftContent))
     return startPracticeAction(activity.topicId);

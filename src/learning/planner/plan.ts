@@ -48,7 +48,60 @@ export type SequenceFacts = {
   /** The calendar's term now: a default recommendation, never a restriction (FD-0064). */
   termNow?: number;
 };
-type Facts = PlannerFacts & SequenceFacts;
+
+/**
+ * The ways of helping that are not simply the same round again (FD-0098, #146), in the order they
+ * are offered: the lesson first, then its second way first, then a smaller step. The Brain's own
+ * check-up of the topic, where there is one, comes before the smaller step (`nextHelp`).
+ */
+export const HELP_WAYS = ["lesson", "second_way", "smaller"] as const;
+export type HelpWay = (typeof HELP_WAYS)[number];
+
+/** A topic the child finds hard, from evidence the app already has (difficulty.ts). */
+export type Difficulty = {
+  topicId: string;
+  subjectCode: string;
+  approved: boolean;
+  /**
+   * True: the existing cautious rule says so (several answers over at least two sessions). False:
+   * only the last round was hard. That is one sitting, so it says nothing about the child: the
+   * topic's next round simply starts with the lesson.
+   */
+  persistent: boolean;
+  /** What can be offered in this topic now, and which of it did not help yet. */
+  ways: readonly HelpWay[];
+  failed: readonly HelpWay[];
+  /** A help round begun today and not finished. */
+  open?: boolean;
+};
+
+export type HelpFacts = {
+  /** Longest without help first, so several hard topics take turns. */
+  difficulties?: Difficulty[];
+  /** Topics where the child had a help or teaching sitting today: enough of them for one day. */
+  helpedToday?: string[];
+  /** Topics where the child finished a round or a check-up today. */
+  workedToday?: string[];
+  /** The child finished a check-up today, in any topic. */
+  checkedToday?: boolean;
+  /** Topics of a recorded test in the study plan's own last days (facts.ts), soonest first. */
+  testedSoon?: string[];
+  /** Subjects with older work to look back at (the memory challenge), and its oldest topic. */
+  lookBack?: { subjectCode: string; topicId: string; approved: boolean }[];
+};
+type Facts = PlannerFacts & SequenceFacts & HelpFacts;
+
+/** Why the invitation was chosen: the frozen reasons of types.ts and those of FD-0098. */
+export type Reason = ChosenBy | "test_very_soon" | "difficulty" | "hard_round" | "look_back";
+export type PlanResult = Omit<Plan, "chosenBy"> & { chosenBy: Reason | null };
+
+/** Why adults are told: more than one way of helping was tried here and did not help yet. */
+export const WAYS_TRIED = "help_ways_tried";
+/** Or: the app has no (other) way of helping here. Then it never claims to have tried several. */
+export const NO_WAY_LEFT = "help_no_way_left";
+
+/** Offers this planner adds itself. Every hold on their topic stops them. */
+const OWN_SOURCES = ["calendar", "difficulty", "look_back"];
 
 /** What the Brain holds: a topic, a skill, or one teaching method on a skill. */
 export type Held = {
@@ -175,10 +228,11 @@ export function fromAdvice(
  * skill only; a method restriction that method only (a later Brain). A recorded test never bypasses
  * a hold: practice for a test on a held topic is withheld whatever was held, because the test
  * covers the whole topic and the Brain has not said it is allowed (founder approval, 24 Dec 2026).
+ * The same careful reading holds for help on a hard topic and for looking back at older work.
  */
 function blocks(h: Held, c: Candidate): boolean {
   if (h.topicId !== c.topicId) return false;
-  if (c.source === "calendar") return true;
+  if (OWN_SOURCES.includes(c.source)) return true;
   if (h.skillId !== undefined && h.skillId !== c.skillId) return false;
   // Open question 323 (approved, 24 December 2026): a memory check the Brain says is due stays
   // voluntarily available during any rest. It is offered like everything else, never pushed.
@@ -303,44 +357,183 @@ export function nextTopic(
   return null;
 }
 
+/** The next way to help here: never one that did not help yet. Null: a grown-up can help now. */
+export function nextHelp(d: Difficulty, hasCheckup: boolean): HelpWay | "checkup" | null {
+  const left = (w: HelpWay) => d.ways.includes(w) && !d.failed.includes(w);
+  if (left("lesson")) return "lesson";
+  if (left("second_way")) return "second_way";
+  if (hasCheckup) return "checkup";
+  return left("smaller") ? "smaller" : null;
+}
+
+/** An ordinary round on a topic: the same thing again, with nothing changed in the teaching. */
+const ordinaryRound = (c: Candidate) =>
+  ["class_topic", "calendar", "next_topic"].includes(c.source) && !c.inProgress;
+
 /**
- * Step 3: the choice, using only what the founder approved in FD-0064:
- *  - open work is not interrupted: it is the invitation, but never forced (the class topic and
- *    everything else stay as direct choices);
- *  - otherwise the class topic leads, even from another term;
- *  - retention checks and difficulties are kept as choices, and never block classroom learning;
- *  - with no class topic, the Brain's own order stands, retention checks included (no new
- *    universal order is frozen);
- *  - the next topic after a finished one comes last: it leads only when nothing else can, and
- *    never changes the order of the Brain's own steps.
- * Two undecided orders are recorded, not invented.
+ * FD-0098 (#146): for each hard topic the one offer that changes the teaching, in place of an
+ * ordinary round on it. The Brain's own step in the topic is that offer where it has one (teaching,
+ * practice with hints, a memory check); a topic it holds, or where it says there is nothing more
+ * today, gets nothing. When every way was tried, adults are told and the child gets no other round
+ * on it here. Its own choice of topic is never touched.
  */
-function choose(input: Candidate[]) {
+function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candidate[]) {
+  const helped = new Set(facts.helpedToday ?? []);
+  let eligible = input;
+  const persistent: Candidate[] = [];
+  const gentle: Candidate[] = [];
+  const excluded: Excluded[] = [];
+  const forAdults: ForAdults[] = [];
+  const drop = (topicId: string, why: Exclusion) => {
+    const out = eligible.filter((c) => c.topicId === topicId && ordinaryRound(c));
+    excluded.push(...out.map((candidate) => ({ candidate, why })));
+    eligible = eligible.filter((c) => !out.includes(c));
+  };
+  for (const d of facts.difficulties ?? []) {
+    if (!inScope(d.subjectCode)) continue;
+    const said = facts.brain.filter((a) => a.topicId === d.topicId);
+    if (said.some((a) => a.advice === "nothing_due" || (a.advice === "hold" && !a.skillId)))
+      continue;
+    // The Brain's own checks went well: a flag from practice alone does not outrank them.
+    const sure = d.persistent && !said.some((a) => a.advice === "done");
+    const mine = eligible.filter((c) => c.topicId === d.topicId && c.source.startsWith("brain:"));
+    const step = mine.find((c) => c.purpose !== "diagnose");
+    const checkup = mine.find((c) => c.purpose === "diagnose");
+    if (helped.has(d.topicId) && !d.open) {
+      drop(d.topicId, "unavailable");
+      continue;
+    }
+    const way = step ? null : nextHelp(d, !!checkup);
+    let offer = step ?? (way === "checkup" ? checkup : undefined);
+    if (!offer && way) {
+      offer = {
+        kind: "practice",
+        purpose: d.open ? "resume" : "teach",
+        subjectCode: d.subjectCode,
+        topicId: d.topicId,
+        classTopic: facts.classTopics[d.subjectCode] === d.topicId,
+        source: "difficulty",
+        approved: d.approved,
+        detail: { way },
+        ...(d.open ? { inProgress: true } : {}),
+      };
+      eligible = [...eligible, offer];
+    }
+    if (offer) {
+      drop(d.topicId, "duplicate");
+      (sure ? persistent : gentle).push(offer);
+    } else if (sure) {
+      drop(d.topicId, "unavailable");
+      forAdults.push({
+        kind: "qualified_support",
+        who: "parent_or_teacher",
+        reason: d.failed.length > 1 ? WAYS_TRIED : NO_WAY_LEFT,
+        topicId: d.topicId,
+        subjectCode: d.subjectCode,
+        brain: "practice",
+      });
+    }
+  }
+  return { eligible, persistent, gentle, excluded, forAdults };
+}
+
+/**
+ * Step 3: the choice. The documented order (FD-0064, FD-0098; open questions 483 to 487):
+ *  0. rests, stops and other holds were already taken out: they always win;
+ *  1. open work is not interrupted: it is the invitation, but never forced;
+ *  2. a recorded test today or tomorrow (the study plan's own last days, REHEARSAL_DAYS_BEFORE);
+ *  3. a persistent difficulty, unless the child had a help or teaching sitting today;
+ *  4. the class topic, even from another term (FD-0064: several memory checks never block it);
+ *  5. a memory check the Brain says is due, then a topic whose last round was hard;
+ *  6. the Brain's own order for the rest, first check-ups included;
+ *  7. the next topic after a finished one, and looking back at older work. Looking back goes
+ *     before a second round on the class topic or a second check-up on one day.
+ * What the child was helped with today comes after all of this. Comparable priorities of a later
+ * Brain are never reordered. Undecided orders are recorded, not invented.
+ */
+function choose(
+  input: Candidate[],
+  facts: Facts,
+  help: { persistent: Candidate[]; gentle: Candidate[] },
+) {
   const pending: Pending[] = [];
-  const { ordered: eligible, byPriority, notComparable } = brainOrder(input);
+  const { ordered, byPriority, notComparable } = brainOrder(input);
   if (notComparable) pending.push("brain_priority_not_comparable");
-  const open = eligible.find((c) => c.inProgress);
-  const classOnes = eligible.filter((c) => c.classTopic);
+  const helped = new Set(facts.helpedToday ?? []);
+  const tired = (c: Candidate) => helped.has(c.topicId) && !c.inProgress;
+  const lead = helped.size > 0 ? [] : help.persistent;
+  // Other hard topics wait for another day, behind everything else.
+  const waits = (c: Candidate) =>
+    helped.size > 0 && c.source === "difficulty" && !c.inProgress && !c.classTopic;
+  const isGentle = (c: Candidate) => help.gentle.includes(c) && c.source === "difficulty";
+  const isLookBack = (c: Candidate) => c.source === "look_back";
+
+  // 5 and 6: the Brain's order, with what is due and what was hard before a first check-up.
+  const plain = ordered.filter((c) => !isLookBack(c) && !isGentle(c));
+  const dueFirst = (c: Candidate) =>
+    !byPriority && c.purpose === "retention_check" && c.source.startsWith("brain:");
+  const firstLook = plain.findIndex((c) => c.purpose === "diagnose" && !c.inProgress);
+  const at = firstLook < 0 ? plain.length : firstLook;
+  const usual = [
+    ...plain.slice(0, at),
+    ...plain.slice(at).filter(dueFirst),
+    ...help.gentle.filter(isGentle),
+    ...plain.slice(at).filter((c) => !dueFirst(c)),
+  ];
+  const usable = [
+    ...usual.filter((c) => !tired(c) && !waits(c)),
+    ...usual.filter((c) => !tired(c) && waits(c)),
+    ...usual.filter(tired),
+  ];
+
+  const open = usable.find((c) => c.inProgress);
+  const soon = (facts.testedSoon ?? []).flatMap((id) =>
+    usable.filter(
+      (c) =>
+        c.topicId === id &&
+        !tired(c) &&
+        (c.purpose === "test_preparation" ||
+          help.persistent.includes(c) ||
+          help.gentle.includes(c)),
+    ),
+  );
+  const classOnes = usable.filter((c) => c.classTopic && !tired(c));
   if (new Set(classOnes.map((c) => c.subjectCode)).size > 1)
     pending.push("between_class_topics_order");
-  const tests = eligible.filter((c) => c.purpose === "test_preparation");
+  const tests = usable.filter((c) => c.purpose === "test_preparation");
   // Whenever a recorded test competes with any other learning, the order is not decided.
-  if (tests.length > 0 && eligible.some((c) => c.purpose !== "test_preparation"))
+  if (tests.length > 0 && usable.some((c) => c.purpose !== "test_preparation"))
     pending.push("assessment_vs_other_order");
-  // Retention checks keep their place in the Brain's order; only a class topic goes before them.
-  const primary = open ?? classOnes[0] ?? eligible[0] ?? null;
-  const chosenBy: ChosenBy | null = !primary
+
+  // 7: looking back goes last, but before the same class round or another check-up again today.
+  const lookBack = ordered.filter(isLookBack);
+  const again = (c: Candidate) =>
+    (c.classTopic && ordinaryRound(c) && !!facts.workedToday?.includes(c.topicId)) ||
+    (c.purpose === "diagnose" && !c.inProgress && !!facts.checkedToday);
+  const first = open ?? soon[0] ?? lead[0] ?? classOnes[0] ?? usable[0];
+  const instead = first && first !== soon[0] && first !== lead[0] && (again(first) || tired(first));
+  const primary = (instead ? lookBack[0] : undefined) ?? first ?? lookBack[0] ?? null;
+
+  const chosenBy: Reason | null = !primary
     ? null
     : primary === open
       ? "open_work"
-      : primary === classOnes[0]
-        ? "class_topic"
-        : byPriority
-          ? "brain_priority"
-          : "brain_order";
+      : isLookBack(primary)
+        ? "look_back"
+        : primary === soon[0]
+          ? "test_very_soon"
+          : primary === lead[0]
+            ? "difficulty"
+            : primary === classOnes[0]
+              ? "class_topic"
+              : isGentle(primary)
+                ? "hard_round"
+                : byPriority
+                  ? "brain_priority"
+                  : "brain_order";
   // An approved context rule put before what the Brain itself ranked first: recorded, not silent.
   // Compared only with the Brain's own first choice by comparable priority (never another item).
-  const top = byPriority ? eligible.find((c) => c.source.startsWith("brain:")) : undefined;
+  const top = byPriority ? usable.find((c) => c.source.startsWith("brain:")) : undefined;
   const conflicts: Plan["conflicts"] =
     primary &&
     top &&
@@ -349,8 +542,8 @@ function choose(input: Candidate[]) {
     (chosenBy === "open_work" || chosenBy === "class_topic")
       ? [{ rule: chosenBy, over: top }]
       : [];
-  const rest = eligible.filter((c) => c !== primary);
-  // Class topics first, then the Brain's order: voluntary choices, never a queue to clear.
+  const rest = [...usable, ...lookBack].filter((c) => c !== primary);
+  // Class topics first, then the order above: voluntary choices, never a queue to clear.
   const alternatives = [...rest.filter((c) => c.classTopic), ...rest.filter((c) => !c.classTopic)];
   return { primary, alternatives, pending, chosenBy, conflicts };
 }
@@ -383,7 +576,7 @@ function situationOf(
 }
 
 /** The plan for one surface. `subjectCode` scopes the "subject" surface to the child's choice. */
-export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan {
+export function plan(facts: Facts, surface: Surface, subjectCode?: string): PlanResult {
   if (surface === "subject" && !subjectCode)
     throw new Error('plan(): the "subject" surface needs the chosen subject');
   const inScope = (code: string) => surface !== "subject" || code === subjectCode;
@@ -467,13 +660,41 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
     excluded.push(...safe.excluded);
   }
 
-  const chosen = choose(eligible);
+  // FD-0098: help on what is hard, and older work to look back at.
+  const help = helpFor(facts, inScope, eligible);
+  excluded.push(...help.excluded);
+  forAdults.push(...help.forAdults);
+  const looking = (facts.lookBack ?? [])
+    .filter((x) => inScope(x.subjectCode))
+    .map((x): Candidate => ({
+      kind: "practice",
+      purpose: "explore",
+      subjectCode: x.subjectCode,
+      topicId: x.topicId,
+      classTopic: false,
+      source: "look_back",
+      approved: x.approved,
+    }));
+  // The offers made here pass the same safety filter as everything else.
+  const own = (c: Candidate) => c.source === "difficulty";
+  const safe = filterCandidates([...help.eligible.filter(own), ...looking], facts, held);
+  excluded.push(...safe.excluded);
+  const all = [...help.eligible.filter((c) => !own(c)), ...safe.eligible];
+  const kept = (cs: Candidate[]) => cs.filter((c) => all.includes(c));
+  const chosen = choose(all, facts, {
+    persistent: kept(help.persistent),
+    gentle: kept(help.gentle),
+  });
   pending.push(...chosen.pending);
   const primary = holiday ? null : chosen.primary;
   return {
     version: PLAN_VERSION,
     surface,
-    situation: situationOf(primary, facts, excluded, completed, nothingDue, holiday),
+    // One hard round is not a difficulty: only the offer changes, never what is said.
+    situation:
+      primary && chosen.chosenBy === "hard_round" && !facts.noEvidenceYet
+        ? "brain_next"
+        : situationOf(primary, facts, excluded, completed, nothingDue, holiday),
     primary,
     alternatives: holiday ? eligible : chosen.alternatives,
     excluded,

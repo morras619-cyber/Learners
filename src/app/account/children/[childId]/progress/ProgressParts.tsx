@@ -476,7 +476,9 @@ function WhyFirst({ p }: { p: ParentProgress }) {
  * (OQ327), so there only the line about a chat stands.
  */
 function YouSay({ p, idea = false }: { p: ParentProgress; idea?: boolean }) {
-  if (p.youCan.kind === "chat") return <p className="text-base">{youWords(p.youCan, p)}</p>;
+  const tried = p.youCan.kind === "try_together" && p.youCan.tried;
+  if (p.youCan.kind === "chat" || tried)
+    return <p className="text-base">{youWords(p.youCan, p)}</p>;
   return (
     <>
       <p className="text-base">{progressWords(p.language).you.nothing}</p>

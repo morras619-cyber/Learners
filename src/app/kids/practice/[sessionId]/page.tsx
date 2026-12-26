@@ -34,7 +34,7 @@ import { homeMessagesFor } from "@/i18n/home";
 import { gradeGroup } from "@/lib/grade-group";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
-import { subjectInvitation } from "@/learning/planner/home";
+import { subjectInvitation, topicHelp } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { opensWithLesson } from "@/practice/lesson-first";
@@ -178,7 +178,18 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         },
       )
     : null;
+  // FD-0098: every way of helping was tried here, so it says calmly who can help now.
+  const withGrownUp =
+    done &&
+    activity === "round" &&
+    short &&
+    (
+      await topicHelp(getDb(), deviceId, learner, view.topic.id, {
+        allowDraftContent: getConfig().allowDraftContent,
+      })
+    )?.way === null;
   const finishLines = [
+    ...(withGrownUp ? [j.finishedGrownUp] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
       ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]

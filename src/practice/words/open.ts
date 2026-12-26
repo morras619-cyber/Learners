@@ -15,7 +15,8 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { MarkKey, TapView } from "@/questions/formats";
-import { shuffle, type Rng } from "../numbers";
+import { pick, shuffle, type Rng } from "../numbers";
+import { beginsWithSecondWay, secondWayFirst } from "../second-way";
 import { lessonsFor, wordLesson } from "./choose";
 import type { Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
@@ -112,6 +113,12 @@ export function hasWordLesson(
   return !!ask && lessonsFor(ask).length > 0;
 }
 
+/** The real lessons (never a clue made from the question itself) for a question not asked yet. */
+export function wordLessonsFor(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
+  const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return ask ? lessonsFor(ask).filter((l) => l.kind !== "clue") : [];
+}
+
 /** Is there a lesson for the question on the screen? Records nothing. */
 export async function wordLessonOffered(
   db: Db,
@@ -169,8 +176,14 @@ export async function openWordLesson(
   const rng = opts.rng ?? Math.random;
   for (let tries = 0; tries < 5; tries++) {
     const now = await current(db, learnerId, sessionId);
-    const lesson = now && wordLesson(now.ask, rng);
-    if (!now || !lesson) return null;
+    const found = now && wordLesson(now.ask, rng);
+    if (!now || !found) return null;
+    // A round that helps in another way begins with the second way, where there is one.
+    const two = lessonsFor(now.ask).filter((l) => l.another?.length);
+    const lesson =
+      two.length > 0 && (await beginsWithSecondWay(db, learnerId, sessionId))
+        ? secondWayFirst(pick(rng, two))
+        : found;
     if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
     return {
       language: now.ask.language,

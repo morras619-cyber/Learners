@@ -4,11 +4,13 @@
  * once. Opening the lesson counts as help with that question exactly as "Show me how" always does
  * (session.ts, words/open.ts), so its answer is never the child's own evidence.
  */
+import "./fair-draw";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
 import { toLanguage } from "@/i18n/languages";
 import { HOW_TO_KINDS } from "./how-to";
+import type { Level } from "./levels";
 import { shuffle, type Rng } from "./numbers";
 import {
   createSession,
@@ -21,7 +23,13 @@ import {
 } from "./session";
 import { hasWordLesson } from "./words/open";
 
-type Opts = { allowDraftContent: boolean; heldObjectives?: ReadonlySet<string>; rng?: Rng };
+type Opts = {
+  allowDraftContent: boolean;
+  heldObjectives?: ReadonlySet<string>;
+  rng?: Rng;
+  /** The planner's help round (help-round.ts): only questions that suit its way may come first. */
+  suits?: (q: PracticeQuestion) => boolean;
+};
 
 /** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
 function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rng) {
@@ -56,7 +64,9 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
     ...questions.filter((q) => needs.has(q.objectiveId)),
     ...questions.filter((q) => !needs.has(q.objectiveId)),
   ];
-  const first = inTurn.find((q) => teaches(q, topic.subject.code, learner, rng));
+  const first = inTurn.find(
+    (q) => teaches(q, topic.subject.code, learner, rng) && (opts.suits?.(q) ?? true),
+  );
   return first ? { questions, first } : null;
 }
 
@@ -89,7 +99,7 @@ export async function startWithLesson(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: Opts & { size?: RoundSize; now?: Date },
+  opts: Opts & { size?: RoundSize; now?: Date; fixedLevel?: Level },
 ): Promise<string | null> {
   const found = isId(topicId) ? await questionsAndFirst(db, learner, topicId, opts) : null;
   if (!found) return null;

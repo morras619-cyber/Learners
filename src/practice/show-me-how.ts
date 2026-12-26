@@ -18,6 +18,7 @@ import { orderOwn } from "./how-to/order";
 import type { Level } from "./levels";
 import type { Rng } from "./numbers";
 import { safeMove } from "./safe-move";
+import { beginsWithSecondWay, secondWayFirst } from "./second-way";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
 import { whyFor } from "./why";
@@ -121,7 +122,12 @@ export async function showMeHow(
   // Null can mean "no example of this kind differs from the answer", after the help was written
   // down. Then the child gets the lesson all the same; every other null stays null.
   if (!example && !draft.helped) return null;
-  const { lesson, grade, answer, h } = draft;
+  const { grade, answer, h } = draft;
+  // A round that helps in another way begins with the lesson's second way.
+  const lesson =
+    draft.lesson && (await beginsWithSecondWay(db, learnerId, sessionId))
+      ? secondWayFirst(draft.lesson)
+      : draft.lesson;
   if (!lesson) {
     const same = draft.fresh();
     return { ...same, handsOn: handsOn(same.steps, grade, !!same.another, answer) };

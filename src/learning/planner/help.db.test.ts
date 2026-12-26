@@ -1,0 +1,392 @@
+/**
+ * FD-0098 (#146) on the database, with made-up children: what the home, the subject page, the end
+ * of a round, the topic's page and the phone offer when a topic is hard, what the offered round
+ * really opens, how the ways follow each other day by day, and that rests, the child's free choice
+ * and the parent's switch still win. Also looking back at older work.
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { learnerOptions } from "@/curriculum/browse";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { homeMessagesFor } from "@/i18n/home";
+import { setClassTopic } from "@/lib/class-topics";
+import { resetConfigForTests } from "@/lib/config";
+import { giveAccountConsent } from "@/lib/consent";
+import { createChild, getChild } from "@/lib/learners";
+import { phoneNext } from "@/lib/mobile-tutor";
+import { startMemory } from "@/practice/activities";
+import { opensWithLesson } from "@/practice/lesson-first";
+import { seededRng } from "@/practice/numbers";
+import { hasPracticeQuestions, startPractice } from "@/practice/session";
+import { showMeHow } from "@/practice/show-me-how";
+import { plannerFacts } from "./facts";
+import { homeInvitation, subjectStep, topicHelp } from "./home";
+import { plan } from "./plan";
+import { startLessonRound } from "./start-help";
+
+const db = testDb();
+const DAY = 86_400_000;
+const DAY1 = new Date("2027-03-01T08:00:00Z");
+const day = (n: number, minutes = 0) => new Date(DAY1.getTime() + (n - 1) * DAY + minutes * 60_000);
+const drafts = { allowDraftContent: true };
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+beforeEach(async () => {
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  vi.stubEnv("TEACHING_ENGINE", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", "true");
+  resetConfigForTests();
+  await db.learnerProfile.deleteMany();
+  await db.user.deleteMany();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+let made = 0;
+async function family(gradeNumber = 4, language: "en" | "af" = "en") {
+  const parent = await db.user.create({
+    data: { email: `help-${++made}@example.test`, emailVerified: true },
+  });
+  await giveAccountConsent(db, parent.id);
+  const c = await createChild(db, parent.id, {
+    nickname: "Lindi",
+    gradeNumber,
+    avatarKey: "lion",
+    language,
+    homeLanguage: "en",
+    pin: "1234",
+    consent: true,
+  });
+  const device = await db.familyDevice.create({
+    data: { userId: parent.id, tokenHash: `hash-help-${made}` },
+  });
+  return { parentId: parent.id, deviceId: device.id, child: await getChild(db, parent.id, c.id) };
+}
+type Family = Awaited<ReturnType<typeof family>>;
+
+const topicBy = (code: string) => db.topic.findFirstOrThrow({ where: { code } });
+
+/** Answers a round by hand, the given number right, as submitAnswer stores first answers. */
+async function finish(f: Family, sessionId: string, right: number, at: Date) {
+  const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+  const plan = s.plan as {
+    items: { objectiveId: string; questionId: string }[];
+    exampleBefore?: number[];
+  };
+  for (const [i, item] of plan.items.entries())
+    await db.attempt.create({
+      data: {
+        practiceSessionId: sessionId,
+        learnerProfileId: f.child.id,
+        objectiveId: item.objectiveId,
+        questionId: item.questionId,
+        questionIndex: i,
+        shown: { prompt: `${sessionId}-${i}` },
+        answerGiven: "1",
+        isCorrect: i < right,
+        exampleShown: !!plan.exampleBefore?.includes(i),
+        answeredAt: at,
+      },
+    });
+  await db.practiceSession.update({
+    where: { id: sessionId },
+    data: { completedAt: at, questionCount: plan.items.length, correctCount: right },
+  });
+  for (const objectiveId of new Set(plan.items.map((i) => i.objectiveId)))
+    await db.mastery.upsert({
+      where: { learnerProfileId_objectiveId: { learnerProfileId: f.child.id, objectiveId } },
+      create: {
+        learnerProfileId: f.child.id,
+        objectiveId,
+        level: "getting_started",
+        attemptsCount: 1,
+        sessionsCount: 1,
+        lastPractisedAt: at,
+      },
+      update: { lastPractisedAt: at },
+    });
+}
+/** An ordinary round, chosen by the child. */
+async function round(f: Family, topicId: string, right: number, at: Date, size: 5 | 10 = 5) {
+  const id = await startPractice(db, f.child, topicId, {
+    ...drafts,
+    now: at,
+    size,
+    rng: seededRng(made),
+  });
+  await finish(f, id!, right, at);
+  return id!;
+}
+const home = (f: Family, now: Date) =>
+  homeInvitation(db, f.deviceId, f.child, homeMessagesFor(f.child.language), { ...drafts, now });
+const wayOf = (a: { detail?: unknown } | null) => (a?.detail as { way?: string } | undefined)?.way;
+const planOf = (id: string) =>
+  db.practiceSession
+    .findUniqueOrThrow({ where: { id } })
+    .then((s) => s.plan as Record<string, unknown> & { items: { templateKey?: string }[] });
+
+describe("nothing right in division on two days (the real case)", () => {
+  it("one bad day changes only the topic's next round; two days make help with division lead", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    const facts1 = await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(2) });
+    expect(facts1.difficulties).toMatchObject([{ topicId: division.id, persistent: false }]);
+    expect(plan(facts1, "home").forAdults).toEqual([]);
+
+    await round(f, division.id, 0, day(2));
+    const { activity, board } = await home(f, day(3));
+    expect(activity).toMatchObject({
+      topicId: division.id,
+      source: "difficulty",
+      purpose: "teach",
+    });
+    expect(board).toMatchObject({ title: "Let me show you", action: "Show me" });
+    expect(`${board.title} ${board.mission}`).not.toMatch(/hard|struggl|again|wrong/i);
+  });
+
+  it("every surface offers the same, even when the class topic is another one", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    const addition = await topicBy("G4-T1-03");
+    await setClassTopic(db, f.child.id, addition.id, learnerOptions(f.child, true));
+    const now = new Date();
+    const ago = (n: number) => new Date(now.getTime() - n * DAY);
+    await round(f, division.id, 0, ago(2));
+    await round(f, division.id, 0, ago(1));
+    await round(f, addition.id, 5, ago(1));
+    const at = { ...drafts, now };
+    const m = homeMessagesFor("en");
+    expect((await home(f, now)).activity?.topicId).toBe(division.id);
+    // The subject's page, and the end of a good round on another topic of the subject.
+    for (const opts of [at, { ...at, topicIds: [addition.id] }]) {
+      const s = await subjectStep(db, f.deviceId, f.child, "MATH", m, opts);
+      expect(s?.activity).toMatchObject({ topicId: division.id, source: "difficulty" });
+      expect(s?.board.target).toBe(`/kids/topics/${division.id}`);
+    }
+    // After a test, a topic it showed as not right yet still comes first.
+    const test = await subjectStep(db, f.deviceId, f.child, "MATH", m, {
+      ...at,
+      notYetIds: [addition.id],
+    });
+    expect(test?.activity.topicId).toBe(addition.id);
+    expect(await topicHelp(db, f.deviceId, f.child, division.id, at)).toMatchObject({
+      way: "lesson",
+    });
+    expect(await topicHelp(db, f.deviceId, f.child, addition.id, at)).toBeNull();
+    const phone = await phoneNext(db, { deviceId: f.deviceId, learner: f.child });
+    expect(phone.next).toEqual({
+      kind: "topic",
+      topicId: division.id,
+      subjectCode: "MATH",
+      begin: "lesson",
+    });
+    expect(phone.board?.title).toBe("Let me show you");
+  });
+
+  it("the offered round is short, opens the lesson, and the next day begins with the second way", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    const start = (now: Date) =>
+      startLessonRound(db, f.deviceId, f.child, division.id, { ...drafts, now });
+
+    const one = (await start(day(3)))!;
+    expect(await planOf(one)).toMatchObject({ size: 5, lessonFirst: true, helpWay: "lesson" });
+    expect(await opensWithLesson(db, f.child.id, one)).toBe(true);
+    // Tapped again before it is finished: the same round, not another one.
+    expect(await start(day(3, 10))).toBe(one);
+    expect((await home(f, day(3, 10))).activity).toMatchObject({
+      topicId: division.id,
+      inProgress: true,
+    });
+    const first = await showMeHow(db, f.child.id, one, { drafts: true, rng: seededRng(4) });
+    await finish(f, one, 1, day(3, 20));
+    // Enough for one day: the planner moves on, and the topic's page is as always.
+    expect((await home(f, day(3, 30))).activity?.topicId).not.toBe(division.id);
+    expect(
+      await topicHelp(db, f.deviceId, f.child, division.id, { ...drafts, now: day(3, 30) }),
+    ).toBeNull();
+
+    const next = await home(f, day(4));
+    expect(wayOf(next.activity)).toBe("second_way");
+    expect(next.board.title).toBe("Another way");
+    const two = (await start(day(4)))!;
+    expect(await planOf(two)).toMatchObject({ helpWay: "second_way", secondWay: true });
+    const second = await showMeHow(db, f.child.id, two, { drafts: true, rng: seededRng(4) });
+    expect(second!.steps.length).toBeGreaterThan(0);
+    // Which way stands first is really the other one: the steps are of another shape.
+    const says = (x: typeof first) => x!.steps.map((s) => s.say.replace(/\d+/g, "#")).join("|");
+    expect(says(second)).not.toBe(says(first));
+    await finish(f, two, 1, day(4, 20));
+
+    // Division has its own check-up: now that finds out what is behind it.
+    expect((await home(f, day(5))).activity).toMatchObject({
+      topicId: division.id,
+      kind: "checkup",
+      purpose: "diagnose",
+    });
+  });
+
+  it("a help round that went well keeps its way, and independent success ends the help", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    for (const [n, right] of [
+      [3, 4],
+      [4, 5],
+    ]) {
+      const id = await startLessonRound(db, f.deviceId, f.child, division.id, {
+        ...drafts,
+        now: day(n),
+      });
+      expect(await planOf(id!)).toMatchObject({ helpWay: "lesson" });
+      await finish(f, id!, right, day(n));
+    }
+    const facts = await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(5) });
+    expect(facts.difficulties).toEqual([]);
+  });
+});
+
+/** A topic with a lesson but no check-up of its own. */
+async function plainTopic(f: Family) {
+  const rows = await db.topic.findMany({
+    where: {
+      subject: { code: "MATH" },
+      grade: { number: f.child.gradeNumber },
+      kind: "topic",
+      diagnosticSkills: { none: {} },
+      objectives: { some: { questions: { some: { source: "template" } } } },
+    },
+    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+  });
+  for (const t of rows) if (await hasPracticeQuestions(db, f.child, t.id, true)) return t;
+  throw new Error("no plain topic");
+}
+
+describe("when the ways run out", () => {
+  it("says calmly that a grown-up can help, rests the offer 14 days, then begins again", async () => {
+    const f = await family(7, "af");
+    const topic = await plainTopic(f);
+    await round(f, topic.id, 0, day(1));
+    await round(f, topic.id, 0, day(2));
+    const ways: string[] = [];
+    let n = 3;
+    for (; n < 8; n++) {
+      const h = await topicHelp(db, f.deviceId, f.child, topic.id, { ...drafts, now: day(n) });
+      if (!h?.way) break;
+      ways.push(h.way);
+      const id = await startLessonRound(db, f.deviceId, f.child, topic.id, {
+        ...drafts,
+        now: day(n),
+      });
+      await finish(f, id!, 0, day(n));
+    }
+    expect(ways).toEqual(["lesson", "second_way"]);
+    const at = { ...drafts, now: day(n) };
+    expect(await topicHelp(db, f.deviceId, f.child, topic.id, at)).toEqual({ way: null });
+    const p = plan(await plannerFacts(db, f.parentId, f.child.id, at), "home");
+    expect(p.forAdults).toMatchObject([{ topicId: topic.id, kind: "qualified_support" }]);
+    expect(p.primary?.topicId).not.toBe(topic.id);
+    // The free choice stays: an ordinary round on the topic starts as always.
+    expect(await startPractice(db, f.child, topic.id, at)).not.toBeNull();
+    const later = { ...drafts, now: day(4 + 14) };
+    expect(await topicHelp(db, f.deviceId, f.child, topic.id, later)).toMatchObject({
+      way: "lesson",
+      words: { title: "Kom ek wys jou", action: "Wys my" },
+    });
+  });
+});
+
+describe("whose child, and who decides", () => {
+  it("another family's phone gets no offer and starts no help round", async () => {
+    const f = await family();
+    const other = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const at = { ...drafts, now: day(3) };
+    expect(await topicHelp(db, other.deviceId, f.child, division.id, at)).toBeNull();
+    await expect(plannerFacts(db, other.parentId, f.child.id, at)).rejects.toThrow();
+    const id = await startLessonRound(db, other.deviceId, f.child, division.id, at);
+    expect(id === null || (await planOf(id)).helpWay === undefined).toBe(true);
+    // Nor does one child's hard topic reach another child.
+    const facts = await plannerFacts(db, other.parentId, other.child.id, at);
+    expect(facts.difficulties ?? []).toEqual([]);
+  });
+
+  it("a parent who switched suggestions off: no offer, on no surface", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    await db.learnerProfile.update({
+      where: { id: f.child.id },
+      data: { missionsOn: false },
+    });
+    expect(
+      await topicHelp(db, f.deviceId, f.child, division.id, { ...drafts, now: day(3) }),
+    ).toBeNull();
+  });
+
+  it("asking only reads: nothing is written until the child taps", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    const count = () => db.practiceSession.count({ where: { learnerProfileId: f.child.id } });
+    const before = await count();
+    await home(f, day(3));
+    await topicHelp(db, f.deviceId, f.child, division.id, { ...drafts, now: day(3) });
+    expect(await count()).toBe(before);
+  });
+});
+
+describe("looking back at older work", () => {
+  it("after the class work of today, once a day, in its own words and never as a memory check", async () => {
+    const f = await family();
+    const [add, mult] = [await topicBy("G4-T1-03"), await topicBy("G4-T1-05")];
+    await round(f, add.id, 9, day(1), 10);
+    await round(f, mult.id, 9, day(1), 10);
+    await setClassTopic(db, f.child.id, mult.id, learnerOptions(f.child, true));
+    const facts = await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(9) });
+    expect(facts.lookBack).toMatchObject([{ subjectCode: "MATH" }]);
+    expect(
+      (await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(7) })).lookBack,
+    ).toEqual([]);
+    expect((await home(f, day(9))).activity?.topicId).toBe(mult.id);
+
+    // The class round is done; older objectives of the other topic are still waiting.
+    const only = await db.mastery.findMany({
+      where: { learnerProfileId: f.child.id, objective: { topicId: add.id } },
+    });
+    await round(f, mult.id, 9, day(9), 10);
+    const after = await home(f, day(9, 30));
+    if (only.length >= 3) {
+      expect(after.activity).toMatchObject({ source: "look_back", purpose: "explore" });
+      expect(after.board).toMatchObject({ title: "Look back", target: "/kids/subjects/MATH" });
+      const id = await startMemory(
+        db,
+        f.child,
+        { subjectCode: "MATH" },
+        { ...drafts, now: day(9, 31) },
+      );
+      await finish(f, id!, 4, day(9, 40));
+      const s = await db.practiceSession.findUniqueOrThrow({ where: { id: id! } });
+      // An ordinary memory challenge: never a check the Brain counts as remembering.
+      expect(s).toMatchObject({ kind: "practice", activity: "memory", skillId: null });
+    }
+    expect(
+      (await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(9, 50) })).lookBack,
+    ).toEqual([]);
+  });
+});

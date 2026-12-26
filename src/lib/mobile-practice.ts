@@ -26,7 +26,9 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
-import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
+import { opensWithLesson } from "@/practice/lesson-first";
+import { topicHelp } from "@/learning/planner/home";
+import { startLessonRound } from "@/learning/planner/start-help";
 import { mendRound } from "@/practice/mend-round";
 import {
   answeredResult,
@@ -232,8 +234,10 @@ export function mobileStart(kind: Kind) {
       } else if (lesson) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () =>
-          (await startWithLesson(db, learner, topicId, { ...rested, size })) ??
-          (await startPractice(db, learner, topicId, { ...opts, size }));
+          (await startLessonRound(db, auth.session.deviceId, learner, topicId, {
+            ...opts,
+            size,
+          })) ?? (await startPractice(db, learner, topicId, { ...opts, size }));
       } else begin = () => startPractice(db, learner, topicId, { ...opts, size });
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
@@ -486,12 +490,19 @@ async function roundEnd(
     topicIds: worked.map((t) => t.id),
   });
   const short = underHalf(view.correctCount, view.total);
+  // As on the website: every way of helping was tried here, so a grown-up can help now.
+  const withGrownUp =
+    view.activity === "round" &&
+    short &&
+    (await topicHelp(db, session.deviceId, learner, view.topic.id, { allowDraftContent }))?.way ===
+      null;
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
       short
         ? journeyMessagesFor(learner.language).answered(view.total)
         : m.kids.youGot(view.correctCount, view.total),
+      ...(withGrownUp ? [journeyMessagesFor(learner.language).finishedGrownUp] : []),
       ...(worked.length > 0
         ? [`${w.workedOn} ${worked.map((t) => childTopicName(learner)(t.title)).join("; ")}`]
         : []),
