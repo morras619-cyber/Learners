@@ -431,7 +431,9 @@ export function howToTable(s: Setting): HowTo | null {
   };
   const byRule: DoStep[] = [
     start,
-    ...(far ? [{ ...arcs(w.soTimes(f(a))), ...howBig }, top] : [top, arcs(w.soTimes(f(a)))]),
+    ...(far
+      ? [{ ...arcs(w.soTimes(f(a))), ...howBig }, top]
+      : [top, { ...arcs(w.soTimes(f(a))), ...whichRule }]),
     {
       ...point(
         say(
@@ -440,7 +442,6 @@ export function howToTable(s: Setting): HowTo | null {
         ),
         { on: "cols", cols: [0], text: work(1) },
       ),
-      ...(far ? {} : whichRule),
     },
     point(say(w.testLast(work(check)), rows(null)), {
       on: "cols",

@@ -98,6 +98,7 @@ export const howTo8En = {
     tapGroup: "Tap to fill the plate.",
     askTurned: "Is that just as many counters as before?",
     turnedTip: "One plate, but all the counters are on it. Count the counters, not the plates.",
+    turnedMany: "Many plates, but only 1 counter on each. Count the counters, not the plates.",
     groupDone: "The plate is full, and there is only that 1 plate.",
     askAll: "How many counters are there altogether?",
     addedOne: "That is + 1: one counter more. Here we multiply.",
@@ -127,8 +128,8 @@ export const howTo8En = {
     tapWalk: "Tap to walk the other way round.",
     walkSame: (b: S, a: S, n: S) =>
       `First ${b} steps, then ${a}. You stop at ${n} again: the same steps, in another order.`,
-    askAdding: (x: S) => `How do we write ${x} as adding?`,
-    otherAdding: (x: S) => `That is ${x} again. Which number comes back this time?`,
+    askAdding: (k: S, n: S) => `How do we write ${k} groups of ${n} as adding?`,
+    otherAdding: (k: S, n: S) => `That is ${k} groups of ${n}. How big is one group now?`,
     onlyOnce: "That adds the two numbers once. × means equal groups.",
     altSums: (x: S) => `${x}, written as adding.`,
     addStart: (x: S, sum: S) => `Another way: write ${x} as adding. ${sum}.`,

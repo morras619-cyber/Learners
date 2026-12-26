@@ -1,5 +1,6 @@
 "use server";
 
+import "@/practice/fair-draw";
 /**
  * The teaching journey's actions (I3). Every one checks the signed-in child (requireChild) and
  * the TEACHING_ENGINE switch, which cannot be on in production; the sitting functions check

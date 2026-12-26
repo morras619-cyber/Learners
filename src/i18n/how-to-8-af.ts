@@ -39,25 +39,26 @@ export const howTo8Af: HowTo8Messages = {
     altPrimes: (a, b) => `Die priemfaktore van ${a} en van ${b}, op kaartjies.`,
     apart: (x, y) => `Breek albei getalle op in priemgetalle. ${x}. ${y}.`,
     tapMatch: "Tik om dieselfde priemgetalle onder mekaar te sit.",
-    matched: (shared) => `Hulle deel ${shared}. Die ander kaartjies hoort net by een getal.`,
+    matched: (shared) => `Albei het ${shared}. Die ander kaartjies hoort net by een getal.`,
     askAlso: "Watter een is ook 'n gemene veelvoud, maar nie die kleinste nie?",
     lowestItself: (n) => `${n} is self die kleinste een.`,
     askLcm: "Watter kaartjies vermenigvuldig ons vir die KGV?",
     sharedTwice:
-      "Wat hulle deel, is net een keer nodig. Met albei is die veelvoud nie die kleinste nie.",
-    onlyShared: "Dit is net wat hulle deel. Die groter getal pas nie daarin nie.",
+      "Wat albei het, is net een keer nodig. Twee keer gee nie die kleinste veelvoud nie.",
+    onlyShared: "Dit is net wat albei het. Die groter getal pas nie daarin nie.",
     yoursLong:
-      "Nou joune. Om in blokke te tel, vat lank met jou getalle. Watter priemgetalle deel hulle?",
+      "Nou joune. Om in blokke te tel, vat lank met jou getalle. Watter priemgetalle het albei?",
     askHcf: "Watter kaartjies vermenigvuldig ons vir die GGD?",
     tooMany: "'n Faktor van albei mag net die kaartjies gebruik wat albei getalle het.",
-    shareMore: "Dit is 'n gemene deler, maar hulle deel meer kaartjies as dit.",
+    shareMore: "Dit is 'n gemene deler, maar albei het nog meer dieselfde kaartjies.",
     lcmIs: (all) =>
       `Elke kolom een keer: ${all}. Albei getalle pas daarin, en geen kaartjie is te veel nie.`,
-    hcfIs: (all) => `Net die gedeelde kolomme: ${all}. Dit is in albei getalle, en niks meer nie.`,
+    hcfIs: (all) =>
+      `Net die kolomme wat albei het: ${all}. Dit is in albei getalle, en niks meer nie.`,
     yoursPrimesLcm:
       "Nou joune. Breek albei op in priemgetalle. Dieselfde onder mekaar. Elke kolom een keer.",
     yoursPrimesHcf:
-      "Nou joune. Breek albei op in priemgetalle. Dieselfde onder mekaar. Net dié wat hulle deel.",
+      "Nou joune. Breek albei op in priemgetalle. Dieselfde onder mekaar. Net dié wat albei het.",
   },
 
   laws: {
@@ -90,6 +91,7 @@ export const howTo8Af: HowTo8Messages = {
     tapGroup: "Tik om die bord vol te maak.",
     askTurned: "Is dit net soveel tellers as tevore?",
     turnedTip: "Een bord, maar al die tellers is daarop. Tel die tellers, nie die borde nie.",
+    turnedMany: "Baie borde, maar net 1 teller op elkeen. Tel die tellers, nie die borde nie.",
     groupDone: "Die bord is vol, en daar is net daardie 1 bord.",
     askAll: "Hoeveel tellers is daar altesaam?",
     addedOne: "Dit is + 1: een teller meer. Hier vermenigvuldig ons.",
@@ -113,12 +115,12 @@ export const howTo8Af: HowTo8Messages = {
     askEnd: "Sal jy by dieselfde getal stop as jy hulle andersom stap?",
     yes: "Ja",
     no: "Nee",
-    sameSteps: "Tel die treë: dit is dieselfdes. Geen een kom by nie en geen een raak weg nie.",
+    sameSteps: "Tel die treë: dit is dieselfde treë. Niks kom by nie en niks raak weg nie.",
     tapWalk: "Tik om dit andersom te stap.",
     walkSame: (b, a, n) =>
       `Eers ${b} treë, dan ${a}. Jy stop weer by ${n}: dieselfde treë, in 'n ander volgorde.`,
-    askAdding: (x) => `Hoe skryf ons ${x} as optel?`,
-    otherAdding: (x) => `Dit is weer ${x}. Watter getal word hierdie keer herhaal?`,
+    askAdding: (k, n) => `Hoe skryf ons ${k} groepe van ${n} as optel?`,
+    otherAdding: (k, n) => `Dit is ${k} groepe van ${n}. Hoe groot is een groep nou?`,
     onlyOnce: "Dit tel die twee getalle net een keer by. × beteken gelyke groepe.",
     altSums: (x) => `${x}, geskryf as optel.`,
     addStart: (x, sum) => `'n Ander manier: skryf ${x} as optel. ${sum}.`,
@@ -137,7 +139,7 @@ export const howTo8Af: HowTo8Messages = {
       `Nou is die ring een lang ry: ${b} × ${c}. Daar is ${a} rye. Die kolle het nie verander nie.`,
     signChanged: "Een van die tekens het verander. Net die hakies mag skuif.",
     oneGone: (n) => `Waar is die ${n}? Al drie getalle moet bly.`,
-    ringIs: (x, y) => `${x} en ${y} het dieselfde antwoord. Kies die maklikste een.`,
+    ringIs: (x, y) => `${x} en ${y} het dieselfde antwoord. Kies die makliker een.`,
     yoursRing:
       "Nou joune. Soek dieselfde drie getalle en dieselfde tekens. Net die hakies mag skuif.",
     altWork: "Twee somme, stap vir stap uitgewerk.",

@@ -209,7 +209,7 @@ function timesOne(s: Setting, first: boolean, own: number): Made {
   ];
   const turned = `${w.turnFirst} `;
   // Not "how many?" again: is turning round allowed, and why?
-  const still = askEither(w.askTurned, [w.yes, w.no], 0, w.turnedTip);
+  const still = askEither(w.askTurned, [w.yes, w.no], 0, first ? w.turnedMany : w.turnedTip);
   return {
     given,
     answer: N,
@@ -395,8 +395,8 @@ function turnRound(s: Setting, op: "+" | "×"): Made | null {
           })
         : at(w.addSame(right, `${adding(a, b)} = ${f(total)}`), 1, {
             before: upToLit(second, 0),
-            ...ask(s.rng, w.askAdding(right), adding(a, b), [
-              [adding(b, a), w.otherAdding(given)],
+            ...ask(s.rng, w.askAdding(B, A), adding(a, b), [
+              [adding(b, a), w.otherAdding(A, B)],
               [`${A} + ${B}`, w.onlyOnce],
             ]),
           }),

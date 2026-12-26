@@ -1,5 +1,6 @@
 "use server";
 
+import "@/practice/fair-draw";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { ChildNotFoundError } from "@/lib/learners";
