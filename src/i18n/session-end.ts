@@ -15,6 +15,10 @@ const en = {
   carryOn: "Carry on",
   /** Where no score is shown, "more" has nothing to add to. */
   withHelp: (n: number) => `You worked out ${n} with help.`,
+  /** One kind of question (i18n/kind-names.ts): what went well alone, and what a lesson may help. */
+  managed: (kind: string) => `You did this by yourself: ${kind}.`,
+  mayHelp: "This may help next:",
+  lookAgain: (kind: string) => `Look again: ${kind}`,
 };
 export type SessionEndMessages = typeof en;
 const af: SessionEndMessages = {
@@ -25,6 +29,9 @@ const af: SessionEndMessages = {
   choose: "Gaan aan of stop? Jy kies.",
   carryOn: "Gaan aan",
   withHelp: (n) => `Jy het ${n} met hulp uitgewerk.`,
+  managed: (kind) => `Dit het jy self gedoen: ${kind}.`,
+  mayHelp: "Dit kan dalk volgende help:",
+  lookAgain: (kind) => `Kyk weer: ${kind}`,
 };
 export const sessionEndMessagesFor = (language: string): SessionEndMessages =>
   language.startsWith("af") ? af : en;

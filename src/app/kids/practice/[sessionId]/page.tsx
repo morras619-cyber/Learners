@@ -14,7 +14,12 @@ import { firstMoveFor, hasDraftLesson, ownQuestionSteps } from "@/practice/show-
 import { wordLessonOffered } from "@/practice/words/open";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
-import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
+import {
+  startLookAgainAction,
+  startPracticeAction,
+  startPuzzlesAction,
+  startQuickAction,
+} from "../actions";
 import { restedOpts } from "../rested-opts";
 import { practiseAgainAfterGameAction } from "../../world/pizza/actions";
 import { QuestionCard } from "./QuestionCard";
@@ -38,6 +43,7 @@ import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { opensWithLesson } from "@/practice/lesson-first";
+import { roundWords } from "@/practice/look-again";
 import { roundEnding } from "@/practice/round-ending";
 import { mendRound } from "@/practice/mend-round";
 import { topicsWorkedOn } from "@/practice/session-end";
@@ -209,7 +215,14 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       },
       { allowDraftContent: getConfig().allowDraftContent },
     )) === "choose";
+  // Personal, in one line each: what the child did alone, and which lesson may help next.
+  const words = done
+    ? await roundWords(getLearnerDb(), learner, view.sessionId, {
+        allowDraftContent: getConfig().allowDraftContent,
+      })
+    : null;
   const finishLines = [
+    ...(words?.managed ? [end.managed(words.managed)] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
       ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
@@ -283,6 +296,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             {next.action}
           </Link>
         </div>
+      )}
+      {words?.again && (
+        <form
+          action={startLookAgainAction.bind(null, view.sessionId)}
+          data-testid="look-again"
+          className={sk.quietLinks}
+        >
+          <p className="text-lg font-semibold text-zinc-700">{end.mayHelp}</p>
+          <button type="submit">{end.lookAgain(words.again)}</button>
+        </form>
       )}
       {done ? (
         // Calm: stopping and at most one other: the planner's step, else this round again, else the

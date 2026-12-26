@@ -27,6 +27,7 @@ import {
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
 import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
+import { roundWords, startLookAgain } from "@/practice/look-again";
 import { mendRound } from "@/practice/mend-round";
 import {
   answeredResult,
@@ -94,6 +95,8 @@ const TopicStart = z
     after: z.uuid().optional(),
     /** "Show me first": the lesson of the first question opens by itself. */
     lesson: z.literal(true).optional(),
+    /** The child's own finished round: "Look again" at its end. */
+    lookAgain: z.uuid().optional(),
   })
   .strict();
 const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
@@ -223,14 +226,18 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size, after, lesson } = input.data;
-      match = { topicId, size, lesson };
+      const { topicId, size, after, lesson, lookAgain } = input.data;
+      match = lookAgain
+        ? { topicId, size: SHORT_SESSION_LENGTH, lesson: true }
+        : { topicId, size, lesson };
       if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
           const r = await practiseAfterCheckup(db, learner, after, opts);
           return r?.topicId === topicId ? r.sessionId : null;
         };
+      } else if (lookAgain) {
+        begin = () => startLookAgain(db, learner, lookAgain, opts);
       } else {
         // #98: the child's own round leaves out a skill they stopped for today.
         rested = { ...opts, heldObjectives: await heldObjectives(db, learner, [topicId]) };
@@ -506,6 +513,7 @@ async function roundEnd(
     (await ownPracticeToday(db, learner, view.topic.id, { allowDraftContent })).practice
       ? { label: m.kids.practiseAgain, topicId: view.topic.id }
       : null;
+  const own = await roundWords(db, learner, view.sessionId, { allowDraftContent });
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
@@ -518,7 +526,16 @@ async function roundEnd(
       ...(view.rightWithHelp > 0
         ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
         : []),
+      ...(own.managed ? [w.managed(own.managed)] : []),
     ],
+    ...(own.again && {
+      lookAgain: {
+        line: w.mayHelp,
+        label: w.lookAgain(own.again),
+        topicId: view.topic.id,
+        sessionId: view.sessionId,
+      },
+    }),
     goodStop: equal ? w.choose : w.goodStop,
     stop: w.stop,
     next: next && { ...next, line: equal ? next.line : `${w.ifMore} ${next.line}` },

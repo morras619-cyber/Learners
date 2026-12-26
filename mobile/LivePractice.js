@@ -462,6 +462,21 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
           <Button label={carryOn.label} onPress={() => onNext(carryOn.step)} />
         </>
       )}
+      {end?.lookAgain?.sessionId && (
+        <>
+          <Text style={s.body}>{end.lookAgain.line}</Text>
+          <Button
+            label={end.lookAgain.label}
+            onPress={() =>
+              onNext({
+                kind: "topic",
+                topicId: end.lookAgain.topicId,
+                lookAgain: end.lookAgain.sessionId,
+              })
+            }
+          />
+        </>
+      )}
     </View>
   );
 }

@@ -17,6 +17,7 @@ import { answerFairly, helpFairly } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { startWithLesson } from "@/practice/lesson-first";
+import { startLookAgain } from "@/practice/look-again";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startQuick } from "@/practice/activities";
 import { startOwnPractice, startOwnPuzzles, waitsToday } from "@/practice/todays-holds";
@@ -43,6 +44,16 @@ export async function startWithLessonAction(topicId: string) {
   );
   if (!id) return startPracticeAction(topic);
   redirect(`/kids/practice/${id}`);
+}
+
+/** The end of a round, "Look again": a short round that opens with the lesson about that kind. */
+export async function startLookAgainAction(sessionId: string) {
+  const { learner } = await requireChild();
+  const { allowDraftContent } = getConfig();
+  const id = await startLookAgain(getLearnerDb(), learner, Id.parse(sessionId), {
+    allowDraftContent,
+  });
+  redirect(id ? `/kids/practice/${id}` : "/kids/home");
 }
 
 // Stage 34 activities. Each start function checks what this child may see and whether the

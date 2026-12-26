@@ -254,6 +254,32 @@ for (const [lang, code] of LANGS) {
     });
 }
 
+test("the end of a round: 'Look again' starts the round the server offered, beside stopping", async () => {
+  const lookAgain = { line: "word:next", label: "word:look", topicId: "t1", sessionId: "p1" };
+  const end = { lines: ["word:alone"], goodStop: "word:stop here", stop: "word:stop", next: null, again: null };
+  const view = {
+    ...{ version: 1, sessionId: "p1", completed: true, help: null, current: null, noHints: false },
+    ...{ activity: "round", index: 9, total: 10, correctCount: 6, xpEarned: 0, passMark: null },
+    topic: { id: "t1", title: "Breuke", subject: { code: "MATH" } },
+  };
+  for (const offered of [true, false]) {
+    const { app, calls } = await openApp(0, {
+      practice: async () => ({ ...view, end: { ...end, ...(offered && { lookAgain }) } }),
+      lookAgain: async () => ({ version: 1, sessionId: "p2", resumed: false }),
+    });
+    await app.tap("My Progress");
+    await app.tap("Breuke");
+    assert.ok(app.text().includes("word:alone"));
+    assert.ok(names(app).includes("word:stop"));
+    assert.equal(names(app).includes("word:look"), offered);
+    if (offered) {
+      await app.tap("word:look");
+      assert.ok(calls.some((c) => c[0] === "lookAgain" && c[1] === "t1" && c[2] === "p1"));
+    }
+    await app.close();
+  }
+});
+
 test("the main actions do something: a practice test, a sum, a round", async () => {
   const { app, calls } = await openApp(0, {
     askHomework: async () => ({ version: 1, ok: true, shown: "24 + 13", answer: "whole" }),

@@ -1,0 +1,198 @@
+/**
+ * The end of a round (founder directive, gap 4): one thing done alone, one kind a lesson may help
+ * with. No count, no list, nothing for another child, and nothing after a stop (#98, #86).
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({ db: undefined as unknown, learner: undefined as unknown }));
+vi.mock("server-only", () => ({}));
+vi.mock("@/db/client", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/db/client")>();
+  return { ...real, getDb: () => state.db };
+});
+vi.mock("@/lib/child-session", () => ({
+  requireChild: async () => ({ learner: state.learner, deviceId: "d" }),
+}));
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  redirect: (to: string) => {
+    throw new Error(`to:${to}`);
+  },
+}));
+
+import { POST as startRoute } from "@/app/api/mobile/v1/practice/route";
+import { GET as viewRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route";
+import { renderWholePage } from "@/app/kids/__fixtures__/render-page";
+import { startLookAgainAction } from "@/app/kids/practice/actions";
+import PracticePage from "@/app/kids/practice/[sessionId]/page";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { kindNameFor } from "@/i18n/kind-names";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
+import { childOnSkill, phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
+import { resetConfigForTests } from "@/lib/config";
+import { opensWithLesson } from "./lesson-first";
+import { roundWords, startLookAgain } from "./look-again";
+import {
+  createSession,
+  questionsForTopics,
+  scriptedAnswer,
+  submitAnswer,
+  submitHelp,
+} from "./session";
+
+const db = testDb();
+state.db = db;
+const opts = { allowDraftContent: true };
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+beforeEach(() => {
+  for (const [k, v] of stopSwitches) vi.stubEnv(k, v);
+  resetConfigForTests();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+type Child = Parameters<typeof roundWords>[1] & Parameters<typeof createSession>[1];
+
+/** A finished round of these kinds, in this order; `right` says how each first answer went. */
+async function finished(learner: Child, topicId: string, plan: [kind: string, right: boolean][]) {
+  const all = await questionsForTopics(db, learner, [topicId], true);
+  const qs = plan.map(([kind]) => all.find((q) => q.templateKey === kind)!);
+  const id = (await createSession(db, learner, topicId, qs, {
+    size: qs.length,
+    activity: "round",
+    inOrder: true,
+    allowDraftContent: true,
+  }))!;
+  for (const [index, [, right]] of plan.entries()) {
+    const answer = await scriptedAnswer(db, id, index, right);
+    const r = await submitAnswer(db, learner.id, { sessionId: id, index, answer });
+    if (r.ok && r.help)
+      await submitHelp(db, learner.id, { sessionId: id, index, step: r.help.step, gaveUp: true });
+  }
+  return id;
+}
+/** A topic with at least two kinds of sums that have a name. */
+async function twoKinds(learner: Child) {
+  const topics = await db.topic.findMany({
+    where: { subject: { code: "MATH" }, grade: { number: learner.gradeNumber } },
+    orderBy: { sortOrder: "asc" },
+  });
+  for (const t of topics) {
+    const all = await questionsForTopics(db, learner, [t.id], true);
+    const kinds = [...new Set(all.map((q) => q.templateKey ?? ""))].filter(
+      (k) => kindNameFor(k, "en") && !k.startsWith("puzzle."),
+    );
+    if (new Set(kinds.map((k) => kindNameFor(k, "en"))).size >= 2)
+      return { topicId: t.id, a: kinds[0], b: kinds.find((k) => k !== kinds[0])! };
+  }
+  throw new Error("No topic with two kinds");
+}
+const pageOf = (id: string) =>
+  renderWholePage(
+    PracticePage({ params: Promise.resolve({ sessionId: id }), searchParams: Promise.resolve({}) }),
+  );
+
+it.each(["en", "af"])(
+  "names the kind that went wrong most and one done alone, on the website and the phone (%s)",
+  async (language) => {
+    const k = await childOnSkill(db, `end-${language}@example.test`);
+    await db.learnerProfile.update({ where: { id: k.learner.id }, data: { language } });
+    const learner = { ...k.learner, language } as Child;
+    state.learner = learner;
+    const { topicId, a, b } = await twoKinds(learner);
+    const id = await finished(learner, topicId, [
+      [a, true],
+      [b, false],
+      [a, true],
+      [b, false],
+    ]);
+    const names = { managed: kindNameFor(a, language), again: kindNameFor(b, language) };
+    expect(await roundWords(db, learner, id, opts)).toEqual(names);
+    const w = sessionEndMessagesFor(language);
+    const html = (await pageOf(id)).replaceAll("&#x27;", "'");
+    expect(html).toContain(w.managed(names.managed!));
+    expect(html).toContain(w.lookAgain(names.again!));
+    expect(html).toContain(w.stop);
+    // The button opens a short round with the lesson about that kind.
+    const to = await startLookAgainAction(id).catch((e: Error) => e.message);
+    const next = /^to:\/kids\/practice\/(.+)$/.exec(String(to))![1];
+    expect(await opensWithLesson(db, learner.id, next)).toBe(true);
+    const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id: next } })).plan;
+    const { items } = plan as unknown as { items: { templateKey: string }[] };
+    expect(items).toHaveLength(5);
+    expect(items[0].templateKey).toBe(b);
+    // The phone: the same words, and its own door to the same kind of round.
+    const phone = await phoneOf(db, k.parentId, learner.id);
+    const at = { params: Promise.resolve({ sessionId: id }) };
+    const { end } = await (await viewRoute(phone(`practice/${id}`), at)).json();
+    expect(end.lines).toContain(w.managed(names.managed!));
+    expect(end.lookAgain).toMatchObject({ line: w.mayHelp, label: w.lookAgain(names.again!) });
+    const start = await startRoute(phone("practice", { topicId, lookAgain: id }));
+    const started = await start.json();
+    expect(start.status).toBeLessThan(300);
+    const first = await viewRoute(phone(`practice/${started.sessionId}`), {
+      params: Promise.resolve({ sessionId: started.sessionId }),
+    });
+    expect(await first.json()).toMatchObject({ startWithTutor: true, total: 5 });
+  },
+  120_000,
+);
+
+it("says nothing extra when all was right, and never tells one child about another", async () => {
+  const k = await childOnSkill(db, "right@example.test");
+  const learner = k.learner as Child;
+  state.learner = learner;
+  const { topicId, a, b } = await twoKinds(learner);
+  const right = await finished(learner, topicId, [
+    [a, true],
+    [a, true],
+  ]);
+  expect(await roundWords(db, learner, right, opts)).toEqual({ managed: null, again: null });
+  expect(await pageOf(right)).not.toContain('data-testid="look-again"');
+  expect(await startLookAgain(db, learner, right, opts)).toBeNull();
+  const mine = await finished(learner, topicId, [[b, false]]);
+  const other = (await childOnSkill(db, "other@example.test")).learner as Child;
+  expect(await roundWords(db, other, mine, opts)).toEqual({ managed: null, again: null });
+  expect(await startLookAgain(db, other, mine, opts)).toBeNull();
+  expect(await startLookAgain(db, learner, "nonsense", opts)).toBeNull();
+});
+
+it("an answer after a lesson or a hint is never 'by yourself'", async () => {
+  const learner = (await childOnSkill(db, "alone@example.test")).learner as Child;
+  const { topicId, a, b } = await twoKinds(learner);
+  const id = await finished(learner, topicId, [
+    [a, true],
+    [b, false],
+  ]);
+  await db.attempt.updateMany({
+    where: { practiceSessionId: id, isCorrect: true },
+    data: { exampleShown: true },
+  });
+  expect((await roundWords(db, learner, id, opts)).managed).toBeNull();
+});
+
+it("after 'stop for today' the skill is not offered again, by this door either", async () => {
+  const k = await childOnSkill(db, "stopped@example.test");
+  const learner = k.learner as Child;
+  const all = await questionsForTopics(db, learner, [k.topicId], true);
+  const q = all.find((x) => k.held.has(x.objectiveId) && kindNameFor(x.templateKey ?? "", "en"))!;
+  const id = (await createSession(db, learner, k.topicId, [q], {
+    size: 1,
+    activity: "round",
+    allowDraftContent: true,
+  }))!;
+  const answer = await scriptedAnswer(db, id, 0, false);
+  await submitAnswer(db, learner.id, { sessionId: id, index: 0, answer });
+  expect((await roundWords(db, learner, id, opts)).again).toBe(kindNameFor(q.templateKey!, "en"));
+  await k.stop();
+  expect((await roundWords(db, learner, id, opts)).again).toBeNull();
+  expect(await startLookAgain(db, learner, id, opts)).toBeNull();
+});
