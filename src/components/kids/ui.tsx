@@ -255,7 +255,7 @@ export function StatusRow({
   right?: ReactNode;
 }) {
   return (
-    <div className="flex w-full items-end gap-2">
+    <div className="flex w-full flex-wrap items-end gap-2">
       <Chip className="text-brand-teal bg-[#dcefe9]">{grade}</Chip>
       <ProgressBar done={done} total={total} text={text} label={label} />
       {right ?? (xp !== undefined && <XpBadge xp={xp} label={`${xp} XP`} />)}

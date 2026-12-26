@@ -1,9 +1,12 @@
 /** LE9.26: answers with big numbers were cut off at the side of a phone (found by e2e/devices.spec.ts). */
 import { readdirSync, readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { LEVELS, questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
 import type { TEMPLATES } from "@/practice/templates";
+import { ChoiceText } from "./ChoiceText";
 import { choiceColumns, pieces } from "./choice-columns";
 
 const nb = "\u00a0";
@@ -16,6 +19,14 @@ describe("the layout of the answers", () => {
     expect(choiceColumns(["1, 2, 3", "3, 2, 1"])).toBe("grid-cols-2");
     expect(choiceColumns(["<", "=", ">"])).toBe("grid-cols-1");
     expect(choiceColumns([`806${nb}768${nb}423, 99`, "1, 2"])).toBe("grid-cols-1");
+  });
+
+  it("may break a long number between its groups of three only, and changes no words", () => {
+    const text = `806${nb}768${nb}423, 99${nb}165`;
+    const html = renderToStaticMarkup(createElement(ChoiceText, { text }));
+    expect(html.replace(/<[^>]+>/g, "")).toBe(text);
+    expect(html.match(/<wbr\/>/g)).toHaveLength(3);
+    expect(html).not.toMatch(/\d<wbr/);
   });
 
   it("leaves room for every piece of every choice, for every maths template of every grade", () => {

@@ -12,6 +12,8 @@ import type { ContentStatus } from "@/generated/prisma/client";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "./numbers";
 import {
+  answeredResult,
+  helpedResult,
   practiceView,
   scriptedAnswer,
   scriptedHelpAnswer,
@@ -266,6 +268,78 @@ describe("a wrong first answer in maths", () => {
   });
 });
 
+describe("a reply that was lost on the way (LE9.26)", () => {
+  /** Everything stored for this child: giving a result back must change none of it. */
+  const stored = async (childId: string, id: string) =>
+    JSON.stringify([
+      await evidence(childId, id),
+      await storedPlan(id),
+      await db.attempt.findMany({ where: { learnerProfileId: childId } }),
+      await db.helpTry.findMany({ where: { learnerProfileId: childId }, orderBy: { step: "asc" } }),
+    ]);
+
+  it("gives back every kind of help result exactly as first said, and records nothing", async () => {
+    const seen = new Set<string>();
+    const ways: { seed: number; gaveUp?: boolean; again?: boolean; twin?: boolean }[] = [
+      { seed: 21, gaveUp: true },
+      { seed: 22, again: true },
+      { seed: 23, again: false, twin: true },
+      { seed: 24, again: false, twin: false },
+    ];
+    for (const w of ways) {
+      const { child, id } = await mathsWrongFirst(w.seed);
+      const other = await makeChild(4, "Ben");
+      const send = async (input: Parameters<typeof helpedResult>[2]) => {
+        const first = await submitHelp(db, child.id, input);
+        if (!first.ok) throw new Error(first.reason);
+        const was = await stored(child.id, id);
+        const back = await helpedResult(db, child.id, input);
+        // A twin's tutor steps are not stored; everything else is the same.
+        const tutor = input.step === "twin" ? null : first.explained.tutor;
+        expect(back).toEqual({ ...first, explained: { ...first.explained, tutor } });
+        expect(await stored(child.id, id)).toBe(was);
+        expect(await helpedResult(db, other.id, input)).toEqual({ ok: false, reason: "not_found" });
+        if (!input.gaveUp)
+          // Another answer than the one on record is never given a result.
+          expect(await helpedResult(db, child.id, { ...input, answer: "987654" })).toEqual({
+            ok: false,
+            reason: "already_answered",
+          });
+        seen.add(first.outcome);
+      };
+      if (w.gaveUp) await send({ sessionId: id, index: 0, step: "again", gaveUp: true });
+      else await send({ sessionId: id, ...(await scriptedHelpAnswer(db, id, w.again!))! });
+      if (w.twin !== undefined)
+        await send({ sessionId: id, ...(await scriptedHelpAnswer(db, id, w.twin))! });
+      // Once the child has answered the next question, nothing old comes back.
+      const next = await scriptedAnswer(db, id, 1, true);
+      await submitAnswer(db, child.id, { sessionId: id, index: 1, answer: next });
+      expect(
+        await helpedResult(db, child.id, { sessionId: id, index: 0, step: "again", gaveUp: true }),
+      ).toEqual({ ok: false, reason: "already_answered" });
+    }
+    expect([...seen].sort()).toEqual(["got_it", "shown", "twin", "twin_right", "twin_wrong"]);
+  });
+
+  it("says nothing about a try that is not on record", async () => {
+    const { child, id, answer } = await mathsWrongFirst(25);
+    const again = (await scriptedHelpAnswer(db, id, true))!;
+    const none = { ok: false, reason: "already_answered" };
+    expect(await helpedResult(db, child.id, { sessionId: id, ...again })).toEqual(none);
+    expect(await helpedResult(db, child.id, { sessionId: id, ...again, gaveUp: true })).toEqual(
+      none,
+    );
+    // The first answer comes back with its help, and still without the right answer.
+    expect(await answeredResult(db, child.id, id, 0, answer)).toMatchObject({
+      ok: true,
+      correct: false,
+      correctAnswer: "",
+      workedStep: "",
+      help: { step: "again" },
+    });
+  });
+});
+
 describe("safety", () => {
   it("only the open step can be answered, once; another child gets nothing", async () => {
     const { child, id } = await mathsWrongFirst(7);
@@ -443,6 +517,20 @@ describe("tap questions (every other subject)", () => {
     }
     throw new Error(`no round found for ${formats}`);
   }
+
+  it("gives a tap question's help results again after a lost reply, the twin's too", async () => {
+    for (const format of ["choose_one", "choose_all", "match"]) {
+      const { child, id } = await tapWrong([format], true, 3);
+      for (;;) {
+        const s = await scriptedHelpAnswer(db, id, false);
+        if (!s) break;
+        const input = { sessionId: id, ...s };
+        const first = await submitHelp(db, child.id, input);
+        if (!first.ok) throw new Error(first.reason);
+        expect(await helpedResult(db, child.id, input), format).toEqual(first);
+      }
+    }
+  });
 
   it("choose one: the wrong choice is greyed out and the hint is shown", async () => {
     const { child, id, r, answer } = await tapWrong(["choose_one"], true, 3);

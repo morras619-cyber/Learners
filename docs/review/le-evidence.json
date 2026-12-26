@@ -1,5 +1,5 @@
 {
-  "asOf": "0602eeb",
+  "asOf": "12f4475",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -33,7 +33,7 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "0b6814e",
+      "commit": "12f4475",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -732,12 +732,6 @@
       "commit": "3709484",
       "date": "2026-12-25",
       "green": "same",
-      "integration": "new"
-    },
-    "src/lib/mobile-family-languages.db.test.ts": {
-      "commit": "e41de0d",
-      "date": "2026-12-26",
-      "green": "new",
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
