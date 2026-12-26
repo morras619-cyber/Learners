@@ -37,6 +37,15 @@ import {
   ResetPasswordSchema,
 } from "./auth-schemas";
 import { hitRateLimit, LIMITS, maybePruneRateLimits } from "./rate-limit";
+import {
+  clearSignInTries,
+  giveBackSignInTry,
+  KNOWN_BROWSER_COOKIE,
+  KNOWN_BROWSER_DAYS,
+  knownBrowser,
+  signInKey,
+  takeSignInTry,
+} from "./sign-in-limit";
 
 export { PASSWORD_MAX, PASSWORD_MIN };
 
@@ -84,6 +93,8 @@ const auditPasswordCheck = (db: Db, path: string, userId: string, reason: string
   });
 
 export function createAuth(db: Db, cfg: AppConfig) {
+  /** The try of each log-in now being checked, to give it back if the password was right. */
+  const signInTries = new WeakMap<object, { key: string; at: Date }>();
   const options = {
     appName: "Wraggies",
     baseURL: cfg.appUrl,
@@ -150,6 +161,7 @@ export function createAuth(db: Db, cfg: AppConfig) {
         await sendMail({ to: user.email, ...passwordResetEmail(url, RESET_LINK_MINUTES) });
       },
       onPasswordReset: async ({ user }) => {
+        await clearSignInTries(db, cfg.authSecret, user.email);
         await audit(db, {
           action: "auth.password_reset_completed",
           actorType: "parent",
@@ -244,6 +256,23 @@ export function createAuth(db: Db, cfg: AppConfig) {
         ) {
           await maybePruneRateLimits(db);
         }
+        if (ctx.path === "/sign-in/email" && typeof ctx.body?.email === "string") {
+          const cookie = await ctx.getSignedCookie(KNOWN_BROWSER_COOKIE, cfg.authSecret);
+          const key = signInKey(cfg.authSecret, ctx.body.email, cookie || null);
+          const at = new Date();
+          if (!(await takeSignInTry(db, key, at))) {
+            await audit(db, {
+              action: "auth.login_failed",
+              actorType: "anonymous",
+              metadata: { reason: "TOO_MANY_TRIES" },
+            });
+            throw new APIError("TOO_MANY_REQUESTS", {
+              message: "Too many tries. Please wait 15 minutes.",
+              code: "TOO_MANY_TRIES",
+            });
+          }
+          signInTries.set(ctx.context, { key, at });
+        }
         if (ctx.path === "/request-password-reset") {
           if (!RequestPasswordResetSchema.safeParse(ctx.body).success) {
             throw new APIError("BAD_REQUEST", {
@@ -328,6 +357,26 @@ export function createAuth(db: Db, cfg: AppConfig) {
         }
         if (ctx.path === "/sign-in/email") {
           const returned = ctx.context.returned;
+          const code = returned instanceof APIError ? returned.body?.code : null;
+          const tried = signInTries.get(ctx.context);
+          // The library looks at the password before it asks for a confirmed email.
+          if (tried && (code === null || code === "EMAIL_NOT_VERIFIED")) {
+            await giveBackSignInTry(db, tried.key, tried.at);
+          }
+          if (!(returned instanceof APIError) && typeof ctx.body?.email === "string") {
+            await ctx.setSignedCookie(
+              KNOWN_BROWSER_COOKIE,
+              knownBrowser(cfg.authSecret, ctx.body.email),
+              cfg.authSecret,
+              {
+                httpOnly: true,
+                sameSite: "lax",
+                secure: cfg.appUrl.startsWith("https://"),
+                path: "/",
+                maxAge: KNOWN_BROWSER_DAYS * 24 * 60 * 60,
+              },
+            );
+          }
           if (returned instanceof APIError) {
             await audit(db, {
               action: "auth.login_failed",
