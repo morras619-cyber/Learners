@@ -355,7 +355,7 @@ export const howTo5En = {
     cubeRootMeans: (n: S) => `The same number, three times in a times sum, must be ${n}.`,
     triedCubes: (n: S, all: S) => `We stop at ${n}, because that makes exactly ${all}.`,
     yoursCubeRoot:
-      "Try 2, then 3, then 4 ... Use each one three times. When do you get your number?",
+      "Begin with a small number and use it three times. Too little? Try the next number.",
     test: (n: S, all: S) => `Another way: test a number by dividing. Let us test ${n} on ${all}.`,
     threeTimes: (n: S) => `We could divide by ${n} exactly three times, and we end at 1.`,
     yoursTest: "Guess a number. Divide yours by it three times. Do you end at 1? Then it is right.",

@@ -30,10 +30,12 @@ export const howTo4Af: HowTo4Messages = {
     sameKind:
       "Dan staan tiendes onder tiendes. Ons tel net dieselfde soort bymekaar of trek dit af.",
     fillNought: (from, to) => `${from} is dieselfde as ${to}, so skryf 'n 0 by.`,
+    fillNoughts: (from, to) => `${from} is dieselfde as ${to}, so skryf die nulle by.`,
     tapColumns: "Tik op elke kolom, van regs af.",
     carry: "Tien van een soort maak 1 van die volgende soort. Daardie 1 gaan na links.",
-    noChange: "Tiendes by tiendes, eenhede by eenhede. Begin regs.",
+    noChange: "Hier kan jy elke kolom op sy eie doen. Begin regs.",
     borrow: "Nie genoeg nie? Breek 1 van links oop. Hier is dit 10 werd.",
+    close: (answer, near) => `${answer} is naby ${near}`,
     fits: (answer, near) => `${answer} is naby ${near}. Die komma is dus op die regte plek.`,
     yoursColumns:
       "Werk dit eers met maklike getalle uit. Skryf dan komma onder komma en begin regs.",
@@ -118,6 +120,8 @@ export const howTo4Af: HowTo4Messages = {
     shareLine: (have, kind, k, each, left) =>
       `${have} ${kind} ÷ ${k} = ${each}${left ? `, ${left} oor` : ""}`,
     shareOn: "Wat oorbly, word verruil: 1 van 'n soort is 10 van die volgende soort. Deel weer.",
+    shareMore: (from, to) =>
+      `${from} is dieselfde as ${to}. Verruil dus wat oorbly en deel verder: 1 is 10 van die volgende soort.`,
     commaAfter: (answer, near) => `Die komma kom ná die heles: ${answer}. Dit is naby ${near}.`,
     yoursShare: "Deel eers die heles en skryf die komma. Verruil wat oorbly, en deel verder.",
     shareWhole: (kind) => `Deel die ${kind} soos heelgetalle. Die antwoord is ook in ${kind}.`,

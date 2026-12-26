@@ -21,6 +21,8 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
   const shortest = Math.min(...tails.map((t) => t.length));
   const ownWhole = Number((own.choices![0].split(",")[0] || "0").replace(/\D/g, ""));
   // 0,5 and 0,45: the shorter one is bigger. That is where children go wrong most.
+  // But not always, or "shorter is bigger" is what a child learns: about as often the longer one.
+  const shortWins = rng() < 0.5;
   const found = search(() => {
     const tail = (n: number) =>
       upTo(1, n)
@@ -38,8 +40,7 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
     // 2,4 and 2,43: the longer one is bigger, because the other stops before the place that counts.
     if (at >= Math.min(la, lb)) return mine >= shortest ? { a, b, at, bigA } : null;
     if (mine >= shortest) return null;
-    // The longer one looks bigger, but is not.
-    return la !== lb && la > lb === bigA ? null : { a, b, at, bigA };
+    return la !== lb && (la < lb === bigA) !== shortWins ? null : { a, b, at, bigA };
   });
   if (!found) return null;
   const { a, b, at, bigA } = found;

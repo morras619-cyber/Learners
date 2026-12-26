@@ -36,7 +36,9 @@ import {
   type MoreHint,
 } from "./help-more";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { roundWordsFor } from "@/i18n/homework-round";
 import { isMore, showDecimal, showMore, writeMore } from "./kinds";
+import { apart, roundShare, roundTimes } from "./round-numbers";
 import { BELOW_ZERO_FROM, readHomework, samePlaces, type Decimal, type Sum } from "./read";
 
 const dec = (d: Decimal) => (d.places === 0 ? f(d.units) : shortOrFull(d));
@@ -165,6 +167,18 @@ export function carries(a: number, b: number): boolean {
 /** Does any column of the subtraction need regrouping? */
 export const borrows = (a: number, b: number) => carries(a - b, b);
 
+/** 10, 100, 1 000: times and divided by these the digits move, which is its own way of working. */
+const isPower = (n: number) => /^10+$/.test(String(n));
+/** A number for the example like the child's: × 100 stays × 100, and × 20 becomes × 30. */
+function likeOwn(rng: Rng, own: number): number {
+  if (isPower(own)) return own;
+  if (round(own)) return randomInt(rng, 2, 9) * 10 ** (digits(own) - 1);
+  return withDigits(rng, digits(own));
+}
+/** Round when the child's is round, and only then. */
+const round = (n: number) => apart(n).zeros > 0;
+const asRound = (n: number, own: number) => round(n) === round(own);
+
 /** Try until the numbers fit; the last tries accept any numbers of the right size. */
 function findPair(
   make: () => [number, number],
@@ -250,9 +264,14 @@ function drawExample(sum: Sum, family: Family, grade: number, rng: Rng, m: Messa
   const limit = YOUNG_LIMIT[grade] ?? Number.MAX_SAFE_INTEGER;
   /** Grades 2 and 3: a table, and a number up to 10, or past 10 (12 × 4, 48 ÷ 4) when the child's is. */
   const tableFor = (tables: number[], own: number) =>
-    pick(rng, own > 10 ? tables.filter((t) => 11 * t <= 100) : tables);
+    pick(rng, own > 10 ? tables.filter((t) => (round(own) ? 20 : 11) * t <= 100) : tables);
   const youngFactor = (table: number, own: number) =>
-    own > 10 ? randomInt(rng, 11, Math.floor(100 / table)) : randomInt(rng, 2, 10);
+    own <= 10
+      ? randomInt(rng, 2, 10)
+      : round(own)
+        ? 10 * randomInt(rng, 2, Math.floor(10 / table))
+        : randomInt(rng, 11, Math.floor(100 / table));
+  const rounds = roundWordsFor(languageOf(m));
   /** A question from the app's own templates: never the child's own sum or the same answer. */
   const fromTemplate = (key: TemplateKey, params: unknown, op?: string): Example => {
     const own = ["of", "van"].map((of) => showSum(sum, of).replace(/\s/g, ""));
@@ -306,26 +325,34 @@ function drawExample(sum: Sum, family: Family, grade: number, rng: Rng, m: Messa
         ? findPair(
             () => {
               const own = Math.max(sum.a, sum.b);
-              const t = tableFor(tables, own);
-              const p: [number, number] = [youngFactor(t, own), t];
+              // 7 × 10 stays × 10: that has a way of its own.
+              const ten = tables.includes(10) && own === 10;
+              const t = ten ? 10 : tableFor(tables, own);
+              const p: [number, number] = [ten ? randomInt(rng, 2, 9) : youngFactor(t, own), t];
               return tables.includes(sum.b) ? p : [p[1], p[0]];
             },
-            (a, b) =>
-              a * b !== sum.a * sum.b &&
-              ![a, b].some(isRound) &&
-              support({ kind: "multiply", a, b }, grade).ok,
-            () => true,
+            (a, b) => a * b !== sum.a * sum.b && support({ kind: "multiply", a, b }, grade).ok,
+            (a, b) => asRound(Math.max(a, b), Math.max(sum.a, sum.b)),
           )
         : findPair(
-            () => [withDigits(rng, digits(sum.a)), withDigits(rng, digits(sum.b))],
-            (a, b) => a * b !== sum.a * sum.b && ![a, b].some(isRound),
+            // 100 × 10: one of them must change, so that it is another sum.
+            () => [
+              isPower(sum.a) && isPower(sum.b) ? randomInt(rng, 2, 9) * sum.a : likeOwn(rng, sum.a),
+              likeOwn(rng, sum.b),
+            ],
+            (a, b) =>
+              a * b !== sum.a * sum.b &&
+              asRound(a, sum.a) &&
+              asRound(b, sum.b) &&
+              support({ kind: "multiply", a, b }, grade).ok,
             (a, b) => a > 1 && b > 1,
           );
       // 25 × 4, not 4 × 25: the drawing breaks up the first number ("Break 4 into 4").
-      const [a, b] = pair[0] <= 10 && pair[1] > 10 ? [pair[1], pair[0]] : pair;
+      const turn = pair[0] <= 10 && pair[1] > 10 && !round(pair[1]);
+      const [a, b] = turn ? [pair[1], pair[0]] : pair;
       return {
         prompt: `${f(a)} × ${f(b)} = ?`,
-        steps: explain({ kind: "multiply", a, b }, m).steps,
+        steps: roundTimes(a, b, rounds) ?? explain({ kind: "multiply", a, b }, m).steps,
       };
     }
     case "divide": {
@@ -348,20 +375,22 @@ function drawExample(sum: Sum, family: Family, grade: number, rng: Rng, m: Messa
       const q0 = sum.a / sum.b;
       const [d, q] = findPair(
         () => {
-          const d = tables ? tableFor(tables, q0) : Math.max(2, withDigits(rng, digits(sum.b)));
-          return [d, tables ? youngFactor(d, q0) : withDigits(rng, digits(q0))];
+          const ten = tables?.includes(10) && sum.b === 10;
+          const d = ten ? 10 : tables ? tableFor(tables, q0) : Math.max(2, likeOwn(rng, sum.b));
+          return [d, tables ? youngFactor(d, q0) : likeOwn(rng, isPower(q0) ? 2 * q0 : q0)];
         },
         (d, q) =>
           q !== q0 &&
           q > 1 &&
-          !isRound(q) &&
+          (tables ? asRound(q, q0) || q <= 10 : asRound(q, q0) && asRound(d, sum.b)) &&
           support({ kind: "divide", a: d * q, b: d }, grade).ok &&
-          d * q <= Math.max(limit === Number.MAX_SAFE_INTEGER ? 9999 : limit, 0),
+          d * q <= (limit === Number.MAX_SAFE_INTEGER ? Math.max(9999, 10 * sum.a) : limit),
         (d, q) => digits(d * q) === digits(sum.a),
       );
       return {
         prompt: `${f(d * q)} ÷ ${f(d)} = ?`,
-        steps: explain({ kind: "divide", n: d * q, d, q }, m).steps,
+        steps:
+          roundShare(d * q, d, rounds, m) ?? explain({ kind: "divide", n: d * q, d, q }, m).steps,
       };
     }
     case "fraction-add":
