@@ -59,7 +59,8 @@ export const AF: SubjectWords = {
     staysOff: "Dit bly af",
     close: "Maak dit toe",
     guessedRight: "Jy het reg geraai: dit brand! Die kolletjies wys die pad.",
-    guessedOther: "Kyk, dit brand! Die kolletjies wys nou die pad.",
+    guessedOther: "Jy het af geraai. Kyk: dit brand! Die kolletjies wys die pad.",
+    noGuess: "Kyk: dit brand! Die kolletjies wys die pad.",
     model: "Die kolletjies is net 'n model. Jy kan nie die elektrisiteit in 'n draad sien nie.",
     whatChanged: "Wat het verander, sodat die gloeilamp kan brand?",
     whole: "Die pad loop nou heeltemal rond",
@@ -97,9 +98,9 @@ export const AF: SubjectWords = {
     prompt: "Wat kan die gaping toemaak?",
     put: (it: S) => `Sit ${it} in die gaping. Wat sal die gloeilamp doen? Raai eers.`,
     run: "Sit dit in",
-    result: (it: S, on: boolean, guessed: boolean) =>
-      `${guessed ? "Jy het reg geraai" : "Kyk"}: dit ${on ? "brand" : "bly af"}! ${it} ${on ? "verbind die pad" : "verbind nie die pad nie"}.`,
-    safe: "Toets net met 'n klein sel. Moet nooit iets in 'n muursok steek nie.",
+    result: (it: S, on: boolean, guess: boolean | null) =>
+      `${guess === null ? "Kyk" : guess === on ? "Jy het reg geraai" : `Jy het ${guess ? "aan" : "af"} geraai. Kyk`}: dit ${on ? "brand" : "bly af"}! ${it} ${on ? "verbind die pad" : "verbind nie die pad nie"}.`,
+    safe: "Net met 'n klein sel. Nooit met 'n muurprop nie.",
     same: "Kyk na al vier. Wat is dieselfde van dié wat die gloeilamp laat brand?",
     metal: "Hulle is van metaal",
     hard: "Hulle is hard",
@@ -136,8 +137,8 @@ export const AF: SubjectWords = {
     missingWhy: "Ja. Daardie sel was pap. 'n Nuwe sel gee weer energie.",
     guess: (d: S) => `Haal die gloeilamp uit. Sit 'n ${d} in. Wat sal dit vir ons gee?`,
     swap: "Ruil hulle om",
-    result: (d: S, into: S, guessed: boolean) =>
-      `${guessed ? "Ja" : "Kyk"}: die ${d} gee ${into}. Dieselfde sel en drade, 'n ander toestel.`,
+    result: (d: S, into: S, guess: S | null) =>
+      `${guess === null ? "Kyk" : guess === into ? "Jy het reg geraai" : `Jy het ${guess} geraai. Kyk`}: die ${d} gee ${into}. Net die toestel het verander.`,
     wires: "Die drade het dieselfde gebly. Wat doen hulle?",
     carry: "Hulle bring die energie na die toestel",
     make: "Hulle maak die energie",

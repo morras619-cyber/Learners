@@ -62,7 +62,8 @@ export const EN = {
     staysOff: "It stays off",
     close: "Close the gap",
     guessedRight: "You guessed it: it lights! The dots show the path.",
-    guessedOther: "Look, it lights! The dots show the path now.",
+    guessedOther: "You guessed off. Look: it lights! The dots show the path.",
+    noGuess: "Look: it lights! The dots show the path.",
     model: "The dots are only a model. You cannot see the electricity in a wire.",
     whatChanged: "What changed, so that the bulb can light?",
     whole: "The path now goes all the way round",
@@ -100,9 +101,10 @@ export const EN = {
     prompt: "What can close the gap?",
     put: (it: S) => `Put ${it} in the gap. What will the bulb do? Guess first.`,
     run: "Put it in",
-    result: (it: S, on: boolean, guessed: boolean) =>
-      `${guessed ? "You guessed it" : "Look"}: it ${on ? "lights" : "stays off"}! ${it} ${on ? "joins" : "does not join"} the path.`,
-    safe: "Test only with a small cell. Never put anything in a wall socket.",
+    /** `guess`: what the child guessed, or null when the lesson showed it. */
+    result: (it: S, on: boolean, guess: boolean | null) =>
+      `${guess === null ? "Look" : guess === on ? "You guessed it" : `You guessed ${guess ? "on" : "off"}. Look`}: it ${on ? "lights" : "stays off"}! ${it} ${on ? "joins" : "does not join"} the path.`,
+    safe: "Only with a small cell. Never with a wall plug.",
     same: "Look at all four. What is the same about the ones that light the bulb?",
     metal: "They are metal",
     hard: "They are hard",
@@ -139,8 +141,8 @@ export const EN = {
     missingWhy: "Yes. That cell was flat. A new cell gives energy again.",
     guess: (d: S) => `Take out the bulb. Put in a ${d}. What will it give us?`,
     swap: "Swap them",
-    result: (d: S, into: S, guessed: boolean) =>
-      `${guessed ? "Yes" : "Look"}: the ${d} gives ${into}. Same cell, same wires, another device.`,
+    result: (d: S, into: S, guess: S | null) =>
+      `${guess === null ? "Look" : guess === into ? "You guessed it" : `You guessed ${guess}. Look`}: the ${d} gives ${into}. Only the device changed.`,
     wires: "The wires stayed the same. What do they do?",
     carry: "They take the energy to the device",
     make: "They make the energy",

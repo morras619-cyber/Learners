@@ -75,9 +75,9 @@ export function pathLesson(lang: Lang, o: PathOptions): SubjectLesson {
             { text: t.staysOff, reply: t.guessedOther },
           ],
         },
-        say: t.guessedOther,
+        say: t.noGuess,
         after: good,
-        note: { after: t.model },
+        note: { always: w.gap.safe, after: t.model },
       },
       {
         ask: t.whatChanged,
@@ -179,7 +179,7 @@ export function gapLesson(lang: Lang, x: GapThings): SubjectLesson {
   const put = (item: ItemKey): SubjectStep => {
     const after: CircuitScene = { ...empty, test: item };
     const on = works(after);
-    const say = (guess: boolean) => t.result(cap(the(item)), on, guess === on);
+    const say = (guess: boolean | null) => t.result(cap(the(item)), on, guess);
     return {
       ask: t.put(the(item)),
       scene: { ...empty, ready: item },
@@ -191,9 +191,9 @@ export function gapLesson(lang: Lang, x: GapThings): SubjectLesson {
           { text: w.path.staysOff, reply: say(false) },
         ],
       },
-      say: say(!on),
+      say: say(null),
       after,
-      note: { always: t.safe },
+      ...(item === x.first && { note: { always: t.safe } }),
     };
   };
   const all = [x.first, x.second, ...x.more];
@@ -350,10 +350,11 @@ export function energyLesson(lang: Lang, o: EnergyOptions): SubjectLesson {
           run: t.swap,
           options: into.map((x) => ({
             text: cap(x),
-            reply: t.result(d.name, d.into, x === d.into),
+            reply: t.result(d.name, d.into, x),
           })),
         },
-        say: t.result(d.name, d.into, false),
+        say: t.result(d.name, d.into, null),
+        note: { always: w.gap.safe },
         after: swapped,
       },
       {

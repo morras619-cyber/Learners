@@ -194,6 +194,23 @@ describe("circuits", () => {
           for (const o of s.do.options) expect(o.reply).toMatch(lights(s.after) ? on : off);
     }
   });
+  it("compare every guess with what happened, and say once to use only a small cell", () => {
+    for (const { lang, l } of [...of("path"), ...of("gap"), ...of("energy")]) {
+      const safe = (lang === "en" ? EN : AF).gap.safe;
+      expect(l.steps.filter((s) => s.note?.always === safe).length).toBe(1);
+      for (const s of l.steps) {
+        if (s.do?.kind !== "guess") continue;
+        const right = s.do.options.filter((o) =>
+          /^(You guessed it|Jy het reg geraai): /.test(o.reply),
+        );
+        expect(right.length, s.ask).toBe(1);
+        for (const o of s.do.options)
+          expect(o.reply).toMatch(/^(You guessed .*(it|Look): |Jy het .*geraai(\. Kyk)?: )/);
+        // Shown without a guess: nobody is told what they guessed.
+        expect(s.say).toMatch(/^(Look|Kyk): /);
+      }
+    }
+  });
   it("tap the place where the path stops, or the only one that lights", () => {
     for (const { l } of of("path"))
       for (const s of stepsOf(l)) {
