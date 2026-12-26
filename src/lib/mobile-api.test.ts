@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/lib/config", () => ({ getConfig: vi.fn() }));
 vi.mock("@/db/client", () => ({ getDb: vi.fn() }));
+vi.mock("@/db/learner-db", () => ({ getLearnerDb: vi.fn() }));
 vi.mock("@/lib/family-device", () => ({ findLearnerSession: vi.fn() }));
 import { getConfig } from "@/lib/config";
 import { findLearnerSession } from "@/lib/family-device";

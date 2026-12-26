@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
@@ -36,7 +36,7 @@ async function Lesson({
   // and finishing it moves the sitting on (never the topic's own lesson step).
   const sitting =
     typeof query.journey === "string" && getConfig().teachingEngine
-      ? await sittingView(getDb(), learner.id, query.journey)
+      ? await sittingView(getLearnerDb(), learner.id, query.journey)
       : null;
   if (typeof query.journey === "string") {
     if (!sitting || sitting.lessonSkillId !== skillId) notFound();
@@ -51,17 +51,24 @@ async function Lesson({
   // A-B51-3 (G6; off unless B51_SLICE1): outside a sitting, never an explanation that failed for
   // this child (the other one if it has not; otherwise not available). A sitting's lesson is
   // the engine's own, which already leaves failed explanations out.
-  const way = sitting ? asked : await lessonWay(getDb(), learner.id, skillId, asked);
+  const way = sitting ? asked : await lessonWay(getLearnerDb(), learner.id, skillId, asked);
   if (way === null) notFound();
-  const lesson = await lessonFor(getDb(), learner, skillId, getConfig().allowDraftContent, way);
+  const lesson = await lessonFor(
+    getLearnerDb(),
+    learner,
+    skillId,
+    getConfig().allowDraftContent,
+    way,
+  );
   if (!lesson) notFound();
-  if (!sitting && !(await lessonAllowed(getDb(), learner.id, skillId, lesson.explanation)))
+  if (!sitting && !(await lessonAllowed(getLearnerDb(), learner.id, skillId, lesson.explanation)))
     notFound();
-  // Never the quiet fallback to the first explanation in a sitting ("B helped" needs B).
-  if (sitting && lesson.explanation !== way) notFound();
+  // Never the quiet fallback to the first explanation in a sitting ("B helped" needs B). #114: a
+  // sitting begun before its lesson was held waits, so the child goes back to the topic.
+  if (sitting && lesson.explanation !== way) redirect(`/kids/topics/${sitting.topicId}?resting=1`);
   const { allowDraftContent } = getConfig();
   const topic = await topicForLearner(
-    getDb(),
+    getLearnerDb(),
     lesson.topicId,
     learnerOptions(learner, allowDraftContent),
   );

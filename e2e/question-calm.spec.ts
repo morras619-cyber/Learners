@@ -50,6 +50,7 @@ async function childOf(
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.locator('input[name="homeLanguage"][value="en"]').check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
   await page.goto("/account/calendar");

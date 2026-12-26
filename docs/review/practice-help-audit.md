@@ -360,7 +360,7 @@ not 4 × 10. Long runs of taps are cut short, and the rest follows by itself.
 | 6     | 7 and 7                  | 19             | 12          | 8,0%                | 7,0%             |
 | 7     | 6 and 6                  | 11             | 11          | 0,2%                | 0,2%             |
 
-The limits, 10 screens in Grades 1 to 3 and 12 after that, are a choice, not a finding: open question 483.
+The limits, 10 screens in Grades 1 to 3 and 12 after that, are a choice, not a finding: open question 512.
 Subtracting and multiplying in columns without a draft lesson (Grades 4 to 6) still go up to 17 screens.
 
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says

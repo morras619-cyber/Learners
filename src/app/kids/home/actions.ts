@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { homeMessagesFor } from "@/i18n/home";
 import { homeInvitation } from "@/learning/planner/home";
 import { requireChild } from "@/lib/child-session";
@@ -24,9 +24,9 @@ export async function openInvitationAction(shownTopicId: string) {
   if (!intelligentHome || !shown.success) redirect("/kids/home");
   const topicPage = `/kids/topics/${shown.data}`;
   // The parent's daily-mission setting also governs the invitation (founder decision 5, #38).
-  if (!(await missionsOn(getDb(), learner.id))) redirect("/kids/home");
+  if (!(await missionsOn(getLearnerDb(), learner.id))) redirect("/kids/home");
   const { activity } = await homeInvitation(
-    getDb(),
+    getLearnerDb(),
     deviceId,
     learner,
     homeMessagesFor(learner.language),

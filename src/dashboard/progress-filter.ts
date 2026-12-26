@@ -6,10 +6,11 @@
  */
 import { saDay } from "@/diagnosis/evidence";
 import { mondayOf } from "@/lib/calendar";
+import type { ReportTerm } from "@/lib/school-calendar";
 import type { ParentProgress } from "./parent-progress";
 
-/** Plain calendar periods. School terms wait for the approved school calendar (OQ375). */
-export const PERIODS = ["all", "month", "week"] as const;
+/** "term" is this school term, or in a holiday the last one (#82); only when its dates are known. */
+export const PERIODS = ["all", "term", "month", "week"] as const;
 export type Period = (typeof PERIODS)[number];
 export type ProgressFilter = { subject: string | null; period: Period };
 
@@ -24,10 +25,11 @@ export function subjectsWorked(p: Pick<ParentProgress, "subjects" | "tests">) {
 export function readFilter(
   q: { subject?: unknown; period?: unknown },
   p: Pick<ParentProgress, "subjects" | "tests">,
+  term: ReportTerm | null = null,
 ): ProgressFilter {
   return {
     subject: subjectsWorked(p).find((s) => s.code === q.subject)?.code ?? null,
-    period: PERIODS.find((x) => x === q.period) ?? "all",
+    period: PERIODS.find((x) => x === q.period && (x !== "term" || term)) ?? "all",
   };
 }
 
@@ -35,11 +37,20 @@ export function filterProgress(
   p: ParentProgress,
   { subject, period }: ProgressFilter,
   today: string,
+  term: ReportTerm | null = null,
 ): ParentProgress {
   const from =
-    period === "week" ? mondayOf(today) : period === "month" ? `${today.slice(0, 8)}01` : null;
+    period === "week"
+      ? mondayOf(today)
+      : period === "month"
+        ? `${today.slice(0, 8)}01`
+        : period === "term"
+          ? (term?.start ?? null)
+          : null;
+  // Work done in the holiday is not work of the term before it.
+  const to = period === "term" ? (term?.end ?? null) : null;
   const inSubject = (x: { subject: string }) => subject === null || x.subject === subject;
-  const since = (day: string) => from === null || day >= from;
+  const since = (day: string) => (from === null || day >= from) && (to === null || day <= to);
   const recent = <T extends { at: Date }>(xs: T[]) => xs.filter((x) => since(saDay(x.at)));
   const subjects = p.subjects
     .filter((s) => subject === null || s.code === subject)

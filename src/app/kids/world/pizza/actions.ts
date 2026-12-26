@@ -6,7 +6,7 @@ import { z } from "zod";
 import { openActivity } from "@/app/kids/home/open-activity";
 import { startPracticeAction } from "@/app/kids/practice/actions";
 import { restedOpts } from "@/app/kids/practice/rested-opts";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { pizzaCall } from "@/games/pizza/api";
 import { practiceSuggested } from "@/games/pizza/game";
 import { homeMessagesFor } from "@/i18n/home";
@@ -26,7 +26,7 @@ export async function pizzaAction(raw: unknown) {
   const { learner } = await requireChild();
   const cfg = getConfig();
   if (!cfg.pizzaShop) return { status: 404, body: { error: "not_found" } };
-  return pizzaCall(getDb(), learner, raw, { allowDraftContent: cfg.allowDraftContent });
+  return pizzaCall(getLearnerDb(), learner, raw, { allowDraftContent: cfg.allowDraftContent });
 }
 
 /** Help the child asked for: teaching and practice. */
@@ -47,7 +47,7 @@ export async function practiseAfterGameAction(rawTopicId: string) {
   const { learner, deviceId } = await requireChild();
   const topicId = z.uuid().safeParse(rawTopicId);
   if (!pizzaShop || !topicId.success) redirect("/kids/home");
-  const db = getDb();
+  const db = getLearnerDb();
   const topicPage = `/kids/topics/${topicId.data}`;
   const suggested = await practiceSuggested(db, learner, topicId.data);
   if (!suggested) redirect(topicPage);
@@ -88,6 +88,6 @@ export async function practiseAgainAfterGameAction(rawTopicId: string) {
   const { resting, ...opts } = await restedOpts(learner, topicId.data);
   const id = resting?.has(topicId.data)
     ? null
-    : await startPractice(getDb(), learner, topicId.data, { ...opts, fromGame: true });
+    : await startPractice(getLearnerDb(), learner, topicId.data, { ...opts, fromGame: true });
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${topicId.data}`);
 }

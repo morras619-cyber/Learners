@@ -14,7 +14,7 @@
  */
 import { z } from "zod";
 import { childTopicName } from "./topic-name";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import {
   exampleFor,
   freshFor,
@@ -146,7 +146,7 @@ export async function mobileHomeworkAsk(request: Request) {
   if (!opts) return notAvailable();
   const input = Ask.safeParse(await mobileBody(request));
   if (!input.success) return mobileJson({ error: "invalid_request" }, 400);
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const no = async (why: Refusal) => {
     // What is still open, and the button back to it: only when it can be finished now.

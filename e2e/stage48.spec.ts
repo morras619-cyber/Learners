@@ -65,6 +65,7 @@ test("a Grade 7 child writes Life Orientation answers; the parent checks them", 
   for (const art of ["Visual Arts", "Music"])
     await parent.getByRole("checkbox", { name: art, exact: true }).check();
   await parent.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await parent.locator('input[name="homeLanguage"][value="en"]').check();
   await parent.getByRole("button", { name: "Add child" }).click();
   await expect(parent).toHaveURL(/notice=child_added/);
 
