@@ -6,6 +6,7 @@
 import type { Card, WordStep } from "../words/lesson";
 import { formatNumber } from "../numbers";
 import { breakAt, conducts, works, type CircuitScene } from "./circuit";
+import { endOf, marksOf } from "./history";
 import { cmOf } from "./scale";
 import { at, next } from "./town";
 import type { Lang, Scene, SubjectStep } from "./types";
@@ -74,6 +75,31 @@ export function sceneLines(scene: Scene, lang: Lang): string[] {
               : t.line(cm, counted === undefined ? "0" : String(counted)),
       ];
     }
+    case "time": {
+      const on = [...scene.events].sort((a, b) => a.year - b.year);
+      const say = (list: typeof on) =>
+        list.map((e) => `${scene.names[e.key]} ${e.year}`).join(", ");
+      const off = (scene.cards ?? []).filter((c) => !on.some((e) => e.key === c.key));
+      return [
+        scene.bare ? t.timeBare : t.time(String(scene.from), String(endOf(scene))),
+        scene.bare ? "" : t.timeMarks(marksOf(scene).join(", ")),
+        on.length ? t.onLine(say(on)) : "",
+        off.length ? t.cards(say(off)) : "",
+        scene.loose ? t.noYear(scene.loose) : "",
+      ].filter(Boolean);
+    }
+    case "street":
+      return scene.items.map((x) =>
+        t.street(x.letter, x.has.map((k) => scene.names[k]).join(", ")),
+      );
+    case "drawing":
+      return [t.drawing(String(scene.year))];
+    case "pot":
+      return [t.pot];
+    case "pages":
+      return scene.pages.map((p) => `${p.title}: "${p.text}"`);
+    case "sign":
+      return [t.sign(...scene.names)];
   }
 }
 

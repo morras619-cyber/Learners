@@ -10,6 +10,7 @@ import {
   answeredDx,
   completeLesson,
   helpedDx,
+  lessonFor,
   openLesson,
   recordCheckupReason,
   submitDx,
@@ -21,7 +22,7 @@ import {
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { openTogether } from "@/practice/look-together";
-import { startOpenStep } from "@/diagnosis/held-steps";
+import { onlyRepeats, startOpenStep } from "@/diagnosis/held-steps";
 import type { StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
 import { openCheckupToday, startCheckupToday } from "@/diagnosis/checkup-today";
@@ -85,10 +86,13 @@ export async function finishLessonAction(skillId: string, explanation: number) {
   const { learner } = await requireChild();
   if (!z.uuid().safeParse(skillId).success) notFound();
   const db = getLearnerDb();
-  const ok = await completeLesson(db, learner, skillId, {
-    allowDraftContent: getConfig().allowDraftContent,
-    explanation: explanation === 2 ? 2 : 1,
-  });
+  const { allowDraftContent } = getConfig();
+  const asked = explanation === 2 ? 2 : 1;
+  // #114: the held "another way" was never shown, so nothing was read to the end.
+  const lesson = asked === 2 && (await lessonFor(db, learner, skillId, allowDraftContent, asked));
+  if (lesson && (await onlyRepeats(db, skillId, asked, lesson)))
+    redirect(`/kids/topics/${lesson.topicId}`);
+  const ok = await completeLesson(db, learner, skillId, { allowDraftContent, explanation: asked });
   if (!ok) notFound();
   const skill = await db.diagnosticSkill.findUniqueOrThrow({
     where: { id: skillId },

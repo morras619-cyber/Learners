@@ -202,6 +202,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   // #95: a "Where are we?" check begun before never asks a skill that rests or was stopped today.
   const { allowDraftContent } = getConfig();
   const taken = await openTestToday(db, learner, testId, { allowDraftContent });
+  // The screen number before the question: if a question is taken out in between, the answer comes
+  // with the old number and is refused, never marked against another question.
+  const screen = await testScreen(db, learner.id, testId);
   // Only this child's own tests; anything else is "not found".
   const view = await testView(db, learner.id, testId);
   // Nothing answered and nothing left to ask in it: it was taken away, so back to the calendar.
@@ -266,7 +269,6 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   );
 
   if (!view.completed && view.current) {
-    const screen = await testScreen(db, learner.id, testId);
     const intro =
       view.kind === "check" ? m.test.checkIntro : view.exam ? x.noHints : m.test.noHints;
     // Stage 47: the "Where are we?" check has no clock.
