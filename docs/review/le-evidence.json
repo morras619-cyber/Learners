@@ -1,5 +1,5 @@
 {
-  "asOf": "2603ff6",
+  "asOf": "029534d",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -615,7 +615,7 @@
       "integration": "changed"
     },
     "src/learning/planner/next-topic.db.test.ts": {
-      "commit": "9ccaa23",
+      "commit": "6a93e21",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
