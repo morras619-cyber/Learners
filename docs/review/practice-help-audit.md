@@ -352,6 +352,14 @@ function tables the child says how far one jump is, or makes the jump, before a 
 of 1 m" is now said. The other kinds listed in this audit still have second ways with taps only, or with nothing to
 do: they are next, most used first (story sums, times tables, missing numbers, adding and subtracting).
 
+**Two measures in different units (26 December 2026, Grades 4 to 6).** Which is heavier, 2 kg 50 g or 1 980 g?
+
+- What a child may think now: 2 kg 50 g is 250 g, because the numbers stand side by side.
+- First way: the child opens each kg into 1 000 g, says how many grams that is, and compares digits.
+- Second way: a line with a mark at every kg. The child says where the amount lies, and which unit decides.
+- Independent check after it (a design, not built): "Write a mass in grams that lies between 3 kg 90 g and 3 kg 200 g."
+- Pages, looked up by the writer: CAPS Intermediate Phase Mathematics p. 79 and 169 (pages of the PDF file).
+
 **How long a lesson is.** Counted per way: each step, each tap and each question is one screen, over every kind
 with a draft lesson. A times-table example is now about as big as the child's own sum: 3 × 2 gets 2 × 5 (9 screens),
 not 4 × 10. Long runs of taps are cut short, and the rest follows by itself.

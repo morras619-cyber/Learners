@@ -64,7 +64,51 @@ const out = (t: ReturnType<typeof table>, x: number) => t.first + (x - 1) * t.by
 const oneOf = (yes: RegExp) => (_: string[], a: Asked) => yes.test(a.o);
 const N = String.raw`(\d+(?: \d{3})*)`;
 
+// ---------- The ninth set ----------
+
+const UNIT_PER: Record<string, number> = {
+  "cm mm": 10,
+  "m cm": 100,
+  "km m": 1000,
+  "kg g": 1000,
+  "ℓ mℓ": 1000,
+  "kℓ ℓ": 1000,
+};
+/** "Which is heavier: 3 kg 390 g or 2 960 g?" with both amounts in the small unit. */
+function measures(prompt: string) {
+  const m = /: ([\d ]+) (\S+) ([\d ]+) (\S+) (?:or|of) ([\d ]+) (\S+)\?$/.exec(prompt)!;
+  const per = UNIT_PER[`${m[2]} ${m[4]}`];
+  return { per, big: m[2], small: m[4], whole: n(m[1]), a: n(m[1]) * per + n(m[3]), b: n(m[5]) };
+}
 const JUDGES: Judge[] = [
+  [
+    /^How many \S+ are in \d|^Hoeveel \S+ is daar in \d/,
+    (_, a) => valueOf(a.o) === measures(a.prompt).a,
+  ],
+  [
+    /^Now both are in|^Nou is albei in/,
+    (_, a) => {
+      const x = measures(a.prompt);
+      return valueOf(a.o) === Math.max(x.a, x.b);
+    },
+  ],
+  [
+    /^Where does .* lie on the line|^Waar lê .* op die lyn/,
+    (_, a) => {
+      const x = measures(a.prompt);
+      const [from, to] = numbers(a.o).map((v) => v * x.per);
+      return from < x.b && x.b < to;
+    },
+  ],
+  [
+    /^What decides here|^Waarna moet ons hier kyk/,
+    (_, a) => {
+      // The big unit decides exactly when there are not as many whole ones in both.
+      const x = measures(a.prompt);
+      const differ = Math.floor(x.b / x.per) !== x.whole;
+      return a.o.endsWith(` ${differ ? x.big : x.small}`);
+    },
+  ],
   // The eighth set
   [
     /Where do both rows end together|Waar eindig albei rye/,
@@ -197,6 +241,7 @@ const ALL_JUDGED = [
   "convert-decimal-units",
   "table-rule",
   "perimeter",
+  "compare-measures",
 ];
 /** The question is how to write it, or which part of a sum comes first, so two choices may have the same worth. */
 const ABOUT_THE_FORM =
@@ -249,6 +294,10 @@ const equation = new RegExp(
   "g",
 );
 
+/** "3 is less than 4", both in the same unit. */
+const LESS =
+  /(?<![\d,/−+×÷] ?)(\d+(?: \d{3})*) is (?:less than|minder as) (\d+(?: \d{3})*)(?! ?[\p{L}\d,/+×÷−])/gu;
+
 describe.each(HOW_TO_KINDS)("%s", (kind) => {
   it("one right choice, wrong ones that are wrong, replies that are true", () => {
     const open = new Set<string>();
@@ -280,6 +329,8 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
             const tip = plain(o.tip);
             for (const [, sum, is] of tip.matchAll(equation))
               expect(same(valueOf(sum), valueOf(is)), about).toBe(true);
+            for (const [, x, y] of tip.matchAll(LESS))
+              expect(numbers(x)[0], about).toBeLessThan(numbers(y)[0]);
             const said = saysItIs.exec(tip)?.[1];
             if (said && /[+−×÷]/.test(said) && valueOf(text) !== null)
               // "6/3: that is 5 + 1": the pieces are counted, not the wholes.

@@ -114,7 +114,8 @@ export function Spot({
       disabled={tried}
       onClick={() => spots.onPick(i)}
       className={`min-h-[var(--tap,3rem)] min-w-[var(--tap,3rem)] rounded-2xl ring-2 ring-[#8b80e8] transition active:scale-95 ${
-        clear ? (tried ? "bg-white/70" : "") : "bg-white"
+        // Not bg-white/70: Chromium paints that mix bright blue here.
+        clear ? (tried ? "bg-[rgba(255,255,255,0.7)]" : "") : "bg-white"
       } ${tried ? "opacity-35" : clear ? "" : "shadow-[0_3px_0_#d9d4ec]"}`}
     >
       {children}
