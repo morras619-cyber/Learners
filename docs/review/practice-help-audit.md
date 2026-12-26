@@ -319,6 +319,16 @@ the words meant for an unknown kind. In Grades 1 to 3 a bubble should have ten w
 lessons were shortened as well (a separate change), about 70 of 2 408 bubbles for these grades (3%) are still
 longer. Most are a sum written out; numbers and signs count as words here. A teacher must say if ten words is right.
 
+**After the fifth review (26 December 2026).** Two serious faults in the questions themselves: a name question could
+have one button only (Grade 6, rectangle or parallelogram, level 1), and a square, rhombus, cube or equilateral
+triangle still stood beside a second true name. A false name now takes that place, also in rounds that are still
+open. In the examples: the check for an average fits the average that is asked; loose marbles are counted; the check
+for a highest common factor stops a common factor that is too small; stages above 6 are not drawn; no example has numbers where the
+usual mistake is right as well (2², 4⁴, x² with x = 2, a side of 2 made 2 times as long); a four-sided shape gets
+another four-sided shape as its example (not in the Grade 5 set that has the square only) and ends with
+comparing the sides; angles answer their own two questions. `src/practice/why/checks.test.ts` and
+`src/practice/fair-draw*.test.ts` hold a test for each. For a teacher: open questions 473 to 475.
+
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.
 

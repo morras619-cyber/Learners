@@ -1,8 +1,8 @@
 /**
  * A round keeps its questions from the moment it starts. A round started before fair-draw.ts can
  * still hold a question with two true choices. When the round is opened, the extra true choice of
- * each question that is not answered yet becomes a wrong one, in the same place in the list (for a square in Grades
- * 1 to 3 no false name may be left that the child knows: then it is left out). The
+ * each question that is not answered yet becomes a wrong one, in the same place in the list. The list never
+ * gets shorter: an answer is sent as a place in it, perhaps from a screen that was open already. The
  * question, the right answer, the order and the marking stay the same.
  *
  * Answers already given are never touched: what was marked then stays as it was recorded.
@@ -23,7 +23,7 @@ type Stored = { prompt?: string; choices?: string[]; answer?: string; visual?: V
 export function mendedChoices(key: string | undefined, q: Stored, m: Messages): string[] | null {
   const { choices, answer, prompt = "" } = q;
   if (!choices || answer === undefined) return null;
-  if (NAME_KINDS.some((k) => k === key)) return oneTrueName(key!, q, [], m);
+  if (NAME_KINDS.some((k) => k === key)) return oneTrueName(key!, q, [], m, true);
   if (key !== "decimal-place-value") return null;
   const { digit, number } = digitOfPrompt(prompt);
   const [whole, part = ""] = number.split(",");

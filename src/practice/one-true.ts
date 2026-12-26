@@ -54,7 +54,12 @@ const BASIC = ["square", "rectangle", "triangle", "circle"];
  * every child in that grade knows. A shape with five or six sides only where the question already
  * goes further than the four shapes of Grades 1 to 3.
  */
-function falseNames(key: string, known: readonly string[], { mq }: Messages): string[] {
+function falseNames(
+  key: string,
+  known: readonly string[],
+  { mq }: Messages,
+  asMany: boolean,
+): string[] {
   const shape: Record<string, string> = mq.shapeName;
   const basic = BASIC.map((s) => shape[s]);
   switch (key) {
@@ -62,10 +67,15 @@ function falseNames(key: string, known: readonly string[], { mq }: Messages): st
       return [
         ...known,
         ...basic,
-        ...(known.some((x) => !basic.includes(x)) ? [shape.pentagon, shape.hexagon] : []),
+        ...(asMany || known.some((x) => !basic.includes(x)) ? [shape.pentagon, shape.hexagon] : []),
       ];
     case "name-solid":
-      return [...known, mq.solidName.cylinder, mq.solidName.sphere];
+      return [
+        ...known,
+        mq.solidName.cylinder,
+        mq.solidName.sphere,
+        ...(asMany ? [mq.solidName.cone] : []),
+      ];
     case "circle-part":
       return [...known, ...Object.values(mq.circlePart as Record<string, string>)];
     default:
@@ -83,12 +93,14 @@ export function oneTrueName(
   q: Named,
   known: readonly string[],
   m: Messages,
+  /** A stored question: the answer is sent as a place in the list, so the list keeps its length. */
+  asMany = false,
 ): string[] | null {
   const { choices, answer } = q;
   if (!choices || answer === undefined) return null;
   const also = widerNames(q, m).filter((x) => x !== answer);
   if (!choices.some((c) => also.includes(c))) return null;
-  const spare = [...new Set(falseNames(key, [...known, ...choices], m))].filter(
+  const spare = [...new Set(falseNames(key, [...known, ...choices], m, asMany))].filter(
     (x) => x !== answer && !also.includes(x) && !choices.includes(x),
   );
   return choices.flatMap((c) => (also.includes(c) ? spare.splice(0, 1) : [c]));

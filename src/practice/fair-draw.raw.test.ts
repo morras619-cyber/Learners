@@ -27,12 +27,10 @@ it("mends a stored question without moving the right answer", () => {
   for (const { key, q, m } of out) {
     if (q.type !== "multiple_choice") continue;
     const choices = mendedChoices(key, q, m)!;
+    // Every other choice keeps its place: an answer is sent as a place in the list.
+    expect(choices.length, q.prompt).toBe(q.choices.length);
     expect(new Set(choices).size, q.prompt).toBe(choices.length);
-    // The others keep their place. One fewer only for a square or a cube in the lowest grades.
-    if (choices.length === q.choices.length)
-      expect(choices.indexOf(q.answer)).toBe(q.choices.indexOf(q.answer));
-    else expect([m.mq.shapeName.square, m.mq.solidName.cube]).toContain(q.answer);
-    expect(choices.length).toBeGreaterThanOrEqual(Math.min(3, q.choices.length));
+    choices.forEach((c, i) => q.choices.includes(c) && expect(q.choices[i]).toBe(c));
     expect(trueChoices(key, { ...q, choices }, m)).toEqual([q.answer]);
     expect(mendedChoices(key, { ...q, choices }, m)).toBeNull();
   }
