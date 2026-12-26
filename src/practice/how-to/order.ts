@@ -4,10 +4,9 @@
  * (or bars).
  */
 import { randomInt, shuffle } from "../numbers";
-import { placesOf } from "../place-names";
 import type { Scene, Step } from "../tutor";
-import { biggest, cap, f, line, list, lines, say, search, tok, upTo } from "./kit";
-import type { HowTo, Setting } from "./kit";
+import { biggest, cap, f, line, list, lines, placeNames, say, search, tok, upTo } from "./kit";
+import type { HowTo, Setting, Words } from "./kit";
 
 /** The child's own numbers, in an order that is neither up nor down. */
 function ownNumbers(choices: string[] | undefined): number[] {
@@ -58,13 +57,13 @@ export function pickNumbers(
 }
 
 function byDigits(s: Setting, up: boolean, own: number[]): HowTo | null {
-  const { m, rng } = s;
+  const { rng } = s;
   const o = s.h.order;
   const digits = Math.min(4, String(Math.max(...own)).length);
   const picked = pickNumbers(digits, biggest(s.params, 9999), rng, own);
   if (!picked) return null;
   const { short, low, high, at } = picked;
-  const names = placesOf(m);
+  const names = placeNames(s);
   const chart = (numbers: number[], highlight?: number): Scene => ({
     kind: "chart",
     numbers,
@@ -141,7 +140,8 @@ function byCounting(s: Setting, up: boolean, own: number[]): HowTo | null {
   const max = Math.min(20, biggest(s.params, 10));
   const picked = search(() => {
     const three = shuffle(s.rng, upTo(1, max)).slice(0, 3);
-    return three.length === 3 && !three.every((n) => own.includes(n)) ? three : null;
+    // At most one of the child's own numbers: two together would show which comes first.
+    return three.length === 3 && three.filter((n) => own.includes(n)).length <= 1 ? three : null;
   });
   if (!picked) return null;
   const [a, b, c] = [...picked].sort((x, y) => x - y);
@@ -185,4 +185,67 @@ export function howToOrder(s: Setting): HowTo | null {
   const own = ownNumbers(s.own.choices);
   if (own.length === 0) return null;
   return Math.max(...own) <= 20 ? byCounting(s, up, own) : byDigits(s, up, own);
+}
+
+/**
+ * After the second mistake (the answer is on the screen by then): the same method on the child's
+ * OWN numbers. Neighbours in the right order are compared two at a time: digits first, then the
+ * first place from the left that differs. Up to 20: the counting order.
+ */
+export function orderOwn(sorted: number[], s: Words): Step[] | null {
+  if (sorted.length < 3 || new Set(sorted).size !== sorted.length) return null;
+  const o = s.h.order;
+  const up = sorted[0] < sorted[1];
+  if (!sorted.every((n, i) => i === 0 || n > sorted[i - 1] === up)) return null;
+  const write = say(o.write(up), lines(...sorted.map((n) => [tok(n, "answer")])));
+  if (Math.max(...sorted) <= 20) {
+    const rising = [...sorted].sort((a, b) => a - b);
+    const top = rising[rising.length - 1];
+    const all = upTo(0, top);
+    return [
+      say(o.sayAll, lines(all.map((n) => tok(n, "muted")))),
+      ...rising.map((n, i) =>
+        say(
+          (i === 0 ? o.first : i === rising.length - 1 ? o.last : o.then)(f(n)),
+          lines(
+            all.map((x) =>
+              tok(x, rising.slice(0, i + 1).includes(x) ? "answer" : x <= n ? "plain" : "muted"),
+            ),
+          ),
+        ),
+      ),
+      write,
+    ];
+  }
+  const names = [...placeNames(s), ...s.h.bigPlaces];
+  const longest = String(Math.max(...sorted)).length;
+  if (longest > names.length) return null;
+  /** A table up to six digits; longer numbers do not fit a phone, so in groups of three. */
+  const chart = (numbers: number[], highlight?: number): Scene =>
+    longest <= 6
+      ? { kind: "chart", numbers, highlight }
+      : lines(
+          ...numbers.map((n) => {
+            const groups = f(n).split(/\D/);
+            return groups.map((g, i) => {
+              const lit =
+                highlight !== undefined && groups.length - 1 - i === Math.floor(highlight / 3);
+              return tok(g, lit ? "answer" : "plain");
+            });
+          }),
+        );
+  const pairs = sorted.slice(1).map((after, i) => {
+    const first = sorted[i];
+    const [x, y] = [String(first), String(after)];
+    if (x.length !== y.length)
+      return say(o.pairDigits(f(first), x.length, f(after), y.length, up), chart([first, after]));
+    let at = 0;
+    while (x[at] === y[at]) at++;
+    const place = x.length - 1 - at;
+    return say(
+      o.pairPlace(cap(names[place]), x[at], y[at], f(first), at === 0, up),
+      chart([first, after], place),
+    );
+  });
+  return [say(o.count, chart([sorted[1], ...sorted.slice(2), sorted[0]])), ...pairs, write];
 }

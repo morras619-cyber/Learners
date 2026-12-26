@@ -30,6 +30,7 @@ import { GET as viewRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route
 import { POST as answerRoute } from "@/app/api/mobile/v1/practice/[sessionId]/answer/route";
 import { POST as helpRoute } from "@/app/api/mobile/v1/practice/[sessionId]/help/route";
 import { POST as exampleRoute } from "@/app/api/mobile/v1/practice/[sessionId]/example/route";
+import { howToEn } from "@/i18n/how-to-en";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { childProgress, familyOverview } from "@/dashboard/dashboard";
@@ -284,6 +285,33 @@ describe("phone practice: the website's engine, no answers before answering", ()
       where: { practiceSessionId: id, questionIndex: 0 },
     });
     expect(a).toMatchObject({ exampleShown: true, isCorrect: true });
+  });
+
+  it("the phone gets the steps from before, not the draft lessons that point at pictures", async () => {
+    const { token } = await phoneChild(6);
+    const { topicId } = (
+      await db.question.findFirstOrThrow({
+        where: { templateKey: "order-numbers", objective: { topic: { grade: { number: 6 } } } },
+        select: { objective: { select: { topicId: true } } },
+      })
+    ).objective;
+    let checked = 0;
+    for (let i = 0; i < 60 && checked < 3; i++) {
+      const id = await start(token, topicId);
+      const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      const first = (plan as { items: { templateKey?: string }[] }).items[0];
+      if (first.templateKey === "order-numbers") {
+        checked++;
+        const example = await (await exampleRoute(post(token, {}), params(id))).json();
+        expect(example.steps.length).toBeGreaterThan(0);
+        expect(example).not.toHaveProperty("another");
+        const said = example.steps.map((s: { say: string }) => s.say).join(" ");
+        expect(said).not.toContain(howToEn.order.count);
+        expect(said).not.toContain("Now you try");
+      }
+      await db.practiceSession.delete({ where: { id } });
+    }
+    expect(checked).toBe(3);
   });
 
   it("tap questions (hand-written, Natural Sciences): no answer key sent, marked on the server", async () => {

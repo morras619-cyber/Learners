@@ -16,7 +16,9 @@ import { valueOf } from "../maths/kit";
 import type { Step } from "../tutor";
 import { HOW_TO_KINDS, howToLesson } from "./index";
 import { cap, f, numbersIn, type HowTo } from "./kit";
-import { pickNumbers } from "./order";
+import { shapeOf } from "./add-subtract";
+import { orderOwn, pickNumbers } from "./order";
+import { printedIn } from "./own-answer";
 
 type Row = { grade: number; templateKey: string; params: unknown };
 const ROWS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((grade) =>
@@ -40,10 +42,22 @@ function lessonFor(own: GeneratedQuestion, row: Row, lang: "en" | "af", seed: nu
       says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
     },
     params: row.params,
+    grade: row.grade,
     rng: seededRng(seed),
     m: messagesFor(lang),
     h: howToMessagesFor(lang),
   });
+}
+/** Questions the drafts do not cover on purpose: those keep the steps from before. */
+function noLessonYet(kind: string, own: GeneratedQuestion): boolean {
+  const says = own.facts.kind === "steps" ? own.facts.steps[0].say : "";
+  if (kind === "word-problem" && /^(Equal|Gelyke|Share|Deel)/.test(says)) {
+    const [a, b] = numbersIn(own.prompt);
+    return /^(Equal|Gelyke)/.test(says) ? a > 10 || b > 10 : b > 10 || a / b > 10;
+  }
+  if (kind !== "add-subtract-fractions" || own.prompt.includes("+")) return false;
+  const [a, b] = [...own.prompt.matchAll(/(\d+)\/(\d+)/g)].map((x) => [+x[1], +x[2]]);
+  return a[1] !== b[1] && a[0] / a[1] < b[0] / b[1]; // different sizes and a whole to open
 }
 /** Every row of one kind, at every level, many times. */
 function* lessons(kind: string, lang: "en" | "af", times: number) {
@@ -87,6 +101,11 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
     const en = [...lessons(kind, "en", 8)];
     const af = [...lessons(kind, "af", 8)];
     en.forEach((e, i) => {
+      if (noLessonYet(kind, e.own)) {
+        expect(e.lesson, e.own.prompt).toBeNull(); // the template's own steps are used
+        expect(af[i].lesson).toBeNull();
+        return;
+      }
       asked++;
       if (e.lesson) made++;
       expect(!!af[i].lesson).toBe(!!e.lesson);
@@ -151,8 +170,9 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
 describe("order-numbers: the first digit that differs decides", () => {
   it.each(LANGS)("names the deciding digit and place, and it is right (%s)", (lang) => {
     const names = placesOf(messagesFor(lang));
+    const words = howToMessagesFor(lang);
     let checked = 0;
-    for (const { own, lesson } of lessons("order-numbers", lang, 60)) {
+    for (const { own, row, lesson } of lessons("order-numbers", lang, 60)) {
       if (!lesson) continue;
       const nums = numbersIn(lesson.prompt.split("\n")[1]);
       expect(new Set(nums).size).toBe(3);
@@ -167,7 +187,8 @@ describe("order-numbers: the first digit that differs decides", () => {
       // Worked out here on its own: walk from the left to the first digit that differs.
       let at = 0;
       while (low[at] === high[at]) at++;
-      const place = names[low.length - 1 - at];
+      const place =
+        low.length - 1 - at === 0 && row.grade <= 3 ? words.ones : names[low.length - 1 - at];
       const ask = lesson.steps.findIndex((s) => s.say.startsWith(cap(place)));
       expect(ask, `${low} ${high}`).toBeGreaterThan(0);
       expect(numbersIn(lesson.steps[ask].say).sort()).toEqual([+low[at], +high[at]].sort());
@@ -208,6 +229,10 @@ describe("order-numbers: the first digit that differs decides", () => {
   });
 });
 
+/** "1 3/5" is 1.6. */
+const valuesIn = (t: string) =>
+  [...plain(t).matchAll(/(?:(\d+) )?(\d+)\/(\d+)/g)].map((x) => +(x[1] ?? 0) + +x[2] / +x[3]);
+
 describe("the other kinds: the example is the child's kind of question, and right", () => {
   it("adds or subtracts like the child's sum, within the objective's limit", () => {
     for (const { own, row, lesson } of lessons("add-subtract-within", "en", 60)) {
@@ -244,9 +269,11 @@ describe("the other kinds: the example is the child's kind of question, and righ
   it("fractions: the answer is right, and pieces are cut only when the sizes differ", () => {
     for (const { own, lesson } of lessons("add-subtract-fractions", "en", 80)) {
       if (!lesson) continue;
-      const [a, b] = [...lesson.prompt.matchAll(/(\d+)\/(\d+)/g)].map((x) => +x[1] / +x[2]);
-      const [n, d] = lesson.answer.split("/").map(Number);
-      expect(n / d).toBeCloseTo(lesson.prompt.includes("+") ? a + b : a - b, 9);
+      const [a, b] = valuesIn(lesson.prompt);
+      expect(valuesIn(lesson.answer)[0]).toBeCloseTo(
+        lesson.prompt.includes("+") ? a + b : a - b,
+        9,
+      );
       const [d1, d2] = [...own.prompt.matchAll(/\/(\d+)/g)].map((x) => x[1]);
       expect(said(lesson.steps).includes("Cut each")).toBe(d1 !== d2);
       expect(own.type === "multiple_choice" && own.choices).not.toContain(lesson.answer);
@@ -273,5 +300,202 @@ describe("the other kinds: the example is the child's kind of question, and righ
       if (noSigns === "times-divide") expect(said(lesson.steps)).not.toMatch(/[×÷]/);
       if (noSigns) expect(both(lesson).map(said).join()).not.toMatch(/÷/);
     }
+  });
+});
+
+describe("second round of corrections (26 December 2026)", () => {
+  const make = (kind: string, prompt: string, answer: string, grade: number, params: unknown) =>
+    LANGS.map((lang) =>
+      howToLesson(kind, {
+        own: { prompt, answer, says: [] },
+        params,
+        grade,
+        rng: seededRng(5),
+        m: messagesFor(lang),
+        h: howToMessagesFor(lang),
+      })!,
+    );
+
+  it.each(HOW_TO_KINDS)("the child's own answer is nowhere in the example (%s)", (kind) => {
+    let checked = 0;
+    for (const lang of LANGS)
+      for (const { own, lesson } of lessons(kind, lang, 25)) {
+        if (!lesson) continue;
+        const answer = plain(String(own.answer));
+        const whole = /^\d[\d ]*$/.test(answer) ? numbersIn(answer)[0] : null;
+        // Pieces that make exactly 1 whole: the 1 on a number line gives nothing away.
+        if (kind === "add-subtract-fractions" && whole !== null) {
+          expect(plain(lesson.answer)).not.toBe(answer);
+          continue;
+        }
+        // Pictures and the question itself: every number that is printed. The last step is the
+        // child's own question again.
+        const printed = both(lesson).flatMap((steps) =>
+          steps
+            .slice(0, -1)
+            .filter((s) => !JSON.stringify(s.scene).includes(JSON.stringify(own.prompt)))
+            .flatMap((s) => printedIn(s.scene)),
+        );
+        for (const t of [lesson.prompt, lesson.answer, ...printed].map(plain)) {
+          checked++;
+          if (whole === null) expect(` ${t} `).not.toContain(` ${answer} `);
+          else
+            expect(numbersIn(t.replace(/\d+\/\d+/g, "")), `${own.prompt} / ${t}`).not.toContain(
+              whole,
+            );
+        }
+        // Counting words such as "2 jumps" are small; a bigger number would be the answer itself.
+        if (whole !== null && whole >= 10)
+          for (const s of both(lesson).flatMap((steps) => steps.slice(0, -1)))
+            expect(numbersIn(plain(s.say).replace(/\d+\/\d+/g, "")), s.say).not.toContain(whole);
+      }
+    expect(checked).toBeGreaterThan(500);
+  });
+
+  it("up to 20, the example shares at most one number with the child's own list", () => {
+    for (const { own, lesson } of lessons("order-numbers", "en", 60)) {
+      if (!lesson) continue;
+      const mine = numbersIn(String(own.answer));
+      const shown = numbersIn(lesson.prompt.split("\n")[1]);
+      expect(shown.filter((n) => mine.includes(n)).length).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("the example opens and swaps in the same places as the child's sum", () => {
+    const seen = new Set<string>();
+    for (const { own, lesson } of lessons("add-subtract-within", "en", 60)) {
+      const [a, b] = numbersIn(own.prompt);
+      if (!lesson || Math.max(a, b, Number(own.answer)) <= 20) continue;
+      const add = own.prompt.includes("+");
+      const big = (x: number, y: number) => (add ? [Math.max(x, y), Math.min(x, y)] : [x, y]);
+      const [x, y] = numbersIn(lesson.prompt);
+      const [p, q] = big(a, b);
+      const shape = shapeOf(p, q, add);
+      expect(shapeOf(x, y, add), `${own.prompt} ${lesson.prompt}`).toBe(shape);
+      expect(String(x).length).toBe(Math.min(3, String(p).length));
+      seen.add(`${add ? "+" : "-"} ${shape}`);
+    }
+    expect([...seen].sort()).toEqual([
+      "+ both",
+      "+ hundred",
+      "+ none",
+      "+ ten",
+      "- both",
+      "- hundred",
+      "- none",
+      "- ten",
+      "- zero",
+    ]);
+  });
+
+  it.each([
+    [105, 59, "zero"],
+    [100, 37, "zero"],
+    [9003, 1457, "zero"],
+    [342, 176, "both"],
+    [437, 162, "hundred"],
+    [342, 126, "ten"],
+    [356, 124, "none"],
+  ])("%i − %i is '%s'", (x, y, shape) => expect(shapeOf(x, y, false)).toBe(shape));
+
+  it("105 − 59: no tens to open, so a hundred first; every line of work is right", () => {
+    const [en, af] = make("add-subtract-within", "105 − 59 = □", "46", 3, { max: 999 });
+    expect(said(en.steps)).toContain(howToEn.sum.noTens);
+    expect(said(af.steps)).toContain(howToAf.sum.noTens);
+    const [x, y] = numbersIn(en.prompt);
+    for (const s of en.steps.slice(0, -2)) {
+      if (s.scene.kind !== "lines") continue;
+      const [top, bottom] = s.scene.lines.map((l) =>
+        l.map((t) => numbersIn(t.text)[0] ?? 0).reduce((a, b) => a + b, 0),
+      );
+      // However it is broken up, it is still the same number.
+      expect(top).toBe(x);
+      expect(bottom).toBe(y);
+    }
+    expect(make("add-subtract-within", "100 − 37 = □", "63", 3, { max: 100 })[0]).not.toBeNull();
+  });
+
+  it("fractions: opens a whole for 4 3/7 − 3 4/7 and makes one for 3/5 + 4/5", () => {
+    const [open] = make("add-subtract-fractions", "4 3/7 − 3 4/7 = ?", "6/7", 7, {});
+    expect(said(open.steps)).toContain("Open 1 whole");
+    const [a, b] = valuesIn(open.prompt);
+    expect(a % 1).toBeLessThan(b % 1);
+    expect(valuesIn(open.answer)[0]).toBeCloseTo(a - b, 9);
+    const [whole] = make("add-subtract-fractions", "3/5 + 4/5 = ?", "1 2/5", 6, {});
+    expect(said(whole.steps)).toContain("make 1 whole");
+    expect(valuesIn(whole.answer)[0]).toBeGreaterThan(1);
+    // Different sizes and a whole to open: no lesson yet.
+    expect(make("add-subtract-fractions", "4 1/3 − 1 1/2 = ?", "2 5/6", 7, {})[0]).toBeNull();
+  });
+
+  it("just before, just after and between: the second way is a number line with a gap", () => {
+    for (const { own, lesson } of lessons("number-neighbours", "en", 25)) {
+      if (!lesson || /more|less/.test(own.prompt)) continue;
+      const [first, found] = lesson.another.map((s) => s.scene);
+      if (first.kind !== "ruler" || found.kind !== "ruler") throw new Error("no number line");
+      const gap = first.marks.find((x) => x.label === "□")!;
+      expect(String(gap.at)).toBe(lesson.answer);
+      expect(found.marks.find((x) => x.at === gap.at)!.label).toBe(lesson.answer);
+      expect(first.marks.filter((x) => x.label !== "□").every((x) => +x.label === x.at)).toBe(true);
+    }
+  });
+
+  it("never '1 tens', '1 ones' or '1 tiene'; Grades 1 to 3 never say units", () => {
+    for (const kind of HOW_TO_KINDS)
+      for (const lang of LANGS)
+        for (const { row, lesson } of lessons(kind, lang, 15)) {
+          if (!lesson) continue;
+          const text = both(lesson).map(said).join("\n");
+          expect(text).not.toMatch(
+            /(^|[^\d/ ]|[^\d] )1 (tens|ones|hundreds|jumps|wholes|tiene|ene|honderde|spronge|heles)\b/m,
+          );
+          if (row.grade <= 3) expect(text).not.toMatch(/\bunits?\b|\beenhede\b|\beenheid\b/i);
+        }
+  });
+
+  it("after the second mistake: the child's own numbers, compared two at a time", () => {
+    for (const lang of LANGS)
+      for (const { own, row } of lessons("order-numbers", lang, 40)) {
+        const list = numbersIn(String(own.answer));
+        const h = howToMessagesFor(lang);
+        const steps = orderOwn(list, { grade: row.grade, m: messagesFor(lang), h })!;
+        expect(steps, String(own.answer)).not.toBeNull();
+        const last = steps[steps.length - 1].scene;
+        if (last.kind !== "lines") throw new Error("no list");
+        expect(last.lines.map((l) => numbersIn(l[0].text)[0])).toEqual(list);
+        if (Math.max(...list) <= 20) continue;
+        const up = list[0] < list[1];
+        steps.slice(1, -1).forEach((s, i) => {
+          const [a, b] = [String(list[i]), String(list[i + 1])];
+          const text = plain(s.say);
+          const word = lang === "en" ? (up ? "smaller" : "bigger") : up ? "kleiner" : "groter";
+          expect(text).toContain(`${plain(f(+a))} ${lang === "en" ? "is " : ""}${word}`);
+          if (a.length !== b.length) return expect(numbersIn(text)).toContain(a.length);
+          let at = 0;
+          while (a[at] === b[at]) at++;
+          const long = String(Math.max(...list)).length > 6;
+          if (!long) expect(s.scene).toMatchObject({ highlight: a.length - 1 - at });
+          else expect(JSON.stringify(s.scene)).toContain('"tone":"answer"');
+          expect(text).not.toContain("undefined");
+          expect(text).toMatch(new RegExp(`: ${a[at]} (and|en) ${b[at]}\\.`));
+        });
+      }
+  });
+
+  it("a sharing story and its help use the same word: children, or friends", () => {
+    for (const { lesson } of lessons("word-problem", "en", 40)) {
+      if (!lesson || !lesson.prompt.includes("shared equally")) continue;
+      const [word, other] = lesson.prompt.includes("friends")
+        ? ["friend", "child"]
+        : ["child", "friend"];
+      expect(said(lesson.steps)).toContain(word);
+      expect(both(lesson).map(said).join()).not.toContain(other);
+    }
+  });
+
+  it("numbers that are not in order, or are the same, get no lesson", () => {
+    const s = { grade: 5, m: messagesFor("en"), h: howToMessagesFor("en") };
+    expect(orderOwn([3, 1, 2], s)).toBeNull();
+    expect(orderOwn([30, 30, 40], s)).toBeNull();
   });
 });

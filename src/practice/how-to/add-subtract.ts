@@ -1,7 +1,7 @@
 /**
  * Add and subtract (Grades 1-6). Up to 20: jumps, starting in the right place. Two digits: break
- * up the second number and jump; then tens and ones with sticks (open a ten, make a ten). Three
- * digits and more: hundreds, tens and ones apart first, then the jumps.
+ * up the second number and jump; then tens and ones with sticks. From 100: hundreds, tens and ones
+ * apart first, then the jumps. The example has the same shape as the child's sum (shapeOf).
  */
 import { randomInt } from "../numbers";
 import type { Step, Token } from "../tutor";
@@ -13,13 +13,13 @@ import {
   lines,
   list,
   numbersIn,
+  placeNames,
   say,
   search,
   sticks,
   tok,
   upTo,
 } from "./kit";
-import { placesOf } from "../place-names";
 import type { HowTo, Setting } from "./kit";
 
 type Sum = { x: number; y: number; add: boolean; answer: number };
@@ -29,29 +29,69 @@ const text = (a: number, op: string, b: number) =>
 const partsOf = (n: number) =>
   [...String(n)].map((d, i, all) => Number(d) * 10 ** (all.length - 1 - i)).filter((p) => p > 0);
 
-/** Numbers that need a new ten (or an opened ten), and no part that is 0. */
-function pickSum(s: Setting, digits: 1 | 2 | 3, add: boolean, max: number, taken: number[]) {
+/**
+ * What has to be opened (or swapped) in a sum: nothing, a ten, a hundred, both, or a hundred
+ * first because there are no tens ("zero", 105 − 59). Bigger places count the same way.
+ */
+export type Shape = "none" | "ten" | "hundred" | "both" | "zero";
+export function shapeOf(x: number, y: number, add: boolean): Shape {
+  const at = (n: number, i: number) => Math.floor(n / 10 ** i) % 10;
+  const places = String(Math.max(x, y)).length;
+  let carry = 0;
+  let zero = false;
+  const moved: number[] = [];
+  for (let i = 0; i < places; i++) {
+    const [a, b] = [at(x, i), at(y, i)];
+    if (!add && a === 0 && carry) zero = true;
+    const next = add ? (a + b + carry >= 10 ? 1 : 0) : a - carry < b ? 1 : 0;
+    if (next) moved.push(i);
+    carry = next;
+  }
+  if (moved.length === 0) return "none";
+  if (zero) return "zero";
+  return moved.length > 1 ? "both" : moved[0] === 0 ? "ten" : "hundred";
+}
+
+/** Up to 20: small jumps are enough. */
+function pickSmall(s: Setting, add: boolean, max: number): Sum | null {
   return search<Sum>(() => {
-    const top = Math.min(max, digits === 1 ? 20 : 10 ** digits - 1);
-    const low = digits === 1 ? 1 : 10 ** (digits - 1) + 1;
-    const total = randomInt(s.rng, digits === 1 ? Math.min(3, max) : 2 * low, top);
-    const y = randomInt(s.rng, low, total - low);
+    const total = randomInt(s.rng, Math.min(3, max), max);
+    const y = randomInt(s.rng, 1, Math.min(6, total - 1));
     const x = add ? total - y : total;
-    const answer = add ? total : total - y;
-    if (f(answer) === s.own.answer || String(answer) === s.own.answer) return null;
-    if (taken.includes(x) && taken.includes(y)) return null;
-    if (digits === 1) return y <= 6 && (!add || y < x) ? { x, y, add, answer } : null;
-    const [a, b] = [add ? answer : x, y];
-    // The first number, the second and the answer are all written with every place filled.
-    if ([x, y, answer].some((n) => String(n).includes("0"))) return null;
-    if (a % 10 >= b % 10) return null;
-    if (String(x).length !== digits || String(y).length !== digits) return null;
-    if (digits === 3 && (String(answer).length !== 3 || a % 100 < b % 100)) return null;
-    // Opening a ten must leave enough tens to work with.
-    return !add && Math.floor((a % 100) / 10) - 1 < Math.floor((b % 100) / 10)
-      ? null
-      : { x, y, add, answer };
-  }, 4000);
+    return !add || y < x ? { x, y, add, answer: add ? total : total - y } : null;
+  });
+}
+
+/**
+ * Fresh numbers with the same shape and the same number of digits as the child's sum (three
+ * digits at most). No zeros, except where the child's own sum is about a zero.
+ */
+function pickLike(s: Setting, add: boolean, max: number, own: number[]): Sum | null {
+  const [ox, oy] = add ? [Math.max(...own), Math.min(...own)] : own;
+  const shape = shapeOf(ox, oy, add);
+  const size = (n: number) => Math.min(3, String(n).length);
+  const range = (n: number): [number, number] => [
+    size(n) === 1 ? 2 : 10 ** (size(n) - 1),
+    Math.min(max, 10 ** size(n) - 1),
+  ];
+  const [xs, ys] = [range(ox), range(oy)];
+  if (xs[0] > xs[1] || ys[0] > ys[1]) return null;
+  const zeros = (n: number) => String(n).includes("0");
+  const make = (shared: boolean) => () => {
+    const x = randomInt(s.rng, ...xs);
+    const y = randomInt(s.rng, ...ys);
+    const answer = add ? x + y : x - y;
+    if (answer < 2 || answer > Math.min(max, 999) || (add && x < y)) return null;
+    if (shapeOf(x, y, add) !== shape || zeros(y)) return null;
+    if (shape === "zero" ? Math.floor(x / 10) % 10 !== 0 : zeros(x)) return null;
+    if (x > 99 && shape !== "zero" && zeros(answer)) return null;
+    // 107 rather than 200, unless the child's own sum also has no ones to start with.
+    if (shape === "zero" && ox % 10 > 0 && x % 10 === 0) return null;
+    const same = [x, y].filter((n) => own.includes(n)).length;
+    return same > (shared ? 1 : 0) ? null : { x, y, add, answer };
+  };
+  // None of the child's numbers; only where there is no other way (100 − 37 up to 100), one.
+  return search<Sum>(make(false), 3000) ?? search<Sum>(make(true), 3000);
 }
 
 function smallJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
@@ -83,144 +123,219 @@ function smallSticks(s: Setting, { x, y, add, answer }: Sum): Step[] {
   ];
 }
 
-/** Break up the second number and jump, stopping at a round number on the way. */
+/** Break up the second number and jump, stopping at a round number where that helps. */
 function splitJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   const h = s.h.sum;
-  const places = placesOf(s.m);
+  const places = placeNames(s);
   const op = add ? "+" : "−";
   const dir = add ? 1 : -1;
   const parts = partsOf(y);
   const ones = y % 10;
+  const big = parts.filter((p) => p >= 10);
   const stops = [x];
-  parts.slice(0, -1).forEach((p) => stops.push(stops.at(-1)! + dir * p));
-  const before = stops.at(-1)!;
+  big.forEach((p) => stops.push(stops[stops.length - 1] + dir * p));
+  const before = stops[stops.length - 1];
   // How far to the round number, and what is then still left of the ones.
   const k = add ? 10 - (before % 10) : before % 10;
-  const left = ones - k;
-  stops.push(before + dir * k);
-  if (left > 0) stops.push(answer);
-  const steps = [say(h.split(f(y), parts.map(f).join(" + "), add), jumps(stops, 0))];
-  parts
-    .slice(0, -1)
-    .forEach((p, i) =>
-      steps.push(
-        say(
-          i === 0
-            ? h.tensPart(places[String(p).length - 1], text(stops[i], op, p))
-            : h.takeTens(text(stops[i], op, p)),
-          jumps(stops, i + 1),
-        ),
+  const left = ones > k && k > 0 ? ones - k : 0;
+  if (left > 0) stops.push(before + dir * k);
+  if (ones > 0) stops.push(answer);
+  const start = parts.length > 1 ? h.split(f(y), parts.map(f).join(" + "), add) : null;
+  const steps = [say(start ?? (add ? h.bigFirst(f(x)) : h.back(f(x))), jumps(stops, 0))];
+  big.forEach((p, i) => {
+    const sum = text(stops[i], op, p);
+    steps.push(
+      say(
+        i === 0 ? h.tensPart(places[String(p).length - 1], sum) : h.takeTens(sum),
+        jumps(stops, i + 1),
       ),
     );
-  const at = parts.length - 1;
-  steps.push(say(h.toRound(f(k), f(stops[at + 1]), text(before, op, k)), jumps(stops, at + 1)));
+  });
+  const at = big.length;
   if (left > 0)
-    steps.push(say(h.rest(f(ones), f(k), f(left), text(stops[at + 1], op, left)), jumps(stops)));
-  return [...steps, say(h.so(text(x, op, y)), jumps(stops)), say(h.yoursSplit, line(s.own.prompt))];
+    steps.push(
+      say(h.toRound(f(k), f(stops[at + 1]), text(before, op, k)), jumps(stops, at + 1)),
+      say(h.rest(f(ones), f(k), f(left), text(stops[at + 1], op, left)), jumps(stops)),
+    );
+  else if (ones > 0) steps.push(say(h.onesPart(text(before, op, ones)), jumps(stops)));
+  return [
+    ...steps,
+    say(h.so(text(x, op, y)), jumps(stops)),
+    say(parts.length > 1 ? h.yoursSplit : h.yoursRound, line(s.own.prompt)),
+  ];
 }
 
 const TONES = ["units", "tens", "hundreds"] as const;
-/** "300 + 40 + 2", coloured by place. */
-const apart = (parts: number[], sign?: string): Token[] => [
-  ...(sign ? [tok(`${sign} (`, "muted")] : []),
-  ...parts.flatMap((p, i) => [
-    ...(i ? [tok("+", "muted")] : []),
-    tok(p, TONES[parts.length - 1 - i]),
-  ]),
-  ...(sign ? [tok(")", "muted")] : []),
+type Parts = [hundreds: number, tens: number, ones: number];
+const cut = (n: number): Parts => [
+  Math.floor(n / 100) * 100,
+  Math.floor((n % 100) / 10) * 10,
+  n % 10,
 ];
+/**
+ * "300 + 40 + 2", coloured by place. A zero after the first place stays ("100 + 0 + 5"); `from`
+ * keeps an emptied first place too, so a child sees that the hundred has moved ("0 + 100 + 5").
+ */
+const apart = (parts: Parts, sign?: string, from = parts.findIndex((p) => p > 0)): Token[] => {
+  const shown = parts.slice(from);
+  const wrap = sign && shown.length > 1;
+  return [
+    ...(sign ? [tok(wrap ? `${sign} (` : sign, "muted")] : []),
+    ...shown.flatMap((p, i) => [...(i ? [tok("+", "muted")] : []), tok(p, TONES[2 - from - i])]),
+    ...(wrap ? [tok(")", "muted")] : []),
+  ];
+};
+/** "200 + 100 + 100 = 400", or only "100" when there is one part. */
+const total = (ps: number[]) => {
+  const some = ps.filter((p) => p > 0);
+  const all = f(some.reduce((a, b) => a + b, 0));
+  return some.length > 1 ? `${some.map(f).join(" + ")} = ${all}` : all;
+};
 
-/** Tens and ones apart: open a ten, or make a new one. */
-function openTen(s: Setting, { x, y, add, answer }: Sum): Step[] {
+/** Places apart: open a ten or a hundred where there is not enough. */
+function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
   const h = s.h.sum;
-  const [xo, yo] = [x % 10, y % 10];
-  const [xt, yt] = [Math.floor((x % 100) / 10), Math.floor((y % 100) / 10)];
-  const [xh, yh] = [Math.floor(x / 100), Math.floor(y / 100)];
   const big = x >= 100;
-  const result = partsOf(answer);
-  const together = say(
-    h.together(result.map(f).join(" + "), f(answer)),
-    line(text(x, add ? "+" : "−", y)),
-  );
-  if (add) {
-    const ones = xo + yo;
-    const tens = (xt + yt + 1) * 10;
-    return [
-      big
-        ? say(h.apart(f(x), f(y)), lines(apart(partsOf(x)), apart(partsOf(y), "+")))
-        : say(h.make(f(x), xt, xo), sticks(x)),
-      say(h.addOnes(text(xo, "+", yo)), big ? line(text(xo, "+", yo)) : sticks(ones, 10)),
-      say(
-        h.makeTen(`${ones} = 10 + ${ones - 10}`),
-        big ? line(`${ones} = 10 + ${ones - 10}`) : sticks(ones),
-      ),
-      say(
-        h.addTens(`${xt * 10} + ${yt * 10} + 10 = ${tens}`),
-        line(`${xt * 10} + ${yt * 10} + 10 = ${tens}`),
-      ),
-      ...(big
-        ? [say(h.hundreds(text(xh * 100, "+", yh * 100)), line(text(xh * 100, "+", yh * 100)))]
-        : []),
-      together,
-      say(h.yoursAdd, line(s.own.prompt)),
-    ];
-  }
-  const opened = [...(big ? [xh * 100] : []), (xt - 1) * 10, xo + 10];
-  const found = [...(big ? [(xh - yh) * 100] : []), (xt - 1 - yt) * 10, xo + 10 - yo];
-  /** The work so far: the last `done` parts (ones first) have their answer under them. */
-  const work = (top: number[], done: number) =>
-    lines(
-      apart(top),
-      apart(partsOf(y), "−"),
+  const [yh, yt, yo] = cut(y);
+  const top = cut(x);
+  const found: Parts = [0, 0, 0];
+  /** The work so far: the last `done` places have their answer under them. */
+  const from = top.findIndex((p) => p > 0);
+  const work = (done: number) => {
+    return lines(
+      apart([...top], undefined, from),
+      apart([yh, yt, yo], "−"),
       ...(done > 0
         ? [
-            found.flatMap((p, i) => [
-              tok(i ? "+" : "=", "muted"),
-              i >= found.length - done ? tok(p, "answer") : tok("…", "muted"),
-            ]),
+            found
+              .slice(from)
+              .flatMap((p, i) => [
+                tok(i ? "+" : "=", "muted"),
+                i + from >= 3 - done ? tok(p, "answer") : tok("…", "muted"),
+              ]),
           ]
         : []),
     );
-  return [
-    big ? say(h.apart(f(x), f(y)), work(partsOf(x), 0)) : say(h.make(f(x), xt, xo), sticks(x)),
-    say(h.notEnough(f(yo), f(xo)), big ? work(partsOf(x), 0) : sticks(x)),
+  };
+  const steps: Step[] = [
     big
-      ? say(h.openLine(f((xt - 1) * 10), f(xo + 10)), work(opened, 0))
-      : say(h.open(xt - 1, xo + 10, f(x)), sticks(x, 10)),
-    say(h.takeOnes(text(xo + 10, "−", yo)), big ? work(opened, 1) : sticks(x - yo)),
-    say(h.takeTens(text((xt - 1) * 10, "−", yt * 10)), big ? work(opened, 2) : sticks(answer)),
-    ...(big ? [say(h.hundreds(text(xh * 100, "−", yh * 100)), work(opened, 3))] : []),
-    together,
-    say(h.yoursOpen, line(s.own.prompt)),
+      ? say(h.apart(f(x), f(y), true), work(0))
+      : say(h.make(f(x), top[1] / 10, top[2]), sticks(x)),
   ];
+  let noTens = false;
+  if (top[2] < yo) {
+    steps.push(say(h.notEnough(f(yo), f(top[2])), big ? work(0) : sticks(x)));
+    if (top[1] === 0) {
+      noTens = true;
+      top[0] -= 100;
+      top[1] += 100;
+      steps.push(say(h.noTens, work(0)));
+    }
+    top[1] -= 10;
+    top[2] += 10;
+    if (big) steps.push(say(h.openLine(f(top[1]), f(top[2])), work(0)));
+    else
+      steps.push(
+        say(h.open, sticks(x, 10)),
+        say(h.opened(top[1] / 10, top[2], f(x)), sticks(x, 10)),
+      );
+    found[2] = top[2] - yo;
+    steps.push(say(h.takeOnes(text(top[2], "−", yo)), big ? work(1) : sticks(x - yo)));
+  } else {
+    found[2] = top[2] - yo;
+    steps.push(say(h.enoughOnes(text(top[2], "−", yo)), big ? work(1) : sticks(x - yo)));
+  }
+  if (top[1] < yt) {
+    const have = top[1];
+    top[0] -= 100;
+    top[1] += 100;
+    steps.push(say(h.openHundred(f(yt), f(have), f(top[1])), work(1)));
+  }
+  found[1] = top[1] - yt;
+  if (yt > 0) steps.push(say(h.takeTens(text(top[1], "−", yt)), big ? work(2) : sticks(answer)));
+  found[0] = top[0] - yh;
+  if (yh > 0) steps.push(say(h.hundreds(text(top[0], "−", yh)), work(3)));
+  const parts = partsOf(answer);
+  if (parts.length > 1)
+    steps.push(say(h.together(parts.map(f).join(" + "), f(answer)), line(text(x, "−", y))));
+  else steps.push(say(h.so(text(x, "−", y)), line(text(x, "−", y))));
+  return [...steps, say(yours(s, false, noTens), line(s.own.prompt))];
+}
+
+/** Places apart: 10 or more in one place become one in the next. */
+function addApart(s: Setting, { x, y, answer }: Sum): Step[] {
+  const h = s.h.sum;
+  const big = answer >= 100;
+  const [[xh, xt, xo], [yh, yt, yo]] = [cut(x), cut(y)];
+  const show = (sum: string) => line(sum);
+  const ones = xo + yo;
+  const steps: Step[] = [
+    big
+      ? say(h.apart(f(x), f(y), x >= 100), lines(apart(cut(x)), apart(cut(y), "+")))
+      : say(h.make(f(x), xt / 10, xo), sticks(x)),
+    say(
+      h.addOnes(text(xo, "+", yo)),
+      big ? show(text(xo, "+", yo)) : sticks(ones, ones >= 10 ? 10 : 0),
+    ),
+  ];
+  const ten = ones >= 10 ? 10 : 0;
+  if (ten) {
+    const swap = ones > 10 ? `${ones} = 10 + ${ones - 10}` : "10";
+    steps.push(say(h.makeTen(swap), big ? show(swap) : sticks(ones)));
+  }
+  const tens = xt + yt + ten;
+  const tensSum = total([xt, yt, ten]);
+  if (yt + ten > 0) steps.push(say(ten ? h.addTens(tensSum) : h.takeTens(tensSum), show(tensSum)));
+  const hundred = tens >= 100 ? 100 : 0;
+  if (hundred) {
+    const swap = tens > 100 ? `${tens} = 100 + ${tens - 100}` : "100";
+    steps.push(say(h.makeHundred(swap), show(swap)));
+  }
+  if (xh + yh > 0)
+    steps.push(say(h.hundreds(total([xh, yh, hundred])), show(total([xh, yh, hundred]))));
+  const parts = partsOf(answer);
+  return [
+    ...steps,
+    say(h.together(parts.map(f).join(" + "), f(answer)), line(text(x, "+", y))),
+    say(yours(s, true, false), line(s.own.prompt)),
+  ];
+}
+
+/** Back to the child's sum: how to start, in words that fit its shape. */
+function yours(s: Setting, add: boolean, noTens: boolean): string {
+  const h = s.h.sum;
+  const own = numbersIn(s.own.prompt);
+  const big = Math.max(...own) >= 1000;
+  const shape = shapeOf(own[0], own[1], add);
+  if (shape === "none") return h.yoursEnough;
+  if (big || shape === "hundred" || shape === "both") return add ? h.addBig : h.yoursBig;
+  return add ? h.yoursAdd : noTens ? h.yoursNoTens : h.yoursOpen;
 }
 
 export function howToAddSubtract(s: Setting): HowTo | null {
   const add = s.own.prompt.includes("+");
   if (!add && !s.own.prompt.includes("−")) return null;
   const own = numbersIn(s.own.prompt);
+  if (own.length !== 2) return null;
   const big = Math.max(...own, Number(s.own.answer) || 0);
-  // Never a bigger sum than the child's own (but enough room for tens and ones).
-  const max = Math.min(biggest(s.params, 20), big <= 20 ? Math.max(10, big) : Math.max(60, big));
-  const wanted = big <= 20 ? 1 : big <= 99 ? 2 : 3;
-  let digits = wanted as 1 | 2 | 3;
-  let picked = pickSum(s, digits, add, max, own);
-  while (!picked && digits > 1) {
-    digits = (digits - 1) as 1 | 2;
-    picked = pickSum(s, digits, add, max, own);
-  }
+  // Never a much bigger sum than the child's own, and never past the objective's limit.
+  const room = big <= 20 ? Math.max(10, big) : big <= 99 ? Math.max(60, big) : Math.max(200, big);
+  const max = Math.min(biggest(s.params, 20), room);
+  const small = big <= 20;
+  const picked = small ? pickSmall(s, add, max) : pickLike(s, add, max, own);
   if (!picked) return null;
   const { x, y, answer } = picked;
-  const ways: [Step[], Step[]] =
-    digits === 1
-      ? [smallJumps(s, picked), smallSticks(s, picked)]
-      : digits === 2
-        ? [splitJumps(s, picked), openTen(s, picked)]
-        : [openTen(s, picked), splitJumps(s, picked)];
+  const jumpsWay = () =>
+    small || (y < 10 && shapeOf(x, y, add) === "none")
+      ? smallJumps(s, picked)
+      : splitJumps(s, picked);
+  const apartWay = () =>
+    small ? smallSticks(s, picked) : add ? addApart(s, picked) : takeApart(s, picked);
+  const jumpsFirst = Math.max(x, y, answer) < 100;
   return {
     prompt: `${f(x)} ${add ? "+" : "−"} ${f(y)} = □`,
     answer: String(answer),
-    steps: ways[0],
-    another: ways[1],
+    steps: jumpsFirst ? jumpsWay() : apartWay(),
+    another: jumpsFirst ? apartWay() : jumpsWay(),
   };
 }

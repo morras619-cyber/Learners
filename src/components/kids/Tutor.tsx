@@ -14,6 +14,7 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
+import { describeScene } from "./scene-words";
 import { Visual } from "./Visual";
 import { EquivalentAnim } from "./anim/EquivalentAnim";
 import { ArrowRight, BulbIcon, Close } from "./icons";
@@ -36,7 +37,7 @@ function Tokens({ line }: { line: Token[] }) {
     <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-3xl font-bold">
       {line.map((t, i) => (
         <span key={i} className={`whitespace-nowrap ${TONE_TEXT[t.tone ?? "plain"]}`}>
-          {t.text}
+          <FractionText text={t.text} />
         </span>
       ))}
     </p>
@@ -47,12 +48,16 @@ function Jumps({ scene }: { scene: Extract<Scene, { kind: "jumps" }> }) {
   const { stops, labels, shown, hideLast } = scene;
   const gap = 90;
   const width = gap * (stops.length - 1) + 80;
-  const x = (i: number) => 40 + i * gap;
+  // Counting back goes to the left, as on a number line.
+  const back = stops[stops.length - 1] < stops[0];
+  const x = (i: number) => 40 + (back ? stops.length - 1 - i : i) * gap;
   const last = stops.length - 1;
   const visible = (i: number) => i <= shown || i === last;
   return (
-    <div className="w-full overflow-x-auto">
+    // Right to left only so that a long line starts scrolled to where the child starts.
+    <div dir={back ? "rtl" : undefined} className="w-full overflow-x-auto">
       <svg
+        direction="ltr"
         viewBox={`0 0 ${width} 150`}
         className="mx-auto h-auto"
         style={{ width: Math.max(stops.length * 64, 240), maxWidth: "none", minWidth: "100%" }}
@@ -118,11 +123,15 @@ function Ruler({ scene }: { scene: Extract<Scene, { kind: "ruler" }> }) {
             {m.tone === "muted" ? (
               <>
                 <span className="block leading-none text-zinc-500">▲</span>
-                <span className={TONE_TEXT.muted}>{m.label}</span>
+                <span className={TONE_TEXT.muted}>
+                  <FractionText text={m.label} />
+                </span>
               </>
             ) : (
               <>
-                <span className={TONE_TEXT[m.tone]}>{m.label}</span>
+                <span className={TONE_TEXT[m.tone]}>
+                  <FractionText text={m.label} />
+                </span>
                 <span className="block leading-none text-zinc-600">▼</span>
               </>
             )}
@@ -274,16 +283,25 @@ function Area({ scene }: { scene: Extract<Scene, { kind: "area" }> }) {
 }
 
 function Bar({ scene }: { scene: Extract<Scene, { kind: "bar" }> }) {
+  const rest = scene.d - scene.a - scene.b;
   return (
-    <div className="flex h-16 w-full max-w-xs overflow-hidden rounded-lg border-4 border-zinc-700">
-      {Array.from({ length: scene.d }, (_, i) => (
-        <span
-          key={i}
-          className={`flex-1 border-r-2 border-zinc-700 transition-colors duration-500 last:border-r-0 ${
-            i < scene.a ? "bg-blue-500" : i < scene.a + scene.b ? "bg-orange-400" : "bg-white"
-          }`}
-        />
-      ))}
+    <div className="w-full max-w-xs">
+      <div className="flex h-16 overflow-hidden rounded-lg border-4 border-zinc-700">
+        {Array.from({ length: scene.d }, (_, i) => (
+          <span
+            key={i}
+            className={`flex-1 border-r-2 border-zinc-700 transition-colors duration-500 last:border-r-0 ${
+              i < scene.a ? "bg-blue-500" : i < scene.a + scene.b ? "bg-orange-400" : "bg-white"
+            }`}
+          />
+        ))}
+      </div>
+      {/* How many in each part, so the colour is never the only clue. */}
+      <div className="flex text-center text-2xl font-black text-zinc-950">
+        {scene.a > 0 && <span style={{ flex: scene.a }}>{f(scene.a)}</span>}
+        {scene.b > 0 && <span style={{ flex: scene.b }}>{f(scene.b)}</span>}
+        {rest > 0 && <span style={{ flex: rest }} />}
+      </div>
     </div>
   );
 }
@@ -336,6 +354,7 @@ export function Tutor({
   prompt,
   steps: firstWay,
   another,
+  onesHeading,
   buddy,
   language,
   onClose,
@@ -347,6 +366,8 @@ export function Tutor({
   steps: Step[];
   /** The same example worked in a different way (draft lessons, src/practice/how-to). */
   another?: Step[];
+  /** Table heading for ones when the lesson says "ones" (Grades 1 to 3); else the usual one. */
+  onesHeading?: string;
   buddy: TutorBuddy;
   onClose: () => void;
 }) {
@@ -360,6 +381,9 @@ export function Tutor({
   const nextRef = useRef<HTMLButtonElement>(null);
   const step = steps[i];
   const last = i === steps.length - 1;
+  const headings = [...placeShortOf(m)];
+  if (onesHeading) headings[0] = onesHeading;
+  const picture = describeScene(step.scene, language, onesHeading !== undefined);
 
   useEffect(() => {
     nextRef.current?.focus();
@@ -380,7 +404,7 @@ export function Tutor({
     >
       <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-4 overflow-hidden rounded-[32px] shadow-2xl">
         <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 pt-4 pb-4 text-white">
-          <div>
+          <div className="text-left">
             <h2 id="tutor-title" className="flex items-center gap-2 text-2xl font-black">
               <BulbIcon className="h-8 w-8" /> {ui.title}
             </h2>
@@ -408,14 +432,22 @@ export function Tutor({
               <div className="absolute inset-1 rounded-full bg-[#ffe1a8]" aria-hidden />
               <Mascot className="relative h-16 w-16" />
             </div>
-            <p
-              key={`say-${round}-${i}`}
-              aria-live="polite"
-              className={`tutor-pop relative flex-1 rounded-[24px] bg-white p-3 text-left text-xl font-semibold text-[#1b2540] ring-1 ring-black/5 ${SOFT_SHADOW}`}
-              data-testid="tutor-says"
-            >
-              {step.say}
-            </p>
+            {/* The live region stays in the page and only its words change: a region that is put in
+                new with its words already in it is often not read out. */}
+            <div aria-live="polite" aria-atomic className="min-w-0 flex-1">
+              <p
+                key={`say-${round}-${i}`}
+                className={`tutor-pop relative rounded-[24px] bg-white p-3 text-left text-xl font-semibold text-[#1b2540] ring-1 ring-black/5 ${SOFT_SHADOW}`}
+                data-testid="tutor-says"
+              >
+                <FractionText text={step.say} />
+              </p>
+              {picture && (
+                <p className="sr-only" data-testid="tutor-picture-words">
+                  {picture}
+                </p>
+              )}
+            </div>
           </div>
 
           {/* The picture for this step (none when a step is only words) */}
@@ -426,11 +458,7 @@ export function Tutor({
               className={`flex min-h-48 w-full items-center justify-center rounded-[28px] bg-white p-3 ring-1 ring-black/5 ${SOFT_SHADOW}`}
               data-testid="tutor-scene"
             >
-              <ScenePicture
-                scene={step.scene}
-                headings={[...placeShortOf(m)]}
-                language={language}
-              />
+              <ScenePicture scene={step.scene} headings={headings} language={language} />
             </div>
           )}
 

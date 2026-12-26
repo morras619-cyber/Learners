@@ -73,7 +73,13 @@ type Done = {
   finished: boolean;
 };
 
-type Lesson = { heading: string; prompt: string; steps: Step[]; another?: Step[] };
+type Lesson = {
+  heading: string;
+  prompt: string;
+  steps: Step[];
+  another?: Step[];
+  onesHeading?: string;
+};
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
@@ -177,8 +183,14 @@ export function QuestionCard(props: Props) {
   }, [startWithTutor]);
 
   /** After answering: the tutor works through THIS question (or the first one, before a twin). */
-  function showOwn(f: { tutor: Step[] | null }, forPrompt = prompt) {
-    if (f.tutor) setLesson({ heading: m.tutorUi.yourQuestion, prompt: forPrompt, steps: f.tutor });
+  function showOwn(f: { tutor: Step[] | null; onesHeading?: string }, forPrompt = prompt) {
+    if (f.tutor)
+      setLesson({
+        heading: m.tutorUi.yourQuestion,
+        prompt: forPrompt,
+        steps: f.tutor,
+        onesHeading: f.onesHeading,
+      });
   }
 
   const doneRight = done?.outcome === "got_it" || done?.outcome === "twin_right";
@@ -726,6 +738,7 @@ export function QuestionCard(props: Props) {
           prompt={lesson.prompt}
           steps={lesson.steps}
           another={lesson.another}
+          onesHeading={lesson.onesHeading}
           buddy={buddy}
           language={props.language}
           onClose={() => setLesson(null)}

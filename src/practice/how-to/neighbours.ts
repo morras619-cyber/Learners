@@ -1,6 +1,9 @@
-/** Just before, just after, between, more and less (Grades 1-3): count on or back; then sticks. */
+/**
+ * Just before, just after, between, more and less (Grades 1-3): count on or back; then a gap in
+ * the number line (or sticks).
+ */
 import { randomInt } from "../numbers";
-import type { Step } from "../tutor";
+import type { Scene, Step } from "../tutor";
 import { biggest, f, jumps, list, say, search, sticks, track, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
 
@@ -61,18 +64,39 @@ export function howToNeighbours(s: Setting): HowTo | null {
   // Stay near the child's own size of number; never more than the objective allows.
   const top = Math.min(max, Math.max(10, own.n + 10));
   const picked = search(() => {
-    const n = randomInt(s.rng, Math.min(2, max - 1), top);
+    const n = randomInt(s.rng, ask === "less" ? Math.min(k, max) : 1, top);
     const a = ask === "between" ? n : ask === "after" || ask === "more" ? n + k : n - k;
     const ok =
       n !== own.n &&
       a >= 0 &&
       a <= max &&
       (ask !== "between" || n + 1 <= max) &&
-      f(a) !== s.own.answer;
+      a !== Number(s.own.answer) &&
+      n !== Number(s.own.answer);
     return ok ? { n, a } : null;
   });
   if (!picked) return null;
   const { n, a } = picked;
+  const mine = Number(s.own.answer);
+  /** Numbers next to each other around n, stopping before the child's own answer. */
+  const around = (down: number, up: number): number[] => {
+    let [from, to] = [n, n];
+    while (from > Math.max(0, n - down) && from - 1 !== mine) from--;
+    while (to < Math.min(max, n + up) && to + 1 !== mine) to++;
+    return upTo(from, to);
+  };
+  const near = around(2, 2);
+  /** A piece of the number line; the number we look for is a gap until it is found. */
+  const gapLine = (found: boolean): Scene => ({
+    kind: "ruler",
+    from: near[0],
+    to: near[near.length - 1],
+    marks: near.map((x) => ({
+      at: x,
+      label: x === a ? (found ? f(x) : "□") : f(x),
+      tone: x === a ? ("answer" as const) : ("muted" as const),
+    })),
+  });
   const yoursSticks = say(n < 10 ? h.yoursFingers : h.yoursSticks);
 
   if (ask === "between") {
@@ -86,11 +110,17 @@ export function howToNeighbours(s: Setting): HowTo | null {
         say(h.isBetween(f(n - 1), f(n), f(n + 1)), track(run, [n])),
         say(h.yoursBetween),
       ],
-      another: [...withSticks(s, n - 1, 1, n), yoursSticks],
+      another: [
+        say(h.gapBetween(f(n - 1), f(n + 1)), gapLine(false)),
+        say(h.stepRight(f(n - 1), f(n)), gapLine(true)),
+        say(h.stepCheck(f(n), f(n + 1)), gapLine(true)),
+        say(h.yoursGapBetween),
+      ],
     };
   }
   if (ask === "after" || ask === "before") {
-    const run = upTo(Math.max(0, n - 3), n);
+    const run = around(3, 0);
+    if (run.length < 2) return null; // no room to count: try other numbers
     const after = ask === "after";
     return {
       prompt: after ? q.after(f(n)) : q.before(f(n)),
@@ -103,7 +133,19 @@ export function howToNeighbours(s: Setting): HowTo | null {
           : say(h.isBefore(f(n), f(a)), track(run, [a])),
         say(after ? h.yoursAfter : h.yoursBefore),
       ],
-      another: [...withSticks(s, n, 1, a), yoursSticks],
+      another: after
+        ? [
+            say(h.gapAfter(f(n)), gapLine(false)),
+            say(h.stepRight(f(n), f(a)), gapLine(true)),
+            say(h.checkBack(f(a), f(n)), gapLine(true)),
+            say(h.yoursGap),
+          ]
+        : [
+            say(h.gapBefore(f(n)), gapLine(false)),
+            say(h.stepLeft(f(n), f(a)), gapLine(true)),
+            say(h.stepCheck(f(a), f(n)), gapLine(true)),
+            say(h.yoursGap),
+          ],
     };
   }
   const more = ask === "more";

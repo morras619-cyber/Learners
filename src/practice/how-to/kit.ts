@@ -2,11 +2,22 @@
 import type { Messages } from "@/i18n/en";
 import type { HowToMessages } from "@/i18n/how-to-en";
 import { formatNumber as f, type Rng } from "../numbers";
+import { placesOf } from "../place-names";
 import type { Scene, Step, Tone, Token } from "../tutor";
 
 /** The child's own question: what it asks and its answer (server only, used to stay clear of it). */
 export type Own = { prompt: string; choices?: string[]; answer: string; says: string[] };
-export type Setting = { own: Own; params: unknown; rng: Rng; m: Messages; h: HowToMessages };
+export type Setting = {
+  own: Own;
+  params: unknown;
+  /** Grades 1 to 3 say "ones"; from Grade 4 "units". */
+  grade: number;
+  rng: Rng;
+  m: Messages;
+  h: HowToMessages;
+};
+/** The child's grade and words: enough to say something about their own question. */
+export type Words = Pick<Setting, "grade" | "m" | "h">;
 /** A fresh, smaller example worked in two different ways. `answer` is the example's own answer. */
 export type HowTo = { prompt: string; answer: string; steps: Step[]; another: Step[] };
 
@@ -17,8 +28,13 @@ export const tok = (text: string | number, tone: Tone = "plain"): Token => ({
 export const lines = (...ls: Token[][]): Scene => ({ kind: "lines", lines: ls });
 export const line = (text: string): Scene => lines([tok(text)]);
 export const none: Scene = { kind: "lines", lines: [] };
+/** Short sums stay on one line: "16 − 7 = 9" never breaks after the "=". */
+const together = (text: string) =>
+  text.replace(/[\d□?/\u00a0]+(?: [+−×÷=] [\d□?/\u00a0]+)+/g, (sum) =>
+    sum.length <= 20 ? sum.replace(/ /g, "\u00a0") : sum,
+  );
 export const say = (text: string, scene: Scene = none): Step => ({
-  say: text,
+  say: together(text),
   scene,
   mood: "thinking",
 });
@@ -47,6 +63,10 @@ export const list = (nums: number[]) => nums.map(f).join(", ");
 export const upTo = (from: number, to: number) =>
   Array.from({ length: Math.abs(to - from) + 1 }, (_, i) => (to >= from ? from + i : from - i));
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Place names from ones up: "ones" in Grades 1 to 3, "units" from Grade 4. */
+export const placeNames = (s: Words): readonly string[] =>
+  s.grade <= 3 ? [s.h.ones, ...placesOf(s.m).slice(1)] : placesOf(s.m);
 
 /** Whole numbers written in a text ("4 732" counts as one number). */
 export const numbersIn = (text: string): number[] =>

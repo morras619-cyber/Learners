@@ -12,9 +12,10 @@ import {
   submitAnswer,
   submitHelp,
   type AnswerResult,
+  type Explained,
   type HelpResult,
 } from "@/practice/session";
-import { showMeHow } from "@/practice/show-me-how";
+import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
 
@@ -78,6 +79,20 @@ const AnswerInput = z.object({
   resend: z.boolean().optional(),
 });
 
+type At = { sessionId: string; index: number };
+/** Once the answer is shown, the steps for the child's own question teach how (draft, one kind). */
+async function ownSteps(learnerId: string, at: At, r: AnswerResult): Promise<AnswerResult>;
+async function ownSteps(learnerId: string, at: At, r: HelpResult): Promise<HelpResult>;
+async function ownSteps(learnerId: string, at: At, r: AnswerResult | HelpResult) {
+  if (!r.ok) return r;
+  const opts = { drafts: getConfig().allowDraftContent };
+  const teach = <T extends Explained>(x: T) => ownQuestionSteps(getDb(), learnerId, at, x, opts);
+  const help = r.help?.step === "twin" ? { ...r.help, first: await teach(r.help.first) } : r.help;
+  // Only the steps change; the rest of the result stays as it was.
+  if ("explained" in r) return { ...r, help, explained: await teach(r.explained) };
+  return { ...(await teach(r)), help };
+}
+
 export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<AnswerResult> {
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
@@ -87,8 +102,12 @@ export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<
   const { sessionId, index, answer, resend } = parsed.data;
   // Refused: it is on record already, or the round ended with it.
   if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return answeredResult(getDb(), learner.id, sessionId, index, answer);
-  return r;
+    return ownSteps(
+      learner.id,
+      parsed.data,
+      await answeredResult(getDb(), learner.id, sessionId, index, answer),
+    );
+  return ownSteps(learner.id, parsed.data, r);
 }
 
 /** "Show me how": a worked example like the current question (never the question itself). */
@@ -116,6 +135,6 @@ export async function helpAction(input: z.infer<typeof HelpInput>): Promise<Help
   // submitHelp checks the session belongs to THIS child and that this help step is open.
   const r = await submitHelp(getDb(), learner.id, parsed.data);
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
-    return helpedResult(getDb(), learner.id, parsed.data);
-  return r;
+    return ownSteps(learner.id, parsed.data, await helpedResult(getDb(), learner.id, parsed.data));
+  return ownSteps(learner.id, parsed.data, r);
 }

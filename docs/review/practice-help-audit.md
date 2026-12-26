@@ -110,18 +110,23 @@ is a rough count by length.
 
 Each has one proposed outcome. IDs are for tracking under #67 and #51.
 
-| ID    | Finding                                                                                                                                                                           | Outcome                                                                            |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| PH-01 | 37 of the 99 maths kinds say only what to find or give the answer. They cover 600 of 1 054 links.                                                                                 | **Fix**: five kinds drafted (section 6); the rest after the founder's feedback     |
-| PH-02 | Adding and subtracting big numbers: the help for 276 403 − 146 332 says "Start at 276 403 and count back 146 332". No child can do that.                                          | **Fix**: drafted                                                                   |
-| PH-03 | After the second mistake the child sees the steps for their own question. Those are still the old, weak steps, also for the five drafted kinds.                                   | **Open question**: use the new lessons there too, once approved                    |
-| PH-04 | In all other subjects, the help after a first mistake is the hint the child may already have read. There is no second way.                                                        | **Open question**: needs a small new field and a place on the screen               |
-| PH-05 | One sentence, "Read the sentence. Which word makes sense?", is the hint of 930 English questions; "Lees die sin. Watter woord pas?" of 664 Afrikaans ones. It is the task itself. | **Fix** later: a real way to test a word in a sentence, per kind of word           |
-| PH-06 | The same kind of hint sometimes sits on the wrong question: ENGHL-G2-T3-02-11-Q6 ("Kabelo and Tumi \_\_\_ a dog") gets a spelling hint, but the child must choose have or has.    | **Fix** later: a content reviewer reads the shared hints of each objective         |
-| PH-07 | About 100 hints contain the answer. The rules miss some: NST-G6-T1-01-01-Q4, "It is a kind of sugar", where only one choice has "sugar" in it.                                    | **Fix**: draft hints in `docs/drafts/practice-hints-nst-draft.md`; then the others |
-| PH-08 | In Grades 4 to 7, most hints of the content subjects point only. A hint such as "Four purposes." or "It is pure." does not help a child who is stuck.                             | **Teacher review**: a teacher reads a sample per subject before rewriting          |
-| PH-09 | Small language slips in the maths steps: "1 weeks = 7 days", "A equilateral triangle", "colour 1 parts", "1 year(s)".                                                             | **Fix** later: these words are in frozen files, so they need their own change      |
-| PH-10 | On a small phone the Afrikaans "Volgende" button broke into "Volgend / e" on every step.                                                                                          | **Fix**: done in `src/components/kids/Tutor.tsx`                                   |
+| ID    | Finding                                                                                                                                                                           | Outcome                                                                                                                    |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| PH-01 | 37 of the 99 maths kinds say only what to find or give the answer. They cover 600 of 1 054 links.                                                                                 | **Fix**: five kinds drafted (section 6); the rest after the founder's feedback                                             |
+| PH-02 | Adding and subtracting big numbers: the help for 276 403 − 146 332 says "Start at 276 403 and count back 146 332". No child can do that.                                          | **Fix**: drafted. The example has three digits and opens or swaps in the same way as the child's sum                       |
+| PH-03 | After the second mistake the child sees the steps for their own question. For most kinds those are still the old, weak steps.                                                     | **Test**: drafted for putting numbers in order only, on the website. **Open question**: do the same for the other kinds?   |
+| PH-04 | In all other subjects, the help after a first mistake is the hint the child may already have read. There is no second way.                                                        | **Open question**: needs a small new field and a place on the screen                                                       |
+| PH-05 | One sentence, "Read the sentence. Which word makes sense?", is the hint of 930 English questions; "Lees die sin. Watter woord pas?" of 664 Afrikaans ones. It is the task itself. | **Fix** later: a real way to test a word in a sentence, per kind of word                                                   |
+| PH-06 | The same kind of hint sometimes sits on the wrong question: ENGHL-G2-T3-02-11-Q6 ("Kabelo and Tumi \_\_\_ a dog") gets a spelling hint, but the child must choose have or has.    | **Fix** later: a content reviewer reads the shared hints of each objective                                                 |
+| PH-07 | About 100 hints contain the answer. The rules miss some: NST-G6-T1-01-01-Q4, "It is a kind of sugar", where only one choice has "sugar" in it.                                    | **Fix**: draft hints in `docs/drafts/practice-hints-nst-draft.md`; then the others                                         |
+| PH-08 | In Grades 4 to 7, most hints of the content subjects point only. A hint such as "Four purposes." or "It is pure." does not help a child who is stuck.                             | **Teacher review**: a teacher reads a sample per subject before rewriting                                                  |
+| PH-09 | Small language slips in the maths steps: "1 weeks = 7 days", "A equilateral triangle", "colour 1 parts", "1 year(s)".                                                             | **Fix** later: these words are in frozen files, so they need their own change                                              |
+| PH-10 | On a small phone the Afrikaans "Volgende" button broke into "Volgend / e" on every step.                                                                                          | **Fix**: done in `src/components/kids/Tutor.tsx`                                                                           |
+| PH-11 | The phone app shows only the words of a step: no picture, and no second way (`mobile/LivePractice.js`). Words that point at a picture would point at nothing.                     | **Fix**: the phone keeps the steps from before. **Open question**: draw the pictures in the phone app                      |
+| PH-12 | Every picture in the tutor was hidden from a screen reader, and each new step was put in a new live region, which is often not read out.                                          | **Fix**: each picture has words now, and the live region stays. **Teacher review**: listen to it with a real screen reader |
+| PH-13 | × and ÷ stories with a number above 10 (247 ÷ 19): a small picture shows the meaning, not a method.                                                                               | **Fix**: those keep the steps from before. **Open question**: which written method, per grade?                             |
+| PH-14 | Fractions with different bottom numbers where a whole must be opened (3 1/4 − 1 2/3) have no draft.                                                                               | **Fix**: those keep the steps from before. **Open question**: write that lesson                                            |
+| PH-15 | The app says "units" and the table says U in Grades 1 to 3; the drafts now say "ones" and O. The child's own question still says U.                                               | **Teacher review**: which word do the schools use, in both languages?                                                      |
 
 ### The ten to fix first
 
@@ -148,14 +153,15 @@ Fractions (`add-subtract-fractions`, draft 4) has only 5 links but is the hardes
 
 ## 6. The six drafts
 
-Drafts 1 to 5 work in the app, but **only where draft content may be shown** (the setting
+Drafts 1 to 5 work on the website, but not in the phone app (PH-11), and **only where draft content may be shown** (the setting
 `ALLOW_DRAFT_CONTENT`; it is off for real use). With it off, the help is exactly as before.
 
 | Draft | Kind                                       | First way                                                                       | Second way ("Show me another way")            | Band               |
 | ----- | ------------------------------------------ | ------------------------------------------------------------------------------- | --------------------------------------------- | ------------------ |
 | 1     | Put numbers in order                       | Digits under each other: count them, then compare from the left, place by place | Walk along a number line                      | Intermediate       |
 |       | the same, up to 20                         | Count from 0 and listen for the numbers                                         | A bar for each number                         | Foundation         |
-| 2     | Just before, after, between, more, less    | Count on or back; count the jumps, not the start                                | Tens and ones with sticks                     | Foundation         |
+| 2     | Just before, after, between                | Count, and stop at the number                                                   | A number line with a gap                      | Foundation         |
+|       | More and less                              | Count on or back; count the jumps, not the start                                | Tens and ones with sticks                     | Foundation         |
 | 3     | Add and subtract                           | Up to 99: break up the second number and jump. Bigger: open a ten               | The other of the two                          | Both               |
 | 4     | Add and subtract fractions                 | Colour the pieces, or cut them until they are the same size                     | A number line, or count in the bottom numbers | Intermediate and 7 |
 | 5     | Story sums                                 | What do we know? See it as a bar, rows or rounds. Then the sum, and a check     | Jumps on a number line                        | Both               |
@@ -180,13 +186,19 @@ understanding.
 - The hand-written counts carry the 11% error above. The maths classes are one reader's judgement.
 - The "Creative Arts" row adds up dance, drama, music and visual art.
 - Lessons and check-ups (the teaching engine, journeys, Grade 6 fractions ideas) are outside this audit.
-- Draft 3 shows opening one ten. A sum that also opens a hundred (29 231 − 10 871) needs the same step
-  again, and the draft does not show that yet.
+- Draft 3 uses three digits at most. For a bigger sum the last step says that each next place works the
+  same way; the example does not show thousands.
+- About 1 in 20 questions of the five kinds have no draft and keep the steps from before: very small
+  numbers in Grade 1 (every example would show the answer), PH-13 and PH-14.
+- Draft 4 does not show how to simplify an answer.
 - Draft lessons still move on with "Next". Two steps ask the child to decide first, but no answer is taken.
 - The methods follow the objective's own wording and number range. A CAPS page for each method still has to
   be added by the CAPS specialist.
 - The drafts were never read by a teacher, by a first-language Afrikaans speaker, or by a child.
 - Nobody can say yet that the drafts help children learn.
+
+Corrected on 26 December 2026 after two separate AI reviews of the first version. Those reviews are not
+a teacher's judgement.
 
 Next: `subject-specialist` checks the maths and the words per grade, `language-accessibility` checks the
 Afrikaans and the reading level, and `content-auditor` repeats the hand-sort of the 99 kinds.

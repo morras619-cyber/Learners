@@ -7,6 +7,7 @@
  * back to the child's question and says how to start, not what the answer is.
  */
 import type { Step } from "../tutor";
+import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToFractions } from "./fractions";
 import type { HowTo, Setting } from "./kit";
@@ -29,9 +30,12 @@ const calm = (steps: Step[]): Step[] =>
 /** The draft lesson for this kind of question, or null: then the template's own lesson is used. */
 export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   const make = Object.hasOwn(DRAFTS, templateKey) ? DRAFTS[templateKey] : null;
-  const x = make?.(s) ?? null;
-  // Never the child's own question or answer, whatever the lesson above did.
-  if (!x || x.prompt === s.own.prompt) return null;
-  if (x.answer.replace(/[ \u00a0]/g, "") === s.own.answer.replace(/[ \u00a0]/g, "")) return null;
-  return { ...x, steps: calm(x.steps), another: calm(x.another) };
+  if (!make) return null;
+  // Never the child's own question, or their answer anywhere in the example: try other numbers.
+  for (let i = 0; i < 40; i++) {
+    const x = make(s);
+    if (x && x.prompt !== s.own.prompt && !showsAnswer(x, s.own))
+      return { ...x, steps: calm(x.steps), another: calm(x.another) };
+  }
+  return null;
 }

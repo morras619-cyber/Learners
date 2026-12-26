@@ -10,8 +10,8 @@ import { howToAf } from "@/i18n/how-to-af";
 import { howToEn } from "@/i18n/how-to-en";
 import type { Prisma } from "@/generated/prisma/client";
 import { seededRng } from "./numbers";
-import { scriptedAnswer, startPractice, submitAnswer, tutorExample } from "./session";
-import { showMeHow } from "./show-me-how";
+import { scriptedAnswer, startPractice, submitAnswer, submitHelp, tutorExample } from "./session";
+import { ownQuestionSteps, showMeHow } from "./show-me-how";
 
 const db = testDb();
 type Item = {
@@ -109,5 +109,48 @@ describe("showMeHow", () => {
     const now = await showMeHow(db, child.id, id, { drafts: false, rng: seededRng(9) });
     expect(now).toEqual(await tutorExample(db, child.id, id, seededRng(9)));
     expect(now).not.toHaveProperty("another");
+  });
+});
+
+describe("ownQuestionSteps: after the second mistake", () => {
+  /** A first question answered wrong, and wrong again: the answer is on the screen. */
+  async function wrongTwice(grade: number) {
+    const { child, id } = await orderRound(grade);
+    const wrong = async () => {
+      const p = (await planOf(id)).items[0];
+      const q = p.variants![(p.level ?? 1) - 1];
+      return q.choices!.findIndex((c) => c !== q.answer);
+    };
+    const answer = String(await wrong());
+    const first = await submitAnswer(db, child.id, { sessionId: id, index: 0, answer });
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.tutor).toBeNull(); // still a secret after the first mistake
+    const second = await submitHelp(db, child.id, {
+      sessionId: id,
+      index: 0,
+      step: "again",
+      answer,
+    });
+    if (!second.ok) throw new Error(second.reason);
+    const shown = second.help?.step === "twin" ? second.help.first : second.explained;
+    return { child, id, shown };
+  }
+
+  it.each([2, 6])("uses the new method on the child's own numbers (Grade %i)", async (grade) => {
+    const { child, id, shown } = await wrongTwice(grade);
+    const at = { sessionId: id, index: 0 };
+    const before = JSON.stringify(await planOf(id));
+    const now = await ownQuestionSteps(db, child.id, at, shown, { drafts: true });
+    expect(now.tutor).not.toEqual(shown.tutor);
+    expect([howToEn.order.count, howToEn.order.sayAll]).toContain(now.tutor![0].say);
+    expect(now.onesHeading).toBe(grade <= 3 ? "O" : undefined);
+    expect(now.correctAnswer).toBe(shown.correctAnswer);
+    expect(JSON.stringify(await planOf(id))).toBe(before); // nothing stored
+    // Drafts off, another child, or no steps to show: exactly as before.
+    expect(await ownQuestionSteps(db, child.id, at, shown, { drafts: false })).toBe(shown);
+    const other = await makeChild(grade, "Sam");
+    expect(await ownQuestionSteps(db, other.id, at, shown, { drafts: true })).toBe(shown);
+    const secret = { correctAnswer: "", tutor: null };
+    expect(await ownQuestionSteps(db, child.id, at, secret, { drafts: true })).toBe(secret);
   });
 });

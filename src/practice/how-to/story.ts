@@ -19,6 +19,12 @@ function readStory(s: Setting): { op: Op; signs: boolean } | null {
   return null;
 }
 
+/** Both parts of the child's × or ÷ are at most 10: groups can be drawn, and tables are enough. */
+function fitsTables(s: Setting, op: "×" | "÷"): boolean {
+  const [a, b] = numbersIn(s.own.prompt);
+  return op === "×" ? a <= 10 && b <= 10 : b <= 10 && a / b <= 10;
+}
+
 /** Up to a round number first, then the rest. */
 function viaTen(from: number, to: number): number[] {
   const round = Math.ceil(from / 10) * 10;
@@ -33,6 +39,9 @@ export function howToStory(s: Setting): HowTo | null {
   const { op, signs } = story;
   const params = s.params as Params;
   const max = biggest(s.params, 20);
+  // A small picture shows what a × or ÷ story means, not how to work out 247 ÷ 19. Beyond the
+  // times tables the template's own lesson stays (a real method is still to be written).
+  if ((op === "×" || op === "÷") && !fitsTables(s, op)) return null;
   const money = /R\d/.test(s.own.prompt);
   const who = pick(rng, m.mq.names);
   const thing = pick(rng, m.mq.storyThings);
@@ -132,7 +141,7 @@ export function howToStory(s: Setting): HowTo | null {
       steps: [
         say(h.timesKnow(f(a), amount(b)), line(`${f(a)}   ${f(b)}`)),
         say(h.timesPicture(f(b)), rows),
-        say(h.timesWhy(f(b), f(a), again), rows),
+        say(h.timesWhy(f(b), again), rows),
         ...(signs ? [say(h.timesSign(`${f(a)} × ${f(b)} = ${f(a * b)}`), rows)] : []),
         say(h.yoursTimes),
       ],
@@ -156,6 +165,7 @@ export function howToStory(s: Setting): HowTo | null {
   const { k, r } = got;
   const n = k * r;
   const back = `${Array.from({ length: k }, () => f(r)).join(" + ")} = ${f(n)}`;
+  const sharers = money ? h.friends : h.children;
   const rounds = (total: number): Scene => ({ kind: "groups", total, size: k });
   const stops = Array.from({ length: r + 1 }, (_, i) => i * k);
   const [ownThings, ownKids] = numbersIn(s.own.prompt);
@@ -164,10 +174,10 @@ export function howToStory(s: Setting): HowTo | null {
     prompt: money ? m.mq.storyShareMoney(f(n), f(k)) : m.mq.storyShare(f(n), thing, f(k)),
     answer: String(r),
     steps: [
-      say(h.shareKnow(amount(n), f(k)), line(`${f(n)}   ${f(k)}`)),
-      say(h.shareRound(f(k)), rounds(k)),
+      say(h.shareKnow(amount(n), f(k), sharers), line(`${f(n)}   ${f(k)}`)),
+      say(h.shareRound(f(k), sharers), rounds(k)),
       say(h.shareAgain(f(r), f(n)), rounds(n)),
-      say(h.shareWhy(f(r)), rounds(n)),
+      say(h.shareWhy(f(r), sharers), rounds(n)),
       ...(signs ? [say(h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`), rounds(n))] : []),
       say(h.shareCheck(back), line(back)),
       say(h.yoursShare),
@@ -176,7 +186,7 @@ export function howToStory(s: Setting): HowTo | null {
     another: [
       say(h.shareJumps(f(k), f(n)), jumps(stops, 0)),
       ...stops.slice(1).map((x, i) => say(h.jumpTo(f(k), f(x)), jumps(stops, i + 1))),
-      say(h.countJumps(f(r)), jumps(stops)),
+      say(h.countJumps(f(r), sharers), jumps(stops)),
       say(h.yoursJumps),
     ],
   };

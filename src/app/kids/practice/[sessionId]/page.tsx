@@ -10,6 +10,7 @@ import { SoundToggle } from "@/components/kids/SoundToggle";
 import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
 import { hasPracticeQuestions, practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
+import { ownQuestionSteps } from "@/practice/show-me-how";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
@@ -54,6 +55,20 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
   if (!view) notFound();
+  // Opened again on the second question: the first one's steps teach how, as they did before.
+  const help =
+    view.help?.step === "twin"
+      ? {
+          ...view.help,
+          first: await ownQuestionSteps(
+            getDb(),
+            learner.id,
+            { sessionId, index: view.index },
+            view.help.first,
+            { drafts: getConfig().allowDraftContent },
+          ),
+        }
+      : view.help;
   const m = messagesFor(learner.language);
   const t = m.kids;
   const buddy = buddyOf(learner);
@@ -204,7 +219,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       startWithTutor={view.startWithTutor}
       noHints={view.noHints}
       grade={learner.gradeNumber}
-      help={view.help}
+      help={help}
       justStarted={fresh}
     />
   );

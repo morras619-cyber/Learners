@@ -23,12 +23,12 @@ Band: Intermediate (Grades 4 to 6): from something real, to the idea, to the wor
 
 **Today:** Does an open switch leave a gap? / Los 'n oop skakelaar 'n gaping?
 
-| Step        | English                                                                                | Afrikaans                                                                                       |
-| ----------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1           | Electricity needs a path that goes all the way round, like a race track.               | Elektrisiteit het 'n pad nodig wat reg rondom loop, soos 'n renbaan.                            |
-| 2           | A switch is a piece of that path. When it is open, the two ends do not touch.          | 'n Skakelaar is 'n stuk van daardie pad. As dit oop is, raak die twee punte nie aan mekaar nie. |
-| 3           | Can the electricity still get all the way round? Now choose your word.                 | Kan die elektrisiteit nog reg rondom gaan? Kies nou jou woord.                                  |
-| Another way | Make a ring with your thumb and finger. That is a closed switch. Now open your finger. | Maak 'n ring met jou duim en vinger. Dit is 'n toe skakelaar. Maak nou jou vinger oop.          |
+| Step        | English                                                                                                              | Afrikaans                                                                                                   |
+| ----------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 1           | Electricity needs a path that goes all the way round, like a race track.                                             | Elektrisiteit het 'n pad nodig wat reg rondom loop, soos 'n renbaan.                                        |
+| 2           | A switch is a piece of that path. When it is open, the two ends do not touch.                                        | 'n Skakelaar is 'n stuk van daardie pad. As dit oop is, raak die twee punte nie aan mekaar nie.             |
+| 3           | Can the electricity still get all the way round? Now choose your word.                                               | Kan die elektrisiteit nog reg rondom gaan? Kies nou jou woord.                                              |
+| Another way | Make a ring with your thumb and finger. That is a closed switch. Now lift your finger away. Is the ring still whole? | Maak 'n ring met jou duim en vinger. Dit is 'n toe skakelaar. Lig nou jou vinger weg. Is die ring nog heel? |
 
 **What it guards against:** "open" sounds like "open the tap", so a child thinks open means it flows.
 **Fresh check (new form):** a drawing of a circuit with an open switch: does the bulb light? Why?
@@ -44,10 +44,11 @@ Band: Intermediate (Grades 4 to 6): from something real, to the idea, to the wor
 | ----------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | 1           | Look at three words in the question: food, makes, itself.                                                        | Kyk na drie dele van die vraag: voedsel, self, maak.                                                              |
 | 2           | Ask of each choice: does the plant make this, or does it come from people?                                       | Vra by elke keuse: maak die plant dit, of kom dit van mense af?                                                   |
-| 3           | Ask of the ones left: does the plant use it for energy, or let it go into the air?                               | Vra by dié wat oorbly: gebruik die plant dit vir energie, of laat hy dit in die lug vry?                          |
+| 3           | Food has energy in it. Ask of the ones left: is it a food, or a gas in the air?                                  | Voedsel het energie in. Vra by dié wat oorbly: is dit voedsel, of 'n gas in die lug?                              |
 | Another way | Think of a kitchen in a leaf. Sunlight, water and air go in. What does it cook, and what goes out of the window? | Dink aan 'n kombuis in 'n blaar. Sonlig, water en lug gaan in. Wat maak dit gaar, en wat gaan by die venster uit? |
 
-**What it guards against:** "plant food" from the shop is fertiliser, not the plant's food.
+**What it guards against:** "plant food" from the shop is fertiliser, not the plant's food. (A plant also uses
+some oxygen itself, so the draft no longer says that oxygen only goes out. A teacher must check step 3.)
 **Fresh check:** why does a plant in a dark cupboard get weak, even with fertiliser?
 
 ## 3. NST-G5-T3-02-06-Q1
@@ -58,12 +59,12 @@ Band: Intermediate (Grades 4 to 6): from something real, to the idea, to the wor
 **Today:** Water and electricity do not mix. / Water en elektrisiteit meng nie. **It helps with one
 of the four choices only.**
 
-| Step        | English                                                                                               | Afrikaans                                                                                            |
-| ----------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 1           | Read one choice at a time. Do not look for just one answer.                                           | Lees een keuse op 'n slag. Moenie net een antwoord soek nie.                                         |
-| 2           | Ask: could electricity get into the person? It moves easily through metal, water and people.          | Vra: kan elektrisiteit in die mens in beweeg? Dit gaan maklik deur metaal, water en mense.           |
-| 3           | If it could, that choice is not safe. If it could not, tap it. Then read the next one.                | As dit kan, is daardie keuse nie veilig nie. As dit nie kan nie, tik dit. Lees dan die volgende een. |
-| Another way | For each choice, picture where the person's hand is. Is it close to something with electricity in it? | Sien by elke keuse waar die mens se hand is. Is dit naby iets met elektrisiteit in?                  |
+| Step        | English                                                                                               | Afrikaans                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| 1           | Read one choice at a time. Do not look for just one answer.                                           | Lees een keuse op 'n slag. Moenie net een antwoord soek nie.                                          |
+| 2           | Ask: could electricity get into the person? It moves easily through metal, water and people.          | Vra: kan elektrisiteit deur die persoon se liggaam gaan? Dit gaan maklik deur metaal, water en mense. |
+| 3           | If it could, that choice is not safe. If it could not, tap it. Then read the next one.                | As dit kan, is daardie keuse nie veilig nie. As dit nie kan nie, tik dit. Lees dan die volgende een.  |
+| Another way | For each choice, picture where the person's hand is. Is it close to something with electricity in it? | Stel jou by elke keuse voor waar die persoon se hand is. Is dit naby iets met elektrisiteit in?       |
 
 **Safety:** the words never ask a child to try anything with electricity. A teacher must check this one.
 **Fresh check:** a picture of a kitchen: tap the dangerous thing and say why.
@@ -79,8 +80,8 @@ klok wat vibreer? **This asks the same question again, in harder words.**
 | Step        | English                                                                      | Afrikaans                                                                      |
 | ----------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | 1           | Think of a stone that falls into still water. Rings move out from it.        | Dink aan 'n klip wat in stil water val. Kringe beweeg daarvan weg.             |
-| 2           | Do the rings go to one side only? Sound moves away from a bell like that.    | Gaan die kringe net na een kant toe? Klank beweeg ook so van 'n klok af weg.   |
-| 3           | Now put people around the bell in your mind. Whom does the sound reach?      | Sit nou in jou gedagtes mense om die klok. By wie kom die klank uit?           |
+| 2           | Do the rings go to one side only? Sound spreads out the way the rings do.    | Gaan die kringe net na een kant toe? Klank versprei soos die kringe.           |
+| 3           | Now put people around the bell in your mind. Who does the sound reach?       | Sit nou in jou gedagtes mense om die klok. By wie kom die klank uit?           |
 | Another way | Ask someone to stand still and hum. Walk around them. Where can you hear it? | Vra iemand om stil te staan en te neurie. Loop om hulle. Waar kan jy dit hoor? |
 
 **What it guards against:** we look at a sound, so a child thinks it only comes forwards, like light

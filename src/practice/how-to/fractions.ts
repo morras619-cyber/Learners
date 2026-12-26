@@ -7,6 +7,7 @@ import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import { cap, f, line, lines, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
+import { mix, wholesLesson } from "./fractions-wholes";
 
 type Fr = { n: number; d: number };
 /** Only pieces both languages have a word for. */
@@ -18,9 +19,19 @@ export function howToFractions(s: Setting): HowTo | null {
   const { m, rng } = s;
   const h = s.h.fraction;
   const add = s.own.prompt.includes("+");
-  const own = [...s.own.prompt.matchAll(/(\d+)\/(\d+)/g)].map((x) => ({ n: +x[1], d: +x[2] }));
+  const own = [...s.own.prompt.matchAll(/(?:(\d+)\s)?(\d+)\/(\d+)/g)].map((x) => ({
+    w: Number(x[1] ?? 0),
+    n: +x[2],
+    d: +x[3],
+  }));
   if (own.length !== 2) return null;
-  const mixed = /\d\s\d+\/\d+/.test(s.own.prompt);
+  const mixed = own.some((x) => x.w > 0);
+  // Pieces that make a whole, or a whole that must be opened first.
+  const [p, q] = own.map((x) => x.n / x.d);
+  const crosses = add ? p + q > 1 - 1e-9 : p < q - 1e-9;
+  if (crosses && own[0].d === own[1].d) return wholesLesson(s, [own[0], own[1]], add);
+  // Different sizes AND a whole to open: no lesson yet, the template's own steps stay.
+  if (crosses && !add) return null;
   const [d1, d2] = own.map((x) => x.d);
   const same = d1 === d2;
   const related = d1 % d2 === 0 || d2 % d1 === 0;
@@ -53,10 +64,12 @@ export function howToFractions(s: Setting): HowTo | null {
     const d = (a.d * b.d) / gcd(a.d, b.d);
     const [x, y] = [(a.n * d) / a.d, (b.n * d) / b.d];
     const n = add ? x + y : x - y;
-    // Less than one whole, and nothing left to simplify: this example is about adding only.
-    if (n <= 0 || n >= d || gcd(n, d) !== 1) return null;
+    // Past one whole only when the child's own sum is; and nothing left to simplify.
+    if (n <= 0 || (crosses ? n <= d : n >= d) || gcd(n, d) !== 1) return null;
     const answer = { n, d };
-    if (wr(answer) === s.own.answer || s.own.choices?.includes(wr(answer))) return null;
+    const shown = crosses ? mix({ w: 1, n: n - d, d }) : wr(answer);
+    if ([s.own.answer, ...(s.own.choices ?? [])].some((c) => c.replace(/ /g, "\u00a0") === shown))
+      return null;
     if (wr(a) === wr(own[0]) && wr(b) === wr(own[1])) return null;
     return { a, b, x: { n: x, d }, y: { n: y, d }, answer };
   }, 2000);
@@ -73,7 +86,19 @@ export function howToFractions(s: Setting): HowTo | null {
   const sum = `${wr(a)} ${op} ${wr(b)}`;
   const whole = mixed ? [say(h.yoursWhole, line(s.own.prompt))] : [];
   const keep = say(h.keep(many(d), f(d)), line(`${wr(x)} ${op} ${wr(y)} = ${wr(answer)}`));
-  const base = { prompt: `${sum} = ?`, answer: wr(answer) };
+  // More pieces than one whole has: swap a full set for 1.
+  const over = { n: answer.n - d, d };
+  const final = crosses ? mix({ w: 1, ...over }) : wr(answer);
+  const swap = crosses
+    ? [
+        say(
+          s.h.wholes.makeWhole(pieces({ n: d, d }), pieces(answer), pieces(over)),
+          strips({ n: d, d }, over),
+        ),
+        say(s.h.wholes.answer(final), line(`${sum} = ${final}`)),
+      ]
+    : [];
+  const base = { prompt: `${sum} = ?`, answer: final };
 
   if (same) {
     const end = Math.max(a.n, answer.n);
@@ -99,7 +124,7 @@ export function howToFractions(s: Setting): HowTo | null {
           b: add ? b.n : 0,
         }),
         keep,
-        say(h.yoursSame, line(s.own.prompt)),
+        say(h.yoursSame(add), line(s.own.prompt)),
         ...whole,
       ],
       another: [
@@ -144,9 +169,9 @@ export function howToFractions(s: Setting): HowTo | null {
       ...cuts,
       say(
         (add ? h.addPieces : h.takePieces)(pieces(x), pieces(y), pieces(answer)),
-        strips(x, y, answer),
+        crosses ? strips(x, y) : strips(x, y, answer),
       ),
-      keep,
+      ...(crosses ? swap : [keep]),
       say(h.yoursCut, line(s.own.prompt)),
       ...whole,
     ],
@@ -162,6 +187,7 @@ export function howToFractions(s: Setting): HowTo | null {
         say(h.times(f(from.d), f(to.d), f(d / from.d)), line(`${wr(from)} = ${wr(to)}`)),
       ),
       say(h.tops(topSum, add), line(`${wr(x)} ${op} ${wr(y)} = ${wr(answer)}`)),
+      ...swap,
       say(h.yoursLists, line(s.own.prompt)),
       ...whole,
     ],
