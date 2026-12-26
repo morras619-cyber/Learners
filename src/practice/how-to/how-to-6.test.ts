@@ -170,4 +170,30 @@ describe("whole numbers, Grades 4 to 7", () => {
     }
     expect(whole).toBeGreaterThan(0);
   });
+
+  it("columns: the child is asked what a digit is worth, and no true answer is turned down", () => {
+    let asked = 0;
+    for (const { lesson } of lessons("multiply", 15))
+      lesson.another.forEach((step) => {
+        if (!("choose" in step) || !step.choose) return;
+        const q = /^(?:How much is the|Hoeveel is die) (\d) in ([\d ]+) (?:worth|werd)\?$/.exec(
+          plain(step.choose.question),
+        );
+        if (!q) return;
+        asked++;
+        const places = [...q[2].replace(/ /g, "")].reverse();
+        const worth = places.flatMap((x, i) => (x === q[1] ? [Number(x) * 10 ** i] : []));
+        step.choose.options.forEach((o, i) =>
+          expect(worth.includes(value(o.text)), `${q[0]} ${o.text}`).toBe(i === step.choose!.right),
+        );
+        // What is said next uses the same worth: a 0 for × 10, then × the digit.
+        const say = plain(step.say);
+        const good = value(step.choose.options[step.choose.right].text);
+        const [, times, all] = /× (\d[\d ]*) = (\d[\d ]*)\.$/.exec(say)!;
+        expect(value(times), say).toBe(good);
+        expect(value(all) % (good / Number(q[1])), say).toBe(0);
+        expect(say).toContain(`× ${good / Number(q[1])}. `);
+      });
+    expect(asked).toBeGreaterThan(50);
+  });
 });
