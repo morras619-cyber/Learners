@@ -80,8 +80,9 @@ async function Picker() {
   return frame(
     <>
       {/* Before a child is chosen we do not know their language: say it in both. */}
-      <Welcome />
-      <div>
+      {/* The Sketchbook look goes straight to the children: no slogan or second lion above them. */}
+      {!sketch || children.length === 0 ? <Welcome /> : <Logo className="mx-auto" />}
+      <div className={sketch ? "flex flex-col items-center text-center" : undefined}>
         <h1 className={sketch ? sk.title : "text-3xl font-black text-[#1b2540]"}>
           Who is learning?
         </h1>
@@ -164,7 +165,7 @@ export default function KidsHome() {
   // The frame is chosen per request, inside the streamed part, so the prebuilt page shell
   // never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
       <Framed />
     </Suspense>
   );

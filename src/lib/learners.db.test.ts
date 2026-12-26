@@ -484,4 +484,83 @@ describe("PIN tries per device", () => {
     );
     expect(later.ok).toBe(true);
   });
+
+  // Night review, 26 December 2026: brothers and sisters who change places often were locked out,
+  // because a correct PIN also used up one of the 20 tries.
+  describe("a correct PIN does not use up a try", () => {
+    const t0 = new Date("2026-12-03T08:00:00Z");
+    async function family(n: number) {
+      const parent = await makeParent("siblings@example.com");
+      const kids = [];
+      for (let i = 0; i < n; i++)
+        kids.push(
+          await createChild(db, parent.id, { ...lindi, nickname: `Kid${i}`, pin: `${1000 + i}` }),
+        );
+      const { token, device } = await createFamilyDevice(db, parent.id);
+      const count = async () =>
+        (await db.rateLimit.findUnique({ where: { key: `app:pin:${device.id}` } }))?.count ?? 0;
+      return { kids, token, count };
+    }
+    const reason = (r: Awaited<ReturnType<typeof childLogin>>) => (r.ok ? "ok" : r.reason);
+
+    it("30 correct log-ins in a row all work", async () => {
+      const { kids, token, count } = await family(2);
+      for (let i = 0; i < 30; i++) {
+        const r = await childLogin(db, token, kids[i % 2].id, `${1000 + (i % 2)}`, t0);
+        expect(reason(r)).toBe("ok");
+      }
+      expect(await count()).toBe(0);
+    });
+
+    it("wrong tries keep counting, with correct ones in between: the 21st is still refused", async () => {
+      const { kids, token, count } = await family(6);
+      let wrong = 0;
+      // Child 5's PIN is known; it is used again and again to try to win back tries.
+      for (let round = 0; round < 4; round++)
+        for (const k of kids.slice(0, 5)) {
+          expect(reason(await childLogin(db, token, k.id, "9999", t0))).toBe("wrong_pin");
+          wrong++;
+          // At 20 the allowance is gone, also for the known PIN.
+          const known = reason(await childLogin(db, token, kids[5].id, "1005", t0));
+          expect(known).toBe(wrong < 20 ? "ok" : "device_busy");
+          if (wrong < 20) expect(await count()).toBe(wrong);
+        }
+      expect(reason(await childLogin(db, token, kids[0].id, "1000", t0))).toBe("device_busy");
+      // A refused try is never given back.
+      expect(await count()).toBeGreaterThan(20);
+    });
+
+    it("a correct PIN does not shorten or move the 15 minutes", async () => {
+      const { kids, token } = await family(6);
+      const at = (minutes: number) => new Date(t0.getTime() + minutes * 60_000);
+      for (const k of kids.slice(0, 5))
+        for (let i = 0; i < 4; i++) await childLogin(db, token, k.id, "9999", at(0));
+      expect(reason(await childLogin(db, token, kids[5].id, "1005", at(14)))).toBe("device_busy");
+      expect(reason(await childLogin(db, token, kids[5].id, "1005", at(16)))).toBe("ok");
+    });
+
+    it("the lock on one child is unchanged: a sibling's correct PIN does not open it", async () => {
+      const { kids, token, count } = await family(2);
+      const said = [];
+      for (let i = 0; i < 5; i++) {
+        said.push(reason(await childLogin(db, token, kids[0].id, "9999", t0)));
+        await childLogin(db, token, kids[1].id, "1001", t0);
+      }
+      expect(said).toEqual(["wrong_pin", "wrong_pin", "wrong_pin", "wrong_pin", "locked"]);
+      // Even the right PIN is refused while locked, and that try counts too.
+      expect(reason(await childLogin(db, token, kids[0].id, "1000", t0))).toBe("locked");
+      expect(await count()).toBe(6);
+    });
+
+    it("tries at the same moment are each counted once", async () => {
+      const { kids, token, count } = await family(4);
+      await Promise.all(
+        kids.flatMap((k, i) => [
+          childLogin(db, token, k.id, `${1000 + i}`, t0),
+          childLogin(db, token, k.id, "9999", t0),
+        ]),
+      );
+      expect(await count()).toBe(4);
+    });
+  });
 });

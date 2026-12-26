@@ -18,7 +18,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { audit } from "./audit";
-import { hitRateLimit, LIMITS } from "./rate-limit";
+import { hitRateLimit, LIMITS, refundRateLimit } from "./rate-limit";
 import { hasCurrentConsent } from "./consent";
 import { verifyPin } from "./pin";
 
@@ -189,7 +189,9 @@ export async function childLogin(
   });
   if (!child) return { ok: false, reason: "not_found" };
   // A cap on PIN tries for the whole device, across all its children (on top of the
-  // per-child lock below), so nobody can work through every profile.
+  // per-child lock below), so nobody can work through every profile. Every try is counted before
+  // the PIN is looked at; only a correct one gets its own try back, at the end (founder, 26
+  // December 2026: siblings who change places often were locked out). Wrong tries stay counted.
   if (!(await hitRateLimit(db, `pin:${device.id}`, LIMITS.pinPerDevice, now))) {
     return { ok: false, reason: "device_busy" };
   }
@@ -244,6 +246,7 @@ export async function childLogin(
         expiresAt,
       },
     }),
+    refundRateLimit(db, `pin:${device.id}`, LIMITS.pinPerDevice, now),
   ]);
   await audit(db, {
     action: "learner.login",
