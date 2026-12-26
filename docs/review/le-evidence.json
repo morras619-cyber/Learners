@@ -1,5 +1,5 @@
 {
-  "asOf": "43ba250",
+  "asOf": "5397499",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -614,11 +614,17 @@
       "green": "same",
       "integration": "changed"
     },
+    "src/learning/planner/next-topic.db.test.ts": {
+      "commit": "5397499",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
     "src/learning/planner/plan.test.ts": {
-      "commit": "efa6a27",
-      "date": "2026-12-24",
-      "green": "same",
-      "integration": "same"
+      "commit": "5397499",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/planner/planner.db.test.ts": {
       "commit": "a6169b7",
