@@ -4,7 +4,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { startChosenTest } from "@/exams/practice-test";
 import type { Prisma } from "@/generated/prisma/client";
-import { mendRound } from "./mend-round";
+import { openRound } from "./open-round";
 import { freshRound, freshTest, questionKey, type Asked } from "./no-repeats";
 import { seededRng } from "./numbers";
 import {
@@ -92,12 +92,12 @@ it("another child's round or test is never changed", async () => {
   expect(await freshRound(db, a.id, "no")).toBe(false);
   expect(await freshTest(db, b.id, id)).toBe(false);
   const first = (await practiceView(db, a.id, id))!.current;
-  expect(await mendRound(db, a.id, id)).toBe(true);
+  expect(await openRound(db, a.id, id)).toBe(true);
   expect((await practiceView(db, a.id, id))!.current).toEqual(first);
   // Worked through, wrong and right by turns: what is on the screen is always new.
   const asked: string[] = [];
   for (let index = 0; index < 30; index++) {
-    await mendRound(db, a.id, id);
+    await openRound(db, a.id, id);
     const q = (await practiceView(db, a.id, id))?.current;
     if (!q) break;
     asked.push(questionKey(q as Asked));

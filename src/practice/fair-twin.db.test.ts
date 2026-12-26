@@ -8,7 +8,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { answerFairly, fairTwins, helpFairly } from "./fair-twin";
 import { messagesFor } from "@/i18n";
 import { isFairSecond } from "./fair-sum";
-import { mendRound } from "./mend-round";
+import { openRound } from "./open-round";
 import { questionKey } from "./no-repeats";
 import { seededRng } from "./numbers";
 import { sameIdea } from "./same-idea";
@@ -139,7 +139,7 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
     if (!id) continue;
     const seen: string[] = [];
     for (let index = 0; ; index++) {
-      await mendRound(db, kid.id, id);
+      await openRound(db, kid.id, id);
       const { items } = await full(id);
       const slot = items[index];
       if (!slot?.variants) break;
@@ -198,7 +198,7 @@ it("two choices, the wrong one tapped: a new one in the same words, never only t
     where: { id },
     data: { plan: { ...(row.plan as object), items: [one, one] } as never },
   });
-  await mendRound(db, kid.id, id);
+  await openRound(db, kid.id, id);
   for (const index of [0, 1]) {
     const shown = (await practiceView(db, kid.id, id))!.current!;
     expect(shown.choices).toHaveLength(2);

@@ -28,7 +28,7 @@ import {
 } from "@/lib/mobile-lesson";
 import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
 import { roundWords, startLookAgain } from "@/practice/look-again";
-import { mendRound } from "@/practice/mend-round";
+import { openRound } from "@/practice/open-round";
 import {
   answeredResult,
   boardHelp,
@@ -455,7 +455,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const { learner } = auth.session;
   if (await waitsToday(getLearnerDb(), learner, sessionId)) return waiting();
-  await mendRound(getLearnerDb(), learner.id, sessionId);
+  await openRound(getLearnerDb(), learner.id, sessionId);
   const view = await practiceView(getLearnerDb(), learner.id, sessionId);
   if (!view) return notFound();
   const { language } = learner;
