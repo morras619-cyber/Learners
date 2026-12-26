@@ -18,11 +18,14 @@ export function ReadyCard({
   card,
   today,
   full = false,
+  short = false,
   language = "en",
 }: {
   card: Card;
   today: string;
   full?: boolean;
+  /** One line and the link; the plan and the marks are on the card's own page. */
+  short?: boolean;
   language?: Language;
 }) {
   const w = parentWords(language);
@@ -33,6 +36,25 @@ export function ReadyCard({
     card.day === today
       ? t.isToday(card.child.nickname, card.kind)
       : t.readyFor(card.child.nickname, dayName(card.day, today, language));
+  if (short)
+    return (
+      <Link
+        href={`/account/calendar/event/${card.eventId}/ready`}
+        className="flex min-h-12 flex-col justify-center rounded-lg border-2 border-zinc-300 p-3"
+      >
+        <strong className="text-base text-blue-700 underline">{heading}</strong>
+        <span className="text-base text-zinc-700">
+          {card.title} · {card.subjectName}
+        </span>
+        <span className="text-base text-zinc-700">
+          {card.topics.length === 0
+            ? t.noTopics
+            : card.topics.length === 1
+              ? t.words[card.topics[0].readiness]
+              : t.count(card.ready, card.topics.length)}
+        </span>
+      </Link>
+    );
   return (
     <article
       className="flex flex-col gap-2 rounded-lg border-2 border-zinc-300 p-3"

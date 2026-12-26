@@ -14,6 +14,8 @@ import { getConfig } from "@/lib/config";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
+import { calmWords } from "../progress/calm-words";
+import { Fold } from "../progress/Fold";
 import { linkButton } from "../progress/ProgressParts";
 
 type Props = { params: Promise<{ childId: string }> };
@@ -41,8 +43,8 @@ async function HomeworkForParents({ params }: Props) {
   const names = homeworkKindsFor(language).about;
   // Some kinds share one plain name; say it once.
   const kinds = [...new Set(familiesFor(child.gradeNumber).map((f) => names[f]))];
-  const list = (items: readonly string[], marker = "list-disc") => (
-    <ul className={`flex ${marker} flex-col gap-2 pl-6 text-base`}>
+  const list = (items: readonly string[]) => (
+    <ul className="flex list-disc flex-col gap-2 pl-6 text-base">
       {items.map((x) => (
         <li key={x}>{x}</li>
       ))}
@@ -54,37 +56,29 @@ async function HomeworkForParents({ params }: Props) {
       {/* The methods and words are drafts until a teacher has reviewed them. */}
       <PrototypeBanner language={language} />
       <p className="text-base">{w.intro(child.nickname)}</p>
-      <section className="flex flex-col gap-2" aria-labelledby="how">
-        <h2 id="how" className="text-xl font-bold">
-          {w.howTitle}
-        </h2>
-        {list(w.how)}
-      </section>
+      {/* The three promises that matter most stay in sight; the rest opens with a tap. */}
       <section className="flex flex-col gap-2" aria-labelledby="not">
         <h2 id="not" className="text-xl font-bold">
           {w.notTitle}
         </h2>
-        {list(w.not)}
+        {list(w.not.slice(0, 3))}
+        <Fold title={calmWords(language).more}>{list(w.not.slice(3))}</Fold>
       </section>
-      <section className="flex flex-col gap-2" aria-labelledby="kinds">
-        <h2 id="kinds" className="text-xl font-bold">
-          {w.kindsTitle(child.gradeNumber)}
-        </h2>
-        {list(kinds)}
-        <p className="text-base">{w.kindsNote}</p>
-      </section>
-      <section className="flex flex-col gap-2" aria-labelledby="wait">
-        <h2 id="wait" className="text-xl font-bold">
-          {w.waitTitle}
-        </h2>
-        <p className="text-base">{w.wait}</p>
-      </section>
-      <section className="flex flex-col gap-2" aria-labelledby="help">
-        <h2 id="help" className="text-xl font-bold">
-          {w.helpTitle}
-        </h2>
-        <p className="text-base">{w.help}</p>
-      </section>
+      <div className="flex flex-col gap-2">
+        <Fold boxed title={w.howTitle}>
+          {list(w.how)}
+        </Fold>
+        <Fold boxed title={w.kindsTitle(child.gradeNumber)}>
+          {list(kinds)}
+          <p>{w.kindsNote}</p>
+        </Fold>
+        <Fold boxed title={w.waitTitle}>
+          <p>{w.wait}</p>
+        </Fold>
+        <Fold boxed title={w.helpTitle}>
+          <p>{w.help}</p>
+        </Fold>
+      </div>
       <Link href={`/account/children/${child.id}`} className={linkButton}>
         {w.back(child.nickname)}
       </Link>

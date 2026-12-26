@@ -273,6 +273,37 @@ describe("one next step for a skill with a journey (LE9), with the homepage swit
   });
 });
 
+describe("a request for a grown-up (review of d4dfd93), with the homepage switch only", () => {
+  const r = row({ phase: "revising", decisions: [decision("parent_suggested", ASK)] });
+  it.each([true, false])(
+    "stands above every topic and names its skill (elsewhere: %s)",
+    (elsewhere) => {
+      const html = page("en", {
+        skill: READY,
+        journeys: [englishBox(r, { b51: true, done: [...DONE] })],
+        elsewhere,
+      });
+      const asked = html.indexOf('data-testid="ask-first"');
+      expect(asked).toBeGreaterThan(0);
+      expect(asked).toBeLessThan(html.indexOf('data-testid="brain-skill"'));
+      expect(html.match(/data-testid="ask-first"/g)).toHaveLength(1);
+      const box = html.slice(asked, asked + 700);
+      expect(box).toContain(elsewhere ? "Comparing decimals" : SKILL.name);
+      // The same action as the short line on "How it is going": the teacher, not a lesson at home.
+      expect(box).toContain("teacher");
+    },
+  );
+  it("a skill that needs more teaching says so in the same words as 'How it is going'", () => {
+    const needs = (pattern: string) =>
+      page("en", {
+        skill: brain("getting_it", [], { step: "practise_alone" }, { pattern } as never),
+        journeys: [],
+      });
+    expect(needs("pattern")).toContain("Needs more teaching");
+    expect(needs("none")).not.toContain("Needs more teaching");
+  });
+});
+
 describe.each([
   ["v4.3", false],
   ["v4.3-b51", true],
