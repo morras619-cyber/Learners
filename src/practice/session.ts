@@ -437,7 +437,9 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
   const q = fromStored(key, "", content);
   const block = q[language];
   const passage = (content as StoredContent).passageText?.[language];
-  const t = messagesFor(language).kids;
+  // A language subject is in its own language, "True" and "False" too, whatever the app's language.
+  const wordLanguage = (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en");
+  const t = messagesFor(wordLanguage).kids;
   const entries = (r: Record<string, string> | undefined) =>
     Object.entries(r ?? {}).map(([k, text]) => ({ key: k, text }));
   // Grades 1-3: a picture on an option (the checks keep these words on the picture list).
@@ -460,7 +462,6 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
   }
   if (q.format === "build_word" && spelt()) options = [...options].reverse();
   const picture = q.picture && isPictureWord(q.picture) ? q.picture : null;
-  const wordLanguage = (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en");
   return {
     type: "tap",
     prompt: block.prompt,
@@ -484,7 +485,7 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
         },
       }),
       ...(q.showWords === false && { showWords: false }),
-      language: (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en"),
+      language: wordLanguage,
     },
     mark: markKey(q),
   };
