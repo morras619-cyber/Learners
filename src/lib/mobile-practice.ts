@@ -38,14 +38,16 @@ import {
   startPuzzles,
   startQuick,
 } from "@/practice/activities";
-import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
+import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { displayTitle } from "@/components/kids/title";
 import { messagesFor } from "@/i18n";
+import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
@@ -231,6 +233,17 @@ export function mobileStart(kind: Kind) {
   };
 }
 
+/** A round's topic as the child reads it everywhere else: their language, in sentence case. */
+async function inChildWords<T extends { id: string; title: string }>(
+  db: Db,
+  learner: MobileLearner,
+  topic: T,
+): Promise<T> {
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  const titles = await topicTitles(db, [topic.id], opts);
+  return { ...topic, title: displayTitle(titles.get(topic.id) ?? topic.title) };
+}
+
 /** How far back unfinished rounds are offered to carry on with. */
 export const OPEN_DAYS = 7;
 
@@ -279,7 +292,7 @@ export async function mobileOpenPractice(request: Request) {
     open.push({
       sessionId: v.sessionId,
       activity: v.activity,
-      topic: v.topic,
+      topic: await inChildWords(db, learner, v.topic),
       startedAt: r.startedAt,
       index: v.index,
       total: v.total,
@@ -364,6 +377,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...view,
+    topic: await inChildWords(getDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
     help: withTwinText(view.help, language),
@@ -397,7 +411,10 @@ async function roundEnd(
   });
   return {
     lines: [
-      m.kids.youGot(view.correctCount, view.total),
+      // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
+      underHalf(view.correctCount, view.total)
+        ? journeyMessagesFor(learner.language).answered(view.total)
+        : m.kids.youGot(view.correctCount, view.total),
       ...(worked.length > 0
         ? [`${w.workedOn} ${worked.map((t) => displayTitle(t.title)).join("; ")}`]
         : []),

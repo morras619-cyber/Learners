@@ -19,6 +19,7 @@ import {
 } from "./figures";
 import { upTo, type HowTo, type Setting } from "./kit";
 import { arrow, ask, askEither, count, disc, open, poly, show, words3 } from "./kit-3";
+import { under } from "./under";
 
 const solidsIn = (s: Setting): SolidName[] => {
   const list = (s.params as { solids?: SolidName[] } | null)?.solids;
@@ -320,7 +321,10 @@ export function howToSolidParts(s: Setting): HowTo | null {
     another = [
       show(w.net, opened),
       show(w.netSaid(f(total)), upToLit(opened, total), { tap: w.tapNet }),
-      show(w.netCheck[kind](f(sides.length)), upToLit(opened, total)),
+      under(
+        show(w.netCheck[kind](f(sides.length)), upToLit(opened, total)),
+        `${total - sides.length} + ${sides.length} = ${total}`,
+      ),
       show(w.yoursNet),
     ];
   } else if (what === "edges") {

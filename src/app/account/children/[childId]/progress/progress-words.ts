@@ -110,6 +110,9 @@ const EN = {
   you: {
     asked: (_n: string, x: string) =>
       `Please help a little with this: ${x}. We explain what to do. There is no rush.`,
+    /** Wraggies has done what it can: the teacher is asked, never a lesson from the parent. */
+    askedTeacher: (n: string, x: string) =>
+      `Please have a short chat with ${n}'s teacher about this: ${x}. There is no rush.`,
     askedLink: "See how you can help",
     check: (n: string, count: number) =>
       `${s(count, "written answer", "written answers")} from ${n} can only be checked by you.`,
@@ -235,6 +238,8 @@ const AF: ProgressWords = {
   you: {
     asked: (_n, x) =>
       `Help asseblief 'n bietjie hiermee: ${x}. Ons verduidelik wat om te doen. Daar is geen haas nie.`,
+    askedTeacher: (n, x) =>
+      `Gesels asseblief kortliks met ${n} se onderwyser hieroor: ${x}. Daar is geen haas nie.`,
     askedLink: "Sien hoe u kan help",
     check: (n, count) =>
       `Net u kan ${s(count, "geskrewe antwoord", "geskrewe antwoorde")} van ${n} nagaan.`,
@@ -288,7 +293,7 @@ export function nextText(next: Next, n: string, w: ProgressWords, date: (day: st
 export function youText(you: YouCan, n: string, w: ProgressWords) {
   switch (you.kind) {
     case "asked":
-      return w.you.asked(n, you.title);
+      return (you.teacher ? w.you.askedTeacher : w.you.asked)(n, you.title);
     case "check_answers":
       return w.you.check(n, you.count);
     case "try_together":

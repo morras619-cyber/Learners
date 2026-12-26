@@ -99,8 +99,17 @@ function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
         return calc({ maxWhole: 50 });
       case "decimal-multiply":
         return calc({ maxWhole: 20 });
+      case "multiply":
+      case "divide": {
+        // The times tables only; bigger numbers and remainders have no drafted lesson here yet.
+        const table =
+          sum.kind === "multiply"
+            ? sum.a <= 10 && sum.b >= 2 && sum.b <= 10
+            : sum.b >= 2 && sum.b <= 10 && sum.a % sum.b === 0 && sum.a / sum.b <= 10;
+        return table ? { key: "times-table", prompt: `${shown} = □`, params: {} } : null;
+      }
       default:
-        return null; // whole numbers × and ÷: no drafted lesson here yet
+        return null;
     }
   switch (sum.kind) {
     case "missing":

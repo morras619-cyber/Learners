@@ -65,6 +65,15 @@ function finishTitle(view, lang) {
     : w.masteryNotYet;
 }
 
+/** Fewer than half right: no praise and no celebration (underHalf in src/learning/went.ts). */
+const roundNotYet = (view) => view?.total > 0 && view.correctCount * 2 < view.total;
+
+/** Is the end of this round one to celebrate? Never a mastery challenge that is "not yet". */
+const celebrates = (view) =>
+  !roundNotYet(view) &&
+  (view?.activity !== "mastery" ||
+    (typeof view.passMark === "number" && view.correctCount >= view.passMark));
+
 const isChallenge = (view) => view?.activity === "memory" || view?.activity === "mastery";
 
-module.exports = { CHALLENGES, subjectChallenges, masteryState, finishTitle, isChallenge };
+module.exports = { CHALLENGES, subjectChallenges, masteryState, finishTitle, roundNotYet, celebrates, isChallenge };

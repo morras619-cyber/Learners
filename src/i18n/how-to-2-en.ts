@@ -20,7 +20,8 @@ export const howTo2En = {
     countUp: (a: S, b: S) => `Count from 0. Which number do you say last: ${a} or ${b}?`,
     later: (lo: S, hi: S) => `You say ${lo} first. Then you must go on to get to ${hi}.`,
     why: (hi: S) => `Every number is one more than the number before it. So ${hi} is more.`,
-    yoursCount: "Now your numbers. Count up. Which one do you say last?",
+    yoursCount:
+      "Now your numbers. Count up. Which one do you say last? The same number? Then they are equal.",
     sameTens: (t: number) => `Both have ${count(t, "ten", "tens")}. So look at the ones.`,
     onesDecide: (a: number, b: number, hi: S) =>
       `${count(a, "one", "ones")} is more than ${count(b, "one", "ones")}. So ${hi} is more.`,
@@ -30,12 +31,14 @@ export const howTo2En = {
       `Look at the tens first. ${a} tens is more than ${count(b, "ten", "tens")}. So ${hi} is more.`,
     moreOnes: (lo: S, o: number) =>
       `${lo} has more ones. But ${count(o, "one", "ones")} is less than one ten.`,
-    yoursTens: "Now your numbers. Compare the tens first. The same? Then compare the ones.",
+    yoursTens:
+      "Now your numbers. Compare the tens, then the ones. All the same? Then they are equal.",
     line: (from: S, to: S) =>
       `Both numbers are between ${from} and ${to}. Draw that piece of the number line.`,
     place: (lo: S, hi: S) =>
       `Numbers get bigger to the right. ${hi} is to the right of ${lo}. So ${hi} is bigger.`,
-    yoursLine: "Now your numbers. Which one is further to the right on a number line?",
+    yoursLine:
+      "Now your numbers. Which one is further to the right? The same place? Then they are equal.",
     digits: (a: S, x: number, b: S, y: number) =>
       `Count the digits. ${a} has ${x} and ${b} has ${y}.`,
     extraPlace: (hi: S, lo: S, place: S) =>
@@ -119,6 +122,32 @@ export const howTo2En = {
     yoursShared: "Now you try. How many groups? How many in each? Put them together again.",
     breakGroups: (b: S, r: S, sums: S) => `${b} groups is 10 groups and ${r} groups: ${sums}.`,
     jumpGroups: (a: S, b: S) => `Each group is a jump of ${a}. Make ${b} jumps from 0.`,
+  },
+
+  /** Times tables: equal groups, and an array that is turned. k groups, u in each, c in all. */
+  times: {
+    means: (k: S, u: S) => `${k} × ${u} means ${k} groups of ${u}. Here are ${k} empty boxes.`,
+    fill: (k: S, u: S) => `Every box gets ${u}. Now there are ${k} equal groups.`,
+    count: (u: S, run: S) => `Count in ${u}s, one number for each box: ${run}.`,
+    last: (k: S, u: S, c: S) => `You counted ${c} dots. So ${k} groups of ${u} make ${c}.`,
+    yoursGroups: "Now you try. How many groups? How many in each? Then count the groups.",
+    putRows: (k: S, u: S) => `Here are ${k} rows of ${u}. Each row is one group.`,
+    turn: (u: S, k: S) => `Turn the dots. Now you see ${u} rows of ${k}.`,
+    countOther: (k: S, run: S) => `No dot was added or lost. Count in ${k}s: ${run}.`,
+    sameBoth: (k: S, u: S, c: S) => `${k} × ${u} and ${u} × ${k} both make ${c}.`,
+    yoursTurn: "Now you try. Turn it round in your head. Which way is easier to count?",
+    asks: (c: S, u: S) => `${c} ÷ ${u} asks: how many groups of ${u} are in ${c}?`,
+    makeGroups: (u: S) => `Make groups of ${u} until no dots are loose.`,
+    howMany: (k: S, u: S) => `Count the groups: there are ${k}. Each one has ${u}.`,
+    soDivide: (k: S, u: S, c: S) => `${k} groups of ${u} make ${c}. So ${c} ÷ ${u} = ${k}.`,
+    yoursDivide: "Now you try. Look at the number after ÷. How many groups of it can you make?",
+    inRows: (c: S, u: S) => `Here are ${c} dots in rows of ${u}.`,
+    turnShare: (u: S) => `Turn the dots. Now there are ${u} equal rows. How many are in one row?`,
+    inOneRow: (k: S, u: S, c: S) => `There are ${k} in every row: ${u} × ${k} = ${c}.`,
+    undo: (k: S, u: S, c: S) =>
+      `× and ÷ undo each other. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
+    yoursUndo:
+      "Now you try. Think of ×. How many groups of the second number make the first number?",
   },
 
   /** A number broken up by place value. */
@@ -598,6 +627,8 @@ export const howTo2En = {
     parts: (total: S, a: S, b: S) => `The whole is ${total}. The parts are ${a} and ${b}.`,
     piece: (x: S, run: S) => `Counted on the bar of ${x}: ${run}.`,
     times: (run: S) => `Under the line: ${run}.`,
+    shown: (run: S) => `Pointed out: ${run}.`,
+    joined: (run: S) => `Bars end to end: ${run}. All of it is a question mark.`,
   },
 };
 

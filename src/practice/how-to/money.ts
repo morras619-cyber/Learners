@@ -10,13 +10,14 @@ import { f, jumps, lines, numbersIn, say, search, tok, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import {
   bar,
+  bothKnown,
   forward,
   gaps,
   hopsOf,
-  bothKnown,
   openJumps,
   passesTen,
   plus,
+  point,
   takeInParts,
   words2,
   yours,
@@ -85,19 +86,22 @@ export function howToMoney(s: Setting): HowTo | null {
       answer: f(t),
       steps: [...pay, bothKnown(say(w.total(f(t)), bar(t, a))), yours(w.yoursTotal)],
       another: [
-        say(w.start(f(largest)), jumps(stops, 0)),
-        say(
-          ones
-            ? w.onwardOnes(f(little))
-            : w.onward(f(little), stops.length > 2 ? plus(gaps(stops)) : undefined),
-          jumps(stops, 0),
+        point(say(w.start(f(largest)), jumps(stops, 0)), { on: "start" }),
+        point(
+          say(
+            ones
+              ? w.onwardOnes(f(little))
+              : w.onward(f(little), stops.length > 2 ? plus(gaps(stops)) : undefined),
+            jumps(stops, 0),
+          ),
+          { on: "far", text: `+${f(little)}` },
         ),
         ...(ones
           ? [say(box.jumps(little, stops.slice(1).map(f).join(", ")), jumps(stops))]
           : stops
               .slice(1)
               .map((x, i) => say(box.jump(f(x - stops[i]), f(x)), jumps(stops, i + 1)))),
-        say(w.landed(f(t)), jumps(stops)),
+        point(say(w.landed(f(t)), jumps(stops)), { on: "land" }),
         yours(w.yoursLine),
       ],
     };
@@ -128,7 +132,10 @@ export function howToMoney(s: Setting): HowTo | null {
       ...(hops.length > 1
         ? [
             say(box.more(hopsOf(up)), openJumps(up)),
-            say(w.changeIs(`${plus(hops)} = ${f(c)}`, f(c)), openJumps(up)),
+            point(say(w.changeIs(`${plus(hops)} = ${f(c)}`, f(c)), openJumps(up)), {
+              on: "span",
+              text: f(c),
+            }),
           ]
         : [say(w.changeOne(f(c)), openJumps(up))]),
       yours(w.yoursChange),

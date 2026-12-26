@@ -8,8 +8,9 @@ judged it. Counts come from `scripts/review/practice-help-inventory.ts`; run it 
 maths questions have help that says what to find but not how. Of the hand-written hints, about 1 in 5
 gives a way to work; most only point somewhere.
 
-Drafts of better help are ready to look at (section 6): 21 of the 37 weak maths kinds, and five Natural
-Sciences and Technology hints. **Nothing else has been changed**, and every draft still waits for a teacher.
+Drafts of better help are ready to look at (section 6): 21 of the 37 weak maths kinds, times tables, a line
+that says why for every maths kind, and five Natural Sciences and Technology hints. **Nothing else has been
+changed**, and every draft still waits for a teacher.
 
 ## 1. Where a child meets help
 
@@ -154,7 +155,7 @@ Each has one proposed outcome. IDs are for tracking under #67 and #51.
 | PH-16 | A separate maths review of the drafts (AI) found six serious and thirteen medium points: examples that missed the child's difficulty, counting back over 403 − 398, number lines without pieces, a "?" over a number the child knows. | **Fix** and **Test**: done, see "third round" in `src/practice/how-to/how-to.test.ts`                                      |
 | PH-17 | Grade 3 subtraction now starts with jumps; opening a hundred is the second way. The review found opening a hundred in the CAPS notes for Grade 4 only.                                                                                | **Teacher review**: is this the order schools use?                                                                         |
 | PH-18 | The jump pictures are not to scale: −40 and −1 are drawn equally long.                                                                                                                                                                | **Teacher review**: is an empty number line fine, or must the big jump be longer?                                          |
-| PH-19 | In the child's own question the long hand still covers a number on the clock (the lesson clock is fixed).                                                                                                                             | **Open question** for the visual designer                                                                                  |
+| PH-19 | In the child's own question the long hand covered a number on the clock. In the lesson it no longer does.                                                                                                                             | **Fixed** in the lesson; the question screen itself is for the visual designer                                             |
 | PH-20 | Patterns with jumps that grow, and pictographs where one picture is 1: are they right for these grades?                                                                                                                               | **Teacher review**                                                                                                         |
 
 ### The ten to fix first
@@ -200,22 +201,61 @@ The second set (26 December 2026), after the founder's directive to keep improvi
 pages of the PDF files (the printed number is 4 or 5 lower): FP = Foundation Phase, IP = Intermediate
 Phase, SP = Senior Phase Mathematics.
 
-| Draft | Kinds                                                                   | First way                                                                | Second way                                                 | CAPS                          |
-| ----- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- | ----------------------------- |
-| 7     | Compare two numbers (`compare-symbol`)                                  | Match one to one; count; bigger: digits place by place                   | Count; sticks; a number line                               | FP 62, 79, 105                |
-| 8     | Missing number (`missing-number`)                                       | A bar: the whole, the part we know, the part we look for                 | Jumps from the part we know; × and ÷: groups or doubling   | FP 47, 63-65; IP 25, 44       |
-| 9     | Break up a number (`expand-number`)                                     | Tens and ones with sticks; bigger: a place value table                   | Take the known part away; number cards                     | FP 21, 62, 79; IP 19          |
-| 10    | Number names (`number-names`)                                           | Hear the parts of the name (six-ty two), then write them                 | Count in tens, then ones                                   | FP 45, 62, 79                 |
-| 11    | Read the clock; how long (`read-clock`, `time-passed`, `time-interval`) | Short hand, then long hand in fives; full rounds; through the full hours | Quarters on a bar; 15, 30 and 45 as places; a time line    | FP 34, 74; IP 32, 60          |
-| 12    | Measuring stories (`measure-story`)                                     | Bars: what is put on, taken away, or repeated                            | Walk along the scale of the jug, tape or balance           | FP 36-37, 75-76; IP 30-32     |
-| 13    | Money (`money`)                                                         | Put the prices together, then count up to the money paid                 | Pay for one thing at a time                                | FP 48, 63                     |
-| 14    | Patterns (`number-pattern`, `puzzle.number-chain`, `table-rule`)        | How do two neighbours change? Test it on every pair                      | Numbers under each other, the middle, or a rule and a jump | FP 29, 52-53, 68-69; IP 23-24 |
-| 15    | Graphs (`read-bar-graph`, `read-double-bar-graph`, `read-pictograph`)   | From the top of the bar across; count pictures in the size of the key    | Climb line by line; match one to one; how many lines       | FP 40, 60; IP 35-36, 62       |
-| 16    | Percentages (`percent-of`)                                              | Build it from easy ones: half, 10%, 1%                                   | So many equal parts of a bar; the new price in parts       | IP 21; SP 22, 53-54           |
+| Draft | Kinds                                                                   | First way                                                                | Second way                                                         | CAPS                                        |
+| ----- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------- |
+| 7     | Compare two numbers (`compare-symbol`)                                  | Match one to one; count; bigger: digits place by place                   | Count; sticks; a number line                                       | FP 62, 79, 105                              |
+| 8     | Missing number (`missing-number`)                                       | A bar: the whole, the part we know, the part we look for                 | Jumps from the part we know; × and ÷: groups or doubling           | FP 47, 63-65; IP 25, 44                     |
+| 9     | Break up a number (`expand-number`)                                     | Tens and ones with sticks; bigger: a place value table                   | Take the known part away; number cards                             | FP 21, 62, 79; IP 19                        |
+| 10    | Number names (`number-names`)                                           | Hear the parts of the name (six-ty two), then write them                 | Count in tens, then ones                                           | FP 45, 62, 79                               |
+| 11    | Read the clock; how long (`read-clock`, `time-passed`, `time-interval`) | Short hand, then long hand in fives; full rounds; through the full hours | Quarters on a bar; 15, 30 and 45 as places; a time line            | FP 34, 74; IP 32, 60                        |
+| 12    | Measuring stories (`measure-story`)                                     | Bars: what is put on, taken away, or repeated                            | Walk along the scale of the jug, tape or balance                   | FP 36-37, 75-76; IP 30-32                   |
+| 13    | Money (`money`)                                                         | Put the prices together, then count up to the money paid                 | Pay for one thing at a time                                        | FP 48, 63                                   |
+| 14    | Patterns (`number-pattern`, `puzzle.number-chain`, `table-rule`)        | How do two neighbours change? Test it on every pair                      | Numbers under each other, the middle, or a rule and a jump         | FP 29, 52-53, 68-69; IP 23-24               |
+| 15    | Graphs (`read-bar-graph`, `read-double-bar-graph`, `read-pictograph`)   | From the top of the bar across; count pictures in the size of the key    | Climb line by line; match one to one; how many lines               | FP 40, 60; IP 35-36, 62                     |
+| 16    | Percentages (`percent-of`)                                              | Build it from easy ones: half, 10%, 1%                                   | So many equal parts of a bar; the new price in parts               | IP 21; SP 22, 53-54                         |
+| 17    | Times tables, × and ÷ (`times-table`, 29 links)                         | Fill equal groups, then one count for each group; ÷: make the groups     | The dots as rows, turned a quarter turn: 4 × 2 = 2 × 4; ÷ undoes × | ATP Gr 2 p. 2, 8; Gr 3 p. 2, 7; Gr 4-5 p. 1 |
 
 After a separate maths review and a language review (both AI, 26 December 2026) this changed:
 
 - At "Your question" the child sees the picture of their own question (clock, graph, table), in every draft.
+  It is as big as the free space on a 390 x 664 phone allows; letters stay 12 px or more.
+- In the second set no two steps next to each other show the same picture: each step points at what it says
+  (a ring, one bright bar, a dotted line to the side, a number under each picture). A test keeps it so. The
+  first five kinds still have such pairs (open question for their author).
+- Times tables got a lesson after an independent walk through the app: before, it only said "Count in 2s".
+
+### The line under the answer: why it is right
+
+The stored line often gave no reason ("6 − 3: Count in order: 6 − 3 = 3"), or was untrue for some numbers
+("Work without the comma" where there is no comma). Stored questions stay as they are. Where drafts are
+allowed, `src/practice/why` now writes the explanation from the question's own numbers, and the example for
+a number law is about the same law as the child's question.
+
+**Correction (26 December 2026).** The first count said "0 faults after". That was wrong: two separate AI
+reviews found untrue reasons ("before noon" for 22:05), an empty list for zero, and examples that held the
+child's own answer. The script could not see those. It now can. Counted again over 42 160 new random
+questions, all 99 kinds, both languages (`scripts/review/why-survey.ts 20 --seed=9100000`):
+
+| Fault                                       | Stored | First version | Now |
+| ------------------------------------------- | ------ | ------------- | --- |
+| Any of these                                | 17 320 | 352           | 0   |
+| Only repeats the question and answer        | 15 453 | 0             | 0   |
+| "The answer is", without the sum            | 160    | 0             | 0   |
+| Does not get to the answer, or gives no why | 707    | 16            | 0   |
+| Not true for these numbers or this hour     | 263    | 264           | 0   |
+| An empty list                               | 0      | 36            | 0   |
+| "1 weeks", "1 learners", "a octagon"        | 928    | 36            | 0   |
+
+Examples behind "Show me how", for questions without a drafted lesson: 1 560 of 15 956 held the child's own
+answer, and 4 168 more questions fell back to an example nobody checked. Now 0 of 19 575 hold it. For 549
+questions no safe example exists ("What is 1 more than 0?"). Then the child gets the first steps for the
+own question, without the answer. Where even that would give it away, there is no example, and the button
+shows nothing (open question).
+
+A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
+(teacher-review). The phone app, test results and parent pages still show the stored lines, and
+questions such as "How many months are in 1 year(s)?" are stored text (open questions).
+
 - On the clock one hand is bright and the other pale. The child taps the numbers while counting in fives.
 - A time on the hour and the word for 1 have one way only: no honest second way was found.
 - In bar graphs the example has the same steps on the side as the child's graph, except when the child's

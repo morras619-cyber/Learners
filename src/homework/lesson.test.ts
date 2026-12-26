@@ -76,6 +76,10 @@ const LESSONS: [string, number][] = [
   ["7,2 ÷ 4", 7],
   ["45,6 ÷ 100", 7],
   ["#round-decimal:3,456:1", 7],
+  ["5 × 4", 2],
+  ["7 × 8", 4],
+  ["15 ÷ 5", 3],
+  ["42 ÷ 6", 5],
   ["#story-join:5:3:altogether", 1],
   ["#story-take:20:6:left", 2],
   ["#story-groups:4:5:altogether", 2],
@@ -131,7 +135,7 @@ describe("the example that the child does", () => {
       });
 
   it.each([
-    ["5 × 4", 2],
+    ["34 × 6", 4],
     ["97 ÷ 4", 4],
     ["#compare:3/4:5/8", 5],
     ["#story-more:35:12:more", 2],

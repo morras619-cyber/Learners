@@ -8,6 +8,7 @@ import type { DoStep } from "./act";
 import { arrow, box, drawn, open, path, text, upToLit, type Part, type P } from "./draw";
 import { search, upTo, type HowTo, type Setting } from "./kit";
 import { ask, show } from "./kit-3";
+import { under } from "./under";
 import { words5 } from "./kit-5";
 
 type Form = "f" | "d" | "p";
@@ -356,6 +357,7 @@ export function howToHundredths(s: Setting): HowTo | null {
       ],
     },
   );
+  const rand = `0,${String(h).padStart(2, "0")}`;
   return {
     ...base,
     steps: [
@@ -390,12 +392,12 @@ export function howToHundredths(s: Setting): HowTo | null {
       show(from === "d" ? w.centsOf(H) : w.percentOfRand(H), upToLit(cents, 2), {
         tap: w.tapCents,
       }),
-      show(
-        to === "p"
-          ? w.readPercent(`${H}/100`, forms.p)
-          : w.randWhole(`0,${String(h).padStart(2, "0")}`, tenths ? forms.d : ""),
-        upToLit(cents, 2),
-      ),
+      to === "p"
+        ? show(w.readPercent(`${H}/100`, forms.p), upToLit(cents, 2))
+        : under(
+            show(w.randWhole(rand, tenths ? forms.d : ""), upToLit(cents, 2)),
+            tenths ? `${rand} = ${forms.d}` : `R${rand}`,
+          ),
       show(to === "p" ? w.yoursMoneyPercent : w.yoursMoneyDecimal),
     ],
   };

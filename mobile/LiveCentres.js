@@ -277,11 +277,16 @@ function Progress({ data, w, busy, act, refused }) {
               <Text style={s.body} accessibilityLabel={x.says}>
                 {SIGN[x.state]} {x.says}
               </Text>
-              <Action
-                label={`${w.exams.practise}: ${x.title}`}
-                disabled={busy}
-                onPress={() => act.practise(x.topicId, subject.code)}
-              />
+              {/* Resting: the server's line in place of the button, never why. */}
+              {x.resting ? (
+                <Text style={s.body}>{x.resting}</Text>
+              ) : (
+                <Action
+                  label={`${w.exams.practise}: ${x.title}`}
+                  disabled={busy}
+                  onPress={() => act.practise(x.topicId, subject.code)}
+                />
+              )}
             </View>
           ))}
           {!!subject.note && <Text style={s.body}>{subject.note}</Text>}

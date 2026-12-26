@@ -42,7 +42,7 @@ test("a parent adds, corrects and removes a test in Afrikaans (LE5.24)", async (
   test.setTimeout(120_000);
   await familyWith(page, "le-af-forms");
   await page.getByRole("button", { name: "Afrikaans", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "U rekening" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "U gesin" })).toBeVisible();
   await page.goto("/account/calendar");
   await page.getByRole("link", { name: "Voeg by vir Lindi" }).click();
 
@@ -78,6 +78,8 @@ test("a parent opens the record of one skill (LE8.39)", async ({ page }) => {
   test.setTimeout(120_000);
   const email = await familyWith(page, "le-record");
   execFileSync("npx", ["tsx", "e2e/seed-history.ts", email, "Lindi"], { stdio: "inherit" });
+  // The family page: one tap target for each child, to the child's own page.
+  await page.getByTestId("child-card").getByRole("link").first().click();
   await page.locator('a[href$="/progress"]').first().click();
   await page.getByRole("link", { name: "Topics, answers and lessons" }).click();
   const skill = page.locator("li[data-item]").filter({ hasText: "Equivalent fractions" });
@@ -173,10 +175,11 @@ test("the main screens fit every size and open on a slow phone (LE9.26)", async 
   await page.context().clearCookies();
   await logIn(page, email);
   await expect(page).toHaveURL(/\/account$/);
-  const progress = await page.locator('a[href$="/progress"]').first().getAttribute("href");
+  const child = await page.getByTestId("child-card").getByRole("link").first().getAttribute("href");
+  const progress = `${child}/progress`;
   for (const [name, width, height] of SIZES) {
     await page.setViewportSize({ width, height });
-    for (const p of ["/account", progress!, `${progress}/details`, "/account/calendar"])
+    for (const p of ["/account", child!, progress, `${progress}/details`, "/account/calendar"])
       await fits(p, name);
   }
 });

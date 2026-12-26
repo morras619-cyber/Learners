@@ -219,6 +219,41 @@ for (const [lang, code] of LANGS) {
     });
 }
 
+test("My Progress: a resting piece of work has the server's line and no button", async () => {
+  const items = [
+    { id: "s1", topicId: "t1", title: "Breuke", state: "learning", says: "✔", resting: "word:rests" },
+    { id: "s2", topicId: "t2", title: "Heelgetalle", state: "learning", says: "✔" },
+  ];
+  const { app } = await openApp(1, {
+    progress: async () => ({ ...PROGRESS, subjects: [{ ...PROGRESS.subjects[0], items }] }),
+  });
+  await app.tap("My vordering");
+  assert.ok(app.text().includes("Breuke") && app.text().includes("word:rests"), app.text());
+  const practise = names(app).filter((n) => n.startsWith(WORDS[1].exams.practise));
+  assert.deepEqual(practise, [`${WORDS[1].exams.practise}: Heelgetalle`]);
+  await app.close();
+});
+
+for (const [lang, code] of LANGS) {
+  const ended = (correctCount) => ({
+    ...{ version: 1, sessionId: "p1", completed: true, help: null, current: null, noHints: false },
+    ...{ activity: "round", index: 9, total: 10, correctCount, xpEarned: 0, passMark: null },
+    topic: { id: "t1", title: "Breuke", subject: { code: "MATH" } },
+  });
+  for (const [right, title] of [
+    [0, ["Good try!", "Mooi probeer!"]],
+    [9, ["Well done! Round complete.", "Mooi so! Rondte voltooi."]],
+  ])
+    test(`the end of a round (${code}), ${right} of 10 right: "${title[0]}"`, async () => {
+      const { app } = await openApp(lang, { practice: async () => ended(right) });
+      await app.tap(["My Progress", "My vordering"][lang]);
+      await app.tap("Breuke");
+      assert.ok(app.text().includes(title[lang]), app.text());
+      assert.equal(/Well done|Mooi so/.test(app.text()), right === 9);
+      await app.close();
+    });
+}
+
 test("the main actions do something: a practice test, a sum, a round", async () => {
   const { app, calls } = await openApp(0, {
     askHomework: async () => ({ version: 1, ok: true, shown: "24 + 13", answer: "whole" }),

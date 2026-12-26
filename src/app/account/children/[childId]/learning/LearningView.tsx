@@ -6,14 +6,19 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { displayTitle } from "@/components/kids/title";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import type { Level, Missing, NextStep } from "@/learning/brain";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { EngineTestView } from "./EngineTestView";
+import { needsTeaching, skillState } from "@/practice/brain-states";
+import { calmWords, shortDate } from "../progress/calm-words";
+import { Fold } from "../progress/Fold";
+import { progressWords } from "../progress/progress-words";
 import { LanguageLinks } from "./LanguageLinks";
-import { JourneyBox, type JourneyBoxProps } from "./JourneyBox";
+import { asksGrownUp, JourneyBox, type JourneyBoxProps, RequestFirst } from "./JourneyBox";
 import { pageWords, type PageWords } from "./page-words";
 
 /** The provisional levels (spec 4.6): early rules being checked with teachers. */
@@ -23,6 +28,14 @@ const LEVEL_STYLE: Record<Level, string> = {
   can_do_alone: "bg-green-100 text-green-950",
   remembers_it: "bg-green-200 text-green-950",
 };
+
+/** With the switch on a day is written the same way as on the parent's other pages ("4 Dec"). */
+const wordsFor = (language: ParentLanguage, short: boolean): PageWords =>
+  short
+    ? { ...pageWords(language), date: (d: Date) => shortDate(d, language) }
+    : pageWords(language);
+const skillName = (s: FractionsSkillBrain, language: ParentLanguage) =>
+  language === "af" ? skillNameAf(s.code, s.childNameAf) : s.name;
 
 const shortDay = (day: string, w: PageWords) => w.date(new Date(`${day}T12:00:00Z`));
 
@@ -81,21 +94,16 @@ function Skill({
   language: ParentLanguage;
   oneNextStep: boolean;
 }) {
-  const w = pageWords(language);
+  const w = wordsFor(language, oneNextStep);
   const said = oneNextStep && journeys.length > 0;
   const a = s.activity;
   const i = s.evidence.independent;
   const sup = s.evidence.supported;
   const u = s.understanding;
   const pattern = w.pattern[u.pattern];
-  return (
-    <li
-      className="flex flex-col gap-3 rounded-lg border border-zinc-300 p-3 text-base"
-      data-testid="brain-skill"
-    >
-      <h3 className="text-lg font-bold">
-        {language === "af" ? skillNameAf(s.code, s.childNameAf) : s.name}
-      </h3>
+  const name = skillName(s, language);
+  const story = (
+    <>
       {journeys.map((j, i) => (
         <JourneyBox key={i} {...j} language={language} />
       ))}
@@ -173,6 +181,40 @@ function Skill({
         </p>
       )}
       <EngineTestView s={s} />
+    </>
+  );
+  // Founder, 25 December 2026: one line for each skill; its story opens with a tap.
+  // A request for help stands above all of them (LearningView). Without the switch the page stays as released.
+  if (oneNextStep)
+    return (
+      <li data-testid="brain-skill" className="flex flex-col gap-2">
+        <details className="rounded-lg border border-zinc-300 px-3 text-base">
+          <summary className="flex min-h-14 cursor-pointer items-center gap-3 py-2">
+            <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+              <h3 className="text-lg font-bold">{name}</h3>
+              <span
+                className={`rounded-full px-3 py-0.5 text-sm font-semibold ${LEVEL_STYLE[u.level]}`}
+              >
+                {w.level[u.level]}
+              </span>
+              {/* The same words as on "How it is going" for the same skill. */}
+              {needsTeaching(s, skillState(s)) && (
+                <span className="text-sm font-semibold">{progressWords(language).group.needs}</span>
+              )}
+            </span>
+            <span aria-hidden="true">▾</span>
+          </summary>
+          <div className="flex flex-col gap-3 pb-3">{story}</div>
+        </details>
+      </li>
+    );
+  return (
+    <li
+      className="flex flex-col gap-3 rounded-lg border border-zinc-300 p-3 text-base"
+      data-testid="brain-skill"
+    >
+      <h3 className="text-lg font-bold">{name}</h3>
+      {story}
     </li>
   );
 }
@@ -201,7 +243,8 @@ export function LearningView({
   oneNextStep,
   pretendDay,
 }: LearningViewProps) {
-  const w = pageWords(language);
+  const w = wordsFor(language, oneNextStep);
+  const c = calmWords(language);
   // "Pretend a day has passed" moves the learning dates back, but the engine's dated
   // conclusions cannot move (append-only): say so rather than show dates as exact (B2). Shown
   // next to the journeys: in their own section when there is one, otherwise at the top.
@@ -213,26 +256,54 @@ export function LearningView({
       {w.previewDates}
     </p>
   );
+  const howItems = (
+    <ul className="flex list-disc flex-col gap-1 pl-6">
+      {w.how.items(child.nickname).map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
+  );
   return (
     <>
       {showsDraft && <PrototypeBanner language={language} />}
       <LanguageLinks language={language} href={`/account/children/${child.id}/learning`} />
-      {w.wordingNote && (
-        <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
-          {w.wordingNote}
-        </p>
-      )}
+      {w.wordingNote &&
+        (oneNextStep ? (
+          <p className="text-sm text-zinc-700" data-testid="wording-note">
+            {c.draftAfrikaans}
+          </p>
+        ) : (
+          <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
+            {w.wordingNote}
+          </p>
+        ))}
       <h2 className="text-2xl font-bold">{child.nickname}</h2>
       {others.length === 0 && previewNote}
-      <p className="rounded-lg bg-sky-50 p-3 text-base">
-        {w.intro(child.nickname, others.length === 0)}
-      </p>
+      {oneNextStep ? (
+        topics.length > 0 && <p className="text-base">{c.openSkill(child.nickname)}</p>
+      ) : (
+        <p className="rounded-lg bg-sky-50 p-3 text-base">
+          {w.intro(child.nickname, others.length === 0)}
+        </p>
+      )}
+      {/* Every request for a grown-up first, each with the name of its skill (LE8.21). */}
+      {oneNextStep &&
+        [
+          ...topics.flatMap((t) =>
+            t.skills.flatMap((s) =>
+              journeysOf(s).map((j) => ({ j, name: skillName(s, language) })),
+            ),
+          ),
+          ...others.flatMap((k) => k.journeys.map((j) => ({ j, name: k.name }))),
+        ]
+          .filter(({ j }) => asksGrownUp(j))
+          .map(({ j, name }, i) => <RequestFirst key={i} j={j} name={name} language={language} />)}
       {topics.length === 0
         ? others.length === 0 && <p className="text-base">{w.onlyFractions}</p>
         : topics.map((t) => (
             <section key={t.id} className="flex flex-col gap-3" aria-labelledby={`b-${t.id}`}>
               <h2 id={`b-${t.id}`} className="text-xl font-bold">
-                {t.title}
+                {oneNextStep ? displayTitle(t.title) : t.title}
               </h2>
               <ul className="flex flex-col gap-3">
                 {t.skills.map((s) => (
@@ -257,9 +328,17 @@ export function LearningView({
           {others.map((k) => (
             <div key={k.code} className="flex flex-col gap-2" data-testid="other-journey">
               <h3 className="text-lg font-bold">{k.name}</h3>
-              {k.journeys.map((j, i) => (
-                <JourneyBox key={i} {...j} language={language} />
-              ))}
+              {k.journeys.map((j, i) =>
+                oneNextStep ? (
+                  <div key={i} className="flex flex-col gap-2">
+                    <Fold boxed title={w.journey.label[j.view.label]}>
+                      <JourneyBox {...j} language={language} />
+                    </Fold>
+                  </div>
+                ) : (
+                  <JourneyBox key={i} {...j} language={language} />
+                ),
+              )}
             </div>
           ))}
         </section>
@@ -274,14 +353,17 @@ export function LearningView({
           </button>
         </form>
       )}
-      <details className="rounded-lg border border-zinc-300 p-3 text-base">
-        <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how.title}</summary>
-        <ul className="flex list-disc flex-col gap-1 pl-6">
-          {w.how.items(child.nickname).map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      </details>
+      {oneNextStep ? (
+        <Fold boxed title={w.how.title}>
+          <p>{w.intro(child.nickname, others.length === 0)}</p>
+          {howItems}
+        </Fold>
+      ) : (
+        <details className="rounded-lg border border-zinc-300 p-3 text-base">
+          <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how.title}</summary>
+          {howItems}
+        </details>
+      )}
       <Link
         href={`/account/children/${child.id}/checkup`}
         className="min-h-12 text-blue-700 underline"

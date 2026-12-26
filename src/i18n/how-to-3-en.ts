@@ -399,7 +399,7 @@ export const howTo3En = {
       chord: "Both ends are on the edge, but it misses the middle point.",
     },
     name: {
-      centre: "The point in the middle is the centre.",
+      centre: "The point right in the middle: that is the centre.",
       radius: "From the middle to the edge: that is a radius.",
       diameter: "Right across, through the middle: that is a diameter.",
       circumference: "All the way round: that is the circumference.",

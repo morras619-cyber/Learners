@@ -14,7 +14,24 @@ export function printedIn(scene: Pic): string[] {
     case "clock":
       return scene.rim.map((x) => String(x.n));
     case "parts":
-      return [scene.total, scene.part, scene.total - scene.part].map(String);
+      return [scene.total, scene.part, ...(scene.open ? [] : [scene.total - scene.part])].map(
+        String,
+      );
+    case "joined":
+      return scene.parts.map((x) => x.label);
+    case "plates": {
+      const { said = 0, size, total } = scene;
+      return [...Array.from({ length: said }, (_, i) => String((i + 1) * size)), total ?? ""];
+    }
+    case "dots": {
+      const { mark, rows } = scene;
+      if (mark?.on === "row") return [mark.text];
+      const by = (mark?.on === "rows" && mark.by) || 0;
+      return by ? Array.from({ length: rows }, (_, i) => String((i + 1) * by)) : [];
+    }
+    case "graph":
+    case "picto":
+      return graphText(scene.graph);
     case "graphPiece": {
       // Lines are counted 1, 2, 3; in the numbers of the graph the bar is read out.
       const { worth, from, to, graph } = scene;

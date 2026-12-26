@@ -11,6 +11,7 @@
  *
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
+import { withSums } from "./under";
 import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
@@ -48,6 +49,7 @@ import { howToNeighbours } from "./neighbours";
 import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
+import { howToTimes } from "./times";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -96,6 +98,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "squares-cubes": howToPowers,
   "prime-factors": howToPrimeFactors,
   transformation: howToMoves,
+  "times-table": howToTimes,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -130,7 +133,7 @@ export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   for (let i = 0; i < 40; i++) {
     const x = withoutOwn(make(s), s.own.answer);
     if (x && x.prompt !== s.own.prompt && (open || !showsAnswer(x, s.own)))
-      return { ...x, steps: calm(x.steps), another: calm(x.another) };
+      return { ...x, steps: calm(withSums(x.steps)), another: calm(withSums(x.another)) };
   }
   return null;
 }

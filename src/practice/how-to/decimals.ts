@@ -9,6 +9,7 @@ import type { DoStep } from "./act";
 import { arrow, drawn, open, text, upToLit, type Drawn, type Part, type P } from "./draw";
 import { search, upTo, type HowTo, type Setting } from "./kit";
 import { ask, askEither, box, disc, show } from "./kit-3";
+import { under } from "./under";
 import { words4 } from "./kit-4";
 
 type Op = "+" | "−" | "×" | "÷";
@@ -583,9 +584,12 @@ function timesDecimal(s: Setting, ownA: Dec, ownB: Dec): HowTo | null {
           ]),
         },
       ),
-      show(
-        w.countPlaces(f(places + 1), w.kinds[places - 1], w.kinds[places]),
-        comma(w.altWhole, whole, `${ta} × ${tb} = ${tc}`),
+      under(
+        show(
+          w.countPlaces(f(places + 1), w.kinds[places - 1], w.kinds[places]),
+          comma(w.altWhole, whole, `${ta} × ${tb} = ${tc}`),
+        ),
+        `${w.kinds[places - 1]} × ${w.kinds[0]} = ${w.kinds[places]}`,
       ),
       show(val(ownA) < 1 || val(ownB) < 1 ? w.yoursLessDecimal : w.yoursTimes),
     ],

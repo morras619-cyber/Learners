@@ -11,10 +11,12 @@ import {
   bar,
   blocks,
   bothKnown,
+  filledIn,
   gaps,
   hopsOf,
   openJumps,
   plus,
+  point,
   upStops,
   words2,
   yours,
@@ -85,7 +87,7 @@ function parts(s: Setting, own: Sentence): HowTo | null {
         : { ...own, x: c, end: a };
   const answer = startLost ? c : b;
   const prompt = s.m.mq.fillBox(write(q, "□"));
-  const check = (scene: Scene) => say(w.check(write(q, f(answer))), scene);
+  const check = filledIn(w.check(write(q, f(answer))), write(q, "□"), answer);
   const out = (steps: Step[], another: Step[]): HowTo => ({
     prompt,
     answer: f(answer),
@@ -115,17 +117,22 @@ function parts(s: Setting, own: Sentence): HowTo | null {
     return out(
       [
         say(w.startLost(f(a), f(b)), small ? picture : jumps([b, c], 0)),
-        bothKnown(say(w.putBack(`${f(a)} + ${f(b)} = ${f(c)}`), picture)),
-        bothKnown(check(picture)),
+        small
+          ? point(say(w.putBack(`${f(a)} + ${f(b)} = ${f(c)}`), picture), {
+              on: "all",
+              text: `${f(a)} + ${f(b)} = ${f(c)}`,
+            })
+          : bothKnown(say(w.putBack(`${f(a)} + ${f(b)} = ${f(c)}`), picture)),
+        check,
         yours(w.yoursBack),
       ],
       [
-        say(w.wentBack(f(a), f(b)), jumps(stops, 0)),
+        point(say(w.wentBack(f(a), f(b)), jumps(stops, 0)), { on: "far", text: `+${f(a)}` }),
         ...(!ones
           ? hopSteps(stops, (shown) => jumps(stops, shown))
           : [say(w.jumps(stops.length - 1, stops.slice(1).map(f).join(", ")), jumps(stops))]),
-        say(w.landed(f(c)), jumps(stops)),
-        check(jumps(stops)),
+        point(say(w.landed(f(c)), jumps(stops)), { on: "land" }),
+        check,
         yours(w.yoursForward),
       ],
     );
@@ -137,15 +144,23 @@ function parts(s: Setting, own: Sentence): HowTo | null {
   const stops = single ? upTo(a, c) : upStops(a, c);
   const hops = gaps(stops);
   const byJumps = [
-    ...(swap ? [say(w.swap(f(a), f(c)), openJumps(stops, 0))] : []),
-    say(add ? w.from(f(a), f(c)) : w.upAgain(f(a), f(c)), openJumps(stops, 0)),
+    ...(swap ? [say(w.swap(f(a), f(c)), line(`${f(a)} + □ = ${f(c)}`))] : []),
+    point(say(add ? w.from(f(a), f(c)) : w.upAgain(f(a), f(c)), openJumps(stops, 0)), {
+      on: "far",
+      text: "?",
+    }),
     ...(single
       ? [say(w.jumps(b, stops.slice(1).map(f).join(", ")), openJumps(stops))]
       : hopSteps(stops, (shown) => openJumps(stops, shown))),
     ...(!single && hops.length > 1
-      ? [say(w.together(`${plus(hops)} = ${f(b)}`), openJumps(stops))]
-      : [say(w.oneJump(f(b)), openJumps(stops))]),
-    check(openJumps(stops)),
+      ? [
+          point(say(w.together(`${plus(hops)} = ${f(b)}`), openJumps(stops)), {
+            on: "span",
+            text: f(b),
+          }),
+        ]
+      : [point(say(w.oneJump(f(b)), openJumps(stops)), { on: "span", text: f(b) })]),
+    check,
     yours(add ? w.yoursJump : w.yoursGone),
   ];
   if (small)
@@ -153,8 +168,8 @@ function parts(s: Setting, own: Sentence): HowTo | null {
       [
         say(add ? w.whole(f(c)) : w.someGone(f(c), f(a)), blocks(c)),
         say(add ? w.known(f(a)) : w.knownLeft(f(a)), blocks(c, a)),
-        say(w.rest(f(b)), blocks(c, a, 0)),
-        check(blocks(c, a, b)),
+        point(say(w.rest(f(b)), blocks(c, a, 0)), { on: "rest" }),
+        check,
         yours(add ? w.yoursBlocks : w.yoursGone),
       ],
       byJumps,
@@ -163,7 +178,7 @@ function parts(s: Setting, own: Sentence): HowTo | null {
   return out(byJumps, [
     say(add ? w.partWhole(f(c), f(a)) : w.someGone(f(c), f(a)), bar(c, a)),
     bothKnown(say(add ? w.takeKnown(minus) : w.gone(minus), bar(c, a))),
-    bothKnown(check(bar(c, a))),
+    check,
     yours(add ? w.yoursBar : w.yoursGone),
   ]);
 }
@@ -205,7 +220,7 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   const answer = lost ? c : k;
   const prompt = s.m.mq.fillBox(write(q, "□"));
   const full = write(q, f(answer));
-  const check = (scene: Scene) => say(w.check(full), scene);
+  const check = filledIn(w.check(full), write(q, "□"), answer);
   const sum = `${f(k)} × ${f(u)} = ${f(c)}`;
   const start = own.op === "×" && own.x !== null ? w.swapTimes(f(u), f(c)) : w.groups(f(c), f(u));
   const runTo = Array.from({ length: k + 1 }, (_, i) => i * u);
@@ -240,11 +255,14 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   });
   const doubling = [
     say(w.double(f(u)), table(2)),
-    say(
-      lost
-        ? w.findTotal(f(k), f(hi), lo, `${f(hi * u)} + ${f(lo * u)} = ${f(c)}`)
-        : w.findGroups(f(c), f(hi), f(hi * u), f(lo * u), lo),
-      table(hi),
+    point(
+      say(
+        lost
+          ? w.findTotal(f(k), f(hi), lo, `${f(hi * u)} + ${f(lo * u)} = ${f(c)}`)
+          : w.findGroups(f(c), f(hi), f(hi * u), f(lo * u), lo),
+        table(hi),
+      ),
+      { on: "cols", cols: (lost ? [hi, lo] : [hi]).map((d) => DOUBLES.indexOf(d)) },
     ),
   ];
 
@@ -262,18 +280,26 @@ function groups(s: Setting, own: Sentence): HowTo | null {
             ),
             area(2),
           ),
-          say(w.backTimes(`${f(10 * u)} + ${f(r * u)} = ${f(c)}`), area(2)),
-          check(area(2)),
+          point(say(w.backTimes(`${f(10 * u)} + ${f(r * u)} = ${f(c)}`), area(2)), {
+            on: "all",
+            text: `${f(10 * u)} + ${f(r * u)} = ${f(c)}`,
+          }),
+          check,
           yours(w.yoursShared),
         ],
-        [...doubling, check(table(hi)), yours(w.yoursDouble)],
+        [...doubling, check, yours(w.yoursDouble)],
       );
     return out(
-      [say(shared, dots), say(w.backTimes(sum), dots), check(dots), yours(w.yoursShared)],
+      [
+        point(say(shared, dots), { on: "rows" }),
+        point(say(w.backTimes(sum), dots), { on: "all", text: sum }),
+        check,
+        yours(w.yoursShared),
+      ],
       [
         say(w.jumpGroups(f(u), f(k)), jumps(runTo, 0)),
         say(w.countIn(f(u), run, f(c)), jumps(runTo)),
-        check(jumps(runTo)),
+        check,
         yours(w.yoursShared),
       ],
     );
@@ -283,23 +309,30 @@ function groups(s: Setting, own: Sentence): HowTo | null {
       [
         say(start, line(write(q, "□"))),
         say(w.tryTen(f(u), f(10 * u), f(c)), area(1)),
-        say(w.leftOver(`${f(c)} − ${f(10 * u)} = ${f(r * u)}`), area(1)),
+        point(say(w.leftOver(`${f(c)} − ${f(10 * u)} = ${f(r * u)}`), area(1)), {
+          on: "open",
+          text: f(r * u),
+        }),
         say(w.restFits(f(u), f(r), f(r * u), f(k)), area(2)),
-        check(area(2)),
+        check,
         yours(w.yoursTen),
       ],
       [
         ...doubling,
-        say(w.addGroups(`${f(hi)} + ${f(lo)} = ${f(k)}`), table(hi)),
-        check(table(hi)),
+        point(say(w.addGroups(`${f(hi)} + ${f(lo)} = ${f(k)}`), table(hi)), {
+          on: "cols",
+          cols: [hi, lo].map((d) => DOUBLES.indexOf(d)),
+          text: `${f(hi)} + ${f(lo)} = ${f(k)}`,
+        }),
+        check,
         yours(w.yoursDouble),
       ],
     );
   const counting = [
     say(start, openJumps(runTo, 0)),
     say(w.countIn(f(u), run, f(c)), counted),
-    say(w.groupsAre(f(k), sum), counted),
-    check(counted),
+    point(say(w.groupsAre(f(k), sum), counted), { on: "count" }),
+    check,
     yours(w.yoursCountIn),
   ];
   if (bigSize) {
@@ -312,7 +345,7 @@ function groups(s: Setting, own: Sentence): HowTo | null {
         openJumps([0, 5 * u, c]),
       ),
       say(w.soGroups(f(k), sum), counted),
-      check(counted),
+      check,
       yours(w.yoursHalf),
     ];
     // Only a few big groups: counting them is quicker than working out ten.
@@ -320,15 +353,18 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   }
   return out(counting, [
     say(w.rows(f(u), f(c)), dots),
-    say(w.rowsAre(f(k)), dots),
-    say(
-      (s.grade <= 3 ? w.undo : w.inverse)(
-        `${f(k)} × ${f(u)} = ${f(c)}`,
-        `${f(c)} ÷ ${f(u)} = ${f(k)}`,
+    point(say(w.rowsAre(f(k)), dots), { on: "rows" }),
+    point(
+      say(
+        (s.grade <= 3 ? w.undo : w.inverse)(
+          `${f(k)} × ${f(u)} = ${f(c)}`,
+          `${f(c)} ÷ ${f(u)} = ${f(k)}`,
+        ),
+        dots,
       ),
-      dots,
+      { on: "all", text: `${f(c)} ÷ ${f(u)} = ${f(k)}` },
     ),
-    check(dots),
+    check,
     yours(w.yoursRows),
   ]);
 }

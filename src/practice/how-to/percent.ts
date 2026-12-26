@@ -9,7 +9,7 @@ import type { Scene } from "../tutor";
 import { gcd } from "@/diagnosis/fractions";
 import { f, numbersIn, say, search, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { drawn as onTop, words2, yours } from "./kit-2";
+import { drawn as onTop, point, words2, yours } from "./kit-2";
 import { box, drawn, open, text, upToLit } from "./draw";
 import { ask } from "./kit-3";
 import { words4 } from "./kit-4";
@@ -98,6 +98,8 @@ export function howToPercent(s: Setting): HowTo | null {
           [f(amount - 10), w.minusTen],
           ...(amount % 100 === 0 ? [[f(amount / 100), w.tenth] as [string, string]] : []),
         ]);
+  const off = (text: string) =>
+    point(say(text, table(9)), { on: "cols", cols: [0, path.via.length] });
   const steps: DoStep[] = [
     say(w.whole(f(p), rand(amount)), table(0)),
     ...path.via.map((v, i) =>
@@ -108,8 +110,8 @@ export function howToPercent(s: Setting): HowTo | null {
     ...(kind === "of"
       ? []
       : kind === "up"
-        ? [say(w.up(`${f(amount)} + ${f(part)} = ${f(end)}`), table(9))]
-        : [say(w.down(`${f(amount)} − ${f(part)} = ${f(end)}`), table(9))]),
+        ? [off(w.up(`${f(amount)} + ${f(part)} = ${f(end)}`))]
+        : [off(w.down(`${f(amount)} − ${f(part)} = ${f(end)}`))]),
     yours(kind === "of" ? w.yoursOf : w.yoursPrice),
   ];
 
@@ -122,6 +124,7 @@ export function howToPercent(s: Setting): HowTo | null {
   const left = (i: number) => 20 + wide * i;
   const place = (i: number) => (kind === "of" ? i : kind === "up" ? d + i : d - n + i);
   const words = words4(s).fractionOf;
+  const priceSum = `${f(all)} × ${f(one)} = ${f(end)}`;
   const bar = drawn(
     140,
     words.altBar(rand(amount), f(d)),
@@ -149,7 +152,9 @@ export function howToPercent(s: Setting): HowTo | null {
               from: i < d ? 1 : 2 + i - d,
             }),
           )
-        : [text([170, 124], w.each(f(one)), 22, { from: 1 })]),
+        : [text([170, 124], w.each(f(one)), 22, { from: 1, to: 1 + n })]),
+      // The new price is worked out under the bar.
+      ...(kind === "of" ? [] : [text([170, 124], priceSum, 22, { from: 2 + n })]),
     ],
     {
       taps: [
@@ -180,7 +185,7 @@ export function howToPercent(s: Setting): HowTo | null {
             1 + n,
             taken,
           ),
-          onBar(w.newPrice(`${f(all)} × ${f(one)} = ${f(end)}`), 1 + n),
+          onBar(w.newPrice(priceSum), 2 + n),
         ]),
     yours(w.yoursParts),
   ];

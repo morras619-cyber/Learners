@@ -394,7 +394,7 @@ export const howTo3Af: HowTo3Messages = {
       chord: "Albei eindes is op die rand, maar dit gaan nie deur die middel nie.",
     },
     name: {
-      centre: "Die punt in die middel is die middelpunt.",
+      centre: "Die punt reg in die middel: dit is die middelpunt.",
       radius: "Van die middel tot by die rand: dit is 'n radius.",
       diameter: "Reg oor, deur die middel: dit is 'n middellyn.",
       circumference: "Heeltemal in die rondte: dit is die omtrek.",

@@ -8,7 +8,7 @@ import { pick, randomInt, shuffle } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import { biggest, cap, f, lines, placeNames, say, search, sticks, tok, track, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { chart, fresh, ownNumbers, ruler, words2, yours } from "./kit-2";
+import { chart, drawn, fresh, ownNumbers, point, ruler, words2, yours } from "./kit-2";
 
 const digits = (n: number) => String(n).length;
 /** How many digits from the left are the same. */
@@ -101,19 +101,22 @@ export function howToCompare(s: Setting): HowTo | null {
     yours(c.yoursCount),
   ];
   if (big <= 10) {
-    const rows: Scene = {
-      kind: "visual",
-      visual: {
-        kind: "pictograph",
-        per: 1,
-        thing: pick(s.rng, ["apple", "star", "ball", "flower"] as const),
-        rows: both.map((n) => ({ label: f(n), count: n })),
-      },
+    const graph = {
+      kind: "pictograph" as const,
+      per: 1,
+      thing: pick(s.rng, ["apple", "star", "ball", "flower"] as const),
+      rows: both.map((n) => ({ label: f(n), count: n })),
     };
+    const rows: Scene = { kind: "visual", visual: graph };
+    const picto = { kind: "picto" as const, graph };
     return out(
       [
-        say(c.match(f(a), f(b)), rows),
-        say(c.left(f(hi), f(hi - lo)), rows),
+        drawn(say(c.match(f(a), f(b)), rows), picto),
+        drawn(say(c.left(f(hi), f(hi - lo)), rows), {
+          ...picto,
+          lit: [both.indexOf(hi)],
+          from: lo,
+        }),
         end,
         yours(c.yoursMatch),
       ],
@@ -178,12 +181,12 @@ export function howToCompare(s: Setting): HowTo | null {
           say(c.extraPlace(f(hi), f(lo), names[top]), chart(both, top)),
         ]
       : [
-          say(c.sameDigits(top + 1), chart(both, top)),
+          point(say(c.sameDigits(top + 1), chart(both)), { on: "left" }),
           ...Array.from({ length: at }, (_, i) =>
             say(c.tie(cap(names[top - i]), digit(lo, i)), chart(both, top - i)),
           ),
           say(c.decide(cap(names[place]), digit(a, at), digit(b, at), f(hi)), chart(both, place)),
-          ...(place > 0 ? [say(c.stop, chart(both, place))] : []),
+          ...(place > 0 ? [point(say(c.stop, chart(both, place)), { on: "later" })] : []),
         ];
   return out([...byPlace, end, yours(c.yoursDigits)], onLine);
 }

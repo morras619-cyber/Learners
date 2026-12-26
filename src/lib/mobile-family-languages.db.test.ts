@@ -66,6 +66,7 @@ import { GET as topicRoute } from "@/app/api/mobile/v1/topics/[topicId]/route";
 import { GET as stepsRoute } from "@/app/api/mobile/v1/topics/[topicId]/steps/route";
 import ProgressDetailsPage from "@/app/account/children/[childId]/progress/details/page";
 import ParentProgressPage from "@/app/account/children/[childId]/progress/page";
+import { displayTitle } from "@/components/kids/title";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -834,9 +835,10 @@ describe("which subjects, in which language", () => {
         const page = await got(subjectRoute(get(), at({ code })));
         for (const x of page.terms.flatMap((t: Reply) => t.topics)) {
           const t = [...topics.values()].find((y) => y.id === x.id)!;
-          expect(x.title).toBe(t.title);
+          // As on the website: the same words, not in the plan's capitals.
+          expect(x.title).toBe(displayTitle(t.title));
           const { topic, objectives } = await got(topicRoute(get(), at({ topicId: x.id })));
-          expect(topic.title).toBe(t.title);
+          expect(topic.title).toBe(displayTitle(t.title));
           for (const o of objectives) {
             expect(o.afrikaans, `${k.name} ${t.code}`).toBe(lang === "af");
             // The official wording of the plan itself, never a translation.

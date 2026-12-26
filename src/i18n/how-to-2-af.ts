@@ -6,7 +6,7 @@ import type { HowTo2Messages } from "./how-to-2-en";
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 /** KABV: "Tel in 2's, 3'e, 5'e, 10'e". */
-const inThe = (u: string) => (u === "2" ? "2's" : `${u}'e`);
+export const inThe = (u: string) => (u === "2" ? "2's" : `${u}'e`);
 
 export const howTo2Af: HowTo2Messages = {
   compare: {
@@ -19,7 +19,8 @@ export const howTo2Af: HowTo2Messages = {
     countUp: (a, b) => `Tel van 0 af. Watter getal sê jy laaste: ${a} of ${b}?`,
     later: (lo, hi) => `Jy sê ${lo} eerste. Dan moet jy verder tel tot by ${hi}.`,
     why: (hi) => `Elke getal is een meer as die getal net daarvoor. Dus is ${hi} groter.`,
-    yoursCount: "Nou jou getalle. Tel aan. Watter een sê jy laaste?",
+    yoursCount:
+      "Nou jou getalle. Tel aan. Watter een sê jy laaste? Dieselfde getal? Dan is hulle gelyk.",
     sameTens: (t) => `Albei het ${count(t, "tien", "tiene")}. Kyk dus na die ene.`,
     onesDecide: (a, b, hi) =>
       `${count(a, "een", "ene")} is meer as ${count(b, "een", "ene")}. Dus is ${hi} groter.`,
@@ -29,11 +30,13 @@ export const howTo2Af: HowTo2Messages = {
       `Kyk eers na die tiene. ${a} tiene is meer as ${count(b, "tien", "tiene")}. Dus is ${hi} groter.`,
     moreOnes: (lo, o) =>
       `${lo} het meer ene. Maar ${count(o, "een", "ene")} is minder as een tien.`,
-    yoursTens: "Nou jou getalle. Vergelyk eers die tiene. Dieselfde? Vergelyk dan die ene.",
+    yoursTens:
+      "Nou jou getalle. Vergelyk die tiene, dan die ene. Alles dieselfde? Dan is hulle gelyk.",
     line: (from, to) =>
       `Albei getalle lê tussen ${from} en ${to}. Teken daardie stuk van die getallelyn.`,
     place: (lo, hi) => `Getalle word groter na regs. ${hi} lê regs van ${lo}. Dus is ${hi} groter.`,
-    yoursLine: "Nou jou getalle. Watter een lê verder na regs op 'n getallelyn?",
+    yoursLine:
+      "Nou jou getalle. Watter een lê verder na regs op die lyn? Dieselfde plek? Dan is hulle gelyk.",
     digits: (a, x, b, y) => `Tel die syfers. ${a} het ${x} en ${b} het ${y}.`,
     extraPlace: (hi, lo, place) =>
       `Kyk na die ${place}. ${lo} het geen nie, want dit is te klein. Dus is ${hi} groter.`,
@@ -113,6 +116,32 @@ export const howTo2Af: HowTo2Messages = {
       "Probeer nou self. Hoeveel groepe? Hoeveel in elke groep? Sit hulle weer bymekaar.",
     breakGroups: (b, r, sums) => `${b} groepe is 10 groepe en ${r} groepe: ${sums}.`,
     jumpGroups: (a, b) => `Elke groep is 'n sprong van ${a}. Maak ${b} spronge van 0 af.`,
+  },
+
+  times: {
+    means: (k, u) => `${k} × ${u} beteken ${k} groepe van ${u}. Hier is ${k} leë bokse.`,
+    fill: (k, u) => `Elke boks kry ${u}. Nou is daar ${k} gelyke groepe.`,
+    count: (u, run) => `Tel in ${inThe(u)}, een getal vir elke boks: ${run}.`,
+    last: (k, u, c) => `Jy het ${c} kolletjies getel. ${k} groepe van ${u} maak dus ${c}.`,
+    yoursGroups: "Probeer nou self. Hoeveel groepe? Hoeveel in elkeen? Tel dan die groepe.",
+    putRows: (k, u) => `Hier is ${k} rye van ${u}. Elke ry is een groep.`,
+    turn: (u, k) => `Draai die kolletjies. Nou sien jy ${u} rye van ${k}.`,
+    countOther: (k, run) =>
+      `Geen kolletjie het bygekom of weggeraak nie. Tel in ${inThe(k)}: ${run}.`,
+    sameBoth: (k, u, c) => `${k} × ${u} en ${u} × ${k} maak albei ${c}.`,
+    yoursTurn: "Probeer nou self. Draai dit om in jou kop. Watter kant toe tel jy makliker?",
+    asks: (c, u) => `${c} ÷ ${u} vra: hoeveel groepe van ${u} is daar in ${c}?`,
+    makeGroups: (u) => `Maak groepe van ${u} totdat geen kolletjies los is nie.`,
+    howMany: (k, u) => `Tel die groepe: daar is ${k}. Elkeen het ${u}.`,
+    soDivide: (k, u, c) => `${k} groepe van ${u} maak ${c}. Dus is ${c} ÷ ${u} = ${k}.`,
+    yoursDivide: "Probeer nou self. Kyk na die getal ná ÷. Hoeveel groepe daarvan kan jy maak?",
+    inRows: (c, u) => `Hier is ${c} kolletjies in rye van ${u}.`,
+    turnShare: (u) => `Draai die kolletjies. Nou is daar ${u} gelyke rye. Hoeveel is in een ry?`,
+    inOneRow: (k, u, c) => `Daar is ${k} in elke ry: ${u} × ${k} = ${c}.`,
+    undo: (k, u, c) =>
+      `× en ÷ maak mekaar ongedaan. ${u} × ${k} = ${c}, dus is ${c} ÷ ${u} = ${k}.`,
+    yoursUndo:
+      "Probeer nou self. Dink aan ×. Hoeveel groepe van die tweede getal maak die eerste getal?",
   },
 
   apart: {
@@ -572,5 +601,7 @@ export const howTo2Af: HowTo2Messages = {
     parts: (total, a, b) => `Die geheel is ${total}. Die dele is ${a} en ${b}.`,
     piece: (x, run) => `Getel op die staaf van ${x}: ${run}.`,
     times: (run) => `Onder die lyn: ${run}.`,
+    shown: (run) => `Uitgewys: ${run}.`,
+    joined: (run) => `Stawe punt aan punt: ${run}. Die geheel is 'n vraagteken.`,
   },
 };
