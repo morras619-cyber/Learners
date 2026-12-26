@@ -1,5 +1,5 @@
 {
-  "asOf": "1e3f916",
+  "asOf": "09f20c2",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -153,9 +153,9 @@
       "integration": "changed"
     },
     "mobile/tests/practiceExam.test.cjs": {
-      "commit": "955f480",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "8891278",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "mobile/tests/topicSteps.test.cjs": {
@@ -261,7 +261,7 @@
       "integration": "changed"
     },
     "src/dashboard/parent-progress.db.test.ts": {
-      "commit": "d9c93c0",
+      "commit": "09f20c2",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -297,10 +297,10 @@
       "integration": "new"
     },
     "src/exams/own-work.db.test.ts": {
-      "commit": "295dc85",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "042a3a5",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/exams/practice-exam.db.test.ts": {
       "commit": "8ca76bf",
@@ -399,7 +399,7 @@
       "integration": "new"
     },
     "src/i18n/parent/phone-words.test.ts": {
-      "commit": "45669cd",
+      "commit": "042a3a5",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -735,7 +735,7 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "1e3f916",
+      "commit": "09f20c2",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -747,7 +747,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "def3286",
+      "commit": "8891278",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -765,7 +765,7 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "2ec64fe",
+      "commit": "09f20c2",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -777,7 +777,7 @@
       "integration": "changed"
     },
     "src/lib/mobile-same-as-web.db.test.ts": {
-      "commit": "629b405",
+      "commit": "09f20c2",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -825,7 +825,7 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "549daf6",
+      "commit": "042a3a5",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
