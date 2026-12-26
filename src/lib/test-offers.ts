@@ -5,12 +5,14 @@
  * - a practice test, when a topic has questions and (planner decision 1, FD-0077, with the
  *   intelligent homepage switch) the Brain holds none of its topics: a test date never bypasses
  *   a hold;
- * - the Stage 47 "Where are we?" check, which keeps its own approved eligibility (OQ-SK4-1).
+ * - the Stage 47 "Where are we?" check, which keeps its own approved eligibility (OQ-SK4-1) and
+ *   leaves out only the skills that rest or were stopped today (#95, exams/where-are-we.ts).
  *
  * It only asks the existing rules; it decides nothing itself.
  */
 import type { Db } from "@/db/client";
-import { canPracticeTest, checkOffer } from "@/exams/practice-test";
+import { canPracticeTest } from "@/exams/practice-test";
+import { checkOfferToday } from "@/exams/where-are-we";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
 import { getConfig } from "./config";
 import type { todaysSession } from "./study";
@@ -32,7 +34,7 @@ export async function testOffer(
   const [can, held, check] = await Promise.all([
     canPracticeTest(db, learner, eventId, opts.allowDraftContent),
     practiceWithheld(db, learner, eventId, opts),
-    checkOffer(db, learner, eventId, opts),
+    checkOfferToday(db, learner, eventId, opts),
   ]);
   return { canTest: can && !held, check };
 }
@@ -49,6 +51,6 @@ export async function studyOffers(
     // On the day to go over everything, a practice test like the real one (Stage 31d).
     canTest: session?.kind === "review" && (await testOffer(db, learner, eventId, opts)).canTest,
     // On a study day, the "Where are we?" check comes first while it is offered (Stage 47).
-    check: session?.kind === "study" ? await checkOffer(db, learner, eventId, opts) : null,
+    check: session?.kind === "study" ? await checkOfferToday(db, learner, eventId, opts) : null,
   };
 }

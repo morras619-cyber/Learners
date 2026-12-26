@@ -3,12 +3,8 @@
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
-import {
-  checkOffer,
-  startPracticeTest,
-  submitTestAnswer,
-  type TestAnswerResult,
-} from "@/exams/practice-test";
+import { startPracticeTest, submitTestAnswer, type TestAnswerResult } from "@/exams/practice-test";
+import { openCheckToday, startCheckToday } from "@/exams/where-are-we";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
@@ -44,15 +40,9 @@ export async function startCheckAction(eventId: string) {
   const { learner } = await requireChild();
   if (typeof eventId !== "string" || eventId.length > 64) notFound();
   const allowDraftContent = getConfig().allowDraftContent;
-  const offer = await checkOffer(getDb(), learner, eventId, { allowDraftContent });
-  if (!offer) notFound();
-  if (offer.continueId) redirect(`/kids/test/${offer.continueId}`);
-  const id = await startPracticeTest(getDb(), learner, eventId, {
-    allowDraftContent,
-    kind: "check",
-  });
-  if (!id) notFound();
-  redirect(`/kids/test/${id}`);
+  // #95: without a skill that rests or was stopped today. Nothing to ask: back to the calendar.
+  const check = await startCheckToday(getDb(), learner, eventId, { allowDraftContent });
+  redirect(check ? `/kids/test/${check.testId}` : "/kids/calendar");
 }
 
 const AnswerInput = z.object({
@@ -70,6 +60,11 @@ export async function testAnswerAction(
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
+  const { allowDraftContent } = getConfig();
+  if (
+    (await openCheckToday(getDb(), learner, parsed.data.testId, { allowDraftContent })) === "ended"
+  )
+    return { ok: false, reason: "not_found" };
   // submitTestAnswer checks the test belongs to THIS child.
   return submitTestAnswer(getDb(), learner.id, parsed.data);
 }

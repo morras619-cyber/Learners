@@ -12,7 +12,6 @@ import {
   helpedDx,
   openLesson,
   recordCheckupReason,
-  startCheckup,
   submitDx,
   submitDxHelp,
   type DxAnswerResult,
@@ -24,16 +23,15 @@ import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { openTogether } from "@/practice/look-together";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
-import { checkupFocus } from "@/learning/tutor";
+import { openCheckupToday, startCheckupToday } from "@/diagnosis/checkup-today";
 
 /** Start (or carry on) today's check-up for a topic. */
 export async function startCheckupAction(topicId: string) {
   const { learner } = await requireChild();
   const db = getDb();
   const allowDraftContent = getConfig().allowDraftContent;
-  // P0.1: today's check-up looks back at earlier skills when the tutor would (same function).
-  const focus = await checkupFocus(db, learner, String(topicId), { allowDraftContent });
-  const r = await startCheckup(db, learner, String(topicId), { allowDraftContent, focus });
+  // #95: without a skill that rests or was stopped today.
+  const r = await startCheckupToday(db, learner, String(topicId), { allowDraftContent });
   if (!r.ok) redirect(`/kids/topics/${encodeURIComponent(String(topicId))}`);
   redirect(`/kids/checkup/${r.sessionId}`);
 }
@@ -115,7 +113,12 @@ export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promis
   if (!parsed.success) return { ok: false, reason: "not_found" };
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   // submitDx checks the session belongs to THIS child. This screen can ask why (decision 271).
-  const r = await submitDx(getDb(), learner.id, parsed.data, { ...opts, offerReason: true });
+  // #95: a question about a resting skill is not marked; the page then shows what comes instead.
+  const now = await openCheckupToday(getDb(), learner, parsed.data.sessionId, opts);
+  const r: DxAnswerResult =
+    now.waits || now.ended
+      ? { ok: false, reason: "not_found" }
+      : await submitDx(now.db, learner.id, parsed.data, { ...opts, offerReason: true });
   // Stage 49b: a finished skill session may earn the "Never gave up" sticker (a cosmetic
   // reward for persistence; the end screen shows it).
   if (r.ok && r.finished) await awardSticker(getDb(), learner, parsed.data.sessionId, opts);
@@ -139,7 +142,11 @@ export async function dxHelpAction(input: z.infer<typeof HelpInput>): Promise<Dx
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitDxHelp checks the session belongs to THIS child and that this help step is open.
-  const r = await submitDxHelp(getDb(), learner.id, parsed.data, {
+  const now = await openCheckupToday(getDb(), learner, parsed.data.sessionId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (now.waits || now.ended) return { ok: false, reason: "not_found" };
+  const r = await submitDxHelp(now.db, learner.id, parsed.data, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")

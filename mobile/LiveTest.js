@@ -239,7 +239,10 @@ export default function LiveTest({
           <View style={s.card}>
             <Text style={s.heading}>{check ? w.checkDone : w.done}</Text>
             {check ? (
-              <Text style={s.body}>{w.checkNext}</Text>
+              <>
+                <Text style={s.body}>{w.checkNext}</Text>
+                {typeof result.skipped === "string" && <Text style={s.body}>{result.skipped}</Text>}
+              </>
             ) : (
               <Marks result={result} w={w} />
             )}

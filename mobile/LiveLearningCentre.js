@@ -434,7 +434,10 @@ export default function LiveLearningCentre({
                         "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.",
                       )}
                     </Text>
-                    {currentDiagnostic.checkup.doneToday ? (
+                    {typeof currentDiagnostic.checkup.rests === "string" && (
+                      <Text style={s.body}>{currentDiagnostic.checkup.rests}</Text>
+                    )}
+                    {currentDiagnostic.checkup.doneToday ? !currentDiagnostic.checkup.rests && (
                       <Text style={s.body}>
                         {work.limit ?? words.card.waitTomorrow}
                       </Text>

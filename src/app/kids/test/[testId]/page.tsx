@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense, type ComponentProps, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
@@ -24,6 +24,8 @@ import { getDb } from "@/db/client";
 import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
 import { testResult, testView } from "@/exams/practice-test";
+import { checkSkips, openCheckToday } from "@/exams/where-are-we";
+import { restingMessagesFor } from "@/i18n/resting";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
@@ -163,8 +165,13 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const { learner, deviceId } = await requireChild();
   const { testId } = await params;
   const db = getDb();
+  // #95: a "Where are we?" check begun before never asks a skill that rests or was stopped today.
+  const { allowDraftContent } = getConfig();
+  const taken = await openCheckToday(db, learner, testId, { allowDraftContent });
   // Only this child's own tests; anything else is "not found".
   const view = await testView(db, learner.id, testId);
+  // Nothing answered and nothing left to ask in it: it was taken away, so back to the calendar.
+  if (!view && taken === "ended") redirect("/kids/calendar");
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const language = toLanguage(learner.language);
@@ -288,6 +295,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           heading={m.test.checkDone}
           lines={[
             m.test.checkNext,
+            ...((await checkSkips(db, learner, testId, { allowDraftContent }))
+              ? [restingMessagesFor(learner.language).skipped]
+              : []),
             ...(r.xpEarned === 0 && !sketch ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
           ]}
           earnedLabel={m.kids.youEarned}
@@ -313,7 +323,6 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   // Nothing here says what the child can or cannot do.
   const e = examCentreMessagesFor(learner.language);
   const w = afterTestMessagesFor(learner.language);
-  const { allowDraftContent } = getConfig();
   const went = topicsAfterTest(r.answers);
   const next = sketch
     ? await subjectInvitation(

@@ -1313,3 +1313,7 @@ they are next relied on.
   leaves out the skill the child stopped for today, on the website and the phone, also when a round is
   opened again. The rest of the topic and other topics stay open; no new rest is added. This changes
   FD-0088's "an ordinary practice round that the child picks stays open".
+- #95 (questions 378 and 446): a topic check-up and the "Where are we?" check leave out a skill the
+  child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
+  asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
+  and answers already given stay. A skill that only waits for an earlier idea is still asked.

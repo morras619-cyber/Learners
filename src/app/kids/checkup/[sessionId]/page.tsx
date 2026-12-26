@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
+import { openCheckupToday } from "@/diagnosis/checkup-today";
 import { afterEnd, stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
@@ -42,6 +43,11 @@ export const metadata: Metadata = { title: "Check-up - Wraggies" };
 async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner } = await requireChild();
   const { sessionId } = await params;
+  // #95: a skill that rests or was stopped today is not asked, also in a check-up begun before.
+  const today = await openCheckupToday(getDb(), learner, sessionId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (today.waits) redirect(`/kids/topics/${today.waits}?resting=1`);
   // Only this child's own sessions; anything else is "not found".
   const view = await dxView(getDb(), learner.id, sessionId);
   if (!view) notFound();

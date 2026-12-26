@@ -3,7 +3,9 @@ import { getConfig } from "@/lib/config";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
 import { journeyMessagesFor } from "@/i18n/journey";
-import type { Learner } from "@/diagnosis/checkup";
+import { checkupRests } from "@/diagnosis/checkup-today";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
+import { restingMessagesFor } from "@/i18n/resting";
 import { childSteps } from "@/diagnosis/child-steps";
 import type { SkillPlan, StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
@@ -42,7 +44,7 @@ export async function CheckupPanel({
   topicId,
   showTitle,
 }: {
-  learner: Learner;
+  learner: Parameters<typeof checkupRests>[1];
   topicId: string;
   /** Show the topic name (on the home page, where several topics could be listed). */
   showTitle?: string;
@@ -52,6 +54,10 @@ export async function CheckupPanel({
   });
   if (!steps) return null;
   const { d, cards, plans } = steps;
+  // #95: without a skill that rests or was stopped today; the rest is asked as always.
+  const rests = await checkupRests(getDb(), learner, topicId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
   const language = toLanguage(learner.language);
   const sketch = getConfig().intelligentHome;
   const t = messagesFor(language).dx.ui;
@@ -112,10 +118,19 @@ export async function CheckupPanel({
         </p>
       ) : d.checkups.doneToday && !d.checkups.unfinished ? (
         <p className="text-lg font-semibold text-zinc-600">{t.checkupDoneToday}</p>
+      ) : !rests.left ? (
+        <p className="text-lg font-semibold text-zinc-600" data-testid="checkup-rests">
+          {childProgressMessagesFor(language).resting}
+        </p>
       ) : (
         <>
           {d.checkups.finished === 0 && !d.checkups.unfinished && (
             <p className="text-lg text-zinc-700">{t.checkupIntro}</p>
+          )}
+          {rests.resting && (
+            <p className="text-lg text-zinc-700" data-testid="checkup-skips">
+              {restingMessagesFor(language).skipped}
+            </p>
           )}
           <form action={startCheckupAction.bind(null, topicId)} className="w-full">
             <button type="submit" className={sketch ? sk.other : hasNext ? BTN_QUIET : BTN_PRIMARY}>
