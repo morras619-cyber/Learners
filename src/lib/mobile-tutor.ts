@@ -9,7 +9,8 @@
  * where the Brain leads, or `topic`: everyday practice on that topic) and `board` holds the
  * board's own words. No exclusion, rest or other reason is ever sent.
  */
-import { getDb, type Db } from "@/db/client";
+import type { Db } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
 import { boardFor, homeInvitation, subjectStep, type Board } from "@/learning/planner/home";
@@ -77,7 +78,7 @@ export async function phoneSubjectStep(
 export async function mobileNextStep(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const { next, board } = await phoneNext(db, auth.session);
   let skillName: string | null = null;

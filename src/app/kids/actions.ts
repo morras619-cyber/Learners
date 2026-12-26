@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect, unstable_rethrow } from "next/navigation";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import {
   clearChildCookie,
   getChildToken,
@@ -42,7 +42,7 @@ async function pinLogin(childId: string, form: FormData): Promise<PinState> {
   // Not four numbers: it cannot be the PIN, so it does not use up a try (as on the phone).
   const pin = PinSchema.safeParse(form.get("pin"));
   if (!pin.success) return { message: "pinWrong" };
-  const result = await childLogin(getDb(), await getDeviceToken(), childId, pin.data);
+  const result = await childLogin(getLearnerDb(), await getDeviceToken(), childId, pin.data);
   if (result.ok) {
     await setChildCookie(result.sessionToken, result.expiresAt);
     redirect("/kids/home");
@@ -58,7 +58,7 @@ async function pinLogin(childId: string, form: FormData): Promise<PinState> {
 }
 
 export async function switchChildAction() {
-  await endLearnerSession(getDb(), await getChildToken());
+  await endLearnerSession(getLearnerDb(), await getChildToken());
   await clearChildCookie();
   redirect("/kids");
 }

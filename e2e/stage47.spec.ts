@@ -44,6 +44,7 @@ test("ready for the test: the parent's card and the child's quick check", async 
   await parent.getByLabel("PIN (4 numbers)").fill("2468");
   await parent.getByLabel("Type the PIN again").fill("2468");
   await parent.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await parent.locator('input[name="homeLanguage"][value="en"]').check();
   await parent.getByRole("button", { name: "Add child" }).click();
   await expect(parent).toHaveURL(/notice=child_added/);
 

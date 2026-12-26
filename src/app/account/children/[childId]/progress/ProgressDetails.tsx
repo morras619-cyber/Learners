@@ -9,6 +9,7 @@ import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter
 import { helpLessons } from "@/i18n/help-lessons";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
+import type { ReportTerm } from "@/lib/school-calendar";
 import { DraftNote, EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
 import {
   Answers,
@@ -26,15 +27,17 @@ export function ProgressDetails({
   p: all,
   filter = EVERYTHING,
   today = "",
+  term = null,
   family,
 }: {
   p: ParentProgress;
   filter?: ProgressFilter;
   /** "YYYY-MM-DD" in South Africa: needed only for a period. */
   today?: string;
+  term?: ReportTerm | null;
   family?: FamilyChild[];
 }) {
-  const p = filterProgress(all, filter, today);
+  const p = filterProgress(all, filter, today, term);
   const items = p.subjects.flatMap((s) => s.items);
   const fw = filterWords(p.language);
   const w = progressWords(p.language);
@@ -44,7 +47,7 @@ export function ProgressDetails({
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
-      <ProgressTop p={all} filter={filter} family={family} page="progress/details" />
+      <ProgressTop p={all} filter={filter} term={term} family={family} page="progress/details" />
       <section className="flex flex-col gap-3" aria-labelledby="subjects">
         <h2 id="subjects" className="text-xl font-bold">
           {w.subjects}

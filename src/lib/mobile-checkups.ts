@@ -19,7 +19,7 @@
  * docs/mobile/integration/02-mobile-api-contracts.md.
  */
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import type { Db } from "@/db/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import {
@@ -30,7 +30,6 @@ import {
   recordCheckupReason,
   lessonFor,
   mixUpText,
-  startCheckup,
   submitDx,
   submitDxHelp,
   type DxHelpView,
@@ -47,7 +46,9 @@ import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engi
 import { guardPlans, lessonAllowed, lessonWay } from "@/learning/engine/b51/guard";
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
-import { checkupFocus } from "@/learning/tutor";
+import { checkupRests, openCheckupToday, startCheckupToday } from "@/diagnosis/checkup-today";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
+import { restingMessagesFor } from "@/i18n/resting";
 import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
@@ -158,6 +159,8 @@ export async function childTopicSteps(
   // Skills the teaching engine teaches show one journey card instead of the four steps. Empty
   // when the TEACHING_ENGINE switch is off (never on in production).
   const cards = await journeyCards(db, learner, topicId, now);
+  // #95: the check-up skips what rests or was stopped today; nothing else left: it rests too.
+  const rests = await checkupRests(db, learner, topicId, { allowDraftContent, now });
   const inJourney = new Set(cards.map((c) => c.skillId));
   const why = (p: SkillPlan) =>
     p.why === "once_more"
@@ -169,14 +172,18 @@ export async function childTopicSteps(
           : p.why === "go_back" && p.stepBackFor
             ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
             : null;
+  // Today's check-up is done: no button until tomorrow.
+  // v4.5: at the daily question limit there is no check-up today either.
+  const done = (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished;
   return {
     version: VERSION,
     topicId: d.topic.id,
     showsDraft: d.showsDraft,
     checkup: {
-      // Today's check-up is done: no button until tomorrow.
-      // v4.5: at the daily question limit there is no check-up today either.
-      doneToday: (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished,
+      doneToday: done || !rests.left,
+      ...(!rests.left
+        ? { rests: childProgressMessagesFor(language).resting }
+        : rests.resting && !done && { rests: restingMessagesFor(language).skipped }),
       unfinished: d.checkups.unfinished,
       // v4.5: enough questions for today: the phone offers nothing more here. Absent otherwise.
       ...(d.checkups.dailyLimit && { dailyLimit: true as const }),
@@ -209,7 +216,7 @@ export async function mobileTopicSteps(request: Request, ctx: Params<"topicId">)
   const topicId = await uuidParam(ctx, "topicId");
   if (!topicId) return notFound();
   const r = await childTopicSteps(
-    getDb(),
+    getLearnerDb(),
     auth.session.learner,
     topicId,
     getConfig().allowDraftContent,
@@ -226,14 +233,13 @@ export async function mobileStartCheckup(request: Request) {
   if (!auth.ok) return auth.response;
   const input = StartCheckup.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const { topicId } = input.data;
   const before = await checkupStatus(db, learner.id, topicId);
   const allowDraftContent = getConfig().allowDraftContent;
-  // P0.1: today's check-up looks back at earlier skills when the tutor would (same function).
-  const focus = await checkupFocus(db, learner, topicId, { allowDraftContent });
-  const r = await startCheckup(db, learner, topicId, { allowDraftContent, focus });
+  // #95: without a skill that rests or was stopped today, exactly as the website.
+  const r = await startCheckupToday(db, learner, topicId, { allowDraftContent });
   if (!r.ok) return refused(r.reason);
   const resumed = before.unfinishedId === r.sessionId;
   return mobileJson({ version: VERSION, sessionId: r.sessionId, resumed }, resumed ? 200 : 201);
@@ -252,7 +258,7 @@ export async function mobileStartStep(request: Request, ctx: Params<"topicId">) 
   if (!topicId) return notFound();
   const input = Step.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const { skillId, kind } = input.data;
   // A skill the teaching engine teaches has no separate steps (its journey card instead).
@@ -270,7 +276,9 @@ export async function mobileStartStep(request: Request, ctx: Params<"topicId">) 
 /** A topic's name as this child reads it. */
 async function topicTitleFor(learner: MobileLearner, topicId: string) {
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
-  return childTopicName(learner)((await topicTitles(getDb(), [topicId], opts)).get(topicId) ?? "");
+  return childTopicName(learner)(
+    (await topicTitles(getLearnerDb(), [topicId], opts)).get(topicId) ?? "",
+  );
 }
 
 /** GET checkups/{sessionId}: the current question (never its answer), progress and open help. */
@@ -280,15 +288,22 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
   const sessionId = await uuidParam(ctx, "sessionId");
   if (!sessionId) return notFound();
   const { learner } = auth.session;
-  const view = await dxView(getDb(), learner.id, sessionId);
+  // #95: a skill that rests or was stopped today is not asked, also in a check-up begun before.
+  const today = await openCheckupToday(getLearnerDb(), learner, sessionId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (today.waits) return refused("not_available");
+  const view = await dxView(getLearnerDb(), learner.id, sessionId);
   if (!view) return notFound();
   const { language } = learner;
   // The last screen in the website's own words; a check-up's never says how it went.
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   const ended = !view.current;
   const after =
-    ended && view.kind === "checkup" ? await afterEnd(getDb(), learner, view, opts) : undefined;
-  const end = ended ? await stepEnd(getDb(), learner, view, opts, after) : null;
+    ended && view.kind === "checkup"
+      ? await afterEnd(getLearnerDb(), learner, view, opts)
+      : undefined;
+  const end = ended ? await stepEnd(getLearnerDb(), learner, view, opts, after) : null;
   return mobileJson({
     version: VERSION,
     sessionId: view.sessionId,
@@ -403,23 +418,27 @@ export async function mobileCheckupAnswer(request: Request, ctx: Params<"session
   if (!sessionId) return notFound();
   const input = Answer.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const language = learner.language;
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   // While help on a question is open, the phone must finish it (POST help) before moving on.
   // The engine would close it silently (the website never skips it), so refuse here.
+  const today = await openCheckupToday(db, learner, sessionId, opts);
+  if (today.waits) return refused("not_available");
   const now = await dxView(db, learner.id, sessionId);
   if (!now) return notFound();
   if (now.help && input.data.index !== now.index) return refused("help_open");
   // Decision 271, as the website (src/app/kids/checkup/actions.ts): the engine may ask "How did
   // you choose your answer?" after a check-up answer is marked (never in practice).
-  const r = await submitDx(
-    db,
-    learner.id,
-    { sessionId, ...input.data },
-    { ...opts, offerReason: true },
-  );
+  const r: Awaited<ReturnType<typeof submitDx>> = today.ended
+    ? { ok: false, reason: "not_found" }
+    : await submitDx(
+        today.db,
+        learner.id,
+        { sessionId, ...input.data },
+        { ...opts, offerReason: true },
+      );
   if (r.ok) {
     const sticker = r.finished ? await awardSticker(db, learner, sessionId, opts) : null;
     return mobileJson({
@@ -463,10 +482,12 @@ export async function mobileCheckupHelp(request: Request, ctx: Params<"sessionId
   if (!sessionId) return notFound();
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const opts = { allowDraftContent: getConfig().allowDraftContent };
-  const r = await submitDxHelp(db, learner.id, { sessionId, ...input.data }, opts);
+  const today = await openCheckupToday(db, learner, sessionId, opts);
+  if (today.waits || today.ended) return refused("not_available");
+  const r = await submitDxHelp(today.db, learner.id, { sessionId, ...input.data }, opts);
   if (!r.ok) return refused(r.reason);
   // The help can end the last question: the same sticker check as after an answer.
   const sticker = r.finished ? await awardSticker(db, learner, sessionId, opts) : null;
@@ -508,7 +529,7 @@ export async function mobileCheckupReason(request: Request, ctx: Params<"session
   if (!sessionId) return notFound();
   const input = Reason.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const r = await recordCheckupReason(getDb(), auth.session.learner.id, {
+  const r = await recordCheckupReason(getLearnerDb(), auth.session.learner.id, {
     sessionId,
     ...input.data,
   });
@@ -563,7 +584,7 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
   if (!skillId) return notFound();
   const asked = new URL(request.url).searchParams.get("way") === "2" ? 2 : 1;
   const learner = auth.session.learner;
-  const db = getDb();
+  const db = getLearnerDb();
   // A-B51-3 (G6; off unless B51_SLICE1): never an explanation that failed for this child.
   const way = await lessonWay(db, learner.id, skillId, asked);
   if (way === null) return refused("not_available");
@@ -595,7 +616,7 @@ export async function mobileLessonDone(request: Request, ctx: Params<"skillId">)
   if (!skillId) return notFound();
   const input = LessonDone.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const allowDraftContent = getConfig().allowDraftContent;
   // The lesson really shown: a skill without a second explanation shows the first one.

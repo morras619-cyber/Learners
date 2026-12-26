@@ -8,6 +8,7 @@ import { createAuth } from "./auth";
 import { createFamilyDevice } from "./family-device";
 import { createChild } from "./learners";
 import { getConfig } from "./config";
+import { knownBrowser, signInKey } from "./sign-in-limit";
 import { giveAccountConsent, hasCurrentConsent, withdrawAccountConsent } from "./consent";
 import { memoryOutbox } from "./mail";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
@@ -249,6 +250,167 @@ describe("security protections", () => {
       statuses.push((await signIn("p@example.com", "guess-number-" + i)).status);
     expect(statuses.slice(0, 5)).toEqual([401, 401, 401, 401, 401]);
     expect(statuses[5]).toBe(429);
+  });
+});
+
+describe("guessing one parent's password from many places (#129)", () => {
+  /** One try, each from another visitor address. */
+  const from = (email: string, password: string, cookie?: string) => {
+    clientIp = `198.51.100.${++ip % 250}`;
+    return request("/sign-in/email", { body: { email, password }, cookie });
+  };
+  const guess = async (email: string, times: number, cookie?: string) => {
+    const seen: number[] = [];
+    for (let i = 0; i < times; i++)
+      seen.push((await from(email, `guess-number-${i}`, cookie)).status);
+    return seen;
+  };
+  const knownCookie = (res: Response) =>
+    res.headers
+      .getSetCookie()
+      .map((c) => c.split(";")[0])
+      .find((c) => c.startsWith("learners.known_browser="))!;
+
+  it("stops after 10 wrong passwords, with the same answer for an email without an account", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    for (const email of ["p@example.com", "nobody@example.com"]) {
+      expect(await guess(email, 10)).toEqual(Array(10).fill(401));
+      const refused = await from(email, PASSWORD);
+      expect(refused.status).toBe(429);
+      expect((await refused.json()).code).toBe("TOO_MANY_TRIES");
+    }
+    const reasons = await db.auditLog.findMany({ where: { action: "auth.login_failed" } });
+    const blocked = reasons.filter((r) => JSON.stringify(r.metadata).includes("TOO_MANY_TRIES"));
+    expect(blocked).toHaveLength(2);
+    // No email address is kept, in the counts or in the log.
+    expect(JSON.stringify(await db.rateLimit.findMany({ select: { key: true } }))).not.toMatch(
+      /example\.com/,
+    );
+    expect(JSON.stringify(blocked)).not.toMatch(/example\.com/);
+  });
+
+  it("small and capital letters are the same account", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    await guess("P@Example.com", 5);
+    await guess("p@example.com", 5);
+    expect((await from("p@EXAMPLE.com", PASSWORD)).status).toBe(429);
+  });
+
+  it("guesses at the same moment cannot slip past", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    const all = await Promise.all(
+      Array.from({ length: 30 }, (_, i) => from("p@example.com", `guess-number-${i}`)),
+    );
+    expect(all.filter((r) => r.status === 401)).toHaveLength(10);
+    expect(all.filter((r) => r.status === 429)).toHaveLength(20);
+  });
+
+  it("a browser the parent used before still gets in while a stranger is guessing", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    const cookie = knownCookie(await from("p@example.com", PASSWORD));
+    await guess("p@example.com", 12);
+    expect((await from("p@example.com", PASSWORD)).status).toBe(429);
+    expect((await from("p@example.com", PASSWORD, cookie)).status).toBe(200);
+    // It has its own limit, and is no pass: the password is still needed.
+    expect((await guess("p@example.com", 11, cookie)).at(-1)).toBe(429);
+  });
+
+  it("a made-up cookie, or one of another account, does not help a guesser", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    await signedUpAndConfirmed("other@example.com");
+    const others = knownCookie(await from("other@example.com", PASSWORD));
+    await guess("p@example.com", 5, others);
+    await guess("p@example.com", 5, `${others.slice(0, -4)}AAA%3D`);
+    expect((await from("p@example.com", PASSWORD, others)).status).toBe(429);
+  });
+
+  it("right passwords are not counted as guesses", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    for (let i = 0; i < 12; i++)
+      expect((await from("p@example.com", PASSWORD)).status, `log-in ${i}`).toBe(200);
+  });
+
+  /** Chooses a new password through the emailed link; returns what the server answered. */
+  const chooseNew = async (email: string, newPassword: string, cookie?: string) => {
+    clientIp = `198.51.100.${++ip % 250}`;
+    await request("/request-password-reset", { body: { email } });
+    const mail = memoryOutbox.findLast((m) => m.text.includes("/reset-password?token="))!;
+    const token = new URL(mail.text.match(/http\S+/)![0]).searchParams.get("token")!;
+    const res = await request("/reset-password", { body: { newPassword, token }, cookie });
+    expect(res.status).toBe(200);
+    return res;
+  };
+
+  it("a parent who mistyped too often on their own phone is back in with a new password", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    const cookie = knownCookie(await from("p@example.com", PASSWORD));
+    expect((await guess("p@example.com", 11, cookie)).at(-1)).toBe(429);
+    const reset = await chooseNew("p@example.com", "another-good-password", cookie);
+    const res = await from("p@example.com", "another-good-password", knownCookie(reset));
+    expect(res.status).toBe(200);
+  });
+
+  it("a stranger who goes on guessing cannot keep a new phone out after a new password", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    await guess("p@example.com", 11);
+    const reset = await chooseNew("p@example.com", "another-good-password");
+    await guess("p@example.com", 12);
+    const res = await from("p@example.com", "another-good-password", knownCookie(reset));
+    expect(res.status).toBe(200);
+  });
+
+  it("a browser is known from the confirmed email on, and forgotten with the account", async () => {
+    await signUp("p@example.com");
+    const { res, cookie } = await confirmEmail("p@example.com");
+    await guess("p@example.com", 12);
+    expect((await from("p@example.com", PASSWORD, knownCookie(res))).status).toBe(200);
+    const gone = await request("/delete-user", { body: { password: PASSWORD }, cookie });
+    expect(gone.status).toBe(200);
+    expect(knownCookie(gone)).toBe("learners.known_browser=");
+  });
+
+  it("a cookie older than 180 days, or from the future, is no longer known", () => {
+    const day = 86_400_000;
+    const now = new Date();
+    const key = (age: number) =>
+      signInKey(
+        "s",
+        "p@example.com",
+        knownBrowser("s", "p@example.com", new Date(+now - age)),
+        now,
+      );
+    expect(key(179 * day)).toMatch(/^signin:known:/);
+    expect(key(181 * day)).not.toMatch(/known/);
+    expect(key(-day)).not.toMatch(/known/);
+  });
+
+  it("a refused reset or log-in makes no browser known", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    const wrong = await from("p@example.com", "not-the-password");
+    const reset = await request("/reset-password", {
+      body: { newPassword: "another-good-password", token: "made-up" },
+    });
+    expect([wrong, reset].map(knownCookie)).toEqual([undefined, undefined]);
+  });
+
+  it("ends by itself after 15 minutes, and at once with a new password", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    await guess("p@example.com", 11);
+    expect((await from("p@example.com", PASSWORD)).status).toBe(429);
+
+    await request("/request-password-reset", { body: { email: "p@example.com" } });
+    const mail = memoryOutbox.findLast((m) => m.text.includes("/reset-password?token="))!;
+    const token = new URL(mail.text.match(/http\S+/)![0]).searchParams.get("token")!;
+    const next = "another-good-password";
+    const reset = await request("/reset-password", { body: { newPassword: next, token } });
+    expect(reset.status).toBe(200);
+    expect((await from("p@example.com", next)).status).toBe(200);
+
+    await guess("p@example.com", 10);
+    expect((await from("p@example.com", next)).status).toBe(429);
+    await db.$executeRaw`UPDATE "app"."rate_limits" SET "lastRequest" = "lastRequest" - ${15 * 60 * 1000 + 1}
+      WHERE "key" LIKE 'app:signin:%'`;
+    expect((await from("p@example.com", next)).status).toBe(200);
   });
 });
 

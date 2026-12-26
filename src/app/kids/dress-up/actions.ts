@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { rewardsHidden } from "@/lib/calm-rewards";
 import { requireChild } from "@/lib/child-session";
 import { chooseOutfit, LockedItemError } from "@/lib/choose-outfit";
@@ -13,7 +13,7 @@ export async function chooseOutfitAction(form: FormData) {
   const { learner } = await requireChild();
   if (rewardsHidden()) redirect("/kids/home");
   try {
-    await chooseOutfit(getDb(), learner.id, {
+    await chooseOutfit(getLearnerDb(), learner.id, {
       hat: form.get("hat"),
       background: form.get("background"),
     });

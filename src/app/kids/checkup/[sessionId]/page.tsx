@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
+import { openCheckupToday } from "@/diagnosis/checkup-today";
 import { afterEnd, stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
@@ -42,8 +43,13 @@ export const metadata: Metadata = { title: "Check-up - Wraggies" };
 async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner } = await requireChild();
   const { sessionId } = await params;
+  // #95: a skill that rests or was stopped today is not asked, also in a check-up begun before.
+  const today = await openCheckupToday(getLearnerDb(), learner, sessionId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (today.waits) redirect(`/kids/topics/${today.waits}?resting=1`);
   // Only this child's own sessions; anything else is "not found".
-  const view = await dxView(getDb(), learner.id, sessionId);
+  const view = await dxView(getLearnerDb(), learner.id, sessionId);
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const dx = m.dx.ui;
@@ -58,23 +64,26 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           : dx.stepRetest;
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
-  const topic = await topicForLearner(getDb(), view.topic.id, opts);
+  const topic = await topicForLearner(getLearnerDb(), view.topic.id, opts);
   // LE1.09: no XP beside the questions in the new experience.
-  const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
+  const xp = rewardsHidden() ? null : await totalXp(getLearnerDb(), learner.id);
   const topicHref = `/kids/topics/${view.topic.id}`;
 
   // The end: calm and the same for every child after a check-up; kind words after a step. The
   // child never sees a score or a label.
   const { allowDraftContent } = getConfig();
-  const after = view.current ? null : await afterEnd(getDb(), learner, view, { allowDraftContent });
-  const end = after && (await stepEnd(getDb(), learner, view, { allowDraftContent }, after));
+  const after = view.current
+    ? null
+    : await afterEnd(getLearnerDb(), learner, view, { allowDraftContent });
+  const end = after && (await stepEnd(getLearnerDb(), learner, view, { allowDraftContent }, after));
   const w = kindEndMessagesFor(learner.language);
   const together =
     view.kind === "checkup" &&
     (after?.kind === "topic" || after?.kind === "practise") &&
-    (await togetherTopic(getDb(), learner, view.sessionId, { drafts: allowDraftContent })) !==
-      null &&
-    !(await lookedTogether(getDb(), learner.id, view.topic.id));
+    (await togetherTopic(getLearnerDb(), learner, view.sessionId, {
+      drafts: allowDraftContent,
+    })) !== null &&
+    !(await lookedTogether(getLearnerDb(), learner.id, view.topic.id));
   /** What to do now: only what is really there (walk review, H1). */
   const goOn = (look: { main: string; quiet: string }) =>
     after?.kind === "start" ? (
@@ -145,12 +154,12 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   // Stage 49b: the "Never gave up" sticker this session earned, if any (THIS child's only).
   const sticker = view.current
     ? null
-    : await getDb().sticker.findFirst({
+    : await getLearnerDb().sticker.findFirst({
         where: { practiceSessionId: view.sessionId, learnerProfileId: learner.id },
         select: { reason: true },
       });
   const stickers = sticker
-    ? await getDb().sticker.count({ where: { learnerProfileId: learner.id } })
+    ? await getLearnerDb().sticker.count({ where: { learnerProfileId: learner.id } })
     : 0;
 
   const card = view.current ? (

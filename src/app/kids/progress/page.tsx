@@ -8,7 +8,7 @@ import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import Link from "next/link";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { messagesFor } from "@/i18n";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -34,18 +34,20 @@ async function Progress() {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) notFound();
   const p = childProgressMessagesFor(learner.language);
-  const data = await childProgress(getDb(), learner, { allowDraftContent });
-  const did = await whatIDid(getDb(), learner, topicName, { allowDraftContent });
+  const data = await childProgress(getLearnerDb(), learner, { allowDraftContent });
+  const did = await whatIDid(getLearnerDb(), learner, topicName, { allowDraftContent });
   const grades = gradeGroup(learner.gradeNumber);
   const draft = data.showsDraft && toLanguage(learner.language);
   // A topic whose questions are no longer there keeps its place, but is not a way to an empty page.
   const work = await topicsWithWork(
-    getDb(),
+    getLearnerDb(),
     learner,
     data.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
     allowDraftContent,
   );
-  const resting = await restingInProgress(getDb(), learner, data.subjects, { allowDraftContent });
+  const resting = await restingInProgress(getLearnerDb(), learner, data.subjects, {
+    allowDraftContent,
+  });
   return (
     <SketchPage grades={grades} draft={draft}>
       <div lang={htmlLang(learner.language)} className="contents">

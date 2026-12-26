@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
 import { ErrorOnPreview } from "@/components/PreviewError";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { getChildToken, getDeviceToken } from "@/lib/child-session";
 import { childrenForDevice, findLearnerSession } from "@/lib/family-device";
 import { KidsPage } from "./KidsPage";
@@ -42,7 +42,7 @@ async function Picker() {
   const sketch = getConfig().intelligentHome;
   const frame = (children: ReactNode) =>
     sketch ? <SketchPage>{children}</SketchPage> : <>{children}</>;
-  const db = getDb();
+  const db = getLearnerDb();
   if (await findLearnerSession(db, await getChildToken())) redirect("/kids/home");
   const children = await childrenForDevice(db, await getDeviceToken());
 

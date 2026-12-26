@@ -1375,3 +1375,53 @@ they are next relied on.
 - Decision: Wraggies should mark written answers itself wherever that is shown to be reliable, with as
   little work for parents as possible, inside the existing marking and evidence system. First step:
   the read-only audit (#133). It does not replace or delay the current teaching work.
+
+### FD-0098 · Educational excellence: the research must show in the app
+
+- Date: 26 December 2026 · Category: education, product · Status: Recorded; in force for development.
+- Source: the founder in the development chat, 26 December 2026, about 18:42 UTC, word for word in
+  `docs/founder/directives/2026-12-26-educational-excellence.md`, after reading the two private
+  reports of #125 (ten gaps; 69 research requirements).
+- Decision: address all ten gaps and implement every applicable research requirement to the highest
+  fitting standard, not the smallest change. Nine separate steps are recorded for each requirement,
+  from "specification completed" to "effectiveness validated"; one never stands for another.
+- It answers #146: when a difficulty persists, fitting teaching or a targeted check in that topic comes
+  before an unrelated topic, balanced with class work, tests, remembering, wellbeing and free choice.
+  A child is never sent back into the same unsuccessful practice without a change in the teaching.
+- Unchanged: Brain activation (#51), teacher and first-language reviews, legal and privacy steps, exact
+  content-version approvals, old marks and evidence, spending, real children, production.
+
+### FD-0099 · Seven bounded product decisions (issues #98, #95, #114, #104, #105, #86, #82)
+
+- Status: decided by the founder, 26 December 2026 (FD-0095, FD-0096), built for reversible development on a branch only.
+- Not authorised: merging, database or content changes, activation, spending, new thresholds, or
+  wording and numbers that a teacher must confirm.
+- #98 (question 403, option B): an ordinary round a child starts (Start, Practise again, puzzles)
+  leaves out the skill the child stopped for today, on the website and the phone, also when a round is
+  opened again. The rest of the topic and other topics stay open; no new rest is added. This changes
+  FD-0088's "an ordinary practice round that the child picks stays open".
+- #95 (questions 378 and 446): a topic check-up and the "Where are we?" check leave out a skill the
+  child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
+  asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
+  and answers already given stay. A skill that only waits for an earlier idea is still asked.
+  Consequence for a teacher to judge: with no answers collected during the rest, the app teaches the
+  skill again later than before (a made-up Grade 2 child: 31 days after asking, not 22).
+- #104 (question 442): a parent must choose the child's Home Language when adding a child. Nothing is
+  chosen beforehand and the learning language is never used instead. Children already added keep what
+  they have. The phone app cannot add a child, so the form on the website is the only place.
+- #114 (questions 310 and 313): every held question and lesson is out of reach of a learner on the
+  website and the phone, also where draft content is shown and where a database approved it before:
+  chosen rounds and tests, direct addresses, rounds and tests already open, homework, memory games
+  and teaching. The list is data/approval/hold-list.json plus the ids, each with a reason and a
+  source, in `src/curriculum/held-content.ts`. Answers already given stay; no content or database row
+  was changed. A teacher re-checks before anything comes back.
+- #105 (question 451): Grades 1 to 3 are never asked for the marked practice test: not on the
+  calendar, not under Tests and exams, not by a direct address. The short check that exists (six
+  questions, no mark shown) stays, and so do the calendar, the topics and the parent's dates. A
+  teacher must still confirm the six questions.
+- #86 (question 376): after a round that went well, "Carry on" and "Stop for now" are equally easy.
+  After a round where fewer than half were right, or where a skill of the topic rests or was stopped,
+  "Stop for now" stays first and that skill is not offered. The existing half rule is reused.
+- #82 (question 375): on the preview the calendars show the checked public-school dates of 2026 and
+  2027 (Gazettes 52177 and 52178), and a parent can look at "This term", or in a holiday at "Last
+  term". Nothing the app asks of a child follows these dates yet.

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ErrorOnPreview } from "@/components/PreviewError";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { getDeviceToken } from "@/lib/child-session";
 import { childForDevice } from "@/lib/family-device";
 import { pinLoginAction } from "../actions";
@@ -23,7 +23,7 @@ export const metadata: Metadata = { title: "Type your PIN - Wraggies" };
 async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   const { childId } = await params;
   // Only children of the family that set up this device can be chosen here.
-  const child = await childForDevice(getDb(), await getDeviceToken(), childId);
+  const child = await childForDevice(getLearnerDb(), await getDeviceToken(), childId);
   if (!child) redirect("/kids");
   const t = messagesFor(child.language).kids;
   // The Sketchbook look with the intelligent homepage switch (SK-5, founder, 24 December 2026).

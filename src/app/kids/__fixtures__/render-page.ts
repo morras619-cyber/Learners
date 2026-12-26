@@ -5,6 +5,7 @@
 import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { createElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { renderToReadableStream } from "react-dom/server.edge";
 
 const router = {
   back() {},
@@ -20,4 +21,16 @@ export async function renderPage(page: ReactNode): Promise<string> {
   const Part = part.type as (props: unknown) => Promise<ReactNode>;
   const content = await Part(part.props);
   return renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, content));
+}
+
+/** The same for a page that has more parts that wait for the database inside it. */
+export async function renderWholePage(page: ReactNode): Promise<string> {
+  const part = (page as ReactElement<{ children: ReactElement }>).props.children;
+  const Part = part.type as (props: unknown) => Promise<ReactNode>;
+  const content = await Part(part.props);
+  const stream = await renderToReadableStream(
+    createElement(AppRouterContext.Provider, { value: router }, content),
+  );
+  await stream.allReady;
+  return new Response(stream).text();
 }

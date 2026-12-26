@@ -32,6 +32,7 @@ test("explanation B, then the next day's sitting after 'pretend a day has passed
   await page.getByLabel("PIN (4 numbers)").fill("2622");
   await page.getByLabel("Type the PIN again").fill("2622");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.locator('input[name="homeLanguage"][value="en"]').check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
   execFileSync("npx", ["tsx", "e2e/seed-journey-preview.ts", email, "Order B", "D3", "B"], {

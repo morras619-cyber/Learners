@@ -7,6 +7,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
+import { heldObjectives } from "@/learning/planner/held-objectives";
 import { toLanguage } from "@/i18n/languages";
 import { HOW_TO_KINDS } from "./how-to";
 import { shuffle, type Rng } from "./numbers";
@@ -27,6 +28,7 @@ type Opts = {
   /** A question: the lesson must be about its kind (look-again.ts). */
   like?: string;
   rng?: Rng;
+  now?: Date;
 };
 
 /** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
@@ -45,17 +47,18 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
     select: { subject: { select: { code: true } } },
   });
   if (!topic) return null;
-  const [found, weak] = await Promise.all([
+  const [found, weak, held] = await Promise.all([
     questionsForTopics(db, learner, [topicId], opts.allowDraftContent),
     db.mastery.findMany({
       where: { learnerProfileId: learner.id, needsPractice: true, objective: { topicId } },
       select: { objectiveId: true },
     }),
+    // #98: never what the child stopped for today, by this door either.
+    heldObjectives(db, learner, [topicId], opts.now),
   ]);
-  const questions = shuffle(
-    rng,
-    found.filter((q) => !isPuzzle(q) && !opts.heldObjectives?.has(q.objectiveId)),
-  );
+  const asked = (q: PracticeQuestion) =>
+    !isPuzzle(q) && !held.has(q.objectiveId) && !opts.heldObjectives?.has(q.objectiveId);
+  const questions = shuffle(rng, found.filter(asked));
   // What this child still needs practice with comes first: that is where a lesson may help.
   const needs = new Set(weak.map((w) => w.objectiveId));
   const inTurn = [
@@ -111,7 +114,7 @@ export async function startWithLesson(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: Opts & { size?: RoundSize; now?: Date },
+  opts: Opts & { size?: RoundSize },
 ): Promise<string | null> {
   const found = isId(topicId) ? await questionsAndFirst(db, learner, topicId, opts) : null;
   if (!found) return null;

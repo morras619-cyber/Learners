@@ -25,10 +25,22 @@ type Props = {
 };
 
 /** The server says what is wrong in English; shown in the parent's language where we have it. */
-function FieldError({ message, language }: { message?: string; language: Language }) {
+function FieldError({
+  id,
+  message,
+  language,
+}: {
+  id?: string;
+  message?: string;
+  language: Language;
+}) {
   if (!message) return null;
   const text = childFormWords(language).errors[message] ?? message;
-  return <p className="text-sm font-semibold text-red-800">{text}</p>;
+  return (
+    <p id={id} className="text-sm font-semibold text-red-800">
+      {text}
+    </p>
+  );
 }
 
 export function ChildForm({ action, mode, initial, language = "en" }: Props) {
@@ -141,7 +153,10 @@ function ChildFormFields({
                 type="radio"
                 name="homeLanguage"
                 value={l}
-                defaultChecked={(shown?.homeLanguage ?? shown?.language ?? "en") === l}
+                // #104: nothing is chosen for the parent of a new child.
+                defaultChecked={shown?.homeLanguage === l}
+                required
+                aria-describedby={e.homeLanguage ? "homeLanguage-error" : undefined}
                 className="size-5 shrink-0"
               />
               <span>
@@ -152,7 +167,7 @@ function ChildFormFields({
             </label>
           ))}
         </div>
-        <FieldError message={e.homeLanguage} language={language} />
+        <FieldError id="homeLanguage-error" message={e.homeLanguage} language={language} />
       </fieldset>
 
       {grade === String(ART_FORMS_GRADE) && (

@@ -29,7 +29,10 @@ type Opts = { allowDraftContent: boolean; now?: Date };
 /** How far ahead recorded tests are listed: four weeks (the child's calendar shows eight). */
 export const COMING_DAYS = 28;
 
-/** Younger children practise the topics: a test they start themselves begins in Grade 4. */
+/**
+ * Marked practice tests begin in Grade 4, for a test they choose and for one on the calendar
+ * (#105): younger children practise the topics and get the short check without marks.
+ */
 export const canChooseTest = (learner: { gradeNumber: number }) =>
   learner.gradeNumber >= WRITTEN_MIN_GRADE;
 
@@ -66,6 +69,7 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
       day: e.day,
       subjectCode: e.subject?.code ?? null,
       canTest:
+        canChooseTest(learner) &&
         !e.topics.some((t) => resting.has(t.id)) &&
         (await canPracticeTest(db, learner, e.id, opts.allowDraftContent, opts.now)),
     });
@@ -74,6 +78,7 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     coming,
     carryOn: mine.carryOn.filter(
       (t) =>
+        canChooseTest(learner) &&
         // A practice exam of the child's grade now, not of last year's.
         (t.examTerm === null ||
           t.blueprintId === examBlueprint(t.subjectCode, learner.gradeNumber, t.examTerm)?.id) &&
@@ -126,6 +131,7 @@ export async function startChosen(
   input: { subjectCode: string; topicIds: string[] },
   opts: Opts,
 ): Promise<StartResult> {
+  if (!canChooseTest(learner)) return { ok: false, reason: "nothing" };
   if (await testPracticeHeld(db, learner, input.topicIds, opts))
     return { ok: false, reason: "held" };
   const testId = await startChosenTest(db, learner, input, opts);

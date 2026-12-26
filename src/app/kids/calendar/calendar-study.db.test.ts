@@ -28,12 +28,14 @@ vi.mock("@/lib/day-kind", async (importOriginal) => {
   return {
     ...real,
     activeDayKind: (day: string) => (holidays.on ? "school_holiday" : real.activeDayKind(day)),
-    activeSchoolPeriod: (day: string) =>
-      holidays.on
-        ? { kind: "holiday", next: { term: 4, start: "2026-10-06" } }
-        : real.activeSchoolPeriod(day),
   };
 });
+/** What the page shows of the school dates (#82); "unknown" here is a year the app has no dates of. */
+vi.mock("@/lib/school-days", () => ({
+  shownDayKind: () => (holidays.on ? "school_holiday" : "unknown"),
+  shownSchoolPeriod: () =>
+    holidays.on ? { kind: "holiday", next: { term: 4, start: "2026-10-06" } } : null,
+}));
 
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";

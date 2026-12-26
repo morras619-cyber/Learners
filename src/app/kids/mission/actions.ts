@@ -1,7 +1,7 @@
 "use server";
 
 import { notFound, redirect } from "next/navigation";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { markBookStepDone, startStep, swapStep } from "@/missions/mission";
@@ -18,7 +18,7 @@ function boardOnly() {
 export async function startStepAction(index: number) {
   const { learner } = await requireChild();
   boardOnly();
-  const r = await startStep(getDb(), learner, index, {
+  const r = await startStep(getLearnerDb(), learner, index, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!r.ok) notFound();
@@ -31,7 +31,9 @@ export async function startStepAction(index: number) {
 export async function swapStepAction(index: number) {
   const { learner } = await requireChild();
   boardOnly();
-  await swapStep(getDb(), learner, index, { allowDraftContent: getConfig().allowDraftContent });
+  await swapStep(getLearnerDb(), learner, index, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
   redirect("/kids/mission");
 }
 
@@ -39,7 +41,7 @@ export async function swapStepAction(index: number) {
 export async function bookStepDoneAction(index: number) {
   const { learner } = await requireChild();
   boardOnly();
-  await markBookStepDone(getDb(), learner, index, {
+  await markBookStepDone(getLearnerDb(), learner, index, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   redirect("/kids/mission");

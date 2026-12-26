@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
-import { hasPracticeQuestions } from "@/practice/session";
+import { ownPracticeToday } from "@/practice/todays-holds";
 import { topicContent } from "@/diagnosis/checkup";
 import { CheckupPanel } from "../../checkup/CheckupPanel";
 import { KidsPage } from "../../KidsPage";
@@ -18,6 +18,7 @@ import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { childPageWordsFor } from "@/i18n/child-pages";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
 import {
   BackButton,
   BTN_PRIMARY,
@@ -41,7 +42,10 @@ import { startMasteryAction, startPuzzlesAction } from "../../practice/actions";
 
 export const metadata: Metadata = { title: "Topic - Wraggies" };
 
-async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
+async function Topic({
+  params,
+  searchParams,
+}: Pick<PageProps<"/kids/topics/[topicId]">, "params" | "searchParams">) {
   const { learner } = await requireChild();
   const topicName = childTopicName(learner);
   const { topicId } = await params;
@@ -50,15 +54,30 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const a = m.activity;
   const { allowDraftContent } = getConfig();
   // Only topics for the child's own grade, in the active curriculum, with a visible status.
-  const topic = await topicForLearner(getDb(), topicId, learnerOptions(learner, allowDraftContent));
+  const topic = await topicForLearner(
+    getLearnerDb(),
+    topicId,
+    learnerOptions(learner, allowDraftContent),
+  );
   if (!topic) notFound();
-  const canPractise = await hasPracticeQuestions(getDb(), learner, topic.id, allowDraftContent);
-  const hasCheckup = !!(await topicContent(getDb(), learner, topic.id, allowDraftContent));
-  const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
+  // #98: without a skill the child stopped for today; the rest of the topic stays open.
+  const today = await ownPracticeToday(getLearnerDb(), learner, topic.id, { allowDraftContent });
+  const canPractise = today.practice;
+  // Said only when needed: nothing else is left here, or a round of this topic had to wait.
+  const resting =
+    today.resting || (await searchParams).resting === "1"
+      ? childProgressMessagesFor(learner.language).resting
+      : null;
+  const hasCheckup = !!(await topicContent(getLearnerDb(), learner, topic.id, allowDraftContent));
+  const inClass =
+    (await classTopicIds(getLearnerDb(), learner.id)).get(topic.subject.code) === topic.id;
   const rested = await restedOpts(learner, topic.id);
-  const offers = await topicOffers(getDb(), learner, topic.id, rested);
+  const offers = {
+    ...(await topicOffers(getLearnerDb(), learner, topic.id, rested)),
+    puzzle: today.puzzles,
+  };
   // Only a choice: beside "Start practice", with a line where a lesson is likely to help.
-  const lesson = canPractise && (await lessonFirstOffer(getDb(), learner, topic.id, rested));
+  const lesson = canPractise && (await lessonFirstOffer(getLearnerDb(), learner, topic.id, rested));
   const lf = lessonFirstMessagesFor(learner.language);
   const subjectPage = `/kids/subjects/${topic.subject.code}`;
   const draft = topic.showsDraft && toLanguage(learner.language);
@@ -111,6 +130,11 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
               {a.starLabel}
             </p>
           )}
+          {resting && (
+            <p role="status" data-testid="resting" className={sk.card}>
+              {resting}
+            </p>
+          )}
           {canPractise ? (
             <section className={sk.taped}>
               <form action={startPracticeAction.bind(null, topic.id)}>
@@ -132,9 +156,9 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
               )}
             </section>
           ) : (
-            !hasCheckup && (
+            (!hasCheckup || today.resting) && (
               <section className={sk.taped}>
-                <p className={sk.tapedLine}>{t.noQuestions}</p>
+                {!today.resting && <p className={sk.tapedLine}>{t.noQuestions}</p>}
                 <p className={sk.choices}>
                   <Link href={subjectPage} className={sk.go}>
                     {childPageWordsFor(learner.language).otherTopic}
@@ -223,6 +247,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
             {a.starLabel}
           </p>
         )}
+        {resting && <HelperBubble>{resting}</HelperBubble>}
         {canPractise ? (
           <form action={startPracticeAction.bind(null, topic.id)} className="w-full">
             <button type="submit" className={`${BTN_PRIMARY} min-h-20`}>
@@ -230,7 +255,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
             </button>
           </form>
         ) : (
-          !hasCheckup && <HelperBubble>{t.noQuestions}</HelperBubble>
+          !hasCheckup && !today.resting && <HelperBubble>{t.noQuestions}</HelperBubble>
         )}
         {lesson && (
           <form action={startWithLessonAction.bind(null, topic.id)} className="w-full">
@@ -296,12 +321,12 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   );
 }
 
-export default function TopicPage({ params }: PageProps<"/kids/topics/[topicId]">) {
+export default function TopicPage({ params, searchParams }: PageProps<"/kids/topics/[topicId]">) {
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the
   // streamed part, so the prebuilt page shell never depends on the switch.
   return (
     <Suspense fallback={<p className="p-6 text-xl">...</p>}>
-      <Topic params={params} />
+      <Topic params={params} searchParams={searchParams} />
     </Suspense>
   );
 }

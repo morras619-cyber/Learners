@@ -14,7 +14,7 @@
  */
 import { freshTest } from "@/practice/no-repeats";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
@@ -23,9 +23,11 @@ import { describe as describeVisual } from "@/components/kids/Visual";
 import { topicsAfterTest } from "@/exams/after-test";
 import { checkedTestResult } from "@/exams/checked-answers";
 import { repeatedInTests } from "@/exams/own-work";
-import { checkOffer, startPracticeTest, testView, topicsOfPlan } from "@/exams/practice-test";
+import { startPracticeTest, testView, topicsOfPlan } from "@/exams/practice-test";
 import { sameTypedAnswer, submitTypedAnswer } from "@/exams/typed-answer";
+import { checkSkips, openTestToday, startCheckToday } from "@/exams/where-are-we";
 import { messagesFor } from "@/i18n";
+import { restingMessagesFor } from "@/i18n/resting";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
@@ -146,7 +148,7 @@ export async function mobileTests(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   return mobileJson(
-    await testsForChild(getDb(), auth.session.learner, getConfig().allowDraftContent),
+    await testsForChild(getLearnerDb(), auth.session.learner, getConfig().allowDraftContent),
   );
 }
 
@@ -164,14 +166,16 @@ export async function mobileStartTest(request: Request) {
   const kind = input.data.kind ?? "full";
   const learner = auth.session.learner;
   const allowDraftContent = getConfig().allowDraftContent;
-  const db = getDb();
+  const db = getLearnerDb();
   const resumed = (testId: string) =>
     mobileJson({ version: VERSION, testId, kind, resumed: true }, 200);
 
   if (kind === "check") {
-    const offer = await checkOffer(db, learner, eventId, { allowDraftContent });
-    if (!offer) return mobileJson({ error: "not_available" }, 404);
-    if (offer.continueId) return resumed(offer.continueId);
+    // #95: without a skill that rests or was stopped today, exactly as the website.
+    const check = await startCheckToday(db, learner, eventId, { allowDraftContent });
+    if (!check) return mobileJson({ error: "not_available" }, 404);
+    if (check.resumed) return resumed(check.testId);
+    return mobileJson({ version: VERSION, testId: check.testId, kind, resumed: false }, 201);
   } else {
     // Planner decision 1 (FD-0077), checked again on the server as on the website.
     if (await practiceWithheld(db, learner, eventId, { allowDraftContent }))
@@ -203,8 +207,10 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
-  await freshTest(getDb(), auth.session.learner.id, testId);
-  const view = await testView(getDb(), auth.session.learner.id, testId);
+  const { allowDraftContent } = getConfig();
+  await openTestToday(getLearnerDb(), auth.session.learner, testId, { allowDraftContent });
+  await freshTest(getLearnerDb(), auth.session.learner.id, testId);
+  const view = await testView(getLearnerDb(), auth.session.learner.id, testId);
   if (!view) return notFound();
   const m = messagesFor(auth.session.learner.language);
   const current = view.current
@@ -235,9 +241,14 @@ export async function mobileTestAnswer(request: Request, ctx: Ctx) {
   if (!testId) return notFound();
   const input = Answer.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learnerId = auth.session.learner.id;
-  const result = await submitTypedAnswer(db, learnerId, { testId, ...input.data });
+  const { allowDraftContent } = getConfig();
+  const taken = await openTestToday(db, auth.session.learner, testId, { allowDraftContent });
+  const result: Awaited<ReturnType<typeof submitTypedAnswer>> =
+    taken === "ended"
+      ? { ok: false, reason: "not_found" }
+      : await submitTypedAnswer(db, learnerId, { testId, ...input.data });
   if (result.ok)
     return mobileJson({ version: VERSION, finished: result.finished, replayed: false });
   if (result.reason === "already_answered" || result.reason === "not_found") {
@@ -261,11 +272,15 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
-  const r = await checkedTestResult(getDb(), auth.session.learner.id, testId);
+  const r = await checkedTestResult(getLearnerDb(), auth.session.learner.id, testId);
   if (!r) return mobileJson({ error: "not_finished" }, 404);
   // Stage 47: the "Where are we?" check shows no score and no answers (it only shapes the study
   // plan), exactly as the website's result page.
   if (r.kind === "check") {
+    const { allowDraftContent } = getConfig();
+    const skips = await checkSkips(getLearnerDb(), auth.session.learner, testId, {
+      allowDraftContent,
+    });
     return mobileJson({
       version: VERSION,
       id: r.id,
@@ -275,6 +290,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
       eventId: r.eventId,
       xpEarned: shownXp(r.xpEarned),
       showsDraft: r.showsDraft,
+      ...(skips && { skipped: restingMessagesFor(auth.session.learner.language).skipped }),
     });
   }
   const after = await afterTest(auth.session, r);
@@ -329,7 +345,7 @@ async function afterTest(
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return null;
-  const db = getDb();
+  const db = getLearnerDb();
   const { learner } = session;
   const m = messagesFor(learner.language);
   const w = afterTestMessagesFor(learner.language);
