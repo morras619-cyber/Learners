@@ -8,8 +8,8 @@ a new version and needs its own yes. Nothing merges before that.
 |              |                                                                                  |
 | ------------ | -------------------------------------------------------------------------------- |
 | Approved now | `b8f5eab8bd3a4794984a9e3e0a48597f6a20565a4a6b1b40b65d33596fb69e7b`               |
-| Proposed     | `a382d97764e435e407942ac2871f5a59eb72130e9bd809db6190db225720c754`               |
-| Code         | from commit `9524b732271893d7d4fabdc1a0ea4e1b3930a862` on `le-complete`          |
+| Proposed     | `2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a`               |
+| Code         | from commit `c44008368e88b8005f5ef82219e76ca56ac478c9` on `le-complete`          |
 | Database     | the preview database only (made-up families). Production stays "approve nothing" |
 
 ## What is different from last time
@@ -39,7 +39,9 @@ teaching engine is already on in the preview. Production does not show drafts.
 | Database structure                                       | 0                                                                                              | 0       | 0       |
 | Accounts, children, answers, marks, progress, journeys   | 0                                                                                              | 0       | 0       |
 
-The version number covers some program files too, so it also changes when only code changes.
+The version number covers some program files too, so it also changes when only code changes. An earlier
+number for this request, `a382d977…`, passed every check on 26 December (run 51874409607) but was never
+approved. The later work of that night changed only code and tests: the teaching rows are the same 107.
 
 As every time, the build also writes the new fingerprint, takes and releases the import lock, and may add
 made-up calendar entries for the built-in demonstration child. Your test family is not touched.
@@ -50,13 +52,13 @@ label (question 444). Nothing breaks.
 
 ## Evidence
 
-| Check                                                                                                | Result                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Read-only check against the hosted preview database                                                  | Passed on `bee3bec`, run 51865898359: 0 new, 0 changed questions, no conflicts, same database. Since then no question, lesson or import code changed. The check on this exact version runs through #76; its result is posted on the pull request before the founder is asked |
-| Local rehearsal, three times, last on this exact version: today's version first, then this one on it | 39 migrations, none waiting. 59 tables compared: 107 rows added, 0 existing rows changed or removed                                                                                                                                                                          |
-| A made-up child's open teaching journey in the rehearsal                                             | Still open and unchanged                                                                                                                                                                                                                                                     |
-| Second run of the same version                                                                       | Recognised as unchanged, import skipped                                                                                                                                                                                                                                      |
-| Independent review of the whole version                                                              | Accepted with follow-ups; the follow-ups were corrected and reviewed again: accepted                                                                                                                                                                                         |
+| Check                                                                                               | Result                                                                                                       |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Read-only check against the hosted preview database                                                 | Runs on this exact version through #78; its result is posted on pull request #77 before the founder is asked |
+| Local rehearsal, four times, last on this exact version: today's version first, then this one on it | 39 migrations, none waiting. 59 tables compared: 107 rows added, 0 existing rows changed or removed          |
+| A made-up child's open teaching journey in the rehearsal                                            | Still open and unchanged                                                                                     |
+| Second run of the same version                                                                      | Recognised as unchanged, import skipped                                                                      |
+| Independent review of the whole version                                                             | Accepted with follow-ups; the follow-ups were corrected and reviewed again: accepted                         |
 
 ## Answers, marks, progress and accounts
 
@@ -84,6 +86,9 @@ Neon's existing six-hour history, as approved on 25 December. No branch, cost or
 
 ## Limits
 
+- **A known weakness, in all 14 draft journeys:** a made-up child who gets one kind of question wrong every
+  time can still be called able (question 452, `docs/review/journey-blind-spot.md`). It is a rule of the
+  Brain, so the founder decides. Until then "can do it alone" after a journey must not be trusted.
 - The rehearsal ran on PostgreSQL 16 with made-up children; the hosted database is PostgreSQL 18.
 - The read-only check covers questions, not every row. The row comparison comes from the rehearsal.
 - Not rehearsed: going back after a child has already started one of the four new journeys. The older
