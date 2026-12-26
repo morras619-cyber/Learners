@@ -1,6 +1,6 @@
 {
-  "asOf": "2030c7b",
-  "asOfDate": "2026-12-25",
+  "asOf": "24e3e0f",
+  "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
       "commit": "00671a3",
@@ -165,8 +165,8 @@
       "integration": "same"
     },
     "scripts/build/pizza-game.test.ts": {
-      "commit": "3709484",
-      "date": "2026-12-25",
+      "commit": "24e3e0f",
+      "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
@@ -243,8 +243,8 @@
       "integration": "same"
     },
     "src/dashboard/parent-progress.db.test.ts": {
-      "commit": "0961283",
-      "date": "2026-12-25",
+      "commit": "24e3e0f",
+      "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
@@ -645,8 +645,8 @@
       "integration": "same"
     },
     "src/lib/calm-rewards.db.test.ts": {
-      "commit": "5c6ce2a",
-      "date": "2026-12-25",
+      "commit": "24e3e0f",
+      "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
@@ -783,8 +783,8 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "3709484",
-      "date": "2026-12-25",
+      "commit": "24e3e0f",
+      "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
