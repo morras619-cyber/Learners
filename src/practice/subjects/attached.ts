@@ -12,6 +12,8 @@ export type Attached = { read: { en: string; af: string } } & (
   | ({ kind: "energy" } & EnergyOptions)
   | ({ kind: "grid" | "compass" } & Omit<TownOptions, "town">)
   | { kind: "scale"; road?: true }
+  | { kind: "timeline"; undated?: true }
+  | { kind: "source" | "compare" }
 );
 
 export const ATTACHED: Record<string, Attached> = {
@@ -90,12 +92,6 @@ export const ATTACHED: Record<string, Attached> = {
     last: "buzzer",
     read: { en: "9660c2f8", af: "5a31fbf8" },
   },
-  "NST-G6-T3-01-02-Q7": {
-    kind: "energy",
-    swap: "motor",
-    last: "bulb",
-    read: { en: "7a5c0364", af: "1110762b" },
-  },
   "NST-G6-T3-01-02-Q8": {
     kind: "energy",
     swap: "motor",
@@ -156,4 +152,43 @@ export const ATTACHED: Record<string, Attached> = {
   "SSG-G7-T1-01-08-Q4": { kind: "scale", road: true, read: { en: "1d61f19e", af: "f8889ecb" } },
   "SSG-G7-T1-01-08-Q7": { kind: "scale", road: true, read: { en: "9536cf6e", af: "197a065d" } },
   "SSG-G7-T1-01-09-Q8": { kind: "scale", road: true, read: { en: "e9e96219", af: "532a2eae" } },
+
+  // History: a line of time. `undated`: the question has cards without a year.
+  "SSH-G4-T1-01-03-Q4": { kind: "timeline", read: { en: "4c3e6eb2", af: "47f65af4" } },
+  "SSH-G6-T2-01-07-Q1": { kind: "timeline", read: { en: "4430854f", af: "7106f87a" } },
+  "SSH-G6-T3-01-09-Q3": { kind: "timeline", read: { en: "33a8954e", af: "e8cf8727" } },
+  "SSH-G7-T2-01-01-Q5": { kind: "timeline", read: { en: "741992a8", af: "f4fff06c" } },
+  "SSH-G7-T4-01-01-Q1": { kind: "timeline", read: { en: "1617bba2", af: "16bf57db" } },
+  "SSH-G4-T2-01-03-Q2": {
+    kind: "timeline",
+    undated: true,
+    read: { en: "b53bf530", af: "62d79cbb" },
+  },
+  "SSH-G7-T1-01-03-Q8": {
+    kind: "timeline",
+    undated: true,
+    read: { en: "29e37987", af: "bd871fea" },
+  },
+  "SSH-G7-T2-01-05-Q6": {
+    kind: "timeline",
+    undated: true,
+    read: { en: "160175bb", af: "6f033cf1" },
+  },
+  "SSH-G7-T4-01-03-Q8": {
+    kind: "timeline",
+    undated: true,
+    read: { en: "98a91ace", af: "185c10cc" },
+  },
+
+  // History: what a source shows and what is only a guess.
+  "SSH-G4-T1-01-02-Q4": { kind: "source", read: { en: "2e51e1f7", af: "81302d07" } },
+  "SSH-G4-T1-01-02-Q6": { kind: "source", read: { en: "6a015845", af: "a5d9f5fe" } },
+  "SSH-G4-T1-01-03-Q6": { kind: "source", read: { en: "4f252197", af: "8d313012" } },
+  "SSH-G4-T1-01-05-Q8": { kind: "source", read: { en: "26735ce1", af: "38ecf292" } },
+  "SSH-G7-T1-01-05-Q4": { kind: "source", read: { en: "ab72353c", af: "3ae0acf0" } },
+
+  // History: who wrote it, and whose side is missing.
+  "SSH-G4-T1-01-03-Q8": { kind: "compare", read: { en: "09c00f97", af: "e48bb6b6" } },
+  "SSH-G5-T1-01-03-Q6": { kind: "compare", read: { en: "47368f26", af: "315eb449" } },
+  "SSH-G6-T2-01-08-Q5": { kind: "compare", read: { en: "ba6288da", af: "6b850b35" } },
 };

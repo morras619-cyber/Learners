@@ -6,11 +6,13 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { STAND } from "@/components/kids/HistoryPics";
 import { ScenePic, spotOf, sizeOf } from "@/components/kids/SubjectPics";
 import { askedQuestions } from "../words/bank";
 import { ATTACHED } from "./attached";
 import { ITEMS, works, type CircuitScene } from "./circuit";
 import { asWordSteps, sceneLines } from "./in-words";
+import { PARTS, POT } from "./history";
 import { compassLesson } from "./map-lessons";
 import { MAPS, printOf, subjectLessons } from "./index";
 import { cmOf } from "./scale";
@@ -74,7 +76,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(63);
+    expect(seen.length).toBe(79);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -394,6 +396,192 @@ describe("scale", () => {
         }
       }
     expect(seen).toBeGreaterThan(5);
+  });
+});
+
+/** Every step with a choice, of every lesson a child can meet. */
+const choices = every.flatMap(({ lang, l }) =>
+  stepsOf(l).flatMap((s) => (s.do && s.do.kind !== "guess" ? [{ lang, l, s, d: s.do }] : [])),
+);
+
+describe("a wrong choice", () => {
+  it("never gets a reply that calls it right, repeats it or gives the right one away", () => {
+    for (const { s, d } of choices) {
+      if (d.kind !== "pick" && d.kind !== "spots") continue;
+      const all =
+        d.kind === "pick"
+          ? d.options.map((o, i) => ({ text: o.text, reply: o.reply, right: i === d.right }))
+          : d.spots.map((x) => ({ text: x.label, reply: x.reply, right: x.id === d.right }));
+      const right = all.filter((x) => x.right);
+      expect(right.length, s.ask).toBe(1);
+      for (const x of all.filter((y) => !y.right)) {
+        expect(x.reply, s.ask).not.toMatch(/^(Yes|Right|Correct|Ja|Reg)\b/);
+        expect(x.reply, s.ask).not.toBe(s.say);
+        if (count(right[0].text) > 2)
+          expect(plain(x.reply).includes(plain(right[0].text)), x.reply).toBe(false);
+      }
+    }
+  });
+});
+
+describe("history", () => {
+  const years = (s: string) => (s.match(/\b1[789]\d\d\b|\b2000\b/g) ?? []).map(Number);
+  const time = (s?: Scene) => (s?.kind === "time" ? s : undefined);
+
+  it("a year has one place on the line, and a wrong place is told which way to go", () => {
+    let seen = 0;
+    for (const { d, s } of choices) {
+      const line = time(s.scene);
+      if (!line || d.kind !== "spots") continue;
+      const card = line.cards![0];
+      const edges = line.bare
+        ? [line.from, ...line.events.map((e) => e.year), line.from + 5 * line.step]
+        : [0, 1, 2, 3, 4, 5].map((i) => line.from + i * line.step);
+      expect([...edges].sort((a, b) => a - b)).toEqual(edges);
+      expect(d.spots.length).toBe(edges.length - 1);
+      const holds = d.spots.filter((_, i) => edges[i] < card.year && card.year < edges[i + 1]);
+      expect(holds.map((x) => x.id)).toEqual([d.right]);
+      d.spots.forEach((x, i) => {
+        // The box lies over the years it stands for.
+        const box = spotOf(line, x.id);
+        const at = (y: number) => 26 + ((y - line.from) / (5 * line.step)) * 292;
+        expect(box.x).toBeCloseTo(at(edges[i]));
+        expect(box.x + box.w).toBeCloseTo(at(edges[i + 1]));
+        if (x.id === d.right) return;
+        const late = card.year >= edges[i + 1];
+        expect(x.reply).toMatch(late ? /later\.$/ : /earlier\.$|vroeër\.$/);
+        expect(years(x.reply)).toEqual([late ? edges[i + 1] : edges[i], card.year]);
+      });
+      const after = time(s.after)!;
+      expect(after.events.some((e) => e.key === card.key && e.year === card.year)).toBe(true);
+      expect(after.lit![0] < card.year && card.year < after.lit![1]).toBe(true);
+      seen++;
+    }
+    expect(seen).toBeGreaterThanOrEqual(16);
+  });
+  it("the cards go from the smallest year to the greatest", () => {
+    let seen = 0;
+    for (const { d, s } of choices) {
+      const line = time(s.scene);
+      if (!line || d.kind !== "trace") continue;
+      const tapped = d.frames.map((f) => line.cards!.find((c) => c.key === f.tap)!.year);
+      expect(tapped).toEqual(line.cards!.map((c) => c.year).sort((a, b) => a - b));
+      d.frames.forEach((f, i) => {
+        expect(years(f.say)[0]).toBe(tapped[i]);
+        expect(time(f.scene)!.events.length).toBe(i + 2);
+      });
+      seen++;
+    }
+    expect(seen).toBeGreaterThanOrEqual(8);
+  });
+  it("the widest space is the longest time, and every number of years is right", () => {
+    let seen = 0;
+    for (const { d, s } of choices) {
+      const line = time(s.scene);
+      if (!line || line.loose || d.kind !== "pick") continue;
+      const e = [...line.events].sort((a, b) => a.year - b.year);
+      const gaps = e.slice(1).map((b, i) => ({ years: b.year - e[i].year, a: e[i], b }));
+      const top = Math.max(...gaps.map((g) => g.years));
+      expect(gaps.filter((g) => g.years === top).length).toBe(1);
+      for (const [i, o] of d.options.entries()) {
+        const g = gaps.find(
+          (x) =>
+            plain(o.text).includes(plain(line.names[x.a.key])) &&
+            plain(o.text).includes(plain(line.names[x.b.key])),
+        )!;
+        expect(g.years === top).toBe(i === d.right);
+        if (i === d.right) expect(s.say).toContain(` ${g.years} `);
+        else expect(o.reply).toContain(` ${g.years} `);
+      }
+      seen++;
+    }
+    expect(seen).toBeGreaterThanOrEqual(6);
+  });
+  it("the pictures of the street only gain buildings, and the question about them has one answer", () => {
+    let seen = 0;
+    for (const { l } of of("timeline")) {
+      const [order, when] = l.another!;
+      if (order.scene?.kind !== "street" || order.do?.kind !== "trace") throw new Error("street");
+      const has = (letter: string) =>
+        (order.scene as { items: { letter: string; has: string[] }[] }).items.find(
+          (x) => x.letter === letter,
+        )!.has;
+      const taps = order.do.frames.map((f) => f.tap);
+      expect(taps.map((t) => has(t).length)).toEqual([1, 2, 3]);
+      for (const i of [1, 2])
+        expect(has(taps[i])).toEqual(expect.arrayContaining(has(taps[i - 1])));
+      // Every building has its own place in the street.
+      const stands = has(taps[2]).map((k) => STAND[k as keyof typeof STAND].join());
+      expect(new Set(stands).size).toBe(3);
+      if (when.do?.kind !== "pick" || when.scene?.kind !== "street") throw new Error("when");
+      const names = when.scene.names;
+      const asked = has(taps[2]).find((k) => when.ask.includes(names[k as keyof typeof names]))!;
+      const first = taps.findIndex((t) => has(t).includes(asked));
+      when.do.options.forEach((o, i) => {
+        const letters = o.text.match(/\b[ABC]\b/g)!;
+        const fits =
+          letters.length === 1
+            ? first === 0
+            : taps[first - 1] === letters[0] && taps[first] === letters[1];
+        expect(fits, o.text).toBe(i === (when.do as { right: number }).right);
+        if (fits) return;
+        const shown = has(/\b[ABC]\b/.exec(o.reply)![0]).includes(asked);
+        expect(o.reply).toMatch(shown ? /already|reeds/ : /not there yet|nog nie/);
+      });
+      seen++;
+    }
+    expect(seen).toBeGreaterThanOrEqual(8);
+  });
+  it("only one part of the drawing or the pot gives the answer that is asked for", () => {
+    expect(Object.values(PARTS).filter((x) => x === "when").length).toBe(1);
+    expect(Object.values(PARTS).filter((x) => x === "water").length).toBe(1);
+    expect(Object.values(POT).filter((x) => x === "soot").length).toBe(1);
+    for (const { l } of of("source")) {
+      const spots = stepsOf(l).flatMap((s) => (s.do?.kind === "spots" ? [s.do] : []));
+      expect(spots.map((d) => d.right)).toEqual(["date", "pump", "bottom"]);
+      for (const d of spots) expect(d.spots.find((s) => s.id === d.right)!.reply).toBe("");
+    }
+  });
+  it("every made-up town, drawing, pot and letter is called made up on its own screen", () => {
+    for (const { l } of [...of("timeline"), ...of("source"), ...of("compare")])
+      for (const way of ways(l)) {
+        const made = (s: SubjectStep) =>
+          /made[- ]up|uitgedink/i.test([s.ask, s.note?.always].join(" "));
+        if (way[0].scene?.kind !== "sign") expect(made(way[0]), way[0].ask).toBe(true);
+        const alone = way.find((s) => s.alone);
+        if (alone) expect(made(alone), alone.ask).toBe(true);
+      }
+  });
+  it("the letters say what the lesson says of them", () => {
+    // Read by hand: what is in the letter, and what is nowhere in it.
+    const IN = {
+      en: [/new market is bad/, /Nobody buys from me/, /new market is good/, /I sell/],
+      af: [/nuwe mark is sleg/, /Niemand koop meer by my/, /nuwe mark is goed/, /Ek verkoop/],
+    };
+    const OUT = { en: /far|walk|dirt|clean|bought/, af: /\bver\b|loop|vuil|skoon|gekoop/ };
+    for (const lang of ["en", "af"] as const) {
+      const [a, b] = (lang === "en" ? EN : AF).compare.letters;
+      expect(a.text).toMatch(IN[lang][0]);
+      expect(a.text).toMatch(IN[lang][1]);
+      expect(b.text).toMatch(IN[lang][2]);
+      expect(b.text).toMatch(IN[lang][3]);
+      expect(a.text + b.text).not.toMatch(OUT[lang]);
+      const page = (lang === "en" ? EN : AF).source.diary.text;
+      expect(page).toMatch(lang === "en" ? /new lamp in our street/ : /nuwe lamp in ons straat/);
+      expect(page).not.toMatch(lang === "en" ? /every|afraid|fear|dark/i : /elke|bang|donker/i);
+    }
+  });
+  it("no year of a child's question is a year of its example", () => {
+    for (const { q, lessons, name } of made)
+      for (const l of lessons)
+        if (l.kind === "timeline")
+          for (const y of years([q.prompt, ...q.options].join(" ")))
+            for (const s of stepsOf(l).flatMap(scenes))
+              if (s.kind === "time")
+                expect(
+                  [...s.events, ...(s.cards ?? [])].map((e) => e.year),
+                  name,
+                ).not.toContain(y);
   });
 });
 

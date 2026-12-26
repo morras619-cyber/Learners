@@ -45,6 +45,18 @@ export const SAY_EN = {
   line: (cm: S, n: S) => `The line between the towns is ${cm} cm long. Counted: ${n}.`,
   strip: (n: S) => `Marks made: ${n}.`,
   mark: (cm: S) => `The second mark is at ${cm} cm on the line scale.`,
+  time: (a: S, b: S) => `A line of time from ${a} on the left to ${b} on the right.`,
+  timeMarks: (list: S) => `The years on it: ${list}.`,
+  timeBare: "A line of time. Long ago is on the left.",
+  onLine: (list: S) => `On the line: ${list}.`,
+  cards: (list: S) => `Not on the line yet: ${list}.`,
+  noYear: (x: S) => `A card without a year: "${x}".`,
+  street: (l: S, list: S) => `Picture ${l}: ${list}.`,
+  drawing: (y: S) =>
+    `A drawing of a street. A horse pulls a cart past a shop, and somebody fills a bucket at a pump. At the bottom is written: ${y}.`,
+  pot: "A clay pot with a handle. The bottom is black. A piece is broken off the rim.",
+  sign: (a: S, b: S) =>
+    `A sign with two sides. ${a} stands on the side with a sun, ${b} on the side with a moon.`,
 };
 export const SAY_AF: typeof SAY_EN = {
   item: AF.item,
@@ -82,4 +94,16 @@ export const SAY_AF: typeof SAY_EN = {
   line: (cm: S, n: S) => `Die lyn tussen die dorpe is ${cm} cm lank. Getel: ${n}.`,
   strip: (n: S) => `Merkies gemaak: ${n}.`,
   mark: (cm: S) => `Die tweede merkie is by ${cm} cm op die lynskaal.`,
+  time: (a: S, b: S) => `'n Tydlyn van ${a} aan die linkerkant tot ${b} aan die regterkant.`,
+  timeMarks: (list: S) => `Die jare daarop: ${list}.`,
+  timeBare: "'n Tydlyn. Lank gelede is links.",
+  onLine: (list: S) => `Op die lyn: ${list}.`,
+  cards: (list: S) => `Nog nie op die lyn nie: ${list}.`,
+  noYear: (x: S) => `'n Kaartjie sonder 'n jaar: "${x}".`,
+  street: (l: S, list: S) => `Prent ${l}: ${list}.`,
+  drawing: (y: S) =>
+    `'n Tekening van 'n straat. 'n Perd trek 'n kar verby 'n winkel, en iemand maak 'n emmer by 'n pomp vol. Onderaan staan: ${y}.`,
+  pot: "'n Kleipot met 'n oor. Die boom is swart. 'n Stukkie van die rand is afgebreek.",
+  sign: (a: S, b: S) =>
+    `'n Bord met twee kante. ${a} staan aan die kant met 'n son, ${b} aan die kant met 'n maan.`,
 };

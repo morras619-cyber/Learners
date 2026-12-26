@@ -12,6 +12,7 @@ import type { Ask } from "../words/kinds";
 import { ATTACHED } from "./attached";
 import { energyLesson, gapLesson, pathLesson, type GapThings } from "./circuit-lessons";
 import { ITEMS, type ItemKey } from "./circuit";
+import { compareLesson, sourceLesson, timelineLesson, type TimeOptions } from "./history-lessons";
 import { compassLesson, gridLesson, scaleLesson, type ScaleOptions } from "./map-lessons";
 import { TOWNS } from "./town";
 import type { Lang, SubjectKind, SubjectLesson } from "./types";
@@ -103,6 +104,85 @@ const ROADS: ScaleOptions[] = [
   { stretches: [1, 1, 2], per: 30, back: 5, fresh: { cm: 3, per: 40 } },
 ];
 
+/**
+ * Made-up towns on a line of time: two for the hundred years of Grades 4 and 5, two for the longer
+ * line of Grades 6 and 7. A year of the child's question is never an example.
+ */
+const TIMES: TimeOptions[] = [
+  {
+    from: 1900,
+    step: 20,
+    first: { key: "school", year: 1948 },
+    others: [
+      { key: "clinic", year: 1977 },
+      { key: "church", year: 1905 },
+      { key: "dam", year: 1961 },
+    ],
+    town: [
+      { key: "dam", year: 1921 },
+      { key: "clinic", year: 1946 },
+      { key: "church", year: 1977 },
+    ],
+    own: { key: "shop", year: 1958 },
+    built: ["school", "church", "clinic"],
+    hang: [1, 2, 0],
+  },
+  {
+    from: 1900,
+    step: 20,
+    first: { key: "school", year: 1927 },
+    others: [
+      { key: "dam", year: 1941 },
+      { key: "shop", year: 1983 },
+      { key: "church", year: 1906 },
+    ],
+    town: [
+      { key: "church", year: 1924 },
+      { key: "shop", year: 1953 },
+      { key: "clinic", year: 1975 },
+    ],
+    own: { key: "dam", year: 1937 },
+    built: ["church", "shop", "school"],
+    hang: [2, 0, 1],
+  },
+  {
+    from: 1750,
+    step: 50,
+    first: { key: "school", year: 1866 },
+    others: [
+      { key: "dam", year: 1894 },
+      { key: "church", year: 1768 },
+      { key: "clinic", year: 1958 },
+    ],
+    town: [
+      { key: "church", year: 1803 },
+      { key: "dam", year: 1856 },
+      { key: "clinic", year: 1912 },
+    ],
+    own: { key: "school", year: 1888 },
+    built: ["church", "school", "shop"],
+    hang: [1, 0, 2],
+  },
+  {
+    from: 1750,
+    step: 50,
+    first: { key: "school", year: 1788 },
+    others: [
+      { key: "clinic", year: 1916 },
+      { key: "church", year: 1761 },
+      { key: "dam", year: 1871 },
+    ],
+    town: [
+      { key: "church", year: 1809 },
+      { key: "school", year: 1861 },
+      { key: "dam", year: 1929 },
+    ],
+    own: { key: "clinic", year: 1983 },
+    built: ["church", "clinic", "school"],
+    hang: [2, 1, 0],
+  },
+];
+
 const words = (s: string) => s.toLocaleLowerCase("en").match(/[\p{L}\p{N}'-]+/gu) ?? [];
 /** Is this answer, as whole words, the child's own answer? */
 const tells = (answer: string, right: string[]) => {
@@ -138,6 +218,16 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
         return (use.road ? ROADS : SCALES)
           .filter((s) => !numbers.includes(s.per) && !numbers.includes(s.fresh.per))
           .map((s) => scaleLesson(lang, { ...s, ...(q.id!.includes("-G7-") && { ratio: true }) }));
+      case "timeline":
+        return TIMES.filter((x) => x.from === (q.grade <= 5 ? 1900 : 1750))
+          .filter((x) =>
+            [x.first, ...x.others, ...x.town, x.own].every((e) => !numbers.includes(e.year)),
+          )
+          .map((x) => timelineLesson(lang, { ...x, ...(use.undated && { undated: true }) }));
+      case "source":
+        return [sourceLesson(lang)];
+      case "compare":
+        return [compareLesson(lang)];
     }
   })();
   // A block named in the question at all ("the school is in C2") is not used as an example either.
