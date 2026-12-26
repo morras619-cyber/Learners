@@ -1,4 +1,9 @@
 /** LE8 (#67 gap 15): the small rules behind the parent's progress pages, without a database. */
+import {
+  calmWords,
+  shortNext,
+  shortYou,
+} from "@/app/account/children/[childId]/progress/calm-words";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
@@ -230,6 +235,18 @@ describe("the words", () => {
       ...situations.map((situation) => nextText({ kind: "none", situation }, "Neo", w, (d) => d)),
       ...[{ kind: "asked", title: "X" }, { kind: "chat" }, { kind: "nothing" }].map((y) =>
         youText(y as never, "Neo", w),
+      ),
+      // The short lines of the web pages keep the same rules (calm-words.ts).
+      ...purposes.map((purpose) =>
+        shortNext(
+          { kind: "offer", purpose, title: "Division" },
+          "Neo",
+          calmWords(language),
+          String,
+        ),
+      ),
+      ...[{ kind: "try_together", title: "X" }, { kind: "chat" }].map((y) =>
+        shortYou(y as never, "Neo", calmWords(language)),
       ),
       ...Object.values(w.verdict).map((f) => f("Neo")),
       ...Object.values(w.groupMeans).map((f) => f("Neo")),

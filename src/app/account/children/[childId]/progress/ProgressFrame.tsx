@@ -12,9 +12,10 @@ import {
   type ProgressFilter,
   subjectsWorked,
 } from "@/dashboard/progress-filter";
+import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { avatarFor } from "@/lib/avatars";
 import { LanguageLinks } from "../learning/LanguageLinks";
-import { pageWords } from "../learning/page-words";
+import { calmWords } from "./calm-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
 import { withLang } from "./ProgressParts";
@@ -30,44 +31,69 @@ export function hrefOf(base: string, f: ProgressFilter) {
   return q.size > 0 ? `${base}?${q}` : base;
 }
 
-/** Up to this many children side by side; a bigger family gets a menu. */
-const PILLS = 3;
-
 type Option = { key: string; name: string; href: string; on: boolean };
+type Choice = { title?: string; options: Option[] };
 
-/** One choice, folded away: the chosen one shows, the others open as links. */
-function Menu({ label, options }: { label: string; options: Option[] }) {
-  const chosen = options.find((o) => o.on);
+/** One or more choices, folded away: what is chosen shows, the others open as links. */
+function Menu({ label, choices, wide }: { label: string; choices: Choice[]; wide?: boolean }) {
+  // Only what was really chosen; "All subjects · All so far" is one thing to say, not two.
+  const on = choices.map((c) => c.options.findIndex((o) => o.on));
+  const picked = choices.flatMap((c, i) => (on[i] > 0 ? [c.options[on[i]].name] : []));
+  const last = choices.length - 1;
+  const chosen = picked.join(" · ") || choices[last].options[on[last]]?.name;
   return (
     // A new choice is a new menu, so it is closed again after the tap.
     // The shared name closes one menu when another opens.
-    <details key={chosen?.key} name="choice" className="relative min-w-0 flex-1 sm:flex-none">
-      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-400 bg-white px-3 text-base sm:min-w-44">
+    <details
+      key={chosen}
+      name="choice"
+      className={`relative min-w-0 ${wide ? "flex-1 sm:flex-none" : ""}`}
+    >
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-400 bg-white px-3 text-base">
         <span className="min-w-0">
           <span className="block text-xs text-zinc-700">{label}</span>
-          <span className="block truncate font-semibold">{chosen?.name}</span>
+          <span className="block font-semibold">{chosen}</span>
         </span>
         <span aria-hidden="true">▾</span>
       </summary>
-      <ul className="absolute z-10 mt-1 w-full min-w-44 rounded-lg border border-zinc-400 bg-white shadow-lg">
-        {options.map((o) => (
-          <li key={o.key}>
-            {o.on ? (
-              <strong aria-current="true" className="flex min-h-12 items-center px-3">
-                {o.name}
-              </strong>
-            ) : (
-              <Link
-                href={o.href}
-                className="flex min-h-12 items-center px-3 text-blue-700 underline"
-              >
-                {o.name}
-              </Link>
-            )}
-          </li>
+      <div className="absolute z-10 mt-1 w-max max-w-72 min-w-full rounded-lg border border-zinc-400 bg-white shadow-lg">
+        {choices.map((c, i) => (
+          <div key={c.title ?? i} className={i > 0 ? "border-t border-zinc-300" : undefined}>
+            {c.title && <p className="px-3 pt-2 text-sm text-zinc-700">{c.title}</p>}
+            <ul>
+              {c.options.map((o) => (
+                <li key={o.key}>
+                  {o.on ? (
+                    <strong aria-current="true" className="flex min-h-12 items-center px-3">
+                      {o.name}
+                    </strong>
+                  ) : (
+                    <Link
+                      href={o.href}
+                      className="flex min-h-12 items-center px-3 text-blue-700 underline"
+                    >
+                      {o.name}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </details>
+  );
+}
+
+/** The Afrikaans is a draft: said on every page, at its foot. */
+export function DraftNote({ language }: { language: ParentLanguage }) {
+  const note = calmWords(language).draftAfrikaans;
+  return (
+    note && (
+      <p className="text-sm text-zinc-700" data-testid="wording-note">
+        {note}
+      </p>
+    )
   );
 }
 
@@ -85,101 +111,86 @@ export function ProgressTop({
   /** The page's own part of the address: "progress" or "progress/details". */
   page: string;
 }) {
+  const c = calmWords(p.language);
   const fw = filterWords(p.language);
   const o = overviewWords(p.language);
-  const note = pageWords(p.language).wordingNote;
   const at = (childId: string, f: ProgressFilter) =>
     hrefOf(`/account/children/${childId}/${page}`, f);
   const to = (f: ProgressFilter) => withLang(at(p.child.id, f), p.language);
-  const face = (key: string) => (
-    <span aria-hidden="true" className="text-2xl">
-      {avatarFor(key).emoji}
-    </span>
-  );
   const others = family.length > 1;
   const subjects = subjectsWorked(p);
   const me = family.find((c) => c.id === p.child.id);
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-        {others && family.length > PILLS ? (
-          <nav
-            aria-label={o.children}
-            data-testid="child-switch"
-            className="flex items-center gap-3"
-          >
+      {/* One row on a phone: which child, what is shown, and the other language. Large text wraps. */}
+      <div className="flex flex-wrap items-center gap-2">
+        {others ? (
+          <nav aria-label={o.children} data-testid="child-switch" className="max-w-full shrink-0">
             <Menu
-              label={o.child}
-              options={family.map((c) => ({
-                key: c.id,
-                name: `${avatarFor(c.avatarKey).emoji} ${c.nickname}`,
-                href: withLang(at(c.id, EVERYTHING), p.language),
-                on: c.id === p.child.id,
-              }))}
+              label={o.grade(p.child.grade)}
+              choices={[
+                {
+                  options: family.map((c) => ({
+                    key: c.id,
+                    name: `${avatarFor(c.avatarKey).emoji} ${c.nickname}`,
+                    href: withLang(at(c.id, EVERYTHING), p.language),
+                    on: c.id === p.child.id,
+                  })),
+                },
+              ]}
             />
-            <span className="text-base text-zinc-700">{o.grade(p.child.grade)}</span>
-          </nav>
-        ) : others ? (
-          <nav aria-label={o.children} data-testid="child-switch" className="flex flex-wrap gap-2">
-            {family.map((c) =>
-              c.id === p.child.id ? (
-                <strong
-                  key={c.id}
-                  aria-current="true"
-                  className="bg-brand-teal flex min-h-12 items-center gap-2 rounded-full px-4 text-base text-white"
-                >
-                  {face(c.avatarKey)} {c.nickname}
-                  <span className="text-sm font-normal">{o.grade(p.child.grade)}</span>
-                </strong>
-              ) : (
-                <Link
-                  key={c.id}
-                  href={withLang(at(c.id, EVERYTHING), p.language)}
-                  className="flex min-h-12 items-center gap-2 rounded-full border border-zinc-400 px-4 text-base"
-                >
-                  {face(c.avatarKey)} {c.nickname}
-                </Link>
-              ),
-            )}
           </nav>
         ) : (
-          <p className="flex flex-wrap items-center gap-x-2 text-lg">
-            {me && face(me.avatarKey)} <strong>{p.child.nickname}</strong>
-            <span className="text-base text-zinc-700">{o.grade(p.child.grade)}</span>
+          <p className="flex min-w-0 shrink-0 flex-col leading-tight">
+            <span className="text-xs text-zinc-700">{o.grade(p.child.grade)}</span>
+            <strong className="text-base">
+              {me && <span aria-hidden="true">{avatarFor(me.avatarKey).emoji} </span>}
+              {p.child.nickname}
+            </strong>
           </p>
         )}
-        <LanguageLinks language={p.language} href={at(p.child.id, filter)} />
-      </div>
-      {note && (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm" data-testid="wording-note">
-          {note}
-        </p>
-      )}
-      {subjects.length > 0 && (
-        <nav aria-label={fw.show} data-testid="progress-filter" className="flex gap-2">
-          {subjects.length > 1 && (
+        {subjects.length > 0 && (
+          <nav
+            aria-label={fw.show}
+            data-testid="progress-filter"
+            className="flex min-w-0 grow basis-30 sm:grow-0 sm:basis-auto"
+          >
             <Menu
-              label={fw.subject}
-              options={[null, ...subjects].map((s) => ({
-                key: s?.code ?? "all",
-                name: s?.name ?? fw.allSubjects,
-                href: to({ ...filter, subject: s?.code ?? null }),
-                on: filter.subject === (s?.code ?? null),
-              }))}
+              wide
+              label={c.show}
+              choices={[
+                ...(subjects.length > 1
+                  ? [
+                      {
+                        title: fw.subject,
+                        options: [null, ...subjects].map((s) => ({
+                          key: s?.code ?? "all",
+                          name: s?.name ?? fw.allSubjects,
+                          href: to({ ...filter, subject: s?.code ?? null }),
+                          on: filter.subject === (s?.code ?? null),
+                        })),
+                      },
+                    ]
+                  : []),
+                {
+                  title: fw.period,
+                  options: PERIODS.map((period: Period) => ({
+                    key: period,
+                    name: fw.periods[period],
+                    href: to({ ...filter, period }),
+                    on: filter.period === period,
+                  })),
+                },
+              ]}
             />
-          )}
-          <Menu
-            label={fw.period}
-            options={PERIODS.map((period: Period) => ({
-              key: period,
-              name: fw.periods[period],
-              href: to({ ...filter, period }),
-              on: filter.period === period,
-            }))}
-          />
-        </nav>
-      )}
+          </nav>
+        )}
+        {/* The page is plainly in one language: on a phone only the other one is offered. */}
+        <div className="ml-auto shrink-0 max-sm:[&_strong]:hidden">
+          <LanguageLinks language={p.language} href={at(p.child.id, filter)} />
+        </div>
+      </div>
     </>
   );
 }

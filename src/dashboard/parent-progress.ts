@@ -36,6 +36,7 @@ import { getChild } from "@/lib/learners";
 import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
+import { tellApart } from "./tell-apart";
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
 export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
@@ -414,6 +415,11 @@ export async function parentProgress(
         id: true,
         title: true,
         status: true,
+        weeks: true,
+        term: { select: { number: true } },
+        subject: {
+          select: { name: true, names: { where: { language: "af" }, select: { name: true } } },
+        },
         names: {
           where: { language: "af", status: { in: visibleStatuses(o.allowDraftContent) } },
           select: { title: true, status: true },
@@ -431,10 +437,18 @@ export async function parentProgress(
         })
       : null,
   ]);
-  const topicName = (id: string) => {
-    const t = topics.find((x) => x.id === id);
-    return (af ? t?.names[0]?.title : null) ?? t?.title ?? "";
-  };
+  // A name that stands in more than one term says which one it is.
+  const topicNames = tellApart(
+    topics.map((t) => ({
+      id: t.id,
+      title: (af ? t.names[0]?.title : null) ?? t.title,
+      subject: (af ? t.subject.names[0]?.name : null) ?? t.subject.name,
+      term: t.term.number,
+      weeks: t.weeks,
+    })),
+    o.language,
+  );
+  const topicName = (id: string) => topicNames.get(id) ?? "";
   const skillName = (s: { code: string; name: string; childNameAf: string }) =>
     af ? skillNameAf(s.code, s.childNameAf) : s.name;
 

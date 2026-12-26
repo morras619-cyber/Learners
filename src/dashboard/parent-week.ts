@@ -15,6 +15,7 @@ import {
   type ParentProgress,
   type ParentProgressOpts,
 } from "./parent-progress";
+import { tellApart } from "./tell-apart";
 
 /** How many weeks back a parent can page. */
 export const WEEKS_BACK = 26;
@@ -125,6 +126,26 @@ async function parentPeriod(
     done.topics.map((t) => t.id),
     o,
   );
+  const plan = await db.topic.findMany({
+    where: { id: { in: done.topics.map((t) => t.id) } },
+    select: { id: true, weeks: true, term: { select: { number: true } } },
+  });
+  const topics = done.topics.map((t) => ({
+    id: t.id,
+    title: names.topics.get(t.id) ?? t.title,
+    subject: names.subjects.get(t.subject.code) ?? t.subject.name,
+  }));
+  // The page names the subject beside each topic, so only the term and the weeks are added.
+  const apart = (subject: string) =>
+    tellApart(
+      topics.flatMap((t) => {
+        const at = plan.find((x) => x.id === t.id);
+        return t.subject === subject && at
+          ? [{ ...t, subject: null, term: at.term.number, weeks: at.weeks }]
+          : [];
+      }),
+      o.language,
+    );
   const within = (day: string) => day >= from && day <= to;
   return {
     p,
@@ -134,11 +155,7 @@ async function parentPeriod(
     games: done.games,
     tests: done.tests,
     taught: done.taught,
-    topics: done.topics.map((t) => ({
-      id: t.id,
-      title: names.topics.get(t.id) ?? t.title,
-      subject: names.subjects.get(t.subject.code) ?? t.subject.name,
-    })),
+    topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
     improved: p.improved.filter((x) => within(x.day)),
     lessons: p.lessons.filter((x) => within(saDay(x.record.taughtAt))),

@@ -206,7 +206,7 @@ describe("How it is going", () => {
     ]);
     const page = both({ p });
     expect(words(page)).not.toMatch(FORBIDDEN);
-    if (group === "needs") expect(page).toContain("If you like, ask Neo to show you one example");
+    if (group === "needs") expect(page).toContain("If you like, ask Neo to show you an example");
     else expect(page).toContain("You do not need to do anything now.");
   });
 
@@ -587,10 +587,12 @@ describe("The month, the shop games and 'practised so far' (LE8.15, LE8.19, LE8.
     expect(maths.practised.done).toBe(1);
     expect(maths.practised.of).toBeGreaterThan(10);
     expect(await html(f.childId, f.parentId)).toContain(
-      `Practised so far: 1 of the ${maths.practised.of} topics Wraggies has for Grade 6.`,
+      `1 of ${maths.practised.of} topics practised`,
     );
+    // The count is never offered as a mark or as the whole year's work.
+    expect(await html(f.childId, f.parentId)).toContain("It is not a school mark");
     expect(await html(f.childId, f.parentId, "af")).toContain(
-      `Tot dusver geoefen: 1 van die ${maths.practised.of} onderwerpe`,
+      `1 van ${maths.practised.of} onderwerpe geoefen`,
     );
   });
 });
@@ -990,7 +992,8 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
         alsoAsked: [{ kind: "check_answers", count: 2 }],
       },
     });
-    expect(two).toContain("Done what we can for now.");
+    expect(two).toContain("Please help a little with: Fractions.");
+    expect(two).toContain("See how you can help");
     expect(two).toContain("2 written answers from Neo");
     expect(two).toContain("Check the answers");
     // Whatever subject or period is chosen, the request stays.

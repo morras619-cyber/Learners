@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress } from "@/dashboard/progress-filter";
-import { SeenChart, StatusNow, TestResults } from "./ProgressOverview";
+import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverview";
 
 vi.mock("server-only", () => ({}));
 
@@ -39,7 +39,8 @@ const page = (over: object, language: "en" | "af" = "en") => {
     renderToStaticMarkup(createElement(TestResults, { p })) +
     renderToStaticMarkup(
       createElement(StatusNow, { p, nothing: "Nothing yet.", soFar: true, all: "/all" }),
-    )
+    ) +
+    renderToStaticMarkup(createElement(AboutNumbers, { p }))
   );
 };
 
@@ -58,7 +59,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     const needs = ["One", "Two", "Three", "Four", "Five"].map((x) => item(x, "needs"));
     const html = page({ subjects: [{ code: "MATH", name: "Maths", items: needs, answers: [] }] });
     expect(html).toMatch(
-      /One · Two · Three <a aria-label="2 more: Needs more teaching"[^>]*href="\/all"[^>]*>\+2 more/,
+      /One · Two <a aria-label="3 more: Needs more teaching"[^>]*href="\/all"[^>]*>\+3 more/,
     );
     const can = [{ code: "M", name: "M", items: [item("Length", "alone")], answers: [] }];
     expect(page({ subjects: can })).toContain(">Length<");
@@ -84,7 +85,8 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     };
     const alone = page({ improved: [{ ...gain, level: "can_do_alone" }] });
     expect(alone).toContain('data-level="now"');
-    const filled = (html: string) => html.split("sr-only")[0].match(/✓/g)?.length;
+    const filled = (html: string) =>
+      html.split('data-testid="gain"')[1].split("sr-only")[0].match(/✓/g)?.length;
     expect(filled(alone)).toBe(1);
     expect(alone).toContain("Adding fractions: Thabo has now shown this alone");
     const later = page({
@@ -202,7 +204,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
       level: "can_do_alone",
     });
     expect(page({ improved: [1, 2, 3, 4, 5].map(g) })).toMatch(
-      /href="\/all#msg-improved"[^>]*>2 more skills shown alone/,
+      /href="\/all#msg-improved"[^>]*>3 more skills shown alone/,
     );
   });
 
@@ -224,7 +226,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
       expect(html.indexOf(">15/20<")).toBeLessThan(html.indexOf(">9/20<"));
       expect(html).toContain("height:75%");
       expect(html).toContain("height:45%");
-      expect(html).toContain("The tests differ, so these marks cannot be compared.");
+      expect(html).toContain("Different tests, so do not compare the marks.");
       expect(html).toContain("Maths, practice test on");
       // Not inside the card about what the child can now do.
       expect(html.indexOf("tests-chart")).toBeGreaterThan(html.indexOf("</section>"));

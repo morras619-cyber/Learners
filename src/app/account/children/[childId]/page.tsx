@@ -26,6 +26,8 @@ import { requireParent } from "@/lib/session";
 import { checkupTopicIds } from "@/diagnosis/report";
 import { missionsOn } from "@/missions/mission";
 import { answersToCheck } from "@/exams/practice-test";
+import { calmWords } from "./progress/calm-words";
+import { Fold } from "./progress/Fold";
 import { linkButton } from "./progress/ProgressParts";
 import { progressWords } from "./progress/progress-words";
 import { MissionsSwitch } from "./missions/MissionsSwitch";
@@ -87,6 +89,32 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
     ...learnerOptions(child, getConfig().allowDraftContent),
     language, // the parent's, not the child's
   });
+
+  const recent = (
+    <ul className="flex flex-col gap-1">
+      {p.recent.map((r) => (
+        <li key={r.id} className="rounded-lg border border-zinc-300 p-3 text-base">
+          <span className="text-sm text-zinc-700">
+            {formatDay(r.at, now, language)}, {formatTime(r.at)}
+          </span>
+          <br />
+          {r.activity === "quick" || r.activity === "memory"
+            ? `${t.activity[r.activity]}: ${r.subject}`
+            : r.activity !== "round"
+              ? `${t.activity[r.activity]}: ${r.topicTitle}`
+              : r.topicTitle}
+          <br />
+          <span className="text-sm text-zinc-700">
+            {r.kind !== "practice"
+              ? `${t.kind[r.kind]} · ${t.questions(r.answered, !r.finished)}`
+              : r.finished
+                ? t.right(r.correct, r.answered)
+                : t.stopped(r.answered)}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <InLanguage language={language}>
@@ -259,29 +287,12 @@ async function Progress({ params }: { params: Promise<{ childId: string }> }) {
       <section className="flex flex-col gap-2">
         <h2 className="text-xl font-bold">{t.recent}</h2>
         {p.recent.length === 0 && <p className="text-base text-zinc-700">{t.nothing}</p>}
-        <ul className="flex flex-col gap-1">
-          {p.recent.map((r) => (
-            <li key={r.id} className="rounded-lg border border-zinc-300 p-3 text-base">
-              <span className="text-sm text-zinc-700">
-                {formatDay(r.at, now, language)}, {formatTime(r.at)}
-              </span>
-              <br />
-              {r.activity === "quick" || r.activity === "memory"
-                ? `${t.activity[r.activity]}: ${r.subject}`
-                : r.activity !== "round"
-                  ? `${t.activity[r.activity]}: ${r.topicTitle}`
-                  : r.topicTitle}
-              <br />
-              <span className="text-sm text-zinc-700">
-                {r.kind !== "practice"
-                  ? `${t.kind[r.kind]} · ${t.questions(r.answered, !r.finished)}`
-                  : r.finished
-                    ? t.right(r.correct, r.answered)
-                    : t.stopped(r.answered)}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {/* What was done is context, not learning (LE8.06): one tap away with the switch on. */}
+        {intelligentHome && p.recent.length > 0 ? (
+          <Fold title={calmWords(language).recent(p.recent.length)}>{recent}</Fold>
+        ) : (
+          recent
+        )}
       </section>
 
       <section className="flex flex-col gap-2" aria-labelledby="in-class-now">

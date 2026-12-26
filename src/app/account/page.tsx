@@ -13,7 +13,7 @@ import {
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
-import { GROUPS, parentProgress, type ParentProgress } from "@/dashboard/parent-progress";
+import { parentProgress, type ParentProgress } from "@/dashboard/parent-progress";
 import { formatDate, formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { upcomingReady } from "@/exams/ready";
@@ -30,11 +30,17 @@ import { logoutAction, withdrawConsentAction } from "./actions";
 import { EventLine } from "./calendar/EventLine";
 import { ReadyCard } from "./calendar/ReadyCard";
 import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
+import { Fold } from "./children/[childId]/progress/Fold";
 import {
+  asksParent,
+  GroupKey,
   GroupPicture,
   linkButton,
   WhatYouCanDo,
+  YouLine,
 } from "./children/[childId]/progress/ProgressParts";
+import { calmWords } from "./children/[childId]/progress/calm-words";
+import { overviewWords } from "./children/[childId]/progress/overview-words";
 import { progressWords } from "./children/[childId]/progress/progress-words";
 import { GradeYearCard } from "./children/GradeYearCard";
 
@@ -84,31 +90,72 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
       }),
     );
   const now = new Date();
+  // Founder, 25 December 2026 ("severely overwhelmed with all the text"): with INTELLIGENT_HOME
+  // the children come first, one key and one draft notice serve the whole page, and explanations
+  // open with a tap. Without the switch the page stays as it was.
+  const calm = calmWords(language);
+  const shown = [...learning.values()];
+  const signedIn = (
+    <p className="text-base">
+      {t.signedInAs} <strong className="break-all">{parent.email}</strong>
+    </p>
+  );
+  const deviceList = (
+    <ul className="flex flex-col gap-2">
+      {devices.map((d) => (
+        <li
+          key={d.id}
+          className="flex items-center gap-3 rounded-lg border border-zinc-300 p-3 text-base"
+        >
+          <span>
+            {d.onlyChosen ? t.linked : t.wasSetUp} {formatDate(d.createdAt, language)}
+            <br />
+            <span className="text-sm text-zinc-600">
+              {d.onlyChosen
+                ? t.forNames(d.children.map((c) => c.learnerProfile.nickname).join(", "))
+                : t.forAll}
+              {" · "}
+              {d.lastUsedAt ? t.lastUsed(formatDate(d.lastUsedAt, language)) : t.notUsed}
+            </span>
+          </span>
+          <form action={removeDeviceAction} className="ml-auto">
+            <input type="hidden" name="deviceId" value={d.id} />
+            <SecondaryButton type="submit">{t.remove}</SecondaryButton>
+          </form>
+        </li>
+      ))}
+    </ul>
+  );
+  const comingTests = ready.cards.length > 0 && (
+    <section className="flex flex-col gap-3" aria-labelledby="ready">
+      {ready.showsDraft && !intelligentHome && <PrototypeBanner language={language} />}
+      <h2 id="ready" className="text-xl font-bold">
+        {t.comingTests}
+      </h2>
+      {ready.cards.map((card) => (
+        <ReadyCard
+          key={card.eventId}
+          card={card}
+          today={calendar.today}
+          language={language}
+          short={intelligentHome}
+        />
+      ))}
+    </section>
+  );
 
   return (
     <InLanguage language={language}>
       <ParentLanguageSwitch language={language} back="/account" />
       {notice && t.notices[notice] && <Alert kind="info">{t.notices[notice]}</Alert>}
-      <p className="text-base">
-        {t.signedInAs} <strong>{parent.email}</strong>
-      </p>
+      {!intelligentHome && signedIn}
       {parent.role === "admin" && (
         <Link href="/admin" className="text-lg font-semibold text-blue-700 underline">
           {t.admin}
         </Link>
       )}
 
-      {ready.cards.length > 0 && (
-        <section className="flex flex-col gap-3" aria-labelledby="ready">
-          {ready.showsDraft && <PrototypeBanner language={language} />}
-          <h2 id="ready" className="text-xl font-bold">
-            {t.comingTests}
-          </h2>
-          {ready.cards.map((card) => (
-            <ReadyCard key={card.eventId} card={card} today={calendar.today} language={language} />
-          ))}
-        </section>
-      )}
+      {!intelligentHome && comingTests}
 
       {gradeQuestions.length > 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="grade-year">
@@ -125,6 +172,12 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">{t.children}</h2>
+        {intelligentHome && (ready.showsDraft || shown.some((p) => p.showsDraft)) && (
+          <PrototypeBanner language={language} />
+        )}
+        {shown.some((p) => p.subjects.some((s) => s.items.length > 0)) && (
+          <GroupKey language={language} />
+        )}
         {children.length === 0 && <p className="text-base text-zinc-700">{t.noChildren}</p>}
         <ul className="flex flex-col gap-3">
           {children.map((c) => (
@@ -136,7 +189,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 <span className="text-4xl" aria-hidden>
                   {avatarFor(c.avatarKey).emoji}
                 </span>
-                <span className="flex flex-col">
+                <span className={`flex flex-col ${intelligentHome ? "min-w-0 grow basis-28" : ""}`}>
                   <strong className="text-lg">{c.nickname}</strong>
                   <span className="text-sm text-zinc-700">
                     {w.grade(c.gradeNumber)} · {LANGUAGE_NAMES[toLanguage(c.language)]}
@@ -148,24 +201,24 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
               </Link>
               {c.locked && <p className="text-sm font-semibold text-red-800">{t.locked}</p>}
               {learning.has(c.id) && <Learning p={learning.get(c.id)!} />}
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
-                <dt className="text-zinc-700">{t.lastActive}</dt>
-                <dd>{formatLastActive(c.lastActiveAt, now, language)}</dd>
-                {!intelligentHome && (
-                  <>
-                    <dt className="text-zinc-700">{t.sessions}</dt>
-                    <dd>{c.thisWeek.sessions}</dd>
-                    <dt className="text-zinc-700">{t.time}</dt>
-                    <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
-                    <dt className="text-zinc-700">{t.topics}</dt>
-                    <dd>{c.thisWeek.topics}</dd>
-                  </>
-                )}
-              </dl>
+              {!intelligentHome && (
+                <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+                  <dt className="text-zinc-700">{t.lastActive}</dt>
+                  <dd>{formatLastActive(c.lastActiveAt, now, language)}</dd>
+                  <dt className="text-zinc-700">{t.sessions}</dt>
+                  <dd>{c.thisWeek.sessions}</dd>
+                  <dt className="text-zinc-700">{t.time}</dt>
+                  <dd>{formatMinutes(c.thisWeek.minutes)}</dd>
+                  <dt className="text-zinc-700">{t.topics}</dt>
+                  <dd>{c.thisWeek.topics}</dd>
+                </dl>
+              )}
             </li>
           ))}
         </ul>
-        {children.length > 0 && <p className="text-xs text-zinc-600">{t.weeks}</p>}
+        {children.length > 0 && !intelligentHome && (
+          <p className="text-xs text-zinc-600">{t.weeks}</p>
+        )}
         <Link
           href="/account/children/new"
           className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
@@ -173,6 +226,8 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
           {t.add}
         </Link>
       </section>
+
+      {intelligentHome && comingTests}
 
       {children.length > 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="calendar">
@@ -201,7 +256,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
 
       <section className="flex flex-col gap-3">
         <h2 className="text-xl font-bold">{t.phones}</h2>
-        <p className="text-base">{t.phonesHow}</p>
+        {!intelligentHome && <p className="text-base">{t.phonesHow}</p>}
         {children.length > 0 && (
           <>
             <Link
@@ -210,39 +265,34 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             >
               {t.link}
             </Link>
-            <p className="text-sm text-zinc-600">{t.linkHow}</p>
+            {!intelligentHome && <p className="text-sm text-zinc-600">{t.linkHow}</p>}
             <form action={setUpDeviceAction}>
               <SecondaryButton type="submit">{t.setUp}</SecondaryButton>
             </form>
-            <p className="text-sm text-zinc-600">{t.setUpHow}</p>
+            {!intelligentHome && <p className="text-sm text-zinc-600">{t.setUpHow}</p>}
           </>
         )}
-        {devices.length > 0 && (
-          <ul className="flex flex-col gap-2">
-            {devices.map((d) => (
-              <li
-                key={d.id}
-                className="flex items-center gap-3 rounded-lg border border-zinc-300 p-3 text-base"
-              >
-                <span>
-                  {d.onlyChosen ? t.linked : t.wasSetUp} {formatDate(d.createdAt, language)}
-                  <br />
-                  <span className="text-sm text-zinc-600">
-                    {d.onlyChosen
-                      ? t.forNames(d.children.map((c) => c.learnerProfile.nickname).join(", "))
-                      : t.forAll}
-                    {" · "}
-                    {d.lastUsedAt ? t.lastUsed(formatDate(d.lastUsedAt, language)) : t.notUsed}
-                  </span>
-                </span>
-                <form action={removeDeviceAction} className="ml-auto">
-                  <input type="hidden" name="deviceId" value={d.id} />
-                  <SecondaryButton type="submit">{t.remove}</SecondaryButton>
-                </form>
-              </li>
-            ))}
-          </ul>
+        {intelligentHome && (
+          <Fold title={calm.howPhones}>
+            <p>{t.phonesHow}</p>
+            {children.length > 0 && (
+              <>
+                <p>
+                  <strong>{t.link}:</strong> {t.linkHow}
+                </p>
+                <p>
+                  <strong>{t.setUp}:</strong> {t.setUpHow}
+                </p>
+              </>
+            )}
+          </Fold>
         )}
+        {devices.length > 0 &&
+          (intelligentHome ? (
+            <Fold title={calm.devices(devices.length)}>{deviceList}</Fold>
+          ) : (
+            deviceList
+          ))}
       </section>
 
       <Link
@@ -274,6 +324,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         </section>
       </EnglishOnly>
 
+      {intelligentHome && signedIn}
       <form action={logoutAction}>
         <SecondaryButton type="submit">{t.logOut}</SecondaryButton>
       </form>
@@ -284,15 +335,17 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   );
 }
 
-/** One child's learning in short, and one thing the parent can do. No second verdict: LE8.03. */
+/** One child's learning in one bar, and whether the parent must do something (LE8.03, LE8.42). */
 function Learning({ p }: { p: ParentProgress }) {
   const items = p.subjects.flatMap((s) => s.items);
-  items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
   return (
     <div className="flex flex-col gap-2">
-      {p.showsDraft && <PrototypeBanner language={p.language} />}
-      {items.length > 0 && <GroupPicture items={items} language={p.language} />}
-      <WhatYouCanDo p={p} idPrefix={p.child.id} />
+      {items.length > 0 ? (
+        <GroupPicture items={items} language={p.language} keyElsewhere />
+      ) : (
+        <p className="text-base">{overviewWords(p.language).noChange}</p>
+      )}
+      {asksParent(p) ? <WhatYouCanDo p={p} idPrefix={p.child.id} /> : <YouLine p={p} />}
       <Link href={`/account/children/${p.child.id}/progress`} className={linkButton}>
         {progressWords(p.language).open(p.child.nickname)}
       </Link>

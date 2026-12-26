@@ -13,9 +13,9 @@ import { pageWords } from "../learning/page-words";
 import { periodWords } from "../week/period-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
-import { EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
-import { SeenChart, StatusNow, TestResults } from "./ProgressOverview";
-import { asksParent, card, WhatNext, WhatYouCanDo, withLang } from "./ProgressParts";
+import { DraftNote, EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
+import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverview";
+import { asksParent, card, NextLine, WhatYouCanDo, withLang, YouLine } from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
 type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName" | "ready"> & {
@@ -98,23 +98,21 @@ export function ProgressView({
     { href: `${base}/month`, text: periodWords(p.language).month.link },
   ];
   const allSubjects = filter.subject === null ? undefined : o.allSubjects;
-  // On a phone the next step comes straight after the first picture; on a wide screen the two
-  // pictures stand side by side and it follows them. The last box fills an uneven row.
+  // On a wide screen the two pictures stand side by side; the last box fills an uneven row.
   const boxes = [
-    { key: "next", box: <WhatNext p={p} withYou={!urgent} level={2} allSubjects={allSubjects} /> },
     ...(p.tests.length > 0 ? [{ key: "tests", box: <TestResults p={p} /> }] : []),
     ...(tests.length > 0
       ? [{ key: "coming", box: <ComingUp tests={tests} p={p} allSubjects={allSubjects} /> }]
       : []),
   ];
   const place = (i: number) =>
-    `grid md:order-1 ${i === boxes.length - 1 && boxes.length % 2 === 1 ? "md:col-span-2" : ""}`;
+    `grid ${i === boxes.length - 1 && boxes.length % 2 === 1 ? "md:col-span-2" : ""}`;
   return (
     <>
       <ProgressTop p={all} filter={filter} family={family} page="progress" />
       {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
       {urgent && <WhatYouCanDo p={p} level={2} allSubjects={allSubjects} />}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2">
         <StatusNow
           p={p}
           nothing={
@@ -127,8 +125,11 @@ export function ProgressView({
           note={filter.period === "all" ? undefined : fw.now}
           soFar={filter.period === "all"}
           all={details}
-        />
-        <div className={place(0)}>{boxes[0].box}</div>
+        >
+          {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
+          <NextLine p={p} />
+          {!urgent && <YouLine p={p} />}
+        </StatusNow>
         <SeenChart
           p={p}
           before={all}
@@ -136,23 +137,25 @@ export function ProgressView({
           none={filtered ? fw.improvedNone : w.improvedNone}
           all={details}
         />
-        {boxes.slice(1).map(({ key, box }, i) => (
-          <div key={key} className={place(i + 1)}>
+        {boxes.map(({ key, box }, i) => (
+          <div key={key} className={place(i)}>
             {box}
           </div>
         ))}
       </div>
-      <nav className="grid gap-2 sm:grid-cols-3" data-testid="more">
-        {links.map((l) => (
+      <nav className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-testid="more">
+        {links.map((l, i) => (
           <Link
             key={l.text}
             href={withLang(l.href, p.language)}
-            className="flex min-h-12 items-center justify-between rounded-lg border border-zinc-400 px-4 py-2 text-base font-semibold"
+            className={`flex min-h-12 items-center justify-between rounded-lg border border-zinc-400 px-4 py-2 text-base font-semibold ${i === 0 ? "col-span-2 sm:col-span-1" : ""}`}
           >
             {l.text} <span aria-hidden="true">›</span>
           </Link>
         ))}
       </nav>
+      <AboutNumbers p={p} before={all} />
+      <DraftNote language={p.language} />
     </>
   );
 }

@@ -22,6 +22,8 @@ import {
 } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
+import { Fold } from "./Fold";
+import { calmWords, shortNext, shortYou } from "./calm-words";
 import { nextText, progressWords, youText } from "./progress-words";
 
 export const SIGN: Record<Group, string> = {
@@ -45,10 +47,29 @@ export const withLang = (href: string, language: ParentLanguage) =>
   language === "en" ? href : `${href}${href.includes("?") ? "&" : "?"}lang=${language}`;
 
 /** One box of the dashboard. */
-export const card = "flex flex-col gap-3 rounded-xl border border-zinc-300 bg-white p-4";
+export const card = "flex flex-col gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3";
 
 export const linkButton =
   "flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 py-2 text-center text-lg font-semibold";
+
+/** One bar: a part for each group, with its sign and its number. The words stand beside it. */
+export function Bar({ items }: { items: Pick<ParentItem, "group">[] }) {
+  return (
+    <div aria-hidden="true" className="flex h-7 w-full gap-0.5">
+      {GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length }))
+        .filter(({ n }) => n > 0)
+        .map(({ g, n }) => (
+          <span
+            key={g}
+            className={`flex min-w-10 basis-0 items-center justify-center gap-0.5 rounded text-sm font-bold ${TILE[g]}`}
+            style={{ flexGrow: n }}
+          >
+            {SIGN[g]} {n}
+          </span>
+        ))}
+    </div>
+  );
+}
 
 export function Sign({ group }: { group: Group }) {
   return (
@@ -61,23 +82,22 @@ export function Sign({ group }: { group: Group }) {
   );
 }
 
-/** One square for each topic or skill, with its sign, and the same counts in words. */
+/** One bar for all topics and skills, and the same counts in words: the only key on the page. */
 export function GroupPicture({
   items,
   language,
+  keyElsewhere = false,
 }: {
   items: Pick<ParentItem, "id" | "group">[];
   language: ParentLanguage;
+  /** The page has one key for all its pictures: the words are then for a screen reader only. */
+  keyElsewhere?: boolean;
 }) {
   const w = progressWords(language);
   return (
     <div data-testid="group-picture">
-      <div aria-hidden="true" className="flex flex-wrap gap-0.5">
-        {items.map((x) => (
-          <Sign key={x.id} group={x.group} />
-        ))}
-      </div>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-base">
+      <Bar items={items} />
+      <ul className={keyElsewhere ? "sr-only" : "mt-2 flex flex-wrap gap-x-4 gap-y-1 text-base"}>
         {GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length }))
           .filter(({ n }) => n > 0)
           .map(({ g, n }) => (
@@ -162,7 +182,8 @@ export function Item({
           <Sign group={x.group} />
           <span>
             {displayTitle(x.title)}
-            <span className="block text-sm text-zinc-700">{w.group[x.group]}</span>
+            {/* Seen once above each group (ProgressDetails); a screen reader hears it here too. */}
+            <span className="sr-only">: {w.group[x.group]}</span>
           </span>
           <span aria-hidden="true" className="ml-auto text-zinc-600">
             ▾
@@ -207,7 +228,7 @@ function Message({
     <section
       aria-labelledby={headingId}
       data-testid={`msg-${id}`}
-      className={`rounded-xl border p-4 ${urgent ? "border-amber-600 bg-amber-50" : "border-zinc-300 bg-white"}`}
+      className={`rounded-xl border px-4 ${urgent ? "pt-3 pb-1" : "py-3"} ${urgent ? "border-amber-600 bg-amber-50" : "border-zinc-300 bg-white"}`}
     >
       <H id={headingId} className={`font-bold ${level === 2 ? "text-xl" : "text-lg"}`}>
         {title}
@@ -235,7 +256,10 @@ export function WhatImproved({
         <ul className="flex flex-col gap-1 text-base">
           {improved.map((x) => (
             <li key={`${x.title}-${x.day}`}>
-              {w.improved(p.child.nickname, x.title, shortDay(x.day, p.language), x.level)}
+              {displayTitle(x.title)}:{" "}
+              {(x.level === "remembers_it"
+                ? calmWords(p.language).stillKnows
+                : calmWords(p.language).shownAlone)(shortDay(x.day, p.language))}
             </li>
           ))}
         </ul>
@@ -264,11 +288,12 @@ export function WhatNext({
     <Message id="next" title={w.nextTitle} level={level}>
       {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
       <p className="text-base">
-        {nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
+        {shortNext(next, p.child.nickname, calmWords(p.language), (d) => shortDay(d, p.language)) ??
+          nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
       </p>
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
-          <H className={`font-bold ${level === 2 ? "text-xl" : "text-lg"}`}>{w.youTitle}</H>
+          <H className="text-base font-bold">{w.youTitle}</H>
           <p className="text-base">{youWords(p.youCan, p)}</p>
         </div>
       )}
@@ -276,12 +301,48 @@ export function WhatNext({
   );
 }
 
-const youWords = (you: YouCan, p: ParentProgress) =>
-  youText(
-    "title" in you ? { ...you, title: displayTitle(you.title) } : you,
-    p.child.nickname,
-    progressWords(p.language),
+const youWords = (as: YouCan, p: ParentProgress) => {
+  const you = "title" in as ? { ...as, title: displayTitle(as.title) } : as;
+  return (
+    shortYou(you, p.child.nickname, calmWords(p.language)) ??
+    youText(you, p.child.nickname, progressWords(p.language))
   );
+};
+
+/** What comes next in one line, inside another card. */
+export function NextLine({ p }: { p: ParentProgress }) {
+  const c = calmWords(p.language);
+  const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
+  const day = (d: string) => shortDay(d, p.language);
+  return (
+    <p data-testid="msg-next" className="text-base">
+      <strong>{c.next}</strong>{" "}
+      {shortNext(next, p.child.nickname, c, day) ??
+        nextText(next, p.child.nickname, progressWords(p.language), day)}
+    </p>
+  );
+}
+
+/** What the parent can do in one line, where nothing is asked of them. */
+export const YouLine = ({ p }: { p: ParentProgress }) => (
+  <div data-testid="msg-you">
+    <p className="text-base">{youWords(p.youCan, p)}</p>
+  </div>
+);
+
+/** What the signs mean, once for a whole page. */
+export function GroupKey({ language }: { language: ParentLanguage }) {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-700" data-testid="group-key">
+      {GROUPS.map((g) => (
+        <li key={g}>
+          <span aria-hidden="true">{SIGN[g]} </span>
+          {progressWords(language).group[g]}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** Only these two ask something of the parent; everything else is optional (parent-progress.ts). */
 export const asksParent = (p: Pick<ParentProgress, "youCan">) =>
@@ -318,11 +379,10 @@ export function WhatYouCanDo({
         return (
           <div key={i} data-request={you.kind} className={i > 0 ? "mt-2" : undefined}>
             <p className="text-base">{youWords(you, p)}</p>
-            {you.kind === "asked" && you.status && <p className="text-base">{you.status}</p>}
             {link && !more && (
               <Link
                 href={link.href}
-                className="flex min-h-12 items-center text-lg text-blue-700 underline"
+                className="flex min-h-12 items-center text-lg font-semibold text-blue-700 underline"
               >
                 {link.text}
               </Link>
@@ -354,14 +414,14 @@ export function Teaching({
       <h2 id="taught" className="text-xl font-bold">
         {w.taughtTitle}
       </h2>
+      {/* What was taught is seen at once; how it went opens with a tap (LE8.08, LE8.41). */}
       {lessons.length + journeys.length === 0 && none && <p className="text-base">{none}</p>}
       <ul className="flex flex-col gap-2 text-base">
         {journeys.map((j, i) => (
-          <li key={`j${i}`} data-testid="taught-journey" className="rounded-lg bg-zinc-50 p-3">
-            <p className="font-semibold">
-              {j.title} ({pw.journey.label[j.label]})
-            </p>
-            <p>{j.status}</p>
+          <li key={`j${i}`} data-testid="taught-journey">
+            <Fold boxed title={`${j.title} (${pw.journey.label[j.label]})`}>
+              <p>{j.status}</p>
+            </Fold>
           </li>
         ))}
         {lessons.map(({ title, record: r, mixed }) => (
@@ -369,19 +429,19 @@ export function Teaching({
             key={`${title}-${r.taughtAt.getTime()}`}
             data-testid="taught-lesson"
             data-verdict={mixed ? "mixed" : r.verdict}
-            className="rounded-lg bg-zinc-50 p-3"
           >
-            <p className="font-semibold">{w.taught(title, pw.date(r.taughtAt))}</p>
-            <p>
-              {w.before} {w.right(r.before.right, r.before.answers)}.
-            </p>
-            <p>
-              {w.after} {w.right(r.anotherDay.right, r.anotherDay.answers)}.
-            </p>
-            <p>
-              {mixed ? w.mixed : w.verdict[r.verdict](p.child.nickname)}
-              {!mixed && r.later?.passed && ` ${w.laterGood}`}
-            </p>
+            <Fold boxed title={w.taught(title, pw.date(r.taughtAt))}>
+              <p>
+                {w.before} {w.right(r.before.right, r.before.answers)}.
+              </p>
+              <p>
+                {w.after} {w.right(r.anotherDay.right, r.anotherDay.answers)}.
+              </p>
+              <p>
+                {mixed ? w.mixed : w.verdict[r.verdict](p.child.nickname)}
+                {!mixed && r.later?.passed && ` ${w.laterGood}`}
+              </p>
+            </Fold>
           </li>
         ))}
       </ul>
