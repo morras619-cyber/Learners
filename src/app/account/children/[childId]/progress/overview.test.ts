@@ -31,6 +31,7 @@ const page = (over: object, language: "en" | "af" = "en") => {
     improved: [],
     lessons: [],
     tests: [],
+    journeys: [],
     ...over,
   } as unknown as ParentProgress;
   return (
@@ -120,6 +121,10 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     const maths = { code: "MATH", name: "Maths", items: [item("Length", "alone")], answers };
     const html = page({ subjects: [maths] });
     expect(html).toContain("only in Grade 6 fractions for now");
+    // Not true of a child who is being taught in steps.
+    const taught = page({ subjects: [maths], journeys: [{ title: "Adding to 5" }] });
+    expect(taught).not.toContain("only in Grade 6 fractions");
+    expect(taught).toContain('data-testid="answer-bars"');
     expect(html).toContain('data-testid="answer-bars"');
     expect(html).toContain("1 of 1 right");
     expect(html).not.toContain("Too early to say.");

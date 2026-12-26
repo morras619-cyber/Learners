@@ -51,6 +51,48 @@ are corrected, each with a test that failed first or that fails without the corr
 3. The same page gave two next steps for one skill: "No new lessons on this for now" beside "teach
    it another way".
 
+## The youngest children and other subjects, 26 December 2026
+
+`src/lib/mobile-family-young.db.test.ts` (21 tests) lets a second made-up family live six weeks
+through the phone's server, and reads the website's real pages beside it. Same limits as above:
+**simulated** children, no proof of learning, and switches that are off by default (`RETEACH_V44`,
+`INTELLIGENT_HOME`, `MOBILE_PARENT_AREA`, drafts allowed).
+
+| Child                      | Does                                                                                                             |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Zola, Grade 1              | learns after the first explanation; Life Skills; the short check for a test at school                            |
+| Mieke, Grade 2 (Afrikaans) | right only with help; a grown-up is asked, the skill rests, it is taught again; Life Skills                      |
+| Kagiso, Grade 6            | Natural Sciences and Technology, Geography; a practice test the parent helps to mark; a practice exam in History |
+| Vusi, Grade 6              | another family's child, on the same topic: neither family sees the other                                         |
+
+The test keeps its own list of every answer (new or met before, helped or not) and works out from
+the approved rules what may be said; My Progress and the parent's pages must say exactly that.
+
+It found two untrue sentences on the parent's page. Both are corrected; each test failed first:
+
+1. A coming test read "Not started yet" for a topic taught on five days, with a grown-up already
+   asked. Lessons and check-ups now count as started: "Too early to tell" (`src/exams/ready.ts`).
+2. "We follow skills step by step only in Grade 6 fractions for now" stood on the page of Grade 1
+   and 2 children who were being taught step by step. It is now left out there (website and phone).
+
+It also found three things that need a decision (open questions 449, 450 and 451, in this order).
+No rule was changed for them. The child's sentence in the first now reads "New questions will help us see.":
+
+1. **"A little more practice will show us" can be untrue** (`src/i18n/child-progress.ts`,
+   `unknownWhy`). Only answers to new questions count. In a topic where one round asks every question
+   (Life Skills Grade 1, "At school": eight), nothing new is left after the first round. Zola got
+   all eight right, and 136 more later, and still reads "We don't know yet". On 26 December 2026
+   this was so for 76 of 738 practisable topics, 51 of them in Grade 7. Nearly every objective with
+   hand-written questions has exactly eight, and "on my own" needs eight new ones, so one of them
+   met first as the second question after help also closes that door. **Teacher and founder:** more
+   questions, other words, or may a question count again after some time?
+2. **The home repeats practice for a recorded test without end.** For that same topic it offered
+   Zola the same eight questions up to three times an afternoon, until the test day. **Teacher:**
+   how often is enough? No number is proposed.
+3. **Two records disagree about Grades 1 to 3.** `src/exams/exam-format.draft.json` says the most
+   they get is the short check of six questions with no marks. For a test the parent records, the app
+   also offers the ordinary practice test (Stage 47, "dress rehearsal"). **Founder:** which one?
+
 ## Not covered
 
 - Homework Helper: with drafts off its tile says "Coming soon", on purpose (its words are drafts).
@@ -58,8 +100,10 @@ are corrected, each with a test that failed first or that fails without the corr
 - The phone app, Afrikaans children, other grades and other subjects. (Since 25 December 2026 another
   test, `src/lib/mobile-family-journey.db.test.ts`, covers the phone's server for Grades 3 to 7, two
   children in Afrikaans, with `RETEACH_V44` and other switches that are off by default. Six weeks,
-  made-up children: no proof that real children learn. Not the app's own screens,
-  Grades 1 and 2, or other subjects.)
+  made-up children: no proof that real children learn. Since 26 December 2026 the test above adds
+  Grades 1 and 2, Life Skills, Natural Sciences and Technology, and Social Sciences. Still not
+  covered: the phone app's own screens; languages, Life Orientation, EMS, Technology and Creative
+  Arts; other subjects in Afrikaans above Grade 2; and the website lived day by day in other grades.)
 - Marike answers nothing right from day 3 to day 23, before the request comes (the parent is told on
   day 7 that it is still hard). The Brain follows its approved rules; whether that is too long is
   question 354, for a teacher.

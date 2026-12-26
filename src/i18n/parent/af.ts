@@ -315,7 +315,8 @@ export const parentAf: ParentWords = {
     means: {
       ready:
         ": in ten minste twee sessies geoefen en dit gaan goed, of die meeste punte vir hierdie onderwerp reg in die kleedrepetisie.",
-      nearly: ": in ten minste twee sessies geoefen en bou nog op.",
+      nearly:
+        ": in ten minste twee sessies geoefen en bou nog op, of alleen reg in toetsies, met nog oefening wat kom.",
       needs_work: ": foute oor ten minste twee sessies, so die plan gee dit meer tyd.",
       too_early: ": net een sessie tot dusver. Ons oordeel nooit 'n onderwerp op een sessie nie.",
     },

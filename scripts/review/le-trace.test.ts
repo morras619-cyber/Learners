@@ -6,11 +6,15 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  acceptanceChecks,
+  decisions,
   EVIDENCE,
   linkProblems,
   links,
   namedTests,
   page,
+  rowLinkProblems,
+  rowLinks,
   rows,
   trace,
   TRACE,
@@ -76,6 +80,41 @@ describe("the LE1–LE9 records", () => {
     expect(linkProblems({ ...l, links: wrong }, ids, car1)).toEqual([
       "LE1.01: no CAR1 item EDI-99",
     ]);
+  });
+
+  it("know every acceptance check: 7 points in LE1, 84 numbers in LE2 to LE8, 16 in LE9", () => {
+    const all = acceptanceChecks();
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.filter((c) => /^LE1-\d$/.test(c))).toHaveLength(7);
+    expect(all.filter((c) => /^LE[2-8]-AC/.test(c))).toHaveLength(84);
+    expect(all.filter((c) => c.startsWith("LE9-AC"))).toHaveLength(16);
+  });
+
+  it("link each row to checks, decisions and issues that exist, and refuse the rest", () => {
+    const ids = t.map((r) => r.id);
+    const l = rowLinks();
+    expect(rowLinkProblems(l, ids)).toEqual([]);
+    const { "LE1.01": first, ...rest } = l.rows;
+    expect(rowLinkProblems({ ...l, rows: rest }, ids).join()).toContain("LE1.01: not in");
+    const wrong = { ...first, checks: ["LE4-AC99"], decisions: ["FD-9999"], issues: [9999] };
+    expect(rowLinkProblems({ ...l, rows: { ...l.rows, "LE1.01": wrong } }, ids)).toEqual([
+      "LE1.01: no check LE4-AC99",
+      "LE1.01: no decision FD-9999",
+      "LE1.01: no title for issue #9999",
+    ]);
+    const twice = { ...first, issues: [38, 38] };
+    expect(rowLinkProblems({ ...l, rows: { ...l.rows, "LE1.01": twice } }, ids)).toEqual([
+      "LE1.01: a link is named twice",
+    ]);
+  });
+
+  it("show a missing link as a gap, and a replaced decision as replaced", async () => {
+    const text = await page();
+    const bare = t.find((r) => !r.checks.length && !r.decisions.length && !r.issues.length)!;
+    expect(text).toContain(`| ${bare.id} | ${bare.name} | none found | none found | none found |`);
+    expect(decisions().get("FD-0022")).toEqual({ superseded: true });
+    expect(decisions().get("FD-0092")).toEqual({ superseded: false });
+    expect(text).toContain("FD-0022 (replaced)");
   });
 
   it("add up in the summaries of the register and of what is left", () => {

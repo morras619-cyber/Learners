@@ -219,5 +219,6 @@ own checks.
   - that pointer can appear for a guided sitting the other page does not tell about;
   - the explanation of "Nearly there" speaks of two practice sessions, also for a child who showed it
     in check-ups.
+  - _26 December 2026: the first and the last are corrected on `le-next`; the two about the pointer stay open._
   - Before a second curriculum version with the same skill codes is loaded: decide which name an
     older journey shows.

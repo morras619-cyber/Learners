@@ -3,7 +3,8 @@
  * states kept apart (LE9.03, LE9.04, LE9.36, LE9.37). Nothing is judged here: built and verified
  * come from docs/review/le-register.md, what waits from docs/review/le-outstanding.md, and the
  * CAR1 links (LE3.22, LE9.02) from docs/reconciliation/car1/register.json and, for requirements it
- * does not name, the hand-made docs/review/le-car1-links.json.
+ * does not name, the hand-made docs/review/le-car1-links.json. The acceptance checks, founder
+ * decisions and GitHub issues of each row (LE9.02, LE9.36) come from docs/review/le-row-links.json.
  *   npx tsx --tsconfig tsconfig.json scripts/review/le-trace.ts
  * That also reads git (full history needed) and stores the last change of every test file named as
  * evidence in docs/review/le-evidence.json. The page is made from that stored file, so the test
@@ -20,13 +21,15 @@ const SPECS = "docs/specs/learner-experience";
 export const TRACE = "docs/review/le-trace.md";
 export const EVIDENCE = "docs/review/le-evidence.json";
 const LINKS = "docs/review/le-car1-links.json";
+const ROW_LINKS = "docs/review/le-row-links.json";
+const DECISIONS = "docs/decisions/register.md";
 const read = (f: string) => readFileSync(f, "utf8");
 
 /**
  * The last finished full run on GitHub, typed from its page: "Required full CI", success. Change it
  * only when a newer full run has finished with success. PR #72 merged exactly these files.
  */
-export const GREEN = { commit: "600cc64", run: "51843196592", date: "25 December 2026" };
+export const GREEN = { commit: "5cfff0f", run: "51872061183", date: "26 December 2026" };
 /** The newest commit of the integration branch, typed: the merge of PR #74. */
 export const INTEGRATION = "a89da9c";
 
@@ -168,27 +171,82 @@ export function linkProblems(l: Links, ids: string[], car1: { id: string }[]): s
   ];
 }
 
+type RowLinks = {
+  issues: Record<string, { title: string; state: string }>;
+  rows: Record<string, { checks: string[]; decisions: string[]; issues: number[] }>;
+};
+export const rowLinks = () => JSON.parse(read(ROW_LINKS)) as RowLinks;
+
+/**
+ * Every acceptance check that exists: the numbered ones, read from the first cell of a table row,
+ * and the points of LE1, which has no numbers (LE1-1 is its first point).
+ */
+export function acceptanceChecks(): string[] {
+  return readdirSync(SPECS)
+    .filter((f) => /^LE\d/.test(f))
+    .sort()
+    .flatMap((f) => {
+      const text = read(`${SPECS}/${f}`);
+      if (!f.startsWith("LE1-")) return [...text.matchAll(/^\| (LE\d-AC\d\d) /gm)].map((m) => m[1]);
+      const part = text.split(/^## /m).find((p) => p.startsWith("Proposed acceptance checks"))!;
+      return part.match(/^- /gm)!.map((_, i) => `LE1-${i + 1}`);
+    });
+}
+
+/** Every founder decision in the register, and whether a later one replaced it completely. */
+export const decisions = () =>
+  new Map(
+    read(DECISIONS)
+      .split(/^### (?=FD-\d{4} )/m)
+      .slice(1)
+      .map((d) => [d.slice(0, 7), { superseded: /Status:\s+Superseded/.test(d) }]),
+  );
+
+/** What is wrong with the hand-made row links: a missing row, or a link to something not there. */
+export function rowLinkProblems(l: RowLinks, ids: string[]): string[] {
+  const checks = new Set(acceptanceChecks());
+  const known = decisions();
+  const used = new Set(Object.values(l.rows).flatMap((r) => r.issues.map(String)));
+  return [
+    ...ids.filter((id) => !l.rows[id]).map((id) => `${id}: not in ${ROW_LINKS}`),
+    ...Object.entries(l.rows).flatMap(([id, r]) => [
+      ...(ids.includes(id) ? [] : [`${id}: no such requirement`]),
+      ...r.checks.filter((c) => !checks.has(c)).map((c) => `${id}: no check ${c}`),
+      ...r.decisions.filter((d) => !known.has(d)).map((d) => `${id}: no decision ${d}`),
+      ...r.issues.filter((n) => !l.issues[n]).map((n) => `${id}: no title for issue #${n}`),
+      ...[r.checks, r.decisions, r.issues]
+        .filter((x) => new Set<string | number>(x).size !== x.length)
+        .map(() => `${id}: a link is named twice`),
+    ]),
+    ...Object.keys(l.issues)
+      .filter((n) => !used.has(n))
+      .map((n) => `issue #${n}: no row uses it`),
+  ];
+}
+
 export function trace() {
   const waits = new Map(rows("docs/review/le-outstanding.md").map((r) => [r[0], r]));
   const car1 = JSON.parse(read("docs/reconciliation/car1/register.json")) as {
     id: string;
     le_reconciliation?: unknown;
   }[];
-  const criteria = readdirSync(SPECS)
-    .filter((f) => /^LE\d/.test(f))
-    .map((f) => ({ le: f.slice(0, 3), n: new Set(read(`${SPECS}/${f}`).match(/LE\d-AC\d\d/g)) }));
   const register = rows("docs/review/le-register.md");
   const l = links();
+  const rl = rowLinks();
   const wrong = linkProblems(
     l,
     register.map((r) => r[0]),
     car1,
+  ).concat(
+    rowLinkProblems(
+      rl,
+      register.map((r) => r[0]),
+    ),
   );
   if (wrong.length) throw new Error(wrong.join("\n"));
   return register.map(([id, name, state, evidence, missing]) => {
     const letter = state[0];
     const wait = waits.get(id);
-    const own = [...(criteria.find((c) => c.le === id.slice(0, 3))?.n ?? [])];
     return {
       id,
       name,
@@ -206,7 +264,7 @@ export function trace() {
       limits: [state.replace(/^[A-Z]\s*/, "").replace(/^,\s*/, ""), missing]
         .filter((x) => x && !/^[–-]$/.test(x))
         .join(". "),
-      checks: own.length,
+      ...rl.rows[id],
     };
   });
 }
@@ -218,6 +276,7 @@ ${[head, head.map(() => "---"), ...body].map((r) => `| ${r.join(" | ")} |`).join
 <!-- prettier-ignore-end -->`;
 
 const ticks = (l: string[]) => l.map((x) => `\`${x}\``).join(", ");
+const NONE = "none found";
 const base = (f: string) => `\`${path.basename(f)}\``;
 
 export async function page() {
@@ -252,6 +311,18 @@ export async function page() {
   const verified = withTests.filter((r) => r.verified.startsWith("Yes"));
   const covered = verified.filter((r) => inRun(r.tests) === "Yes, all");
   const count = (word: string) => withTests.filter((r) => onIntegration(r.tests) === word).length;
+  const checks = acceptanceChecks();
+  const linkedChecks = new Set(t.flatMap((r) => r.checks));
+  const unlinked = checks.filter((c) => !linkedChecks.has(c));
+  const old = decisions();
+  const { issues } = rowLinks();
+  /** One line of the count: rows with a link, rows without, and the number of links. */
+  const tally = (what: string, of: (r: (typeof t)[number]) => unknown[]) => [
+    what,
+    String(t.filter((r) => of(r).length).length),
+    String(t.filter((r) => !of(r).length).length),
+    String(t.flatMap(of).length),
+  ];
   const body = `# LE1–LE9: one row for each approved requirement
 
 Made by \`scripts/review/le-trace.ts\` from the records; do not edit by hand. The evidence itself (test names) is in \`le-register.md\`. What waits, and why, is in \`le-outstanding.md\`.
@@ -296,7 +367,7 @@ ${table(
 
 ## 2. The evidence for each row: commit, date, settings and limits
 
-**The last finished full run:** GitHub's "Required full CI" on commit \`${GREEN.commit}\`, run ${GREEN.run}, ${GREEN.date}: success. This is one figure for the whole suite, typed from that run. PR #72 merged exactly the same files. No newer full run on \`le-complete\` is claimed here.
+**The last finished full run:** GitHub's "Required full CI" on commit \`${GREEN.commit}\`, run ${GREEN.run}, ${GREEN.date}: success. This is one figure for the whole suite, typed from that run. It ran on pull request #77, before its merge. No newer full run is claimed here.
 
 - **Content in that run:** the files of the same commit, content version \`b8f5eab8\` (\`deploy/database-approval.json\`). Some content files changed after it.
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
@@ -355,6 +426,48 @@ ${table(
 ${table(
   ["Id", "Nearest CAR1 items", "Relation", "Why"],
   rest.map((r) => [r.id, r.link.car1.join(", ") || "-", r.link.relation, r.link.note]),
+)}
+
+## 4. Acceptance checks, founder decisions and issues for each row
+
+Hand-made in \`${ROW_LINKS}\` by Claude, who also built the software; not yet checked by anyone else. A link means "about the same subject". It does **not** mean that the check has passed, that the decision approves the finished work, or that the issue is done.
+
+- **Acceptance checks** are the numbered checks in the LE documents (${checks.filter((c) => c.includes("-AC")).length}: ${checks.filter((c) => /^LE[2-8]-AC/.test(c)).length} in LE2 to LE8 and ${checks.filter((c) => c.startsWith("LE9-AC")).length} in LE9). They are proposed checks. LE1 has no numbers, so LE1-1 to LE1-${checks.filter((c) => c.startsWith("LE1-")).length} are our own numbers for its points, in the order they stand.
+- **Decisions** are in \`${DECISIONS}\`. All requirements also rest on the founder's approval of LE1 to LE9 themselves, which has no FD number.
+- **Issues:** #67 follows all ${t.length} requirements together. It is named in a row only where it speaks about that requirement itself.
+- **"${NONE}"** means that we read the lists and found nothing that clearly fits. It is a gap to look at, not a mistake in the row.
+- **Still missing for LE9.36:** the research source of each row (private research, #52, was not read) and the device each check was done on.
+
+${table(
+  ["Kind of link", "Rows with one or more", `Rows with "${NONE}"`, "Links"],
+  [
+    tally("Acceptance checks", (r) => r.checks),
+    tally("Founder decisions", (r) => r.decisions),
+    tally("GitHub issues", (r) => r.issues),
+    tally("Any of the three", (r) => [...r.checks, ...r.decisions, ...r.issues]),
+  ],
+)}
+
+**Acceptance checks that no row points to:** ${unlinked.join(", ") || "none"}.
+
+${table(
+  ["Id", "Requirement", "Acceptance checks", "Founder decisions", "Issues"],
+  t.map((r) => [
+    r.id,
+    r.name,
+    r.checks.join(", ") || NONE,
+    r.decisions.map((d) => (old.get(d)!.superseded ? `${d} (replaced)` : d)).join(", ") || NONE,
+    r.issues.map((n) => `#${n}`).join(", ") || NONE,
+  ]),
+)}
+
+### The issues named above
+
+Titles and states as on GitHub on 26 December 2026. They are not updated by the script.
+
+${table(
+  ["Issue", "Title", "State then"],
+  Object.entries(issues).map(([n, i]) => [`#${n}`, i.title, i.state]),
 )}
 `;
   return format(body, { ...(await resolveConfig(path.resolve(TRACE))), parser: "markdown" });
