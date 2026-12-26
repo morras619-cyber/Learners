@@ -41,6 +41,7 @@ import {
   type AnswerKind,
 } from "./help";
 import { isMore } from "./kinds";
+import { openChecks } from "./open-check";
 import { readHomework, type Problem, type Sum } from "./read";
 
 export type HomeworkChild = {
@@ -63,28 +64,12 @@ const plain = (t: string) => t.replace(/[=?□\s\u00a0\u202f]/g, "");
  * Is something open today that the child must do without help? It counts also while the Brain
  * rests its topic: it can still take answers from an open screen, and its questions cannot all be
  * recognised one by one. So the message never says "finish it first" (that may not be possible),
- * but that help is back when it is done, or tomorrow.
+ * but that help is back when it is done, or tomorrow. Where it can be finished now, open-check.ts
+ * gives the button that opens it.
  */
 async function checkOpen(db: Db, childId: string, now: Date): Promise<boolean> {
-  const open = {
-    learnerProfileId: childId,
-    completedAt: null,
-    startedAt: { gte: startOfSaDay(now) },
-  };
-  const [session, test] = await Promise.all([
-    db.practiceSession.findFirst({
-      where: {
-        ...open,
-        OR: [
-          { kind: { in: ["checkup", "independent", "retest", "journey"] } },
-          { kind: "practice", activity: { in: ["memory", "mastery", "game_check"] } },
-        ],
-      },
-      select: { id: true },
-    }),
-    db.practiceTest.findFirst({ where: open, select: { id: true } }),
-  ]);
-  return session !== null || test !== null;
+  const { sessions, tests } = await openChecks(db, childId, now);
+  return sessions.length + tests.length > 0;
 }
 
 const signsOnly = (t: string) =>
