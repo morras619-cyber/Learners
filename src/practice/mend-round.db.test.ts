@@ -83,3 +83,26 @@ it("does not touch an answered question, or another child's round", async () => 
   expect(after.items[0].variants![0].choices).toEqual(old.choices);
   expect(after.items[1].variants![0].choices).toEqual(["0,004", "0,04", "0,4", "40"]);
 });
+
+it("a square beside 'rectangle': as many choices, in the same places, one of them true", async () => {
+  const { child, id } = await oldRound("Lerato");
+  const plan = await planOf(id);
+  const square = {
+    type: "multiple_choice",
+    prompt: "What is the name of this shape?",
+    choices: ["triangle", "rectangle", "circle", "square"],
+    answer: "square",
+    visual: { kind: "shape", shape: "square" },
+  };
+  plan.items[0].templateKey = "name-shape";
+  plan.items[0].variants = plan.items[0].variants!.map((v) => ({ ...v, ...square }));
+  await db.practiceSession.update({
+    where: { id },
+    data: { plan: plan as unknown as Prisma.InputJsonValue },
+  });
+  expect(await mendRound(db, child.id, id)).toBe(true);
+  const { choices } = (await planOf(id)).items[0].variants![0];
+  expect(choices).toEqual(["triangle", "pentagon", "circle", "square"]);
+  const r = await submitAnswer(db, child.id, { sessionId: id, index: 0, answer: "3" });
+  expect(r).toMatchObject({ ok: true, correct: true });
+});

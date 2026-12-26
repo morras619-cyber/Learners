@@ -48,6 +48,10 @@ export function LoginForm() {
     });
     setBusy(false);
     if (error) {
+      if (error.code === "TOO_MANY_TRIES")
+        return setError(
+          "Too many wrong passwords for this email. Wait 15 minutes, or choose a new password with “Forgot password?”.",
+        );
       if (error.status === 429)
         return setError("Too many tries. Please wait a minute and try again.");
       // A problem on our side (e.g. the database is down) is not the visitor's fault.

@@ -4,31 +4,49 @@ import { seedSourceFiles } from "../../scripts/db/content-fingerprint";
 import "./fair-draw";
 import { questionAtLevel } from "./levels";
 import { seededRng } from "./numbers";
-import { digitStandsOnce } from "./one-true";
-import { BEST_NAME_MEANT } from "./true-choices";
-import { SETTINGS, unfairDraws } from "./true-draws";
+import { digitStandsOnce, NAME_KINDS } from "./one-true";
+import { choiceDraws, SETTINGS, unfairDraws } from "./true-draws";
 
 /** Other numbers on every run; put the number in LIKE_SEED to see a fault again. */
 const seed = Number(process.env.LIKE_SEED ?? Math.floor(Math.random() * 1e9));
 
 it(`offers exactly one true choice (LIKE_SEED=${seed})`, () => {
+  // Names have many settings and few faults: more of them.
   const { out, judged } = unfairDraws(25, seed);
-  const faults = out
-    .filter((x) => !BEST_NAME_MEANT.includes(x.key))
-    .map((x) => `${x.key}: ${x.q.prompt} true: ${x.found.join(" | ")}`);
+  out.push(...unfairDraws(80, seed, [...NAME_KINDS]).out);
+  const faults = out.map((x) => `${x.key}: ${x.q.prompt} true: ${x.found.join(" | ")}`);
   expect(faults).toEqual([]);
   // The kinds with an answer that can be worked out from the question are all looked at.
   expect(judged.size).toBeGreaterThanOrEqual(28);
 }, 60_000);
 
-it("a wider name is never offered beside the name of a shape", () => {
-  const { out } = unfairDraws(25, seed, ["name-shape"]);
-  for (const { q, m, found } of out) {
-    const names = m.mq.shapeName;
-    expect(found).not.toContain(names.irregularQuadrilateral);
-    expect(found).not.toContain(names.parallelogram === q.answer ? "" : names.parallelogram);
+it("a false name takes the place of a second true one", () => {
+  const seen = new Set<string>();
+  for (const { key, q, m } of choiceDraws(60, seed, [
+    "name-shape",
+    "name-solid",
+    "triangle-type",
+  ])) {
+    if (q.type !== "multiple_choice") continue;
+    const { shapeName: s, solidName: d } = m.mq;
+    const never: Record<string, string[]> = {
+      [s.square]: [s.rectangle, s.rhombus, s.kite, s.parallelogram, s.irregularQuadrilateral],
+      [s.rhombus]: [s.kite, s.parallelogram, s.irregularQuadrilateral],
+      [d.cube]: [d.rectangularPrism],
+      [s.equilateralTriangle]: [s.isoscelesTriangle],
+    };
+    for (const name of never[q.answer] ?? [])
+      expect(q.choices, `${key} ${q.answer}`).not.toContain(name);
+    if (q.answer === s.equilateralTriangle) expect(q.choices).toContain(s.rightTriangle);
+    // The contrast children must learn stays, where the second name is false.
+    if (q.answer === s.rectangle && q.choices.includes(s.square))
+      seen.add("square for a rectangle");
+    if (q.answer === d.rectangularPrism && q.choices.includes(d.cube)) seen.add("cube for a prism");
+    if (q.answer === s.isoscelesTriangle && q.choices.includes(s.equilateralTriangle))
+      seen.add("equilateral for isosceles");
   }
-});
+  expect(seen.size).toBe(3);
+}, 60_000);
 
 it("the same start gives the same question, and a stuck source of numbers still ends", () => {
   const { params } = SETTINGS.find((s) => s.templateKey === "decimal-place-value")!;

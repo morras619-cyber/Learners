@@ -113,6 +113,24 @@ export function inShortBubbles<T extends { say: string }>(
   });
 }
 
+/**
+ * Numbers where the usual mistake gives the right answer too: 2² is also 2 × 2 of "2 times 2", and
+ * in 4⁴ nobody sees which 4 is the small one. x² or 2x with x = 2; a side of 2 made 2 times as long.
+ */
+function wrongWayWorks(key: string, q: GeneratedQuestion, answer: string): boolean {
+  const nums = numbersIn(q.prompt);
+  if (key === "exponents") {
+    const [, base, small] = /(\d+)([²³⁴⁵⁶])/.exec(`${q.prompt} ${answer}`) ?? [];
+    return !!small && Number(base) === "²³⁴⁵⁶".indexOf(small) + 2;
+  }
+  if (key === "substitute") return nums[0] === 2 && /x²|(?<!\d)2x/.test(q.prompt);
+  if (key === "enlargement") {
+    const [side, times] = [nums.at(-1), nums[2]];
+    return times === 2 && (side === 2 || (side === 4 && answer === "2"));
+  }
+  return false;
+}
+
 /** Nothing to work out, so nothing to learn from: 1 week, × 1, a square with sides of 1. */
 function empty(key: string, q: GeneratedQuestion, answer: string, strict: boolean): boolean {
   const nums = numbersIn(q.prompt);
@@ -130,6 +148,7 @@ function empty(key: string, q: GeneratedQuestion, answer: string, strict: boolea
     return true;
   // The first one circled: nothing is counted.
   if (key === "ordinal" && /^1(\D|$)/.test(answer)) return true;
+  if (wrongWayWorks(key, q, answer)) return true;
   if (!strict) return false;
   // More parts than can be drawn.
   if (key === "simplify-fraction") return Number(/\/(\d+)/.exec(q.prompt)?.[1]) > 24;
@@ -268,6 +287,9 @@ export function freshExample(
   const make = (shown: Shown, q: GeneratedQuestion) => {
     const why = whyFor({ ...q, templateKey: key, answer: shown.answer! }, language, s.grade);
     let steps = why?.steps ? stepsOf(why.steps, s) : wordsAndPictures(why, q, s);
+    // Asked and answered already by the two questions before it (ways.ts).
+    const again: string[] = [s.m.mq.compareRightAngle, s.m.mq.compareRightAngleWords];
+    if (key === "angle-type") steps = steps.filter((x) => !again.includes(x.say));
     // 4 431 + 5 214 drawn piece by piece is ten steps: then the short words, with their sums.
     if (steps.length > MOST) {
       const words = { ...q, templateKey: key, answer: shown.answer!, visual: undefined };
