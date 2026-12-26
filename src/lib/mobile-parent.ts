@@ -22,6 +22,7 @@ import {
   parentProgress,
   tally,
   type Tally,
+  type YouCan,
   type Improved,
   type ParentProgress,
   type Taught,
@@ -41,7 +42,7 @@ import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { checkedTestReport, checkedTestsForParent } from "@/exams/checked-answers";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
-import { helpLessons } from "@/i18n/help-lessons";
+import { helpLessons, lessonLines } from "@/i18n/help-lessons";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { waitingWords } from "@/i18n/waiting-answers";
@@ -83,6 +84,11 @@ const timeOf = (d: Date) =>
 
 const named = <T extends object>(x: T): T =>
   "title" in x && typeof x.title === "string" ? { ...x, title: displayTitle(x.title) } : x;
+/** The phone's words for this idea never say "nothing to do", so it needs no mark. */
+const youOf = (y: YouCan) => {
+  if (y.kind !== "try_together") return named(y);
+  return named({ kind: y.kind, title: y.title });
+};
 const childOf = (p: ParentProgress) => ({
   id: p.child.id,
   nickname: p.child.nickname,
@@ -201,9 +207,13 @@ const weekStory = (p: ParentProgress, today: string) => {
   );
 };
 /** `growth`: also how much is still remembered, where the steps themselves are not drawn. */
-const answerOf = (p: ParentProgress, growth = false) => {
-  const { main, activity, checkup, remembered } = plainAnswer(p);
-  return { main, more: [activity, checkup, growth ? remembered : null].filter((x) => x !== null) };
+const answerOf = (p: ParentProgress, growth = false, short = false) => {
+  const { main, activity, checkup, facts, remembered } = plainAnswer(p, short);
+  return {
+    main,
+    facts: facts.map((f) => f.text),
+    more: [activity, checkup, growth ? remembered : null].filter((x) => x !== null),
+  };
 };
 
 // ─── The screens ───
@@ -246,7 +256,7 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
             group,
             count: items.filter((x) => x.group === group).length,
           })),
-          answer: answerOf(p, true),
+          answer: answerOf(p, true, children.length > 1),
           story: weekStory(p, calendar.today),
           // One short line for each child: how the teaching stands is told on the child's page.
           youCan:
@@ -256,7 +266,7 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
                   title: p.youCan.title,
                   ...(p.youCan.teacher && { teacher: true as const }),
                 })
-              : named(p.youCan),
+              : youOf(p.youCan),
           /** Every other request, the same short way. */
           alsoAsked: p.alsoAsked.map((y) =>
             named(
@@ -342,7 +352,7 @@ export const parentChildProgress = (
               none: month ? t.noneMonth : t.noneWeek,
             }),
       next: named(p.next),
-      youCan: named(p.youCan),
+      youCan: youOf(p.youCan),
       alsoAsked: p.alsoAsked.map(named),
       coming: tests.cards.map(readyOf),
       helpLessons: helpLessons(language, all.child.nickname, all.helpLessons, "soFar"),
@@ -376,7 +386,7 @@ const periodOf = (d: ParentWeek) => {
       title: displayTitle(t.title),
       official: t.official && inThePlan(d.p.language, t.official),
     })),
-    helpLessons: helpLessons(d.p.language, d.p.child.nickname, d.helpLessons, now ? d.kind : null),
+    helpLessons: lessonLines(d),
     answers: countedFor(d.counted, d.p.language),
     /** Null when no question was answered. */
     story:
@@ -398,7 +408,7 @@ const periodOf = (d: ParentWeek) => {
     }),
     // About now, so an earlier week or month leaves them out.
     next: now ? named(d.p.next) : null,
-    youCan: now ? named(d.p.youCan) : null,
+    youCan: now ? youOf(d.p.youCan) : null,
     alsoAsked: now ? d.p.alsoAsked.map(named) : [],
   };
 };

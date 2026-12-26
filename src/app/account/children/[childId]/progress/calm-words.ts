@@ -4,7 +4,7 @@
  * same wording rules as there, for the founder and a first-language Afrikaans reviewer.
  */
 import type { Activity } from "@/dashboard/parent-activity";
-import type { Next, YouCan } from "@/dashboard/parent-progress";
+import type { NamedFacts, Next, YouCan } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import type { ChosenBy, Purpose } from "@/learning/planner/types";
@@ -69,6 +69,31 @@ const EN = {
   /** What was done, never how well. */
   activity: (a: Activity) =>
     `${a.today ? "Today" : "So far"}: ${a.questions} ${a.questions === 1 ? "question" : "questions"} in ${list(a.subjects, "and")}.`,
+  /** Between other children, in place of the longer sentence. */
+  notKnown: (n: string) => `We don't know yet what ${n} can do alone.`,
+  /** Facts while nothing is known yet (parent-facts.ts). Each count says what it counts. */
+  worked: (f: NamedFacts["worked"]) =>
+    `${{ today: "Today", week: "This week", soFar: "So far" }[f.span]}: ${list(
+      [
+        ...f.topics.map(
+          (t, i) =>
+            `${t.questions}${i > 0 ? "" : t.questions === 1 ? " question" : " questions"} on ${t.title}${t.checkup ? " (check-up)" : ""}`,
+        ),
+        ...(f.more > 0 ? [`${f.more} more ${f.more === 1 ? "topic" : "topics"}`] : []),
+      ],
+      "and",
+    )}.`,
+  stuck: (xs: NamedFacts["stuck"]) =>
+    `So far, got stuck most in: ${xs
+      .map(
+        (x, i) =>
+          `${x.title} (${x.notRight} of ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "question" : "questions"} not right at first`}${x.helped > 0 ? `; ${x.helped} then right with help` : ""})`,
+      )
+      .join(", ")}.`,
+  opened: (xs: NamedFacts["lessons"]) =>
+    `Lessons opened so far: ${xs
+      .map((x) => `${x.title} (${x.times === 1 ? "once" : `${x.times} times`})`)
+      .join(", ")}.`,
   checkUpsDone: (n: string, times: number, questions: number, day: string) =>
     times === 1
       ? `${n} did a check-up on ${day}: ${questions} questions.`
@@ -150,6 +175,27 @@ const AF: CalmWords = {
   stillKnows: (day) => `onthou dit, ${day}`,
   activity: (a) =>
     `${a.today ? "Vandag" : "Tot dusver"}: ${a.questions} ${a.questions === 1 ? "vraag" : "vrae"} in ${list(a.subjects, "en")}.`,
+  notKnown: (n) => `Ons weet nog nie wat ${n} alleen kan doen nie.`,
+  worked: (f) =>
+    `${{ today: "Vandag", week: "Hierdie week", soFar: "Tot dusver" }[f.span]}: ${list(
+      [
+        ...f.topics.map(
+          (t, i) =>
+            `${t.questions}${i > 0 ? "" : t.questions === 1 ? " vraag" : " vrae"} oor ${t.title}${t.checkup ? " (toets-jouself)" : ""}`,
+        ),
+        ...(f.more > 0 ? [`nog ${f.more} ${f.more === 1 ? "onderwerp" : "onderwerpe"}`] : []),
+      ],
+      "en",
+    )}.`,
+  stuck: (xs) =>
+    `Tot dusver die meeste vasgehaak by: ${xs
+      .map(
+        (x, i) =>
+          `${x.title} (${x.notRight} van ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "vraag" : "vrae"} nie dadelik reg nie`}${x.helped > 0 ? `; ${x.helped} daarna reg met hulp` : ""})`,
+      )
+      .join(", ")}.`,
+  opened: (xs) =>
+    `Lesse tot dusver oopgemaak: ${xs.map((x) => `${x.title} (${x.times} keer)`).join(", ")}.`,
   checkUpsDone: (n, times, questions, day) =>
     times === 1
       ? `${n} het op ${day} 'n toets-jouself gedoen: ${questions} vrae.`

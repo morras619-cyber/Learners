@@ -328,6 +328,7 @@ function sampleParent() {
         alone > 0
           ? w([`${c.nickname} can do ${alone} things alone.`, `${c.nickname} kan ${alone} dinge alleen doen.`])
           : null,
+      facts: [],
       more: [],
     };
   };

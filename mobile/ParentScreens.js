@@ -135,9 +135,11 @@ export function Home({ d }) {
           : h.notYet;
         const asks = v.asksParent(c.learning?.youCan);
         const lines = v.childLines(c, w);
-        const answer = v.answerLines(c.learning?.answer).slice(0, full ? undefined : 1);
+        const answer = (full ? v.answerLines : v.shortAnswer)(c.learning?.answer);
         const story = c.learning?.story;
-        const bar = v.childBar(c, w);
+        // Nothing known yet about anything: the sentence says it, and the facts take the bar's place.
+        const known = (c.learning?.groups ?? []).some((g) => g.group !== "unknown" && g.count > 0);
+        const bar = !full && !known && c.learning?.answer?.facts?.length ? null : v.childBar(c, w);
         // The bars already tell when the work was done.
         const about = full || !story
           ? `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`

@@ -119,7 +119,7 @@ export function PlainAnswer({
     ({ k }) => k > 0,
   );
   const alone = items.filter((x) => x.group === "alone").length;
-  const { early, main, activity, checkup, remembered } = plainAnswer(p);
+  const { early, main, activity, checkup, facts, remembered } = plainAnswer(p, short);
   return (
     <div data-testid="answer">
       {main && <p className="text-xl leading-snug font-semibold">{main}</p>}
@@ -128,6 +128,11 @@ export function PlainAnswer({
           {activity}
         </p>
       )}
+      {facts.map((f) => (
+        <p key={f.id} className="pt-1 text-base" data-testid={`fact-${f.id}`}>
+          {f.text}
+        </p>
+      ))}
       {checkup && !short && (
         <p className="text-base" data-testid="checkup-done">
           {checkup}
@@ -505,7 +510,8 @@ function WhyFirst({ p, said = [] }: { p: ParentProgress; said?: readonly string[
  * (OQ327), so there only the line about a chat stands.
  */
 function YouSay({ p, idea = false }: { p: ParentProgress; idea?: boolean }) {
-  if (p.youCan.kind === "chat") return <p className="text-base">{youWords(p.youCan, p)}</p>;
+  if (p.youCan.kind === "chat" || (p.youCan.kind === "try_together" && p.youCan.facts))
+    return <p className="text-base">{youWords(p.youCan, p)}</p>;
   return (
     <>
       <p className="text-base">

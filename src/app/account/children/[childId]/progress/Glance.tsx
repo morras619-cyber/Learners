@@ -52,7 +52,8 @@ export function Glance({
             </p>
           )}
         </div>
-        {items.length > 0 && (
+        {/* Between other children: when nothing is known yet the sentence above says it. */}
+        {items.length > 0 && (full || items.some((x) => x.group !== "unknown")) && (
           <div className="min-w-0">
             <H className="pb-1.5 text-sm font-bold">{t.soFar}</H>
             <GroupPicture items={items} language={p.language} signs />

@@ -254,7 +254,10 @@ function childBar(c, w) {
 }
 
 /** The plain answer in lines; an older server sends none. */
-const answerLines = (a) => (a ? [a.main, ...a.more].filter(Boolean) : []);
+const answerLines = (a) => (a ? [a.main, ...(a.facts ?? []), ...a.more].filter(Boolean) : []);
+/** On a card between other children: the answer, and two facts while nothing is known yet. */
+const shortAnswer = (a) =>
+  a ? [...answerLines({ ...a, facts: [], more: a.main ? [] : a.more }).slice(0, 1), ...(a.facts ?? []).slice(0, 2)] : [];
 /** On a child's card: one thing that went well and one that needed help. */
 const namedLines = (story) =>
   (story?.named ?? []).map((n) => ({
@@ -489,6 +492,7 @@ module.exports = {
   youLink,
   childLines,
   answerLines,
+  shortAnswer,
   namedLines,
   judgedTitles,
   storyText,

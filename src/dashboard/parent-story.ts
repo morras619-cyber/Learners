@@ -207,11 +207,21 @@ export function currentStory(
 }
 
 /** Beside a request to the parent: what is asked there is not named here as well. */
-export function besideRequest(h: Highlights, p: Pick<ParentProgress, "youCan" | "alsoAsked">) {
+export function besideRequest(
+  h: Highlights,
+  p: Pick<ParentProgress, "youCan" | "alsoAsked"> & Partial<Pick<ParentProgress, "facts">>,
+) {
   const asked = [p.youCan, ...p.alsoAsked].flatMap((x) => (x.kind === "asked" ? [x.title] : []));
+  // The facts (parent-facts.ts) already say where it got stuck. What was right stays named.
+  const counted = (p.facts?.stuck ?? []).map((x) => x.title);
   return {
-    ...h,
-    help: { ...h.help, items: h.help.items.filter((x) => !asked.includes(x.title)) },
+    well: h.well,
+    help: {
+      ...h.help,
+      items: h.help.items.filter(
+        (x) => !asked.includes(x.title) && (h.help.judged || !counted.includes(x.title)),
+      ),
+    },
   };
 }
 

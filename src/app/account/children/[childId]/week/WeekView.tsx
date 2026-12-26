@@ -11,7 +11,7 @@ import type { ParentWeek } from "@/dashboard/parent-week";
 import { besideRequest, highlights, saidToNeed, totalOf } from "@/dashboard/parent-story";
 import { storyWords } from "@/i18n/parent/story";
 import { avatarFor } from "@/lib/avatars";
-import { helpLessons } from "@/i18n/help-lessons";
+import { lessonLines } from "@/i18n/help-lessons";
 import { Fold } from "../progress/Fold";
 import {
   Answers,
@@ -50,7 +50,7 @@ export function WeekView(d: ParentWeek) {
   const practised =
     d.sessions > 0 || d.answers.length > 0 || d.games > 0 || d.tests > 0 || d.taught > 0;
   const journeys = now ? p.journeys.filter((j) => j.open) : [];
-  const helped = helpLessons(p.language, p.child.nickname, d.helpLessons, now ? d.kind : null);
+  const helped = lessonLines(d);
   // Teaching that the list below leaves out: a journey is told as one story on the other page.
   const unlisted = d.taught > d.lessons.length;
   const story = storyWords(p.language);

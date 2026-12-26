@@ -151,10 +151,10 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
     // Told once, with the check-up they were in; not also as "6 questions in Mathematics".
     expect(answer).toMatch(
       language === "af"
-        ? /Toets-jouself op .*: 6 vrae oor Gewone breuke\./
-        : /Check-up on .*: 6 questions on Common fractions\./,
+        ? /: 6 vrae oor Gewone breuke \(toets-jouself\)\./
+        : /: 6 questions on Common fractions \(check-up\)\./,
     );
-    expect(answer.match(/6 (questions|vrae)/g)).toHaveLength(1);
+    expect(answer.match(/6 (questions (on|in)|vrae (oor|in))/g)).toHaveLength(1);
     // Nor is there anything to try for a skill of which the page says that we don't know yet.
     const try5 = await family();
     await checkupAnswers(db, try5.childId, "FR6-EQUIV", now, { answers: 5, right: 1, days: 2 });

@@ -531,6 +531,15 @@ test("the family home: short cards between children, the whole story for an only
     for (const n of named) assert.ok(!text.includes(n.heading), text);
 });
 
+test("facts while nothing is known yet: two on a card between children, all of them on the child's page", () => {
+  const a = { main: "We don't know yet.", facts: ["Today: 9.", "Stuck: 2.", "Lessons: 1."], more: ["More."] };
+  assert.deepEqual(v.shortAnswer(a), ["We don't know yet.", "Today: 9.", "Stuck: 2."]);
+  assert.deepEqual(v.answerLines(a), [a.main, ...a.facts, "More."]);
+  // Without an answer and without facts, the line about what was done; an older server sends no facts.
+  assert.deepEqual(v.shortAnswer({ main: null, more: ["So far: 9 questions."] }), ["So far: 9 questions."]);
+  assert.deepEqual(v.shortAnswer(null), []);
+});
+
 test("the week's bars: alone and with help apart, in words too; an older server sends none", async () => {
   const d = await sampleParent().load("home", {}, 0);
   const { story } = d.children.find((c) => c.nickname === "Neo").learning;

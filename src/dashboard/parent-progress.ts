@@ -48,6 +48,7 @@ import {
   type Activity,
   type CheckupsDone,
 } from "./parent-activity";
+import { factsFor, type Facts } from "./parent-facts";
 import { workOf, type DayWork } from "./day-work";
 import { tellApart } from "./tell-apart";
 
@@ -168,7 +169,8 @@ export type YouCan =
   /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
   | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
-  | { kind: "try_together"; title: string }
+  /** `facts`: beside the counts of what was not right so far (parent-facts.ts). */
+  | { kind: "try_together"; title: string; facts?: true }
   | { kind: "chat" }
   | { kind: "nothing" };
 
@@ -374,6 +376,14 @@ export function lessonsTaught(s: Pick<FractionsSkillBrain, "code" | "input">) {
     .reverse();
 }
 
+type WithTitle<T> = T & { title: string };
+export type NamedFacts = {
+  worked: Omit<Facts["worked"], "topics"> & {
+    topics: WithTitle<Facts["worked"]["topics"][number]>[];
+  };
+  stuck: WithTitle<Facts["stuck"][number]>[];
+  lessons: WithTitle<Facts["lessons"][number]>[];
+};
 export type ParentProgress = {
   language: ParentLanguage;
   child: { id: string; nickname: string; grade: number; avatarKey: string };
@@ -396,6 +406,8 @@ export type ParentProgress = {
   checkups: CheckupsDone[];
   /** Every other real request, after the one in `youCan`: none may be hidden behind the first. */
   alsoAsked: YouCan[];
+  /** What was done, topic by topic, while each is "we don't know yet" or "needs more teaching"; else null. */
+  facts: NamedFacts | null;
 };
 
 export type ParentProgressOpts = {
@@ -454,6 +466,21 @@ export async function parentProgress(
 
   const sittings = [...inJourneys, ...inChecks];
 
+  // While all we can say is "we don't know yet" or "needs more teaching": also what was done, in
+  // counts (parent-facts.ts).
+  const littleKnown = progress.subjects.every((s) =>
+    s.items.every((x) => x.state === "unknown" || x.needsTeaching),
+  );
+  const facts = littleKnown
+    ? await factsFor(db, parentId, childId, {
+        ...drafts,
+        now,
+        tests: tested.tests.flatMap((t) =>
+          t.completedAt ? [{ id: t.id, at: t.completedAt }] : [],
+        ),
+      })
+    : null;
+
   // Names in the PARENT's language (the child's own language chooses only what counts).
   const nextTopic = planned.kind === "offer" ? planned.topicId : null;
   const shown = [
@@ -461,6 +488,9 @@ export async function parentProgress(
       ...progress.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
       ...(nextTopic ? [nextTopic] : []),
       ...checkups.map((c) => c.topicId),
+      ...(facts ? [facts.worked.topics, facts.stuck, facts.lessons].flat() : []).map(
+        (x) => x.topicId,
+      ),
     ]),
   ];
   const [topics, subjectNames, nextSkill] = await Promise.all([
@@ -660,6 +690,8 @@ export async function parentProgress(
         .sort((a, b) => b.record.taughtAt.getTime() - a.record.taughtAt.getTime())
     : [];
 
+  const named = <T extends { topicId: string }>(xs: T[]) =>
+    xs.map((x) => ({ ...x, title: topicName(x.topicId) })).filter((x) => x.title !== "");
   const notAlone = boxes.filter((b) => !aloneNow.has(b.code));
 
   return {
@@ -746,11 +778,26 @@ export async function parentProgress(
     ]),
     helpLessons,
     checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),
+    facts: facts && {
+      worked: { ...facts.worked, topics: named(facts.worked.topics) },
+      stuck: named(facts.stuck),
+      lessons: named(facts.lessons),
+    },
     // An old request is not repeated once the child can do that skill alone.
-    youCan: youCan(notAlone, toCheck, subjects),
+    youCan: withFacts(youCan(notAlone, toCheck, subjects), named(facts?.stuck ?? [])),
     alsoAsked: requests(notAlone, toCheck).slice(1),
   };
 }
+
+/** "You do not need to do anything" is not said beside questions that did not go right yet. */
+const withFacts = (you: YouCan, stuck: { title: string }[]): YouCan =>
+  stuck.length === 0
+    ? you
+    : you.kind === "nothing"
+      ? { kind: "try_together", title: stuck[0].title, facts: true }
+      : you.kind === "try_together"
+        ? { ...you, facts: true }
+        : you;
 
 type Planned =
   | {

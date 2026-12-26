@@ -71,6 +71,8 @@ export type ParentWeek = {
   taught: number;
   /** On how many practice questions "Show me how" was opened. */
   helpLessons: number;
+  /** Lessons opened that are not among `taught` (none of them had an answer). */
+  opened: number;
   answers: Answer[];
   /** The same questions as the bars, right and not. */
   counted: Counted;
@@ -137,6 +139,13 @@ async function parentPeriod(
     gte: saDayStart(from),
     lt: saDayStart(addDays(to, 1)),
   });
+  const started = await db.practiceSession.count({
+    where: {
+      learnerProfileId: childId,
+      kind: "lesson",
+      startedAt: { gte: saDayStart(from), lt: saDayStart(addDays(to, 1)) },
+    },
+  });
   const names = await namesForParent(
     db,
     done.topics.map((t) => t.id),
@@ -178,6 +187,7 @@ async function parentPeriod(
     tests: done.tests,
     taught: done.taught,
     helpLessons,
+    opened: done.taught > 0 ? 0 : started,
     topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
     work,

@@ -167,7 +167,7 @@ const KEYS: Record<string, string | string[]> = {
   "home.children[].lastActive": "day time",
   "home.children[].learning": "activity alsoAsked answer groups story youCan",
   ...storyAt("home.children[].learning"),
-  "home.children[].learning.answer": "main more",
+  "home.children[].learning.answer": "facts main more",
   "home.children[].learning.groups[]": "count group",
   "home.children[].learning.youCan": YOU_CAN,
   "home.children[].learning.alsoAsked[]": YOU_CAN,
@@ -194,7 +194,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.watchOut": "kind text",
   progress:
     "aloneBefore alsoAsked answer answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
-  "progress.answer": "main more",
+  "progress.answer": "facts main more",
   ...learntAt("progress"),
   "progress.family[]": KID,
   "progress.filter": "period subject",
