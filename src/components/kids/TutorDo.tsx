@@ -11,6 +11,8 @@
  * Grades 1 to 3: bigger things, fewer words, one question. Grade 7: no character, a thing is done
  * once and not piece by piece, and the hand that points waits.
  */
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { toLanguage } from "@/i18n/languages";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
@@ -515,6 +517,8 @@ export function TutorDo(props: Props) {
             )}
           </div>
         </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );

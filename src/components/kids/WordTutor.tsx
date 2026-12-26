@@ -6,6 +6,8 @@
  * says why it fits or not. Nothing is marked, counted or stored, and "Next" is never locked: a
  * child may look without trying.
  */
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { toLanguage } from "@/i18n/languages";
 import { useEffect, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
@@ -129,7 +131,7 @@ export function WordTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 px-4 pb-3">
+        <div className="flex flex-1 flex-col gap-2 px-4 pb-1">
           <div className="flex items-center gap-1">
             <Mascot className="h-14 w-14 shrink-0 self-end" />
             {/* The live region stays; only its words change, so each reply is read out. */}
@@ -247,6 +249,8 @@ export function WordTutor({
             )}
           </div>
         </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );
