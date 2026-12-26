@@ -67,6 +67,7 @@ import { howToUnits } from "./units";
 import { howToOperations } from "./operations";
 import { howToAngle } from "./angles";
 import { howToLines } from "./lines";
+import { howToRatio } from "./ratio";
 import { howToSummary } from "./summary";
 import { howToSurface, howToVolume } from "./boxes";
 
@@ -146,6 +147,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "data-summary": howToSummary,
   volume: howToVolume,
   "surface-area": howToSurface,
+  "ratio-rate": howToRatio,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

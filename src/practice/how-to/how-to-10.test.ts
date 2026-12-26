@@ -422,3 +422,127 @@ describe("surface-area", () => {
     expect(made).toBeGreaterThan(asked("surface-area", TIMES) * 0.98);
   });
 });
+
+// ---------- Ratio and rate ----------
+
+const rand = (t: string) => numbersOf(t)[0];
+/** "R24 ÷ 3 = R8", "R20 + R12 = R32", "5 + 4 = 9": every sum that is said is right. */
+const moneyHolds = (t: string) => {
+  let sums = 0;
+  for (const [, x, op, y, z] of plain(t).matchAll(
+    /R?(\d[\d ]*) ([+−×÷]) R?(\d[\d ]*) = R?(\d[\d ]*)/g,
+  )) {
+    const [a, b, c] = [x, y, z].map(value);
+    const is = op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : a / b;
+    expect(is, t).toBe(c);
+    sums++;
+  }
+  return sums;
+};
+
+describe("ratio-rate", () => {
+  const TIMES = 25;
+
+  it("the price of pens: one pen, the pens we want, and the way there on the line", () => {
+    const met = { more: 0, less: 0 };
+    for (const { own, lesson } of lessons("ratio-rate", TIMES)) {
+      if (!/pen/.test(own.prompt)) continue;
+      const [k, cost, want] = numbersOf(lesson.prompt);
+      const [ownK, , ownWant] = numbersOf(own.prompt);
+      expect(want > k, own.prompt).toBe(ownWant > ownK);
+      const each = cost / k;
+      expect(Number.isInteger(each)).toBe(true);
+      expect(value(lesson.answer)).toBe(each * want);
+
+      const [one, all] = choices(lesson.steps);
+      expect(rand(good(one))).toBe(each);
+      expect(rand(good(all))).toBe(each * want);
+      for (const o of one.options.filter((x) => x.tip))
+        expect([cost - k, cost * k]).toContain(rand(o.text));
+      for (const o of all.options.filter((x) => x.tip)) {
+        expect(rand(o.text)).not.toBe(each * want);
+        // R1 for each pen more or less; or the price of all of them for every pen.
+        const isIt = /R1 /.test(plain(o.tip!)) ? cost + want - k : cost * want;
+        expect(rand(o.text)).toBe(isIt);
+      }
+      // As many pens on the table as are wanted, each with its price.
+      const table = seen(drawings(lesson.steps).at(-1)!);
+      const prices = table.filter((p) => p.is === "text" && /^R/.test(p.t));
+      expect(prices.map((p) => p.is === "text" && rand(p.t))).toEqual(Array(want).fill(each));
+
+      const [more, extra] = choices(lesson.another);
+      expect(good(more)).toMatch(want > k ? /More|Meer/ : /Less|Minder/);
+      met[want > k ? "more" : "less"]++;
+      expect(rand(good(extra))).toBe(Math.abs(want - k) * each);
+      for (const o of extra.options.filter((x) => x.tip))
+        expect(rand(o.text)).toBe(/only|net/.test(o.tip!) ? each : Math.abs(want - k));
+      const line = seen(drawings(lesson.another).at(-1)!);
+      const jumps = line.filter((p) => p.is === "path").length;
+      expect(jumps).toBe(Math.abs(want - k));
+      expect(moneyHolds(both(lesson).map(said).join("\n"))).toBeGreaterThanOrEqual(4);
+    }
+    expect(met.more).toBeGreaterThan(50);
+    expect(met.less).toBeGreaterThan(10);
+  });
+
+  it("sharing in a ratio: the boxes and the rounds both give what each one gets", () => {
+    let shared = 0;
+    for (const { own, lesson, lang } of lessons("ratio-rate", TIMES)) {
+      if (/pen/.test(own.prompt)) continue;
+      shared++;
+      const [total, p, q] = numbersOf(lesson.prompt);
+      const { names } = messagesFor(lang).mq;
+      const [a, b] = names
+        .filter((n) => lesson.prompt.includes(n))
+        .sort((x, y) => lesson.prompt.indexOf(x) - lesson.prompt.indexOf(y));
+      expect([a, b].some((n) => own.prompt.includes(n))).toBe(false);
+      const unit = total / (p + q);
+      expect(Number.isInteger(unit)).toBe(true);
+      expect(value(lesson.answer)).toBe(p * unit);
+      expect(p * unit + q * unit).toBe(total);
+
+      const boxes = seen(drawings(lesson.steps)[0]).filter((x) => x.is === "poly");
+      expect(boxes.filter((x) => x.ink === "a")).toHaveLength(p);
+      expect(boxes.filter((x) => x.ink === "b")).toHaveLength(q);
+      const [parts, inEach] = choices(lesson.steps);
+      expect(value(good(parts))).toBe(p + q);
+      for (const o of parts.options.filter((x) => x.tip)) {
+        expect(value(o.text)).toBeLessThan(p + q);
+        const name = names.find((n) => o.tip!.includes(n));
+        if (name) expect(value(o.text)).toBe(name === a ? p : q);
+      }
+      expect(rand(good(inEach))).toBe(unit);
+      for (const o of inEach.options.filter((x) => x.tip))
+        expect(rand(o.text)).toBe(/half|helfte/.test(o.tip!) ? total / 2 : total - p - q);
+
+      const [who, rounds] = choices(lesson.another);
+      expect(good(who)).toBe(a);
+      expect(value(good(rounds))).toBe(unit);
+      for (const o of rounds.options.filter((x) => x.tip)) {
+        const left = /^(?:After|Ná) (\d+)/.exec(plain(o.tip!));
+        if (left) {
+          expect(value(o.text)).toBe(Number(left[1]));
+          expect(numbersOf(o.tip!)[1]).toBe(Number(left[1]) * (p + q));
+        }
+        expect(value(o.text)).not.toBe(unit);
+      }
+      // Every row of the table: what the two have is what is gone.
+      const cells = seen(drawings(lesson.another).at(-1)!).flatMap((x) =>
+        x.is === "text" && /^R/.test(x.t) ? [rand(x.t)] : [],
+      );
+      expect(cells).toHaveLength(12);
+      for (let i = 0; i < 12; i += 3) {
+        expect(cells[i] + cells[i + 1]).toBe(cells[i + 2]);
+        expect(cells[i] * q).toBe(cells[i + 1] * p);
+      }
+      expect(cells.at(-1)).toBe(total);
+      expect(moneyHolds(both(lesson).map(said).join("\n"))).toBeGreaterThanOrEqual(5);
+    }
+    expect(shared).toBeGreaterThan(100);
+  });
+
+  it("nearly every question has a lesson", () => {
+    const made = [...lessons("ratio-rate", TIMES)].length;
+    expect(made).toBeGreaterThan(asked("ratio-rate", TIMES) * 0.97);
+  });
+});

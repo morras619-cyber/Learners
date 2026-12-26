@@ -225,5 +225,80 @@ export const howTo10En = {
     lids: (one: S, sum: S) => `The top and the bottom are ${one} cm² each: ${sum}.`,
     yoursStrip: "Now you. How long is the strip around your box? What is then still bare?",
   },
+
+  ratio: {
+    altPens: "Pens in a row, with what they cost.",
+    together: (k: S, cost: S) =>
+      `${k} pens cost ${cost} together. We do not know yet what one costs.`,
+    askOne: "What does 1 pen cost?",
+    pensOff: (k: S, cost: S) =>
+      `That takes ${k} pens away from ${cost}. Share ${cost} among the ${k} pens.`,
+    tooDear: (k: S) => `Can 1 pen cost more than all ${k} pens together?`,
+    one: (sum: S) => `Share the money among the pens: ${sum} for one pen.`,
+    tapPen: "Tap to lay down the pens that we want.",
+    lay: (want: S, each: S) => `Now there are ${want} pens. Each one costs ${each}.`,
+    askAll: (want: S) => `How much do the ${want} pens cost?`,
+    addedPens: (each: S) =>
+      `That counts R1 for each pen more or less. But every pen costs ${each}.`,
+    notOne: (cost: S, k: S) => `${cost} is the price of ${k} pens, not of 1 pen.`,
+    all: (sum: S) => `Every pen costs the same: ${sum}.`,
+    yoursOne: "Now you. What does one of your pens cost? How many pens do you want?",
+
+    altLine: "A line with the number of pens below it and the price above it.",
+    pens: "pens",
+    line: "Another way: a line with pens below and rand above. We start at the price we know.",
+    askMore: (want: S, cost: S) => `Do ${want} pens cost more or less than ${cost}?`,
+    more: "More",
+    less: "Less",
+    lookLine: (want: S, k: S) =>
+      `Look at the line. Is ${want} to the left or to the right of ${k}?`,
+    isMore: (want: S, k: S) => `More: ${want} pens is more than ${k} pens. So we jump forwards.`,
+    isLess: (want: S, k: S) => `Less: ${want} pens is fewer than ${k} pens. So we jump back.`,
+    moreThan: (cost: S) => `more than ${cost}`,
+    lessThan: (cost: S) => `less than ${cost}`,
+    askExtra: (by: S) => `How much do the ${by} extra pens cost?`,
+    askFewer: (by: S) => `We buy ${by} pens fewer. How much less do we pay?`,
+    countNotRand: (by: S) => `${by} is the number of pens, not of rand.`,
+    onlyOnePen: "That is the price of 1 pen only. Count the jumps on the line.",
+    extra: (each: S, sum: S) => `One pen costs ${each}: ${sum}.`,
+    tapJump: "Tap to jump, one pen at a time.",
+    landed: (sum: S) => `From the price that we know: ${sum}.`,
+    yoursLine: "Now you. Must it be more or less than the price you know? How much more or less?",
+
+    altBoxes: (a: S, p: S, b: S, q: S) => `Equal boxes: ${p} for ${a} and ${q} for ${b}.`,
+    means: (ratio: S, p: S, a: S, q: S, b: S) =>
+      `${ratio} means ${p} equal boxes for ${a} and ${q} for ${b}.`,
+    askParts: "How many equal boxes is that altogether?",
+    twoPeople: "Two people share, but they do not get the same. Count the boxes.",
+    onlyHis: (name: S) => `Those are only the boxes of ${name}. Count all of them.`,
+    parts: (sum: S) => `All the boxes together: ${sum}.`,
+    askEach: (total: S, parts: S) =>
+      `${total} goes into ${parts} equal boxes. How much goes into each?`,
+    takenOff: (total: S, parts: S) =>
+      `That takes ${parts} away. Share ${total} among the ${parts} boxes.`,
+    halves: "That is half each. But the boxes must be equal, not the two people.",
+    each: (sum: S) => `Share the money equally among the boxes: ${sum}.`,
+    tapBoxes: (a: S) => `Tap the boxes of ${a}.`,
+    gets: (a: S, p: S, sum: S) => `${a} has ${p} boxes: ${sum}.`,
+    check: (b: S, rest: S, total: S) =>
+      `${b} gets ${rest}. Together that is ${total} again, so it fits.`,
+    yoursBoxes: "Now you. How many equal boxes are there? How much goes into each?",
+
+    altRounds: "A table: what each one has after every round, and how much money is gone.",
+    gone: "gone",
+    deal: "Another way: deal the money out in rounds, until all of it is gone.",
+    askWho: (p: S, ratio: S) => `The ratio is ${ratio}. Who gets ${p} in every round?`,
+    order: (a: S) => `The names and the numbers stand in the same order. ${a} is named first.`,
+    round: (a: S, p: S, b: S, q: S) => `In every round ${a} gets ${p} and ${b} gets ${q}.`,
+    tapRound: "Tap to deal the next round.",
+    after: (n: S, gone: S) => `After ${n} rounds ${gone} is gone. We go on like this.`,
+    askRounds: (total: S) => `After how many rounds is all ${total} gone?`,
+    moneyLeft: (n: S, gone: S) =>
+      `After ${n} rounds only ${gone} is gone. There is still money left.`,
+    oneRoundOff: "That takes one round away from the money. How often does a round fit in?",
+    rounds: (each: S, sum: S) => `Each round takes ${each}: ${sum} rounds.`,
+    fromRounds: (a: S, sum: S) => `What ${a} got in all the rounds: ${sum}.`,
+    yoursRounds: "Now you. How much goes out in one round? How many rounds are there?",
+  },
 };
 export type HowTo10Messages = typeof howTo10En;
