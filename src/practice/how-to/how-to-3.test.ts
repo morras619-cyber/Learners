@@ -4,69 +4,29 @@
  * both languages; here: is the example the child's kind of question, with the same difficulty, and
  * is its answer right? Every answer is worked out again, without the lesson's own code.
  */
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
-import { howToMessagesFor } from "@/i18n/how-to";
 import { howTo3Af } from "@/i18n/how-to-3-af";
 import { howTo3En } from "@/i18n/how-to-3-en";
-import { questionAtLevel } from "../levels";
-import { seededRng } from "../numbers";
-import type { GeneratedQuestion } from "../template-kit";
-import type { Step } from "../tutor";
+import { howTo4Af } from "@/i18n/how-to-4-af";
+import { howTo4En } from "@/i18n/how-to-4-en";
 import { actsFor, pictureOf, type DoStep } from "./act";
 import type { Drawn } from "./draw";
 import { cornersOf, SOLID, type Flat } from "./figures";
 import { foldsOf } from "./flat-shapes";
-import { howToLesson } from "./index";
-import { numbersIn, type HowTo } from "./kit";
+import { numbersIn } from "./kit";
+import {
+  type Lang,
+  both,
+  counts,
+  drawings,
+  lessons,
+  plain,
+  said,
+  seen,
+  value,
+} from "./test-lessons";
 
-type Row = { grade: number; templateKey: string; params: unknown };
-const ROWS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((grade) =>
-  (
-    JSON.parse(
-      readFileSync(`data/curriculum/grade${grade}_maths_question_templates.json`, "utf8"),
-    ) as { questions: Row[] }
-  ).questions.map((q) => ({ grade, templateKey: q.templateKey, params: q.params })),
-);
-const plain = (t: string) => t.replace(/\u00a0/g, " ");
-type Lang = "en" | "af";
-const LANGS: Lang[] = ["en", "af"];
-type Made = { own: GeneratedQuestion; row: Row; lang: Lang; lesson: HowTo };
-
-function* lessons(kind: string, times: number, langs: Lang[] = LANGS): Generator<Made> {
-  let seed = 1;
-  for (const lang of langs)
-    for (const row of ROWS.filter((r) => r.templateKey === kind))
-      for (const level of [1, 2, 3] as const)
-        for (let i = 0; i < times; i++) {
-          const m = messagesFor(lang);
-          const own = questionAtLevel(kind, row.params, level, seededRng(++seed), m);
-          const lesson = howToLesson(kind, {
-            own: {
-              prompt: own.prompt,
-              choices: own.type === "multiple_choice" ? own.choices : undefined,
-              answer: String(own.answer),
-              says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
-            },
-            params: row.params,
-            grade: row.grade,
-            rng: seededRng(seed),
-            m,
-            h: howToMessagesFor(lang),
-          });
-          if (lesson) yield { own, row, lang, lesson };
-        }
-}
-const both = (x: HowTo) => [x.steps, x.another];
-const said = (steps: Step[]) => steps.map((s) => plain(s.say)).join("\n");
-const drawings = (steps: Step[]): Drawn[] =>
-  steps.map(pictureOf).filter((p): p is Drawn => p.kind === "drawn");
-/** The parts that can be seen now. */
-const seen = (d: Drawn) =>
-  d.parts.filter((p) => d.lit >= (p.from ?? 0) && d.lit <= (p.to ?? Infinity));
-const counts = (d: Drawn) => seen(d).flatMap((p) => (p.is === "count" ? [Number(p.t)] : []));
-const value = (t: string) => Number(plain(t).replace(/ /g, ""));
 /** The set, so that a new kind cannot be forgotten in the checks for all of them. */
 const KINDS = [
   "count-objects",
@@ -79,6 +39,7 @@ const KINDS = [
   "name-fraction",
   "share-equally",
   "circle-part",
+  "decimal-calc",
 ];
 
 describe("the words of the third set", () => {
@@ -90,6 +51,7 @@ describe("the words of the third set", () => {
         : typeof x;
   it("English and Afrikaans have the same shape", () => {
     expect(shape(howTo3Af)).toEqual(shape(howTo3En));
+    expect(shape(howTo4Af)).toEqual(shape(howTo4En));
   });
 });
 

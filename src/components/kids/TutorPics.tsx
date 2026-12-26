@@ -1004,6 +1004,7 @@ export function AnswerKeys({
 }) {
   // Words need more room than numbers.
   const long = options.some((o) => o.length > 8);
+  const wide = !long && options.length > 2 && options.some((o) => o.length > 4);
   return (
     <div role="group" aria-label={label} className="flex gap-3" data-testid="act-options">
       {options.map((text, i) => {
@@ -1015,11 +1016,15 @@ export function AnswerKeys({
             data-act="key"
             disabled={gone || right !== null}
             onClick={() => onPick(i)}
-            className={`flex min-h-16 flex-1 items-center justify-center gap-1 rounded-[20px] bg-white px-2 ${long ? "text-lg leading-tight" : "text-3xl"} font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
+            className={`relative flex min-h-16 min-w-0 flex-1 basis-0 items-center justify-center gap-1 rounded-[20px] bg-white px-2 ${long ? "text-lg leading-tight" : wide ? "text-2xl" : "text-3xl"} font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
               right === i ? "ring-green-500" : "ring-[#8b80e8]"
             } ${gone ? "opacity-35" : ""}`}
           >
-            {right === i && <Check className="h-6 w-6 text-green-600" />}
+            {right === i && (
+              <Check
+                className={`h-6 w-6 text-green-600 ${long || wide ? "absolute -top-2 -left-1 rounded-full bg-white" : ""}`}
+              />
+            )}
             <FractionText text={text} />
           </button>
         );

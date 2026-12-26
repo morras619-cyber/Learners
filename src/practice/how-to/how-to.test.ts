@@ -173,7 +173,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
       if (!lesson) continue;
       for (const s of both(lesson).flat())
         for (const [, left, right] of plain(s.say).matchAll(
-          /((?:\d[\d ]*)(?: [+−×÷] \d[\d ]*)+) = (\d[\d ]*(?: \+ \d[\d ]*)*)/g,
+          /(?<![\d,])((?:\d[\d ]*)(?: [+−×÷] \d[\d ]*)+) = (\d[\d ]*(?: \+ \d[\d ]*)*)(?!,?\d)/g,
         ))
           expect(valueOf(left), s.say).toBe(valueOf(right.trim()));
     }

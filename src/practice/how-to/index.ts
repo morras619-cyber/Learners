@@ -16,6 +16,7 @@ import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
 import { howToCompare } from "./compare";
+import { howToDecimals } from "./decimals";
 import { howToExpand } from "./expand";
 import { howToFractions } from "./fractions";
 import { howToBarGraph, howToDoubleBarGraph, howToPictograph } from "./graphs";
@@ -68,6 +69,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "name-fraction": howToNameFraction,
   "share-equally": howToShareEqually,
   "circle-part": howToCirclePart,
+  "decimal-calc": howToDecimals,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
