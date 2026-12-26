@@ -445,7 +445,8 @@ export function QuestionCard(props: Props) {
               ref={look ? intoView : undefined}
               className="w-full scroll-my-4 rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
             >
-              <p data-testid="hint">{q.tap.hint}</p>
+              {/* "Use your clue" has the hint in it: never the same words twice on one screen. */}
+              {!wordLesson?.own && <p data-testid="hint">{q.tap.hint}</p>}
               {wordLessonButton}
             </div>
           )}
@@ -624,7 +625,7 @@ export function QuestionCard(props: Props) {
           <p className="text-2xl font-extrabold">{h.notQuite}</p>
           {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
           {/* The hint they have just read is not said again when there is a real lesson. */}
-          {help.hint && !(hasWordLesson && hintSeen) && (
+          {help.hint && !(hasWordLesson && hintSeen) && !wordLesson?.own && (
             <p data-testid="hint" className="mt-2 flex items-center justify-center gap-2">
               <BulbIcon className="h-8 w-8 shrink-0" /> {help.hint}
             </p>

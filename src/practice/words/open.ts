@@ -18,7 +18,7 @@ import type { MarkKey, TapView } from "@/questions/formats";
 import { shuffle, type Rng } from "../numbers";
 import { lessonsFor, wordLesson } from "./choose";
 import type { Ask } from "./kinds";
-import type { Card, WordStep } from "./lesson";
+import type { Card, Judge, WordStep } from "./lesson";
 
 type Item = { questionId: string; tap?: TapView; mark?: MarkKey; prompt?: string; answer?: string };
 type Plan = {
@@ -31,11 +31,14 @@ type Plan = {
 /** A card as the screen gets it. `place`: its turn in an "order" step, null when it is not used. */
 export type CardView = Card & { place: number | null };
 export type StepView = Omit<WordStep, "act"> & {
-  act?: { kind: "try" | "text" | "order"; frame?: string; cards: CardView[] };
+  act?: CardAct | Judge;
 };
+export type CardAct = { kind: "try" | "text" | "order"; frame?: string; cards: CardView[] };
 export type WordLessonView = {
   language: "en" | "af";
   prompt: string;
+  /** Made from the child's own question and hint, not an example. */
+  own?: true;
   steps: StepView[];
   another?: StepView[];
 };
@@ -60,6 +63,10 @@ function askOf(item: Item, subject: string, grade: number): Ask | null {
     options: tap.format === "true_false" ? [] : tap.options.map((o) => o.text),
     right,
     ...(tap.passage && { passage: tap.passage.text }),
+    ...(tap.targets && { targets: tap.targets.map((t) => t.text) }),
+    pictures: tap.options.map((o) => o.emoji),
+    hideWords: tap.showWords === false,
+    ...(tap.picture && { picture: tap.picture.emoji }),
     hint: tap.hint,
   };
 }
@@ -107,9 +114,27 @@ export async function wordLessonOffered(
   return !!now && lessonsFor(now.ask).length > 0;
 }
 
+/**
+ * No screen holds only a sentence. "Now you" stands beside the child's own question; a step in
+ * between keeps what the child has just found; a first step shows the example's question.
+ */
+export function withBoard(steps: WordStep[], example: string, q: Ask): WordStep[] {
+  let seen = [example];
+  return steps.map((step, i) => {
+    if (step.act?.kind === "judge" || step.emoji) return step;
+    if (step.act) seen = step.act.cards.filter((c) => c.fits).map((c) => c.text);
+    else if (step.show) seen = step.show;
+    else if (i === steps.length - 1 && i > 0 && q.prompt.length <= 160)
+      return { ...step, show: [q.prompt], ...(q.picture && { emoji: q.picture }) };
+    else return { ...step, show: seen };
+    return step;
+  });
+}
+
 function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   return steps.map(({ act, ...step }) => {
     if (!act) return step;
+    if (act.kind === "judge") return { ...step, act };
     let turn = 0;
     const cards = act.cards.map((c) => ({
       ...c,
@@ -140,8 +165,11 @@ export async function openWordLesson(
     return {
       language: now.ask.language,
       prompt: lesson.prompt,
-      steps: screenSteps(lesson.steps, rng),
-      ...(lesson.another && { another: screenSteps(lesson.another, rng) }),
+      ...(lesson.kind === "clue" && { own: true as const }),
+      steps: screenSteps(withBoard(lesson.steps, lesson.prompt, now.ask), rng),
+      ...(lesson.another && {
+        another: screenSteps(withBoard(lesson.another, lesson.prompt, now.ask), rng),
+      }),
     };
   }
   return null;
