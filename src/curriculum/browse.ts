@@ -76,9 +76,6 @@ const AFRIKAANS_SUBJECTS = new Set(["AFRHL", "AFRFAL"]);
 export const writtenIn = (subjectCode: string) =>
   AFRIKAANS_SUBJECTS.has(subjectCode) ? "af" : "en";
 
-/** Taught in English on purpose: there is no Afrikaans wording to wait for. */
-const ENGLISH_SUBJECTS = new Set(["ENGHL", "ENGFAL"]);
-
 /** Prisma filter for a topic's/objective's name in the child's language, if visible. */
 const namesIn = (opts: Options) => ({
   where: { language: nameLanguage(opts), status: { in: visibleStatuses(opts.allowDraftContent) } },
@@ -248,8 +245,6 @@ export async function topicForLearner(db: Db, topicId: string, opts: Options) {
     subject: { code: topic.subject.code, name: topic.subject.names[0]?.name ?? topic.subject.name },
     term: topic.term,
     objectives,
-    /** Some wording is in English only because the official Afrikaans is still missing. */
-    awaitsWording: objectives.some((o) => o.english) && !ENGLISH_SUBJECTS.has(topic.subject.code),
     showsDraft:
       topic.status !== "approved" ||
       (title !== undefined && title.status !== "approved") ||

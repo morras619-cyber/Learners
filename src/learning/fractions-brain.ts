@@ -88,7 +88,6 @@ export type TopicHistory = {
   tries: (HistoryHelpTry & { skillId: string | null })[];
   sessions: {
     id: string;
-    topicId: string;
     kind: string;
     skillId: string | null;
     startedAt: Date;
@@ -101,8 +100,7 @@ export type TopicHistory = {
 export async function loadTopicHistory(
   db: Db,
   learnerId: string,
-  /** Only this topic's teaching and activity sessions; or several topics' at once. */
-  topicId: string | readonly string[],
+  topicId: string,
   opts: { before?: Date } = {},
 ): Promise<TopicHistory> {
   const [attempts, sessions] = await Promise.all([
@@ -140,14 +138,13 @@ export async function loadTopicHistory(
     db.practiceSession.findMany({
       where: {
         learnerProfileId: learnerId,
-        topicId: typeof topicId === "string" ? topicId : { in: [...topicId] },
+        topicId,
         // MIF1.2: journey sittings teach too (their own answers are not Brain evidence).
         kind: { in: ["lesson", "journey", ...ACTIVITY_KINDS] },
         ...(opts.before && { startedAt: { lt: opts.before } }),
       },
       select: {
         id: true,
-        topicId: true,
         kind: true,
         skillId: true,
         startedAt: true,
@@ -268,27 +265,6 @@ export async function answerUses(
   const uses = new Map<string, AnswerUse>();
   for (const skillId of new Set(t.answers.map((a) => a.skillId))) {
     if (!skillId) continue;
-    const { history, familiar, attemptIds } = skillHistory(t, skillId);
-    classifyAnswers(history, familiar).forEach((u, i) => uses.set(attemptIds[i], u));
-  }
-  return uses;
-}
-
-/**
- * The same, for skills of several topics, from one read of the child's history. Each skill is read
- * with its OWN topic's lessons and activities, exactly as answerUses does: with another topic's, an
- * answer given straight after a lesson would look like the child's own.
- */
-export async function answerUsesOf(
-  db: Db,
-  learnerId: string,
-  topicOfSkill: ReadonlyMap<string, string>,
-): Promise<Map<string, AnswerUse>> {
-  const uses = new Map<string, AnswerUse>();
-  if (topicOfSkill.size === 0) return uses;
-  const all = await loadTopicHistory(db, learnerId, [...new Set(topicOfSkill.values())]);
-  for (const [skillId, topicId] of topicOfSkill) {
-    const t = { ...all, sessions: all.sessions.filter((s) => s.topicId === topicId) };
     const { history, familiar, attemptIds } = skillHistory(t, skillId);
     classifyAnswers(history, familiar).forEach((u, i) => uses.set(attemptIds[i], u));
   }

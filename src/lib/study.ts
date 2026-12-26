@@ -13,7 +13,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { notCountedInTests, progressForReady } from "@/exams/ready-evidence";
 import { heldTopics } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
-import { brainStudyNeed } from "@/practice/brain-states";
+import { brainStudyNeed } from "@/practice/child-progress";
 import { topicsWithPracticeQuestions } from "@/practice/session";
 import {
   REPEAT_KINDS,

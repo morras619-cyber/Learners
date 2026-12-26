@@ -56,17 +56,22 @@ import {
   type WrittenView,
 } from "@/questions/written";
 import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
-import { CHECK_LENGTH, MAX_PARENT_CHECKS, TEST_LENGTH } from "./limits";
 import { repeatedInTests } from "./own-work";
-import { shareByWeight } from "./share";
 
-export { CHECK_LENGTH, MAX_PARENT_CHECKS, shareByWeight, TEST_LENGTH };
+export const TEST_LENGTH = 20;
+/**
+ * Stage 47: the short "Where are we?" check when a test is added: tap questions and sums only
+ * (no written answers, no clock, no score shown to the child), shared evenly over the topics.
+ */
+export const CHECK_LENGTH = { foundation: 6, other: 10 } as const;
 export const checkLength = (grade: number) =>
   grade <= 3 ? CHECK_LENGTH.foundation : CHECK_LENGTH.other;
 /** The check is offered while the test is at least this many days away... */
 export const CHECK_OFFER_UNTIL_DAYS = 3;
 /** ...and only for tests added at least this many days before the date. */
 export const CHECK_MIN_NOTICE_DAYS = 5;
+/** At most this many answers in one test wait for the parent to check (Stage 46). */
+export const MAX_PARENT_CHECKS = 8;
 /** At most this many answers in one test are written on paper. */
 const MAX_ON_PAPER = 1;
 /** Minutes per question when the blueprint gives no time. */
@@ -84,7 +89,7 @@ type Text = { en: string; af: string };
 /** A written question in a test (Stage 46): what the child sees, the key, and the memo. */
 export type WrittenItem = { view: WrittenView; key: WrittenKey; memo: WrittenMemo };
 
-export type Item = {
+type Item = {
   questionId: string;
   objectiveId: string;
   topicId: string;
@@ -94,29 +99,8 @@ export type Item = {
   written?: WrittenItem;
   /** Plain-English and Afrikaans explanations of the mix-ups a wrong tap can show. */
   mixUps?: Record<string, Text>;
-  /** A practice exam only (LE4.02): the section of the paper it stands in. */
-  section?: string;
 };
-/** What makes a stored test a practice exam (LE4.02): which paper, and its sections. */
-export type ExamPaper = {
-  kind: "exam";
-  /** The term the school writes this paper in: with the subject and grade, which paper it is. */
-  term: number;
-  /** The terms whose topics it covers. */
-  covers: number[];
-  sections: { key: string; title: Text; schoolMarks: number }[];
-  /** The marks of the whole pattern (the practice exam is shorter). */
-  schoolMarks: number;
-  /** Parts of the pattern the app has no questions for. */
-  missingSections: Text[];
-  /** Parts of the pattern whose work is not in these terms (June maths without measurement). */
-  otherTermSections: Text[];
-  /** Topics of these terms that have questions but are not asked in this paper (for the parent). */
-  notAskedTopicIds: string[];
-  /** The Brain rests something in this paper, so it was left out. Never said why. */
-  leftOut: boolean;
-};
-export type Plan = {
+type Plan = {
   items: Item[];
   showsDraft: boolean;
   language: Language;
@@ -125,12 +109,8 @@ export type Plan = {
   onPaper: Text[];
   /** Ticked topics with no questions in the app yet. */
   missingTopicIds: string[];
-  /** Only for a practice exam. */
-  paper?: ExamPaper;
 };
-/** Marks of one question as asked. */
-export const itemMarks = (i: Item) => i.written?.memo.marks ?? 1;
-export const readPlan = (json: Prisma.JsonValue) => json as unknown as Plan;
+const readPlan = (json: Prisma.JsonValue) => json as unknown as Plan;
 /** The topics a test is about, those with no questions in the app yet included. */
 const topicIdsOf = (plan: Plan) => [
   ...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds]),
@@ -157,6 +137,23 @@ export function chooseBlueprint(
     all[0] ??
     null
   );
+}
+
+/** Share `n` over weights by largest remainder; every group gets at least 1 when n allows. */
+export function shareByWeight(n: number, weights: number[]): number[] {
+  if (weights.length === 0) return [];
+  const total = weights.reduce((s, w) => s + w, 0);
+  const counts: number[] = weights.map(() => (n >= weights.length ? 1 : 0));
+  let left = n - counts.reduce((s, c) => s + c, 0);
+  const target = weights.map((w) => (w / total) * n);
+  for (; left > 0; left--) {
+    let best = 0;
+    for (let i = 1; i < weights.length; i++) {
+      if (target[i] - counts[i] > target[best] - counts[best]) best = i;
+    }
+    counts[best]++;
+  }
+  return counts;
 }
 
 /**
@@ -213,12 +210,7 @@ export function inTests(content: unknown) {
 // ─── Written answers (Stage 46) ───
 
 /** Written questions for these topics: Grades 4-7 only, practice tests only. */
-export async function writtenForTopics(
-  db: Db,
-  learner: Learner,
-  topicIds: string[],
-  allowDraft: boolean,
-) {
+async function writtenForTopics(db: Db, learner: Learner, topicIds: string[], allowDraft: boolean) {
   if (learner.gradeNumber < WRITTEN_MIN_GRADE || topicIds.length === 0) return [];
   const statuses = visibleStatuses(allowDraft);
   return db.question.findMany({
@@ -356,7 +348,7 @@ export async function startChosenTest(
  * shows what the child can do and not what they remember. It changes only which questions are
  * picked: never how many, their level or their marking. Sums made by code are new every time.
  */
-export async function metQuestions(db: Db, learnerId: string, questionIds: string[]) {
+async function metQuestions(db: Db, learnerId: string, questionIds: string[]) {
   const where = { questionId: { in: questionIds } };
   const [inTest, inPractice, afterHelp] = await Promise.all([
     db.practiceTestAnswer.findMany({
@@ -378,39 +370,6 @@ export async function metQuestions(db: Db, learnerId: string, questionIds: strin
   ]);
   return new Set([...inTest, ...inPractice, ...afterHelp].map((r) => r.questionId));
 }
-
-type StoredQuestion = {
-  id: string;
-  objectiveId: string;
-  source: string;
-  templateKey: string | null;
-  authoredKey: string | null;
-  params: Prisma.JsonValue;
-  content: unknown;
-};
-
-/** One tap question, or one sum made by code, as asked in a test (at the ATP's own numbers). */
-export function tapItem(q: StoredQuestion, topicId: string, language: Language, rng: Rng): Item {
-  const content = q.content as { mixUpText?: Record<string, Text> } | null;
-  return {
-    questionId: q.id,
-    objectiveId: q.objectiveId,
-    topicId,
-    variant:
-      q.source === "authored"
-        ? tapVariant(q.authoredKey!, q.content, language, rng)
-        : templateVariant(q.templateKey!, q.params, TOP_LEVEL, rng, messagesFor(language)),
-    ...(content?.mixUpText && { mixUps: content.mixUpText }),
-  };
-}
-
-/** One written question as asked in a test. */
-export const writtenTestItem = (q: StoredQuestion, topicId: string, language: Language): Item => ({
-  questionId: q.id,
-  objectiveId: q.objectiveId,
-  topicId,
-  written: writtenItem(q.authoredKey!, q.content, language),
-});
 
 /** Choose the questions and store the test. */
 async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts) {
@@ -507,6 +466,7 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
   }
 
   const language = toLanguage(learner.language);
+  const m = messagesFor(language);
   const items: Item[] = [];
   // Written answers the parent must check, and answers on paper, so far (Stage 46).
   let parentChecks = 0;
@@ -562,10 +522,29 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
       if (tapPool.every((q) => q.source === "authored")) break;
     }
     picked = picked.slice(0, tapWanted);
-    for (const q of picked) items.push(tapItem(q, t.id, language, rng));
+    for (const q of picked) {
+      const content = q.content as { mixUpText?: Record<string, Text> } | null;
+      items.push({
+        questionId: q.id,
+        objectiveId: q.objectiveId,
+        topicId: t.id,
+        variant:
+          q.source === "authored"
+            ? tapVariant(q.authoredKey!, q.content, language, rng)
+            : templateVariant(q.templateKey!, q.params, TOP_LEVEL, rng, m),
+        ...(content?.mixUpText && { mixUps: content.mixUpText }),
+      });
+    }
     // Written answers after the tap questions of the topic, on paper last (as in a school test).
     pickedWritten.sort((a, b) => Number(a.type === "on_paper") - Number(b.type === "on_paper"));
-    for (const q of pickedWritten) items.push(writtenTestItem(q, t.id, language));
+    for (const q of pickedWritten) {
+      items.push({
+        questionId: q.id,
+        objectiveId: q.objectiveId,
+        topicId: t.id,
+        written: writtenItem(q.authoredKey!, q.content, language),
+      });
+    }
   }
 
   const summaryInTest = items.some((i) => i.written?.memo.summary);
@@ -624,18 +603,8 @@ async function ownTest(db: Db, learnerId: string, testId: string) {
 /** The subject and topics of the child's own test, to try another one (null: not their own). */
 export async function testScope(db: Db, learnerId: string, testId: string) {
   const t = await ownTest(db, learnerId, testId);
-  if (!t) return null;
-  const plan = readPlan(t.plan);
-  return {
-    subjectCode: t.subject.code,
-    topicIds: topicIdsOf(plan),
-    /** A practice exam: which paper (the term it is written in). */
-    examTerm: plan.paper?.term ?? null,
-  };
+  return t && { subjectCode: t.subject.code, topicIds: topicIdsOf(readPlan(t.plan)) };
 }
-
-/** Prisma filter: only practice exams (LE4.02). */
-export const ONLY_EXAMS = { plan: { path: ["paper", "kind"], equals: "exam" } } as const;
 
 /**
  * The child's own practice tests for the Exam Centre: those to carry on with (started in the last
@@ -665,9 +634,6 @@ export async function childPracticeTests(db: Db, learnerId: string, now = new Da
     answered: t._count.answers,
     total: readPlan(t.plan).items.length,
     topicIds: topicIdsOf(readPlan(t.plan)),
-    /** A practice exam: the term of its paper, and which pattern it follows. */
-    examTerm: readPlan(t.plan).paper?.term ?? null,
-    blueprintId: readPlan(t.plan).blueprint?.id ?? null,
     /** The skills it would still ask. */
     leftObjectiveIds: readPlan(t.plan)
       .items.slice(t._count.answers)
@@ -692,7 +658,6 @@ export async function testView(db: Db, learnerId: string, testId: string) {
   const index = t._count.answers;
   const planItem = t.completedAt ? undefined : plan.items[index];
   const item = planItem?.variant;
-  const section = plan.paper?.sections.find((s) => s.key === planItem?.section);
   return {
     id: t.id,
     subjectCode: t.subject.code,
@@ -707,14 +672,6 @@ export async function testView(db: Db, learnerId: string, testId: string) {
     startedAt: t.startedAt,
     showsDraft: plan.showsDraft,
     onPaper: plan.onPaper.map((x) => x[plan.language]),
-    /** A practice exam only: which paper, the section and the marks of this question. */
-    ...(plan.paper && {
-      exam: {
-        term: plan.paper.term,
-        section: section?.title[plan.language] ?? null,
-        marks: planItem ? itemMarks(planItem) : null,
-      },
-    }),
     current: item
       ? {
           type: item.type,
@@ -983,28 +940,17 @@ async function answersOf(db: Db, testId: string) {
 export async function testResult(db: Db, learnerId: string, testId: string) {
   const t = await ownTest(db, learnerId, testId);
   if (!t?.completedAt) return null;
-  const plan = readPlan(t.plan);
-  // LE4.09: a practice exam's mark is never set beside another paper's (open question 370).
-  const exams = plan.paper
-    ? []
-    : await db.practiceTest.findMany({
-        where: { learnerProfileId: learnerId, subjectId: t.subjectId, ...ONLY_EXAMS },
-        select: { id: true },
-      });
-  const previous = plan.paper
-    ? null
-    : await db.practiceTest.findFirst({
-        where: {
-          learnerProfileId: learnerId,
-          subjectId: t.subjectId,
-          id: { notIn: exams.map((x) => x.id) },
-          // Last time's mark: the same kind of test (a check is never compared with a full test).
-          kind: t.kind,
-          completedAt: { not: null, lt: t.completedAt },
-        },
-        orderBy: { completedAt: "desc" },
-        select: { correctCount: true, questionCount: true, marksAwarded: true, marksTotal: true },
-      });
+  const previous = await db.practiceTest.findFirst({
+    where: {
+      learnerProfileId: learnerId,
+      subjectId: t.subjectId,
+      // Last time's mark: the same kind of test (a check is never compared with a full test).
+      kind: t.kind,
+      completedAt: { not: null, lt: t.completedAt },
+    },
+    orderBy: { completedAt: "desc" },
+    select: { correctCount: true, questionCount: true, marksAwarded: true, marksTotal: true },
+  });
   return {
     id: t.id,
     subjectCode: t.subject.code,
@@ -1018,7 +964,6 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     waitingCount: t.waitingCount,
     previous,
     eventId: t.calendarEventId,
-    ...(plan.paper && { exam: { term: plan.paper.term } }),
     topicIds: topicIdsOf(readPlan(t.plan)),
     /** Chosen topics the app had no questions on (LE4.23). */
     missingTopicIds: readPlan(t.plan).missingTopicIds,
@@ -1063,22 +1008,14 @@ export async function practiceTestsForParent(
     child,
     tests: tests.map(({ plan, ...t }) => ({
       ...t,
-      subject: {
-        code: t.subject.code,
-        name: names.subjects.get(t.subject.code) ?? t.subject.name,
-      },
+      subject: { name: names.subjects.get(t.subject.code) ?? t.subject.name },
       total: readPlan(plan).items.length,
-      /** A practice exam (LE4.02): the term of its paper. */
-      examTerm: readPlan(plan).paper?.term ?? null,
     })),
   };
 }
 
 /** Topics where fewer than this share of answers were right are suggested to work on next. */
 const WORK_ON_BELOW = 0.6;
-
-/** A mistake whose question has no explanation in this language: never its code. */
-const OTHER_MISTAKE = { en: "Another kind of mistake", af: "'n Ander soort fout" };
 
 /** One practice test in detail: marks per topic, mix-ups, time, what to work on next. */
 export async function practiceTestReport(
@@ -1102,13 +1039,7 @@ export async function practiceTestReport(
   if (!t) return null;
   const plan = readPlan(t.plan);
   const answers = await answersOf(db, t.id);
-  const topicIds = [
-    ...new Set([
-      ...plan.items.map((i) => i.topicId),
-      ...plan.missingTopicIds,
-      ...(plan.paper?.notAskedTopicIds ?? []),
-    ]),
-  ];
+  const topicIds = [...new Set([...plan.items.map((i) => i.topicId), ...plan.missingTopicIds])];
   const names = await namesForParent(db, topicIds, opts);
   const titles = new Map(
     (
@@ -1136,7 +1067,7 @@ export async function practiceTestReport(
   for (const a of answers) {
     if (!a.misconceptionCode) continue;
     const text =
-      plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? OTHER_MISTAKE[language];
+      plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? a.misconceptionCode;
     mixUps.set(text, (mixUps.get(text) ?? 0) + 1);
   }
   const minutesTaken = t.completedAt
@@ -1160,44 +1091,12 @@ export async function practiceTestReport(
       blueprintTitle: plan.blueprint?.title[language] ?? null,
       showsDraft: plan.showsDraft,
     },
-    /** A practice exam (LE4.02): the paper it followed, its sections with their marks. */
-    exam: plan.paper
-      ? {
-          term: plan.paper.term,
-          covers: plan.paper.covers,
-          schoolMarks: plan.paper.schoolMarks,
-          leftOut: plan.paper.leftOut,
-          notAsked: (plan.paper.notAskedTopicIds ?? []).map((id) => titles.get(id) ?? ""),
-          missingSections: plan.paper.missingSections.map((x) => x[language]),
-          otherTermSections: plan.paper.otherTermSections.map((x) => x[language]),
-          sections: plan.paper.sections.map((s) => {
-            const mine = answers.filter((a) => plan.items[a.index].section === s.key);
-            return {
-              title: s.title[language],
-              schoolMarks: s.schoolMarks,
-              marks: plan.items
-                .filter((i) => i.section === s.key)
-                .reduce((sum, i) => sum + itemMarks(i), 0),
-              marksAwarded: mine.reduce((sum, a) => sum + (a.marksAwarded ?? 0), 0),
-              marksChecked: mine.reduce(
-                (sum, a) => sum + (a.marksAwarded === null ? 0 : a.marks),
-                0,
-              ),
-            };
-          }),
-        }
-      : null,
-    /** The questions, for the draft thinking levels (thinking-levels.ts). */
-    asked: plan.items.map((i) => ({ questionId: i.questionId, marks: itemMarks(i) })),
-    blueprintId: plan.blueprint?.id ?? null,
     perTopic,
-    // A practice exam concludes nothing: its marks stand, with no "work on next" from them.
-    workOnNext: (plan.paper ? [] : perTopic).filter(
+    workOnNext: perTopic.filter(
       (p) =>
         p.answered >= 2 && p.marksChecked > 0 && p.marksAwarded / p.marksChecked < WORK_ON_BELOW,
     ),
-    // Nor "kinds of mistakes": one wrong tap in a practice exam says nothing about the child.
-    mixUps: plan.paper ? [] : [...mixUps.entries()].map(([text, count]) => ({ text, count })),
+    mixUps: [...mixUps.entries()].map(([text, count]) => ({ text, count })),
     onPaper: plan.onPaper.map((x) => x[language]),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
     /** Answers to questions the child had met before (own-work.ts): the marks stay as they are. */

@@ -251,9 +251,7 @@ export const ALGEBRA_TEMPLATES = {
       }
       const each = randomInt(rng, 2, Math.max(2, Math.floor(max / 5)));
       const k = randomInt(rng, 2, 5);
-      const drawn = randomInt(rng, 2, 9);
-      // Never ask for the price the question already gives.
-      const want = drawn === k ? k + 1 : drawn;
+      const want = randomInt(rng, 2, 9);
       return {
         type: "numeric",
         prompt: m.mq.rate(f(k), f(each * k), f(want)),

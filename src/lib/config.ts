@@ -109,14 +109,6 @@ export type AppConfig = {
    */
   intelligentHome: boolean;
   /**
-   * LE8.01: the server doors of the phone's parent area (/api/mobile/v1/parent/). OFF by default
-   * everywhere, and production refuses to start with it: how a parent signs in on the phone waits
-   * for the founder and a security review (D2, open question 430). Off, every route answers 404.
-   * On, a route still needs the website's own parent sign-in; it never signs anybody in, and a
-   * child's or linked phone's token is always refused. Made-up families only.
-   */
-  mobileParentArea: boolean;
-  /**
    * A-B51-3, the first Grade 6 fractions slice of issue #51 (FD-0076 D1-D6, FD-0078): NEW
    * journeys of a pack that has them use the rules version "v4.3-b51" (v4.3 plus failed-strategy
    * protection, review checkpoints and participation-only delivery). OFF by default in every
@@ -183,7 +175,6 @@ const envSchema = z.object({
   RETEACH_V44: booleanString.optional(),
   TEACHING_V45: booleanString.optional(),
   INTELLIGENT_HOME: booleanString.optional(),
-  MOBILE_PARENT_AREA: booleanString.optional(),
   B51_SLICE1: booleanString.optional(),
   B51_TRANSFER: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
@@ -293,12 +284,6 @@ export function parseConfig(env: Env): AppConfig {
         "independently verified and the founder approves it (A-PLN-2, issue #38).",
     );
   }
-  if (isProduction && e.MOBILE_PARENT_AREA) {
-    problems.push(
-      "MOBILE_PARENT_AREA is true in production. The phone's parent area stays closed until the " +
-        "founder has chosen how a parent signs in on the phone, after a security review (D2).",
-    );
-  }
   // A-B51-3: the first slice of issue #51 is off and refused in production until A-B51-5.
   if (isProduction && e.B51_SLICE1) {
     problems.push(
@@ -371,8 +356,6 @@ export function parseConfig(env: Env): AppConfig {
     teachingV45: e.TEACHING_V45 ?? false,
     // A-PLN-2 (#38): off until verified and approved.
     intelligentHome: e.INTELLIGENT_HOME ?? false,
-    // LE8.01: closed until a parent's sign-in on the phone is decided (D2).
-    mobileParentArea: e.MOBILE_PARENT_AREA ?? false,
     // A-B51-3: off by default everywhere until A-B51-5.
     b51Slice1: e.B51_SLICE1 ?? false,
     b51Transfer: e.B51_TRANSFER ?? false,

@@ -49,8 +49,6 @@ import {
   fairDxTwin,
   lessonFor,
   mixUpText,
-  recordedDxTry,
-  sameDxAnswer,
   topicContent,
   type DxAnswerResult,
   type DxExplained,
@@ -1742,82 +1740,6 @@ export async function submitJourneyHelp(
     help: helpView(plan),
     finished,
   };
-}
-
-/** The child's own sitting, for giving back the last recorded result (it may be over by now). */
-async function lastAnswered(db: Db, learnerId: string, sessionId: string, index: number) {
-  if (!engineOn()) return null;
-  const s = await ownSitting(db, learnerId, sessionId);
-  if (!s || index !== s._count.attempts - 1) return null;
-  const plan = readPlan(s.plan);
-  const item = plan.items[index];
-  return item ? { s, plan, item } : null;
-}
-
-/**
- * The result of an answer already given in a sitting, for a child whose reply was lost on the way
- * (as `answeredDx`). Records and marks nothing, and the engine hears nothing. A question that
- * finds out still says nothing about right or wrong.
- */
-export async function answeredJourney(
-  db: Db,
-  learnerId: string,
-  input: { sessionId: string; index: number; answer: string; notSure?: boolean },
-): Promise<DxAnswerResult> {
-  const got = await lastAnswered(db, learnerId, input.sessionId, input.index);
-  if (!got) return { ok: false, reason: "already_answered" };
-  const { s, plan, item } = got;
-  const a = await db.attempt.findUnique({
-    where: {
-      practiceSessionId_questionIndex: { practiceSessionId: s.id, questionIndex: input.index },
-    },
-    include: { _count: { select: { helpTries: true } } },
-  });
-  if (!a || a._count.helpTries > 0 || !sameDxAnswer(item.q, input, a))
-    return { ok: false, reason: "already_answered" };
-  if (plan.pending)
-    return {
-      ok: true,
-      finished: false,
-      feedback: { correct: false, correctAnswer: "", workedStep: "", mixUp: null },
-      help: helpView(plan),
-    };
-  // Wrong where help follows, and no help was left open: it was explained at once.
-  const show = FEEDBACK.includes(item.purpose) || (item.helpAfterWrong && !a.isCorrect);
-  return {
-    ok: true,
-    finished: s.completedAt !== null,
-    help: null,
-    feedback: show
-      ? {
-          correct: a.isCorrect,
-          correctAnswer: answerLabel(item.q),
-          workedStep: item.q.workedStep,
-          mixUp: a.isCorrect ? null : mixUpText(plan.language, a.misconceptionCode),
-        }
-      : null,
-  };
-}
-
-/** The same for a try after help in a sitting, or "Show me the answer". */
-export async function helpedJourney(
-  db: Db,
-  learnerId: string,
-  input: {
-    sessionId: string;
-    index: number;
-    step: "again" | "twin";
-    answer?: string;
-    gaveUp?: boolean;
-  },
-): Promise<DxHelpResult> {
-  const got = await lastAnswered(db, learnerId, input.sessionId, input.index);
-  if (!got) return { ok: false, reason: "already_answered" };
-  const { s, plan, item } = got;
-  const at = { sessionId: s.id, learnerId, q: item.q, language: plan.language };
-  const r = await recordedDxTry(db, at, input, helpView(plan));
-  if (!r) return { ok: false, reason: "already_answered" };
-  return { ...r, finished: s.completedAt !== null };
 }
 
 /**
