@@ -11,6 +11,7 @@
  * Only which questions may be picked changes. Marking, what is recorded and who may see a question
  * stay in session.ts.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";

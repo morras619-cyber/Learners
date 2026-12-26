@@ -4,6 +4,7 @@
  * once. Opening the lesson counts as help with that question exactly as "Show me how" always does
  * (session.ts, words/open.ts), so its answer is never the child's own evidence.
  */
+import "@/practice/fair-draw";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";

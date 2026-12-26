@@ -305,6 +305,7 @@ async function ChildHome() {
                       subjectName={subjects.find((s) => s.code === e.subject?.code)?.name}
                       when={whenWords(e.day, today, m.calendar)}
                       back="/kids/home"
+                      toCalendar={m.calendar.title}
                     />
                   </li>
                 ))}

@@ -1403,9 +1403,11 @@ they are next relied on.
 - #95 (questions 378 and 446): a topic check-up and the "Where are we?" check leave out a skill the
   child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
   asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
-  and answers already given stay. A skill that only waits for an earlier idea is still asked. A check
-  is offered once per test, so a question that may not be asked now is taken out and the check carries
-  on; an answer already sent for that question is refused, never marked against the next one.
+  and answers already given stay. A skill that only waits for an earlier idea is still asked.
+  If the question on the screen may not be asked now, the two differ. "Where are we?" is offered once
+  per test: the question is taken out and the check carries on. A topic check-up ends there, with the
+  answers already given; with none given it is removed, so a new one can start (question 524). In both,
+  an answer already sent for that question is refused, never marked against the next one.
   Consequence for a teacher to judge: with no answers collected during the rest, the app teaches the
   skill again later than before (a made-up Grade 2 child: 31 days after asking, not 22).
 - #104 (question 442): a parent must choose the child's Home Language when adding a child. Nothing is
@@ -1437,6 +1439,7 @@ they are next relied on.
 ### FD-0100 · Read to me for Grades 1 to 3, in phases (issue #109)
 
 - Status: decided by the founder, 26 December 2026 ("Modified: phased essential read-aloud"), built on a branch only.
+- Source: issue #109, comment of 26 December 2026, 14:47 UTC. It says it is "not acceptance of implementation".
 - Decision: first the essential teaching lines, the mascot's instructions and help for Grades 1 to 3.
   Build the button, the player and what happens without a recording now. Start with a small set;
   rewritten and reviewed hints and explanations follow before release, as the read-aloud rule already
@@ -1451,8 +1454,8 @@ they are next relied on.
   button. Listening is not stored, counted or used as evidence.
 - Without a recording: very short lines, the hand that shows where to tap (Grades 1 to 3, also on "Next" and at
   the end; never on an answer), and "Ask someone to read with you" with a picture only for a maths
-  story longer than ten words without a picture (Grades 1 to 3) and in Grade 1 for the First
-  Additional Language. Never for a passage, the child's own language, a challenge, a test or a check-up.
+  story longer than ten words without a picture (Grades 1 to 3), and in Grade 1 at the first question
+  of a First Additional Language round. Never where the child must find a written word, never for a passage, the child's own language, a challenge, a test or a check-up.
 - The first set: `docs/review/read-aloud-teaching-clips.md`, 29 lines in each language, about 4 minutes
   together. The words are drafts: a teacher and a language reviewer first.
 - Not built: the button in the phone app.
