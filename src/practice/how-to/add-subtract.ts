@@ -58,10 +58,17 @@ export function shapeOf(x: number, y: number, add: boolean): Shape {
 export const passesTen = (x: number, y: number, add: boolean) =>
   add ? (x % 10) + (y % 10) > 10 : x % 10 > 0 && y % 10 > x % 10;
 
+/**
+ * Grade 1 counts one by one, so every sum past ten counts through 11 (or back through 9). When that
+ * is the child's own answer, the example stays on one side of ten.
+ */
+const counted = (s: Setting, add: boolean) =>
+  s.grade === 1 && Number(s.own.answer) === (add ? 11 : 9);
+
 /** Up to 20: past a ten when the child's sum goes past one, so the example shows what is hard. */
 function pickSmall(s: Setting, add: boolean, max: number, own: number[]): Sum | null {
   const [ox, oy] = add ? [Math.max(...own), Math.min(...own)] : own;
-  const passes = passesTen(ox, oy, add);
+  const passes = passesTen(ox, oy, add) && !counted(s, add);
   const swapped = add && own[1] > own[0];
   return search<Sum>(() => {
     const total = randomInt(s.rng, Math.min(3, max), max);
@@ -87,7 +94,7 @@ function pickClose(s: Setting, max: number, [ox, oy]: number[]): Sum | null {
       return null;
     return { x, y, add: false, answer: x - y };
   };
-  return search<Sum>(make(true)) ?? search<Sum>(make(false));
+  return (counted(s, false) ? null : search<Sum>(make(true))) ?? search<Sum>(make(false));
 }
 /** Count up from the smaller number; the jumps are the answer. */
 function countUp(s: Setting, { x, y, answer }: Sum): Step[] {
@@ -423,7 +430,15 @@ export function howToAddSubtract(s: Setting): HowTo | null {
   if (own.length !== 2) return null;
   const big = Math.max(...own, Number(s.own.answer) || 0);
   // Never a much bigger sum than the child's own, and never past the objective's limit.
-  const room = big <= 20 ? Math.max(10, big) : big <= 99 ? Math.max(60, big) : Math.max(200, big);
+  // Just past ten a little more room: 6 + 5 needs another sum past ten that is not 11 again.
+  const room =
+    big <= 10
+      ? 10
+      : big <= 20
+        ? Math.min(20, Math.max(big, 14))
+        : big <= 99
+          ? Math.max(60, big)
+          : Math.max(200, big);
   const max = Math.min(biggest(s.params, 20), room);
   const small = big <= 20;
   const close = !add && isClose(own[0], own[1]);
