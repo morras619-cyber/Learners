@@ -1,5 +1,5 @@
 {
-  "asOf": "e8130bd",
+  "asOf": "f43a239",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -765,13 +765,13 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "5d07ed2",
+      "commit": "f936bd9",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "3a14332",
+      "commit": "6759acd",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -825,9 +825,9 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "d870f38",
+      "commit": "549daf6",
       "date": "2026-12-26",
-      "green": "same",
+      "green": "changed",
       "integration": "changed"
     },
     "src/practice/session-end.db.test.ts": {
