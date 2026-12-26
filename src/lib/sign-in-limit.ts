@@ -8,7 +8,9 @@
  * - A stranger must not be able to shut a parent out. After a right password the browser gets a
  *   signed "known browser" cookie, and from then on it has its own count for that account. The
  *   cookie lets nobody in: the password is still needed.
- * - On a new phone, while someone else is guessing, "Forgot password?" starts the count again.
+ * - On a new phone, or after too many slips of one's own, "Forgot password?" makes this browser a
+ *   known one with a fresh count, so a stranger who goes on guessing cannot fill it.
+ * - A cookie older than 180 days is no longer accepted, whatever the browser says.
  * - The count ends by itself after 15 minutes. Nothing here can lock an account for good.
  * - No email is sent about it (someone could use that to flood an inbox); it is in the audit log.
  */
@@ -23,15 +25,23 @@ export const KNOWN_BROWSER_DAYS = 180;
 const accountCode = (secret: string, email: string) =>
   createHmac("sha256", secret).update(`sign-in:${email.trim().toLowerCase()}`).digest("hex");
 
-/** The value for the cookie of a browser that has just given the right password. */
-export const knownBrowser = (secret: string, email: string) =>
-  `${accountCode(secret, email)}.${randomUUID()}`;
+/** The value for the cookie of a browser whose user has just proved to own the account. */
+export const knownBrowser = (secret: string, email: string, now = new Date()) =>
+  `${accountCode(secret, email)}.${now.getTime()}.${randomUUID()}`;
 
 /** Which count a try belongs to: this browser's own, or the one everybody else shares. */
-export function signInKey(secret: string, email: string, cookie: string | null | undefined) {
+export function signInKey(
+  secret: string,
+  email: string,
+  cookie: string | null | undefined,
+  now = new Date(),
+) {
   const account = accountCode(secret, email);
-  const [forAccount, browser] = (cookie ?? "").split(".");
-  return forAccount === account && browser ? `signin:known:${browser}` : `signin:${account}`;
+  const [forAccount, issued, browser] = (cookie ?? "").split(".");
+  const age = now.getTime() - Number(issued);
+  const known =
+    forAccount === account && !!browser && age >= 0 && age <= KNOWN_BROWSER_DAYS * 86_400_000;
+  return known ? `signin:known:${browser}` : `signin:${account}`;
 }
 
 /** Counted BEFORE the password is looked at, so guesses at the same moment cannot slip past. */

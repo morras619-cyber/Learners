@@ -8,6 +8,7 @@ import { createAuth } from "./auth";
 import { createFamilyDevice } from "./family-device";
 import { createChild } from "./learners";
 import { getConfig } from "./config";
+import { knownBrowser, signInKey } from "./sign-in-limit";
 import { giveAccountConsent, hasCurrentConsent, withdrawAccountConsent } from "./consent";
 import { memoryOutbox } from "./mail";
 import { PRIVACY_NOTICE_VERSION, TERMS_VERSION } from "@/legal/versions";
@@ -327,6 +328,69 @@ describe("guessing one parent's password from many places (#129)", () => {
     await signedUpAndConfirmed("p@example.com");
     for (let i = 0; i < 12; i++)
       expect((await from("p@example.com", PASSWORD)).status, `log-in ${i}`).toBe(200);
+  });
+
+  /** Chooses a new password through the emailed link; returns what the server answered. */
+  const chooseNew = async (email: string, newPassword: string, cookie?: string) => {
+    clientIp = `198.51.100.${++ip % 250}`;
+    await request("/request-password-reset", { body: { email } });
+    const mail = memoryOutbox.findLast((m) => m.text.includes("/reset-password?token="))!;
+    const token = new URL(mail.text.match(/http\S+/)![0]).searchParams.get("token")!;
+    const res = await request("/reset-password", { body: { newPassword, token }, cookie });
+    expect(res.status).toBe(200);
+    return res;
+  };
+
+  it("a parent who mistyped too often on their own phone is back in with a new password", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    const cookie = knownCookie(await from("p@example.com", PASSWORD));
+    expect((await guess("p@example.com", 11, cookie)).at(-1)).toBe(429);
+    const reset = await chooseNew("p@example.com", "another-good-password", cookie);
+    const res = await from("p@example.com", "another-good-password", knownCookie(reset));
+    expect(res.status).toBe(200);
+  });
+
+  it("a stranger who goes on guessing cannot keep a new phone out after a new password", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    await guess("p@example.com", 11);
+    const reset = await chooseNew("p@example.com", "another-good-password");
+    await guess("p@example.com", 12);
+    const res = await from("p@example.com", "another-good-password", knownCookie(reset));
+    expect(res.status).toBe(200);
+  });
+
+  it("a browser is known from the confirmed email on, and forgotten with the account", async () => {
+    await signUp("p@example.com");
+    const { res, cookie } = await confirmEmail("p@example.com");
+    await guess("p@example.com", 12);
+    expect((await from("p@example.com", PASSWORD, knownCookie(res))).status).toBe(200);
+    const gone = await request("/delete-user", { body: { password: PASSWORD }, cookie });
+    expect(gone.status).toBe(200);
+    expect(knownCookie(gone)).toBe("learners.known_browser=");
+  });
+
+  it("a cookie older than 180 days, or from the future, is no longer known", () => {
+    const day = 86_400_000;
+    const now = new Date();
+    const key = (age: number) =>
+      signInKey(
+        "s",
+        "p@example.com",
+        knownBrowser("s", "p@example.com", new Date(+now - age)),
+        now,
+      );
+    expect(key(179 * day)).toMatch(/^signin:known:/);
+    expect(key(181 * day)).not.toMatch(/known/);
+    expect(key(-day)).not.toMatch(/known/);
+  });
+
+  it("a refused reset or log-in makes no browser known", async () => {
+    await signedUpAndConfirmed("p@example.com");
+    const wrong = await from("p@example.com", "not-the-password");
+    const reset = await request("/reset-password", {
+      body: { newPassword: "another-good-password", token: "made-up" },
+    });
+    expect([wrong, reset].map(knownCookie)).toEqual([undefined, undefined]);
   });
 
   it("ends by itself after 15 minutes, and at once with a new password", async () => {

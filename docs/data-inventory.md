@@ -78,8 +78,9 @@ Cookies: `learners.family_device` (random token, 180 days, HttpOnly) and
 `learners.parent_language` ("en" or "af", one year, HttpOnly) keeps the language a signed-in parent
 chose for their own pages, on that phone or computer only. It is set only when the parent taps the
 other language, is never stored in the database, and says nothing about a child.
-`learners.known_browser` (180 days, HttpOnly, signed) is set after a right parent password (#129): a
-keyed one-way code of the account and a random number. It lets nobody in; it only gives this browser
+`learners.known_browser` (180 days, HttpOnly, signed) is set after a right parent password, a confirmed
+email or a password reset (#129): a keyed one-way code of the account, the time and a random number.
+It stays after log-out and is removed when the account is deleted. It lets nobody in; it only gives this browser
 its own count of wrong passwords, so a stranger who guesses cannot shut the parent out.
 A phone linked with a code (Stage 41) gets the same `learners.family_device` cookie. The code
 is shown as text and as a QR code drawn by our own server; tries to use a code are counted
