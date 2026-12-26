@@ -406,15 +406,16 @@ for (const [lang, w] of WORDS.entries())
     await app.close();
   });
 
-test("the dashboard: a real request first, then the pictures, each said once in words", async () => {
+test("the dashboard: a real request first, what comes next, then the pictures, each said once in words", async () => {
   const w = WORDS[0];
   const app = await open();
   await app.tap(w.progress.open("Neo"));
   const page = app.text();
   const order = [
     w.progress.youTitle,
-    w.overview.now,
     w.progress.nextTitle,
+    "This week",
+    w.overview.now,
     w.overview.chart,
     w.overview.tests,
     w.overview.coming,
@@ -502,6 +503,32 @@ test("the family home: every request, one small bar, and all of it for a screen 
     assert.doesNotMatch(zanele, /\.\.|undefined|null|false/);
     await app.close();
   }
+});
+
+test("the week's bars: alone and with help apart, in words too; an older server sends none", async () => {
+  const d = await sampleParent().load("home", {}, 0);
+  const { story } = d.children.find((c) => c.nickname === "Neo").learning;
+  const bars = v.storyBars(story);
+  assert.equal(bars.length, 7);
+  for (const b of bars) assert.ok(b.a + b.h <= 1 && b.all === b.alone + b.helped);
+  // Four questions are not drawn as a full bar.
+  const few = v.storyBars({ bars: [{ alone: 3, helped: 1 }] })[0];
+  assert.equal(few.a, 0.3);
+  assert.equal(few.h, 0.1);
+  const said = v.storyText(story);
+  assert.equal(said.length, 1 + bars.filter((b) => b.all > 0).length);
+  assert.match(said[1], /\d+ questions?, \d+ alone, \d+ with help/);
+  for (const n of v.namedLines(story)) assert.doesNotMatch(`${n.heading} ${n.text}`, FORBIDDEN);
+
+  const old = structuredClone(d);
+  for (const c of old.children) {
+    delete c.learning.story;
+    delete c.learning.answer;
+  }
+  assert.ok(v.CHECKS.home(old), "an older server's reply still opens");
+  const broken = structuredClone(d);
+  broken.children[0].learning.story.bars[0].alone = -1;
+  assert.throws(() => v.CHECKS.home(broken), /invalid_response/);
 });
 
 test("written answers: the button promises to show which, because marking is on the website", async () => {

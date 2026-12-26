@@ -14,6 +14,7 @@ import "server-only";
 import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
 import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
 import { calmWords } from "@/app/account/children/[childId]/progress/calm-words";
+import { plainAnswer } from "@/app/account/children/[childId]/progress/plain-answer";
 import { displayTitle } from "@/components/kids/title";
 import { familyOverview } from "@/dashboard/dashboard";
 import {
@@ -24,6 +25,14 @@ import {
   type ParentProgress,
   type Taught,
 } from "@/dashboard/parent-progress";
+import {
+  besideRequest,
+  currentStory,
+  highlights,
+  totalOf,
+  type Highlights,
+  type WorkBars,
+} from "@/dashboard/parent-story";
 import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-week";
 import { filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
 import type { Db } from "@/db/client";
@@ -31,6 +40,7 @@ import { saDay } from "@/diagnosis/evidence";
 import { practiceTestReport, practiceTestsForParent } from "@/exams/practice-test";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
 import { helpLessons } from "@/i18n/help-lessons";
+import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { inThePlan } from "@/i18n/topic-names-for-parents";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
@@ -127,6 +137,66 @@ const eventOf = (e: FamilyItem) => ({
   child: { id: e.child.id, nickname: e.child.nickname, avatarKey: e.child.avatarKey },
 });
 
+/**
+ * The bars of a week or month and what went well or needed help, already in the website's own words
+ * (src/i18n/parent/story.ts): the phone only draws it. An older app does not read it.
+ */
+function storyOf(
+  { work, h, last }: { work: WorkBars; h: Highlights; last?: string | null },
+  o: { language: ParentLanguage; title: string; none: string },
+) {
+  const { language } = o;
+  const t = storyWords(language);
+  const sum = totalOf(work);
+  const any = sum.questions > 0;
+  return {
+    title: o.title,
+    questions: any ? t.questions(sum.questions) : null,
+    none: any ? null : [o.none, last && t.last(dayText(last, language))].filter(Boolean).join(" "),
+    bars: work.bars.map((b, i) => ({
+      label: barLabel(b, i, work.kind, language),
+      alone: b.alone,
+      helped: b.helped,
+      ahead: b.ahead,
+      now: b.now,
+      says: barSays(b, language),
+    })),
+    key: { alone: `${sum.alone} ${t.alone}`, helped: `${sum.helped} ${t.helped}` },
+    /** Said above what is named, when it is about all the work and not this week's. */
+    soFar: any ? null : t.soFar,
+    named: (["well", "help"] as const)
+      .filter((k) => h[k].items.length > 0)
+      .map((k) => ({
+        id: k,
+        judged: h[k].judged,
+        heading: headingOf(h, k, language),
+        items: h[k].items.map((n) => ({
+          title: displayTitle(n.title),
+          say: sayText(n, language),
+        })),
+      })),
+  };
+}
+const besideStory = (p: ParentProgress, s: ReturnType<typeof currentStory>) => ({
+  ...s,
+  h: besideRequest(s.h, p),
+});
+/** This week, for one child of the family; null before the first work. */
+const weekStory = (p: ParentProgress, today: string) => {
+  const t = storyWords(p.language);
+  return p.work.length === 0
+    ? null
+    : storyOf(besideStory(p, currentStory(p, today)), {
+        language: p.language,
+        title: t.thisWeek,
+        none: t.noneWeek,
+      });
+};
+const answerOf = (p: ParentProgress) => {
+  const { main, activity, checkup, remembered } = plainAnswer(p);
+  return { main, more: [activity, checkup, remembered].filter((x) => x !== null) };
+};
+
 // ─── The screens ───
 
 /** The family home (as src/app/account/page.tsx): each child with one line, and what is coming. */
@@ -167,6 +237,8 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
             group,
             count: items.filter((x) => x.group === group).length,
           })),
+          answer: answerOf(p),
+          story: weekStory(p, calendar.today),
           // One short line for each child: how the teaching stands is told on the child's page.
           youCan:
             p.youCan.kind === "asked"
@@ -217,6 +289,8 @@ export const parentChildProgress = (
     const today = todayInSA(now);
     const filter = readFilter(o, all);
     const p = filterProgress(all, filter, today);
+    const month = filter.period === "month";
+    const t = storyWords(language);
     return {
       version: VERSION,
       language,
@@ -248,6 +322,27 @@ export const parentChildProgress = (
         })),
       })),
       answers: tally(p.subjects.flatMap((s) => s.answers)),
+      /** About everything, whatever is chosen (as on the website). */
+      answer: answerOf(all),
+      story:
+        all.work.length === 0
+          ? null
+          : storyOf(
+              besideStory(
+                p,
+                currentStory(
+                  p,
+                  today,
+                  month ? "month" : "week",
+                  p.improved.slice(0, 2).map((x) => x.title),
+                ),
+              ),
+              {
+                language,
+                title: month ? t.thisMonth : t.thisWeek,
+                none: month ? t.noneMonth : t.noneWeek,
+              },
+            ),
       next: named(p.next),
       youCan: named(p.youCan),
       alsoAsked: p.alsoAsked.map(named),
@@ -284,6 +379,14 @@ const periodOf = (d: ParentWeek) => {
     })),
     helpLessons: helpLessons(d.p.language, d.p.child.nickname, d.helpLessons, now ? d.kind : null),
     answers: tally(d.answers),
+    /** Null when no question was answered. */
+    story:
+      totalOf(d.work).questions === 0
+        ? null
+        : storyOf(
+            { work: d.work, h: highlights(d.p, { from: d.from, to: d.to, now }) },
+            { language: d.p.language, title: "", none: "" },
+          ),
     improved: improvedOf(d.improved),
     lessons: lessonsOf(d.lessons),
     journeys: now ? journeysOf(d.p, true) : [],

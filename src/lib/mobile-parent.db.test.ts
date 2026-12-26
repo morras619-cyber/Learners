@@ -135,6 +135,14 @@ const tallyAt = (at: string) => ({
   [`${at}.own`]: "of right",
   [`${at}.helped`]: "of right",
 });
+/** The bars and what went well or needed help: counts, and the website's own words. */
+const storyAt = (at: string) => ({
+  [`${at}.story`]: "bars key named none questions soFar title",
+  [`${at}.story.bars[]`]: "ahead alone helped label now says",
+  [`${at}.story.key`]: "alone helped",
+  [`${at}.story.named[]`]: "heading id items judged",
+  [`${at}.story.named[].items[]`]: "say title",
+});
 const learntAt = (at: string) => ({
   [`${at}.child`]: "grade id nickname",
   [`${at}.improved[]`]: "aloneOn day level title",
@@ -146,14 +154,17 @@ const learntAt = (at: string) => ({
   [`${at}.youCan`]: ASKED,
   [`${at}.alsoAsked[]`]: ASKED,
   ...tallyAt(`${at}.answers`),
+  ...storyAt(at),
 });
 const PERIOD =
-  "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft taught tests to toldElsewhere topics version youCan";
+  "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft story taught tests to toldElsewhere topics version youCan";
 const KEYS: Record<string, string | string[]> = {
   home: "children coming reminders showsDraft today version",
   "home.children[]": "avatarKey grade id lastActive learning locked nickname",
   "home.children[].lastActive": "day time",
-  "home.children[].learning": "activity alsoAsked groups youCan",
+  "home.children[].learning": "activity alsoAsked answer groups story youCan",
+  ...storyAt("home.children[].learning"),
+  "home.children[].learning.answer": "main more",
   "home.children[].learning.groups[]": "count group",
   "home.children[].learning.youCan": YOU_CAN,
   "home.children[].learning.alsoAsked[]": YOU_CAN,
@@ -179,7 +190,8 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.questions[]": "answer choices question",
   "ready.help.watchOut": "kind text",
   progress:
-    "aloneBefore alsoAsked answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft subjects tests today version youCan",
+    "aloneBefore alsoAsked answer answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
+  "progress.answer": "main more",
   ...learntAt("progress"),
   "progress.family[]": KID,
   "progress.filter": "period subject",

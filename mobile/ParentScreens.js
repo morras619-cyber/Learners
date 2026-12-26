@@ -7,6 +7,7 @@
 import React from "react";
 import { Pressable, View } from "react-native";
 import {
+  Answer,
   AnswerBars,
   Answers,
   BarKey,
@@ -17,7 +18,11 @@ import {
   ForAll,
   Go,
   Menu,
+  NamedShort,
   Sign,
+  Squares,
+  Story,
+  StoryBars,
   StatusBar,
   StepHeads,
   StepsRow,
@@ -127,6 +132,8 @@ export function Home({ d }) {
           : h.notYet;
         const asks = v.asksParent(c.learning?.youCan);
         const lines = v.childLines(c, w);
+        const answer = v.answerLines(c.learning?.answer);
+        const story = c.learning?.story;
         const bar = v.childBar(c, w);
         const about = `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`;
         return (
@@ -138,7 +145,10 @@ export function Home({ d }) {
               w.progress.open(c.nickname),
               c.locked && w.own.locked,
               about,
+              ...answer,
+              ...(story ? v.storyText(story) : []),
               bar && `${bar.name}: ${bar.inWords}`,
+              ...v.namedLines(story).map((n) => `${n.heading}: ${n.text}`),
               ...lines,
             ]
               .filter(Boolean)
@@ -157,12 +167,27 @@ export function Home({ d }) {
               </View>
               <T style={s.arrow}>›</T>
             </View>
+            {answer.map((x, i) => (
+              <T key={x} kind={i === 0 ? "h3" : undefined} accessibilityRole="text">
+                {x}
+              </T>
+            ))}
+            {story && (
+              <View style={{ gap: 6 }}>
+                <T>
+                  <T kind="strong">{story.title}</T>
+                  {story.questions ? ` · ${story.questions}` : ""}
+                </T>
+                {story.questions ? <StoryBars story={story} small /> : <T kind="small">{story.none}</T>}
+              </View>
+            )}
             {bar && (
               <View testID="child-bar">
-                <StatusBar bar={bar} />
+                <Squares parts={bar.parts} />
                 <T kind="small">{bar.inWords}</T>
               </View>
             )}
+            {story && <NamedShort story={story} />}
             {lines.map((x) => (
               <T key={x}>{x}</T>
             ))}
@@ -351,13 +376,12 @@ function StatusNow({ d, onAll }) {
 
 /** One look tells where things stand; the rest is a tap away. */
 export function Dashboard({ d }) {
-  const { w, wide, open } = useParent();
+  const { w, open } = useParent();
   const { subject, period } = d.filter;
   const urgent = v.asksParent(d.youCan);
   const childId = d.child.id;
   const onAll = () => open("details", { childId, subject, period });
   const status = <StatusNow key="status" d={d} onAll={onAll} />;
-  const next = <WhatNext key="next" d={d} withYou={!urgent} />;
   const seen = <Seen key="seen" d={d} onAll={onAll} />;
   const rest = [
     d.tests.length > 0 && <TestResults key="tests" d={d} />,
@@ -367,15 +391,14 @@ export function Dashboard({ d }) {
       </Coming>
     ),
   ].filter(Boolean);
-  // On a phone the next step comes straight after the first picture; on a tablet the two pictures
-  // stand side by side and it follows them.
+  // As on the website: the plain answer with what comes next, then the pictures.
   return (
     <>
       <Choices d={d} />
-      {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
       {urgent && <WhatYouCanDo d={d} />}
-      <Columns>{wide ? [status, seen] : [status, next, seen]}</Columns>
-      {(wide || rest.length > 0) && <Columns>{wide ? [next, ...rest] : rest}</Columns>}
+      <Answer d={d} />
+      <Columns>{[d.story && <Story key="story" story={d.story} />, status].filter(Boolean)}</Columns>
+      <Columns>{[seen, ...rest]}</Columns>
       <Go label={w.overview.detail} onPress={onAll} />
       <Go label={w.progress.week.link} onPress={() => open("week", { childId })} />
       <Go label={w.period.month.link} onPress={() => open("month", { childId })} />
@@ -494,7 +517,7 @@ export function Period({ d }) {
   return (
     <>
       <T kind="h2">{n}</T>
-      <T>{p.week.of(v.shortDay(d.from, lang), v.shortDay(d.to, lang))}</T>
+      {!d.story && <T>{p.week.of(v.shortDay(d.from, lang), v.shortDay(d.to, lang))}</T>}
       <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 24 }}>
         {d.before && <Go plain label={words.before} onPress={() => go(d.before)} />}
         {d.after && <Go plain label={words.after} onPress={() => go(d.after)} />}
@@ -503,6 +526,12 @@ export function Period({ d }) {
         <T>{words.nothing(n)}</T>
       ) : (
         <>
+          {d.story && (
+            <Story
+              story={d.story}
+              title={p.week.of(v.shortDay(d.from, lang), v.shortDay(d.to, lang))}
+            />
+          )}
           <Columns>
             <ShownAlone key="improved" d={d} none={words.improvedNone} />
             <Answers key="answers" answers={d.answers} />
