@@ -201,6 +201,8 @@ export function QuestionCard(props: Props) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   // How to start, from the lesson the child has just worked through ("Start with the ones.").
   const [firstMove, setFirstMove] = useState<string | null>(null);
+  // The lesson was closed, with or without such a line: "Not quite" does not come back.
+  const [lessonSeen, setLessonSeen] = useState(false);
   const firstMoveRef = useRef<HTMLParagraphElement>(null);
   // The question's own note: the tips are read with it on the screen.
   const note = useRef<HTMLDivElement>(null);
@@ -254,11 +256,18 @@ export function QuestionCard(props: Props) {
   function closeLesson() {
     setLesson(null);
     setWordLesson(null);
-    // After a word lesson too: its closing line is the one tip that stays.
+    // After a word lesson too: its closing line is the one tip that stays. A lesson about the
+    // child's own clue leaves the clue itself: a tip may only point at what is on the screen.
     if (look && wordLesson && !feedback && !done)
-      setFirstMove(firstMoveIn(wordLesson.steps[wordLesson.steps.length - 1].say));
+      setFirstMove(
+        (wordLesson.own && q.tap?.hint) ||
+          firstMoveIn(wordLesson.steps[wordLesson.steps.length - 1].say),
+      );
+    if (look && answering) setLessonSeen(true);
     const from = openedFrom.current;
-    if (look) (from instanceof HTMLButtonElement ? from : start.current)?.focus();
+    // The box with the button goes away after the lesson: then the question itself gets the focus.
+    const back = from instanceof HTMLButtonElement && !helpAgain.current?.contains(from);
+    if (look) (back ? from : start.current)?.focus();
   }
 
   /** "Show me how": the tutor works through a similar example (not this question). */
@@ -323,6 +332,7 @@ export function QuestionCard(props: Props) {
     setHelp(h);
     setStartTip(tip);
     setFirstMove(null);
+    setLessonSeen(false);
     setTyped("");
     setHintOpen(false);
     setTryKey((k) => k + 1);
@@ -444,8 +454,9 @@ export function QuestionCard(props: Props) {
       </button>
     );
 
-  // Calm, back from the lesson: one tip, the question and its answers. "Show me how" waits below.
-  const taught = !!look && !!firstMove;
+  // Calm, back from the lesson: one tip (if the lesson has one), the question and its answers.
+  // "Show me how" waits below.
+  const taught = !!look && (!!firstMove || lessonSeen);
   const showsExample = help?.step === "again" && help.canShowExample;
   /** "Almost!" is not true of a wrong guess between two answers. */
   const twoWays = q.tap ? q.tap.options.length <= 2 : choices?.length === 2;

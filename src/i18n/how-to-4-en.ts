@@ -33,10 +33,12 @@ export const howTo4En = {
     under: "Write comma under comma.",
     sameKind: "Then tenths stand under tenths. We only add or take away the same kind.",
     fillNought: (from: S, to: S) => `${from} is the same as ${to}, so fill in a 0.`,
+    fillNoughts: (from: S, to: S) => `${from} is the same as ${to}, so fill in the zeros.`,
     tapColumns: "Tap each column, from the right.",
     carry: "Ten of one kind make 1 of the next kind. That 1 goes to the left.",
-    noChange: "Tenths with tenths, units with units. Start at the right.",
+    noChange: "Every column works by itself here. Start at the right.",
     borrow: "Not enough? Open 1 from the left. It is worth 10 here.",
+    close: (answer: S, near: S) => `${answer} is close to ${near}`,
     fits: (answer: S, near: S) =>
       `${answer} is close to ${near}. So the comma is in the right place.`,
     yoursColumns:
@@ -126,6 +128,8 @@ export const howTo4En = {
     shareLine: (have: S, kind: S, k: S, each: S, left: S | null) =>
       `${have} ${kind} ÷ ${k} = ${each}${left ? `, ${left} left` : ""}`,
     shareOn: "What is left gets changed: 1 of a kind is 10 of the next kind. Share again.",
+    shareMore: (from: S, to: S) =>
+      `${from} is the same as ${to}. So change what is left and go on: 1 is 10 of the next kind.`,
     commaAfter: (answer: S, near: S) =>
       `The comma comes after the wholes: ${answer}. It is close to ${near}.`,
     yoursShare: "Share the wholes first and write the comma. Change what is left, and share on.",

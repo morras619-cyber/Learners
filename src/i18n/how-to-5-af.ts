@@ -21,7 +21,7 @@ export const howTo5Af: HowTo5Messages = {
     halfway: "Dit is net halfpad om. Twee sye is nog oor.",
     oneLeft: "Een sy is nog oor. Ons het geloop tot ons terug was by die begin.",
     howMany: "Dit tel by hoeveel sye daar is. Ons soek hoe ver ons geloop het.",
-    onlyTimes: "Ons het een sy ná die ander geloop. Ons tel dus bymekaar.",
+    onlyTimes: "Ons het langs een sy ná die ander geloop. Ons tel dus bymekaar.",
     inside: "Dit tel die blokkies binne-in. Ons het om die buitekant geloop.",
     sum: (sum, total) => `${sum}. Dit is dus ${total} cm reg rondom.`,
     pairs: (first, second, total) =>
@@ -313,7 +313,7 @@ export const howTo5Af: HowTo5Messages = {
     tapTry: "Tik om getalle te probeer.",
     tried: (low, lowSquare, n, nn) =>
       `Met ${low} kry ons ${lowSquare}: te min. Met ${n} kry ons presies ${nn}.`,
-    found: (root, n) => `So ${root} is ${n}.`,
+    found: (root, n) => `Dus: ${root} is ${n}.`,
     yoursRoot:
       "Raai 'n getal en maal dit met homself. Te veel of te min? Probeer die volgende een.",
     build: (nn) => `'n Ander manier: bou 'n vierkant tot dit ${nn} klein blokkies het.`,
@@ -345,7 +345,7 @@ export const howTo5Af: HowTo5Messages = {
     cubeRootMeans: (n) => `Dieselfde getal, drie keer in 'n maalsom, moet ${n} wees.`,
     triedCubes: (n, all) => `Ons stop by ${n}, want dit maak presies ${all}.`,
     yoursCubeRoot:
-      "Probeer 2, dan 3, dan 4 ... Gebruik elkeen drie keer. Wanneer kry jy jou getal?",
+      "Begin met 'n klein getal en gebruik dit drie keer. Te min? Probeer die volgende getal.",
     test: (n, all) => `'n Ander manier: toets 'n getal deur te deel. Kom ons toets ${n} op ${all}.`,
     threeTimes: (n) => `Ons kon presies drie keer deur ${n} deel, en ons eindig by 1.`,
     yoursTest: "Raai 'n getal. Deel joune drie keer daardeur. Eindig jy by 1? Dan is dit reg.",
@@ -378,7 +378,7 @@ export const howTo5Af: HowTo5Messages = {
       `Ons begin met ${p}. As 'n priemgetal nie meer pas nie, probeer die volgende. Stop by 1.`,
     collected: (sum) => `Die getalle waardeur ons gedeel het, is die priemfaktore: ${sum}.`,
     yoursLadder:
-      "Deel deur 2 solank dit pas. Probeer dan 3, 5, 7, 11, ensovoorts. Is wat oorbly priem? Dan is jy klaar.",
+      "Deel deur 2 solank dit pas. Probeer dan 3, 5, 7, 11, ensovoorts. Is die getal wat oorbly 'n priemgetal? Dan is jy klaar.",
   },
 
   // ---------- Skuif, spieël of draai ----------

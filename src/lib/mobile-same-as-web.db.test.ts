@@ -42,6 +42,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { startChosen } from "@/exams/centre";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
 import { formsFor } from "@/homework/forms";
+import { homeworkOpenFor } from "@/i18n/homework-open";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
@@ -531,6 +532,18 @@ describe("the Homework Helper on the phone", () => {
       { do: "answer", sum: "24+13", answer: "37", tries: 0 },
     ])
       expect(await json(ask(kid, body))).toEqual({ version: 1, ok: false, say: h.checkOpen });
+    // One with a question to answer: the button to exactly that check-up, as on the website.
+    const real = await db.practiceSession.update({
+      where: { id: s.id },
+      data: { plan: { items: [{ prompt: "?" }] } },
+    });
+    const open = homeworkOpenFor("af");
+    const refused = await json(ask(kid, { do: "read", sum: "24+13" }));
+    expect(refused.say).toMatch(/^Jy het nog ’n Toets-jouself oop/);
+    expect(refused.open).toEqual({
+      ...{ kind: "checkup", id: real.id, topicId: topic.id, subjectCode: "MATH" },
+      label: open.finish(null),
+    });
     // Another family's child is not held back by it.
     const stranger = await child();
     expect(await json(ask(stranger, { do: "read", sum: "24+13" }))).toMatchObject({ ok: true });

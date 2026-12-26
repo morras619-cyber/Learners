@@ -6,6 +6,7 @@ import Link from "next/link";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { GROUPS, type ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
+import { helpLessons } from "@/i18n/help-lessons";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
 import { DraftNote, EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
@@ -38,6 +39,7 @@ export function ProgressDetails({
   const fw = filterWords(p.language);
   const w = progressWords(p.language);
   const filtered = filter.subject !== null || filter.period !== "all";
+  const helped = helpLessons(p.language, p.child.nickname, all.helpLessons, "soFar");
   const base = `/account/children/${p.child.id}`;
   return (
     <>
@@ -105,9 +107,15 @@ export function ProgressDetails({
       <Teaching
         lessons={p.lessons.slice(0, 5)}
         journeys={p.journeys}
-        none={filtered ? fw.taughtNone : w.taughtNone}
+        none={helped ?? (filtered ? fw.taughtNone : w.taughtNone)}
         p={p}
       />
+      {/* Counted over all the work so far, whatever is chosen above, and it says so. */}
+      {helped && p.lessons.length + p.journeys.length > 0 && (
+        <p className="text-base" data-testid="help-lessons">
+          {helped}
+        </p>
+      )}
       {filter.period !== "all" && all.journeys.length > p.journeys.length && (
         <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">
           {fw.taughtElsewhere}

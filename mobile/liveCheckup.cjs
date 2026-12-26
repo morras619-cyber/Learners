@@ -36,6 +36,24 @@ function checkupView(data, sessionId, topicId) {
   return data;
 }
 /**
+ * The last screen of a check-up in the server's words, the same for every child, and the practice
+ * it offers next (null: none may be offered now). An older server sends neither.
+ */
+function checkupEnd(view, lang) {
+  const text = (x) => typeof x === "string" && x.length > 0 && x.length <= 300;
+  const { end, practise } = view ?? {};
+  const said = text(end?.title) && Array.isArray(end.lines) && end.lines.every(text);
+  return {
+    title: said ? end.title : ["Check-up finished!", "Klaar!"][lang ? 1 : 0],
+    lines: said ? end.lines : [],
+    practise:
+      text(practise?.label) && text(practise.subjectCode)
+        ? { label: practise.label, subjectCode: practise.subjectCode }
+        : null,
+    stop: ["Stop for now", "Stop vir eers"][lang ? 1 : 0],
+  };
+}
+/**
  * Decision 271: the "How did you choose your answer?" question the server may send after a
  * check-up answer (`reasonAsk`), checked. Null when there is none or it is malformed (the
  * check-up then simply carries on). Only codes and labels: never right or wrong.
@@ -69,4 +87,25 @@ const REASON_WORDS = [
     thanks: "Dankie dat jy my vertel het!",
   },
 ];
-module.exports = { diagnosticAnswer, checkupView, reasonAskOf, REASON_WORDS };
+/** Short labels, so the question fits one phone screen (src/i18n/reason-short.ts). */
+const SHORT_REASONS = [
+  {
+    looked_at_top_numbers: "The top numbers",
+    looked_at_bottom_numbers: "The bottom numbers",
+    pictured_it: "A picture in my head",
+    guessed: "I guessed",
+    not_sure: "I'm not sure",
+  },
+  {
+    looked_at_top_numbers: "Die boonste getalle",
+    looked_at_bottom_numbers: "Die onderste getalle",
+    pictured_it: "’n Prent in my kop",
+    guessed: "Ek het geraai",
+    not_sure: "Ek is nie seker nie",
+  },
+];
+const shortReason = (c, lang) => SHORT_REASONS[lang ? 1 : 0][c.code] ?? c.label;
+module.exports = {
+  SHORT_REASONS,
+  shortReason,
+  diagnosticAnswer, checkupView, checkupEnd, reasonAskOf, REASON_WORDS };

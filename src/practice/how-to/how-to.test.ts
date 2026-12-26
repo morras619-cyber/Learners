@@ -57,9 +57,7 @@ function noLessonYet(kind: string, own: GeneratedQuestion): boolean {
     const [a, b] = numbersIn(own.prompt);
     return /^(Equal|Gelyke)/.test(says) ? a > 10 || b > 10 : b > 10 || a / b > 10;
   }
-  if (kind !== "add-subtract-fractions" || own.prompt.includes("+")) return false;
-  const [a, b] = [...own.prompt.matchAll(/(\d+)\/(\d+)/g)].map((x) => [+x[1], +x[2]]);
-  return a[1] !== b[1] && a[0] / a[1] < b[0] / b[1]; // different sizes and a whole to open
+  return false;
 }
 /** Every row of one kind, at every level, many times. */
 function* lessons(kind: string, lang: "en" | "af", times: number) {
@@ -350,7 +348,9 @@ describe("the other kinds: the example is the child's kind of question, and righ
         9,
       );
       const [d1, d2] = [...own.prompt.matchAll(/\/(\d+)/g)].map((x) => x[1]);
-      expect(said(lesson.steps).includes("Cut each")).toBe(d1 !== d2);
+      // Mixed numbers with different bottoms have their own lesson and tests (how-to-6.test.ts).
+      if (d1 === d2 || !/\d \d+\//.test(plain(own.prompt)))
+        expect(said(lesson.steps).includes("Cut each")).toBe(d1 !== d2);
       expect(own.type === "multiple_choice" && own.choices).not.toContain(lesson.answer);
     }
   });
@@ -525,8 +525,13 @@ describe("second round of corrections (26 December 2026)", () => {
     const [whole] = make("add-subtract-fractions", "3/5 + 4/5 = ?", "1 2/5", 6, {});
     expect(said(whole.steps)).toContain("make 1 whole");
     expect(valuesIn(whole.answer)[0]).toBeGreaterThan(1);
-    // Different sizes and a whole to open: no lesson yet.
-    expect(make("add-subtract-fractions", "4 1/3 − 1 1/2 = ?", "2 5/6", 7, {})[0]).toBeNull();
+    // Different sizes and a whole to open: the same task, with small bottom numbers.
+    const [both] = make("add-subtract-fractions", "5 5/12 − 2 7/11 = ?", "2 103/132", 7, {});
+    expect(said(both.steps)).toContain("open 1 whole");
+    const [c, d] = valuesIn(both.prompt);
+    expect(c % 1).toBeLessThan(d % 1);
+    expect(d).toBeGreaterThan(1);
+    expect(valuesIn(both.answer)[0]).toBeCloseTo(c - d, 9);
   });
 
   it("just before, just after and between: the second way is a number line with a gap", () => {

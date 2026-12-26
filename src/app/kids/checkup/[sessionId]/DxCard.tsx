@@ -10,6 +10,8 @@ import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
 import { questionCalmFor } from "@/i18n/question-calm";
+import { fractionPadFor } from "@/i18n/fraction-pad";
+import { shortReason } from "@/i18n/reason-short";
 import { reasonMessagesFor } from "@/i18n/reason";
 import type { ReasonCode } from "@/learning/fractions-ideas";
 import type {
@@ -21,6 +23,7 @@ import type {
   DxScreenQuestion,
 } from "@/diagnosis/checkup";
 import { dxAnswerAction, dxHelpAction, dxReasonAction } from "../actions";
+import { padRoom } from "../pad-room";
 import { Visual } from "@/components/kids/Visual";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { ModeTag } from "@/components/sketch/Teaching";
@@ -92,12 +95,17 @@ function Box({
       onClick={onSelect}
       aria-label={`${label}: ${value || "-"}`}
       aria-pressed={active}
-      className={`flex min-h-14 w-24 items-center justify-center rounded-2xl bg-white text-4xl font-extrabold ${
+      className={`flex min-h-12 w-24 items-center justify-center rounded-2xl bg-white text-4xl font-extrabold ${
         active ? "ring-brand-teal shadow-md ring-4" : "ring-2 ring-[#d9d4ec]"
       }`}
     >
-      {value}
-      {active && <span className="bg-brand-teal ml-0.5 h-9 w-1 animate-pulse" aria-hidden />}
+      {/* An empty box says what goes in it, so no line of instructions is needed. */}
+      {value || (
+        <span className="px-1 text-base leading-tight font-semibold text-zinc-600">{label}</span>
+      )}
+      {active && value && (
+        <span className="bg-brand-teal ml-0.5 h-9 w-1 animate-pulse" aria-hidden />
+      )}
     </button>
   );
 }
@@ -112,10 +120,11 @@ function NumberPad({
   /** The "next box" key (fraction answers only). */
   next?: { label: string; disabled: boolean; onPress: () => void };
 }) {
-  const keys = ["1", "2", "3", "delete", "4", "5", "6", "0", "7", "8", "9"];
+  // Two rows, so the question, the keys and Check fit on a small phone together.
+  const keys = ["1", "2", "3", "4", "5", "delete", "6", "7", "8", "9", "0"];
   const look = useQuestionLook();
   return (
-    <div className="grid w-full grid-cols-4 gap-2" data-testid="number-pad">
+    <div className="grid w-full grid-cols-6 gap-1.5" data-testid="number-pad">
       {keys.map((k) => (
         <button
           key={k}
@@ -151,6 +160,9 @@ function NumberPad({
 }
 
 type Field = "whole" | "top" | "bottom";
+/** Where the child starts typing: at the whole number when the question itself has mixed numbers. */
+const firstField = (q: DxScreenQuestion): Field =>
+  q.type !== "fraction" || (q.allowWhole && /\d[ \u00a0]\d+\/\d/.test(q.prompt)) ? "whole" : "top";
 
 /**
  * A check-up or practice question. In a check-up or "show what you learnt" the child is never
@@ -202,35 +214,28 @@ export function DxCard({
   const [showHint, setShowHint] = useState(false);
   const [values, setValues] = useState<Record<Field, string>>({ whole: "", top: "", bottom: "" });
   const isFraction = question.type === "fraction";
-  const [field, setField] = useState<Field>(isFraction ? "top" : "whole");
-  // The whole-number box (as in 2 3/4) is shown only when the child asks for it.
-  const [showWhole, setShowWhole] = useState(false);
-  const order: Field[] = showWhole ? ["whole", "top", "bottom"] : ["top", "bottom"];
+  const [field, setField] = useState<Field>(firstField(question));
+  // The whole-number box is there from the start wherever a whole number can be (part of) the
+  // answer: 3 1/5 + 1 4/5 is 5. Every question of such a kind has it, so it gives nothing away.
+  const order: Field[] = question.allowWhole ? ["whole", "top", "bottom"] : ["top", "bottom"];
   const nextField = order[order.indexOf(field) + 1];
-
-  function toggleWhole() {
-    if (showWhole) {
-      setValues((v) => ({ ...v, whole: "" }));
-      if (field === "whole") setField("top");
-    } else setField("whole");
-    setShowWhole(!showWhole);
-  }
+  const pad = fractionPadFor(language);
+  const typeAFraction = question.allowWhole ? pad.which : dx.typeAFraction;
 
   /** Stage 49a: show the next help step, with a fresh answer area. */
   function openHelp(h: DxHelpView) {
     setHelp(h);
     setShowHint(false);
     setValues({ whole: "", top: "", bottom: "" });
-    setShowWhole(false);
     const q = h.step === "twin" ? h.twin : own;
-    setField(q.type === "fraction" ? "top" : "whole");
+    setField(firstField(q));
     setQuestion(q);
   }
 
   function handleHelp(r: DxHelpResult) {
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
-      else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
+      else if (r.reason === "not_a_fraction") setMessage(typeAFraction);
       else refresh();
       return;
     }
@@ -293,7 +298,7 @@ export function DxCard({
           else playTryAgain();
         }
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
-      else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
+      else if (r.reason === "not_a_fraction") setMessage(typeAFraction);
       else refresh();
     });
   }
@@ -302,7 +307,8 @@ export function DxCard({
     setMessage(null);
     setValues((v) => {
       const cur = v[field];
-      const next = key === "delete" ? cur.slice(0, -1) : cur.length < 4 ? cur + key : cur;
+      const next =
+        key === "delete" ? cur.slice(0, -1) : cur.length < padRoom(question.type) ? cur + key : cur;
       return { ...v, [field]: next };
     });
   }
@@ -333,6 +339,21 @@ export function DxCard({
     question.type === "fraction"
       ? values.top !== "" || values.bottom !== "" || values.whole !== ""
       : values.whole !== "";
+
+  const checkButton = (
+    <button
+      type="submit"
+      disabled={pending || !canSend}
+      className={`${look?.check ?? BTN_CHECK} ${question.type === "fraction" ? "!px-2 !text-lg !leading-tight" : ""}`}
+    >
+      {question.type !== "fraction" && (
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
+          <Check className="h-6 w-6" />
+        </span>
+      )}
+      {t.checkAnswer}
+    </button>
+  );
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
@@ -513,37 +534,17 @@ export function DxCard({
           }}
         >
           {question.type === "fraction" ? (
-            <>
-              <p className="text-base text-zinc-700">{dx.fractionHelp}</p>
+            <div className="flex w-full items-center justify-center gap-3">
               <div className="flex items-center gap-3" data-testid="fraction-input">
-                {showWhole ? (
-                  <div className="flex flex-col items-center gap-1">
-                    <Box
-                      label={dx.wholeBox}
-                      value={values.whole}
-                      active={field === "whole"}
-                      onSelect={() => setField("whole")}
-                    />
-                    <button
-                      type="button"
-                      onClick={toggleWhole}
-                      className="min-h-12 px-2 text-base font-semibold text-blue-800 underline"
-                    >
-                      {dx.removeWhole}
-                    </button>
-                  </div>
-                ) : (
-                  question.allowWhole && (
-                    <button
-                      type="button"
-                      onClick={toggleWhole}
-                      className="min-h-14 w-24 rounded-2xl border-2 border-dashed border-blue-400 px-1 text-base leading-tight font-semibold text-blue-800"
-                    >
-                      {dx.addWhole}
-                    </button>
-                  )
+                {question.allowWhole && (
+                  <Box
+                    label={pad.whole}
+                    value={values.whole}
+                    active={field === "whole"}
+                    onSelect={() => setField("whole")}
+                  />
                 )}
-                <div className="flex flex-col items-center gap-1">
+                <div className="flex flex-col items-center gap-1.5">
                   <Box
                     label={dx.topBox}
                     value={values.top}
@@ -559,7 +560,9 @@ export function DxCard({
                   />
                 </div>
               </div>
-            </>
+              {/* Beside the boxes: on a small phone it stays on the screen with the keys. */}
+              <div className="min-w-0 flex-1">{checkButton}</div>
+            </div>
           ) : (
             <p
               className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl leading-[4rem] font-extrabold ring-4"
@@ -582,12 +585,7 @@ export function DxCard({
                 : undefined
             }
           />
-          <button type="submit" disabled={pending || !canSend} className={look?.check ?? BTN_CHECK}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#21a03a]">
-              <Check className="h-6 w-6" />
-            </span>
-            {t.checkAnswer}
-          </button>
+          {question.type !== "fraction" && checkButton}
           {!help && (
             <button
               type="button"
@@ -673,7 +671,7 @@ export function DxCard({
                 </p>
               ))}
             </div>
-          ) : (
+          ) : done.reasonAsk && !reasonGiven ? null : (
             <p
               className={`rounded-[24px] bg-white p-4 text-2xl font-bold ring-1 ring-black/5 ${SOFT_SHADOW}`}
               data-result="saved"
@@ -681,13 +679,13 @@ export function DxCard({
               {done.notSure ? dx.savedNotSure : done.finished ? w.lastSaved : dx.saved}
             </p>
           )}
+          {/* One question on one phone screen: short answers in two columns (reason-short.ts). */}
           {done.reasonAsk && !reasonGiven ? (
             <div
               data-testid="reason-ask"
-              className={`flex w-full flex-col gap-3 rounded-[24px] bg-[#efedfd] p-4 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+              className={`grid w-full grid-cols-2 gap-3 rounded-[24px] bg-[#efedfd] p-4 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
             >
-              <p className="text-2xl font-extrabold text-[#2d2670]">{why.title}</p>
-              <p className="text-lg text-[#3d3480]">{why.intro}</p>
+              <p className="col-span-2 text-2xl font-extrabold text-[#2d2670]">{why.title}</p>
               {done.reasonAsk.choices.map((c) => (
                 <button
                   key={c.code}
@@ -695,9 +693,9 @@ export function DxCard({
                   disabled={pending}
                   data-reason={c.code}
                   onClick={() => chooseReason(c.code)}
-                  className={`${look?.choice ?? CHOICE} min-h-14 px-4 text-left text-xl`}
+                  className={`${look?.choice ?? CHOICE} min-h-14 px-3 text-left text-lg leading-tight`}
                 >
-                  {c.label}
+                  {shortReason(language, c)}
                 </button>
               ))}
               <button
@@ -705,7 +703,7 @@ export function DxCard({
                 disabled={pending}
                 data-testid="reason-skip"
                 onClick={() => chooseReason(null)}
-                className={BTN_QUIET}
+                className={`${BTN_QUIET} min-h-14`}
               >
                 {why.skip}
               </button>

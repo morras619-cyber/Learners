@@ -5,10 +5,13 @@
  * go well are in journey-en.ts ("Good try!"). The Afrikaans still needs a language reviewer.
  */
 const en = {
-  thanks: "Thank you for trying!",
-  checkupDone: "Check-up finished.",
+  checkupDone: "Check-up finished!",
+  /** True for every child, however it went. */
+  checkupThanks: "Thank you! Your answers help me teach you.",
   /** There is no step yet: the answers of one day are too few to choose one. */
   another: "We will look a little more another day.",
+  /** Ordinary practice in the topic just looked at, where "Show me how" teaches. */
+  practise: (topic: string) => `Now practise: ${topic}`,
   /** Opens the child's next step itself. */
   nextStep: "My next step",
   /** A lesson to work through: help, never a test. */
@@ -20,9 +23,10 @@ const en = {
 };
 export type KindEndMessages = typeof en;
 const af: KindEndMessages = {
-  thanks: "Dankie dat jy probeer het!",
   checkupDone: "Klaar!",
+  checkupThanks: "Dankie! Jou antwoorde help my om jou te leer.",
   another: "Ons kyk 'n ander dag weer 'n bietjie verder.",
+  practise: (topic) => `Oefen nou: ${topic}`,
   nextStep: "My volgende stap",
   together: "Kom ons kyk saam na een",
   backTo: (topic) => `Terug na ${topic}`,

@@ -273,11 +273,11 @@ Counted with that rule on the old and the new code, 40 questions for each of the
 | ---------------------------------------------------------------------------------- | ------ | --- |
 | Another task (LCM for HCF, × 5 for × 100, the units digit for a thousands digit)   | 155    | 0   |
 | Two names to choose from and only the other one shown, which gives the answer away | 245    | 0   |
-| Easier numbers: no carry, exchange or remainder where the child's question has one | 371    | 25  |
+| Easier numbers: no carry, exchange or remainder where the child's question has one | 371    | 29  |
 | Half a sentence on the board as if it was a sum                                    | 452    | 0   |
-| Drafted lessons with easier numbers (stories, money, measures, first sums)         | 68     | 9   |
+| Drafted lessons with easier numbers (stories, money, measures, first sums)         | 68     | 15  |
 
-Before: 5 978 examples. Now 4 192, because more kinds have a lesson of their own. What is left is mostly very
+Before: 5 978 examples. Now 4 188, because more kinds have a lesson of their own. What is left is mostly very
 small numbers (2 + 2 when the question is 5 + 5): there every harder example says the child's answer.
 
 Also new: with two names, both cases are shown; an example always ends with the child's own question and a way
@@ -292,8 +292,10 @@ ways, every step and every question in it: 6 808 screens.
 | 390 × 664 | 141                | 0   |
 | 375 × 553 | 3 064              | 1   |
 
-The one left: the caption of a number line stands 4 px outside its white box; it can be read. The picture
-now takes the room that is left. `e2e/lesson-fit.spec.ts` plays one lesson of every kind and measures it.
+Counted again the same day, after other lessons were added and the wording above changed: 9 870 screens per
+size. Nothing is cut off and no button is covered at either size. On the smallest size 38 screens show the
+child's own shape with letters of 10 to 11 px (perimeter, area and equal fractions). The picture now takes
+the room that is left. `e2e/lesson-fit.spec.ts` plays one lesson of every kind and measures it.
 
 A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
 (teacher-review). The phone app, test results and parent pages still show the stored lines, and

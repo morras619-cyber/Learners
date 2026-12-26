@@ -33,6 +33,15 @@ export function sumSaid(say: string): string | null {
   return fact[0].toUpperCase() + fact.slice(1);
 }
 
+/** "22" alone under a picture says nothing: then the short sentence that says what 22 is. */
+function notBare(text: string | null | undefined, say: string): string | null {
+  if (!text || !/^[\d\u00a0 ]+$/.test(text)) return text ?? null;
+  const has = new RegExp(`(?<![\\d,/])${text}(?![\\d/])(?!,\\d)`);
+  const said = say.replace(/\.$/, "").split(/[.?:] /);
+  const about = said.filter((x) => has.test(x) && x.length <= SHORT && x !== text).at(-1);
+  return about ? about[0].toUpperCase() + about.slice(1) : text;
+}
+
 /** The same, chosen by the lesson itself. */
 export const under = (step: DoStep, text: string): DoStep => ({
   ...step,
@@ -52,6 +61,6 @@ export const withSums = (steps: DoStep[]): DoStep[] =>
     if (pic.kind !== "drawn" || pic.mark) return s;
     if (JSON.stringify(pic) !== JSON.stringify(pictureOf(steps[i - 1]))) return s;
     // A step with a question: its answer, once the child has found it.
-    const text = sumSaid(s.say) ?? named(s);
+    const text = notBare(sumSaid(s.say) ?? named(s), s.say);
     return text ? { ...s, draw: { ...pic, mark: { on: "sum", text } } } : s;
   });

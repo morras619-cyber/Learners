@@ -18,6 +18,7 @@ import { learningPageData } from "@/app/account/children/[childId]/learning/lear
 import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
+import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceAnswers, repeatedInTests } from "@/exams/own-work";
 import { answersToCheck, practiceTestsForParent } from "@/exams/practice-test";
@@ -36,6 +37,7 @@ import { getChild } from "@/lib/learners";
 import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
+import { lessonsOpened } from "@/practice/what-i-did";
 import { activityOf, checkupsDone, type Activity, type CheckupsDone } from "./parent-activity";
 import { tellApart } from "./tell-apart";
 
@@ -68,6 +70,8 @@ export type ParentItem = {
   slippedSince?: string;
   /** Followed step by step by the Brain (Grade 6 fractions so far): it has a history. */
   steps?: true;
+  /** The name in the school plan, where `title` is a friendlier one (small print). */
+  official?: string | null;
 };
 export type ParentSubject = {
   code: string;
@@ -361,6 +365,8 @@ export type ParentProgress = {
   youCan: YouCan;
   /** What was done, in counts; null when no question was answered yet. */
   activity: Activity | null;
+  /** On how many practice questions "Show me how" was opened so far (never whether it helped). */
+  helpLessons: number;
   /** Finished check-ups, one entry for each topic, the latest first. */
   checkups: CheckupsDone[];
   /** Every other real request, after the one in `youCan`: none may be hidden behind the first. */
@@ -384,21 +390,23 @@ export async function parentProgress(
   const now = o.now ?? new Date();
   const af = o.language === "af";
   const drafts = { allowDraftContent: o.allowDraftContent };
-  const [progress, learning, toCheck, planned, tested, activity, checkups] = await Promise.all([
-    learningProgress(db, child, drafts),
-    learningPageData(db, parentId, childId, {
-      language: o.language,
-      today: todayInSA(now),
-      allowDraftContent: o.allowDraftContent,
-      teachingEngine: o.teachingEngine,
-      now,
-    }),
-    answersToCheck(db, parentId, childId),
-    whatNext(db, parentId, childId, { ...drafts, now }),
-    practiceTestsForParent(db, parentId, childId, o.language),
-    activityOf(db, child.id, { language: o.language, now }),
-    checkupsDone(db, child.id),
-  ]);
+  const [progress, learning, toCheck, planned, tested, activity, checkups, helpLessons] =
+    await Promise.all([
+      learningProgress(db, child, drafts),
+      learningPageData(db, parentId, childId, {
+        language: o.language,
+        today: todayInSA(now),
+        allowDraftContent: o.allowDraftContent,
+        teachingEngine: o.teachingEngine,
+        now,
+      }),
+      answersToCheck(db, parentId, childId),
+      whatNext(db, parentId, childId, { ...drafts, now }),
+      practiceTestsForParent(db, parentId, childId, o.language),
+      activityOf(db, child.id, { language: o.language, now }),
+      checkupsDone(db, child.id),
+      lessonsOpened(db, child.id, {}),
+    ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
   const inBrain = new Set(
     progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
@@ -454,11 +462,17 @@ export async function parentProgress(
         })
       : null,
   ]);
+  // The friendly name the child reads too; the official one stands beside it in small print.
+  const reader = { gradeNumber: child.gradeNumber, language: o.language };
+  const nameOf = parentTopicName(reader);
+  const official = new Map(
+    topics.map((t) => [t.id, officialName(reader, (af ? t.names[0]?.title : null) ?? t.title)]),
+  );
   // A name that stands in more than one term says which one it is.
   const topicNames = tellApart(
     topics.map((t) => ({
       id: t.id,
-      title: (af ? t.names[0]?.title : null) ?? t.title,
+      title: nameOf((af ? t.names[0]?.title : null) ?? t.title),
       subject: (af ? t.subject.names[0]?.name : null) ?? t.subject.name,
       term: t.term.number,
       weeks: t.weeks,
@@ -473,6 +487,7 @@ export async function parentProgress(
     const items = s.items.map((x) => ({
       id: x.id,
       title: x.skill || x.taught ? skillName((x.skill ?? x.taught)!) : topicName(x.topicId),
+      ...(!x.skill && !x.taught && { official: official.get(x.topicId) ?? null }),
       group: x.needsTeaching ? ("needs" as const) : x.state,
       ...(x.skill?.understanding.laterCheck?.passed === false && {
         notYetLater: x.skill.understanding.laterCheck.day,
@@ -686,6 +701,7 @@ export async function parentProgress(
           }
         : planned,
     activity,
+    helpLessons,
     checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),
     // An old request is not repeated once the child can do that skill alone.
     youCan: youCan(notAlone, toCheck, subjects),

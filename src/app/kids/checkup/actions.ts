@@ -20,6 +20,7 @@ import {
   type ReasonResult,
 } from "@/diagnosis/checkup";
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
+import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { openTogether } from "@/practice/look-together";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
@@ -160,6 +161,16 @@ export async function dxReasonAction(input: z.infer<typeof ReasonInput>): Promis
   if (!parsed.success) return { ok: false, reason: "bad_choice" };
   // recordCheckupReason checks the check-up belongs to THIS child and asked this question.
   return recordCheckupReason(getDb(), learner.id, parsed.data);
+}
+
+/** At the end of the child's own check-up: practice in that topic, if it may be offered now. */
+export async function practiseAfterCheckupAction(sessionId: string) {
+  const { learner } = await requireChild();
+  const r = await practiseAfterCheckup(getDb(), learner, String(sessionId), {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (!r) redirect("/kids/home");
+  redirect(r.sessionId ? `/kids/practice/${r.sessionId}` : `/kids/topics/${r.topicId}`);
 }
 
 /**

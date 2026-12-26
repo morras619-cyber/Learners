@@ -50,6 +50,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await page.getByRole("link", { name: /Mathematics/ }).click();
   await page.getByRole("link", { name: "COMMON FRACTIONS" }).first().click();
   await expect(visible(page, /No marks and no stars/)).toBeVisible();
+  const topicUrl = page.url();
   await page.getByRole("button", { name: "Start the check-up" }).click();
   await expect(page).toHaveURL(/\/kids\/checkup\//);
   const sessionUrl = page.url();
@@ -81,7 +82,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await page.getByRole("button", { name: /^(Next|Finish)$/ }).click();
 
   // The rest: "I'm not sure yet" is always allowed.
-  const finished = visible(page, "Check-up finished.");
+  const finished = visible(page, "Check-up finished!");
   for (let i = 0; i < 30; i++) {
     const notSure = page.getByRole("button", { name: "I'm not sure yet" });
     await expect(notSure.or(finished)).toBeVisible();
@@ -94,7 +95,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await expect(visible(page, /^\+\d+ XP$/)).toBeVisible();
 
   // One day is too little to choose a step, so none is promised: one lesson to do together instead.
-  await expect(visible(page, "We will look a little more another day.")).toBeVisible();
+  await expect(visible(page, "Thank you! Your answers help me teach you.")).toBeVisible();
   await expect(page.getByText(/My next step|Your grown-up can see/)).toHaveCount(0);
   await page.getByRole("button", { name: "Let's look at one together" }).click();
   const lesson = page.getByRole("dialog");
@@ -105,9 +106,13 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await expect(lesson.getByRole("button", { name: /^Next/ })).toBeInViewport();
   await page.keyboard.press("Escape");
   await expect(lesson).toHaveCount(0);
+  // Not the same button again: practice in this very topic, and a place to stop.
+  await expect(page.getByRole("button", { name: "Let's look at one together" })).toHaveCount(0);
+  await expect(page.getByTestId("practise-after")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Stop for now" })).toBeVisible();
 
   // One check-up a day.
-  await page.getByRole("link", { name: /^Back to common fractions$/i }).click();
+  await page.goto(topicUrl);
   await expect(visible(page, /Check-up done for today/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Start the check-up" })).toHaveCount(0);
 

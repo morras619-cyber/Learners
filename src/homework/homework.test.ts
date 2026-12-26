@@ -378,3 +378,49 @@ describe("the child's own answer is in no example (found by chance in CI)", () =
     expect(saysAnswer("Thandi has 37 marbles.", r.sum)).toBe(false);
   });
 });
+
+describe("× and ÷ with a round number: the example has the same one (second review)", () => {
+  const zeros = (n: number) => (n % 10 ** (String(n).length - 1) === 0 ? String(n).length - 1 : 0);
+  it.each([
+    ["56 × 100", 4],
+    ["45 × 1 000", 5],
+    ["100 × 45", 5],
+    ["7 × 10", 3],
+    ["34 × 20", 4],
+    ["8 × 30", 4],
+    ["300 × 20", 4],
+    ["45 × 23", 5],
+    ["4 500 ÷ 100", 5],
+    ["70 ÷ 10", 3],
+    ["800 ÷ 4", 4],
+    ["960 ÷ 20", 5],
+  ])("%s (Grade %i)", (text, grade) => {
+    const r = readHomework(text, grade);
+    if (!r.ok) throw new Error(r.problem);
+    const s = support(r.sum, grade);
+    if (!s.ok) throw new Error(s.why);
+    const sum = r.sum as { a: number; b: number };
+    for (const m of [messagesFor("en"), messagesFor("af")])
+      for (let i = 1; i <= 40; i++) {
+        const x = workedExample(r.sum, s.family, grade, seededRng(i), m);
+        const [a, b] = x.prompt
+          .split(/ [×÷=] ?/)
+          .slice(0, 2)
+          .map((t) => Number(t.replace(/\D/g, "")));
+        expect(zeros(b), x.prompt).toBe(zeros(sum.b));
+        if (text.includes("×")) expect(zeros(a), x.prompt).toBe(zeros(sum.a));
+        else expect(zeros(a / b), x.prompt).toBe(zeros(sum.a / sum.b));
+        if (/^10+$/.test(String(sum.b))) expect(b).toBe(sum.b);
+        // Every sum that is written is right.
+        for (const step of x.steps)
+          for (const line of step.scene.kind === "lines" ? step.scene.lines : []) {
+            const sumText = line
+              .map((t) => t.text)
+              .join(" ")
+              .replace(/\u00a0/g, "");
+            const y = /^(\d+) ([×÷]) (\d+) = (\d+)/.exec(sumText);
+            if (y) expect(y[2] === "×" ? +y[1] * +y[3] : +y[1] / +y[3], sumText).toBe(+y[4]);
+          }
+      }
+  });
+});

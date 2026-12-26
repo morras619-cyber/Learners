@@ -337,10 +337,17 @@ export const howToEn = {
     shareRound: (k: S, who: Who) =>
       `Give each ${who.one} 1. That round uses ${k}. Each box is one round.`,
     shareAgain: (r: S, n: S) => `Go round again until all ${n} are gone. That is ${r} rounds.`,
-    shareStop: (r: S, over: S) =>
-      `Go round again. ${r} rounds, and then ${over} ${over === "1" ? "is" : "are"} left over: too few for another round.`,
     shareWhy: (r: S, who: Who) =>
       `Each round gives each ${who.one} 1. So ${r} rounds means ${r} each.`,
+    // Something is left over.
+    shareUntil: (r: S, left: S, one: boolean) =>
+      `Go round again: ${r} rounds. Now ${left} ${one ? "is" : "are"} left. That is too few for one more round.`,
+    shareLeft: (dealt: S, r: S, left: S, who: Who, one: boolean) =>
+      `We gave out ${dealt}. So each ${who.one} gets ${r}. The ${left} left over ${one ? "stays" : "stay"} in the box.`,
+    shareNear: (k: S, n: S) =>
+      `One round is a jump of ${k}. How many jumps before you go past ${n}?`,
+    shareStop: (at: S, n: S, left: S, one: boolean) =>
+      `You are at ${at}. One more jump goes past ${n}. So ${left} ${one ? "is" : "are"} left over.`,
     shareCheck: (s: S) => `Check: give them all back. ${s}.`,
     yoursShare: "Now your story. Give everyone 1. That is one round. How many rounds can you make?",
     yoursLeft:
@@ -370,10 +377,6 @@ export const howToEn = {
     yoursPast:
       "Now your story. How big is one jump? Will the next jump go past your number? Stop: the rest is left over.",
     groupJumps: (b: S, a: S) => `Each group is one jump of ${b}. Make ${a} jumps.`,
-    shareJumpsLeft: (k: S, n: S) =>
-      `One round is a jump of ${k}. Jump until the next jump would go past ${n}.`,
-    jumpsLeft: (n: S, over: S) =>
-      `The next jump goes past ${n}. So ${over} ${over === "1" ? "stays" : "stay"} in the box.`,
     shareJumps: (k: S, n: S) => `One round is a jump of ${k}. Jump until you reach ${n}.`,
     countJumps: (r: S, who: Who) => `Count the jumps: ${r}. So each ${who.one} gets ${r}.`,
     yoursJumps: "Now your story. How big is one jump?",

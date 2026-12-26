@@ -211,7 +211,11 @@ function youLink(y, childId, w) {
 /** Under a child's name on the family home: one calm line, or every request. */
 const childLines = (c, w) =>
   c.learning
-    ? [c.learning.youCan, ...c.learning.alsoAsked].map((y) => youText(y, c.nickname, w))
+    ? [
+        // What was done today; an older server does not send it.
+        ...(text(c.learning.activity) ? [c.learning.activity] : []),
+        ...[c.learning.youCan, ...c.learning.alsoAsked].map((y) => youText(y, c.nickname, w)),
+      ]
     : [w.progress.unavailable];
 /** The child's one small bar there: how many topics stand where. Null when nothing is known. */
 function childBar(c, w) {

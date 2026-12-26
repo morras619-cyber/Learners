@@ -44,21 +44,36 @@ function pushed(solid: SolidName, alt: string): Drawn {
       ...when,
       ...(gone ? { ink: "hidden" as const } : {}),
     }));
-  const lying = (x: number, gone = false): Part[] => {
-    const ink = gone ? ("hidden" as const) : ("solid" as const);
-    const top = floor - 74;
-    const end = `a13,37 0 0 1 0,74 a13,37 0 0 1 0,-74 Z`;
-    return solid === "cylinder"
-      ? [
-          path(ink, `M${x - 36},${top} h72 a13,37 0 0 1 0,74 h-72 a13,37 0 0 1 0,-74 Z`, {
-            from: 2,
-          }),
-          path(ink, `M${x - 36},${top} ${end}`, { from: 2 }),
-        ]
-      : [
-          path(ink, `M${x + 40},${floor - 20} L${x - 36},${top} a13,37 0 0 0 0,74 Z`, { from: 2 }),
-          path(ink, `M${x - 36},${top} ${end}`, { from: 2 }),
-        ];
+  // A cylinder lies with its round end towards us, or it could not roll to the side. The line on
+  // the end shows that it turns. A cone lies on its side, with its point in the middle.
+  const lying = (side: -1 | 1): Part[] => {
+    const ink = side < 0 ? ("hidden" as const) : ("solid" as const);
+    const when = { from: 2 };
+    if (solid === "cylinder") {
+      const [x, y, r] = [side < 0 ? 78 : 236, floor - 37, 37];
+      const turn = side < 0 ? 0 : (236 - 78) / r;
+      return [
+        path(ink, `M${x - 19},${y - 32} l30,-18 a${r},${r} 0 0 1 38,64 l-30,18 Z`, when),
+        path(
+          ink,
+          `M${x - r},${y} a${r},${r} 0 0 1 ${2 * r},0 a${r},${r} 0 0 1 ${-2 * r},0 Z`,
+          when,
+        ),
+        open(
+          side < 0 ? "hidden" : "line",
+          [
+            [x, y],
+            [x + Math.round(r * Math.sin(turn)), y - Math.round(r * Math.cos(turn))],
+          ],
+          when,
+        ),
+      ];
+    }
+    const [x, y] = [170 + side * 96, 96];
+    return [
+      path(ink, `M170,${y + 22} L${x},${y - 37} v74 Z`, when),
+      path(ink, `M${x},${y - 37} a13,37 0 0 1 0,74 a13,37 0 0 1 0,-74 Z`, when),
+    ];
   };
   const ball = solid === "sphere";
   const over = (when: { from?: number; to?: number }) =>
@@ -77,10 +92,15 @@ function pushed(solid: SolidName, alt: string): Drawn {
     196,
     alt,
     [
-      open("line", [
-        [16, floor + 1],
-        [324, floor + 1],
-      ]),
+      open(
+        "line",
+        [
+          [16, floor + 1],
+          [324, floor + 1],
+        ],
+        // The rolling cone is seen from higher up: then the table is all round it.
+        solid === "cone" ? { to: 1 } : {},
+      ),
       ...at(85, { to: 0 }),
       ...at(85, { from: 1, to }, true),
       ...at(255, { from: 1, to }),
@@ -93,7 +113,25 @@ function pushed(solid: SolidName, alt: string): Drawn {
             ],
             { from: 1, to },
           ),
-      ...(to ? [...lying(85, true), ...lying(255), over({ from: 2 })] : []),
+      ...(to
+        ? [
+            ...lying(-1),
+            ...lying(1),
+            solid === "cylinder"
+              ? over({ from: 2 })
+              : // Round its point, in front of it.
+                arrow(
+                  [
+                    [80, 146],
+                    [120, 172],
+                    [170, 180],
+                    [220, 172],
+                    [260, 146],
+                  ],
+                  { from: 2 },
+                ),
+          ]
+        : []),
     ],
     {
       taps: [

@@ -305,10 +305,16 @@ export const howToAf: HowToMessages = {
     shareRound: (k, who) =>
       `Gee vir elke ${who.one} 1. Daardie rondte gebruik ${k}. Elke blokkie is een rondte.`,
     shareAgain: (r, n) => `Gaan weer rond totdat al ${n} op is. Dit is ${r} rondtes.`,
-    shareStop: (r, over) =>
-      `Gaan weer rond. ${r} rondtes, en dan bly ${over} oor: te min vir nog 'n rondte.`,
     shareWhy: (r, who) =>
       `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
+    shareUntil: (r, left) =>
+      `Gaan weer rond: ${r} rondtes. Nou bly ${left} oor. Dit is te min vir nog 'n rondte.`,
+    shareLeft: (dealt, r, left, who) =>
+      `Ons het ${dealt} uitgedeel. Elke ${who.one} kry dus ${r}. Die ${left} wat oorbly, bly in die doos.`,
+    shareNear: (k, n) =>
+      `Een rondte is 'n sprong van ${k}. Hoeveel spronge voordat jy verby ${n} gaan?`,
+    shareStop: (at, n, left) =>
+      `Jy is by ${at}. Nog 'n sprong gaan verby ${n}. Daar bly dus ${left} oor.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
     yoursShare: "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes kan jy maak?",
     yoursLeft:
@@ -336,9 +342,6 @@ export const howToAf: HowToMessages = {
     yoursPast:
       "Nou jou storie. Hoe groot is een sprong? Gaan die volgende verby jou getal? Stop: wat oorbly, is die res.",
     groupJumps: (b, a) => `Elke groep is een sprong van ${b}. Maak ${a} spronge.`,
-    shareJumpsLeft: (k, n) =>
-      `Een rondte is 'n sprong van ${k}. Spring totdat die volgende sprong verby ${n} sou gaan.`,
-    jumpsLeft: (n, over) => `Die volgende sprong gaan verby ${n}. Dus bly ${over} in die doos.`,
     shareJumps: (k, n) => `Een rondte is 'n sprong van ${k}. Spring tot by ${n}.`,
     countJumps: (r, who) => `Tel die spronge: ${r}. Elke ${who.one} kry dus ${r}.`,
     yoursJumps: "Nou jou storie. Hoe groot is een sprong?",
