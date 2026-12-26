@@ -168,7 +168,7 @@ async function Topics({ params, searchParams }: Props) {
           )}
           <div id="topics" className="flex flex-col gap-5">
             {terms.length === 0 && (
-              <p className={`${sk.card} text-lg font-bold`}>{w.classOnlyWhy}</p>
+              <p className={`${sk.card} text-lg font-bold`}>{w.noneInSubject}</p>
             )}
             {terms.map((term) => {
               const names = distinctTitles(term.topics);

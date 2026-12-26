@@ -7,11 +7,13 @@ const en = {
   /** Topics of the class plan with no questions in the app: only their names, never a link. */
   classOnly: "More topics you do in class",
   classOnlyWhy: "We have no questions for these yet.",
+  /** In place of the terms, when no topic of the subject has a question. */
+  noneInSubject: "We have no questions for this subject yet.",
   otherTopic: "Choose another topic",
   /** Behind this tap: everything the start page of a practice exam says about its paper. */
   inThisPaper: "What is in this paper?",
   /** Exam Centre, Grades 1 to 3, with no recorded test. */
-  noTest: "No test now. Shall we learn something?",
+  noTest: "No test now. Let's learn something.",
   /** An empty calendar. */
   grownUpAdds: "A grown-up can add dates here.",
   seeWeek: "See my week",
@@ -22,11 +24,12 @@ export type ChildPageWords = typeof en;
 const af: ChildPageWords = {
   classOnly: "Nog onderwerpe wat julle in die klas doen",
   classOnlyWhy: "Ons het nog geen vrae hieroor nie.",
+  noneInSubject: "Ons het nog geen vrae vir hierdie vak nie.",
   otherTopic: "Kies ’n ander onderwerp",
   inThisPaper: "Wat is in hierdie vraestel?",
-  noTest: "Nou is daar geen toets nie. Sal ons iets leer?",
-  grownUpAdds: "’n Grootmens kan datums hier byvoeg.",
-  seeWeek: "Sien my week",
+  noTest: "Daar is nou geen toets nie. Kom ons leer iets.",
+  grownUpAdds: "’n Grootmens kan hier datums byvoeg.",
+  seeWeek: "Kyk na my week",
   moreSigns: "Nog tekens",
   moreKinds: "’n Ander soort vraag",
 };
