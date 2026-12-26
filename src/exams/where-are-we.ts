@@ -96,13 +96,15 @@ export async function answerTestToday(
   opts: Opts,
 ): ReturnType<typeof submitTypedAnswer> {
   const { screen = 0, ...answer } = input;
-  if (
-    (await openTestToday(db, learner, input.testId, opts)) === "ended" ||
-    (await testScreen(db, learner.id, input.testId)) !== screen
-  )
+  if ((await openTestToday(db, learner, input.testId, opts)) === "ended")
     return { ok: false, reason: "not_found" };
+  const now = await db.practiceTest.findFirst({
+    where: { id: input.testId, learnerProfileId: learner.id },
+    select: { plan: true },
+  });
+  if (!now || screenOf(now.plan) !== screen) return { ok: false, reason: "not_found" };
   try {
-    return await submitTypedAnswer(onlyOnScreen(db, input.testId, screen), learner.id, answer);
+    return await submitTypedAnswer(onlyAsRead(db, input.testId, now.plan), learner.id, answer);
   } catch (e) {
     if (e instanceof OtherScreen) return { ok: false, reason: "not_found" };
     throw e;
@@ -110,12 +112,14 @@ export async function answerTestToday(
 }
 
 class OtherScreen extends Error {}
+const lengthOf = (plan: unknown) => (plan as { items?: unknown[] } | null)?.items?.length ?? 0;
 /**
  * The database for storing one answer: the transaction that stores it (submitTestAnswer, part of
- * the content version and so not edited) first locks the test and looks at the screen once more.
- * A question taken out just before is then noticed; one taken out just after waits for the answer.
+ * the content version and so not edited) first locks the test and looks at it once more. A question
+ * taken out just before is then noticed, also a later one: how many there are decides whether this
+ * answer is the last. One taken out just after waits for the answer.
  */
-const onlyOnScreen = (db: Db, testId: string, screen: number): Db =>
+const onlyAsRead = (db: Db, testId: string, read: unknown): Db =>
   new Proxy(db, {
     get(target, key) {
       if (key !== "$transaction") return Reflect.get(target, key);
@@ -123,7 +127,12 @@ const onlyOnScreen = (db: Db, testId: string, screen: number): Db =>
         target.$transaction(async (tx) => {
           const [row] = await tx.$queryRaw<{ plan: unknown }[]>`
             SELECT "plan" FROM "app"."practice_tests" WHERE "id" = ${testId}::uuid FOR UPDATE`;
-          if (!row || screenOf(row.plan) !== screen) throw new OtherScreen();
+          if (
+            !row ||
+            screenOf(row.plan) !== screenOf(read) ||
+            lengthOf(row.plan) !== lengthOf(read)
+          )
+            throw new OtherScreen();
           return store(tx);
         });
     },

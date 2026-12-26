@@ -46,7 +46,9 @@ import {
   GET as stepsRoute,
   POST as startRoute,
 } from "@/app/api/mobile/v1/topics/[topicId]/steps/route";
+import { finishLessonAction } from "@/app/kids/checkup/actions";
 import { GET as lessonRoute } from "@/app/api/mobile/v1/lessons/[skillId]/route";
+import { POST as lessonDoneRoute } from "@/app/api/mobile/v1/lessons/[skillId]/complete/route";
 import { renderWholePage } from "@/app/kids/__fixtures__/render-page";
 import { startStepAction } from "@/app/kids/checkup/actions";
 import LessonPage from "@/app/kids/lesson/[skillId]/page";
@@ -219,6 +221,13 @@ describe("a held 'Learn it another way' (#114)", () => {
     expect(await lessonPage(c, "2")).toBe(`to:/kids/topics/${c.topicId}`);
     const before = await opened(c);
     expect(await onPhone(c, "2")).toEqual({ status: 404, body: { error: "not_available" } });
+    // "I read it to the end", sent for the way that was never shown (an old page, or by hand).
+    expect(await went(finishLessonAction(c.skillId, 2))).toBe(`to:/kids/topics/${c.topicId}`);
+    const done = await lessonDoneRoute(
+      c.phone(`lessons/${c.skillId}/complete`, { explanation: 2 }),
+      { params: Promise.resolve({ skillId: c.skillId }) },
+    );
+    expect(done.status).toBe(404);
     expect(await opened(c)).toBe(before); // refused before anything is written down
     // Controls: the first lesson itself, and a skill whose second one is not held.
     expect(await lessonPage(c, "1")).toBe("nowhere");
