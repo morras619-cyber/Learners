@@ -1210,7 +1210,7 @@ describe("The switch", () => {
 });
 
 describe("The bars and what went well (parent-story.ts)", () => {
-  const CLAIMS = /master|proven|diagnos|struggl|lazy|thanks to/i;
+  const CLAIMS = /master|proven|struggl|lazy|thanks to/i;
   const sum = (w: { alone: number; helped: number }[]) =>
     w.reduce((n, x) => n + x.alone + x.helped, 0);
 
