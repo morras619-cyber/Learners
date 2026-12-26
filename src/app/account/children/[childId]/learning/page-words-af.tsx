@@ -136,7 +136,7 @@ export const pageWordsAf: PageWords = {
 
   how: {
     title: "Hoe ons besluit",
-    items: (n) => [
+    items: (n, level) => [
       <>
         <strong>Sonder hulp</strong> beteken &apos;n eerste probeerslag, met geen wenk, geen
         voorbeeld en geen hulp nie, op &apos;n vraag wat {n} nog nie gesien het nie, en nie direk ná
@@ -148,17 +148,17 @@ export const pageWordsAf: PageWords = {
         &apos;n verwarring weg is nie.
       </>,
       <>
-        <strong>Begin dit regkry:</strong> {BRAIN_RULES.gettingIt.differentRight} verskillende vrae
-        reg (met of sonder hulp) op {BRAIN_RULES.gettingIt.days} verskillende dae.
+        <strong>{level.getting_it}:</strong> {BRAIN_RULES.gettingIt.differentRight} verskillende
+        vrae reg (met of sonder hulp) op {BRAIN_RULES.gettingIt.days} verskillende dae.
       </>,
       <>
-        <strong>Kan dit alleen doen:</strong> ten minste {RULES.strong.answers} antwoorde sonder
+        <strong>{level.can_do_alone}:</strong> ten minste {RULES.strong.answers} antwoorde sonder
         hulp, op {RULES.strong.days} verskillende dae, uit {RULES.strong.categories} soorte vrae,
         met ten minste {Math.round(RULES.strongAtLeast * 10)} uit elke 10 van die laaste{" "}
         {RULES.recentWindow} reg, en geen waarskynlike verwarring meer oor nie.
       </>,
       <>
-        <strong>Onthou dit:</strong> {BRAIN_RULES.remembers.passRight} van die eerste{" "}
+        <strong>{level.remembers_it}:</strong> {BRAIN_RULES.remembers.passRight} van die eerste{" "}
         {BRAIN_RULES.remembers.questions} antwoorde reg, ten minste{" "}
         {BRAIN_RULES.remembers.afterDays} dae later, met geen les, wenke of hulp tussenin nie.
         &apos;n Vlak kan weer afgaan as &apos;n latere toets nie goed gaan nie.

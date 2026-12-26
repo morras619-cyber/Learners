@@ -4,10 +4,9 @@ import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
 import { journeyMessagesFor } from "@/i18n/journey";
 import type { Learner } from "@/diagnosis/checkup";
-import { topicDiagnosis, type SkillPlan, type StepKind } from "@/diagnosis/report";
+import { childSteps } from "@/diagnosis/child-steps";
+import type { SkillPlan, StepKind } from "@/diagnosis/report";
 import { startCheckupAction, startStepAction } from "./actions";
-import { journeyCards } from "@/learning/engine/sitting";
-import { guardPlans } from "@/learning/engine/b51/guard";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import sk from "@/components/sketch/sketch.module.css";
 import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
@@ -48,24 +47,15 @@ export async function CheckupPanel({
   /** Show the topic name (on the home page, where several topics could be listed). */
   showTitle?: string;
 }) {
-  const d = await topicDiagnosis(getDb(), learner, topicId, {
+  const steps = await childSteps(getDb(), learner, topicId, {
     allowDraftContent: getConfig().allowDraftContent,
   });
-  if (!d) return null;
+  if (!steps) return null;
+  const { d, cards, plans } = steps;
   const language = toLanguage(learner.language);
   const sketch = getConfig().intelligentHome;
   const t = messagesFor(language).dx.ui;
   const j = journeyMessagesFor(language);
-  // I3: skills the shared teaching engine teaches this child show one journey card instead of
-  // the four steps. Empty when the TEACHING_ENGINE switch is off: everything stays as it was.
-  const cards = await journeyCards(getDb(), learner, topicId);
-  const inJourney = new Set(cards.map((c) => c.skillId));
-  // A-B51-3 (review B2; off unless B51_SLICE1): never a lesson step for a failed explanation.
-  const plans = await guardPlans(
-    getDb(),
-    learner.id,
-    d.plans.filter((p) => !inJourney.has(p.skillId)),
-  );
   const stepLabel = (kind: StepKind, status: string, explanation: 1 | 2) =>
     kind === "lesson"
       ? explanation === 2
