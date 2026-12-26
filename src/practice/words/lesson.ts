@@ -16,6 +16,8 @@ export type Card = {
   reply: string;
   /** In `order` only: said when the card is tapped too soon. */
   early?: string;
+  /** Shown as a tick or a cross once tapped: is this part true, does this one fit the sentence? */
+  mark?: "yes" | "no";
 };
 
 /** The one small thing to do in a step. */

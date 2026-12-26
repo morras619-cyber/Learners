@@ -1238,14 +1238,22 @@ const parts = (e: {
   prompt: `True or false? ${e.prompt}`,
   steps: [
     tell("This sentence has two facts. Cut it in two.", e.cut),
-    tryOut("Test each part alone. Tap a part.", e.tries),
+    tryOut(
+      "Test each part alone. Tap a part.",
+      e.tries.map((c) => ({ ...c, mark: c.fits ? "yes" : "no" })),
+    ),
     tell(e.so, e.sum),
     tell("Now you. Cut your sentence in two. Test each part."),
   ],
 });
+/** In a false sentence the card to find breaks it; in a true one, the others do not count. */
+const signOf = (c: Card, holds: boolean): Pick<Card, "mark"> =>
+  holds ? (c.fits ? { mark: "yes" } : {}) : { mark: c.fits ? "no" : "yes" };
 const all = (e: {
   band: "1-3" | "4-7";
   prompt: string;
+  /** Is the sentence true? */
+  holds: boolean;
   word: string;
   ask: string;
   tries: Card[];
@@ -1256,7 +1264,10 @@ const all = (e: {
   prompt: `True or false? ${e.prompt}`,
   steps: [
     tell(`The word '${e.word}' means every one. One that does not fit makes it false.`, e.ask),
-    tryOut("Test some examples. Tap each one.", e.tries),
+    tryOut(
+      "Test some examples. Tap each one.",
+      e.tries.map((c) => ({ ...c, ...signOf(c, e.holds) })),
+    ),
     tell(e.so),
     tell("Now you. Look for one that does not fit. None? Then it can be true."),
   ],
@@ -1309,6 +1320,7 @@ const truth: WordLesson[] = [
   all({
     band: "1-3",
     prompt: "All fruit is red.",
+    holds: false,
     word: "all",
     ask: "[All] fruit is red.",
     tries: [
@@ -1321,6 +1333,7 @@ const truth: WordLesson[] = [
   all({
     band: "1-3",
     prompt: "All birds have feathers.",
+    holds: true,
     word: "all",
     ask: "[All] birds have feathers.",
     tries: [
@@ -1333,6 +1346,7 @@ const truth: WordLesson[] = [
   all({
     band: "4-7",
     prompt: "All birds can fly.",
+    holds: false,
     word: "all",
     ask: "[All] birds can fly.",
     tries: [
@@ -1345,6 +1359,7 @@ const truth: WordLesson[] = [
   all({
     band: "4-7",
     prompt: "All insects have six legs.",
+    holds: true,
     word: "all",
     ask: "[All] insects have six legs.",
     tries: [
