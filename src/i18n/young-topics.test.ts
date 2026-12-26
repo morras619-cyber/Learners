@@ -1,6 +1,8 @@
 /** Friendly topic names for Grades 1 to 3: only there, and never an official name lost by accident. */
 import { describe, expect, it } from "vitest";
 import { displayTitle } from "@/components/kids/title";
+import { readTopicMap } from "@/curriculum/topic-map";
+import { TOPIC_MAPS } from "@/db/seed";
 import { topicNameFor } from "./young-topics";
 
 /** Every Grade 1 to 3 maths topic of the plan (December 2026), as the plan writes it. */
@@ -124,9 +126,25 @@ describe("topicNameFor", () => {
     expect(af(official)).toBe(afrikaans);
   });
 
-  it("Grade 3 place value has hundreds", () => {
-    const three = topicNameFor({ gradeNumber: 3, language: "en" });
-    expect(three("Place value")).toBe("Hundreds, tens and ones");
+  it.each([
+    [1, "Geometric patterns", "Patterns", "Patrone"],
+    [1, "PATTERNS, FUNCTIONS & ALGEBRA", "Make your own patterns", "Maak jou eie patrone"],
+    [1, "Position, orientation and views", "Where things are", "Waar dinge is"],
+    [
+      1,
+      "Position, orientation, views and direction (vocabulary)",
+      "Following directions",
+      "Volg aanwysings",
+    ],
+    [1, "Time: Passing of time", "Time goes by", "Tyd gaan verby"],
+    [2, "Geometric patterns", "Shape patterns", "Vormpatrone"],
+    [2, "SPACE AND SHAPE (S&S)", "Space and shape", "Ruimte en vorm"],
+    [3, "SPACE & SHAPE", "Space and shape", "Ruimte en vorm"],
+    // Only two-digit numbers in Term 1, so no "hundreds".
+    [3, "Place value", "What each digit is worth", "Wat elke syfer werd is"],
+  ])("Grade %i: %s", (gradeNumber, official, english, afrikaans) => {
+    expect(topicNameFor({ gradeNumber, language: "en" })(official)).toBe(english);
+    expect(topicNameFor({ gradeNumber, language: "af" })(official)).toBe(afrikaans);
   });
 
   it("a name goes through twice unchanged (the board gets it that way)", () => {
@@ -139,6 +157,32 @@ describe("topicNameFor", () => {
     expect(four("Calculations (context-free)")).toBe("Calculations (context-free)");
     expect(four("COMMON FRACTIONS")).toBe(displayTitle("COMMON FRACTIONS"));
   });
+
+  it("two topics of one term share a name only where the plan itself gives them one", async () => {
+    const plain = (t: string) =>
+      displayTitle(t)
+        .toLowerCase()
+        .replace(/[^a-zà-ÿ0-9]+/g, " ")
+        .trim();
+    let terms = 0;
+    for (const path of TOPIC_MAPS) {
+      const { source, topics } = await readTopicMap(path);
+      if (source.grade > 3) continue;
+      for (const language of ["en", "af"]) {
+        const name = topicNameFor({ gradeNumber: source.grade, language });
+        for (const term of new Set(topics.map((t) => t.term))) {
+          terms++;
+          const seen = new Map<string, string>();
+          for (const { title } of topics.filter((t) => t.term === term)) {
+            const before = seen.get(name(title));
+            if (before !== undefined) expect(plain(title), `${path} ${term}`).toBe(plain(before));
+            seen.set(name(title), title);
+          }
+        }
+      }
+    }
+    expect(terms).toBeGreaterThan(100);
+  }, 120_000);
 
   it("no Grade 1 to 3 maths topic is left with teacher words, in either language", () => {
     for (const t of OFFICIAL) {

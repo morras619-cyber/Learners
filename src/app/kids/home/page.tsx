@@ -42,6 +42,7 @@ import {
 import { FractionPies } from "@/components/kids/FractionPies";
 import { BACKGROUNDS, HATS, nextUnlock } from "@/lib/outfits";
 import type { ReactNode } from "react";
+import { distinctTitles } from "@/components/kids/title";
 import { childTopicName } from "@/lib/topic-name";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { EventCard, whenWords } from "../calendar/EventCard";
@@ -124,6 +125,14 @@ async function ChildHome() {
         subjectCode: inClass[0].subjectCode,
       }));
   const moreSteps = intelligent ? nextSteps : nextSteps.slice(1);
+  // Two "Time" topics of one subject never stand here under one name.
+  const stepName = (i: Item) =>
+    distinctTitles(
+      moreSteps
+        .filter((x) => x.subjectCode === i.subjectCode)
+        .map((x) => ({ id: x.topicId, title: x.title })),
+      topicName,
+    ).get(i.topicId)!;
   const moreInClass = inClass.filter((c) => c.topicId !== hero?.topicId);
   // The calendar: reminders that are due, else what is on in the next 3 days (at most 3).
   const today = todayInSA();
@@ -357,7 +366,7 @@ async function ChildHome() {
           {moreSteps.length > 0 && (
             <ListSection title={m.dx.ui.nextSteps} icon={<ClipboardIcon className="h-7 w-7" />}>
               {moreSteps.map((i) => (
-                <TopicRow key={i.topicId} item={{ ...i, title: topicName(i.title) }} />
+                <TopicRow key={i.topicId} item={{ ...i, title: stepName(i) }} />
               ))}
             </ListSection>
           )}
