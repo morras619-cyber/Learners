@@ -41,7 +41,7 @@ export function Lines({ pic, blocks, hit, spots, big, room, high }) {
   const track =
     pic.lines.length === 1 && pic.lines[0].length > 2 && !/[=+−×÷]/.test(pic.lines[0].map((t) => t.text).join(""));
   const full = track
-    ? Math.max(20, Math.min(big ? 46 : 36, (room - 16) / (chars * 0.72)))
+    ? Math.max(big ? 28 : 22, Math.min(big ? 46 : 36, (room - 16) / (chars * 0.72)))
     : Math.max(20, Math.min(big ? 48 : 42, (room - 16) / (chars * 0.6), (high - 60) / 1.6 / pic.lines.length));
   const size = blocks ? Math.min(full, blocks.hundreds > 5 ? 26 : 30) : full;
   return (

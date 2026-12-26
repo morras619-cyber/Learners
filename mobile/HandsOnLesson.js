@@ -20,6 +20,9 @@ const HAND_WAIT = { young: 0, middle: 2000, older: 5000 };
 
 /** An answer to choose, big, under the picture. */
 function AnswerKeys({ act, tried, over, onPick }) {
+  // Long numbers beside each other are smaller, so none of them breaks in two.
+  const longest = Math.max(...act.options.map((o) => o.text.length));
+  const size = Math.min(27, Math.floor((290 / act.options.length - 26) / (longest * 0.56)));
   return (
     <View style={s.keys}>
       {act.options.map((o, i) => {
@@ -36,7 +39,7 @@ function AnswerKeys({ act, tried, over, onPick }) {
             style={({ pressed }) => [s.key, right && s.right, gone && { opacity: 0.35 }, pressed && { opacity: 0.7 }]}
           >
             {right && <Ionicons name="checkmark" size={24} color="#15803d" />}
-            <Words text={o.text} size={27} scale={1.3} />
+            <Words text={o.text} size={Math.max(16, size)} align="center" scale={1.3} />
           </Pressable>
         );
       })}
@@ -182,9 +185,9 @@ const s = StyleSheet.create({
     flexGrow: 1, maxHeight: 640, minHeight: 170, alignItems: "center", justifyContent: "center", paddingVertical: 10,
     paddingHorizontal: 6, borderRadius: 22, borderWidth: 1, borderColor: "#ebe4d3", backgroundColor: "white",
   },
-  keys: { flexDirection: "row", gap: 10 },
+  keys: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   key: {
-    flex: 1, minHeight: 60, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6,
+    flex: 1, minWidth: 60, minHeight: 60, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6,
     paddingHorizontal: 6, borderRadius: 18, borderWidth: 2, borderColor: LAVENDER, backgroundColor: "white",
   },
   right: { borderColor: "#22c55e", backgroundColor: "#f0fdf4" },

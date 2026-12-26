@@ -5,13 +5,13 @@ import Svg, { Path, Rect } from "react-native-svg";
 import { Pop, range, Tap } from "./kit";
 
 export function Sticks({ tens, ones, hit, big, room, high }) {
-  // How many rows of sticks there will be: a bundle is 72 wide with its space, five loose ones 60.
-  const tensWide = tens * 72;
-  const onesWide = Math.ceil(ones / 5) * 60;
-  const rows =
-    tensWide + onesWide + 24 <= room ? 1 : Math.ceil(tensWide / room) + Math.ceil(onesWide / room);
-  const tall = Math.max(64, Math.min(big ? 130 : 110, high / rows - 24));
   const onTens = hit && ["openTen", "addTens", "takeTens"].includes(hit.ask);
+  // An empty place where loose sticks must come is a row too.
+  const fives = Math.ceil(ones / 5) || (hit && !onTens ? 1 : 0);
+  // How many rows there will be: a bundle is 72 wide with its space, five loose ones 77.
+  const inRows = (n, wide) => Math.ceil(n / Math.max(1, Math.floor(room / wide)));
+  const rows = tens * 72 + fives * 77 + 24 <= room ? 1 : inRows(tens, 72) + inRows(fives, 77);
+  const tall = Math.max(64, Math.min(big ? 130 : 110, high / rows - 24));
   const stick = (k) => <View key={k} style={{ width: 5, height: tall, borderRadius: 3, backgroundColor: "#b45309" }} />;
   const all = { top: -8, bottom: -8, left: -8, right: -8 };
   const heap = { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", minHeight: tall, minWidth: 56, maxWidth: room - 16 };
