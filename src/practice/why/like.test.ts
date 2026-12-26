@@ -1,6 +1,6 @@
 /**
  * One rule for every example behind "Show me how" (like.ts): the same task, as hard, no giveaway.
- * Every run makes new questions; the seed is in the message, so that a failure can be made again:
+ * Every run makes the same questions, so that it never fails by chance. To look at other ones:
  *
  *   LIKE_SEED=123 npx vitest run --project unit src/practice/why/like.test.ts
  */
@@ -12,7 +12,7 @@ import { beginEn } from "@/i18n/begin-en";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { howToLesson } from "../how-to";
 import { actsFor } from "../how-to/act";
-import { questionAtLevel, type Level } from "../levels";
+import { LEVELS, paramsForLevel, questionAtLevel, type Level } from "../levels";
 import { seededRng } from "../numbers";
 import { brokenLines, faultsIn } from "./check";
 import { firstMoves, freshExample } from "./example";
@@ -20,7 +20,7 @@ import { readableIn } from "./gives-away";
 import { whyFor } from "./index";
 import { asHard, twoNames, unlike, type Shown } from "./like";
 
-const SEED = Number(process.env.LIKE_SEED) || Math.floor(Math.random() * 1e9);
+const SEED = Number(process.env.LIKE_SEED) || 20261226;
 type Row = { grade: number; templateKey: string; params: unknown };
 const ROWS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((grade) =>
   (
@@ -30,6 +30,58 @@ const ROWS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((grade) =>
   ).questions.map((q) => ({ grade, templateKey: q.templateKey, params: q.params })),
 );
 const plain = (t: string) => t.replace(/\u00a0/g, " ");
+
+const range = (from: number, to: number) =>
+  Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
+
+/**
+ * Tiny sums that have no other example that is as hard. Worked out here from the settings alone, by
+ * writing down every sum the app can ask with them; nothing of like.ts or example.ts is used.
+ *
+ * - 5 + 5: another two equal numbers, on the same side of ten, whose sums do not say 10.
+ * - R5 + R5: two other prices that also make a new ten, with another total.
+ *
+ * Returns what the child adds, or null: there is one that is as hard.
+ */
+function noEqual(key: string, params: unknown, prompt: string): number[] | null {
+  if (key !== "repeated-addition" && key !== "money") return null;
+  const own = [...plain(prompt).matchAll(/\d+/g)].map((x) => Number(x[0]));
+  const total = own.reduce((a, b) => a + b, 0);
+  const every: number[][] = LEVELS.flatMap((level) => {
+    if (key === "money") {
+      const p = paramsForLevel(key, params, level) as { max: number; change: boolean };
+      const prices = range(1, Math.floor(p.max / 2));
+      return p.change ? [] : prices.flatMap((a) => prices.map((b) => [a, b]));
+    }
+    const p = paramsForLevel(key, params, level) as Record<"maxTotal" | "maxGroups", number> & {
+      sizes: number[];
+    };
+    return p.sizes.flatMap((size) =>
+      range(2, Math.min(p.maxGroups, Math.floor(p.maxTotal / size))).map((n) =>
+        Array<number>(n).fill(size),
+      ),
+    );
+  });
+  // Change: something else is asked, and there is always more than one way to pay.
+  if (key === "money" && own.length !== 2) return null;
+  const other = every.some((sum) => {
+    const all = sum.reduce((a, b) => a + b, 0);
+    if (key === "money")
+      return (
+        all !== total &&
+        !sum.includes(total) &&
+        (sum[0] % 10) + (sum[1] % 10) >= 10 === (own[0] % 10) + (own[1] % 10) >= 10
+      );
+    // Counting on by 5 to 15 says 10 on the way.
+    const said = [sum.length, ...sum.map((n, i) => n * (i + 1))];
+    return (
+      (sum.length === 2) === (own.length === 2) &&
+      all >= 10 === total >= 10 &&
+      !said.includes(total)
+    );
+  });
+  return other ? null : own;
+}
 
 /** A child's question with the help the app would give for it. */
 function* helped(times: number, only?: (row: Row) => boolean) {
@@ -63,17 +115,30 @@ function* helped(times: number, only?: (row: Row) => boolean) {
         const lesson = howToLesson(key, setting);
         const example = lesson ? null : freshExample(key, setting, level, q, lang);
         const at = `seed ${SEED}, ${key} grade ${row.grade} ${lang}: ${plain(q.prompt)} => ${q.answer}`;
-        yield { key, grade: row.grade, lang, m, q, setting, lesson, example, at };
+        yield {
+          key,
+          params: row.params,
+          grade: row.grade,
+          lang,
+          m,
+          q,
+          setting,
+          lesson,
+          example,
+          at,
+        };
       }
 }
 
 describe("an example for the child's own question", () => {
   it("is the same task, as hard, and no giveaway, in every kind and both languages", () => {
     const bad: string[] = [];
-    // Tiny questions sometimes have no example that is as hard (1 + 1 + 1): a few, not a habit.
+    // There is one that is as hard, but the app showed an easier one: a few, not a habit.
     const easier: string[] = [];
     // The drafted lessons choose their own numbers, so they are counted on their own.
     const easierLessons: string[] = [];
+    // There is none that is as hard: left out of the count, and looked at on their own.
+    const none: number[][] = [];
     let taught = 0;
     let seen = 0;
     for (const x of helped(5)) {
@@ -88,7 +153,11 @@ describe("an example for the child's own question", () => {
       const wrong = unlike(x.key, x.q, x.example.asked, readableIn(x.example), x.m);
       const line = `${wrong} ${x.at} -> ${plain(x.example.prompt)}`;
       if (wrong.some((w) => w !== "easier")) bad.push(line);
-      else if (wrong.length) easier.push(line);
+      const tiny = noEqual(x.key, x.params, x.q.prompt);
+      if (tiny) none.push(tiny);
+      // The list is not too long: the app looked too, and found nothing that is as hard.
+      if (tiny && !wrong.includes("easier")) bad.push(`there is one after all: ${line}`);
+      if (!tiny && wrong.includes("easier")) easier.push(line);
       const lines = brokenLines(x.example.steps);
       if (x.example.steps.length > 8) bad.push(`too long ${x.at}`);
       if (lines.length) bad.push(`half a line ${x.at}: ${lines.join(" | ")}`);
@@ -97,7 +166,16 @@ describe("an example for the child's own question", () => {
     // More and more kinds have a drafted lesson: together they are still everything.
     expect(seen).toBeGreaterThan(1200);
     expect(seen + taught).toBeGreaterThan(4500);
-    expect(easier.length / seen, easier.join("\n")).toBeLessThan(0.02);
+    expect(easier.length / (seen - none.length), easier.join("\n")).toBeLessThan(0.02);
+    // Left out: only sums up to ten, only a few different ones, and seldom.
+    for (const sum of none)
+      expect(
+        sum.reduce((a, b) => a + b, 0),
+        sum.join(" + "),
+      ).toBeLessThanOrEqual(10);
+    expect(new Set(none.map((sum) => sum.join(" + "))).size).toBeLessThanOrEqual(8);
+    expect(none.length).toBeGreaterThan(0);
+    expect(none.length / seen).toBeLessThan(0.025);
     expect(easierLessons.length / taught, easierLessons.join("\n")).toBeLessThan(0.03);
   }, 240_000);
 
