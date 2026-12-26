@@ -144,4 +144,200 @@ export const howTo4Af: HowTo4Messages = {
     yoursDigit: "Sny jou getal ná die syfers wat jy hou. Is die volgende syfer 5 of meer?",
     yoursPasses: "Sny jou getal. Die 9 voor die snit word 10: skryf 0 en gee 1 aan na links.",
   },
+
+  // ---------- 'n Breuk van 'n hoeveelheid ----------
+  fractionOf: {
+    altBar: (whole, d) => `'n Balk wat ${whole} werd is, vir ${d} gelyke dele. Stappe klaar: {n}.`,
+    altDeal: (whole, d) => `${whole} tellers uitgedeel in ${d} groepe. Rondtes klaar: {n}.`,
+    altEasy: (whole, d) => `${whole} in ${d} dele verdeel, eers 'n maklike hoeveelheid.`,
+    whole: (name, whole) => `Ons soek ${name} van ${whole}. Die hele balk is ${whole}.`,
+    tapCut: (d) => `Tik om dit in ${d} gelyke dele te sny.`,
+    cut: (d, unit) => `${d} gelyke dele maak die hele. Elke deel is dus ${unit}.`,
+    askEach: (whole, d) => `Verdeel ${whole} in ${d} gelyke dele. Hoeveel is in elke deel?`,
+    takenAway: (d) => `Dit is ${d} weggeneem. Ons verdeel in ${d} gelyke dele.`,
+    sharedByTop: (n, d) => `Dit is in ${n} verdeel. Hoeveel dele het die balk? ${d}.`,
+    tooMuch: (d, each, whole) => `Te veel: ${d} dele van ${each} is meer as ${whole}.`,
+    each: (sum, one) => `${sum}. Elke deel is ${one} werd.`,
+    tapTake: (n) => (n === "1" ? "Tik om 1 deel in te kleur." : `Tik om ${n} dele in te kleur.`),
+    take: (n, sum) => `Ons soek ${n} van daardie dele: ${sum}.`,
+    takeOne: (one) => `Ons soek net 1 van daardie dele. Dit is dus ${one}.`,
+    yours:
+      "Die onderste getal sê hoeveel gelyke dele. Verdeel eers. Vat dan soveel dele as die boonste getal.",
+    yoursWords:
+      "Hoeveel gelyke dele maak jou hele? Verdeel eers. Vat dan die dele wat jy nodig het.",
+    deal: (whole, d) => `'n Ander manier: deel ${whole} tellers uit in ${d} groepe, elke keer een.`,
+    tapDeal: "Tik om vir elke groep een te gee.",
+    dealt: (one, unit) => `Niks is oor nie. Elke groep het ${one}. Een groep is ${unit}.`,
+    tapRing: (n) => (n === "1" ? "Tik om 1 groep te vat." : `Tik om ${n} groepe saam te vat.`),
+    groups: (n, sum) => `${n} groepe saam: ${sum}.`,
+    oneGroup: (one) => `Ons het net 1 groep nodig. Dit is dus ${one}.`,
+    yoursDeal: "Teken 'n groep vir elke deel. Deel uit tot niks oor is nie. Tel dan jou groepe.",
+    tapEasyTake: (n) => (n === "1" ? "Tik om 1 deel te vat." : `Tik om ${n} dele te vat.`),
+    left: (n) => `oor: ${n}`,
+    easyFirst: (d) => `'n Ander manier: gee elkeen van die ${d} dele eers 'n maklike hoeveelheid.`,
+    tapEasy: "Tik om elke deel iets te gee. Verdeel dan wat oorbly.",
+    easyDone: (tens, sum, rest, ones) =>
+      `Eers ${tens} elk: ${sum}. Dan bly ${rest} oor. Dit is nog ${ones} vir elkeen.`,
+    easyTake: (n, sum) => `Vat nou ${n} dele: ${sum}.`,
+    easyOne: (sum) => `Ons het 1 deel nodig: ${sum}.`,
+    yoursEasy:
+      "Gee elke deel 'n maklike hoeveelheid, soos 10. Verdeel wat oorbly. Vat dan jou dele.",
+  },
+
+  // ---------- Dieselfde breuk in kleiner dele ----------
+  equivalent: {
+    altStrips: (a, k) => `Twee stroke wat ewe lank is. ${a} is gekleur en dan in ${k} gesny.`,
+    altCover: (a) => `'n Ronde vorm met ${a} gekleur. Stukke daarop gelê: {n}.`,
+    altBeads: (n, d) => `Rye van ${d} krale. In elke ry is ${n} gekleur.`,
+    sameLong: (a, dk) =>
+      `Die stroke is ewe lank. Ons soek ewe veel as ${a}, maar in ${dk} klein dele.`,
+    sameLongWords: (a, kind) =>
+      `Die stroke is ewe lank. Ons soek ewe veel as ${a}, maar in ${kind}.`,
+    tapCutWords: "Tik om elke deel in twee te sny.",
+    cutWords: (dk, kind) => `Nou is daar ${dk} klein dele. Dit is ${kind}.`,
+    askWords: (a, kind) => `Hoeveel ${kind} is net so lank as ${a}?`,
+    smallNow: "Dit is die groot dele. Elke groot deel is nou twee kleintjies.",
+    onlyColoured: "Dit is die hele strook. Stop waar die kleur bo ophou.",
+    askCut: (d, dk) => `Die ${d} dele moet ${dk} kleintjies word. In hoeveel sny ons elke deel?`,
+    howManyMore: (d) => `Dit is hoeveel bykom. Hulle kom van al ${d} dele saam.`,
+    allOfThem: (d) => `Dit is almal. Verdeel hulle tussen die ${d} groot dele.`,
+    cutEach: (sum, k) => `${sum}. Elke deel word dus in ${k} kleintjies gesny.`,
+    tapColoured: "Tik op elke gekleurde deel. Tel die kleintjies.",
+    countTop: (n, sum) =>
+      n === "1" ? `1 groot deel is gekleur: ${sum}.` : `${n} groot dele is gekleur: ${sum}.`,
+    same: (equal, k) =>
+      `${equal}. Daar is ${k} keer soveel dele, maar die gekleurde lengte bly dieselfde.`,
+    sameWords: (equal) => `${equal}. Die dele is kleiner, so ons het meer van hulle nodig.`,
+    yoursTop:
+      "Hoeveel keer het jou onderste getal gegroei? Die boonste getal moet net soveel keer groei.",
+    yoursBottom:
+      "Hoeveel keer het jou boonste getal gegroei? Die onderste getal moet net soveel keer groei.",
+    yoursWords: "Sny jou dele kleiner tot hulle by die naam pas. Tel dan die gekleurdes.",
+    sameColour: (a, nk) => `Albei stroke wys ${a}. Onder het die gekleurde stuk ${nk} klein dele.`,
+    askUnder: (n, nk) =>
+      n === "1"
+        ? `${nk} klein dele lê onder 1 groot deel. Hoeveel keer soveel is dit?`
+        : `${nk} klein dele lê onder ${n} grotes. Hoeveel lê onder elke groot deel?`,
+    countAgain: "Tel weer die klein dele onder die groot een.",
+    under: (sum, k) => `${sum}. Elke groot deel het dus ${k} kleintjies.`,
+    tapAll: "Tik op elke groot deel, ook die wittes. Tel die kleintjies.",
+    countAll: (d, sum) => `Al ${d} groot dele saam: ${sum} kleintjies.`,
+    cover: (a, kind) => `'n Ander manier: bedek ${a} van 'n ronde vorm met ${kind}.`,
+    tapCover: (kind) => `Tik om ${kind} een vir een neer te sit.`,
+    covered: (nk, a) => `${nk} van hulle bedek ${a}. Niks steek uit nie.`,
+    yoursCover: "Dink aan 'n ronde vorm. Hoeveel van die klein stukke bedek jou deel?",
+    coloured: "gekleur",
+    all: "almal",
+    beads: (n, d) => `'n Ander manier: maak 'n patroon. ${n} van elke ${d} krale is gekleur.`,
+    tapRowsAll: (dk) => `Tik om rye by te sit, tot daar ${dk} krale is.`,
+    tapRowsColoured: (nk) => `Tik om rye by te sit, tot ${nk} krale gekleur is.`,
+    untilAll: (k, dk) => `${k} rye maak ${dk} krale. Elke ry het dieselfde patroon.`,
+    untilColoured: (k, nk) => `${k} rye het ${nk} gekleurde krale. Elke ry is dieselfde.`,
+    beadsSame: (nk, dk, equal) => `${nk} van die ${dk} krale is gekleur. So ${equal}.`,
+    yoursBeadsTop:
+      "Maak rye soos jou eerste breuk. Stop as die krale by die onderste getal pas. Tel die gekleurdes.",
+    yoursBeadsBottom:
+      "Maak rye soos jou eerste breuk. Stop as die gekleurdes by die boonste getal pas. Tel almal.",
+  },
+
+  // ---------- Watter breuk is groter? ----------
+  compare: {
+    prompt: (a, b) => `Wat is groter: ${a} of ${b}?`,
+    altStrips: (a, b) => `Twee stroke wat ewe lank is, een vir ${a} en een vir ${b}.`,
+    altLine: (a, b) => `'n Getallelyn van 0 tot 1, met plekke vir ${a} en ${b}.`,
+    altPizzas: (a, b) => `Twee ewe groot pizzas, vir ${a} maats en vir ${b} maats.`,
+    half: "halfpad",
+    longer: "Watter gekleurde stuk is langer?",
+    lookEnd: "Kyk waar die kleur op elke strook ophou.",
+    equalParts: (d) => `Albei stroke het ${d} dele. Al die dele is dus ewe groot.`,
+    tapColour: "Tik op elke strook om die dele in te kleur.",
+    colour: (a, b) => `${a} is hier gekleur, en ${b} in die ander een.`,
+    moreParts: (big) => `Die dele is ewe groot, so meer dele is meer: ${big}.`,
+    yoursSame: "Is jou dele ewe groot? Kyk na die onderste getalle. Tel dan die dele.",
+    lineSame: (d) => `'n Ander manier: 'n getallelyn. Van 0 tot 1 is daar ${d} gelyke treë.`,
+    tapLine: "Tik om albei op die lyn te sit.",
+    walked: (a, b) => `Tel die treë van 0 af: ${a} vir die een, en ${b} vir die ander een.`,
+    further: (big) => `Verder van 0 af is meer. So ${big} is groter.`,
+    yoursLine: "Sit albei joune op een lyn van 0 tot 1. Watter een is verder van 0 af?",
+    sameStrips: "Twee stroke, ewe lank. Ons soek 1 deel van elkeen. Hoe groot is daardie deel?",
+    tapCut: "Tik op elke strook om dit te sny en 1 deel in te kleur.",
+    cutBoth: (a, b) => `Een is in ${a} dele gesny en die ander in ${b}.`,
+    moreMeansSmaller: (d) => `${d} dele moet in dieselfde lengte pas. Elkeen is dus klein.`,
+    fewerParts: (d, big) => `Net ${d} dele, so elke deel is groter: ${big}.`,
+    yoursUnit: "Jy kry 1 deel van elkeen. In hoeveel dele is elke hele gesny?",
+    sharePizza: (a, b) => `'n Ander manier: deel 'n pizza tussen ${a} maats, of tussen ${b}.`,
+    friends: (n) => `${n} maats`,
+    tapPizza: "Tik op elke pizza om dit regverdig te sny.",
+    pieces: "Die blou stuk is joune. Die pizzas is ewe groot.",
+    fewerFriends: (big) => `Minder maats, so elkeen kry 'n groter stuk: ${big} is groter.`,
+    yoursPizza: "Jou onderste getalle is die maats. By hoeveel maats kry jy meer?",
+    notEqual: "Die dele is nie ewe groot nie. Ons kan hulle dus nog nie net tel nie.",
+    tapCutTop: "Tik om die groot dele kleiner te sny.",
+    cutSmall: (k) => `Elke groot deel is nou ${k} kleintjies. Die gekleurde lengte bly dieselfde.`,
+    askSmall: (a, d) => `Hoeveel is ${a} nou, in dele van 1/${d}?`,
+    smallerParts: "Die dele het kleiner geword. Daar is dus meer van hulle. Tel die gekleurdes.",
+    countColoured: "Tel weer die gekleurde klein dele van die boonste strook.",
+    nowCount: (a, as) => `${a} is dieselfde as ${as}. Nou is al die dele ewe groot.`,
+    sameNow: (more, big) => `Nou kan ons tel: ${more} het meer dele. So ${big} is groter.`,
+    yoursRelated: "Maak eers die dele ewe groot: sny die grotes kleiner. Tel dan die dele.",
+    halfFirst: "'n Ander manier: vra eers of elkeen meer of minder as 'n helfte is.",
+    isHalf: (a) => `${a} is presies 'n helfte.`,
+    overHalf: (a) => `${a} is meer as 'n helfte.`,
+    underHalf: (a) => `${a} is minder as 'n helfte.`,
+    yoursHalf:
+      "Is een van joune meer as 'n helfte, en die ander nie? Wat is die helfte van die onderste getal?",
+    lineBoth: "'n Ander manier: sit albei op dieselfde getallelyn van 0 tot 1.",
+    lineMarks: (a, b) => `Hier is ${a}, bo die lyn. En ${b} is onder die lyn.`,
+  },
+
+  // ---------- Vermenigvuldig met breuke ----------
+  times: {
+    altBars: (k, one) => `${k} balke. In elkeen word ${one} gekleur. Balke klaar: {n}.`,
+    altPushed: (all) => `Die gekleurde stukke teenaan mekaar geskuif: ${all}.`,
+    altLine: (one) => `'n Getallelyn met spronge van ${one}. Spronge gemaak: {n}.`,
+    altGrid: (a, b) => `'n Blok met ${b} gekleur, en dan ${a} van daardie deel.`,
+    altStrip: (b) => `'n Balk met ${b} gekleur, in kleiner stukke gesny.`,
+    lots: (k, one) => `${k} × ${one} beteken ${one}, ${k} keer. Hier is ${k} balke.`,
+    tapColour: (one) => `Tik op elke balk om ${one} in te kleur.`,
+    pieces: (sum, piece) => `Tel die stukke: ${sum}. Elke stuk is ${piece}.`,
+    askPieces: (t, piece) => `${t} stukke van ${piece}. Hoeveel is dit?`,
+    stillThatSize: (piece) => `Die stukke het nie kleiner geword nie. Elkeen is nog ${piece}.`,
+    notPlus: (sum, k, n) => `Dit is ${sum}. Ons het ${n} stukke, ${k} keer.`,
+    found: (t, piece, all) => `${t} stukke van ${piece} is ${all}. Ons skuif hulle teenaan mekaar.`,
+    wholes: (d, all, mixed) => `${d} stukke vul 'n hele balk. So ${all} is ${mixed}.`,
+    simpler: (from, to, answer) => `${from} is net soveel as ${to}. Ons skryf dus ${answer}.`,
+    yoursWhole: "Hoeveel stukke het jy altesaam? Maak heles. Kan die res eenvoudiger geskryf word?",
+    line: (piece) => `'n Ander manier: spring op 'n getallelyn. Elke klein tree is ${piece}.`,
+    tapJump: (one) => `Tik om ${one} verder te spring.`,
+    jumps: (k, one, t) => `${k} spronge van ${one} is ${t} klein treë.`,
+    land: (d, mixed) => `${d} klein treë maak 1 hele. Ons land op ${mixed}.`,
+    landUnder: (all) => `Ons is nog nie by 1 hele nie. Ons land op ${all}.`,
+    yoursLine: "Teken 'n lyn. Jou onderste getal sê hoeveel klein treë 1 hele maak. Spring nou.",
+    partOf: (a, b) => `${a} × ${b} beteken ${a} van ${b}. Hier is ${b} gekleur.`,
+    tapRows: (a) =>
+      a === "1" ? "Tik om rye te sny. Vat dan 1 ry." : `Tik om rye te sny. Vat dan ${a} rye.`,
+    rows: (b, a, first) =>
+      `Ons het ${b} gelyke rye gesny en ${a} van die gekleurde deel gevat. Dit is ${first} daarvan.`,
+    askWhole: (taken) => `${taken} klein dele is gevat. Hoeveel is in die hele blok?`,
+    whiteToo: "Dit is net die gekleurdes. Die wittes hoort ook by die hele.",
+    rowsOf: (b, e) => `Daar is ${b} rye met ${e} in elke ry. Dit is nie plus nie.`,
+    outOf: (all, taken, done) => `Hele blok: ${all}. Gevat: ${taken}. Dit is dus ${done}.`,
+    divideBoth: (done, g, answer) =>
+      `Vat elke keer ${g} klein dele saam. Dan is ${done} dieselfde as ${answer}.`,
+    yoursPart:
+      "Maal die onderstes: al die klein dele. Maal die boonstes: die dele wat jy vat. Eenvoudiger?",
+    onePiece: (second, unit, b) =>
+      `'n Ander manier: ${second} is gekleur. Sny elke ${unit} in ${b} klein stukke.`,
+    tapCut: "Tik om al die dele kleiner te sny.",
+    howSmall: (sum, piece) => `${sum} klein stukke vul die hele. Elkeen is dus ${piece}.`,
+    tapFrom: (a) =>
+      a === "1"
+        ? "Tik op elke gekleurde deel. Vat 1 stuk."
+        : `Tik op elke gekleurde deel. Vat ${a} stukke.`,
+    fromEach: (c, a, sum, done) =>
+      c === "1"
+        ? `1 deel met ${a} stukke gevat: ${sum}. Dit is ${done}.`
+        : `${c} dele met ${a} uit elkeen gevat: ${sum}. Dit is ${done}.`,
+    yoursPiece: "Hoe klein word een stuk? En dan: hoeveel van daardie stukke vat jy?",
+  },
 };

@@ -4,8 +4,10 @@
  * example's own question, in whole numbers, without the lesson's code.
  */
 import { describe, expect, it } from "vitest";
+import { messagesFor } from "@/i18n";
 import type { DoStep } from "./act";
-import { both, lessons, plain, said } from "./test-lessons";
+import type { Drawn, P } from "./draw";
+import { both, drawings, lessons, plain, said, seen, value } from "./test-lessons";
 
 /** 3,47 as 347 hundredths; everything here counts in millionths. */
 const MILLION = BigInt(1_000_000);
@@ -112,6 +114,136 @@ describe("decimal-calc", () => {
       }
       expect(left).toBe(0);
       expect(digits).toBe(plain(lesson.answer));
+    }
+  });
+});
+
+/** Fractions as two whole numbers, so that nothing gets rounded. */
+type Frac = [number, number];
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+const lowest = ([n, d]: Frac): Frac => [n / gcd(n, d), d / gcd(n, d)];
+/** "7", "3/4" and "2 1/4". */
+const frac = (t: string): Frac => {
+  const [, w = "0", n = "0", d = "1"] = /^(?:(\d+)(?![\d/]))? ?(?:(\d+)\/(\d+))?$/.exec(
+    plain(t).trim(),
+  )!;
+  return [Number(w) * Number(d) + Number(n), Number(d)];
+};
+const same = (a: Frac, b: Frac) => a[0] * b[1] === b[0] * a[1];
+/** Which part of the pale strips is coloured: the lengths of the boxes with that ink. */
+const length = (d: Drawn, ink: string) =>
+  seen(d)
+    .filter((p) => p.is === "poly" && p.ink === ink)
+    .map((p) => {
+      const xs = (p as unknown as { pts: P[] }).pts.map(([x]) => x);
+      return Math.max(...xs) - Math.min(...xs);
+    })
+    .reduce((a, b) => a + b, 0);
+
+describe("fractions of an amount", () => {
+  const all = [...lessons("fraction-of", 25)];
+  it("works out the right amount in both ways", () => {
+    expect(all.length).toBeGreaterThan(1000);
+    for (const { lesson, own, row, lang } of all) {
+      const text = plain(lesson.prompt);
+      const m = messagesFor(lang);
+      const top = /(\d+)\/(\d+)/.exec(text);
+      const [n, d] = top
+        ? [Number(top[1]), Number(top[2])]
+        : [2, 3, 4, 5, 6, 8, 10]
+            .flatMap((b) => Array.from({ length: b - 1 }, (_, i) => [i + 1, b]))
+            .find(([a, b]) => text.includes(`${m.mq.fractionName(a, b)} `))!;
+      const whole = Number(/([\d ]+)\?$/.exec(text)![1].replace(/ /g, ""));
+      expect(whole % d).toBe(0);
+      const right = (whole / d) * n;
+      expect(value(lesson.answer)).toBe(right);
+      for (const way of both(lesson))
+        expect(plain(said(way)).replace(/(\d) (?=\d{3})/g, "$1")).toMatch(
+          new RegExp(`(?<!\\d)${right}(?!\\d)`),
+        );
+      if ((row.params as { words?: boolean }).words)
+        for (const way of both(lesson)) expect(said(way)).not.toMatch(/\d\/\d/);
+      // One part or more parts: as hard as the child's own question.
+      const mine = /(\d+)\/\d+/.exec(own.prompt);
+      if (mine && top) expect(n === 1).toBe(mine[1] === "1");
+    }
+  });
+});
+
+describe("the same fraction in smaller parts", () => {
+  const all = [...lessons("equivalent-fraction", 40)];
+  it("fills the box with the number that makes both fractions the same", () => {
+    expect(all.length).toBeGreaterThan(800);
+    for (const { lesson, own } of all) {
+      const x = /(\d+\/\d+) = (.+)$/.exec(plain(lesson.prompt));
+      if (!x) continue;
+      expect(same(frac(x[1]), frac(x[2].replace("□", lesson.answer)))).toBe(true);
+      expect(x[2].startsWith("□")).toBe(/= □/.test(plain(own.prompt)));
+    }
+  });
+  it("draws two strips with the same coloured length", () => {
+    for (const { lesson } of all) {
+      const end = drawings(lesson.steps).at(-1)!;
+      const boxes = seen(end).filter((p) => p.is === "poly" && p.ink === "a");
+      const top = Math.min(...boxes.map((p) => (p as unknown as { pts: P[] }).pts[0][1]));
+      const upper = boxes.filter((p) => (p as unknown as { pts: P[] }).pts[0][1] === top);
+      expect(length({ ...end, parts: upper }, "a") * 2).toBeCloseTo(length(end, "a"), 3);
+    }
+  });
+});
+
+describe("which fraction is bigger", () => {
+  const all = [...lessons("compare-fractions", 60)];
+  it("names the bigger one, in the same sort of pair as the child has", () => {
+    expect(all.length).toBeGreaterThan(900);
+    const sort = ([a, b]: Frac[]) =>
+      a[1] === b[1] ? "same" : a[0] * b[0] === 1 ? "unit" : "mixed";
+    const sorts = new Set<string>();
+    for (const { lesson, own } of all) {
+      const pair = [...lesson.prompt.matchAll(/(\d+)\/(\d+)/g)].map((x): Frac => [+x[1], +x[2]]);
+      const [a, b] = pair;
+      const big = a[0] * b[1] > b[0] * a[1] ? a : b;
+      expect(same(a, b)).toBe(false);
+      expect(lesson.answer).toBe(big.join("/"));
+      const mine = own.type === "multiple_choice" ? own.choices.map(frac) : [];
+      expect(sort(pair)).toBe(sort(mine));
+      sorts.add(sort(pair));
+      for (const way of both(lesson)) expect(said(way)).toContain(lesson.answer);
+    }
+    expect([...sorts].sort()).toEqual(["mixed", "same", "unit"]);
+  });
+});
+
+describe("multiplying with fractions", () => {
+  const all = [...lessons("multiply-fractions", 150)];
+  it("gives the product in its simplest form, and every step on the way is as much", () => {
+    expect(all.length).toBeGreaterThan(700);
+    for (const { lesson } of all) {
+      const [, a, b] = /^(.+) × (.+) = \?$/.exec(plain(lesson.prompt))!;
+      const [x, y] = [frac(a), frac(b)];
+      const product = lowest([x[0] * y[0], x[1] * y[1]]);
+      expect(same(frac(lesson.answer), product)).toBe(true);
+      const parts = /(\d+)\/(\d+)$/.exec(lesson.answer);
+      if (parts) {
+        expect(gcd(+parts[1], +parts[2])).toBe(1);
+        expect(+parts[1]).toBeLessThan(+parts[2]);
+      }
+      for (const way of both(lesson)) expect(plain(said(way))).toContain(plain(lesson.answer));
+      if (/\//.test(a)) {
+        // What is taken out of the block is that part of the whole block.
+        const grid = drawings(lesson.steps).at(-1)!;
+        const area = (ink: string) =>
+          seen(grid)
+            .filter((p) => p.is === "poly" && p.ink === ink)
+            .map((p) => (p as unknown as { pts: P[] }).pts)
+            .map(
+              (at) =>
+                (Math.max(...at.map((q) => q[0])) - Math.min(...at.map((q) => q[0]))) *
+                (Math.max(...at.map((q) => q[1])) - Math.min(...at.map((q) => q[1]))),
+            )
+            .reduce((p, q) => p + q, 0);
+        expect(area("c") / area("pale")).toBeCloseTo(product[0] / product[1], 6);
+      }
     }
   });
 });

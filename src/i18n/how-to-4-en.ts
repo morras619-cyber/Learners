@@ -157,6 +157,212 @@ export const howTo4En = {
     yoursPasses:
       "Cut your number. The 9 before the cut goes up to 10: write 0 and pass 1 on to the left.",
   },
+
+  // ---------- A fraction of an amount ----------
+  fractionOf: {
+    altBar: (whole: S, d: S) => `A bar worth ${whole}, for ${d} equal parts. Steps done: {n}.`,
+    altDeal: (whole: S, d: S) => `${whole} counters dealt into ${d} groups. Rounds done: {n}.`,
+    altEasy: (whole: S, d: S) => `${whole} shared into ${d} parts, an easy amount first.`,
+    whole: (name: S, whole: S) => `We want ${name} of ${whole}. The whole bar is ${whole}.`,
+    tapCut: (d: S) => `Tap to cut it into ${d} equal parts.`,
+    cut: (d: S, unit: S) => `${d} equal parts make the whole. So each part is ${unit}.`,
+    askEach: (whole: S, d: S) => `Share ${whole} into ${d} equal parts. How much is in each part?`,
+    takenAway: (d: S) => `That is ${d} taken away. We share into ${d} equal parts.`,
+    sharedByTop: (n: S, d: S) =>
+      `That is shared into ${n}. How many parts does the bar have? ${d}.`,
+    tooMuch: (d: S, each: S, whole: S) => `Too much: ${d} parts of ${each} are more than ${whole}.`,
+    each: (sum: S, one: S) => `${sum}. Every part is worth ${one}.`,
+    tapTake: (n: S) => (n === "1" ? "Tap to colour 1 part." : `Tap to colour ${n} parts.`),
+    take: (n: S, sum: S) => `We want ${n} of those parts: ${sum}.`,
+    takeOne: (one: S) => `We want only 1 of those parts. So that is ${one}.`,
+    yours:
+      "The bottom number tells how many equal parts. Share first. Then take as many as the top number.",
+    yoursWords: "How many equal parts make your whole? Share first. Then take the parts you need.",
+    deal: (whole: S, d: S) =>
+      `Another way: deal out ${whole} counters to ${d} groups, one each time.`,
+    tapDeal: "Tap to deal one to every group.",
+    dealt: (one: S, unit: S) => `Nothing is left. Every group has ${one}. One group is ${unit}.`,
+    tapRing: (n: S) => (n === "1" ? "Tap to take 1 group." : `Tap to take ${n} groups together.`),
+    groups: (n: S, sum: S) => `${n} groups together: ${sum}.`,
+    oneGroup: (one: S) => `We need only 1 group. So that is ${one}.`,
+    yoursDeal: "Draw a group for each part. Deal until nothing is left. Then count your groups.",
+    tapEasyTake: (n: S) => (n === "1" ? "Tap to take 1 part." : `Tap to take ${n} parts.`),
+    left: (n: S) => `left: ${n}`,
+    easyFirst: (d: S) => `Another way: give each of the ${d} parts an easy amount first.`,
+    tapEasy: "Tap to give each part some. Then share what is left.",
+    easyDone: (tens: S, sum: S, rest: S, ones: S) =>
+      `First ${tens} each: ${sum}. Then ${rest} is left. That is ${ones} more for each.`,
+    easyTake: (n: S, sum: S) => `Now take ${n} parts: ${sum}.`,
+    easyOne: (sum: S) => `We need 1 part: ${sum}.`,
+    yoursEasy: "Give each part an easy amount, like 10. Share what is left. Then take your parts.",
+  },
+
+  // ---------- The same fraction in smaller parts ----------
+  equivalent: {
+    altStrips: (a: S, k: S) =>
+      `Two strips that are equally long. ${a} is coloured, then cut in ${k}.`,
+    altCover: (a: S) => `A round shape with ${a} coloured. Pieces laid on it: {n}.`,
+    altBeads: (n: S, d: S) => `Rows of ${d} beads. In every row ${n} are coloured.`,
+    sameLong: (a: S, dk: S) =>
+      `The strips are equally long. We want as much as ${a}, but in ${dk} small parts.`,
+    sameLongWords: (a: S, kind: S) =>
+      `The strips are equally long. We want as much as ${a}, but in ${kind}.`,
+    tapCutWords: "Tap to cut every part in two.",
+    cutWords: (dk: S, kind: S) => `Now there are ${dk} small parts. Those are ${kind}.`,
+    askWords: (a: S, kind: S) => `How many ${kind} are as long as ${a}?`,
+    smallNow: "Those are the big parts. Every big part is two small ones now.",
+    onlyColoured: "That is the whole strip. Stop where the colour stops above.",
+    askCut: (d: S, dk: S) =>
+      `The ${d} parts must become ${dk} small ones. Into how many do we cut each part?`,
+    howManyMore: (d: S) => `That is how many come by. They come from all ${d} parts together.`,
+    allOfThem: (d: S) => `That is all of them. Share them between the ${d} big parts.`,
+    cutEach: (sum: S, k: S) => `${sum}. So every part is cut into ${k} small ones.`,
+    tapColoured: "Tap each coloured part. Count the small ones.",
+    countTop: (n: S, sum: S) =>
+      n === "1" ? `1 big part is coloured: ${sum}.` : `${n} big parts are coloured: ${sum}.`,
+    same: (equal: S, k: S) =>
+      `${equal}. There are ${k} times as many parts, but the coloured length stays the same.`,
+    sameWords: (equal: S) => `${equal}. The parts are smaller, so we need more of them.`,
+    yoursTop:
+      "How many times did your bottom number grow? The top number must grow just as many times.",
+    yoursBottom:
+      "How many times did your top number grow? The bottom number must grow just as many times.",
+    yoursWords: "Cut your parts smaller until they fit the name. Then count the coloured ones.",
+    sameColour: (a: S, nk: S) =>
+      `Both strips show ${a}. Below, the coloured piece has ${nk} small parts.`,
+    askUnder: (n: S, nk: S) =>
+      n === "1"
+        ? `${nk} small parts lie under 1 big part. How many times as many is that?`
+        : `${nk} small parts lie under ${n} big ones. How many lie under each big part?`,
+    countAgain: "Count the small parts under the big one again.",
+    under: (sum: S, k: S) => `${sum}. So every big part has ${k} small ones.`,
+    tapAll: "Tap every big part, the white ones too. Count the small ones.",
+    countAll: (d: S, sum: S) => `All ${d} big parts together: ${sum} small ones.`,
+    cover: (a: S, kind: S) => `Another way: cover ${a} of a round shape with ${kind}.`,
+    tapCover: (kind: S) => `Tap to lay down ${kind}, one by one.`,
+    covered: (nk: S, a: S) => `${nk} of them cover ${a}. Nothing sticks out.`,
+    yoursCover: "Think of a round shape. How many of the small pieces cover your part?",
+    coloured: "coloured",
+    all: "all",
+    beads: (n: S, d: S) =>
+      `Another way: make a pattern. ${n} of every ${d} beads ${n === "1" ? "is" : "are"} coloured.`,
+    tapRowsAll: (dk: S) => `Tap to add rows, until there are ${dk} beads.`,
+    tapRowsColoured: (nk: S) => `Tap to add rows, until ${nk} beads are coloured.`,
+    untilAll: (k: S, dk: S) => `${k} rows make ${dk} beads. Every row has the same pattern.`,
+    untilColoured: (k: S, nk: S) => `${k} rows have ${nk} coloured beads. Every row is the same.`,
+    beadsSame: (nk: S, dk: S, equal: S) => `${nk} of the ${dk} beads are coloured. So ${equal}.`,
+    yoursBeadsTop:
+      "Make rows like your first fraction. Stop when the beads fit the bottom number. Count the coloured ones.",
+    yoursBeadsBottom:
+      "Make rows like your first fraction. Stop when the coloured beads fit the top number. Count them all.",
+  },
+
+  // ---------- Which fraction is bigger? ----------
+  compare: {
+    prompt: (a: S, b: S) => `Which is bigger: ${a} or ${b}?`,
+    altStrips: (a: S, b: S) => `Two strips that are equally long, one for ${a} and one for ${b}.`,
+    altLine: (a: S, b: S) => `A number line from 0 to 1, with places for ${a} and ${b}.`,
+    altPizzas: (a: S, b: S) =>
+      `Two pizzas of the same size, for ${a} friends and for ${b} friends.`,
+    half: "halfway",
+    longer: "Which coloured piece is longer?",
+    lookEnd: "Look where the colour stops on each strip.",
+    equalParts: (d: S) => `Both strips have ${d} parts. So all the parts are equally big.`,
+    tapColour: "Tap each strip to colour the parts.",
+    colour: (a: S, b: S) => `${a} coloured in this one, and ${b} in the other one.`,
+    moreParts: (big: S) => `The parts are equally big, so more parts is more: ${big}.`,
+    yoursSame: "Are your parts equally big? Look at the bottom numbers. Then count the parts.",
+    lineSame: (d: S) => `Another way: a number line. From 0 to 1 there are ${d} equal steps.`,
+    tapLine: "Tap to put both on the line.",
+    walked: (a: S, b: S) => `Count the steps from 0: ${a} for the one, and ${b} for the other.`,
+    further: (big: S) => `Further from 0 is more. So ${big} is bigger.`,
+    yoursLine: "Put both of yours on one line from 0 to 1. Which one is further from 0?",
+    sameStrips: "Two strips, equally long. We need 1 part of each. How big is that part?",
+    tapCut: "Tap each strip to cut it and colour 1 part.",
+    cutBoth: (a: S, b: S) => `One is cut into ${a} parts and the other into ${b}.`,
+    moreMeansSmaller: (d: S) =>
+      `${d} parts have to fit into the same length. So each one is small.`,
+    fewerParts: (d: S, big: S) => `Only ${d} parts, so each part is bigger: ${big}.`,
+    yoursUnit: "You get 1 part of each. Into how many parts is each whole cut?",
+    sharePizza: (a: S, b: S) => `Another way: share a pizza between ${a} friends, or between ${b}.`,
+    friends: (n: S) => `${n} friends`,
+    tapPizza: "Tap each pizza to cut it fairly.",
+    pieces: "The blue piece is yours. The pizzas are the same size.",
+    fewerFriends: (big: S) => `Fewer friends, so a bigger piece each: ${big} is bigger.`,
+    yoursPizza: "Your bottom numbers are the friends. With how many friends do you get more?",
+    notEqual: "The parts are not equally big. So we cannot just count them yet.",
+    tapCutTop: "Tap to cut the big parts smaller.",
+    cutSmall: (k: S) =>
+      `Every big part is now ${k} small ones. The coloured length stays the same.`,
+    askSmall: (a: S, d: S) => `How much is ${a} now, in parts of 1/${d}?`,
+    smallerParts: "The parts got smaller. So there are more of them. Count the coloured ones.",
+    countColoured: "Count the coloured small parts of the top strip once more.",
+    nowCount: (a: S, as: S) => `${a} is the same as ${as}. Now all the parts are equally big.`,
+    sameNow: (more: S, big: S) => `Now we can count: ${more} has more parts. So ${big} is bigger.`,
+    yoursRelated:
+      "Make the parts equally big first: cut the big ones smaller. Then count the parts.",
+    halfFirst: "Another way: first ask whether each one is more or less than a half.",
+    isHalf: (a: S) => `${a} is just a half.`,
+    overHalf: (a: S) => `${a} is more than a half.`,
+    underHalf: (a: S) => `${a} is less than a half.`,
+    yoursHalf:
+      "Is one of yours more than a half, and the other not? What is half of the bottom number?",
+    lineBoth: "Another way: put both on the same number line from 0 to 1.",
+    lineMarks: (a: S, b: S) => `Here is ${a}, above the line. And ${b} is below the line.`,
+  },
+
+  // ---------- Multiplying with fractions ----------
+  times: {
+    altBars: (k: S, one: S) => `${k} bars. In each one ${one} gets coloured. Bars done: {n}.`,
+    altPushed: (all: S) => `The coloured pieces pushed together: ${all}.`,
+    altLine: (one: S) => `A number line with jumps of ${one}. Jumps made: {n}.`,
+    altGrid: (a: S, b: S) => `A block with ${b} coloured, and then ${a} of that part.`,
+    altStrip: (b: S) => `A bar with ${b} coloured, cut into smaller pieces.`,
+    lots: (k: S, one: S) => `${k} × ${one} means ${one}, ${k} times. Here are ${k} bars.`,
+    tapColour: (one: S) => `Tap each bar to colour ${one}.`,
+    pieces: (sum: S, piece: S) => `Count the pieces: ${sum}. Each piece is ${piece}.`,
+    askPieces: (t: S, piece: S) => `${t} pieces of ${piece}. How much is that?`,
+    stillThatSize: (piece: S) => `The pieces did not get smaller. Each one is still ${piece}.`,
+    notPlus: (sum: S, k: S, n: S) => `That is ${sum}. We have ${n} pieces, ${k} times.`,
+    found: (t: S, piece: S, all: S) => `${t} pieces of ${piece} are ${all}. We push them together.`,
+    wholes: (d: S, all: S, mixed: S) => `${d} pieces fill a whole bar. So ${all} is ${mixed}.`,
+    simpler: (from: S, to: S, answer: S) =>
+      `${from} is just as much as ${to}. So we write ${answer}.`,
+    yoursWhole:
+      "How many pieces do you have in all? Make whole ones. Can the rest be written simpler?",
+    line: (piece: S) => `Another way: jump along a number line. Every small step is ${piece}.`,
+    tapJump: (one: S) => `Tap to jump ${one} further.`,
+    jumps: (k: S, one: S, t: S) => `${k} jumps of ${one} are ${t} small steps.`,
+    land: (d: S, mixed: S) => `${d} small steps make 1 whole. We land on ${mixed}.`,
+    landUnder: (all: S) => `We are not yet at 1 whole. We land on ${all}.`,
+    yoursLine: "Draw a line. Your bottom number tells how many small steps make 1 whole. Now jump.",
+    partOf: (a: S, b: S) => `${a} × ${b} means ${a} of ${b}. Here ${b} is coloured.`,
+    tapRows: (a: S) =>
+      a === "1" ? "Tap to cut rows. Then take 1 row." : `Tap to cut rows. Then take ${a} rows.`,
+    rows: (b: S, a: S, first: S) =>
+      `We cut ${b} equal rows and took ${a} of the coloured part. That is ${first} of it.`,
+    askWhole: (taken: S) => `${taken} small parts are taken. How many are in the whole block?`,
+    whiteToo: "Those are only the coloured ones. The white ones belong to the whole too.",
+    rowsOf: (b: S, e: S) => `There are ${b} rows with ${e} in each row. That is not plus.`,
+    outOf: (all: S, taken: S, done: S) => `Whole block: ${all}. Taken: ${taken}. So it is ${done}.`,
+    divideBoth: (done: S, g: S, answer: S) =>
+      `Take ${g} small parts together each time. Then ${done} is the same as ${answer}.`,
+    yoursPart:
+      "Multiply the bottoms: all the small parts. Multiply the tops: the parts you take. Simpler?",
+    onePiece: (second: S, unit: S, b: S) =>
+      `Another way: ${second} is coloured. Cut every ${unit} into ${b} small pieces.`,
+    tapCut: "Tap to cut all the parts smaller.",
+    howSmall: (sum: S, piece: S) => `${sum} small pieces fill the whole. So each one is ${piece}.`,
+    tapFrom: (a: S) =>
+      a === "1"
+        ? "Tap each coloured part. Take 1 piece."
+        : `Tap each coloured part. Take ${a} pieces.`,
+    fromEach: (c: S, a: S, sum: S, done: S) =>
+      c === "1"
+        ? `1 part with ${a} pieces taken: ${sum}. That is ${done}.`
+        : `${c} parts with ${a} taken from each: ${sum}. That is ${done}.`,
+    yoursPiece: "How small does one piece get? Then: how many of those pieces do you take?",
+  },
 };
 
 export type HowTo4Messages = typeof howTo4En;

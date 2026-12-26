@@ -18,6 +18,12 @@ import { howToReadClock, howToTimePassed } from "./clock";
 import { howToCompare } from "./compare";
 import { howToDecimals } from "./decimals";
 import { howToExpand } from "./expand";
+import {
+  howToCompareFractions,
+  howToEquivalent,
+  howToFractionOf,
+  howToMultiplyFractions,
+} from "./fraction-work";
 import { howToFractions } from "./fractions";
 import { howToBarGraph, howToDoubleBarGraph, howToPictograph } from "./graphs";
 import { howToCount, howToPosition, howToShapePattern } from "./counting";
@@ -70,6 +76,10 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "share-equally": howToShareEqually,
   "circle-part": howToCirclePart,
   "decimal-calc": howToDecimals,
+  "fraction-of": howToFractionOf,
+  "equivalent-fraction": howToEquivalent,
+  "compare-fractions": howToCompareFractions,
+  "multiply-fractions": howToMultiplyFractions,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

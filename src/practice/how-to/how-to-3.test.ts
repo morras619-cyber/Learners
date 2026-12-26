@@ -40,6 +40,10 @@ const KINDS = [
   "share-equally",
   "circle-part",
   "decimal-calc",
+  "fraction-of",
+  "equivalent-fraction",
+  "compare-fractions",
+  "multiply-fractions",
 ];
 
 describe("the words of the third set", () => {

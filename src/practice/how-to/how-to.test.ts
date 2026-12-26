@@ -340,8 +340,13 @@ describe("second round of corrections (26 December 2026)", () => {
           if (!lesson) continue;
           const answer = plain(String(own.answer));
           const whole = /^\d[\d ]*$/.test(answer) ? numbersIn(answer)[0] : null;
-          // Pieces that make exactly 1 whole: the 1 on a number line gives nothing away.
-          if (kind === "add-subtract-fractions" && whole !== null) {
+          // Fractions: the 1 on a number line, or counting 1, 2, 3 rows, gives nothing away.
+          const smallest = {
+            "add-subtract-fractions": 9,
+            "multiply-fractions": 9,
+            "equivalent-fraction": 3,
+          };
+          if (whole !== null && whole <= (smallest[kind as keyof typeof smallest] ?? -1)) {
             expect(plain(lesson.answer)).not.toBe(answer);
             continue;
           }

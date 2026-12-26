@@ -70,7 +70,10 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
     return at >= 0;
   };
   // 1/2 + 4/8 = 1: "1 whole" and the 1 on a number line are not that answer given away.
-  if (whole !== null && /\d\/\d/.test(own.prompt)) return plain(x.answer) === answer;
+  const sum = /\d\/\d+ [+−×]|[+−×] \d+\/\d/.test(plain(own.prompt));
+  // 1/2 = □/4: counting rows says 1, 2, 3 as well.
+  const count = /\d\/\d+ = □/.test(plain(own.prompt)) && Number(whole) <= 3;
+  if (whole !== null && ((whole < 10 && sum) || count)) return plain(x.answer) === answer;
   if (isIt(x.prompt) || isIt(x.answer)) return true;
   const inSteps = (steps: DoStep[]) =>
     steps.some((s) => {

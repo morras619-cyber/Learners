@@ -113,6 +113,13 @@ export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessage
   }
 }
 
+/** Short answers to choose from, that the question itself does not name. */
+const needed = (own: string, choices: string[] = []) =>
+  choices.length > 1 &&
+  choices.length <= 4 &&
+  choices.every((c) => c.length <= 9) &&
+  !/\d|□/.test(own);
+
 type Props = {
   heading: string;
   prompt: string;
@@ -127,6 +134,8 @@ type Props = {
   own?: string;
   /** The picture of that question (a clock, a graph, a table): shown again too. */
   ownVisual?: VisualData | null;
+  /** The answers the child can choose from: some questions make no sense without them. */
+  ownChoices?: string[];
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
@@ -142,6 +151,7 @@ export function TutorDo(props: Props) {
     handsOn,
     own,
     ownVisual,
+    ownChoices,
     onClose,
   } = props;
   const m = messagesFor(language);
@@ -382,11 +392,26 @@ export function TutorDo(props: Props) {
               </div>
             ) : empty ? (
               mine && own ? (
-                <p
-                  className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
-                >
-                  <FractionText text={own} />
-                </p>
+                <div className="flex flex-col items-center gap-4 px-3 text-center font-extrabold text-[#1b2540]">
+                  <p
+                    className={`whitespace-pre-line ${own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
+                  >
+                    <FractionText text={own} />
+                  </p>
+                  {/* "Which fraction is bigger?" says nothing without the fractions. */}
+                  {needed(own, ownChoices) && (
+                    <p
+                      data-testid="own-choices"
+                      className="flex flex-wrap justify-center gap-x-10 gap-y-2 text-3xl"
+                    >
+                      {ownChoices?.map((c) => (
+                        <span key={c}>
+                          <FractionText text={c} />
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
               ) : (
                 <p aria-hidden className="px-3 text-center text-3xl font-extrabold text-[#1b2540]">
                   <FractionText text={prompt} />
