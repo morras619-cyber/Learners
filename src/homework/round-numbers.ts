@@ -44,7 +44,10 @@ export function roundTimes(a: number, b: number, k: Words): Step[] | null {
   if (x.digit > 1 && y.digit > 1)
     steps.push(step(k.smallFirst, line(`${n_(x.digit)} × ${n_(y.digit)} = ${n_(small)}`, "tens")));
   const end = line(`${n_(small)} × ${n_(ten)} = ${n_(a * b)}`, "answer");
-  steps.push(step(k.thenTimes(f(ten), zeros), end));
+  steps.push(
+    step(k.thenTimes(f(ten), zeros), line(`${n_(small)} × ${n_(ten)}`)),
+    step(k.fill(zeros), end),
+  );
   if (taken.length)
     steps.push(
       step(k.product(f(a), f(b), f(a * b)), line(`${n_(a)} × ${n_(b)} = ${n_(a * b)}`, "answer")),

@@ -194,7 +194,7 @@ export function howToNames(s: Setting): HowTo | null {
         say(round ? w.worthTens(cap(t), k) : w.worth(cap(t), k, o, r), sticks(n)),
         written,
         round
-          ? say(w.noZeroLost(f(k), t), chart([n], 0))
+          ? say(w.noZeroLost(f(k)), chart([n], 0))
           : say(w.notThis(f(r * 10 + k), f(r), f(k)), chart([n], 1)),
         yours(w.yoursSplit),
       ],

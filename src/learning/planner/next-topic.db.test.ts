@@ -124,6 +124,18 @@ async function finished(gradeNumber = 6, topicId = addSub) {
   const kid = await child(gradeNumber);
   await inClass(kid, topicId);
   await allRight(kid, topicId);
+  // The questions are drawn by chance: now and then one skill was asked too seldom, and the Brain
+  // rightly wants more ("more_evidence"). Then the child does what it asks, all right again.
+  for (let n = 0; n < 6; n++) {
+    const step = await tutor.tutorStepInTopic(db, kid.learner, topicId, opts);
+    if (step?.kind !== "checkup" || step.why !== "more_evidence") break;
+    await kit.checkup(
+      kid.learner,
+      topicId,
+      new Date(Date.now() - (6 - n) * 3_600_000),
+      () => "right",
+    );
+  }
   expect(await tutor.tutorStepInTopic(db, kid.learner, topicId, opts)).toMatchObject({
     kind: "rest",
     why: "well_done",

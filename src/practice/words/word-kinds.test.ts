@@ -110,9 +110,9 @@ describe("wordKind", () => {
       },
     ],
     [
-      "what a whole text is mainly about",
+      "what a whole text is mainly about, for the young grades",
       {
-        grade: 5,
+        grade: 3,
         format: "choose_one",
         passage: "A trip to the zoo.",
         prompt: "What is the email mainly about?",

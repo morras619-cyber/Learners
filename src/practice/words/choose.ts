@@ -5,6 +5,7 @@
 import { pick, type Rng } from "../numbers";
 import { clueLesson } from "./clue";
 import { wordKind, type Ask, type WordKind } from "./kinds";
+import { LANGUAGE_KINDS } from "./kinds-language";
 import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
 import { LESSONS_EN } from "./lessons-en";
@@ -33,6 +34,25 @@ const lastWord = (prompt: string) => flat(prompt).split(" ").pop() ?? "";
 const ABOUT_LAST: WordKind[] = ["same-letters", "sound-in", "rhyme", "syllables", "opposite"];
 
 /**
+ * Language concepts where the answer is one of a few names or small words ("simile", "?", "will",
+ * "the subject"): the lesson has to name them all, but its own example has another answer.
+ */
+const FEW_ANSWERS: WordKind[] = [
+  "gap-who",
+  "gap-when",
+  "syllables",
+  "figure",
+  "sentence-job",
+  "time-verb",
+  "joining",
+  "clauses",
+  "who-does",
+  "split-word",
+  "a-an",
+  "self-word",
+];
+
+/**
  * Does the lesson show the child's answer, or work with the child's own word? The answer to
  * "is or are", "true or false" and "how many claps" is one of very few words, so there only the
  * lesson's own right answer must differ (for true or false nothing can: the statement is another).
@@ -50,9 +70,10 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   ];
   if (l.about && theirs.includes(flat(l.about))) return true;
   const cards = cardsOf(l);
-  if (kind === "syllables") return cards.some((c) => c.fits && right.includes(flat(c.text)));
-  if (kind === "gap-who" || kind === "gap-when")
-    return cards.some((c) => c.fits && right.includes(flat(c.text)));
+  // "True" is not an answer that a lesson can show: its statement is another one.
+  if (q.format === "true_false" && (LANGUAGE_KINDS as readonly string[]).includes(kind))
+    return false;
+  if (FEW_ANSWERS.includes(kind)) return cards.some((c) => c.fits && right.includes(flat(c.text)));
   // Letters to build with are the same few letters in every word: only the word itself counts.
   if (kind !== "make-word" && cards.some((c) => right.includes(flat(c.text)))) return true;
   // Order and match have no single right option: the lesson must not be about the same cards.
