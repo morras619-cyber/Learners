@@ -16,6 +16,7 @@ import { ActivityHeader, BTN_PRIMARY, FinishCard } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -131,8 +132,12 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
       </ModeTag>
     );
     return (
-      <SketchPage calm>
-        <CalmSketchLook teacher={<Buddy {...buddy} size="xs" />} tone={tone}>
+      <SketchPage calm grades={gradeGroup(learner.gradeNumber)}>
+        <CalmSketchLook
+          teacher={<Buddy {...buddy} size="xs" />}
+          tone={tone}
+          grades={gradeGroup(learner.gradeNumber)}
+        >
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
             <SketchActivityTop

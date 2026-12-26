@@ -327,12 +327,26 @@ help and one progress sign ("Question 2 of 5", beside the ✕).
   "Your answers are saved as you go". The challenge and subject are the page's heading for screen
   readers; saving is mentioned only when an answer could not be sent.
 - **Waits:** in practice the buddy appears once there is an answer. "No hints in this challenge" is
-  said on the first question. The practice test's clock is a small line after the answers.
+  said on the first question after opening or carrying on. The practice test's clock is a small line after the answers.
 - **Kept:** prototype notice, ✕, the "with help" / "on my own" tag (now on the top line) and the still
   buddy (smaller) in check-ups, teaching sittings and tests (FD-0077).
 - **Answers:** side by side only when each whole answer fits on one line there. Lists and sentences are
   20px, from the left, digits of one width. Help comes after the answers. No pin on the answers.
 - `e2e/question-calm.spec.ts` checks inside every card, with the longest answers in the bank.
+
+After an independent review (26 December 2026), one thing to do at a time:
+
+- **A second mistake:** first only how it works (a long explanation one step at a time) with one
+  button, "Try a new one"; then the new question alone. A worked step that only repeats the answer is
+  left out. The drawn steps open when the child asks, also in a no-hints challenge.
+- **Focus:** "Not quite", the explanation and each new question take the focus and are on the screen;
+  an opened hint scrolls into view (no movement with reduced motion).
+- **Teaching sittings:** "Question 2", a short "With help" / "On my own" tag, a small buddy and the
+  question. The full sentence (with "no hints") is said once for each kind of step. A worked example
+  stands alone first and stays one tap away.
+- **The end of a round:** one button (stop for now); practise again and another topic are quiet words.
+- **By age:** Grades 1 to 3 bigger question, answers and keys, and only praise after a right first
+  answer. Grade 7 plain cards with an ink edge, no tape, no buddy beside a practice answer.
 
 ### Parent Centre: future visual direction (founder, 24 December 2026)
 

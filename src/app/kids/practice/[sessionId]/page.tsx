@@ -29,6 +29,7 @@ import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
+import { gradeGroup } from "@/lib/grade-group";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { justStarted } from "@/practice/just-started";
@@ -37,6 +38,7 @@ import { displayTitle } from "@/components/kids/title";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import { SketchActivityTop } from "@/components/sketch/Teaching";
+import { Visit } from "@/components/sketch/Visit";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Practice - Wraggies" };
@@ -108,6 +110,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // The calm Sketchbook look (founder, 24 December 2026) with the intelligent homepage switch:
   // the same question, answers and marking, on quiet paper with nothing moving.
   const sketch = getConfig().intelligentHome;
+  const grades = gradeGroup(learner.gradeNumber);
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
   // LE1.06, LE2.13: the end says what was worked on and that stopping is fine. Going on is at most
@@ -172,17 +175,31 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           </Link>
         </div>
       )}
-      {again && (
-        <form action={again.action} className="w-full">
-          <button type="submit" className={inMission || done ? quiet : primary}>
-            {again.label}
-          </button>
-        </form>
+      {done ? (
+        // Calm: one main action. The rest are quiet words.
+        <div className={sk.quietLinks}>
+          {again && (
+            <form action={again.action}>
+              <button type="submit">{again.label}</button>
+            </form>
+          )}
+          <Link href={subjectHref}>{mixed ? a.backToSubject : t.chooseAnotherTopic}</Link>
+        </div>
+      ) : (
+        <>
+          {again && (
+            <form action={again.action} className="w-full">
+              <button type="submit" className={inMission ? quiet : primary}>
+                {again.label}
+              </button>
+            </form>
+          )}
+          <Link href={subjectHref} className={again ? quiet : primary}>
+            {mixed ? a.backToSubject : t.chooseAnotherTopic}
+          </Link>
+          <SoundToggle language={learner.language} />
+        </>
       )}
-      <Link href={subjectHref} className={again || done ? quiet : primary}>
-        {mixed ? a.backToSubject : t.chooseAnotherTopic}
-      </Link>
-      <SoundToggle language={learner.language} />
     </>
   );
   const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
@@ -227,8 +244,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   );
   if (sketch)
     return (
-      <SketchPage calm>
-        <CalmSketchLook>
+      <SketchPage calm grades={grades}>
+        <CalmSketchLook grades={grades}>
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
             <SketchActivityTop
@@ -245,18 +262,24 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   {[activityName, topic?.subject.name].filter(Boolean).join(", ")}
                 </h1>
               )}
-              {question ?? (
+              {question ? (
+                <Visit index={view.index}>{question}</Visit>
+              ) : (
                 // The end of the round on a taped note: the score and what next.
                 <section
                   className={`${sk.taped} flex w-full flex-col items-center gap-3 text-center`}
                 >
-                  <Buddy {...buddy} mood="happy" size="md" />
+                  <Buddy
+                    {...buddy}
+                    mood={grades === "senior" ? "idle" : "happy"}
+                    size={grades === "senior" ? "sm" : "md"}
+                  />
                   <p className="text-3xl font-black">{finishTitle}</p>
                   <h1 className="text-2xl font-extrabold text-[#1b2540]">
                     {t.youGot(view.correctCount, view.total)}
                   </h1>
                   {worked.length > 0 && (
-                    <p data-testid="worked-on" className="text-xl font-semibold text-zinc-700">
+                    <p data-testid="worked-on" className="text-lg font-semibold text-zinc-700">
                       {end.workedOn} {worked.map((t) => displayTitle(t.title)).join("; ")}
                     </p>
                   )}
@@ -265,12 +288,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                       {l}
                     </p>
                   ))}
-                  <p data-testid="good-stop" className="text-xl font-semibold text-zinc-700">
+                  <p data-testid="good-stop" className="text-lg font-semibold text-zinc-700">
                     {end.goodStop}
                   </p>
                   <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>
                 </section>
               )}
+              {done && <SoundToggle language={learner.language} />}
             </div>
           </div>
         </CalmSketchLook>

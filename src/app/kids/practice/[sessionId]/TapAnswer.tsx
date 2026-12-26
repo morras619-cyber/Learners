@@ -72,8 +72,10 @@ function without(pairs: Record<string, string>, left: string) {
   return next;
 }
 
-/** Calm look: a very long word goes on below instead of over the edge of its card. */
-const LONG_WORDS = "[overflow-wrap:anywhere] hyphens-auto";
+/** Calm look: a word too long for its card goes on below; ordinary words are never split. */
+const LONG_WORDS = "[overflow-wrap:anywhere]";
+/** Only in the two narrow columns of a match: a hyphen, and only in a long word. */
+const NARROW_WORDS = `${LONG_WORDS} hyphens-auto [hyphenate-limit-chars:10_4_4]`;
 
 const NOTE = "text-center text-lg font-semibold text-zinc-700";
 
@@ -273,7 +275,7 @@ function Match({ tap, pending, onSend, t }: Props) {
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [chosen, setChosen] = useState<string | null>(null);
   const targets = tap.targets ?? [];
-  const words = useQuestionLook() ? LONG_WORDS : "";
+  const words = useQuestionLook() ? NARROW_WORDS : "";
   const pairNumber = (left: string) => Object.keys(pairs).indexOf(left);
   const leftOf = (right: string) => Object.keys(pairs).find((l) => pairs[l] === right);
   const done = tap.options.every((o) => pairs[o.key]);
