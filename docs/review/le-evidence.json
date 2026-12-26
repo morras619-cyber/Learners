@@ -1,5 +1,5 @@
 {
-  "asOf": "30dcad8",
+  "asOf": "d1aaf1f",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -45,7 +45,7 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "6189120",
+      "commit": "52935ff",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -117,13 +117,13 @@
       "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
-      "commit": "9fda941",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "2156bbe",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "d20087d",
+      "commit": "2156bbe",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -303,7 +303,7 @@
       "integration": "same"
     },
     "src/exams/practice-exam.db.test.ts": {
-      "commit": "8ca76bf",
+      "commit": "609e963",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -615,7 +615,7 @@
       "integration": "changed"
     },
     "src/learning/planner/next-topic.db.test.ts": {
-      "commit": "6a93e21",
+      "commit": "52935ff",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
