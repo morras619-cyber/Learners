@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { desiredFields, needsSync, normalise, planUpdates } from "./project-sync.mjs";
+import { compareBoard, desiredFields, needsSync, normalise, planUpdates } from "./project-sync.mjs";
 
 const opts = (...names: string[]) => names.map((name, i) => ({ id: `o${i}-${name}`, name }));
 const FIELDS = [
@@ -142,6 +142,47 @@ describe("project sync: labels decide the board fields", () => {
   });
 });
 
+describe("reading the board back", () => {
+  const labels = ["status: Founder Approval", "owner: Founder", "priority: P1 — Critical"];
+  const card = { Status: "Founder Approval", Owner: "Founder", Priority: "P1 - Critical" };
+
+  it("finds nothing when the cards show what the labels say, and lists what waits", () => {
+    const r = compareBoard([{ number: 7, labels }], new Map([[7, card]]));
+    expect(r).toEqual({ differences: [], waiting: [7] });
+  });
+
+  it("reports a missing card, a wrong value and a value that should be empty", () => {
+    const board = new Map<number, Record<string, string | null>>([
+      [7, { ...card, Owner: "Claude", Workstream: "Educational Intelligence" }],
+    ]);
+    const r = compareBoard(
+      [
+        { number: 7, labels },
+        { number: 8, labels },
+        { number: 9, labels: ["bug"] },
+      ],
+      board,
+    );
+    expect(r.differences).toEqual([
+      '#7: Owner shows "Claude", label says "Founder"',
+      '#7: Workstream shows "Educational Intelligence", label says ""',
+      "#8: not on the board",
+    ]);
+    expect(r.waiting).toEqual([7]);
+  });
+
+  it("counts as waiting only what the board shows, not what a label says", () => {
+    const r = compareBoard([{ number: 7, labels }], new Map([[7, { ...card, Status: "Ready" }]]));
+    expect(r.waiting).toEqual([]);
+    expect(r.differences).toHaveLength(1);
+  });
+
+  it("never asks for the title or text of a card, because these logs are public", () => {
+    const src = readFileSync("scripts/github/project-sync.mjs", "utf8");
+    expect(src).not.toMatch(/\b(title|body|bodyText|DraftIssue)\b(?=\s*[}\n(])/);
+  });
+});
+
 describe("project sync workflow: least privilege and no untrusted triggers", () => {
   const yml = readFileSync(".github/workflows/project-sync.yml", "utf8");
 
@@ -168,6 +209,11 @@ describe("project sync workflow: least privilege and no untrusted triggers", () 
     expect(yml).toContain("startsWith(github.event.label.name, 'status: ')");
     expect(yml).not.toMatch(/github\.event\.issue\.(title|body)/);
     expect(yml).not.toMatch(/github\.event\.label\.name \}\}/);
+  });
+
+  it("a run with nothing to do cannot cancel a sync that is still busy", () => {
+    expect(yml).not.toMatch(/^concurrency:/m);
+    expect(yml.indexOf("concurrency:")).toBeGreaterThan(yml.indexOf("    if: >-"));
   });
 
   it("pins every action to a full commit", () => {
