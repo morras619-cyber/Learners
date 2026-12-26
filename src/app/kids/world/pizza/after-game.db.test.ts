@@ -197,7 +197,9 @@ describe("what the shop says after its check", () => {
       await goodOrders(gameId);
       const { sessionId } = (await call({ op: "check", gameId })).body;
       await finish(f.childId, sessionId, right);
-      expect(await endOf(sessionId)).toContain("Practise again");
+      // The check came from the game too: its end offers one thing more, the planner's step or
+      // practice through the same filter.
+      expect(await endOf(sessionId)).toMatch(/Practise again|data-testid="next-step"/);
       const { check } = (await call({ op: "view", gameId })).body;
       expect(check).toEqual({ kind: "done", sessionId, correct: right, bonus: null, passed });
       // The packed game turns "no bonus" into "Keep practising. You are getting there!". That is
