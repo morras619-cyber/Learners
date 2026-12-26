@@ -924,6 +924,8 @@ export const LEFT_OUT: Record<string, string> = {
   "DAYS in src/lib/parent-language.ts": "how long the parent's language choice is remembered",
   "DEVICE_COOKIE_DAYS in src/lib/family-device.ts":
     "how long a phone stays linked (safety, not learning)",
+  "DAYS in src/practice/what-i-did.ts":
+    "how far back My Progress says what was done (a display; no learning choice reads it)",
 };
 
 const cell = (s: string | number) => String(s).replaceAll("|", "\\|");
