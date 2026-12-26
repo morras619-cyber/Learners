@@ -4,9 +4,11 @@
  * why-af.ts has the same shape. Numbers arrive formatted; every sum is worked out by code.
  */
 type S = string;
+export const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const article = (name: S) => `${/^[aeiou]/.test(name) ? "an" : "a"} ${name}`;
 
 export const whyEn = {
+  and: "and",
   // Adding and taking away
   countOn: (a: S, k: S, list: S) => `Start at ${a}. Count on ${k}: ${list}.`,
   countBack: (a: S, k: S, list: S) => `Start at ${a}. Count back ${k}: ${list}.`,
@@ -22,16 +24,19 @@ export const whyEn = {
   close: (b: S, a: S, list: S, steps: number) =>
     `${b} and ${a} are close. Count on from ${b}: ${list}. That is ${steps} ${steps === 1 ? "step" : "steps"}.`,
   samePlaces: (sums: S) => `Add what is in the same place: ${sums}.`,
+  samePlacesOn: (sums: S) => `Then the smaller places: ${sums}.`,
   onlyOne: (all: S[], many = all.length > 1, nums = all.join(" and ")) =>
     many
       ? `Nothing is added to ${nums}: they stay as they are.`
       : `Nothing is added to ${nums}: it stays as it is.`,
   together: (sum: S) => `Put the parts together: ${sum}.`,
+  inPartsOn: (sums: S) => `Then the smaller parts: ${sums}.`,
   inParts: (n: S, sums: S) => `Take ${n} away in parts: ${sums}.`,
-  stepsOf: (k: S, size: S, list: S, on: boolean) =>
+  /** Where you start and how much it is: "count back 5 times in 10s" alone says neither. */
+  stepsOf: (a: S, b: S, k: S, size: S, list: S, on: boolean) =>
     k === "1"
       ? `${on ? `Add ${size} once` : `Take ${size} away once`}: ${list}.`
-      : `Count ${on ? "on" : "back"} ${k} times in ${size}s: ${list}.`,
+      : `Start at ${a}. To ${on ? `add ${b}` : `take ${b} away`}, count ${on ? "on" : "back"} ${k} times in ${size}s: ${list}.`,
 
   // Multiplying and dividing
   groupsMean: (a: S, b: S) => `${a} × ${b} means ${a} groups of ${b}.`,
@@ -52,7 +57,7 @@ export const whyEn = {
   groupsOfOne: (n: S) => `With 1 in each group you get ${n} groups.`,
   countGroups: (d: S, list: S, q: number) =>
     `Count in ${d}s: ${list}. That is ${q} ${q === 1 ? "group" : "groups"}.`,
-  groupsMake: (q: S, sum: S) => `${q} groups: ${sum}.`,
+  groupsMake: (q: S, sum: S) => `${q} ${q === "1" ? "group" : "groups"}: ${sum}.`,
   stillLeft: (left: S) => `${left} is still left.`,
   moreFit: (n: S, sum: S) =>
     n === "1" ? `1 more group fits: ${sum}.` : `${n} more groups fit: ${sum}.`,
@@ -60,19 +65,19 @@ export const whyEn = {
   leftOver: (r: S, d: S) => `${r} left over. That is too few for another group of ${d}.`,
 
   // Stories
-  comesTogether: "They come together, so we add.",
+  comesTogether: "We put them together, so we add.",
   goesAway: "Some goes away, so we subtract.",
   equalGroups: (a: S, b: S) => `There are ${a} equal groups of ${b}.`,
   sharedOut: (n: S, k: S) =>
-    `${n} is shared equally between ${k}. Give each child 1: that uses ${k}.`,
+    `${n} is shared equally between ${k}. Give each child 1: that takes ${k}.`,
   roundsEach: (q: S) =>
     q === "1"
       ? "That is 1 round, so each child gets 1."
       : `That is ${q} rounds, so each child gets ${q}.`,
-  cutUp: (n: S, k: S) => `We make ${k} equal parts of ${n}. Put 1 in each part: that uses ${k}.`,
+  cutUp: (n: S, k: S) => `We make ${k} equal parts of ${n}. Put 1 in each part: that takes ${k}.`,
   eachPartHas: (q: S) => `Every group puts 1 in each part. So each part is ${q}.`,
   giveOut: (k: S, list: S, each: number) =>
-    `Give everyone 1: that round uses ${k}. Count the rounds: ${list}. That is ${each} ${each === 1 ? "round" : "rounds"}, so everyone gets ${each}.`,
+    `One round is ${k}: each child gets 1. Count: ${list}. That is ${each} ${each === 1 ? "round" : "rounds"}. So each child gets ${each}.`,
   leftInBox: (r: S) =>
     r === "1"
       ? "1 is left over: too few for another round."
@@ -84,6 +89,12 @@ export const whyEn = {
   newPriceDown: (sum: S) => `The price goes down by that much: ${sum}.`,
 
   // Numbers
+  countRows: (rows: S) => `Count each row: ${rows}.`,
+  isMost: (n: S, most: boolean, two: boolean, name: S) =>
+    `${n} is ${two ? (most ? "more" : "fewer") : most ? "the most" : "the fewest"}. That is the row of ${name}.`,
+  sameRows: (n: S) => `Two rows have ${n}. Those two have just as many.`,
+  rowsInOrder: (nums: S[], down: boolean) =>
+    `Start with the ${down ? "most" : "fewest"}: ${nums.join(", then ")}. Read the names at those rows.`,
   comesAfter: (n: S, ans: S) => `Count one on from ${n}: ${n}, ${ans}.`,
   comesBefore: (n: S, ans: S) => `Count one back from ${n}: ${n}, ${ans}.`,
   inBetween: (a: S, ans: S, b: S) =>
@@ -95,8 +106,12 @@ export const whyEn = {
   firstDifferent: (place: S, a: S, b: S) =>
     `Look from the left. The ${place} are the first that differ: ${a} and ${b}.`,
   digitMore: (x: S, y: S, big: S) => `${x} is more than ${y}, so ${big} is more.`,
-  sayInOrder: (list: S) => `When you count, you say them in this order: ${list}.`,
-  otherWay: (list: S) => `Now the other way round: ${list}.`,
+  sayInOrder: (all: S[]) =>
+    `When you count, you say ${all[0]} first${all.length > 2 ? `, then ${all.slice(1, -1).join(", ")}` : ""}, and ${all.at(-1)} last.`,
+  otherWay: "The last one you say is the biggest. So it comes first.",
+  /** How to check; not the answer again. */
+  checkPairs: (up: boolean) =>
+    `Check each pair: the one before is always ${up ? "smaller" : "bigger"}.`,
   fewDigits: (list: S, n: number) =>
     n === 1
       ? `${list} has the fewest digits, so it is the smallest.`
@@ -134,7 +149,7 @@ export const whyEn = {
   round: "It has one round edge. It has no straight sides and no corners.",
   square: "It has 4 straight sides that are all equal, and 4 square corners.",
   rectangle:
-    "It has 4 straight sides and 4 square corners. The long sides and the short sides are not equal.",
+    "It has 4 straight sides and 4 square corners. Two sides are longer than the other two.",
   parallelogram:
     "Both pairs of opposite sides are parallel. The sides are not all equal, and the corners are not square.",
   rhombus: "All 4 sides are equal. Its corners are not square.",
@@ -156,15 +171,15 @@ export const whyEn = {
   pyramidFaces: (k: S, sum: S) => `The base: 1. Triangles round it: ${k}. ${sum}.`,
   pyramidEdges: (k: S, sum: S) => `Round the base: ${k}. Up to the point: ${k}. ${sum}.`,
   pyramidCorners: (k: S, sum: S) => `Round the base: ${k}. The point at the top: 1. ${sum}.`,
-  noFold: "However you fold it, the two halves never fit exactly. So it has 0 lines.",
+  noFold: "However you fold it, the two halves never fit exactly. So it has 0 lines of symmetry.",
   folds: (n: number) =>
     n === 1
       ? "There is just 1 way to fold it so that the halves fit exactly."
       : `There are ${n} ways to fold it so that the halves fit exactly.`,
   foldBoth:
-    "Fold it upright and flat through the middle: 2. Fold it from corner to corner: 2 more.",
+    "Fold left onto right. Then fold top onto bottom: 2. Fold it from corner to corner: 2 more.",
   foldFlat:
-    "Fold it upright and flat through the middle. From corner to corner the halves do not fit.",
+    "Fold left onto right. Then fold top onto bottom. From corner to corner the halves do not fit.",
   foldCorners: "Fold it from corner to corner, both ways.",
   foldTop: "Fold it from the top point straight down, so that left falls on right.",
   foldOdd: (n: S) =>
@@ -254,17 +269,20 @@ export const whyEn = {
   // Fractions
   cutInto: (n: S, d: S, sum: S) => `Cut ${n} into ${d} equal parts. One part: ${sum}.`,
   takeParts: (k: S, sum: S) => `Take ${k} of the parts: ${sum}.`,
-  takeOne: (one: S) => `You need just 1 part: ${one}.`,
+  takeOne: "You need just 1 part. So you can stop here.",
   samePieces: (one: S) => `The pieces are all the same size: every piece is ${one}.`,
   soMore: (a: S, b: S, big: S) => `${a} pieces are more than ${b}. So ${big} is bigger.`,
   smallerParts: (k: S) => `Cut every part into ${k} equal smaller parts.`,
-  whereFrom: (sum: S, k: S) => `${sum}. So cut every part into ${k} equal smaller parts.`,
-  stillSame: (eq: S) => `There are more parts now, but they are smaller. It stays as much: ${eq}.`,
+  /** `top`: the coloured parts are known, before and after; else all the parts. */
+  whereFrom: (from: S, to: S, sum: S, k: S, top: boolean) =>
+    `There were ${from} ${top ? "coloured parts" : "parts"}. Now there are ${to}: ${sum}. So every part was cut into ${k}.`,
+  stillSame: (eq: S) =>
+    `There are more parts, but they are smaller. It is still the same amount: ${eq}.`,
   countThem: (list: S) => `Count the small parts: ${list}.`,
   joinParts: (k: S) =>
     `Put every ${k} small parts together as 1 bigger part. Then there are fewer parts.`,
   dividesBoth: (k: S, n: S, d: S) => `${k} is the biggest number that divides both ${n} and ${d}.`,
-  fewerParts: (sums: S, eq: S) => `${sums}. It stays as much: ${eq}.`,
+  fewerParts: (sums: S, eq: S) => `${sums}. It is still the same amount: ${eq}.`,
   asFractions: (eqs: S) => `Write everything as pieces: ${eqs}.`,
   makeSame: (eqs: S) => `Cut them into pieces of the same size: ${eqs}.`,
   countPieces: (sum: S, ans: S) => `Now count the pieces: ${sum}. That is ${ans}.`,
@@ -281,7 +299,7 @@ export const whyEn = {
     centre: "It is one point, not a line. Every point on the edge is equally far from it.",
     radius: "It stops at the centre, so it is half of a diameter.",
     diameter: "From the centre it is a radius to each side.",
-    circumference: "It does not cross the circle: it is the edge, all the way round.",
+    circumference: "Go round the edge once with your finger: that is it.",
     chord: "A diameter does go through the centre.",
   } as Record<S, S>,
   otherLines: {
@@ -305,22 +323,31 @@ export const whyEn = {
   takeSmall: (sum: S, ans: S) => `You take ${sum} of them: ${ans}.`,
 
   // Percentages and decimals
-  outOf100: (p: S, fr: S) => `${p}% is ${p} out of every 100. That is ${fr}.`,
+  /** Where the fraction comes from: "25% is 1/4" alone is a rule without a reason. */
+  outOf100: (p: S, fr: S, k: S) => {
+    const [n, d] = fr.split("/");
+    return n === "1"
+      ? `${p}% is ${p} out of every 100. 100 ÷ ${p} = ${d}, so that is ${fr}.`
+      : k === "1"
+        ? `${p}% is ${p} out of every 100: ${fr}.`
+        : `${p}% is ${p} out of every 100. Divide both by ${k}: ${p} ÷ ${k} = ${n}, 100 ÷ ${k} = ${d}. That is ${fr}.`;
+  },
   allOfIt: (n: S) => `100% is all of it: ${n}.`,
-  asDecimal: (k: S, x: S) => `${k} hundredths is ${x}.`,
+  asDecimal: (k: S, x: S) => `${k} ${k === "1" ? "hundredth" : "hundredths"} is ${x}.`,
   asPercent: (k: S, p: S) => `${k} out of 100 is ${p}.`,
-  cutHundred: (eqs: S) => `Write it with 100 pieces in the whole: ${eqs}.`,
+  cutHundred: (n: S, d: S, each: S, all: S) =>
+    `Cut the whole into 100 pieces. Each part gets 100 ÷ ${d} = ${each}. ${n === "1" ? "" : `${n} parts: ${n} × ${each} = ${all}. `}So ${n}/${d} = ${all}/100.`,
   percentIs: (p: S, fr: S) => `${p} is ${p.replace("%", "")} out of 100: ${fr}.`,
   inHundredths: (x: S, fr: S) => `${x} is ${fr.split("/")[0]} hundredths: ${fr}.`,
   onePart: (d: S, sum: S) => `Cut the amount into ${d} equal parts: ${sum}.`,
   sameSoFar: (list: S) => `In front they are the same: ${list}.`,
-  fillPlaces: (eq: S) => `Give both as many digits after the comma: ${eq}.`,
+  fillPlaces: (eq: S) => `Give both the same number of digits after the comma: ${eq}.`,
   decimalPlaceDiffers: (place: S, x: S, y: S, big: S) =>
     `Look at the ${place}: ${x} is more than ${y}. So ${big} is bigger.`,
   wholeDiffers: (x: S, y: S, big: S) =>
     `Look at the whole numbers first: ${x} is more than ${y}. So ${big} is bigger.`,
-  guess: (what: S, est: S) => `First a guess: ${what} is about ${est}.`,
-  lessThan: (a: S, b: S) => `First a guess: ${a} is less than 1, so the answer is less than ${b}.`,
+  guess: (what: S, est: S) => `Estimate first: ${what} is about ${est}.`,
+  lessThan: (a: S, b: S) => `Estimate first: ${a} is less than 1, so the answer is less than ${b}.`,
   asPlaces: (place: S, sum: S) => `Count everything in ${place}: ${sum}.`,
   backToComma: (n: S, place: S, ans: S) => `${n} ${place} is ${ans}.`,
   withoutCommas: (sum: S) => `Now multiply without the commas: ${sum}.`,
@@ -329,7 +356,7 @@ export const whyEn = {
   commaByTens: (k: S, ans: S) =>
     `Without the commas the numbers were ${k} times too big together. So make it ${k} times smaller: ${ans}.`,
   digitsMove: (k: S, bigger: boolean, places: number, ans: S) =>
-    `Every digit becomes worth ${k} times ${bigger ? "more" : "less"}. So it moves ${places} ${places === 1 ? "place" : "places"} to the ${bigger ? "left" : "right"}: ${ans}.`,
+    `Every digit becomes worth ${bigger ? `${k} times as much` : `${k} times less`}. So it moves ${places} ${places === 1 ? "place" : "places"} to the ${bigger ? "left" : "right"}: ${ans}.`,
   liesBetween: (n: S, a: S, b: S) => `${n} lies between ${a} and ${b}.`,
   middleOf: (mid: S) => `Halfway is ${mid}.`,
   pastMiddle: (n: S, past: boolean, ans: S) =>
@@ -342,7 +369,7 @@ export const whyEn = {
   soRound: (ans: S) => `Rounded off it is ${ans}.`,
 
   // Laws, order of operations, powers
-  swapAdd: "It does not matter which amount you put down first. Together it stays as much.",
+  swapAdd: "It does not matter which amount you put down first. The total stays the same.",
   swapTimes: "Turn the rows of dots a quarter turn. The dots stay the same dots.",
   regroupAdd: "All three numbers are added. So it does not matter which two you add first.",
   regroupTimes:
@@ -370,12 +397,17 @@ export const whyEn = {
 
   // Integers
   startOn: (a: S) => `Start at ${a} on the number line.`,
-  goRight: (k: S, ans: S) => `Adding ${k} is moving ${k} to the right: ${ans}.`,
-  goLeft: (k: S, ans: S) => `Taking away ${k} is moving ${k} to the left: ${ans}.`,
-  addNegative: (b: S, k: S, ans: S) =>
-    `Adding ${b} makes it ${k} less. Move ${k} to the left: ${ans}.`,
-  takeNegative: (b: S, k: S, ans: S) =>
-    `Taking away a debt of ${k} makes you ${k} richer. So − ${b} moves ${k} to the right: ${ans}.`,
+  goRight: (k: S) => `Adding ${k} is moving ${k} to the right.`,
+  goLeft: (k: S) => `Taking away ${k} is moving ${k} to the left.`,
+  addNegative: (b: S, k: S) => `Adding ${b} makes it ${k} less. Move ${k} to the left.`,
+  takeNegative: (b: S, k: S) =>
+    `Taking away a debt of ${k} makes you ${k} richer. So − ${b} moves ${k} to the right.`,
+  /** How far, by way of 0: the answer does not fall from the sky. */
+  overZero: (a: S, rest: S, sum: S, ans: S) =>
+    `It is ${a} to 0. Then ${rest} more, because ${sum}. You land on ${ans}.`,
+  toZero: (a: S) => `It is exactly ${a} to 0. You land on 0.`,
+  fromZero: (away: boolean, sum: S, ans: S) =>
+    `You go ${away ? "further away from" : "closer to"} 0: ${sum}. You land on ${ans}.`,
   furtherRight: (big: S, small: S) =>
     `On the number line ${big} is to the right of ${small}. Further right is always bigger.`,
 
@@ -390,14 +422,15 @@ export const whyEn = {
 
   // Graphs and data
   topOfBar: (label: S, n: S) =>
-    `Go from the top of the bar of ${label} straight to the side: ${n}.`,
+    `Go from the top of the bar for ${label} straight to the side: ${n}.`,
   picturesOf: (label: S, k: number, per: S, sum: S) =>
     `${label} has ${k} ${k === 1 ? "picture" : "pictures"}, and each one is worth ${per}: ${sum}.`,
-  tallyLoose: (label: S, k: S) => `${label}: there is no full bundle of 5. Count the marks: ${k}.`,
+  tallyLoose: (label: S, k: S) =>
+    `${capital(label)}: there is no full bundle of 5. Count the marks: ${k}.`,
   oneEach: (label: S, k: S) =>
     `${label} has ${k === "1" ? "1 picture" : `${k} pictures`}. Each one is 1. So ${k}.`,
   tallyOf: (label: S, sum: S) =>
-    `${label}: count the bundles of 5 first, then the loose marks. ${sum}.`,
+    `${capital(label)}: count the bundles of 5 first, then the loose marks. ${sum}.`,
   difference: (sum: S) => `The difference tells how many more: ${sum}.`,
   allTogether: (sum: S) => `Put them all together: ${sum}.`,
   onePiece: (n: S, d: S, sum: S, one: boolean) =>
@@ -425,7 +458,7 @@ export const whyEn = {
   allParts: (sum: S) => `Count all the parts: ${sum}.`,
   onePartIs: (sum: S) => `One part: ${sum}.`,
   getsParts: (who: S, k: S, sum: S) => `${who} gets ${k} ${k === "1" ? "part" : "parts"}: ${sum}.`,
-  oneYear: (p: S, r: S, sum: S) => `1% of ${p} is ${p} ÷ 100. So ${r}% is ${sum}.`,
+  oneYear: (one: S, r: S, sum: S) => `One year. 1%: ${one}. ${r}%: ${sum}.`,
   moreYears: (y: S, sum: S) =>
     y === "1"
       ? "The money is saved for only 1 year. So that is all the interest."
@@ -457,5 +490,70 @@ export const whyEn = {
       ? "There are 0 ones, so nothing is left over."
       : `${d} makes ${k} ${k === 1 ? "pair" : "pairs"}, and ${left ? "1" : "nothing"} is left over.`,
   useRule: (x: S, sum: S) => `For ${x}: ${sum}.`,
+
+  /** By the question: is it about mass, length or how much something holds? */
+  wins: (x: S, asked: S) =>
+    /heavier/.test(asked)
+      ? `So ${x} is heavier.`
+      : /longer/.test(asked)
+        ? `So ${x} is longer.`
+        : `So ${x} holds more.`,
+  // How a shape moved, a balance
+  moved: {
+    translation: "It still faces the same way. It only slid along: a translation.",
+    reflection: "Left and right changed places, like in a mirror. It flipped: a reflection.",
+    rotation: "It leans another way, but it is not a mirror picture. It turned: a rotation.",
+  } as Record<S, S>,
+  balance: (k: S, n: S, sum: S) =>
+    `Both sides weigh the same: ${k} boxes are as heavy as ${n} marbles. Share the marbles equally between the boxes: ${sum}.`,
+
+  /** Grades 1 to 3 read less: the same reasons in fewer words. */
+  young: {
+    ones: "ones",
+    add: "We add.",
+    firstPlace: (place: S, sum: S) => `First the ${place}: ${sum}.`,
+    thenPlace: (place: S, sum: S) => `Then the ${place}: ${sum}.`,
+    allSame: (all: S[]) => `The ${all.join(" and the ")} are the same.`,
+    lookAt: (place: S, x: S, y: S) => `Look at the ${place}: ${x} and ${y}.`,
+    isMore: (x: S, y: S) => `${x} is more than ${y}.`,
+    so: (sentence: S) => `So: ${sentence}.`,
+    left: (r: S) => (r === "1" ? "1 is left over." : `${r} are left over.`),
+    childGets: (q: S) => `So each child gets ${q}.`,
+    partIs: (q: S) => `So each part is ${q}.`,
+    partOf: (whole: S, part: S) => `${whole} is the whole. ${part} is one part.`,
+    count: (label: S, sum: S) => `${label}: ${sum}.`,
+    more: (sum: S, n: S) => `${sum}. That is ${n} more.`,
+    foldOdd: (n: S) =>
+      `Fold from each corner to the middle of the opposite side. ${n} corners, so ${n} lines of symmetry.`,
+    noMore: "Both are the same, so it is 0 more.",
+    lines: (n: number) => `That is ${n} ${n === 1 ? "line" : "lines"} of symmetry.`,
+  },
+  /** Three or more numbers that begin with the same digit. */
+  allStartSame: (all: S[], place: S, digits: S) =>
+    `${all.slice(0, -1).join(", ")} and ${all.at(-1)} start the same. Look at the ${place}: ${digits}.`,
+
+  /** Two names to choose from: the example shows both cases. */
+  both: {
+    this: (n: S, text: S) => `${n}: ${text}`,
+    prime: (n: S, tried: S, stop: S) =>
+      `Is ${n} prime? ${tried ? `${tried} ${/ and /.test(tried) ? "do" : "does"} not divide it exactly. ` : ""}${stop} is already more than ${n}. So ${n} is prime.`,
+    composite: (n: S, sum: S) =>
+      `Is ${n} prime? ${sum}. So it has more factors than 1 and itself: it is composite.`,
+    primeMeans: "Prime: exactly two factors, 1 and itself. Composite: more than two factors.",
+  },
+  /** The last step of an example: back to the child's own question. Never its answer. */
+  yours: {
+    young: "Now your question. Do it in the same way.",
+    any: "Now your question. Do the same steps with it.",
+    picture: "Now your picture. Look at it in the same way.",
+    both: "Now yours. Which of the two is it? Say why.",
+    numbers: "Now your numbers. Do the same steps. Then ask: can my answer be right?",
+    "+": "Now your sum. Do the same steps. Check: take one number away. Is the other one left?",
+    "−": "Now your sum. Do the same steps. Check: add back. Do you get the first number?",
+    "×": "Now your sum. Do the same steps. Check: round the numbers. Is your answer near that?",
+    table: "Now your sum. Do the same steps. Check: turn the rows round. Is it still as many?",
+    exact: "Now your sum. Do the same steps. Check: multiply back. Do you get the first number?",
+    "÷": "Now your sum. Do the same steps. Check: multiply back, and add what was left over.",
+  },
 };
 export type WhyMessages = typeof whyEn;

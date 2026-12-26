@@ -17,6 +17,8 @@ export type Fault =
   | "empty"
   /** True for another thing on offer too: "4 square corners" is a square as well. */
   | "both"
+  /** A step that is only a label and the whole answer: "From biggest to smallest: 9, 5, 1." */
+  | "repeats"
   /** "1 weeks", "2 place(s)", "a octagon". */
   | "plural";
 
@@ -38,6 +40,7 @@ const tokens = (text: string) =>
     .map((t) => t.replace(/^[,']+(?=.)|[,']+$/g, ""))
     .filter((t) => t && t !== ",");
 
+const plain = (t: string) => t.replace(/\u00a0/g, " ");
 const oneOf = (many: string) =>
   new RegExp(`(^|[^\\d,/ \u00a0])[ \u00a0]?1 (${many})(?![\\p{L}])`, "iu");
 const EN_ONE = oneOf(
@@ -98,7 +101,9 @@ export function faultsIn(
   const numbers = (x: string) =>
     tokens(x.replace(/R(?=\d)/g, "").replace(/\//g, " / ")).filter((t) => /\d/.test(t));
   const said = new Set(numbers(text));
-  if (numbers(q.answer).some((n) => !said.has(n))) faults.add("unfinished");
+  // Numbers in order: the answer stands above; the words say how to find it and how to check it.
+  const inOrder = q.templateKey === "order-numbers";
+  if (!inOrder && numbers(q.answer).some((n) => !said.has(n))) faults.add("unfinished");
   if (/(finish: the answer is|klaar: die antwoord is)/i.test(text)) faults.add("hidden");
   for (const chain of sums(text)) {
     const values = chain.map((x, i) => worth(x, i === 0));
@@ -135,7 +140,7 @@ export function faultsIn(
   if (
     /^(rectangle|reghoek|parallelogram|rectangular prism|reghoekige prisma)$/.test(q.answer) &&
     /^name-/.test(q.templateKey) &&
-    !/\bnot\b|\bnie\b/.test(text)
+    !/\bnot\b|\bnie\b|longer than the other|langer as die ander/.test(text)
   )
     faults.add("both");
   // "How many hours": as many are counted as there are, and the hour of starting is none of them.
@@ -145,6 +150,14 @@ export function faultsIn(
     if (counted.length !== Number(hours) || (counted.length && counted.at(-1) !== hours))
       faults.add("false");
   }
+  // The answer stands above the explanation already. A number that a child reaches by doing
+  // something ("Count on 1: 4") is another thing: only lists, names and "So: ..." are repeats.
+  const answer = plain(q.answer).trim();
+  const repeated = plain(text)
+    .split(/(?<=[.?]) (?=[\p{Lu}\d'])/u)
+    .map((s) => /^([^.:?]*): (.*?)\.?$/.exec(s))
+    .some((x) => x?.[2] === answer && (/, /.test(answer) || /^(So|Dus)$/.test(x[1])));
+  if (repeated) faults.add("repeats");
   if (/comma|komma/i.test(text) && !/\d,\d/.test(`${q.prompt} ${q.answer}`)) faults.add("false");
   if (/hour hand is at|uurwyser is by/i.test(text) && (q.minute ?? 0) > 0) faults.add("false");
   if (q.templateKey === "time-24h" && /\b12:\d\d\b|\b00:\d\d\b/.test(`${q.prompt} ${q.answer}`))
@@ -155,9 +168,6 @@ export function faultsIn(
   return [...faults];
 }
 
-/** Words that turn a question around, in both languages. */
-const TURNS =
-  /(?<!\p{L})(?:before|after|voor|ná|left(?= of)|right of|links|regs|sides?|corners?|sye|hoeke|angles?|longest|shortest|langste|kortste|bigger|smaller|groter|kleiner|days?|months?|dag|maand|mode|modus|median|mediaan|mean|gemiddelde|range|omvang|faces|edges|vertices|vlakke|rande|hoekpunte|square|triangle|rectangle|vierkant|driehoek|reghoek)(?!\p{L})/giu;
 /** Questions that talk about something the child must see. */
 const LOOKS =
   /this (shape|angle|object|3-D|box)|the shape|circled|are there\?|coloured in|shaded|are these|marked part|just to the|flow diagram|the longest|the shortest|least to most|hierdie (vorm|hoek|voorwerp|3D|boks)|die vorm|omkring|is daar\?|ingekleur|gemerkte|net (links|regs)|vloeidiagram|die langste|die kortste|minste na meeste/i;
@@ -165,15 +175,11 @@ const CHOOSE = /^(which|watter) [^\d"]*\?$/i;
 
 type Seen = { prompt: string; steps: { say: string; scene: { kind: string } }[] };
 /**
- * Is an example about the same thing, and can the child see what it talks about? It looks only at
+ * Can the child see what an example talks about? (Whether it asks for the same: like.ts.) It looks only at
  * what is on the screen, on purpose not at the rules example.ts picks its examples with.
  */
-export function exampleFaults(
-  ex: Seen,
-  own: { templateKey: string; prompt: string; workedStep?: string },
-  why: string,
-): ("picture" | "choices" | "task")[] {
-  const faults: ("picture" | "choices" | "task")[] = [];
+export function exampleFaults(ex: Seen, own: { templateKey: string }): ("picture" | "choices")[] {
+  const faults: ("picture" | "choices")[] = [];
   const [first, ...under] = ex.prompt.split("\n");
   const drawn = ex.steps.some((s) => s.scene.kind !== "lines");
   if (LOOKS.test(first) && !drawn) faults.push("picture");
@@ -185,22 +191,40 @@ export function exampleFaults(
     !under.length
   )
     faults.push("choices");
-  const laws = own.templateKey === "number-properties" || own.templateKey === "expand-number";
-  const turns = (t: string) => [
-    ...new Set((t.split("\n")[0].match(TURNS) ?? []).map((x) => x.toLowerCase())),
-  ];
-  const signs = (t: string) =>
-    [...new Set(t.replace(/(^|[ (\n])−(?=\d)/g, "").match(/[+−×÷]/g) ?? [])].sort();
-  const same = (a: string[], b: string[]) => a.join() === b.join();
-  const names = own.templateKey === "solid-properties";
-  if (!names && !same(turns(ex.prompt), turns(own.prompt))) faults.push("task");
-  else if (names && turns(ex.prompt)[0] !== turns(own.prompt)[0]) faults.push("task");
-  else if (!laws && !same(signs(ex.prompt), signs(own.prompt))) faults.push("task");
-  // In a story the sign is in the reason: joining, taking away, equal groups or sharing.
-  else if (/story|word-problem|money/.test(own.templateKey)) {
-    const kind = (t: string) => t.split(/[.?:] /)[0].replace(/\d[\d \u00a0]*/g, "#");
-    const says = ex.steps.map((s) => s.say).join(" ");
-    if (kind(says).slice(0, 12) !== kind(why).slice(0, 12)) faults.push("task");
-  }
   return faults;
+}
+
+const TERM = String.raw`[(]?[−√∛]?R?\d+(?: \d{3})*(?:,\d+)?(?: \d+\/\d+|\/\d+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*%?[)]?(?: (?:mm|cm|m|km|g|kg|mℓ|ℓ|kℓ)[²³]?(?!\p{L})(?: \d+ (?:mm|cm|m|g|mℓ|ℓ)(?!\p{L}))?)?`;
+const SHAPE = String.raw`(?:${TERM}|[□?]|x²?|\d*x²?|\p{Extended_Pictographic}|[●▲■★◆])`;
+const WHOLE_LINE = new RegExp(
+  String.raw`^${SHAPE}(?: [+−×÷] ${SHAPE})*(?: = ${SHAPE}(?: [+−×÷] ${SHAPE})*)+(?: ✓)?$`,
+  "u",
+);
+/**
+ * Lines on the board that are half a sentence ("2 make 18, so one is 18 ÷ 2 = 9") or a sum that
+ * lost its R on one side ("6 + R2 = R8", "15 ÷ 3 = R5" is fine only when the money is there too).
+ */
+export function brokenLines(steps: { say: string; scene: { kind: string } }[]): string[] {
+  return steps.flatMap(({ say, scene }) => {
+    if (scene.kind !== "lines") return [];
+    const drawn = (scene as unknown as { lines: { text: string }[][] }).lines;
+    return drawn
+      .map((l) =>
+        l
+          .map((t) => t.text)
+          .join(" ")
+          .replace(/\u00a0/g, " ")
+          .trim(),
+      )
+      .filter((l) => l.includes(" = "))
+      .filter((l) => {
+        if (!WHOLE_LINE.test(l)) return true;
+        // An R on the way out needs one on the way in, unless the words have none either.
+        const [left, ...right] = l.split(" = ");
+        // Rand and rand: 6 + R2 has lost one.
+        const rands = left.split(/ [+−] /).map((x) => /R\d/.test(x));
+        if (rands.length > 1 && new Set(rands).size > 1) return true;
+        return !/R\d/.test(left) && right.some((x) => /R\d/.test(x)) && /R\d/.test(say);
+      });
+  });
 }

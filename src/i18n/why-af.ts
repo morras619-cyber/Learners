@@ -1,8 +1,10 @@
 /** Afrikaanse woorde vir die "hoekom"-verduidelikings (KONSEP; 'n onderwyser moet dit nog nagaan). */
 import type { WhyMessages } from "./why-en";
+import { capital } from "./why-en";
 import { inThe } from "./how-to-2-af";
 
 export const whyAf: WhyMessages = {
+  and: "en",
   countOn: (a, k, list) => `Begin by ${a}. Tel ${k} aan: ${list}.`,
   countBack: (a, k, list) => `Begin by ${a}. Tel ${k} terug: ${list}.`,
   biggerFirst: (n) => `Begin by die groter getal, ${n}.`,
@@ -17,23 +19,25 @@ export const whyAf: WhyMessages = {
   close: (b, a, list, steps) =>
     `${b} en ${a} is naby mekaar. Tel aan van ${b} af: ${list}. Dit is ${steps} ${steps === 1 ? "tree" : "treë"}.`,
   samePlaces: (sums) => `Tel bymekaar wat op dieselfde plek staan: ${sums}.`,
+  samePlacesOn: (sums) => `Dan die kleiner plekke: ${sums}.`,
   onlyOne: (all, many = all.length > 1, nums = all.join(" en ")) =>
     many
       ? `By ${nums} kom niks by nie: hulle bly net so.`
       : `By ${nums} kom niks by nie: dit bly net so.`,
   together: (sum) => `Sit die dele bymekaar: ${sum}.`,
+  inPartsOn: (sums) => `Dan die kleiner dele: ${sums}.`,
   inParts: (n, sums) => `Neem ${n} in dele weg: ${sums}.`,
-  stepsOf: (k, size, list, on) =>
+  stepsOf: (a, b, k, size, list, on) =>
     k === "1"
       ? `${on ? `Tel een keer ${size} by` : `Neem een keer ${size} weg`}: ${list}.`
-      : `Tel ${k} keer ${on ? "aan" : "terug"} in ${inThe(size)}: ${list}.`,
+      : `Begin by ${a}. Om ${b} ${on ? "by te tel" : "weg te neem"}, tel ${k} keer ${on ? "aan" : "terug"} in ${inThe(size)}: ${list}.`,
 
   groupsMean: (a, b) => `${a} × ${b} beteken ${a} groepe van ${b}.`,
   noGroups: "0 groepe, of groepe van 0, maak niks: 0.",
   oneGroup: (n) => `Een groep van ${n} is net ${n}.`,
   onesEach: (n) => `${n} groepe met 1 in elkeen maak ${n}.`,
   countIn: (n, times, list) => `Tel ${times} keer in ${inThe(n)}: ${list}.`,
-  turnRound: (a, b) => `${a} groepe van ${b} is net so veel as ${b} groepe van ${a}.`,
+  turnRound: (a, b) => `${a} groepe van ${b} is net soveel soos ${b} groepe van ${a}.`,
   tensMake: (n, ans) => `Tien groepe van ${n} is ${n} tiene: ${ans}.`,
   firstGroups: (sum) => `Begin met 5 groepe: ${sum}.`,
   moreGroups: (n, sum) => (n === "1" ? `Nog 1 groep: ${sum}.` : `Nog ${n} groepe: ${sum}.`),
@@ -46,7 +50,7 @@ export const whyAf: WhyMessages = {
   groupsOfOne: (n) => `Met 1 in elke groep kry jy ${n} groepe.`,
   countGroups: (d, list, q) =>
     `Tel in ${inThe(d)}: ${list}. Dit is ${q} ${q === 1 ? "groep" : "groepe"}.`,
-  groupsMake: (q, sum) => `${q} groepe: ${sum}.`,
+  groupsMake: (q, sum) => `${q} ${q === "1" ? "groep" : "groepe"}: ${sum}.`,
   stillLeft: (left) => `${left} is nog oor.`,
   moreFit: (n, sum) => (n === "1" ? `Nog 1 groep pas: ${sum}.` : `Nog ${n} groepe pas: ${sum}.`),
   groupsTogether: (sum) => `Al die groepe saam: ${sum}.`,
@@ -55,15 +59,17 @@ export const whyAf: WhyMessages = {
   comesTogether: "Dit kom bymekaar. Ons tel dus op.",
   goesAway: "'n Deel gaan weg. Ons trek dus af.",
   equalGroups: (a, b) => `Daar is ${a} gelyke groepe van ${b}.`,
-  sharedOut: (n, k) => `${n} word gelykop tussen ${k} verdeel. Gee elke kind 1: dit gebruik ${k}.`,
+  sharedOut: (n, k) =>
+    `${n} word gelykop tussen ${k} verdeel. Gee elke kind 1: daarvoor het jy ${k} nodig.`,
   roundsEach: (q) =>
     q === "1"
       ? "Dit is 1 rondte, dus kry elke kind 1."
       : `Dit is ${q} rondtes, dus kry elke kind ${q}.`,
-  cutUp: (n, k) => `Ons maak ${k} gelyke dele van ${n}. Sit 1 in elke deel: dit gebruik ${k}.`,
+  cutUp: (n, k) =>
+    `Ons maak ${k} gelyke dele van ${n}. Sit 1 in elke deel: daarvoor het jy ${k} nodig.`,
   eachPartHas: (q) => `Elke groep sit 1 in elke deel. Elke deel is dus ${q}.`,
   giveOut: (k, list, each) =>
-    `Gee elkeen 1: daardie rondte gebruik ${k}. Tel die rondtes: ${list}. Dit is ${each} ${each === 1 ? "rondte" : "rondtes"}, dus kry elkeen ${each}.`,
+    `Een rondte is ${k}: elke kind kry 1. Tel: ${list}. Dit is ${each} ${each === 1 ? "rondte" : "rondtes"}. Elke kind kry dus ${each}.`,
   leftInBox: (r) => `${r} bly oor: te min vir nog 'n rondte.`,
   bothPrices: (sum) => `Die twee pryse saam: ${sum}.`,
   addPrices: "Ons tel die twee pryse op.",
@@ -71,6 +77,12 @@ export const whyAf: WhyMessages = {
   newPriceUp: (sum) => `Die prys styg met soveel: ${sum}.`,
   newPriceDown: (sum) => `Die prys daal met soveel: ${sum}.`,
 
+  countRows: (rows) => `Tel elke ry: ${rows}.`,
+  isMost: (n, most, two, name) =>
+    `${n} is ${two ? (most ? "meer" : "minder") : most ? "die meeste" : "die minste"}. Dit is ${name} se ry.`,
+  sameRows: (n) => `Twee rye het ${n}. Daardie twee het ewe veel.`,
+  rowsInOrder: (nums, down) =>
+    `Begin by die ${down ? "meeste" : "minste"}: ${nums.join(", dan ")}. Lees die name by daardie rye.`,
   comesAfter: (n, ans) => `Tel een aan van ${n} af: ${n}, ${ans}.`,
   comesBefore: (n, ans) => `Tel een terug van ${n} af: ${n}, ${ans}.`,
   inBetween: (a, ans, b) => `Tel van ${a} af: ${a}, ${ans}, ${b}. Net ${ans} is tussenin.`,
@@ -80,12 +92,11 @@ export const whyAf: WhyMessages = {
   firstDifferent: (place, a, b) =>
     `Kyk van links af. Die ${place} is die eerste wat verskil: ${a} en ${b}.`,
   digitMore: (x, y, big) => `${x} is meer as ${y}. Dus is ${big} meer.`,
-  sayInOrder: (list) => `As jy tel, sê jy hulle in hierdie volgorde: ${list}.`,
-  otherWay: (list) => `Nou andersom: ${list}.`,
-  fewDigits: (list, n) =>
-    n === 1
-      ? `${list} het die minste syfers en is dus die kleinste.`
-      : `${list} het die minste syfers en is dus die kleinste.`,
+  sayInOrder: (all) =>
+    `As jy tel, sê jy ${all[0]} eerste${all.length > 2 ? `, dan ${all.slice(1, -1).join(", ")}` : ""}, en ${all.at(-1)} laaste.`,
+  otherWay: "Die laaste een wat jy sê, is die grootste. Dit kom dus eerste.",
+  checkPairs: (up) => `Kontroleer elke paar: die een voor is altyd ${up ? "kleiner" : "groter"}.`,
+  fewDigits: (list) => `${list} het die minste syfers en is dus die kleinste.`,
   lookFirst: (place, digits) => `Kyk van links af na die ${place}: ${digits}.`,
   startSame: (a, b, place, x, y) =>
     `${a} en ${b} begin dieselfde. By die ${place} is ${x} minder as ${y}.`,
@@ -116,13 +127,12 @@ export const whyAf: WhyMessages = {
 
   round: "Dit het een ronde rand. Dit het geen reguit sye en geen hoeke nie.",
   square: "Dit het 4 reguit sye wat almal ewe lank is, en 4 regte hoeke.",
-  rectangle:
-    "Dit het 4 reguit sye en 4 regte hoeke. Die lang sye en die kort sye is nie ewe lank nie.",
+  rectangle: "Dit het 4 reguit sye en 4 regte hoeke. Twee sye is langer as die ander twee.",
   parallelogram:
     "Albei pare teenoorstaande sye is ewewydig. Die sye is nie almal ewe lank nie, en die hoeke is nie regte hoeke nie.",
   rhombus: "Al 4 sye is ewe lank. Die hoeke is nie regte hoeke nie.",
   trapezium: "Dit het 4 sye. Net een paar teenoorstaande sye is ewewydig.",
-  kite: "Dit het twee ewe lang sye langs mekaar, en twee ewe kort sye langs mekaar.",
+  kite: "Twee lang sye langs mekaar is ewe lank. Twee kort sye langs mekaar is ook ewe lank.",
   sidesName: (n, name) => `'n Vorm met ${n} reguit sye is 'n ${name}.`,
   fourSided:
     "Die sye is nie almal ewe lank nie en die hoeke is nie regte hoeke nie. Dit het dus nie 'n ander naam hier nie.",
@@ -134,7 +144,7 @@ export const whyAf: WhyMessages = {
   solidEdges: (a, b, sum) => `Om elke ent: ${a} en ${a}. Van ent tot ent: ${b}. ${sum}.`,
   solidCorners: (a, sum) => `Elke ent het ${a} hoekpunte. ${sum}.`,
   pyramidFaces: (k, sum) => `Die basis: 1. Driehoeke rondom: ${k}. ${sum}.`,
-  pyramidEdges: (k, sum) => `Om die basis: ${k}. Op na die punt: ${k}. ${sum}.`,
+  pyramidEdges: (k, sum) => `Om die basis: ${k}. Boontoe na die punt: ${k}. ${sum}.`,
   pyramidCorners: (k, sum) => `Om die basis: ${k}. Die punt bo: 1. ${sum}.`,
   noFold:
     "Dit maak nie saak hoe jy dit vou nie: die twee helftes pas nooit presies nie. Daar is dus 0 simmetrielyne.",
@@ -142,8 +152,8 @@ export const whyAf: WhyMessages = {
     n === 1
       ? "Daar is net 1 manier om dit te vou sodat die helftes presies pas."
       : `Daar is ${n} maniere om dit te vou sodat die helftes presies pas.`,
-  foldBoth: "Vou dit regop en plat deur die middel: 2. Vou dit van hoek tot hoek: nog 2.",
-  foldFlat: "Vou dit regop en plat deur die middel. Van hoek tot hoek pas die helftes nie.",
+  foldBoth: "Vou links op regs. Vou dan bo op onder: 2. Vou dit van hoek tot hoek: nog 2.",
+  foldFlat: "Vou links op regs. Vou dan bo op onder. Van hoek tot hoek pas die helftes nie.",
   foldCorners: "Vou dit van hoek tot hoek, op albei maniere.",
   foldTop: "Vou dit van die boonste punt reguit af, sodat links op regs val.",
   foldOdd: (n) => `Vou van elke hoek tot by die middel van die sy oorkant. Daar is ${n} hoeke.`,
@@ -226,11 +236,12 @@ export const whyAf: WhyMessages = {
 
   cutInto: (n, d, sum) => `Verdeel ${n} in ${d} gelyke dele. Een deel: ${sum}.`,
   takeParts: (k, sum) => `Neem ${k} van die dele: ${sum}.`,
-  takeOne: (one) => `Jy het net 1 deel nodig: ${one}.`,
+  takeOne: "Jy het net 1 deel nodig. Jy kan dus hier ophou.",
   samePieces: (one) => `Die stukke is almal ewe groot: elke stuk is ${one}.`,
   soMore: (a, b, big) => `${a} stukke is meer as ${b}. Dus is ${big} groter.`,
   smallerParts: (k) => `Sny elke deel in ${k} gelyke kleiner dele.`,
-  whereFrom: (sum, k) => `${sum}. Sny dus elke deel in ${k} gelyke kleiner dele.`,
+  whereFrom: (from, to, sum, k, top) =>
+    `Daar was ${from} ${top ? "ingekleurde dele" : "dele"}. Nou is daar ${to}: ${sum}. Elke deel is dus in ${k} gesny.`,
   stillSame: (eq) => `Nou is daar meer dele, maar hulle is kleiner. Dit bly ewe veel: ${eq}.`,
   countThem: (list) => `Tel die klein dele: ${list}.`,
   joinParts: (k) => `Sit elke ${k} klein dele saam as 1 groter deel. Dan is daar minder dele.`,
@@ -239,24 +250,24 @@ export const whyAf: WhyMessages = {
   asFractions: (eqs) => `Skryf alles as stukke: ${eqs}.`,
   makeSame: (eqs) => `Sny hulle in stukke wat ewe groot is: ${eqs}.`,
   countPieces: (sum, ans) => `Tel nou die stukke: ${sum}. Dit is ${ans}.`,
-  sameAs: (a, b) => `${a} is net so veel as ${b}.`,
+  sameAs: (a, b) => `${a} is net soveel soos ${b}.`,
   soItIs: (x) => `Dit is dus ${x}.`,
   tryPrimes: (list, n, many) =>
     many
       ? `Probeer die klein priemgetalle: ${list}. Nie een deel presies in ${n} nie.`
       : `Probeer ${list}. Dit deel nie presies in ${n} nie.`,
-  enoughTried: (sum, n) => `${sum} is klaar meer as ${n}. Ons kan dus ophou.`,
+  enoughTried: (sum, n) => `${sum} is reeds meer as ${n}. Ons kan dus ophou.`,
   goesIn: (x, op) => `${x} gaan in. Die blokkie sê ${op}.`,
   nextBox: (x, op) => `${x} gaan in die volgende blokkie in. Dit sê ${op}.`,
   otherCircle: {
     centre: "Dit is een punt, nie 'n lyn nie. Elke punt op die rand is ewe ver daarvan.",
     radius: "Dit stop by die middelpunt. Dit is dus die helfte van 'n middellyn.",
     diameter: "Van die middelpunt af is dit na elke kant 'n radius.",
-    circumference: "Dit gaan nie deur die sirkel nie: dit is die rand, heeltemal om.",
+    circumference: "Gaan een keer met jou vinger om die rand: dit is dit.",
     chord: "'n Middellyn gaan wel deur die middelpunt.",
   },
   otherLines: {
-    parallel: "Al trek jy hulle hoe ver, hulle kruis nie.",
+    parallel: "Hoe ver jy hulle ook al trek, hulle kruis nooit nie.",
     perpendicular: "Sit die hoek van 'n bladsy waar hulle ontmoet: dit pas.",
     segment: "Dit stop aan albei kante. Jy kan dus meet hoe lank dit is.",
     ray: "Soek die kant wat stop, en die kant wat aangaan.",
@@ -264,7 +275,7 @@ export const whyAf: WhyMessages = {
   },
   divideBoth: (k, eq) => `Deel bo en onder deur ${k}: ${eq}.`,
   wholes: (all, k, left) =>
-    `${all} is ${k} ${k === 1 ? "heel" : "heles"}${left && `, en ${left} bly oor`}.`,
+    `${all} is ${k} ${k === 1 ? "hele" : "heles"}${left && `, en ${left} bly oor`}.`,
   shareEach: (d) => `Sny elkeen in ${d} gelyke stukke, 'n stuk vir elke maat.`,
   shareGet: (k, one, ans) =>
     k === "1" ? `Elkeen kry 1 stuk: ${ans}.` : `Elkeen kry ${k} stukke van ${one}: ${ans}.`,
@@ -275,11 +286,19 @@ export const whyAf: WhyMessages = {
     `Sny die geheel in ${d2} dele en elke deel in ${d1}. Dit maak ${all} klein stukkies.`,
   takeSmall: (sum, ans) => `Jy neem ${sum} daarvan: ${ans}.`,
 
-  outOf100: (p, fr) => `${p}% is ${p} uit elke 100. Dit is ${fr}.`,
+  outOf100: (p, fr, k) => {
+    const [n, d] = fr.split("/");
+    return n === "1"
+      ? `${p}% is ${p} uit elke 100. 100 ÷ ${p} = ${d}, dus is dit ${fr}.`
+      : k === "1"
+        ? `${p}% is ${p} uit elke 100: ${fr}.`
+        : `${p}% is ${p} uit elke 100. Deel albei deur ${k}: ${p} ÷ ${k} = ${n}, 100 ÷ ${k} = ${d}. Dit is ${fr}.`;
+  },
   allOfIt: (n) => `100% is alles: ${n}.`,
-  asDecimal: (k, x) => `${k} honderdstes is ${x}.`,
+  asDecimal: (k, x) => `${k} ${k === "1" ? "honderdste" : "honderdstes"} is ${x}.`,
   asPercent: (k, p) => `${k} uit 100 is ${p}.`,
-  cutHundred: (eqs) => `Skryf dit met 100 stukke in die heel: ${eqs}.`,
+  cutHundred: (n, d, each, all) =>
+    `Sny die hele in 100 stukke. Elke deel kry 100 ÷ ${d} = ${each}. ${n === "1" ? "" : `${n} dele: ${n} × ${each} = ${all}. `}Dus is ${n}/${d} = ${all}/100.`,
   percentIs: (p, fr) => `${p} is ${p.replace("%", "")} uit 100: ${fr}.`,
   inHundredths: (x, fr) => `${x} is ${fr.split("/")[0]} honderdstes: ${fr}.`,
   onePart: (d, sum) => `Verdeel die bedrag in ${d} gelyke dele: ${sum}.`,
@@ -293,12 +312,12 @@ export const whyAf: WhyMessages = {
   lessThan: (a, b) => `Skat eers: ${a} is minder as 1. Die antwoord is dus minder as ${b}.`,
   asPlaces: (place, sum) => `Tel alles in ${place}: ${sum}.`,
   backToComma: (n, place, ans) => `${n} ${place} is ${ans}.`,
-  withoutCommas: (sum) => `Maal nou sonder die kommas: ${sum}.`,
+  withoutCommas: (sum) => `Vermenigvuldig nou sonder die kommas: ${sum}.`,
   commaByGuess: (est, ans) => `Die antwoord moet naby ${est} wees. Die komma kom dus hier: ${ans}.`,
   commaByTens: (k, ans) =>
     `Sonder die kommas was die getalle saam ${k} keer te groot. Maak dit dus ${k} keer kleiner: ${ans}.`,
   digitsMove: (k, bigger, places, ans) =>
-    `Elke syfer word ${k} keer ${bigger ? "meer" : "minder"} werd. Dit skuif dus ${places} ${places === 1 ? "plek" : "plekke"} na ${bigger ? "links" : "regs"}: ${ans}.`,
+    `Elke syfer word ${bigger ? `${k} keer soveel` : `${k} keer minder`} werd. Dit skuif dus ${places} ${places === 1 ? "plek" : "plekke"} na ${bigger ? "links" : "regs"}: ${ans}.`,
   liesBetween: (n, a, b) => `${n} lê tussen ${a} en ${b}.`,
   middleOf: (mid) => `Halfpad is ${mid}.`,
   pastMiddle: (n, past, ans) =>
@@ -315,9 +334,9 @@ export const whyAf: WhyMessages = {
   regroupAdd:
     "Al drie getalle word bymekaargetel. Dit maak dus nie saak watter twee jy eerste optel nie.",
   regroupTimes:
-    "Al drie getalle word met mekaar gemaal. Dit maak dus nie saak watter twee jy eerste maal nie.",
+    "Al drie getalle word met mekaar vermenigvuldig. Dit maak dus nie saak watter twee jy eerste vermenigvuldig nie.",
   splitTimes: (a, n, x, y) =>
-    `${n} is ${x} + ${y}. ${a} groepe van ${n} is dus net so veel as ${a} groepe van ${x} en ${a} groepe van ${y}.`,
+    `${n} is ${x} + ${y}. ${a} groepe van ${n} is dus net soveel soos ${a} groepe van ${x} en ${a} groepe van ${y}.`,
   brackets: (sum) => `Hakies hoort bymekaar. Doen hulle dus eerste: ${sum}.`,
   powersFirst: (sums) => `Doen eers magte en wortels. ${sums}.`,
   powersThen: (sums) => `Doen dan die magte en wortels: ${sums}.`,
@@ -331,18 +350,23 @@ export const whyAf: WhyMessages = {
   timesItself: (b, k, eq) =>
     `Tel hoeveel keer ${b} daar staan: ${k}. Dit is die klein getal bo: ${eq}.`,
   powerSays: (b, e, times, eq) =>
-    `Die klein ${e} sê: skryf ${b} ${times} keer neer en maal. ${eq}.`,
+    `Die klein ${e} sê: skryf ${b} ${times} keer neer en vermenigvuldig. ${eq}.`,
   squareMeans: (p, b, eq) => `${p} beteken ${b} rye van ${b}: ${eq}.`,
-  cubeMeans: (p, b, eq) => `${p} beteken ${b} word drie keer geskryf en gemaal: ${eq}.`,
+  cubeMeans: (p, b, eq) => `${p} beteken: skryf ${b} drie keer neer en vermenigvuldig. ${eq}.`,
   rootAsks: (n, three, eq) =>
-    `Watter getal, ${three ? "drie" : "twee"} keer geskryf en gemaal, gee ${n}? ${eq}.`,
+    `Skryf 'n getal ${three ? "drie" : "twee"} keer neer en vermenigvuldig. Watter getal gee ${n}? ${eq}.`,
 
   startOn: (a) => `Begin by ${a} op die getallelyn.`,
-  goRight: (k, ans) => `As jy ${k} bytel, skuif jy ${k} na regs: ${ans}.`,
-  goLeft: (k, ans) => `As jy ${k} wegneem, skuif jy ${k} na links: ${ans}.`,
-  addNegative: (b, k, ans) => `As ${b} bykom, word dit ${k} minder. Gaan ${k} na links: ${ans}.`,
-  takeNegative: (b, k, ans) =>
-    `As 'n skuld van ${k} wegval, is jy ${k} ryker. Dus gaan − ${b} ${k} na regs: ${ans}.`,
+  goRight: (k) => `As jy ${k} bytel, skuif jy ${k} na regs.`,
+  goLeft: (k) => `As jy ${k} wegneem, skuif jy ${k} na links.`,
+  addNegative: (b, k) => `As ${b} bykom, word dit ${k} minder. Gaan ${k} na links.`,
+  takeNegative: (b, k) =>
+    `As 'n skuld van ${k} wegval, is jy ${k} ryker. Dus gaan − ${b} ${k} na regs.`,
+  overZero: (a, rest, sum, ans) =>
+    `Dit is ${a} tot by 0. Dan nog ${rest}, want ${sum}. Jy land op ${ans}.`,
+  toZero: (a) => `Dit is presies ${a} tot by 0. Jy land op 0.`,
+  fromZero: (away, sum, ans) =>
+    `Jy gaan ${away ? "verder weg van" : "nader aan"} 0: ${sum}. Jy land op ${ans}.`,
   furtherRight: (big, small) =>
     `Op die getallelyn is ${big} regs van ${small}. Verder regs is altyd groter.`,
 
@@ -357,17 +381,19 @@ export const whyAf: WhyMessages = {
     `Gaan van die bopunt van die staaf vir ${label} reguit na die kant: ${n}.`,
   picturesOf: (label, k, per, sum) =>
     `${label} het ${k} ${k === 1 ? "prentjie" : "prentjies"}, en elkeen is ${per} werd: ${sum}.`,
-  tallyLoose: (label, k) => `${label}: daar is geen vol bondel van 5 nie. Tel die strepies: ${k}.`,
+  tallyLoose: (label, k) =>
+    `${capital(label)}: daar is geen vol bondel van 5 nie. Tel die strepies: ${k}.`,
   oneEach: (label, k) =>
     `${label} het ${k === "1" ? "1 prentjie" : `${k} prentjies`}. Elkeen is 1. Dus ${k}.`,
-  tallyOf: (label, sum) => `${label}: tel eers die bondels van 5, dan die los strepies. ${sum}.`,
+  tallyOf: (label, sum) =>
+    `${capital(label)}: tel eers die bondels van 5, dan die los strepies. ${sum}.`,
   difference: (sum) => `Die verskil sê hoeveel meer: ${sum}.`,
   allTogether: (sum) => `Sit almal bymekaar: ${sum}.`,
   onePiece: (n, d, sum, one) =>
     `Die sirkel het ${d} gelyke dele. Een deel is ${sum} ${one ? "leerder" : "leerders"}.`,
   piecesOf: (label, k, sum) =>
     k === "1" ? `${label} het 1 deel: ${sum}.` : `${label} het ${k} dele: ${sum}.`,
-  modeCount: (n, k) => `${n} kom ${k} keer voor. Elke ander getal kom minder kere voor.`,
+  modeCount: (n, k) => `${n} kom ${k} keer voor. Elke ander getal kom minder dikwels voor.`,
   modeIs: "Die modus is die getal wat die meeste voorkom.",
   medianIs: "Die mediaan is die middelste getal wanneer hulle in volgorde is.",
   sortFirst: (list) => `Sit hulle in volgorde: ${list}.`,
@@ -387,7 +413,7 @@ export const whyAf: WhyMessages = {
   allParts: (sum) => `Tel al die dele: ${sum}.`,
   onePartIs: (sum) => `Een deel: ${sum}.`,
   getsParts: (who, k, sum) => `${who} kry ${k} ${k === "1" ? "deel" : "dele"}: ${sum}.`,
-  oneYear: (p, r, sum) => `1% van ${p} is ${p} ÷ 100. Dus is ${r}%: ${sum}.`,
+  oneYear: (one, r, sum) => `Een jaar. 1%: ${one}. ${r}%: ${sum}.`,
   moreYears: (y, sum) =>
     y === "1"
       ? "Die geld word net 1 jaar gespaar. Dit is dus al die rente."
@@ -416,6 +442,67 @@ export const whyAf: WhyMessages = {
   onesPair: (d, k, left) =>
     d === "0"
       ? "Daar is 0 ene. Niks bly dus oor nie."
-      : `${d} maak ${k} ${k === 1 ? "paar" : "pare"}, en ${left ? "1" : "niks"} bly oor.`,
+      : `${d} maak ${k} ${k === 1 ? "paar" : "pare"}, en ${left ? "1 bly oor" : "niks bly oor nie"}.`,
   useRule: (x, sum) => `Vir ${x}: ${sum}.`,
+
+  wins: (x, asked) =>
+    /swaarder/.test(asked)
+      ? `Dus is ${x} swaarder.`
+      : /langer/.test(asked)
+        ? `Dus is ${x} langer.`
+        : `${x} hou dus meer.`,
+  moved: {
+    translation: "Dit wys nog na dieselfde kant. Dit het net geskuif: 'n translasie.",
+    reflection: "Links en regs het omgeruil, soos in 'n spieël. Dit het omgeslaan: 'n refleksie.",
+    rotation: "Dit lê nou skuins, maar dit is nie 'n spieëlbeeld nie. Dit het gedraai: 'n rotasie.",
+  },
+  balance: (k, n, sum) =>
+    `Albei kante weeg ewe veel: ${k} bokse is so swaar soos ${n} albasters. Verdeel die albasters gelykop tussen die bokse: ${sum}.`,
+
+  young: {
+    ones: "ene",
+    add: "Ons tel op.",
+    firstPlace: (place, sum) => `Eers die ${place}: ${sum}.`,
+    thenPlace: (place, sum) => `Dan die ${place}: ${sum}.`,
+    allSame: (all) => `Die ${all.join(" en die ")} is dieselfde.`,
+    lookAt: (place, x, y) => `Kyk na die ${place}: ${x} en ${y}.`,
+    isMore: (x, y) => `${x} is meer as ${y}.`,
+    so: (sentence) => `Dus: ${sentence}.`,
+    left: (r) => `${r} bly oor.`,
+    childGets: (q) => `Elke kind kry dus ${q}.`,
+    partIs: (q) => `Elke deel is dus ${q}.`,
+    partOf: (whole, part) => `${whole} is alles. ${part} is een deel.`,
+    count: (label, sum) => `${label}: ${sum}.`,
+    more: (sum, n) => `${sum}. Dit is ${n} meer.`,
+    foldOdd: (n) =>
+      `Vou van elke hoek tot by die middel van die sy oorkant. Daar is ${n} hoeke, dus ${n} simmetrielyne.`,
+    noMore: "Albei is ewe veel. Dit is dus 0 meer.",
+    lines: (n) => `Dit is ${n} ${n === 1 ? "simmetrielyn" : "simmetrielyne"}.`,
+  },
+  allStartSame: (all, place, digits) =>
+    `${all.slice(0, -1).join(", ")} en ${all.at(-1)} begin dieselfde. Kyk na die ${place}: ${digits}.`,
+
+  both: {
+    this: (n, text) => `${n}: ${text}`,
+    prime: (n, tried, stop) =>
+      `Is ${n} 'n priemgetal? ${tried ? `${tried} deel nie presies in ${n} nie. ` : ""}${stop} is reeds meer as ${n}. Dus is ${n} 'n priemgetal.`,
+    composite: (n, sum) =>
+      `Is ${n} 'n priemgetal? ${sum}. Dit het dus meer faktore as 1 en homself: dit is saamgestel.`,
+    primeMeans:
+      "Priemgetal: presies twee faktore, 1 en homself. Saamgestelde getal: meer as twee faktore.",
+  },
+  yours: {
+    young: "Nou jou vraag. Doen dit net so.",
+    any: "Nou jou vraag. Doen dieselfde stappe daarmee.",
+    picture: "Nou jou prent. Kyk op dieselfde manier daarna.",
+    both: "Nou joune. Watter een van die twee is dit? Sê hoekom.",
+    numbers: "Nou jou getalle. Doen dieselfde stappe. Vra dan: kan my antwoord reg wees?",
+    "+": "Nou jou som. Doen dieselfde stappe. Kontroleer: trek een getal af. Bly die ander een oor?",
+    "−": "Nou jou som. Doen dieselfde stappe. Kontroleer: tel terug by. Kry jy die eerste getal?",
+    "×": "Nou jou som. Doen dieselfde stappe. Kontroleer: rond die getalle af. Is jou antwoord naby?",
+    table: "Nou jou som. Doen dieselfde stappe. Kontroleer: draai die rye om. Is dit nog ewe veel?",
+    exact:
+      "Nou jou som. Doen dieselfde stappe. Kontroleer: vermenigvuldig terug. Kry jy die eerste getal?",
+    "÷": "Nou jou som. Doen dieselfde stappe. Kontroleer: vermenigvuldig terug, en tel by wat oorgebly het.",
+  },
 };

@@ -6,18 +6,33 @@ import type { Messages } from "@/i18n/en";
 import { decimal, shortDecimal, valueOf } from "../maths/kit";
 import { formatNumber as f } from "../numbers";
 import { placesOf as placesToMillions } from "../place-names";
-import { addWhy, divWhy, list, mulWhy, opWhy, orderWhy, plus, subWhy, sum, type W } from "./calc";
+import {
+  addWhy,
+  addYoung,
+  divWhy,
+  list,
+  mulWhy,
+  opWhy,
+  orderWhy,
+  plus,
+  subWhy,
+  sum,
+  type W,
+} from "./calc";
 import type { Asked } from "./index";
 
 /** Grade 6 orders and compares numbers of nine digits; the shared list stops at millions. */
-const placesOf = (m: Messages): readonly string[] => [
-  ...placesToMillions(m),
+const placesOf = ({ m, w, grade }: Q): readonly string[] => [
+  // Grades 1 to 3 read "ones" in their lessons, so here too.
+  ...(isYoung(grade) ? [w.young.ones, ...placesToMillions(m).slice(1)] : placesToMillions(m)),
   ...(m.places[0] === "eenhede"
     ? ["tienmiljoene", "honderdmiljoene"]
     : ["ten millions", "hundred millions"]),
 ];
 
-type Q = Asked & { m: Messages; mq: Messages["mq"]; w: W };
+type Q = Asked & { m: Messages; mq: Messages["mq"]; w: W; grade?: number };
+/** Without a grade: the full words. */
+const isYoung = (grade: number | undefined) => grade !== undefined && grade <= 3;
 type Kind = (q: Q) => string[] | null;
 
 // ---------- Reading a question ----------
@@ -46,10 +61,12 @@ const sumOf = (text: string) => {
   const x = new RegExp(`^(${NUM}) ([+−×÷]) (${NUM})(?= = |$)`).exec(text);
   return x ? { a: whole(x[1]), op: x[2], b: whole(x[3]) } : null;
 };
-const sumKind: Kind = ({ prompt, w }) => {
-  const s = sumOf(prompt);
-  return s && opWhy(w, s.a, s.op, s.b);
+const sumKind: Kind = (q) => {
+  const s = sumOf(q.prompt);
+  return s && (s.op === "+" ? addWords(q, s.a, s.b) : opWhy(q.w, s.a, s.op, s.b));
 };
+const addWords = (q: Q, a: number, b: number) =>
+  isYoung(q.grade) ? addYoung(q.w, a, b, placesOf(q)) : addWhy(q.w, a, b);
 
 // ---------- Stories ----------
 
@@ -68,8 +85,21 @@ const story: Kind = (q) => {
   const kind = signOf(q);
   const [a, b] = numbersIn(q.prompt);
   if (!kind || b === undefined) return null;
-  if (kind.op === "+") return [w.comesTogether, ...addWhy(w, a, b)];
+  const young = isYoung(q.grade);
+  if (kind.op === "+")
+    return young
+      ? [w.young.add, ...addYoung(w, a, b, placesOf(q))]
+      : [w.comesTogether, ...addWhy(w, a, b)];
   if (kind.op === "−") return [w.goesAway, ...subWhy(w, a, b)];
+  const whole = Math.floor(a / b);
+  const parts = q.templateKey === "measure-story";
+  if (kind.signs && kind.op === "÷" && young && whole > 0 && whole <= 10)
+    return [
+      w.howManyGroups(f(b), f(a)),
+      w.groupsMake(f(whole), `${f(whole)} × ${f(b)} = ${f(whole * b)}`),
+      ...(a % b ? [w.young.left(f(a % b))] : []),
+      (parts ? w.young.partIs : w.young.childGets)(f(whole)),
+    ];
   if (kind.signs)
     return kind.op === "×"
       ? [
@@ -77,10 +107,10 @@ const story: Kind = (q) => {
           ...mulWhy(w, a, b).filter((s) => s !== w.groupsMean(f(a), f(b))),
         ]
       : [
-          (q.templateKey === "measure-story" ? w.cutUp : w.sharedOut)(f(a), f(b)),
+          (parts ? w.cutUp : w.sharedOut)(f(a), f(b)),
           ...divWhy(w, a, b),
           // Back to the story: the groups were rounds of sharing.
-          (q.templateKey === "measure-story" ? w.eachPartHas : w.roundsEach)(f(Math.floor(a / b))),
+          (parts ? w.eachPartHas : w.roundsEach)(f(whole)),
         ];
   if (kind.op === "×")
     return [w.equalGroups(f(a), f(b)), w.countIn(f(b), f(a), list(upTo(a).map((i) => i * b)))];
@@ -99,9 +129,15 @@ const money: Kind = (q) => {
   const [a, b, paid] = nums;
   const total = a + b;
   const both = w.bothPrices(`R${f(a)} + R${f(b)} = R${f(total)}`);
-  if (paid === undefined) return answerOf(q) === total ? [w.addPrices, ...addWhy(w, a, b)] : null;
+  const young = isYoung(q.grade);
+  if (paid === undefined) {
+    if (answerOf(q) !== total) return null;
+    return young
+      ? [w.young.add, ...addYoung(w, a, b, placesOf(q))]
+      : [w.addPrices, ...addWhy(w, a, b)];
+  }
   if (answerOf(q) !== paid - total) return null;
-  return [both, w.change, ...subWhy(w, paid, total)];
+  return [both, ...(young ? [] : [w.change]), ...subWhy(w, paid, total)];
 };
 
 // ---------- Numbers ----------
@@ -114,12 +150,12 @@ const neighbours: Kind = (q) => {
   if (prompt === mq.before(f(a))) return [w.comesBefore(f(a), f(ans))];
   if (b === undefined) return null;
   if (prompt === mq.between(f(a), f(b))) return [w.inBetween(f(a), f(ans), f(b))];
-  if (prompt === mq.more(f(a), f(b))) return addWhy(w, b, a);
+  if (prompt === mq.more(f(a), f(b))) return addWords(q, b, a);
   if (prompt === mq.less(f(a), f(b))) return subWhy(w, b, a);
   return null;
 };
 const compare: Kind = (q) => {
-  const { m, mq, w, prompt, answer } = q;
+  const { mq, w, prompt, answer } = q;
   const inSigns = prompt.includes("□");
   const sides = new RegExp(`(${NUM}) (?:□|\\S+ ____) (${NUM})\\.?$`).exec(prompt);
   if (!sides) return null;
@@ -131,19 +167,29 @@ const compare: Kind = (q) => {
       inSigns ? w.equalSign(sentence) : mq.compareWordsStep(f(a), answer, f(b)),
     ];
   const [big, small] = a > b ? [a, b] : [b, a];
+  const end = inSigns ? w.signOpens(sentence) : mq.compareWordsStep(f(a), answer, f(b));
+  const [x, y] = [String(big), String(small)];
+  if (!isYoung(q.grade) || big <= 20 || x.length !== y.length)
+    return [...moreWhy(q, big, small), end];
+  const names = placesOf(q);
+  const i = [...x].findIndex((d, at) => d !== y[at]);
+  const alike = upTo(i).map((k) => names[x.length - k]);
   return [
-    ...moreWhy(w, m, big, small),
-    inSigns ? w.signOpens(sentence) : mq.compareWordsStep(f(a), answer, f(b)),
+    ...(alike.length ? [w.young.allSame(alike)] : []),
+    w.young.lookAt(names[x.length - 1 - i], x[i], y[i]),
+    w.young.isMore(x[i], y[i]),
+    inSigns ? w.young.so(sentence) : end,
   ];
 };
 /** Why the one number is more than the other. */
-const moreWhy = (w: W, m: Messages, big: number, small: number) => {
+const moreWhy = (q: Q, big: number, small: number) => {
+  const { w } = q;
   if (big <= 20) return [w.countsFirst(f(small), f(big))];
   const [x, y] = [String(big), String(small)];
   if (x.length !== y.length) return [w.moreDigits(f(big), x.length, f(small), y.length)];
   const i = [...x].findIndex((d, at) => d !== y[at]);
   return [
-    w.firstDifferent(placesOf(m)[x.length - 1 - i], x[i], y[i]),
+    w.firstDifferent(placesOf(q)[x.length - 1 - i], x[i], y[i]),
     w.digitMore(x[i], y[i], f(big)),
   ];
 };
@@ -151,21 +197,20 @@ const whichNumber: Kind = (q) => {
   const [big, small] = (q.choices ?? []).map(whole).sort((a, b) => b - a);
   return small === undefined || big === small
     ? null
-    : [
-        ...moreWhy(q.w, q.m, big, small),
-        ...(whole(q.answer) === small ? [q.w.soLess(f(small))] : []),
-      ];
+    : [...moreWhy(q, big, small), ...(whole(q.answer) === small ? [q.w.soLess(f(small))] : [])];
 };
+/** "0 and 1", "5, 7 and 9". */
+const joined = (w: W, all: string[]) =>
+  all.length < 2 ? all.join("") : `${all.slice(0, -1).join(", ")} ${w.and} ${all.at(-1)}`;
 const inOrder: Kind = (q) => {
-  const { w, m, mq } = q;
+  const { w, mq } = q;
   const nums = q.answer.split(", ").map(whole);
   const up = q.prompt === mq.orderUp;
   const sorted = up ? nums : [...nums].reverse();
   if (sorted.length < 2 || sorted.some((n, i) => i > 0 && n <= sorted[i - 1])) return null;
-  if (sorted.at(-1)! <= 20)
-    return [w.sayInOrder(list(sorted)), ...(up ? [] : [w.otherWay(list(nums))])];
+  if (sorted.at(-1)! <= 20) return [w.sayInOrder(sorted.map(f)), ...(up ? [] : [w.otherWay])];
   const text = sorted.map(String);
-  const places = placesOf(m);
+  const places = placesOf(q);
   const short = text.filter((t) => t.length === text[0].length).length;
   const long = text.slice(text.length === short ? 0 : short);
   const first = long.map((t) => t[0]);
@@ -179,8 +224,31 @@ const inOrder: Kind = (q) => {
     )
     .sort((a, b) => b.at - a.at)[0];
   const same = long.every((t) => t.length === long[0].length);
+  const fewest = text.slice(0, short < text.length ? short : 0).map((t) => f(+t));
+  // 10, 12 and 18: three that start the same are all put in their place, not only two of them.
+  const crowd = [...new Set(text.map((t) => `${t.length} ${t[0]}`))]
+    .map((start) => text.filter((t) => `${t.length} ${t[0]}` === start))
+    .find((all) => all.length > 2);
+  if (crowd) {
+    const at = [...crowd[0]].findIndex((d, i) => crowd.some((t) => t[i] !== d));
+    const digits = crowd.map((t) => t[at]);
+    // Only where that one place decides them all.
+    if (new Set(digits).size === crowd.length)
+      return [
+        ...(fewest.length ? [w.fewDigits(joined(w, fewest), short)] : []),
+        ...(same && long.length > 1 && new Set(first).size > 1
+          ? [w.lookFirst(places[long[0].length - 1], first.join(", "))]
+          : []),
+        w.allStartSame(
+          crowd.map((t) => f(+t)),
+          places[crowd[0].length - 1 - at],
+          digits.join(", "),
+        ),
+        w.checkPairs(up),
+      ];
+  }
   return [
-    ...(short < text.length ? [w.fewDigits(list(sorted.slice(0, short)), short)] : []),
+    ...(fewest.length ? [w.fewDigits(joined(w, fewest), short)] : []),
     ...(same && long.length > 1 && new Set(first).size > 1
       ? [w.lookFirst(places[long[0].length - 1], first.join(", "))]
       : []),
@@ -195,7 +263,7 @@ const inOrder: Kind = (q) => {
           ),
         ]
       : []),
-    q.workedStep,
+    w.checkPairs(up),
   ];
 };
 const countObjects: Kind = ({ visual, w, mq }) => {
@@ -281,17 +349,18 @@ const missing: Kind = (q) => {
   const c = whole(end);
   const known = whole(l === "□" ? r : l);
   const why = () => {
-    if (op === "+") return [w.partOf(f(c), f(known)), ...subWhy(w, c, known)];
+    const part = isYoung(q.grade) ? w.young.partOf : w.partOf;
+    if (op === "+") return [part(f(c), f(known)), ...subWhy(w, c, known)];
     if (op === "×") return divWhy(w, c, known);
     if (op === "−")
       return l === "□"
         ? [w.putBack(f(known), f(c)), ...addWhy(w, c, known)]
-        : [w.partOf(f(known), f(c)), ...subWhy(w, known, c)];
+        : [part(f(known), f(c)), ...subWhy(w, known, c)];
     return l === "□"
       ? [w.groupsBack(f(c), f(known)), ...mulWhy(w, c, known)]
       : [w.shareBack(f(known), f(c)), ...divWhy(w, known, c).slice(1)];
   };
-  return [...why(), w.check(line.replace("□", f(ans)))];
+  return [...why(), ...(isYoung(q.grade) ? [] : [w.check(line.replace("□", f(ans)))])];
 };
 
 // ---------- Shapes and measuring ----------
@@ -358,6 +427,12 @@ const symmetry: Kind = (q) => {
     octagon: () => w.foldEven("4", "4 + 4 = 8"),
   };
   const how = Object.hasOwn(where, shape) ? [where[shape]()] : [];
+  if (isYoung(q.grade)) {
+    if (!n) return [w.noFold];
+    if (where[shape] && (shape === "equilateralTriangle" || shape === "pentagon"))
+      return [w.young.foldOdd(f(n))];
+    if (how.length) return [...how, w.young.lines(n)];
+  }
   return [firstSay(q), ...(n ? [...how, w.folds(n)] : [w.noFold])].filter(Boolean);
 };
 const areaCount: Kind = (q) => {
@@ -501,7 +576,7 @@ const clock24: Kind = ({ prompt, answer, w }) => {
   if (h < 12) return [w.dayParts, w.morning(shown.replace(/\.$/, ""))];
   if (h === 12) return [w.dayParts, w.noon(shown.replace(/\.$/, ""))];
   const text = to24 ? `12 + ${h - 12} = ${h}` : `${h} − 12 = ${h - 12}`;
-  return [w.dayParts, w.afterNoon(f(h - 12), `${text}, ${shown.replace(/\.$/, "")}.`)];
+  return [w.dayParts, w.afterNoon(f(h - 12), `${text}.`), w.soTime(shown.replace(/\.$/, ""))];
 };
 
 // ---------- Fractions ----------
@@ -590,7 +665,7 @@ const fractionOf: Kind = (q) => {
   if (one * k !== ans || n !== one * d) return null;
   return [
     q.w.cutInto(f(n), f(d), `${f(n)} ÷ ${f(d)} = ${f(one)}`),
-    k === 1 ? q.w.takeOne(f(one)) : q.w.takeParts(f(k), `${f(k)} × ${f(one)} = ${f(ans)}`),
+    k === 1 ? q.w.takeOne : q.w.takeParts(f(k), `${f(k)} × ${f(one)} = ${f(ans)}`),
   ];
 };
 const compareFractions: Kind = (q) => {
@@ -614,10 +689,9 @@ const equivalent: Kind = (q) => {
   if (n * y !== d * x || y % d !== 0 || y === d) return null;
   return [
     // From the two numbers the child can see.
-    w.whereFrom(
-      q.prompt.includes("/□") ? `${x} ÷ ${n} = ${x / n}` : `${y} ÷ ${d} = ${y / d}`,
-      f(y / d),
-    ),
+    q.prompt.includes("/□")
+      ? w.whereFrom(f(n), f(x), `${x} ÷ ${n} = ${x / n}`, f(y / d), true)
+      : w.whereFrom(f(d), f(y), `${y} ÷ ${d} = ${y / d}`, f(y / d), false),
     w.stillSame(`${over(n, d)} = ${over(x, y)}`),
   ];
 };
@@ -785,10 +859,13 @@ const threeForms: Kind = (q) => {
           : NaN;
     const hundred = over(n, 100);
     if (Number.isInteger(n) && n > 0) {
+      const each = fr ? 100 / +fr[2] : 1;
       const start = fr
         ? fr[2] === "100"
           ? []
-          : [w.cutHundred(`${from} = ${hundred}`)]
+          : Number.isInteger(each)
+            ? [w.cutHundred(fr[1], fr[2], f(each), f(n))]
+            : [`${from} = ${hundred}.`]
         : [dec ? w.inHundredths(from, hundred) : w.percentIs(from, hundred)];
       if (to === "p" && answer === `${n}%`) return [...start, w.asPercent(f(n), answer)];
       if (to === "d" && answer === shortDecimal(n, 2)) return [...start, w.asDecimal(f(n), answer)];
@@ -820,9 +897,9 @@ const percent: Kind = (q) => {
   if (answerOf(q) !== (pay ? n + pay * part : part)) return null;
   if (d === 1) return pay ? null : [w.allOfIt(f(n))];
   return [
-    w.outOf100(f(p), over(k, d)),
+    w.outOf100(f(p), over(k, d), f(g)),
     w.onePart(f(d), `${f(n)} ÷ ${f(d)} = ${f(n / d)}`),
-    k === 1 ? w.takeOne(f(part)) : w.takeParts(f(k), `${f(k)} × ${f(n / d)} = ${f(part)}`),
+    k === 1 ? w.takeOne : w.takeParts(f(k), `${f(k)} × ${f(n / d)} = ${f(part)}`),
     ...(pay === 1 ? [w.newPriceUp(`${f(n)} + ${f(part)} = ${f(n + part)}`)] : []),
     ...(pay === -1 ? [w.newPriceDown(`${f(n)} − ${f(part)} = ${f(n - part)}`)] : []),
   ];
@@ -1000,7 +1077,8 @@ const flow: Kind = (q) => {
     return [
       q.w.goesIn(v.input, v.ops[0]),
       ...opWhy(q.w, whole(v.input), sign, whole(by)),
-      ...(opWhy(q.w, whole(v.input), sign, whole(by)).join().includes(sums[0])
+      // The working ends in the answer: then the whole sum again says nothing new.
+      ...(opWhy(q.w, whole(v.input), sign, whole(by)).join(" ").includes(f(at))
         ? []
         : [`${sums[0]}.`]),
     ];
@@ -1037,24 +1115,43 @@ const integers: Kind = (q) => {
   const move =
     op === "+"
       ? minus
-        ? w.addNegative(`(−${k})`, k, answer)
-        : w.goRight(k, answer)
+        ? w.addNegative(`(−${k})`, k)
+        : w.goRight(k)
       : minus
-        ? w.takeNegative(`(−${k})`, k, answer)
-        : w.goLeft(k, answer);
-  return [w.startOn(a), move];
+        ? w.takeNegative(`(−${k})`, k)
+        : w.goLeft(k);
+  // How far, seen from 0: past it, up to it, further away or closer.
+  const from = Number(a.replace("−", "-"));
+  const by = Number(k) * (op === "+" ? 1 : -1) * (minus ? -1 : 1);
+  const end = from + by;
+  if (answer !== `${end < 0 ? "−" : ""}${Math.abs(end)}` || !by) return null;
+  const [far, size] = [Math.abs(from), Math.abs(by)];
+  const how = () => {
+    if (from * end < 0)
+      return w.overZero(f(far), f(size - far), `${far} + ${size - far} = ${size}`, answer);
+    if (end === 0) return w.toZero(f(far));
+    const away = Math.abs(end) > far;
+    return w.fromZero(away, `${far} ${away ? "+" : "−"} ${size} = ${Math.abs(end)}`, answer);
+  };
+  return [w.startOn(a), move, how()];
 };
 
 // ---------- Graphs and data ----------
 
-type Bar = { label: string; text: string; n: number };
+/** `short`: how much it is, for Grades 1 to 3: "Apples: 7." */
+type Bar = { label: string; text: string; n: number; short: string };
 const readGraph: Kind = (q) => {
   const { visual: v, w, mq, prompt } = q;
   const ans = answerOf(q);
   const bars: Bar[] =
     v?.kind === "barGraph"
       ? v.bars.flatMap((b) => {
-          const one = (label: string, n: number) => ({ label, n, text: w.topOfBar(label, f(n)) });
+          const one = (label: string, n: number) => ({
+            label,
+            n,
+            text: w.topOfBar(label, f(n)),
+            short: f(n),
+          });
           return b.value2 === undefined || !v.legend
             ? [one(b.label, b.value)]
             : [
@@ -1068,6 +1165,7 @@ const readGraph: Kind = (q) => {
             return {
               label: r.label,
               n: r.count,
+              short: v.per === 1 ? f(k) : `${f(k)} × ${f(v.per)} = ${f(r.count)}`,
               text:
                 v.per === 1
                   ? w.oneEach(r.label, f(k))
@@ -1086,15 +1184,24 @@ const readGraph: Kind = (q) => {
               const say = fives
                 ? w.tallyOf(r.label, text)
                 : w.tallyLoose(r.label, list(upTo(ones)));
-              return { label: r.label, n: r.count, text: say };
+              return { label: r.label, n: r.count, short: text, text: say };
             })
           : [];
   const find = (made: (x: Bar) => string) =>
     bars.find((b) => made(b) === prompt.split("\n").at(-1));
   const one = find((b) => mq.graphValue(b.label));
   if (one) return one.n === ans ? [one.text] : null;
-  const minus = (a: Bar, b: Bar) =>
-    a.n - b.n === ans ? [a.text, b.text, w.difference(`${f(a.n)} − ${f(b.n)} = ${f(ans)}`)] : null;
+  const minus = (a: Bar, b: Bar) => {
+    if (a.n - b.n !== ans) return null;
+    const sum = `${f(a.n)} − ${f(b.n)} = ${f(ans)}`;
+    return isYoung(q.grade)
+      ? [
+          w.young.count(a.label, a.short),
+          w.young.count(b.label, b.short),
+          ans === 0 ? w.young.noMore : w.young.more(sum, f(ans)),
+        ]
+      : [a.text, b.text, w.difference(sum)];
+  };
   for (const a of bars)
     for (const b of bars)
       if (prompt.endsWith(mq.graphDifference(a.label, b.label))) return minus(a, b);
@@ -1214,11 +1321,10 @@ const interest: Kind = (q) => {
   const [p, r, y] = numbersIn(q.prompt);
   const yearly = (p * r) / 100;
   if (yearly * y !== answerOf(q)) return null;
-  const first = Number.isInteger(p / 100)
-    ? `${f(r)} × R${f(p / 100)} = R${f(yearly)}`
-    : `R${f(yearly)}`;
+  if (!Number.isInteger(p / 100)) return null;
+  const one = `R${f(p)} ÷ 100 = R${f(p / 100)}`;
   return [
-    w.oneYear(`R${f(p)}`, f(r), first),
+    w.oneYear(one, f(r), `${f(r)} × R${f(p / 100)} = R${f(yearly)}`),
     w.moreYears(f(y), `${f(y)} × R${f(yearly)} = R${f(yearly * y)}`),
   ];
 };
@@ -1412,7 +1518,11 @@ const moreMeasure: Kind = (q) => {
   if (says.length < 2 || !turned || !other) return null;
   const [x, y] = [whole(turned[1]), whole(other[1])];
   if (x === y) return null;
-  return [...says.slice(0, -1), q.w.moreOf(f(Math.max(x, y)), f(Math.min(x, y))), says.at(-1)!];
+  return [
+    ...says.slice(0, -1),
+    q.w.moreOf(f(Math.max(x, y)), f(Math.min(x, y))),
+    q.w.wins(q.answer, q.prompt),
+  ];
 };
 const smallMissing: Kind = (q) => {
   const [a, total] = numbersIn(q.prompt.split("\n").at(-1) ?? "");
@@ -1424,7 +1534,43 @@ const smallMissing: Kind = (q) => {
   ];
 };
 
+/** What to look for, not only the name: does it still face the same way? */
+const moved: Kind = ({ visual, w }) =>
+  visual?.kind === "transform" ? [w.moved[visual.move]] : null;
+const balance: Kind = (q) => {
+  const nums = numbersIn(q.prompt);
+  const ans = answerOf(q);
+  if (nums.length !== 2 || nums[0] * ans !== nums[1]) return null;
+  const [k, n] = nums;
+  return [q.w.balance(f(k), f(n), `${f(n)} ÷ ${f(k)} = ${f(ans)}`)];
+};
+
+const mostOf: Kind = ({ visual, w, answer }) => {
+  if (visual?.kind !== "pictograph") return null;
+  const { rows, per } = visual;
+  const counts = rows.map((r) => r.count);
+  const told = w.countRows(rows.map((r) => `${r.label} ${f(r.count)}`).join(", "));
+  const order = answer.split(", ").map((name) => rows.find((r) => r.label === name)?.count ?? NaN);
+  if (order.length === rows.length && order.length > 1 && per === 1) {
+    const down = order[0] > order.at(-1)!;
+    return order.every((n, i) => !i || (down ? n < order[i - 1] : n > order[i - 1]))
+      ? [told, w.rowsInOrder(order.map(f), down)]
+      : null;
+  }
+  const twins = rows.filter((r) => rows.some((x) => x !== r && x.count === r.count));
+  if (twins.length === 2 && per === 1 && twins.every((r) => answer.includes(r.label)))
+    return [told, w.sameRows(f(twins[0].count))];
+  const it = rows.find((r) => r.label === answer);
+  const most = it?.count === Math.max(...counts);
+  if (!it || per !== 1 || counts.filter((n) => n === it.count).length > 1) return null;
+  if (!most && it.count !== Math.min(...counts)) return null;
+  return [told, w.isMost(f(it.count), most, rows.length === 2, answer)];
+};
+
 export const KINDS: Record<string, Kind> = {
+  "compare-collections": mostOf,
+  transformation: moved,
+  "puzzle.balance": balance,
   "compare-numbers": whichNumber,
   "order-numbers": inOrder,
   exponents: powerForm,
