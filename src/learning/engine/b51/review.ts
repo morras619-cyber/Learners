@@ -153,12 +153,20 @@ export const B51_NOT_YET_NOTES = {
   steady: "about half right alone, not yet steady; not yet confirmed",
   afterRevision: "not remembered after revision; not enough evidence to decide yet",
   /** "v4.3-b51-kind" only (question 452). */
-  oneKind: "one kind of question wrong on different days; not yet confirmed",
+  kindFirst: "a kind of question wrong on different days is practised first; not yet confirmed",
+  oneKind: "one kind of question not steady alone at the end; not yet confirmed",
+  moreKinds: "more than one kind of question not steady alone at the end; not yet confirmed",
+  noneLeft: "no new question left of a kind wrong on different days; not yet confirmed",
 } as const;
 
-/** "v4.3-b51-kind" only: how the notes of its request and of its change of teaching start. */
-export const ONE_KIND_REQUEST = "one kind of question is still wrong alone after teaching it";
-export const ONE_KIND_SWITCH = "one kind of question was wrong again after teaching it";
+/** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */
+export const ONE_KIND_REQUEST = "one kind of question is not steady alone after teaching";
+export const MORE_KINDS_REQUEST =
+  "more than one kind of question is not steady alone after teaching";
+export const ONE_KIND_SWITCH = "a kind of question was wrong again after teaching it";
+/** Whether a request is about one kind of question, more than one, or neither (null). */
+export const kindsInRequest = (note: string): "one" | "more" | null =>
+  note.startsWith(ONE_KIND_REQUEST) ? "one" : note.startsWith(MORE_KINDS_REQUEST) ? "more" : null;
 
 /**
  * The note of a memory check that was not passed with some sign of a mix-up, but not a clear one

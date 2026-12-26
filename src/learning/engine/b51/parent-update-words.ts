@@ -14,7 +14,7 @@
  *     nag or a condition for the child's other learning.
  */
 import type { Language } from "@/i18n/languages";
-import { B51_NOT_YET_NOTES, ONE_KIND_REQUEST, ONE_KIND_SWITCH } from "./review";
+import { B51_NOT_YET_NOTES, kindsInRequest, ONE_KIND_SWITCH } from "./review";
 
 export type UpdateLanguage = Extract<Language, "en" | "af">;
 
@@ -49,10 +49,30 @@ type Words = {
   change: Record<ChangeWord, (name: string) => string>;
   requestTitle: string;
   /** `before`: the child did it alone earlier, so "not yet shown" would be untrue. */
-  requestTried: (name: string, tried: string[], before: boolean, oneKind?: boolean) => string;
+  requestTried: (
+    name: string,
+    tried: string[],
+    before: boolean,
+    kinds?: "one" | "more" | null,
+  ) => string;
   requestAsk: (name: string, skill: string) => string;
   requestNoRush: (name: string) => string;
 };
+
+/**
+ * "v4.3-b51-kind" (question 452): what is known of the open kinds. Only what the answers show: how
+ * many kinds, and that each went wrong on different days. Nothing about the rest of the skill.
+ */
+const KINDS = {
+  en: {
+    one: "One kind of question about this is not steady yet: it went wrong on different days.",
+    more: "More than one kind of question about this is not steady yet: they went wrong on different days.",
+  },
+  af: {
+    one: "Een soort vraag hieroor is nog nie vas nie: dit was op verskillende dae verkeerd.",
+    more: "Meer as een soort vraag hieroor is nog nie vas nie: hulle was op verskillende dae verkeerd.",
+  },
+} as const;
 
 const EN: Words = {
   heading: "Update from Wraggies (draft)",
@@ -90,9 +110,9 @@ const EN: Words = {
     "too-early-to-tell": () => "Too early to tell: not enough answers without help yet.",
   },
   requestTitle: "A request for help",
-  requestTried: (n, tried, before, oneKind) => {
-    const now = oneKind
-      ? `${n} gets most of this right without help, but one kind of question still goes wrong.`
+  requestTried: (n, tried, before, kinds) => {
+    const now = kinds
+      ? KINDS.en[kinds]
       : before
         ? `${n} has done this without help before, but it has not lasted yet.`
         : `${n} has not yet shown it without help.`;
@@ -140,9 +160,9 @@ const AF: Words = {
     "too-early-to-tell": () => "Te vroeg om te sê: nog nie genoeg antwoorde sonder hulp nie.",
   },
   requestTitle: "'n Versoek om hulp",
-  requestTried: (n, tried, before, oneKind) => {
-    const now = oneKind
-      ? `${n} kry die meeste hiervan sonder hulp reg, maar een soort vraag gaan nog verkeerd.`
+  requestTried: (n, tried, before, kinds) => {
+    const now = kinds
+      ? KINDS.af[kinds]
       : before
         ? `${n} het dit al voorheen sonder hulp gedoen, maar dit het nog nie gehou nie.`
         : `${n} het dit nog nie sonder hulp gewys nie.`;
@@ -199,12 +219,28 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} did not yet show this without help at the later check. We don't know yet why.`,
       next: "More questions on this later, to find out.",
     },
-    oneKind: {
+    kindFirst: {
       decision: (n) =>
-        `${n} gets most of this right without help, but the same kind of question went wrong on different days. So we don't say yet that ${n} can do this alone. We practise that kind first, then ask it again.`,
+        `The same kind of question went wrong on different days, so we don't say yet that ${n} can do this alone. The plan: practise that kind first, then ask it again.`,
+      status: () => "The same kind of question went wrong on different days.",
+      next: "Practice of that kind, then questions without help.",
+    },
+    oneKind: {
+      decision: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.one}`,
+      status: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.one}`,
+      next: "More questions on this later, to see how it goes.",
+    },
+    moreKinds: {
+      decision: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.more}`,
+      status: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.more}`,
+      next: "More questions on this later, to see how it goes.",
+    },
+    noneLeft: {
+      decision: (n) =>
+        `We don't know yet whether ${n} can do all of this without help. A kind of question went wrong on different days, and there are no new ones left to ask.`,
       status: (n) =>
-        `${n} gets most of this right without help. One kind of question went wrong on different days, and we haven't yet seen it go right alone.`,
-      next: "More questions of that kind later, to see how it goes.",
+        `We don't know yet whether ${n} can do all of this without help. A kind of question went wrong on different days, and there are no new ones left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
     },
   },
   af: {
@@ -243,12 +279,28 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} het dit nog nie by die latere toets sonder hulp gewys nie. Ons weet nog nie hoekom nie.`,
       next: "Later meer vrae hieroor, om uit te vind.",
     },
-    oneKind: {
+    kindFirst: {
       decision: (n) =>
-        `${n} kry die meeste hiervan sonder hulp reg, maar dieselfde soort vraag was op verskillende dae verkeerd. Daarom sê ons nog nie dat ${n} dit alleen kan doen nie. Ons oefen eers daardie soort en vra dit dan weer.`,
+        `Dieselfde soort vraag was op verskillende dae verkeerd. Daarom sê ons nog nie dat ${n} dit alleen kan doen nie. Die plan: oefen eers daardie soort en vra dit dan weer.`,
+      status: () => "Dieselfde soort vraag was op verskillende dae verkeerd.",
+      next: "Oefening met daardie soort, dan vrae sonder hulp.",
+    },
+    oneKind: {
+      decision: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.one}`,
+      status: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.one}`,
+      next: "Later meer vrae hieroor, om te sien hoe dit gaan.",
+    },
+    moreKinds: {
+      decision: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.more}`,
+      status: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.more}`,
+      next: "Later meer vrae hieroor, om te sien hoe dit gaan.",
+    },
+    noneLeft: {
+      decision: (n) =>
+        `Ons weet nog nie of ${n} dit alles sonder hulp kan doen nie. 'n Soort vraag was op verskillende dae verkeerd, en daar is nie nuwe vrae van daardie soort oor nie.`,
       status: (n) =>
-        `${n} kry die meeste hiervan sonder hulp reg. Een soort vraag was op verskillende dae verkeerd, en ons het nog nie gesien dat dit alleen reg gaan nie.`,
-      next: "Later meer vrae van daardie soort, om te sien hoe dit gaan.",
+        `Ons weet nog nie of ${n} dit alles sonder hulp kan doen nie. 'n Soort vraag was op verskillende dae verkeerd, en daar is nie nuwe vrae van daardie soort oor nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
   },
 };
@@ -285,22 +337,18 @@ export const reconsideredWords = (
       : `At first it was this: ${first} The newer answers don't show that any more, but it is still hard. We don't know yet why.`;
 
 /**
- * "v4.3-b51-kind" (question 452): the words for a request, or a change of teaching, about ONE kind
- * of question. Null for every other note. DRAFT, for the same reviews as above.
+ * "v4.3-b51-kind" (question 452): the words for a request, or a change of teaching, about one or
+ * more kinds of question. Null for every other note. DRAFT, for the same reviews as above.
  */
-export function oneKindWords(
-  note: string,
-  n: string,
-  language: UpdateLanguage = "en",
-): string | null {
-  const af = language === "af";
-  if (note.startsWith(ONE_KIND_REQUEST))
-    return af
-      ? `${n} kry die meeste hiervan sonder hulp reg, maar een soort vraag gaan nog verkeerd, ook nadat ons dit geleer het. 'n Gesprek met die onderwyser kan help.`
-      : `${n} gets most of this right without help, but one kind of question still goes wrong, also after we taught it. A chat with the teacher could help.`;
+export function oneKindWords(note: string, language: UpdateLanguage = "en"): string | null {
+  const kinds = kindsInRequest(note);
+  if (kinds)
+    return language === "af"
+      ? `${KINDS.af[kinds]} 'n Gesprek met die onderwyser kan help.`
+      : `${KINDS.en[kinds]} A chat with the teacher could help.`;
   if (note.startsWith(ONE_KIND_SWITCH))
-    return af
-      ? `Een soort vraag was weer verkeerd nadat ons dit geleer het, so ons verduidelik dit nou op 'n ander manier.`
-      : `One kind of question went wrong again after we taught it, so we're now explaining it a different way.`;
+    return language === "af"
+      ? "'n Soort vraag was weer verkeerd nadat ons dit geleer het, so ons verduidelik dit nou op 'n ander manier."
+      : "A kind of question went wrong again after we taught it, so we're now explaining it a different way.";
   return null;
 }

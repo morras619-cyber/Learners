@@ -125,9 +125,9 @@ describe("one kind of question wrong every time, in the app", () => {
       teachingEngine: true,
     });
     const box = page.boxesOf(on.skill.code, on.skill.name)[0];
-    expect(box.update?.request?.tried).toMatch(/one kind of question still goes wrong/);
+    expect(box.update?.request?.tried).toMatch(/One kind of question about this is not steady yet/);
     expect(box.update?.request?.tried).not.toMatch(/has not yet shown it/);
-    expect(box.view.timeline.at(-1)!.text).toMatch(/one kind of question/);
+    expect(box.view.timeline.at(-1)!.text).toMatch(/One kind of question/);
   }, 600_000);
 
   it("a journey under way keeps the rules it started with when the switch is turned on", async () => {

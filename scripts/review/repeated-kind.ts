@@ -4,13 +4,14 @@
  * engine and the real questions; reads only. Simulated children only: this shows what the software
  * does, never what real children learn.
  * Run: npx tsx --tsconfig tsconfig.json scripts/review/repeated-kind.ts [runs per case] [only] [askAgain]
+ * [only]: the start of a child's name, as a regular expression ("" for all).
  */
 import {
   ENGINE_RULES_V43_B51,
   ENGINE_RULES_V43_B51_KIND,
   PROPOSED_REPEATED_KIND,
 } from "@/learning/engine/b51/rules";
-import { B51_NOT_YET_NOTES } from "@/learning/engine/b51/review";
+import { B51_NOT_YET_NOTES, kindsInRequest } from "@/learning/engine/b51/review";
 import { decisionWords, type ParentDecision } from "@/learning/engine/parent-words";
 import type { SubjectPack } from "@/learning/engine/pack";
 import type { VisitFacts } from "@/learning/engine/types";
@@ -42,7 +43,39 @@ type Child = {
   /** Whether what the child can do ever changes ("still improving" is untrue if not). */
   learns: boolean;
   run?: () => RunOptions;
+  /** How many questions of a kind exist, when fewer than the pack has. */
+  pool?: Record<string, number>;
 };
+/** The chance of guessing right: one of the choices, or almost never for a typed answer. */
+const guess = (c: ChosenQuestion) =>
+  c.question.type === "multiple_choice" ? 1 / c.question.choices.length : 0.02;
+/**
+ * The pack with only so many questions of a kind: when they are used up it asks another kind, as the
+ * packs do. (The kind then counts as asked often, so the pack's own turn-taking passes it by.)
+ */
+function limited(pack: SubjectPack, pool: Record<string, number>): SubjectPack {
+  return {
+    ...pack,
+    choose: (o) => {
+      const gone = Object.keys(pool).filter(
+        (form) => o.asked.filter((a) => a.form === form).length >= pool[form],
+      );
+      const c = pack.choose(o);
+      if (!gone.includes(c.form)) return c;
+      const often = gone.flatMap((form) =>
+        Array.from({ length: 200 }, (_, i) => ({ form, key: `used-up-${i}` })),
+      );
+      const other = pack.choose({
+        ...o,
+        request: { ...o.request, kind: "new" },
+        exampleForm: undefined,
+        asked: [...o.asked, ...often],
+      });
+      if (gone.includes(other.form)) throw new Error("no fresh question of another kind");
+      return other;
+    },
+  };
+}
 const helped = (now: Now) => now.req.hintBefore || now.req.exampleBefore;
 
 /** A new child for each run, so what it remembers is its own. `kind`: the kind it gets wrong. */
@@ -50,6 +83,7 @@ export const CHILDREN: Record<string, (kind: string, seed: number) => Child> = {
   "1 understands": () => ({ right: () => 1, able: () => true, learns: false }),
   "2 careless, 1 slip in 20": () => ({ right: () => 0.95, able: () => true, learns: false }),
   "2b careless, 1 slip in 10": () => ({ right: () => 0.9, able: () => true, learns: false }),
+  "2c careless, 1 slip in 5": () => ({ right: () => 0.8, able: () => true, learns: false }),
   "3 always wrong on one kind": (kind) => ({
     right: (c, now) => (c.form === kind && !helped(now) ? 0 : 1),
     able: () => false,
@@ -64,6 +98,33 @@ export const CHILDREN: Record<string, (kind: string, seed: number) => Child> = {
     right: (c, now) => (c.form === kind && !helped(now) && !now.taught.includes(kind) ? 0 : 1),
     able: (now) => now.taught.includes(kind),
     learns: true,
+  }),
+  // Guesses: a tap question by picking a choice, a typed one hardly ever right.
+  "3d guesses one kind": (kind) => ({
+    right: (c, now) => (c.form === kind && !helped(now) ? guess(c) : 1),
+    able: () => false,
+    learns: false,
+  }),
+  "3e guesses everything": () => ({ right: guess, able: () => false, learns: false }),
+  // Only a few questions of one kind exist. Two misses early on, on two days; then all right.
+  "3f few questions of one kind, two misses, then all right": (kind) => {
+    const days = new Set<number>();
+    return {
+      right: (c, now) => {
+        if (c.form !== kind || helped(now) || days.size >= 2) return 1;
+        days.add(now.day);
+        return 0;
+      },
+      able: () => true,
+      learns: true,
+      pool: { [kind]: 3 },
+    };
+  },
+  "3g few questions of one kind, always wrong on it": (kind) => ({
+    right: (c, now) => (c.form === kind && !helped(now) ? 0 : 1),
+    able: () => false,
+    learns: false,
+    pool: { [kind]: 3 },
   }),
   // A quarter right until the earlier idea was taught (in another journey), then able.
   "4 an earlier idea is missing": () => {
@@ -155,11 +216,14 @@ export const DRAFT: Place[] = JOURNEYS.map((j) => ({
   skill: j.file.skills.find((s) => s.kind === "target")!.code,
   code: null,
 }));
-/** Grade 6 fractions: each skill gap, and each mix-up the pack can teach. */
-export const FRACTIONS: Place[] = [
+/** Grade 6 fractions: each skill gap; the app does not start these under the v4.3 rules. */
+export const GAPS: Place[] = [
   ...["FR6-COMPARE", "FR6-EQUIV", "FR6-ADDSUB", "FR6-MIXED", "FR6-OF"]
     .filter((s) => grade6Fractions.blocked(s, null) === null)
     .map((skill) => ({ key: skill, pack: grade6Fractions, skill, code: null })),
+];
+/** The only journeys the app can start under these rules (engine/store.ts: a mix-up is needed). */
+export const MIXUPS: Place[] = [
   ...Object.keys(checkKinds.mixUps)
     .filter((code) => mixUpBlocked(code) === null)
     .map((code) => ({
@@ -191,7 +255,8 @@ export function one(
     lastPractice = now.day;
     return r === "unsure" ? null : roll < r ? c.question.answer : wrong(c.question);
   };
-  const r = runJourney(p.pack, p.skill, learner, seed, seed % 2 ? "af" : "en", false, {
+  const pack = child.pool ? limited(p.pack, child.pool) : p.pack;
+  const r = runJourney(pack, p.skill, learner, seed, seed % 2 ? "af" : "en", false, {
     code: p.code,
     ...child.run?.(),
     rules: on ? ON : OFF,
@@ -216,9 +281,9 @@ export function one(
           ? !trueAt(d)
           : d.kind === "not-yet-confirmed" && d.note.startsWith("still improving")
             ? child.learns
-            : d.kind === "not-yet-confirmed" && d.note === B51_NOT_YET_NOTES.oneKind
-              ? oneKindTrue(answers, d)
-              : true;
+            : true;
+    // What a sentence says about kinds of question is checked on its own, against the answers.
+    if (!kindsTrue(answers, d)) untrue.push(`kinds: ${d.note}`);
     if (!ok) {
       const row = { kind: d.kind.replaceAll("-", "_"), note: d.note, evidence: d.evidence };
       untrue.push(decisionWords(row as unknown as ParentDecision, "Lee", answers));
@@ -236,31 +301,65 @@ export function one(
     taught: r.taught,
     finished: r.outcome !== null,
     ranOut: r.ranOut,
+    noneLeft: decisions.some((d) => d.note === B51_NOT_YET_NOTES.noneLeft),
+    // Questions alone on one day (checks; memory checks are a sitting of their own).
+    over: tooMany(answers),
     decisions,
     trace: r.trace,
   };
 }
 
-/** "Gets most of this right without help, but the same kind went wrong on different days." */
-function oneKindTrue(
+const tooMany = (answers: ReturnType<typeof runJourney>["trace"]["answers"]) => {
+  const n = new Map<number, number>();
+  for (const a of answers) if (a.purpose === "check") n.set(a.day, (n.get(a.day) ?? 0) + 1);
+  return Math.max(0, ...n.values()) > ON.checks.perDay;
+};
+
+/** The sentences about kinds: each named kind went wrong on two days, and the number is right. */
+function kindsTrue(
   answers: ReturnType<typeof runJourney>["trace"]["answers"],
-  d: { day: number; evidence: number[] },
+  d: { day: number; note: string },
 ) {
-  const alone = answers.filter((a) => a.purpose === "check" && a.day <= d.day);
-  const repeated = new Map<string, Set<number>>();
-  for (const a of answers)
-    if (!a.correct && !a.helped && a.day <= d.day)
-      repeated.set(a.form, (repeated.get(a.form) ?? new Set()).add(a.day));
-  return (
-    alone.filter((a) => a.correct).length * 2 > alone.length &&
-    [...repeated.values()].some((x) => x.size >= 2)
-  );
+  const said =
+    kindsInRequest(d.note) ??
+    (d.note === B51_NOT_YET_NOTES.oneKind
+      ? "one"
+      : d.note === B51_NOT_YET_NOTES.moreKinds
+        ? "more"
+        : null);
+  const any = d.note === B51_NOT_YET_NOTES.kindFirst || d.note === B51_NOT_YET_NOTES.noneLeft;
+  if (!said && !any) return true;
+  const forms = [...new Set(answers.map((a) => a.form))].filter((form) => {
+    const own = answers.filter(
+      (a) =>
+        a.form === form &&
+        !a.helped &&
+        a.day <= d.day &&
+        ["after-explain", "practice", "check", "later-check"].includes(a.purpose),
+    );
+    const last = own.findLastIndex((a) => !a.correct);
+    return (
+      new Set(own.filter((a) => !a.correct).map((a) => a.day)).size >= 2 &&
+      own.slice(last + 1).filter((a) => a.correct && a.purpose.endsWith("check")).length <
+        ON.repeatedKind!.askAgain
+    );
+  });
+  return any ? forms.length > 0 : said === "one" ? forms.length === 1 : forms.length > 1;
 }
 
-const NEEDS_KIND = /^(3|9 )/;
+const NEEDS_KIND = /^(3[^e]|9 )/;
 
 export function compare(places: Place[], name: string, runs: number) {
-  const sum = { runs: 0, off: tally(), on: tally(), extraQ: 0, extraDays: 0, both: 0, looked: 0 };
+  const sum = {
+    held: 0,
+    runs: 0,
+    off: tally(),
+    on: tally(),
+    extraQ: 0,
+    extraDays: 0,
+    both: 0,
+    looked: 0,
+  };
   for (const p of places)
     for (const kind of NEEDS_KIND.test(name) ? kindsOf(p) : [""])
       for (let seed = 1; seed <= runs; seed++) {
@@ -269,6 +368,7 @@ export function compare(places: Place[], name: string, runs: number) {
         sum.runs++;
         add(sum.off, off);
         add(sum.on, on);
+        if (off.able && !off.wronglyAble && !on.able) sum.held++;
         if (off.able && on.able && !off.wronglyAble) {
           sum.both++;
           sum.extraQ += on.questions - off.questions;
@@ -288,6 +388,8 @@ function tally() {
     totalDays: 0,
     unfinished: 0,
     ranOut: 0,
+    noneLeft: 0,
+    over: 0,
   };
 }
 function add(t: ReturnType<typeof tally>, r: ReturnType<typeof one>) {
@@ -299,6 +401,8 @@ function add(t: ReturnType<typeof tally>, r: ReturnType<typeof one>) {
   t.totalDays += r.totalDays;
   t.unfinished += Number(!r.finished);
   t.ranOut += Number(r.ranOut);
+  t.noneLeft += Number(r.noneLeft);
+  t.over += Number(r.over);
 }
 
 function main() {
@@ -309,7 +413,8 @@ function main() {
     `${n} of ${of} (${((100 * n) / Math.max(1, of)).toFixed(1)}%)`;
   for (const [title, places] of [
     ["The 14 draft journeys", DRAFT],
-    ["Grade 6 fractions", FRACTIONS],
+    ["Grade 6 fractions, skill gaps (not reachable in the app)", GAPS],
+    ["Grade 6 fractions, mix-ups (reachable in the app)", MIXUPS],
   ] as const) {
     console.log(`\n## ${title}: ${places.map((p) => p.key).join(", ")}`);
     for (const name of Object.keys(CHILDREN).filter((n) => only.test(n))) {
@@ -321,6 +426,8 @@ function main() {
           `\n${name} (${s.runs} pairs)`,
           `wrongly able: ${both("wronglyAble")}`,
           `able: ${both("able")}`,
+          `rightly able without the rule, held back by it: ${pct(s.held, s.runs)}`,
+          `ended because no new question of the kind was left: on ${pct(s.on.noneLeft, s.runs)}; more than two alone on a day: off ${s.off.over}, on ${s.on.over}`,
           `grown-up asked: ${both("asked")}`,
           `an untrue sentence for the parent: ${both("untrue")}`,
           `until "able" (rightly, both): changed ${s.looked} of ${s.both}, extra questions ${(s.extraQ / Math.max(1, s.both)).toFixed(2)}, extra days ${(s.extraDays / Math.max(1, s.both)).toFixed(2)}`,
