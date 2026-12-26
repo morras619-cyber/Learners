@@ -457,7 +457,7 @@ export const TOPICS: TopicRow[] = [
     term: 3,
     weeks: "(not stated)",
     hours: "(not stated)",
-    kind: "assessment",
+    kind: "topic",
     title: "FORMAL ASSESSMENT TASK: PROJECT",
     atpPages: "3",
     note: "N.B. The project must cover a combination of topics from term 1 to term 3 and must be completed before the end of term 3",

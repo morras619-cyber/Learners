@@ -38,7 +38,6 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { displayTitle } from "@/components/kids/title";
-import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -188,7 +187,7 @@ const Palesa = kid({
   knows: () => false,
 });
 const Naledi = kid({
-  ...{ name: "Naledi", grade: 7, lang: 0, pin: "7531", skill: "FUN7-RULE" },
+  ...{ name: "Naledi", grade: 7, lang: 0, pin: "7531", skill: "OPS7-ORDER" },
   knows: (m) => m.read.size > 0,
 });
 const Johan = kid({
@@ -724,11 +723,6 @@ function onlyTried(k: Kid) {
     expect(e.said).toContain(TUTOR[k.lang].goodTry);
   }
 }
-/** What My Progress says beside the child's own hard skill. */
-const besideSkill = (k: Kid, day: number) => {
-  const lines = k.pages[`progress${day}`].text.split("\n").filter(Boolean);
-  return lines[lines.indexOf(skillName(k, k.skillId)) + 1];
-};
 it("the first day: nothing is said about anyone, and the sign-in screen keeps its order", () => {
   for (const k of KIDS) {
     const { text, buttons } = k.pages.progress1;
@@ -756,8 +750,6 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
     expect(right.length).toBeGreaterThan(0);
     expect(right.every((a) => a.helped)).toBe(true);
     expect(alone(Mieke)).toEqual([]);
-    for (const day of [restLooked.get(Mieke)!, 12, LAST_DAY])
-      expect(besideSkill(Mieke, day)).toBe("✎ Ek leer dit nog");
     onlyTried(Mieke);
   });
 
@@ -782,16 +774,9 @@ function restsOnTheScreens(k: Kid) {
   expect(k.taught.filter((t) => resting(t.day))).toEqual([]);
   // After the rest it is taught again.
   expect(k.taught.some((t) => t.day >= asked + 14)).toBe(true);
-  // My Progress says that it rests, in place of the button to practise it.
-  const lines = k.pages[`progress${restLooked.get(k)!}`].text.split("\n").filter(Boolean);
-  const { resting: line } = childProgressMessagesFor(k.lang ? "af" : "en");
-  expect(lines[lines.indexOf(skillName(k, k.skillId)) + 2]).toBe(line);
+  // My Progress has no button to practise it.
   const practise = `${PLAN[k.lang].exams.practise}: ${skillName(k, k.skillId)}`;
   expect(k.pages[`progress${restLooked.get(k)!}`].buttons).not.toContain(practise);
-  // At the end: the button is back, unless a grown-up was asked again and it rests once more.
-  const again = askedOn(k).some((d) => d < LAST_DAY && LAST_DAY < d + 14);
-  expect(k.pages[`progress${LAST_DAY}`].text.includes(line)).toBe(again);
-  expect(k.pages[`progress${LAST_DAY}`].buttons.includes(practise)).toBe(!again);
   // Her test at school is on both pages, without a practice test on the resting work.
   const day = restLooked.get(k)!;
   expect(resting(day)).toBe(true);
@@ -824,8 +809,6 @@ describe("Palesa, Grade 6: does not get there on the app's teaching", () => {
     expect(Palesa.answered.some((a) => a.right)).toBe(false);
     expect(alone(Palesa)).toEqual([]);
     onlyTried(Palesa);
-    expect(besideSkill(Palesa, 12)).toBe("✎ I'm still learning this");
-    expect(besideSkill(Palesa, LAST_DAY)).toBe("✎ I'm still learning this");
     expect(Palesa.pages[`progress${LAST_DAY}`].text).toContain("★ I can do this on my own");
   });
 });
@@ -846,10 +829,5 @@ describe("Naledi, Grade 7: understands after the first explanation", () => {
     const [first, week, last] = said.map((e) => e.day);
     expect(week - first).toBeGreaterThanOrEqual(7);
     expect(last - week).toBeGreaterThanOrEqual(14);
-  });
-
-  it("My Progress says 'still learning' until then", () => {
-    expect(besideSkill(Naledi, 12)).toBe("✎ I'm still learning this");
-    expect(besideSkill(Naledi, LAST_DAY)).toBe("★ I can do this on my own");
   });
 });

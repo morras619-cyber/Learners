@@ -429,7 +429,7 @@ describe("Check-up answers outside Grade 6 fractions (independent review, 26 Dec
   it("an answer straight after a lesson stays 'with help', whatever other topics hold", async () => {
     const f = await family();
     await db.learnerProfile.update({ where: { id: f.childId }, data: { gradeNumber: 7 } });
-    const rule = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FUN7-RULE" } });
+    const rule = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "PCT7-CHANGE" } });
     const taught = new Date(NOW.getTime() - 5 * DAY);
     await db.practiceSession.create({
       data: {
@@ -441,7 +441,7 @@ describe("Check-up answers outside Grade 6 fractions (independent review, 26 Dec
         completedAt: new Date(taught.getTime() + 300_000),
       },
     });
-    await answered(f.childId, "FUN7-RULE", new Date(taught.getTime() + 360_000));
+    await answered(f.childId, "PCT7-CHANGE", new Date(taught.getTime() + 360_000));
     const totals = async () => {
       const p = await parentProgress(db, f.parentId, f.childId, opts());
       const t = tally(p.subjects.flatMap((x) => x.answers));
