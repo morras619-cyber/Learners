@@ -89,4 +89,28 @@ describe("what the language review found", () => {
   it("we divide by a number, and share between children", () => {
     expect(roundWordsFor("en").shareMany("9", 2)).toMatch(/^Divide the hundreds by 9\./);
   });
+
+  /** "Fill up with 0" just before the child's own box reads as "write 0" (review of 26 December). */
+  const WRITE_THIS = /\b(?:write|fill|put|skryf|vul|sit)\b[^.?!]{0,25}(?<![\d,/+−])\b\d\b/i;
+  it.each(HOW_TO_KINDS)(
+    "%s: the line before the child's own box names no digit to write",
+    (kind) => {
+      for (const { lesson } of lessons(kind, 4))
+        for (const way of both(lesson).filter((w) => w.length))
+          expect(plain(way.at(-1)!.say)).not.toMatch(WRITE_THIS);
+    },
+  );
+
+  it("Afrikaans hours: a hyphen only after an e; an example never starts with 1 of something", () => {
+    let hours = 0;
+    for (const kind of ["read-clock", "time-passed"])
+      for (const made of lessons(kind, 20, ["af"])) {
+        const text = [plain(made.lesson.prompt), made.lesson.answer, ...words(made)].join("\n");
+        expect(text).not.toMatch(/(?:een|vier|vyf|ses|agt|tien|elf|twaalf)-uur/i);
+        if (/(?:vier|vyf|ses|agt|tien|elf|twaalf)uur/.test(text)) hours++;
+      }
+    expect(hours).toBeGreaterThan(5);
+    for (const { lesson } of lessons("word-problem", 20))
+      expect(plain(lesson.prompt)).not.toMatch(/(?:has|het) 1 \p{L}/u);
+  });
 });

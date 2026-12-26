@@ -72,7 +72,7 @@ export function howToStory(s: Setting): HowTo | null {
     const top = Math.min(18, max);
     const got = search(() => {
       const whole = randomInt(rng, Math.max(3, Math.min(11, top - 4)), top);
-      const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - 1));
+      const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - (op === "+" ? 2 : 1)));
       const other = whole - part;
       if ((other < 2 || other === part) && max > 5) return null; // 12 − 6 = 6: which 6 is it?
       // Adding on is easiest from the bigger part.
@@ -227,7 +227,7 @@ export function howToStory(s: Setting): HowTo | null {
         n,
       ),
       ...(signs && !left ? [say(h.timesSign(sign), line(sign))] : []),
-      say(h.shareCheck(back), line(back)),
+      say(h.shareCheck(back, left > 0), line(back)),
       say(left ? h.yoursLeft : h.yoursShare),
     ],
     another: [
