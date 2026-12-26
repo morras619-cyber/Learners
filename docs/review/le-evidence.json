@@ -1,5 +1,5 @@
 {
-  "asOf": "26b4e51",
+  "asOf": "c6b264a",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -736,6 +736,12 @@
     },
     "src/lib/mobile-family-languages.db.test.ts": {
       "commit": "72db426",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-screens.db.test.ts": {
+      "commit": "c6b264a",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
