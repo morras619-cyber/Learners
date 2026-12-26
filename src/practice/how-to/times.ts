@@ -4,10 +4,10 @@
  * and ÷ as the other side of ×. ATP 2023-24 Grade 2 p. 2 and 8 ("Multiply number 1 to 10 by 2 (link
  * to counting in 2s)"), Grade 3 p. 2 and 7; ATP 2026 Grade 4 and 5 p. 1 (inverse operations).
  */
-import { pick, randomInt } from "../numbers";
+import { pick } from "../numbers";
 import type { Scene } from "../tutor";
 import type { DoStep, Pic } from "./act";
-import { f, lines, numbersIn, say, search, tok } from "./kit";
+import { f, lines, numbersIn, say, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { drawn, filledIn, fresh, point, words2, yours } from "./kit-2";
 
@@ -18,22 +18,27 @@ export function howToTimes(s: Setting): HowTo | null {
   const divide = asked[2] === "÷";
   const table = numbersIn(asked[3])[0];
   const mine = numbersIn(s.own.answer)[0];
-  const most = s.grade <= 3 ? 4 : 5;
-  const free = (u: number, k: number) =>
-    // Equal numbers would look the same after the turn; the child's answer is nowhere to be seen.
-    u !== k &&
-    ![...Array.from({ length: Math.max(u, k) }, (_, i) => [u * (i + 1), k * (i + 1)]).flat()]
-      .filter((n) => n <= u * k)
-      .includes(mine);
-  const from = (sizes: number[]) =>
-    search(() => {
-      const [u, k] = [pick(s.rng, sizes), randomInt(s.rng, 3, most)];
-      return free(u, k) ? { u, k } : null;
-    });
-  // The child's own table first; where that would show the answer, another easy one.
-  const picked =
-    (table >= 2 && table <= 10 ? from([table]) : null) ?? from([5, 10, 2]) ?? from([3, 4, 2]);
-  if (!picked) return null;
+  // The child's own two factors, and how big the sum is: 3 × 2 is 6 dots, 12 ÷ 4 is 12.
+  const [first, second] = [numbersIn(asked[1])[0], table];
+  const ownSize = divide ? first : first * second;
+  const known = (s.params as { tables?: number[] } | null)?.tables ?? [];
+  const tables = [...new Set([...known, 2, 5, 10])].filter((n) => n >= 2 && n <= 10);
+  const multiples = (n: number, k: number) => Array.from({ length: k }, (_, i) => n * (i + 1));
+  const every = tables
+    .flatMap((u) => [2, 3, 4, ...(s.grade > 3 ? [5] : [])].map((k) => ({ u, k })))
+    // Equal numbers look the same after the turn; the child's answer is not counted out loud.
+    .filter(({ u, k }) => u !== k && !multiples(u, k).includes(mine) && k !== mine);
+  // About as big as the child's own: up to twice as many dots, and never tiny.
+  const near = every.filter(
+    ({ u, k }) => u * k >= ownSize / 2 && u * k <= Math.max(10, ownSize * 2),
+  );
+  const same = near.filter((x) => x.u === table && x.k > 2);
+  const closest = [...every].sort(
+    (a, b) => Math.abs(a.u * a.k - ownSize) - Math.abs(b.u * b.k - ownSize),
+  );
+  const options = same.length ? same : near.length ? near : closest.slice(0, 1);
+  if (!options.length) return null;
+  const picked = pick(s.rng, options);
   const { u, k } = picked;
   const all = u * k;
   const [groups, size, total] = [f(k), f(u), f(all)];
@@ -93,7 +98,10 @@ export function howToTimes(s: Setting): HowTo | null {
     another: [
       array(w.putRows(groups, size)),
       turn(w.turn(size, groups)),
-      point(turn(w.countOther(groups, runOf(k))), { on: "rows", by: k }),
+      // Counted the other way too, unless the child's own answer would be said there.
+      ...(multiples(k, u).includes(mine)
+        ? []
+        : [point(turn(w.countOther(groups, runOf(k))), { on: "rows", by: k })]),
       fresh(
         say(
           w.sameBoth(groups, size, total),
