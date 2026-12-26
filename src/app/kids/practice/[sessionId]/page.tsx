@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
@@ -37,8 +37,10 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
+import { roundEnding } from "@/practice/round-ending";
 import { mendRound } from "@/practice/mend-round";
 import { topicsWorkedOn } from "@/practice/session-end";
+import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
 import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
@@ -52,16 +54,20 @@ export const metadata: Metadata = { title: "Practice - Wraggies" };
 async function somethingLeft(learner: Parameters<typeof restedOpts>[0], topicId: string) {
   const { allowDraftContent, resting, heldObjectives } = await restedOpts(learner, topicId);
   if (resting?.has(topicId)) return false;
-  return hasPracticeQuestions(getDb(), learner, topicId, allowDraftContent, heldObjectives);
+  return hasPracticeQuestions(getLearnerDb(), learner, topicId, allowDraftContent, heldObjectives);
 }
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner, deviceId } = await requireChild();
   const topicName = childTopicName(learner);
   const { sessionId } = await params;
+  // #98: it still asks what the child stopped today, so it waits; the topic's page says so.
+  // (#114: a question no child may be asked any more is taken out here, before it is read.)
+  const waits = await waitsToday(getLearnerDb(), learner, sessionId);
+  if (waits) redirect(`/kids/topics/${waits}?resting=1`);
   // Only this child's own sessions; anything else is "not found".
-  await mendRound(getDb(), learner.id, sessionId);
-  const view = await practiceView(getDb(), learner.id, sessionId);
+  await mendRound(getLearnerDb(), learner.id, sessionId);
+  const view = await practiceView(getLearnerDb(), learner.id, sessionId);
   if (!view) notFound();
   // Opened again on the second question: the first one's steps teach how, as they did before.
   const help =
@@ -69,7 +75,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       ? {
           ...view.help,
           first: await ownQuestionSteps(
-            getDb(),
+            getLearnerDb(),
             learner.id,
             { sessionId, index: view.index },
             view.help.first,
@@ -81,16 +87,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Opened again after a first mistake: the same tip as before.
   const firstMove =
     getConfig().intelligentHome && view.help?.step === "again"
-      ? await firstMoveFor(getDb(), learner.id, sessionId, lessons)
+      ? await firstMoveFor(getLearnerDb(), learner.id, sessionId, lessons)
       : null;
   // Calm: only a real lesson opens by itself on a new topic. The old steps wait for a tap.
   const startWithTutor =
     view.startWithTutor &&
     (!getConfig().intelligentHome ||
-      (await hasDraftLesson(getDb(), learner.id, sessionId, lessons)));
+      (await hasDraftLesson(getLearnerDb(), learner.id, sessionId, lessons)));
   const wordLesson =
     !!view.current &&
-    (await wordLessonOffered(getDb(), learner.id, sessionId, {
+    (await wordLessonOffered(getLearnerDb(), learner.id, sessionId, {
       drafts: getConfig().allowDraftContent,
     }));
   const m = messagesFor(learner.language);
@@ -98,13 +104,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const buddy = buddyOf(learner);
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
-  const topic = await topicForLearner(getDb(), view.topic.id, opts);
+  const topic = await topicForLearner(getLearnerDb(), view.topic.id, opts);
   // A finished round that did a step of today's adventure leads back to it.
   // With the intelligent homepage there is no mission screen to go back to: the board leads.
   const inMission =
     !view.current &&
     !getConfig().intelligentHome &&
-    (await roundInMission(getDb(), learner.id, view.sessionId));
+    (await roundInMission(getLearnerDb(), learner.id, view.sessionId));
   const a = m.activity;
   const activity = view.activity;
   // Quick and memory challenges can mix topics: they belong to the subject.
@@ -129,11 +135,20 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             : t.greatWork;
   const score = short ? j.answered(view.total) : t.youGot(view.correctCount, view.total);
   const celebrate = !short && (activity !== "mastery" || passed);
+  // #98: "again" only where something is left today, without what the child stopped.
+  const left =
+    !view.current && !mixed
+      ? await ownPracticeToday(getLearnerDb(), learner, view.topic.id, {
+          allowDraftContent: getConfig().allowDraftContent,
+        })
+      : null;
   const again =
     activity === "quick"
       ? { action: startQuickAction.bind(null, view.topic.subject.code), label: a.anotherQuick }
       : activity === "puzzle"
-        ? { action: startPuzzlesAction.bind(null, view.topic.id), label: a.morePuzzles }
+        ? left?.puzzles
+          ? { action: startPuzzlesAction.bind(null, view.topic.id), label: a.morePuzzles }
+          : null
         : activity === "memory"
           ? null
           : getConfig().intelligentHome && view.fromGame
@@ -143,7 +158,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   label: t.practiseAgain,
                 }
               : null
-            : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
+            : left && !left.practice
+              ? null
+              : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
 
   const closeHref =
     activity === "game_check"
@@ -161,10 +178,10 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // one step from the shared planner (its rests and rules), said last and never pushed.
   const end = sessionEndMessagesFor(learner.language);
   const done = sketch && !view.current;
-  const worked = done ? await topicsWorkedOn(getDb(), learner.id, view.sessionId, opts) : [];
+  const worked = done ? await topicsWorkedOn(getLearnerDb(), learner.id, view.sessionId, opts) : [];
   const next = done
     ? await subjectInvitation(
-        getDb(),
+        getLearnerDb(),
         deviceId,
         learner,
         view.topic.subject.code,
@@ -175,6 +192,20 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         },
       )
     : null;
+  // #86: after a round that went well, carrying on and stopping are two equal buttons; after a stop,
+  // a rest or few right answers "Stop for now" comes first.
+  const equal =
+    done &&
+    (await roundEnding(
+      getLearnerDb(),
+      learner,
+      {
+        correctCount: view.correctCount,
+        total: view.total,
+        topicIds: worked.map((t) => t.id),
+      },
+      { allowDraftContent: getConfig().allowDraftContent },
+    )) === "choose";
   const finishLines = [
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
@@ -206,12 +237,41 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           {a.starLabel}
         </p>
       )}
-      {done && (
+      {equal && (
+        <>
+          {next && (
+            <p data-testid="next-step" className="text-lg font-semibold text-zinc-700">
+              {next.mission}
+            </p>
+          )}
+          <div data-testid="carry-on-or-stop" className="grid grid-cols-2 gap-3">
+            {next ? (
+              <Link href={next.target} className={quiet}>
+                {end.carryOn}
+              </Link>
+            ) : again ? (
+              <form action={again.action}>
+                <button type="submit" className={quiet}>
+                  {again.label}
+                </button>
+              </form>
+            ) : (
+              <Link href={subjectHref} className={quiet}>
+                {mixed ? a.backToSubject : t.chooseAnotherTopic}
+              </Link>
+            )}
+            <Link href="/kids/home" className={quiet}>
+              {end.stop}
+            </Link>
+          </div>
+        </>
+      )}
+      {done && !equal && (
         <Link href="/kids/home" className={primary}>
           {end.stop}
         </Link>
       )}
-      {next && (
+      {next && !equal && (
         <div data-testid="next-step" className="flex w-full flex-col items-center gap-2">
           <p className="text-lg font-semibold text-zinc-700">
             {end.ifMore} {next.mission}
@@ -222,9 +282,10 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         </div>
       )}
       {done ? (
-        // Calm: one main action and at most one other: the planner's step, else this round again,
-        // else the subject. The cross at the top still leads to the topic or subject.
-        !next && (
+        // Calm: stopping and at most one other: the planner's step, else this round again, else the
+        // subject. The cross at the top still leads to the topic or subject.
+        !next &&
+        !equal && (
           <div className={sk.quietLinks}>
             {again ? (
               <form action={again.action}>
@@ -252,7 +313,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       )}
     </>
   );
-  const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
+  const fresh = view.index === 0 && (await justStarted(getLearnerDb(), learner.id, view.sessionId));
   const question = view.current && (
     <QuestionCard
       // The help step too: after a lost reply the page comes back with help the card did not have.
@@ -339,7 +400,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                     </p>
                   ))}
                   <p data-testid="good-stop" className="text-lg font-semibold text-zinc-700">
-                    {end.goodStop}
+                    {equal ? end.choose : end.goodStop}
                   </p>
                   <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>
                 </section>
@@ -390,7 +451,7 @@ async function Unlocks({
   m: Messages;
 }) {
   const name = (key: string) => m.names[key] ?? key;
-  const xp = await totalXp(getDb(), learnerId);
+  const xp = await totalXp(getLearnerDb(), learnerId);
   const unlocked = newlyUnlocked(xp - earned, xp);
   const next = nextUnlock(xp);
   if (unlocked.length > 0) {

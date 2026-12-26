@@ -18,6 +18,7 @@ import { periodWords } from "../week/period-words";
 import { shortDate } from "./calm-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
+import type { ReportTerm } from "@/lib/school-calendar";
 import {
   DraftNote,
   EVERYTHING,
@@ -88,6 +89,7 @@ export function ProgressView({
   p: all,
   filter = EVERYTHING,
   today = "",
+  term = null,
   family,
   tests = [],
 }: {
@@ -95,10 +97,11 @@ export function ProgressView({
   filter?: ProgressFilter;
   /** "YYYY-MM-DD" in South Africa: needed only for a period. */
   today?: string;
+  term?: ReportTerm | null;
   family?: FamilyChild[];
   tests?: Test[];
 }) {
-  const p = filterProgress(all, filter, today);
+  const p = filterProgress(all, filter, today, term);
   const fw = filterWords(p.language);
   const w = progressWords(p.language);
   const o = overviewWords(p.language);
@@ -144,7 +147,7 @@ export function ProgressView({
           {urgent ? <WhatYouCanDo p={p} level={2} /> : <YouLine p={p} />}
           <NextLine p={p} said={said} />
         </section>
-        <ProgressChoice p={all} filter={filter} page="progress" />
+        <ProgressChoice p={all} filter={filter} term={term} page="progress" />
         <div className="grid items-start gap-4 md:grid-cols-2">
           {started && (
             <div className="min-w-0 md:row-span-2">
@@ -176,7 +179,7 @@ export function ProgressView({
           {started && (
             <SeenChart
               p={p}
-              counted={countedIn(p, filter.period, now)}
+              counted={countedIn(p, filter.period, now, term)}
               before={all}
               period={filter.period !== "all"}
               none={filtered ? fw.improvedNone : w.improvedNone}

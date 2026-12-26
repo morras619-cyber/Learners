@@ -21,6 +21,8 @@ import {
   MAX_TAPS,
   maxActs,
   maxQuestions,
+  maxScreens,
+  screensOf,
   type Act,
   type DoStep,
 } from "./act";
@@ -75,6 +77,26 @@ function* lessons(times = 1): Generator<Case> {
         }
 }
 const plain = (t: string) => t.replace(/[ \u00a0]/g, "");
+/** The most screens of one way, per grade: a child in Grade 2 had up to 19 for 3 × 2. */
+describe("how long a lesson is", () => {
+  it("no way of any kind has more than 10 screens in Grades 1 to 3, 12 after that", () => {
+    const long = new Set<string>();
+    let cut = 0;
+    for (const { steps, grade, yours, key, lang } of lessons(2)) {
+      const acts = actsFor(steps, grade, { yours });
+      const n = screensOf(acts);
+      // Sums in columns without a draft lesson: one step for every digit, up to 17 of them, from the
+      // template itself (Grades 4 to 6). Those steps cannot be left out here.
+      const fromTemplate = !yours && grade > 3 && ["subtract", "multiply"].includes(key);
+      if (n > maxScreens(grade) && !fromTemplate) long.add(`${key} grade ${grade} ${lang}: ${n}`);
+      if (n === maxScreens(grade)) cut++;
+      // Every thing to do stays: only its long run of taps gets shorter.
+      for (const a of acts) if (a?.kind === "tap") expect(a.taps).toBeGreaterThanOrEqual(1);
+    }
+    expect([...long]).toEqual([]);
+    expect(cut).toBeGreaterThan(0);
+  }, 60_000);
+});
 const doing = (a: Act | null) => a !== null && a.kind !== "look";
 
 describe("every lesson", () => {

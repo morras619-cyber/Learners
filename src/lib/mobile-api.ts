@@ -1,4 +1,4 @@
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { oneOrMore } from "@/i18n/one-or-more";
 import { findLearnerSession } from "@/lib/family-device";
 
@@ -26,7 +26,7 @@ export function mobileBearer(header: string | null): string | undefined {
 export async function mobileLearner(request: Request) {
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return { ok: false as const, response: mobileJson({ error: "unauthorized" }, 401) };
-  const session = await findLearnerSession(getDb(), token);
+  const session = await findLearnerSession(getLearnerDb(), token);
   if (!session) return { ok: false as const, response: mobileJson({ error: "unauthorized" }, 401) };
   return { ok: true as const, session };
 }

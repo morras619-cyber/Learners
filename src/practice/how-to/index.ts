@@ -50,6 +50,9 @@ import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
 import { howToTimes } from "./times";
+import { howToCommon } from "./common";
+import { howToAddZero, howToLaws } from "./laws";
+import { howToUnitComma } from "./unit-comma";
 import { asHard, LESSONS } from "../why/like";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
@@ -100,6 +103,11 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "prime-factors": howToPrimeFactors,
   transformation: howToMoves,
   "times-table": howToTimes,
+  // The eighth set: what a Grade 4 to 7 child could only watch (third walk, 26 December 2026).
+  "lcm-hcf": howToCommon,
+  "number-properties": howToLaws,
+  "add-zero": howToAddZero,
+  "convert-decimal-units": howToUnitComma,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

@@ -2,7 +2,7 @@
 
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { startAnother, startChosen } from "@/exams/centre";
 import { startExam } from "@/exams/practice-exam";
 import { requireChild } from "@/lib/child-session";
@@ -29,7 +29,7 @@ export async function startChosenTestAction(subjectCode: string, form: FormData)
   if (!topicIds.success) notFound();
   if (topicIds.data.length === 0) redirect(`${page}?note=pick`);
   const r = await startChosen(
-    getDb(),
+    getLearnerDb(),
     learner,
     { subjectCode: code.data, topicIds: topicIds.data },
     opts,
@@ -43,7 +43,7 @@ export async function startExamAction(subjectCode: string, term: number) {
   const opts = options();
   const code = Code.safeParse(subjectCode);
   if (!code.success || !Number.isInteger(term)) notFound();
-  const testId = await startExam(getDb(), learner, code.data, term, opts);
+  const testId = await startExam(getLearnerDb(), learner, code.data, term, opts);
   redirect(testId ? `/kids/test/${testId}` : `/kids/exams/${code.data}/${term}`);
 }
 
@@ -52,7 +52,7 @@ export async function anotherChosenTestAction(testId: string) {
   const { learner } = await requireChild();
   const opts = options();
   if (typeof testId !== "string" || testId.length > 64) notFound();
-  const r = await startAnother(getDb(), learner, testId, opts);
+  const r = await startAnother(getLearnerDb(), learner, testId, opts);
   if (!r) notFound();
   redirect(r.ok ? `/kids/test/${r.testId}` : `/kids/exams/${r.subjectCode}?note=other`);
 }

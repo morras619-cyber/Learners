@@ -48,6 +48,28 @@ it("a false name takes the place of a second true one", () => {
   expect(seen.size).toBe(3);
 }, 60_000);
 
+it("right-angled does not point at three equal sides, and is never true where it is offered", () => {
+  const offered = new Map<string, number[]>();
+  for (const { q, m } of choiceDraws(200, seed, ["triangle-type"])) {
+    if (q.type !== "multiple_choice" || /°/.test(q.prompt)) continue;
+    const s = m.mq.shapeName;
+    const kind = Object.keys(s).find((k) => s[k as keyof typeof s] === q.answer)!;
+    const has = q.choices.includes(s.rightTriangle);
+    offered.set(kind, [...(offered.get(kind) ?? []), has ? 1 : 0]);
+    expect(new Set(q.choices).size, q.prompt).toBe(3);
+    const [a, b, c] = (q.prompt.match(/\d+/g) ?? []).map(Number).sort((x, y) => x - y);
+    if (has) expect(a * a + b * b, q.prompt).not.toBe(c * c);
+  }
+  const share = (kind: string) => {
+    const all = offered.get(kind)!;
+    return all.reduce((x, y) => x + y, 0) / all.length;
+  };
+  expect(share("equilateralTriangle")).toBe(1);
+  expect(share("isoscelesTriangle")).toBeGreaterThan(0.3);
+  expect(share("isoscelesTriangle")).toBeLessThan(0.7);
+  expect(share("scaleneTriangle")).toBe(0);
+}, 60_000);
+
 it("the same start gives the same question, and a stuck source of numbers still ends", () => {
   const { params } = SETTINGS.find((s) => s.templateKey === "decimal-place-value")!;
   const draw = (s: number) => questionAtLevel("decimal-place-value", params, 3, seededRng(s));

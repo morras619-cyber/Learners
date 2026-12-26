@@ -5,7 +5,7 @@
  * Only with the intelligent homepage switch, and only the signed-in child's own work.
  */
 import { childTopicName } from "./topic-name";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
@@ -20,7 +20,7 @@ export async function mobileProgress(request: Request) {
   if (!intelligentHome) return mobileJson({ error: "not_available" }, 404);
   const learner = auth.session.learner;
   const w = childProgressMessagesFor(learner.language);
-  const db = getDb();
+  const db = getLearnerDb();
   const { subjects, showsDraft } = await childProgress(db, learner, { allowDraftContent });
   const resting = await restingInProgress(db, learner, subjects, { allowDraftContent });
   return mobileJson({

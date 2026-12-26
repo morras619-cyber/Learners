@@ -16,7 +16,7 @@
  * Contracts: docs/mobile/integration/02-mobile-api-contracts.md.
  */
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import type { Db } from "@/db/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { lessonFor, mixUpText, type DxHelpView } from "@/diagnosis/checkup";
@@ -176,7 +176,7 @@ export async function mobileStartJourney(request: Request) {
   if (!auth.ok) return auth.response;
   const input = Start.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const r = await startSkillSitting(getDb(), auth.session.learner, input.data.skillId);
+  const r = await startSkillSitting(getLearnerDb(), auth.session.learner, input.data.skillId);
   if (!r.ok) return mobileJson({ error: r.reason, on: r.on ?? null }, STATUS[r.reason]);
   return mobileJson({ version: VERSION, sessionId: r.sessionId });
 }
@@ -190,7 +190,7 @@ export async function mobileStartExtraPractice(request: Request) {
   if (!auth.ok) return auth.response;
   const input = Start.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const r = await startExtraPractice(getDb(), auth.session.learner, input.data.skillId);
+  const r = await startExtraPractice(getLearnerDb(), auth.session.learner, input.data.skillId);
   if (!r.ok) return mobileJson({ error: r.reason, on: r.on ?? null }, STATUS[r.reason]);
   return mobileJson({ version: VERSION, sessionId: r.sessionId });
 }
@@ -201,8 +201,12 @@ export async function mobileJourneyView(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
-  const view = await sittingForPhone(getDb(), auth.session.learner, sessionId);
-  return view ? mobileJson(view) : notFound();
+  const view = await sittingForPhone(getLearnerDb(), auth.session.learner, sessionId);
+  if (!view) return notFound();
+  // #114: a sitting begun before its lesson was held waits, as on the website.
+  if (view.lessonExplanation && !view.lesson && !view.scene && !view.completed && !view.stopped)
+    return refused("not_available");
+  return mobileJson(view);
 }
 
 type StoredJItem = { q: DxQuestion; purpose: string; helpAfterWrong: boolean };
@@ -281,7 +285,7 @@ export async function mobileJourneyAnswer(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const input = Answer.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const now = await sittingView(db, learner.id, sessionId);
   if (!now) return notFound();
@@ -325,7 +329,7 @@ export async function mobileJourneyHelp(request: Request, ctx: Ctx) {
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const learner = auth.session.learner;
-  const r = await submitJourneyHelp(getDb(), learner, { sessionId, ...input.data });
+  const r = await submitJourneyHelp(getLearnerDb(), learner, { sessionId, ...input.data });
   if (!r.ok) return refused(r.reason);
   return mobileJson({
     version: VERSION,
@@ -346,7 +350,7 @@ export async function mobileJourneyStop(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
-  const r = await stopJourneySitting(getDb(), auth.session.learner.id, sessionId);
+  const r = await stopJourneySitting(getLearnerDb(), auth.session.learner.id, sessionId);
   return r.ok ? mobileJson({ version: VERSION, stopped: true }) : refused(r.reason);
 }
 
@@ -362,7 +366,7 @@ export async function mobileJourneyLessonDone(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const input = LessonDone.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const before = await sittingView(db, learner.id, sessionId);
   if (!before) return notFound();
@@ -404,7 +408,7 @@ export async function mobileJourneyScene(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const input = SceneAct.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const r = await submitSceneAction(db, learner, { sessionId, ...input.data });
   if (!r.ok) return refused(r.reason);

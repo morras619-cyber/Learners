@@ -10,6 +10,7 @@ import { helpLessons } from "@/i18n/help-lessons";
 import { todayInSA } from "@/lib/calendar";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
+import type { ReportTerm } from "@/lib/school-calendar";
 import {
   DraftNote,
   EVERYTHING,
@@ -35,15 +36,17 @@ export function ProgressDetails({
   p: all,
   filter = EVERYTHING,
   today = "",
+  term = null,
   family,
 }: {
   p: ParentProgress;
   filter?: ProgressFilter;
   /** "YYYY-MM-DD" in South Africa: needed only for a period. */
   today?: string;
+  term?: ReportTerm | null;
   family?: FamilyChild[];
 }) {
-  const p = filterProgress(all, filter, today);
+  const p = filterProgress(all, filter, today, term);
   const items = p.subjects.flatMap((s) => s.items);
   const fw = filterWords(p.language);
   const w = progressWords(p.language);
@@ -61,7 +64,7 @@ export function ProgressDetails({
         back={{ href: withLang(hrefOf(`${base}/progress`, filter), p.language), text: w.title }}
       />
       <ParentBody>
-        <ProgressChoice p={all} filter={filter} page="progress/details" />
+        <ProgressChoice p={all} filter={filter} term={term} page="progress/details" />
         <section className={card} aria-labelledby="subjects">
           <h2 id="subjects" className="text-xl font-bold">
             {w.subjects}
@@ -124,7 +127,7 @@ export function ProgressDetails({
 
         {p.subjects.length > 0 && (
           <Answers
-            counted={countedIn(p, filter.period, today || todayInSA())}
+            counted={countedIn(p, filter.period, today || todayInSA(), term)}
             language={p.language}
           />
         )}

@@ -10,9 +10,11 @@ import {
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { parentWords } from "@/i18n/parent";
+import { youngCheckWords } from "@/i18n/parent/young-checks";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { checkedMarks } from "@/i18n/waiting-answers";
 import { formatDay, formatTime } from "@/dashboard/format";
+import { canChooseTest } from "@/exams/centre";
 import { checkedTestsForParent } from "@/exams/checked-answers";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -49,10 +51,16 @@ async function Tests({
     <InLanguage language={language}>
       <ParentLanguageSwitch language={language} back={`/account/children/${child.id}/tests`} />
       {notice === "deleted" && <Alert kind="info">{t.deleted}</Alert>}
-      <p className="text-base">{(intelligentHome ? t.introCentre : t.intro)(child.nickname)}</p>
+      {(tests.length > 0 || canChooseTest(child)) && (
+        <p className="text-base">{(intelligentHome ? t.introCentre : t.intro)(child.nickname)}</p>
+      )}
       {tests.length === 0 ? (
         <p className="rounded-lg border-2 border-zinc-300 p-3 text-base">
-          {(intelligentHome ? t.noneCentre : t.none)(child.nickname)}
+          {(canChooseTest(child)
+            ? intelligentHome
+              ? t.noneCentre
+              : t.none
+            : youngCheckWords(language).none)(child.nickname)}
         </p>
       ) : (
         <ul className="flex flex-col gap-2">

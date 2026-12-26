@@ -1,30 +1,30 @@
 {
-  "asOf": "4c71633",
+  "asOf": "8fc781a",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
-      "commit": "d20087d",
+      "commit": "7e1a610",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "e2e/calendar.spec.ts": {
-      "commit": "fb54586",
-      "date": "2026-12-06",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/children.spec.ts": {
-      "commit": "b62ddee",
-      "date": "2026-12-03",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/curriculum.spec.ts": {
-      "commit": "c7ac78c",
-      "date": "2026-12-23",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/dashboard.spec.ts": {
       "commit": "c7ac78c",
@@ -33,7 +33,7 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "bc629e8",
+      "commit": "7e1a610",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -45,13 +45,13 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "011c52d",
+      "commit": "6189120",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "e2e/le-parent.spec.ts": {
-      "commit": "45669cd",
+      "commit": "7e1a610",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -63,16 +63,16 @@
       "integration": "changed"
     },
     "e2e/pizza-shop.spec.ts": {
-      "commit": "5baa0fc",
+      "commit": "7e1a610",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "e2e/privacy.spec.ts": {
-      "commit": "c7ac78c",
-      "date": "2026-12-23",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/security.spec.ts": {
       "commit": "0ef2596",
@@ -81,40 +81,40 @@
       "integration": "same"
     },
     "e2e/stage41.spec.ts": {
-      "commit": "1e5e352",
-      "date": "2026-12-22",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/stage46.spec.ts": {
-      "commit": "4c71633",
+      "commit": "ed83fb7",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "e2e/stage47.spec.ts": {
-      "commit": "c07896b",
-      "date": "2026-12-08",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/study-plan.spec.ts": {
-      "commit": "7d6f2bd",
-      "date": "2026-12-06",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/teaching-journey.spec.ts": {
-      "commit": "d20087d",
+      "commit": "7e1a610",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "e2e/young-readers.spec.ts": {
-      "commit": "997b0e0",
-      "date": "2026-12-08",
-      "green": "same",
-      "integration": "same"
+      "commit": "7e1a610",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
       "commit": "9fda941",
@@ -207,15 +207,15 @@
       "integration": "changed"
     },
     "src/app/account/parent-language.db.test.ts": {
-      "commit": "45669cd",
+      "commit": "6d1b0a6",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/app/kids/calendar/calendar-study.db.test.ts": {
-      "commit": "f3e2599",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "6d1b0a6",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/app/kids/home/grade-groups.db.test.ts": {
@@ -255,10 +255,10 @@
       "integration": "new"
     },
     "src/curriculum/cra-inactive.test.ts": {
-      "commit": "f3d8695",
-      "date": "2026-12-17",
-      "green": "same",
-      "integration": "same"
+      "commit": "6d1b0a6",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/dashboard/parent-progress.db.test.ts": {
       "commit": "45669cd",
@@ -735,7 +735,7 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "f3dea5a",
+      "commit": "def3286",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -747,13 +747,13 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "bae75ad",
+      "commit": "def3286",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
-      "commit": "9402181",
+      "commit": "6189120",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -777,7 +777,7 @@
       "integration": "changed"
     },
     "src/lib/mobile-same-as-web.db.test.ts": {
-      "commit": "c7c0f96",
+      "commit": "629b405",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -831,9 +831,9 @@
       "integration": "changed"
     },
     "src/practice/session-end.db.test.ts": {
-      "commit": "f82a5c5",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "629b405",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/questions/ls-holds.db.test.ts": {
