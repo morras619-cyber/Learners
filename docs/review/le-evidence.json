@@ -1,5 +1,5 @@
 {
-  "asOf": "9fc0be2",
+  "asOf": "33e137c",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -33,7 +33,7 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "9fc0be2",
+      "commit": "0b6814e",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"

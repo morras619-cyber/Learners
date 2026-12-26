@@ -39,6 +39,8 @@ export const DOCS_READ_BY_TESTS = [
   // A1 founder decision: the same test checks the reason and Astra's brief are recorded.
   "docs/design/living-mascot-integration.md",
   "docs/open-questions.md",
+  // scripts/review/le-trace.ts reads the decisions, and its test checks the page is up to date.
+  "docs/decisions/register.md",
   // FD-0090: src/lib/feature-switches.test.ts checks that every switch is in the register.
   "docs/release/feature-switches.md",
 ];

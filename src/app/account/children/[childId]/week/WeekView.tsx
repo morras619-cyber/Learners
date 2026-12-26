@@ -19,6 +19,7 @@ import {
   withLang,
 } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
+import { toldElsewhere } from "./elsewhere";
 import { periodWords } from "./period-words";
 
 export function WeekView(d: ParentWeek) {
@@ -112,8 +113,12 @@ export function WeekView(d: ParentWeek) {
           {unlisted && (
             <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">
               {periodWords(p.language).taught(d.taught)}
-              {p.lessons.length + p.journeys.length > 0 &&
-                ` ${periodWords(p.language).taughtElsewhere}`}
+              {toldElsewhere({
+                taught: d.taught,
+                lessons: d.lessons,
+                shown: journeys,
+                all: p.journeys,
+              }) && ` ${periodWords(p.language).taughtElsewhere}`}
             </p>
           )}
         </>
