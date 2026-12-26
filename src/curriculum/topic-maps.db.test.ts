@@ -457,6 +457,8 @@ describe("English and Afrikaans (Grades 4-7)", () => {
       language: "af",
     });
     expect(shown!.objectives.every((o) => o.english && !o.afrikaans)).toBe(true);
+    // English on purpose: the page must not say that Afrikaans wording is still to come.
+    expect(shown!.awaitsWording).toBe(false);
   });
 });
 

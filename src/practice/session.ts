@@ -162,7 +162,14 @@ function served(item: PlanItem): Variant {
   return item as Variant;
 }
 
-type Learner = { id: string; gradeNumber: number; language?: string };
+type Learner = {
+  id: string;
+  gradeNumber: number;
+  language?: string;
+  /** Which languages and Grade 7 art subjects the child takes. Not given: no subject left out. */
+  homeLanguage?: string;
+  artForms?: readonly string[];
+};
 
 /** A copy, so that changes to the plan never change the stored version read with it. */
 const readPlan = (json: Prisma.JsonValue) => structuredClone(json) as unknown as Plan;
@@ -199,7 +206,13 @@ export function practiceQuestionWhere(learner: Learner, topicIds: string[], allo
       status: { in: statuses },
       topic: {
         id: { in: topicIds },
-        ...topicFilter({ gradeNumber: learner.gradeNumber, allowDraftContent: allowDraft }),
+        // As on the lists and topic pages: no topic of a subject this child does not take.
+        ...topicFilter({
+          gradeNumber: learner.gradeNumber,
+          allowDraftContent: allowDraft,
+          homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
+          artForms: learner.artForms,
+        }),
       },
     },
   } satisfies Prisma.QuestionWhereInput;

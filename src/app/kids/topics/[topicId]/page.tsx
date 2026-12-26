@@ -72,7 +72,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
           </li>
         ))}
       </ul>
-      {topic.objectives.some((o) => o.english) && t.stillEnglish && (
+      {topic.awaitsWording && t.stillEnglish && (
         <p className="mt-2 text-sm text-zinc-700">{t.stillEnglish}</p>
       )}
     </details>

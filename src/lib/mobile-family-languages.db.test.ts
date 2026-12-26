@@ -817,12 +817,11 @@ describe("which subjects, in which language", () => {
       );
       const onePerKind = new Map(foreign.map((t) => [`${t.grade} ${t.subject}`, t]));
       expect(onePerKind.size).toBeGreaterThan(20);
-      for (const { id: topicId, subject, grade } of onePerKind.values()) {
+      for (const { id: topicId, subject } of onePerKind.values()) {
         await got(topicRoute(get(), at({ topicId })), 404);
         await got(examStart(post(token, { subjectCode: subject, topicIds: [topicId] })), 404);
-        // A subject of the child's own grade that is not theirs is only kept out of the lists above
-        // (the practice route checks the grade alone): reported, not decided here.
-        if (grade !== k.grade) await got(practiceStart(post(token, { topicId })), 404);
+        // Also a subject of the child's own grade that is not theirs, asked for directly.
+        await got(practiceStart(post(token, { topicId })), 404);
       }
     }
   });
