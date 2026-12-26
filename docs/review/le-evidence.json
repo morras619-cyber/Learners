@@ -1,5 +1,5 @@
 {
-  "asOf": "f43a239",
+  "asOf": "9402181",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -741,7 +741,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-languages.db.test.ts": {
-      "commit": "f3dea5a",
+      "commit": "9402181",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -753,7 +753,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
-      "commit": "f3dea5a",
+      "commit": "9402181",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
