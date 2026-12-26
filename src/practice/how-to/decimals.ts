@@ -8,6 +8,8 @@ import { decimal, shortDecimal } from "../maths/kit";
 import type { DoStep } from "./act";
 import { arrow, drawn, open, text, upToLit, type Drawn, type Part, type P } from "./draw";
 import { search, upTo, type HowTo, type Setting } from "./kit";
+import { howToDivide } from "./divide";
+import { howToMultiply } from "./multiply";
 import { ask, askEither, box, disc, show } from "./kit-3";
 import { under } from "./under";
 import { words4 } from "./kit-4";
@@ -112,6 +114,9 @@ export function howToDecimals(s: Setting): HowTo | null {
   const own = readDecimals(s.own.prompt);
   if (!own) return round(s);
   const { a, op, b } = own;
+  // 54 ÷ 9 and 12 × 7 among the decimals have no comma: the lesson for whole numbers.
+  if (a.places + b.places === 0 && op === "÷" && a.n % b.n === 0) return howToDivide(s);
+  if (a.places + b.places === 0 && op === "×") return howToMultiply(s);
   const power = /^10+$/.test(String(b.n)) && b.places === 0;
   if (op === "+" || op === "−") return addOrTake(s, op, a, b);
   if (power) return shift(s, op, a, String(b.n).length - 1);

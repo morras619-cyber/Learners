@@ -7,7 +7,7 @@ import { pictureOf, type DoStep } from "./act";
 const NUM = "[−∛√]?\\d(?:[\\d\\u00a0 ]*\\d)?(?:[,/]\\d+)?[²³°%]?";
 const GAP = "[ \\u00a0]";
 const SUM = new RegExp(
-  `${NUM}(?:${GAP}[+−×÷]${GAP}${NUM})*${GAP}=${GAP}${NUM}(?:${GAP}(?:cm²|cm|m)(?!\\p{L}))?`,
+  `${NUM}(?:${GAP}[+−×÷]${GAP}${NUM})*${GAP}=${GAP}${NUM}(?:${GAP}(?:cm²|cm|m|(?:r|res)${GAP}\\d+)(?![\\p{L}\\d]))?`,
   "gu",
 );
 /** A line longer than this is reading, not looking. */

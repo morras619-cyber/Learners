@@ -117,6 +117,15 @@ export const howTo6En = {
       "Multiply by your units first. What is the next digit worth? Then how many zeros do you write first?",
   },
 
+  /** × and ÷ by 10, 100 and 1 000: the digits move in a table of places. */
+  moving: {
+    which: "Which number is it now?",
+    filled: (n: S) => `A 0 fills each empty place. Now it says ${n}.`,
+    gone: (n: S) => `The zeros went out past the units. Now it says ${n}.`,
+    needZeros: "Without a 0 in each empty place, nobody sees that the digits moved.",
+    countZeros: "Look at the table again. In which column does each digit stand?",
+  },
+
   /** Divide. */
   divide: {
     altBar: (n: S, d: S) => `A bar of ${n}. We take groups of ${d} out of it.`,
@@ -160,12 +169,12 @@ export const howTo6En = {
     turn: (d: S, n: S) => `Another way: × undoes ÷. So ask: how many times ${d} makes ${n}?`,
     turnRest: (d: S, n: S) =>
       `Another way: × undoes ÷. How many times ${d} comes closest to ${n}, but not over it?`,
-    tapTry: (k: S) => `Tap to try ${k} times.`,
+    tapTry: (k: S) => `Tap to try ${k} ${k === "1" ? "time" : "times"}.`,
     little: (sum: S) => `${sum}. That is too little.`,
     much: (sum: S) => `${sum}. That is too much.`,
     fits: (lo: S, hi: S, sum: S) => `So it is between ${lo} and ${hi}. ${sum}: that fits.`,
     fitsRest: (lo: S, hi: S, sum: S, left: S) =>
-      `So it is between ${lo} and ${hi}. ${sum}. There are ${left} left.`,
+      `So it is between ${lo} and ${hi}. ${sum}. ${left} stays over.`,
     yoursTry:
       "Turn your sum around into a times sum. Try an easy number. Too little or too much? Try again.",
 
@@ -174,9 +183,9 @@ export const howTo6En = {
     askFits: (d: S, all: S) => `How many times does ${d} fit into ${all}?`,
     tapDigit: "Tap for the next digit of the answer.",
     longFirst: (all: S, places: S, d: S, k: S, left: S) =>
-      `${all} ${places}: ${d} fits ${k} times. Then ${left} is left.`,
+      `${all} ${places}: ${d} fits ${k} ${k === "1" ? "time" : "times"}. Then ${left} is left.`,
     bringDown: (digit: S, all: S, d: S, k: S, left: S) =>
-      `Bring down the ${digit}: ${all}. ${d} fits ${k} times. ${left} left.`,
+      `Bring down the ${digit}: ${all}. ${d} fits ${k} ${k === "1" ? "time" : "times"}. ${left} left.`,
     yoursLong:
       "Take enough digits from the left. How often does it fit? Multiply, subtract, bring down the next digit.",
   },

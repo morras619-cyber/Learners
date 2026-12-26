@@ -66,7 +66,7 @@ export function moreAnswerKind(s: More, grade: number): AnswerKind {
 const isWholeUnits = (s: Of<"units">) =>
   s.a.places === 0 && (s.down || s.a.units % 10 ** UNITS[s.pair].tens === 0);
 
-const perimeterSides = ({ shape, sides: [a, b, c] }: { shape: string; sides: number[] }) =>
+export const perimeterSides = ({ shape, sides: [a, b, c] }: { shape: string; sides: number[] }) =>
   shape === "square" ? [a, a, a, a] : shape === "rectangle" ? [a, b, a, b] : [a, b, c];
 const total = (ns: number[]) => ns.reduce((x, y) => x + y, 0);
 const areaSides = ({ shape, sides }: Of<"area">) =>

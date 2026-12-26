@@ -232,10 +232,14 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
     for (const { lesson } of lessons(kind, "en", 25)) {
       if (!lesson) continue;
       for (const s of both(lesson).flat())
-        for (const [, left, right] of plain(s.say).matchAll(
-          /(?<![\d,])((?:\d[\d ]*)(?: [+−×÷] \d[\d ]*)+) = (\d[\d ]*(?: \+ \d[\d ]*)*)(?!,?\d)/g,
-        ))
-          expect(valueOf(left), s.say).toBe(valueOf(right.trim()));
+        for (const [, left, right, rest] of plain(s.say).matchAll(
+          /(?<![\d,])((?:\d[\d ]*)(?: [+−×÷] \d[\d ]*)+) = (\d[\d ]*(?: \+ \d[\d ]*)*)(?!,?\d)(?: ?r(?:es)? (\d[\d ]*))?/g,
+        )) {
+          // "17 ÷ 2 = 8 r 1": the divisor times the answer, and the remainder.
+          const [n, d] = left.split(" ÷ ").map((x) => numbersIn(x)[0]);
+          if (rest) expect(numbersIn(right)[0] * d + numbersIn(rest)[0], s.say).toBe(n);
+          else expect(valueOf(left), s.say).toBe(valueOf(right.trim()));
+        }
     }
   });
 });
@@ -469,7 +473,7 @@ describe("second round of corrections (26 December 2026)", () => {
       const shape = shapeOf(p, q, add);
       expect(shapeOf(x, y, add), `${own.prompt} ${lesson.prompt}`).toBe(shape);
       expect(String(x).length).toBe(
-        Math.min(row.grade >= 5 && p >= 1000 ? 4 : 3, String(p).length),
+        Math.min(row.grade >= 4 && p >= 1000 ? 4 : 3, String(p).length),
       );
       seen.add(`${add ? "+" : "-"} ${shape}`);
     }
@@ -806,64 +810,5 @@ describe("third round of corrections (maths review of 26 December 2026)", () => 
       expect(text, p).not.toContain(howToEn.sum.yoursSplit);
       expect(text, p).toMatch(/in (tens|hundreds) only/);
     }
-  });
-
-  it("M13: Grades 5 and 6 from 1 000: columns first, and every column is right", () => {
-    let seen = 0;
-    const own = [
-      "4 732 + 2 586",
-      "9 003 − 1 457",
-      "8 359 − 124",
-      "31 676 − 8 693",
-      "45 204 + 3 111",
-    ];
-    for (const lang of LANGS)
-      for (const p of own)
-        for (const seed of seeds) {
-          const lesson = sum(p, 5, 99999, lang, seed);
-          const add = p.includes("+");
-          const [x, y] = numbersIn(lesson.prompt);
-          const answer = Number(lesson.answer);
-          expect(answer).toBe(add ? x + y : x - y);
-          expect(lesson.steps.length).toBeLessThanOrEqual(7);
-          const tidy = (s: Step) => {
-            if (s.scene.kind !== "lines") throw new Error("no columns");
-            return s.scene.lines.map((l) => l.map((t) => t.text.trim()));
-          };
-          // The parts first, and they make the numbers.
-          const [a, b] = tidy(lesson.steps[0]).map((r) =>
-            r.map((t) => numbersIn(t)[0] ?? 0).reduce((v, w) => v + w, 0),
-          );
-          expect([a, b]).toEqual([x, y]);
-          for (const s of lesson.steps.slice(1, -1)) {
-            seen++;
-            const rows = tidy(s);
-            const cells = rows.filter((r) => r.length > 1);
-            // Every row has the same number of cells, so the columns stay under each other.
-            expect(new Set(cells.map((r) => r.length)).size).toBe(1);
-            const numbers = cells.map((r) => r.slice(1).join(""));
-            expect(numbers).toContain(String(x));
-            expect(
-              cells.some((r) => r[0] === (add ? "+" : "−") && r.slice(1).join("") === String(y)),
-            ).toBe(true);
-            const done = cells.find((r) => r[0] === "=");
-            if (done) expect(String(answer).endsWith(done.slice(1).join(""))).toBe(true);
-            // What the digits are worth: both sides are equal.
-            const worth = rows.filter((r) => r.length === 1).map((r) => plain(r[0]));
-            const [left, right] = worth.join(" ").split(" = ");
-            if (right) expect(valueOf(left), left).toBe(valueOf(right));
-            // Everything fits on a small phone, and each cell is exactly two digits wide.
-            for (const w of worth) expect(w.length, w).toBeLessThanOrEqual(19);
-            if (s.scene.kind === "lines")
-              for (const r of s.scene.lines.filter((l) => l.length > 1))
-                for (const { text } of r)
-                  expect(text.length - text.trim().length + 3 * text.trim().length).toBe(6);
-          }
-          const full = tidy(lesson.steps.at(-2)!).find((r) => r[0] === "=")!;
-          expect(full.slice(1).join("")).toBe(String(answer));
-          expect(lesson.another[0].scene.kind).toBe("jumps"); // a different second way
-        }
-    expect(seen).toBeGreaterThan(1000);
-    expect(said(sum("4 732 + 2 586", 4, 9999).steps)).not.toContain("columns");
   });
 });

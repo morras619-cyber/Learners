@@ -543,8 +543,8 @@ export const howTo2En = {
     askHalf: (n: S) => `50% is half. What is half of ${n}?`,
     askTen: (n: S) => `10% is one of 10 equal parts. What is ${n} ÷ 10?`,
     twice: "That is twice as much. Half is less than the whole.",
-    minusHalf: "That is 50 taken away. 50% is half of it.",
-    minusTen: "That is 10 taken away. We share it into 10 equal parts.",
+    minusHalf: "That takes 50 away. 50% is half of it.",
+    minusTen: "That takes 10 away. We share it into 10 equal parts.",
     tenth: "That is a hundredth: 1%. We only share it into 10 equal parts.",
     each: (one: S) => `Each part is ${one}.`,
     tapPrice: (n: number, up: boolean) =>

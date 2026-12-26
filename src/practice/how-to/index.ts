@@ -50,6 +50,8 @@ import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
 import { howToTimes } from "./times";
+import { howToMultiply } from "./multiply";
+import { howToDivide } from "./divide";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -99,6 +101,12 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "prime-factors": howToPrimeFactors,
   transformation: howToMoves,
   "times-table": howToTimes,
+  // The sixth set: whole numbers in Grades 4 to 7, and the everyday number kinds.
+  add: howToAddSubtract,
+  subtract: howToAddSubtract,
+  multiply: howToMultiply,
+  divide: howToDivide,
+  "divide-remainder": howToDivide,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
