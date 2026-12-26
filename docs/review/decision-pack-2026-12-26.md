@@ -1,5 +1,8 @@
 # Decisions waiting for the founder (26 December 2026)
 
+**Written on 25 December. The list that is kept up to date, with questions 440 to 456 added, is the
+decisions comment on GitHub issue #70.**
+
 Decided on 25 December and no longer here: questions 363, 372 and 373 (FD-0087 to FD-0089), the
 freeze list (FD-0092) and the local rehearsal of the curriculum migrations (FD-0093). Questions 342
 and 351 were fixed.
