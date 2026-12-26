@@ -306,6 +306,20 @@ questions such as "How many months are in 1 year(s)?" are stored text (open ques
 - In bar graphs the example has the same steps on the side as the child's graph, except when the child's
   answer is exactly one step (then "every line is 100" would give it away).
 
+**After the fourth review (26 December 2026).** The review found eleven things to better (N1 to N11). Changed in
+the examples: the first thing in a row is never the example for a later place; the digit 1, midnight and 1% of a
+round amount now have first steps that teach; "factor of" tries every choice and shows one that fails; the
+remainder is written as the child must choose it; 3 ℓ 71 mℓ goes through 3 000 mℓ; angles, triangles, outcomes
+and tallies say how to look; and a small story says what to do when the child's own numbers are bigger. The last
+step of every example is now a check that fits its kind ("Put your number in the box. Is it true now?"), no
+longer "Can my answer be right?". `src/practice/why/like.test.ts` holds a test for each.
+
+Counted on 1 782 new questions (18 of each of the 99 kinds): no example has more than 7 steps and none ends in
+the words meant for an unknown kind. **Not reached:** in Grades 1 to 3 a bubble should have ten words or fewer.
+The examples are cut to that where a sentence ends (one longer sentence may stay whole). The drafted lessons are
+not: with them, about 1 015 of 2 408 bubbles for these grades (42%) are longer. Their steps carry the pictures
+and taps, so they must be rewritten one by one (fix, next round; a teacher must say if ten words is right).
+
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.
 
