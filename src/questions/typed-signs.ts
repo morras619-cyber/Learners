@@ -6,18 +6,34 @@
  * looks at an answer, `inWords` writes these signs as words it already takes ("2%" becomes
  * "2 per cent"). The child's own typing is what is stored and shown (exams/typed-answer.ts).
  *
- * Contact details stay out, as before: no "@", no telephone number, no run of 5 or more digits,
+ * "=" and "+" are taken in longer written answers only, which a parent always marks: in a short
+ * answer the app marks itself, "Neo = not late" would get the mark for the word "is" that the
+ * question asks for.
+ *
+ * Contact details stay out (contact.ts): no "@", no telephone number, no run of 5 or more digits,
  * unless it is clearly a number: thousands with a space (15 000), rand (R15000), or two years.
  *
  * Used on the server only, for the website and the phone alike.
  */
+import { findContact } from "./contact";
+import type { WrittenFormat } from "./written";
 
 /** No digit just before or just after, also not across one space, dash, slash, point or comma. */
 const START = String.raw`(?<!\p{N}[ \-/.,]?)`;
 const END = String.raw`(?![ \-/.,]?\p{N})`;
-/** 15 000 to 999 999: never longer, so half a telephone number does not pass as a number. */
+/** 15 000 to 999 999; smaller ones need no help. */
 const THOUSANDS = new RegExp(
   `${START}([1-9]\\d{1,2}) (\\d{3})(?=[.,]\\d{1,2}(?!\\p{N})|${END})`,
+  "gu",
+);
+/** 1 200 000, 60 604 992 and 150 000 000: never nine digits that could be a telephone number. */
+const MILLIONS = new RegExp(
+  `${START}(?:([1-9]\\d?) (\\d{3}) (\\d{3})|([1-9]\\d\\d) (000) (000))${END}`,
+  "gu",
+);
+/** 5 000 - 10 000 */
+const RANGE = new RegExp(
+  `${START}([1-9]\\d{0,2}) (\\d{3}) ?- ?([1-9]\\d{0,2}) (\\d{3})${END}`,
   "gu",
 );
 const RAND = new RegExp(
@@ -25,9 +41,6 @@ const RAND = new RegExp(
   "gu",
 );
 const YEARS = new RegExp(`${START}(1\\d{3}|20\\d{2}) ?- ?(1\\d{3}|20\\d{2})${END}`, "gu");
-/** 082 555 1234 and +27 82 555 1234, whatever stands between the parts. */
-const TELEPHONE =
-  /(?<!\p{N})(?:\+? ?27[^\p{L}\p{N}]{0,3}|0)\d{2}[^\p{L}\p{N}]{0,3}\d{3}[^\p{L}\p{N}]{0,3}\d{4}(?!\p{N})/u;
 
 /** The same sign in one form: phones turn "-" into a long dash and "..." into one character. */
 const plain = (text: string) =>
@@ -40,57 +53,100 @@ const plain = (text: string) =>
     .replace(/º/g, "°")
     .replace(/％/g, "%");
 
-/** A telephone number, however it is written (also "082,555,1234"). */
-export const isTelephone = (text: string) => TELEPHONE.test(plain(text));
+/** Something private, or numbers that could be: refused before anything else is looked at. */
+export const contactIn = (text: string) => findContact(plain(text));
 
-const numbers = (text: string, to: string) =>
-  text
+type Say = Record<"to" | "degrees" | "percent" | "is" | "and" | "plus", string>;
+const SAY: Record<"en" | "af", Say> = {
+  en: {
+    to: " to ",
+    degrees: " degrees",
+    percent: " per cent",
+    is: " is ",
+    and: " and ",
+    plus: " plus ",
+  },
+  af: {
+    to: " tot ",
+    degrees: " grade",
+    percent: " persent",
+    is: " is ",
+    and: " en ",
+    plus: " plus ",
+  },
+};
+/** Never longer than what was typed, and never a word that a question could ask for. */
+const SHORT: Say = { to: ";", degrees: "d", percent: "p", is: ":", and: ";", plus: ";" };
+
+/**
+ * The answer as the marking code can read it. `short`: when the words would make an answer too
+ * long that fitted the box. A sign that is not taken here stays, and is then refused.
+ */
+export function inWords(
+  raw: string,
+  language: "en" | "af",
+  format: WrittenFormat,
+  short = false,
+): string {
+  const say = short ? SHORT : SAY[language];
+  let text = plain(short ? raw.replace(/…/g, ".") : raw);
+  // A pressed Enter in a short answer counts as a space.
+  if (format !== "written") text = text.replace(/\s*[\r\n]+\s*/g, " ");
+  text = text
     .replace(YEARS, (all, a: string, b: string) =>
-      Number(a) < Number(b) ? `${a} ${to} ${b}` : all,
+      Number(a) < Number(b) ? `${a}${say.to}${b}` : all,
     )
-    // A point keeps the two parts together as one number for the check that follows.
+    // A point keeps the parts together as one number for the check that follows.
+    .replace(RANGE, `$1.$2${say.to}$3.$4`)
+    .replace(MILLIONS, (all) => all.replace(/ /g, "."))
     .replace(THOUSANDS, "$1.$2")
-    .replace(RAND, "$1$2.$3")
-    // "10 000 - 20 000": a dash between two such numbers.
-    .replace(/(?<=\p{N}\.\p{N}{3}) - (?=\p{N}{2,3}\.\p{N}{3}(?!\p{N}))/gu, ` ${to} `);
-
-/** The answer as the marking code can read it. `oneLine`: a pressed Enter counts as a space. */
-export function inWords(raw: string, language: "en" | "af", oneLine: boolean): string {
-  const af = language === "af";
-  let text = plain(raw);
-  if (oneLine) text = text.replace(/\s*[\r\n]+\s*/g, " ");
-  if (TELEPHONE.test(text)) return text;
-  return numbers(text, af ? "tot" : "to")
-    .replace(/ ?° ?C\b/g, af ? " grade" : " degrees")
-    .replace(/ ?°/g, af ? " grade" : " degrees")
-    .replace(/ ?%/g, af ? " persent" : " per cent")
-    .replace(/ ?= ?/g, " is ")
-    .replace(/ ?\+ ?(?=\P{N}|$)/gu, af ? " en " : " and ")
-    .replace(/ ?\+ ?/g, " plus ")
+    .replace(RAND, short ? "$2.$3" : "$1$2.$3")
+    .replace(/ ?° ?C\b/g, say.degrees)
+    .replace(/ ?°/g, say.degrees)
+    // Only behind a number: "someone%40example" is no percentage.
+    .replace(/(?<=\p{N}) ?%(?!\p{N})/gu, say.percent)
     .replace(/#(?=\p{L})/gu, "");
+  if (format !== "written") return text;
+  return text
+    .replace(/ ?= ?/g, say.is)
+    .replace(/ ?\+ ?(?=\P{N}|$)/gu, say.and)
+    .replace(/ ?\+ ?/g, say.plus);
 }
 
-/** Letters, digits, ordinary punctuation and the signs above; the rest is not sent. */
-const NOT_TAKEN = /[^\p{L}\p{M}\p{N}\s.,;:!?'"‘’ʼ“”()\-/%°+=#]/u;
+/** Letters, digits and ordinary punctuation: what the marking code takes (written.ts). */
+const NOT_TAKEN = /[^\p{L}\p{M}\p{N}\s.,;:!?'"‘’“”()\-/]/u;
 
 /** Why an answer was not taken, for one short line under the box. */
 export type Refusal =
   | { kind: "contact" }
   | { kind: "date" }
   | { kind: "number" }
+  | { kind: "between" }
   | { kind: "sign"; sign: string }
   | { kind: "other" };
 
 /** `reason`: what the server said. Nothing here lets an answer through. */
-export function refusal(reason: string, raw: string): Refusal {
+export function refusal(
+  reason: string,
+  raw: string,
+  language: "en" | "af",
+  format: WrittenFormat,
+): Refusal {
   const text = plain(raw);
   if (reason === "long_number") {
-    if (TELEPHONE.test(text)) return { kind: "contact" };
-    if (/(?<!\p{N})\d{1,4}[/-]\d{1,2}[/-]\d{1,4}(?!\p{N})/u.test(text)) return { kind: "date" };
-    return { kind: "number" };
+    if (contactIn(raw) === "contact") return { kind: "contact" };
+    if (
+      /(?<![\p{N}/-])(?:\d{1,2}[/-]\d{1,2}[/-]\d{4}|\d{4}[/-]\d{1,2}[/-]\d{1,2}|\d{1,2}\/\d{1,2}\/\d{2})(?![\p{N}/-])/u.test(
+        text,
+      )
+    )
+      return { kind: "date" };
+    const run = text.match(/\p{N}{5,}/u)?.[0];
+    if (!run) return { kind: "between" };
+    return { kind: run.length <= 6 || /^\d{1,3}0{6}$/.test(run) ? "number" : "contact" };
   }
   if (reason !== "not_allowed") return { kind: "other" };
-  if (text.includes("@")) return { kind: "contact" };
-  const sign = [...(text.match(NOT_TAKEN)?.[0] ?? "")][0];
+  if (/[@＠]/.test(text)) return { kind: "contact" };
+  const sign = [...(inWords(raw, language, format).match(NOT_TAKEN)?.[0] ?? "")][0];
   return sign ? { kind: "sign", sign } : { kind: "other" };
 }

@@ -8,9 +8,9 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { readTyped, type WrittenView } from "@/questions/written";
+import { readTyped, type WrittenMemo, type WrittenView } from "@/questions/written";
 import { refusalLine } from "@/i18n/typed-answer";
-import { inWords, isTelephone, refusal } from "@/questions/typed-signs";
+import { contactIn, inWords, refusal } from "@/questions/typed-signs";
 import {
   sameStoredTestAnswer,
   submitTestAnswer,
@@ -46,14 +46,24 @@ export async function submitTypedAnswer(
   const written = view?.index === input.index ? view.current?.written : null;
   if (!written || written.format === "on_paper") return submitTestAnswer(db, learnerId, input);
   const typed = asTyped(input.answer, written);
-  const no = (reason: Extract<TestAnswerResult, { ok: false }>["reason"]) => ({
-    ok: false as const,
-    reason,
-    line: refusalLine(refusal(reason, typed), written.language),
-  });
+  const no = async (reason: Extract<TestAnswerResult, { ok: false }>["reason"]) => {
+    // In the child's own language, like the rest of the screen: in Afrikaans First Additional
+    // Language the question is in Afrikaans and the line is not.
+    const me = await db.learnerProfile.findUnique({
+      where: { id: learnerId },
+      select: { language: true },
+    });
+    const why = refusal(reason, typed, written.language, written.format);
+    return { ok: false as const, reason, line: refusalLine(why, me?.language ?? "en") };
+  };
   if ([...typed].length > written.maxLength) return no("too_long");
-  if (isTelephone(typed)) return no("long_number");
-  const words = inWords(typed, written.language, oneLine(written));
+  if (contactIn(typed)) return no("long_number");
+  const inFull = inWords(typed, written.language, written.format);
+  // What fits the box is never too long: then the signs are kept short instead of in words.
+  const words =
+    [...inFull].length > written.maxLength
+      ? inWords(typed, written.language, written.format, true)
+      : inFull;
   const result = await submitTestAnswer(db, learnerId, { ...input, answer: words });
   if (!result.ok) return no(result.reason);
   const read = readTyped(words, written.format);
@@ -89,10 +99,17 @@ export async function sameTypedAnswer(db: Db, learnerId: string, input: Input) {
       practiceTest: { select: { completedAt: true, questionCount: true } },
     },
   });
-  const typed = (row?.shown as { written?: unknown } | undefined)?.written;
+  const memo = (row?.shown as { written?: WrittenMemo } | undefined)?.written;
+  if (!row || !memo || row.answerGiven === "") return null;
   const flat = (x: string) => x.normalize("NFC").replace(/\s+/g, " ").trim();
-  if (!row || !typed || row.answerGiven === "" || flat(row.answerGiven) !== flat(input.answer))
-    return null;
+  // As typed, or still in words when the second step of storing it did not happen (yet).
+  const sent = [
+    input.answer,
+    ...(["en", "af"] as const).flatMap((l) =>
+      [false, true].map((short) => inWords(input.answer, l, memo.format, short)),
+    ),
+  ];
+  if (!sent.some((x) => flat(x) === flat(row.answerGiven))) return null;
   const { completedAt, questionCount } = row.practiceTest;
   return { finished: completedAt !== null && questionCount === input.index + 1 };
 }

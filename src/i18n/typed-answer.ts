@@ -10,14 +10,16 @@ const en = {
   contact: "Leave out phone numbers and email addresses. They are private.",
   date: "Write the month as a word, like 27 April 1994.",
   number: "Write a long number with a space, like 15 000.",
-  sign: (sign: string) => `The box can't take ${sign} yet. Use a word for it.`,
+  between: "Write a word between numbers, like 10 000 and 20 000.",
+  sign: (sign: string) => `The box can't take ${sign}. Use a word for it.`,
 };
 export type TypedAnswerWords = typeof en;
 const af: TypedAnswerWords = {
   contact: "Los telefoonnommers en e-posadresse uit. Dit is privaat.",
   date: "Skryf die maand as 'n woord, soos 27 April 1994.",
   number: "Skryf 'n lang getal met 'n spasie, soos 15 000.",
-  sign: (sign) => `Die blokkie kan nog nie ${sign} vat nie. Gebruik 'n woord daarvoor.`,
+  between: "Skryf 'n woord tussen getalle, soos 10 000 en 20 000.",
+  sign: (sign) => `Die blokkie kan nie ${sign} vat nie. Gebruik 'n woord daarvoor.`,
 };
 export const typedAnswerWords = (language: string): TypedAnswerWords =>
   language.startsWith("af") ? af : en;
