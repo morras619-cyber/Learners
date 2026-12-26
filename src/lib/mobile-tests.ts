@@ -22,14 +22,8 @@ import { describe as describeVisual } from "@/components/kids/Visual";
 import { topicsAfterTest } from "@/exams/after-test";
 import { checkedTestResult } from "@/exams/checked-answers";
 import { repeatedInTests } from "@/exams/own-work";
-import {
-  checkOffer,
-  sameStoredTestAnswer,
-  startPracticeTest,
-  submitTestAnswer,
-  testView,
-  topicsOfPlan,
-} from "@/exams/practice-test";
+import { checkOffer, startPracticeTest, testView, topicsOfPlan } from "@/exams/practice-test";
+import { sameTypedAnswer, submitTypedAnswer } from "@/exams/typed-answer";
 import { messagesFor } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
@@ -241,14 +235,18 @@ export async function mobileTestAnswer(request: Request, ctx: Ctx) {
   if (!input.success) return invalid();
   const db = getDb();
   const learnerId = auth.session.learner.id;
-  const result = await submitTestAnswer(db, learnerId, { testId, ...input.data });
+  const result = await submitTypedAnswer(db, learnerId, { testId, ...input.data });
   if (result.ok)
     return mobileJson({ version: VERSION, finished: result.finished, replayed: false });
   if (result.reason === "already_answered" || result.reason === "not_found") {
-    const same = await sameStoredTestAnswer(db, learnerId, { testId, ...input.data });
+    const same = await sameTypedAnswer(db, learnerId, { testId, ...input.data });
     if (same) return mobileJson({ version: VERSION, finished: same.finished, replayed: true });
   }
-  return mobileJson({ error: result.reason }, STATUS[result.reason] ?? 400);
+  // `line`: what this answer needs, in the child's language (typed answers only).
+  return mobileJson(
+    { error: result.reason, ...(result.line && { line: result.line }) },
+    STATUS[result.reason] ?? 400,
+  );
 }
 
 /**

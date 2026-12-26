@@ -190,7 +190,7 @@ export default function LiveTest({
       inFlight.current = false;
       setBusy(false);
       if (e.message === "unauthorized") onExpired();
-      else if (TYPED.includes(e.message)) setProblem(w.typed[e.message]);
+      else if (TYPED.includes(e.message)) setProblem(e.line ?? w.typed[e.message]);
       else setError(e.message);
     }
   };

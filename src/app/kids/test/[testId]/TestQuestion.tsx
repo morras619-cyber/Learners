@@ -70,6 +70,7 @@ export function TestQuestion(props: Props) {
       if (r.ok) refresh();
       else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
+      else if (r.line) setMessage(r.line);
       else if (r.reason in m.test.typed)
         setMessage(m.test.typed[r.reason as keyof typeof m.test.typed]);
       else refresh();

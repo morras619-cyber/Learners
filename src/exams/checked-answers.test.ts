@@ -55,6 +55,7 @@ it("no page, phone reply or dashboard reads the stored report past this door", (
       .map((f) => `${d}/${f}`),
   );
   expect(files.length).toBeGreaterThan(200);
-  const past = /\b(practiceTestReport|practiceTestsForParent|testResult)\s*\(/;
+  const past =
+    /\b(practiceTestReport|practiceTestsForParent|testResult|submitTestAnswer|sameStoredTestAnswer)\s*\(/;
   expect(files.filter((f) => past.test(readFileSync(f, "utf8")))).toEqual([]);
 });
