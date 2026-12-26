@@ -7,6 +7,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { displayTitle } from "@/components/kids/title";
+import { inThePlan } from "@/i18n/topic-names-for-parents";
 import {
   GROUPS,
   tally,
@@ -127,8 +128,9 @@ export function PlainAnswer({
               : c.alone(p.child.nickname, alone)}
         </p>
       )}
-      {/* What was done is a true fact on the first day too, when nothing can be said yet. */}
-      {early && p.activity && (
+      {/* What was done is a true fact on the first day too, when nothing can be said yet; and
+          today's work is told of every child, also one whose topics already stand somewhere. */}
+      {(early || p.activity?.today) && p.activity && (
         <p className="text-base" data-testid="activity">
           {c.activity(p.activity)}
         </p>
@@ -277,6 +279,20 @@ export function BarKey({ language }: { language: ParentLanguage }) {
   );
 }
 
+/** The name in the school plan, small, under a friendlier one; nothing where they are the same. */
+export const InThePlan = ({
+  official,
+  language,
+}: {
+  official: string | null | undefined;
+  language: ParentLanguage;
+}) =>
+  official ? (
+    <span className="block text-sm text-zinc-700" data-testid="official-name">
+      {inThePlan(language, official)}
+    </span>
+  ) : null;
+
 /** One topic or skill: its name, and more when the parent opens it. */
 export function Item({
   x,
@@ -295,6 +311,7 @@ export function Item({
           <Sign group={x.group} />
           <span>
             {displayTitle(x.title)}
+            <InThePlan official={x.official} language={language} />
             {/* Seen once above each group (ProgressDetails); a screen reader hears it here too. */}
             <span className="sr-only">: {w.group[x.group]}</span>
           </span>

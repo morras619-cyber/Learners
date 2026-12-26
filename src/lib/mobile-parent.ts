@@ -13,6 +13,7 @@
 import "server-only";
 import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
 import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
+import { calmWords } from "@/app/account/children/[childId]/progress/calm-words";
 import { displayTitle } from "@/components/kids/title";
 import { familyOverview } from "@/dashboard/dashboard";
 import {
@@ -29,7 +30,9 @@ import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceTestReport, practiceTestsForParent } from "@/exams/practice-test";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
+import { helpLessons } from "@/i18n/help-lessons";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
+import { inThePlan } from "@/i18n/topic-names-for-parents";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { familyCalendar, todayInSA } from "@/lib/calendar";
@@ -158,6 +161,8 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
         locked: c.locked,
         lastActive: c.lastActiveAt && { day: saDay(c.lastActiveAt), time: timeOf(c.lastActiveAt) },
         learning: p && {
+          // Today's work, told in the website's own words (an older app does not show it).
+          activity: p.activity?.today ? calmWords(language).activity(p.activity) : null,
           groups: GROUPS.map((group) => ({
             group,
             count: items.filter((x) => x.group === group).length,
@@ -234,6 +239,7 @@ export const parentChildProgress = (
         items: s.items.map((x) => ({
           id: x.id,
           title: displayTitle(x.title),
+          official: x.official ? inThePlan(language, x.official) : null,
           group: x.group,
           steps: x.steps === true,
           slippedSince: x.slippedSince ?? null,
@@ -246,6 +252,7 @@ export const parentChildProgress = (
       youCan: named(p.youCan),
       alsoAsked: p.alsoAsked.map(named),
       coming: tests.cards.map(readyOf),
+      helpLessons: helpLessons(language, all.child.nickname, all.helpLessons, "soFar"),
       lessons: lessonsOf(p.lessons.slice(0, 5)),
       journeys: journeysOf(p),
       /** Lessons in steps that this period leaves out (they carry no single date). */
@@ -270,7 +277,12 @@ const periodOf = (d: ParentWeek) => {
     games: d.games,
     tests: d.tests,
     taught: d.taught,
-    topics: d.topics.map((t) => ({ ...t, title: displayTitle(t.title) })),
+    topics: d.topics.map((t) => ({
+      ...t,
+      title: displayTitle(t.title),
+      official: t.official && inThePlan(d.p.language, t.official),
+    })),
+    helpLessons: helpLessons(d.p.language, d.p.child.nickname, d.helpLessons, now ? d.kind : null),
     answers: tally(d.answers),
     improved: improvedOf(d.improved),
     lessons: lessonsOf(d.lessons),

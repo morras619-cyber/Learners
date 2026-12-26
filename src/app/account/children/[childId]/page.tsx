@@ -17,7 +17,7 @@ import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
 import { childProgress } from "@/dashboard/dashboard";
 import { parentProgress } from "@/dashboard/parent-progress";
-import { displayTitle } from "@/components/kids/title";
+import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { classTopicsForLearner, learnerOptions } from "@/curriculum/browse";
 import { getConfig } from "@/lib/config";
 import { formatDay, formatTime } from "@/dashboard/format";
@@ -35,6 +35,7 @@ import {
   asksParent,
   card,
   GroupPicture,
+  InThePlan,
   NextLine,
   PlainAnswer,
   RowLink,
@@ -149,6 +150,9 @@ async function Progress({ params, searchParams }: Props) {
       <p className="text-sm text-zinc-700">{t.saidNote(child.nickname)}</p>
     </section>
   );
+  // The names the child reads, on the calm page only; the older page keeps the plan's own.
+  const reader = { gradeNumber: child.gradeNumber, language };
+  const nameOf = intelligentHome ? parentTopicName(reader) : (title: string) => title;
   const recent = (
     <ul className="flex flex-col gap-1">
       {p.recent.map((r) => (
@@ -160,8 +164,8 @@ async function Progress({ params, searchParams }: Props) {
           {r.activity === "quick" || r.activity === "memory"
             ? `${t.activity[r.activity]}: ${r.subject}`
             : r.activity !== "round"
-              ? `${t.activity[r.activity]}: ${r.topicTitle}`
-              : r.topicTitle}
+              ? `${t.activity[r.activity]}: ${nameOf(r.topicTitle)}`
+              : nameOf(r.topicTitle)}
           <br />
           <span className="text-sm text-zinc-700">
             {r.kind !== "practice"
@@ -251,7 +255,8 @@ async function Progress({ params, searchParams }: Props) {
             <ul className="flex flex-col gap-1">
               {inClass.map((c) => (
                 <li key={c.topicId} className="text-base">
-                  {c.subjectName}: {displayTitle(c.title)}
+                  {c.subjectName}: {parentTopicName(reader)(c.title)}
+                  <InThePlan official={officialName(reader, c.title)} language={language} />
                 </li>
               ))}
             </ul>
