@@ -1,5 +1,5 @@
 {
-  "asOf": "30dcad8",
+  "asOf": "52935ff",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -45,7 +45,7 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "6189120",
+      "commit": "52935ff",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -615,7 +615,7 @@
       "integration": "changed"
     },
     "src/learning/planner/next-topic.db.test.ts": {
-      "commit": "6a93e21",
+      "commit": "52935ff",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
