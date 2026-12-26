@@ -43,9 +43,28 @@ const words = (text: string) =>
     .trim()} `;
 const digits = (text: string) => text.replace(/\P{N}/gu, "");
 
+/**
+ * Words that are one letter away from an accepted answer and mean something else. Checked by
+ * hand against the accepted answers (AI, not a language teacher), so it is a list and not a
+ * proof: another real word can still get the note.
+ */
+const NUMBER_WORDS =
+  "one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty sixty seventy eighty ninety hundred een twee drie vier vyf ses sewe agt nege tien elf twaalf twintig dertig veertig vyftig sestig sewentig tagtig negentig honderd";
+const OTHER_WORDS =
+  "not now hot she he his her this cold gold old hold told sold goal cool coil oil soil boy price prize nice ice mice clock lightning fighting ward low slow pear sure cure pride rise hour your tree leave loaf deaf lead dead bread polar solar vertebrae vertebrate decomposed decomposer lower tower java dies " +
+  "nie nee hy sy my jy drie dier dief diep wie koud goud goed hout woud oud god hand land sand tand wand rand aand klank plank bank koel koop koek skool pool kaap krap slap suiker suiwer suider huil vuil water kater hoed hoek dag dak dam";
+const MEANS_OTHERWISE = new Set(`${NUMBER_WORDS} ${OTHER_WORDS}`.split(" "));
+
 /** One letter out by accident: not words of the question itself, and never another number. */
 export function isRealSlip(a: { prompt: string; given: string; nearMiss: string | null }) {
   if (!a.nearMiss) return false;
   if (digits(a.given) !== digits(a.nearMiss)) return false;
+  const near = words(a.nearMiss).split(" ");
+  if (
+    words(a.given)
+      .split(" ")
+      .some((w) => MEANS_OTHERWISE.has(w) && !near.includes(w))
+  )
+    return false;
   return !words(a.prompt).includes(words(a.given));
 }
