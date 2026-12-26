@@ -607,6 +607,7 @@ test.describe("switch on", () => {
 
     await logIn(page, email);
     await page.getByRole("link", { name: /Lindi/ }).first().click();
+    await page.getByText("Settings for Lindi").click();
     await page.getByRole("button", { name: "Turn suggestions off" }).click();
     await expect(page.getByRole("button", { name: "Turn suggestions on" })).toBeVisible();
 
@@ -888,9 +889,11 @@ test.describe("switch on", () => {
     const email = await childAtHome(page, "parent-progress");
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account/);
+    await page.getByTestId("child-card").getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "Lindi" })).toBeVisible();
     await page.locator('a[href$="/progress"]').first().click();
     await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
-    await expect(page.getByTestId("msg-next")).toBeVisible();
+    await expect(page.getByTestId("msg-next").filter({ visible: true })).toBeVisible();
     // LE8.37: no choice of subject or period while there is nothing to choose from; an address
     // with a period still opens the page, and what the parent can do is never filtered away.
     await expect(page.getByTestId("progress-filter")).toHaveCount(0);
@@ -909,7 +912,7 @@ test.describe("switch on", () => {
     await page.getByRole("link", { name: "Sien die week" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Een week" })).toBeVisible();
     await page.goto("/account");
-    await expect(page.getByRole("heading", { level: 1, name: "U rekening" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "U gesin" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "U kinders" })).toBeVisible();
     await page.goto("/account/calendar");
     await expect(page.getByRole("heading", { level: 1, name: "Kalender" })).toBeVisible();
@@ -918,7 +921,7 @@ test.describe("switch on", () => {
     // And back to English, on the page the parent is on.
     await page.goto("/account");
     await page.getByRole("button", { name: "English" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Your account" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Your family" })).toBeVisible();
   });
 
   test("My Calendar opens the child's calendar", async ({ page }) => {
@@ -1050,6 +1053,7 @@ test.describe("Homework Helper (LE6)", () => {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     await page.locator('a[href^="/account/children/"]').first().click();
+    await page.getByText("Settings for").click();
     await page.getByRole("link", { name: "How the Homework Helper works" }).click();
     await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
     // The made-up email holds clock digits, which can be 712 by chance: only that is left out.
@@ -1081,6 +1085,7 @@ test.describe("Homework Helper (LE6)", () => {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     await page.getByRole("button", { name: "Afrikaans", exact: true }).click();
+    await page.getByTestId("child-card").getByRole("link").first().click();
     await page.locator('a[href*="/progress"]').filter({ visible: true }).first().click();
     await page.getByRole("link", { name: "Sien die maand" }).click();
     await expect(page.getByRole("heading", { name: "Een maand" })).toBeVisible();

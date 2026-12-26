@@ -4,18 +4,27 @@
  * the story of the teaching are on the details page (LE8.41, LE8.43).
  */
 import Link from "next/link";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
 import type { ReadyCard } from "@/exams/ready";
 import type { Readiness } from "@/exams/readiness";
 import { parentWords } from "@/i18n/parent";
-import { pageWords } from "../learning/page-words";
 import { periodWords } from "../week/period-words";
+import { shortDate } from "./calm-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
 import { DraftNote, EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
 import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverview";
-import { asksParent, card, NextLine, WhatYouCanDo, withLang, YouLine } from "./ProgressParts";
+import {
+  asksParent,
+  card,
+  NextLine,
+  PlainAnswer,
+  WhatYouCanDo,
+  withLang,
+  YouLine,
+} from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
 type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName" | "ready"> & {
@@ -33,7 +42,7 @@ function ComingUp({
   allSubjects?: string;
 }) {
   const o = overviewWords(p.language);
-  const date = (day: string) => pageWords(p.language).date(new Date(`${day}T12:00:00Z`));
+  const date = (day: string) => shortDate(new Date(`${day}T12:00:00Z`), p.language);
   // One topic says its own word: "0 of 1 topics ready" would sound worse than "Nearly there".
   const howReady = (t: Test) =>
     t.topics.length === 0
@@ -109,9 +118,16 @@ export function ProgressView({
     `grid ${i === boxes.length - 1 && boxes.length % 2 === 1 ? "md:col-span-2" : ""}`;
   return (
     <>
+      {p.showsDraft && <PrototypeBanner language={p.language} />}
+      {/* The plain answer first: how is my child, must I do anything, what comes next. It is about
+          everything, so no choice of subject or period below ever changes it. */}
+      <section className="flex flex-col gap-2" data-testid="plain-answer">
+        <PlainAnswer p={all} growth oneLine />
+        {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
+        {urgent ? <WhatYouCanDo p={p} level={2} /> : <YouLine p={p} idea />}
+        <NextLine p={p} />
+      </section>
       <ProgressTop p={all} filter={filter} family={family} page="progress" />
-      {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
-      {urgent && <WhatYouCanDo p={p} level={2} allSubjects={allSubjects} />}
       <div className="grid gap-3 md:grid-cols-2">
         <StatusNow
           p={p}
@@ -125,11 +141,7 @@ export function ProgressView({
           note={filter.period === "all" ? undefined : fw.now}
           soFar={filter.period === "all"}
           all={details}
-        >
-          {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
-          <NextLine p={p} />
-          {!urgent && <YouLine p={p} />}
-        </StatusNow>
+        />
         <SeenChart
           p={p}
           before={all}

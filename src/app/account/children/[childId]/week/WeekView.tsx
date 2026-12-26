@@ -8,7 +8,6 @@ import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { displayTitle } from "@/components/kids/title";
 import type { ParentWeek } from "@/dashboard/parent-week";
 import { LanguageLinks } from "../learning/LanguageLinks";
-import { pageWords } from "../learning/page-words";
 import { Fold } from "../progress/Fold";
 import {
   Answers,
@@ -20,7 +19,7 @@ import {
   WhatYouCanDo,
   withLang,
 } from "../progress/ProgressParts";
-import { calmWords } from "../progress/calm-words";
+import { calmWords, shortDate } from "../progress/calm-words";
 import { progressWords } from "../progress/progress-words";
 import { toldElsewhere } from "@/lib/told-elsewhere";
 import { periodWords } from "./period-words";
@@ -29,9 +28,8 @@ export function WeekView(d: ParentWeek) {
   const { p } = d;
   const c = calmWords(p.language);
   const w = progressWords(p.language);
-  const pw = pageWords(p.language);
   const base = `/account/children/${p.child.id}`;
-  const date = (day: string) => pw.date(new Date(`${day}T12:00:00Z`));
+  const date = (day: string) => shortDate(new Date(`${day}T12:00:00Z`), p.language);
   const month = d.kind === "month";
   const words = month
     ? periodWords(p.language).month

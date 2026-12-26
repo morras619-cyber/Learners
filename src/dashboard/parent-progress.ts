@@ -136,7 +136,8 @@ export type Next =
 /** What the parent can do: a real request first, then an optional idea, else nothing. */
 export type YouCan =
   /** `status`: where the teaching stands, in the journey's own words. */
-  | { kind: "asked"; title: string; status?: string }
+  /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
+  | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
   | { kind: "try_together"; title: string }
   | { kind: "chat" }
@@ -694,8 +695,18 @@ export function requests(boxes: Boxes, toCheck: number): YouCan[] {
   const asked = boxes.filter(({ box }) => (box.update ? box.update.request : box.view.parentAsked));
   return [
     ...asked
-      .filter((b, i) => asked.findIndex((x) => x.title === b.title) === i)
-      .map(({ title, box }) => ({ kind: "asked" as const, title, status: box.view.status })),
+      .filter(
+        (b, i) =>
+          asked.findIndex(
+            (x) => x.title === b.title && !!x.box.update?.request === !!b.box.update?.request,
+          ) === i,
+      )
+      .map(({ title, box }) => ({
+        kind: "asked" as const,
+        title,
+        status: box.view.status,
+        ...(box.update?.request && { teacher: true as const }),
+      })),
     ...(toCheck > 0 ? [{ kind: "check_answers" as const, count: toCheck }] : []),
   ];
 }

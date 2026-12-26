@@ -207,7 +207,7 @@ describe("How it is going", () => {
     const page = both({ p });
     expect(words(page)).not.toMatch(FORBIDDEN);
     if (group === "needs") expect(page).toContain("If you like, ask Neo to show you an example");
-    else expect(page).toContain("You do not need to do anything now.");
+    expect(page).toContain("You do not need to do anything now.");
   });
 
   it("help never counts as alone: the two are counted apart, with the numbers in words", async () => {
@@ -970,19 +970,37 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     expect(chart).not.toContain('data-testid="gain"');
   });
 
-  it("a real request comes before the pictures; an idea comes after them", async () => {
+  it("the plain answer comes before the pictures: a request, or 'nothing to do' before an idea", async () => {
     const f = await family();
     const p = await parentProgress(db, f.parentId, f.childId, opts());
-    const order = (page: string) =>
-      page.indexOf('data-testid="msg-you"') < page.indexOf('data-testid="msg-improved"');
-    expect(order(dash({ p: { ...p, youCan: { kind: "asked", title: "Fractions" } } }))).toBe(true);
-    // With nothing asked: after the first picture, before the second (a phone shows it sooner).
-    const quiet = dash({ p });
-    expect(quiet.indexOf('data-testid="status-now"')).toBeLessThan(
-      quiet.indexOf('data-testid="msg-next"'),
+    const answer = (page: string) => page.split('data-testid="progress-filter"')[0];
+    const before = (page: string, a: string, b: string) => {
+      expect(page).toContain(a);
+      expect(page).toContain(b);
+      expect(page.indexOf(a), `${a} before ${b}`).toBeLessThan(page.indexOf(b));
+    };
+    const asking = dash({
+      p: { ...p, youCan: { kind: "asked", title: "Fractions", teacher: true } },
+    });
+    before(asking, 'data-testid="msg-you"', 'data-testid="status-now"');
+    expect(asking).toContain("We need your help");
+    expect(asking).toContain("Please have a short chat with Neo&#x27;s teacher about: Fractions.");
+    // An idea is no request: first that nothing is needed, then the idea.
+    const idea = dash({ p: { ...p, youCan: { kind: "try_together", title: "Fractions" } } });
+    before(idea, 'data-testid="msg-you"', 'data-testid="status-now"');
+    before(idea, "You do not need to do anything now.", "If you like, ask Neo");
+    expect(idea).not.toContain("We need your help");
+    expect(answer(idea)).toContain('data-testid="msg-next"');
+    // OQ327: beside open teaching "nothing to do" is never said.
+    expect(dash({ p: { ...p, youCan: { kind: "chat" } } })).not.toContain("You do not need to do");
+    // Growth is told only where the Brain's own history has it.
+    expect(asking).not.toContain('data-testid="remembered"');
+    const gain = { subject: "MATH", title: "Halves", day: "2027-03-01", aloneOn: "2027-02-01" };
+    expect(dash({ p: { ...p, improved: [{ ...gain, level: "remembers_it" }] } })).toContain(
+      "1 skill shown alone and still remembered later.",
     );
-    expect(quiet.indexOf('data-testid="msg-next"')).toBeLessThan(
-      quiet.indexOf('data-testid="msg-improved"'),
+    expect(dash({ p: { ...p, improved: [{ ...gain, level: "can_do_alone" }] } })).not.toContain(
+      "still remembered later",
     );
     // Two requests: both are there.
     const two = dash({
@@ -993,6 +1011,8 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
       },
     });
     expect(two).toContain("Please help a little with: Fractions.");
+    // The reason for the request is never left out.
+    expect(two).toContain("Done what we can for now.");
     expect(two).toContain("See how you can help");
     expect(two).toContain("2 written answers from Neo");
     expect(two).toContain("Check the answers");
@@ -1037,7 +1057,7 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     expect(p.subjects).toEqual([]);
     expect(p.tests.map((t) => [t.id, t.marks, t.metBefore])).toEqual([[mine.id, 11, 0]]);
     const page = dash({ p });
-    expect(page).toContain(">11/20<");
+    expect(page).toContain("11/20");
     expect(page).not.toContain("There is nothing to show yet");
     expect(page).toContain("Too early to say anything about a topic here.");
     expect(page).toContain('data-testid="progress-filter"');
@@ -1129,7 +1149,9 @@ describe("The switch", () => {
     expect(await renderPage(ProgressPage(props(f.childId, "af")))).toContain("Hoe dit gaan");
     expect(await renderPage(WeekPage(props(f.childId)))).toContain(`week=${mondayOf(todayInSA())}`);
     const account = await renderToAccount();
-    expect(account).toContain(`href="/account/children/${f.childId}/progress"`);
+    // One tap target for each card: the child's page, and from there to "How it is going".
+    expect(account).toContain(`href="/account/children/${f.childId}"`);
+    expect(account).not.toContain(`href="/account/children/${f.childId}/progress"`);
     expect(account).toContain('data-testid="group-picture"');
     // LE8.05: one thing the parent can do, in the same words as on "How it is going".
     const you = (html: string) =>
@@ -1138,7 +1160,19 @@ describe("The switch", () => {
     expect(you(account)).toBe(you(await renderPage(ProgressPage(props(f.childId)))));
     expect(account.match(/data-testid="msg-you"/g)).toHaveLength(1);
     const child = await childPage(f.childId);
+    expect(child).toContain(`href="/account/children/${f.childId}/progress"`);
     expect(child).toContain(`href="/account/children/${f.childId}/week"`);
+    // The same plain answer on the family page, the child's page and "How it is going".
+    const answer = (html: string) =>
+      html.split('data-testid="answer"')[1]?.match(/<p[^>]*>(.*?)<\/p>/)?.[1];
+    expect(answer(account)).toBe("Neo can do 1 thing alone.");
+    expect(answer(child)).toBe(answer(account));
+    // Download and delete of a child's data are never behind a fold.
+    const folded = child.match(/<details[^]*?<\/details>/g)!.join("");
+    for (const x of ["/export", "/delete"]) {
+      expect(child).toContain(`/account/children/${f.childId}${x}"`);
+      expect(folded).not.toContain(`/account/children/${f.childId}${x}"`);
+    }
     expect(child).not.toContain("What do these labels mean?");
   });
 

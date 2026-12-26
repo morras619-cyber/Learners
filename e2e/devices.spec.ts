@@ -359,6 +359,7 @@ test("the parent's main pages fit every size (LE9.26)", async ({ browser }) => {
   const main = page.getByRole("main");
   const PAGES: [string, string, Locator][] = [
     ["account", "/account", button(page, "Set up this device for my children")],
+    ["the child's page", kid, link(page, /is getting on/)],
     ["how it is going", `${kid}/progress`, link(page, "Topics, answers and lessons")],
     ["topics and answers", `${kid}/progress/details`, visible(main.locator("summary"))],
     ["the week", `${kid}/week`, visible(main.getByRole("link"))],

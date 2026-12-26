@@ -4,7 +4,6 @@
  * nothing is stored.
  */
 import Link from "next/link";
-import { PrototypeBanner } from "@/components/PrototypeBanner";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import {
   PERIODS,
@@ -122,7 +121,6 @@ export function ProgressTop({
   const me = family.find((c) => c.id === p.child.id);
   return (
     <>
-      {p.showsDraft && <PrototypeBanner language={p.language} />}
       {/* One row on a phone: which child, what is shown, and the other language. Large text wraps. */}
       <div className="flex flex-wrap items-center gap-2">
         {others ? (

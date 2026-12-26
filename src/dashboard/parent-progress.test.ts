@@ -183,6 +183,32 @@ describe("what the parent can do", () => {
     ]);
   });
 
+  it("a request to talk to the teacher is never shortened to 'help with it' (review of d4dfd93)", () => {
+    const together = box({ view: { parentAsked: "Please help", status: "s" } });
+    const teacher = box({
+      view: { parentAsked: null, status: "s" },
+      update: { request: { title: "t", tried: "t", ask: "Could you chat with the teacher?" } },
+    });
+    const [a, b] = [requests([together], 0)[0], requests([teacher], 0)[0]];
+    expect(a).not.toHaveProperty("teacher");
+    expect(b).toMatchObject({ kind: "asked", teacher: true });
+    // Both kinds about one skill: neither hides the other.
+    expect(requests([together, teacher], 0)).toHaveLength(2);
+    for (const [language, talk, help] of [
+      ["en", /teacher/, /help/i],
+      ["af", /onderwyser/, /help/i],
+    ] as const)
+      for (const say of [
+        (y: typeof a) => shortYou(y, "Neo", calmWords(language))!,
+        (y: typeof a) => youText(y, "Neo", progressWords(language)),
+      ]) {
+        expect(say(b)).toMatch(talk);
+        expect(say(b)).not.toMatch(help);
+        expect(say(a)).toMatch(help);
+        expect(say(a)).not.toMatch(talk);
+      }
+  });
+
   it("never 'nothing to do' beside a journey that may not say it (OQ327)", () => {
     expect(youCan([box({ b51: true })], 0, [])).toEqual({ kind: "chat" });
     expect(youCan([box({ closedAtRequest: true })], 0, [])).toEqual({ kind: "chat" });
@@ -233,9 +259,12 @@ describe("the words", () => {
         ),
       ),
       ...situations.map((situation) => nextText({ kind: "none", situation }, "Neo", w, (d) => d)),
-      ...[{ kind: "asked", title: "X" }, { kind: "chat" }, { kind: "nothing" }].map((y) =>
-        youText(y as never, "Neo", w),
-      ),
+      ...[
+        { kind: "asked", title: "X" },
+        { kind: "asked", title: "X", teacher: true },
+        { kind: "chat" },
+        { kind: "nothing" },
+      ].map((y) => youText(y as never, "Neo", w)),
       // The short lines of the web pages keep the same rules (calm-words.ts).
       ...purposes.map((purpose) =>
         shortNext(
@@ -245,9 +274,15 @@ describe("the words", () => {
           String,
         ),
       ),
-      ...[{ kind: "try_together", title: "X" }, { kind: "chat" }].map((y) =>
-        shortYou(y as never, "Neo", calmWords(language)),
-      ),
+      ...[
+        { kind: "asked", title: "X", teacher: true },
+        { kind: "try_together", title: "X" },
+        { kind: "chat" },
+      ].map((y) => shortYou(y as never, "Neo", calmWords(language))),
+      calmWords(language).alone("Neo", 1),
+      calmWords(language).alone("Neo", 3),
+      calmWords(language).remembered(1),
+      calmWords(language).remembered(3),
       ...Object.values(w.verdict).map((f) => f("Neo")),
       ...Object.values(w.groupMeans).map((f) => f("Neo")),
       w.answersNote,

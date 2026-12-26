@@ -23,7 +23,8 @@ import {
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { Fold } from "./Fold";
-import { calmWords, shortNext, shortYou } from "./calm-words";
+import { calmWords, shortDate, shortNext, shortYou } from "./calm-words";
+import { overviewWords } from "./overview-words";
 import { nextText, progressWords, youText } from "./progress-words";
 
 export const SIGN: Record<Group, string> = {
@@ -40,7 +41,7 @@ export const TILE: Record<Group, string> = {
 };
 
 const shortDay = (day: string, language: ParentLanguage) =>
-  pageWords(language).date(new Date(`${day}T12:00:00Z`));
+  shortDate(new Date(`${day}T12:00:00Z`), language);
 
 /** The parent's language only where the page needs it; the child's part of a link stays. */
 export const withLang = (href: string, language: ParentLanguage) =>
@@ -52,21 +53,109 @@ export const card = "flex flex-col gap-2 rounded-xl border border-zinc-300 bg-wh
 export const linkButton =
   "flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 py-2 text-center text-lg font-semibold";
 
-/** One bar: a part for each group, with its sign and its number. The words stand beside it. */
+/**
+ * One equal square for each topic or skill, with the sign of its group: so nothing looks bigger
+ * than it is, and two topics never look like a whole subject. The words stand beside it.
+ */
 export function Bar({ items }: { items: Pick<ParentItem, "group">[] }) {
   return (
-    <div aria-hidden="true" className="flex h-7 w-full gap-0.5">
-      {GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length }))
-        .filter(({ n }) => n > 0)
-        .map(({ g, n }) => (
-          <span
-            key={g}
-            className={`flex min-w-10 basis-0 items-center justify-center gap-0.5 rounded text-sm font-bold ${TILE[g]}`}
-            style={{ flexGrow: n }}
-          >
-            {SIGN[g]} {n}
-          </span>
-        ))}
+    <div aria-hidden="true" className="flex flex-wrap gap-1">
+      {GROUPS.flatMap((g) => items.filter((x) => x.group === g)).map(({ group }, i) => (
+        <span
+          key={i}
+          data-square={group}
+          className={`flex h-6 w-6 items-center justify-center rounded text-sm font-bold ${TILE[group]}`}
+        >
+          {group === "learning" ? "…" : SIGN[group]}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A row that opens another page: the one look for every such link on the parent's pages. */
+export function RowLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="flex min-h-12 items-center justify-between gap-3 py-2 text-base font-semibold"
+    >
+      <span className="min-w-0">{children}</span> <span aria-hidden="true">›</span>
+    </Link>
+  );
+}
+
+/** Rows under each other in one box. */
+export const Rows = ({ children }: { children: ReactNode }) => (
+  <div className="flex flex-col divide-y divide-zinc-200">{children}</div>
+);
+
+/**
+ * "How is my child?" in one plain answer, before any picture: how many topics and skills stand
+ * where. Counts only. Without anything to count it says that instead.
+ */
+export function PlainAnswer({
+  p,
+  growth = false,
+  oneLine = false,
+}: {
+  p: ParentProgress;
+  growth?: boolean;
+  /** Where the groups follow below with their signs and names: only the numbers, in one line. */
+  oneLine?: boolean;
+}) {
+  const c = calmWords(p.language);
+  const w = progressWords(p.language);
+  const items = p.subjects.flatMap((s) => s.items);
+  const counts = GROUPS.map((g) => ({ g, k: items.filter((x) => x.group === g).length })).filter(
+    ({ k }) => k > 0,
+  );
+  const alone = items.filter((x) => x.group === "alone").length;
+  const early = counts.every(({ g }) => g === "unknown");
+  // Only the Brain's own history of steps shows growth; where there is none, nothing is said.
+  const kept = growth ? p.improved.filter((x) => x.level === "remembers_it").length : 0;
+  return (
+    <div data-testid="answer">
+      {(early || alone > 0) && (
+        <p className="text-lg font-semibold">
+          {items.length === 0
+            ? p.subjects.length + p.tests.length > 0
+              ? w.noItems
+              : w.nothingYet(p.child.nickname)
+            : early
+              ? `${w.group.unknown}. ${overviewWords(p.language).few}`
+              : c.alone(p.child.nickname, alone)}
+        </p>
+      )}
+      {!early && oneLine && counts.length > (alone > 0 ? 1 : 0) && (
+        <p className="text-base">
+          {counts
+            .filter(({ g }) => g !== "alone")
+            .map(({ g, k }) => `${w.group[g]}: ${k}`)
+            .join(" · ")}
+        </p>
+      )}
+      {/* The other groups, each with its sign: that is also the key to the squares. */}
+      {!early && !oneLine && (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-base">
+          {counts
+            .filter(({ g }) => g !== "alone")
+            .map(({ g, k }) => (
+              <li key={g} className="flex items-center gap-2">
+                <Sign group={g} />
+                <span>
+                  {w.group[g]}: <strong>{k}</strong>
+                </span>
+              </li>
+            ))}
+        </ul>
+      )}
+      {kept > 0 && (
+        <p className="text-base" data-testid="remembered">
+          <span aria-hidden="true">{SIGN.alone} </span>
+          {c.remembered(kept)}
+        </p>
+      )}
     </div>
   );
 }
@@ -97,7 +186,7 @@ export function GroupPicture({
   return (
     <div data-testid="group-picture">
       <Bar items={items} />
-      <ul className={keyElsewhere ? "sr-only" : "mt-2 flex flex-wrap gap-x-4 gap-y-1 text-base"}>
+      <ul className={keyElsewhere ? "sr-only" : "mt-1 flex flex-wrap gap-x-4 text-sm"}>
         {GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length }))
           .filter(({ n }) => n > 0)
           .map(({ g, n }) => (
@@ -112,13 +201,22 @@ export function GroupPicture({
 }
 
 /** Answers alone and answers with help, one bar each on the same scale. */
-export function AnswerBars({ t, language }: { t: Tally; language: ParentLanguage }) {
+export function AnswerBars({
+  t,
+  language,
+  short = false,
+}: {
+  t: Tally;
+  language: ParentLanguage;
+  /** On the overview: no line for help when there was none. The details page always says it. */
+  short?: boolean;
+}) {
   const w = progressWords(language);
   const most = Math.max(t.own.of, t.helped.of, 1);
   const rows = [
     { id: "own", name: w.alone, c: t.own },
     { id: "helped", name: w.helped, c: t.helped },
-  ];
+  ].filter(({ id, c }) => !short || id === "own" || c.of > 0);
   return (
     <div className="flex flex-col gap-2" data-testid="answer-bars">
       {rows.map(({ id, name, c }) => (
@@ -294,7 +392,7 @@ export function WhatNext({
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
           <H className="text-base font-bold">{w.youTitle}</H>
-          <p className="text-base">{youWords(p.youCan, p)}</p>
+          <YouSay p={p} idea />
         </div>
       )}
     </Message>
@@ -323,10 +421,25 @@ export function NextLine({ p }: { p: ParentProgress }) {
   );
 }
 
-/** What the parent can do in one line, where nothing is asked of them. */
-export const YouLine = ({ p }: { p: ParentProgress }) => (
+/**
+ * "Must I do anything?", where nothing is asked: that is said first, and an idea never looks like
+ * homework for the parent. Beside teaching that is still open "nothing to do" may not be said
+ * (OQ327), so there only the line about a chat stands.
+ */
+function YouSay({ p, idea = false }: { p: ParentProgress; idea?: boolean }) {
+  if (p.youCan.kind === "chat") return <p className="text-base">{youWords(p.youCan, p)}</p>;
+  return (
+    <>
+      <p className="text-base">{progressWords(p.language).you.nothing}</p>
+      {idea && p.youCan.kind === "try_together" && (
+        <p className="text-sm text-zinc-700">{youWords(p.youCan, p)}</p>
+      )}
+    </>
+  );
+}
+export const YouLine = ({ p, idea }: { p: ParentProgress; idea?: boolean }) => (
   <div data-testid="msg-you">
-    <p className="text-base">{youWords(p.youCan, p)}</p>
+    <YouSay p={p} idea={idea} />
   </div>
 );
 
@@ -347,6 +460,12 @@ export function GroupKey({ language }: { language: ParentLanguage }) {
 /** Only these two ask something of the parent; everything else is optional (parent-progress.ts). */
 export const asksParent = (p: Pick<ParentProgress, "youCan">) =>
   p.youCan.kind === "asked" || p.youCan.kind === "check_answers";
+
+/** The children whose parent is asked something first; for the rest the order stays as it was. */
+export const requestsFirst = <T,>(children: readonly T[], asks: (x: T) => boolean): T[] => [
+  ...children.filter(asks),
+  ...children.filter((x) => !asks(x)),
+];
 
 export function WhatYouCanDo({
   p,
@@ -370,7 +489,13 @@ export function WhatYouCanDo({
         : null;
   const all = [p.youCan, ...p.alsoAsked];
   return (
-    <Message id="you" idPrefix={idPrefix} title={w.youTitle} urgent={asksParent(p)} level={level}>
+    <Message
+      id="you"
+      idPrefix={idPrefix}
+      title={asksParent(p) ? calmWords(p.language).needHelp : w.youTitle}
+      urgent={asksParent(p)}
+      level={level}
+    >
       {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
       {all.map((you, i) => {
         // Skills one after the other lead to the same page: one link after the last of them.
@@ -379,6 +504,8 @@ export function WhatYouCanDo({
         return (
           <div key={i} data-request={you.kind} className={i > 0 ? "mt-2" : undefined}>
             <p className="text-base">{youWords(you, p)}</p>
+            {/* Why we ask is never left out: where the teaching stands, in the journey's words. */}
+            {you.kind === "asked" && you.status && <p className="text-sm">{you.status}</p>}
             {link && !more && (
               <Link
                 href={link.href}
@@ -430,7 +557,7 @@ export function Teaching({
             data-testid="taught-lesson"
             data-verdict={mixed ? "mixed" : r.verdict}
           >
-            <Fold boxed title={w.taught(title, pw.date(r.taughtAt))}>
+            <Fold boxed title={w.taught(title, shortDate(r.taughtAt, p.language))}>
               <p>
                 {w.before} {w.right(r.before.right, r.before.answers)}.
               </p>
@@ -459,10 +586,9 @@ export function Answers({ answers, language }: { answers: Answer[]; language: Pa
       </h2>
       <AnswerBars t={tally(answers)} language={language} />
       <BarKey language={language} />
-      <details className="text-sm text-zinc-700">
-        <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how}</summary>
-        <p>{w.answersNote}</p>
-      </details>
+      <Fold title={w.how}>
+        <p className="text-sm">{w.answersNote}</p>
+      </Fold>
     </section>
   );
 }

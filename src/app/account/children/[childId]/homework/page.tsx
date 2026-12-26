@@ -56,13 +56,13 @@ async function HomeworkForParents({ params }: Props) {
       {/* The methods and words are drafts until a teacher has reviewed them. */}
       <PrototypeBanner language={language} />
       <p className="text-base">{w.intro(child.nickname)}</p>
-      {/* The two promises that matter most stay in sight; the rest opens with a tap. */}
+      {/* The three promises that matter most stay in sight; the rest opens with a tap. */}
       <section className="flex flex-col gap-2" aria-labelledby="not">
         <h2 id="not" className="text-xl font-bold">
           {w.notTitle}
         </h2>
-        {list(w.not.slice(0, 2))}
-        <Fold title={calmWords(language).more}>{list(w.not.slice(2))}</Fold>
+        {list(w.not.slice(0, 3))}
+        <Fold title={calmWords(language).more}>{list(w.not.slice(3))}</Fold>
       </section>
       <div className="flex flex-col gap-2">
         <Fold boxed title={w.howTitle}>

@@ -13,9 +13,10 @@ import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { EngineTestView } from "./EngineTestView";
-import { calmWords } from "../progress/calm-words";
+import { needsTeaching, skillState } from "@/practice/brain-states";
+import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
-
+import { progressWords } from "../progress/progress-words";
 import { LanguageLinks } from "./LanguageLinks";
 import { asksGrownUp, JourneyBox, type JourneyBoxProps, RequestFirst } from "./JourneyBox";
 import { pageWords, type PageWords } from "./page-words";
@@ -27,6 +28,14 @@ const LEVEL_STYLE: Record<Level, string> = {
   can_do_alone: "bg-green-100 text-green-950",
   remembers_it: "bg-green-200 text-green-950",
 };
+
+/** With the switch on a day is written the same way as on the parent's other pages ("4 Dec"). */
+const wordsFor = (language: ParentLanguage, short: boolean): PageWords =>
+  short
+    ? { ...pageWords(language), date: (d: Date) => shortDate(d, language) }
+    : pageWords(language);
+const skillName = (s: FractionsSkillBrain, language: ParentLanguage) =>
+  language === "af" ? skillNameAf(s.code, s.childNameAf) : s.name;
 
 const shortDay = (day: string, w: PageWords) => w.date(new Date(`${day}T12:00:00Z`));
 
@@ -85,14 +94,14 @@ function Skill({
   language: ParentLanguage;
   oneNextStep: boolean;
 }) {
-  const w = pageWords(language);
+  const w = wordsFor(language, oneNextStep);
   const said = oneNextStep && journeys.length > 0;
   const a = s.activity;
   const i = s.evidence.independent;
   const sup = s.evidence.supported;
   const u = s.understanding;
   const pattern = w.pattern[u.pattern];
-  const name = language === "af" ? skillNameAf(s.code, s.childNameAf) : s.name;
+  const name = skillName(s, language);
   const story = (
     <>
       {journeys.map((j, i) => (
@@ -174,14 +183,11 @@ function Skill({
       <EngineTestView s={s} />
     </>
   );
-  // Founder, 25 December 2026: one line for each skill; its story opens with a tap. Where
-  // a grown-up is asked to help, that request stands in sight above it. Without the switch the page stays as released.
+  // Founder, 25 December 2026: one line for each skill; its story opens with a tap.
+  // A request for help stands above all of them (LearningView). Without the switch the page stays as released.
   if (oneNextStep)
     return (
       <li data-testid="brain-skill" className="flex flex-col gap-2">
-        {journeys.filter(asksGrownUp).map((j, i) => (
-          <RequestFirst key={i} j={j} language={language} />
-        ))}
         <details className="rounded-lg border border-zinc-300 px-3 text-base">
           <summary className="flex min-h-14 cursor-pointer items-center gap-3 py-2">
             <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
@@ -191,6 +197,10 @@ function Skill({
               >
                 {w.level[u.level]}
               </span>
+              {/* The same words as on "How it is going" for the same skill. */}
+              {needsTeaching(s, skillState(s)) && (
+                <span className="text-sm font-semibold">{progressWords(language).group.needs}</span>
+              )}
             </span>
             <span aria-hidden="true">▾</span>
           </summary>
@@ -233,7 +243,7 @@ export function LearningView({
   oneNextStep,
   pretendDay,
 }: LearningViewProps) {
-  const w = pageWords(language);
+  const w = wordsFor(language, oneNextStep);
   const c = calmWords(language);
   // "Pretend a day has passed" moves the learning dates back, but the engine's dated
   // conclusions cannot move (append-only): say so rather than show dates as exact (B2). Shown
@@ -245,6 +255,13 @@ export function LearningView({
     >
       {w.previewDates}
     </p>
+  );
+  const howItems = (
+    <ul className="flex list-disc flex-col gap-1 pl-6">
+      {w.how.items(child.nickname).map((item, i) => (
+        <li key={i}>{item}</li>
+      ))}
+    </ul>
   );
   return (
     <>
@@ -269,6 +286,18 @@ export function LearningView({
           {w.intro(child.nickname, others.length === 0)}
         </p>
       )}
+      {/* Every request for a grown-up first, each with the name of its skill (LE8.21). */}
+      {oneNextStep &&
+        [
+          ...topics.flatMap((t) =>
+            t.skills.flatMap((s) =>
+              journeysOf(s).map((j) => ({ j, name: skillName(s, language) })),
+            ),
+          ),
+          ...others.flatMap((k) => k.journeys.map((j) => ({ j, name: k.name }))),
+        ]
+          .filter(({ j }) => asksGrownUp(j))
+          .map(({ j, name }, i) => <RequestFirst key={i} j={j} name={name} language={language} />)}
       {topics.length === 0
         ? others.length === 0 && <p className="text-base">{w.onlyFractions}</p>
         : topics.map((t) => (
@@ -302,7 +331,6 @@ export function LearningView({
               {k.journeys.map((j, i) =>
                 oneNextStep ? (
                   <div key={i} className="flex flex-col gap-2">
-                    {asksGrownUp(j) && <RequestFirst j={j} language={language} />}
                     <Fold boxed title={w.journey.label[j.view.label]}>
                       <JourneyBox {...j} language={language} />
                     </Fold>
@@ -325,15 +353,17 @@ export function LearningView({
           </button>
         </form>
       )}
-      <details className="rounded-lg border border-zinc-300 p-3 text-base">
-        <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how.title}</summary>
-        {oneNextStep && <p className="pb-2">{w.intro(child.nickname, others.length === 0)}</p>}
-        <ul className="flex list-disc flex-col gap-1 pl-6">
-          {w.how.items(child.nickname).map((item, i) => (
-            <li key={i}>{item}</li>
-          ))}
-        </ul>
-      </details>
+      {oneNextStep ? (
+        <Fold boxed title={w.how.title}>
+          <p>{w.intro(child.nickname, others.length === 0)}</p>
+          {howItems}
+        </Fold>
+      ) : (
+        <details className="rounded-lg border border-zinc-300 p-3 text-base">
+          <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how.title}</summary>
+          {howItems}
+        </details>
+      )}
       <Link
         href={`/account/children/${child.id}/checkup`}
         className="min-h-12 text-blue-700 underline"

@@ -5,13 +5,12 @@
  * What we have seen: skills on the steps of the Brain's own history; for a child the Brain does
  * not follow step by step, the answers alone and with help. How a lesson went is told in words on
  * the details page only (which answers may be compared waits for a teacher, open question 371).
- * Practice tests have their own card: never joined, compared or called a
+ * The latest practice test has its own card: never joined, compared or called a
  * trend (LE8 section 6; which results may be compared waits for a teacher, open question 370).
  *
  * Where things stand now: each practised topic counted once, a bar for each subject.
  */
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { displayTitle } from "@/components/kids/title";
 import {
   GROUPS,
@@ -20,11 +19,9 @@ import {
   type ParentItem,
   type ParentProgress,
   tally,
-  type TestResult,
 } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { pageWords } from "../learning/page-words";
-import { calmWords } from "./calm-words";
+import { calmWords, shortDate } from "./calm-words";
 import { overviewWords } from "./overview-words";
 import { Fold } from "./Fold";
 import { AnswerBars, Bar, BarKey, card, Sign, withLang } from "./ProgressParts";
@@ -51,7 +48,7 @@ function Steps({
   language: ParentLanguage;
 }) {
   const w = progressWords(language);
-  const date = (day: string) => pageWords(language).date(new Date(`${day}T12:00:00Z`));
+  const date = (day: string) => shortDate(new Date(`${day}T12:00:00Z`), language);
   const later = x.level === "remembers_it";
   const stops = [
     { id: "now", seen: true, day: x.aloneOn ? date(x.aloneOn) : "" },
@@ -86,71 +83,54 @@ function Steps({
   );
 }
 
-/** How many tests fit side by side on a small phone. */
-const TESTS = 5;
-
-/** The tests with a final mark, and those in the picture: the subject tested last. */
-function testsShown(p: ParentProgress) {
-  const final = p.tests.filter((t) => t.waiting === 0);
-  return {
-    final,
-    shown: final.filter((t) => t.subject === final.at(-1)?.subject).slice(-TESTS),
-  };
-}
+/** The latest test with a final mark; the others are on the page of all practice tests. */
+const latestTest = (p: ParentProgress) => p.tests.filter((t) => t.waiting === 0).at(-1);
 
 /**
- * Each finished practice test as a column that is full at full marks, for the subject tested
- * last. No line, no arrow, no average, and its own card: it is no sign of getting better or worse
- * (open question 370). A test with answers still to check has no final mark: only mentioned.
+ * The latest finished practice test in one line, with a bar that is full at full marks. Never two
+ * results beside each other: that would invite a comparison that may not be made (open question
+ * 370). A test with answers still to check has no final mark: only mentioned.
  */
 export function TestResults({ p }: { p: ParentProgress }) {
   const o = overviewWords(p.language);
   if (p.tests.length === 0) return null;
-  const { final, shown } = testsShown(p);
-  const waiting = p.tests.length - final.length;
-  const c = calmWords(p.language);
+  const t = latestTest(p);
+  const waiting = p.tests.filter((x) => x.waiting > 0).length;
   const base = `/account/children/${p.child.id}/tests`;
-  const column = (t: TestResult) => {
-    const day = pageWords(p.language).date(t.at);
-    return (
-      <li key={t.id} className="w-14">
-        <Link
-          href={`${base}/${t.id}`}
-          aria-label={o.testSays(t.subjectName, day, t.marks, t.of)}
-          data-testid="test-result"
-          className="flex flex-col items-center gap-1 text-center text-sm whitespace-nowrap"
-        >
-          <strong>
-            {t.marks}/{t.of}
-          </strong>
-          <span className="flex h-20 w-8 items-end overflow-hidden rounded border-2 border-blue-700">
-            <span className="w-full bg-blue-700" style={{ height: `${(t.marks / t.of) * 100}%` }} />
-          </span>
-          <span className="text-zinc-700">{day}</span>
-        </Link>
-      </li>
-    );
-  };
+  const day = t && shortDate(t.at, p.language);
   return (
     <section aria-labelledby="tests" data-testid="tests-chart" className={card}>
       <h2 id="tests" className="text-xl font-bold">
-        {o.tests}
+        {t ? calmWords(p.language).latestTest : o.tests}
       </h2>
-      {shown.length > 0 && (
-        <div data-tests={shown[0].subject}>
-          <h3 className="pb-1 text-base font-semibold">{shown[0].subjectName}</h3>
-          <ul className="flex gap-1">{shown.map(column)}</ul>
-        </div>
+      {t && (
+        <Link
+          href={`${base}/${t.id}`}
+          aria-label={o.testSays(t.subjectName, day!, t.marks, t.of)}
+          data-testid="test-result"
+          className="flex min-h-12 flex-col justify-center gap-1 text-base"
+        >
+          <span className="flex flex-wrap justify-between gap-x-3">
+            <span>
+              {t.subjectName} · {day}
+            </span>
+            <strong>
+              {t.marks}/{t.of}
+            </strong>
+          </span>
+          <span className="flex h-4 overflow-hidden rounded border-2 border-blue-700">
+            <span className="bg-blue-700" style={{ width: `${(t.marks / t.of) * 100}%` }} />
+          </span>
+        </Link>
       )}
-      {shown.length > 1 && <p className="text-sm text-zinc-700">{c.notCompared}</p>}
       {/* Only the parent can check these, so it is never folded away. */}
       {waiting > 0 && (
-        <Link href={base} className="flex min-h-8 items-center text-base text-blue-700 underline">
+        <Link href={base} className="flex min-h-12 items-center text-base text-blue-700 underline">
           {o.waiting(waiting)}
         </Link>
       )}
-      {final.length > shown.length && (
-        <Link href={base} className="flex min-h-8 items-center text-base text-blue-700 underline">
+      {p.tests.length > 1 && (
+        <Link href={base} className="flex min-h-12 items-center text-base text-blue-700 underline">
           {o.allTests}
         </Link>
       )}
@@ -179,6 +159,7 @@ export function SeenChart({
   all: string;
 }) {
   const o = overviewWords(p.language);
+  const c = calmWords(p.language);
   const shown = p.improved.slice(0, GAINS);
   const more = p.improved.length - shown.length;
   const items = p.subjects.flatMap((s) => s.items);
@@ -195,7 +176,7 @@ export function SeenChart({
     ...(x.slippedSince ? [{ title: x.title, day: x.slippedSince, say: o.slipped }] : []),
     ...(x.notYetLater ? [{ title: x.title, day: x.notYetLater, say: o.againSays }] : []),
   ]);
-  const date = (day: string) => pageWords(p.language).date(new Date(`${day}T12:00:00Z`));
+  const date = (day: string) => shortDate(new Date(`${day}T12:00:00Z`), p.language);
   return (
     <section aria-labelledby="msg-improved" data-testid="msg-improved" className={card}>
       <h2 id="msg-improved" className="text-xl font-bold">
@@ -228,7 +209,7 @@ export function SeenChart({
       {more > 0 && (
         <Link
           href={`${withLang(all, p.language)}#msg-improved`}
-          className="flex min-h-8 items-center text-base text-blue-700 underline"
+          className="flex min-h-12 items-center text-base text-blue-700 underline"
         >
           {o.moreAlone(more)}
         </Link>
@@ -245,7 +226,12 @@ export function SeenChart({
       )}
       {!steps && answers.length > 0 && (
         <>
-          <AnswerBars t={tally(answers)} language={p.language} />
+          {/* Every answer, not the reason for a status: that looks at recent work, part by part. */}
+          <div>
+            <h3 className="text-base font-bold">{period ? c.periodAnswers : c.allAnswers}</h3>
+            <p className="text-sm text-zinc-700">{c.notMark}</p>
+          </div>
+          <AnswerBars t={tally(answers)} language={p.language} short />
           <BarKey language={p.language} />
         </>
       )}
@@ -273,7 +259,6 @@ export function StatusNow({
   note,
   soFar = false,
   all,
-  children,
 }: {
   p: ParentProgress;
   /** Said when nothing was practised. */
@@ -284,8 +269,6 @@ export function StatusNow({
   soFar?: boolean;
   /** The details page, where every topic is listed. */
   all: string;
-  /** What comes next and what the parent can do: one line each, under the picture. */
-  children?: ReactNode;
 }) {
   const w = progressWords(p.language);
   const o = overviewWords(p.language);
@@ -312,6 +295,10 @@ export function StatusNow({
                   )}
                 </span>
                 <Bar items={s.items} />
+                {/* Else "1 of 19 topics" beside six skills would look like a mistake. */}
+                {s.items.some((x) => x.steps) && (
+                  <span className="text-sm text-zinc-700">{o.bySkill}</span>
+                )}
                 {subjects.length > 1 && (
                   <span className="sr-only">
                     {split(s.items)
@@ -322,44 +309,34 @@ export function StatusNow({
               </li>
             ))}
           </ul>
-          <ul className="flex flex-col gap-1.5 border-t border-zinc-200 pt-2">
+          <ul className="flex flex-col divide-y divide-zinc-200 border-t border-zinc-200">
             {split(items).map(({ g, xs }) => (
-              <li key={g} data-group={g} className="flex gap-2 text-base">
-                <Sign group={g as Group} />
-                <span className="min-w-0">
-                  {w.group[g]}: <strong>{xs.length}</strong>
-                  {g !== "unknown" && (
+              <li key={g} data-group={g}>
+                <Link
+                  href={withLang(all, p.language)}
+                  className="flex min-h-12 items-center gap-2 py-2 text-base"
+                >
+                  <Sign group={g as Group} />
+                  <span className="min-w-0 flex-1">
+                    {w.group[g]}: <strong>{xs.length}</strong>
                     <span className="block text-sm text-zinc-700">
-                      {xs
-                        .slice(0, NAMED)
-                        .map((x) => displayTitle(x.title))
-                        .join(" · ")}
-                      {xs.length > NAMED && (
-                        <>
-                          {" "}
-                          <Link
-                            href={withLang(all, p.language)}
-                            aria-label={o.moreOf(xs.length - NAMED, w.group[g])}
-                            className="inline-flex min-h-6 items-center text-blue-700 underline"
-                          >
-                            {o.more(xs.length - NAMED)}
-                          </Link>
-                        </>
-                      )}
+                      {g === "unknown"
+                        ? o.few
+                        : xs
+                            .slice(0, NAMED)
+                            .map((x) => displayTitle(x.title))
+                            .join(" · ")}
+                      {g !== "unknown" && xs.length > NAMED && ` ${o.more(xs.length - NAMED)}`}
                     </span>
-                  )}
-                </span>
+                  </span>
+                  <span aria-hidden="true">›</span>
+                </Link>
               </li>
             ))}
           </ul>
           {/* A chosen period changes what is counted, so that is never folded away. */}
           {note && <p className="mt-auto text-sm text-zinc-700">{note}</p>}
-          {/* Else "1 of 19 topics" beside six skills would look like a mistake. */}
-          {items.some((x) => x.steps) && <p className="text-sm text-zinc-700">{o.bySkill}</p>}
         </>
-      )}
-      {children && (
-        <div className="flex flex-col gap-1 border-t border-zinc-200 pt-2">{children}</div>
       )}
     </section>
   );
@@ -367,27 +344,25 @@ export function StatusNow({
 
 /**
  * Everything that explains the numbers of the page, behind one quiet link at the bottom: what is
- * counted, why something is not known yet, and why there is no line over time (LE8.09, LE8.41).
+ * counted and why there is no line over time (LE8.09, LE8.41).
  */
 export function AboutNumbers({ p, before = p }: { p: ParentProgress; before?: ParentProgress }) {
   const o = overviewWords(p.language);
   if (p.subjects.length === 0 && p.tests.length === 0) return null;
   const items = p.subjects.flatMap((s) => s.items);
-  const { shown } = testsShown(p);
-  const met = shown.reduce((n, t) => n + t.metBefore, 0);
+  const latest = latestTest(p);
+  const met = latest?.metBefore ?? 0;
   const others = [...new Set(p.tests.map((t) => t.subjectName))].filter(
-    (name) => name !== shown[0]?.subjectName,
+    (name) => name !== latest?.subjectName,
   );
   const lines = [
     p.subjects.length > 0 && progressWords(p.language).practisedOnly,
-    items.some((x) => x.group === "unknown") &&
-      `${progressWords(p.language).group.unknown}: ${o.few}`,
     // A child taught step by step in another skill never reads that only fractions are (LE9.19).
     items.some((x) => x.steps)
       ? o.stepsFor
       : before.journeys.length === 0 && p.subjects.some((s) => s.answers.length > 0) && o.noSteps,
-    met > 0 && o.met(met),
-    shown.length > 0 && others.length > 0 && o.alsoTested(others.join(", ")),
+    met > 0 && calmWords(p.language).met(met),
+    latest && others.length > 0 && o.alsoTested(others.join(", ")),
   ].filter((x) => typeof x === "string");
   return (
     <Fold testId="over-time" title={calmWords(p.language).about}>

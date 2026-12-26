@@ -127,6 +127,7 @@ const WORDS = [
     youTitle: "What you can do",
     you: {
         asked: (_n, x) => `Please help a little with this: ${x}. We explain what to do. There is no rush.`,
+        askedTeacher: (n, x) => `Please have a short chat with ${n}'s teacher about this: ${x}. There is no rush.`,
         askedLink: "See how you can help",
         check: (n, count) => `${s(count, "written answer", "written answers")} from ${n} can only be checked by you.`,
         checkLink: "Check the answers",
@@ -152,7 +153,7 @@ const WORDS = [
 },
     overview: {
     chart: "What we have seen",
-    steps: { before: "Practising", now: "Shown alone", later: "Still knows it" },
+    steps: { before: "Practising", now: "Shown alone", later: "Remembers it" },
     noChange: "Nothing to show here yet",
     noneAlone: "No skill shown alone yet",
     noneAloneNote: "A skill comes here once it is shown without help, on more than one day.",
@@ -467,6 +468,7 @@ const WORDS = [
     youTitle: "Wat u kan doen",
     you: {
         asked: (_n, x) => `Help asseblief 'n bietjie hiermee: ${x}. Ons verduidelik wat om te doen. Daar is geen haas nie.`,
+        askedTeacher: (n, x) => `Gesels asseblief kortliks met ${n} se onderwyser hieroor: ${x}. Daar is geen haas nie.`,
         askedLink: "Sien hoe u kan help",
         check: (n, count) => `Net u kan ${s(count, "geskrewe antwoord", "geskrewe antwoorde")} van ${n} nagaan.`,
         checkLink: "Gaan die antwoorde na",
@@ -492,7 +494,7 @@ const WORDS = [
 },
     overview: {
     chart: "Wat ons gesien het",
-    steps: { before: "Besig om te oefen", now: "Self gewys", later: "Weet dit nog" },
+    steps: { before: "Besig om te oefen", now: "Self gewys", later: "Onthou dit" },
     noChange: "Nog niks om hier te wys nie",
     noneAlone: "Nog geen vaardigheid self gewys nie",
     noneAloneNote: "'n Vaardigheid kom hier sodra dit sonder hulp gewys is, op meer as een dag.",

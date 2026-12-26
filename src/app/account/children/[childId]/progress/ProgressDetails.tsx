@@ -3,6 +3,7 @@
  * the answers alone and with help, and what was taught. The parent opens it when they want it.
  */
 import Link from "next/link";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { GROUPS, type ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
 import { filterWords } from "./filter-words";
@@ -40,6 +41,7 @@ export function ProgressDetails({
   const base = `/account/children/${p.child.id}`;
   return (
     <>
+      {p.showsDraft && <PrototypeBanner language={p.language} />}
       <ProgressTop p={all} filter={filter} family={family} page="progress/details" />
       <section className="flex flex-col gap-3" aria-labelledby="subjects">
         <h2 id="subjects" className="text-xl font-bold">
