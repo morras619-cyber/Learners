@@ -15,14 +15,14 @@
     "file": "docs/sources/2023-24_ATP_Mathematics_Grade_1.pdf",
     "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
   },
-  "note": "DRAFT, for founder and teacher review (batch 4, data-driven journey, 26 December 2026). One skill gap from Grade 1 Term 3 'Context-free calculations to 15' (2023/24 ATP Grade 1, Term 3, p.8: 'Addition and subtraction up to 15 (+, -, =, □)'), with adding and taking away up to 10 (same page, p.8) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A bundles ten loose sticks; lesson B counts on from the bigger number, or back, on a number line. The page names 'use concrete counters', 'building up and breaking down' and 'number lines' as techniques. The plain sums make 10, start at 10 or cross 10; the box sums (+ only) and the take-away stories use every size to 15. Box sums with − and adding stories are left out of the target on purpose: with them in the mix, made-up children with one wrong habit (add the two numbers in a box sum, add in every story) could still be counted as able. Every number a child sees is 15 or less (10 or less for the earlier skill). After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "note": "DRAFT, for founder and teacher review (batch 4, data-driven journey, 26 December 2026). One skill gap from Grade 1 Term 3 'Context-free calculations to 15' (2023/24 ATP Grade 1, Term 3, p.8: 'Addition and subtraction up to 15 (+, -, =, □)'), with adding and taking away up to 10 (same page, p.8) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A bundles ten loose sticks; lesson B counts on from the bigger number, or back, on a number line. The page names 'use concrete counters', 'building up and breaking down' and 'number lines' as techniques. The plain sums make 10, start at 10 or cross 10; the take-away stories use every size to 15. Two of the four target kinds are plain adding, so that a child who cannot do it (9 + 4) is not counted as able. Box sums (8 + □ = 13) and adding stories are left out of the target on purpose, though the ATP line prints □: with them in the mix, made-up children with one wrong habit could still be counted as able. The earlier skill asks box sums to 10. The order of the question kinds in this file matters for these results. Every number a child sees is 15 or less (10 or less for the earlier skill). After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
   "skills": [
     {
       "code": "ADD1-TO15",
       "kind": "target",
       "gradeLabel": "Grade 1",
       "name": "Adding and taking away to 15",
-      "description": "Adds and takes away with numbers to 15, also past 10 (9 + 4, 12 − 5), finds the missing number in a + sentence to 15 (8 + □ = 13), and solves short take-away stories with these numbers. Box sums with − and adding stories are not checked here.",
+      "description": "Adds and takes away with numbers to 15, also past 10 (9 + 4, 12 − 5), and solves short take-away stories with these numbers. Box sums (8 + □ = 13) and adding stories are not checked here.",
       "childName": "Add and take away to 15",
       "childNameAf": "Tel op en trek af tot 15",
       "objectiveCodes": ["G1-T3-09-05", "G1-T3-08-01"],
@@ -82,22 +82,6 @@
       "only": "crosses-ten"
     },
     {
-      "id": "j-g1b-sub15",
-      "skill": "ADD1-TO15",
-      "category": "procedural",
-      "objectiveCode": "G1-T3-09-05",
-      "template": "add-subtract-within",
-      "params": {
-        "max": 15,
-        "ops": ["−"]
-      },
-      "hint": {
-        "en": "Start with the first number. Count back.",
-        "af": "Begin by die eerste getal. Tel terug."
-      },
-      "only": "crosses-ten"
-    },
-    {
       "id": "j-g1b-story15",
       "skill": "ADD1-TO15",
       "category": "application",
@@ -113,20 +97,36 @@
       }
     },
     {
-      "id": "j-g1b-box15",
+      "id": "j-g1b-add14",
       "skill": "ADD1-TO15",
-      "category": "conceptual",
+      "category": "procedural",
       "objectiveCode": "G1-T3-09-05",
-      "use": "recheck",
-      "template": "missing-number",
+      "template": "add-subtract-within",
       "params": {
-        "ops": ["+"],
-        "max": 15
+        "max": 14,
+        "ops": ["+"]
       },
       "hint": {
-        "en": "How many more make the total?",
-        "af": "Hoeveel meer maak die totaal?"
-      }
+        "en": "Can you make ten first?",
+        "af": "Kan jy eers tien maak?"
+      },
+      "only": "crosses-ten"
+    },
+    {
+      "id": "j-g1b-sub15",
+      "skill": "ADD1-TO15",
+      "category": "procedural",
+      "objectiveCode": "G1-T3-09-05",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 15,
+        "ops": ["−"]
+      },
+      "hint": {
+        "en": "Start with the first number. Count back.",
+        "af": "Begin by die eerste getal. Tel terug."
+      },
+      "only": "crosses-ten"
     },
     {
       "id": "j-g1b-facts10",
@@ -231,8 +231,8 @@
           }
         },
         {
-          "en": "Add 4 more sticks. Now there are 13 sticks.",
-          "af": "Sit nog 4 los stokkies by. Nou is daar 13 stokkies.",
+          "en": "Add 4 more loose sticks.",
+          "af": "Sit nog 4 los stokkies by.",
           "picture": {
             "kind": "bundles",
             "tens": 0,
@@ -586,8 +586,9 @@
     "The ATP reaches 15 only from weeks 5 and 6 of Term 3 (p.8). Should this journey be offered only from then?",
     "Lesson A has 11 short screens (one sum to add, one to take away). Better as two lessons?",
     "Story questions are full sentences: a Grade 1 child will usually need them read aloud. Acceptable, or should they wait for audio?",
-    "The target checks box sums with + and take-away stories only. Box sums with − (13 − □ = 9) and adding stories were taken out, because a child with one wrong habit could pass with them in. So a child who takes away in every story is not caught. Is this narrower claim useful?",
-    "About a quarter of the plain sums, half of the stories and two thirds of the box sums stay within 10: the app has no setting that keeps stories and box sums past 10. Acceptable?",
+    "The target checks plain sums (+ and −) and take-away stories only. Box sums to 15 (8 + □ = 13), which the ATP line includes, and adding stories were taken out, because with them in, a child with one wrong habit could pass. So a child who takes away in every story, or who cannot do box sums to 15, is not caught. Is this narrower claim useful?",
+    "Made-up children who failed all plain + sums, all plain − sums or all stories were never counted as able (0 of 400 each). One who failed only one of the two plain + kinds and got the other right still was (100 of 100), but the two ask nearly the same sums. Is that a real risk?",
+    "About a quarter of the plain sums and half of the stories stay within 10: the app has no setting that keeps stories past 10. Acceptable?",
     "There is no transfer question: two shop prices to R14 is the same adding in rand, and mostly within 10. What would be a fair new use for Grade 1?",
     "No 2011 KABV for Grades 1-3 is in docs/sources, so first-language and KABV wording ('tel op en trek af', 'neem weg', 'bind saam') still has to be confirmed."
   ]

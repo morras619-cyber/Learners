@@ -390,10 +390,6 @@ describe("batch 4 (26 December 2026): review lessons applied up front", () => {
     for (const k of ["independent-confirmed", "explanation-worked", "remembered"])
       expect(kinds).not.toContain(k);
   }, 120_000);
-  const boxOf = (q: ReturnType<typeof ask>) => {
-    const m = /(\d+|□) \+ (\d+|□) = (\d+)$/.exec(joined(q.prompt));
-    return m && m[0].includes("□") && Number(m[1] === "□" ? m[2] : m[1]) + Number(m[3]);
-  };
   /** The numbers and sign of a plain sum or, for a story, of its worked step. */
   const sumOf = (q: ReturnType<typeof ask>) => {
     if (q.prompt.includes("□") && !/ = □$/.test(q.prompt)) return null;
@@ -402,12 +398,22 @@ describe("batch 4 (26 December 2026): review lessons applied up front", () => {
   };
   // One wrong habit, right everywhere else (review of batch 4): it must never look like one slip.
   it.each<[string, string, string, (q: ReturnType<typeof ask>) => string]>([
-    [
-      "Grade 1: adds the two numbers in a box sum (□ + 3 = 8 -> 11)",
+    ...(
+      [
+        ["always wrong in plain + (9 + 4 -> 14)", "+", (_a, _b, right) => right + 1],
+        ["subtracts in plain + (9 + 4 -> 5)", "+", (a, b) => Math.abs(a - b)],
+        ["always wrong in plain − (12 − 5 -> 8)", "−", (_a, _b, right) => right + 1],
+        ["adds in plain − (12 − 5 -> 17)", "−", (a, b) => a + b],
+      ] as [string, string, (a: number, b: number, right: number) => number][]
+    ).map(([name, op, says]): [string, string, string, (q: ReturnType<typeof ask>) => string] => [
+      `Grade 1: ${name}`,
       "grade1-add-subtract-to-15",
       "ADD1-TO15",
-      (q) => String(boxOf(q) || q.answer),
-    ],
+      (q) => {
+        const s = sumOf(q);
+        return s?.op === op && !s.story ? String(says(s.a, s.b, Number(q.answer))) : q.answer;
+      },
+    ]),
     [
       "Grade 1: adds in every story (has 7, gives 2 away -> 9)",
       "grade1-add-subtract-to-15",
@@ -463,6 +469,14 @@ describe("batch 4 (26 December 2026): review lessons applied up front", () => {
     },
     240_000,
   );
+  it("Grade 1: the target asks no box sums and no adding stories (left out of the claim)", () => {
+    const { file } = journeyByKey("grade1-add-subtract-to-15");
+    for (const f of file.forms.filter((x) => x.skill === "ADD1-TO15"))
+      each(f.id, (q) => {
+        if (q.prompt.includes("□")) expect(q.prompt).toMatch(/^\d+ [+−] \d+ = □$/);
+        else expect(sumOf(q)?.op, q.prompt).toBe("−");
+      });
+  });
   it("a child who answers right is counted as able in every journey (Grades 1, 2 and 4)", () => {
     for (const [key, skill] of [
       ["grade1-add-subtract-to-15", "ADD1-TO15"],
