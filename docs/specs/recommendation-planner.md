@@ -1,5 +1,7 @@
 # Unified Recommendation Planner (A-PLN-1, #38): shadow foundation
 
+> **26 December 2026:** out of date. The planner now drives the home, subject pages and session ends when `INTELLIGENT_HOME` is on. The status below describes the first version.
+
 Status: **shadow only, not active.** No screen, route or phone call uses it. Today's tutor,
 welcome and Today's Mission stay authoritative until a separately approved switch.
 

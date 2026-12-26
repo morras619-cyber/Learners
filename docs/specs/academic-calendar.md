@@ -60,6 +60,8 @@ A year that is not in the data has no school terms, no instructional days and no
 
 ## Weekend and holiday behaviour in the app
 
+> **26 December 2026:** the first row is not true today. No screen reads the school calendar yet (`src/curriculum/cra-inactive.test.ts`); the daily mission guesses the term from the month. It waits for the founder (question 375).
+
 | Rule                                                                                                                                               | Status                                                                                                                                                                                                         |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | No automatic new curriculum content on weekends (outside a term), public holidays, special school holidays, administrative days or school holidays | Met for the daily mission: the "something new" pick is skipped when `allowsNewContent` is false (`src/missions/mission.ts`).                                                                                   |
