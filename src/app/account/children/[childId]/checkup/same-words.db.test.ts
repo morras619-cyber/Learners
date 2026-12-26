@@ -31,6 +31,7 @@ import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { topicDiagnosis } from "@/diagnosis/report";
 import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { resetConfigForTests } from "@/lib/config";
 import { learningPageData } from "../learning/learning-data";
@@ -118,6 +119,8 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
       const box = learning.split('data-testid="brain-skill"')[skill + 1];
       expect(text(box.split("</summary>")[0])).toContain(group[item.group]);
     }
+    // Where the page has a word for the skill, the suggestion stays.
+    expect(report).toContain('data-testid="work-on-next"');
     // The made-up answers really differ, or this would prove nothing.
     expect(groups.size).toBeGreaterThan(1);
     // The words that contradicted the other pages are gone, also behind the folds.
@@ -148,6 +151,17 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
     expect(answer).toMatch(
       language === "af" ? /6 vrae in Wiskunde\./ : /6 questions in Mathematics\./,
     );
+    // Nor is there anything to try for a skill of which the page says that we don't know yet.
+    const try5 = await family();
+    await checkupAnswers(db, try5.childId, "FR6-EQUIV", now, { answers: 5, right: 1, days: 2 });
+    const five = await page(try5.childId);
+    expect(seen(five)).toContain(group.unknown);
+    expect(five).not.toContain('data-testid="work-on-next"');
+    // The report really had something to suggest, or this would prove nothing.
+    const kid = await db.learnerProfile.findUniqueOrThrow({ where: { id: try5.childId } });
+    const topicId = (await skillRow(db, "FR6-EQUIV")).topicId;
+    const d = await topicDiagnosis(db, kid, topicId, { allowDraftContent: true });
+    expect(d!.workOnNext).not.toBeNull();
     // Never a wrong answer count: that would read as a verdict after one day.
     expect(answer).not.toMatch(/0 (of|van) 6|wrong|verkeerd/);
   }, 240_000);
