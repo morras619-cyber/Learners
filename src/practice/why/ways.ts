@@ -59,8 +59,12 @@ export function wayOf(
       const sum = `${plain(q.prompt).split(" = ")[0]} = ${plain(q.answer)}`;
       return { before: [], after: [line(w.so(sum), sum)] };
     }
-    case "angle-type":
-      return { before: w.angleTwo.map((x) => line(x)), after: [] };
+    case "angle-type": {
+      const names: Record<string, string> = m.mq.angleName;
+      const so = w.angleSo[Object.keys(names).find((x) => names[x] === q.answer) ?? ""];
+      const said = so && safe(so) ? [so] : [];
+      return { before: [...w.angleTwo, ...said].map((x) => line(x)), after: [] };
+    }
     case "triangle-type":
       return { before: [line(/°/.test(q.prompt) ? w.threeAngles : w.threeSides)], after: [] };
     case "outcomes":
@@ -76,19 +80,36 @@ export function wayOf(
 }
 
 /** The check that belongs to the child's own question. Never its answer. */
-export function checkOf(key: string, own: Pick<Q, "prompt">, grade: number, m: Messages): string {
+export function checkOf(
+  key: string,
+  own: Pick<Q, "prompt" | "visual">,
+  grade: number,
+  m: Messages,
+): string {
   const w = waysFor(m);
+  // To tell a square from a rectangle, counting to four does not help: compare the sides.
+  const four = key === "name-shape" && fourSided(own.visual);
+  if (four) return grade <= 3 ? w.youngFour : w.checks["four-sides"];
   if (grade <= 3) return w.young[key] ?? w.young.any;
   const line = (id: string) => w.checks[id] ?? w.checks.any;
   const first = own.prompt.split("\n")[0];
-  const asks = (s: "range") => first === m.mq.statQuestion(s, "").split("\n")[0];
   switch (key) {
     case "ratio-rate":
       return line(
         numbersIn(own.prompt).length === 3 && !isRate(own.prompt, m) ? "ratio-parts" : key,
       );
     case "data-summary":
-      return line(asks("range") ? "range" : key);
+      return line(
+        (["mode", "median", "mean", "range"] as const).find(
+          (s) => first === m.mq.statQuestion(s, "").split("\n")[0],
+        ) ?? "any",
+      );
+    // "5 boxes and 4 marbles balance 99 marbles": the loose ones count too.
+    case "puzzle.balance":
+      return line(numbersIn(own.prompt).length > 2 ? "balance-loose" : key);
+    // 256 dots are not drawn.
+    case "geometric-pattern":
+      return line((numbersIn(own.prompt).at(-1) ?? 0) > 6 ? "big-stage" : key);
     case "lcm-hcf":
       return line(/LCM|KGV/.test(own.prompt) ? "lcm" : "hcf");
     case "angle-type":
@@ -99,6 +120,10 @@ export function checkOf(key: string, own: Pick<Q, "prompt">, grade: number, m: M
       return line(key);
   }
 }
+const FOUR = /^(square|rectangle|parallelogram|rhombus|kite|trapezium|irregularQuadrilateral)$/;
+export const fourSided = (v: Visual | null | undefined) =>
+  v?.kind === "shape" && FOUR.test(v.shape);
+
 const isRate = (prompt: string, { mq }: Messages) => {
   const [a, b, c] = numbersIn(prompt);
   return prompt === mq.rate(f(a), f(b), f(c));

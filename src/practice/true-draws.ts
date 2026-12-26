@@ -7,16 +7,13 @@ import { seededRng } from "./numbers";
 import type { GeneratedQuestion } from "./template-kit";
 import { trueChoices } from "./true-choices";
 
-type Row = { templateKey: string; params: unknown };
-export const SETTINGS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap(
-  (g) =>
-    (
-      JSON.parse(
-        readFileSync(`data/curriculum/grade${g}_maths_question_templates.json`, "utf8"),
-      ) as {
-        questions: Row[];
-      }
-    ).questions,
+type Row = { templateKey: string; params: unknown; grade: number };
+export const SETTINGS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((g) =>
+  (
+    JSON.parse(readFileSync(`data/curriculum/grade${g}_maths_question_templates.json`, "utf8")) as {
+      questions: Omit<Row, "grade">[];
+    }
+  ).questions.map((q) => ({ ...q, grade: g })),
 );
 
 export type Unfair = { key: string; q: GeneratedQuestion; m: Messages; found: string[] };

@@ -16,6 +16,7 @@ import type { Visual } from "../visuals";
 import { givesAway } from "./gives-away";
 import { whyFor } from "./index";
 import { lawOf } from "./kinds";
+import { fourSided } from "./ways";
 
 /** A question as it is kept in the child's round. */
 export type Shown = {
@@ -315,6 +316,9 @@ export function hardOf(key: string, q: Shown): Hard {
       return v?.kind === "bundles"
         ? { hundreds: !!v.hundreds }
         : { many: v?.kind === "objects" && v.count >= 5 };
+    // A square is told from a rectangle by its sides; a triangle or a circle shows nothing of that.
+    case "name-shape":
+      return { four: fourSided(v) && (q.choices?.length ?? 0) > 2 };
     // The first one circled: nothing is counted.
     case "ordinal":
       return { first: v?.kind === "row" && v.marked === 1 };
