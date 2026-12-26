@@ -1,5 +1,5 @@
 {
-  "asOf": "77d6bcd",
+  "asOf": "d9dfebb",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -33,7 +33,7 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "fe7d97d",
+      "commit": "bc629e8",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -45,7 +45,7 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "fe7d97d",
+      "commit": "dc84f8c",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -237,9 +237,9 @@
       "integration": "same"
     },
     "src/app/kids/world/pizza/after-game.db.test.ts": {
-      "commit": "dc83368",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "f432493",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "src/authorization.db.test.ts": {
@@ -735,25 +735,25 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "3709484",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "d9dfebb",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-family-languages.db.test.ts": {
-      "commit": "e11430e",
+      "commit": "f432493",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "d20087d",
+      "commit": "f432493",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
-      "commit": "93490de",
+      "commit": "d9dfebb",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -771,7 +771,7 @@
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "d297406",
+      "commit": "fb48ad9",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
