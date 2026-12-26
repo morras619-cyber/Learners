@@ -1,5 +1,5 @@
 {
-  "asOf": "b5866bb",
+  "asOf": "d7521df",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -33,7 +33,7 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "b5866bb",
+      "commit": "9ba4792",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -237,7 +237,7 @@
       "integration": "same"
     },
     "src/app/kids/world/pizza/after-game.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "d7521df",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -717,7 +717,7 @@
       "integration": "same"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "b5866bb",
+      "commit": "9ba4792",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -729,7 +729,7 @@
       "integration": "same"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "b5866bb",
+      "commit": "9ba4792",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
