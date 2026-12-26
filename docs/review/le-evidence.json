@@ -1,5 +1,5 @@
 {
-  "asOf": "404fa38",
+  "asOf": "0b6814e",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -31,6 +31,12 @@
       "date": "2026-12-23",
       "green": "same",
       "integration": "same"
+    },
+    "e2e/devices.spec.ts": {
+      "commit": "0b6814e",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
       "commit": "793e879",
