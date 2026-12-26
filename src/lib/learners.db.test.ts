@@ -567,4 +567,96 @@ describe("PIN tries per device", () => {
       expect(await count()).toBe(4);
     });
   });
+
+  // Security review, 26 December 2026: the lock was read before the slow PIN check, so guesses
+  // sent at the same moment all got through.
+  describe("many tries at the same moment", () => {
+    const t0 = new Date("2026-12-03T08:00:00Z");
+    async function oneChild() {
+      const parent = await makeParent("race@example.com");
+      const child = await createChild(db, parent.id, lindi);
+      const { token, device } = await createFamilyDevice(db, parent.id);
+      const login = (pin: string, minutes = 0) =>
+        childLogin(db, token, child.id, pin, new Date(t0.getTime() + minutes * 60_000));
+      const failed = () => db.auditLog.count({ where: { action: "learner.login_failed" } });
+      const row = () => db.learnerProfile.findUniqueOrThrow({ where: { id: child.id } });
+      return { parent, child, device, login, failed, row };
+    }
+    const reason = (r: Awaited<ReturnType<typeof childLogin>>) => (r.ok ? "ok" : r.reason);
+
+    it("20 wrong PINs at once: 5 are checked, and the child is locked", async () => {
+      const f = await oneChild();
+      const said = await Promise.all(Array.from({ length: 20 }, () => f.login("9999")));
+      expect(said.map(reason).filter((r) => r === "wrong_pin")).toHaveLength(4);
+      expect(said.map(reason).filter((r) => r === "locked")).toHaveLength(16);
+      expect(await f.failed()).toBe(5);
+      expect(await db.auditLog.count({ where: { action: "learner.locked" } })).toBe(1);
+      expect((await f.row()).pinLockedUntil).toEqual(new Date(t0.getTime() + 15 * 60_000));
+    });
+
+    it("the right PIN among later guesses does not get in or take off the lock", async () => {
+      const f = await oneChild();
+      for (let i = 0; i < 4; i++) await f.login("9999");
+      // The fifth guess is claimed first; then the right PIN comes with ten more wrong ones.
+      const fifth = f.login("9999");
+      await expect.poll(async () => (await f.row()).pinLockedUntil).not.toBeNull();
+      const rest = await Promise.all([
+        f.login("1234"),
+        ...Array.from({ length: 10 }, () => f.login("9999")),
+      ]);
+      expect(reason(await fifth)).toBe("locked");
+      expect(rest.map(reason)).toEqual(Array(11).fill("locked"));
+      expect(await f.failed()).toBe(5);
+      expect(await db.learnerSession.count()).toBe(0);
+      expect((await f.row()).pinLockedUntil).not.toBeNull();
+    });
+
+    it("the right PIN on the fifth try gets in, and the tries start again", async () => {
+      const f = await oneChild();
+      for (let i = 0; i < 4; i++) await f.login("9999");
+      expect(reason(await f.login("1234"))).toBe("ok");
+      expect(await f.row()).toMatchObject({ pinFailedAttempts: 0, pinLockedUntil: null });
+      expect(await db.auditLog.count({ where: { action: "learner.locked" } })).toBe(0);
+    });
+
+    it("after the lock there are five new tries, not one", async () => {
+      const f = await oneChild();
+      for (let i = 0; i < 5; i++) await f.login("9999");
+      expect(reason(await f.login("1234", 14))).toBe("locked");
+      const said = [];
+      for (let i = 0; i < 5; i++) said.push(await f.login("9999", 16));
+      expect(said.slice(0, 4).map((r) => !r.ok && "triesLeft" in r && r.triesLeft)).toEqual([
+        4, 3, 2, 1,
+      ]);
+      expect(reason(said[4])).toBe("locked");
+    });
+
+    it("the old PIN never signs in after a parent changed it, also at the same moment", async () => {
+      for (let i = 0; i < 5; i++) {
+        await resetDb(db);
+        const f = await oneChild();
+        await Promise.all([f.login("1234"), resetChildPin(db, f.parent.id, f.child.id, "5678")]);
+        // Either it signed in first and the change ended that session, or it was refused.
+        expect(await db.learnerSession.count({ where: { revokedAt: null } })).toBe(0);
+        expect(reason(await f.login("5678"))).toBe("ok");
+      }
+    });
+
+    it("correct log-ins have a generous limit of their own: 120 in 15 minutes", async () => {
+      const f = await oneChild();
+      expect(reason(await f.login("1234"))).toBe("ok");
+      const key = `app:login:${f.device.id}`;
+      expect(await db.rateLimit.findUniqueOrThrow({ where: { key } })).toMatchObject({ count: 1 });
+      // Wrong tries are not counted here.
+      await f.login("9999");
+      await db.rateLimit.update({ where: { key }, data: { count: 119 } });
+      expect(reason(await f.login("1234"))).toBe("ok");
+      const sessions = await db.learnerSession.count();
+      expect(reason(await f.login("1234"))).toBe("device_busy");
+      expect(await db.learnerSession.count()).toBe(sessions);
+      // A right PIN is never held against the child.
+      expect(await f.row()).toMatchObject({ pinFailedAttempts: 0, pinLockedUntil: null });
+      expect(reason(await f.login("1234", 16))).toBe("ok");
+    });
+  });
 });

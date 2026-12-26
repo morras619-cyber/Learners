@@ -11,6 +11,8 @@ export type Limit = { max: number; windowSeconds: number };
 export const LIMITS = {
   /** PIN tries on one family device, across all its children. */
   pinPerDevice: { max: 20, windowSeconds: 15 * 60 },
+  /** Correct log-ins on one family device: far more than a family needs, but not without end. */
+  childLoginPerDevice: { max: 120, windowSeconds: 15 * 60 },
   /** Data downloads per parent. */
   exportPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Phone-link codes a parent can make (Stage 41). */
