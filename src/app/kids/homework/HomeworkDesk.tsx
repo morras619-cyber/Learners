@@ -8,7 +8,9 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
-import { Tutor, type TutorBuddy } from "@/components/kids/Tutor";
+import type { HandsOnExample } from "@/homework/lesson";
+import type { TutorBuddy } from "@/components/kids/Tutor";
+import { TutorDo } from "@/components/kids/TutorDo";
 import { topicNameFor } from "@/i18n/young-topics";
 import { FractionText } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
@@ -23,12 +25,12 @@ import { isRepeat, wrongTry, type Visit } from "@/homework/visit";
 import { homeworkMessagesFor, type HomeworkMessages } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { homeworkNextFor, wayOn } from "@/i18n/homework-next";
-import type { Step } from "@/practice/tutor";
 import {
   answerAction,
   exampleAction,
   freshAction,
   lessonAction,
+  openDoorAction,
   practiceTopicAction,
   readSumAction,
 } from "./actions";
@@ -45,7 +47,7 @@ const refusal = (why: Refusal, h: HomeworkMessages) =>
         : h.problem[why];
 
 type Marked = Extract<MarkResult, { ok: true }>;
-type Example = { prompt: string; steps: Step[] };
+type Example = HandsOnExample;
 
 /** Short sums large; a question in words smaller, on its own lines. */
 const sumSize = (shown: string) =>
@@ -72,6 +74,8 @@ export function HomeworkDesk({
   const [sorry, setSorry] = useState<string | null>(null);
   /** Where the child can go when the app cannot help with this sum. */
   const [way, setWay] = useState<ReturnType<typeof wayOn>>(null);
+  /** The button back to what is still open, when it can be finished now (open-check.ts). */
+  const [finishIt, setFinishIt] = useState(false);
   /** A fresh sum, tried without an example first (LE6.17). Never kept, never counted. */
   const [alone, setAlone] = useState(false);
   const [noFresh, setNoFresh] = useState(false);
@@ -109,10 +113,12 @@ export function HomeworkDesk({
     setAlone(false);
     setNoFresh(false);
   };
-  const refused = (why: Refusal) => {
+  const refused = async (why: Refusal) => {
+    const door = why === "check_open" ? await openDoorAction() : null;
     again();
-    setSorry(refusal(why, h));
-    setWay(wayOn(why, n));
+    setFinishIt(door !== null);
+    setSorry(door ? door.say : refusal(why, h));
+    setWay(door ? { href: door.href, say: door.label } : wayOn(why, n));
   };
   const sign = (s: string) => {
     const el = box.current;
@@ -137,7 +143,7 @@ export function HomeworkDesk({
       setSum(question);
       const r = await readSumAction(question);
       if (r.ok) setRead({ shown: r.shown, answer: r.answer, kind: r.kind });
-      else refused(r.why);
+      else await refused(r.why);
     });
   const show = () =>
     start(async () => {
@@ -146,7 +152,7 @@ export function HomeworkDesk({
       setHelping(true);
       setAlone(false);
       setSeen((s) => [...s, r.prompt].slice(-50));
-      setExample({ prompt: r.prompt, steps: r.steps });
+      setExample(r);
       if (!topic) setTopic(await practiceTopicAction(sum));
       if (!lesson) setLesson(await lessonAction(sum));
     });
@@ -243,8 +249,8 @@ export function HomeworkDesk({
   const form = picked && forms.find((f) => f.id === picked.form);
   const wayOnCard = way && (
     <div className="flex flex-col gap-2" data-testid="homework-way-on">
-      <p className="text-base font-semibold">{n.wayOn}</p>
-      <Link className={sk.other} href={way.href}>
+      {!finishIt && <p className="text-base font-semibold">{n.wayOn}</p>}
+      <Link className={finishIt ? sk.go : sk.other} href={way.href}>
         {way.say}
       </Link>
     </div>
@@ -519,10 +525,9 @@ export function HomeworkDesk({
         </div>
       )}
       {example && (
-        <Tutor
+        <TutorDo
+          {...example}
           heading={h.exampleTitle}
-          prompt={example.prompt}
-          steps={example.steps}
           buddy={buddy}
           language={language}
           onClose={() => setExample(null)}

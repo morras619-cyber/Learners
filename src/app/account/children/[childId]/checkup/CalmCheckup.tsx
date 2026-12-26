@@ -8,6 +8,7 @@
  */
 import type { ReactNode } from "react";
 import { displayTitle } from "@/components/kids/title";
+import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import type { Group, ParentProgress } from "@/dashboard/parent-progress";
 import { RULES } from "@/diagnosis/evidence";
 import type { SkillWord } from "@/diagnosis/progression";
@@ -17,7 +18,7 @@ import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
 import { overviewWords } from "../progress/overview-words";
-import { card, NextLine, Sign } from "../progress/ProgressParts";
+import { card, InThePlan, NextLine, Sign } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
 
 const FROM_CHECKUP: Record<SkillWord, Group> = {
@@ -65,6 +66,7 @@ function Topic({
   const c = calmWords(p.language);
   const w = progressWords(p.language);
   const n = p.child.nickname;
+  const reader = { gradeNumber: p.child.grade, language: p.language };
   const done = p.checkups.find((x) => x.topicId === d.topic.id);
   const skills = d.skills
     .filter((s) => s.kind === "target")
@@ -82,7 +84,10 @@ function Topic({
   return (
     <section className={card} aria-labelledby={`t-${d.topic.id}`} data-testid="checkup-topic">
       <h2 id={`t-${d.topic.id}`} className="text-xl font-bold">
-        {displayTitle(d.topic.title)}
+        {parentTopicName(reader)(d.topic.title)}
+        <span className="font-normal">
+          <InThePlan official={officialName(reader, d.topic.title)} language={p.language} />
+        </span>
       </h2>
       {done && (
         <p className="text-base" data-testid="checkup-done">
@@ -224,6 +229,7 @@ export function CalmCheckup({
 }) {
   const c = calmWords(p.language);
   const n = p.child.nickname;
+  const reader = { gradeNumber: p.child.grade, language: p.language };
   // The lines between them explain the words and the rule of the report's own labels, not shown here.
   const [asks, , , , twice, early] = t.howList(n, { ...RULES.some, before: RULES.change.before });
   const begun = topics.filter((d) => d.checkups.finished > 0);
@@ -241,7 +247,7 @@ export function CalmCheckup({
       <NextLine p={p} />
       {others.length > 0 && (
         <p className="text-sm text-zinc-700" data-testid="no-checkup-yet">
-          {c.canCheck} {others.map((d) => displayTitle(d.topic.title)).join(" · ")}
+          {c.canCheck} {others.map((d) => parentTopicName(reader)(d.topic.title)).join(" · ")}
         </p>
       )}
       {children}

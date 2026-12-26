@@ -235,8 +235,7 @@ export function howToTimePassed(s: Setting): HowTo | null {
       yours(w.yoursRounds),
     ],
     another: [
-      say(w.line, ruler(from, to, hours)),
-      say(w.mark, party),
+      say(w.line, party),
       ...(early ? [point(say(w.toHour(f(hour12(from + 1))), party), spans([firstHalf]))] : []),
       point(say(w.spaces(whole), party), spans(spaces)),
       ...(lateHalf ? [point(say(w.halfSpace, party), spans([lastHalf]))] : []),

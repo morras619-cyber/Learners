@@ -45,7 +45,8 @@ function pickPair(s: Setting, own: number[]): { lo: number; hi: number } | null 
           high <= 20 && i === 0 ? 1 : randomInt(rng, 1, 9),
         );
         const d = randomInt(rng, 1, 5);
-        const e = randomInt(rng, d + 3, 9);
+        // Up to 400 (or 40) the first digits cannot lie three apart: 185 and 312.
+        const e = randomInt(rng, at === 0 && max < 6 * from ? d + 1 : d + 3, 9);
         const rest = long - at - 1;
         const build = (x: number, a: number, b: number) =>
           Number(

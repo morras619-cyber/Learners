@@ -8,14 +8,19 @@ import { messagesFor } from "@/i18n";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
 import { sessionUnderHalf } from "@/learning/went";
+import { canPractiseNow } from "@/practice/after-checkup";
 import type { dxView } from "./checkup";
 import { childSteps, type StepNow } from "./child-steps";
 import { topicDiagnosis } from "./report";
 
 type View = NonNullable<Awaited<ReturnType<typeof dxView>>>;
 export type StepEnd = { title: string; lines: string[]; celebrate: boolean };
-/** Where the last screen leads: a step that opens now, the list of steps, or back to the topic. */
-export type AfterEnd = { kind: "start"; now: StepNow } | { kind: "list" } | { kind: "topic" };
+/**
+ * Where the last screen leads: a step that opens now, practice in the topic of a check-up, the list
+ * of steps, or back to the topic.
+ */
+export type AfterEnd =
+  { kind: "start"; now: StepNow } | { kind: "practise" } | { kind: "list" } | { kind: "topic" };
 
 export async function stepEnd(
   db: Db,
@@ -32,8 +37,15 @@ export async function stepEnd(
   if (view.kind === "checkup") {
     const w = kindEndMessagesFor(learner.language);
     return {
-      title: w.thanks,
-      lines: [w.checkupDone, after?.kind === "start" ? dx.checkupThanks : w.another],
+      title: w.checkupDone,
+      lines: [
+        w.checkupThanks,
+        ...(after?.kind === "start"
+          ? [dx.checkupThanks]
+          : after?.kind === "topic"
+            ? [w.another]
+            : []),
+      ],
       celebrate: false,
     };
   }
@@ -71,11 +83,16 @@ export async function stepEnd(
 /** Read from the same list as the topic page, so "My next steps" is never said without a step. */
 export async function afterEnd(
   db: Db,
-  learner: Parameters<typeof topicDiagnosis>[1],
+  learner: Parameters<typeof canPractiseNow>[1],
   view: Pick<View, "kind" | "topic">,
   opts: { allowDraftContent: boolean },
 ): Promise<AfterEnd> {
   const s = await childSteps(db, learner, view.topic.id, opts);
-  if (view.kind === "checkup") return s?.now ? { kind: "start", now: s.now } : { kind: "topic" };
+  if (view.kind === "checkup") {
+    if (s?.now) return { kind: "start", now: s.now };
+    // Nothing to teach yet: practise the same topic, where "Show me how" teaches.
+    const practise = await canPractiseNow(db, learner, view.topic.id, opts);
+    return { kind: practise ? "practise" : "topic" };
+  }
   return s && s.plans.length + s.cards.length > 0 ? { kind: "list" } : { kind: "topic" };
 }

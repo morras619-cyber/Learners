@@ -18,6 +18,7 @@ import { getConfig } from "@/lib/config";
 import { childProgress, type ProgressState } from "@/practice/child-progress";
 import { topicsWithWork } from "@/practice/topics-with-work";
 import { restingInProgress } from "@/practice/progress-rests";
+import { whatIDid } from "@/practice/what-i-did";
 
 export const metadata: Metadata = { title: "My Progress - Wraggies" };
 
@@ -34,6 +35,7 @@ async function Progress() {
   if (!intelligentHome) notFound();
   const p = childProgressMessagesFor(learner.language);
   const data = await childProgress(getDb(), learner, { allowDraftContent });
+  const did = await whatIDid(getDb(), learner, topicName);
   const grades = gradeGroup(learner.gradeNumber);
   const draft = data.showsDraft && toLanguage(learner.language);
   // A topic whose questions are no longer there keeps its place, but is not a way to an empty page.
@@ -53,6 +55,18 @@ async function Progress() {
           draft={draft}
         />
         <h1 className={sk.title}>{p.title}</h1>
+        {did && (
+          <section className={sk.taped} aria-labelledby="progress-did" data-testid="what-i-did">
+            <h2 id="progress-did" className="text-xl font-extrabold">
+              {did.title}
+            </h2>
+            {did.lines.map((line) => (
+              <p key={line} className={sk.tapedLine}>
+                {line}
+              </p>
+            ))}
+          </section>
+        )}
         {data.subjects.length === 0 && (
           <section className={sk.taped}>
             <p className={sk.tapedLine}>{p.none}</p>

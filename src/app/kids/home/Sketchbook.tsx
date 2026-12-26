@@ -70,7 +70,8 @@ export type SketchbookProps = {
     /** One small line under each destination, in the same order. */
     notes: string[];
     somethingElse: { label: string; name: string };
-    notReady: string;
+    /** What a note says whose screen is not there yet. */
+    later: { world: string; other: string };
     close: string;
   };
 };
@@ -84,6 +85,9 @@ const ICONS = [
   "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M8 17h6",
   "M4 20h16M7 20V12M12 20V6M17 20v-9",
 ];
+
+/** Wraggies World is the fourth note: its games may not be there yet. */
+const WORLD = 3;
 
 /** The Learn & Practise note opens the subject list instead of leaving the page. */
 const SUBJECTS = "#subjects";
@@ -309,9 +313,15 @@ export function Sketchbook(p: SketchbookProps) {
 
       <dialog className={css.notice} ref={dialog} aria-labelledby="sketch-notice">
         <h2 id="sketch-notice">{p.le2.labels[notice]}</h2>
-        <p>{p.le2.notReady}</p>
+        <p>{notice === WORLD ? p.le2.later.world : p.le2.later.other}</p>
+        {/* Never a dead end: the first note always works. */}
         <form method="dialog">
-          <button>{p.le2.close}</button>
+          <button onClick={() => requestAnimationFrame(() => subjects.current?.showModal())}>
+            {p.le2.labels[0]}
+          </button>
+        </form>
+        <form method="dialog">
+          <button className={css.quiet}>{p.le2.close}</button>
         </form>
       </dialog>
     </section>

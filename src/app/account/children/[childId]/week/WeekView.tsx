@@ -7,11 +7,13 @@ import Link from "next/link";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { displayTitle } from "@/components/kids/title";
 import type { ParentWeek } from "@/dashboard/parent-week";
+import { helpLessons } from "@/i18n/help-lessons";
 import { LanguageLinks } from "../learning/LanguageLinks";
 import { Fold } from "../progress/Fold";
 import {
   Answers,
   asksParent,
+  InThePlan,
   linkButton,
   Teaching,
   WhatImproved,
@@ -42,6 +44,7 @@ export function WeekView(d: ParentWeek) {
   const practised =
     d.sessions > 0 || d.answers.length > 0 || d.games > 0 || d.tests > 0 || d.taught > 0;
   const journeys = now ? p.journeys.filter((j) => j.open) : [];
+  const helped = helpLessons(p.language, p.child.nickname, d.helpLessons, now ? d.kind : null);
   // Teaching that the list below leaves out: a journey is told as one story on the other page.
   const unlisted = d.taught > d.lessons.length;
   return (
@@ -89,6 +92,7 @@ export function WeekView(d: ParentWeek) {
                 {d.topics.map((t) => (
                   <li key={t.id}>
                     {t.subject}: {displayTitle(t.title)}
+                    <InThePlan official={t.official} language={p.language} />
                   </li>
                 ))}
               </ul>
@@ -114,7 +118,13 @@ export function WeekView(d: ParentWeek) {
           {d.taught > 0 || d.lessons.length + journeys.length > 0 ? (
             <Teaching lessons={d.lessons} journeys={journeys} none={null} p={p} />
           ) : (
-            <p className="text-base">{words.taughtNone}</p>
+            // "No lessons" is not true of a child who opened "Show me how" (walk of 26 December).
+            !helped && <p className="text-base">{words.taughtNone}</p>
+          )}
+          {helped && (
+            <p className="text-base" data-testid="help-lessons">
+              {helped}
+            </p>
           )}
           {unlisted && (
             <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">

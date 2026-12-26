@@ -57,9 +57,7 @@ function noLessonYet(kind: string, own: GeneratedQuestion): boolean {
     const [a, b] = numbersIn(own.prompt);
     return /^(Equal|Gelyke)/.test(says) ? a > 10 || b > 10 : b > 10 || a / b > 10;
   }
-  if (kind !== "add-subtract-fractions" || own.prompt.includes("+")) return false;
-  const [a, b] = [...own.prompt.matchAll(/(\d+)\/(\d+)/g)].map((x) => [+x[1], +x[2]]);
-  return a[1] !== b[1] && a[0] / a[1] < b[0] / b[1]; // different sizes and a whole to open
+  return false;
 }
 /** Every row of one kind, at every level, many times. */
 function* lessons(kind: string, lang: "en" | "af", times: number) {
@@ -95,6 +93,44 @@ describe("small sums always find an example", () => {
               none.push(`Grade ${grade}: ${own.prompt}`);
           }
     expect(none).toEqual([]);
+  });
+});
+
+describe("the search has room: found by trying every kind (26 December 2026)", () => {
+  const none = (kind: string, grade: number, max: number, asked: [string, string][]) =>
+    asked.filter(([prompt, answer], i) => {
+      const own = { type: "number", prompt, answer, facts: { kind: "none" } };
+      const row = { grade, templateKey: kind, params: { max } };
+      return !lessonFor(own as unknown as GeneratedQuestion, row, "en", i + 1);
+    });
+  it("sums that just pass a hundred", () => {
+    const asked: [string, string][] = [];
+    for (const total of [201, 203, 208, 304, 309])
+      for (let y = 11; y < total - 10; y++)
+        if (y % 10 && (total - y) % 10) asked.push([`${total - y} + ${y} = □`, String(total)]);
+    expect(asked.length).toBeGreaterThan(100);
+    expect(none("add-subtract-within", 3, 400, asked)).toEqual([]);
+  });
+  it("comparing under a low limit", () => {
+    const asked: [string, string][] = [];
+    for (let a = 101; a < 400; a += 7)
+      for (let b = 104; b < 400; b += 31)
+        if (a !== b) asked.push([messagesFor("en").mq.whichSign(f(a), f(b)), a > b ? ">" : "<"]);
+    expect(none("compare-symbol", 3, 400, asked)).toEqual([]);
+  });
+  it("change from R5", () => {
+    const asked = [
+      [1, 1, 3],
+      [1, 2, 2],
+      [2, 1, 2],
+      [2, 2, 1],
+      [1, 3, 1],
+      [3, 1, 1],
+    ].map(([a, b, left]): [string, string] => [
+      `You buy a pen for R${a} and a pie for R${b}. You pay with R5. How many rand change do you get?`,
+      String(left),
+    ]);
+    expect(none("money", 1, 20, asked)).toEqual([]);
   });
 });
 
@@ -142,7 +178,12 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
       else expect(numbersIn(af[i].lesson!.answer)).toEqual(numbersIn(e.lesson.answer));
       both(e.lesson).forEach((steps, way) => {
         const other = both(af[i].lesson!)[way];
-        expect(other.map((s) => s.scene.kind)).toEqual(steps.map((s) => s.scene.kind));
+        // The same pictures; a drawing has the same number of parts and is as far on.
+        const look = (s: Step) => {
+          const p = pictureOf(s);
+          return p.kind === "drawn" ? [p.kind, p.parts.length, p.lit] : [p.kind];
+        };
+        expect(other.map(look)).toEqual(steps.map(look));
         // The same numbers are said in both languages, step by step.
         steps.forEach((s, k) =>
           expect(numbersIn(plain(other[k].say)).sort(), s.say).toEqual(
@@ -168,7 +209,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
         for (const steps of both(lesson)) {
           if (steps.length === 0) continue; // no honest second way (how-to-2.test.ts says where)
           expect(steps.length).toBeGreaterThanOrEqual(3);
-          expect(steps.length).toBeLessThanOrEqual(10);
+          expect(steps.length).toBeLessThanOrEqual(7);
           for (const s of steps)
             expect(
               plain(s.say)
@@ -192,7 +233,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
       if (!lesson) continue;
       for (const s of both(lesson).flat())
         for (const [, left, right] of plain(s.say).matchAll(
-          /((?:\d[\d ]*)(?: [+−×÷] \d[\d ]*)+) = (\d[\d ]*(?: \+ \d[\d ]*)*)/g,
+          /(?<![\d,])((?:\d[\d ]*)(?: [+−×÷] \d[\d ]*)+) = (\d[\d ]*(?: \+ \d[\d ]*)*)(?!,?\d)/g,
         ))
           expect(valueOf(left), s.say).toBe(valueOf(right.trim()));
     }
@@ -307,7 +348,9 @@ describe("the other kinds: the example is the child's kind of question, and righ
         9,
       );
       const [d1, d2] = [...own.prompt.matchAll(/\/(\d+)/g)].map((x) => x[1]);
-      expect(said(lesson.steps).includes("Cut each")).toBe(d1 !== d2);
+      // Mixed numbers with different bottoms have their own lesson and tests (how-to-6.test.ts).
+      if (d1 === d2 || !/\d \d+\//.test(plain(own.prompt)))
+        expect(said(lesson.steps).includes("Cut each")).toBe(d1 !== d2);
       expect(own.type === "multiple_choice" && own.choices).not.toContain(lesson.answer);
     }
   });
@@ -323,7 +366,7 @@ describe("the other kinds: the example is the child's kind of question, and righ
           ? a - b
           : says.startsWith("Equal")
             ? a * b
-            : a / b;
+            : Math.floor(a / b);
       expect(Number(lesson.answer), lesson.prompt).toBe(value);
       expect(Math.max(a, b, +lesson.answer)).toBeLessThanOrEqual(
         (row.params as { max: number }).max,
@@ -359,8 +402,14 @@ describe("second round of corrections (26 December 2026)", () => {
           if (!lesson) continue;
           const answer = plain(String(own.answer));
           const whole = /^\d[\d ]*$/.test(answer) ? numbersIn(answer)[0] : null;
-          // Pieces that make exactly 1 whole: the 1 on a number line gives nothing away.
-          if (kind === "add-subtract-fractions" && whole !== null) {
+          // Fractions: the 1 on a number line, or counting 1, 2, 3 rows, gives nothing away.
+          const smallest = {
+            "add-subtract-fractions": 9,
+            "multiply-fractions": 9,
+            "equivalent-fraction": 3,
+            "squares-cubes": 3,
+          };
+          if (whole !== null && whole <= (smallest[kind as keyof typeof smallest] ?? -1)) {
             expect(plain(lesson.answer)).not.toBe(answer);
             continue;
           }
@@ -370,7 +419,10 @@ describe("second round of corrections (26 December 2026)", () => {
             steps
               .slice(0, -1)
               .filter((s) => !JSON.stringify(s.scene).includes(JSON.stringify(own.prompt)))
-              .flatMap((s) => printedIn(pictureOf(s))),
+              .flatMap((s: DoStep) => [
+                ...printedIn(pictureOf(s)),
+                ...(s.choose?.options.map((o) => o.text) ?? []),
+              ]),
           );
           for (const t of [lesson.prompt, lesson.answer, ...printed].map(plain)) {
             checked++;
@@ -469,8 +521,13 @@ describe("second round of corrections (26 December 2026)", () => {
     const [whole] = make("add-subtract-fractions", "3/5 + 4/5 = ?", "1 2/5", 6, {});
     expect(said(whole.steps)).toContain("make 1 whole");
     expect(valuesIn(whole.answer)[0]).toBeGreaterThan(1);
-    // Different sizes and a whole to open: no lesson yet.
-    expect(make("add-subtract-fractions", "4 1/3 − 1 1/2 = ?", "2 5/6", 7, {})[0]).toBeNull();
+    // Different sizes and a whole to open: the same task, with small bottom numbers.
+    const [both] = make("add-subtract-fractions", "5 5/12 − 2 7/11 = ?", "2 103/132", 7, {});
+    expect(said(both.steps)).toContain("open 1 whole");
+    const [c, d] = valuesIn(both.prompt);
+    expect(c % 1).toBeLessThan(d % 1);
+    expect(d).toBeGreaterThan(1);
+    expect(valuesIn(both.answer)[0]).toBeCloseTo(c - d, 9);
   });
 
   it("just before, just after and between: the second way is a number line with a gap", () => {
@@ -767,7 +824,7 @@ describe("third round of corrections (maths review of 26 December 2026)", () => 
           const [x, y] = numbersIn(lesson.prompt);
           const answer = Number(lesson.answer);
           expect(answer).toBe(add ? x + y : x - y);
-          expect(lesson.steps.length).toBeLessThanOrEqual(10);
+          expect(lesson.steps.length).toBeLessThanOrEqual(7);
           const tidy = (s: Step) => {
             if (s.scene.kind !== "lines") throw new Error("no columns");
             return s.scene.lines.map((l) => l.map((t) => t.text.trim()));

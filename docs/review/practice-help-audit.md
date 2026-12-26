@@ -229,17 +229,37 @@ After a separate maths review and a language review (both AI, 26 December 2026) 
 The stored line often gave no reason ("6 − 3: Count in order: 6 − 3 = 3"), or was untrue for some numbers
 ("Work without the comma" where there is no comma). Stored questions stay as they are. Where drafts are
 allowed, `src/practice/why` now writes the explanation from the question's own numbers, and the example for
-a number law is about the same law as the child's question. Counted over 42 160 random questions, all 99
-kinds, both languages (`scripts/review/why-survey.ts 20`):
+a number law is about the same law as the child's question.
 
-| Fault                                | Before | After |
-| ------------------------------------ | ------ | ----- |
-| Any of these                         | 16 902 | 0     |
-| Only repeats the question and answer | 15 532 | 0     |
-| "The answer is", without the sum     | 160    | 0     |
-| Does not get to the answer           | 460    | 0     |
-| Not true for these numbers           | 248    | 0     |
-| "1 weeks", "place(s)"                | 706    | 0     |
+**Correction (26 December 2026).** The first count said "0 faults after". That was wrong: two separate AI
+reviews found untrue reasons ("before noon" for 22:05), an empty list for zero, and examples that held the
+child's own answer. The script could not see those. It now can. Counted again over 42 160 new random
+questions, all 99 kinds, both languages (`scripts/review/why-survey.ts 20 --seed=9100000`):
+
+| Fault                                       | Stored | First version | Now |
+| ------------------------------------------- | ------ | ------------- | --- |
+| Any of these                                | 17 320 | 352           | 0   |
+| Only repeats the question and answer        | 15 453 | 0             | 0   |
+| "The answer is", without the sum            | 160    | 0             | 0   |
+| Does not get to the answer, or gives no why | 707    | 16            | 0   |
+| Not true for these numbers or this hour     | 263    | 264           | 0   |
+| An empty list                               | 0      | 36            | 0   |
+| "1 weeks", "1 learners", "a octagon"        | 928    | 36            | 0   |
+
+Examples behind "Show me how", for questions without a drafted lesson: 1 560 of 15 956 held the child's own
+answer, and 4 168 more questions fell back to an example nobody checked. After that fix 0 of 19 575 held it.
+
+**Second correction (26 December 2026).** A fresh AI review failed those examples all the same: the words
+talked about a picture or choices that were not there, some examples were about another task (× for +, sides
+for angles), and the hours of a party were counted one too many. The script could not see this either. It
+now looks for a missing picture, missing choices, another task, a wrong count of hours, and a reason that is
+true for another choice too ("4 square corners" for a rectangle, with "square" on offer).
+
+Counted over 42 160 new questions (`--seed=15100000`): 0 of 19 055 examples have one of these faults, and none
+holds the child's own answer. For 1 021 questions there is no safe example; there are more of these than
+before, because an example must now ask for the same thing. The child then gets the first steps for the own
+question, without the answer ("One more means the next number when you count. Start at 0 and count one
+on."). "Show me how" is never empty: 0 of 126 480 questions, and a test checks it.
 
 A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
 (teacher-review). The phone app, test results and parent pages still show the stored lines, and

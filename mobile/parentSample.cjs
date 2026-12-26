@@ -317,7 +317,8 @@ function sampleParent() {
       games: isNeo(c) && now ? 1 : 0,
       tests: isNeo(c) ? TESTS.filter((t) => between(from, to)(t[2])).length : 0,
       taught: mine.length,
-      topics: items.map((x) => ({ id: x.id, title: x.title, subject: w(SUBJECTS[x.code]) })),
+      helpLessons: null,
+      topics: items.map((x) => ({ id: x.id, title: x.title, official: null, subject: w(SUBJECTS[x.code]) })),
       answers: sum(items.flatMap((x) => x.rows)),
       improved: improved(c, w, from, to),
       lessons: mine,
@@ -357,6 +358,7 @@ function sampleParent() {
             ? { day: "2027-02-26", time: "17:05" }
             : null,
         learning: {
+          activity: null,
           groups: ["alone", "learning", "needs", "unknown"].map((group) => ({
             group,
             count: work(c, w).filter((x) => x.group === group).length,
@@ -417,6 +419,7 @@ function sampleParent() {
               .map((x) => ({
                 id: x.id,
                 title: x.title,
+                official: null,
                 group: x.group,
                 steps: !!x.steps,
                 slippedSince: x.steps?.slippedSince ?? null,
@@ -429,6 +432,7 @@ function sampleParent() {
         youCan: youCan(c, w),
         alsoAsked: alsoAsked(c, w),
         coming: isNeo(c) ? [readyCard(w)] : [],
+        helpLessons: null,
         lessons: lessons(c, w, from, null, subject),
         journeys: journeys(c, w),
         moreJourneys: false,

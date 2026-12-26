@@ -6,7 +6,7 @@ import type { HowTo2Messages } from "./how-to-2-en";
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 /** KABV: "Tel in 2's, 3'e, 5'e, 10'e". */
-const inThe = (u: string) => (u === "2" ? "2's" : `${u}'e`);
+export const inThe = (u: string) => (u === "2" ? "2's" : `${u}'e`);
 
 export const howTo2Af: HowTo2Messages = {
   compare: {
@@ -19,7 +19,8 @@ export const howTo2Af: HowTo2Messages = {
     countUp: (a, b) => `Tel van 0 af. Watter getal sê jy laaste: ${a} of ${b}?`,
     later: (lo, hi) => `Jy sê ${lo} eerste. Dan moet jy verder tel tot by ${hi}.`,
     why: (hi) => `Elke getal is een meer as die getal net daarvoor. Dus is ${hi} groter.`,
-    yoursCount: "Nou jou getalle. Tel aan. Watter een sê jy laaste?",
+    yoursCount:
+      "Nou jou getalle. Tel aan. Watter een sê jy laaste? Dieselfde getal? Dan is hulle gelyk.",
     sameTens: (t) => `Albei het ${count(t, "tien", "tiene")}. Kyk dus na die ene.`,
     onesDecide: (a, b, hi) =>
       `${count(a, "een", "ene")} is meer as ${count(b, "een", "ene")}. Dus is ${hi} groter.`,
@@ -29,11 +30,13 @@ export const howTo2Af: HowTo2Messages = {
       `Kyk eers na die tiene. ${a} tiene is meer as ${count(b, "tien", "tiene")}. Dus is ${hi} groter.`,
     moreOnes: (lo, o) =>
       `${lo} het meer ene. Maar ${count(o, "een", "ene")} is minder as een tien.`,
-    yoursTens: "Nou jou getalle. Vergelyk eers die tiene. Dieselfde? Vergelyk dan die ene.",
+    yoursTens:
+      "Nou jou getalle. Vergelyk die tiene, dan die ene. Alles dieselfde? Dan is hulle gelyk.",
     line: (from, to) =>
       `Albei getalle lê tussen ${from} en ${to}. Teken daardie stuk van die getallelyn.`,
     place: (lo, hi) => `Getalle word groter na regs. ${hi} lê regs van ${lo}. Dus is ${hi} groter.`,
-    yoursLine: "Nou jou getalle. Watter een lê verder na regs op 'n getallelyn?",
+    yoursLine:
+      "Nou jou getalle. Watter een lê verder na regs op die lyn? Dieselfde plek? Dan is hulle gelyk.",
     digits: (a, x, b, y) => `Tel die syfers. ${a} het ${x} en ${b} het ${y}.`,
     extraPlace: (hi, lo, place) =>
       `Kyk na die ${place}. ${lo} het geen nie, want dit is te klein. Dus is ${hi} groter.`,
@@ -60,6 +63,7 @@ export const howTo2Af: HowTo2Messages = {
     jump: (k, to) => `Spring ${k}. Jy is by ${to}.`,
     toTen: (k, to) => `Gaan eers tot by die volgende vol tien. Spring ${k}. Jy is by ${to}.`,
     together: (sum) => `Sit die spronge bymekaar: ${sum}.`,
+    more: (hops) => hops.map((x) => `${x.k} verder is ${x.to}.`).join(" "),
     oneJump: (k) => `Die sprong is ${k}. Dus kom ${k} in die blokkie.`,
     yoursJump: "Probeer nou self. Begin by die deel wat jy ken. Hoe ver is dit tot by die geheel?",
     partWhole: (c, a) => `${c} is die geheel. ${a} is een deel. Die ? is die ander deel.`,
@@ -116,12 +120,13 @@ export const howTo2Af: HowTo2Messages = {
   times: {
     means: (k, u) => `${k} × ${u} beteken ${k} groepe van ${u}. Hier is ${k} leë bokse.`,
     fill: (k, u) => `Elke boks kry ${u}. Nou is daar ${k} gelyke groepe.`,
-    count: (u, run) => `Tel in ${u}'s, een getal vir elke boks: ${run}.`,
+    count: (u, run) => `Tel in ${inThe(u)}, een getal vir elke boks: ${run}.`,
     last: (k, u, c) => `Jy het ${c} kolletjies getel. ${k} groepe van ${u} maak dus ${c}.`,
     yoursGroups: "Probeer nou self. Hoeveel groepe? Hoeveel in elkeen? Tel dan die groepe.",
     putRows: (k, u) => `Hier is ${k} rye van ${u}. Elke ry is een groep.`,
     turn: (u, k) => `Draai die kolletjies. Nou sien jy ${u} rye van ${k}.`,
-    countOther: (k, run) => `Geen kolletjie het bygekom of weggeraak nie. Tel in ${k}'s: ${run}.`,
+    countOther: (k, run) =>
+      `Geen kolletjie het bygekom of weggeraak nie. Tel in ${inThe(k)}: ${run}.`,
     sameBoth: (k, u, c) => `${k} × ${u} en ${u} × ${k} maak albei ${c}.`,
     yoursTurn: "Probeer nou self. Draai dit om in jou kop. Watter kant toe tel jy makliker?",
     asks: (c, u) => `${c} ÷ ${u} vra: hoeveel groepe van ${u} is daar in ${c}?`,
@@ -134,6 +139,8 @@ export const howTo2Af: HowTo2Messages = {
     inOneRow: (k, u, c) => `Daar is ${k} in elke ry: ${u} × ${k} = ${c}.`,
     undo: (k, u, c) =>
       `× en ÷ maak mekaar ongedaan. ${u} × ${k} = ${c}, dus is ${c} ÷ ${u} = ${k}.`,
+    inverse: (k, u, c) =>
+      `× en ÷ is omgekeerde bewerkings. ${u} × ${k} = ${c}, dus is ${c} ÷ ${u} = ${k}.`,
     yoursUndo:
       "Probeer nou self. Dink aan ×. Hoeveel groepe van die tweede getal maak die eerste getal?",
   },
@@ -299,8 +306,7 @@ export const howTo2Af: HowTo2Messages = {
     total: (rounds, half, length) =>
       `Elke volle draai is een uur. Ons het ${count(rounds, "volle draai", "volle draaie")}${half ? " en 'n halwe draai" : ""} gemaak: ${length}.`,
     yoursRounds: "Nou jou partytjie. Begin die horlosie by jou tyd. Tel die volle draaie.",
-    line: "Teken 'n lyn. Sit die ure daarop, almal ewe ver van mekaar af.",
-    mark: "Merk waar die partytjie begin en waar dit eindig.",
+    line: "Teken 'n lyn met die ure ewe ver van mekaar af. Merk die begin en die einde.",
     startMark: "begin",
     endMark: "einde",
     toHour: (h) => `Van die begin tot by ${h} is 'n halwe spasie.`,
@@ -536,6 +542,14 @@ export const howTo2Af: HowTo2Messages = {
   },
 
   percent: {
+    askHalf: (n) => `50% is die helfte. Wat is die helfte van ${n}?`,
+    askTen: (n) => `10% is een van 10 gelyke dele. Wat is ${n} ÷ 10?`,
+    twice: "Dit is twee keer soveel. Die helfte is minder as die geheel.",
+    minusHalf: "Dit is 50 minder. 50% is die helfte daarvan.",
+    minusTen: "Dit is 10 minder. Ons verdeel dit in 10 gelyke dele.",
+    tenth: "Dit is 'n honderdste: 1%. Ons verdeel dit net in 10 gelyke dele.",
+    each: (one) => `Elke deel is ${one}.`,
+    tapPrice: (n, up) => `Tik om ${count(n, "deel", "dele")} ${up ? "by te sit" : "weg te neem"}.`,
     whole: (p, amount) => `100% is alles: ${amount}. Ons soek ${p}% daarvan.`,
     half: (sum) => `50% is die helfte van 100%: ${sum}.`,
     halfAgain: (p, from, sum) => `${p}% is die helfte van ${from}%: ${sum}.`,
@@ -546,8 +560,6 @@ export const howTo2Af: HowTo2Messages = {
     up: (sum) => `Die prys styg. Tel dit dus by die ou prys: ${sum}.`,
     down: (sum) => `Die prys daal. Trek dit dus van die ou prys af: ${sum}.`,
     yoursOf: "Nou jou vraag. Wat is 100%? Watter maklike persentasie kan jy eerste uitwerk?",
-    yoursPrice:
-      "Nou jou prys. Watter maklike persentasie kan jy eerste uitwerk? Vra dan: styg of daal die prys?",
     parts: (p, n, d) => `${p}% is ${p} uit elke 100. Dit is ${n} uit elke ${d}.`,
     cut: (d, sum) => `Verdeel die bedrag dus in ${d} gelyke dele. Een deel: ${sum}.`,
     take: (n, sum) => `Ons soek ${n} van daardie dele: ${sum}.`,
@@ -556,6 +568,10 @@ export const howTo2Af: HowTo2Messages = {
     newDown: (d, n, all) =>
       `Die ou prys is ${d} dele. ${n} minder laat ${count(all, "deel", "dele")} oor.`,
     newPrice: (sum) => `Elke deel is ewe groot. Die nuwe prys is dus: ${sum}.`,
+    yoursPartsPrice:
+      "Nou jou prys. Verdeel dit in gelyke dele. Watter dele kom by of gaan weg? Tel by, of trek af.",
+    yoursPrice:
+      "Nou jou prys. Werk eers 'n maklike persentasie uit. Styg die prys? Tel by. Daal dit? Trek af.",
     yoursParts: "Nou jou vraag. Hoeveel uit 100? Maak dit 'n eenvoudiger breuk.",
   },
   minutes: {

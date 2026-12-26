@@ -39,6 +39,7 @@ import {
   type HelpView,
 } from "@/practice/session";
 import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
+import type { Step } from "@/practice/tutor";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import {
   quickSubjects,
@@ -50,6 +51,8 @@ import {
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
+import { withFairTwins } from "@/practice/fair-twin";
+import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
@@ -82,6 +85,8 @@ const TopicStart = z
   .object({
     topicId: z.uuid(),
     size: z.union([z.literal(SESSION_LENGTH), z.literal(SHORT_SESSION_LENGTH)]).optional(),
+    /** The child's own finished check-up this follows: then today's rests and holds are kept. */
+    after: z.uuid().optional(),
   })
   .strict();
 const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
@@ -208,9 +213,15 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size } = input.data;
+      const { topicId, size, after } = input.data;
       match = { topicId, size };
-      begin = () => startPractice(db, learner, topicId, { ...opts, size });
+      if (after) {
+        rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
+        begin = async () => {
+          const r = await practiseAfterCheckup(db, learner, after, opts);
+          return r?.topicId === topicId ? r.sessionId : null;
+        };
+      } else begin = () => startPractice(db, learner, topicId, { ...opts, size });
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
       if (!input.success) return invalid();
@@ -505,7 +516,11 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
       help: await openHelpStep(learner, at, r.help),
       ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
-  const result = await submitAnswer(db, learnerId, { sessionId, ...input.data });
+  const result = await submitAnswer(
+    await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
+    learnerId,
+    { sessionId, ...input.data },
+  );
   if (result.ok) return reply(false, result);
   if (result.reason === "already_answered" || result.reason === "not_found") {
     // The same answer sent again (the first reply was lost), or the round already finished:
@@ -531,7 +546,11 @@ export async function mobileHelp(request: Request, ctx: Ctx) {
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const { learner } = auth.session;
-  const result = await submitHelp(getDb(), learner.id, { sessionId, ...input.data });
+  const result = await submitHelp(
+    await withFairTwins(getDb(), learner.id, { sessionId, index: input.data.index }),
+    learner.id,
+    { sessionId, ...input.data },
+  );
   if (!result.ok) return refused(result.reason);
   const at = { sessionId, index: input.data.index };
   return mobileJson({
@@ -559,9 +578,19 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const db = getDb();
   const { learner } = auth.session;
-  const example = await tutorExample(db, learner.id, sessionId);
+  const old = await tutorExample(db, learner.id, sessionId);
+  // The website's lesson. It may be there when `old` is not: then the help was written down, and
+  // no example of the template was safe.
+  const shown = drafts().drafts ? await showMeHow(db, learner.id, sessionId, drafts()) : null;
+  const words = (steps: Step[]) =>
+    steps.map(({ say }) => ({ say, scene: { kind: "lines" as const, lines: [] } }));
+  // An older app reads `prompt` and `steps`. For a kind without a drafted lesson the old ones can
+  // hold the child's own answer, so it gets the checked example too.
+  const example =
+    shown && !shown.another
+      ? { prompt: shown.prompt, steps: shown.steps }
+      : (old ?? (shown && { prompt: shown.prompt, steps: words(shown.steps) }));
   if (example) {
-    const shown = drafts().drafts && (await showMeHow(db, learner.id, sessionId, drafts()));
     const lesson: PhoneLesson | null =
       shown && shown.handsOn
         ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)

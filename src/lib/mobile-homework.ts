@@ -26,6 +26,7 @@ import {
 } from "@/homework/child";
 import { formsFor } from "@/homework/forms";
 import type { AnswerKind } from "@/homework/help";
+import { openDoor } from "@/homework/open-check";
 import { MAX_INPUT } from "@/homework/read";
 import { signsFor } from "@/homework/signs";
 import { REPEAT_FROM } from "@/homework/visit";
@@ -147,12 +148,24 @@ export async function mobileHomeworkAsk(request: Request) {
   if (!input.success) return mobileJson({ error: "invalid_request" }, 400);
   const db = getDb();
   const learner = auth.session.learner;
-  const no = (why: Refusal) =>
-    mobileJson({
+  const no = async (why: Refusal) => {
+    // What is still open, and the button back to it: only when it can be finished now.
+    const door = why === "check_open" ? await openDoor(db, learner, opts) : null;
+    return mobileJson({
       version: VERSION,
       ok: false,
-      say: refusal(why, homeworkMessagesFor(learner.language)),
+      say: door?.say ?? refusal(why, homeworkMessagesFor(learner.language)),
+      ...(door && {
+        open: {
+          kind: door.kind,
+          id: door.id,
+          topicId: door.topicId,
+          subjectCode: door.subjectCode,
+          label: door.label,
+        },
+      }),
     });
+  };
 
   const ask = input.data;
   const newer = ask.version === 2;

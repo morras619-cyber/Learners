@@ -8,6 +8,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Mark, Pic } from "@/practice/how-to/act";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Visual } from "@/practice/visuals";
+import { FractionText } from "./ui";
 
 export type Ring = (className: string, style?: CSSProperties) => ReactNode;
 export type Size = { w: number; h: number };
@@ -302,8 +303,11 @@ const GUTTER = 42;
 /** A caption under a picture: what all of it is together. */
 export const Under = ({ text }: { text?: string }) =>
   text ? (
-    <p aria-hidden className="tutor-pop mt-1 text-center text-2xl font-extrabold text-[#c2410c]">
-      {text}
+    <p
+      aria-hidden
+      className={`tutor-pop mt-1 text-center font-extrabold text-[#c2410c] ${text.length > 24 ? "text-lg" : "text-2xl"}`}
+    >
+      <FractionText text={text} />
     </p>
   ) : null;
 

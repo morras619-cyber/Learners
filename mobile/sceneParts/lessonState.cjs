@@ -29,7 +29,7 @@ const TAP_ASKS = [
 /** What a step can point at in its picture (`mark`), all of them drawn. */
 const MARKS = [
   "start", "land", "count", "far", "span", "spans", "rows", "row", "split", "all", "rest", "one", "part", "each",
-  "open", "heads", "left", "names", "later", "worth", "called", "piece", "cols", "ten", "five",
+  "open", "heads", "left", "names", "later", "worth", "called", "piece", "cols", "ten", "five", "sum",
 ];
 
 const text = (x) => typeof x === "string";

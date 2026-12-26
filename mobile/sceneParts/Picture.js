@@ -13,7 +13,7 @@ import { GraphPiece, LessonGraph, Picto, Table } from "./Graphs";
 import { INK, T, Tap, Words } from "./kit";
 import { Jumps, openMark, Ruler } from "./NumberLines";
 import { Area, Chart, Lines } from "./Numbers";
-import { Joined, LessonClock, nextOnRim, PartsOfWhole, Stars, Under } from "./Pointing";
+import { Joined, LessonClock, nextOnRim, PartsOfWhole, Stars, Under, underRoom } from "./Pointing";
 import { Grouping, Plates, Rows, Sharing } from "./Things";
 const { SCENE_KINDS, VISUAL_KINDS } = require("./lessonState.cjs");
 
@@ -117,8 +117,15 @@ function Drawing({ show, last, hit, spots, headings, big, room, high, lang }) {
       return <Picto {...size} graph={pic.graph} look={pic} />;
     case "plates":
       return <Plates {...size} pic={pic} hit={hit} />;
-    case "drawn":
-      return <Drawn {...size} pic={pic} hit={hit} spots={spots} />;
+    case "drawn": {
+      const sum = pic.mark?.on === "sum" ? pic.mark.text : undefined;
+      return (
+        <View style={{ alignItems: "center" }}>
+          <Drawn {...size} high={size.high - underRoom(sum)} pic={pic} hit={hit} spots={spots} />
+          <Under text={sum} />
+        </View>
+      );
+    }
     case "dots":
       return <Rows {...size} pic={pic} last={last} hit={hit} />;
     case "bar":

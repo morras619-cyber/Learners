@@ -355,6 +355,7 @@
 
 /* The subject list, opened from Learn & Practise: a page torn from the sketchbook. */
 .sheet {
+  margin: auto;
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100dvh - 48px);
   border: 2.5px solid var(--ink);
@@ -413,7 +414,10 @@
   margin-top: 28px;
 }
 
+/* In the middle of the screen: the page's own reset takes a dialog's margins away. */
 .notice {
+  margin: auto;
+  width: 100%;
   max-width: min(360px, calc(100vw - 32px));
   border: 2.5px solid var(--ink);
   border-radius: 16px;
@@ -439,14 +443,20 @@
 }
 
 .notice button {
-  min-height: 48px;
-  min-width: 120px;
+  min-height: 52px;
+  width: 100%;
   border-radius: 14px;
   background: var(--ink);
   padding: 8px 20px;
   font-size: 18px;
   font-weight: 900;
   color: #fff;
+}
+
+.notice .quiet {
+  margin-top: 8px;
+  background: none;
+  color: var(--ink);
 }
 
 @media (min-width: 600px) {

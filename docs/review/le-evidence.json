@@ -1,5 +1,5 @@
 {
-  "asOf": "d9dfebb",
+  "asOf": "e8130bd",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -369,15 +369,15 @@
       "integration": "changed"
     },
     "src/homework/homework.db.test.ts": {
-      "commit": "bee3bec",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "c15d661",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/homework/homework.test.ts": {
-      "commit": "bee3bec",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "14e916a",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/homework/kinds.test.ts": {
@@ -669,7 +669,7 @@
       "integration": "same"
     },
     "src/lib/calm-rewards.db.test.ts": {
-      "commit": "d20087d",
+      "commit": "2f6c4e1",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -735,25 +735,25 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "d9dfebb",
+      "commit": "f3dea5a",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-family-languages.db.test.ts": {
-      "commit": "f432493",
+      "commit": "f3dea5a",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "f432493",
+      "commit": "bae75ad",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
-      "commit": "d9dfebb",
+      "commit": "f3dea5a",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -765,19 +765,19 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "45669cd",
+      "commit": "5d07ed2",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "fb48ad9",
+      "commit": "3a14332",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-same-as-web.db.test.ts": {
-      "commit": "93490de",
+      "commit": "c7c0f96",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"

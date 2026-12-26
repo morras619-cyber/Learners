@@ -279,6 +279,10 @@ export default function LiveLearningCentre({
         lang={lang}
         buddy={buddy}
         onExpired={onExpired}
+        onPractise={(round) => {
+          setCheckupId(null);
+          openSession(round.sessionId, round.subjectCode, round.fresh);
+        }}
         onClose={() => {
           setCheckupId(null);
           onPracticeChange?.(false);

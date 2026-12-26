@@ -41,6 +41,8 @@ import {
   type AnswerKind,
 } from "./help";
 import { isMore } from "./kinds";
+import { actedOut, handsOnLesson, type HandsOnExample } from "./lesson";
+import { openChecks } from "./open-check";
 import { readHomework, type Problem, type Sum } from "./read";
 
 export type HomeworkChild = {
@@ -63,28 +65,12 @@ const plain = (t: string) => t.replace(/[=?□\s\u00a0\u202f]/g, "");
  * Is something open today that the child must do without help? It counts also while the Brain
  * rests its topic: it can still take answers from an open screen, and its questions cannot all be
  * recognised one by one. So the message never says "finish it first" (that may not be possible),
- * but that help is back when it is done, or tomorrow.
+ * but that help is back when it is done, or tomorrow. Where it can be finished now, open-check.ts
+ * gives the button that opens it.
  */
 async function checkOpen(db: Db, childId: string, now: Date): Promise<boolean> {
-  const open = {
-    learnerProfileId: childId,
-    completedAt: null,
-    startedAt: { gte: startOfSaDay(now) },
-  };
-  const [session, test] = await Promise.all([
-    db.practiceSession.findFirst({
-      where: {
-        ...open,
-        OR: [
-          { kind: { in: ["checkup", "independent", "retest", "journey"] } },
-          { kind: "practice", activity: { in: ["memory", "mastery", "game_check"] } },
-        ],
-      },
-      select: { id: true },
-    }),
-    db.practiceTest.findFirst({ where: open, select: { id: true } }),
-  ]);
-  return session !== null || test !== null;
+  const { sessions, tests } = await openChecks(db, childId, now);
+  return sessions.length + tests.length > 0;
 }
 
 const signsOnly = (t: string) =>
@@ -175,6 +161,23 @@ export async function readSum(db: Db, child: HomeworkChild, input: string, opts:
 
 export type ExampleResult =
   { ok: true; prompt: string; steps: Step[] } | { ok: false; why: Refusal };
+/** For the website: the same example, where the child does the steps (lesson.ts). */
+export type DoExampleResult = ({ ok: true } & HandsOnExample) | { ok: false; why: Refusal };
+export async function doExampleFor(
+  db: Db,
+  child: HomeworkChild,
+  input: string,
+  opts: Opts & { rng: Rng },
+): Promise<DoExampleResult> {
+  const a = await allowed(db, child, input, opts);
+  if (!a.ok) return a;
+  const grade = child.gradeNumber;
+  const lesson = handsOnLesson(a.sum, grade, opts.rng, child.language);
+  if (lesson) return { ok: true, ...lesson };
+  const example = workedExample(a.sum, a.family, grade, opts.rng, messagesFor(child.language));
+  return { ok: true, ...actedOut(example, a.sum, grade) };
+}
+
 export async function exampleFor(
   db: Db,
   child: HomeworkChild,

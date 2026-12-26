@@ -8,15 +8,15 @@ import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
 import { afterEnd, stepEnd } from "@/diagnosis/step-end";
-import { displayTitle } from "@/components/kids/title";
 import { messagesFor } from "@/i18n";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { questionCalmFor } from "@/i18n/question-calm";
-import { togetherTopic } from "@/practice/look-together";
+import { lookedTogether, togetherTopic } from "@/practice/look-together";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { startJourneyAction } from "../../journey/actions";
-import { startStepAction } from "../actions";
+import { practiseAfterCheckupAction, startStepAction } from "../actions";
 import { DxCard } from "./DxCard";
 import { LookTogether } from "./LookTogether";
 import { ActivityHeader, BTN_PRIMARY, BTN_QUIET, FinishCard } from "@/components/kids/ui";
@@ -24,6 +24,7 @@ import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
+import { childTopicName } from "@/lib/topic-name";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -70,8 +71,10 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const w = kindEndMessagesFor(learner.language);
   const together =
     view.kind === "checkup" &&
-    after?.kind === "topic" &&
-    (await togetherTopic(getDb(), learner, view.sessionId, { drafts: allowDraftContent })) !== null;
+    (after?.kind === "topic" || after?.kind === "practise") &&
+    (await togetherTopic(getDb(), learner, view.sessionId, { drafts: allowDraftContent })) !==
+      null &&
+    !(await lookedTogether(getDb(), learner.id, view.topic.id));
   /** What to do now: only what is really there (walk review, H1). */
   const goOn = (look: { main: string; quiet: string }) =>
     after?.kind === "start" ? (
@@ -91,20 +94,47 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
         {dx.nextSteps}
       </Link>
     ) : (
+      afterCheckup(look)
+    );
+  /**
+   * No step yet: first the lesson to look at together, if there is one and it was not opened; after
+   * it (or without it) practice in the same topic, where "Show me how" teaches. Never a dead end.
+   */
+  const afterCheckup = (look: { main: string; quiet: string }) => {
+    const name = childTopicName(learner)(topic?.title ?? view.topic.title);
+    const practise = after?.kind === "practise" && (
+      <form action={practiseAfterCheckupAction.bind(null, view.sessionId)}>
+        <button type="submit" className={look.main} data-testid="practise-after">
+          {w.practise(name)}
+        </button>
+      </form>
+    );
+    // Nothing to practise today: the topic's own page is the way on.
+    const on = practise || (
+      <Link href={topicHref} className={look.main}>
+        {w.backTo(name)}
+      </Link>
+    );
+    return (
       <>
-        {together && (
+        {together ? (
           <LookTogether
             sessionId={view.sessionId}
             language={learner.language}
             buddy={buddy}
             className={look.main}
-          />
+          >
+            {on}
+          </LookTogether>
+        ) : (
+          on
         )}
-        <Link href={topicHref} className={together ? look.quiet : look.main}>
-          {w.backTo(displayTitle(topic?.title ?? view.topic.title))}
+        <Link href="/kids/home" className={look.quiet}>
+          {sessionEndMessagesFor(learner.language).stop}
         </Link>
       </>
     );
+  };
   // How long a check-up is follows from the answers, so no total is shown (H2).
   const total = view.kind === "checkup" ? null : view.total;
 

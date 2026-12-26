@@ -46,7 +46,10 @@ export function howToTimeInterval(s: Setting): HowTo | null {
     const stops = [k, k + full - a, 60 * Math.floor((b - a) / 60)];
     return b <= 12 * 60 + 55 &&
       b - a >= 10 &&
-      shape(a, b) === own &&
+      // One full hour says 60 in every example with a full hour in it: shorter, past the hour.
+      (mine === 60
+        ? b - a < 60 && b % 60 > 0 && shape(a, b).startsWith("false,false,false,false")
+        : shape(a, b) === own) &&
       ![...said, ...stops].includes(mine)
       ? { a, b }
       : null;

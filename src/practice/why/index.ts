@@ -32,7 +32,9 @@ export type Why = { workedStep: string; steps?: TutorLine[] };
 
 /** The sums in a sentence, for the picture next to it: "29 + 9 = 38". */
 const sumsIn = (say: string) =>
-  [...say.matchAll(/[\d√∛(][^:;.]*?=[^:;.]*?(?=[.;]|, (?=[\d√∛(])|$)/g)].map((x) => x[0].trim());
+  [...say.matchAll(/[\d√∛(][^:;.]*?=[^:;.]*?(?=[.;]|, (?:because|want) |, (?=[\d√∛(])|$)/g)].map(
+    (x) => x[0].trim(),
+  );
 
 export function whyFor(q: Asked, language: string | undefined): Why | null {
   const m = messagesFor(language);

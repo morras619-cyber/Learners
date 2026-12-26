@@ -14,8 +14,10 @@ import { displayTitle } from "@/components/kids/title";
 import { childTopicName } from "@/lib/topic-name";
 import type { HomeMessages } from "@/i18n/home-en";
 import { logServerError } from "@/lib/server-log";
+import { howManyFirst } from "@/i18n/how-many-questions";
 import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
+import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
 import { isHoliday, type Candidate, type Situation } from "./types";
@@ -97,6 +99,17 @@ export function boardFor(
 
 type Child = Parameters<typeof learnerOptions>[0] & { id: string };
 
+/** "A few questions", said truly: how many a new check-up starts with, when only one or two. */
+async function withCount(db: Db, child: Child, a: Candidate, topic: string, b: Board, o: HomeOpts) {
+  if (a.kind !== "checkup" || a.purpose !== "diagnose") return b;
+  const count = await checkupSize(db, child, a.topicId, o);
+  const { gradeNumber } = child;
+  // The youngest read a short note; the topic's own page says the rest.
+  const long = gradeNumber <= 3 && topic.split(/\s+/).length > 4;
+  const line = howManyFirst(child.language ?? "en", count, long ? null : topic);
+  return line ? { ...b, mission: line } : b;
+}
+
 /** The parent who set up the child's phone or browser, or null (defence in depth). */
 async function parentOf(db: Db, deviceId: string) {
   const device = await db.familyDevice.findFirst({
@@ -169,13 +182,17 @@ export async function subjectStep(
       learnerOptions(child, opts.allowDraftContent),
     );
     if (!topic) return null;
+    const title = childTopicName(child)(topic.title);
     const board = boardFor(
       childView({ ...p, primary: step }),
-      { title: childTopicName(child)(topic.title), subjectName: topic.subject.name },
+      { title, subjectName: topic.subject.name },
       m,
       opts.inviter,
     );
-    return { board, activity: step };
+    return {
+      board: await withCount(db, child, step, displayTitle(title), board, opts),
+      activity: step,
+    };
   } catch (error) {
     logServerError(error, { event: "subject_invitation" });
     return null;
@@ -220,18 +237,17 @@ export async function homeInvitation(
     const topic = id
       ? await topicForLearner(db, id, learnerOptions(child, opts.allowDraftContent))
       : null;
+    const title = topic ? childTopicName(child)(topic.title) : "";
+    const board = boardFor(
+      view,
+      topic && { title, subjectName: topic.subject.name, subjectCode: topic.subject.code },
+      m,
+      opts.inviter,
+    );
+    if (!topic || !p.primary) return { board, activity: topic ? p.primary : null };
     return {
-      board: boardFor(
-        view,
-        topic && {
-          title: childTopicName(child)(topic.title),
-          subjectName: topic.subject.name,
-          subjectCode: topic.subject.code,
-        },
-        m,
-        opts.inviter,
-      ),
-      activity: topic ? p.primary : null,
+      board: await withCount(db, child, p.primary, displayTitle(title), board, opts),
+      activity: p.primary,
     };
   } catch (error) {
     logServerError(error, { event: "intelligent_home" });

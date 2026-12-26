@@ -20,7 +20,8 @@ export const howTo2En = {
     countUp: (a: S, b: S) => `Count from 0. Which number do you say last: ${a} or ${b}?`,
     later: (lo: S, hi: S) => `You say ${lo} first. Then you must go on to get to ${hi}.`,
     why: (hi: S) => `Every number is one more than the number before it. So ${hi} is more.`,
-    yoursCount: "Now your numbers. Count up. Which one do you say last?",
+    yoursCount:
+      "Now your numbers. Count up. Which one do you say last? The same number? Then they are equal.",
     sameTens: (t: number) => `Both have ${count(t, "ten", "tens")}. So look at the ones.`,
     onesDecide: (a: number, b: number, hi: S) =>
       `${count(a, "one", "ones")} is more than ${count(b, "one", "ones")}. So ${hi} is more.`,
@@ -30,12 +31,14 @@ export const howTo2En = {
       `Look at the tens first. ${a} tens is more than ${count(b, "ten", "tens")}. So ${hi} is more.`,
     moreOnes: (lo: S, o: number) =>
       `${lo} has more ones. But ${count(o, "one", "ones")} is less than one ten.`,
-    yoursTens: "Now your numbers. Compare the tens first. The same? Then compare the ones.",
+    yoursTens:
+      "Now your numbers. Compare the tens, then the ones. All the same? Then they are equal.",
     line: (from: S, to: S) =>
       `Both numbers are between ${from} and ${to}. Draw that piece of the number line.`,
     place: (lo: S, hi: S) =>
       `Numbers get bigger to the right. ${hi} is to the right of ${lo}. So ${hi} is bigger.`,
-    yoursLine: "Now your numbers. Which one is further to the right on a number line?",
+    yoursLine:
+      "Now your numbers. Which one is further to the right? The same place? Then they are equal.",
     digits: (a: S, x: number, b: S, y: number) =>
       `Count the digits. ${a} has ${x} and ${b} has ${y}.`,
     extraPlace: (hi: S, lo: S, place: S) =>
@@ -67,6 +70,8 @@ export const howTo2En = {
     jump: (k: S, to: S) => `Jump ${k}. You are on ${to}.`,
     toTen: (k: S, to: S) => `Go to the next full ten first. Jump ${k}. You are on ${to}.`,
     together: (sum: S) => `Put the jumps together: ${sum}.`,
+    /** Several jumps in one step: "80 more is 100. 70 more is 170." */
+    more: (hops: { k: S; to: S }[]) => hops.map((x) => `${x.k} more is ${x.to}.`).join(" "),
     oneJump: (k: S) => `The jump is ${k}. So ${k} goes in the box.`,
     yoursJump: "Now you try. Start on the part you know. How far is it to the whole?",
     partWhole: (c: S, a: S) => `${c} is the whole. ${a} is one part. The ? is the other part.`,
@@ -141,6 +146,8 @@ export const howTo2En = {
     inOneRow: (k: S, u: S, c: S) => `There are ${k} in every row: ${u} × ${k} = ${c}.`,
     undo: (k: S, u: S, c: S) =>
       `× and ÷ undo each other. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
+    inverse: (k: S, u: S, c: S) =>
+      `× and ÷ are inverse operations. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
     yoursUndo:
       "Now you try. Think of ×. How many groups of the second number make the first number?",
   },
@@ -313,8 +320,7 @@ export const howTo2En = {
     total: (rounds: number, half: boolean, length: S) =>
       `Every full round is one hour. We made ${count(rounds, "full round", "full rounds")}${half ? " and a half round" : ""}: ${length}.`,
     yoursRounds: "Now your party. Start the clock at your time. Count the full rounds.",
-    line: "Draw a line. Put the hours on it, all the same distance apart.",
-    mark: "Mark where the party starts and where it ends.",
+    line: "Draw a line with the hours, all the same distance apart. Mark the start and the end.",
     startMark: "start",
     endMark: "end",
     toHour: (h: S) => `From the start to ${h} is half of a space.`,
@@ -559,6 +565,16 @@ export const howTo2En = {
 
   /** Percentages of an amount, and prices that go up or down. */
   percent: {
+    /** Questions about the first easy percentage, and what a wrong answer means. */
+    askHalf: (n: S) => `50% is half. What is half of ${n}?`,
+    askTen: (n: S) => `10% is one of 10 equal parts. What is ${n} ÷ 10?`,
+    twice: "That is twice as much. Half is less than the whole.",
+    minusHalf: "That is 50 taken away. 50% is half of it.",
+    minusTen: "That is 10 taken away. We share it into 10 equal parts.",
+    tenth: "That is a hundredth: 1%. We only share it into 10 equal parts.",
+    each: (one: S) => `Each part is ${one}.`,
+    tapPrice: (n: number, up: boolean) =>
+      `Tap to ${up ? "add" : "take away"} ${count(n, "part", "parts")}.`,
     whole: (p: S, amount: S) => `100% is all of it: ${amount}. We need ${p}% of it.`,
     half: (sum: S) => `50% is half of 100%: ${sum}.`,
     halfAgain: (p: S, from: S, sum: S) => `${p}% is half of ${from}%: ${sum}.`,
@@ -569,8 +585,6 @@ export const howTo2En = {
     up: (sum: S) => `The price goes up, so add that to the old price: ${sum}.`,
     down: (sum: S) => `The price goes down, so take that off the old price: ${sum}.`,
     yoursOf: "Now your question. What is 100%? Which easy percentage can you find first?",
-    yoursPrice:
-      "Now your price. Which easy percentage can you find first? Then ask: does the price go up or down?",
     parts: (p: S, n: S, d: S) => `${p}% is ${p} out of every 100. That is ${n} out of every ${d}.`,
     cut: (d: S, sum: S) => `So cut the amount into ${d} equal parts. One part: ${sum}.`,
     take: (n: S, sum: S) => `We need ${n} of those parts: ${sum}.`,
@@ -579,6 +593,10 @@ export const howTo2En = {
     newDown: (d: S, n: S, all: number) =>
       `The old price is ${d} parts. ${n} less leaves ${count(all, "part", "parts")}.`,
     newPrice: (sum: S) => `Every part is just as big. So the new price: ${sum}.`,
+    yoursPartsPrice:
+      "Now your price. Cut it into equal parts. Which parts come or go? Add them, or take them off.",
+    yoursPrice:
+      "Now your price. Find an easy percentage first. Does the price go up? Add. Down? Take it off.",
     yoursParts: "Now your question. How many out of 100? Make that a simpler fraction.",
   },
   /** How many minutes from one 24-hour time to another. */

@@ -51,6 +51,7 @@ import { missionsOn, todaysMission, type MissionView } from "@/missions/mission"
 import { journeyCards, type JourneyCard } from "@/learning/engine/sitting";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
+import { notOpenYet } from "@/i18n/not-open-yet";
 import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
 import { pizzaGameReady } from "@/games/pizza/payload";
@@ -199,6 +200,7 @@ async function ChildHome() {
             childProgressMessagesFor(learner.language).note,
             // Draft help: only where drafts may be shown (the page itself checks the same).
             getConfig().allowDraftContent ? homeworkMessagesFor(learner.language).note : null,
+            notOpenYet(learner.language),
             board.mascot?.other,
           )}
           subjects={subjects.map((s) => ({
@@ -422,6 +424,7 @@ function destinations(
   pizzaShop: boolean,
   progressNote: string,
   homeworkNote: string | null,
+  later: ReturnType<typeof notOpenYet>,
   other: { short: string; name: string } = h.somethingElse,
 ) {
   const d = h.destinations;
@@ -441,6 +444,7 @@ function destinations(
     notes: [n.learn, n.exams, homeworkNote ?? n.soon, world ? n.world : n.soon, "", progressNote],
     somethingElse: { label: other.short, name: other.name },
     notReady: h.notReady,
+    later,
     close: h.close,
   };
 }

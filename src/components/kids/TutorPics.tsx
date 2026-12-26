@@ -12,6 +12,7 @@ import type { Token, Tone } from "@/practice/tutor";
 import { GraphPiece, LessonGraph, PictoSvg, TableSvg, Under, POINT, wide } from "./LessonGraphs";
 import { Bracket, Joined, LessonClock, Parts, Stars } from "./LessonPics";
 import { ScenePicture } from "./Tutor";
+import { DrawnPicture } from "./TutorDraws";
 import { Check } from "./icons";
 import { FractionText } from "./ui";
 
@@ -48,7 +49,7 @@ const times = <T,>(n: number, make: (i: number) => T) =>
   Array.from({ length: n }, (_, i) => make(i));
 
 /** A soft ring round the thing itself; never smaller than a child's finger. */
-function Tap({
+export function Tap({
   hit,
   className = "",
   style,
@@ -91,7 +92,18 @@ function Hand({ under }: { under: boolean }) {
   );
 }
 /** A place in the picture that is an answer. */
-function Spot({ spots, i, children }: { spots: Spots; i: number; children: ReactNode }) {
+export function Spot({
+  spots,
+  i,
+  children,
+  clear = false,
+}: {
+  spots: Spots;
+  i: number;
+  children: ReactNode;
+  /** The picture itself is behind the button. */
+  clear?: boolean;
+}) {
   const tried = spots.tried.includes(i);
   return (
     <button
@@ -100,9 +112,9 @@ function Spot({ spots, i, children }: { spots: Spots; i: number; children: React
       aria-label={spots.labels[i]}
       disabled={tried}
       onClick={() => spots.onPick(i)}
-      className={`min-h-12 min-w-12 rounded-2xl bg-white ring-2 ring-[#8b80e8] transition active:scale-95 ${
-        tried ? "opacity-35" : "shadow-[0_3px_0_#d9d4ec]"
-      }`}
+      className={`min-h-12 min-w-12 rounded-2xl ring-2 ring-[#8b80e8] transition active:scale-95 ${
+        clear ? (tried ? "bg-white/70" : "") : "bg-white"
+      } ${tried ? "opacity-35" : clear ? "" : "shadow-[0_3px_0_#d9d4ec]"}`}
     >
       {children}
     </button>
@@ -145,7 +157,9 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
   const arc = (i: number) =>
     `M ${x(i)} ${Y - 5} Q ${(x(i) + x(i + 1)) / 2} ${Y - 2 * high} ${x(i + 1)} ${Y - 5}`;
   const middle = (i: number) => (x(i) + x(i + 1)) / 2;
-  const small = Math.min(26, Math.max(14, gap * 0.42));
+  // Never so big that the words of two jumps run into each other (−100 beside −1 000).
+  const widest = Math.max(...labels.map((l) => l.length));
+  const small = Math.min(26, Math.max(14, gap * 0.42), Math.max(12, (gap - 4) / (widest * 0.6)));
   const next = hit ? shown + 1 : -1;
   return (
     <div className="relative" style={lineBox}>
@@ -972,12 +986,14 @@ function Lines({
       : 28
     : Math.max(20, Math.min(big ? 48 : 42, 330 / (chars * 0.6), 150 / pic.lines.length));
   const blocks = blocksOf(pic);
+  // Two rows of hundreds: the numbers make room, so that the buttons stay on the screen.
+  const full = blocks !== null && blocks.hundreds > 4;
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className={`flex w-full flex-col items-center ${full ? "gap-1.5" : "gap-3"}`}>
       <div
         aria-hidden
-        className="flex max-w-full flex-col items-center gap-2 leading-tight font-extrabold"
-        style={{ fontSize: blocks ? Math.min(size, blocks.hundreds > 5 ? 26 : 30) : size }}
+        className={`flex max-w-full flex-col items-center leading-tight font-extrabold ${full ? "gap-0.5" : "gap-2"}`}
+        style={{ fontSize: blocks ? Math.min(size, full ? 21 : 30) : size }}
       >
         {pic.lines.map((line, i) => (
           <Line key={i} line={line} mark={pic.mark} />
@@ -1178,6 +1194,13 @@ export function Picture(props: Props) {
   const ring = (className: string, style?: CSSProperties) =>
     hit && <Tap hit={hit} className={className} style={style} />;
   switch (pic.kind) {
+    case "drawn":
+      return (
+        <div className="flex w-full flex-col items-center">
+          <DrawnPicture pic={pic} hit={hit} spots={spots} />
+          <Under text={pic.mark?.on === "sum" ? pic.mark.text : undefined} />
+        </div>
+      );
     case "clock":
       return (
         <LessonClock
@@ -1306,6 +1329,9 @@ export function AnswerKeys({
   onPick: (i: number) => void;
   label: string;
 }) {
+  // Words need more room than numbers.
+  const long = options.some((o) => o.length > 8);
+  const wide = !long && options.length > 2 && options.some((o) => o.length > 4);
   return (
     <div role="group" aria-label={label} className="flex gap-3" data-testid="act-options">
       {options.map((text, i) => {
@@ -1317,11 +1343,15 @@ export function AnswerKeys({
             data-act="key"
             disabled={gone || right !== null}
             onClick={() => onPick(i)}
-            className={`flex min-h-16 flex-1 items-center justify-center gap-1 rounded-[20px] bg-white px-2 text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
+            className={`relative flex min-h-16 min-w-0 flex-1 basis-0 items-center justify-center gap-1 rounded-[20px] bg-white px-2 ${long ? "text-lg leading-tight" : wide ? "text-2xl" : "text-3xl"} font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
               right === i ? "ring-green-500" : "ring-[#8b80e8]"
             } ${gone ? "opacity-35" : ""}`}
           >
-            {right === i && <Check className="h-6 w-6 text-green-600" />}
+            {right === i && (
+              <Check
+                className={`h-6 w-6 text-green-600 ${long || wide ? "absolute -top-2 -left-1 rounded-full bg-white" : ""}`}
+              />
+            )}
             <FractionText text={text} />
           </button>
         );

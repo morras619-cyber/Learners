@@ -9,6 +9,7 @@
  */
 import { formatNumber as f } from "../numbers";
 import type { Scene, Step, Token } from "../tutor";
+import { drawnAct, type Choose, type Drawn } from "./draw";
 import type { Visual } from "../visuals";
 import {
   equationIn,
@@ -36,6 +37,8 @@ export type Mark =
   | { on: "rows"; by?: number }
   | { on: "row"; text: string }
   | { on: "split"; n: number }
+  /** The sum that the step says, under a drawing that stays the same (under.ts). */
+  | { on: "sum"; text: string }
   /** Everything together. */
   | { on: "all"; text: string }
   /** A bar in parts: the white ones counted; the first; the first `n`. */
@@ -64,8 +67,9 @@ export type Mark =
   | { on: "ten" | "five" };
 
 /** Pictures only this layer draws: things that grow while the child works. */
-export type Pic = Drawn & { mark?: Mark };
-type Drawn =
+export type Pic = Shown & { mark?: Mark };
+type Shown =
+  | Drawn
   | Exclude<Scene, { kind: "jumps" | "dots" }>
   /** `first`: one row (or, after a turn, one column) in another colour, to follow it. */
   | (Extract<Scene, { kind: "dots" }> & { first?: "row" | "col" })
@@ -173,6 +177,8 @@ export type TapAsk =
   | "takeColour"
   | "cut"
   | "together"
+  /** The step's own words say what to tap (draw.ts). */
+  | "drawn"
   | "openTen"
   | "openHundred"
   | "openTenBlock"
@@ -216,6 +222,11 @@ export type DoStep = Step & {
   share?: number;
   /** A better picture than `scene`, which only this layer can draw. */
   draw?: Pic;
+  /** What to tap on this drawing, in the child's language. */
+  tap?: string;
+  /** A question the lesson asks itself, and the picture it is asked about. */
+  choose?: Choose;
+  before?: Pic;
   /** Another number or another look, not a change to the picture before: nothing goes away. */
   fresh?: boolean;
 };
@@ -227,7 +238,7 @@ function bare(pic: Pic): Pic {
   return rest;
 }
 
-export const MAX_TAPS = 5;
+export const MAX_TAPS = 6;
 /** After this many the child has seen how it goes; the rest fills itself in. */
 const TAPS_WHEN_MANY = 3;
 export const maxActs = (grade: number) => (grade <= 3 ? 3 : 4);
@@ -298,7 +309,7 @@ export function blocksOf(scene: Pic): Blocks | null {
   return { hundreds: left[2] / 100, tens: left[1] / 10, ones: left[0] };
 }
 
-/** One frame per thing while that is at most five taps; else a frame per colour. */
+/** One frame per thing while that is at most six taps; else a frame per colour. */
 function barFrames(from: Of<"bar">, to: Of<"bar">): Pic[] {
   const at = (a: number, b: number): Pic => ({ kind: "bar", d: to.d, a, b });
   const count = Math.abs(to.a - from.a) + Math.abs(to.b - from.b);
@@ -653,6 +664,8 @@ function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
   const was = bare(pictureOf(steps[i - 1]));
   const pic = pics[i];
   const before = pics[i - 1];
+  const own = drawnAct(before, s, pic);
+  if (own || s.draw?.kind === "drawn") return own && { at: i, ...own };
   if (pic.kind === "sharing") {
     const from = before.kind === "sharing" ? before.rounds : 0;
     return pic.rounds > from

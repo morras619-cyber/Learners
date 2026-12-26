@@ -350,9 +350,15 @@ async function sitting(k: Kid) {
     // Which skill this is about is always on a teaching screen, by its own name.
     if (!checkup) expect(app.text()).toContain(skillName(k, v.skillId));
     if (v.completed) {
-      if (checkup && !v.end) {
+      if (checkup && v.practise !== undefined) {
         // A check-up never says how it went: thanked, whatever the answers were.
-        expect(app.text()).toContain(say(k, "Thank you for trying!", "Dankie dat jy probeer het!"));
+        expect(app.text()).toContain(
+          say(
+            k,
+            "Thank you! Your answers help me teach you.",
+            "Dankie! Jou antwoorde help my om jou te leer.",
+          ),
+        );
         expect(app.text()).not.toMatch(PRAISE);
       } else if (tries.length > 0 && !tries.includes(true)) {
         // Nothing right alone, extra practice and "ask a grown-up" too: tried, not "Great work!".
@@ -364,7 +370,9 @@ async function sitting(k: Kid) {
           ...{ day: today, said: app.text(), lesson },
           allRight: mine.length > 0 && mine.every((a) => a.right && !a.helped),
         });
-      return tap(checkup ? say(k, "Finish", "Klaar") : go);
+      // In the welcome the way on is the welcome's own; elsewhere the child may stop or practise.
+      const stop = say(k, "Stop for now", "Stop vir eers");
+      return tap(checkup ? (canTap(stop) ? stop : say(k, "Finish", "Klaar")) : go);
     }
     if (v.lessonExplanation) {
       lesson = true;
@@ -519,11 +527,12 @@ async function doesWhatIsOffered(k: Kid) {
     expect(app.text()).toContain(board.line);
     if (kind === "none") break;
     expect(app.text()).toContain(await topicName(k, topicId));
-    await tap(n === 0 ? button()! : board.action);
+    await tap(n === 0 || !canTap(board.action) ? button()! : board.action);
     if (kind === "topic") await round(k);
     else if (["checkup", "journey", "practice"].includes(kind)) await sitting(k);
     else throw new Error(`the home offered something this family does not know: ${kind}`);
-    if (canTap(say(k, "Sign out", "Meld af"))) break;
+    // "Stop for now" after a check-up goes home: these children take the home's next one there.
+    if (canTap(say(k, "Sign out", "Meld af")) && kind !== "checkup") break;
   }
   reads(k);
   const home = say(k, "Back home", "Terug huis toe");

@@ -130,6 +130,8 @@ export function phoneLesson(
     another?: DoStep[];
     onesHeading?: string;
     handsOn: HandsOn;
+    /** "Your question", when the steps are about it and not about another example. */
+    heading?: string;
   },
   language: string,
 ): PhoneLesson {
@@ -195,7 +197,7 @@ export function phoneLesson(
   const ui = lessonWords(language);
   return {
     band: bandOf(grade),
-    heading: x.prompt === null ? ui.yourQuestion : ui.example,
+    heading: x.heading ?? (x.prompt === null ? ui.yourQuestion : ui.example),
     prompt: x.prompt,
     yours,
     headings,

@@ -29,6 +29,7 @@ import {
   exampleAction,
   freshAction,
   lessonAction,
+  openDoorAction,
   practiceTopicAction,
   readSumAction,
 } from "@/app/kids/homework/actions";
@@ -148,6 +149,9 @@ describe("the Homework Helper (LE6)", () => {
     const text = JSON.stringify(said).replace(/[\s\u00a0\u202f]/g, "");
     expect(text).not.toContain("7023");
     expect(said[0]).toMatchObject({ ok: true });
+    // The child does the steps; the second way comes along.
+    expect(said[1]).toMatchObject({ ok: true, handsOn: { ask: true }, own: expect.any(String) });
+    expect(said[1]).toHaveProperty("another");
     expect(said.at(-2)).toMatchObject({ status: "wrong", last: true });
     expect(await answerAction({ sum, answer: "7023", tries: 0 })).toMatchObject({
       status: "right",
@@ -239,6 +243,47 @@ describe("the Homework Helper (LE6)", () => {
       expect(homeworkMessagesFor(language).checkOpen).not.toMatch(/finish it first|eers klaar/i);
       expect(homeworkMessagesFor(language).checkOpen).toMatch(/tomorrow|môre/);
     }
+  }, 60_000);
+
+  it("one button leads back to exactly what is open, when it can be finished now", async () => {
+    const { childId, learner } = await child();
+    expect(await openDoorAction()).toBeNull();
+    const { topicId, topic, objectives } = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR6-ADDSUB" },
+      select: {
+        topicId: true,
+        topic: { select: { subjectId: true } },
+        objectives: { select: { objectiveId: true } },
+      },
+    });
+    const c = await startCheckup(db, learner!, topicId, { allowDraftContent: true });
+    if (!c.ok) throw new Error(c.reason);
+    // Opened and left with nothing answered: still no help, but a way out.
+    expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "check_open" });
+    expect(await openDoorAction()).toMatchObject({
+      href: `/kids/checkup/${c.sessionId}`,
+      label: "Finish it now",
+    });
+    // A test open as well: the newest first, with the true number of questions left.
+    const items = [0, 1, 2].map(() => ({ objectiveId: objectives[0].objectiveId }));
+    const test = {
+      learnerProfileId: childId,
+      subjectId: topic.subjectId,
+      minutes: 20,
+      plan: { items },
+    };
+    await db.practiceSession.deleteMany({ where: { learnerProfileId: childId } });
+    const t = await db.practiceTest.create({ data: test });
+    expect(await openDoorAction()).toMatchObject({
+      href: `/kids/test/${t.id}`,
+      label: "Finish it now: 3 questions left",
+    });
+    // The topic rests: it cannot be finished now, so no button and no promise.
+    await referredJourney(db, childId, new Date());
+    expect(await openDoorAction()).toBeNull();
+    // Another child never gets a way into it.
+    await child();
+    expect(await openDoorAction()).toBeNull();
   }, 60_000);
 
   it("another child's open check-up does not stop this child", async () => {
