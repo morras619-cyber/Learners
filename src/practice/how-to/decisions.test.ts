@@ -180,7 +180,7 @@ const JUDGES: Judge[] = [
     /counters are there altogether|tellers is daar altesaam/,
     (_, a) => n(a.o) === numbers(a.prompt).reduce((x, y) => x * y, 1),
   ],
-  [/Which jump leaves you|Watter sprong laat/, (_, a) => valueOf(a.o.replace(/^\+ /, "")) === 0],
+  [/Which jump leaves you|watter sprong staan/, (_, a) => valueOf(a.o.replace(/^\+ /, "")) === 0],
   [
     /How do we write (\d+) groups of (\d+)|Hoe skryf ons (\d+) groepe van (\d+)/,
     (m, a) => {
@@ -332,7 +332,7 @@ const PICTURE_WORDS = /\bplates?\b|\bborde?\b|\brow ends\b|\bry eindig\b/;
 /** "That is 4 + 26", "Dit is 7 × 3 ...": what the choice is said to be. */
 const saysItIs = new RegExp(String.raw`^(?:That is|Dit is) (${EXPR})(?=[.:]|$)`);
 const equation = new RegExp(
-  String.raw`(?<![\d,+−×÷] ?)(${EXPR}) = (${NUMBER})(?![\d,/]| ?[+−×÷])`,
+  String.raw`(?<![\d,+−×÷] ?)(${EXPR}) = (${NUMBER})(?!,?\d| \d{3}|/| ?[+−×÷])`,
   "g",
 );
 
