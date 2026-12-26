@@ -70,5 +70,86 @@ export const howTo9En = {
     turned: (name: S) => `It must make a quarter turn, and that is a right angle: ${name}.`,
     yoursPencil: "Now you. Lay a pencil on one of your lines. Slide it only, or turn it too?",
   },
+
+  /** Mean, median, mode and range of a short list of numbers. */
+  data: {
+    altBars: (list: S) => `Bars as high as the numbers: ${list}.`,
+    altCards: (list: S) => `Cards with the numbers ${list}.`,
+    share: "The mean is what each one would get if we shared everything equally.",
+    tapAdd: "Tap to put everything together.",
+    all: (sum: S) => `First all of it together: ${sum}.`,
+    askParts: (total: S) => `Into how many equal parts do we share ${total}?`,
+    everyOne: (list: S) => `Every number gets a share. Count them: ${list}.`,
+    shared: (n: S, sum: S) => `${n} numbers, so ${n} equal parts: ${sum}.`,
+    between: (low: S, mean: S, high: S) =>
+      `${mean} lies between ${low} and ${high}: some had more than that, some less.`,
+    yoursMean:
+      "Now you. Add up and divide by how many numbers there are. Is that between your smallest and biggest?",
+    level: "Another way: make all the bars level. What sticks out on top fills the gaps.",
+    askLevel: "At which height does it fit exactly?",
+    uneven: (at: S, over: S, under: S) =>
+      `Line at ${at}: ${over} above it, but ${under} open under it. That does not fit.`,
+    even: (over: S, under: S) => `Above the line: ${over}. Open under it: ${under}. That fits.`,
+    tapLevel: "Tap to move the tops into the gaps.",
+    levelled: (mean: S) => `Now all are level at ${mean}. That is the mean.`,
+    yoursLevel: "Now you. Guess a height. Is there as much above it as is open under it?",
+
+    middle: "The median is the middle number, but only when they stand in order.",
+    askMiddle: (n: S) => `Here ${n} stands in the middle. Is that the median?`,
+    yes: "Yes",
+    no: "No",
+    notSorted: "Look along the row. Does every number get bigger?",
+    notYet: "No. The numbers do not stand in order yet, so the middle says nothing yet.",
+    tapSort: "Tap to put them in order.",
+    sorted: (list: S) => `From small to big: ${list}.`,
+    tapCross: "Tap to cross off one on each side.",
+    left: (n: S) => `One smallest and one biggest go, until one is left: ${n}.`,
+    yoursMedian: "Now you. Put your numbers in order first. Then cross off one on each side.",
+    string:
+      "Another way: hold a string at the top of one bar. Which bars are lower, and which higher?",
+    askString: "At which number are there as many lower bars as higher bars?",
+    counts: (n: S, low: S, high: S) =>
+      `At ${n}: ${low} lower and ${high} higher. That is not equal.`,
+    same: (n: S, k: S) => `${k} lower and ${k} higher. So ${n} is the middle one, the median.`,
+    yoursString:
+      "Now you. Take one number. Are there as many smaller ones as bigger ones? If not, try the next.",
+
+    often: "The mode is the number that appears most often.",
+    tapStack: "Tap to put the same numbers on one pile.",
+    stacked: "Now the same numbers are on one pile. We look at how high each pile is.",
+    askMode: "Which number is the mode?",
+    times: (n: S, k: number) =>
+      `${n} appears ${k === 1 ? "only once" : `${k} times`}. Is there one that appears more often?`,
+    howOften: (k: S) => `${k} is how often it appears. We want the number itself.`,
+    theMode: (n: S, k: S) => `${n} appears ${k} times, the most of all. So the mode is ${n}.`,
+    yoursMode: "Now you. Go along your list. Which number do you meet again?",
+    line: "Another way: put them in order. The same numbers then stand next to each other.",
+    askGroup: "Which number has the longest group?",
+    group: (n: S, k: S) => `${k} times ${n}, next to each other. No other group is longer.`,
+    yoursGroup: "Now you. Write your numbers in order. Where do the same ones stand together?",
+
+    spread: "The range says how far the smallest and the biggest number are apart.",
+    askTwo: "Which two numbers do we need?",
+    and: (a: S, b: S) => `${a} and ${b}`,
+    firstLast: "Those only stand first and last. Look for the smallest and the biggest.",
+    bothBig: "Those are the two biggest. We need the smallest one too.",
+    found: (low: S, high: S) => `The smallest is ${low} and the biggest is ${high}.`,
+    askApart: (low: S, high: S) => `How far is it from ${low} to ${high}?`,
+    fromZero: (high: S) => `${high} is how far it is from 0. We start at the smallest.`,
+    noPlus: "That is added up. How far apart means: take away.",
+    apart: (sum: S) => `${sum}. That is the range.`,
+    yoursRange:
+      "Now you. Find the smallest and the biggest of your numbers. How far apart are they?",
+    altLine: (low: S, high: S) => `A number line with ${low} and ${high} marked.`,
+    jump: "Another way: jump on a number line. Every number of the list lies somewhere on it.",
+    askStart: "Where do we start to jump?",
+    zero: "Nothing of our list lies there. Start where the numbers start.",
+    topFirst: "That is where the numbers stop. We are jumping forwards.",
+    start: (low: S) => `At the smallest number: ${low}. We stop at the biggest.`,
+    tapJump: "Tap to jump.",
+    jumps: (sum: S) => `All the jumps together: ${sum}. That is the range.`,
+    oneJump: (far: S) => `The jump is ${far} long. That is the range.`,
+    yoursJump: "Now you. Start at your smallest number. Jump to your biggest. How far was it?",
+  },
 };
 export type HowTo9Messages = typeof howTo9En;
