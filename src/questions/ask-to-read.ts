@@ -18,8 +18,9 @@ import { clipUrl } from "./read-aloud";
 
 /** "Find this word: bag" / "Soek dié woord: tas": reading the word is the task. */
 const FIND_WORD = /^(Find this word|Soek dié woord)\b/;
+export const findsWrittenWord = (prompt: string) => FIND_WORD.test(prompt.normalize("NFC").trim());
 
-export function askToRead(q: {
+type Asked = {
   grade: number;
   /** The question's place in the round, from 0. */
   index: number;
@@ -32,16 +33,18 @@ export function askToRead(q: {
   passage: boolean;
   picture: boolean;
   noHints: boolean;
-}): boolean {
+};
+
+export function askToRead(q: Asked): boolean {
+  const own = q.ownLanguage ?? q.language;
+  return !clipUrl(own === "af" ? "af" : "en", q.prompt) && needsReader(q);
+}
+
+/** The same rule before looking for a recording: the phone may not be able to play one. */
+export function needsReader(q: Asked): boolean {
   if (q.grade > 3 || q.noHints || q.passage) return false;
   const own = q.ownLanguage ?? q.language;
-  if (clipUrl(own === "af" ? "af" : "en", q.prompt)) return false;
   if (q.stored)
-    return (
-      q.grade === 1 &&
-      own !== q.language &&
-      q.index === 0 &&
-      !FIND_WORD.test(q.prompt.normalize("NFC").trim())
-    );
+    return q.grade === 1 && own !== q.language && q.index === 0 && !findsWrittenWord(q.prompt);
   return !q.picture && countWords(q.prompt) > YOUNG_BUBBLE_WORDS;
 }

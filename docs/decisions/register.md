@@ -1458,7 +1458,11 @@ they are next relied on.
   of a First Additional Language round. Never where the child must find a written word, never for a passage, the child's own language, a challenge, a test or a check-up.
 - The first set: `docs/review/read-aloud-teaching-clips.md`, 29 lines in each language, about 4 minutes
   together. The words are drafts: a teacher and a language reviewer first.
-- Not built: the button in the phone app.
+- The phone app has the same button, "Ask someone" line and rules, built up to the player. It
+  cannot play sound yet, so a child there sees the line and never the button.
+- Not built: sound in the phone app. It needs a sound package with native code (for example
+  expo-audio) and a new app build, which the founder approves first (open question 564). The
+  app's own fixed lines (such as when the lion rests) have no button on the phone.
 
 ### FD-0101 · Waits after wrong PINs that grow, and "Open it now" for the parent (issue #127)
 

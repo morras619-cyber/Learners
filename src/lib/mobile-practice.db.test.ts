@@ -784,6 +784,38 @@ describe("phone practice: whose session it is", () => {
     expect(await db.attempt.count({ where: { practiceSessionId: id } })).toBe(0);
   });
 
+  it("#109: tells a Grade 1 child to ask someone at the start of a round in the added language only", async () => {
+    // Not from the topics' own order: every topic with stored questions in the two languages.
+    const topicOf = async (subject: string, grade: number) =>
+      (
+        await db.question.findFirstOrThrow({
+          where: {
+            source: "authored",
+            objective: { topic: { subject: { code: subject }, grade: { number: grade } } },
+          },
+          select: { objective: { select: { topicId: true } } },
+          orderBy: { authoredKey: "asc" },
+        })
+      ).objective.topicId;
+    const asked = async (grade: number, subject: string) => {
+      const { token } = await phoneChild(grade);
+      const id = await start(token, await topicOf(subject, grade));
+      const first = await view(token, id);
+      expect(first.current.tap).toBeTruthy();
+      expect(keys(first).has("read")).toBe(false); // no recording exists
+      await answer(token, id, { index: 0, answer: await scriptedAnswer(db, id, 0, true) });
+      const second = await view(token, id);
+      expect(second.index).toBe(1);
+      expect(second.current).not.toHaveProperty("askToRead");
+      return { ask: first.current.askToRead === true, prompt: first.current.prompt as string };
+    };
+    const fal = await asked(1, "AFRFAL");
+    expect(fal.ask).toBe(!/^Soek dié woord/.test(fal.prompt));
+    // Controls: the child's own language, and an older child.
+    expect((await asked(1, "ENGHL")).ask).toBe(false);
+    expect((await asked(4, "AFRFAL")).ask).toBe(false);
+  });
+
   it("works in production too (founder directive, 22 December 2026: one application)", async () => {
     const { token } = await phoneChild(4);
     state.production = true;

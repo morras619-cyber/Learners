@@ -88,6 +88,9 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
   It never contains the answer, the marking key, the worked step or the tutor's facts (tested).
 - `visual`: picture data (see "Visual data specification" below). `visualText`: the same picture in words, in the child's language (the website's screen-reader text): read it aloud, and show it if the phone cannot draw that `kind` yet.
 - `tap` (hand-written questions): `{format, prompt, options: [{key, text, emoji?}], targets?, passage?, picture?, showWords?, language?, hint, wordLanguage?}`. `hint` is `""` when hints are off (memory and mastery challenges).
+- **Read aloud (#109, optional fields; an older app ignores them).** `current.read` and `help.twin.read`: the address of an approved recording of a hand-written question's `prompt`, `/audio/{en|af}/{clip id}.mp3` on the same server (a public file: send no token). `reads` on `lesson`, on `wordLesson` and on a stored lesson: `{"exact words of a line": address}`. There are no recordings today, so none of these is sent. Never sent for options, the hint, a passage or a question that asks the child to find a written word.
+- `askToRead: true` on `current` or `help.twin`: show "Ask someone to read with you." when there is no button to press, and never while `noHints` is true. The rule is the website's (`src/questions/ask-to-read.ts`).
+- The phone app cannot play sound yet: `mobile/readPlayer.cjs` has no player, so it shows no button and shows the line. Playing needs a sound package with native code (for example `expo-audio`) and a new app build.
 - `noHints: true`: no Hint and no "Show me how" before answering.
 - `startWithTutor: true`: first question of a topic the child has never practised: open the worked example (`POST example`) straight away.
 - `showsDraft: true`: show the prototype banner.

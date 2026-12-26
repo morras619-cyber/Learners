@@ -26,6 +26,7 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
+import { lessonLines, readsFor, withReading, wordLessonLines } from "@/lib/mobile-read-aloud";
 import { mendRound } from "@/practice/mend-round";
 import {
   answeredResult,
@@ -393,6 +394,11 @@ function withVisualText<T extends { visual: Visual | null } | null>(q: T, langua
 
 const drafts = () => ({ drafts: getConfig().allowDraftContent });
 type WithLesson = Explained & { lesson?: PhoneLesson };
+/** The lesson with the recordings of its lines, where there are any (#109). */
+const withReads = (lesson: PhoneLesson, learner: MobileLearner) => ({
+  ...lesson,
+  ...readsFor(learner.language, lessonLines(lesson), "lesson"),
+});
 
 /**
  * A question that is finished, with its own steps as a lesson to play (as the website's "Show me
@@ -407,7 +413,10 @@ async function withOwnLesson<T extends Explained>(
   const own = await ownQuestionSteps(getLearnerDb(), learner.id, at, shown, drafts());
   if (!own.tutor || !own.handsOn) return shown;
   const { tutor: steps, onesHeading, handsOn } = own;
-  const lesson = phoneLesson({ prompt: null, steps, onesHeading, handsOn }, learner.language);
+  const lesson = withReads(
+    phoneLesson({ prompt: null, steps, onesHeading, handsOn }, learner.language),
+    learner,
+  );
   return { ...shown, lesson };
 }
 
@@ -421,7 +430,10 @@ async function openHelpStep(
   return {
     ...help,
     first: await withOwnLesson(learner, at, help.first),
-    twin: withVisualText(help.twin, learner.language),
+    twin: withReading(withVisualText(help.twin, learner.language), learner, {
+      index: at.index,
+      noHints: false, // the phone keeps the round's own `noHints` and says nothing in a challenge
+    }),
   };
 }
 
@@ -452,7 +464,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
     startWithTutor: view.startWithTutor && !getConfig().intelligentHome,
     topic: await inChildWords(getLearnerDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
-    current: withVisualText(view.current, language),
+    current: withReading(withVisualText(view.current, language), learner, view),
     help: await openHelpStep(learner, { sessionId, index: view.index }, view.help),
     ...(view.current && (await wordLessonNow(learner.id, sessionId))),
     ...(end && { end }),
@@ -628,7 +640,7 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (example) {
     const lesson: PhoneLesson | null =
       shown && shown.handsOn
-        ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)
+        ? withReads(phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language), learner)
         : null;
     return mobileJson({ version: VERSION, ...example, ...(lesson && { lesson }) });
   }
@@ -639,7 +651,10 @@ export async function mobileExample(request: Request, ctx: Ctx) {
     version: VERSION,
     prompt: found.prompt,
     steps: found.steps.map(({ say }) => ({ say })),
-    wordLesson,
+    wordLesson: {
+      ...wordLesson,
+      ...readsFor(wordLesson.language, wordLessonLines(wordLesson), "lesson"),
+    },
   });
 }
 

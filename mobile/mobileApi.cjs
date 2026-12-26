@@ -100,6 +100,9 @@ function createMobileApi(base, fetcher = fetch) {
     }
   }
   return {
+    // "Read to me" (#109): the full address of one of our own recordings, by its clip id only.
+    audio: (path) =>
+      /^\/audio\/(en|af)\/\1-[0-9a-f]{16}\.mp3$/.test(path) ? base.replace(/\/$/, "") + path : null,
     link: (code) => call("/device/link", undefined, { code }),
     children: (token) => call("/device/children", token),
     login: (token, childId, pin) => call("/session/login", token, { childId, pin }),

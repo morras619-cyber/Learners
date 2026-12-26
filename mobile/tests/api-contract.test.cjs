@@ -131,7 +131,15 @@ const cases = [
 ];
 
 test("every public client method has a contract case", () => {
-  assert.deepEqual(Object.keys(createMobileApi(base)).sort(), cases.map(([name]) => name).sort());
+  assert.deepEqual(Object.keys(createMobileApi(base)).sort(), ["audio", ...cases.map(([name]) => name)].sort());
+});
+
+test("a recording's address: only our own server's, only a clip id, and nothing is fetched for it", () => {
+  const api = createMobileApi(base + "/", () => assert.fail("nothing may be fetched"));
+  const good = "/audio/en/en-0123456789abcdef.mp3";
+  assert.equal(api.audio(good), base + good);
+  for (const bad of [undefined, "", "/audio/af/en-0123456789abcdef.mp3", "https://x.test" + good, good + "?child=1", "/audio/en/../x.mp3", "@x.test/a.mp3"])
+    assert.equal(api.audio(bad), null, bad);
 });
 
 for (const [name, args, method, path, token, body] of cases) {

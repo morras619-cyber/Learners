@@ -60,6 +60,7 @@ import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
+import { readsFor } from "@/lib/mobile-read-aloud";
 import fractionsFile from "../../data/diagnostics/grade6_fractions.json";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { childTopicName } from "@/lib/topic-name";
@@ -560,6 +561,11 @@ export function lessonForPhone(
 ) {
   const m = messagesFor(lesson.english ? "en" : language);
   return {
+    ...readsFor(
+      lesson.english ? "en" : language,
+      lesson.steps.map((s) => s.text),
+      "lesson",
+    ),
     skillId: lesson.skillId,
     /**
      * The phone's hands-on fraction explorer (P0.1) belongs to the Grade 6 fractions lessons
