@@ -28,9 +28,16 @@ export const howTo6Af: HowTo6Messages = {
     askEnough: (place, need) => `${place}: ons moet ${need} wegneem. Is daar genoeg?`,
     yes: "Ja",
     no: "Nee",
-    count: (places, have) => `Tel die ${places} in die prent. Daar is net ${have}.`,
+    count: (places, have) =>
+      `Tel die ${places} in die prent. Daar is ${have === "0" ? "niks nie" : `net ${have}`}.`,
     notEnough: (have, need, next) =>
       `${have} is minder as ${need}. Ons maak dus eers 1 ${next} los.`,
+    askSwap: (place, sum) => `${place}: ${sum}. Moet ons hier ruil?`,
+    onlyTen: (sum) => `Ons ruil net as daar 10 of meer is. Hier is ${sum}.`,
+    seeEnough: (places, have) => `Tel die ${places} in die prent: ${have}.`,
+    askLand: (sum) => `Waar land ons? ${sum}`,
+    wrongWay: "Dit is die verkeerde kant toe. Kyk na die lyn: word die getalle meer of minder?",
+    place: (n, d, places) => `${n} is ${d} ${places}. Kyk weer na daardie plek.`,
     tapOpen: (next) => `Tik om 1 ${next} los te maak. Neem dan weg.`,
     tapTake: (need, places) => `Tik om ${need} ${places} weg te neem.`,
     opened: (next, places, sum) => `1 ${next} het 10 ${places} geword. Nou ${sum}.`,
@@ -130,7 +137,7 @@ export const howTo6Af: HowTo6Messages = {
   divide: {
     altBar: (n, d) => `'n Staaf van ${n}. Ons haal groepe van ${d} daaruit.`,
     asks: (n, d) => `${n} ÷ ${d} vra: hoeveel groepe van ${d} pas in ${n}?`,
-    askFirst: (n) => `Wat is die meeste groepe wat in ${n} pas?`,
+    askFirst: (n) => `Watter een van hierdie is die grootste wat nog in ${n} pas?`,
     tooMany: (sum, n) => `${sum}. Dit is meer as ${n}.`,
     tooFew: (sum) => `${sum}. Dit pas, maar meer groepe pas in een slag.`,
     first: (sum, left) => `${sum} pas. Haal dit af: ${left} oor.`,

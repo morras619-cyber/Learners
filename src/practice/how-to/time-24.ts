@@ -119,6 +119,20 @@ export function howToTime24(s: Setting): HowTo | null {
     ),
   );
   const zero = h < 10;
+  /** With 12 in it, the first thing to find out is on which side of noon the time lies. */
+  const firstLook = (time: string, afterNoon: boolean): DoStep[] => [
+    go(w.here(time), 1, { tap: w.tapJump }),
+    go(
+      afterNoon ? w.afterTwelve : w.startOfDay,
+      1,
+      askEither(
+        w.askNoon,
+        [w.before, w.after],
+        afterNoon ? 1 : 0,
+        afterNoon ? w.lookNoon : w.lookStart,
+      ),
+    ),
+  ];
   const steps: DoStep[] = [
     go(w.day, 0),
     ...(part === "later"
@@ -157,11 +171,11 @@ export function howToTime24(s: Setting): HowTo | null {
             ]
         : part === "noon"
           ? to24
-            ? [go(w.noonTo(short), 1, { tap: w.tapJump }), go(w.noonAns(long), 1)]
-            : [go(w.noonFrom(long, short), 1, { tap: w.tapJump })]
+            ? [...firstLook(short, true), go(w.noonAns(long), 1)]
+            : [...firstLook(long, true), go(w.noonFrom(long, short), 1)]
           : to24
-            ? [go(w.midTo(short), 1, { tap: w.tapJump }), go(w.midAns(long), 1)]
-            : [go(w.midFrom(long, short), 1, { tap: w.tapJump })]),
+            ? [...firstLook(short, false), go(w.midAns(long), 1)]
+            : [...firstLook(long, false), go(w.midFrom(long, short), 1)]),
     show(w.yours),
   ];
 

@@ -69,6 +69,9 @@ describe("the seventh set", () => {
       const [n, unit] = nums(lesson.prompt);
       expect(unit).toBe(nums(own.prompt)[1]);
       expect(value(lesson.answer)).toBe(Math.floor(n / unit + 0.5) * unit);
+      const five = lesson.steps.at(-1)!.say;
+      if (n % unit)
+        expect(plain(five)).toMatch(/Exactly halfway\? Round up|Presies in die middel\? Rond op/);
     }
   });
 
@@ -140,6 +143,43 @@ describe("the seventh set", () => {
       expect(names).toContain(plain(String(own.answer)).toLowerCase().split(" ")[0]);
       expect(names).toContain(plain(lesson.answer).toLowerCase().split(" ")[0]);
     }
+  });
+
+  it("angle-type: an angle past the corner gets an example that goes past it too", () => {
+    const small = ["acute", "right"];
+    const seen = new Set<string>();
+    for (const { lesson, own, lang } of lessons("angle-type", 20)) {
+      const names = messagesFor(lang).mq.angleName;
+      const kind = (name: string) => Object.keys(names).find((k) => names[k] === name)!;
+      const [mine, shown] = [kind(String(own.answer)), kind(lesson.answer)];
+      expect(shown).not.toBe(mine);
+      seen.add(shown);
+      const line = lesson.steps.filter((s) =>
+        /straight line|reguit lyn/.test(s.choose?.question ?? ""),
+      );
+      expect(line.length, shown).toBe(small.includes(shown) ? 0 : 1);
+      if (!small.includes(mine)) expect(small).not.toContain(shown);
+      expect(plain(lesson.steps.at(-1)!.say)).toMatch(/past a straight line|verby 'n reguit lyn/);
+    }
+    expect(seen).toEqual(new Set(["acute", "right", "obtuse", "straight", "reflex", "revolution"]));
+  });
+
+  it("time-24h: with 12 or 00 in it the child first decides: before or after noon?", () => {
+    let twelve = 0;
+    for (const { lesson, lang } of lessons("time-24h", 30)) {
+      expect(all(lesson)).not.toMatch(/After noon we go on: 13|Ná die middag gaan ons aan: 13/);
+      const [, h] = /(\d\d):\d\d/.exec(
+        `${plain(lesson.prompt)} ${plain(lesson.answer)}`.replace(/\d+:\d+ [apvn]\.?m\./, ""),
+      )!;
+      if (h !== "12" && h !== "00") continue;
+      twelve++;
+      const asked = lesson.steps.flatMap((s) => (s.choose ? [s.choose] : []));
+      expect(asked).toHaveLength(1);
+      expect(asked[0].right).toBe(h === "12" ? 1 : 0);
+      if (h === "12")
+        expect(said(lesson.steps)).toMatch(lang === "af" ? /12:01 tot 12:59/ : /12:01 to 12:59/);
+    }
+    expect(twelve).toBeGreaterThan(5);
   });
 
   it("compare-numbers: bigger or smaller, as the child is asked; the answer is right", () => {
