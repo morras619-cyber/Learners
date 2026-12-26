@@ -13,6 +13,7 @@ import {
 } from "@/dashboard/progress-filter";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { avatarFor } from "@/lib/avatars";
+import type { ReportTerm } from "@/lib/school-calendar";
 import { LanguageLinks } from "../learning/LanguageLinks";
 import { calmWords } from "./calm-words";
 import { filterWords } from "./filter-words";
@@ -99,12 +100,15 @@ export function DraftNote({ language }: { language: ParentLanguage }) {
 export function ProgressTop({
   p,
   filter,
+  term = null,
   family = [],
   page,
 }: {
   /** Everything, not yet filtered. */
   p: ParentProgress;
   filter: ProgressFilter;
+  /** The school term to choose; null where the official dates are not known. */
+  term?: ReportTerm | null;
   /** The parent's own children, to change from one to another. */
   family?: FamilyChild[];
   /** The page's own part of the address: "progress" or "progress/details". */
@@ -173,9 +177,9 @@ export function ProgressTop({
                   : []),
                 {
                   title: fw.period,
-                  options: PERIODS.map((period: Period) => ({
+                  options: PERIODS.filter((x) => x !== "term" || term).map((period: Period) => ({
                     key: period,
-                    name: fw.periods[period],
+                    name: period === "term" && !term?.now ? fw.lastTerm : fw.periods[period],
                     href: to({ ...filter, period }),
                     on: filter.period === period,
                   })),

@@ -85,6 +85,22 @@ describe("the filter", () => {
     expect(before.subjects[0].answers).toHaveLength(1);
   });
 
+  it("this term: its first and last day are in, the days around it are not (#82)", () => {
+    const term = { now: false, start: "2027-02-26", end: "2027-03-01" };
+    const f = filterProgress(p, { subject: null, period: "term" }, today, term);
+    expect(f.subjects.map((s) => s.code)).toEqual(["NST"]);
+    expect(f.improved.map((x) => x.title)).toEqual(["a", "b"]);
+    expect([f.lessons, f.tests]).toEqual([[], []]);
+    expect(f.youCan).toEqual(p.youCan);
+  });
+
+  it("a term can be asked for only where its dates are known", () => {
+    const q = { period: "term" };
+    expect(readFilter(q, p).period).toBe("all");
+    const term = { now: true, start: "2027-01-13", end: "2027-03-19" };
+    expect(readFilter(q, p, term).period).toBe("term");
+  });
+
   it("one subject: only its work; what comes next and a request to the parent always stay", () => {
     const f = filterProgress(p, { subject: "NST", period: "all" }, today);
     expect(f.subjects.map((s) => s.code)).toEqual(["NST"]);

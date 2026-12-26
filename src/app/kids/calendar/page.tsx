@@ -28,7 +28,8 @@ import { todaysSession } from "@/lib/study";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
-import { activeDayKind, activeSchoolPeriod, isHoliday } from "@/lib/day-kind";
+import { isHoliday } from "@/lib/day-kind";
+import { shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "../study/StudySession";
@@ -98,7 +99,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   // phone (it was on the old home page). Gone once the phone has said yes.
   const pushKey = sketch ? getConfig().push?.publicKey : undefined;
   const mayNotify = pushKey ? await deviceMayNotify(db, deviceId) : null;
-  const period = sketch ? activeSchoolPeriod(monday === thisMonday ? today : monday) : null;
+  const period = sketch ? shownSchoolPeriod(monday === thisMonday ? today : monday) : null;
   const weekDays = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   // Seven lines of "Nothing on" say no more than one.
   const emptyWeek =
@@ -107,7 +108,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       (day) =>
         days.some((e) => e.day === day) ||
         suggested.some((d) => d.day === day) ||
-        isHoliday(activeDayKind(day)),
+        isHoliday(shownDayKind(day)),
     );
   // What the page lists. In the Sketchbook look (night review, 26 December 2026): only what is on.
   // An event shown under "Coming up" is not shown again in the week, and a day with nothing on is
@@ -126,7 +127,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         /** Everything on this day is already shown above, so it is never called an empty day. */
         shownAbove: all.length > onDay.length,
         planned: suggested.filter((d) => d.day === day),
-        holiday: sketch && isHoliday(activeDayKind(day)),
+        holiday: sketch && isHoliday(shownDayKind(day)),
       };
     })
     .filter(

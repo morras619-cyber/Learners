@@ -29,7 +29,8 @@ import {
 } from "@/lib/calendar";
 import { classTopicIds } from "@/lib/class-topics";
 import { getConfig } from "@/lib/config";
-import { activeDayKind, isHoliday } from "@/lib/day-kind";
+import { isHoliday } from "@/lib/day-kind";
+import { shownDayKind } from "@/lib/school-days";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import { markBookDayDone, todaysSession } from "@/lib/study";
@@ -84,8 +85,8 @@ export async function mobileCalendar(request: Request) {
     nextWeek: monday < addDays(thisMonday, WEEKS_AHEAD * 7) ? addDays(monday, 7) : null,
     days: Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => ({
       day,
-      /** Only on a verified date; the app does not read them yet (src/lib/day-kind.ts). */
-      holiday: isHoliday(activeDayKind(day)),
+      /** Only on a verified date, and only on the preview (src/lib/school-days.ts, #82). */
+      holiday: isHoliday(shownDayKind(day)),
       events: events
         .filter((e) => e.day === day)
         .map((e) => {

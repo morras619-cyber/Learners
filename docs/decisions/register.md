@@ -1386,6 +1386,24 @@ they are next relied on.
   child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
   asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
   and answers already given stay. A skill that only waits for an earlier idea is still asked.
+  Consequence for a teacher to judge: with no answers collected during the rest, the app teaches the
+  skill again later than before (a made-up Grade 2 child: 31 days after asking, not 22).
 - #104 (question 442): a parent must choose the child's Home Language when adding a child. Nothing is
   chosen beforehand and the learning language is never used instead. Children already added keep what
   they have. The phone app cannot add a child, so the form on the website is the only place.
+- #114 (questions 310 and 313): every held question and lesson is out of reach of a learner on the
+  website and the phone, also where draft content is shown and where a database approved it before:
+  chosen rounds and tests, direct addresses, rounds and tests already open, homework, memory games
+  and teaching. The list is data/approval/hold-list.json plus the ids, each with a reason and a
+  source, in `src/curriculum/held-content.ts`. Answers already given stay; no content or database row
+  was changed. A teacher re-checks before anything comes back.
+- #105 (question 451): Grades 1 to 3 are never asked for the marked practice test: not on the
+  calendar, not under Tests and exams, not by a direct address. The short check that exists (six
+  questions, no mark shown) stays, and so do the calendar, the topics and the parent's dates. A
+  teacher must still confirm the six questions.
+- #86 (question 376): after a round that went well, "Carry on" and "Stop for now" are equally easy.
+  After a round where fewer than half were right, or where a skill of the topic rests or was stopped,
+  "Stop for now" stays first and that skill is not offered. The existing half rule is reused.
+- #82 (question 375): on the preview the calendars show the checked public-school dates of 2026 and
+  2027 (Gazettes 52177 and 52178), and a parent can look at "This term", or in a holiday at "Last
+  term". Nothing the app asks of a child follows these dates yet.
