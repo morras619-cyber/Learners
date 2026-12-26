@@ -1,6 +1,6 @@
 /**
- * The one door to "Show me how" on the website. (The phone app cannot draw these pictures or show a
- * second way yet, so src/lib/mobile-practice.ts keeps the steps from session.ts.) It first asks session.ts for the
+ * The one door to "Show me how" on the website and in the phone app (src/lib/mobile-practice.ts,
+ * which sends the same lesson as plain data). It first asks session.ts for the
  * example exactly as before: that checks the round belongs to this child, refuses rounds without
  * hints, and records that the child had help (so the answer counts as supported). Only then, and
  * only where draft content may be shown, a draft lesson that teaches how takes its place

@@ -22,6 +22,8 @@ class Value {
 }
 const window = { width: 390, height: 844, fontScale: 1 };
 const backButton = new Set();
+/** What a test can set on the phone, and what the phone said aloud. */
+const phone = { reduceMotion: true, said: [] };
 /** The phone's safe storage. */
 /** What the phone's secure storage holds. */
 const stored = new Map();
@@ -36,6 +38,7 @@ const native = {
     resolveAssetSource: () => ({ width: 400, height: 500 }),
   }),
   ImageBackground: host("ImageBackground"),
+  Modal: host("Modal"),
   Animated: {
     Value,
     View: host("View"),
@@ -50,12 +53,12 @@ const native = {
     sequence: () => still,
   },
   Easing: new Proxy({}, { get: () => () => 0 }),
-  // No movement in a test, as for a child whose phone asks for less movement.
+  // No movement in a test, as for a child whose phone asks for less movement (unless a test sets it).
   AccessibilityInfo: {
-    isReduceMotionEnabled: async () => true,
+    isReduceMotionEnabled: async () => phone.reduceMotion,
     isScreenReaderEnabled: async () => false,
     addEventListener: () => ({ remove() {} }),
-    announceForAccessibility() {},
+    announceForAccessibility: (words) => void phone.said.push(words),
   },
   AppState: { currentState: "active", addEventListener: () => ({ remove() {} }) },
   Keyboard: { dismiss() {}, addListener: () => ({ remove() {} }) },
@@ -81,6 +84,7 @@ const STAND_INS = {
   "react-native": native,
   "react-native-safe-area-context": {
     SafeAreaView: host("SafeAreaView"),
+    SafeAreaProvider: host("SafeAreaProvider"),
     useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
   },
   "@expo/vector-icons": { Ionicons: host("Icon") },
@@ -98,6 +102,7 @@ const STAND_INS = {
   ),
   // Moving pictures: nothing a child reads or taps to get on.
   "./BuddyPortrait": { default: () => null },
+  "../BuddyPortrait": { default: () => null },
   "./Sunbird": { default: () => null },
 };
 for (const x of Object.values(STAND_INS)) if (x.default) x.__esModule = true;
@@ -127,12 +132,15 @@ function loadScreen(file) {
   }
 }
 
-/** Render a screen; resolves once its first replies have come in. */
-async function render(element) {
+/**
+ * Render a screen; resolves once its first replies have come in. `caught`: gets the errors the
+ * screen itself catches and shows something else for; without it they fail the test as well.
+ */
+async function render(element, { caught } = {}) {
   const root = { children: [] };
   const failures = [];
   const fail = (e) => failures.push(e);
-  const show = mount(root, fail);
+  const show = mount(root, fail, caught ?? fail);
   const settle = async () => {
     for (let i = 0; i < 6; i++) await new Promise((r) => setTimeout(r, 2));
     if (failures.length) throw failures[0];
@@ -170,7 +178,13 @@ async function render(element) {
       button.props.onPress();
       await settle();
     },
+    /** Android's back button: a window over the screen gets it first, as on a phone. */
     async androidBack() {
+      const over = all().findLast((n) => n.type === "Modal" && n.props.visible !== false);
+      if (over) {
+        over.props.onRequestClose();
+        return settle();
+      }
       [...backButton].at(-1)();
       await settle();
     },
@@ -180,4 +194,4 @@ async function render(element) {
     },
   };
 }
-module.exports = { React, loadScreen, render, stored, window, flatten: native.StyleSheet.flatten };
+module.exports = { React, loadScreen, render, stored, phone, window, flatten: native.StyleSheet.flatten };

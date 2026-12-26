@@ -84,7 +84,7 @@ const renderer = Reconciler({
 });
 
 /** Shows elements in `root`; returns the function that shows the next one (null: nothing). */
-function mount(root, fail) {
+function mount(root, fail, caught = fail) {
   const container = renderer.createContainer(
     root,
     ConcurrentRoot,
@@ -93,7 +93,7 @@ function mount(root, fail) {
     null,
     "",
     fail,
-    fail,
+    caught,
     fail,
     null,
   );
