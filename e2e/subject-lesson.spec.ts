@@ -17,6 +17,7 @@ async function childRound(page: Page, grade: string, language: string, key: stri
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   await page.getByRole("radio", { name: language, exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
   await page.locator("label", { hasText: "Elephant" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");
