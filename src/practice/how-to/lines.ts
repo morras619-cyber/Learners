@@ -4,9 +4,10 @@
  * the corner of a sheet of paper, then a pencil that slides or turns. All the names are always
  * said, so the lesson does not point at the child's own. AI-written, AI-checked only.
  *
- * CAPS: "Construction of geometric figures" (Senior Phase Mathematics, Geometry 3.3), and the 2026
- * plan for Grade 7, term 3.
+ * CAPS: "3.3 Geometry of straight lines" (Senior Phase Mathematics, p. 51), and the 2026 plan for
+ * Grade 7, term 3.
  */
+import { isSegment } from "@/i18n/kabv-terms";
 import { pick } from "../numbers";
 import type { DoStep } from "./act";
 import { W, arrow, disc, drawn, open, poly, ringBox, text, type P, type Part } from "./draw";
@@ -29,7 +30,7 @@ type When = { from?: number; to?: number };
 
 export function howToLines(s: Setting): HowTo | null {
   const names = s.m.mq.lineName;
-  const one = ONE.find((k) => names[k] === s.own.answer);
+  const one = isSegment(s.own.answer) ? "segment" : ONE.find((k) => names[k] === s.own.answer);
   if (one) return ofOne(s, one);
   return [names.parallel, names.perpendicular].includes(s.own.answer) ? ofPairs(s) : null;
 }

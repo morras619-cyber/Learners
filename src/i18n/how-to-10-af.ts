@@ -3,7 +3,7 @@ import type { HowTo10Messages } from "./how-to-10-en";
 
 export const howTo10Af: HowTo10Messages = {
   lines: {
-    promptOne: "Is dit 'n lyn, 'n straal of 'n lynstuk?",
+    promptOne: "Is dit 'n lyn, 'n straal of 'n lynsegment?",
     altOne: "'n Reguit lyn. By 'n kolletjie hou dit op, en by 'n pyltjie gaan dit aan.",
     look: "Kyk na albei kante. 'n Kolletjie beteken stop. 'n Pyltjie beteken dit gaan vir altyd aan.",
     askSides: "Aan watter kant gaan dit vir altyd aan?",
@@ -26,7 +26,7 @@ export const howTo10Af: HowTo10Messages = {
     draw: (segment) => `Nog 'n manier: teken hulle. Begin hier en stop daar: 'n ${segment}.`,
     tapOn: "Tik om aan te gaan sonder om te stop.",
     goOn: (ray, line) =>
-      `Moenie aan die een kant stop nie: 'n ${ray}. Moet aan geen kant stop nie: 'n ${line}.`,
+      `Moenie aan die een kant stop nie: 'n ${ray}. Moenie aan enige kant stop nie: 'n ${line}.`,
     askRuler: "Watter een kan 'n liniaal van punt tot punt meet?",
     first: "Die eerste",
     second: "Die tweede",
@@ -42,7 +42,7 @@ export const howTo10Af: HowTo10Messages = {
     pair: (p) => `Paar ${p}`,
     two: "Twee pare lyne. Ons vra twee dinge: ontmoet hulle, en met watter hoek?",
     askNever: "Maak al die lyne langer. Watter paar ontmoet nooit nie?",
-    crosses: (p) => `Die lyne van paar ${p} kruis klaar. Kyk na die ander paar.`,
+    crosses: (p) => `Die lyne van paar ${p} kruis reeds. Kyk na die ander paar.`,
     never: (p, name) =>
       `Die lyne van paar ${p} bly ewe ver van mekaar af. Hulle ontmoet nooit nie: ${name}.`,
     tapPaper: "Tik om die hoek van 'n vel papier daar neer te sit.",
@@ -56,7 +56,7 @@ export const howTo10Af: HowTo10Messages = {
     yoursPairs: "Nou jy. Ontmoet jou lyne? As hulle ontmoet, watter hoek maak hulle?",
 
     altPencil: "Paar A en paar B, elkeen met 'n potlood op een van die lyne.",
-    pencil: "Nog 'n manier: sit 'n potlood op een lyn, en skuif dit na die ander lyn.",
+    pencil: "Nog 'n manier: sit 'n potlood op een lyn, en bring dit na die ander lyn.",
     askMove: (p) => `Paar ${p}: hoe kom die potlood op die ander lyn?`,
     slide: "Skuif dit net",
     turn: "Draai dit ook",
@@ -135,7 +135,7 @@ export const howTo10Af: HowTo10Messages = {
       "Nou jy. Soek die kleinste en die grootste van jou getalle. Hoe ver is hulle van mekaar af?",
     altLine: (low, high) => `'n Getallelyn met ${low} en ${high} gemerk.`,
     jump: "Nog 'n manier: spring op 'n getallelyn. Elke getal van die lys lê êrens daarop.",
-    askStart: "Waar begin ons spring?",
+    askStart: "Ons spring vorentoe. Waar begin ons?",
     zero: "Niks van ons lys lê daar nie. Begin waar die getalle begin.",
     topFirst: "Dit is waar die getalle ophou. Ons spring vorentoe.",
     start: (low) => `By die kleinste getal: ${low}. Ons stop by die grootste.`,

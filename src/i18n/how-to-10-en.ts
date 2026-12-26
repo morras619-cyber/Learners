@@ -142,7 +142,7 @@ export const howTo10En = {
       "Now you. Find the smallest and the biggest of your numbers. How far apart are they?",
     altLine: (low: S, high: S) => `A number line with ${low} and ${high} marked.`,
     jump: "Another way: jump on a number line. Every number of the list lies somewhere on it.",
-    askStart: "Where do we start to jump?",
+    askStart: "We jump forwards. Where do we start?",
     zero: "Nothing of our list lies there. Start where the numbers start.",
     topFirst: "That is where the numbers stop. We are jumping forwards.",
     start: (low: S) => `At the smallest number: ${low}. We stop at the biggest.`,

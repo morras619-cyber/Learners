@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
+import { isSegment } from "@/i18n/kabv-terms";
 import type { Choose, P, Part } from "./draw";
 import type { DoStep } from "./act";
 import { ROWS, both, drawings, lessons, plain, said, seen, value } from "./test-lessons";
@@ -64,6 +65,15 @@ describe("name-lines", () => {
       expect(seen(top).filter((p) => p.ink === "spot")).toHaveLength(2);
     }
     expect(met.size).toBe(6);
+  });
+
+  it("a line segment has its KABV name, and an old round with the old word still has the lesson", () => {
+    const { mq } = messagesFor("af");
+    expect([mq.lineName.segment, mq.lineRule.segment].join()).toMatch(/^lynsegment,'n Lynsegment/);
+    const old = lessons("name-lines", TIMES, ["af"]);
+    for (const { lesson } of old) expect(JSON.stringify(lesson)).not.toMatch(/lynstuk/i);
+    for (const x of ["line segment", "lynsegment", "lynstuk"]) expect(isSegment(x)).toBe(true);
+    for (const x of ["lyn", "line", "straal"]) expect(isSegment(x)).toBe(false);
   });
 
   it("parallel or perpendicular: worked out from the lines as they are drawn", () => {
