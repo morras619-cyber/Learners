@@ -36,9 +36,13 @@ test("a child opens the hint, then a lesson with something to try, and goes back
   await expect(page).toHaveURL(/\/kids\/home/);
 
   const round = (activity: string) => {
-    const out = execFileSync("npx", ["tsx", "e2e/seed-question-rounds.ts", id, activity, "match"], {
-      encoding: "utf8",
-    });
+    const out = execFileSync(
+      "npx",
+      ["tsx", "e2e/seed-question-rounds.ts", id, activity, "choose_one"],
+      {
+        encoding: "utf8",
+      },
+    );
     return (JSON.parse(out.trim().split("\n").pop()!) as Round[])[0].sessionId;
   };
 
@@ -51,14 +55,17 @@ test("a child opens the hint, then a lesson with something to try, and goes back
   const says = lesson.getByTestId("tutor-says");
   await expect(says).toBeVisible();
 
-  // Go to the first thing to try, then tap with the keyboard: Wraggies answers with a reason.
+  // "Use your clue": the hint beside the child's own answers, one weighed by keyboard. Wraggies
+  // replies, and nothing says which one is right.
   const act = lesson.getByTestId("word-act");
   while ((await act.count()) === 0) await lesson.getByRole("button", { name: "Next" }).click();
-  const before = await says.innerText();
-  await act.getByRole("button").first().focus();
+  await expect(lesson.getByTestId("clue")).toBeVisible();
+  const item = lesson.getByTestId("judge-item");
+  const first = await item.innerText();
+  await act.getByRole("button", { name: "Not sure" }).focus();
   await page.keyboard.press("Enter");
-  await expect(says).not.toHaveText(before);
-  await expect(act.getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(item).not.toHaveText(first); // the next answer, whatever the child decided
+  await expect(act.getByRole("button", { name: "Not sure" })).toBeFocused();
   expect(await lesson.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(0);
 
   await page.keyboard.press("Escape");

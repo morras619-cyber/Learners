@@ -132,7 +132,7 @@ function InOrder({
     <div className="flex flex-col gap-2" data-testid="word-act">
       <ol
         data-testid="word-placed"
-        className={`flex min-h-14 gap-2 rounded-[22px] bg-white p-2 ring-1 ring-black/5 ${short ? "flex-wrap items-center justify-center" : "flex-col"}`}
+        className={`flex gap-2 rounded-[22px] bg-white p-2 ring-1 ring-black/5 ${short ? "min-h-14 flex-wrap items-center justify-center" : placed.length ? "flex-col gap-1!" : "hidden"}`}
       >
         {placed.map((c, i) => (
           <li
@@ -204,28 +204,31 @@ export function JudgeAct({
         {mine !== null && (
           <p className="rounded-[16px] bg-yellow-100 px-3 py-1.5 text-center text-xl font-extrabold text-[#1b2540]">
             {act.items[mine].text}
-            {partner !== null && ` – ${act.partners[partner]}`}
           </p>
         )}
-        {(mine === null ? act.items.map((i) => i.text) : act.partners).map((text, i) => (
-          <button
-            key={`${mine === null}-${i}`}
-            type="button"
-            aria-pressed={mine === null ? undefined : partner === i}
-            onClick={() => {
-              if (mine === null) {
-                setMine(i);
-                onTap(act.start!, false);
-              } else {
-                setPartner(i);
-                onTap(act.end!.one, true);
-              }
-            }}
-            className={wide}
-          >
-            {text}
-          </button>
-        ))}
+        {(mine === null ? act.items.map((i) => i.text) : act.partners).map((text, i) => {
+          // Once chosen, only the pair stays; tap the partner again to choose another.
+          if (mine !== null && partner !== null && partner !== i) return null;
+          return (
+            <button
+              key={`${mine === null}-${i}`}
+              type="button"
+              aria-pressed={mine === null ? undefined : partner === i}
+              onClick={() => {
+                if (mine === null) {
+                  setMine(i);
+                  onTap(act.start!, false);
+                } else {
+                  setPartner(partner === i ? null : i);
+                  onTap(partner === i ? act.start! : act.end!.one, true);
+                }
+              }}
+              className={wide}
+            >
+              {text}
+            </button>
+          );
+        })}
       </div>
     );
 
@@ -248,7 +251,7 @@ export function JudgeAct({
           <Gap text={act.about} />
         </p>
       )}
-      <Clue text={act.clue} />
+      {item && <Clue text={act.clue} />}
       <div aria-live="polite" aria-atomic>
         {item ? (
           <p

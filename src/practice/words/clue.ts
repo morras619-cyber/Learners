@@ -17,8 +17,6 @@ const FORMATS = [
   "best_explanation",
   "word_bank",
 ];
-/** More than this does not fit on a small phone together with the buttons. */
-const MOST_TEXT = 260;
 
 const wordsOf = (t: string) => t.toLocaleLowerCase("en").match(/[\p{L}\p{N}]+/gu) ?? [];
 const SMALL = new Set(
@@ -60,8 +58,7 @@ export function clueState(q: Ask): "ok" | "other" | "short" | "gives" | "long" {
   if (q.format === "match" && (q.targets ?? []).length < 2) return "other";
   if (wordsOf(q.hint).length <= 3) return "short";
   if (givesAnswer(q)) return "gives";
-  const longest = Math.max(0, ...q.options.map((o) => o.length));
-  return q.prompt.length + q.hint.length + longest > MOST_TEXT ? "long" : "ok";
+  return tooTall(q) ? "long" : "ok";
 }
 
 const EN = {
@@ -83,7 +80,7 @@ const EN = {
   kept: "You kept:",
   none: "You kept none. Which one can you not cross out?",
   one: "You kept one. Read it with the question. Does it make sense?",
-  many: "You kept more than one. Which one goes best with the clue?",
+  many: "You kept more than one. Which one answers the question best?",
   allKept: "Look at what you kept. Can you give a reason for each one?",
   first: "Which one does the clue help you with first?",
   start: "Start there. Which partner goes with it?",
@@ -111,7 +108,7 @@ const AF: typeof EN = {
   kept: "Jy het gehou:",
   none: "Jy het niks gehou nie. Watter een kan jy nie uitskakel nie?",
   one: "Jy het een gehou. Lees dit saam met die vraag. Maak dit sin?",
-  many: "Jy het meer as een gehou. Watter een pas die beste by die leidraad?",
+  many: "Jy het meer as een gehou. Watter een beantwoord die vraag die beste?",
   allKept: "Kyk wat jy gehou het. Kan jy vir elkeen 'n rede gee?",
   first: "Met watter een help die leidraad jou eerste?",
   start: "Begin daar. Watter maat pas daarby?",
@@ -120,6 +117,46 @@ const AF: typeof EN = {
   cover: "Nog 'n manier: moenie nou al na die antwoorde kyk nie. Wat sou jy sê?",
   look: "Kyk nou na die antwoorde. Watter een is die naaste aan joune?",
 };
+
+/** How many lines a text takes when a line holds so many letters. */
+function lines(text: string, room: number) {
+  let count = 1;
+  let used = 0;
+  for (const word of text.split(/\s+/)) {
+    if (used > 0 && used + 1 + word.length > room) {
+      count++;
+      used = 0;
+    }
+    used += (used > 0 ? 1 : 0) + word.length;
+  }
+  return count;
+}
+
+/**
+ * Would the fullest step need scrolling on a small phone (390 x 664)? Measured from the real
+ * screens: the room left under Wraggies' words, and the height of a line in each box.
+ */
+const ROOM = 325;
+function tooTall(q: Ask): boolean {
+  const clue = 25 * lines(q.hint, 30) + 24;
+  const button = (text: string) => Math.max(56, 25 * lines(text, 32) + 20);
+  const big = (text: string) => 28 * lines(text, 27);
+  const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+  const most = (list: number[]) => Math.max(0, ...list);
+  if (q.format === "match") {
+    const targets = q.targets ?? [];
+    return (
+      clue + sum(q.options.map(button)) > ROOM ||
+      clue + most(q.options.map(big)) + 20 + sum(targets.map(button)) > ROOM
+    );
+  }
+  const about = q.format === "true_false" ? 0 : 25 * lines(q.prompt, 32) + 8;
+  const items = q.format === "true_false" ? [q.prompt] : q.options;
+  const picture = q.pictures?.some(Boolean) ? 60 : 0;
+  const kept = 57 + sum(items.map((o) => 29 * lines(o, 30)));
+  // At the end the clue makes room for the answers the child kept (all of them, at the most).
+  return about + Math.max(clue + most(items.map(big)) + 32 + picture + 70, kept) > ROOM;
+}
 
 export function clueLesson(q: Ask): WordLesson | null {
   if (clueState(q) !== "ok") return null;

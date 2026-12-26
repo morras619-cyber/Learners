@@ -1236,12 +1236,10 @@ const stories: WordLesson[] = [
     steps: [
       tell(
         "Die volgorde is in die storie. Gaan dus terug na die storie.",
-        ...sentences(
-          "Palesa laat val haar kos. 'n Seun sien dit. Hy gee vir haar die helfte van sy brood.",
-        ),
+        ...sentences("Palesa laat val haar kos. 'n Seun sien dit. Hy gee vir haar van sy brood."),
       ),
       atText(
-        "Palesa laat val haar kos. 'n Seun sien dit. Hy gee vir haar die helfte van sy brood.",
+        "Palesa laat val haar kos. 'n Seun sien dit. Hy gee vir haar van sy brood.",
         "Soek elke kaart in die storie. Tik op die een wat eerste kom.",
         [
           card("Palesa het nie kos nie.", true, "Ja. Die storie begin met haar kos."),

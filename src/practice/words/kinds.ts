@@ -138,7 +138,9 @@ function gap(q: Ask): WordKind | null {
   // "fliet / fluit / floet": which spelling, not which word.
   const bones = words.map((w) => w.replace(/[aeiouyêëïôû]+/g, "-"));
   if (words.every((w) => w.length >= 5) && new Set(bones).size === 1) return null;
-  return family || words.some((w) => SMALL_WORDS.has(w)) ? null : "gap-word";
+  // "Zama is the ___: happy, happier, happiest": the form is the task, not the meaning.
+  const er = words.some((w) => words.includes(`${w}er`) || words.includes(`${w.slice(0, -1)}ier`));
+  return er || family || words.some((w) => SMALL_WORDS.has(w)) ? null : "gap-word";
 }
 
 const START =
@@ -205,6 +207,8 @@ function reading(q: Ask & { passage: string }): WordKind | null {
   if (q.format !== "choose_one" && q.format !== "best_explanation") return null;
   // "How does the sand feel? Hot": a touch, not a feeling to work out.
   if (q.options.some((o) => TOUCH.test(o.trim()))) return null;
+  // "Why do we call this a legend?" is about the kind of text: no sentence in it gives the reason.
+  if (/\b(do we call|noem ons)\b/i.test(q.prompt)) return null;
   if (ASKS_WHY.test(q.prompt)) return "read-why";
   // "Where can you read about honey?": the answer is a heading, not a place.
   // "How many more?" is a sum, and "What is the problem?" is about the whole text.
@@ -225,7 +229,7 @@ const A_STORY =
 const CLASS =
   /\b(?:which (?:word|words|one)|what word|choose all the|watter (?:woord|woorde)|kies al die)\b[^?.]*?\b(noun|verb|adjective|adverb|selfstandige naamwoord|werkwoord|byvoeglike naamwoord|bywoord)(?:s|e)?\b/i;
 const NARROWER =
-  /\b(abstract|proper|common|collective|countable|uncountable|compound|finite|infinitive|helping|auxiliary|linking|modal|irregular|regular|comparative|superlative|phrase|clause|abstrakte|eie|soort|versamel\w*|telbare|samegestelde|hulp\w*|koppel\w*|deeltjie\w*|infinitief|hoof\w*|trap\w*|attributiewe|predikatiewe|main|samestelling|quantity|number|hoeveel\w*|attributive|predicative|kind of|type of|describe[sd]?|beskryf|not|nie|same|opposite)\b/i;
+  /\b(abstract|proper|common|collective|countable|uncountable|compound|finite|infinitive|helping|auxiliary|linking|modal|irregular|regular|comparative|superlative|phrase|clause|abstrakte|eie|soort|versamel\w*|telbare|samegestelde|hulp\w*|koppel\w*|deeltjie\w*|infinitief|hoof\w*|trap\w*|attributiewe|predikatiewe|main|samestelling|quantity|quantitative|degree|graad|number|hoeveel\w*|attributive|predicative|kind of|type of|describe[sd]?|beskryf|not|nie|same|opposite)\b/i;
 /** The class a question asks for, or null. */
 export function askedClass(prompt: string): "noun" | "verb" | "adjective" | "adverb" | null {
   if (NARROWER.test(prompt.replace(/['"‘“][^'"’”]*[.!?]['"’”]/g, ""))) return null;
@@ -356,7 +360,8 @@ export function wordKind(q: Ask): WordKind | null {
   }
   if (q.format === "true_false") {
     if (ALL_NEVER.test(p)) return "true-all";
-    return TWO_PARTS.test(p) ? "true-parts" : "clue";
+    // "Buying goods and selling them is called trading": one fact, however long.
+    return TWO_PARTS.test(p) && !/^(om|wanneer|as|when|if)\b/i.test(p) ? "true-parts" : "clue";
   }
   if (q.format === "best_explanation" || q.format === "choose_one") {
     const why =

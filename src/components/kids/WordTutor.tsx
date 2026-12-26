@@ -148,7 +148,7 @@ export function WordTutor({
             <div
               lang={lesson.language}
               data-testid="word-board"
-              className={`flex min-h-32 flex-col items-center justify-center gap-3 rounded-[28px] bg-white p-4 text-center text-[#1b2540] ring-1 ring-black/5 ${SOFT_SHADOW}`}
+              className={`flex flex-col items-center justify-center rounded-[28px] bg-white text-center text-[#1b2540] ring-1 ring-black/5 ${step.act ? "gap-0.5 px-3 py-2" : "min-h-32 gap-3 p-4"} ${SOFT_SHADOW}`}
             >
               {step.emoji && (
                 <span aria-hidden className="text-6xl leading-none">
@@ -159,7 +159,7 @@ export function WordTutor({
                 <BoardLine
                   key={line}
                   text={line}
-                  longest={Math.max(...step.show!.map((l) => l.length))}
+                  longest={step.act ? 99 : Math.max(...step.show!.map((l) => l.length))}
                 />
               ))}
             </div>

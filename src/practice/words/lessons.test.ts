@@ -196,7 +196,10 @@ describe("next to every question in the question files", () => {
     for (const kind of ["word-class", "tense", "speech-indirect", "speech-direct"])
       expect(all(kind).length, kind).toBeGreaterThan(5);
     for (const q of all("word-class"))
-      expect(q.prompt).not.toMatch(/main verb|samestelling|quantity|proper|finite/i);
+      expect(q.prompt).not.toMatch(/main verb|samestelling|quant|degree|graad|proper|finite/i);
+    for (const q of all("true-parts")) expect(q.prompt).not.toMatch(/^(Om|Wanneer|When|If) /);
+    for (const q of all("read-why")) expect(q.prompt).not.toMatch(/do we call|noem ons/);
+    for (const q of all("gap-word")) expect(q.options).not.toContain("happier");
     for (const q of all("tense")) expect(q.right[0]).not.toMatch(/gaan swem|het .*vertrek/);
     for (const q of all("speech-indirect")) {
       expect(q.right[0]).not.toMatch(/stel voor| if | of |klaar is met/);
