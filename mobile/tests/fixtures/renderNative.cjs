@@ -5,23 +5,12 @@
  */
 const Module = require("node:module");
 const path = require("node:path");
-const React = require("react");
-const babel = require("@babel/core");
-const Reconciler = require("react-reconciler");
-const { ConcurrentRoot, DefaultEventPriority } = require("react-reconciler/constants");
-
-// The installed react-reconciler is one version behind React and has no useEffectEvent; this does
-// the same: one function that always runs the newest code.
-React.useEffectEvent = (fn) => {
-  const newest = React.useRef(fn);
-  React.useInsertionEffect(() => {
-    newest.current = fn;
-  });
-  return React.useCallback((...args) => newest.current(...args), []);
-};
+// GitHub's database job, where the made-up family's own replies are shown (LE9.19:
+// src/lib/mobile-family-screens.db.test.ts), installs the website's packages only.
+const installed = require("node:fs").existsSync(path.join(__dirname, "../../node_modules/react-reconciler"));
+const { React, host, compile, mount } = require(installed ? "./engine.cjs" : "./engineWebsite.cjs");
 
 const mobile = path.join(__dirname, "../..");
-const host = (name) => name;
 const still = { start: (done) => done?.({ finished: true }), stop() {} };
 class Value {
   setValue() {}
@@ -43,7 +32,7 @@ const native = {
   Pressable: host("Pressable"),
   TextInput: host("TextInput"),
   ActivityIndicator: host("ActivityIndicator"),
-  Image: Object.assign((props) => React.createElement("Image", props), {
+  Image: Object.assign((props) => React.createElement(host("Image"), props), {
     resolveAssetSource: () => ({ width: 400, height: 500 }),
   }),
   ImageBackground: host("ImageBackground"),
@@ -104,8 +93,8 @@ const STAND_INS = {
     deleteItemAsync: async (key) => void stored.delete(key),
   },
   "react-native-svg": new Proxy(
-    { __esModule: true, default: "Svg" },
-    { get: (x, name) => x[name] ?? name },
+    { __esModule: true, default: host("Svg") },
+    { get: (x, name) => x[name] ?? host(name) },
   ),
   // Moving pictures: nothing a child reads or taps to get on.
   "./BuddyPortrait": { default: () => null },
@@ -121,107 +110,34 @@ for (const kind of [".webp", ".png", ".jpg", ".ttf"])
 /** Load one of the app's own .js screens, with the stand-ins above. */
 function loadScreen(file) {
   const load = Module._load;
-  const compile = Module._extensions[".js"];
+  const usual = Module._extensions[".js"];
   Module._load = function (request, ...rest) {
     return STAND_INS[request] ?? load.call(this, request, ...rest);
   };
   Module._extensions[".js"] = function (module, filename) {
     if (!filename.startsWith(mobile + path.sep) || filename.includes("node_modules"))
-      return compile(module, filename);
-    const { code } = babel.transformFileSync(filename, {
-      configFile: false,
-      babelrc: false,
-      plugins: [
-        require.resolve("@babel/plugin-transform-react-jsx"),
-        require.resolve("@babel/plugin-transform-modules-commonjs"),
-      ],
-    });
-    module._compile(code, filename);
+      return usual(module, filename);
+    module._compile(compile(filename), filename);
   };
   try {
     return require(path.join(mobile, file));
   } finally {
     Module._load = load;
-    Module._extensions[".js"] = compile;
+    Module._extensions[".js"] = usual;
   }
 }
-
-let priority = DefaultEventPriority;
-const add = (parent, child, before) => {
-  const at = parent.children.indexOf(child);
-  if (at >= 0) parent.children.splice(at, 1);
-  const to = before ? parent.children.indexOf(before) : parent.children.length;
-  parent.children.splice(to, 0, child);
-};
-const drop = (parent, child) => parent.children.splice(parent.children.indexOf(child), 1);
-const renderer = Reconciler({
-  supportsMutation: true,
-  isPrimaryRenderer: true,
-  getRootHostContext: () => ({}),
-  getChildHostContext: (c) => c,
-  shouldSetTextContent: () => false,
-  createInstance: (type, props) => ({ type, props, children: [] }),
-  createTextInstance: (text) => ({ text }),
-  appendInitialChild: add,
-  appendChild: add,
-  appendChildToContainer: add,
-  insertBefore: add,
-  insertInContainerBefore: add,
-  removeChild: drop,
-  removeChildFromContainer: drop,
-  finalizeInitialChildren: () => false,
-  commitUpdate: (instance, _type, _old, props) => void (instance.props = props),
-  commitTextUpdate: (instance, _old, text) => void (instance.text = text),
-  clearContainer: (c) => void (c.children = []),
-  prepareForCommit: () => null,
-  resetAfterCommit: () => {},
-  getPublicInstance: (x) => x,
-  preparePortalMount: () => {},
-  scheduleTimeout: setTimeout,
-  cancelTimeout: clearTimeout,
-  noTimeout: -1,
-  detachDeletedInstance: () => {},
-  getInstanceFromNode: () => null,
-  beforeActiveInstanceBlur: () => {},
-  afterActiveInstanceBlur: () => {},
-  prepareScopeUpdate: () => {},
-  getInstanceFromScope: () => null,
-  setCurrentUpdatePriority: (p) => void (priority = p),
-  getCurrentUpdatePriority: () => priority,
-  resolveUpdatePriority: () => priority,
-  shouldAttemptEagerTransition: () => false,
-  trackSchedulerEvent: () => {},
-  resolveEventType: () => null,
-  resolveEventTimeStamp: () => 0,
-  requestPostPaintCallback: () => {},
-  maySuspendCommit: () => false,
-  NotPendingTransition: null,
-  HostTransitionContext: React.createContext(null),
-  resetFormInstance: () => {},
-});
 
 /** Render a screen; resolves once its first replies have come in. */
 async function render(element) {
   const root = { children: [] };
   const failures = [];
   const fail = (e) => failures.push(e);
-  const container = renderer.createContainer(
-    root,
-    ConcurrentRoot,
-    null,
-    false,
-    null,
-    "",
-    fail,
-    fail,
-    fail,
-    null,
-  );
+  const show = mount(root, fail);
   const settle = async () => {
     for (let i = 0; i < 6; i++) await new Promise((r) => setTimeout(r, 2));
     if (failures.length) throw failures[0];
   };
-  renderer.updateContainer(element, container, null, null);
+  show(element);
   await settle();
   const all = (node = root) => [node, ...(node.children ?? []).flatMap((c) => all(c))];
   const wordsOf = (node) =>
@@ -259,7 +175,7 @@ async function render(element) {
       await settle();
     },
     async close() {
-      renderer.updateContainer(null, container, null, null);
+      show(null);
       await settle();
     },
   };
