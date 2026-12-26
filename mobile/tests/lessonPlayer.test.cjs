@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const { React, flatten, loadScreen, phone, render: renderNow, stored, window } = require("./fixtures/renderNative.cjs");
 const { bigEnough } = require("./fixtures/bigEnough.cjs");
 const lessonWords = require("./fixtures/lessonWords.json");
-const { SCENE_KINDS, VISUAL_KINDS, playable, playableWords } = require("../sceneParts/lessonState.cjs");
+const { MARKS, SCENE_KINDS, TAP_ASKS, VISUAL_KINDS, playable, playableWords } = require("../sceneParts/lessonState.cjs");
 const { default: HandsOnLesson, keySize } = loadScreen("HandsOnLesson.js");
 const { default: WordLesson } = loadScreen("WordLesson.js");
 const { default: LivePractice } = loadScreen("LivePractice.js");
@@ -39,6 +39,8 @@ const lessonOf = (steps, more) => ({
   headings: EN.headings, ways: [steps], words: EN.words, ...more,
 });
 const token = (text, tone) => ({ text, tone });
+const GRAPH = { kind: "barGraph", step: 1, bars: [{ label: "Apples", value: 3 }, { label: "Pears", value: 5 }] };
+const PICTO = { kind: "pictograph", thing: "apple", per: 2, rows: [{ label: "Mia", count: 6 }, { label: "Sipho", count: 4 }] };
 const PICTURES = {
   jumps: { kind: "jumps", stops: [6, 5, 4], labels: ["−1", "−1"], shown: 1 },
   ruler: { kind: "ruler", from: 0, to: 4, marks: [{ at: 0, label: "0", tone: "muted" }, { at: 2, label: "2/4", tone: "answer" }] },
@@ -54,11 +56,30 @@ const PICTURES = {
   areaGap: { kind: "areaGap", rowParts: [3], colParts: [20, 4], filled: 1 },
   anim: { kind: "anim", anim: { kind: "equivalent", n: 1, d: 2, k: 3, missing: "top", phase: 2 } },
   visual: { kind: "visual", visual: { kind: "bundles", tens: 2, ones: 3 } },
+  clock: { kind: "clock", hour: 9, minute: 35, focus: "long", rim: [{ at: 40, n: 5 }], turns: 1.5, tally: true },
+  parts: { kind: "parts", total: 7, part: 5, open: true, ring: "rest" },
+  joined: { kind: "joined", parts: [{ n: 5, label: "5 g" }, { n: 2, label: "2 g" }] },
+  stars: { kind: "stars", n: 13, mark: { on: "ten" } },
+  graph: { kind: "graph", graph: GRAPH, lit: [{ bar: 1, second: false }], side: 2, guides: true, tops: true },
+  graphPiece: { kind: "graphPiece", graph: GRAPH, bar: 0, second: false, from: 0, to: 3, counted: 1 },
+  picto: { kind: "picto", graph: PICTO, lit: [0], showKey: true, key: true, under: "each", totals: "value" },
+  plates: { kind: "plates", count: 4, size: 2, filled: 4, said: 1, total: "8" },
+  drawn: {
+    kind: "drawn", w: 300, h: 160, lit: 1, alt: "", taps: [[50, 80], [150, 80]], spots: [[50, 80], [150, 80]],
+    parts: [
+      { is: "poly", ink: "shape", pts: [[20, 20], [80, 20], [80, 80]] }, { is: "circle", ink: "ring", at: [50, 50], r: 20 },
+      { is: "count", ink: "word", at: [50, 80], t: "1", from: 1 }, { is: "count", ink: "word", at: [150, 80], t: "2", from: 2 },
+      { is: "text", ink: "good", at: [200, 80], t: "3/4" }, { is: "text", ink: "word", at: [240, 80], t: "🐟" },
+      { is: "arrow", ink: "lit", pts: [[20, 150], [90, 150]] }, { is: "path", ink: "line", d: "M0 0 L10 10" },
+      { is: "tomorrow", ink: "sparkle" },
+    ],
+  },
 };
 /** Pictures of kind "visual" that say nothing themselves. */
 const SILENT = {
   sticks: PICTURES.visual,
   strips: { kind: "visual", visual: { kind: "fractionStrips", strips: [{ n: 1, d: 2, label: "1/2" }, { n: 2, d: 4, label: "2/4" }] } },
+  table: { kind: "visual", visual: { kind: "table", top: "In", bottom: "Out", columns: [["1", "4"], ["2", null]] } },
   tomorrow: { kind: "visual", visual: { kind: "hologram" } },
 };
 const labelled = (app, words) => app.all().filter((n) => n.props?.accessibilityLabel === words).length;
@@ -301,6 +322,178 @@ test("a tap has its place in the picture; one that has none becomes a button", (
   assert.equal(tapInPicture(pic(blocks), blocks, "openHundredBlock"), false);
   assert.equal(tapInPicture(null, null, "jump"), false);
   assert.deepEqual([spotsInPicture(pic(lines)), spotsInPicture(pic(bar)), spotsInPicture(null)], [true, false, false]);
+  const { clock: face, graph, graphPiece, plates, drawn } = PICTURES;
+  const further = { ...face, rim: [...face.rim, { at: 45, n: 10 }] };
+  assert.deepEqual([tapInPicture(pic(face), further, "fives"), tapInPicture(pic(face), face, "fives")], [true, false]);
+  assert.equal(tapInPicture(pic(graph), graph, "side"), true);
+  assert.equal(tapInPicture(pic(graphPiece), graphPiece, "line"), true);
+  assert.equal(tapInPicture(pic({ ...graphPiece, counted: 3 }), graphPiece, "line"), false);
+  assert.equal(tapInPicture(pic(plates), plates, "plate"), false);
+  assert.equal(tapInPicture(pic(plates), plates, "sayPlate"), true);
+  assert.equal(tapInPicture(pic({ ...plates, filled: 1 }), plates, "plate"), true);
+  assert.equal(tapInPicture(pic(PICTURES.dots), PICTURES.dots, "turn"), true);
+  assert.equal(tapInPicture(pic(drawn), drawn, "drawn"), true);
+  assert.deepEqual([spotsInPicture(pic(graph)), spotsInPicture(pic(drawn)), spotsInPicture(pic({ ...drawn, spots: undefined }))], [true, true, false]);
+});
+
+test("the new things to tap are in the picture, one big place at a time", async () => {
+  const { clock: face, graph, graphPiece, plates, dots, drawn } = PICTURES;
+  const cases = {
+    fives: [face, { ...face, rim: [...face.rim, { at: 45, n: 10 }] }], side: [graph, { ...graph, side: 3 }],
+    line: [graphPiece, { ...graphPiece, counted: 2 }], plate: [{ ...plates, filled: 1, said: 0 }, { ...plates, filled: 2 }],
+    sayPlate: [plates, { ...plates, said: 2 }], turn: [dots, { ...dots, rows: 6, cols: 2 }], drawn: [drawn, { ...drawn, lit: 2 }],
+  };
+  assert.deepEqual(Object.keys(cases).filter((x) => !TAP_ASKS.includes(x)), []);
+  for (const [ask, [from, to]] of Object.entries(cases)) {
+    const act = { kind: "tap", ask, say: `Tap ${ask}.`, frames: [pic(from)], taps: 1 };
+    const app = await show(lessonOf([step(pic(to), { say: "That is it.", act }), step(null)]));
+    await app.layout(375, 667);
+    assert.equal(app.buttons().filter((b) => app.nameOf(b) === `Tap ${ask}.`).length, 1, ask);
+    bigEnough(app);
+    await app.tap(`Tap ${ask}.`);
+    assert.ok(app.text().includes("That is it."), ask);
+    await app.close();
+  }
+});
+
+test("which bar? The bars themselves are the answers, and a wrong one gets a kind sentence", async () => {
+  const act = {
+    kind: "pick", ask: "bar", say: "Find Pears. Tap its bar.", spots: true, goOn: false, right: 1,
+    before: pic({ kind: "graph", graph: GRAPH, askBar: true }),
+    options: [{ text: "Apples", reply: "That is the bar of Apples." }, { text: "Pears" }],
+  };
+  const app = await show(lessonOf([step(pic(PICTURES.graph), { say: "That is the bar you need.", act }), step(null)]));
+  await app.layout(375, 667);
+  bigEnough(app);
+  await app.tap("Apples");
+  assert.ok(app.text().includes("That is the bar of Apples."));
+  await app.tap("Pears");
+  assert.ok(app.text().includes("That is the bar you need."));
+  await app.close();
+});
+
+test("everything a step can point at is drawn without breaking a picture", async () => {
+  const { jumps, ruler, dots, bar, chart, area, lines, stars, visual } = PICTURES;
+  const strips = SILENT.strips;
+  const by = {
+    start: jumps, land: jumps, count: jumps, far: jumps, span: jumps, spans: ruler, rows: dots, row: dots, split: dots, all: dots,
+    rest: bar, one: bar, part: bar, each: strips, open: area, heads: area, left: chart, names: chart, later: chart, worth: chart,
+    called: visual, piece: lines, cols: SILENT.table, ten: stars, five: stars,
+  };
+  assert.deepEqual(Object.keys(by).sort(), [...MARKS].sort());
+  const more = {
+    spans: { spans: [{ from: 0, to: 2, text: "MARK" }] }, rows: { by: 7 }, split: { n: 1 }, part: { n: 2 }, called: { names: ["MARK", "three"] },
+    piece: { from: 0, to: 1 }, cols: { cols: [0], jumps: [{ row: "top", from: 0, to: 1, text: "+1" }] },
+  };
+  for (const [on, picture] of Object.entries(by)) {
+    const app = await show(lessonOf([step(pic({ ...picture, mark: { on, text: "MARK", ...more[on] } })), step(null)]));
+    await app.layout(375, 667);
+    if (["far", "span", "spans", "row", "all", "one", "part", "each", "open", "heads", "worth", "called", "cols"].includes(on))
+      assert.match(app.text(), /MARK/, on);
+    if (on === "rows") assert.match(app.text(), /14/);
+    await app.close();
+  }
+});
+
+test("'Now you' brings back the child's own question with its picture, or the answers it needs", async () => {
+  const lesson = lessonOf([step(pic(PICTURES.lines)), step(null, { say: "Now you." })]);
+  const at = async (own, ownPicture) => {
+    const app = await show(lesson, { own, ownPicture });
+    await app.layout(375, 667);
+    await app.tap("Next");
+    return app;
+  };
+  let app = await at("How many like pears?", { visual: GRAPH, visualText: "A graph.", choices: ["3", "5"] });
+  assert.equal(labelled(app, "How many like pears? A graph."), 1);
+  assert.match(app.text(), /Pears/);
+  await app.close();
+  app = await at("Which fraction is bigger?", { choices: ["1/2", "1/4"] });
+  assert.equal(labelled(app, "Which fraction is bigger? 1/2, 1/4"), 1);
+  await app.close();
+  app = await at("9 − 2 = □", { choices: ["7", "6"] }); // says enough without them
+  assert.equal(labelled(app, "9 − 2 = □"), 1);
+  await app.close();
+});
+
+const judge = {
+  kind: "judge", clue: "Ice is cold.", about: "What is ___ cold?", kept: "You kept:", items: [{ text: "ice", emoji: "🧊" }, { text: "fire" }],
+  buttons: [{ text: "Yes", keep: true, reply: "Now the next one." }, { text: "No", keep: false, reply: "Why not?" }, { text: "Not sure", keep: true, reply: "Keep it for now." }],
+  end: { none: "Look again.", one: "Does it fit?", many: "Compare them." },
+};
+const clueLesson = (act, more) => ({
+  band: "young", language: "en", own: true, prompt: "Use your clue", words: EN.wordLesson,
+  ways: [[{ say: "Do you see it here?", count: "Step 1 of 1", act }], [{ say: "Another way.", count: "Step 1 of 1", show: ["What is cold?"], clue: "Ice is cold." }]], ...more,
+});
+test("use your clue: the child decides about each answer, and nothing says which one is right", async () => {
+  let ended = null;
+  const play = () => render(React.createElement(WordLesson, { lesson: clueLesson(judge), buddy: buddies.fox, onClose: (x) => (ended = [x]) }));
+  let app = await play();
+  bigEnough(app);
+  assert.ok(!app.text().includes("An example"), "it is about the child's own question");
+  assert.equal(labelled(app, "Ice is cold."), 1);
+  assert.equal(labelled(app, "What is ... cold?"), 1);
+  assert.ok(!app.text().includes(EN.wordLesson.anotherWay), "first this way");
+  await app.tap("Yes");
+  assert.ok(app.text().includes("Now the next one."));
+  assert.equal(labelled(app, "fire"), 1);
+  await app.quick("No"); // a second tap straight after is not an answer about the next one
+  assert.equal(labelled(app, "fire"), 1);
+  await app.tap("No");
+  assert.ok(app.text().includes("Does it fit?"));
+  assert.equal(labelled(app, "You kept: ice."), 1);
+  assert.doesNotMatch(app.text(), /right|wrong|score|✓|✗/i);
+  await app.tap(EN.wordLesson.anotherWay);
+  assert.equal(labelled(app, "Ice is cold."), 1);
+  await app.tap("I'm ready");
+  assert.deepEqual(ended, [undefined], "no first move: nothing goes under the question");
+  await app.close();
+  for (const [a, b, say] of [["No", "No", "Look again."], ["Yes", "Not sure", "Compare them."]]) {
+    app = await play();
+    await app.tap(a);
+    await app.tap(b);
+    assert.ok(app.text().includes(say));
+    await app.close();
+  }
+});
+
+test("use your clue, in pairs: easiest first, fewer partners each time, any pair may be made", async () => {
+  const pairs = { ...judge, items: [{ text: "ice" }, { text: "fire" }], partners: ["hot", "cold"], start: "Which one goes with it?", end: { one: "Take that pair away.", many: "Say each pair." } };
+  const app = await render(React.createElement(WordLesson, { lesson: clueLesson(pairs), buddy: buddies.fox, onClose() {} }));
+  bigEnough(app);
+  await app.tap("fire");
+  assert.ok(app.text().includes("Which one goes with it?"));
+  await app.tap("cold"); // does not fit, and the app does not know that
+  assert.ok(app.text().includes("Take that pair away."));
+  assert.ok(!app.buttons().some((b) => app.nameOf(b) === "fire"));
+  await app.tap("ice");
+  assert.ok(!app.buttons().some((b) => app.nameOf(b) === "cold"));
+  await app.tap("hot");
+  assert.ok(app.text().includes("Say each pair."));
+  assert.match(app.text(), /fire – cold/);
+  await app.close();
+});
+
+test("a tick or a cross on a tapped card, only where the lesson has one", async () => {
+  const cards = [["cherries", "yes"], ["banana", "no"], ["tomato"]].map(([text, mark]) => ({ text, mark, place: null, fits: text === "banana", reply: `${text}!` }));
+  const lesson = { ...wordLesson, ways: [[{ say: "Tap.", count: "Step 1 of 1", act: { kind: "try", cards } }]] };
+  const app = await render(React.createElement(WordLesson, { lesson, buddy: buddies.fox, onClose() {} }));
+  assert.doesNotMatch(app.text(), /[✓✗]/);
+  await app.tap("tomato");
+  assert.doesNotMatch(app.text(), /[✓✗]/);
+  await app.tap("cherries");
+  await app.tap("banana");
+  assert.match(app.text(), /✓/);
+  assert.match(app.text(), /✗/);
+  await app.close();
+});
+
+test("a clue lesson with a broken part is not played", () => {
+  assert.ok(playableWords(clueLesson(judge)));
+  const broken = [
+    { clue: undefined }, { items: [] }, { items: [{}] }, { buttons: undefined }, { buttons: [{ text: "Yes" }] }, { end: {} }, { kept: null },
+    { partners: ["a"], start: undefined }, { partners: [1], start: "x" }, { kind: "tomorrow" },
+  ];
+  for (const part of broken) assert.equal(playableWords(clueLesson({ ...judge, ...part })), null, JSON.stringify(part));
 });
 
 const wordLesson = {

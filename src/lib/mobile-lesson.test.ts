@@ -5,7 +5,8 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import { askWords, describePic } from "@/components/kids/TutorDo";
+import { askWords, describePic } from "@/components/kids/lesson-words";
+import { cardLook } from "@/components/kids/card-look";
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
@@ -13,13 +14,19 @@ import { howToLesson } from "@/practice/how-to";
 import { actsFor, handsOn } from "@/practice/how-to/act";
 import { questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
+import { clueLesson } from "@/practice/words/clue";
+import type { StepView } from "@/practice/words/open";
 import { explain, type Step } from "@/practice/tutor";
-import { askLine, phoneLesson, phoneWordLesson, pictureWords } from "./mobile-lesson";
+import { phoneLesson, phoneWordLesson } from "./mobile-lesson";
 
 const load = createRequire(import.meta.url);
-const { SCENE_KINDS, VISUAL_KINDS, TAP_ASKS } = load(
+const { SCENE_KINDS, VISUAL_KINDS, TAP_ASKS, MARKS, cardSign, playable, playableWords } = load(
   "../../mobile/sceneParts/lessonState.cjs",
-) as Record<string, string[]>;
+) as Record<"SCENE_KINDS" | "VISUAL_KINDS" | "TAP_ASKS" | "MARKS", string[]> & {
+  cardSign: (card: object, tapped: boolean) => string | null;
+  playable: (x: unknown) => unknown;
+  playableWords: (x: unknown) => unknown;
+};
 
 type Row = { grade: number; templateKey: string; params: unknown };
 const ROWS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((grade) => {
@@ -51,6 +58,7 @@ function* lessons(): Generator<Case> {
             prompt: own.prompt,
             choices: own.type === "multiple_choice" ? own.choices : undefined,
             answer: String(own.answer),
+            visual: own.visual,
             says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
           },
           params,
@@ -72,14 +80,16 @@ describe("phoneLesson", () => {
     const kinds = new Set<string>();
     const visuals = new Set<string>();
     const asks = new Set<string>();
+    const marks = new Set<string>();
     let twoWays = 0;
     for (const c of lessons()) {
       const { lang, grade, steps, another } = c;
       const ones = c.onesHeading !== undefined;
       const ho = handsOn(steps, grade, !!another, c.own);
       const lesson = phoneLesson({ ...c, handsOn: ho }, lang);
-      expect(lesson.ways.length).toBe(another ? 2 : 1);
-      if (another) twoWays++;
+      expect(playable(lesson), `${lang} ${c.prompt}`).toBe(lesson);
+      expect(lesson.ways.length).toBe(another?.length ? 2 : 1);
+      if (another?.length) twoWays++;
       [steps, another ?? []].slice(0, lesson.ways.length).forEach((way, w) => {
         const acts = actsFor(way, grade, { ask: ho.ask && w === 0, yours: !!another });
         lesson.ways[w].forEach((s, i) => {
@@ -88,6 +98,7 @@ describe("phoneLesson", () => {
           for (const p of [s.show, ...(s.act?.kind === "tap" ? s.act.frames : [])]) {
             if (!p) continue;
             kinds.add(p.picture.kind);
+            if (p.picture.mark) marks.add(p.picture.mark.on);
             if (p.picture.kind === "visual") visuals.add(p.picture.visual.kind);
             expect(p.words).toBe(describePic(p.picture, lang, ones));
             expect(p.words).not.toMatch(/undefined|NaN|□/);
@@ -113,6 +124,8 @@ describe("phoneLesson", () => {
     expect([...kinds].filter((k) => !SCENE_KINDS.includes(k))).toEqual([]);
     expect([...visuals].filter((k) => !VISUAL_KINDS.includes(k))).toEqual([]);
     expect([...asks].filter((k) => !TAP_ASKS.includes(k))).toEqual([]);
+    expect([...marks].filter((k) => !MARKS.includes(k))).toEqual([]);
+    expect(marks.size).toBeGreaterThan(12);
   });
 
   it("looks as the website does for each age", () => {
@@ -135,14 +148,25 @@ describe("phoneLesson", () => {
       show: null,
     });
     expect(
-      pictureWords(
+      describePic(
         { kind: "blocks", text: "12", blocks: { hundreds: 0, tens: 1, ones: 2 } },
         "en",
         true,
       ),
     ).toMatch(/^12\. /);
-    expect(askLine({ kind: "tap", ask: "row", n: "4", frames: [], taps: 1 }, "en")).toContain("4");
+    expect(
+      askWords({ kind: "tap", ask: "row", n: "4", frames: [], taps: 1 }, doItMessagesFor("en")),
+    ).toContain("4");
   });
+});
+
+it("a pictograph has the same little pictures as on the website", () => {
+  const source = readFileSync("mobile/PracticeVisual.js", "utf8");
+  const things = /const things = \{([\s\S]*?)\};/.exec(source)![1];
+  const mine = Object.fromEntries(
+    [...things.matchAll(/(\w+): "([^"]+)"/g)].map((x) => [x[1], x[2]]),
+  );
+  expect(mine).toEqual(messagesFor("en").mq.thingEmoji);
 });
 
 /** The app's own tests play lessons with these words, so they must be the real ones. */
@@ -166,6 +190,42 @@ it("the words in the app's tests are the ones sent", () => {
 });
 
 describe("phoneWordLesson", () => {
+  it("sends the clue lesson whole, says that it is the child's own, and names no right answer", () => {
+    const q = {
+      subject: "NST",
+      grade: 5,
+      language: "en" as const,
+      format: "choose_one" as const,
+      prompt: "Which one is a mammal?",
+      options: ["a dolphin", "a shark", "a snail"],
+      right: ["a dolphin"],
+      hint: "A mammal is an animal that feeds its babies milk.",
+    };
+    const { prompt, steps, another } = clueLesson(q)!;
+    const view = {
+      language: "en",
+      prompt,
+      own: true,
+      steps: steps as StepView[],
+      another: another as StepView[],
+    } as const;
+    const x = phoneWordLesson(view, { language: "af", gradeNumber: 5 });
+    expect(x).toMatchObject({ own: true, prompt: "Use your clue" });
+    expect(x.ways[0][0].act).toEqual(steps[0].act);
+    expect(x.ways[1][0]).toMatchObject({ clue: q.hint, show: [q.prompt] });
+    expect(playableWords(x)).toBe(x);
+    expect(JSON.stringify(x)).not.toMatch(/"(right|answer|fits|mark)"/);
+  });
+
+  it("shows a tick or a cross on the same cards as the website", () => {
+    for (const mark of [undefined, "yes", "no"] as const)
+      for (const fits of [true, false])
+        for (const tapped of [true, false])
+          expect(cardSign({ fits, mark }, tapped)).toBe(
+            cardLook({ fits, mark }, tapped, true).sign,
+          );
+  });
+
   it("keeps the lesson in the language of the question and the buttons in the child's", () => {
     const step = { say: "Listen.", act: { kind: "try" as const, cards: [] } };
     const x = phoneWordLesson(

@@ -8,7 +8,8 @@
 /** Every picture kind this app draws. A kind that is not here is shown in the server's own words. */
 const SCENE_KINDS = [
   "lines", "jumps", "ruler", "dots", "groups", "chart", "area", "areaGap", "bar", "visual", "anim",
-  "sharing", "grouping", "blocks",
+  "sharing", "grouping", "blocks", "plates", "clock", "parts", "joined", "stars", "graph", "picto",
+  "graphPiece", "drawn",
 ];
 /** The question pictures PracticeVisual.js draws (its `nativeKinds`, tested equal). */
 const VISUAL_KINDS = [
@@ -22,6 +23,13 @@ const TAP_ASKS = [
   "jump", "deal", "group", "row", "split", "colour", "takeColour", "cut", "together", "openTen",
   "openHundred", "openTenBlock", "openHundredBlock", "tieOnes", "makeTen", "makeHundred",
   "addSticks", "takeSticks", "addTens", "takeTens", "left", "right", "findDigit", "gap", "land",
+  "plate", "sayPlate", "turn", "fives", "line", "side", "drawn",
+];
+
+/** What a step can point at in its picture (`mark`), all of them drawn. */
+const MARKS = [
+  "start", "land", "count", "far", "span", "spans", "rows", "row", "split", "all", "rest", "one", "part", "each",
+  "open", "heads", "left", "names", "later", "worth", "called", "piece", "cols", "ten", "five",
 ];
 
 const text = (x) => typeof x === "string";
@@ -110,13 +118,16 @@ function screen(lesson, state, own) {
   const todo = todoOf(lesson, state);
   const last = state.i === lesson.ways[state.way].length - 1;
   const line = step.show?.picture.kind === "lines" ? step.show.picture.lines : [];
-  const mine = lesson.yours && (last || (line.length === 1 && line[0][0]?.text === own));
+  const isOwn = line.length === 1 && line[0][0]?.text === own;
+  const mine = lesson.yours && (last || isOwn);
   const wrong = todo?.kind === "pick" ? todo.options[state.tried[state.tried.length - 1]] : undefined;
   return {
     step,
     todo,
     last,
     mine,
+    /** The board shows the child's own question itself. */
+    itself: mine && (!step.show || isOwn),
     wrong: !!wrong,
     say: !todo ? step.say : wrong?.reply || todo.say,
     part: mine ? lesson.words.you : step.part,
@@ -129,6 +140,18 @@ function screen(lesson, state, own) {
 // ---------- Word lessons ----------
 
 const goodCard = (c) => text(c?.text) && text(c.reply);
+/** "Use your clue": the child decides about each answer, or puts pairs together. */
+const goodJudge = (a) =>
+  text(a.clue) && text(a.kept) && optional(a.about, text) && list(a.items) &&
+  a.items.every((x) => text(x?.text) && optional(x.emoji, text)) && text(a.end?.one) &&
+  optional(a.end.none, text) && optional(a.end.many, text) &&
+  (a.partners === undefined
+    ? list(a.buttons) && a.buttons.every((b) => text(b?.text) && text(b.reply))
+    : list(a.partners) && a.partners.every(text) && text(a.start));
+const goodWordAct = (a) =>
+  a?.kind === "judge"
+    ? goodJudge(a)
+    : ["try", "text", "order"].includes(a?.kind) && optional(a.frame, text) && list(a.cards) && a.cards.every(goodCard);
 /** A word lesson this app can play, or null. */
 function playableWords(x) {
   const good =
@@ -140,12 +163,7 @@ function playableWords(x) {
           (s) =>
             text(s?.say) && text(s.count) &&
             optional(s.show, (show) => Array.isArray(show) && show.every(text)) &&
-            optional(s.emoji, text) &&
-            (s.act === undefined ||
-              (["try", "text", "order"].includes(s.act?.kind) &&
-                optional(s.act.frame, text) &&
-                list(s.act.cards) &&
-                s.act.cards.every(goodCard))),
+            optional(s.emoji, text) && optional(s.clue, text) && optional(s.act, goodWordAct),
         ),
     );
   return good ? x : null;
@@ -153,6 +171,8 @@ function playableWords(x) {
 
 const WORDS_START = Object.freeze({
   way: 0, i: 0, reply: null, found: false, now: null, tapped: [], placed: [],
+  // "Use your clue": the answer in front of the child, the ones kept, and the pairs made.
+  at: 0, kept: [], mine: null, pairs: [],
 });
 const wordsAt = (state, i, way = state.way) => ({ ...WORDS_START, way, i });
 
@@ -177,12 +197,48 @@ function tapCard(act, state, k) {
   return { ...state, reply: (card.fits && card.early) || card.reply };
 }
 
+/** Nothing here knows which answer is right: what is said follows from what the child chose. */
+function decide(act, state, k) {
+  const button = act.buttons[k];
+  if (act.partners || !button || state.at >= act.items.length) return state;
+  const kept = button.keep ? [...state.kept, state.at] : state.kept;
+  const at = state.at + 1;
+  const found = at === act.items.length;
+  const { none, one, many } = act.end;
+  const end = (kept.length === 0 ? none : kept.length === 1 ? one : many) ?? one;
+  return { ...state, kept, at, found, reply: found ? end : button.reply };
+}
+const pairsOver = (act, pairs) => pairs.length === Math.min(act.items.length, act.partners.length);
+function pair(act, state, k) {
+  const { mine, pairs } = state;
+  const side = mine === null ? 0 : 1;
+  if (!act.partners || pairsOver(act, pairs) || pairs.some((p) => p[side] === k)) return state;
+  if (mine === null)
+    return act.items[k] ? { ...state, mine: k, reply: act.start, found: pairs.length > 0 } : state;
+  if (act.partners[k] === undefined) return state;
+  const next = [...pairs, [mine, k]];
+  const reply = pairsOver(act, next) ? (act.end.many ?? act.end.one) : act.end.one;
+  return { ...state, pairs: next, mine: null, reply, found: true };
+}
+
+/** A sign on a tapped card, so that colour is never the only clue (card-look.ts on the website). */
+const cardSign = (card, tapped) =>
+  !tapped || !card.mark ? null : card.mark === "yes" ? "✓" : "✗";
+/** "The dogs ___ at the gate", for a child who listens. */
+const spoken = (value = "") => value.replace(/_{2,}/g, "...");
+
 function afterWords(lesson, state, event) {
   const steps = lesson.ways[state.way];
   switch (event.type) {
     case "card": {
       const { act } = steps[state.i];
-      return act ? tapCard(act, state, event.k) : state;
+      return act?.cards ? tapCard(act, state, event.k) : state;
+    }
+    case "decide":
+    case "pair": {
+      const { act } = steps[state.i];
+      if (act?.kind !== "judge") return state;
+      return event.type === "pair" ? pair(act, state, event.k) : decide(act, state, event.k);
     }
     case "next": // never locked: a child may look without trying
       return state.i < steps.length - 1 ? wordsAt(state, state.i + 1) : state;
@@ -218,6 +274,6 @@ function fractionParts(value) {
 }
 
 module.exports = {
-  SCENE_KINDS, VISUAL_KINDS, TAP_ASKS, START, WORDS_START, playable, playableWords, after, screen,
-  afterWords, num, fractionParts,
+  SCENE_KINDS, VISUAL_KINDS, TAP_ASKS, MARKS, START, WORDS_START, playable, playableWords, after, screen,
+  afterWords, pairsOver, cardSign, spoken, num, fractionParts,
 };

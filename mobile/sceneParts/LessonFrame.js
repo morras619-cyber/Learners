@@ -11,6 +11,7 @@ import { useLearningMotion } from "../LearningMotion";
 import { buddies } from "../mascotAssets";
 import { DISPLAY_SEMIBOLD } from "../displayTypography";
 import { INK, Moving, TEAL, Words } from "./kit";
+const { spoken } = require("./lessonState.cjs");
 
 /** Big words on buttons and in the header grow with the phone's text size, but never push the lesson away. */
 const GROW = 1.5;
@@ -24,17 +25,23 @@ const GROW_SAY = 1.6;
 const REST_MS = 350;
 const Changed = createContext(null);
 
-export function LessonButton({ label, icon, onPress, main = false, disabled = false, narrow = false }) {
+/** `onPress`, but not in the moment after the buttons have changed. */
+export function useRest(onPress) {
   const changed = useContext(Changed);
+  return (...args) => {
+    if (performance.now() - (changed?.current ?? -REST_MS) >= REST_MS) onPress(...args);
+  };
+}
+
+export function LessonButton({ label, icon, onPress, main = false, disabled = false, narrow = false }) {
+  const press = useRest(onPress);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       disabled={disabled}
-      onPress={() => {
-        if (performance.now() - (changed?.current ?? -REST_MS) >= REST_MS) onPress();
-      }}
+      onPress={() => press()}
       style={({ pressed }) => [
         s.button, main ? s.main : s.quiet, narrow ? s.narrow : s.wide, disabled && { opacity: 0.45 }, pressed && { opacity: 0.75 },
       ]}
@@ -67,9 +74,10 @@ export function Steps({ i, n, part, count }) {
 
 /**
  * What is said now, beside the lion (none in Grade 7: `band` "older"). `turn` changes when there is
- * something new to hear: then a screen reader goes to it.
+ * something new to hear: then a screen reader goes to it. `longest`: letters in the longest line of the
+ * lesson, so the size of the words does not jump from step to step.
  */
-export function Say({ text, band, lookAgain = false, turn, buddy, portrait = true, language }) {
+export function Say({ text, longest = 0, band, lookAgain = false, turn, buddy, portrait = true, language }) {
   const words = useRef(null);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -79,7 +87,7 @@ export function Say({ text, band, lookAgain = false, turn, buddy, portrait = tru
   }, [turn]);
   const { width, fontScale } = useWindowDimensions();
   const older = band === "older";
-  const size = (text.length > 75 ? 18 : band === "young" ? 23 : 20) + (width > 700 ? 5 : 0);
+  const size = (Math.max(text.length, longest) > 75 ? 18 : band === "young" && longest <= 60 ? 23 : 20) + (width > 700 ? 5 : 0);
   // With very big words the lion makes room for them.
   const face = !older && portrait && fontScale < 1.6;
   return (
@@ -88,7 +96,7 @@ export function Say({ text, band, lookAgain = false, turn, buddy, portrait = tru
       <View
         ref={words}
         accessible
-        accessibilityLabel={text}
+        accessibilityLabel={spoken(text)}
         accessibilityLanguage={language}
         accessibilityLiveRegion="polite"
         style={[older ? s.plainSay : s.bubble, lookAgain && (older ? { borderLeftColor: "#ffc83d" } : s.lookAgain)]}
@@ -125,59 +133,61 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
     <Modal visible animationType="none" onRequestClose={onClose} supportedOrientations={["portrait", "landscape"]}>
       <StatusBar barStyle="light-content" />
       <SafeAreaProvider>
-        <Moving.Provider value={moving}>
-          <View style={s.page}>
-            <SafeAreaView edges={["top", "left", "right"]} style={s.top}>
-              <View style={[s.header, { width: column }]}>
-                <View accessible accessibilityRole="header" accessibilityLanguage={language} accessibilityLabel={[heading, prompt].filter(Boolean).join(": ")} style={{ flex: 1 }}>
-                  <Text maxFontSizeMultiplier={GROW} style={s.heading}>{heading}</Text>
-                  {!!prompt && (
-                    <Words text={prompt} size={size} color="white" scale={GROW} />
-                  )}
-                </View>
-                <Pressable accessibilityRole="button" accessibilityLabel={close} onPress={onClose} style={s.close}>
-                  <Ionicons name="close" size={26} color="white" />
-                </Pressable>
-              </View>
-            </SafeAreaView>
-            <SafeAreaView edges={["bottom", "left", "right"]} style={[s.paper, older && { backgroundColor: "#f6f5f1" }]}>
-              <ScrollView
-                ref={middle}
-                style={{ flex: 1, width: column }}
-                contentContainerStyle={s.middle}
-                onLayout={(e) => setSeen(e.nativeEvent.layout.height)}
-                onContentSizeChange={(_, h) => setFull(h)}
-                onScroll={(e) => setDown(e.nativeEvent.contentOffset.y)}
-                scrollEventThrottle={64}
-                bounces={false}
-              >
-                {children({ width: column - 24, height: seen || height - 170 })}
-              </ScrollView>
-              {more && (
-                // A screen reader goes there by itself, so it does not hear this button.
-                <View style={s.moreRow} pointerEvents="box-none">
-                  <Pressable
-                    accessible={false}
-                    accessibilityElementsHidden
-                    importantForAccessibility="no-hide-descendants"
-                    onPress={() => middle.current?.scrollTo?.({ y: down + seen * 0.7, animated: moving })}
-                    style={s.more}
-                  >
-                    <Ionicons allowFontScaling={false} name="chevron-down" size={28} color="white" />
+        <Changed.Provider value={changed}>
+          <Moving.Provider value={moving}>
+            <View style={s.page}>
+              <SafeAreaView edges={["top", "left", "right"]} style={s.top}>
+                <View style={[s.header, { width: column }]}>
+                  <View accessible accessibilityRole="header" accessibilityLanguage={language} accessibilityLabel={spoken([heading, prompt].filter(Boolean).join(": "))} style={{ flex: 1 }}>
+                    <Text maxFontSizeMultiplier={GROW} style={s.heading}>{heading}</Text>
+                    {!!prompt && (
+                      <Words text={prompt} size={size} color="white" scale={GROW} />
+                    )}
+                  </View>
+                  <Pressable accessibilityRole="button" accessibilityLabel={close} onPress={onClose} style={s.close}>
+                    <Ionicons name="close" size={26} color="white" />
                   </Pressable>
                 </View>
-              )}
-              <View style={[s.footer, { width: column }]}>
-                <Changed.Provider value={changed}>{footer}</Changed.Provider>
-                <Text maxFontSizeMultiplier={GROW} style={s.notice}>
-                  {lang
-                    ? "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"
-                    : "Prototype - content not yet teacher-reviewed"}
-                </Text>
-              </View>
-            </SafeAreaView>
-          </View>
-        </Moving.Provider>
+              </SafeAreaView>
+              <SafeAreaView edges={["bottom", "left", "right"]} style={[s.paper, older && { backgroundColor: "#f6f5f1" }]}>
+                <ScrollView
+                  ref={middle}
+                  style={{ flex: 1, width: column }}
+                  contentContainerStyle={s.middle}
+                  onLayout={(e) => setSeen(e.nativeEvent.layout.height)}
+                  onContentSizeChange={(_, h) => setFull(h)}
+                  onScroll={(e) => setDown(e.nativeEvent.contentOffset.y)}
+                  scrollEventThrottle={64}
+                  bounces={false}
+                >
+                  {children({ width: column - 24, height: seen || height - 170 })}
+                </ScrollView>
+                {more && (
+                  // A screen reader goes there by itself, so it does not hear this button.
+                  <View style={s.moreRow} pointerEvents="box-none">
+                    <Pressable
+                      accessible={false}
+                      accessibilityElementsHidden
+                      importantForAccessibility="no-hide-descendants"
+                      onPress={() => middle.current?.scrollTo?.({ y: down + seen * 0.7, animated: moving })}
+                      style={s.more}
+                    >
+                      <Ionicons allowFontScaling={false} name="chevron-down" size={28} color="white" />
+                    </Pressable>
+                  </View>
+                )}
+                <View style={[s.footer, { width: column }]}>
+                  {footer}
+                  <Text maxFontSizeMultiplier={GROW} style={s.notice}>
+                    {lang
+                      ? "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"
+                      : "Prototype - content not yet teacher-reviewed"}
+                  </Text>
+                </View>
+              </SafeAreaView>
+            </View>
+          </Moving.Provider>
+        </Changed.Provider>
       </SafeAreaProvider>
     </Modal>
   );
@@ -193,7 +203,7 @@ const s = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.12)", borderWidth: 1, borderColor: "rgba(255,255,255,0.3)",
   },
   paper: { flex: 1, alignItems: "center", backgroundColor: "#fff7e6" },
-  middle: { flexGrow: 1, gap: 10, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 6 },
+  middle: { flexGrow: 1, gap: 8, paddingHorizontal: 12, paddingTop: 7, paddingBottom: 6 },
   footer: { gap: 10, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 6 },
   notice: {
     marginTop: -5, fontFamily: "NunitoSans_400Regular", fontSize: 11, lineHeight: 14, color: "#52605e", textAlign: "center",
