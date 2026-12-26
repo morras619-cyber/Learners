@@ -1,6 +1,7 @@
 /** What a tutor picture shows, in words, for a child who listens to the page (screen reader). */
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
+import { howTo2For } from "@/i18n/how-to-2";
 import { formatNumber as f } from "@/practice/numbers";
 import { placesOf } from "@/practice/place-names";
 import type { Scene } from "@/practice/tutor";
@@ -62,7 +63,14 @@ export function describeScene(scene: Scene, language: string, sayOnes = false): 
       );
     case "bar":
       return p.bar(f(scene.d), f(scene.a), f(scene.b));
-    case "area":
+    case "area": {
+      const { block, blocks } = howTo2For(m).picture;
+      const parts = scene.rowParts.flatMap((r) => scene.colParts.map((c) => [r, c] as const));
+      const said = parts.map(([r, c], i) =>
+        block(f(r), f(c), i < scene.filled ? f(r * c) : undefined),
+      );
+      return blocks(said.join(". "));
+    }
     case "anim":
       return ""; // the words of the step say it all
   }

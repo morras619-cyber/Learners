@@ -14,7 +14,7 @@ import { placesOf } from "../place-names";
 import type { GeneratedQuestion } from "../template-kit";
 import { valueOf } from "../maths/kit";
 import type { Step } from "../tutor";
-import { HOW_TO_KINDS, howToLesson } from "./index";
+import { HOW_TO_KINDS, howToLesson, SAYS_BOTH_WAYS } from "./index";
 import { cap, f, numbersIn, type HowTo } from "./kit";
 import { shapeOf } from "./add-subtract";
 import { orderOwn, pickNumbers } from "./order";
@@ -110,7 +110,10 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
       if (e.lesson) made++;
       expect(!!af[i].lesson).toBe(!!e.lesson);
       if (!e.lesson || !af[i].lesson) return;
-      expect(af[i].lesson!.answer).toBe(e.lesson.answer);
+      // "3 hours" and "3 uur": the same number; a clock time or a number name is only words.
+      if (/^[\d /<>=\u00a0]+$/.test(e.lesson.answer))
+        expect(af[i].lesson!.answer).toBe(e.lesson.answer);
+      else expect(numbersIn(af[i].lesson!.answer)).toEqual(numbersIn(e.lesson.answer));
       both(e.lesson).forEach((steps, way) => {
         const other = both(af[i].lesson!)[way];
         expect(other.map((s) => s.scene.kind)).toEqual(steps.map((s) => s.scene.kind));
@@ -316,7 +319,9 @@ describe("second round of corrections (26 December 2026)", () => {
       })!,
     );
 
-  it.each(HOW_TO_KINDS)("the child's own answer is nowhere in the example (%s)", (kind) => {
+  // compare-symbol always says both directions instead: see how-to-2.test.ts.
+  const kinds = HOW_TO_KINDS.filter((k) => !SAYS_BOTH_WAYS.includes(k));
+  it.each(kinds)("the child's own answer is nowhere in the example (%s)", (kind) => {
     let checked = 0;
     for (const lang of LANGS)
       for (const { own, lesson } of lessons(kind, lang, 25)) {

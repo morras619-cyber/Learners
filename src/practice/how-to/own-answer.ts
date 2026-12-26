@@ -1,5 +1,6 @@
 /** Does an example show the child's own answer? Then other numbers must be picked. */
 import type { Scene, Step } from "../tutor";
+import type { Visual } from "../visuals";
 import { numbersIn, type HowTo, type Own } from "./kit";
 
 const plain = (t: string) => t.replace(/\u00a0/g, " ");
@@ -18,6 +19,10 @@ export function printedIn(scene: Scene): string[] {
     case "bar":
       return [scene.a, scene.b].map(String);
     case "visual":
+      if (scene.visual.kind === "table")
+        return scene.visual.columns.flat().flatMap((x) => (x === null ? [] : [x]));
+      if (scene.visual.kind === "barGraph" || scene.visual.kind === "pictograph")
+        return graphText(scene.visual);
       return scene.visual.kind === "barModel"
         ? [scene.visual.total, scene.visual.part].map(String)
         : scene.visual.kind === "bars"
@@ -30,6 +35,10 @@ export function printedIn(scene: Scene): string[] {
   }
 }
 
+/** Graphs print the numbers on the side (or the key), not the values: those the child reads. */
+const graphText = (v: Extract<Visual, { kind: "barGraph" | "pictograph" }>): string[] =>
+  v.kind === "barGraph" ? v.bars.map((b) => b.label) : v.rows.map((r) => r.label);
+
 /**
  * A whole-number answer may not be printed in the example at all, and from 10 up it may not be
  * said either (small numbers are also used to count jumps and sticks). A fraction or a list may
@@ -41,7 +50,10 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
   const isIt = (text: string) => {
     const t = plain(text);
     if (whole !== null) return numbersIn(t.replace(/\d+\/\d+/g, "")).includes(whole);
-    const at = ` ${t.replace(/[.?]/g, " ")} `.indexOf(` ${answer} `);
+    const at =
+      ` ${t.replace(/[.?!,:;"“”]+(?=\s|$)/g, " ").replace(/(^|\s)["“”]/g, "$1 ")} `.indexOf(
+        ` ${answer} `,
+      );
     return at >= 0;
   };
   // 1/2 + 4/8 = 1: "1 whole" and the 1 on a number line are not that answer given away.
