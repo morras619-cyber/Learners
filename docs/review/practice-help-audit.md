@@ -360,6 +360,16 @@ do: they are next, most used first (story sums, times tables, missing numbers, a
 - Independent check after it (a design, not built): "Write a mass in grams that lies between 3 kg 90 g and 3 kg 200 g."
 - Pages, looked up by the writer: CAPS Intermediate Phase Mathematics p. 79 and 169 (pages of the PDF file).
 
+**Flow diagrams (26 December 2026, Grades 4 to 7).** 5 goes into the box × 2, and then into − 4. What comes out?
+
+- What a child may think now: every box works with the first number; or the number that leaves the first box is the end.
+- First way: the child says what the box makes, which number goes into the second box, and what comes out. Then
+  back through the boxes as a check.
+- Second way: counters. The child does what the box says, then decides: if 1 more goes in, how many more come out?
+  After + 5 it is 1 more; after × 2 it is 2 more. So the child sees what a rule does to every number, not to one.
+- Independent check after it (a design, not built): "A box makes 12 of 4 and 15 of 5. What does the box say?"
+- Page, looked up by the writer: CAPS Intermediate Phase Mathematics p. 51 (page of the PDF file).
+
 **How long a lesson is.** Counted per way: each step, each tap and each question is one screen, over every kind
 with a draft lesson. A times-table example is now about as big as the child's own sum: 3 × 2 gets 2 × 5 (9 screens),
 not 4 × 10. Long runs of taps are cut short, and the rest follows by itself.

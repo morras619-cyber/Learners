@@ -80,6 +80,16 @@ function measures(prompt: string) {
   const per = UNIT_PER[`${m[2]} ${m[4]}`];
   return { per, big: m[2], small: m[4], whole: n(m[1]), a: n(m[1]) * per + n(m[3]), b: n(m[5]) };
 }
+/** "5 goes into the box × 2, and then into − 4": 5 and what each box does. */
+function flowOf(prompt: string) {
+  const [start] = numbers(prompt);
+  const boxes = [...prompt.matchAll(/([+−×]) (\d+)/g)].map(([, sign, k]) => (x: number) => {
+    const y = Number(k);
+    return sign === "+" ? x + y : sign === "−" ? x - y : x * y;
+  });
+  return { start, boxes, end: (x: number) => boxes.reduce((v, box) => box(v), x) };
+}
+
 const JUDGES: Judge[] = [
   [
     /^How many \S+ are in \d|^Hoeveel \S+ is daar in \d/,
@@ -109,6 +119,37 @@ const JUDGES: Judge[] = [
       return a.o.endsWith(` ${differ ? x.big : x.small}`);
     },
   ],
+  [
+    /^What does the box .* make of|^Wat maak die blokkie/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      const [k, from] = numbers(a.o);
+      const means = /times|keer/.test(a.o) ? k * from : /more|meer/.test(a.o) ? from + k : from - k;
+      return from === x.start && means === x.end(x.start);
+    },
+  ],
+  [
+    /^What comes out\?|^Wat kom uit\?|^What comes out at the end|^Wat kom aan die einde/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      return n(a.o) === x.end(x.start);
+    },
+  ],
+  [
+    /^Which number goes into the second|^Watter getal gaan in die tweede/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      return n(a.o) === x.boxes[0](x.start);
+    },
+  ],
+  [
+    /^If 1 more counter goes in|^As 1 teller meer ingaan/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      return n(a.o) === x.end(x.start + 1) - x.end(x.start);
+    },
+  ],
+
   // The eighth set
   [
     /Where do both rows end together|Waar eindig albei rye/,
@@ -242,6 +283,7 @@ const ALL_JUDGED = [
   "table-rule",
   "perimeter",
   "compare-measures",
+  "flow-diagram",
 ];
 /** The question is how to write it, or which part of a sum comes first, so two choices may have the same worth. */
 const ABOUT_THE_FORM =
