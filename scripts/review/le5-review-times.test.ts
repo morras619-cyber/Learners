@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { decisions } from "./le-trace";
 import { fromText, GROUPS, LEFT_OUT, page, PAGE } from "./le5-review-times";
 
 const rows = GROUPS.flatMap((g) => g.rows);
@@ -23,14 +24,14 @@ describe("the table of review times (LE5.25)", () => {
   });
 
   it("names only decisions and open questions that exist", () => {
-    const decisions = read("docs/decisions/register.md");
+    const known = decisions();
     const questions = read("docs/open-questions.md");
     const text = read(PAGE);
     const fds = [...new Set(text.match(/FD-\d{4}/g))];
     const oqs = [...new Set([...text.matchAll(/question (\d+)/g)].map((m) => m[1]))];
     expect(fds.length).toBeGreaterThan(0);
     expect(oqs.length).toBeGreaterThan(0);
-    for (const d of fds) expect(decisions).toContain(`### ${d} `);
+    for (const d of fds) expect(known.has(d), d).toBe(true);
     for (const q of oqs) expect(questions).toMatch(new RegExp(`^\\| ${q} +\\|`, "m"));
   });
 
