@@ -12,6 +12,7 @@
  * memo; the result after the last answer holds only what the website's child result screen
  * shows (the parent's memo points are never sent to the child's phone).
  */
+import { freshTest } from "@/practice/no-repeats";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
@@ -202,6 +203,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
+  await freshTest(getDb(), auth.session.learner.id, testId);
   const view = await testView(getDb(), auth.session.learner.id, testId);
   if (!view) return notFound();
   const m = messagesFor(auth.session.learner.language);

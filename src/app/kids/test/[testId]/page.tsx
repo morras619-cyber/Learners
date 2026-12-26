@@ -33,6 +33,7 @@ import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { freshTest } from "@/practice/no-repeats";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
@@ -165,6 +166,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const { testId } = await params;
   const db = getDb();
   // Only this child's own tests; anything else is "not found".
+  // Before it is shown: no question twice in one test.
+  await freshTest(db, learner.id, testId);
   const view = await testView(db, learner.id, testId);
   if (!view) notFound();
   const m = messagesFor(learner.language);
