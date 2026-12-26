@@ -278,7 +278,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `d870f38` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `a5629bb` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
 **In short:** 194 rows name a test file. Of the 137 verified rows among them, 43 have every named file in that run, unchanged. The other 94 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 58 rows, older for 115, and not there for 21.
 
@@ -342,7 +342,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE3.19 | Names no test file | - | - | Default | BLOCKED (#63: recordings, and people to listen and approve) |
 | LE3.20 | `check-rests.db.test.ts` 0d3c9f1, 2026-12-25; `b51-holds.db.test.ts` daaded0, 2026-12-25; `mobile-p1.db.test.ts` 7ec473d, 2026-12-25; `ls-holds.db.test.ts` 988ff51, 2026-12-22 | Yes: `mobile-p1.db.test.ts`, `ls-holds.db.test.ts`. Changed since: `check-rests.db.test.ts`, `b51-holds.db.test.ts` | Newer here | Default | Default Brain: LE1.10 |
 | LE3.21 | Names no test file | - | - | Default | (founder, real users) |
-| LE3.22 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | Our scientific research is not compared: its papers are in a private repository (#52), which was not read. The comparison is not yet read by an independent reviewer |
+| LE3.22 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | Our scientific research is not compared: its papers are in a private repository (#52), which was not read. The comparison is not yet read by an independent reviewer |
 | LE4.01 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25; `centre.db.test.ts` 18fa18b, 2026-12-25; `mobile-calendar.db.test.ts` abc7816, 2026-12-25 | Changed since: `intelligent-home.spec.ts`, `centre.db.test.ts`, `mobile-calendar.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server |
 | LE4.02 | `practiceExam.test.cjs` 955f480, 2026-12-25; `practice-exam.db.test.ts` abc7816, 2026-12-25; `mobile-calendar.db.test.ts` abc7816, 2026-12-25 | Changed since: `mobile-calendar.db.test.ts`. New since: `practice-exam.db.test.ts`. Not part of it: `practiceExam.test.cjs` | Newer here | Default | At most 20 questions, so shorter than a real paper (question 410). The phone screens were not seen on a real device yet (445). Release: teacher review of the patterns; no pattern for Grade 4 Geography (413) |
 | LE4.03 | `centre.db.test.ts` 18fa18b, 2026-12-25 | Changed since: `centre.db.test.ts` | Newer here | Default | Practice-test answers are only compared with the Brain's view (`test-answers-shadow.db.test.ts`), never used. Using them waits for a teacher (361) |
@@ -498,9 +498,9 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE8.43 | Names no test file | - | - | Default | Not tested with parents |
 | LE8.44 | Names no test file | - | - | Default | (real users) |
 | LE9.01 | Names no test file | - | - | Default | A document, not yet read by an independent reviewer |
-| LE9.02 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | The 84 numbered acceptance checks, the founder decisions and the older specifications are not linked row by row. Some CAR1 findings do not fit a verified row: `le-trace.md` section 3 |
-| LE9.03 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | The acceptance check is the evidence named here, not a separate column |
-| LE9.04 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | Software and invented children only |
+| LE9.02 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | The 84 numbered acceptance checks, the founder decisions and the older specifications are not linked row by row. Some CAR1 findings do not fit a verified row: `le-trace.md` section 3 |
+| LE9.03 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | The acceptance check is the evidence named here, not a separate column |
+| LE9.04 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | Software and invented children only |
 | LE9.05 | Names no test file | - | - | Default | BLOCKED (teacher) |
 | LE9.06 | `brain.test.ts` 2d5dd30, 2026-12-08; `b51-learners.engine-regression.test.ts` e19ece9, 2026-12-25 | Yes: `brain.test.ts`. Not part of it: `b51-learners.engine-regression.test.ts` | Same | Default | One slice, invented children. BLOCKED (content, teacher) |
 | LE9.07 | `b51-demo.engine-regression.test.ts` d0e53c5, 2026-12-25; `choose.test.ts` f5538c1, 2026-12-25 | Yes: `choose.test.ts`. Not part of it: `b51-demo.engine-regression.test.ts` | Same | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch: B51_SLICE1). Grade 6 fractions only |
@@ -527,13 +527,13 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE9.28 | Names no test file | - | - | Default | (founder, listeners; #63) |
 | LE9.29 | `authorization.db.test.ts` 6bd83b0, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
 | LE9.30 | Names no test file | - | - | Default | (lawyer) |
-| LE9.31 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | Software and invented children only |
+| LE9.31 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | Software and invented children only |
 | LE9.32 | Names no test file | - | - | Default | (founder, researcher) |
 | LE9.33 | Names no test file | - | - | Default | Software and invented children only |
 | LE9.34 | Names no test file | - | - | Default | (founder) |
 | LE9.35 | Names no test file | - | - | Default | (founder) |
-| LE9.36 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | LE9 section 13 also asks, for each row, for the research source, the acceptance check, the issue and the device. Not there yet |
-| LE9.37 | `le-trace.test.ts` b64c5b9, 2026-12-25 | New since: `le-trace.test.ts` | Not there yet | Default | Many verified rows name a test that is newer than that run or not part of it (`le-trace.md` gives the count). A finished full run on `le-complete`, and the results of the tests outside it, must be written down |
+| LE9.36 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | LE9 section 13 also asks, for each row, for the research source, the acceptance check, the issue and the device. Not there yet |
+| LE9.37 | `le-trace.test.ts` a5629bb, 2026-12-26 | New since: `le-trace.test.ts` | Not there yet | Default | Many verified rows name a test that is newer than that run or not part of it (`le-trace.md` gives the count). A finished full run on `le-complete`, and the results of the tests outside it, must be written down |
 | LE9.38 | Names no test file | - | - | Default | (founder). The founder has not agreed to the list |
 | LE9.39 | Names no test file | - | - | Default | Software and invented children only |
 | LE9.40 | Names no test file | - | - | Default | (founder) |
@@ -747,4 +747,318 @@ These are findings, not corrections: no row's state was changed because of them.
 | LE9.38 | SEC-18, SEC-23 | partly | CAR1 lists what must be ready before a real family. It has no classes of failure. |
 | LE9.39 | - | none | Areas searched: SEC, EDI. CAR1 follows the same rule (it links issues) but has no item on it. |
 | LE9.40 | SEC-18, SEC-22 | same | CAR1 agrees: production is approved for nothing. |
+<!-- prettier-ignore-end -->
+
+## 4. Acceptance checks, founder decisions and issues for each row
+
+Hand-made in `docs/review/le-row-links.json` by Claude, who also built the software; not yet checked by anyone else. A link means "about the same subject". It does **not** mean that the check has passed, that the decision approves the finished work, or that the issue is done.
+
+- **Acceptance checks** are the numbered checks in the LE documents (100: 84 in LE2 to LE8 and 16 in LE9). They are proposed checks. LE1 has no numbers, so LE1-1 to LE1-7 are our own numbers for its points, in the order they stand.
+- **Decisions** are in `docs/decisions/register.md`. All requirements also rest on the founder's approval of LE1 to LE9 themselves, which has no FD number.
+- **Issues:** #67 follows all 250 requirements together. It is named in a row only where it speaks about that requirement itself.
+- **"none found"** means that we read the lists and found nothing that clearly fits. It is a gap to look at, not a mistake in the row.
+- **Still missing for LE9.36:** the research source of each row (private research, #52, was not read) and the device each check was done on.
+
+<!-- prettier-ignore-start -->
+| Kind of link | Rows with one or more | Rows with "none found" | Links |
+| --- | --- | --- | --- |
+| Acceptance checks | 242 | 8 | 281 |
+| Founder decisions | 110 | 140 | 135 |
+| GitHub issues | 125 | 125 | 149 |
+| Any of the three | 247 | 3 | 565 |
+<!-- prettier-ignore-end -->
+
+**Acceptance checks that no row points to:** none.
+
+<!-- prettier-ignore-start -->
+| Id | Requirement | Acceptance checks | Founder decisions | Issues |
+| --- | --- | --- | --- | --- |
+| LE1.01 | Guide, keep choice | LE1-2 | FD-0064 | #38 |
+| LE1.02 | Welcoming first login | LE1-1 | none found | none found |
+| LE1.03 | Recommendation + six destinations | LE1-2 | FD-0064, FD-0079 | #38 |
+| LE1.04 | Homework, Calendar, Exam Centre accessible | LE1-3 | none found | none found |
+| LE1.05 | Shared intelligence | LE1-4 | FD-0064 | #38 |
+| LE1.06 | Meaningful session end | LE1-5 | none found | none found |
+| LE1.07 | Holidays voluntary, no compulsory mission | LE1-5, LE1-6 | FD-0079 | #70 |
+| LE1.08 | Adapt by grade | LE1-7 | FD-0026 | #63 |
+| LE1.09 | No manipulation | LE1-5 | FD-0011, FD-0012 | #70 |
+| LE1.10 | Safeguards authoritative | LE1-4 | FD-0067, FD-0069 | #51 |
+| LE2.01 | 3D identity | LE2-AC06 | FD-0077, FD-0079, FD-0080 | #66, #70 |
+| LE2.02 | One primary invitation | LE2-AC01, LE2-AC03 | FD-0079 | #38 |
+| LE2.03 | Six destinations | LE2-AC03 | none found | none found |
+| LE2.04 | Study in My Calendar | none found | FD-0079 | #67 |
+| LE2.05 | My Progress | none found | none found | none found |
+| LE2.06 | Assessments only when grounded | LE2-AC01, LE2-AC03 | none found | none found |
+| LE2.07 | Brain governs recommendations | LE2-AC02, LE2-AC05 | FD-0064 | #38 |
+| LE2.08 | Freedom of choice | LE2-AC03, LE2-AC07 | FD-0064 | #38 |
+| LE2.09 | Safeguards override | LE2-AC02 | FD-0079 | #51 |
+| LE2.10 | Grade adaptation | none found | none found | #63 |
+| LE2.11 | Bilingual | LE2-AC06 | FD-0016 | none found |
+| LE2.12 | No clutter | LE2-AC03 | FD-0079 | none found |
+| LE2.13 | Holiday, session endings | LE2-AC01, LE2-AC03 | FD-0079 | #70 |
+| LE2.14 | Same on phone and web | LE2-AC05 | FD-0016 | #4, #70 |
+| LE2.15 | Software + usability tests | LE2-AC09 | none found | none found |
+| LE2.16 | Prominent, inviting | LE2-AC03 | none found | none found |
+| LE2.17 | Alternatives quiet | LE2-AC03 | none found | none found |
+| LE2.18 | Measure acceptance | LE2-AC08 | none found | none found |
+| LE2.19 | Engagement beside learning | LE2-AC08, LE2-AC09 | none found | none found |
+| LE2.20 | Validate across ages | LE2-AC09 | none found | none found |
+| LE2.21 | Personal mascot invitation | LE2-AC01, LE2-AC04 | none found | none found |
+| LE2.22 | Focal, no gate | LE2-AC03 | none found | none found |
+| LE2.23 | No coercion | LE2-AC03 | FD-0012 | none found |
+| LE2.24 | Test voluntary uptake | LE2-AC09 | none found | none found |
+| LE3.01 | Both routes use the Brain | LE3-AC01 | FD-0064 | #38 |
+| LE3.02 | Right subjects | LE3-AC01 | none found | none found |
+| LE3.03 | Recommendation inside a subject | LE3-AC01 | FD-0064 | #38 |
+| LE3.04 | Class topic, voluntary | LE3-AC02 | FD-0064 | #38 |
+| LE3.05 | Teach, practise, check, challenge | LE3-AC04, LE3-AC05 | none found | #6 |
+| LE3.06 | No needless teaching | LE9-AC03 | FD-0064 | #38 |
+| LE3.07 | Enough evidence first | LE3-AC03 | FD-0032, FD-0033 | #43 |
+| LE3.08 | Never invent a misconception | LE3-AC03 | FD-0032 | none found |
+| LE3.09 | Interactive teaching | LE3-AC04 | FD-0028 | #67 |
+| LE3.10 | What, why and how | LE3-AC04 | FD-0028 | #67 |
+| LE3.11 | Real participation | LE3-AC04 | FD-0078, FD-0085 | #51, #67 |
+| LE3.12 | Assisted vs independent | LE3-AC04, LE3-AC05 | FD-0077, FD-0085 | none found |
+| LE3.13 | Verify, retain, transfer | LE3-AC05 | FD-0032 | #43 |
+| LE3.14 | All CAPS subjects | LE3-AC07 | FD-0068 | #52 |
+| LE3.15 | Developmental presentation | LE3-AC08 | FD-0026 | #63, #67 |
+| LE3.16 | Purposeful practice | none found | FD-0035 | none found |
+| LE3.17 | Honest feedback | LE3-AC09 | none found | none found |
+| LE3.18 | Calm endings | LE3-AC09 | none found | none found |
+| LE3.19 | Read-aloud, bilingual, parity | LE3-AC08 | FD-0016, FD-0026 | #4, #63 |
+| LE3.20 | Safeguards, holds | LE3-AC06 | FD-0037, FD-0069 | #51, #70 |
+| LE3.21 | Real improvement | LE3-AC10 | FD-0068 | #52 |
+| LE3.22 | CAR1 reconciliation | LE9-AC01 | FD-0068 | #52, #60 |
+| LE4.01 | Exam Centre | LE4-AC01 | none found | none found |
+| LE4.02 | Topic revision, papers, mocks | LE4-AC01 | none found | #70 |
+| LE4.03 | Brain link | LE4-AC08 | FD-0064 | #38 |
+| LE4.04 | Reviewed blueprints | LE4-AC02 | none found | none found |
+| LE4.05 | SA exam analysis | LE4-AC02 | none found | #70 |
+| LE4.06 | Original questions | none found | none found | none found |
+| LE4.07 | Formats, difficulty | LE4-AC02 | none found | none found |
+| LE4.08 | Marks, memo | LE4-AC02, LE4-AC06 | none found | none found |
+| LE4.09 | Fresh papers | LE4-AC04 | none found | #70 |
+| LE4.10 | Supported vs independent | LE4-AC05 | FD-0077 | none found |
+| LE4.11 | Recorded dates and scope | LE4-AC01, LE4-AC08 | none found | none found |
+| LE4.12 | Practise without an event | LE4-AC01 | none found | #67 |
+| LE4.13 | Adapt preparation | LE4-AC08 | FD-0064 | #38 |
+| LE4.14 | Topic/question analysis | LE4-AC09 | none found | none found |
+| LE4.15 | Investigate, do not diagnose | LE4-AC09 | FD-0032 | none found |
+| LE4.16 | Result leads to teaching | LE4-AC09 | none found | #70 |
+| LE4.17 | Fresh proof of improvement | LE4-AC09 | none found | none found |
+| LE4.18 | Deterministic/human marking | LE4-AC06 | FD-0002 | none found |
+| LE4.19 | No hints or answers | LE4-AC05 | FD-0077 | #25 |
+| LE4.20 | Speed is not evidence | LE4-AC05 | FD-0031 | none found |
+| LE4.21 | Parent reporting | LE4-AC10 | none found | #67 |
+| LE4.22 | Developmental | LE4-AC11 | none found | #70 |
+| LE4.23 | Say coverage gaps | LE4-AC03, LE4-AC10 | none found | none found |
+| LE4.24 | Teacher quality review | LE4-AC02, LE4-AC11 | FD-0004 | none found |
+| LE4.25 | School effect | LE4-AC12 | FD-0068 | #52 |
+| LE4.26 | Safeguards, parity | LE4-AC03, LE4-AC07, LE4-AC11 | FD-0016 | #4, #67 |
+| LE5.01 | My Calendar | LE2-AC07 | none found | none found |
+| LE5.02 | Study inside it | none found | FD-0079 | #67 |
+| LE5.03 | Verified SA calendar | LE5-AC01 | none found | #20, #70 |
+| LE5.04 | Term vs class vs child | LE5-AC01, LE5-AC05 | FD-0064 | #38, #70 |
+| LE5.05 | Event kinds | LE5-AC02 | none found | none found |
+| LE5.06 | Simple for parents | LE5-AC02 | none found | none found |
+| LE5.07 | Topic scope | LE5-AC02 | none found | none found |
+| LE5.08 | Confirmed vs suggested scope | LE5-AC02 | none found | none found |
+| LE5.09 | Plan through the Brain | LE5-AC03 | FD-0064 | #38 |
+| LE5.10 | Available time | LE5-AC04 | none found | none found |
+| LE5.11 | Balance subjects | LE5-AC04 | none found | none found |
+| LE5.12 | Adapt to evidence | LE5-AC04 | FD-0064 | #38 |
+| LE5.13 | Missed sessions | LE5-AC04 | none found | #67 |
+| LE5.14 | Class-topic control | LE5-AC05 | FD-0064 | #38 |
+| LE5.15 | Carry over terms | LE5-AC05 | FD-0064 | #38 |
+| LE5.16 | Grade change by parent | LE5-AC06 | none found | none found |
+| LE5.17 | History kept | LE5-AC06 | none found | none found |
+| LE5.18 | Holidays, rest | LE5-AC07 | none found | #67, #70 |
+| LE5.19 | LE4 link | LE5-AC08 | none found | none found |
+| LE5.20 | Reminders | LE5-AC09 | none found | #70 |
+| LE5.21 | Parent preparation info | LE5-AC08 | none found | #67 |
+| LE5.22 | Say too little time | LE5-AC04 | none found | none found |
+| LE5.23 | Isolation | LE5-AC10 | FD-0003 | #34 |
+| LE5.24 | Bilingual, parity | LE5-AC11 | FD-0016 | #4, #67 |
+| LE5.25 | One authority | LE5-AC03 | FD-0064, FD-0079 | #38 |
+| LE5.26 | Validation | LE5-AC12 | none found | none found |
+| LE6.01 | Core destination | LE6-AC01 | FD-0041 | #36 |
+| LE6.02 | Understanding first | LE6-AC06 | none found | none found |
+| LE6.03 | Typed, structured, later photo | LE6-AC01 | FD-0040, FD-0092 | #36 |
+| LE6.04 | Photos processed locally | LE6-AC10 | FD-0040 | #36 |
+| LE6.05 | Confirm the question first | LE6-AC02 | none found | none found |
+| LE6.06 | Say when unsure | LE6-AC02 | none found | none found |
+| LE6.07 | Validated question registry | LE6-AC03 | none found | none found |
+| LE6.08 | Verified / conceptual / unsupported | LE6-AC05 | none found | none found |
+| LE6.09 | Exact solvers, reviewed methods | LE6-AC04 | none found | none found |
+| LE6.10 | Never an unverified answer | LE6-AC04 | none found | none found |
+| LE6.11 | Brain link | LE6-AC08 | FD-0064 | #38 |
+| LE6.12 | Reuse teaching | LE6-AC06 | none found | none found |
+| LE6.13 | Personal mascot | LE6-AC06 | none found | none found |
+| LE6.14 | Participation | LE6-AC06 | none found | none found |
+| LE6.15 | Never do the homework | LE6-AC06 | none found | none found |
+| LE6.16 | Assisted is not mastery | LE6-AC07 | none found | none found |
+| LE6.17 | Fresh check after | LE6-AC07 | none found | none found |
+| LE6.18 | Recurring difficulties | LE6-AC07 | none found | none found |
+| LE6.19 | Protect checks | LE6-AC07 | none found | none found |
+| LE6.20 | More formats and subjects | LE6-AC03 | none found | #70 |
+| LE6.21 | Bilingual recognition | LE6-AC02, LE6-AC11 | FD-0040 | none found |
+| LE6.22 | No paid outside AI | LE6-AC09 | FD-0002 | none found |
+| LE6.23 | Protect inputs | LE6-AC10 | FD-0003, FD-0040 | #34, #36 |
+| LE6.24 | No AI chat or AI marking | LE6-AC09 | FD-0002 | none found |
+| LE6.25 | Parent insight | LE6-AC12 | none found | #70 |
+| LE6.26 | Independent validation | LE6-AC11, LE6-AC13 | none found | none found |
+| LE6.27 | Bilingual, phone and web | LE6-AC12 | FD-0016 | #4 |
+| LE6.28 | Keep restrictions | LE6-AC09, LE6-AC13 | FD-0040, FD-0092 | #36 |
+| LE7.01 | World destination | LE7-AC01 | none found | #41 |
+| LE7.02 | Voluntary fun + learning | LE7-AC04 | none found | none found |
+| LE7.03 | Maths in play | LE7-AC04 | none found | none found |
+| LE7.04 | Direct access | LE7-AC01 | none found | none found |
+| LE7.05 | Pizza Shop as flagship | LE7-AC02 | FD-0021, FD-0092 | #41 |
+| LE7.06 | Reuse | LE7-AC02 | none found | #41 |
+| LE7.07 | Curriculum fit | LE7-AC03 | none found | none found |
+| LE7.08 | Varied experiences | none found | none found | none found |
+| LE7.09 | Brain link | LE7-AC06 | FD-0064 | #38, #70 |
+| LE7.10 | Choice | LE7-AC01 | none found | none found |
+| LE7.11 | Game is not evidence | LE7-AC05, LE7-AC06 | none found | none found |
+| LE7.12 | Fresh check | LE7-AC06 | none found | none found |
+| LE7.13 | Feedback and help | LE7-AC04 | none found | none found |
+| LE7.14 | Grades 1–7 | LE7-AC04 | none found | none found |
+| LE7.15 | Exploratory world | LE7-AC01 | FD-0022 (replaced), FD-0092 | #22 |
+| LE7.16 | Discovery records | LE7-AC08 | none found | none found |
+| LE7.17 | No dress-up economy | LE7-AC07 | FD-0011 | #70 |
+| LE7.18 | Retire decorations | LE7-AC07 | FD-0011 | #70 |
+| LE7.19 | No gambling or leaderboards | LE7-AC08 | FD-0012 | none found |
+| LE7.20 | No streaks or pressure | LE7-AC08 | FD-0012 | none found |
+| LE7.21 | Game standard | LE7-AC11 | none found | #70 |
+| LE7.22 | Scenario generation | LE7-AC03 | none found | none found |
+| LE7.23 | Bilingual, parity | LE7-AC04, LE7-AC10 | FD-0016 | #4, #41 |
+| LE7.24 | Privacy | LE7-AC09 | FD-0003 | none found |
+| LE7.25 | Evaluation | LE7-AC12 | none found | none found |
+| LE7.26 | No new games yet | LE7-AC11 | FD-0092 | #22 |
+| LE7.27 | Safeguards | LE7-AC05, LE7-AC06 | none found | none found |
+| LE7.28 | Freezes held | LE7-AC11 | FD-0022 (replaced), FD-0092 | #22 |
+| LE7.29 | Maintainable | LE7-AC10, LE7-AC11 | none found | none found |
+| LE7.30 | No unapproved activation | LE7-AC09, LE7-AC11 | FD-0009, FD-0092 | none found |
+| LE8.01 | Parent Centre, both platforms | LE8-AC01 | none found | #70 |
+| LE8.02 | Parent/child separation | LE8-AC01, LE8-AC12 | none found | none found |
+| LE8.03 | Concise home | LE8-AC02 | none found | #67, #70 |
+| LE8.04 | Several children | LE8-AC02, LE8-AC12 | none found | none found |
+| LE8.05 | Subject progress | LE8-AC04 | none found | none found |
+| LE8.06 | Coverage vs understanding | LE8-AC04 | none found | none found |
+| LE8.07 | Difficulties explained | LE8-AC04, LE8-AC10 | FD-0032, FD-0033 | none found |
+| LE8.08 | Teaching and outcome | LE8-AC06 | FD-0078 | none found |
+| LE8.09 | Uncertainty | LE8-AC03, LE8-AC04 | FD-0001, FD-0089 | none found |
+| LE8.10 | Assisted vs alone | LE8-AC04 | FD-0085 | none found |
+| LE8.11 | Comparable trend | LE8-AC05 | none found | #67 |
+| LE8.12 | School results | LE8-AC11 | none found | none found |
+| LE8.13 | Kept separate | LE8-AC11 | none found | none found |
+| LE8.14 | Weekly report | LE8-AC08 | none found | none found |
+| LE8.15 | Monthly summary | LE8-AC08 | none found | none found |
+| LE8.16 | Exam readiness | LE8-AC09 | none found | none found |
+| LE8.17 | Calendar/study | LE8-AC09 | none found | none found |
+| LE8.18 | Homework | LE8-AC11 | none found | none found |
+| LE8.19 | Game value | LE8-AC11 | none found | none found |
+| LE8.20 | Practical help | LE8-AC10 | FD-0078 | #68 |
+| LE8.21 | Info vs request | LE8-AC10 | FD-0078 | none found |
+| LE8.22 | Stopping, escalation | LE8-AC10 | FD-0071, FD-0084 | #51 |
+| LE8.23 | Notifications | LE8-AC08 | none found | none found |
+| LE8.24 | Family and devices | LE8-AC12 | none found | none found |
+| LE8.25 | Bilingual parent | LE8-AC13 | none found | #27, #70 |
+| LE8.26 | Parent's own language | LE8-AC13 | none found | #27 |
+| LE8.27 | Onboarding | LE8-AC14 | none found | #46 |
+| LE8.28 | Subscription | LE8-AC14 | none found | #37 |
+| LE8.29 | Data rights | LE8-AC12 | FD-0003 | #34 |
+| LE8.30 | Isolation | LE8-AC01, LE8-AC12 | FD-0003 | none found |
+| LE8.31 | No false claims | LE8-AC05, LE8-AC10 | FD-0068 | none found |
+| LE8.32 | Value study | LE8-AC16 | none found | none found |
+| LE8.33 | Phone parity | LE8-AC01, LE8-AC13 | FD-0016 | #4, #70 |
+| LE8.34 | Release safeguards | LE8-AC16 | FD-0009 | #8 |
+| LE8.35 | Visual dashboard | LE8-AC02 | none found | #67, #70 |
+| LE8.36 | Improvement graphs | LE8-AC02, LE8-AC05 | none found | #67 |
+| LE8.37 | Filters | LE8-AC03 | none found | #67 |
+| LE8.38 | Visual states | LE8-AC04 | FD-0089 | #67 |
+| LE8.39 | Concept records | LE8-AC06 | none found | #67 |
+| LE8.40 | Before and after teaching | LE8-AC05 | none found | #67 |
+| LE8.41 | Disclosure | LE8-AC07 | none found | #67 |
+| LE8.42 | Improved / doing / you | LE8-AC07 | none found | #67 |
+| LE8.43 | Less text | LE8-AC02 | none found | #67 |
+| LE8.44 | Comprehension study | LE8-AC15 | none found | #67 |
+| LE9.01 | One verification framework | none found | none found | #67 |
+| LE9.02 | Reconcile with CAR1 | LE9-AC01 | none found | #60, #67 |
+| LE9.03 | Requirement-level traceability | LE9-AC01, LE9-AC15 | none found | #67 |
+| LE9.04 | Keep states apart | LE9-AC15 | FD-0090 | none found |
+| LE9.05 | Educational accuracy | LE9-AC03, LE9-AC16 | none found | #7 |
+| LE9.06 | Diagnosis and uncertainty | LE9-AC02 | FD-0032, FD-0033 | #43 |
+| LE9.07 | Choice of intervention | LE9-AC02 | none found | none found |
+| LE9.08 | Teaching quality | LE9-AC03 | FD-0028 | none found |
+| LE9.09 | Participation | LE9-AC03 | FD-0085 | none found |
+| LE9.10 | Independent understanding | LE9-AC04 | FD-0081 | #43 |
+| LE9.11 | Retention and transfer | LE9-AC04 | FD-0032, FD-0086 | #43 |
+| LE9.12 | Diverse learners | LE1-6 | FD-0086 | none found |
+| LE9.13 | Act, and do not act | LE9-AC03 | FD-0064 | #38 |
+| LE9.14 | Brain safeguards | LE9-AC05 | FD-0070, FD-0072 | #51 |
+| LE9.15 | Regression across versions | LE9-AC05 | FD-0069 | #51 |
+| LE9.16 | Coverage Grades 1–7 | LE9-AC06 | none found | #7, #30 |
+| LE9.17 | Subject methods | LE9-AC06, LE3-AC07 | FD-0068 | #52 |
+| LE9.18 | Bilingual accuracy | LE9-AC06 | none found | #29 |
+| LE9.19 | Synthetic family journey | LE9-AC07 | none found | #46 |
+| LE9.20 | Child usability | LE9-AC10 | none found | #32 |
+| LE9.21 | Parent usability | LE9-AC09 | none found | none found |
+| LE9.22 | Parent graphs and states | LE9-AC09 | none found | #67 |
+| LE9.23 | Homework accuracy | LE9-AC08 | none found | #36 |
+| LE9.24 | Game evidence boundary | LE9-AC08 | none found | none found |
+| LE9.25 | Exam validity, preparation | LE9-AC07 | none found | none found |
+| LE9.26 | Devices, performance | LE9-AC10 | none found | #35 |
+| LE9.27 | Backend, recovery | LE9-AC10 | none found | none found |
+| LE9.28 | Audio | LE9-AC06, LE9-AC10 | FD-0026 | #63 |
+| LE9.29 | Safety, sign-in, isolation | LE9-AC11 | none found | none found |
+| LE9.30 | Consent and law | LE9-AC11 | FD-0003, FD-0013 | #33, #34 |
+| LE9.31 | Kinds of evidence apart | LE9-AC12 | FD-0004 | none found |
+| LE9.32 | Evaluation protocols | LE9-AC12, LE9-AC13 | FD-0068 | #52 |
+| LE9.33 | No unapproved child research | LE9-AC13 | FD-0068 | none found |
+| LE9.34 | Long-term evaluation | LE9-AC13 | FD-0068 | #52 |
+| LE9.35 | Outcomes apart | LE9-AC14 | none found | none found |
+| LE9.36 | Permanent verification register | LE9-AC15 | none found | #67 |
+| LE9.37 | Evidence against exact builds | LE9-AC15 | none found | none found |
+| LE9.38 | Release-blocking failures | LE9-AC16 | FD-0071 | #48, #51 |
+| LE9.39 | Reuse existing process | LE9-AC01, LE9-AC15 | FD-0063 | none found |
+| LE9.40 | Founder release approval | LE9-AC16 | FD-0009 | #8, #48 |
+<!-- prettier-ignore-end -->
+
+### The issues named above
+
+Titles and states as on GitHub on 26 December 2026. They are not updated by the script.
+
+<!-- prettier-ignore-start -->
+| Issue | Title | State then |
+| --- | --- | --- |
+| #4 | Permanent Wraggies design standard — phone, tablet and web parity | open |
+| #6 | Educational intelligence: identify and teach on the same day | open |
+| #7 | Curriculum and content quality | open |
+| #8 | Infrastructure, security and release requirements before any real family | open |
+| #20 | Academic-calendar branch: two held migrations and the active-version filter | open |
+| #22 | Founder question: does the 18 December freeze list still apply? | closed |
+| #25 | Answer shown in the picture: fix across the whole question bank | open |
+| #27 | Decision: Afrikaans wording for parents' journey messages | open |
+| #29 | Afrikaans first-language teacher review of the Life Skills corrections (open question 290) | open |
+| #30 | Depth top-up: at least 8 different questions per app-assessable objective | open |
+| #32 | Touch targets below 48 px (35–44 px buttons) | open |
+| #33 | South African hosting for the live app and database | open |
+| #34 | Legal review: consent, retention and children's privacy (POPIA) | open |
+| #35 | Store builds and device tests (iPhone, Android, tablets) | open |
+| #36 | Homework Helper (typed questions first) | open |
+| #37 | Business and commercial (details on the private board only) | open |
+| #38 | Adaptive topic progression: one topic planner for tutor, welcome, Today's Mission and recommendations (FD-0064) | open |
+| #41 | Pizza Shop on the phone app: packaging, game data, normal navigation and device check (release requirement) | open |
+| #43 | Independent Educational Brain evaluation (ChatGPT) | open |
+| #46 | Customer experience audit (ChatGPT) | open |
+| #48 | Commercial release readiness audit (ChatGPT) | open |
+| #51 | Engines v4.4 and v4.5: correct the teaching safeguards before either is on by default (FD-0067, FD-0069) | open |
+| #52 | Learning Science Research Programme (ChatGPT, permanent) | open |
+| #60 | CAR1 — Comprehensive App Reconciliation: inventory and gap analysis | open |
+| #63 | Teaching audio and read-aloud (FD-0026): one tracked item, planning only | open |
+| #66 | Sketchbook learner-facing rollout (SK-1 to SK-5) | open |
+| #67 | LE1–LE9 and LEC1: functional requirements traceability and queued follow-ups | open |
+| #68 | Optional parent-child reinforcement activity (FD-0078; future, not in A-B51-3) | open |
+| #70 | Founder decisions — learner experience safeguards and parent progress wording | open |
 <!-- prettier-ignore-end -->

@@ -1,5 +1,5 @@
 {
-  "asOf": "d870f38",
+  "asOf": "a5629bb",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -171,8 +171,8 @@
       "integration": "new"
     },
     "scripts/review/le-trace.test.ts": {
-      "commit": "b64c5b9",
-      "date": "2026-12-25",
+      "commit": "a5629bb",
+      "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
