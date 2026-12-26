@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { Tutor, type TutorBuddy } from "@/components/kids/Tutor";
-import { displayTitle } from "@/components/kids/title";
+import { topicNameFor } from "@/i18n/young-topics";
 import { FractionText } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
 import type { LessonOffer, MarkResult, Refusal } from "@/homework/child";
@@ -473,7 +473,7 @@ export function HomeworkDesk({
           <p>{k.repeat}</p>
           {topic && !finished && (
             <Link className={sk.other} href={`/kids/topics/${topic.id}`}>
-              {h.practise}: {displayTitle(topic.title)}
+              {h.practise}: {topicNameFor({ gradeNumber: grade, language })(topic.title)}
             </Link>
           )}
         </div>
@@ -509,7 +509,7 @@ export function HomeworkDesk({
           </button>
           {topic ? (
             <Link className={sk.other} href={`/kids/topics/${topic.id}`}>
-              {h.practise}: {displayTitle(topic.title)}
+              {h.practise}: {topicNameFor({ gradeNumber: grade, language })(topic.title)}
             </Link>
           ) : (
             <Link className={sk.other} href="/kids/subjects/MATH">

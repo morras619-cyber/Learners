@@ -10,6 +10,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { todaysSession } from "@/lib/study";
 import { studyOffers } from "@/lib/test-offers";
+import { displayTitle } from "@/components/kids/title";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "./StudySession";
 
@@ -34,7 +35,7 @@ async function Study() {
             {m.study.title}
           </h1>
         </TopBar>
-        <StudySession data={data} offers={offers} m={m} sketch={false} />
+        <StudySession data={data} offers={offers} m={m} sketch={false} name={displayTitle} />
       </div>
     </KidsPage>
   );

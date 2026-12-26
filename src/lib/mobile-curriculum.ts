@@ -13,7 +13,7 @@
  * active curriculum version, approval status and the child's language are decided once, on the
  * server, by the same code for both apps. Nothing here adds or removes a curriculum rule.
  */
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import type { Db } from "@/db/client";
 import {
   learnerOptions,
@@ -125,7 +125,7 @@ export async function mobileSubject(
       number: term.number,
       topics: term.topics.map((t) => ({
         id: t.id,
-        title: displayTitle(t.title),
+        title: childTopicName(learner)(t.title),
         weeks: t.weeks,
         inClass: t.id === marked,
         star: stars.has(t.id),
@@ -155,7 +155,7 @@ export async function mobileTopic(
     version: 1,
     topic: {
       id: topic.id,
-      title: displayTitle(topic.title),
+      title: childTopicName(learner)(topic.title),
       subject: topic.subject,
       term: topic.term.number,
     },

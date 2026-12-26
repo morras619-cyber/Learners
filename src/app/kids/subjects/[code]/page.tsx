@@ -20,7 +20,8 @@ import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { BackButton, cardClass, IconTile, TopBar } from "@/components/kids/ui";
 import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
-import { displayTitle, distinctTitles } from "@/components/kids/title";
+import { distinctTitles } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
@@ -45,6 +46,7 @@ type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ from?:
 
 async function Topics({ params, searchParams }: Props) {
   const { learner, deviceId } = await requireChild();
+  const topicName = childTopicName(learner);
   const { code } = await params;
   // Grades 1 to 3 also come here from the Exam Centre: Back returns there.
   const { from } = await searchParams;
@@ -158,7 +160,7 @@ async function Topics({ params, searchParams }: Props) {
           {classCard && (
             <section className={sk.taped} data-testid="in-class">
               <h2 className={sk.kicker}>{t.inClassNow}</h2>
-              <p className={sk.tapedLine}>{displayTitle(inClass.title)}</p>
+              <p className={sk.tapedLine}>{topicName(inClass.title)}</p>
               <p className={sk.choices}>
                 <Link href={`/kids/topics/${inClass.id}`} className={sk.go}>
                   {t.continueBtn} <span aria-hidden="true">→</span>
@@ -171,7 +173,7 @@ async function Topics({ params, searchParams }: Props) {
               <p className={`${sk.card} text-lg font-bold`}>{w.classOnlyWhy}</p>
             )}
             {terms.map((term) => {
-              const names = distinctTitles(term.topics);
+              const names = distinctTitles(term.topics, topicName);
               // One term at a time. Grades 1-6: opening one closes the other. Grade 7 may open as
               // many as they like, each a compact list to look over and choose from (LE1.08).
               return (
@@ -263,7 +265,7 @@ async function Topics({ params, searchParams }: Props) {
               <summary>{w.classOnly}</summary>
               <p className={sk.free}>{w.classOnlyWhy}</p>
               <ul className={sk.names}>
-                {[...new Set(classOnly.map((x) => displayTitle(x.title)))].map((title) => (
+                {[...new Set(classOnly.map((x) => topicName(x.title)))].map((title) => (
                   <li key={title}>{title}</li>
                 ))}
               </ul>
@@ -294,7 +296,7 @@ async function Topics({ params, searchParams }: Props) {
               href={`/kids/topics/${inClass.id}`}
               className="to-brand-teal flex min-h-20 w-full items-center gap-3 rounded-[24px] bg-gradient-to-br from-[#1a7a72] px-5 py-3 text-left text-white shadow-[0_18px_30px_-16px_rgba(11,63,59,0.8)] transition active:scale-[0.99]"
             >
-              <span className="flex-1 text-2xl font-black">{displayTitle(inClass.title)}</span>
+              <span className="flex-1 text-2xl font-black">{topicName(inClass.title)}</span>
               <span className="text-brand-teal flex h-10 w-10 items-center justify-center rounded-full bg-white">
                 <Chevron className="h-6 w-6" />
               </span>
@@ -345,7 +347,7 @@ async function Topics({ params, searchParams }: Props) {
                         <PinIcon className="h-6 w-6" />
                       </span>
                     )}
-                    <span className="flex-1">{displayTitle(topic.title)}</span>
+                    <span className="flex-1">{topicName(topic.title)}</span>
                     {stars.has(topic.id) && (
                       <span
                         role="img"

@@ -3,7 +3,8 @@
  * with the longest answers the question bank has for the child's grade and language, so the screens
  * are looked at when they are fullest. One round of five (the same question) per kind. A kind is a
  * maths template ("order-numbers") or a tap format ("choose_one"); "fullest" stands for the kinds
- * with the longest answers and the longest words, and one of every tap format. A kind the grade
+ * with the longest answers and the longest words, and one of every tap format; "typed" for the
+ * three longest questions answered on the number pad, "pictures" for picture answers. A kind the grade
  * does not have is left out. Prints the rounds. Refuses to run in production.
  *   npx tsx e2e/seed-question-rounds.ts <child id> <activity> <kind> [<kind> ...]
  */
@@ -70,13 +71,32 @@ async function main() {
             ),
           );
       const v = most(ways, fullness);
-      return [{ kind: kindOf(q), q, v, tap }];
+      return [{ kind: kindOf(q), q, v, tap, ways }];
     });
+    const typed = () =>
+      inBank
+        .flatMap((x) => {
+          const ways = x.ways.filter((v) => v.type === "numeric");
+          return ways.length > 0 ? [{ ...x, v: most(ways, (v) => v.prompt.length) }] : [];
+        })
+        .sort((a, b) => b.v.prompt.length - a.v.prompt.length)
+        .slice(0, 3);
+    const pictures = () => {
+      const found = inBank.filter((x) => x.v.tap?.options.some((o) => o.emoji));
+      return [...new Set(found.map((x) => x.kind))].map((kind) =>
+        most(
+          found.filter((x) => x.kind === kind),
+          (x) => x.v.tap!.options.length,
+        ),
+      );
+    };
     const fullestOf = (kind: string) => {
       const found = inBank.filter((x) => x.kind === kind);
       return found.length > 0 ? [most(found, (x) => fullness(x.v))] : [];
     };
     const chosen = kinds.flatMap((kind) => {
+      if (kind === "typed") return typed();
+      if (kind === "pictures") return pictures();
       if (kind !== "fullest") return fullestOf(kind);
       const all = [...new Set(inBank.map((x) => x.kind))].flatMap(fullestOf);
       const made = all.filter((x) => !x.tap).sort((a, b) => fullness(b.v) - fullness(a.v));
@@ -99,7 +119,7 @@ async function main() {
       });
       const s = await db.practiceSession.findUniqueOrThrow({ where: { id: id! } });
       const plan = s.plan as unknown as { items: object[]; firstTime: boolean };
-      plan.firstTime = false; // no example over the question
+      plan.firstTime = !!process.env.FIRST_TIME; // else no example over the question
       plan.items = plan.items.map((item) =>
         q.source === "authored" ? { ...item, ...v } : { ...item, variants: LEVELS.map(() => v) },
       );

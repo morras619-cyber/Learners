@@ -16,6 +16,8 @@ type QuestionCalmMessages = {
   question: (n: number) => string;
   tag: Record<StepTone, string>;
   nowYou: string;
+  /** After a first mistake, above the first move of the lesson. */
+  notQuite: string;
   seeExample: string;
 };
 
@@ -27,6 +29,7 @@ const en: QuestionCalmMessages = {
   question: (n) => `Question ${n}`,
   tag: { help: "With help", alone: "On my own", extra: "Extra practice" },
   nowYou: "Now I'll try",
+  notQuite: "Not quite.",
   seeExample: "See the example",
 };
 
@@ -38,6 +41,7 @@ const af: QuestionCalmMessages = {
   question: (n) => `Vraag ${n}`,
   tag: { help: "Met hulp", alone: "Op my eie", extra: "Ekstra oefening" },
   nowYou: "Nou probeer ek",
+  notQuite: "Nie heeltemal nie.",
   seeExample: "Kyk na die voorbeeld",
 };
 

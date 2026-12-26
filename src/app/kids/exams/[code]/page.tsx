@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SubjectIcon } from "@/components/kids/icons";
 import { distinctTitles } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { getDb } from "@/db/client";
@@ -27,6 +28,7 @@ type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ note?:
 /** Choose topics of one subject: practise any of them, or start a practice test on them. */
 async function Subject({ params, searchParams }: Props) {
   const { learner } = await requireChild();
+  const topicName = childTopicName(learner);
   const { code } = await params;
   const { note } = await searchParams;
   const { intelligentHome, allowDraftContent } = getConfig();
@@ -78,7 +80,7 @@ async function Subject({ params, searchParams }: Props) {
             </h2>
             {/* One term open; ticks in a closed term still count. */}
             {data.terms.map((term) => {
-              const names = distinctTitles(term.topics);
+              const names = distinctTitles(term.topics, topicName);
               return (
                 <details key={term.number} open={term === openTerm} className={sk.term}>
                   <summary>
