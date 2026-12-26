@@ -1,5 +1,5 @@
 {
-  "asOf": "029534d",
+  "asOf": "40287b9",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -135,7 +135,7 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "7f16eec",
+      "commit": "40287b9",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -201,13 +201,13 @@
       "integration": "same"
     },
     "src/app/account/children/[childId]/progress/overview.test.ts": {
-      "commit": "45669cd",
+      "commit": "027b413",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/app/account/parent-language.db.test.ts": {
-      "commit": "45669cd",
+      "commit": "90f98fb",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -261,7 +261,7 @@
       "integration": "same"
     },
     "src/dashboard/parent-progress.db.test.ts": {
-      "commit": "45669cd",
+      "commit": "40287b9",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -735,13 +735,13 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "f3dea5a",
+      "commit": "ae8026b",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-family-languages.db.test.ts": {
-      "commit": "9402181",
+      "commit": "c949f1d",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -753,7 +753,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
-      "commit": "9402181",
+      "commit": "c949f1d",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -765,7 +765,7 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "f936bd9",
+      "commit": "40287b9",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
