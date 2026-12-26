@@ -7,7 +7,7 @@ import { numbersIn, search, type HowTo, type Setting } from "./kit";
 import { askEither, show } from "./kit-3";
 import { words5 } from "./kit-5";
 
-function primesOf(n: number): number[] {
+export function primesOf(n: number): number[] {
   const out: number[] = [];
   for (let p = 2; n > 1; p++) for (; n % p === 0; n /= p) out.push(p);
   return out;

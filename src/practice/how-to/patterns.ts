@@ -5,6 +5,7 @@
  * difference or ratio, input and output, tables); Senior Phase tables and rules.
  */
 import { pick, randomInt, shuffle } from "../numbers";
+import { words8 } from "./kit-8";
 import type { Scene } from "../tutor";
 import {
   biggest,
@@ -20,7 +21,7 @@ import {
   upTo,
 } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { blocks, chart, openJumps, point, ruler, words2, yours } from "./kit-2";
+import { blocks, chart, fresh, openJumps, point, ruler, words2, yours } from "./kit-2";
 
 export type Rule = { kind: "difference" | "ratio" | "growing"; by: number };
 
@@ -374,7 +375,10 @@ export function howToTable(s: Setting): HowTo | null {
   const check = shuffle(s.rng, [3, 4])[0];
   const list = (xs: number[]) => xs.map(f).join(", ");
   const top = say(w.outputs(list(outputs), f(a)), openJumps(outputs));
+  // First the table as it stands; then the child makes the jumps from output to output.
+  const start = say(words8(s).table.look, rows(null));
   const byRule = [
+    start,
     top,
     point(say(w.soTimes(f(a)), rows(null)), {
       on: "cols",
@@ -402,6 +406,7 @@ export function howToTable(s: Setting): HowTo | null {
   const k = x - 4;
   const byStep = far
     ? [
+        start,
         top,
         point(say(w.howFar("4", f(x), f(k)), rows(null)), {
           on: "cols",
@@ -416,10 +421,12 @@ export function howToTable(s: Setting): HowTo | null {
             { row: "bottom", from: 3, to: 4, text: `+${f(k * a)}` },
           ],
         }),
-        say(w.farAdd(`${f(at(4))} + ${f(k * a)} = ${f(at(x))}`), openJumps([at(4), at(x)])),
+        // Shown: the jumps from output to output were the child's own.
+        fresh(say(w.farAdd(`${f(at(4))} + ${f(k * a)} = ${f(at(x))}`), openJumps([at(4), at(x)]))),
         yours(w.yoursFar),
       ]
     : [
+        start,
         top,
         say(w.oneMore(f(x), f(a), `${f(at(4))} + ${f(a)} = ${f(at(x))}`), rows(f(at(x)))),
         yours(w.yoursUp),
