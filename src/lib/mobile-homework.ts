@@ -13,7 +13,7 @@
  * Only with the intelligent homepage switch and where drafts may be shown, like the website.
  */
 import { z } from "zod";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { getDb } from "@/db/client";
 import {
   exampleFor,
@@ -193,7 +193,7 @@ export async function mobileHomeworkAsk(request: Request) {
       ok: true,
       prompt: r.prompt,
       steps: r.steps.map((s) => (newer ? { ...stepOf(s), scene: s.scene } : stepOf(s))),
-      topic: topic && { id: topic.id, title: displayTitle(topic.title) },
+      topic: topic && { id: topic.id, title: childTopicName(learner)(topic.title) },
       ...(newer ? { lesson: await lessonFor(db, learner, ask.sum, opts) } : {}),
     });
   }
@@ -214,7 +214,7 @@ export async function mobileHomeworkAsk(request: Request) {
       ? {
           repeat: topic && {
             say: homeworkKindsFor(learner.language).repeat,
-            topic: { id: topic.id, title: displayTitle(topic.title) },
+            topic: { id: topic.id, title: childTopicName(learner)(topic.title) },
           },
         }
       : {}),

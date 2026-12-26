@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { getDb } from "@/db/client";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
@@ -37,6 +37,7 @@ export const metadata: Metadata = { title: "My calendar - Wraggies" };
 
 async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
   const { learner, deviceId } = await requireChild();
+  const topicName = childTopicName(learner);
   const m = messagesFor(learner.language);
   const c = m.calendar;
   const db = getDb();
@@ -145,7 +146,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           <h2 id="todays-study" className={h2}>
             {heading(m.study.title)}
           </h2>
-          <StudySession data={study} offers={sessionOffers} m={m} sketch />
+          <StudySession data={study} offers={sessionOffers} m={m} sketch name={topicName} />
           <p className={sk.free}>{cp.missedDay}</p>
         </section>
       )}
@@ -224,7 +225,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                     </span>
                     {d.kind === "review"
                       ? cp.goOver
-                      : d.topics.map((x) => displayTitle(x.title)).join(" · ")}
+                      : d.topics.map((x) => topicName(x.title)).join(" · ")}
                   </p>
                 ))}
                 {onDay.length === 0 && plannedHere.length > 0 ? null : onDay.length === 0 ? (

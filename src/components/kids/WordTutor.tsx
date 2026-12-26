@@ -88,9 +88,9 @@ export function WordTutor({
       aria-modal="true"
       aria-labelledby="word-tutor-title"
       data-testid="word-tutor"
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b3f3b]/60 p-2 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b3f3b]/60 backdrop-blur-[2px] sm:p-2"
     >
-      <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-2 overflow-hidden rounded-[32px] shadow-2xl">
+      <div className="bg-brand-cream flex h-fit min-h-full w-full max-w-md flex-col gap-2 overflow-clip shadow-2xl sm:rounded-[32px]">
         <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 py-3 text-white">
           <div className="text-left">
             <h2 id="word-tutor-title" className="flex items-center gap-2 text-2xl font-black">
@@ -113,7 +113,7 @@ export function WordTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 px-4 pb-3">
+        <div className="flex flex-1 flex-col gap-2 bg-inherit px-4">
           <div className="flex items-center gap-1">
             <Mascot className="h-14 w-14 shrink-0 self-end" />
             {/* The live region stays; only its words change, so each reply is read out. */}
@@ -195,7 +195,8 @@ export function WordTutor({
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
-          <div className="grid grid-cols-2 gap-3">
+          {/* Always in sight: a long step scrolls behind the buttons. */}
+          <div className="sticky bottom-0 z-10 -mx-4 grid grid-cols-2 gap-3 bg-inherit px-4 pt-1 pb-3">
             <button
               type="button"
               onClick={() => go(last ? 0 : i - 1)}

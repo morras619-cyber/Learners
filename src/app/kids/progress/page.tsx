@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
@@ -26,6 +26,7 @@ const SIGN: Record<ProgressState, string> = { alone: "★", learning: "✎", unk
 /** My Progress (LE7): only with the intelligent homepage switch. No scores, ever. */
 async function Progress() {
   const { learner } = await requireChild();
+  const topicName = childTopicName(learner);
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) notFound();
   const p = childProgressMessagesFor(learner.language);
@@ -59,7 +60,7 @@ async function Progress() {
               {s.items.map((x, i) => (
                 <li key={x.id} data-state={x.state}>
                   <StickyNote index={i} href={`/kids/topics/${x.topicId}`}>
-                    <strong>{displayTitle(x.title)}</strong>
+                    <strong>{topicName(x.title)}</strong>
                     <small>
                       <span aria-hidden="true">{SIGN[x.state]} </span>
                       {p[x.state]}

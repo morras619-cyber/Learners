@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { getDb } from "@/db/client";
@@ -26,6 +26,7 @@ type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ note?:
 /** Choose topics of one subject: practise any of them, or start a practice test on them. */
 async function Subject({ params, searchParams }: Props) {
   const { learner } = await requireChild();
+  const topicName = childTopicName(learner);
   const { code } = await params;
   const { note } = await searchParams;
   const { intelligentHome, allowDraftContent } = getConfig();
@@ -100,13 +101,13 @@ async function Subject({ params, searchParams }: Props) {
                     <label>
                       <input type="checkbox" name="topic" value={t.id} />
                       <span>
-                        {displayTitle(t.title)}
+                        {topicName(t.title)}
                         {t.id === inClass && <small>{m.kids.inClassNow}</small>}
                       </span>
                     </label>
                     <Link
                       href={`/kids/topics/${t.id}`}
-                      aria-label={`${e.practise}: ${displayTitle(t.title)}`}
+                      aria-label={`${e.practise}: ${topicName(t.title)}`}
                     >
                       {e.practise}
                     </Link>

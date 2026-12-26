@@ -26,7 +26,7 @@ import {
   TopBar,
 } from "@/components/kids/ui";
 import { PinIcon, SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
@@ -38,6 +38,7 @@ export const metadata: Metadata = { title: "Topic - Wraggies" };
 
 async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const { learner } = await requireChild();
+  const topicName = childTopicName(learner);
   const { topicId } = await params;
   const m = messagesFor(learner.language);
   const t = m.kids;
@@ -92,7 +93,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
               {topic.subject.name} · {t.term(topic.term.number)}
             </p>
           </div>
-          <h1 className={sk.title}>{displayTitle(topic.title)}</h1>
+          <h1 className={sk.title}>{topicName(topic.title)}</h1>
           {offers.star && (
             <p data-testid="mastery-star" className={sk.eyebrow}>
               <span aria-hidden className="text-3xl text-[#e0a100]">
@@ -184,7 +185,7 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
           </p>
         </TopBar>
         <h1 className="text-brand-teal w-full text-left text-4xl leading-tight font-black">
-          {displayTitle(topic.title)}
+          {topicName(topic.title)}
         </h1>
         {offers.star && (
           <p

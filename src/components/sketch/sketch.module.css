@@ -1229,3 +1229,24 @@
     animation: none;
   }
 }
+
+/* A short phone (a browser with its bars open): the question, the keys and Check together. */
+@media (max-height: 700px) and (orientation: portrait) {
+  .key,
+  .paper[data-grades="young"] .key {
+    min-height: 50px;
+  }
+
+  .answerInput {
+    min-height: 54px;
+    font-size: 32px;
+  }
+
+  .check {
+    min-height: 54px;
+  }
+
+  .paper:not([data-grades="young"]) .questionText {
+    font-size: clamp(20px, 5.2vw, 26px);
+  }
+}

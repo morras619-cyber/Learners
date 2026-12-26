@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
@@ -28,6 +28,7 @@ type Props = { params: Promise<{ code: string; term: string }> };
  */
 async function Start({ params }: Props) {
   const { learner } = await requireChild();
+  const topicName = childTopicName(learner);
   const { code, term } = await params;
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome || !allowDraftContent || !/^[1-4]$/.test(term)) notFound();
@@ -108,7 +109,7 @@ async function Start({ params }: Props) {
               )}
               {paper.missingTopics.length > 0 && (
                 <p data-testid="missing-topics">
-                  {x.missingTopics} {paper.missingTopics.map(displayTitle).join("; ")}.
+                  {x.missingTopics} {paper.missingTopics.map(topicName).join("; ")}.
                 </p>
               )}
               {paper.otherTermSections.length > 0 && (

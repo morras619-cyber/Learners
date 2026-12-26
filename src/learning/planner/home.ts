@@ -11,6 +11,7 @@
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import type { HomeMessages } from "@/i18n/home-en";
 import { logServerError } from "@/lib/server-log";
 import { invitationFor, type Inviter } from "@/i18n/invitations";
@@ -163,7 +164,7 @@ export async function subjectStep(
     if (!topic) return null;
     const board = boardFor(
       childView({ ...p, primary: step }),
-      { title: topic.title, subjectName: topic.subject.name },
+      { title: childTopicName(child)(topic.title), subjectName: topic.subject.name },
       m,
       opts.inviter,
     );
@@ -215,7 +216,7 @@ export async function homeInvitation(
     return {
       board: boardFor(
         view,
-        topic && { title: topic.title, subjectName: topic.subject.name },
+        topic && { title: childTopicName(child)(topic.title), subjectName: topic.subject.name },
         m,
         opts.inviter,
       ),
