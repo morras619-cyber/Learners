@@ -1,6 +1,6 @@
 "use server";
 
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
@@ -8,7 +8,6 @@ import { getConfig } from "@/lib/config";
 import {
   answeredResult,
   helpedResult,
-  startPractice,
   submitAnswer,
   submitHelp,
   type AnswerResult,
@@ -19,15 +18,17 @@ import { withFairTwins } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { restedOpts } from "./rested-opts";
-import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
+import { startMastery, startMemory, startQuick } from "@/practice/activities";
+import { startOwnPractice, startOwnPuzzles, waitsToday } from "@/practice/todays-holds";
 
 export async function startPracticeAction(topicId: string) {
   const { learner } = await requireChild();
-  const id = await startPractice(getDb(), learner, topicId, {
+  const topic = Id.parse(topicId);
+  // #98: never a skill the child stopped for today. Nothing left: the topic's page says so kindly.
+  const id = await startOwnPractice(getDb(), learner, topic, {
     allowDraftContent: getConfig().allowDraftContent,
   });
-  if (!id) notFound();
-  redirect(`/kids/practice/${id}`);
+  redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
 }
 
 // Stage 34 activities. Each start function checks what this child may see and whether the
@@ -65,7 +66,7 @@ export async function startMasteryAction(topicId: string) {
 export async function startPuzzlesAction(topicId: string) {
   const { learner } = await requireChild();
   const topic = Id.parse(topicId);
-  const id = await startPuzzles(getDb(), learner, topic, {
+  const id = await startOwnPuzzles(getDb(), learner, topic, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
@@ -123,12 +124,18 @@ export async function answerAction(
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
+  // #98: a round that still asks what the child stopped today waits (another tab, or a round left
+  // open): nothing is marked, and the page then goes back to the topic.
+  const waits = await waitsToday(getDb(), learner, parsed.data.sessionId);
+  if (waits && !parsed.data.resend) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
-  const r = await submitAnswer(
-    await withFairTwins(getDb(), learner.id, parsed.data),
-    learner.id,
-    parsed.data,
-  );
+  const r: AnswerResult = waits
+    ? { ok: false, reason: "not_found" }
+    : await submitAnswer(
+        await withFairTwins(getDb(), learner.id, parsed.data),
+        learner.id,
+        parsed.data,
+      );
   const { sessionId, index, answer, resend } = parsed.data;
   // Refused: it is on record already, or the round ended with it.
   if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
@@ -144,6 +151,7 @@ export async function answerAction(
 export async function wordLessonAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
+  if (await waitsToday(getDb(), learner, sessionId)) return null;
   // openWordLesson checks the session belongs to THIS child and records that they had help.
   return openWordLesson(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
 }
@@ -152,6 +160,7 @@ export async function wordLessonAction(sessionId: string) {
 export async function tutorExampleAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
+  if (await waitsToday(getDb(), learner, sessionId)) return null;
   // showMeHow checks the session belongs to THIS child.
   return showMeHow(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
 }
@@ -172,12 +181,17 @@ export async function helpAction(
   const { learner } = await requireChild();
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
+  // #98, as in answerAction.
+  const waits = await waitsToday(getDb(), learner, parsed.data.sessionId);
+  if (waits && !parsed.data.resend) return { ok: false, reason: "not_found" };
   // submitHelp checks the session belongs to THIS child and that this help step is open.
-  const r = await submitHelp(
-    await withFairTwins(getDb(), learner.id, parsed.data),
-    learner.id,
-    parsed.data,
-  );
+  const r: HelpResult = waits
+    ? { ok: false, reason: "already_answered" }
+    : await submitHelp(
+        await withFairTwins(getDb(), learner.id, parsed.data),
+        learner.id,
+        parsed.data,
+      );
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
     return ownSteps(learner.id, parsed.data, await helpedResult(getDb(), learner.id, parsed.data));
   return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));

@@ -1303,3 +1303,13 @@ they are next relied on.
   at 21:07 UTC (`2ba73a2`), and the hosted content version read back as `b8f5eab8` by the read-only
   check (run 51848518132). Switching `INTELLIGENT_HOME` on in Vercel is the founder's own step and is
   not yet confirmed.
+
+### FD-0095 · Seven bounded product decisions (issues #98, #95, #114, #104, #105, #86, #82)
+
+- Status: decided by the founder, 26 December 2026, for reversible development on a branch only.
+- Not authorised: merging, database or content changes, activation, spending, new thresholds, or
+  wording and numbers that a teacher must confirm.
+- #98 (question 403, option B): an ordinary round a child starts (Start, Practise again, puzzles)
+  leaves out the skill the child stopped for today, on the website and the phone, also when a round is
+  opened again. The rest of the topic and other topics stay open; no new rest is added. This changes
+  FD-0088's "an ordinary practice round that the child picks stays open".

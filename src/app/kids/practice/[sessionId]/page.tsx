@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { getDb } from "@/db/client";
@@ -38,6 +38,7 @@ import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { topicsWorkedOn } from "@/practice/session-end";
+import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
 import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
@@ -61,6 +62,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
   if (!view) notFound();
+  // #98: it still asks what the child stopped today, so it waits; the topic's page says so.
+  const waits = await waitsToday(getDb(), learner, sessionId);
+  if (waits) redirect(`/kids/topics/${waits}?resting=1`);
   // Opened again on the second question: the first one's steps teach how, as they did before.
   const help =
     view.help?.step === "twin"
@@ -127,11 +131,20 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             : t.greatWork;
   const score = short ? j.answered(view.total) : t.youGot(view.correctCount, view.total);
   const celebrate = !short && (activity !== "mastery" || passed);
+  // #98: "again" only where something is left today, without what the child stopped.
+  const left =
+    !view.current && !mixed
+      ? await ownPracticeToday(getDb(), learner, view.topic.id, {
+          allowDraftContent: getConfig().allowDraftContent,
+        })
+      : null;
   const again =
     activity === "quick"
       ? { action: startQuickAction.bind(null, view.topic.subject.code), label: a.anotherQuick }
       : activity === "puzzle"
-        ? { action: startPuzzlesAction.bind(null, view.topic.id), label: a.morePuzzles }
+        ? left?.puzzles
+          ? { action: startPuzzlesAction.bind(null, view.topic.id), label: a.morePuzzles }
+          : null
         : activity === "memory"
           ? null
           : getConfig().intelligentHome && view.fromGame
@@ -141,7 +154,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   label: t.practiseAgain,
                 }
               : null
-            : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
+            : left && !left.practice
+              ? null
+              : { action: startPracticeAction.bind(null, view.topic.id), label: t.practiseAgain };
 
   const closeHref =
     activity === "game_check"

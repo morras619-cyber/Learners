@@ -18,6 +18,7 @@ const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs")
 const { readingLayout } = require("./readingPassage.cjs");
 const { playable, playableWords } = require("./sceneParts/lessonState.cjs");
 const { offeredStep, WORDS: TUTOR } = require("./tutorFlow.cjs");
+const { RESTING } = require("./restingWords.cjs");
 const { createHintStorage } = require("./hintStorage.cjs");
 const hints = createHintStorage(SecureStore);
 /** Best effort: a hint that could not be removed never holds the child up. */
@@ -733,7 +734,13 @@ export default function LivePractice({
       {ready && !view.completed && isChallenge(view) && !readingShown && !deskShown && (
         <Text style={s.body}>{CHALLENGES[lang ? 1 : 0].noHints}</Text>
       )}
-      {!!error && (
+      {error === "not_available" && (
+        <View style={s.card}>
+          <Text accessibilityRole="alert" style={s.body}>{RESTING[lang ? 1 : 0]}</Text>
+          <Button variant="primary" label={t("Back", "Terug")} onPress={onClose} />
+        </View>
+      )}
+      {!!error && error !== "not_available" && (
         <View style={s.card}>
           <Text accessibilityRole="alert" style={s.body}>
             {t(

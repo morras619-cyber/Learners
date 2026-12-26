@@ -173,6 +173,8 @@ export default function LiveLearningCentre({
       openSession(round.sessionId, subject, round.resumed === false);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
+      // Nothing left here today (the child stopped a skill): the page says so.
+      else if (e.message === "not_available") R((n) => n + 1);
       else setStartError(true);
     } finally {
       startLock.current = false;
@@ -474,6 +476,9 @@ export default function LiveLearningCentre({
                     </Text>
                     {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
                   </View>
+                )}
+                {!work.other && typeof data.resting === "string" && (
+                  <Text style={s.body}>{data.resting}</Text>
                 )}
                 {known && work.other && <Text style={s.body}>{work.other.text}</Text>}
                 {known && work.other?.how === "choose" && button(words.topic.chooseButton, back)}
