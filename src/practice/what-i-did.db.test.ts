@@ -32,14 +32,17 @@ afterAll(() => db.$disconnect());
 
 let made = 0;
 /** A Grade 2 child who did three practice questions on "Calculations (context-free)" at `at`. */
-async function child(at: Date, o: { kind?: "practice" | "checkup"; tries?: boolean } = {}) {
+async function child(
+  at: Date,
+  o: { kind?: "practice" | "checkup"; tries?: boolean; grade?: number; about?: string } = {},
+) {
   const f = await makeFamily(db, `did-${++made}@example.test`, "Zodwa");
-  await db.learnerProfile.update({ where: { id: f.childId }, data: { gradeNumber: 2 } });
+  await db.learnerProfile.update({ where: { id: f.childId }, data: { gradeNumber: o.grade ?? 2 } });
   const topic = await db.topic.findFirstOrThrow({
     where: {
-      grade: { number: 2 },
+      grade: { number: o.grade ?? 2 },
       subject: { code: "MATH" },
-      title: { contains: "context-free", mode: "insensitive" },
+      title: { contains: o.about ?? "context-free", mode: "insensitive" },
       objectives: { some: { questions: { some: {} } } },
     },
     include: { objectives: { where: { questions: { some: {} } }, include: { questions: true } } },
@@ -97,7 +100,22 @@ async function child(at: Date, o: { kind?: "practice" | "checkup"; tries?: boole
   });
   return { ...f, title: topic.title };
 }
-const mine = (id: string, language = "en") => whatIDid(db, { id, language }, displayTitle, NOW);
+const mine = (id: string, language = "en", allowDraftContent = true) =>
+  whatIDid(db, { id, language }, displayTitle, { allowDraftContent, now: NOW });
+
+it("names the topic in the child's own language (third walk: an English title for an Afrikaans child)", async () => {
+  const f = await child(NOW, { grade: 5, about: "multiplication" });
+  const name = await db.topicTranslation.findFirstOrThrow({
+    where: { language: "af", topic: { title: f.title, grade: { number: 5 } } },
+  });
+  expect(name.title).not.toBe(f.title);
+  expect((await mine(f.childId, "af"))!.lines[0]).toBe(
+    `Ek het geoefen: ${displayTitle(name.title)}.`,
+  );
+  // A draft name only where drafts may be shown.
+  expect(name.status).toBe("draft");
+  expect((await mine(f.childId, "af", false))!.lines[0]).toContain(displayTitle(f.title));
+});
 
 it("says what was practised and tried again, in three lines at most, without a mark", async () => {
   const f = await child(NOW, { tries: true });
