@@ -57,7 +57,10 @@ async function startTopic(page: Page, subject: string, topic: RegExp) {
   await page.getByRole("button", { name: "Start practice" }).click();
   await expect(page).toHaveURL(/\/kids\/practice\//);
   await expect(
-    page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+    page
+      .getByText("Prototype - content not yet teacher-reviewed")
+      .filter({ visible: true })
+      .first(),
   ).toBeVisible();
 }
 

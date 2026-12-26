@@ -280,12 +280,19 @@ test("a second mistake: first only how it works, then the new question alone", a
   const alone = async () => {
     await expect(explained).toBeInViewport({ ratio: 1 });
     await expect(explained.locator(":focus")).toHaveCount(1);
-    await expect(button(page, "Try a new one")).toBeInViewport({ ratio: 1 });
-    await expect(button(page, /^(Next|Hint|Show me the answer)/)).toHaveCount(0);
     await expect(answers).toHaveCount(0);
-    // "From smallest to biggest: 1, 2, 3" only says the answer again: it is there once.
+    await expect(button(page, /^(Hint|Show me the answer)/)).toHaveCount(0);
+    // One step at a time says why. The answer itself is there once, not again as a step.
     await expect(seen(page, "right-answer")).toHaveCount(1);
-    await expect(seen(page, "explained-step")).toHaveCount(0);
+    const answer = (await seen(page, "right-answer").innerText()).split(":").at(-1)!.trim();
+    for (let i = 0; i < 4 && (await button(page, "Next step").count()); i++) {
+      await expect(button(page, "Try a new one")).toHaveCount(0);
+      await expect(button(page, "Next step")).toBeInViewport({ ratio: 1 });
+      await button(page, "Next step").click();
+    }
+    await expect(button(page, "Try a new one")).toBeInViewport({ ratio: 1 });
+    for (const step of await seen(page, "explained-step").allInnerTexts())
+      expect(step).not.toMatch(new RegExp(`^[^.:]*: ${answer}\\.?$`));
   };
   await alone();
   // The drawn steps are one tap away; closed, the child is back at the same button.
@@ -596,7 +603,7 @@ test("Grade 2: a new topic starts with the question unless there is a real lesso
   const id = await childOf(page, 2);
   await page.setViewportSize(small);
   process.env.FIRST_TIME = "1";
-  const [old, taught] = rounds(id, "round", "times-table", "add-subtract-within");
+  const [old, taught] = rounds(id, "round", "repeated-addition", "add-subtract-within");
   delete process.env.FIRST_TIME;
   // Only the old steps ("Count in 2s. So the answer is 8."): they wait for a tap.
   await openRound(page, old);

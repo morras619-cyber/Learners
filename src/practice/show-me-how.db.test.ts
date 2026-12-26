@@ -205,26 +205,38 @@ describe("why the answer is right (src/practice/why)", () => {
     expect(JSON.stringify(await planOf(h.id))).toBe(before);
   });
 
-  it("the second question after help is explained from its own numbers, live and after a reload", async () => {
-    const h = await roundWith("add", 4);
-    const at = { sessionId: h.id, index: 0 };
-    const wrong = String(Number(h.own.answer) + 1);
-    const pick = h.own.choices ? String(h.own.choices.findIndex((c) => c !== h.own.answer)) : wrong;
-    await submitAnswer(db, h.child.id, { ...at, answer: pick });
-    const again = await submitHelp(db, h.child.id, { ...at, step: "again", answer: pick });
-    if (!again.ok || again.help?.step !== "twin") throw new Error("no second question");
-    const last = await submitHelp(db, h.child.id, { ...at, step: "twin", gaveUp: true });
-    if (!last.ok) throw new Error(last.reason);
-    const live = await told(h, last.explained);
-    expect(live.workedStep).toContain(last.explained.correctAnswer);
-    expect(live.workedStep).not.toBe(last.explained.workedStep);
-    const reloaded = await helpedResult(db, h.child.id, { ...at, step: "twin" });
-    if (!reloaded.ok) throw new Error(reloaded.reason);
-    expect(reloaded.explained.tutor).toBeNull();
-    const later = await told(h, reloaded.explained);
-    expect(later.workedStep).toBe(live.workedStep);
-    expect(later).not.toHaveProperty("handsOn");
-  });
+  // The stored line of a decimal sum has no numbers: it is the same for both questions.
+  it.each([
+    ["add", 4],
+    ["decimal-calc", 7],
+  ])(
+    "the second question after help (%s) is explained from its own numbers",
+    async (kind, grade) => {
+      const h = await roundWith(kind, grade);
+      const at = { sessionId: h.id, index: 0 };
+      const wrong = String(Number(h.own.answer) + 1);
+      const pick = h.own.choices
+        ? String(h.own.choices.findIndex((c) => c !== h.own.answer))
+        : wrong;
+      await submitAnswer(db, h.child.id, { ...at, answer: pick });
+      const again = await submitHelp(db, h.child.id, { ...at, step: "again", answer: pick });
+      if (!again.ok || again.help?.step !== "twin") throw new Error("no second question");
+      const last = await submitHelp(db, h.child.id, { ...at, step: "twin", gaveUp: true });
+      if (!last.ok) throw new Error(last.reason);
+      const live = await told(h, last.explained);
+      expect(live.workedStep).toContain(last.explained.correctAnswer);
+      expect(live.workedStep).not.toBe(last.explained.workedStep);
+      // Never the first question's numbers under the second one.
+      if (last.explained.correctAnswer !== h.own.answer)
+        expect(live.workedStep).not.toContain(`= ${h.own.answer}.`);
+      const reloaded = await helpedResult(db, h.child.id, { ...at, step: "twin" });
+      if (!reloaded.ok) throw new Error(reloaded.reason);
+      expect(reloaded.explained.tutor).toBeNull();
+      const later = await told(h, reloaded.explained);
+      expect(later.workedStep).toBe(live.workedStep);
+      expect(later).not.toHaveProperty("handsOn");
+    },
+  );
 
   it("the example for a number law is about the same law, and still counts as help", async () => {
     const h = await roundWith("number-properties", 5);

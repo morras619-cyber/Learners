@@ -173,9 +173,6 @@ async function finishedQuestion(
   shown: HasTutor,
 ): Promise<{ key: string; q: Shown } | null> {
   const own = slot.variants ? slot.variants[(slot.level ?? 1) - 1] : slot;
-  const all = [own, ...(slot.variants ?? [])];
-  const mine = all.find((v) => v?.workedStep === shown.workedStep);
-  if (mine) return { key, q: mine };
   const tried = await db.helpTry.findFirst({
     where: {
       learnerProfileId: learnerId,
@@ -191,12 +188,21 @@ async function finishedQuestion(
     templateKey?: string | null;
     choices?: string[] | null;
   } | null;
-  if (!twin?.templateKey || twin.workedStep !== shown.workedStep) return null;
+  // The second one is there only once the first is finished, so it is looked at first: a stored
+  // line without numbers ("Line up the commas") is the same for both.
+  const isTwin =
+    twin?.templateKey &&
+    twin.workedStep === shown.workedStep &&
+    twin.correctAnswer === shown.correctAnswer;
+  if (!isTwin) {
+    const mine = [own, ...(slot.variants ?? [])].find((v) => v?.workedStep === shown.workedStep);
+    return mine ? { key, q: mine } : null;
+  }
   // Its picture is not kept with the try: only the words can change.
   const wordsOnly =
     own?.facts?.kind === "steps" && shown.tutor?.every((x) => x.scene.kind === "lines");
   return {
-    key: twin.templateKey,
+    key: twin.templateKey!,
     q: {
       prompt: twin.prompt,
       answer: twin.correctAnswer,
