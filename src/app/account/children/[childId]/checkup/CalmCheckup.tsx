@@ -272,6 +272,12 @@ export function CalmCheckup({
   const [asks, , , , twice, early] = t.howList(n, { ...RULES.some, before: RULES.change.before });
   const begun = topics.filter((d) => d.checkups.finished > 0);
   const others = topics.filter((d) => d.checkups.finished === 0);
+  // Listed above with "needs more teaching": the line about what comes next does not say it again.
+  const said = begun.flatMap((d) =>
+    d.skills
+      .filter((s) => s.kind === "target" && skillGroup(s, d.topic.id, p) === "needs")
+      .map((s) => s.name),
+  );
   return (
     <>
       {topics.length === 0 && <p className="text-base">{t.none(p.child.grade)}</p>}
@@ -284,7 +290,7 @@ export function CalmCheckup({
       {begun.map((d) => (
         <Topic key={d.topic.id} d={d} p={p} t={t} inJourney={inJourney} />
       ))}
-      {(topics.length === 0 || begun.length > 0) && <NextLine p={p} />}
+      {(topics.length === 0 || begun.length > 0) && <NextLine p={p} said={said} />}
       {others.length > 0 && (
         <p className="text-sm text-zinc-700" data-testid="no-checkup-yet">
           {c.canCheck} {others.map((d) => parentTopicName(reader)(d.topic.title)).join(" · ")}

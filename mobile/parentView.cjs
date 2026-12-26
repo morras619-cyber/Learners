@@ -263,6 +263,9 @@ const namedLines = (story) =>
     heading: n.heading,
     text: n.judged ? n.items[0].title : `${n.items[0].title} (${n.items[0].say})`,
   }));
+/** What it names with a status of its own ("can do this alone", "needs more teaching"). */
+const judgedTitles = (story) =>
+  (story?.named ?? []).filter((n) => n.judged).flatMap((n) => n.items.map((i) => i.title));
 /** A whole story in words, for a screen reader. */
 const storyText = (x) => [
   ...(x.questions ? [`${x.title ? `${x.title}: ` : ""}${x.questions}`] : [x.none]),
@@ -336,7 +339,7 @@ function seen(d, w, lang) {
   const o = w.overview;
   const items = d.subjects.flatMap((s) => s.items);
   const steps = items.some((x) => x.steps);
-  const answered = d.answers.own.of + d.answers.helped.of > 0;
+  const answered = d.answers.own.of + d.answers.helped.of > 0 || !!d.answers.note;
   // A child taught step by step in another skill never reads that only fractions are (LE9.19).
   const taught = d.journeys.length > 0 || d.moreJourneys;
   const shown = d.improved.slice(0, NAMED);
@@ -380,8 +383,11 @@ const split = (items) =>
   GROUPS.map((group) => ({ group, items: items.filter((x) => x.group === group) })).filter(
     (g) => g.items.length > 0,
   );
-/** Each practised topic counted once: a bar per subject, then each group with a few names. */
-function statusNow(subjects) {
+/**
+ * Each practised topic counted once: a bar per subject, then each group with a few names. `named`:
+ * titles the screen names already with their status; their group is then only counted.
+ */
+function statusNow(subjects, named = []) {
   const withItems = subjects.filter((s) => s.items.length > 0);
   const items = withItems.flatMap((s) => s.items);
   return {
@@ -393,12 +399,18 @@ function statusNow(subjects) {
       practised: s.practised,
       parts: split(s.items).map((g) => ({ group: g.group, count: g.items.length })),
     })),
-    groups: split(items).map((g) => ({
-      group: g.group,
-      count: g.items.length,
-      names: g.group === "unknown" ? [] : g.items.slice(0, NAMED).map((x) => x.title),
-      more: g.group === "unknown" ? 0 : Math.max(0, g.items.length - NAMED),
-    })),
+    groups: split(items).map((g) => {
+      const unknown = g.group === "unknown";
+      const said = g.items.filter((x) => named.includes(x.title)).length;
+      const names = unknown || said ? [] : g.items.slice(0, NAMED).map((x) => x.title);
+      return {
+        group: g.group,
+        count: g.items.length,
+        names,
+        // One tap away: what is named neither here nor above.
+        more: unknown ? 0 : g.items.length - Math.max(said, names.length),
+      };
+    }),
   };
 }
 
@@ -475,6 +487,7 @@ module.exports = {
   childLines,
   answerLines,
   namedLines,
+  judgedTitles,
   storyText,
   storyBars,
   childBar,

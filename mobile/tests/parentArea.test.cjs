@@ -195,6 +195,15 @@ test("each topic is counted once; thin evidence has no names and is no problem",
     { group: "alone", count: 4, names: ["1", "2", "3"], more: 1 },
     { group: "unknown", count: 1, names: [], more: 0 },
   ]);
+  // Named above with that status already: only counted here.
+  const twice = v.statusNow([{ code: "A", name: "A", items: [x("1", "alone"), x("2", "needs")] }], ["1"]);
+  assert.deepEqual(
+    twice.groups.map((g) => [g.group, g.count, g.names]),
+    [
+      ["alone", 1, []],
+      ["needs", 1, ["2"]],
+    ],
+  );
 });
 
 test("a skill's steps each have their own day; one without a day in the history stays empty", () => {
@@ -454,7 +463,7 @@ test("the dashboard: a real request first, what comes next, then the pictures, e
     ),
   );
   // The names that do not fit are one tap away, with the group said.
-  await app.tap("2 more: Can do alone");
+  await app.tap(names.find((x) => /^\d more: Can do alone$/.test(x)));
   assert.ok(app.text().includes("Reading comprehension"));
   assert.ok(app.text().includes(w.progress.mixed), "a lesson the numbers do not bear out");
   await app.tap("Taking away fractions. Getting there");
@@ -503,6 +512,23 @@ test("the family home: every request, one small bar, and all of it for a screen 
     assert.doesNotMatch(zanele, /\.\.|undefined|null|false/);
     await app.close();
   }
+});
+
+test("the family home: short cards between children, the whole story for an only child", async () => {
+  const good = sampleParent();
+  const reply = await good.load("home", { language: "en" });
+  const neo = reply.children.find((c) => c.nickname === "Neo");
+  const named = v.namedLines(neo.learning.story);
+  assert.ok(named.length > 0);
+  const show = async (children) => {
+    const app = await open({ source: { load: async () => ({ ...reply, children }) } });
+    const seen = [app.text(), app.buttons().map(app.nameOf).find((n) => n.includes("Neo"))];
+    await app.close();
+    return seen;
+  };
+  for (const text of await show([neo])) for (const n of named) assert.ok(text.includes(n.text), text);
+  for (const text of await show(reply.children))
+    for (const n of named) assert.ok(!text.includes(n.heading), text);
 });
 
 test("the week's bars: alone and with help apart, in words too; an older server sends none", async () => {
@@ -591,7 +617,7 @@ test("choosing a subject, a period and another child changes the page, and back 
   await app.tap("Child: 🦁 Neo");
   await app.tap("🐰 Zanele");
   assert.ok(app.text().includes(w.progress.nothingYet("Zanele")));
-  assert.ok(app.text().includes(w.overview.noChange));
+  assert.ok(!app.text().includes(w.overview.noChange), "nothing yet is said once");
   assert.ok(app.text().includes(w.progress.you.nothing));
   await app.androidBack();
   assert.ok(app.text().includes(w.parent.home.children));

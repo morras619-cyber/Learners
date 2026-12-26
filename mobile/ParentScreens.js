@@ -127,15 +127,21 @@ export function Home({ d }) {
       <T kind="h2">{h.children}</T>
       {d.children.length === 0 && <T>{h.noChildren}</T>}
       {d.children.map((c) => {
+        // With more children only the answer, the pictures and "must I do anything?"; what went
+        // well and what needed help is one tap away. An only child has the whole story here.
+        const full = d.children.length === 1;
         const last = c.lastActive
           ? `${v.recentDay(c.lastActive.day, d.today, w, lang)}, ${c.lastActive.time}`
           : h.notYet;
         const asks = v.asksParent(c.learning?.youCan);
         const lines = v.childLines(c, w);
-        const answer = v.answerLines(c.learning?.answer);
+        const answer = v.answerLines(c.learning?.answer).slice(0, full ? undefined : 1);
         const story = c.learning?.story;
         const bar = v.childBar(c, w);
-        const about = `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`;
+        // The bars already tell when the work was done.
+        const about = full || !story
+          ? `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`
+          : w.parent.grade(c.grade);
         return (
           <Pressable
             key={c.id}
@@ -148,7 +154,7 @@ export function Home({ d }) {
               ...answer,
               ...(story ? v.storyText(story) : []),
               bar && `${bar.name}: ${bar.inWords}`,
-              ...v.namedLines(story).map((n) => `${n.heading}: ${n.text}`),
+              ...(full ? v.namedLines(story).map((n) => `${n.heading}: ${n.text}`) : []),
               ...lines,
             ]
               .filter(Boolean)
@@ -176,7 +182,7 @@ export function Home({ d }) {
               <View style={{ gap: 6 }}>
                 <T>
                   <T kind="strong">{story.title}</T>
-                  {story.questions ? ` · ${story.questions}` : ""}
+                  {full && story.questions ? ` · ${story.questions}` : ""}
                 </T>
                 {story.questions ? <StoryBars story={story} small /> : <T kind="small">{story.none}</T>}
               </View>
@@ -187,7 +193,7 @@ export function Home({ d }) {
                 <T kind="small">{bar.inWords}</T>
               </View>
             )}
-            {story && <NamedShort story={story} />}
+            {story && full && <NamedShort story={story} />}
             {lines.map((x) => (
               <T key={x}>{x}</T>
             ))}
@@ -198,7 +204,6 @@ export function Home({ d }) {
       <Columns>
         {d.coming.length > 0 && <Coming key="coming" cards={d.coming} title={h.comingTests} />}
         <Card key="calendar" title={h.calendar}>
-          {d.reminders.length === 0 && <T>{h.noReminders}</T>}
           {d.reminders.map((e) => (
             <Entry key={`${e.id}-${e.day}`} e={e} today={d.today} />
           ))}
@@ -285,7 +290,7 @@ function Seen({ d, onAll }) {
       )}
       {x.answers && (
         <>
-          <AnswerBars answers={d.answers} />
+          <AnswerBars answers={d.answers} short />
           <BarKey />
         </>
       )}
@@ -334,7 +339,9 @@ function TestResults({ d }) {
 function StatusNow({ d, onAll }) {
   const { w } = useParent();
   const o = w.overview;
-  const st = v.statusNow(d.subjects);
+  const st = v.statusNow(d.subjects, v.judgedTitles(d.story));
+  // "We don't know yet" of everything is the plain answer above: not explained again.
+  const allUnknown = st.groups.length === 1 && st.groups[0].group === "unknown";
   const soFar = d.filter.period === "all";
   return (
     <Card title={o.now} testID="status-now">
@@ -354,7 +361,9 @@ function StatusNow({ d, onAll }) {
                   <T>
                     {w.progress.group[g.group]}: <T kind="strong">{g.count}</T>
                   </T>
-                  <T kind="small">{g.group === "unknown" ? o.few : g.names.join(" · ")}</T>
+                  {g.group === "unknown"
+                    ? !allUnknown && <T kind="small">{o.few}</T>
+                    : g.names.length > 0 && <T kind="small">{g.names.join(" · ")}</T>}
                 </View>
                 {g.more > 0 && (
                   <Go
@@ -382,7 +391,9 @@ export function Dashboard({ d }) {
   const childId = d.child.id;
   const onAll = () => open("details", { childId, subject, period });
   const status = <StatusNow key="status" d={d} onAll={onAll} />;
-  const seen = <Seen key="seen" d={d} onAll={onAll} />;
+  // Before the first work one line says so, under "Where things stand now".
+  const started = d.practised || d.choices.length > 0 || !!d.story || d.improved.length > 0;
+  const seen = started && <Seen key="seen" d={d} onAll={onAll} />;
   const rest = [
     d.tests.length > 0 && <TestResults key="tests" d={d} />,
     d.coming.length > 0 && (
@@ -398,7 +409,7 @@ export function Dashboard({ d }) {
       {urgent && <WhatYouCanDo d={d} />}
       <Answer d={d} />
       <Columns>{[d.story && <Story key="story" story={d.story} />, status].filter(Boolean)}</Columns>
-      <Columns>{[seen, ...rest]}</Columns>
+      <Columns>{[seen, ...rest].filter(Boolean)}</Columns>
       <Go label={w.overview.detail} onPress={onAll} />
       <Go label={w.progress.week.link} onPress={() => open("week", { childId })} />
       <Go label={w.period.month.link} onPress={() => open("month", { childId })} />

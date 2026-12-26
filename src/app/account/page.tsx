@@ -143,12 +143,20 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
     </section>
   );
   const calendarBox = children.length > 0 && (
-    <section className="flex flex-col gap-3" aria-labelledby="calendar">
+    // Nothing coming up: the heading and the way in, on one line where they fit.
+    <section
+      className={
+        intelligentHome && calendar.reminders.length === 0
+          ? "flex flex-wrap items-center justify-between gap-3"
+          : "flex flex-col gap-3"
+      }
+      aria-labelledby="calendar"
+    >
       <h2 id="calendar" className="text-xl font-bold">
         {t.calendar}
       </h2>
       {calendar.reminders.length === 0 ? (
-        <p className="text-base text-zinc-700">{t.noReminders}</p>
+        !intelligentHome && <p className="text-base text-zinc-700">{t.noReminders}</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {calendar.reminders.map((r) => (
@@ -246,9 +254,11 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             <h2 id="children" className="text-xl font-bold">
               {t.children}
             </h2>
-            {shown.some((p) => p.subjects.some((s) => s.items.length > 0)) && (
-              <p className="text-sm text-zinc-700">{calm.squares}</p>
-            )}
+            {/* With more children each picture's own counts are enough. */}
+            {children.length === 1 &&
+              shown.some((p) => p.subjects.some((s) => s.items.length > 0)) && (
+                <p className="text-sm text-zinc-700">{calm.squares}</p>
+              )}
             {children.length === 0 && <p className="text-base text-zinc-700">{t.noChildren}</p>}
             <ul className={`grid gap-3 ${children.length > 1 ? "md:grid-cols-2" : ""}`}>
               {sorted.map((c) => (
@@ -275,13 +285,15 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                         </strong>
                         <span className="text-sm text-zinc-700">{w.grade(c.gradeNumber)}</span>
                       </span>
-                      {/* When the work was last done: where things stand may rest on older work. */}
-                      <span className="flex flex-wrap gap-x-1 text-sm text-zinc-700">
-                        {c.lastActiveAt && <span>{calm.lastActive}</span>}
-                        <span data-testid="last-active">
-                          {formatLastActive(c.lastActiveAt, now, language)}
+                      {/* When the work was last done; with more children the week's bars tell it. */}
+                      {(children.length === 1 || !learning.get(c.id)?.work.length) && (
+                        <span className="flex flex-wrap gap-x-1 text-sm text-zinc-700">
+                          {c.lastActiveAt && <span>{calm.lastActive}</span>}
+                          <span data-testid="last-active">
+                            {formatLastActive(c.lastActiveAt, now, language)}
+                          </span>
                         </span>
-                      </span>
+                      )}
                     </span>
                     <span aria-hidden="true" className="text-xl">
                       ›
@@ -293,7 +305,11 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                     </p>
                   )}
                   {learning.has(c.id) && (
-                    <Learning p={learning.get(c.id)!} today={calendar.today} />
+                    <Learning
+                      p={learning.get(c.id)!}
+                      today={calendar.today}
+                      full={children.length === 1}
+                    />
                   )}
                 </li>
               ))}
@@ -320,7 +336,6 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             <h2 id="settings-title" className="text-xl font-bold">
               {calm.settings}
             </h2>
-            <h3 className="text-lg font-semibold">{t.phones}</h3>
             {children.length > 0 && (
               <>
                 <RowLink href="/account/phones/new">{t.link}</RowLink>
@@ -358,15 +373,17 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
               </section>
             </EnglishOnly>
             {signedIn}
-            <form action={logoutAction}>
-              <SecondaryButton type="submit">{t.logOut}</SecondaryButton>
-            </form>
-            <Link
-              href="/account/delete"
-              className="flex min-h-12 items-center text-base text-red-800 underline"
-            >
-              <span lang="en-ZA">Delete my account</span>
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+              <form action={logoutAction}>
+                <SecondaryButton type="submit">{t.logOut}</SecondaryButton>
+              </form>
+              <Link
+                href="/account/delete"
+                className="flex min-h-12 items-center text-base text-red-800 underline"
+              >
+                <span lang="en-ZA">Delete my account</span>
+              </Link>
+            </div>
           </section>
         </ParentBody>
       </InLanguage>
@@ -483,23 +500,24 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
 
 /**
  * One child in a plain answer, the same as one equal square for each topic or skill, and whether
- * the parent must do something (LE8.03, LE8.42).
+ * the parent must do something (LE8.03, LE8.42). `full`, for an only child: also what went well,
+ * what needed help and what comes next; with more children that is one tap away, on the child's page.
  */
-function Learning({ p, today }: { p: ParentProgress; today: string }) {
+function Learning({ p, today, full }: { p: ParentProgress; today: string; full: boolean }) {
   return (
     <div className="flex flex-col gap-3">
-      <PlainAnswer p={p} counts={false} />
-      <Glance p={p} today={today} level={4} />
+      <PlainAnswer p={p} counts={false} short={!full} />
+      <Glance p={p} today={today} level={4} full={full} />
       {asksParent(p) ? (
         // Above the card's own link, so that the request's link can be tapped.
         <div className="relative z-10">
-          <WhatYouCanDo p={p} idPrefix={p.child.id} />
+          <WhatYouCanDo p={p} idPrefix={p.child.id} short={!full} />
         </div>
       ) : (
         <YouLine p={p} />
       )}
       {/* Why it comes first is on the child's own page. */}
-      <NextLine p={p} why={false} />
+      {full && <NextLine p={p} why={false} />}
     </div>
   );
 }

@@ -12,6 +12,7 @@ import {
   parentTitle,
 } from "@/components/ParentLanguage";
 import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
+import { saidAtAGlance } from "@/dashboard/parent-story";
 import { Glance } from "./progress/Glance";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
@@ -221,7 +222,7 @@ async function Progress({ params, searchParams }: Props) {
                   <PlainAnswer p={learning} growth counts={false} />
                   <Glance p={learning} today={todayInSA()} />
                   {asksParent(learning) ? <WhatYouCanDo p={learning} /> : <YouLine p={learning} />}
-                  <NextLine p={learning} />
+                  <NextLine p={learning} said={saidAtAGlance(learning, todayInSA())} />
                 </>
               )}
               <Link
