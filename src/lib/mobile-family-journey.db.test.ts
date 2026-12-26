@@ -486,7 +486,11 @@ async function parentReads(k: Kid) {
 
     // Never more "alone" than the child really did: held against the child's own list.
     const { own, helped } = progress.answers;
-    const alone = k.answered.filter((a) => !a.helped);
+    // The bars count the questions of a practice test too: there is no help in one.
+    const alone = [
+      ...k.answered.filter((a) => !a.helped),
+      ...inTests.filter((a) => a.kid === k.name),
+    ];
     expect(own.of).toBeLessThanOrEqual(alone.length);
     expect(own.right).toBeLessThanOrEqual(alone.filter((a) => a.right).length);
     // Right with help: a question met with help first, or another try after help (told apart).
@@ -531,6 +535,8 @@ async function recordTest(k: Kid, title: string, day: number) {
 }
 
 /** Takes a practice test through the phone. `wrongOn`: the questions answered wrong. */
+/** What each child answered in practice tests, by the test's own list. */
+const inTests: { kid: string; right: boolean }[] = [];
 async function takeTest(k: Kid, testId: string, wrongOn: number[], during?: () => Promise<void>) {
   const t = () => at({ testId });
   for (let index = 0; index < 100; index++) {
@@ -543,6 +549,7 @@ async function takeTest(k: Kid, testId: string, wrongOn: number[], during?: () =
     if (index === 1) await during?.();
     const answer = await scriptedTestAnswer(db, testId, index, !wrongOn.includes(index));
     const r = await got(testAnswer(post(token, { index, answer }), t()));
+    inTests.push({ kid: k.name, right: !wrongOn.includes(index) });
     // Thanks, and nothing about right or wrong.
     expect(Object.keys(r).sort()).toEqual(["finished", "replayed", "version"]);
   }
@@ -861,7 +868,10 @@ describe("Pieter, Grade 6, in Afrikaans: right only with help", () => {
   it("his right answers with help are counted with help, and nothing says he can do it", async () => {
     const { progress } = readOn(Pieter, LAST_DAY).en;
     // Beside those, only a check-up answer that was not new work (a question met before).
-    const helpedRight = progress.answers.helped.right;
+    // Another try after help is told on a line of its own ("Then right after help: 3 times.").
+    const { helped, after } = progress.answers;
+    const tries = after === null ? 0 : Number(after.match(/\d+/)?.[0] ?? 1);
+    const helpedRight = helped.right + tries;
     const withHelp = onSkill(Pieter, "help").length;
     expect(helpedRight).toBeGreaterThanOrEqual(withHelp);
     expect(helpedRight - withHelp).toBeLessThanOrEqual(
