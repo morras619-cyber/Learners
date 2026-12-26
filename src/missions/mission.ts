@@ -16,6 +16,7 @@
  * functions go through getChild (ChildNotFoundError for another family's child).
  * Spec: docs/specs/stage-32-daily-missions.md.
  */
+import "@/practice/fair-draw";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { z } from "zod";
 import type { Db } from "@/db/client";

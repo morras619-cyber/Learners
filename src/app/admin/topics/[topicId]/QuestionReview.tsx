@@ -1,3 +1,4 @@
+import "@/practice/fair-draw";
 import type { ContentStatus, Prisma } from "@/generated/prisma/client";
 import { seededRng } from "@/practice/numbers";
 import { LEVELS, paramsForLevel, questionAtLevel } from "@/practice/levels";

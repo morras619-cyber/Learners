@@ -5,6 +5,7 @@
  * ordinary round as the topic page's own button, but only when the Brain neither rests the topic nor
  * holds everything in it today (the challenges' own rests). Nothing here says how the check-up went.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { challengeRests } from "@/learning/planner/practice-rests";

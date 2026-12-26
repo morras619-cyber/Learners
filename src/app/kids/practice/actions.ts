@@ -1,5 +1,6 @@
 "use server";
 
+import "@/practice/fair-draw";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";

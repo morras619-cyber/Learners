@@ -11,6 +11,7 @@
  * Nothing new is invented and nothing is stored. Parent functions only reach the parent's own
  * children (readyForTest checks that).
  */
+import "@/practice/fair-draw";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Db } from "@/db/client";

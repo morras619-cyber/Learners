@@ -3,6 +3,7 @@
  * reads nothing and stores nothing. src/practice/show-me-how.ts asks for it, after help was
  * recorded.
  */
+import "@/practice/fair-draw";
 import { whyAf } from "@/i18n/why-af";
 import { whyEn } from "@/i18n/why-en";
 import { f, numbersIn, type Setting } from "../how-to/kit";

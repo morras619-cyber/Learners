@@ -1,5 +1,6 @@
 "use server";
 
+import "@/practice/fair-draw";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { openActivity } from "@/app/kids/home/open-activity";
