@@ -76,7 +76,7 @@ It found two untrue sentences on the parent's page. Both are corrected; each tes
    and 2 children who were being taught step by step. It is now left out there (website and phone).
 
 It also found three things that need a decision (open questions 449, 450 and 451, in this order).
-Nothing was changed for them:
+No rule was changed for them. The child's sentence in the first now reads "New questions will help us see.":
 
 1. **"A little more practice will show us" can be untrue** (`src/i18n/child-progress.ts`,
    `unknownWhy`). Only answers to new questions count. In a topic where one round asks every question
