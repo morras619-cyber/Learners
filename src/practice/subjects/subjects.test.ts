@@ -105,6 +105,52 @@ describe("the list of questions", () => {
   });
 });
 
+describe("a card, a button or a reply", () => {
+  /** The words of a text that carry its meaning. */
+  const LITTLE =
+    /^(the|a|an|of|to|in|on|at|it|its|is|are|and|or|for|from|with|that|this|by|you|they|there|be|has|have|not|no|yes|n|die|dit|sy|is|en|of|vir|van|met|wat|by|te|op|nie|het|wees|ja|nee|om|uit|hulle|daar)$/;
+  const heavy = (s: string) =>
+    plain(s)
+      .split(" ")
+      .filter((w) => w && !LITTLE.test(w));
+  it("is never the right answer of the child's own question", () => {
+    for (const { q, name, lessons } of made) {
+      if (q.format === "true_false") continue;
+      for (const l of lessons)
+        for (const s of stepsOf(l)) {
+          const names = scenes(s).flatMap((x) =>
+            x.kind === "cards"
+              ? x.cards.map((c) => c.name)
+              : x.kind === "sheet"
+                ? [...x.income, ...x.out].map((e) => e.name)
+                : x.kind === "bar"
+                  ? x.blocks.map((e) => e.name)
+                  : [],
+          );
+          // A map lesson always offers all four directions to walk and to choose from:
+          // there a button that is not the right one may name it.
+          const act = MAPS.includes(l.kind) ? s.do : undefined;
+          const wrongButtons =
+            act?.kind === "pick"
+              ? act.options.filter((_, k) => k !== act.right).map((o) => o.text)
+              : act?.kind === "walk"
+                ? act.buttons.map((b) => b.label)
+                : [];
+          const told = said(s).filter((t) => !wrongButtons.includes(t));
+          for (const t of [...told, ...names])
+            for (const r of q.right) expect(plain(t), `${name}: ${r}`).not.toBe(plain(r));
+          // A card to sort may not name what an option of the question names.
+          for (const n of names)
+            for (const o of q.options)
+              expect(
+                heavy(n).filter((w) => heavy(o).includes(w)),
+                `${name}: ${n} / ${o}`,
+              ).toEqual([]);
+        }
+    }
+  });
+});
+
 describe("each lesson", () => {
   it("is short enough to read and answers every tap with a reason", () => {
     for (const { l } of every)
@@ -615,6 +661,9 @@ describe("a plan that must balance", () => {
       return { lang, l, pickOf, sheetOf };
     });
 
+  /** Read by hand: these, and only these, bring money in. */
+  const COMES = ["carWash", "dogs", "eggs", "garden", "gift", "customers", "buyers"];
+
   it("has a plan of a learner and of a stall, twice, in both languages", () => {
     expect(of("budget").length).toBe(8);
   });
@@ -627,9 +676,8 @@ describe("a plan that must balance", () => {
       expect(sort.scene.cards.map((e) => e.id).sort()).toEqual(
         [...after.income, ...after.out].map((e) => e.id).sort(),
       );
-      // Read by hand: these, and only these, bring money in.
-      expect(["carWash", "dogs", "sales"]).toContain(sort.do.right);
-      for (const e of after.out) expect(["carWash", "dogs", "sales"]).not.toContain(e.id);
+      expect(COMES).toContain(sort.do.right);
+      for (const e of after.out) expect(COMES).not.toContain(e.id);
       expect(new Set(after.out.map((e) => e.amount)).size).toBe(4);
     }
   });
@@ -712,9 +760,19 @@ describe("a plan that must balance", () => {
   });
   it("one block sticks out past the income; the empty piece is what is left", () => {
     for (const { l } of plans()) {
-      const [out, empty] = l.another!;
+      const [mix, out, empty] = l.another!;
+      if (mix.scene?.kind !== "cards" || mix.do?.kind !== "spots") throw new Error("mix");
+      const comes = mix.scene.cards.filter((c) => COMES.includes(c.id));
+      expect(comes.map((c) => c.id)).toEqual([mix.do.right]);
       if (out.scene?.kind !== "bar" || out.do?.kind !== "spots") throw new Error("bar");
       if (empty.scene?.kind !== "bar" || empty.do?.kind !== "pick") throw new Error("empty");
+      expect(
+        mix.scene.cards
+          .filter((c) => c !== comes[0])
+          .map((c) => c.id)
+          .sort(),
+      ).toEqual(out.scene.blocks.map((b) => b.id).sort());
+      expect(comes[0].amount).toBeLessThan(out.scene.income);
       const line = barX(out.scene, out.scene.income);
       const past = out.scene.blocks.filter((b) => {
         const box = spotOf(out.scene!, b.id);

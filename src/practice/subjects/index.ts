@@ -209,12 +209,13 @@ const PLANS: BudgetOptions[] = [
     },
     bar: {
       income: 300,
+      extra: ["eggs", 60],
       blocks: [
         ["taxi", 120],
         ["airtime", 80],
-        ["shoes", 140],
+        ["game", 140],
       ],
-      instead: ["socks", 60],
+      instead: ["movie", 60],
     },
   },
   {
@@ -229,7 +230,7 @@ const PLANS: BudgetOptions[] = [
     table: [3, 2, 4, 0, 1],
     own: {
       income: [
-        ["helping", 150],
+        ["eggs", 150],
         ["gift", 90],
       ],
       out: [
@@ -240,17 +241,18 @@ const PLANS: BudgetOptions[] = [
     },
     bar: {
       income: 400,
+      extra: ["garden", 90],
       blocks: [
         ["taxi", 150],
         ["data", 110],
-        ["shoes", 180],
+        ["game", 180],
       ],
-      instead: ["shirt", 80],
+      instead: ["movie", 80],
     },
   },
   {
     stall: true,
-    income: ["sales", 480],
+    income: ["customers", 480],
     out: [
       ["oranges", 260],
       ["cups", 90],
@@ -272,6 +274,7 @@ const PLANS: BudgetOptions[] = [
     },
     bar: {
       income: 500,
+      extra: ["buyers", 40],
       blocks: [
         ["fruit", 200],
         ["cups", 120],
@@ -282,7 +285,7 @@ const PLANS: BudgetOptions[] = [
   },
   {
     stall: true,
-    income: ["sales", 320],
+    income: ["customers", 320],
     out: [
       ["maize", 150],
       ["oil", 60],
@@ -304,6 +307,7 @@ const PLANS: BudgetOptions[] = [
     },
     bar: {
       income: 360,
+      extra: ["buyers", 30],
       blocks: [
         ["maize", 150],
         ["oil", 90],

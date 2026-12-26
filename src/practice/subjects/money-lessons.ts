@@ -22,7 +22,8 @@ export type BudgetOptions = {
   /** The order of the cards on the table, by place: 0 is the income. */
   table: number[];
   own: { income: [Line, Line]; out: [Line, Line, Line] };
-  bar: { income: number; blocks: [Line, Line, Line]; instead: Line };
+  /** `extra` is a part of the income. */
+  bar: { income: number; extra: Line; blocks: [Line, Line, Line]; instead: Line };
 };
 
 export function budgetLesson(lang: Lang, o: BudgetOptions): SubjectLesson {
@@ -66,6 +67,7 @@ export function budgetLesson(lang: Lang, o: BudgetOptions): SubjectLesson {
     ...more,
   });
   const blocks = bar().blocks;
+  const mixed = o.table.filter((i) => i < 4).map((i) => [entry(o.bar.extra), ...blocks][i]);
   const smaller = [...blocks.slice(0, 2), entry(o.bar.instead)];
   const free = o.bar.income - sum(smaller);
 
@@ -152,6 +154,22 @@ export function budgetLesson(lang: Lang, o: BudgetOptions): SubjectLesson {
     ],
     another: [
       {
+        ask: t.blocks,
+        scene: { kind: "cards", cards: mixed },
+        do: {
+          kind: "spots",
+          right: o.bar.extra[0],
+          spots: mixed.map((c) => ({
+            id: c.id,
+            label: `${c.name}, ${rand(c.amount)}`,
+            reply: c.id === o.bar.extra[0] ? "" : t.blocksNo(c.name),
+          })),
+        },
+        say: t.blocksYes,
+        after: bar(),
+        note: { always: t.madeUp },
+      },
+      {
         ask: t.bar,
         scene: bar(),
         do: {
@@ -165,7 +183,6 @@ export function budgetLesson(lang: Lang, o: BudgetOptions): SubjectLesson {
         },
         say: t.barYes(rand(o.bar.income), rand(sum(blocks))),
         after: bar(),
-        note: { always: t.madeUp },
       },
       {
         ask: t.empty(blocks[2].name, smaller[2].name),

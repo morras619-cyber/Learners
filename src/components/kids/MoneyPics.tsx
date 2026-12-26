@@ -40,47 +40,37 @@ const Cards = ({ scene }: { scene: CardsScene }) =>
     );
   });
 
-const HEAD = 28;
-const ROW = 24;
-const COL = W / 2;
-const rowsOf = (s: SheetScene) => Math.max(s.income.length, s.out.length);
-function Sheet({ scene }: { scene: SheetScene }) {
-  const end = HEAD + rowsOf(scene) * ROW + 8;
+/** The plan as a real table of words, so that it stays large enough to read on a small phone. */
+export function Sheet({ scene }: { scene: SheetScene }) {
   const column = (i: number, list: Entry[], total: string, color: string) => (
-    <g transform={`translate(${i * COL} 0)`}>
-      <rect x={3} y={2} width={COL - 6} height={HEAD - 6} rx={6} fill={color} />
-      <text x={COL / 2} y={19} fontSize={13} {...TEXT} fill="#fff">
+    <div className="flex min-w-0 flex-1 flex-col">
+      <p
+        className="rounded-md px-1.5 text-center font-extrabold text-white"
+        style={{ background: color }}
+      >
         {scene.heads[i]}
-      </text>
-      {list.map((e, k) => {
-        const y = HEAD + k * ROW + 18;
-        const cut = e.id === scene.cut;
-        return (
-          <g key={e.id}>
-            <text x={8} y={y} fontSize={15} {...TEXT} fontWeight={700} textAnchor="start">
-              {e.name}
-            </text>
-            <text x={COL - 8} y={y} fontSize={16} {...TEXT} textAnchor="end">
-              {rand(e.amount)}
-            </text>
-            {cut && (
-              <path d={`M6 ${y - 5} H${COL - 6}`} stroke={LOOK} strokeWidth={3.5} fill="none" />
-            )}
-          </g>
-        );
-      })}
-      <path d={`M6 ${end} H${COL - 6}`} stroke={INK} strokeWidth={2.5} />
-      <text x={COL - 8} y={end + 24} fontSize={21} {...TEXT} textAnchor="end">
+      </p>
+      <ul className="flex-1 font-bold">
+        {list.map((e) => (
+          <li
+            key={e.id}
+            className={`relative flex justify-between gap-1 px-1 ${e.id === scene.cut ? "after:absolute after:inset-x-0 after:top-1/2 after:h-[3px] after:bg-[#c2410c]/70" : ""}`}
+          >
+            <span>{e.name}</span>
+            <span>{rand(e.amount)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="border-t-2 border-[#1b2540] px-1 text-right text-xl leading-tight font-extrabold">
         {total}
-      </text>
-    </g>
+      </p>
+    </div>
   );
   return (
-    <g>
-      <path d={`M${COL} 4 V${end + 28}`} stroke="#c5ccda" strokeWidth={2} />
+    <div className="flex w-full gap-2 text-left text-sm leading-[1.3] text-[#1b2540] [@media((min-width:360px)_and_(min-height:601px))]:text-base [@media((min-width:360px)_and_(min-height:601px))]:leading-normal">
       {column(0, scene.income, scene.totals === "none" ? "?" : rand(sum(scene.income)), TEAL)}
       {column(1, scene.out, scene.totals === "both" ? rand(outOf(scene)) : "?", "#8a4b2a")}
-    </g>
+    </div>
   );
 }
 
@@ -155,7 +145,7 @@ export function moneySize(scene: MoneyScene): { w: number; h: number } {
     case "cards":
       return { w: W, h: 3 + Math.ceil(scene.cards.length / 2) * (CARD.h + 7) };
     case "sheet":
-      return { w: W, h: HEAD + rowsOf(scene) * ROW + 36 };
+      return { w: W, h: 160 };
     case "bar":
       return { w: W, h: BLOCK.y + BLOCK.h + 16 };
   }
@@ -176,7 +166,7 @@ export function MoneyPic({ scene }: { scene: MoneyScene }): ReactNode {
     case "cards":
       return <Cards scene={scene} />;
     case "sheet":
-      return <Sheet scene={scene} />;
+      return null; // Words, not a drawing: Board in SubjectTutor shows it.
     case "bar":
       return <Bar scene={scene} />;
   }
