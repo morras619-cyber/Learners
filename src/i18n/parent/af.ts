@@ -122,9 +122,6 @@ export const parentAf: ParentWords = {
     and: " en ",
     artsNotChosen: "nog nie gekies nie (al vier word gewys).",
     chooseTwo: "Kies twee",
-    lockedBefore: (n) => `${n} se profiel is gesluit ná te veel verkeerde PIN's.`,
-    newPin: "Stel 'n nuwe PIN",
-    lockedAfter: "om dit nou oop te sluit, of wag 15 minute.",
     checkups: "Toets-jouself",
     checkupsHow:
       "Kort toetse wat kyk watter deel van 'n onderwerp moeilik is, en hoekom. Ons sê eers iets wanneer daar genoeg bewyse is.",

@@ -14,7 +14,7 @@ import {
   endLearnerSession,
   findLearnerSession,
   listDevices,
-  LOCK_MINUTES,
+  PIN_WAITS,
   revokeDevice,
 } from "./family-device";
 import {
@@ -418,7 +418,7 @@ describe("children's PIN log-in", () => {
       ok: false,
       reason: "locked",
     });
-    const afterLock = new Date(now.getTime() + (LOCK_MINUTES + 1) * 60_000);
+    const afterLock = new Date(now.getTime() + (PIN_WAITS[0] + 1) * 60_000);
     expect((await childLogin(db, token, child.id, "1234", afterLock)).ok).toBe(true);
     expect(await db.auditLog.count({ where: { action: "learner.login_failed" } })).toBe(5);
     expect(await db.auditLog.count({ where: { action: "learner.locked" } })).toBe(1);

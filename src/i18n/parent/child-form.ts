@@ -48,8 +48,6 @@ const EN = {
   pinHint: "Your child types this to log in. Choose something they can remember.",
   pinAgain: "Type the PIN again",
   changePin: "Change PIN",
-  locked: (n: string) =>
-    `${n}'s profile is locked after too many wrong PINs. Set a new PIN to unlock it now, or wait 15 minutes.`,
   savePin: "Save new PIN",
   pinSaved: "New PIN saved. The profile is unlocked and your child has been logged out.",
   back: "Back to progress",
@@ -102,8 +100,6 @@ const AF: ChildFormWords = {
   pinHint: "U kind tik dit om aan te meld. Kies iets wat hulle kan onthou.",
   pinAgain: "Tik die PIN weer",
   changePin: "Verander PIN",
-  locked: (n) =>
-    `${n} se profiel is gesluit ná te veel verkeerde PIN's. Stel 'n nuwe PIN om dit nou oop te sluit, of wag 15 minute.`,
   savePin: "Stoor nuwe PIN",
   pinSaved: "Nuwe PIN gestoor. Die profiel is oopgesluit en u kind is afgemeld.",
   back: "Terug na vordering",

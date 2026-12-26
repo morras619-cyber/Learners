@@ -215,7 +215,7 @@ for (const [error, status] of [
 test("wait date and PIN lockout metadata survive transport", async () => {
   for (const details of [
     { error: "wait", on: "2026-12-20" },
-    { error: "locked", until: "2026-12-13T19:15:00Z" },
+    { error: "locked", until: "2026-12-13T19:15:00Z", waitMinutes: 60 },
     { error: "wrong_pin", triesLeft: 2 },
   ]) {
     const api = createMobileApi(base, async () => ({
@@ -225,7 +225,7 @@ test("wait date and PIN lockout metadata survive transport", async () => {
     }));
     await assert.rejects(api.startJourney(child, skill), (e) => {
       assert.equal(e.message, details.error);
-      for (const key of ["on", "until", "triesLeft"]) assert.equal(e[key], details[key]);
+      for (const key of ["on", "until", "waitMinutes", "triesLeft"]) assert.equal(e[key], details[key]);
       return true;
     });
   }

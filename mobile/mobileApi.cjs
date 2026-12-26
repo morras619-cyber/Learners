@@ -4,6 +4,7 @@ class MobileApiError extends Error {
     this.name = "MobileApiError";
     this.status = status;
     if (Number.isInteger(details.triesLeft)) this.triesLeft = details.triesLeft;
+    if (Number.isInteger(details.waitMinutes)) this.waitMinutes = details.waitMinutes;
     if (typeof details.until === "string") this.until = details.until;
     if (typeof details.line === "string") this.line = details.line;
     if (typeof details.on === "string") this.on = details.on;

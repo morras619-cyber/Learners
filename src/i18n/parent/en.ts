@@ -123,9 +123,6 @@ export const parentEn = {
     and: " and ",
     artsNotChosen: "not chosen yet (all four shown).",
     chooseTwo: "Choose two",
-    lockedBefore: (n: string) => `${n}'s profile is locked after too many wrong PINs.`,
-    newPin: "Set a new PIN",
-    lockedAfter: "to unlock it now, or wait 15 minutes.",
     checkups: "Check-ups",
     checkupsHow:
       "Short check-ups that look for which part of a topic is hard, and why. Labels only appear once there is enough evidence.",

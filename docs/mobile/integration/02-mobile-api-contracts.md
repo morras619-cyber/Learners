@@ -38,12 +38,12 @@ Until then, ChatGPT can build screens against the exact response shapes below. T
 
 ### Phone link and child sign-in (device token)
 
-| Method and path       | Body                                                  | Success                                                 | Errors                                                                                                                               |
-| --------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| POST `device/link`    | `{"code": "..."}` (JSON, at most 2 KB)                | 200 `{deviceToken}`                                     | 400 `invalid_request`, 400 `bad_code`, 429 `busy`                                                                                    |
-| GET `device/children` | (device token)                                        | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized`                                                                                                                   |
-| POST `session/login`  | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}`                         | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until`; 429 `device_busy`; 401 `unauthorized` |
-| POST `session/logout` | (session token)                                       | 200 `{ok: true}`                                        | 401 `unauthorized`                                                                                                                   |
+| Method and path       | Body                                                  | Success                                                 | Errors                                                                                                                                               |
+| --------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST `device/link`    | `{"code": "..."}` (JSON, at most 2 KB)                | 200 `{deviceToken}`                                     | 400 `invalid_request`, 400 `bad_code`, 429 `busy`                                                                                                    |
+| GET `device/children` | (device token)                                        | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized`                                                                                                                                   |
+| POST `session/login`  | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}`                         | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until` + `waitMinutes`; 429 `device_busy`; 401 `unauthorized` |
+| POST `session/logout` | (session token)                                       | 200 `{ok: true}`                                        | 401 `unauthorized`                                                                                                                                   |
 
 ### Child data (session token; 401 `unauthorized` if missing, expired or revoked)
 

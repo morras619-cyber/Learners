@@ -65,7 +65,15 @@ export async function mobileChildLogin(request: Request) {
       expiresAt: result.expiresAt.toISOString(),
     });
   if (result.reason === "locked")
-    return mobileJson({ error: result.reason, until: result.until.toISOString() }, 429);
+    return mobileJson(
+      {
+        error: result.reason,
+        until: result.until.toISOString(),
+        // For the words on the screen: the phone's own clock may be wrong.
+        waitMinutes: result.minutes,
+      },
+      429,
+    );
   if (result.reason === "wrong_pin")
     return mobileJson({ error: result.reason, triesLeft: result.triesLeft }, 401);
   return mobileJson({ error: result.reason }, result.reason === "device_busy" ? 429 : 401);

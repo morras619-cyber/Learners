@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -9,7 +10,12 @@ import { CHOOSE_HOME_LANGUAGE } from "@/i18n/parent/child-form";
 import { getAuth } from "@/lib/auth";
 import { ConfirmationMismatchError, deleteChild } from "@/lib/child-data";
 import { setDeviceCookie } from "@/lib/child-session";
-import { createFamilyDevice, revokeDevice } from "@/lib/family-device";
+import {
+  clearDeviceTries,
+  createFamilyDevice,
+  openProfile,
+  revokeDevice,
+} from "@/lib/family-device";
 import {
   ChildDetailsSchema,
   ChildNotFoundError,
@@ -141,6 +147,15 @@ export async function resetPinAction(
   });
   if (!parsed.success) return { errors: firstErrors(parsed.error) };
   await resetChildPin(getDb(), parent.userId, childId, parsed.data.pin);
+  await clearDeviceTries(getDb(), parent.userId);
+  return { done: true };
+}
+
+/** "Open it now" after wrong PINs: the child's PIN stays the same. */
+export async function openProfileAction(childId: string): Promise<FormState> {
+  const parent = await requireParent();
+  await openProfile(getDb(), parent.userId, childId);
+  revalidatePath(`/account/children/${childId}/edit`);
   return { done: true };
 }
 

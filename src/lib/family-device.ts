@@ -8,8 +8,9 @@
  *  2. On that device, children see ONLY that parent's children (nickname + picture), pick
  *     theirs and type their 4-digit PIN.
  *  3. A correct PIN starts a short child session (2 hours) for that one child only.
- *  4. 5 wrong PINs lock the profile for 15 minutes. A parent can reset the PIN, which unlocks it.
- *     A device can also try at most 20 PINs in 15 minutes, across all its children, and make at
+ *  4. 5 wrong PINs in a row close the profile for 15 minutes; five more, for 1 hour, and so on
+ *     (PIN_WAITS). Never for good, and a parent can open it at once. The count is the child's, for
+ *     all devices and routes together, and only the server's clock counts. A device can also try at most 20 PINs in 15 minutes, across all its children, and make at
  *     most 120 correct log-ins in that time.
  *
  * Tokens come from Node's built-in secure random generator; PINs are checked with argon2.
@@ -20,13 +21,23 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
 import { audit } from "./audit";
-import { hitRateLimit, LIMITS, refundRateLimit } from "./rate-limit";
+import { clearRateLimit, hitRateLimit, LIMITS, refundRateLimit } from "./rate-limit";
 import { hasCurrentConsent } from "./consent";
+import { getChild } from "./learners";
 import { verifyPin } from "./pin";
 
 export const CHILD_SESSION_MINUTES = 120;
 export const MAX_PIN_TRIES = 5;
-export const LOCK_MINUTES = 15;
+/**
+ * DRAFT times (#127, FD-0101; a security reviewer must confirm them): how many minutes the profile
+ * stays closed after each five wrong PINs in a row. The last one repeats, so it never closes for
+ * good: a brother or sister can play, but not shut a child out. A right PIN, a new PIN or the
+ * parent's "Open it now" starts again from the first.
+ */
+export const PIN_WAITS = [15, 60];
+/** This long after a lock ended without another try, the next mistakes start again from the first
+ * wait. Longer than the longest wait, so waiting for it never gives anybody more guesses. */
+export const PIN_CALM_HOURS = 12;
 export const DEVICE_COOKIE_DAYS = 180;
 
 const newToken = () => randomBytes(32).toString("base64url");
@@ -124,6 +135,52 @@ export async function revokeAllDevices(
   });
 }
 
+/**
+ * After the parent opened a profile or set a new PIN: the "too many tries" of their own devices
+ * start again too, so the child can go in at once.
+ */
+export async function clearDeviceTries(db: Db, parentId: string) {
+  const devices = await db.familyDevice.findMany({
+    where: { userId: parentId, revokedAt: null },
+    select: { id: true },
+  });
+  for (const d of devices) await clearRateLimit(db, `pin:${d.id}`);
+}
+
+/**
+ * "Open it now": the signed-in parent ends the wait after wrong PINs and keeps the PIN (for a
+ * brother or sister who was playing). Setting a new PIN does the same (resetChildPin).
+ */
+export async function openProfile(db: Db, parentId: string, childId: string) {
+  const child = await getChild(db, parentId, childId); // only their own child
+  await db.learnerProfile.update({
+    where: { id: child.id },
+    data: { pinFailedAttempts: 0, pinLockedUntil: null },
+  });
+  await clearDeviceTries(db, parentId);
+  await audit(db, {
+    action: "learner.updated",
+    actorType: "parent",
+    actorUserId: parentId,
+    targetType: "learner",
+    targetId: child.id,
+    metadata: { fields: ["pinLock"] },
+  });
+}
+
+/** How often wrong PINs closed this child's profile in the last 7 days, for their own parent. */
+export async function locksThisWeek(db: Db, parentId: string, childId: string, now = new Date()) {
+  const child = await getChild(db, parentId, childId);
+  return db.auditLog.count({
+    where: {
+      targetType: "learner",
+      targetId: child.id,
+      action: "learner.locked",
+      createdAt: { gt: new Date(now.getTime() - 7 * 24 * 3600_000) },
+    },
+  });
+}
+
 // ─── On the device (child side) ───
 
 /** The active device for this token, if its parent still has current consent. */
@@ -166,14 +223,26 @@ export async function childForDevice(db: Db, deviceToken: string | undefined, ch
   if (!device || !z.uuid().safeParse(childId).success) return null;
   return db.learnerProfile.findFirst({
     where: { id: childId, ...childOnDevice(device) },
-    select: { id: true, nickname: true, avatarKey: true, language: true },
+    select: {
+      id: true,
+      nickname: true,
+      avatarKey: true,
+      language: true,
+      pinLockedUntil: true,
+    },
   });
+}
+
+/** Whole minutes until then, at least 1; null when it has passed. */
+export function minutesLeft(until: Date | null | undefined, now = new Date()) {
+  const ms = until ? until.getTime() - now.getTime() : 0;
+  return ms > 0 ? Math.ceil(ms / 60_000) : null;
 }
 
 export type ChildLoginResult =
   | { ok: true; sessionToken: string; expiresAt: Date }
   | { ok: false; reason: "not_found" }
-  | { ok: false; reason: "locked"; until: Date }
+  | { ok: false; reason: "locked"; until: Date; minutes: number }
   | { ok: false; reason: "device_busy" }
   | { ok: false; reason: "wrong_pin"; triesLeft: number };
 
@@ -181,25 +250,38 @@ export type ChildLoginResult =
  * Takes one of the child's 5 tries BEFORE the PIN is looked at, in one atomic statement, so many
  * guesses at the same moment cannot all slip past the lock. The fifth try sets the lock itself; a
  * right PIN takes it off again. Null: the child is locked, and nothing may be checked.
- * If the server stops between this and the answer, the lock stands (15 minutes, the safe side)
- * without its line in the audit log.
+ * If the server stops between this and the answer, the lock stands (the safe side) without its line
+ * in the audit log.
+ *
+ * `pinFailedAttempts` counts every wrong PIN since the last right one, so it also says which wait is
+ * next (5: the first, 10: the second, ...). After a lock there are always five new tries.
  */
-async function claimPinTry(db: Db, childId: string, now: Date, until: Date) {
+async function claimPinTry(db: Db, childId: string, now: Date) {
   // The columns hold UTC time without a zone, as Prisma stores it.
-  const [at, lock] = [now.toISOString(), until.toISOString()];
-  // An old lock that has passed gives five new tries.
+  const at = now.toISOString();
+  const calm = new Date(now.getTime() - PIN_CALM_HOURS * 3600_000).toISOString();
   const rows = await db.$queryRaw<{ tries: number; pinHash: string }[]>`
     UPDATE "app"."learner_profiles" SET
-      "pinFailedAttempts" = CASE WHEN "pinLockedUntil" IS NULL THEN "pinFailedAttempts" + 1
-                                 ELSE 1 END,
+      "pinFailedAttempts" = CASE WHEN "pinLockedUntil" <= ${calm}::timestamp(3) THEN 1
+                                 ELSE "pinFailedAttempts" + 1 END,
       "pinLockedUntil" = CASE WHEN "pinLockedUntil" IS NULL
-                                AND "pinFailedAttempts" + 1 >= ${MAX_PIN_TRIES}
-                              THEN ${lock}::timestamp(3) END
+                                AND ("pinFailedAttempts" + 1) % ${MAX_PIN_TRIES}::int = 0
+                              THEN ${at}::timestamp(3) + make_interval(mins =>
+                                (${PIN_WAITS}::int[])[LEAST(
+                                  ("pinFailedAttempts" + 1) / ${MAX_PIN_TRIES}::int,
+                                  ${PIN_WAITS.length}::int)]) END
     WHERE "id" = ${childId}::uuid
       AND ("pinLockedUntil" IS NULL OR "pinLockedUntil" <= ${at}::timestamp(3))
     RETURNING "pinFailedAttempts" AS "tries", "pinHash"`;
   return rows[0] ?? null;
 }
+
+/** The wait the last of these wrong PINs set (the same sum as in claimPinTry), or null. */
+const waitAfter = (tries: number) =>
+  tries % MAX_PIN_TRIES === 0
+    ? PIN_WAITS[Math.min(tries / MAX_PIN_TRIES, PIN_WAITS.length) - 1]
+    : null;
+const triesLeft = (tries: number) => MAX_PIN_TRIES - (tries % MAX_PIN_TRIES);
 
 export async function childLogin(
   db: Db,
@@ -222,14 +304,19 @@ export async function childLogin(
     return { ok: false, reason: "device_busy" };
   }
 
-  const until = new Date(now.getTime() + LOCK_MINUTES * 60_000);
-  const claim = await claimPinTry(db, child.id, now, until);
+  const locked = (until: Date): ChildLoginResult => ({
+    ok: false,
+    reason: "locked",
+    until,
+    minutes: minutesLeft(until, now) ?? 1,
+  });
+  const claim = await claimPinTry(db, child.id, now);
   if (!claim) {
-    const locked = await db.learnerProfile.findUnique({
+    const row = await db.learnerProfile.findUnique({
       where: { id: child.id },
       select: { pinLockedUntil: true },
     });
-    return { ok: false, reason: "locked", until: locked?.pinLockedUntil ?? until };
+    return locked(row?.pinLockedUntil ?? now);
   }
   /** The try was counted when it was claimed; here it is only written down and answered. */
   const wrongPin = async (): Promise<ChildLoginResult> => {
@@ -239,8 +326,8 @@ export async function childLogin(
       targetType: "learner",
       targetId: child.id,
     });
-    if (claim.tries < MAX_PIN_TRIES)
-      return { ok: false, reason: "wrong_pin", triesLeft: MAX_PIN_TRIES - claim.tries };
+    const minutes = waitAfter(claim.tries);
+    if (!minutes) return { ok: false, reason: "wrong_pin", triesLeft: triesLeft(claim.tries) };
     // This try set the lock. A new PIN from the parent, or a right PIN at the same moment, may
     // have taken it off since: then the child is not locked, and no lock is written down.
     const lockNow = await db.learnerProfile.findUnique({
@@ -251,16 +338,16 @@ export async function childLogin(
       return {
         ok: false,
         reason: "wrong_pin",
-        triesLeft: MAX_PIN_TRIES - lockNow.pinFailedAttempts,
+        triesLeft: triesLeft(lockNow.pinFailedAttempts),
       };
     await audit(db, {
       action: "learner.locked",
       actorType: "system",
       targetType: "learner",
       targetId: child.id,
-      metadata: { minutes: LOCK_MINUTES },
+      metadata: { minutes },
     });
-    return { ok: false, reason: "locked", until };
+    return locked(new Date(now.getTime() + minutes * 60_000));
   };
   if (!(await verifyPin(claim.pinHash, pin))) return wrongPin();
 

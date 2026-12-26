@@ -1,0 +1,329 @@
+/**
+ * #127 (FD-0101): the waits after wrong PINs grow, are the same on every device and route, never
+ * last for good, and the child's own parent can always open the profile at once.
+ */
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({ db: undefined as unknown, parentId: "", device: "" }));
+vi.mock("@/db/client", async (original) => ({
+  ...(await original<typeof import("@/db/client")>()),
+  getDb: () => state.db,
+}));
+vi.mock("@/db/learner-db", () => ({ getLearnerDb: () => state.db }));
+vi.mock("@/lib/session", () => ({ requireParent: async () => ({ userId: state.parentId }) }));
+vi.mock("@/lib/child-session", () => ({
+  getDeviceToken: async () => state.device,
+  setChildCookie: vi.fn(),
+}));
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+
+import { openProfileAction, resetPinAction } from "@/app/account/children/actions";
+import { pinLoginAction } from "@/app/kids/actions";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { giveAccountConsent } from "./consent";
+import {
+  childForDevice,
+  childLogin,
+  createFamilyDevice,
+  locksThisWeek,
+  minutesLeft,
+  openProfile,
+  PIN_CALM_HOURS,
+  PIN_WAITS,
+} from "./family-device";
+import { ChildNotFoundError, createChild, resetChildPin } from "./learners";
+import { mobileChildLogin } from "./mobile-device-api";
+
+const db = testDb();
+state.db = db;
+beforeEach(() => resetDb(db));
+afterAll(() => db.$disconnect());
+
+const T0 = new Date("2026-12-03T08:00:00Z");
+const at = (minutes: number) => new Date(T0.getTime() + minutes * 60_000);
+type Result = Awaited<ReturnType<typeof childLogin>>;
+/** "ok", "4 left", "closed 15" or "device_busy". */
+const said = (r: Result) =>
+  r.ok
+    ? "ok"
+    : r.reason === "wrong_pin"
+      ? `${r.triesLeft} left`
+      : r.reason === "locked"
+        ? `closed ${r.minutes}`
+        : r.reason;
+const FIVE = (minutes: number) => ["4 left", "3 left", "2 left", "1 left", `closed ${minutes}`];
+
+/** Two children (PIN 1234 and 5678) and two devices of one parent. */
+async function family(email = "pins@example.com") {
+  const parent = await db.user.create({ data: { email, emailVerified: true } });
+  await giveAccountConsent(db, parent.id);
+  const make = (nickname: string, pin: string) =>
+    createChild(db, parent.id, {
+      nickname,
+      gradeNumber: 2,
+      avatarKey: "lion",
+      language: "en",
+      homeLanguage: "en",
+      artForms: [],
+      pin,
+      consent: true,
+    });
+  const [lindi, neo] = [await make("Lindi", "1234"), await make("Neo", "5678")];
+  const [tablet, phone] = [
+    await createFamilyDevice(db, parent.id),
+    await createFamilyDevice(db, parent.id),
+  ];
+  const wrong = async (minutes: number, token = tablet.token, child = lindi) => {
+    const out: string[] = [];
+    for (let i = 0; i < 5; i++)
+      out.push(said(await childLogin(db, token, child.id, "9999", at(minutes))));
+    return out;
+  };
+  const row = () => db.learnerProfile.findUniqueOrThrow({ where: { id: lindi.id } });
+  const right = async (minutes: number, token = tablet.token) =>
+    said(await childLogin(db, token, lindi.id, "1234", at(minutes)));
+  return { parent, lindi, neo, tablet, phone, wrong, right, row };
+}
+
+describe("the table of tries and waits", () => {
+  it("is 15 minutes, then 1 hour, and 1 hour again: it never closes for good", async () => {
+    expect(PIN_WAITS).toEqual([15, 60]);
+    const f = await family();
+    expect(await f.wrong(0)).toEqual(FIVE(15));
+    expect(await f.right(14)).toBe("closed 1");
+    expect(await f.wrong(16)).toEqual(FIVE(60));
+    expect(await f.right(75)).toBe("closed 1");
+    expect(await f.wrong(77)).toEqual(FIVE(60));
+    expect(await f.wrong(138)).toEqual(FIVE(60));
+    // However often it closed, the right PIN works after at most an hour.
+    expect(await f.right(199)).toBe("ok");
+    expect(await f.row()).toMatchObject({ pinFailedAttempts: 0, pinLockedUntil: null });
+  });
+
+  it("a day of guessing gets far fewer tries than with one fixed wait", async () => {
+    const f = await family();
+    let checked = 0;
+    for (let minute = 0; minute < 24 * 60; minute += 5)
+      for (let i = 0; i < 5; i++) {
+        const r = await childLogin(db, f.tablet.token, f.lindi.id, "9999", at(minute));
+        if (r.ok || r.reason === "device_busy") throw new Error("not expected");
+        const before = checked;
+        checked = await db.auditLog.count({ where: { action: "learner.login_failed" } });
+        if (checked === before) break; // closed: nothing was checked
+      }
+    // 5 at the start, 5 after 15 minutes, then 5 an hour. It was 480.
+    expect(checked).toBeGreaterThanOrEqual(110);
+    expect(checked).toBeLessThanOrEqual(125);
+  }, 120_000);
+});
+
+describe("ordinary mistakes stay small", () => {
+  it("a right PIN starts again from the first wait", async () => {
+    const f = await family();
+    await f.wrong(0);
+    expect(await f.right(16)).toBe("ok");
+    expect(await f.wrong(17)).toEqual(FIVE(15));
+  });
+
+  it("a few mistakes never close it, however often, with the right PIN in between", async () => {
+    const f = await family();
+    for (let day = 0; day < 4; day++) {
+      for (let i = 0; i < 4; i++)
+        await childLogin(db, f.tablet.token, f.lindi.id, "9999", at(day * 1440));
+      expect(await f.right(day * 1440)).toBe("ok");
+    }
+    expect(await locksThisWeek(db, f.parent.id, f.lindi.id)).toBe(0);
+  });
+
+  it("after a quiet night the next mistakes begin with 15 minutes, not before", async () => {
+    const f = await family();
+    await f.wrong(0); // closed until minute 15
+    const quiet = 15 + PIN_CALM_HOURS * 60;
+    expect(await f.wrong(quiet)).toEqual(FIVE(15));
+    // Control: one minute less than the quiet time after the lock still counts on.
+    expect(await f.wrong(quiet + 15 + PIN_CALM_HOURS * 60 - 1)).toEqual(FIVE(60));
+    // Waiting for the quiet time costs a guesser more than the longest wait.
+    expect(PIN_CALM_HOURS * 60).toBeGreaterThan(Math.max(...PIN_WAITS));
+  });
+});
+
+describe("no way around it", () => {
+  it("20 guesses at the same moment: 5 are checked, also for the second wait", async () => {
+    const f = await family();
+    for (const [minute, wait] of [
+      [0, 15],
+      [16, 60],
+    ]) {
+      const before = await db.auditLog.count({ where: { action: "learner.login_failed" } });
+      const all = (
+        await Promise.all(
+          Array.from({ length: 20 }, () =>
+            childLogin(db, f.tablet.token, f.lindi.id, "9999", at(minute)),
+          ),
+        )
+      ).map(said);
+      expect(all.filter((s) => s.endsWith("left"))).toHaveLength(4);
+      expect(all.filter((s) => s === `closed ${wait}`)).toHaveLength(16);
+      expect(await db.auditLog.count({ where: { action: "learner.login_failed" } })).toBe(
+        before + 5,
+      );
+      expect((await f.row()).pinLockedUntil).toEqual(at(minute + wait));
+    }
+  });
+
+  it("several devices share the child's tries and waits", async () => {
+    const f = await family();
+    const tokens = [f.tablet.token, f.phone.token];
+    const out: string[] = [];
+    for (let i = 0; i < 5; i++)
+      out.push(said(await childLogin(db, tokens[i % 2], f.lindi.id, "9999", at(0))));
+    expect(out).toEqual(FIVE(15));
+    expect(await f.right(1, f.phone.token)).toBe("closed 14");
+    // A device linked later starts nothing new either.
+    const late = await createFamilyDevice(db, f.parent.id);
+    expect(await f.right(1, late.token)).toBe("closed 14");
+    expect(await f.wrong(16, late.token)).toEqual(FIVE(60));
+  });
+
+  it("the website and the phone app share them, and the phone's clock is never asked", async () => {
+    const f = await family();
+    state.device = f.tablet.token;
+    const web = (pin: string) => {
+      const form = new FormData();
+      form.set("pin", pin);
+      return pinLoginAction(f.lindi.id, undefined, form);
+    };
+    const phone = async (pin: string, extra: object = {}, headers: object = {}) => {
+      const r = await mobileChildLogin(
+        new Request("https://x.test/api/mobile/v1/session/login", {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${f.phone.token}`,
+            "content-type": "application/json",
+            ...headers,
+          },
+          body: JSON.stringify({ childId: f.lindi.id, pin, ...extra }),
+        }),
+      );
+      return { status: r.status, body: await r.json() };
+    };
+    expect(await web("9999")).toEqual({ message: "pinWrong" });
+    expect((await phone("9999")).body).toEqual({ error: "wrong_pin", triesLeft: 3 });
+    await phone("9999");
+    expect(await web("9999")).toEqual({ message: "lastTry" });
+    const closed = await phone("9999");
+    expect(closed.status).toBe(429);
+    expect(closed.body).toEqual({
+      error: "locked",
+      until: expect.any(String),
+      waitMinutes: 15,
+    });
+    // The right PIN, with a clock set a day ahead: still closed, and no time is taken from a phone.
+    const ahead = new Date(Date.now() + 86_400_000);
+    expect((await phone("1234", {}, { date: ahead.toUTCString() })).body.error).toBe("locked");
+    expect((await phone("1234", { now: ahead.toISOString() })).status).toBe(400);
+    // The website's page itself says for how long.
+    expect(await web("1234")).toEqual({});
+    const page = await childForDevice(db, f.tablet.token, f.lindi.id);
+    expect(minutesLeft(page!.pinLockedUntil)).toBe(15);
+  });
+});
+
+describe("a brother or sister who shuts a child out", () => {
+  it("cannot shut themselves or the others out, and it is over in 15 minutes", async () => {
+    const f = await family();
+    expect(await f.wrong(0)).toEqual(FIVE(15));
+    expect(said(await childLogin(db, f.tablet.token, f.neo.id, "5678", at(0)))).toBe("ok");
+    expect(await f.right(15)).toBe("ok");
+  });
+
+  it("the parent opens it at once with the same PIN, on every device", async () => {
+    const f = await family();
+    await f.wrong(0);
+    await f.wrong(16);
+    expect(await f.right(17)).toBe("closed 59");
+    state.parentId = f.parent.id;
+    expect(await openProfileAction(f.lindi.id)).toEqual({ done: true });
+    expect(await f.right(17)).toBe("ok");
+    expect(await f.right(17, f.phone.token)).toBe("ok");
+    // Written down for the parent's security record: which field, never the PIN.
+    const line = await db.auditLog.findFirstOrThrow({
+      where: { action: "learner.updated", targetId: f.lindi.id },
+    });
+    expect(line).toMatchObject({ actorType: "parent", actorUserId: f.parent.id });
+    expect(line.metadata).toEqual({ fields: ["pinLock"] });
+    // And the next mistakes begin with the first wait.
+    expect(await f.wrong(18)).toEqual(FIVE(15));
+  });
+
+  it("opening it, or a new PIN, also ends the phone's own 'lots of tries'", async () => {
+    for (const how of ["open", "new PIN"]) {
+      await resetDb(db);
+      const f = await family();
+      state.parentId = f.parent.id;
+      await db.rateLimit.create({
+        data: { key: `app:pin:${f.tablet.device.id}`, count: 40, lastRequest: +T0 },
+      });
+      expect(await f.right(1)).toBe("device_busy");
+      if (how === "open") await openProfileAction(f.lindi.id);
+      else {
+        const form = new FormData();
+        form.set("pin", "1234");
+        form.set("pinConfirm", "1234");
+        expect(await resetPinAction(f.lindi.id, undefined, form)).toEqual({ done: true });
+      }
+      expect(await f.right(1), how).toBe("ok");
+    }
+  });
+
+  it("a new PIN opens it from the second wait too, and the old one is over", async () => {
+    const f = await family();
+    await f.wrong(0);
+    await f.wrong(16);
+    await resetChildPin(db, f.parent.id, f.lindi.id, "2468");
+    expect(await f.right(17)).toBe("4 left");
+    expect(said(await childLogin(db, f.tablet.token, f.lindi.id, "2468", at(17)))).toBe("ok");
+  });
+});
+
+describe("one family never touches another", () => {
+  it("another parent cannot open, count or see it, and their devices are left alone", async () => {
+    const f = await family();
+    const other = await family("other@example.com");
+    await f.wrong(0);
+    await expect(openProfile(db, other.parent.id, f.lindi.id)).rejects.toThrow(ChildNotFoundError);
+    await expect(locksThisWeek(db, other.parent.id, f.lindi.id)).rejects.toThrow(
+      ChildNotFoundError,
+    );
+    state.parentId = other.parent.id;
+    await expect(openProfileAction(f.lindi.id)).rejects.toThrow(ChildNotFoundError);
+    expect(await f.right(1)).toBe("closed 14");
+    expect(await childForDevice(db, other.tablet.token, f.lindi.id)).toBeNull();
+    expect(said(await childLogin(db, other.tablet.token, f.lindi.id, "9999", at(20)))).toBe(
+      "not_found",
+    );
+    expect((await f.row()).pinFailedAttempts).toBe(5);
+    // Opening their own child does not give this family's tablet its tries back.
+    const key = `app:pin:${f.tablet.device.id}`;
+    const count = (await db.rateLimit.findUniqueOrThrow({ where: { key } })).count;
+    await openProfile(db, other.parent.id, other.lindi.id);
+    expect((await db.rateLimit.findUniqueOrThrow({ where: { key } })).count).toBe(count);
+  });
+});
+
+it("the security record has the waits and never a PIN; the parent sees how often", async () => {
+  const f = await family();
+  await f.wrong(0);
+  await f.wrong(16);
+  const rows = await db.auditLog.findMany({ where: { targetId: f.lindi.id } });
+  const locks = rows.filter((r) => r.action === "learner.locked").map((r) => r.metadata);
+  expect(locks).toEqual(expect.arrayContaining([{ minutes: 15 }, { minutes: 60 }]));
+  for (const r of rows.filter((r) => r.action === "learner.login_failed"))
+    expect(r.metadata).toBeNull();
+  expect(JSON.stringify(rows.map((r) => r.metadata))).not.toMatch(/9999|1234|"\d{4}"/);
+  expect(await locksThisWeek(db, f.parent.id, f.lindi.id)).toBe(2);
+  expect(await locksThisWeek(db, f.parent.id, f.neo.id)).toBe(0);
+  expect(await locksThisWeek(db, f.parent.id, f.lindi.id, new Date(Date.now() + 8 * 864e5))).toBe(
+    0,
+  );
+});

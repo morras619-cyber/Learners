@@ -3,7 +3,7 @@
 // (LiveLearner.js) runs with made-up replies in the shape of the server's.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { React, loadScreen, render } = require("./fixtures/renderNative.cjs");
+const { React, loadScreen, render, stored } = require("./fixtures/renderNative.cjs");
 const { bigEnough, PINNED } = require("./fixtures/bigEnough.cjs");
 const { centres, studyInCalendar } = require("../model.cjs");
 const { WORDS } = require("../planWords.cjs");
@@ -353,5 +353,44 @@ test("signing in: the server's reply decides which tile the home has, for each c
   await signIn();
   assert.ok(names(app).includes("Study plan"), app.text());
   assert.ok(!names(app).includes("My Calendar"));
+  await app.close();
+});
+
+test("wrong PINs on the phone: calm words, the server's minutes, and the phone's clock plays no part (#127)", async () => {
+  const child = { id: "00000000-0000-4000-8000-000000000001", nickname: "Neo", avatarKey: "lion", language: "en" };
+  stored.clear(); // a phone that was never linked
+  // "until" lies in the past, as on a phone whose clock is a day ahead: only waitMinutes is read.
+  const answers = [
+    { error: "wrong_pin", triesLeft: 2 },
+    { error: "wrong_pin", triesLeft: 1 },
+    { error: "locked", until: "2020-01-01T00:00:00Z", waitMinutes: 60 },
+    { error: "device_busy" },
+  ];
+  const fetcher = async (url) => {
+    const path = new URL(url).pathname.replace("/api/mobile/v1", "");
+    if (path === "/session/login") {
+      const body = answers.shift();
+      return { ok: false, status: 429, url, json: async () => body };
+    }
+    const reply = { "/device/link": { deviceToken: "d".repeat(43) }, "/device/children": { children: [child] } }[path];
+    return { ok: !!reply, status: reply ? 200 : 404, url, json: async () => reply ?? { error: "not_available" } };
+  };
+  const app = await render(h(MobileAccess, { base: "https://test.invalid", fetcher }));
+  await app.type("Linking code", "AAAA-BBBB");
+  await app.tap("Connect");
+  await app.tap("Neo");
+  for (const says of [
+    "Not quite. Try again.",
+    "Not quite. One more try, then a short break.",
+    "Closed for now. Ask a grown-up, or try again in 1 hour.",
+    "Lots of tries on this phone. Please wait 15 minutes, or ask a grown-up.",
+  ]) {
+    await app.type("PIN", "9999");
+    await app.tap("Sign in");
+    assert.ok(app.text().includes(says), app.text());
+  }
+  // The other children are one tap away all the time.
+  await app.tap("Back");
+  await app.tap("Neo");
   await app.close();
 });
