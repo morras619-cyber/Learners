@@ -77,12 +77,16 @@ export async function logInAsDemoAdmin(page: Page) {
 /**
  * Stage 49a: after a wrong answer in practice the child gets help and tries again. Tests that
  * answer at random finish the help the quickest way a child can: "Show me the answer" (English
- * or Afrikaans). Waits until the answer is marked; does nothing after a right answer.
+ * or Afrikaans). Waits until the answer is marked; does nothing after a right answer. The calm
+ * screens explain a second mistake first, and give the new question after a tap.
  */
 export async function finishHelp(page: Page) {
   const result = page.locator("[data-result]").filter({ visible: true });
   const showAnswer = page.getByTestId("show-answer").filter({ visible: true });
-  await expect(result.or(showAnswer).first()).toBeVisible();
+  const tryNew = page.getByTestId("try-new").or(page.getByTestId("next-step-shown"));
+  const ready = tryNew.filter({ visible: true });
+  await expect(result.or(showAnswer).or(ready).first()).toBeVisible();
+  for (let i = 0; i < 8 && (await ready.isVisible()); i++) await ready.click();
   if (await showAnswer.isVisible()) await showAnswer.click();
   await expect(result).toBeVisible();
 }

@@ -34,6 +34,7 @@ import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { anotherChosenTestAction } from "../../exams/actions";
@@ -182,7 +183,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
   const frame = (children: ReactNode) =>
     sketch ? (
-      <SketchPage calm>
+      <SketchPage calm grades={gradeGroup(learner.gradeNumber)}>
         <CalmSketchLook teacher={<Buddy {...buddy} size="xs" />} tone="alone">
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">{children}</div>
         </CalmSketchLook>

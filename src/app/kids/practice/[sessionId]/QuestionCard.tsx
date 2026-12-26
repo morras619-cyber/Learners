@@ -2,16 +2,20 @@
 
 import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { ChoiceText } from "@/components/kids/ChoiceText";
 import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
+import { ExplainFirst } from "@/components/kids/ExplainFirst";
+import { intoView, startHere, useNewQuestion } from "@/components/kids/into-view";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
 import { WordTutor } from "@/components/kids/WordTutor";
+import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
+import { questionCalmFor } from "@/i18n/question-calm";
 import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
 import type { HandsOn } from "@/practice/how-to/act";
 import type { Step } from "@/practice/tutor";
@@ -34,6 +38,7 @@ import {
 import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
 import { dropHintNote, hintOnOpening, keepHintNote, tabStore } from "@/components/kids/hint-note";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
+import { useFirstOfVisit } from "@/components/sketch/Visit";
 
 type Props = {
   sessionId: string;
@@ -125,6 +130,31 @@ export function NumberPad({
   );
 }
 
+function Passage({
+  passage,
+  start,
+}: {
+  passage: NonNullable<TapView["passage"]>;
+  start?: ReturnType<typeof useNewQuestion>;
+}) {
+  return (
+    <article
+      data-testid="passage"
+      aria-labelledby="passage-title"
+      className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+    >
+      <h2 id="passage-title" ref={start} tabIndex={-1} className="mb-2 text-2xl font-extrabold">
+        {passage.title}
+      </h2>
+      {passage.text.split(/\n\s*\n/).map((para, i) => (
+        <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
+          {para}
+        </p>
+      ))}
+    </article>
+  );
+}
+
 export function QuestionCard(props: Props) {
   const { sessionId, index, total, buddy, startWithTutor, justStarted = false } = props;
   const m = messagesFor(props.language);
@@ -140,11 +170,24 @@ export function QuestionCard(props: Props) {
   };
   // Stage 49a: the open help step, the question on screen, and how the help ended.
   const [help, setHelp] = useState<HelpView | null>(props.help ?? null);
-  const [q, setQ] = useState<Shown>(props.help?.step === "twin" ? props.help.twin : own);
+  const [asked, setQ] = useState<Shown>(props.help?.step === "twin" ? props.help.twin : own);
+  // Calm: after a second mistake first only how it works; the new question when the child is ready.
+  const [ready, setReady] = useState(false);
+  const explaining = look && help?.step === "twin" && !ready ? help.first : null;
+  const q = explaining ? own : asked;
   const [done, setDone] = useState<Done | null>(null);
   // A new key starts the answer area afresh for each try.
   const [tryKey, setTryKey] = useState(0);
   const { type, prompt, choices, visual, level } = q;
+  const start = useNewQuestion(
+    tryKey,
+    !!look && !explaining && help?.step !== "again" && (index > 0 || tryKey > 0),
+  );
+  const sameStory =
+    look && help?.step === "twin" && q.tap?.passage?.title === own.tap?.passage?.title;
+  const ids = useId();
+  const firstOfVisit = useFirstOfVisit();
+  const calm = questionCalmFor(props.language);
   const notes = look && calmChoices(choices);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   // How to start, from the lesson the child has just worked through ("Start with the ones.").
@@ -185,14 +228,25 @@ export function QuestionCard(props: Props) {
     shownAt.current = performance.now();
   }, []);
 
+  // The worked example covers the screen; closed, the child is back where it was opened.
+  const openedFrom = useRef<Element | null>(null);
+  function closeLesson() {
+    setLesson(null);
+    setWordLesson(null);
+    const from = openedFrom.current;
+    if (look) (from instanceof HTMLButtonElement ? from : start.current)?.focus();
+  }
+
   /** "Show me how": the tutor works through a similar example (not this question). */
   function showExample() {
+    openedFrom.current = document.activeElement;
     lessonSend.send(async () => {
       const ex = await tutorExampleAction(sessionId);
       if (ex) setLesson({ heading: m.tutorUi.example, ...ex });
     });
   }
   function showWordLesson() {
+    openedFrom.current = document.activeElement;
     lessonSend.send(async () => {
       const found = await wordLessonAction(sessionId);
       if (found) setWordLesson(found);
@@ -213,6 +267,7 @@ export function QuestionCard(props: Props) {
     f: { tutor: Step[] | null; onesHeading?: string; handsOn?: HandsOn },
     forPrompt = prompt,
   ) {
+    openedFrom.current = document.activeElement;
     if (f.tutor)
       setLesson({
         heading: m.tutorUi.yourQuestion,
@@ -302,7 +357,8 @@ export function QuestionCard(props: Props) {
         else if (r.correct) playRight();
         else playTryAgain();
         // After a mistake the teacher shows how to work it out, after a moment to see the answer.
-        if (!r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
+        // Calm: the child opens it, so it never covers the answer (founder's phone).
+        if (!look && !r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
       else {
@@ -325,7 +381,7 @@ export function QuestionCard(props: Props) {
     });
   }
 
-  const answering = !feedback && !done;
+  const answering = !feedback && !done && !explaining;
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
 
@@ -345,6 +401,23 @@ export function QuestionCard(props: Props) {
       <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
     </button>
   );
+
+  /** Why, after the answer. Calm: never the answer twice, and Grades 1-3 only read their praise. */
+  const how = (e: { correctAnswer: string; workedStep: string }, right: boolean) =>
+    !look
+      ? [e.workedStep]
+      : right && look.grades === "young"
+        ? []
+        : workedSteps(e.workedStep, e.correctAnswer);
+
+  /** Calm: the drawn steps of the child's own question, quietly, after Next. */
+  const ownSteps = (e: { tutor: Step[] | null }, right: boolean) =>
+    look &&
+    e.tutor && (
+      <button type="button" onClick={() => showOwn(e)} className={`${look.help} self-center`}>
+        <BulbIcon /> {right ? m.tutorUi.smartWay : calm.showSteps}
+      </button>
+    );
 
   /** The one optional help before answering: a hint, or "Show me how". */
   const optionalHelp = (
@@ -368,7 +441,10 @@ export function QuestionCard(props: Props) {
             <BulbIcon className="h-8 w-8" /> {t.hint}
           </button>
           {hintOpen && (
-            <div className="w-full rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]">
+            <div
+              ref={look ? intoView : undefined}
+              className="w-full scroll-my-4 rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
+            >
               <p data-testid="hint">{q.tap.hint}</p>
               {wordLessonButton}
             </div>
@@ -418,7 +494,7 @@ export function QuestionCard(props: Props) {
       )}
 
       {/* Stage 49a: before a twin, the first question explained. */}
-      {help?.step === "twin" && answering && (
+      {!look && help?.step === "twin" && answering && (
         <div
           data-testid="help-explained"
           className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
@@ -443,31 +519,36 @@ export function QuestionCard(props: Props) {
         </div>
       )}
 
-      {q.tap?.passage && (
-        <article
-          data-testid="passage"
-          aria-labelledby="passage-title"
-          className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
-        >
-          <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
-            {q.tap.passage.title}
-          </h2>
-          {q.tap.passage.text.split(/\n\s*\n/).map((para, i) => (
-            <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
-              {para}
-            </p>
-          ))}
-        </article>
-      )}
+      {/* Calm: a story is read before the question; afterwards the answer comes first. A new
+          question about the same story keeps it folded away, one tap from here. */}
+      {q.tap?.passage &&
+        (!look || answering) &&
+        (sameStory ? (
+          <details className="w-full">
+            <summary className="min-h-12 cursor-pointer py-2 text-lg font-bold text-[#2d2670] underline underline-offset-4">
+              {calm.readAgain}
+            </summary>
+            <Passage passage={q.tap.passage} />
+          </details>
+        ) : (
+          <Passage passage={q.tap.passage} start={start} />
+        ))}
 
       {look ? (
         // Calm Sketchbook: the question on a plain paper note, across the whole width.
         <div className={look.question}>
-          <p className={look.questionText} data-testid="prompt">
+          <p
+            id={`${ids}q`}
+            ref={q.tap?.passage && !sameStory ? undefined : start}
+            tabIndex={-1}
+            className={look.questionText}
+            data-testid="prompt"
+          >
             {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
           </p>
-          {/* The buddy waits until there is an answer: its happy face is the praise. */}
-          {!answering && (
+          {/* The buddy waits until there is an answer: its happy face is the praise. Grade 7
+              gets the answer without it. */}
+          {!answering && look.grades !== "senior" && (
             <div className="shrink-0">
               <Buddy {...buddy} mood={mood} size="sm" />
             </div>
@@ -518,12 +599,27 @@ export function QuestionCard(props: Props) {
 
       {visual && <Visual visual={visual} language={props.language} />}
 
+      {explaining && (
+        <ExplainFirst
+          answer={explaining.correctAnswer}
+          workedStep={explaining.workedStep}
+          language={props.language}
+          onShowSteps={explaining.tutor ? () => showOwn(explaining, props.prompt) : undefined}
+          onReady={() => {
+            setReady(true);
+            setTryKey((k) => k + 1);
+          }}
+        />
+      )}
+
       {/* Stage 49a: not quite. A hint (or "Show me how"), then the same question again. */}
       {help?.step === "again" && answering && (
         <div
           role="status"
           data-testid="help-again"
-          className="w-full rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
+          ref={look ? startHere : undefined}
+          tabIndex={-1}
+          className="w-full scroll-mt-32 rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
         >
           <p className="text-2xl font-extrabold">{h.notQuite}</p>
           {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
@@ -558,8 +654,8 @@ export function QuestionCard(props: Props) {
         </p>
       )}
 
-      {/* Calm: said once, on the first question. */}
-      {answering && !help && props.noHints && (!look || index === 0) && (
+      {/* Calm: said once, on the first question after opening or carrying on. */}
+      {answering && !help && props.noHints && (!look || firstOfVisit) && (
         <p className="text-lg font-semibold text-zinc-600">{m.activity.noHints}</p>
       )}
 
@@ -596,7 +692,8 @@ export function QuestionCard(props: Props) {
             inputMode="none"
             autoComplete="off"
             maxLength={12}
-            autoFocus
+            autoFocus={!look || help?.step !== "again"}
+            aria-describedby={look ? `${ids}q` : undefined}
             placeholder="?"
             className={
               look?.input ??
@@ -626,6 +723,7 @@ export function QuestionCard(props: Props) {
           data-testid="choices"
         >
           {choices?.map((c, i) => {
+            // Calm: only faded. A line through a list of numbers looked like minus signs.
             const tried = ruledOut.includes(String(i));
             return (
               <button
@@ -634,7 +732,7 @@ export function QuestionCard(props: Props) {
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(String(i))}
-                className={`${look?.choice ?? CHOICE} ${notes?.words ?? "text-3xl"} ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look?.choice ?? CHOICE} ${notes?.words ?? "text-3xl"} ${tried ? `opacity-40 ${look ? "" : "line-through"}` : ""}`}
               >
                 <ChoiceText text={c} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -660,7 +758,11 @@ export function QuestionCard(props: Props) {
       )}
 
       {message && (
-        <p role="alert" className="text-xl font-semibold text-red-800">
+        <p
+          role="alert"
+          ref={look ? intoView : undefined}
+          className="scroll-my-4 text-xl font-semibold text-red-800"
+        >
           {message}
         </p>
       )}
@@ -668,6 +770,7 @@ export function QuestionCard(props: Props) {
       {done && (
         <div className="flex w-full flex-col gap-4" role="status">
           <div
+            id={`${ids}r`}
             data-result={doneRight ? "right" : "wrong"}
             data-outcome={done.outcome}
             className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
@@ -698,9 +801,13 @@ export function QuestionCard(props: Props) {
                 {t.rightAnswerWas} <FractionText text={done.explained.correctAnswer} />
               </p>
             )}
-            <p className="mt-2">{done.explained.workedStep}</p>
+            {how(done.explained, doneRight).map((s, i) => (
+              <p key={i} className="mt-2">
+                {s}
+              </p>
+            ))}
           </div>
-          {done.explained.tutor && (
+          {!look && done.explained.tutor && (
             <button
               type="button"
               onClick={() => showOwn(done.explained)}
@@ -713,11 +820,13 @@ export function QuestionCard(props: Props) {
           <button
             type="button"
             autoFocus={!lesson}
+            aria-describedby={look ? `${ids}r` : undefined}
             onClick={refresh}
             className={look?.next ?? BTN_PRIMARY}
           >
             {done.finished ? t.seeResults : t.next}
           </button>
+          {ownSteps(done.explained, doneRight)}
         </div>
       )}
 
@@ -729,6 +838,7 @@ export function QuestionCard(props: Props) {
             </p>
           )}
           <div
+            id={`${ids}r`}
             data-result={feedback.correct ? "right" : "wrong"}
             className={`rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ${SOFT_SHADOW} ${
               feedback.correct ? "ring-green-500" : "ring-brand-coral"
@@ -757,9 +867,13 @@ export function QuestionCard(props: Props) {
                 {t.rightAnswerWas} {feedback.correctAnswer}
               </p>
             )}
-            <p className="mt-2">{feedback.workedStep}</p>
+            {how(feedback, feedback.correct).map((s, i) => (
+              <p key={i} className="mt-2">
+                {s}
+              </p>
+            ))}
           </div>
-          {feedback.tutor && (
+          {!look && feedback.tutor && (
             <button
               type="button"
               onClick={() => showOwn(feedback)}
@@ -772,11 +886,13 @@ export function QuestionCard(props: Props) {
           <button
             type="button"
             autoFocus={!lesson}
+            aria-describedby={look ? `${ids}r` : undefined}
             onClick={refresh}
             className={look?.next ?? BTN_PRIMARY}
           >
             {feedback.finished ? t.seeResults : t.next}
           </button>
+          {ownSteps(feedback, feedback.correct)}
         </div>
       )}
 
@@ -796,17 +912,13 @@ export function QuestionCard(props: Props) {
           buddy={buddy}
           language={props.language}
           onClose={(last) => {
-            setLesson(null);
+            closeLesson();
             if (last) setFirstMove(last);
           }}
         />
       )}
       {wordLesson && (
-        <WordTutor
-          lesson={wordLesson}
-          language={props.language}
-          onClose={() => setWordLesson(null)}
-        />
+        <WordTutor lesson={wordLesson} language={props.language} onClose={closeLesson} />
       )}
       {lesson && !lesson.handsOn && (
         <Tutor
@@ -817,7 +929,7 @@ export function QuestionCard(props: Props) {
           onesHeading={lesson.onesHeading}
           buddy={buddy}
           language={props.language}
-          onClose={() => setLesson(null)}
+          onClose={closeLesson}
         />
       )}
     </div>

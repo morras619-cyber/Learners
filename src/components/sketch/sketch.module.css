@@ -633,6 +633,29 @@
   opacity: 0.6;
 }
 
+/* Under the one main action at the end of a round: words to tap, not more buttons. */
+.quietLinks {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+}
+
+.quietLinks a,
+.quietLinks button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
 /* The number keys and the typed answer: plain paper with an ink edge. */
 .key {
   display: flex;
@@ -1153,6 +1176,45 @@
 
 .paper[data-grades="senior"] .grid > li .note::before {
   display: none;
+}
+
+/* The question screens for the three groups. Grades 1 to 3: bigger places to tap and bigger words. */
+.paper[data-grades="young"] .questionText {
+  font-size: clamp(25px, 6.6vw, 32px);
+}
+
+.paper[data-grades="young"] .answer {
+  min-height: 76px;
+}
+
+.paper[data-grades="young"] .key {
+  min-height: 64px;
+  font-size: 34px;
+}
+
+.paper[data-grades="young"] .help {
+  min-height: 56px;
+  font-size: 20px;
+}
+
+/* Grade 7: plain paper cards with an ink edge, no tape and no sticky-note yellow. */
+.paper[data-grades="senior"] .question {
+  margin-top: 0;
+  border-left: 5px solid var(--ink);
+  padding-top: 16px;
+  box-shadow: none;
+}
+
+.paper[data-grades="senior"] .question::before {
+  display: none;
+}
+
+.paper[data-grades="senior"] .answer {
+  border: 2px solid rgba(16, 91, 86, 0.35);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 @media (min-width: 960px) {
