@@ -8,11 +8,13 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "../numbers";
 import { createSession, questionsForTopics } from "../session";
+import { askedQuestions } from "../words/bank";
 import { openWordLesson, wordLessonOffered } from "../words/open";
 import { ATTACHED } from "./attached";
-import { MAPS } from "./index";
+import { MAPS, subjectLessons } from "./index";
 import type { SubjectKind } from "./types";
 
+const asked = askedQuestions(process.cwd());
 const db = testDb();
 beforeAll(async () => {
   await resetDb(db);
@@ -74,6 +76,31 @@ it("every question on the list opens its own drawn lesson, and that is help", as
     }
     expect(seen.sort()).toEqual(Object.keys(ATTACHED).sort());
   }
+}, 240_000);
+
+it("a round that helps in another way opens every drawn lesson on its second way", async () => {
+  const oneWay: string[] = [];
+  for (const language of ["en", "af"] as const)
+    for (const grade of [4, 5, 6, 7]) {
+      const { child, out } = await rounds(grade, language);
+      for (const { key, id } of out) {
+        await db.$executeRaw`UPDATE app.practice_sessions
+          SET plan = plan || '{"lessonFirst": true, "secondWay": true}' WHERE id = ${id}::uuid`;
+        const { subject } = (await openWordLesson(db, child.id, id, {
+          drafts: true,
+          pictures: true,
+          rng: seededRng(3),
+        }))!;
+        const q = asked.find((x) => x.id === key && x.language === language)!;
+        const ways = subjectLessons(q).filter((l) => l.kind === subject!.kind);
+        const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+        const it = ways.find((l) => same(l.another, subject!.steps));
+        if (it) expect(same(it.steps, subject!.another), key).toBe(true);
+        else oneWay.push(key);
+      }
+    }
+  // Two map questions have one way only (open question 493); the planner never offers those a second.
+  expect([...new Set(oneWay)].sort()).toEqual(["SSG-G4-T2-01-04-Q4", "SSG-G4-T2-01-05-Q5"]);
 }, 240_000);
 
 it("without pictures: never a map lesson; with drafts off: nothing", async () => {

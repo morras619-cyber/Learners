@@ -125,20 +125,23 @@ async function current(db: Db, learnerId: string, sessionId: string) {
 const drawnFor = (q: Ask, opts: { pictures?: boolean }): SubjectLesson[] =>
   subjectLessons(q).filter((l) => opts.pictures || !MAPS.includes(l.kind));
 
-/** Is there a lesson for this question, before it is in a round? */
-export function hasWordLesson(
-  item: Pick<Item, "tap" | "mark">,
-  subject: string,
-  grade: number,
-): boolean {
+/** A question before it is in a round. A drawn lesson belongs to its `authoredKey`. */
+type Unasked = Pick<Item, "tap" | "mark"> & { authoredKey: string | null };
+const askUnasked = ({ authoredKey, ...item }: Unasked, subject: string, grade: number) => {
   const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return ask && authoredKey ? { ...ask, id: authoredKey } : ask;
+};
+
+/** Is there a lesson for this question, before it is in a round? */
+export function hasWordLesson(item: Unasked, subject: string, grade: number): boolean {
+  const ask = askUnasked(item, subject, grade);
   return !!ask && (drawnFor(ask, {}).length > 0 || lessonsFor(ask).length > 0);
 }
 
 /** The real lessons (never a clue made from the question itself) for a question not asked yet: the drawn
  * ones where there are any, as `openWordLesson` does (no maps: the phone cannot draw those). */
-export function wordLessonsFor(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
-  const ask = askOf({ questionId: "", ...item }, subject, grade);
+export function wordLessonsFor(item: Unasked, subject: string, grade: number) {
+  const ask = askUnasked(item, subject, grade);
   if (!ask) return [];
   const drawn = drawnFor(ask, {});
   return drawn.length > 0 ? drawn : lessonsFor(ask).filter((l) => l.kind !== "clue");

@@ -37,7 +37,7 @@ type Opts = {
 function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rng) {
   if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey);
   const { tap, mark } = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), rng);
-  return hasWordLesson({ tap, mark }, subject, learner.gradeNumber);
+  return hasWordLesson({ authoredKey: q.authoredKey, tap, mark }, subject, learner.gradeNumber);
 }
 
 /** The questions a round may ask today, and the first of them (in this order) with a lesson. */

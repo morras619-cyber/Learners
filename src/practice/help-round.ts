@@ -49,8 +49,9 @@ function waysToTeach(q: PracticeQuestion, subject: string, learner: Learner, dra
   // A maths lesson always comes with its second way (how-to/kit.ts); a kind without a written
   // lesson has an example with its steps ("Show me how"), and no honest second way.
   if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey) ? 2 : 1;
-  const shown = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
-  const lessons = wordLessonsFor(shown, subject, learner.gradeNumber);
+  const { authoredKey } = q;
+  const shown = tapVariant(authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
+  const lessons = wordLessonsFor({ authoredKey, ...shown }, subject, learner.gradeNumber);
   return lessons.length === 0 ? 0 : lessons.some((l) => l.another?.length) ? 2 : 1;
 }
 
