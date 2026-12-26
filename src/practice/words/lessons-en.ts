@@ -279,13 +279,15 @@ const when: WordLesson[] = [
 const addsEs = (q: Ask) =>
   q.right[0]?.toLowerCase() ===
   `${/^one (\S+),/i.exec(q.prompt)?.[1].toLowerCase() ?? /of ['"]?(\p{L}+)/iu.exec(q.prompt)?.[1].toLowerCase()}es`;
+/** "Mangoes": -es without the extra beat that the lesson about es listens for. */
+const endsInO = (q: Ask) => /oe?s$/i.test(q.right[0] ?? "");
 const many: WordLesson[] = [
   {
     kind: "gap-many",
     band: "1-3",
     prompt: "One drum, three ___.",
     about: "drum",
-    when: (q) => !addsEs(q),
+    when: (q) => !addsEs(q) && !endsInO(q),
     steps: [
       { ...tell("Three is more than one. The word must change at the end."), emoji: "🥁🥁🥁" },
       tryOut(
@@ -305,7 +307,7 @@ const many: WordLesson[] = [
     band: "1-3",
     prompt: "One lunch, two ___.",
     about: "lunch",
-    when: addsEs,
+    when: (q) => addsEs(q) && !endsInO(q),
     steps: [
       tell("Two is more than one. The word must change at the end.", "one lunch", "two [?]"),
       tryOut(
@@ -1648,13 +1650,13 @@ const job = (e: {
 const wordClass: WordLesson[] = [
   job({
     what: "noun",
-    ask: "A noun names a person, place, thing or idea. Ask: can I put 'the' or 'a' before it?",
-    board: "the [ ... ]",
+    ask: "A noun names a person, place, thing or idea. Ask: does this word name something?",
+    board: "Does it [name] something?",
     tries: [
       card("old", false, "'Old' tells what kind of bus. It does not name the thing."),
       card("bus", true, "The bus. It names the thing we talk about. Noun."),
       card("stops", false, "'Stops' tells what the bus does here. That is another job."),
-      card("slowly", false, "'Slowly' tells how it stops. You cannot say 'the slowly'."),
+      card("slowly", false, "'Slowly' tells how it stops. It names nothing."),
     ],
     swap: "Another way: swap it. Which word can take the place of 'bus'?",
     frame: "The old ___ stops slowly.",
@@ -1720,7 +1722,7 @@ const wordClass: WordLesson[] = [
       card("happy", false, "The old bus stops happy? 'Happy' tells about a noun."),
       card("today", true, "It fits. 'Today' tells when it stops."),
     ],
-    yours: "Now you. Find the verb. Which word tells how, when or where?",
+    yours: "Now you. Does your question want how, when or where? Ask the verb only that.",
   }),
 ];
 
@@ -1731,11 +1733,7 @@ const tense: WordLesson[] = [
     prompt: "Kabo plays chess. Which sentence is in the past tense?",
     when: (q) => askedTense(q.prompt) === "past",
     steps: [
-      tell(
-        "Past tense: it is over. The verb itself must change.",
-        "play → play[ed]",
-        "go → [went]",
-      ),
+      tell("Past tense: it is over. Most verbs change.", "play → play[ed]", "go → [went]"),
       tryOut("Look at the verb in each one. Is it over?", [
         card("Kabo will play chess.", false, "'Will' shows that it must still come."),
         card(
@@ -1826,7 +1824,8 @@ const speech: WordLesson[] = [
       tell(
         "Check three things: who, the verb, and the marks.",
         "I → [he]",
-        "am → [was]",
+        "am → [was],  like → [liked]",
+        "will → [would]",
         '" "  →  [that]',
       ),
       tell(

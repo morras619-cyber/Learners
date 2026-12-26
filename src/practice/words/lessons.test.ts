@@ -222,6 +222,27 @@ describe("next to every question in the question files", () => {
       expect(ids).not.toContain(id);
   });
 
+  it("the second teaching review: these tasks get no lesson their rule does not fit", () => {
+    for (const q of bank) {
+      const kinds = lessonsFor(q).map((l) => l.kind);
+      if (/konkrete|concrete/i.test(q.prompt)) expect(kinds, q.prompt).not.toContain("word-class");
+      // The job of a word is only there in a sentence.
+      if (kinds.includes("word-class"))
+        for (const o of q.right) expect(q.prompt.toLowerCase()).toContain(o.toLowerCase());
+      // Hand and tent end with the same sound in Afrikaans; "shy" does not end with a y sound.
+      if (/eindig met (die )?-?(nd|nt|rd|d)\?/i.test(q.prompt) || /ends? with y\?/i.test(q.prompt))
+        expect(kinds, q.prompt).not.toContain("sound-last");
+      if (q.language === "en" && /\bwill\b/i.test(q.prompt))
+        expect(kinds, q.prompt).not.toContain("gap-when");
+      if (kinds.includes("true-parts"))
+        expect(["LS-G4-T4-01-06-Q3 af", "CADRAMA-G7-T1-01-05-Q8 af"]).not.toContain(
+          `${q.id} ${q.language}`,
+        );
+      if (kinds.includes("gap-many")) expect(q.right[0]).not.toMatch(/oe?s$/);
+      if (kinds.includes("true-all")) expect(q.prompt).not.toMatch(/\b(never|nooit)\b/);
+    }
+  });
+
   it("no screen of a lesson holds only a sentence, and the last one has the child's question", () => {
     for (const q of bank)
       for (const l of lessonsFor(q))

@@ -1538,8 +1538,8 @@ const wordClass: WordLesson[] = [
     what: "noun",
     name: "selfstandige naamwoord",
     names: "selfstandige naamwoorde",
-    ask: "Dit noem 'n mens, plek, ding of idee. Toets: kan 'die' daarvoor staan?",
-    board: "die [ ... ]",
+    ask: "Dit noem 'n mens, plek, ding of idee. Vra: noem hierdie woord iets?",
+    board: "[Noem] dit iets?",
     tries: [
       card("ou", false, "'Ou' sê watter soort bus dit is. Dit noem nie die ding nie."),
       card("bus", true, "Die bus. Dit noem die ding waaroor ons praat."),
@@ -1620,7 +1620,7 @@ const wordClass: WordLesson[] = [
       card("tafel", false, "Die ou bus stop tafel? Dit noem 'n ding. Dit pas nie."),
       card("vandag", true, "Dit pas. 'Vandag' sê wanneer dit stop."),
     ],
-    yours: "Nou jy. Soek die werkwoord. Watter woord sê hoe, wanneer of waar?",
+    yours: "Nou jy. Vra jou vraag hoe, wanneer of waar? Vra net dít vir die werkwoord.",
   }),
 ];
 
@@ -1769,7 +1769,9 @@ const pluralAf: WordLesson[] = [
         card("pote", false, "Klap: po-te. Nou is die klank lank. 'n Hond het pote!"),
         card("potte", true, "Klap: pot-te. Twee t's hou die klank kort."),
       ]),
-      tell("Nou jy. Klap jou woord. Lank: een letter. Kort: twee dieselfde letters."),
+      tell(
+        "Nou jy. Klap jou woord. Lank: dikwels een klinker. Kort: dikwels twee dieselfde medeklinkers.",
+      ),
     ],
   },
 ];

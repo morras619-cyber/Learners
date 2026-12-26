@@ -117,6 +117,7 @@ function gap(q: Ask): WordKind | null {
     // "Gister het Pa die koerant ___": the helper word is there, the verb needs ge-. "Is" or "are",
     // "was" or "were": also one or many. Neither is what the lesson about "when" explains.
     if (q.language === "af" && /\b(het|sal|gaan)\b/i.test(q.prompt)) return null;
+    if (q.language === "en" && /\bwill\b/i.test(q.prompt)) return null;
     if (["is are", "was were", "am is"].some((p) => p.split(" ").every((w) => has(words, w))))
       return null;
     if (family || words.filter((w) => has(times, w)).length >= 2) return "gap-when";
@@ -229,7 +230,7 @@ const A_STORY =
 const CLASS =
   /\b(?:which (?:word|words|one)|what word|choose all the|watter (?:woord|woorde)|kies al die)\b[^?.]*?\b(noun|verb|adjective|adverb|selfstandige naamwoord|werkwoord|byvoeglike naamwoord|bywoord)(?:s|e)?\b/i;
 const NARROWER =
-  /\b(abstract|proper|common|collective|countable|uncountable|compound|finite|infinitive|helping|auxiliary|linking|modal|irregular|regular|comparative|superlative|phrase|clause|abstrakte|eie|soort|versamel\w*|telbare|samegestelde|hulp\w*|koppel\w*|deeltjie\w*|infinitief|hoof\w*|trap\w*|attributiewe|predikatiewe|main|samestelling|quantity|quantitative|degree|graad|number|hoeveel\w*|attributive|predicative|kind of|type of|describe[sd]?|beskryf|not|nie|same|opposite)\b/i;
+  /\b(concrete|konkrete|abstract|proper|common|collective|countable|uncountable|compound|finite|infinitive|helping|auxiliary|linking|modal|irregular|regular|comparative|superlative|phrase|clause|abstrakte|eie|soort|versamel\w*|telbare|samegestelde|hulp\w*|koppel\w*|deeltjie\w*|infinitief|hoof\w*|trap\w*|attributiewe|predikatiewe|main|samestelling|quantity|quantitative|degree|graad|number|hoeveel\w*|attributive|predicative|kind of|type of|describe[sd]?|beskryf|not|nie|same|opposite)\b/i;
 /** The class a question asks for, or null. */
 export function askedClass(prompt: string): "noun" | "verb" | "adjective" | "adverb" | null {
   if (NARROWER.test(prompt.replace(/['"‘“][^'"’”]*[.!?]['"’”]/g, ""))) return null;
@@ -259,7 +260,10 @@ function grammar(q: Ask): WordKind | null {
   if (askedClass(p) && (q.format === "choose_one" || q.format === "choose_all")) {
     // "Die Johannesburg"? The lesson's test does not work for a name.
     const name = askedClass(p) === "noun" && q.right.some((o) => /^\p{Lu}/u.test(o));
-    return words && !name ? "word-class" : null;
+    // The test asks for a word's job: without a sentence there is none.
+    const p1 = p.toLocaleLowerCase("en");
+    const inSentence = q.right.every((o) => p1.includes(o.toLocaleLowerCase("en")));
+    return words && !name && inSentence ? "word-class" : null;
   }
   if (q.format !== "choose_one") return null;
   const sentences = q.options.every((o) => o.trim().split(/\s+/).length >= 3);
@@ -298,13 +302,13 @@ const RHYME_ALL = /^(which words rhyme with \S+\?|watter woorde rym met \S+\?)$/
 const OLD_NEW = /\b(oldest|newest|earliest|oudste|nuutste|vroegste)\b/i;
 const YEAR = /\b1\d{3}\b|\b20\d{2}\b/;
 /** "All birds can fly": one example that does not fit is enough. */
-const ALL_NEVER = /^(all|every|alle|elke)\b|\b(never|always|nooit|altyd)\b/i;
+const ALL_NEVER = /^(all|every|alle|elke)\b|\b(always|altyd)\b/i;
 /**
  * Not what that lesson explains: "only" turns the test round (look for one of the OTHERS that also
  * can), "for ever" is a length of time, and in "even if" and "because" the word is not the claim.
  */
 const NOT_ALL_NEVER =
-  /\b(only|slegs|net|vir altyd)\b|\b(even if|selfs|because|omdat)\b.*\b(never|always|nooit|altyd)\b/i;
+  /\b(only|slegs|net|vir altyd)\b|\b(even if|selfs|because|omdat)\b.*\b(always|altyd)\b/i;
 /** Two facts in one sentence. */
 const TWO_PARTS =
   /,? (and|but) (it|they|he|she|we|you|is|are|can|has|have)\b|,? (en|maar) (dit|hulle|hy|sy|ons|jy|is|kan|het)\b/i;
@@ -360,14 +364,26 @@ export function wordKind(q: Ask): WordKind | null {
     if (RHYME.test(p)) return "rhyme";
     if (OPPOSITE.test(p)) return "opposite";
     if (START.test(p)) return "sound-first";
-    if (END.test(p)) return "sound-last";
+    if (END.test(p)) {
+      const end = /-?(\p{L}{1,2})\?$/u.exec(p)?.[1].toLowerCase() ?? "";
+      // Hand, tent: a last d sounds like t. "Shy": no sound of y. The ear cannot tell these.
+      const heard =
+        q.language === "af"
+          ? !/^(nd|nt|rd|d)$/.test(end) &&
+            !(end === "t" && q.options.some((o) => /d$/i.test(o.trim())))
+          : end !== "y";
+      return heard ? "sound-last" : null;
+    }
     if (q.language === "af" && IN_AF.test(p)) return "sound-in";
     return CLAPS.test(p) && q.options.every((o) => /^\d$/.test(o)) ? "syllables" : null;
   }
   if (q.format === "true_false") {
     if (ALL_NEVER.test(p) && !NOT_ALL_NEVER.test(p)) return "true-all";
     // "Buying goods and selling them is called trading": one fact, however long.
-    return TWO_PARTS.test(p) && !/^(om|wanneer|as|when|if)\b/i.test(p) ? "true-parts" : "clue";
+    return TWO_PARTS.test(p) &&
+      !/^(om|wanneer|as|when|if)\b|\b(beteken|means|wat 'n toneel)\b/i.test(p)
+      ? "true-parts"
+      : "clue";
   }
   if (q.format === "best_explanation" || q.format === "choose_one") {
     const why =

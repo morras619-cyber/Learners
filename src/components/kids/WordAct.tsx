@@ -58,7 +58,7 @@ export function WordAct({
   const columns =
     longest > 14
       ? "grid-cols-1"
-      : act.cards.length === 3 && longest <= 6
+      : act.cards.length === 3 && longest <= 5
         ? "grid-cols-3"
         : "grid-cols-2";
   return (
@@ -188,16 +188,34 @@ export function JudgeAct({
   const [at, setAt] = useState(0);
   const [kept, setKept] = useState<number[]>([]);
   const [mine, setMine] = useState<number | null>(null);
-  const [partner, setPartner] = useState<number | null>(null);
+  const [pairs, setPairs] = useState<[number, number][]>([]);
   const box = useRef<HTMLDivElement>(null);
   const item = act.items[at];
   const wide =
     "min-h-12 rounded-[16px] bg-white px-3 py-1.5 text-lg leading-snug font-bold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-2 ring-[#d9d4ec]";
   useEffect(() => {
-    if (mine !== null) box.current?.querySelector("button")?.focus();
-  }, [mine]);
+    // The list has changed under the finger: the first of the new one gets the focus.
+    if (mine !== null || pairs.length > 0) box.current?.querySelector("button")?.focus();
+  }, [mine, pairs.length]);
 
-  if (act.partners)
+  if (act.partners) {
+    // Fewer partners after each pair, as with real cards. Nothing says whether a pair is right.
+    const partners = act.partners;
+    const choose = (i: number) => {
+      if (mine === null) {
+        setMine(i);
+        return onTap(act.start!, pairs.length > 0);
+      }
+      const next: [number, number][] = [...pairs, [mine, i]];
+      setPairs(next);
+      setMine(null);
+      const over = next.length === Math.min(act.items.length, partners.length);
+      onTap(over ? act.end!.many! : act.end!.one, true);
+    };
+    const left = (mine === null ? act.items.map((x) => x.text) : partners)
+      .map((text, i) => ({ text, i }))
+      .filter(({ i }) => !pairs.some((p) => p[mine === null ? 0 : 1] === i));
+    const over = pairs.length === Math.min(act.items.length, partners.length);
     return (
       <div className="flex flex-col gap-2" data-testid="word-act" ref={box}>
         <Clue text={act.clue} />
@@ -206,39 +224,42 @@ export function JudgeAct({
             {act.items[mine].text}
           </p>
         )}
-        {(mine === null ? act.items.map((i) => i.text) : act.partners).map((text, i) => {
-          // Once chosen, only the pair stays; tap the partner again to choose another.
-          if (mine !== null && partner !== null && partner !== i) return null;
-          return (
+        {over ? (
+          <div
+            data-testid="judge-kept"
+            className="rounded-[20px] bg-white px-3 py-2 text-lg leading-snug font-bold text-[#1b2540] ring-1 ring-black/5"
+          >
+            <p>{act.kept}</p>
+            <ul className="flex flex-col gap-1">
+              {pairs.map(([a, b]) => (
+                <li key={a}>
+                  {act.items[a].text} – {partners[b]}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          left.map(({ text, i }) => (
             <button
               key={`${mine === null}-${i}`}
               type="button"
-              aria-pressed={mine === null ? undefined : partner === i}
-              onClick={() => {
-                if (mine === null) {
-                  setMine(i);
-                  onTap(act.start!, false);
-                } else {
-                  setPartner(partner === i ? null : i);
-                  onTap(partner === i ? act.start! : act.end!.one, true);
-                }
-              }}
+              onClick={() => choose(i)}
               className={wide}
             >
               {text}
             </button>
-          );
-        })}
+          ))
+        )}
       </div>
     );
+  }
 
   const decide = (b: Judge["buttons"][number]) => {
     const now = b.keep ? [...kept, at] : kept;
     const over = at + 1 === act.items.length;
     setKept(now);
-    if (!act.end) return onTap(b.reply, true); // one sentence: the child may change their mind
     setAt(at + 1);
-    const { none, one, many } = act.end;
+    const { none, one, many } = act.end!;
     onTap(
       over ? ((now.length === 0 ? none : now.length === 1 ? one : many) ?? one) : b.reply,
       over,
@@ -246,12 +267,12 @@ export function JudgeAct({
   };
   return (
     <div className="flex flex-col gap-2" data-testid="word-act">
-      {act.about && (
+      {act.about && (item || kept.length < 2) && (
         <p className="px-1 text-center text-lg leading-snug font-bold text-[#1b2540]">
           <Gap text={act.about} />
         </p>
       )}
-      {item && <Clue text={act.clue} />}
+      <Clue text={act.clue} />
       <div aria-live="polite" aria-atomic>
         {item ? (
           <p
@@ -290,9 +311,7 @@ export function JudgeAct({
         )}
       </div>
       {item && (
-        <div
-          className={act.buttons.length > 2 ? "grid grid-cols-3 gap-2" : "grid grid-cols-2 gap-2"}
-        >
+        <div className="grid grid-cols-3 gap-2">
           {act.buttons.map((b) => (
             <button key={b.text} type="button" onClick={() => decide(b)} className={wide}>
               {b.text}

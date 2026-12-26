@@ -38,7 +38,7 @@ test("a child opens the hint, then a lesson with something to try, and goes back
   const round = (activity: string) => {
     const out = execFileSync(
       "npx",
-      ["tsx", "e2e/seed-question-rounds.ts", id, activity, "choose_one"],
+      ["tsx", "e2e/seed-question-rounds.ts", id, activity, "choose_all"],
       {
         encoding: "utf8",
       },

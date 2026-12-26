@@ -187,7 +187,8 @@ export function WordTutor({
             </div>
           )}
 
-          <div className="mt-auto flex flex-col gap-1">
+          {/* One screen only: nothing to count. */}
+          <div className={steps.length > 1 ? "mt-auto flex flex-col gap-1" : "hidden"}>
             <p className="text-right text-base font-extrabold" data-testid="tutor-step">
               {ui.stepOf(i + 1, steps.length)}
             </p>
@@ -208,22 +209,29 @@ export function WordTutor({
                 setSecond((x) => !x);
                 go(0);
               }}
-              className={BTN_QUIET}
+              className={`${BTN_QUIET} ${steps.length > 1 ? "" : "mt-auto"}`}
             >
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
-          <div className="grid grid-cols-2 gap-3">
+          <div
+            className={`grid grid-cols-2 gap-3 ${steps.length > 1 || (ready && lesson.another) ? "" : "mt-auto"}`}
+          >
             <button
               type="button"
               onClick={() => go(last ? 0 : i - 1)}
-              disabled={i === 0}
+              disabled={i === 0 && !(last && found)}
               className={BTN_QUIET}
             >
               {last ? ui.again : ui.back}
             </button>
             {last ? (
-              <button ref={nextRef} type="button" onClick={onClose} className={BTN_DONE}>
+              <button
+                ref={nextRef}
+                type="button"
+                onClick={onClose}
+                className={ready ? BTN_DONE : BTN_QUIET}
+              >
                 {ui.done}
               </button>
             ) : (
