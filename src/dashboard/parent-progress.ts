@@ -641,7 +641,11 @@ export async function parentProgress(
         }
       : null;
   const before: Before | undefined =
-    notNext && notNext.title !== "" && (planned.kind === "offer" || planned.kind === "none")
+    notNext &&
+    notNext.title !== "" &&
+    // Said already, with what does help now ("tried", in youCan).
+    !tried.has(notNext.topicId) &&
+    (planned.kind === "offer" || planned.kind === "none")
       ? {
           title: notNext.title,
           why: notNext.why,

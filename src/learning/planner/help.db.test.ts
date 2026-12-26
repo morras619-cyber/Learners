@@ -302,8 +302,10 @@ describe("when the ways run out", () => {
     expect(p.primary?.topicId).not.toBe(topic.id);
     // The parent's page names the topic, so a grown-up knows; no other family can read it.
     const page = { language: "af" as const, ...at, teachingEngine: true };
-    const { youCan } = await parentProgress(db, f.parentId, f.child.id, page);
+    const { youCan, next } = await parentProgress(db, f.parentId, f.child.id, page);
     expect(youCan).toMatchObject({ kind: "try_together", tried: true });
+    // Not told a second time as "not planned yet".
+    expect(next).not.toHaveProperty("before");
     const other = await family();
     await expect(parentProgress(db, other.parentId, f.child.id, page)).rejects.toThrow();
     // The free choice stays: an ordinary round on the topic starts as always.
