@@ -37,6 +37,7 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
+import { opensWithLesson } from "@/practice/lesson-first";
 import { mendRound } from "@/practice/mend-round";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { childTopicName } from "@/lib/topic-name";
@@ -88,6 +89,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     view.startWithTutor &&
     (!getConfig().intelligentHome ||
       (await hasDraftLesson(getDb(), learner.id, sessionId, lessons)));
+  // "Show me first" on the topic's page: the child asked for the lesson.
+  const lessonFirst = await opensWithLesson(getDb(), learner.id, sessionId);
   const wordLesson =
     !!view.current &&
     (await wordLessonOffered(getDb(), learner.id, sessionId, {
@@ -268,7 +271,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       level={view.current.level}
       buddy={buddy}
       language={learner.language}
-      startWithTutor={startWithTutor}
+      startWithTutor={startWithTutor || lessonFirst}
       firstMove={firstMove}
       noHints={view.noHints}
       grade={learner.gradeNumber}

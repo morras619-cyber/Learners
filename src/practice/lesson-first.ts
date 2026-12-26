@@ -1,0 +1,129 @@
+/**
+ * "Show me first": an ordinary practice round whose first question opens its lesson by itself. The
+ * child chooses it, or the planner offers it; it is never forced, and the lesson can be closed at
+ * once. Opening the lesson counts as help with that question exactly as "Show me how" always does
+ * (session.ts, words/open.ts), so its answer is never the child's own evidence.
+ */
+import type { Prisma } from "@/generated/prisma/client";
+import type { Db } from "@/db/client";
+import type { Learner } from "@/diagnosis/checkup";
+import { toLanguage } from "@/i18n/languages";
+import { HOW_TO_KINDS } from "./how-to";
+import { shuffle, type Rng } from "./numbers";
+import {
+  createSession,
+  isPuzzle,
+  questionsForTopics,
+  SESSION_LENGTH,
+  tapVariant,
+  type PracticeQuestion,
+  type RoundSize,
+} from "./session";
+import { hasWordLesson } from "./words/open";
+
+type Opts = { allowDraftContent: boolean; heldObjectives?: ReadonlySet<string>; rng?: Rng };
+
+/** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
+function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rng) {
+  if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey);
+  const { tap, mark } = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), rng);
+  return hasWordLesson({ tap, mark }, subject, learner.gradeNumber);
+}
+
+/** The questions a round may ask today, and the first of them (in this order) with a lesson. */
+async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts: Opts) {
+  const rng = opts.rng ?? Math.random;
+  if (!opts.allowDraftContent) return null;
+  const topic = await db.topic.findUnique({
+    where: { id: topicId },
+    select: { subject: { select: { code: true } } },
+  });
+  if (!topic) return null;
+  const [found, weak] = await Promise.all([
+    questionsForTopics(db, learner, [topicId], opts.allowDraftContent),
+    db.mastery.findMany({
+      where: { learnerProfileId: learner.id, needsPractice: true, objective: { topicId } },
+      select: { objectiveId: true },
+    }),
+  ]);
+  const questions = shuffle(
+    rng,
+    found.filter((q) => !isPuzzle(q) && !opts.heldObjectives?.has(q.objectiveId)),
+  );
+  // What this child still needs practice with comes first: that is where a lesson may help.
+  const needs = new Set(weak.map((w) => w.objectiveId));
+  const inTurn = [
+    ...questions.filter((q) => needs.has(q.objectiveId)),
+    ...questions.filter((q) => !needs.has(q.objectiveId)),
+  ];
+  const first = inTurn.find((q) => teaches(q, topic.subject.code, learner, rng));
+  return first ? { questions, first } : null;
+}
+
+const isId = (id: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+
+/**
+ * Can this topic start with a lesson, and does what is on record already say one may help? That is
+ * so when an objective of the topic needs practice, or when the child has not practised it yet.
+ */
+export async function lessonFirstOffer(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  opts: Opts,
+): Promise<{ advised: boolean } | null> {
+  if (!isId(topicId) || !(await questionsAndFirst(db, learner, topicId, opts))) return null;
+  const known = await db.mastery.findMany({
+    where: { learnerProfileId: learner.id, objective: { topicId } },
+    select: { needsPractice: true },
+  });
+  return { advised: known.length === 0 || known.some((k) => k.needsPractice) };
+}
+
+/**
+ * Starts a round on this topic with the lesson of its first question open. Null when there is
+ * nothing to practise or no lesson (then start an ordinary round). The page and the phone open the
+ * lesson when they see `lessonFirst`. Give a learner that belongs to the signed-in session.
+ */
+export async function startWithLesson(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  opts: Opts & { size?: RoundSize; now?: Date },
+): Promise<string | null> {
+  const found = isId(topicId) ? await questionsAndFirst(db, learner, topicId, opts) : null;
+  if (!found) return null;
+  const { questions, first } = found;
+  const id = await createSession(
+    db,
+    learner,
+    topicId,
+    [first, ...questions.filter((q) => q !== first)],
+    { ...opts, size: opts.size ?? SESSION_LENGTH, activity: "round", inOrder: true },
+  );
+  if (!id) return null;
+  const { plan } = await db.practiceSession.findFirstOrThrow({
+    where: { id, learnerProfileId: learner.id },
+    select: { plan: true },
+  });
+  await db.practiceSession.updateMany({
+    where: { id, learnerProfileId: learner.id },
+    data: { plan: { ...(plan as Prisma.JsonObject), lessonFirst: true } },
+  });
+  return id;
+}
+
+/** Is this round still at its first question, with the promised lesson not opened yet? */
+export async function opensWithLesson(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+): Promise<boolean> {
+  if (!isId(sessionId)) return false;
+  const s = await db.practiceSession.findFirst({
+    where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },
+    select: { plan: true, _count: { select: { attempts: true } } },
+  });
+  const plan = s?.plan as { lessonFirst?: boolean; exampleBefore?: number[] } | undefined;
+  return !!plan?.lessonFirst && s?._count.attempts === 0 && !plan.exampleBefore?.includes(0);
+}

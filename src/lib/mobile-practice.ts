@@ -26,6 +26,7 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
+import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
 import { mendRound } from "@/practice/mend-round";
 import {
   answeredResult,
@@ -88,6 +89,8 @@ const TopicStart = z
     size: z.union([z.literal(SESSION_LENGTH), z.literal(SHORT_SESSION_LENGTH)]).optional(),
     /** The child's own finished check-up this follows: then today's rests and holds are kept. */
     after: z.uuid().optional(),
+    /** "Show me first": the lesson of the first question opens by itself. */
+    lesson: z.literal(true).optional(),
   })
   .strict();
 const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
@@ -153,7 +156,7 @@ async function untouchedStart(
   db: Db,
   learnerId: string,
   kind: Kind,
-  match: { topicId: string; size?: number } | { subjectCode: string },
+  match: { topicId: string; size?: number; lesson?: boolean } | { subjectCode: string },
   rests: Rests = {},
   now = new Date(),
 ) {
@@ -177,7 +180,10 @@ async function untouchedStart(
   const wanted = "size" in match && match.size ? match.size : SESSION_LENGTH;
   const same = rows.find(
     (r) =>
-      (kind !== "topic" || ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted) &&
+      (kind !== "topic" ||
+        (((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted &&
+          !!(r.plan as { lessonFirst?: boolean }).lessonFirst ===
+            ("lesson" in match && !!match.lesson))) &&
       !asksRested(r, 0, rests),
   );
   return same?.id ?? null;
@@ -214,14 +220,19 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size, after } = input.data;
-      match = { topicId, size };
+      const { topicId, size, after, lesson } = input.data;
+      match = { topicId, size, lesson };
       if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
           const r = await practiseAfterCheckup(db, learner, after, opts);
           return r?.topicId === topicId ? r.sessionId : null;
         };
+      } else if (lesson) {
+        rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
+        begin = async () =>
+          (await startWithLesson(db, learner, topicId, { ...rested, size })) ??
+          (await startPractice(db, learner, topicId, { ...opts, size }));
       } else begin = () => startPractice(db, learner, topicId, { ...opts, size });
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
@@ -436,7 +447,10 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
     version: VERSION,
     ...view,
     // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
-    startWithTutor: view.startWithTutor && !getConfig().intelligentHome,
+    // Unless the child asked for the lesson first.
+    startWithTutor:
+      (view.startWithTutor && !getConfig().intelligentHome) ||
+      (await opensWithLesson(getDb(), learner.id, sessionId)),
     topic: await inChildWords(getDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),

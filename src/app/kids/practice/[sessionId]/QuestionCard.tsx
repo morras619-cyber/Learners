@@ -291,7 +291,8 @@ export function QuestionCard(props: Props) {
   useEffect(() => {
     if (startWithTutor && !opened.current) {
       opened.current = true;
-      showExample();
+      if (hasWordLesson) showWordLesson();
+      else showExample();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when the question appears
   }, [startWithTutor]);

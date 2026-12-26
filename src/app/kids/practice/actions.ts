@@ -17,6 +17,7 @@ import {
 import { answerFairly, helpFairly } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
+import { startWithLesson } from "@/practice/lesson-first";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
 
@@ -26,6 +27,14 @@ export async function startPracticeAction(topicId: string) {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!id) notFound();
+  redirect(`/kids/practice/${id}`);
+}
+
+/** "Show me first": the same round, with the lesson of its first question open. */
+export async function startWithLessonAction(topicId: string) {
+  const { learner } = await requireChild();
+  const id = await startWithLesson(getDb(), learner, topicId, await restedOpts(learner, topicId));
+  if (!id) return startPracticeAction(topicId);
   redirect(`/kids/practice/${id}`);
 }
 

@@ -102,6 +102,16 @@ async function current(db: Db, learnerId: string, sessionId: string) {
   return ask ? { s, plan, index, ask } : null;
 }
 
+/** Is there a lesson for this question, before it is in a round? */
+export function hasWordLesson(
+  item: Pick<Item, "tap" | "mark">,
+  subject: string,
+  grade: number,
+): boolean {
+  const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return !!ask && lessonsFor(ask).length > 0;
+}
+
 /** Is there a lesson for the question on the screen? Records nothing. */
 export async function wordLessonOffered(
   db: Db,

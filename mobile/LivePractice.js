@@ -506,7 +506,9 @@ export default function LivePractice({
               throw Error("invalid_response");
             if (live) {
               const hands = playable(intro.lesson);
+              const words = playableWords(intro.wordLesson);
               if (hands) setLesson({ hands });
+              else if (words) setLesson({ words });
               else {
                 setExampleStep(0);
                 setExample(intro);

@@ -109,6 +109,8 @@ function createMobileApi(base, fetcher = fetch) {
     topic: (token, id) => call("/topics/" + encodeURIComponent(id), token),
     startPractice: (token, topicId, after) =>
       call("/practice", token, { topicId, ...(after && { after }) }),
+    // "Show me first": the server opens the lesson of the first question (startWithTutor).
+    startWithLesson: (token, topicId) => call("/practice", token, { topicId, lesson: true }),
     openPractice: (token) => call("/practice/open", token),
     practice: (token, id) => call("/practice/" + encodeURIComponent(id), token),
     answerPractice: (token, id, body) =>
