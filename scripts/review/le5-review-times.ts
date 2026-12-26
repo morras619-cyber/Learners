@@ -922,6 +922,8 @@ export const GROUPS: { title: string; intro: string; rows: Row[] }[] = [
 /** Constants with "days" in the name that are not about when something comes back. */
 export const LEFT_OUT: Record<string, string> = {
   "DAYS in src/lib/parent-language.ts": "how long the parent's language choice is remembered",
+  "DAYS in src/practice/what-i-did.ts":
+    'which days "What I did" on My Progress shows (a display, it decides nothing)',
   "DEVICE_COOKIE_DAYS in src/lib/family-device.ts":
     "how long a phone stays linked (safety, not learning)",
 };

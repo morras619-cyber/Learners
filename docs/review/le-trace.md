@@ -278,9 +278,9 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `bae75ad` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `e8130bd` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
-**In short:** 194 rows name a test file. Of the 136 verified rows among them, 66 have every named file in that run, unchanged. The other 70 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 54 rows, older for 119, and not there for 21.
+**In short:** 194 rows name a test file. Of the 136 verified rows among them, 63 have every named file in that run, unchanged. The other 73 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 54 rows, older for 119, and not there for 21.
 
 **56 rows name no test file:** LE1.05, LE2.01, LE2.10, LE2.13, LE2.15, LE2.18, LE2.19, LE2.20, LE2.24, LE3.10, LE3.14, LE3.19, LE3.21, LE4.06, LE4.24, LE4.25, LE5.06, LE5.26, LE6.04, LE6.21, LE6.26, LE7.02, LE7.08, LE7.14, LE7.15, LE7.16, LE7.21, LE7.23, LE7.25, LE7.26, LE7.28, LE8.12, LE8.18, LE8.28, LE8.32, LE8.43, LE8.44, LE9.01, LE9.05, LE9.08, LE9.11, LE9.16, LE9.17, LE9.18, LE9.20, LE9.21, LE9.22, LE9.28, LE9.30, LE9.32, LE9.33, LE9.34, LE9.35, LE9.38, LE9.39, LE9.40. Verified among them: LE9.01.
 
@@ -396,33 +396,33 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE5.25 | `le5-review-times.test.ts` b41829e, 2026-12-26; `home.db.test.ts` 61d1214, 2026-12-24; `study-holds.db.test.ts` e901763, 2026-12-25; `mobile-calendar.db.test.ts` abc7816, 2026-12-25; `mobile-same-as-web.db.test.ts` c7c0f96, 2026-12-26 | Yes: `home.db.test.ts`, `study-holds.db.test.ts`, `mobile-calendar.db.test.ts`. Changed since: `mobile-same-as-web.db.test.ts`. New since: `le5-review-times.test.ts` | Newer here | Default | Different review clocks (memory challenge 7 days, missions 2/4/14/30, Brain 7/21); the table names 11 overlaps and disagreements, none changed. BLOCKED (teacher) |
 | LE5.26 | Names no test file | - | - | Default | (teacher, real users) |
 | LE6.01 | `intelligent-home.spec.ts` dc84f8c, 2026-12-26 | Changed since: `intelligent-home.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch, drafts on), web |
-| LE6.02 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
+| LE6.02 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE6.03 | `kinds.test.ts` 8867c1e, 2026-12-25 | Yes, all | Not there yet | Default | Photos (LE6.04). Methods: teacher (362, 420, 421) |
 | LE6.04 | Names no test file | - | - | Default | (founder, lawyer; FD-0040) |
 | LE6.05 | `intelligent-home.spec.ts` dc84f8c, 2026-12-26 | Changed since: `intelligent-home.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE6.06 | `intelligent-home.spec.ts` dc84f8c, 2026-12-26; `homework.test.ts` bee3bec, 2026-12-25 | Yes: `homework.test.ts`. Changed since: `intelligent-home.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Typed sums only |
-| LE6.07 | `homework.test.ts` bee3bec, 2026-12-25 | Yes, all | Newer here | Default | BLOCKED (teacher, 362) |
-| LE6.08 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web |
-| LE6.09 | `homework.test.ts` bee3bec, 2026-12-25; `kinds.test.ts` 8867c1e, 2026-12-25; `own-answer.test.ts` 75ece13, 2026-12-25 | Yes, all | Newer here | Default | Methods not reviewed. BLOCKED (teacher, 362, 422, 427) |
-| LE6.10 | `homework.test.ts` bee3bec, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE6.11 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web |
-| LE6.12 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | Default | Lessons are drafts. BLOCKED (teacher approval of content) |
+| LE6.06 | `intelligent-home.spec.ts` dc84f8c, 2026-12-26; `homework.test.ts` 14e916a, 2026-12-26 | Changed since: `intelligent-home.spec.ts`, `homework.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Typed sums only |
+| LE6.07 | `homework.test.ts` 14e916a, 2026-12-26 | Changed since: `homework.test.ts` | Newer here | Default | BLOCKED (teacher, 362) |
+| LE6.08 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web |
+| LE6.09 | `homework.test.ts` 14e916a, 2026-12-26; `kinds.test.ts` 8867c1e, 2026-12-25; `own-answer.test.ts` 75ece13, 2026-12-25 | Yes: `kinds.test.ts`, `own-answer.test.ts`. Changed since: `homework.test.ts` | Newer here | Default | Methods not reviewed. BLOCKED (teacher, 362, 422, 427) |
+| LE6.10 | `homework.test.ts` 14e916a, 2026-12-26 | Changed since: `homework.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
+| LE6.11 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web |
+| LE6.12 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | Default | Lessons are drafts. BLOCKED (teacher approval of content) |
 | LE6.13 | `tutor-buddy.test.ts` 5c6ce2a, 2026-12-25 | Yes, all | Not there yet | Default | Whether children enjoy it is untested |
 | LE6.14 | `intelligent-home.spec.ts` dc84f8c, 2026-12-26 | Changed since: `intelligent-home.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE6.15 | `homework.test.ts` bee3bec, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE6.16 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE6.17 | `homework.db.test.ts` c7c0f96, 2026-12-26; `own-answer.test.ts` 75ece13, 2026-12-25 | Yes: `own-answer.test.ts`. Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web. When to offer it: teacher (391) |
+| LE6.15 | `homework.test.ts` 14e916a, 2026-12-26 | Changed since: `homework.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
+| LE6.16 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
+| LE6.17 | `homework.db.test.ts` c15d661, 2026-12-26; `own-answer.test.ts` 75ece13, 2026-12-25 | Yes: `own-answer.test.ts`. Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web. When to offer it: teacher (391) |
 | LE6.18 | `kinds.test.ts` 8867c1e, 2026-12-25; `mobile-same-as-web.db.test.ts` c7c0f96, 2026-12-26 | Yes: `kinds.test.ts`. Changed since: `mobile-same-as-web.db.test.ts` | Newer here | Default | Between visits needs a new stored field (founder, lawyer; 362c) |
-| LE6.19 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE6.20 | `homework.test.ts` bee3bec, 2026-12-25; `kinds.test.ts` 8867c1e, 2026-12-25 | Yes, all | Newer here | Default | BLOCKED (teacher review; 423). Other subjects: a design only (426) |
+| LE6.19 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
+| LE6.20 | `homework.test.ts` 14e916a, 2026-12-26; `kinds.test.ts` 8867c1e, 2026-12-25 | Yes: `kinds.test.ts`. Changed since: `homework.test.ts` | Newer here | Default | BLOCKED (teacher review; 423). Other subjects: a design only (426) |
 | LE6.21 | Names no test file | - | - | Default | (founder, teacher) |
 | LE6.22 | `guards.test.ts` f3e2599, 2026-12-25 | Yes, all | Newer here | Default | Packages' own insides are not read by the test |
-| LE6.23 | `homework.test.ts` bee3bec, 2026-12-25 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch), typed only. Photos: 04 |
+| LE6.23 | `homework.test.ts` 14e916a, 2026-12-26 | Changed since: `homework.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), typed only. Photos: 04 |
 | LE6.24 | `guards.test.ts` f3e2599, 2026-12-25 | Yes, all | Newer here | Default | The check for free-text boxes reads the website's code only |
 | LE6.25 | `parent-language.db.test.ts` 45669cd, 2026-12-26 | Changed since: `parent-language.db.test.ts` | Newer here | Default | Whether help was used is not stored (founder, lawyer; 362c) |
 | LE6.26 | Names no test file | - | - | Default | (teacher, real users) |
-| LE6.27 | `homework.db.test.ts` c7c0f96, 2026-12-26; `mobile-same-as-web.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts`, `mobile-same-as-web.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. Pictures of the method on the phone (381) |
-| LE6.28 | `homework.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | Default | Software and invented children only |
+| LE6.27 | `homework.db.test.ts` c15d661, 2026-12-26; `mobile-same-as-web.db.test.ts` c7c0f96, 2026-12-26 | Changed since: `homework.db.test.ts`, `mobile-same-as-web.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. Pictures of the method on the phone (381) |
+| LE6.28 | `homework.db.test.ts` c15d661, 2026-12-26 | Changed since: `homework.db.test.ts` | Newer here | Default | Software and invented children only |
 | LE7.01 | `full-journey.spec.ts` 5baa0fc, 2026-12-26 | Not part of it: `full-journey.spec.ts` | Newer here | Default | Store phone builds leave it out. BLOCKED (founder, after review) |
 | LE7.02 | Names no test file | - | - | Default | Not measured |
 | LE7.03 | `kitchen.test.ts` 4768d9d, 2026-12-18 | Yes, all | Same | Default | Software and invented children only |
@@ -519,11 +519,11 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE9.20 | Names no test file | - | - | Default | (real users) |
 | LE9.21 | Names no test file | - | - | Default | (real users) |
 | LE9.22 | Names no test file | - | - | Default | A line over time (370); first-language Afrikaans reader (372) |
-| LE9.23 | `homework.db.test.ts` c7c0f96, 2026-12-26; `homework.test.ts` bee3bec, 2026-12-25 | Yes: `homework.test.ts`. Changed since: `homework.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Methods: teacher (362) |
+| LE9.23 | `homework.db.test.ts` c15d661, 2026-12-26; `homework.test.ts` 14e916a, 2026-12-26 | Changed since: `homework.db.test.ts`, `homework.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Methods: teacher (362) |
 | LE9.24 | `game.db.test.ts` c6161e1, 2026-12-22 | Yes, all | Same | Default | Rests: LE7.27 |
 | LE9.25 | `after-test.db.test.ts` 5509e6c, 2026-12-25; `centre.db.test.ts` 8ca76bf, 2026-12-26; `practice-exam.db.test.ts` 8ca76bf, 2026-12-26 | Yes: `after-test.db.test.ts`. Changed since: `centre.db.test.ts`, `practice-exam.db.test.ts` | Newer here | Default | Teacher: patterns (412). Whether test answers may count: question 361 |
 | LE9.26 | `devices.spec.ts` bc629e8, 2026-12-26; `le-parent.spec.ts` 45669cd, 2026-12-26 | Changed since: `le-parent.spec.ts`. New since: `devices.spec.ts` | Not there yet | Default | (real phones). Real phones have not been used (#35). Waiting times are measured, not judged: no limit is approved (395). On slow data a practice test question can be read about 6 seconds before a tap on it works (it says "One moment..."). With text twice as large a long home invitation ends in "..." |
-| LE9.27 | `api-contract.test.cjs` 9fda941, 2026-12-25; `mobile-practice.db.test.ts` fb48ad9, 2026-12-26 | Changed since: `mobile-practice.db.test.ts`. Not part of it: `api-contract.test.cjs` | Newer here | Default | Switch off: the website's home and the phone still choose with different planners |
+| LE9.27 | `api-contract.test.cjs` 9fda941, 2026-12-25; `mobile-practice.db.test.ts` 3a14332, 2026-12-26 | Changed since: `mobile-practice.db.test.ts`. Not part of it: `api-contract.test.cjs` | Newer here | Default | Switch off: the website's home and the phone still choose with different planners |
 | LE9.28 | Names no test file | - | - | Default | (founder, listeners; #63) |
 | LE9.29 | `authorization.db.test.ts` 6bd83b0, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
 | LE9.30 | Names no test file | - | - | Default | (lawyer) |
