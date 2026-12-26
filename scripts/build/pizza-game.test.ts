@@ -9,9 +9,9 @@ describe("the Pizza Shop on the preview website", () => {
     expect(ran).toEqual(["python3 scripts/prepare-pizza-preview.py"]);
   });
 
-  it("never runs in production", () => {
+  it.each(["production", "development", undefined])("never runs for %s", (env) => {
     const run = vi.fn();
-    expect(prepareGame("production", run)).toBe("production");
+    expect(prepareGame(env, run)).toBe("not-preview");
     expect(run).not.toHaveBeenCalled();
   });
 

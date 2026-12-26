@@ -219,11 +219,16 @@ describe("no reward economy in the new experience", () => {
     async (on) => {
       switchTo(on);
       const f = await child();
-      const send = async (route: typeof checkupAnswer, sessionId: string, body: object) => {
+      const send = async (
+        who: { token: string },
+        route: typeof checkupAnswer,
+        sessionId: string,
+        body: object,
+      ) => {
         const r = await route(
           new Request("https://example.test/api", {
             method: "POST",
-            headers: { authorization: `Bearer ${f.token}`, "content-type": "application/json" },
+            headers: { authorization: `Bearer ${who.token}`, "content-type": "application/json" },
             body: JSON.stringify(body),
           }),
           at({ sessionId }),
@@ -247,32 +252,35 @@ describe("no reward economy in the new experience", () => {
       const s = await startCheckup(db, f.learner, topicId, opts);
       if (!s.ok) throw new Error(s.reason);
       const checkup = await lastReply(async (index) =>
-        send(checkupAnswer, s.sessionId, {
+        send(f, checkupAnswer, s.sessionId, {
           index,
           answer: await scriptedDxAnswer(db, s.sessionId, index, "right"),
         }),
       );
 
       const now = new Date();
-      const skill = await checkupAnswers(db, f.childId, "FR6-ADDSUB", now, {
+      // Another child: the check-up above asks skills by chance, and right answers on this one a
+      // moment ago would mean there is nothing to teach.
+      const g = await child();
+      const skill = await checkupAnswers(db, g.childId, "FR6-ADDSUB", now, {
         answers: 6,
         right: 0,
         days: 3,
         code: "ADDS_TOPS_AND_BOTTOMS",
       });
-      const j = await startSkillSitting(db, f.learner, skill.id, now);
+      const j = await startSkillSitting(db, g.learner, skill.id, now);
       if (!j.ok) throw new Error(j.reason);
-      const lesson = (await sittingView(db, f.childId, j.sessionId))?.lesson;
-      if (lesson) await finishJourneyLesson(db, f.learner, j.sessionId, lesson, now);
+      const lesson = (await sittingView(db, g.childId, j.sessionId))?.lesson;
+      if (lesson) await finishJourneyLesson(db, g.learner, j.sessionId, lesson, now);
       const journey = await lastReply(async (index) =>
-        send(journeyAnswer, j.sessionId, {
+        send(g, journeyAnswer, j.sessionId, {
           index,
           answer: (await planItems(db, j.sessionId))[index].q.answer,
         }),
       );
       // Off: the XP is there, so the checks above mean something. On or off, it is recorded.
       if (!on) for (const r of [checkup, journey]) expect(r.xp).not.toBeNull();
-      expect(await totalXp(db, f.childId)).toBeGreaterThan(0);
+      for (const c of [f, g]) expect(await totalXp(db, c.childId)).toBeGreaterThan(0);
     },
     120_000,
   );

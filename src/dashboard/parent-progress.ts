@@ -26,7 +26,7 @@ import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { ACTIVITY_KINDS, answerUses, type FractionsSkillBrain } from "@/learning/fractions-brain";
+import { ACTIVITY_KINDS, answerUsesOf, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
 import { plan } from "@/learning/planner/plan";
 import type { Purpose, Situation } from "@/learning/planner/types";
@@ -253,7 +253,7 @@ async function sittingAnswers(db: Db, childId: string) {
 /**
  * Check-up and skill-practice answers on skills whose Brain does not give them already
  * (`counted`): without them the parent read "84 of 84 right alone" of a child whose check-up
- * answers were wrong. Which were the child's own work is the Brain's one rule (answerUses).
+ * answers were wrong. Which were the child's own work is the Brain's one rule (answerUsesOf).
  */
 async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string>) {
   const attempts = await db.attempt.findMany({
@@ -276,12 +276,10 @@ async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string
   const mine = attempts.flatMap((a) =>
     a.skill && !counted.has(a.skill.id) ? [{ ...a, skill: a.skill }] : [],
   );
-  const uses = new Map(
-    (
-      await Promise.all(
-        [...new Set(mine.map((a) => a.skill.topicId))].map((t) => answerUses(db, childId, t)),
-      )
-    ).flatMap((m) => [...m]),
+  const uses = await answerUsesOf(
+    db,
+    childId,
+    new Map(mine.map((a) => [a.skill.id, a.skill.topicId])),
   );
   return mine.flatMap((a) => {
     const about = { skill: a.skill.code, topicId: a.skill.topicId };
@@ -485,12 +483,14 @@ export async function parentProgress(
     ];
   });
 
-  // The routine check-up also comes when everything in the topic is already shown alone.
+  // The routine check-up also comes when everything in the topic is already shown alone. One skill
+  // taught step by step is not the topic: without the topic's own item nothing is said of all of it.
   const inNextTopic = progress.subjects
     .flatMap((s) => s.items)
     .filter((x) => x.topicId === nextTopic);
   const nextAllAlone =
-    inNextTopic.length > 0 && inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
+    inNextTopic.some((x) => !x.taught) &&
+    inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
 
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),

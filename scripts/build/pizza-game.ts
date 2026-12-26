@@ -10,8 +10,8 @@
 export function prepareGame(
   vercelEnv: string | undefined,
   run: (cmd: string) => void,
-): "ready" | "production" | "failed" {
-  if (vercelEnv === "production") return "production";
+): "ready" | "not-preview" | "failed" {
+  if (vercelEnv !== "preview") return "not-preview";
   try {
     run("python3 scripts/prepare-pizza-preview.py");
     return "ready";

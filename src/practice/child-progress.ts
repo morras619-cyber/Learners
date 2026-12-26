@@ -12,6 +12,7 @@
  * Read-only, and only this child's records.
  */
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
+import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { ownProgress, type OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
@@ -43,6 +44,7 @@ type TaughtSkill = {
   topicId: string;
   state: "alone" | "learning";
   needsTeaching: boolean;
+  draft: boolean;
 };
 export type LearningSubject = {
   code: string;
@@ -98,7 +100,7 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
       distinct: ["objectiveId"],
     }),
     brainsOf(db, child, opts),
-    taughtSkills(db, child.id, ids),
+    taughtSkills(db, child.id, ids, opts.allowDraftContent),
   ]);
   const practisable = new Map<string, number>();
   for (const q of questions)
@@ -157,6 +159,7 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
         });
     }
     if (items.length > 0) showsDraft ||= l.showsDraft;
+    showsDraft ||= taught.some((x) => x.draft && topicIds.includes(x.topicId));
     items.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
     out.push({ code: l.subject.code, name: l.subject.name, items, topicIds });
   }
@@ -166,12 +169,22 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
 /**
  * The skills in these topics that Wraggies has taught this child step by step, each with what its
  * journeys themselves say (nothing is worked out again): "alone" only when every one ended with the
- * child still knowing it at the later check, and no check-up answer on it was wrong since.
+ * child still knowing it at the later check, and no check-up answer on it was wrong since (OQ447).
+ * A grown-up is asked for only while that is the latest thing a journey ended with. Lessons whose
+ * questions were changed afterwards still happened: that skill is being learned.
  */
-async function taughtSkills(db: Db, childId: string, topicIds: string[]): Promise<TaughtSkill[]> {
+async function taughtSkills(
+  db: Db,
+  childId: string,
+  topicIds: string[],
+  allowDraftContent: boolean,
+): Promise<TaughtSkill[]> {
   if (!getConfig().teachingEngine) return [];
   const rows = await db.skillJourney.findMany({
-    where: { learnerProfileId: childId, skill: { topicId: { in: topicIds } } },
+    where: {
+      learnerProfileId: childId,
+      skill: { topicId: { in: topicIds }, status: { in: visibleStatuses(allowDraftContent) } },
+    },
     orderBy: [{ skill: { sortOrder: "asc" } }, { episode: "desc" }],
     include: {
       skill: {
@@ -182,47 +195,48 @@ async function taughtSkills(db: Db, childId: string, topicIds: string[]): Promis
           childName: true,
           childNameAf: true,
           topicId: true,
+          status: true,
         },
       },
     },
   });
-  const latest = rows.filter(
-    (r, i) =>
-      r.closedReason !== QUESTIONS_CHANGED &&
-      rows.findIndex(
-        (x) =>
-          x.skillId === r.skillId && x.focus === r.focus && x.closedReason !== QUESTIONS_CHANGED,
-      ) === i,
-  );
+  const missed = await db.attempt.findMany({
+    where: {
+      learnerProfileId: childId,
+      skillId: { in: [...new Set(rows.map((r) => r.skillId))] },
+      isCorrect: false,
+      practiceSession: { kind: { not: "journey" } },
+    },
+    select: { skillId: true, answeredAt: true },
+  });
   const out: TaughtSkill[] = [];
-  for (const id of new Set(latest.map((r) => r.skillId))) {
-    const mine = latest.filter((r) => r.skillId === id);
-    const ends = mine.map((r) => {
-      const outcome = historyOf(r)?.outcome;
-      return outcome && (r.open ? (outcome.referred ? "grown-up" : null) : finishedWord(outcome));
-    });
-    const finishedAt = mine.reduce<Date | null>(
-      (last, r) => (r.finishedAt && (!last || r.finishedAt > last) ? r.finishedAt : last),
+  for (const id of new Set(rows.map((r) => r.skillId))) {
+    const all = rows.filter((r) => r.skillId === id);
+    const kept = all.filter((r) => r.closedReason !== QUESTIONS_CHANGED);
+    // The newest journey of each kind (its focus); the rows are newest first.
+    const ends = kept
+      .filter((r, i) => kept.findIndex((x) => x.focus === r.focus) === i)
+      .map((r) => {
+        const outcome = historyOf(r)?.outcome;
+        if (!outcome) return { at: r.finishedAt, word: null };
+        if (r.open) return { at: null, word: outcome.referred ? ("grown-up" as const) : null };
+        return { at: r.finishedAt, word: finishedWord(outcome) };
+      });
+    const last = ends.reduce<(typeof ends)[number] | null>(
+      (a, e) => (!a || (e.at?.getTime() ?? Infinity) > (a.at?.getTime() ?? Infinity) ? e : a),
       null,
     );
-    const missedSince =
-      finishedAt !== null &&
-      (await db.attempt.count({
-        where: {
-          learnerProfileId: childId,
-          skillId: id,
-          isCorrect: false,
-          answeredAt: { gt: finishedAt },
-          practiceSession: { kind: { not: "journey" } },
-        },
-      })) > 0;
-    const { topicId, ...skill } = mine[0].skill;
-    const alone = ends.every((e) => e === "alone") && !missedSince;
+    const { topicId, status, ...skill } = all[0].skill;
+    const alone =
+      ends.length > 0 &&
+      ends.every((e) => e.word === "alone") &&
+      !missed.some((m) => m.skillId === id && last?.at && m.answeredAt > last.at);
     out.push({
       skill,
       topicId,
       state: alone ? "alone" : "learning",
-      needsTeaching: ends.includes("grown-up"),
+      needsTeaching: last?.word === "grown-up",
+      draft: status !== "approved",
     });
   }
   return out;

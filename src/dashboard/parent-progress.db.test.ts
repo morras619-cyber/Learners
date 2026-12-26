@@ -394,6 +394,67 @@ describe("How it is going", () => {
   });
 });
 
+describe("Check-up answers outside Grade 6 fractions (independent review, 26 December 2026)", () => {
+  /** One answered check-up question on a skill, `at` that moment. */
+  async function answered(childId: string, code: string, at: Date, isCorrect = true) {
+    const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code } });
+    const item = await db.diagnosticItem.findFirstOrThrow({ where: { skillId: skill.id } });
+    const s = await db.practiceSession.create({
+      data: {
+        learnerProfileId: childId,
+        topicId: skill.topicId,
+        kind: "checkup",
+        startedAt: at,
+        completedAt: at,
+      },
+    });
+    await db.attempt.create({
+      data: {
+        practiceSessionId: s.id,
+        learnerProfileId: childId,
+        skillId: skill.id,
+        diagnosticItemId: item.id,
+        objectiveId: item.objectiveId,
+        category: item.category,
+        questionIndex: 0,
+        shown: { prompt: `${code} ${at.toISOString()}` },
+        answerGiven: "1",
+        isCorrect,
+        answeredAt: at,
+      },
+    });
+    return skill;
+  }
+
+  it("an answer straight after a lesson stays 'with help', whatever other topics hold", async () => {
+    const f = await family();
+    await db.learnerProfile.update({ where: { id: f.childId }, data: { gradeNumber: 7 } });
+    const rule = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FUN7-RULE" } });
+    const taught = new Date(NOW.getTime() - 5 * DAY);
+    await db.practiceSession.create({
+      data: {
+        learnerProfileId: f.childId,
+        topicId: rule.topicId,
+        skillId: rule.id,
+        kind: "lesson",
+        startedAt: taught,
+        completedAt: new Date(taught.getTime() + 300_000),
+      },
+    });
+    await answered(f.childId, "FUN7-RULE", new Date(taught.getTime() + 360_000));
+    const totals = async () => {
+      const p = await parentProgress(db, f.parentId, f.childId, opts());
+      const t = tally(p.subjects.flatMap((x) => x.answers));
+      return [t.own.right, t.own.of, t.helped.right, t.helped.of];
+    };
+    expect(await totals()).toEqual([0, 0, 1, 1]);
+    // A second topic: each topic's answers keep to their own lessons.
+    await answered(f.childId, "OPS7-ORDER", new Date(taught.getTime() + 2 * DAY));
+    await answered(f.childId, "OPS7-ORDER", new Date(taught.getTime() + 3 * DAY), false);
+    expect(await totals()).toEqual([1, 2, 1, 1]);
+  });
+});
+
 /** One teaching sitting: guided, hinted, repeated and wholly own questions, and one help try. */
 async function sitting(childId: string, skillId: string, daysAgo: number) {
   const at = new Date(NOW.getTime() - daysAgo * DAY);

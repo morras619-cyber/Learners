@@ -31,6 +31,7 @@ import type { EngineEvent, EngineRequest } from "@/learning/engine/types";
 import { packFor } from "@/learning/packs";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
 import { seededRng } from "@/practice/numbers";
+import { learningProgress } from "./child-progress";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
@@ -244,7 +245,15 @@ describe("My Progress", () => {
 /** A teaching journey on a skill the Grade 6 fractions Brain does not know, stored as the app does. */
 async function taughtJourney(
   learnerId: string,
-  how: { right: boolean; open?: boolean; upTo?: number },
+  how: {
+    right: boolean;
+    open?: boolean;
+    upTo?: number;
+    changed?: boolean;
+    daysAgo?: number;
+    episode?: number;
+    mixUp?: string;
+  },
 ) {
   const pack = packFor("FUN7-RULE")!;
   let today = -1;
@@ -267,9 +276,9 @@ async function taughtJourney(
       },
     };
   };
-  const events = drive(null, pack.rules, respond).events.slice(0, how.upTo);
+  const events = drive(how.mixUp ?? null, pack.rules, respond).events.slice(0, how.upTo);
   const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FUN7-RULE" } });
-  const finishedAt = new Date(Date.now() - day);
+  const finishedAt = new Date(Date.now() - (how.daysAgo ?? 1) * day);
   await db.skillJourney.create({
     data: {
       learnerProfileId: learnerId,
@@ -277,8 +286,9 @@ async function taughtJourney(
       packKey: pack.key,
       rulesVersion: pack.rules.version,
       poolVersion: pack.poolVersion,
-      basis: "skill_gap",
-      episode: 1,
+      ...(how.mixUp ? { basis: "misconception", mixUp: how.mixUp } : { basis: "skill_gap" }),
+      episode: how.episode ?? 1,
+      ...(how.changed && { closedReason: "questions_changed" }),
       startedOn: new Date(finishedAt.getTime() - (today + 1) * day),
       open: how.open ? true : null,
       finishedAt: how.open ? null : finishedAt,
@@ -336,5 +346,43 @@ describe("a skill that Wraggies taught step by step (family journey, 25 December
     vi.stubEnv("TEACHING_ENGINE", "false");
     resetConfigForTests();
     expect(states(await page())).toEqual([]);
+  });
+  it("a grown-up is asked for only while that is the latest a journey ended with", async () => {
+    const c = await child(7);
+    const flags = async () =>
+      (await learningProgress(db, c.learner as never, { allowDraftContent: true })).subjects
+        .flatMap((s) => s.items)
+        .map((x) => [x.state, x.needsTeaching]);
+    await taughtJourney(c.childId, { right: false, daysAgo: 20 });
+    expect(await flags()).toEqual([["learning", true]]);
+    await taughtJourney(c.childId, { right: true, mixUp: "ANOTHER_MIX_UP" });
+    expect(await flags()).toEqual([["learning", false]]);
+  });
+
+  it("lessons whose questions were changed afterwards still happened", async () => {
+    const c = await child(7);
+    await taughtJourney(c.childId, { right: true, changed: true });
+    expect(states(await page())).toEqual(["learning"]);
+  });
+
+  it("a draft skill always brings the prototype banner, and is hidden where drafts are", async () => {
+    const c = await child(7);
+    const { id, topicId } = await taughtJourney(c.childId, { right: true });
+    const read = (allowDraftContent: boolean) =>
+      learningProgress(db, c.learner as never, { allowDraftContent });
+    const { subjectId } = await db.topic.findUniqueOrThrow({ where: { id: topicId } });
+    const approved = { status: "approved" as const };
+    await db.topic.updateMany({ where: { subjectId }, data: approved });
+    try {
+      const seen = await read(true);
+      expect(seen.subjects.flatMap((s) => s.items).map((x) => x.id)).toEqual([id]);
+      expect(seen.showsDraft).toBe(true);
+      expect((await read(false)).subjects.flatMap((s) => s.items)).toEqual([]);
+    } finally {
+      await db.topic.updateMany({
+        where: { subjectId },
+        data: { status: "draft" },
+      });
+    }
   });
 });
