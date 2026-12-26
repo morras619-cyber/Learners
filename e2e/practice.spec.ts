@@ -109,8 +109,11 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await tutor.getByRole("button", { name: /Next/ }).click();
   await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Step 2 of \d+$/);
   await expect(tutor.getByTestId("tutor-says")).not.toHaveText(firstSay);
+  // Steps the child does themself have "Show me" until they are done (e2e/hands-on-lesson.spec.ts).
+  const onward = tutor.getByTestId("act-show-me").or(tutor.getByRole("button", { name: /Next/ }));
   while (!(await tutor.getByRole("button", { name: "I'm ready!" }).isVisible())) {
-    await tutor.getByRole("button", { name: /Next/ }).click();
+    await onward.click();
+    await expect(tutor.getByTestId("act-show-me").and(page.locator(":disabled"))).toHaveCount(0);
   }
   await tutor.getByRole("button", { name: "I'm ready!" }).click();
   await expect(tutor).toBeHidden();

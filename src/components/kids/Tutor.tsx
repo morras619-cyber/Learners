@@ -306,7 +306,7 @@ function Bar({ scene }: { scene: Extract<Scene, { kind: "bar" }> }) {
   );
 }
 
-function ScenePicture({
+export function ScenePicture({
   scene,
   headings,
   language,

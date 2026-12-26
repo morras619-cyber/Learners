@@ -73,7 +73,7 @@ export const howToAf: HowToMessages = {
     yoursBefore: "Probeer nou self. Tel tot by jou getal. Wat het jy reg voor dit gesê?",
     between: "Tussen beteken ná die eerste getal en voor die tweede.",
     runBetween: (run) => `Begin by die eerste getal. Tel: ${run}.`,
-    isBetween: (a, n, b) => `Na ${a} sê jy ${n}. Dan sê jy ${b}. Dus is ${n} tussenin.`,
+    isBetween: (a, n, b) => `Wat sê jy tussen ${a} en ${b}? ${n}. Dus is ${n} tussenin.`,
     yoursBetween: "Probeer nou self. Begin by jou eerste getal. Wat sê jy volgende?",
     more: (n) => `Meer beteken tel aan. Sit jou vinger op ${n}.`,
     less: (n) => `Minder beteken tel terug. Sit jou vinger op ${n}.`,

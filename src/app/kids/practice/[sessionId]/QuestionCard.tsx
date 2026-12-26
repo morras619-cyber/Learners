@@ -9,8 +9,10 @@ import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
+import { TutorDo } from "@/components/kids/TutorDo";
 import { messagesFor } from "@/i18n";
 import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
+import type { HandsOn } from "@/practice/how-to/act";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { answerAction, helpAction, tutorExampleAction } from "../actions";
@@ -79,6 +81,7 @@ type Lesson = {
   steps: Step[];
   another?: Step[];
   onesHeading?: string;
+  handsOn?: HandsOn;
 };
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
@@ -140,6 +143,14 @@ export function QuestionCard(props: Props) {
   const { type, prompt, choices, visual, level } = q;
   const notes = look && calmChoices(choices);
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  // How to start, from the lesson the child has just worked through ("Start with the ones.").
+  const [firstMove, setFirstMove] = useState<string | null>(null);
+  const firstMoveRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!firstMove) return;
+    firstMoveRef.current?.focus({ preventScroll: true });
+    firstMoveRef.current?.scrollIntoView({ block: "center" });
+  }, [firstMove]);
   const [hintOpen, setHintOpen] = useState(false);
   // Unknown counts as "with a hint", until the note in this tab says what happened.
   const hintUsed = useRef(true);
@@ -183,13 +194,17 @@ export function QuestionCard(props: Props) {
   }, [startWithTutor]);
 
   /** After answering: the tutor works through THIS question (or the first one, before a twin). */
-  function showOwn(f: { tutor: Step[] | null; onesHeading?: string }, forPrompt = prompt) {
+  function showOwn(
+    f: { tutor: Step[] | null; onesHeading?: string; handsOn?: HandsOn },
+    forPrompt = prompt,
+  ) {
     if (f.tutor)
       setLesson({
         heading: m.tutorUi.yourQuestion,
         prompt: forPrompt,
         steps: f.tutor,
         onesHeading: f.onesHeading,
+        handsOn: f.handsOn,
       });
   }
 
@@ -211,6 +226,7 @@ export function QuestionCard(props: Props) {
   /** Stage 49a: show the next help step (a fresh try). */
   function openHelp(h: HelpView) {
     setHelp(h);
+    setFirstMove(null);
     setTyped("");
     setHintOpen(false);
     setTryKey((k) => k + 1);
@@ -502,6 +518,17 @@ export function QuestionCard(props: Props) {
         </div>
       )}
 
+      {answering && firstMove && (
+        <p
+          ref={firstMoveRef}
+          tabIndex={-1}
+          data-testid="first-move"
+          className="flex w-full items-center gap-2 rounded-[20px] bg-[#fff8e1] px-4 py-2 text-left text-lg font-bold text-[#5c4300] outline-none"
+        >
+          <BulbIcon className="h-7 w-7 shrink-0" /> <span>{firstMove}</span>
+        </p>
+      )}
+
       {/* Calm: said once, on the first question. */}
       {answering && !help && props.noHints && (!look || index === 0) && (
         <p className="text-lg font-semibold text-zinc-600">{m.activity.noHints}</p>
@@ -732,7 +759,20 @@ export function QuestionCard(props: Props) {
       {/* Calm: only said when an answer could not be sent (AnswerWait). */}
       {!look && <SavedNote text={t.progressSaved} />}
 
-      {lesson && (
+      {lesson?.handsOn && (
+        <TutorDo
+          {...lesson}
+          handsOn={lesson.handsOn}
+          own={prompt}
+          buddy={buddy}
+          language={props.language}
+          onClose={(last) => {
+            setLesson(null);
+            if (last) setFirstMove(last);
+          }}
+        />
+      )}
+      {lesson && !lesson.handsOn && (
         <Tutor
           heading={lesson.heading}
           prompt={lesson.prompt}

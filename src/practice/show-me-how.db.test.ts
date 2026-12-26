@@ -9,6 +9,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { howToAf } from "@/i18n/how-to-af";
 import { howToEn } from "@/i18n/how-to-en";
 import type { Prisma } from "@/generated/prisma/client";
+import { actsFor } from "./how-to/act";
 import { seededRng } from "./numbers";
 import { scriptedAnswer, startPractice, submitAnswer, submitHelp, tutorExample } from "./session";
 import { ownQuestionSteps, showMeHow } from "./show-me-how";
@@ -85,6 +86,17 @@ describe("showMeHow", () => {
     expect(m).toMatchObject({ attemptsCount: 0, correctCount: 0 });
   });
 
+  it("lets the child do the steps; the child's own answer is never an option", async () => {
+    const { child, id, own } = await orderRound(6);
+    const ex = (await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) }))!;
+    expect(ex.handsOn).toEqual({ grade: 6, ask: true });
+    const acts = actsFor(ex.steps, 6, { ask: true, yours: true });
+    expect(acts.some((a) => a && a.kind !== "look")).toBe(true);
+    expect(JSON.stringify([ex, acts])).not.toContain(own.answer);
+    const off = await showMeHow(db, child.id, id, { drafts: false, rng: seededRng(3) });
+    expect(off).not.toHaveProperty("handsOn");
+  });
+
   it("another child gets nothing, and nothing is stored", async () => {
     const { id } = await orderRound(6);
     const other = await makeChild(6, "Sam");
@@ -144,6 +156,7 @@ describe("ownQuestionSteps: after the second mistake", () => {
     expect(now.tutor).not.toEqual(shown.tutor);
     expect([howToEn.order.count, howToEn.order.sayAll]).toContain(now.tutor![0].say);
     expect(now.onesHeading).toBe(grade <= 3 ? "O" : undefined);
+    expect(now.handsOn).toEqual({ grade, ask: false }); // the answer is known: act out, no guessing
     expect(now.correctAnswer).toBe(shown.correctAnswer);
     expect(JSON.stringify(await planOf(id))).toBe(before); // nothing stored
     // Drafts off, another child, or no steps to show: exactly as before.

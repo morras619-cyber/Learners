@@ -4,6 +4,7 @@
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
+import type { DoStep } from "./act";
 import { biggest, f, jumps, line, numbersIn, say, search } from "./kit";
 import type { HowTo, Setting } from "./kit";
 
@@ -167,6 +168,8 @@ export function howToStory(s: Setting): HowTo | null {
   const back = `${Array.from({ length: k }, () => f(r)).join(" + ")} = ${f(n)}`;
   const sharers = money ? h.friends : h.children;
   const rounds = (total: number): Scene => ({ kind: "groups", total, size: k });
+  // The picture is dealing, one each per round, not making groups of k.
+  const deal = (text: string, total: number): DoStep => ({ ...say(text, rounds(total)), share: k });
   const stops = Array.from({ length: r + 1 }, (_, i) => i * k);
   const [ownThings, ownKids] = numbersIn(s.own.prompt);
   const left = ownThings % ownKids > 0 ? [say(h.yoursLeft)] : [];
@@ -175,10 +178,10 @@ export function howToStory(s: Setting): HowTo | null {
     answer: String(r),
     steps: [
       say(h.shareKnow(amount(n), f(k), sharers), line(`${f(n)}   ${f(k)}`)),
-      say(h.shareRound(f(k), sharers), rounds(k)),
-      say(h.shareAgain(f(r), f(n)), rounds(n)),
-      say(h.shareWhy(f(r), sharers), rounds(n)),
-      ...(signs ? [say(h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`), rounds(n))] : []),
+      deal(h.shareRound(f(k), sharers), k),
+      deal(h.shareAgain(f(r), f(n)), n),
+      deal(h.shareWhy(f(r), sharers), n),
+      ...(signs ? [deal(h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`), n)] : []),
       say(h.shareCheck(back), line(back)),
       say(h.yoursShare),
       ...left,

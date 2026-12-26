@@ -86,7 +86,7 @@ export const howToEn = {
     between: "Between means after the first number and before the second.",
     runBetween: (run: S) => `Start on the first number. Count: ${run}.`,
     isBetween: (a: S, n: S, b: S) =>
-      `After ${a} you say ${n}. Then you say ${b}. So ${n} is between.`,
+      `What do you say between ${a} and ${b}? ${n}. So ${n} is between.`,
     yoursBetween: "Now you try. Start on your first number. What do you say next?",
     more: (n: S) => `More means count on. Put your finger on ${n}.`,
     less: (n: S) => `Less means count back. Put your finger on ${n}.`,
