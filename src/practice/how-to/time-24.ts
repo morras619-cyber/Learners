@@ -119,17 +119,22 @@ export function howToTime24(s: Setting): HowTo | null {
     ),
   );
   const zero = h < 10;
+  /** The child's own time is noon or midnight itself: neither before nor after noon. */
+  const exact = Number(mm) === 0 && (part === "noon" || part === "midnight") ? part : null;
+  /** Where the answer is 12:00 or 00:00, the lesson may not print it. */
+  const quiet = !!exact && to24;
+  const closing = exact ? (to24 ? w.itself : w.itself12)[exact] : null;
   /** With 12 in it, the first thing to find out is on which side of noon the time lies. */
   const firstLook = (time: string, afterNoon: boolean): DoStep[] => [
     go(w.here(time), 1, { tap: w.tapJump }),
     go(
-      afterNoon ? w.afterTwelve : w.startOfDay,
+      afterNoon ? (quiet ? w.afterMiddle : w.afterTwelve) : w.startOfDay,
       1,
       askEither(
         w.askNoon,
         [w.before, w.after],
         afterNoon ? 1 : 0,
-        afterNoon ? w.lookNoon : w.lookStart,
+        afterNoon ? (quiet ? w.lookMiddle : w.lookNoon) : quiet ? w.lookBegin : w.lookStart,
       ),
     ),
   ];
@@ -176,7 +181,7 @@ export function howToTime24(s: Setting): HowTo | null {
           : to24
             ? [...firstLook(short, false), go(w.midAns(long), 1)]
             : [...firstLook(long, false), go(w.midFrom(long, short), 1)]),
-    show(w.yours),
+    show(closing ?? w.yours),
   ];
 
   const c: P = [W / 2, 100];
@@ -218,7 +223,7 @@ export function howToTime24(s: Setting): HowTo | null {
                 )),
             }),
           ]),
-      show(w.yoursClock),
+      show(closing ?? w.yoursClock),
     ],
   };
 }

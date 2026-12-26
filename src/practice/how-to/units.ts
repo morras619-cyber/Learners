@@ -11,7 +11,7 @@ import { pick, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { W, box, drawn, text, type P, type Part } from "./draw";
 import { f, jumps, line, numbersIn, say, search, upTo, type HowTo, type Setting } from "./kit";
-import { askEither, show } from "./kit-3";
+import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words7 } from "./kit-7";
 import { movingDigits } from "./moving";
@@ -146,6 +146,23 @@ function withPart(
       taps: [[W / 2, 63], ...upTo(0, n - 1).map((i): P => [left + (i + 0.5) * piece, 63])],
     }),
   );
+  /** A number that is wrong, with what it would be; never the child's own answer. */
+  const amounts = (
+    question: string,
+    right: number,
+    wrong: [number, string][],
+  ): Pick<DoStep, "choose"> =>
+    ask(
+      s.rng,
+      question,
+      `${f(right)} ${small}`,
+      wrong
+        .filter(([v]) => Number.isInteger(v) && v > 0 && v !== right && v !== total(own))
+        .filter(([v], i, all) => all.findIndex(([u]) => u === v) === i)
+        .slice(0, 2)
+        .map(([v, tip]): [string, string] => [`${f(v)} ${small}`, tip]),
+    );
+  const oneIs = `${one} = ${f(per)} ${small}`;
   const wholeSum = `${f(whole)} × ${f(per)} = ${f(whole * per)}`;
   const sum = `${f(whole * per)} + ${f(part)} = ${f(all)}`;
   const steps: DoStep[] = [
@@ -155,7 +172,15 @@ function withPart(
         : w.onlyPart(frac, one),
       0,
     ),
-    go(w.cut(f(d), `${f(per)} ÷ ${d} = ${f(each)}`, small), 1, { tap: w.tapCut }),
+    go(w.cut(f(d), `${f(per)} ÷ ${d} = ${f(each)}`, small), 1, {
+      ...amounts(w.askPart(f(d), `${f(per)} ${small}`), each, [
+        // 1/4 kg is not 400 g.
+        ...(d < 10 ? [[(d * per) / 10, w.partsNotSize(f(d))] as [number, string]] : []),
+        ...(d > 2 ? [[per / 2, w.onlyHalf] as [number, string]] : []),
+        [per, w.theWhole],
+      ]),
+      before: go("", 0).draw,
+    }),
     go(
       n > 1 ? w.take(f(n), `${n} × ${f(each)} = ${f(part)}`, small) : w.takeOne(f(each), small),
       n + 1,
@@ -202,15 +227,42 @@ function withPart(
     ),
   );
   let at = unitLines;
+  const before = list[unitLines - 1][1];
+  /** Down to the leading digit, or one less of it: 200 for 250, 400 for 500. */
+  const lead = 10 ** (String(each).length - 1);
+  const near = each % lead ? each - (each % lead) : each - lead;
+  const last: Partial<DoStep> = {
+    ...(d % 5
+      ? amounts(w.askHalf(`${f(before)} ${small}`), each, [
+          [near, w.checkHalf(`${f(near)} + ${f(near)} = ${f(2 * near)}`, f(before))],
+          [before * 2, w.twice],
+        ])
+      : d === 5
+        ? amounts(w.askFifth(`1/10 ${big} = ${f(before)} ${small}`), each, [
+            [before / 2, w.fifthMore],
+            [per / 2, w.partsNotSize(f(d))],
+          ])
+        : amounts(w.askTenth(oneIs), each, [
+            [per / 100, w.checkHalf(`10 × ${f(per / 100)} = ${f(per / 10)}`, f(per))],
+            [per / 2, w.onlyHalf],
+            [per / 5, w.checkHalf(`10 × ${f(per / 5)} = ${f(per * 2)}`, f(per))],
+          ])),
+    before: lines("", unitLines - 1).draw,
+  };
   return {
     prompt: s.m.mq.fillBox(`${write(x)} ${big} = □ ${small}`),
     answer: f(all),
     steps,
     another: [
       lines(w.list(`${one} = ${f(per)} ${small}`), 0),
-      lines(d % 5 ? w.halves : d === 5 ? `${w.tenth} ${w.double}` : w.tenth, at, {
-        tap: w.tapList,
-      }),
+      ...(unitLines > 1
+        ? [lines(d % 5 ? w.halves : w.tenth, unitLines - 1, { tap: w.tapList })]
+        : []),
+      lines(
+        d % 5 ? w.halfIs(`${f(before)} ÷ 2 = ${f(each)}`) : d === 5 ? w.double : w.tenth,
+        at,
+        last,
+      ),
       ...(n > 1
         ? [lines(w.fromList(f(n), `${n} × ${f(each)} = ${f(part)}`), ++at, { tap: w.tapList })]
         : []),

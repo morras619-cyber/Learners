@@ -111,7 +111,7 @@ export const howTo6Af: HowTo6Messages = {
     doubleAll: "Verdubbel is die hele reël twee keer, nie net een groep meer nie.",
     halfOfTen: "5 is die helfte van 10. Vat dus die helfte van daardie reël, nie dubbel nie.",
     lastLine: (sum) => `Die laaste reël is dus ${sum}.`,
-    askWorth: (d, b) => `Nou die ${d} in ${b}. Waarmee maal ons?`,
+    askWorth: (d, b) => `Hoeveel is die ${d} in ${b} werd?`,
     looksOnly: (d) => `Kyk na die plek waar die ${d} staan. Dit is meer as ${d} werd.`,
     tooBig: (d) => `Kyk na die plek waar die ${d} staan. Dit is te veel.`,
     askWrite: (sum) => `${sum}. Watter syfer skryf ons onder die eenhede?`,
@@ -130,9 +130,9 @@ export const howTo6Af: HowTo6Messages = {
     firstRowPlain: (d, sum) => `Eers met die ${d} eenhede, van regs na links: ${sum}.`,
     tapNext: "Tik vir die volgende ry.",
     tensRow: (d, worth, sum) =>
-      `Die ${d} is ${worth} werd. Skryf dus eers 'n 0. Maal dan met ${d}: ${sum}.`,
+      `Die ${d} is ${worth} werd. Eers kom 'n 0, vir × 10. Dan × ${d}: ${sum}.`,
     hundredsRow: (d, worth, sum) =>
-      `Hierdie ${d} is ${worth} werd. Skryf dus eers twee nulle: ${sum}.`,
+      `Hierdie ${d} is ${worth} werd. Eers kom twee nulle, vir × 100. Dan × ${d}: ${sum}.`,
     addRows: (whole) => `Tel die rye op. Dus is ${whole}.`,
     yoursColumnsOne:
       "Skryf jou getalle in kolomme. Maal syfer vir syfer, van regs na links. Hou die tiene bo.",

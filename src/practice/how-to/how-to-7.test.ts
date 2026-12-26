@@ -9,6 +9,7 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { UNITS } from "@/homework/kinds";
 import { seededRng } from "../numbers";
 import { howToLesson } from "./index";
+import { placeNames } from "./kit";
 import { actsFor, asksIn, handsOn } from "./act";
 import { ROWS, both, lessons, plain, said, value, type Made } from "./test-lessons";
 
@@ -168,9 +169,48 @@ describe("the seventh set", () => {
     expect(seen).toEqual(new Set(["acute", "right", "obtuse", "straight", "reflex", "revolution"]));
   });
 
+  it("time-24h: for 12:00 itself the last line says noon or midnight, not before or after noon", () => {
+    const last = {
+      en: { noon: /Your time is noon itself/, midnight: /Your time is midnight itself/ },
+      af: { noon: /Jou tyd is presies die middag/, midnight: /Jou tyd is presies middernag/ },
+    };
+    const asked = new Map<string, number>();
+    const given: Record<string, "noon" | "midnight"> = {
+      "12:00 p.m.": "noon",
+      "12:00 nm.": "noon",
+      "12:00": "noon",
+      "12:00 a.m.": "midnight",
+      "12:00 vm.": "midnight",
+      "00:00": "midnight",
+    };
+    for (const { own, lesson, lang } of lessons("time-24h", 150)) {
+      const [time] = /\d\d?:\d\d(?: (?:[ap]\.m|[vn]m)\.)?/.exec(plain(own.prompt))!;
+      const is = given[time];
+      for (const way of both(lesson)) {
+        const line = plain(way.at(-1)!.say);
+        const itself = Object.values(last[lang]).some((x) => x.test(line));
+        expect(itself, `${time}: ${line}`).toBe(!!is);
+        if (is) expect(line).toMatch(last[lang][is]);
+        if (is) expect(line).not.toMatch(/\d|before or after|voor of ná|first or|eerste of/);
+      }
+      if (is) asked.set(`${lang} ${time}`, (asked.get(`${lang} ${time}`) ?? 0) + 1);
+    }
+    // Every way of asking it has a lesson, in both languages.
+    expect([...asked.keys()].sort()).toEqual([
+      "af 00:00",
+      "af 12:00",
+      "af 12:00 nm.",
+      "af 12:00 vm.",
+      "en 00:00",
+      "en 12:00",
+      "en 12:00 a.m.",
+      "en 12:00 p.m.",
+    ]);
+  }, 120_000);
+
   it("time-24h: with 12 or 00 in it the child first decides: before or after noon?", () => {
     let twelve = 0;
-    for (const { lesson, lang } of lessons("time-24h", 30)) {
+    for (const { own, lesson, lang } of lessons("time-24h", 30)) {
       expect(all(lesson)).not.toMatch(/After noon we go on: 13|Ná die middag gaan ons aan: 13/);
       const [, h] = /(\d\d):\d\d/.exec(
         `${plain(lesson.prompt)} ${plain(lesson.answer)}`.replace(/\d+:\d+ [apvn]\.?m\./, ""),
@@ -180,7 +220,10 @@ describe("the seventh set", () => {
       const asked = lesson.steps.flatMap((s) => (s.choose ? [s.choose] : []));
       expect(asked).toHaveLength(1);
       expect(asked[0].right).toBe(h === "12" ? 1 : 0);
-      if (h === "12")
+      // "12:00 p.m. = □": there 12:00 is the answer, so the same thing is said without it.
+      if (h === "12" && plain(String(own.answer)) === "12:00")
+        expect(said(lesson.steps)).toMatch(/middle of the day|helfte van die dag/);
+      else if (h === "12")
         expect(said(lesson.steps)).toMatch(lang === "af" ? /12:01 tot 12:59/ : /12:01 to 12:59/);
     }
     expect(twelve).toBeGreaterThan(5);
@@ -271,5 +314,97 @@ describe("the seventh set", () => {
       expect(plain(lesson.prompt)).toMatch(/1\/[28] /);
       expect(said(lesson.another)).toMatch(/A quarter is half of that|Kwart is weer die helfte/);
     }
+  });
+
+  /** A second way asks something, and which choice is right is worked out here once more. */
+  const choices = (steps: Made["lesson"]["steps"]) =>
+    steps.flatMap((x) => ("choose" in x && x.choose ? [x.choose as Choice] : []));
+  type Choice = { question: string; options: { text: string; tip?: string }[]; right: number };
+
+  it("count-on: the tip about columns is true, and every second way asks something", () => {
+    let columns = 0;
+    let first = 0;
+    for (const { lesson, lang, row: from } of lessons("count-on", 20)) {
+      const row = nums(lesson.prompt.split("\n")[1]);
+      const by = row[1] - row[0];
+      const four = [...row, value(lesson.answer)];
+      const asks = choices(lesson.another);
+      expect(asks.length, lesson.prompt).toBeGreaterThan(0);
+      const places = placeNames({
+        h: howToMessagesFor(lang),
+        m: messagesFor(lang),
+        grade: from.grade,
+      } as never);
+      for (const { question, options, right } of asks) {
+        const good = options[right].text;
+        if (/column|kolom/.test(question)) {
+          columns++;
+          options.forEach((o, i) => {
+            const p = places.findIndex((x) => o.text === x);
+            expect(p, o.text).toBeGreaterThanOrEqual(0);
+            const digit = (n: number) => Math.floor(n / 10 ** p) % 10;
+            const always = four.slice(1).every((n, k) => digit(n) !== digit(four[k]));
+            expect(always, `${four}: ${o.text}`).toBe(i === right);
+            if (i !== right) expect(o.tip).toMatch(/not change with every|verander nie met elke/);
+          });
+        } else if (/tower|toring/.test(question)) {
+          expect(/more|meer/.test(good)).toBe(by > 0);
+        } else {
+          first++;
+          const [size, start] = nums(question);
+          expect(start).toBe(row[2]);
+          const unit = Math.abs(value(good) - start);
+          expect(Math.sign(value(good) - start)).toBe(Math.sign(by));
+          expect(unit).toBe(size);
+          // Whole small steps, more than one, make the jump.
+          expect(Math.abs(by) % unit).toBe(0);
+          expect(Math.abs(by) / unit).toBeGreaterThan(1);
+          expect(options.filter((o) => value(o.text) === value(good))).toHaveLength(1);
+        }
+      }
+    }
+    expect(columns).toBeGreaterThan(50);
+    expect(first).toBeGreaterThan(50);
+  });
+
+  it("convert-units with a fraction: both ways ask how much a part is, and only one is right", () => {
+    let halves = 0;
+    let seen = 0;
+    for (const { own, lesson } of lessons("convert-units", 30)) {
+      const [, part, big, small] = /(\d+\/\d+) (\S+) = □ (\S+)$/.exec(plain(lesson.prompt)) ?? [];
+      if (!part) continue;
+      seen++;
+      const d = Number(part.split("/")[1]);
+      const per = 10 ** Object.values(UNITS).find((u) => u.big === big && u.small === small)!.tens;
+      const [first, second] = [choices(lesson.steps), choices(lesson.another)];
+      expect([first.length, second.length], plain(lesson.prompt)).toEqual([1, 1]);
+      for (const { question, options, right } of [...first, ...second]) {
+        expect(options.length).toBeGreaterThan(1);
+        const amount = (t: string) => value(t.replace(/\D+$/, ""));
+        const good = amount(options[right].text);
+        // So many of them are the whole unit again.
+        expect(good * d, plain(question)).toBe(per);
+        options.forEach((o, i) => {
+          if (i !== right) expect(amount(o.text) * d, plain(question)).not.toBe(per);
+          // "Check: 200 + 200 = 400, not 500."
+          const check = /(\d[\d ]*) ([+×]) (\d[\d ]*) = (\d[\d ]*), (?:not|nie) (\d[\d ]*)/.exec(
+            plain(o.tip ?? ""),
+          );
+          if (!check) return;
+          const [a, b, c, not] = [check[1], check[3], check[4], check[5]].map((x) =>
+            value(x.trim()),
+          );
+          expect(check[2] === "+" ? a + b : a * b).toBe(c);
+          expect(c).not.toBe(not);
+        });
+        if (/half|helfte/.test(question)) {
+          halves++;
+          expect(nums(question)[0]).toBe(good * 2);
+        }
+        expect(options.map((o) => amount(o.text))).not.toContain(value(String(own.answer)));
+      }
+    }
+    expect(seen).toBeGreaterThan(300);
+    expect(halves).toBeGreaterThan(100);
   });
 });

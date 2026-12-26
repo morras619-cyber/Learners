@@ -124,7 +124,7 @@ export const howTo6En = {
     doubleAll: "Double means the whole line two times, not one more group.",
     halfOfTen: "5 is half of 10, so take half of that line, not double.",
     lastLine: (sum: S) => `So the last line is ${sum}.`,
-    askWorth: (d: S, b: S) => `Next is the ${d} in ${b}. What do we multiply by?`,
+    askWorth: (d: S, b: S) => `How much is the ${d} in ${b} worth?`,
     looksOnly: (d: S) => `Look at the place where the ${d} stands. It is worth more than ${d}.`,
     tooBig: (d: S) => `Look at the place where the ${d} stands. That is too much.`,
     askWrite: (sum: S) => `${sum}. Which digit do we write under the units?`,
@@ -143,9 +143,9 @@ export const howTo6En = {
     firstRowPlain: (d: S, sum: S) => `First by the ${d} units, from right to left: ${sum}.`,
     tapNext: "Tap for the next row.",
     tensRow: (d: S, worth: S, sum: S) =>
-      `The ${d} is worth ${worth}. So write a 0 first. Then multiply by ${d}: ${sum}.`,
+      `The ${d} is worth ${worth}. A 0 comes first, for × 10. Then × ${d}: ${sum}.`,
     hundredsRow: (d: S, worth: S, sum: S) =>
-      `This ${d} is worth ${worth}. So write two zeros first: ${sum}.`,
+      `This ${d} is worth ${worth}. Two zeros come first, for × 100. Then × ${d}: ${sum}.`,
     addRows: (whole: S) => `Add the rows. So ${whole}.`,
     yoursColumnsOne:
       "Write your numbers in columns. Multiply digit by digit, from right to left. Keep the tens above.",

@@ -51,6 +51,8 @@ export function howToMultiply(s: Setting): HowTo | null {
     // The zeros of the first block are only those of the tens and hundreds.
     if (lead % 10 === 0 || lead < 4 || own.includes(p) || own.includes(q) || p === q) return null;
     if (q % 10 === 1 || (worths(p).length === 1 && worths(q).length === 1)) return null;
+    // "How much is the 7 in 77 worth?" would have two answers.
+    if (s.grade > 5 && new Set(digits(q)).size < digits(q).length) return null;
     return s.grade <= 5 && linesFor(q) === null ? null : { p, q };
   }, 2000);
   if (!x) return null;
