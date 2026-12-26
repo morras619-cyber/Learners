@@ -62,6 +62,7 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
+import { roundEnding } from "@/practice/round-ending";
 import { topicsWorkedOn } from "@/practice/session-end";
 import type { Visual } from "@/practice/visuals";
 
@@ -480,6 +481,17 @@ async function roundEnd(
     topicIds: worked.map((t) => t.id),
   });
   const short = underHalf(view.correctCount, view.total);
+  const topicIds = worked.map((t) => t.id);
+  const { correctCount, total } = view;
+  const equal =
+    (await roundEnding(db, learner, { correctCount, total, topicIds }, { allowDraftContent })) ===
+    "choose";
+  const again =
+    !next &&
+    view.activity === "round" &&
+    (await ownPracticeToday(db, learner, view.topic.id, { allowDraftContent })).practice
+      ? { label: m.kids.practiseAgain, topicId: view.topic.id }
+      : null;
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
@@ -493,9 +505,13 @@ async function roundEnd(
         ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
         : []),
     ],
-    goodStop: w.goodStop,
+    goodStop: equal ? w.choose : w.goodStop,
     stop: w.stop,
-    next: next && { ...next, line: `${w.ifMore} ${next.line}` },
+    next: next && { ...next, line: equal ? next.line : `${w.ifMore} ${next.line}` },
+    // #86, as on the website: `carryOn` is there when carrying on and stopping are equal buttons.
+    ...(equal && { carryOn: w.carryOn }),
+    // No step from the planner: this topic once more, without what the child stopped (#98).
+    again,
   };
 }
 
@@ -513,6 +529,8 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
   // While help on a question is open, the phone must finish it (POST help) before moving on.
   // The engine would close it silently (the website never skips it), so refuse here.
   const waits = await waitsToday(db, learner, sessionId);
+  const now = await practiceView(db, learnerId, sessionId);
+  if (!now) return waits ? waiting() : notFound();
   if (!waits && now.help && input.data.index !== now.index) return refused("help_open");
   const at = { sessionId, index: input.data.index };
   const reply = async (
@@ -529,8 +547,6 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
   const result: Awaited<ReturnType<typeof submitAnswer>> = waits
     ? { ok: false, reason: "not_found" }
     : await submitAnswer(
-  const now = await practiceView(db, learnerId, sessionId);
-  if (!now) return waits ? waiting() : notFound();
         await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
         learnerId,
         { sessionId, ...input.data },

@@ -37,6 +37,7 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
+import { roundEnding } from "@/practice/round-ending";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
 import { childTopicName } from "@/lib/topic-name";
@@ -63,10 +64,10 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // (#114: a question no child may be asked any more is taken out here, before it is read.)
   const waits = await waitsToday(getLearnerDb(), learner, sessionId);
   if (waits) redirect(`/kids/topics/${waits}?resting=1`);
-  // Opened again on the second question: the first one's steps teach how, as they did before.
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getLearnerDb(), learner.id, sessionId);
   if (!view) notFound();
+  // Opened again on the second question: the first one's steps teach how, as they did before.
   const help =
     view.help?.step === "twin"
       ? {
@@ -189,6 +190,20 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         },
       )
     : null;
+  // #86: after a round that went well, carrying on and stopping are two equal buttons; after a stop,
+  // a rest or few right answers "Stop for now" comes first.
+  const equal =
+    done &&
+    (await roundEnding(
+      getLearnerDb(),
+      learner,
+      {
+        correctCount: view.correctCount,
+        total: view.total,
+        topicIds: worked.map((t) => t.id),
+      },
+      { allowDraftContent: getConfig().allowDraftContent },
+    )) === "choose";
   const finishLines = [
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
@@ -220,12 +235,41 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           {a.starLabel}
         </p>
       )}
-      {done && (
+      {equal && (
+        <>
+          {next && (
+            <p data-testid="next-step" className="text-lg font-semibold text-zinc-700">
+              {next.mission}
+            </p>
+          )}
+          <div data-testid="carry-on-or-stop" className="grid grid-cols-2 gap-3">
+            {next ? (
+              <Link href={next.target} className={quiet}>
+                {end.carryOn}
+              </Link>
+            ) : again ? (
+              <form action={again.action}>
+                <button type="submit" className={quiet}>
+                  {again.label}
+                </button>
+              </form>
+            ) : (
+              <Link href={subjectHref} className={quiet}>
+                {mixed ? a.backToSubject : t.chooseAnotherTopic}
+              </Link>
+            )}
+            <Link href="/kids/home" className={quiet}>
+              {end.stop}
+            </Link>
+          </div>
+        </>
+      )}
+      {done && !equal && (
         <Link href="/kids/home" className={primary}>
           {end.stop}
         </Link>
       )}
-      {next && (
+      {next && !equal && (
         <div data-testid="next-step" className="flex w-full flex-col items-center gap-2">
           <p className="text-lg font-semibold text-zinc-700">
             {end.ifMore} {next.mission}
@@ -236,9 +280,10 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         </div>
       )}
       {done ? (
-        // Calm: one main action and at most one other: the planner's step, else this round again,
-        // else the subject. The cross at the top still leads to the topic or subject.
-        !next && (
+        // Calm: stopping and at most one other: the planner's step, else this round again, else the
+        // subject. The cross at the top still leads to the topic or subject.
+        !next &&
+        !equal && (
           <div className={sk.quietLinks}>
             {again ? (
               <form action={again.action}>
@@ -353,7 +398,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                     </p>
                   ))}
                   <p data-testid="good-stop" className="text-lg font-semibold text-zinc-700">
-                    {end.goodStop}
+                    {equal ? end.choose : end.goodStop}
                   </p>
                   <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>
                 </section>

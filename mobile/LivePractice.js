@@ -412,6 +412,13 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
   const t = (en, af) => (lang ? af : en);
   const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;
   const next = end && offeredStep(end.next);
+  // #86: the planner's step, else this topic once more; and whether it stands equal to stopping.
+  const carryOn = next
+    ? { label: next.action, step: next.step }
+    : end?.again?.topicId
+      ? { label: end.again.label, step: { kind: "topic", topicId: end.again.topicId } }
+      : null;
+  const equal = !!(end?.carryOn && carryOn);
   return (
     <View style={s.card}>
       <BuddyPortrait buddy={buddy} excited={celebrates(view)} style={s.mascot} />
@@ -429,15 +436,30 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
       {end ? (
         <>
           <Text style={s.label}>{end.goodStop}</Text>
-          <Button variant="primary" label={end.stop} onPress={onStop} />
+          {equal && next && <Text style={s.body}>{next.line}</Text>}
+          {equal ? (
+            <View style={s.equal}>
+              <View style={s.half}>
+                <Button
+                  label={next ? end.carryOn : carryOn.label}
+                  onPress={() => onNext(carryOn.step)}
+                />
+              </View>
+              <View style={s.half}>
+                <Button label={end.stop} onPress={onStop} />
+              </View>
+            </View>
+          ) : (
+            <Button variant="primary" label={end.stop} onPress={onStop} />
+          )}
         </>
       ) : (
         <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
       )}
-      {next && (
+      {carryOn && !equal && (
         <>
-          <Text style={s.body}>{next.line}</Text>
-          <Button label={next.action} onPress={() => onNext(next.step)} />
+          {next && <Text style={s.body}>{next.line}</Text>}
+          <Button label={carryOn.label} onPress={() => onNext(carryOn.step)} />
         </>
       )}
     </View>
@@ -920,6 +942,8 @@ const s = StyleSheet.create({
     flexShrink: 0,
   },
   horizontalButton: { flex: 1 },
+  equal: { flexDirection: "row", gap: 10, alignItems: "stretch" },
+  half: { flex: 1 },
   primary: { backgroundColor: WRAGGIES.teal, borderColor: WRAGGIES.teal },
   primaryLabel: { color: "white" },
   link: { backgroundColor: "transparent", borderWidth: 0 },
