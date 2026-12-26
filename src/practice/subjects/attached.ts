@@ -16,6 +16,8 @@ export type Attached = { read: { en: string; af: string } } & (
   | { kind: "source"; object?: true }
   | { kind: "compare" }
   | { kind: "budget"; stall?: true }
+  | { kind: "lever" }
+  | { kind: "leverClass"; own: "broom" | "suitcase" }
 );
 
 export const ATTACHED: Record<string, Attached> = {
@@ -206,4 +208,53 @@ export const ATTACHED: Record<string, Attached> = {
   "EMS-G7-T2-04-02-Q2": { kind: "budget", stall: true, read: { en: "f95ad853", af: "79b4bbd7" } },
   "EMS-G7-T2-04-02-Q4": { kind: "budget", stall: true, read: { en: "7f11a8fd", af: "f4ed2368" } },
   "EMS-G7-T3-02-06-Q8": { kind: "budget", stall: true, read: { en: "61bb5867", af: "7a6b89b4" } },
+
+  // Technology: where the pivot of a lever must be, and what it gains.
+  "TECH-G7-T1-02-01-Q3": { kind: "lever", read: { en: "278c18a5", af: "5551da8f" } },
+  "TECH-G7-T1-02-01-Q4": { kind: "lever", read: { en: "4cb08803", af: "fa7d05e9" } },
+  "TECH-G7-T1-02-01-Q5": { kind: "lever", read: { en: "895a5cd9", af: "a5965465" } },
+  "TECH-G7-T1-02-01-Q6": { kind: "lever", read: { en: "d583533e", af: "4fec8420" } },
+  "TECH-G7-T3-04-01-Q3": { kind: "lever", read: { en: "b5c58c39", af: "d6f6b895" } },
+  "TECH-G7-T3-07-01-Q5": { kind: "lever", read: { en: "d02c5149", af: "b4a0b063" } },
+  // Technology: what is in the middle of a tool.
+  "TECH-G7-T1-02-01-Q7": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "de328a3b", af: "f095fe84" },
+  },
+  "TECH-G7-T1-02-02-Q1": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "21151fa4", af: "0da3be3b" },
+  },
+  "TECH-G7-T1-02-02-Q2": {
+    kind: "leverClass",
+    own: "suitcase",
+    read: { en: "73491996", af: "1b797066" },
+  },
+  "TECH-G7-T1-02-02-Q3": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "9253a05b", af: "53757b0f" },
+  },
+  "TECH-G7-T1-02-02-Q4": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "c80f9235", af: "53d1a999" },
+  },
+  "TECH-G7-T1-02-02-Q5": {
+    kind: "leverClass",
+    own: "suitcase",
+    read: { en: "a53e5c74", af: "0023cd38" },
+  },
+  "TECH-G7-T1-02-02-Q7": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "b202203e", af: "c6d43231" },
+  },
+  "TECH-G7-T3-07-01-Q2": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "143229e3", af: "88101742" },
+  },
 };

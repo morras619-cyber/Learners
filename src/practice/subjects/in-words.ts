@@ -7,11 +7,14 @@ import type { Card, WordStep } from "../words/lesson";
 import { formatNumber } from "../numbers";
 import { breakAt, conducts, works, type CircuitScene } from "./circuit";
 import { endOf, marksOf } from "./history";
+import { lifts, PLANK } from "./lever";
 import { outOf, rand, sum, type Entry } from "./money";
 import { cmOf } from "./scale";
 import { at, next } from "./town";
 import type { Lang, Scene, SubjectStep } from "./types";
 import { SAY_AF, SAY_EN } from "./scene-words";
+import { AF } from "./words-af";
+import { EN } from "./words-en";
 
 /** What the picture shows, in a few short lines. It never says what the child has to find out. */
 export function sceneLines(scene: Scene, lang: Lang): string[] {
@@ -119,6 +122,31 @@ export function sceneLines(scene: Scene, lang: Lang): string[] {
       return [t.bar(rand(scene.income), list(scene.blocks)), scene.free ? t.free : ""].filter(
         Boolean,
       );
+    case "lever": {
+      const bricks = (lang === "af" ? AF : EN).lever.bricks;
+      const { load, effort, pivot, moved } = scene;
+      return [
+        effort ? t.lever(bricks(load), bricks(effort)) : t.noEffort(bricks(load)),
+        pivot === undefined ? t.noPivot : t.pivotAt(pivot, PLANK - pivot),
+        ...(moved
+          ? [
+              moved.load !== "?"
+                ? t.wentUp(moved.load)
+                : pivot! * 2 < PLANK
+                  ? t.movedLess
+                  : t.movedMore,
+            ]
+          : [lifts(scene) && scene.tried ? t.up : t.down]),
+      ];
+    }
+    case "levers":
+      return scene.items.map((x, i) => t.oneOf(i + 1, x.pivot, PLANK - x.pivot));
+    case "tool":
+      return [t.tools[scene.tool]];
+    case "build":
+      return [
+        t.stick(scene.places.map((p, i) => t.spot(i + 1, p ? scene.names[p] : t.bare)).join(", ")),
+      ];
   }
 }
 

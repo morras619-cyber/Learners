@@ -14,6 +14,7 @@ import { energyLesson, gapLesson, pathLesson, type GapThings } from "./circuit-l
 import { ITEMS, type ItemKey } from "./circuit";
 import { compareLesson, sourceLesson, timelineLesson, type TimeOptions } from "./history-lessons";
 import { compassLesson, gridLesson, scaleLesson, type ScaleOptions } from "./map-lessons";
+import { leverClassLesson, leverLesson, type LeverOptions } from "./lever-lessons";
 import { budgetLesson, type BudgetOptions } from "./money-lessons";
 import { TOWNS } from "./town";
 import type { Lang, SubjectKind, SubjectLesson } from "./types";
@@ -318,6 +319,23 @@ const PLANS: BudgetOptions[] = [
   },
 ];
 
+const LEVERS: LeverOptions[] = [
+  {
+    load: 6,
+    light: 2,
+    cm: 60,
+    own: [{ pivot: 4 }, { pivot: 2, mirrored: true }, { pivot: 6 }],
+    turns: [1, 2, 0, 1],
+  },
+  {
+    load: 12,
+    light: 4,
+    cm: 45,
+    own: [{ pivot: 6, mirrored: true }, { pivot: 4 }, { pivot: 2 }],
+    turns: [2, 1, 1, 0],
+  },
+];
+
 const words = (s: string) => s.toLocaleLowerCase("en").match(/[\p{L}\p{N}'-]+/gu) ?? [];
 /** Is this answer, as whole words, the child's own answer? */
 const tells = (answer: string, right: string[]) => {
@@ -365,6 +383,10 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
         return [compareLesson(lang)];
       case "budget":
         return PLANS.filter((p) => !!p.stall === !!use.stall).map((p) => budgetLesson(lang, p));
+      case "lever":
+        return LEVERS.map((x) => leverLesson(lang, x));
+      case "leverClass":
+        return [leverClassLesson(lang, use.own)];
     }
   })();
   // A block named in the question at all ("the school is in C2") is not used as an example either.
