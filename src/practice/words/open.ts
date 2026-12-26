@@ -113,6 +113,12 @@ export function hasWordLesson(
   return !!ask && lessonsFor(ask).length > 0;
 }
 
+/** The kind of a hand-written question (kinds.ts); null when no rule is sure. */
+export function wordKindOf(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
+  const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return ask && wordKind(ask);
+}
+
 /** Is there a lesson for the question on the screen? Records nothing. */
 export async function wordLessonOffered(
   db: Db,

@@ -19,9 +19,15 @@ import {
   type PracticeQuestion,
   type RoundSize,
 } from "./session";
-import { hasWordLesson } from "./words/open";
+import { hasWordLesson, wordKindOf } from "./words/open";
 
-type Opts = { allowDraftContent: boolean; heldObjectives?: ReadonlySet<string>; rng?: Rng };
+type Opts = {
+  allowDraftContent: boolean;
+  heldObjectives?: ReadonlySet<string>;
+  /** A question: the lesson must be about its kind (look-again.ts). */
+  like?: string;
+  rng?: Rng;
+};
 
 /** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
 function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rng) {
@@ -56,7 +62,23 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
     ...questions.filter((q) => needs.has(q.objectiveId)),
     ...questions.filter((q) => !needs.has(q.objectiveId)),
   ];
-  const first = inTurn.find((q) => teaches(q, topic.subject.code, learner, rng));
+  const kind = (q: PracticeQuestion) => {
+    if (q.templateKey) return q.templateKey;
+    const item = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), rng);
+    return wordKindOf(item, topic.subject.code, learner.gradeNumber);
+  };
+  const like = opts.like && inTurn.find((q) => q.id === opts.like);
+  if (opts.like && !like) return null;
+  const about = like && kind(like);
+  // The same setting of a sum gets new numbers; a hand-written one can only be asked again.
+  const candidates = like
+    ? [
+        ...(like.templateKey ? [like] : []),
+        ...inTurn.filter((q) => q !== like && about && kind(q) === about),
+        like,
+      ]
+    : inTurn;
+  const first = candidates.find((q) => teaches(q, topic.subject.code, learner, rng));
   return first ? { questions, first } : null;
 }
 
