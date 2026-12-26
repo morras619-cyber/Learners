@@ -36,7 +36,12 @@ import {
   type DxScreenQuestion,
 } from "@/diagnosis/checkup";
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
-import { startOpenStep, withoutHeldLesson, type OpenPlan } from "@/diagnosis/held-steps";
+import {
+  startOpenStep,
+  withoutHeldLesson,
+  type OpenPlan,
+  onlyRepeats,
+} from "@/diagnosis/held-steps";
 import { topicDiagnosis } from "@/diagnosis/report";
 import { heldLessonMessagesFor } from "@/i18n/held-lesson";
 import { learnerOptions, topicTitles } from "@/curriculum/browse";
@@ -600,7 +605,11 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
   if (way === null) return refused("not_available");
   const lesson = await lessonFor(db, learner, skillId, getConfig().allowDraftContent, way);
   if (!lesson) return notFound();
-  if (!(await lessonAllowed(db, learner.id, skillId, lesson.explanation)))
+  if (
+    !(await lessonAllowed(db, learner.id, skillId, lesson.explanation)) ||
+    // #114: "another way" is held back; the first one again would only repeat what did not help.
+    (await onlyRepeats(db, skillId, asked, lesson))
+  )
     return refused("not_available");
   // A skill a teaching journey is teaching gets its lessons from the journey alone, so the
   // engine decides when the second explanation comes ("B helped" must rest on B coming then).

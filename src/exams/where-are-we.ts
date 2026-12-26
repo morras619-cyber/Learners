@@ -5,6 +5,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { takeOutHeld } from "@/curriculum/held-content";
 import { leaveOut } from "@/db/leave-out";
 import { restingObjectives } from "@/learning/planner/resting-skills";
@@ -99,8 +100,33 @@ export async function answerTestToday(
     (await testScreen(db, learner.id, input.testId)) !== screen
   )
     return { ok: false, reason: "not_found" };
-  return submitTypedAnswer(db, learner.id, answer);
+  try {
+    return await submitTypedAnswer(onlyOnScreen(db, input.testId, screen), learner.id, answer);
+  } catch (e) {
+    if (e instanceof OtherScreen) return { ok: false, reason: "not_found" };
+    throw e;
+  }
 }
+
+class OtherScreen extends Error {}
+/**
+ * The database for storing one answer: the transaction that stores it (submitTestAnswer, part of
+ * the content version and so not edited) first locks the test and looks at the screen once more.
+ * A question taken out just before is then noticed; one taken out just after waits for the answer.
+ */
+const onlyOnScreen = (db: Db, testId: string, screen: number): Db =>
+  new Proxy(db, {
+    get(target, key) {
+      if (key !== "$transaction") return Reflect.get(target, key);
+      return (store: (tx: Prisma.TransactionClient) => Promise<unknown>) =>
+        target.$transaction(async (tx) => {
+          const [row] = await tx.$queryRaw<{ plan: unknown }[]>`
+            SELECT "plan" FROM "app"."practice_tests" WHERE "id" = ${testId}::uuid FOR UPDATE`;
+          if (!row || screenOf(row.plan) !== screen) throw new OtherScreen();
+          return store(tx);
+        });
+    },
+  });
 
 /** Does something in this child's own check rest today? Then its end says it was left out. */
 export async function checkSkips(db: Db, learner: Learner, testId: string, opts: Opts) {
