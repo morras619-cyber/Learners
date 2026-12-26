@@ -3,8 +3,8 @@
  *
  * - "What is the value of the 4 in 4,4?" offers 0,4 and 4. Both are true, one was marked wrong.
  *   Such a number is drawn again until the digit stands in it once.
- * - A square was offered with "quadrilateral" beside "square", and a diameter with "chord" beside
- *   "diameter". The wider name is true too, so it is left out.
+ * - A square was offered with "rectangle" beside "square", and a diameter with "chord" beside
+ *   "diameter". The other name is true too, so a false name takes its place.
  *
  * The templates are part of the content version, so their files stay as they are and the fix sits
  * around them: loading this file replaces their `generate` in the running program. Every page and
@@ -12,16 +12,17 @@
  * The same start of the random numbers still gives the same question every time.
  */
 import type { Messages } from "@/i18n/en";
-import { digitStandsOnce, widerNames } from "./one-true";
+import { digitStandsOnce, NAME_KINDS, oneTrueName } from "./one-true";
 import { seededRng, type Rng } from "./numbers";
 import type { GeneratedQuestion } from "./template-kit";
 import { TEMPLATES } from "./templates";
 
-function withoutWiderNames(q: GeneratedQuestion, m: Messages): GeneratedQuestion {
-  if (q.type !== "multiple_choice") return q;
-  const wider = widerNames(q.visual, m);
-  const choices = q.choices.filter((c) => c === q.answer || !wider.includes(c));
-  return choices.length === q.choices.length ? q : { ...q, choices };
+/** The names this lesson works with, from the settings of the question. */
+function namesOf(key: string, p: unknown, { mq }: Messages): string[] {
+  const { shapes = [], solids = [], parts = [] } = p as Record<string, string[] | undefined>;
+  if (key === "name-shape") return shapes.map((x) => (mq.shapeName as Record<string, string>)[x]);
+  if (key === "name-solid") return solids.map((x) => (mq.solidName as Record<string, string>)[x]);
+  return parts.map((x) => (mq.circlePart as Record<string, string>)[x]);
 }
 
 const REDRAWS = 100;
@@ -47,6 +48,10 @@ around("decimal-place-value", (first) => (p, rng, m) => {
     if (digitStandsOnce(q.prompt)) return q;
   }
 });
-for (const key of ["name-shape", "circle-part"] as const) {
-  around(key, (first) => (p, rng, m) => withoutWiderNames(first(p, rng, m), m));
+for (const key of NAME_KINDS) {
+  around(key, (first) => (p, rng, m) => {
+    const q = first(p, rng, m);
+    const choices = "choices" in q ? oneTrueName(key, q, namesOf(key, p, m), m) : null;
+    return choices ? ({ ...q, choices } as GeneratedQuestion) : q;
+  });
 }

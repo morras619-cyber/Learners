@@ -21,10 +21,8 @@ export const SETTINGS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap(
 
 export type Unfair = { key: string; q: GeneratedQuestion; m: Messages; found: string[] };
 
-/** The questions where the choices that are true are not exactly the one marked right. */
-export function unfairDraws(times: number, start: number, kinds?: string[]) {
-  const out: Unfair[] = [];
-  const judged = new Set<string>();
+/** Every question with choices, one after the other: the same start gives the same questions. */
+export function* choiceDraws(times: number, start: number, kinds?: string[]) {
   let seed = start;
   for (const language of ["en", "af"] as const) {
     const m = messagesFor(language);
@@ -33,14 +31,22 @@ export function unfairDraws(times: number, start: number, kinds?: string[]) {
       for (const level of [1, 2, 3] as const) {
         for (let i = 0; i < times; i++) {
           const q = questionAtLevel(key, params, level, seededRng(++seed), m);
-          if (q.type !== "multiple_choice") continue;
-          const found = trueChoices(key, q, m);
-          if (!found) continue;
-          judged.add(key);
-          if (found.length !== 1 || found[0] !== q.answer) out.push({ key, q, m, found });
+          if (q.type === "multiple_choice") yield { key, params, level, q, m, seed };
         }
       }
     }
+  }
+}
+
+/** The questions where the choices that are true are not exactly the one marked right. */
+export function unfairDraws(times: number, start: number, kinds?: string[]) {
+  const out: Unfair[] = [];
+  const judged = new Set<string>();
+  for (const { key, q, m } of choiceDraws(times, start, kinds)) {
+    const found = trueChoices(key, q, m);
+    if (!found) continue;
+    judged.add(key);
+    if (found.length !== 1 || found[0] !== q.answer) out.push({ key, q, m, found });
   }
   return { out, judged };
 }
