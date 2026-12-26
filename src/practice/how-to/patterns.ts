@@ -5,6 +5,7 @@
  * difference or ratio, input and output, tables); Senior Phase tables and rules.
  */
 import { pick, randomInt, shuffle } from "../numbers";
+import { ask } from "./kit-3";
 import { words8 } from "./kit-8";
 import type { Scene } from "../tutor";
 import {
@@ -376,7 +377,19 @@ export function howToTable(s: Setting): HowTo | null {
   const list = (xs: number[]) => xs.map(f).join(", ");
   const top = say(w.outputs(list(outputs), f(a)), openJumps(outputs));
   // First the table as it stands; then the child makes the jumps from output to output.
-  const start = say(words8(s).table.look, rows(null));
+  // The child decides what comes out, before the lesson says it.
+  const t8 = words8(s).table;
+  const start = say(t8.look, rows(null));
+  const out = ask(
+    s.rng,
+    t8.askOut(f(x)),
+    f(at(x)),
+    [
+      [f(at(4) + 1), t8.onlyOne(f(a))],
+      far ? [f(at(5)), t8.tooSoon(f(at(5)), f(x))] : [f(at(6)), t8.tooFar],
+      ...(b && far ? [[f(a * x), t8.noAdd(`${f(x)} × ${f(a)}`, f(b))] as [string, string]] : []),
+    ].slice(b && far ? 1 : 0) as [string, string][],
+  );
   const byRule = [
     start,
     top,
@@ -400,7 +413,7 @@ export function howToTable(s: Setting): HowTo | null {
       cols: [check - 1],
       text: work(check),
     }),
-    say(w.use(f(x), work(x)), rows(f(at(x)))),
+    { ...say(w.use(f(x), work(x)), rows(f(at(x)))), before: rows(null), ...out },
     yours(w.yoursRule),
   ];
   const k = x - 4;
@@ -428,7 +441,11 @@ export function howToTable(s: Setting): HowTo | null {
     : [
         start,
         top,
-        say(w.oneMore(f(x), f(a), `${f(at(4))} + ${f(a)} = ${f(at(x))}`), rows(f(at(x)))),
+        {
+          ...say(w.oneMore(f(x), f(a), `${f(at(4))} + ${f(a)} = ${f(at(x))}`), rows(f(at(x)))),
+          before: rows(null),
+          ...out,
+        },
         yours(w.yoursUp),
       ];
   return {

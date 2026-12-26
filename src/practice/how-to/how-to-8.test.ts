@@ -22,7 +22,13 @@ function worth(t: string): number {
 describe("nothing is only watched any more", () => {
   it.each(KINDS)("%s: something to do from the second step, in both ways", (kind) => {
     let ways = 0;
-    for (const { lesson, row } of lessons(kind, 8))
+    for (const { lesson, row } of lessons(kind, 8)) {
+      // Not only tapping: the first way always asks the child to decide something.
+      const first = actsFor(lesson.steps, row.grade, { yours: true });
+      expect(
+        first.some((a) => a?.kind === "pick"),
+        lesson.prompt,
+      ).toBe(true);
       both(lesson).forEach((steps, second) => {
         ways++;
         // The second way asks nothing: its answer is known by then (TutorDo.tsx).
@@ -30,6 +36,7 @@ describe("nothing is only watched any more", () => {
         expect(acts[1]?.kind, `${kind} ${plain(steps[1].say)}`).toMatch(/tap|pick/);
         expect(steps.length).toBeLessThanOrEqual(7);
       });
+    }
     expect(ways).toBeGreaterThan(40);
   });
 });

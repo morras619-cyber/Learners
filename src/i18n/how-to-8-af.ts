@@ -97,10 +97,11 @@ export const howTo8Af: HowTo8Messages = {
     otherSign: (x, n) => `Dit het 'n ander teken: ${x} = ${n}.`,
     turnIs: (x, y, n) => `${x} = ${n} en ${y} = ${n}. Die volgorde mag verander.`,
     yoursTurn: "Nou joune. Soek dieselfde twee getalle met dieselfde teken, net omgedraai.",
-    altBars: (x, y) => `Twee stawe onder mekaar: ${x} en ${y}.`,
-    barStart: (x) => `'n Ander manier: 'n staaf van ${x}.`,
-    tapBar: "Tik om die ander staaf daaronder te lê.",
-    barSame: (y) => `Die staaf van ${y} is net so lank.`,
+    altWalks: (x, y) => `Twee stappies op 'n getallelyn: ${x} en ${y}.`,
+    walkStart: (a, b, n) => `'n Ander manier: stap. Eers ${a} treë, dan ${b}. Jy stop by ${n}.`,
+    tapWalk: "Tik om dit andersom te stap.",
+    walkSame: (b, a, n) =>
+      `Eers ${b} treë, dan ${a}. Jy stop weer by ${n}: dieselfde treë, in 'n ander volgorde.`,
     altSums: (x) => `${x}, geskryf as optel.`,
     addStart: (x, sum) => `'n Ander manier: skryf ${x} as optel. ${sum}.`,
     tapSum: "Tik om die ander een te skryf.",
@@ -145,6 +146,11 @@ export const howTo8Af: HowTo8Messages = {
 
   table: {
     look: "Hier is die tabel. Wat gebeur in die onderste ry?",
+    askOut: (x) => `Wat kom uit vir ${x}?`,
+    onlyOne: (a) => `Dit is net 1 meer. Elke sprong is ${a}.`,
+    tooFar: "Dit is een sprong te veel. Kyk na die boonste ry.",
+    tooSoon: (n, x) => `${n} kom uit vir 5. Ons soek ${x}.`,
+    noAdd: (part, b) => `Dit is ${part}. Die + ${b} van die reël kort nog.`,
   },
 
   unit: {

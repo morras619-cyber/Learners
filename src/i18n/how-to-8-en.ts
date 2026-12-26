@@ -105,10 +105,12 @@ export const howTo8En = {
     otherSign: (x: S, n: S) => `That has another sign: ${x} = ${n}.`,
     turnIs: (x: S, y: S, n: S) => `${x} = ${n} and ${y} = ${n}. The order may change.`,
     yoursTurn: "Now yours. Look for the same two numbers with the same sign, only turned round.",
-    altBars: (x: S, y: S) => `Two bars under each other: ${x} and ${y}.`,
-    barStart: (x: S) => `Another way: a bar of ${x}.`,
-    tapBar: "Tap to lay the other bar under it.",
-    barSame: (y: S) => `The bar of ${y} is just as long.`,
+    altWalks: (x: S, y: S) => `Two walks on a number line: ${x} and ${y}.`,
+    walkStart: (a: S, b: S, n: S) =>
+      `Another way: walk. First ${a} steps, then ${b}. You stop at ${n}.`,
+    tapWalk: "Tap to walk the other way round.",
+    walkSame: (b: S, a: S, n: S) =>
+      `First ${b} steps, then ${a}. You stop at ${n} again: the same steps, in another order.`,
     altSums: (x: S) => `${x}, written as adding.`,
     addStart: (x: S, sum: S) => `Another way: write ${x} as adding. ${sum}.`,
     tapSum: "Tap to write the other one.",
@@ -158,6 +160,11 @@ export const howTo8En = {
 
   table: {
     look: "Here is the table. What happens in the bottom row?",
+    askOut: (x: S) => `What comes out for ${x}?`,
+    onlyOne: (a: S) => `That is only 1 more. Every jump is ${a}.`,
+    tooFar: "That is one jump too many. Look at the top row.",
+    tooSoon: (n: S, x: S) => `${n} comes out for 5. We need ${x}.`,
+    noAdd: (part: S, b: S) => `That is ${part}. The + ${b} of the rule is still missing.`,
   },
 
   unit: {

@@ -7,7 +7,18 @@
  */
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import type { DoStep } from "./act";
-import { arrow, box, disc, drawn, open, ringBox, text, upToLit, type Ink, type Part } from "./draw";
+import {
+  arrow,
+  disc,
+  drawn,
+  open,
+  path,
+  ringBox,
+  text,
+  upToLit,
+  type Ink,
+  type Part,
+} from "./draw";
 import { search, upTo, type HowTo, type Setting } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
@@ -300,18 +311,39 @@ function turnRound(s: Setting, op: "+" | "×"): Made | null {
     }),
     show(w.yoursTurn),
   ];
-  // The other way: bars that are as long, or the two sums written as adding.
-  const unit = 320 / total;
-  const bar = (list: [number, Ink][], y: number, when: When): Part[] => {
-    let at = 10;
-    return list.flatMap(([n, ink]) => {
-      const x = at;
-      at += n * unit;
-      return [
-        box(ink, x, y, n * unit, 38, when),
-        text([x + (n * unit) / 2, y + 19], f(n), 22, when),
-      ];
-    });
+  // The other way: two walks on a number line that end together, or the sums written as adding.
+  const spot = (n: number) => 20 + (n / total) * 300;
+  const walk = (jumpsBy: number[], y: number, when: When): Part[] => {
+    let place = 0;
+    return [
+      open(
+        "line",
+        [
+          [14, y],
+          [326, y],
+        ],
+        when,
+      ),
+      ...upTo(0, total).map((n) =>
+        open(
+          "thin",
+          [
+            [spot(n), y - 5],
+            [spot(n), y + 5],
+          ],
+          when,
+        ),
+      ),
+      ...jumpsBy.flatMap((by) => {
+        const [from, to] = [spot(place), spot((place += by))];
+        return [
+          path("lit", `M${from},${y - 8} Q${(from + to) / 2},${y - 50} ${to - 3},${y - 10}`, when),
+          text([(from + to) / 2, y - 42], `+${f(by)}`, 19, { ...when, ink: "lit" }),
+          text([to, y + 18], f(place), 19, when),
+        ];
+      }),
+      text([spot(0), y + 18], "0", 19, when),
+    ];
   };
   const adding = (n: number, times: number) =>
     upToN(times)
@@ -319,27 +351,10 @@ function turnRound(s: Setting, op: "+" | "×"): Made | null {
       .join(" + ");
   const second = plus
     ? drawn(
-        104,
-        w.altBars(given, right),
-        [
-          ...bar(
-            [
-              [a, "a"],
-              [b, "b"],
-            ],
-            8,
-            {},
-          ),
-          ...bar(
-            [
-              [b, "b"],
-              [a, "a"],
-            ],
-            56,
-            { from: 1 },
-          ),
-        ],
-        { taps: [[170, 75]] },
+        166,
+        w.altWalks(given, right),
+        [...walk([a, b], 58, {}), ...walk([b, a], 142, { from: 1 })],
+        { taps: [[170, 126]] },
       )
     : drawn(
         124,
@@ -361,9 +376,12 @@ function turnRound(s: Setting, op: "+" | "×"): Made | null {
     answer: right,
     steps,
     another: [
-      at(plus ? w.barStart(given) : w.addStart(given, `${adding(b, a)} = ${f(total)}`), 0),
+      at(
+        plus ? w.walkStart(A, B, f(total)) : w.addStart(given, `${adding(b, a)} = ${f(total)}`),
+        0,
+      ),
       plus
-        ? at(w.barSame(right), 1, { tap: w.tapBar })
+        ? at(w.walkSame(B, A, f(total)), 1, { tap: w.tapWalk })
         : at(w.addSame(right, `${adding(a, b)} = ${f(total)}`), 1, { tap: w.tapSum }),
       // What the other sign gives is written under the picture.
       under(at(w.notMinus(x, y, f(n)), 1), `${x} = ${f(n)}`),
