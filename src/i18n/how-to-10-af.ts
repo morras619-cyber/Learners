@@ -1,7 +1,7 @@
-/** Konsep: die Afrikaans by how-to-9-en.ts, in dieselfde vorm. Nog deur geen onderwyser nagegaan nie. */
-import type { HowTo9Messages } from "./how-to-9-en";
+/** Konsep: die Afrikaans by how-to-10-en.ts, in dieselfde vorm. Nog deur geen onderwyser nagegaan nie. */
+import type { HowTo10Messages } from "./how-to-10-en";
 
-export const howTo9Af: HowTo9Messages = {
+export const howTo10Af: HowTo10Messages = {
   lines: {
     promptOne: "Is dit 'n lyn, 'n straal of 'n lynstuk?",
     altOne: "'n Reguit lyn. By 'n kolletjie hou dit op, en by 'n pyltjie gaan dit aan.",

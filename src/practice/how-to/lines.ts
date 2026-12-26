@@ -13,7 +13,7 @@ import { W, arrow, disc, drawn, open, poly, ringBox, text, type P, type Part } f
 import { upTo, type HowTo, type Setting } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
-import { words9 } from "./kit-9";
+import { words10 } from "./kit-10";
 
 /** First, second, third: they stay in that order. */
 const orderly = (question: string, right: string, wrong: [string, string][]) => ({
@@ -47,7 +47,7 @@ const drawOne = (kind: One, a: P, b: P, when: When = {}): Part[] => {
 };
 
 function ofOne(s: Setting, own: One): HowTo {
-  const w = words9(s).lines;
+  const w = words10(s).lines;
   const names = s.m.mq.lineName;
   const kind = pick(
     s.rng,
@@ -199,7 +199,7 @@ const through = (c: P, half: number, deg: number): [P, P] => [
 const GAP = 22;
 
 function ofPairs(s: Setting): HowTo {
-  const w = words9(s).lines;
+  const w = words10(s).lines;
   const { parallel, perpendicular } = s.m.mq.lineName;
   const tilt = pick(s.rng, [15, 25, 35, -15, -25, -35]);
   const never = pick(s.rng, [0, 1] as const);

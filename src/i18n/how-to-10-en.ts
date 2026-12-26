@@ -1,10 +1,10 @@
 /**
- * DRAFT words for the ninth set of "how to" lessons: the names of lines, and mean, median, mode and
+ * DRAFT words for the tenth set of "how to" lessons: the names of lines, and mean, median, mode and
  * range (Grades 5 to 7). AI-written and AI-checked only; no teacher or child has judged them.
  */
 type S = string;
 
-export const howTo9En = {
+export const howTo10En = {
   lines: {
     /** A line, a ray or a line segment. */
     promptOne: "Is this a line, a ray or a line segment?",
@@ -152,4 +152,4 @@ export const howTo9En = {
     yoursJump: "Now you. Start at your smallest number. Jump to your biggest. How far was it?",
   },
 };
-export type HowTo9Messages = typeof howTo9En;
+export type HowTo10Messages = typeof howTo10En;

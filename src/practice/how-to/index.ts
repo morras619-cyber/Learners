@@ -140,7 +140,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "number-properties": howToLaws,
   "add-zero": howToAddZero,
   "convert-decimal-units": howToUnitComma,
-  // The ninth set: what Grade 7 had no lesson for yet, the biggest kinds first.
+  // The tenth set: what Grade 7 had no lesson for yet, the biggest kinds first.
   "name-lines": howToLines,
   "data-summary": howToSummary,
 };

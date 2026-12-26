@@ -1,5 +1,5 @@
 /**
- * The ninth set of draft lessons: the names of lines, and mean, median, mode and range.
+ * The tenth set of draft lessons: the names of lines, and mean, median, mode and range.
  * What is asked is worked out again here from the picture and the numbers, never from the lesson.
  */
 import { describe, expect, it } from "vitest";

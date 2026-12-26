@@ -12,7 +12,7 @@ import { W, box, disc, drawn, open, path, ringBox, text, type P, type Part } fro
 import { f, list, numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
-import { words9 } from "./kit-9";
+import { words10 } from "./kit-10";
 
 const STATS = ["mode", "median", "mean", "range"] as const;
 type When = { from?: number; to?: number };
@@ -88,7 +88,7 @@ const cards = (nums: number[], y: number, when: When = {}) => {
 // ---------- Mean ----------
 
 function mean(s: Setting, top: number): Made | null {
-  const w = words9(s).data;
+  const w = words10(s).data;
   const nums = search(() => {
     const ns = some(s, randomInt(s.rng, 4, 5), Math.ceil(top / 10) + 1, top);
     const m = add(ns) / ns.length;
@@ -203,7 +203,7 @@ function mean(s: Setting, top: number): Made | null {
 // ---------- Median ----------
 
 function median(s: Setting, top: number): Made | null {
-  const w = words9(s).data;
+  const w = words10(s).data;
   const gap = Math.max(1, Math.floor(top / 14));
   const nums = search(() => {
     const ns = some(s, pickCount(s), 2, top);
@@ -307,7 +307,7 @@ const pickCount = (s: Setting) => (s.rng() < 0.6 ? 5 : 7);
 // ---------- Mode ----------
 
 function mode(s: Setting, top: number): Made | null {
-  const w = words9(s).data;
+  const w = words10(s).data;
   // One number three times, one twice, two once: "most often" is more than "again".
   const values = some(s, 4, 4, top);
   const [m, twice, ...once] = values;
@@ -381,7 +381,7 @@ function mode(s: Setting, top: number): Made | null {
 // ---------- Range ----------
 
 function range(s: Setting, top: number): Made | null {
-  const w = words9(s).data;
+  const w = words10(s).data;
   const nums = search(() => {
     const ns = some(s, 5, 2, top);
     const [low, high] = [Math.min(...ns), Math.max(...ns)];

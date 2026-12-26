@@ -246,7 +246,7 @@ const PICTURE_WORDS = /\bplates?\b|\bborde?\b|\brow ends\b|\bry eindig\b/;
 const saysItIs = new RegExp(String.raw`^(?:That is|Dit is) (${EXPR})(?=[.:]|$)`);
 /** The whole number after the "=": in "10 × 200 = 2 000, not 1 000" that is 2 000, not 2. */
 const equation = new RegExp(
-  String.raw`(?<![\d,+−×÷] ?)(${EXPR}) = (${NUMBER})(?![\d/]|,\d| \d| ?[+−×÷])`,
+  String.raw`(?<![\d,+−×÷] ?)(${EXPR}) = (${NUMBER})(?![\d/]|,\d| \d{3}| ?[+−×÷])`,
   "g",
 );
 
