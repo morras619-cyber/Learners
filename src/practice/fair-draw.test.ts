@@ -1,6 +1,8 @@
-import { globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { expect, it } from "vitest";
 import { seedSourceFiles } from "../../scripts/db/content-fingerprint";
+import { tapItem } from "@/exams/practice-test";
 import "./fair-draw";
 import { questionAtLevel } from "./levels";
 import { seededRng } from "./numbers";
@@ -84,6 +86,70 @@ it("the same start gives the same question, and a stuck source of numbers still 
 const MAKERS =
   "startPractice|createSession|submitAnswer|submitHelp|boardHelp|tutorExample|templateVariant|" +
   "questionAtLevel|generateQuestion|startQuick|startMemory|startMastery|startPuzzles";
+
+/** What a file loads itself, and everything that those files load. */
+function loads(file: string, seen = new Map<string, string[]>()): Set<string> {
+  const of = (f: string) => {
+    if (!seen.has(f)) {
+      const text = readFileSync(f, "utf8");
+      const paths = [
+        ...[...text.matchAll(/(?:import|export)\s+(type\s)?[^;"]*?from\s+"([^"]+)"/g)].flatMap(
+          ([, type, p]) => (type ? [] : [p]),
+        ),
+        ...[...text.matchAll(/import\(?\s*"([^"]+)"/g)].map(([, p]) => p),
+      ];
+      seen.set(
+        f,
+        paths.flatMap((p) => {
+          const base = p.startsWith("@/")
+            ? `src/${p.slice(2)}`
+            : p.startsWith(".")
+              ? join(dirname(f), p)
+              : null;
+          const found = [".ts", ".tsx", "/index.ts"].map((e) => base + e).find(existsSync);
+          return base && found && !found.includes("generated") ? [found] : [];
+        }),
+      );
+    }
+    return seen.get(f)!;
+  };
+  const all = new Set([file]);
+  for (const f of all) for (const x of of(f)) all.add(x);
+  return all;
+}
+
+it("every page, action and route with the templates behind it has the fair draws and KABV words", () => {
+  const seen = new Map<string, string[]>();
+  let reached = 0;
+  const bare = globSync("src/app/**/{page,route,actions,layout}.{ts,tsx}").filter((f) => {
+    const all = loads(f, seen);
+    if (!all.has("src/practice/templates.ts")) return false;
+    reached++;
+    return !all.has("src/practice/fair-draw.ts");
+  });
+  // Practice tests and exams did not: they are made in a file of the content version.
+  expect(bare).toEqual([]);
+  expect(reached).toBeGreaterThan(80);
+}, 60_000);
+
+it("a question of a practice test has the KABV words too", () => {
+  const ask = (templateKey: string, params: object) =>
+    Array.from({ length: 12 }, (_, i) => {
+      const stored = { id: "q", objectiveId: "o", source: "template", authoredKey: null };
+      const item = tapItem(
+        { ...stored, templateKey, params: params as never, content: null },
+        "t",
+        "af",
+        seededRng(i + 1),
+      );
+      return JSON.stringify(item);
+    }).join("\n");
+  const of = (key: string) => SETTINGS.find((s) => s.templateKey === key)!.params as object;
+  expect(ask("lcm-hcf", of("lcm-hcf"))).toContain("(GGD)");
+  expect(ask("lcm-hcf", of("lcm-hcf"))).not.toMatch(/GGF|gemene faktor/);
+  expect(ask("table-rule", of("table-rule"))).toContain("Inset");
+  expect(ask("table-rule", of("table-rule"))).not.toContain("Invoer");
+});
 
 it("every file that makes questions loads fair-draw.ts, and the content version does not", async () => {
   const seedFiles = await seedSourceFiles(process.cwd());

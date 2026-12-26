@@ -14,6 +14,8 @@ import { movingDigits, zerosOfPower } from "./moving";
 import { howToTimes } from "./times";
 
 type Sum = { n: number; d: number; q: number; r: number };
+/** "1 250" as "1250"; of an answer with a remainder only what stands in front. */
+const plainNumber = (t: string) => /^\d+/.exec(t.replace(/[ \u00a0](?=\d{3})/g, ""))?.[0] ?? "";
 const plusOf = (ns: number[]) => ns.map(f).join(" + ");
 const times = (k: number, d: number) => `${f(k)} × ${f(d)} = ${f(k * d)}`;
 
@@ -44,7 +46,7 @@ export function howToDivide(s: Setting): HowTo | null {
     const total = by * q + r;
     if (
       (by === d && !power) ||
-      (by === 10 && !power) ||
+      (zerosOfPower(by) > 0 && !power) ||
       q === mine.q ||
       total > most ||
       total === n
@@ -200,6 +202,7 @@ function sharing(s: Setting, x: Sum): DoStep[] | null {
   const taps: P[] = [];
   let lit = 0;
   let carried = 0;
+  let asked = false;
   for (let i = size - 1; i >= 0; i--) {
     const own = ds[i];
     const all = own + carried * 10;
@@ -240,7 +243,17 @@ function sharing(s: Setting, x: Sum): DoStep[] | null {
           ? w.sharedRest(String(all), names[0], String(each), String(left))
           : w.shared(String(all), names[i], String(each));
     const words = said.replace(new RegExp(`^1 ${names[i]}`), `1 ${one[i]}`);
-    if (at > arrived) steps.push((go) => go(cap(words), at, { tap: w.tapShare(names[i]) }));
+    if (each > 0 && !asked && (i > 0 || steps.length > 1)) {
+      asked = true;
+      const over = all - (each - 1) * d;
+      const question = ask(s.rng, w.askEach(f(all), names[i], String(d)), String(each), [
+        [String(each + 1), w.eachMuch(times(each + 1, d), f(all))],
+        ...(each > 1
+          ? [[String(each - 1), w.eachFew(f(over), String(d))] as [string, string]]
+          : []),
+      ]);
+      steps.push((go) => go(cap(words), at, question));
+    } else if (at > arrived) steps.push((go) => go(cap(words), at, { tap: w.tapShare(names[i]) }));
     else steps.push((go) => go(cap(words), at));
     carried = left;
   }
@@ -285,9 +298,12 @@ function trying(s: Setting, x: Sum): DoStep[] {
   const w = words6(s).divide;
   const { n, d, q, r } = x;
   const ten = 10 ** (String(q).length - 1);
-  const low = q < 10 ? (q > 5 ? 5 : q > 2 ? 2 : 1) : Math.floor(q / ten) * ten;
+  // Easy numbers to try; never the child's own answer.
+  const mine = Number(plainNumber(s.own.answer));
+  const easy = [5, 2, 1].filter((k) => k !== mine);
+  const low = q < 10 ? (easy.find((k) => k < q) ?? 1) : Math.floor(q / ten) * ten;
   const lo = low === q ? (q < 10 ? 1 : low - ten || ten / 2) : low;
-  const hi = q < 10 ? (q < 5 ? 5 : 10) : lo + (lo + ten > q ? ten : 2 * ten);
+  const hi = q < 10 ? (q < 5 && mine !== 5 ? 5 : 10) : lo + (lo + ten > q ? ten : 2 * ten);
   const most = hi * d;
   const at = (v: number): number => 24 + (v / most) * (W - 58);
   const y = 78;
@@ -334,12 +350,25 @@ function trying(s: Setting, x: Sum): DoStep[] {
       ],
     }),
   );
+  const show1 = (k: number) => `${f(k)} × ${f(d)}`;
+  // Never the child's own answer as one of the tries.
+  const free = (ks: number[]) =>
+    ks.filter((k) => k > 0 && ![k, k * d].map(String).includes(plainNumber(s.own.answer)));
+  const step = q < 10 ? 1 : ten;
+  const wrong = [
+    ...free([hi + step, hi + 2 * step, hi + 3 * step])
+      .slice(0, 1)
+      .map((k): [string, string] => [show1(k), w.stillMore(show1(hi))]),
+    ...free(q < 10 ? [lo - 1, lo - 2] : [lo / 2, lo - 1])
+      .slice(0, 1)
+      .map((k): [string, string] => [show1(k), w.stillLess(show1(lo))]),
+  ];
   return [
     go((r ? w.turnRest : w.turn)(f(d), f(n)), 0),
     go(w.little(times(lo, d)), 1, { tap: w.tapTry(f(lo)) }),
     go(w.much(times(hi, d)), 2, { tap: w.tapTry(f(hi)) }),
     go(r ? w.fitsRest(f(lo), f(hi), times(q, d), f(r)) : w.fits(f(lo), f(hi), times(q, d)), 3, {
-      tap: w.tapTry(f(q)),
+      ...ask(s.rng, w.askBetween(show1(lo), show1(hi)), show1(q), wrong),
     }),
     go(w.oneChunk(wholeOf(s, x)), 3),
     show(w.yoursTry),

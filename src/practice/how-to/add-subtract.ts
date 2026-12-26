@@ -144,7 +144,8 @@ const oneZero = (n: number) => String(n).slice(0, -1).split("0").length === 2;
 
 /**
  * Fresh numbers with the same shape and the same number of digits as the child's sum (three
- * digits at most, four in columns). No zeros, except where the child's own sum is about a zero.
+ * digits at most, four in columns). No zeros, except where the child's own sum is about a zero:
+ * 5 000 − 1 467 has to be opened from far, so there the example keeps every zero.
  */
 function pickLike(s: Setting, add: boolean, max: number, own: number[], most = 3): Sum | null {
   const only = onlyTens(own[1]);
@@ -160,15 +161,19 @@ function pickLike(s: Setting, add: boolean, max: number, own: number[], most = 3
   const [xs, ys] = [range(ox), range(oy)];
   if (xs[0] > xs[1] || ys[0] > ys[1]) return null;
   const zeros = (n: number) => String(n).includes("0");
+  const far = most === 4 && shape === "zero" && /00/.test(String(ox));
+  const sameZeros = () =>
+    Number([...String(ox)].map((d) => (d === "0" ? d : randomInt(s.rng, 1, 9))).join(""));
   const make = (shared: boolean) => () => {
-    const x = randomInt(s.rng, ...xs);
+    const x = far ? sameZeros() : randomInt(s.rng, ...xs);
+    if (x > xs[1]) return null;
     const y = randomInt(s.rng, ...ys);
     const answer = add ? x + y : x - y;
     if (answer < 2 || answer > Math.min(max, biggestSum)) return null;
     if (add && !only && (swapped ? x <= y : x < y)) return null;
     if (shapeOf(x, y, add) !== shape || (only ? y % 10 !== 0 : zeros(y))) return null;
     // One zero in the way is enough to show what to do; no other zeros.
-    if (shape === "zero" ? !oneZero(x) : only && ox % 10 === 0 ? x % 10 !== 0 : zeros(x))
+    if (shape === "zero" ? !far && !oneZero(x) : only && ox % 10 === 0 ? x % 10 !== 0 : zeros(x))
       return null;
     if (!only && shape !== "zero" && (x > 99 ? zeros(answer) : answer % 10 === 0)) return null;
     // In columns every place of the answer has something to write.

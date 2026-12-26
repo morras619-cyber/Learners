@@ -11,6 +11,7 @@ import { createSession, questionsForTopics } from "../session";
 import { openWordLesson, wordLessonOffered } from "../words/open";
 import { ATTACHED } from "./attached";
 import { MAPS } from "./index";
+import type { SubjectKind } from "./types";
 
 const db = testDb();
 beforeAll(async () => {
@@ -77,10 +78,19 @@ it("every question on the list opens its own drawn lesson, and that is help", as
 
 it("without pictures: never a map lesson; with drafts off: nothing", async () => {
   const { child, out } = await rounds(4, "en");
+  const seen = new Set<SubjectKind>();
   for (const { key, id } of out) {
     expect(await openWordLesson(db, child.id, id, { drafts: false, pictures: true })).toBeNull();
     const lesson = await openWordLesson(db, child.id, id, { drafts: true });
-    expect(MAPS).toContain(ATTACHED[key].kind);
-    expect(lesson?.subject, key).toBeUndefined();
+    // A map cannot be told in words. The other kinds can: the same lesson, as word steps.
+    const { kind } = ATTACHED[key];
+    seen.add(kind);
+    if (MAPS.includes(kind)) expect(lesson?.subject, key).toBeUndefined();
+    else {
+      expect(lesson?.subject?.kind, key).toBe(kind);
+      expect(lesson!.steps.length, key).toBeGreaterThan(2);
+    }
   }
+  expect([...seen].some((k) => MAPS.includes(k))).toBe(true);
+  expect([...seen].some((k) => !MAPS.includes(k))).toBe(true);
 }, 120_000);

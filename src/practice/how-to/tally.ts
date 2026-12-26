@@ -129,7 +129,12 @@ function value(s: Setting, own: number, ownLabel: string): HowTo | null {
   const byMissing = (): DoStep[] => [
     gaps(w.toFull, 0),
     gaps(w.missing(f(full), f(missing)), missing, { tap: w.tapMissing }),
-    gaps(w.takeOff(`${f(full)} − ${f(missing)} = ${f(n)}`), missing),
+    gaps(w.takeOff(`${f(full)} − ${f(missing)} = ${f(n)}`), missing, {
+      ...ask(s.rng, w.askTake(f(full), f(missing)), f(n), [
+        [f(full), w.notReal],
+        [f(full + missing), w.offNotOn],
+      ]),
+    }),
     show(w.yoursMissing),
   ];
   if (n < 5) {
@@ -152,7 +157,7 @@ function value(s: Setting, own: number, ownLabel: string): HowTo | null {
       steps: [
         ones(w.few, 0),
         ones(w.ones(upTo(1, n).map(f).join(", ")), n, { tap: w.tapOnes }),
-        ones(w.so(f(n), label), n),
+        ones(w.so(f(n), label), n, ask(s.rng, w.askMarks, f(n), [["5", w.noLine]])),
         show(w.yoursFew),
       ],
       another: byMissing(),
@@ -207,8 +212,27 @@ function value(s: Setting, own: number, ownLabel: string): HowTo | null {
         tens,
         { tap: w.tapTens },
       ),
-      ...(rest > 0 ? [pairs(w.rest(f(rest), `${f(tens * 10)} + ${f(rest)} = ${f(n)}`), tens)] : []),
-      ...(rest > 0 ? [] : [pairs(w.so(f(n), label), tens)]),
+      ...(rest > 0
+        ? [
+            pairs(w.rest(f(rest), `${f(tens * 10)} + ${f(rest)} = ${f(n)}`), tens, {
+              ...ask(s.rng, w.askRest(f(tens * 10)), f(n), [
+                [f(tens * 10), w.forgotRest],
+                rest > 5
+                  ? [f(tens * 10 + 1 + (rest % 5)), w.bundleIsFive]
+                  : rest === 5
+                    ? [f(tens * 10 + 1), w.bundleIsFive]
+                    : [f(tens * 10 + rest * 5), w.looseOnes],
+              ]),
+            }),
+          ]
+        : [
+            pairs(w.so(f(n), label), tens, {
+              ...ask(s.rng, w.askTens(f(tens)), f(n), [
+                [f(tens * 5), w.twoBundles],
+                [f(tens), w.twoBundles],
+              ]),
+            }),
+          ]),
       show(w.yoursTens),
     ],
   };
@@ -265,6 +289,10 @@ function difference(s: Setting, ownA: number, ownB: number, own: [string, string
   const ten = Math.ceil((b + 1) / 10) * 10;
   const stops = ten < a ? [b, ten, a] : [b, a];
   const parts = stops.slice(1).map((v, i) => v - stops[i]);
+  const gap = ask(s.rng, w.askGap(f(b), f(a)), f(a - b), [
+    [f(a), w.whereEnds],
+    [f(b), w.whereStarts],
+  ]);
   return {
     prompt: `${mq.favouriteColour}\n${mq.graphDifference(x, y)}`,
     answer: f(a - b),
@@ -282,13 +310,17 @@ function difference(s: Setting, ownA: number, ownB: number, own: [string, string
       say(w.jumpUp(f(b), f(a)), jumps(stops, 0, true)),
       ...(parts.length > 1
         ? [
-            say(
-              w.jumped(`${parts.map(f).join(" + ")} = ${f(a - b)}`),
-              jumps(stops, stops.length - 1, true),
-            ),
+            {
+              ...say(
+                w.jumped(`${parts.map(f).join(" + ")} = ${f(a - b)}`),
+                jumps(stops, stops.length - 1, true),
+              ),
+              ...gap,
+              before: jumps(stops, stops.length - 1, true),
+            },
             say(w.difference(sum), line(sum)),
           ]
-        : [say(w.difference(sum), jumps(stops, stops.length - 1, true))]),
+        : [{ ...say(w.difference(sum), jumps(stops, stops.length - 1, true)), ...gap }]),
       show(w.yoursJump),
     ],
   };
@@ -384,13 +416,16 @@ function total(s: Setting, rowsOwn: number): HowTo | null {
       kinds(w.allFives, 0),
       kinds(w.bundles(f(bundles), `${f(bundles)} × 5 = ${f(bundles * 5)}`), 1, { tap: w.tapFives }),
       kinds(
-        w.allLoose(
-          loose.length > 1 ? `${loose.map(f).join(" + ")} = ${f(looseAll)}` : f(looseAll),
-          `${f(bundles * 5)} + ${f(looseAll)} = ${f(all)}`,
-        ),
+        w.looseSum(loose.length > 1 ? `${loose.map(f).join(" + ")} = ${f(looseAll)}` : f(looseAll)),
         2,
         { tap: w.tapLoose },
       ),
+      kinds(w.whole(`${f(bundles * 5)} + ${f(looseAll)} = ${f(all)}`), 2, {
+        ...ask(s.rng, w.askLoose(f(bundles * 5), f(looseAll)), f(all), [
+          [f((bundles + looseAll) * 5), w.looseOnes],
+          [f(bundles * 5), w.dontForget],
+        ]),
+      }),
       show(w.yoursAll),
     ],
   };

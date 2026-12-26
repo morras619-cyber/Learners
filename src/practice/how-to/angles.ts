@@ -42,47 +42,77 @@ export function howToAngle(s: Setting): HowTo | null {
   const params = s.params as { kinds?: Kind[]; showDegrees?: boolean } | null;
   const kinds = params?.kinds ?? (["acute", "right", "obtuse", "straight", "reflex"] as Kind[]);
   const degrees = !!params?.showDegrees;
-  const others = (["acute", "right", "obtuse"] as Kind[]).filter(
-    (k) => kinds.includes(k) && mq.angleName[k] !== s.own.answer,
+  const all = (["acute", "right", "obtuse", "straight", "reflex", "revolution"] as Kind[]).filter(
+    (k) => k !== "revolution" || kinds.includes("revolution"),
   );
+  // A child whose angle goes past the corner needs an example that does too.
+  const mine = all.find((k) => mq.angleName[k] === s.own.answer);
+  const far = !!mine && mine !== "acute" && mine !== "right";
+  const near: Kind[] = far
+    ? mine === "obtuse"
+      ? ["straight", "reflex"]
+      : ["obtuse", "straight", "reflex", "revolution"]
+    : ["acute", "right", "obtuse"];
+  const others = near.filter((k) => kinds.includes(k) && k !== mine);
+  if (!others.length) return null;
   const kind = pick(s.rng, others);
-  if (!kind) return null;
-  const deg =
-    kind === "right"
-      ? 90
-      : 10 * (kind === "acute" ? randomInt(s.rng, 3, 7) : randomInt(s.rng, 11, 15));
+  const deg = {
+    acute: 10 * randomInt(s.rng, 3, 7),
+    right: 90,
+    obtuse: 10 * randomInt(s.rng, 11, 15),
+    straight: 180,
+    reflex: 10 * randomInt(s.rng, 21, 25),
+    revolution: 360,
+  }[kind];
+  const past = deg > 90;
   const w = words7(s).angle;
   const rule = (degrees ? mq.angleRule : mq.angleRuleWords)[kind];
-  const c: P = [150, 126];
-  const arms = [open("line", [end(c, 120, 0), c, end(c, 120, deg)]), disc("spot", c, 5)];
+  // Past the straight line the arm hangs down: the point lies in the middle then.
+  const low = deg > 180;
+  const c: P = low ? [150, 96] : [150, 126];
+  const long = low ? 92 : 120;
+  const arms = [open("line", [end(c, long, 0), c, end(c, long, deg)]), disc("spot", c, 5)];
+  /** The straight line, dotted: how far the opening comes. */
+  const flat = open("fold", [[c[0] - long - 14, c[1]], c], { from: 2 });
   const paper = poly("glow", [c, [c[0] + 88, c[1]], [c[0] + 88, c[1] - 88], [c[0], c[1] - 88]], {
     from: 1,
   });
   const label = degrees ? [text(end(c, 56, deg / 2), `${deg}°`, 20)] : [];
   const go = stepOn(
-    drawn(150, w.alt, [paper, ...arms, arc(c, 30, deg), ...label], {
+    drawn(low ? 196 : 150, w.alt, [paper, flat, ...arms, arc(c, 30, deg), ...label], {
       taps: [[c[0] + 44, c[1] - 44]],
     }),
   );
   const sizes = [w.smaller, w.fits, w.bigger];
-  const right = kind === "acute" ? 0 : kind === "right" ? 1 : 2;
+  const right = past ? 2 : kind === "right" ? 1 : 0;
+  const lines = [w.notYet, w.onLine, w.pastLine];
+  const line = deg < 180 ? 0 : deg === 180 ? 1 : 2;
+  const choice = (question: string, options: string[], at: number, tip: string) =>
+    ask(
+      s.rng,
+      question,
+      options[at],
+      options.filter((_, i) => i !== at).map((x): [string, string] => [x, tip]),
+    );
   const steps: DoStep[] = [
     go(degrees ? w.cornerDegrees : w.corner, 0),
     go(w.laid, 1, { tap: w.tapCorner }),
-    go(w.isIt(rule, mq.angleName[kind]), 1, {
-      ...ask(
-        s.rng,
-        w.askSize,
-        sizes[right],
-        sizes.filter((_, i) => i !== right).map((x): [string, string] => [x, w.look]),
-      ),
-    }),
+    go(
+      past ? w.pastCorner : w.isIt(rule, mq.angleName[kind]),
+      1,
+      choice(w.askSize, sizes, right, low ? w.lookRound : w.look),
+    ),
+    ...(past
+      ? [
+          go(w.isIt(rule, mq.angleName[kind]), 2, {
+            before: go("", 2).draw,
+            ...choice(w.askLine, lines, line, w.lookLine),
+          }),
+        ]
+      : []),
     show(w.yours),
   ];
 
-  const all = (["acute", "right", "obtuse", "straight", "reflex", "revolution"] as Kind[]).filter(
-    (k) => k !== "revolution" || kinds.includes("revolution"),
-  );
   const m: P = [W / 2, 92];
   const door = stepOn(
     drawn(
@@ -118,6 +148,14 @@ export function howToAngle(s: Setting): HowTo | null {
       door(w.door, 0),
       door(w.toRight(n.acute, n.right), 2, { tap: w.tapDoor }),
       door(w.toStraight(n.obtuse, n.straight), 4, { tap: w.tapDoor }),
+      door(
+        w.twoCorners(n.straight, n.right),
+        4,
+        ask(s.rng, w.askCorners, "2", [
+          ["1", w.oneCorner],
+          ["3", w.tooManyCorners],
+        ]),
+      ),
       door(
         all.length > 5 ? w.fullTurn(n.reflex, n.revolution) : w.pastStraight(n.reflex),
         all.length,

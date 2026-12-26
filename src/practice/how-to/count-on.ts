@@ -21,7 +21,7 @@ import {
   type HowTo,
   type Setting,
 } from "./kit";
-import { ask, show } from "./kit-3";
+import { ask, askEither, show } from "./kit-3";
 import { digits, stepOn, words6 } from "./kit-6";
 import { words7 } from "./kit-7";
 
@@ -130,7 +130,9 @@ function towers(s: Setting, nums: number[], up: boolean): DoStep[] {
   );
   return [
     go(w.towers, 0),
-    go(w.more(up), 1),
+    go(w.more(up), 1, {
+      ...askEither(w.askTowers, [w.oneMore, w.oneLess], up ? 0 : 1, w.lookTowers),
+    }),
     go(w.next(f(c), f(d), up), 3, { tap: w.copy }),
     show(w.yoursTowers(up)),
   ];
@@ -225,9 +227,17 @@ function smallSteps(s: Setting, nums: number[], up: boolean, step: number): DoSt
   );
   return [
     go(w.row(f(c), up), 0),
+    // The usual slip: the number we stand on is counted as the first step.
+    go(w.first(f(c), f(row[1])), 1, {
+      ...ask(s.rng, w.askFirst(f(c), f(unit), up), f(row[1]), [
+        [f(c), w.standing(f(c))],
+        ...(2 * c - row[1] >= 0 ? [[f(2 * c - row[1]), w.otherSide(up)] as [string, string]] : []),
+      ]),
+      before: go("", 0).draw,
+    }),
     go(w.rowTo(row.slice(1).map(f).join(", ")), k, { tap: w.tapRow }),
     go(w.unit(k, f(unit), f(step)), k + 1),
     go(w.stop(f(d)), k + 2),
     show(up ? w.yoursRow : w.yoursRowBack),
-  ].filter((_, i) => i !== 2 || unit > 1);
+  ].filter((_, i) => i !== 3 || unit > 1);
 }

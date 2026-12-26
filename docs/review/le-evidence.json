@@ -1,5 +1,5 @@
 {
-  "asOf": "1e3f916",
+  "asOf": "a0b9516",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -153,9 +153,9 @@
       "integration": "changed"
     },
     "mobile/tests/practiceExam.test.cjs": {
-      "commit": "955f480",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "3d89b8c",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "mobile/tests/topicSteps.test.cjs": {
@@ -219,7 +219,7 @@
       "integration": "changed"
     },
     "src/app/kids/home/grade-groups.db.test.ts": {
-      "commit": "87d7b95",
+      "commit": "3d89b8c",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -747,7 +747,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "def3286",
+      "commit": "8891278",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
