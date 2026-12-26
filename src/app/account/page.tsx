@@ -10,6 +10,7 @@ import {
   ParentLanguageSwitch,
   parentTitle,
 } from "@/components/ParentLanguage";
+import { ChosenNow } from "@/components/parent/ChosenNow";
 import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
@@ -529,7 +530,7 @@ async function Title() {
 const ParentTitle = ({ language, children }: { language: Language; children: string }) =>
   language === "en" ? children : <span lang={htmlLang(language)}>{children}</span>;
 
-export default function AccountPage({ searchParams }: PageProps<"/account">) {
+function Account({ searchParams }: PageProps<"/account">) {
   if (getConfig().intelligentHome)
     return (
       <ParentPage>
@@ -551,4 +552,8 @@ export default function AccountPage({ searchParams }: PageProps<"/account">) {
       </Suspense>
     </Page>
   );
+}
+
+export default function AccountPage(props: Parameters<typeof Account>[0]) {
+  return <ChosenNow page={() => Account(props)} />;
 }

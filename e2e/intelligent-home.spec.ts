@@ -760,6 +760,7 @@ test.describe("switch on", () => {
     await page.goto("/account/children/new");
     await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
     await page.getByLabel("Grade", { exact: true }).selectOption("5");
+    await page.getByRole("radio", { name: /^English Home Language/ }).check();
     await page.locator("label", { hasText: "Elephant" }).click();
     await page.getByLabel("PIN (4 numbers)").fill("2580");
     await page.getByLabel("Type the PIN again").fill("2580");
@@ -904,6 +905,7 @@ test.describe("switch on", () => {
       await page.getByLabel("Nickname", { exact: true }).fill(name);
       await page.getByLabel("Grade", { exact: true }).selectOption("4");
       if (af) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+      await page.getByRole("radio", { name: /^English Home Language/ }).check();
       await page.locator("label", { hasText: animal }).click();
       await page.getByLabel("PIN (4 numbers)").fill("2580");
       await page.getByLabel("Type the PIN again").fill("2580");
