@@ -47,21 +47,22 @@ type Answered = { practiceSessionId: string; isCorrect: boolean };
 const sessionsOf = (xs: Answered[]) => new Set(xs.map((a) => a.practiceSessionId)).size;
 
 /**
- * Did more than one session go badly? The wrong answers of the window come from WEAK.minSessions
- * sessions; or, because one round can fill the whole window, each of the last WEAK.minSessions
- * sessions was under half right. `all`: newest first, only what mastery counts.
+ * Did more than one session go badly? Counted are the sessions of the window, and at least the last
+ * WEAK.minSessions, because one round can fill the whole window. Each is judged whole, by the two
+ * lines of a sitting (EARLY_HELP): a slip in a good session, or one wrong answer before stopping, is
+ * not a bad session. `all`: newest first, only what mastery counts.
  */
 export function moreThanOneBadSession(all: Answered[]) {
-  if (sessionsOf(all.slice(0, RECENT_WINDOW).filter((a) => !a.isCorrect)) >= WEAK.minSessions)
-    return true;
-  const last = [...new Set(all.map((a) => a.practiceSessionId))].slice(0, WEAK.minSessions);
-  return (
-    last.length >= WEAK.minSessions &&
-    last.every((id) => {
-      const own = all.filter((a) => a.practiceSessionId === id);
-      return underHalf(own.filter((a) => a.isCorrect).length, own.length);
-    })
-  );
+  const sessions = [...new Set(all.map((a) => a.practiceSessionId))];
+  const inWindow = Math.max(sessionsOf(all.slice(0, RECENT_WINDOW)), WEAK.minSessions);
+  const bad = sessions.slice(0, inWindow).filter((id) => {
+    const own = all.filter((a) => a.practiceSessionId === id);
+    return (
+      own.length >= EARLY_HELP.meaningfulAnswers &&
+      underHalf(own.filter((a) => a.isCorrect).length, own.length)
+    );
+  });
+  return bad.length >= WEAK.minSessions;
 }
 
 /** The topics this child finds hard, each with the objectives it is about. */
