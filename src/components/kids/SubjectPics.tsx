@@ -852,17 +852,19 @@ function Rose({ scene }: { scene: RoseScene }) {
 }
 
 const SCALE_W = 344;
+const CM = 292 / 5;
 /**
- * The points of the line and of every whole centimetre on it. A road bends less when it would leave
- * the map; its pieces keep their length.
+ * The points of the line and of every whole centimetre on it. A centimetre is as long on every map, so
+ * that 4 cm looks longer than 3 cm: five of them fill the picture. A road bends less when it would
+ * leave the map; its pieces keep their length.
  */
 function lineOf(s: ScaleScene) {
-  const px = 292 / (s.bar ?? Math.max(cmOf(s), 3));
+  const px = CM;
   const road = s.stretches.length > 1;
   const draw = (bend: number) => {
     const points = [{ x: 26, y: 0 }];
     s.stretches.forEach((n, i) => {
-      const a = road ? ([-28, 30, -24, 26][i % 4] * bend * Math.PI) / 180 : 0;
+      const a = road ? ([-16, 16, -15, 16][i % 4] * bend * Math.PI) / 180 : 0;
       for (let k = 0; k < n; k++) {
         const p = points[points.length - 1];
         points.push({ x: p.x + Math.cos(a) * px, y: p.y + Math.sin(a) * px });
@@ -880,12 +882,20 @@ function lineOf(s: ScaleScene) {
 const heightOf = (s: ScaleScene) => (s.bar !== undefined ? 214 : 150);
 
 function ScalePic({ scene, lang }: { scene: ScaleScene; lang: Lang }) {
-  const { points, px } = lineOf(scene);
+  // The number of centimetres is what the child must find, so the picture may not show it.
+  const hidden = scene.real !== undefined && scene.counted === undefined;
+  const drawn = lineOf(scene);
+  const { px } = drawn;
+  const points = hidden
+    ? [
+        { x: 26, y: 74 },
+        { x: SCALE_W - 26, y: 74 },
+      ]
+    : drawn.points;
   const last = points[points.length - 1];
   const road = scene.stretches.length > 1;
   const counted = scene.counted ?? 0;
   const path = (list: typeof points) => list.map((p) => `${p.x},${p.y}`).join(" ");
-  const hidden = scene.real !== undefined && scene.counted === undefined;
   const strip = scene.strip;
   const barY = 172;
   return (
@@ -906,6 +916,7 @@ function ScalePic({ scene, lang }: { scene: ScaleScene; lang: Lang }) {
         fill="none"
         stroke={road ? "#8a6b4f" : WIRE}
         strokeWidth={road ? 10 : 6}
+        strokeDasharray={hidden ? "2 13" : undefined}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -954,6 +965,9 @@ function ScalePic({ scene, lang }: { scene: ScaleScene; lang: Lang }) {
           </text>
           <text x={172} y={62} fontSize={18} {...TEXT} fill={LOOK}>
             ? cm
+          </text>
+          <text x={172} y={126} fontSize={14} {...TEXT} fontWeight={600}>
+            {lang === "af" ? "nie op skaal geteken nie" : "not drawn to scale"}
           </text>
         </g>
       )}

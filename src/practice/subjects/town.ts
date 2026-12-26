@@ -95,13 +95,15 @@ type Layout = Record<PlaceKey, string>;
 /**
  * Six towns. In each, the dam is in one of the four main directions from the school, at least two blocks
  * away, and so is the farm from the clinic, but the other way (one pair across, one pair up and down); the
- * church is exactly halfway between two main directions from the shop. The tests check this.
+ * church is exactly halfway between two main directions from the shop. No other place lies even roughly
+ * in the direction a lesson asks for: a child who taps "south-east" and is right must hear that it is
+ * right. The tests check this for every town, direction and place.
  */
 export const TOWNS: Layout[] = [
-  { school: "B3", dam: "E3", clinic: "D4", farm: "D1", shop: "A1", church: "B2" },
-  { school: "D2", dam: "A2", clinic: "B1", farm: "B4", shop: "E4", church: "D3" },
-  { school: "A2", dam: "D2", clinic: "C4", farm: "C1", shop: "E1", church: "B4" },
-  { school: "E3", dam: "B3", clinic: "C1", farm: "C4", shop: "A4", church: "D1" },
-  { school: "D1", dam: "D4", clinic: "A3", farm: "C3", shop: "E4", church: "B1" },
-  { school: "B4", dam: "B1", clinic: "E2", farm: "C2", shop: "D4", church: "E3" },
+  { school: "A2", dam: "C2", clinic: "E3", farm: "E1", shop: "A3", church: "B4" },
+  { school: "E1", dam: "C1", clinic: "E2", farm: "E4", shop: "C3", church: "A1" },
+  { school: "C4", dam: "E4", clinic: "E3", farm: "E1", shop: "C2", church: "A4" },
+  { school: "C3", dam: "A3", clinic: "E2", farm: "E4", shop: "A2", church: "B1" },
+  { school: "A2", dam: "A4", clinic: "C4", farm: "E4", shop: "D2", church: "C1" },
+  { school: "E4", dam: "E2", clinic: "C4", farm: "A4", shop: "B2", church: "C1" },
 ];

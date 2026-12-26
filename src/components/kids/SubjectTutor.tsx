@@ -142,7 +142,7 @@ export function SubjectTutor({
           : step.scene;
   const spots = doing && (act.kind === "spots" || act.kind === "trace") ? act.spots : [];
   const part = !act ? words.you : step.alone ? own.alone : words.together;
-  const note = step.note?.always ?? (done ? step.note?.after : undefined);
+  const note = (done ? step.note?.after : undefined) ?? step.note?.always;
   const options = act?.kind === "pick" || act?.kind === "guess" ? act.options : null;
   const short = !!options && Math.max(...options.map((o) => o.text.length)) <= 14;
 
