@@ -5,7 +5,7 @@
 **How to read it**
 
 - **[Source]** means that the official document says so, with the page. Page numbers are **PDF pages**, not the number printed on the page. Afrikaans documents (KABV) are given in our own English words.
-- **"Our proposal"** means that we found no source that says it. It is an idea for the teacher, **not a CAPS rule**.
+- **"Our proposal"** means that we found no source that says it. It is an idea for the teacher, **not a CAPS rule**. **Any sentence without a page reference in square brackets is our proposal too**, also under the other headings.
 - Documents are in `docs/sources/`. The English CAPS for languages in Grades 1 to 3 and most KABV files are only in our working copy of that folder, not in the shared repository, so a reader on GitHub cannot open them there.
 
 ## The same in every subject
@@ -34,7 +34,7 @@
 
 - **How understanding shows.** The aim is deep understanding that makes sense of maths, and using it in real problems [Source: CAPS Mathematics Gr 4-6, p. 13]. Assessment covers four levels: knowing, routine steps, complex steps and solving new problems [same, p. 301]. In Grades 1 to 3, children should "do, talk, demonstrate and record" their thinking [CAPS Mathematics Gr 1-3 English, p. 17].
 - **The app alone.** Code works out each answer, so numbers, order, comparing and reading a graph can be marked for certain.
-- **A grown-up or teacher.** Investigations: discoveries, explanations and conclusions are marked with a rubric [CAPS Gr 4-6, p. 300]. Also the project in Grade 5 [2026 ATP Gr 5, p. 5] and the assignment and investigation in Grade 7 [2023/24 ATP Gr 7, pp. 1-2]. In Grades 1 to 3, oral and practical work is watched by the teacher [CAPS Gr 1-3, p. 17].
+- **A grown-up or teacher.** Investigations: discoveries, explanations and conclusions are marked with a rubric [CAPS Gr 4-6, p. 300]. Also the project in Grade 5 [2026 ATP Gr 5, p. 5] and the assignment and investigation in Grade 7 [2023/24 ATP Gr 7, pp. 1-2]. The 2027 plan for Grade 7 (`docs/sources/2027/2027_ATP_Mathematics_Grade_7.pdf`), not yet the version in use, names an assignment (p. 1), an investigation (p. 3) and a project (p. 5). In Grades 1 to 3, oral and practical work is watched by the teacher [CAPS Gr 1-3, p. 17].
 - **How teaching differs.** Show it with something real or a picture, then with numbers. CAPS names counters, number lines and place value cards for Grade 4 [CAPS Gr 4-6, pp. 41-43]. Let the child do a step, not only watch.
 - **Our proposal.** Before saying "can do it alone", include a story sum or an unfamiliar picture, not only bare sums. A right answer by a wrong method can slip through, so sometimes ask which reason is right.
 
@@ -68,7 +68,7 @@
 
 - **How understanding shows.** Two aims stand out: **doing** science (investigating, solving problems), and **connecting** ideas well enough to use them in a new setting. That is more than knowing loose facts; answering the questions in an activity is not enough [Source: KABV NST Gr 4-6, pp. 15-16; the first two aims also in KABV Natural Sciences Gr 7-9, p. 15].
 - **The app alone.** Facts, sorting, the order of a process, parts of a picture, reading a small table of results, and choosing the fair test.
-- **A grown-up or teacher.** The real investigation. The Grade 4, 6 and 7 plans have a practical task or investigation and a test in the school-based assessment [2026 ATP NST Gr 4, p. 1; Gr 6, p. 2; 2026 ATP Natural Sciences Gr 7, p. 3].
+- **A grown-up or teacher.** The real investigation. The Grade 4, 5, 6 and 7 plans have a practical task or investigation and a test in the school-based assessment [2026 ATP NST Gr 4, p. 1; Gr 5, p. 2; Gr 6, p. 2; 2026 ATP Natural Sciences Gr 7, p. 3].
 - **How teaching differs.** Grade 4 asks children to predict a result, observe and keep a record [2026 ATP NST Gr 4, p. 1]. So: guess first, look, then explain.
 - **Our proposal.** A film or moving picture is **not** an investigation, and the app says so. A safe activity at home may be suggested, but never counts as evidence. Check an idea in two settings before calling it understood.
 
@@ -83,10 +83,10 @@
 ## 6. Social Sciences: History and Geography (Grades 4 to 7)
 
 - **How understanding shows.**
-  - **History:** asking questions about the past and answering from sources; asking whether a source can be trusted; more than one point of view; cause and effect; time order [Source: CAPS Social Sciences Gr 4-6, pp. 15-17].
+  - **History:** asking questions about the past and answering from sources; asking whether a source can be trusted; more than one point of view; cause and effect; time order [Source: CAPS Social Sciences Gr 4-6, pp. 15-17; for Grade 7 the KABV also names trusting a source, points of view, and cause and effect: KABV Social Sciences Gr 7-9, pp. 15-16].
   - **Geography:** using maps, graphs and pictures, and linking people and places [same, pp. 18-19].
 - **The app alone.** Time order, facts, symbols, directions, and what a **given** map, picture or source shows.
-- **A grown-up or teacher.** The 2027 plan names source-based tests with paragraph writing, and a project [2027 Programme of Assessment, Social Sciences, pp. 1-2]. Paragraphs, projects and reasons need a person with a marking guide.
+- **A grown-up or teacher.** The 2027 plan names source-based tests with paragraph writing, and a project, in Grades 4 to 7 [2027 Programme of Assessment, Social Sciences, pp. 1-4]. In Grade 7, History also asks for essay writing in Terms 3 and 4 [same, p. 4]. Paragraphs, essays, projects and reasons need a person with a marking guide.
 - **How teaching differs.** History: look at a source, and ask who made it and why. Geography: use the map first, then the words. Keep the two marks apart: CAPS asks for separate marks on school reports [CAPS Gr 4-6, p. 13].
 - **Our proposal.** Never mark an **opinion** wrong. Mark only what the source supports. Show History and Geography apart to parents. Use a **new** map or source for a check alone.
 
@@ -117,11 +117,11 @@
 
 ## What we did not find
 
-- An **English** CAPS for NST, Natural Sciences, Technology, EMS, Life Orientation or Creative Arts. We used the Afrikaans KABV and the yearly plans.
+- An **English** CAPS for NST, Natural Sciences, Technology, EMS, Life Orientation, Creative Arts or **Social Sciences in Grade 7**. We used the Afrikaans KABV and the yearly plans. For Social Sciences, section 6 rests mostly on the CAPS for Grades 4 to 6. From the KABV for Grades 7 to 9 we checked only the History aims.
 - Any CAPS for **languages in Grades 4 to 7** or **Life Skills in Grades 4 to 6**. We have the yearly plans only.
 - Any source that says **how many** right answers show understanding on a phone. That stays open in every subject.
 - Any source on **checking weeks later** or on **using an idea elsewhere**, subject by subject. We did not search every page. A teacher may know better.
-- Many plans are for 2023/24, and Grades 1 to 3 languages are from 2021. New plans may differ. The 2027 Social Sciences pages above are the newest.
+- Many plans are for 2023/24, and Grades 1 to 3 languages are from 2021. New plans may differ. The newest pages used here are the 2027 plans for Social Sciences and for Mathematics Grade 7 (`docs/sources/2027/2027_ATP_Mathematics_Grade_7.pdf`). They are not yet the version in use in the app.
 
 ## Questions for each subject teacher
 
