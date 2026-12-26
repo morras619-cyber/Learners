@@ -148,6 +148,9 @@ describe("the Homework Helper (LE6)", () => {
     const text = JSON.stringify(said).replace(/[\s\u00a0\u202f]/g, "");
     expect(text).not.toContain("7023");
     expect(said[0]).toMatchObject({ ok: true });
+    // The child does the steps; the second way comes along.
+    expect(said[1]).toMatchObject({ ok: true, handsOn: { ask: true }, own: expect.any(String) });
+    expect(said[1]).toHaveProperty("another");
     expect(said.at(-2)).toMatchObject({ status: "wrong", last: true });
     expect(await answerAction({ sum, answer: "7023", tries: 0 })).toMatchObject({
       status: "right",

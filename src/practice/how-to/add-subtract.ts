@@ -222,15 +222,12 @@ function splitJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   if (parts.length > 1)
     steps.push(say(h.split(f(y), parts.map(f).join(" + "), add), jumps(stops, 0)));
   else if (!swapped) steps.push(say(add ? h.bigFirst(f(x)) : h.back(f(x)), jumps(stops, 0)));
-  big.forEach((p, i) => {
-    const sum = text(stops[i], op, p);
-    steps.push(
-      say(
-        (i === 0 ? h.tensPart : h.thenPart)(places[String(p).length - 1], sum),
-        jumps(stops, i + 1),
-      ),
-    );
-  });
+  const jumped = big.map((p, i) =>
+    (i === 0 ? h.tensPart : h.thenPart)(places[String(p).length - 1], text(stops[i], op, p)),
+  );
+  // The biggest part first; the hundreds and the tens after it go the same way.
+  if (big.length > 0) steps.push(say(jumped[0], jumps(stops, 1)));
+  if (big.length > 1) steps.push(say(jumped.slice(1).join(" "), jumps(stops, big.length)));
   const at = big.length;
   if (left > 0)
     steps.push(
@@ -239,11 +236,14 @@ function splitJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
       say(h.otherBit(f(left), text(stops[at + 1], op, left)), jumps(stops)),
     );
   else if (ones > 0) steps.push(say(h.thenPart(places[0], text(before, op, ones)), jumps(stops)));
-  return [
-    ...steps,
-    say(h.so(text(x, op, y)), jumps(stops)),
-    say(yoursJumps(s, add, parts.length > 1), line(s.own.prompt)),
-  ];
+  const so = h.so(text(x, op, y));
+  const last = steps[steps.length - 1];
+  // Seven steps at most: then the last jump also says where we are.
+  const end =
+    steps.length > 5
+      ? [...steps.slice(0, -1), say(`${last.say} ${so}`, last.scene)]
+      : [...steps, say(so, jumps(stops))];
+  return [...end, say(yoursJumps(s, add, parts.length > 1), line(s.own.prompt))];
 }
 /** Only what the child's own numbers allow: 16 + 30 and 700 − 300 have nothing to break up. */
 function yoursJumps(s: Setting, add: boolean, split: boolean): string {
@@ -327,20 +327,23 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
   ];
   let noTens = false;
   if (top[2] < yo) {
-    steps.push(say(h.notEnough(f(yo), f(top[2])), big ? work(0) : sticks(x)));
+    const have = f(top[2]);
+    const few = h.notEnough(f(yo), have);
     if (top[1] === 0) {
       noTens = true;
       top[0] -= 100;
       top[1] += 100;
-      steps.push(say(h.noTens, work(0)));
-    }
+      steps.push(say(`${few} ${h.noTens}`, work(0)));
+    } else if (!big) steps.push(say(few, sticks(x)));
     top[1] -= 10;
     top[2] += 10;
-    if (big) steps.push(say(h.openLine(f(top[1]), f(top[2])), work(0)));
+    if (!big) steps.push(say(h.opened(top[1] / 10, top[2], f(x)), sticks(x, 10)));
     else
       steps.push(
-        say(h.open, sticks(x, 10)),
-        say(h.opened(top[1] / 10, top[2], f(x)), sticks(x, 10)),
+        say(
+          noTens ? h.openLine(f(top[1]), f(top[2])) : h.fewOpen(f(yo), have, f(top[1]), f(top[2])),
+          work(0),
+        ),
       );
     found[2] = top[2] - yo;
     steps.push(say(h.takeOnes(text(top[2], "−", yo)), big ? work(1) : sticks(x - yo)));
@@ -357,14 +360,13 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
   found[1] = top[1] - yt;
   if (yt > 0) steps.push(say(h.takeTens(text(top[1], "−", yt)), big ? work(2) : sticks(answer)));
   found[0] = top[0] - yh;
-  if (yh > 0) steps.push(say(h.hundreds(text(top[0], "−", yh)), work(3)));
   const parts = partsOf(answer);
-  if (parts.length > 1)
-    steps.push(say(h.together(parts.map(f).join(" + "), f(answer)), line(text(x, "−", y))));
-  else
-    steps.push(
-      say(h.left(f(answer), text(x, "−", y)), big ? line(text(x, "−", y)) : sticks(answer)),
-    );
+  const whole = text(x, "−", y);
+  const end =
+    parts.length > 1 ? h.together(parts.map(f).join(" + "), f(answer)) : h.left(f(answer), whole);
+  // The last part and the whole in one go.
+  if (yh > 0) steps.push(say(`${h.hundreds(text(top[0], "−", yh))} ${end}`, work(3)));
+  else steps.push(say(end, big || parts.length > 1 ? line(whole) : sticks(answer)));
   return [...steps, say(yours(s, false, noTens), line(s.own.prompt))];
 }
 
@@ -395,12 +397,15 @@ function addApart(s: Setting, { x, y, answer }: Sum): Step[] {
     const swap = tens > 100 ? `${tens} = 100 + ${tens - 100}` : "100";
     steps.push(say(h.makeHundred(swap), show(swap)));
   }
-  if (xh + yh > 0)
-    steps.push(say(h.hundreds(total([xh, yh, hundred])), show(total([xh, yh, hundred]))));
   const parts = partsOf(answer);
+  // The last part and the whole in one go.
+  const last = xh + yh > 0 ? [h.hundreds(total([xh, yh, hundred]))] : [];
   return [
     ...steps,
-    say(h.together(parts.map(f).join(" + "), f(answer)), show(text(x, "+", y))),
+    say(
+      [...last, h.together(parts.map(f).join(" + "), f(answer))].join(" "),
+      show(text(x, "+", y)),
+    ),
     say(yours(s, true, false), line(s.own.prompt)),
   ];
 }

@@ -350,7 +350,8 @@ export const howTo5En = {
       `${xs.join(" and ")} ${xs.length > 1 ? "are" : "is"} not prime. So we split further.`,
     isDone: (a: S, b: S) => `${a} and ${b} are both prime. Nothing can be split further.`,
     allPrime: (ps: S[]) => `The yellow ones are all prime: ${ps.join(", ")}.`,
-    product: (sum: S) => `Check by multiplying: ${sum}. Every prime counts, also when it comes again.`,
+    product: (sum: S) =>
+      `Check by multiplying: ${sum}. Every prime counts, also when it comes again.`,
     yours: "Two checks: is every number in it prime? And do they multiply to your number?",
     ladder: "Another way: keep dividing by the smallest prime that fits: 2, 3, 5, 7 ...",
     tapDivide: "Tap to divide.",

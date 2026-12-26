@@ -5,11 +5,15 @@
  * way: a percentage is so many equal parts, on a bar.
  */
 import { pick } from "../numbers";
-import type { Scene, Step } from "../tutor";
+import type { Scene } from "../tutor";
 import { gcd } from "@/diagnosis/fractions";
 import { f, numbersIn, say, search, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { blocks, words2, yours } from "./kit-2";
+import { drawn as onTop, words2, yours } from "./kit-2";
+import { box, drawn, open, text, upToLit } from "./draw";
+import { ask } from "./kit-3";
+import { words4 } from "./kit-4";
+import type { DoStep } from "./act";
 
 /** The easy percentages on the way to each one, and the amounts that keep every step whole. */
 const PATHS: Record<number, { via: number[]; unit: number }> = {
@@ -79,9 +83,28 @@ export function howToPercent(s: Setting): HowTo | null {
     return w.times(f(v), f(v / 10), `${f(v / 10)} × ${f(at(10, amount))} = ${x}`);
   };
   const end = kind === "up" ? amount + part : amount - part;
-  const steps: Step[] = [
+  // The child finds the first easy percentage; the rest is built on it.
+  const [easy] = path.via;
+  const easyPart = f(at(easy, amount));
+  const question =
+    easy === 50
+      ? ask(s.rng, w.askHalf(f(amount)), easyPart, [
+          [f(amount * 2), w.twice],
+          ...(amount > 50 && amount !== 100
+            ? [[f(amount - 50), w.minusHalf] as [string, string]]
+            : []),
+        ])
+      : ask(s.rng, w.askTen(f(amount)), easyPart, [
+          [f(amount - 10), w.minusTen],
+          ...(amount % 100 === 0 ? [[f(amount / 100), w.tenth] as [string, string]] : []),
+        ]);
+  const steps: DoStep[] = [
     say(w.whole(f(p), rand(amount)), table(0)),
-    ...path.via.map((v, i) => say(line(v), table(i + 1))),
+    ...path.via.map((v, i) =>
+      i === 0
+        ? { ...say(line(v), table(1)), before: table(0), ...question }
+        : say(line(v), table(i + 1)),
+    ),
     ...(kind === "of"
       ? []
       : kind === "up"
@@ -92,25 +115,72 @@ export function howToPercent(s: Setting): HowTo | null {
 
   const one = amount / d;
   const all = kind === "up" ? d + n : d - n;
-  // What goes off the price is orange; what is asked for, or stays, is blue.
-  const shown = kind === "down" ? blocks(d, all, n) : blocks(d, n);
-  const another: Step[] = [
-    say(w.parts(f(p), f(n), f(d)), shown),
-    say(w.cut(f(d), `${f(amount)} ÷ ${f(d)} = ${f(one)}`), shown),
+  // The second way: a bar cut into equal parts. A price that goes up gets parts at the end; a price
+  // that goes down loses them there.
+  const slots = kind === "up" ? all : d;
+  const wide = 300 / slots;
+  const left = (i: number) => 20 + wide * i;
+  const place = (i: number) => (kind === "of" ? i : kind === "up" ? d + i : d - n + i);
+  const words = words4(s).fractionOf;
+  const bar = drawn(
+    140,
+    words.altBar(rand(amount), f(d)),
+    [
+      text([left(d / 2), 18], rand(amount), 26),
+      box(kind === "of" ? "pale" : "a", left(0), 40, wide * d, 62),
+      ...upTo(1, d - 1).map((i) =>
+        open(
+          "line",
+          [
+            [left(i), 40],
+            [left(i), 102],
+          ],
+          { from: 1 },
+        ),
+      ),
+      ...upTo(0, n - 1).map((i) =>
+        box(kind === "of" ? "a" : kind === "up" ? "b" : "pale", left(place(i)), 40, wide, 62, {
+          from: 2 + i,
+        }),
+      ),
+      ...(slots <= 10
+        ? upTo(0, slots - 1).map((i) =>
+            text([left(i + 0.5), 71], f(one), Math.min(24, wide / 1.7), {
+              from: i < d ? 1 : 2 + i - d,
+            }),
+          )
+        : [text([170, 124], w.each(f(one)), 22, { from: 1 })]),
+    ],
+    {
+      taps: [
+        [left(d / 2), 71],
+        ...upTo(0, n - 1).map((i): [number, number] => [left(place(i) + 0.5), 71]),
+      ],
+    },
+  );
+  const onBar = (t: string, lit: number, more: Partial<DoStep> = {}): DoStep => ({
+    ...onTop(say(t, { kind: "lines", lines: [] }), upToLit(bar, lit)),
+    ...more,
+  });
+  const taken = { tap: kind === "of" ? words.tapTake(f(n)) : w.tapPrice(n, kind === "up") };
+  const another: DoStep[] = [
+    onBar(w.parts(f(p), f(n), f(d)), 0),
+    onBar(w.cut(f(d), `${f(amount)} ÷ ${f(d)} = ${f(one)}`), 1, { tap: words.tapCut(f(d)) }),
     ...(kind === "of"
       ? [
-          n === 1
-            ? say(w.takeOne(f(part)), shown)
-            : say(w.take(f(n), `${f(n)} × ${f(one)} = ${f(part)}`), shown),
+          onBar(
+            n === 1 ? w.takeOne(f(part)) : w.take(f(n), `${f(n)} × ${f(one)} = ${f(part)}`),
+            1 + n,
+            taken,
+          ),
         ]
       : [
-          kind === "up"
-            ? say(w.newUp(f(d), f(n), f(all)), blocks(all, d, n))
-            : say(w.newDown(f(d), f(n), all), shown),
-          say(
-            w.newPrice(`${f(all)} × ${f(one)} = ${f(end)}`),
-            kind === "up" ? blocks(all, d, n) : shown,
+          onBar(
+            kind === "up" ? w.newUp(f(d), f(n), f(all)) : w.newDown(f(d), f(n), all),
+            1 + n,
+            taken,
           ),
+          onBar(w.newPrice(`${f(all)} × ${f(one)} = ${f(end)}`), 1 + n),
         ]),
     yours(w.yoursParts),
   ];

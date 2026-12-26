@@ -149,7 +149,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
         for (const steps of both(lesson)) {
           if (steps.length === 0) continue; // no honest second way (how-to-2.test.ts says where)
           expect(steps.length).toBeGreaterThanOrEqual(3);
-          expect(steps.length).toBeLessThanOrEqual(10);
+          expect(steps.length).toBeLessThanOrEqual(7);
           for (const s of steps)
             expect(
               plain(s.say)
@@ -757,7 +757,7 @@ describe("third round of corrections (maths review of 26 December 2026)", () => 
           const [x, y] = numbersIn(lesson.prompt);
           const answer = Number(lesson.answer);
           expect(answer).toBe(add ? x + y : x - y);
-          expect(lesson.steps.length).toBeLessThanOrEqual(10);
+          expect(lesson.steps.length).toBeLessThanOrEqual(7);
           const tidy = (s: Step) => {
             if (s.scene.kind !== "lines") throw new Error("no columns");
             return s.scene.lines.map((l) => l.map((t) => t.text.trim()));

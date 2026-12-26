@@ -152,7 +152,9 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
   const arc = (i: number) =>
     `M ${x(i)} ${Y - 5} Q ${(x(i) + x(i + 1)) / 2} ${Y - 2 * high} ${x(i + 1)} ${Y - 5}`;
   const middle = (i: number) => (x(i) + x(i + 1)) / 2;
-  const small = Math.min(26, Math.max(14, gap * 0.42));
+  // Never so big that the words of two jumps run into each other (−100 beside −1 000).
+  const widest = Math.max(...labels.map((l) => l.length));
+  const small = Math.min(26, Math.max(14, gap * 0.42), Math.max(12, (gap - 4) / (widest * 0.6)));
   const next = hit ? shown + 1 : -1;
   return (
     <div className="relative" style={lineBox}>
@@ -771,12 +773,14 @@ function Lines({
       : 28
     : Math.max(20, Math.min(big ? 48 : 42, 330 / (chars * 0.6), 150 / pic.lines.length));
   const blocks = blocksOf(pic);
+  // Two rows of hundreds: the numbers make room, so that the buttons stay on the screen.
+  const full = blocks !== null && blocks.hundreds > 4;
   return (
-    <div className="flex w-full flex-col items-center gap-3">
+    <div className={`flex w-full flex-col items-center ${full ? "gap-1.5" : "gap-3"}`}>
       <div
         aria-hidden
-        className="flex max-w-full flex-col items-center gap-2 leading-tight font-extrabold"
-        style={{ fontSize: blocks ? Math.min(size, blocks.hundreds > 5 ? 26 : 30) : size }}
+        className={`flex max-w-full flex-col items-center leading-tight font-extrabold ${full ? "gap-0.5" : "gap-2"}`}
+        style={{ fontSize: blocks ? Math.min(size, full ? 21 : 30) : size }}
       >
         {pic.lines.map((line, i) => (
           <Line key={i} line={line} />
@@ -825,6 +829,8 @@ function Chart({
   const byDigit =
     spots && spots.labels.length === pic.numbers.length && pic.highlight !== undefined;
   const text = places > 5 ? "text-3xl" : "text-4xl";
+  // Four or five numbers: lower rows (nothing is tapped inside them).
+  const row = pic.numbers.length > 3 ? "h-11" : "h-14";
   return (
     <div className="flex w-full justify-center gap-1">
       {times(places, (c) => {
@@ -835,7 +841,7 @@ function Chart({
           return (
             <span
               key={r}
-              className={`flex h-14 items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
+              className={`flex ${row} items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
             >
               {byDigit && lit && spots ? (
                 <Spot spots={spots} i={r}>

@@ -292,7 +292,7 @@ export function TutorDo(props: Props) {
     >
       <div
         ref={card}
-        className={`flex min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
       >
         <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white">
           <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
@@ -454,7 +454,10 @@ export function TutorDo(props: Props) {
             </button>
           )}
 
-          <div className="flex gap-3">
+          {/* On a very small phone the picture scrolls under the buttons; they always stay. */}
+          <div
+            className={`sticky bottom-0 z-10 -mx-3 -mb-3 flex gap-3 px-3 pt-1 pb-3 ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+          >
             {last && !doing ? (
               <>
                 <button

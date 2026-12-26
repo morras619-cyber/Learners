@@ -61,10 +61,11 @@ export function inColumns(
       ...(value ? worthLines(value) : []),
     );
   };
+  const written = columns(null, 0) as Extract<Scene, { kind: "lines" }>;
   const steps: Step[] = [
-    say(h.split(f(x), f(y)), lines(partsLine(x), partsLine(y))),
-    say(h.write, columns(null, 0)),
+    say(h.splitWrite(f(x), f(y)), lines(partsLine(x), partsLine(y), [], ...written.lines)),
   ];
+  let opened = false;
   for (let i = 0; i < size; i++) {
     const [name, one] = [names[i], h.one];
     const worth = 10 ** i;
@@ -92,6 +93,7 @@ export function inColumns(
       );
       continue;
     }
+    let more = "";
     if (top[i] < bottom[i]) {
       const before = top[i];
       const j = top.findIndex((d, k) => k > i && d > 0);
@@ -120,15 +122,21 @@ export function inColumns(
               words[2],
               words[3],
             );
+      // Opening again says the same: then it goes together with taking away.
+      if (opened) {
+        const next = j === i + 1 ? null : names[i + 1];
+        more = `${h.openMore(cap(name), String(bottom[i]), String(before), one[j], String(top[i]), next)} `;
+      }
       // 700 + 0 + 2 = 600 + 90 + 12: still the same number.
-      steps.push(say(said, columns(i, i, `${show(old)} = ${show(top.slice(i, j + 1))}`)));
+      else steps.push(say(said, columns(i, i, `${show(old)} = ${show(top.slice(i, j + 1))}`)));
+      opened = true;
     }
     const left = top[i] - bottom[i];
     if (i >= sizeY && left === 0) continue; // an emptied first place: nothing to write
     const sum = `${top[i]} − ${bottom[i]} = ${left}`;
     steps.push(
       say(
-        `${h.place(cap(name), i < sizeY ? sum : String(left))} ${h.put(String(left), name)}`,
+        `${more}${more ? `${sum}.` : h.place(cap(name), i < sizeY ? sum : String(left))} ${h.put(String(left), name)}`,
         columns(
           i,
           i + 1,

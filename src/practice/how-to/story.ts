@@ -36,6 +36,21 @@ function viaTen(from: number, to: number): number[] {
   return round > from && round < to ? [from, round, to] : [from, to];
 }
 
+/** The first jump, and then all the others: they are the same jump again. */
+function jumpAll(h: Setting["h"]["story"], k: number, stops: number[], hide = false): Step[] {
+  return [
+    say(h.jumpTo(f(k), f(stops[1])), jumps(stops, 1, hide)),
+    ...(stops.length > 2
+      ? [
+          say(
+            h.jumpOn(f(k), stops.slice(2).map(f).join(", ")),
+            jumps(stops, stops.length - 1, hide),
+          ),
+        ]
+      : []),
+  ];
+}
+
 export function howToStory(s: Setting): HowTo | null {
   const { m, rng } = s;
   const story = readStory(s);
@@ -158,7 +173,7 @@ export function howToStory(s: Setting): HowTo | null {
       ],
       another: [
         say(money ? h.penJumps(f(b), f(a)) : h.groupJumps(f(b), f(a)), jumps(stops, 0)),
-        ...stops.slice(1).map((x, i) => say(h.jumpTo(f(b), f(x)), jumps(stops, i + 1))),
+        ...jumpAll(h, b, stops),
         say(money ? h.penLanded(f(a * b)) : h.landedAll(f(a * b)), jumps(stops)),
         say(h.yoursJumps),
       ],
@@ -184,7 +199,7 @@ export function howToStory(s: Setting): HowTo | null {
   const deal = (text: string, total: number): DoStep => ({ ...say(text, rounds(total)), share: k });
   const stops = Array.from({ length: r + 1 }, (_, i) => i * k);
   const [ownThings, ownKids] = numbersIn(s.own.prompt);
-  const left = ownThings % ownKids > 0 ? [say(h.yoursLeft)] : [];
+  const left = ownThings % ownKids > 0;
   return {
     prompt: money ? m.mq.storyShareMoney(f(n), f(k)) : m.mq.storyShare(f(n), thing, f(k)),
     answer: String(r),
@@ -192,18 +207,21 @@ export function howToStory(s: Setting): HowTo | null {
       say(h.shareKnow(amount(n), f(k), sharers), two(n, k)),
       deal(money ? h.moneyRound(f(k)) : h.shareRound(f(k), sharers), k),
       deal(h.shareAgain(f(r), f(n)), n),
-      deal(h.shareWhy(f(r), sharers), n),
-      ...(signs ? [deal(h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`), n)] : []),
+      deal(
+        [
+          h.shareWhy(f(r), sharers),
+          ...(signs ? [h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`)] : []),
+        ].join(" "),
+        n,
+      ),
       say(h.shareCheck(back), line(back)),
-      say(h.yoursShare),
-      ...left,
+      say(left ? h.yoursLeft : h.yoursShare),
     ],
     another: [
       say(h.shareJumps(f(k), f(n)), jumps(stops, 0, true)),
-      ...stops.slice(1).map((x, i) => say(h.jumpTo(f(k), f(x)), jumps(stops, i + 1, true))),
+      ...jumpAll(h, k, stops, true),
       say(h.countJumps(f(r), sharers), jumps(stops)),
-      say(h.yoursJumps),
-      ...(left.length ? [say(h.yoursPast)] : []),
+      say(left ? h.yoursPast : h.yoursJumps),
     ],
   };
 }
