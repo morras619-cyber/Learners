@@ -1,5 +1,5 @@
 {
-  "asOf": "0b6814e",
+  "asOf": "2878b9e",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -180,6 +180,18 @@
       "commit": "a5629bb",
       "date": "2026-12-26",
       "green": "changed",
+      "integration": "new"
+    },
+    "scripts/review/le4-exam-analysis.test.ts": {
+      "commit": "b332c1d",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "scripts/review/le5-review-times.test.ts": {
+      "commit": "b41829e",
+      "date": "2026-12-26",
+      "green": "new",
       "integration": "new"
     },
     "src/app/account/children/[childId]/learning/bilingual.db.test.ts": {
