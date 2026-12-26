@@ -31,6 +31,7 @@ import type { EngineEvent, EngineRequest } from "@/learning/engine/types";
 import { packFor } from "@/learning/packs";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
 import { seededRng } from "@/practice/numbers";
+import { parentProgress } from "@/dashboard/parent-progress";
 import { learningProgress } from "./child-progress";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
@@ -253,9 +254,10 @@ async function taughtJourney(
     daysAgo?: number;
     episode?: number;
     mixUp?: string;
+    skill?: string;
   },
 ) {
-  const pack = packFor("FUN7-RULE")!;
+  const pack = packFor(how.skill ?? "FUN7-RULE")!;
   let today = -1;
   let n = 0;
   const respond = (req: EngineRequest): EngineEvent => {
@@ -277,7 +279,9 @@ async function taughtJourney(
     };
   };
   const events = drive(how.mixUp ?? null, pack.rules, respond).events.slice(0, how.upTo);
-  const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { code: "FUN7-RULE" } });
+  const skill = await db.diagnosticSkill.findFirstOrThrow({
+    where: { code: how.skill ?? "FUN7-RULE" },
+  });
   const finishedAt = new Date(Date.now() - (how.daysAgo ?? 1) * day);
   await db.skillJourney.create({
     data: {
@@ -347,7 +351,7 @@ describe("a skill that Wraggies taught step by step (family journey, 25 December
     resetConfigForTests();
     expect(states(await page())).toEqual([]);
   });
-  it("a grown-up is asked for only while that is the latest a journey ended with", async () => {
+  it("a grown-up is asked for until newer teaching began or ended", async () => {
     const c = await child(7);
     const flags = async () =>
       (await learningProgress(db, c.learner as never, { allowDraftContent: true })).subjects
@@ -357,6 +361,54 @@ describe("a skill that Wraggies taught step by step (family journey, 25 December
     expect(await flags()).toEqual([["learning", true]]);
     await taughtJourney(c.childId, { right: true, mixUp: "ANOTHER_MIX_UP" });
     expect(await flags()).toEqual([["learning", false]]);
+  });
+
+  it("older teaching never hides a request for a grown-up (second review)", async () => {
+    const flags = async (c: Awaited<ReturnType<typeof child>>) =>
+      (await learningProgress(db, c.learner as never, { allowDraftContent: true })).subjects
+        .flatMap((s) => s.items)
+        .map((x) => [x.state, x.needsTeaching]);
+    // An older journey is still open.
+    const one = await child(7);
+    await taughtJourney(one.childId, { right: false });
+    await taughtJourney(one.childId, { right: true, open: true, upTo: 4, mixUp: "ANOTHER_MIX_UP" });
+    await db.skillJourney.updateMany({
+      where: { learnerProfileId: one.childId, open: true },
+      data: { startedOn: new Date(Date.now() - 60 * day) },
+    });
+    expect(await flags(one)).toEqual([["learning", true]]);
+    // Another was closed at the same moment, with nothing to say.
+    const two = await child(7);
+    await taughtJourney(two.childId, { right: false });
+    await taughtJourney(two.childId, { right: true, upTo: 4, mixUp: "ANOTHER_MIX_UP" });
+    const at = new Date(Date.now() - day);
+    await db.skillJourney.updateMany({
+      where: { learnerProfileId: two.childId },
+      data: { finishedAt: at },
+    });
+    expect(await flags(two)).toEqual([["learning", true]]);
+  });
+
+  it("never on my own while one of its plans was cut short by changed questions", async () => {
+    const c = await child(7);
+    await taughtJourney(c.childId, { right: true, changed: true, daysAgo: 20 });
+    await taughtJourney(c.childId, { right: true, mixUp: "ANOTHER_MIX_UP" });
+    expect(states(await page())).toEqual(["learning"]);
+  });
+
+  it("the parent is never told a whole topic is shown because one taught skill is", async () => {
+    const c = await child(7);
+    const skill = await taughtJourney(c.childId, { right: true, skill: "OPS7-ORDER" });
+    const p = await parentProgress(db, c.parentId, c.childId, {
+      language: "en",
+      allowDraftContent: true,
+      teachingEngine: true,
+      now: new Date(),
+    });
+    // The planner does invite the child to this very topic next, to find out more.
+    const topic = await db.topic.findUniqueOrThrow({ where: { id: skill.topicId } });
+    expect(p.next).toMatchObject({ kind: "offer", purpose: "diagnose", title: topic.title });
+    expect(p.next).not.toHaveProperty("allAlone");
   });
 
   it("lessons whose questions were changed afterwards still happened", async () => {

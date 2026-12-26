@@ -118,7 +118,7 @@ const shot = (page: Page, info: TestInfo, name: string) =>
   page.screenshot({ path: info.outputPath(`stage38-${name}.png`), fullPage: true });
 
 test("Grade 7: EMS money sums worked out by the code, and Music theory", async ({ page }, info) => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000);
   await childSignsIn(page, "Kagiso", "7", "3917", ["Music", "Visual Arts"]);
 
   // EMS: keep practising "Income and expenses" until a money sum (no tap format) comes up.

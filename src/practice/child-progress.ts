@@ -170,8 +170,8 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
  * The skills in these topics that Wraggies has taught this child step by step, each with what its
  * journeys themselves say (nothing is worked out again): "alone" only when every one ended with the
  * child still knowing it at the later check, and no check-up answer on it was wrong since (OQ447).
- * A grown-up is asked for only while that is the latest thing a journey ended with. Lessons whose
- * questions were changed afterwards still happened: that skill is being learned.
+ * A grown-up is asked for until newer teaching began, or ended with a result of its own. Lessons
+ * whose questions were changed afterwards still happened: that skill is being learned.
  */
 async function taughtSkills(
   db: Db,
@@ -212,30 +212,33 @@ async function taughtSkills(
   const out: TaughtSkill[] = [];
   for (const id of new Set(rows.map((r) => r.skillId))) {
     const all = rows.filter((r) => r.skillId === id);
-    const kept = all.filter((r) => r.closedReason !== QUESTIONS_CHANGED);
-    // The newest journey of each kind (its focus); the rows are newest first.
-    const ends = kept
-      .filter((r, i) => kept.findIndex((x) => x.focus === r.focus) === i)
+    // The newest journey of each kind (its focus); the rows are newest first. One closed because its
+    // questions changed ended with nothing said.
+    const ends = all
+      .filter((r, i) => all.findIndex((x) => x.focus === r.focus) === i)
       .map((r) => {
-        const outcome = historyOf(r)?.outcome;
-        if (!outcome) return { at: r.finishedAt, word: null };
-        if (r.open) return { at: null, word: outcome.referred ? ("grown-up" as const) : null };
-        return { at: r.finishedAt, word: finishedWord(outcome) };
+        const outcome = r.closedReason === QUESTIONS_CHANGED ? null : historyOf(r)?.outcome;
+        const word = !outcome ? null : !r.open || outcome.referred ? finishedWord(outcome) : null;
+        return { open: !!r.open, started: +r.startedOn, ended: +(r.finishedAt ?? 0), word };
       });
-    const last = ends.reduce<(typeof ends)[number] | null>(
-      (a, e) => (!a || (e.at?.getTime() ?? Infinity) > (a.at?.getTime() ?? Infinity) ? e : a),
-      null,
+    const last = Math.max(...ends.map((e) => e.ended));
+    const askedAt = ends.flatMap((e) =>
+      e.word === "grown-up" ? [e.open ? Infinity : e.ended] : [],
+    );
+    const asked = askedAt.length > 0 ? Math.max(...askedAt) : null;
+    // Newer teaching than the request, begun or ended with a result of its own.
+    const since = ends.some((e) =>
+      e.open ? e.started > asked! : e.word && e.word !== "grown-up" && e.ended > asked!,
     );
     const { topicId, status, ...skill } = all[0].skill;
     const alone =
-      ends.length > 0 &&
       ends.every((e) => e.word === "alone") &&
-      !missed.some((m) => m.skillId === id && last?.at && m.answeredAt > last.at);
+      !missed.some((m) => m.skillId === id && +m.answeredAt > last);
     out.push({
       skill,
       topicId,
       state: alone ? "alone" : "learning",
-      needsTeaching: last?.word === "grown-up",
+      needsTeaching: asked !== null && !since,
       draft: status !== "approved",
     });
   }
