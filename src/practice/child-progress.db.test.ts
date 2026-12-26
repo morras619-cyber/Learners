@@ -23,6 +23,7 @@ vi.mock("@/lib/child-session", async (importOriginal) => ({
 import ProgressPage from "@/app/kids/progress/page";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
+import { parentTopicName } from "@/i18n/topic-names-for-parents";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { resetConfigForTests } from "@/lib/config";
@@ -407,7 +408,11 @@ describe("a skill that Wraggies taught step by step (family journey, 25 December
     });
     // The planner does invite the child to this very topic next, to find out more.
     const topic = await db.topic.findUniqueOrThrow({ where: { id: skill.topicId } });
-    expect(p.next).toMatchObject({ kind: "offer", purpose: "diagnose", title: topic.title });
+    expect(p.next).toMatchObject({
+      kind: "offer",
+      purpose: "diagnose",
+      title: parentTopicName(c.learner)(topic.title),
+    });
     expect(p.next).not.toHaveProperty("allAlone");
   });
 

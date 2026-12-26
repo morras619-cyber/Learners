@@ -24,7 +24,7 @@ export function OwnPicture({ visual, language }: { visual: VisualData; language:
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<Size>({ w: 330, h: 190 });
-  /** Small pictures (boxes, a place-value table) are made bigger, up to twice. */
+  /** Small pictures (boxes, a place-value table) are made bigger, up to twice; tall ones smaller. */
   const [scale, setScale] = useState(1);
   useEffect(() => {
     const el = box.current;
@@ -35,7 +35,7 @@ export function OwnPicture({ visual, language }: { visual: VisualData; language:
       const small = inner.current;
       if (small?.offsetWidth && small.offsetHeight)
         setScale(
-          Math.max(1, Math.min(2, (w - 8) / small.offsetWidth, (h - 8) / small.offsetHeight)),
+          Math.max(0.4, Math.min(2, (w - 8) / small.offsetWidth, (h - 8) / small.offsetHeight)),
         );
     });
     seen.observe(el);
@@ -54,6 +54,7 @@ export function OwnPicture({ visual, language }: { visual: VisualData; language:
             graph={visual}
             emoji={m.mq.thingEmoji[visual.thing]}
             size={{ w: size.w, h: size.h }}
+            low
           />
         );
       case "table":

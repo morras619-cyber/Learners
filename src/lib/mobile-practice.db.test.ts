@@ -382,6 +382,8 @@ describe("phone practice: the website's engine, no answers before answering", ()
       });
       expect(example.lesson.heading).toBe(isOwn ? "Your question" : "An example");
       expect(example.steps.length).toBe(example.lesson.ways[0].length);
+      // An example ends with the child's own question: that step has nothing of the example in it.
+      expect(example.lesson.yours, key).toBe(!isOwn);
       const said = JSON.stringify([example.prompt, example.steps, example.lesson.ways]);
       // The words of the child's own picture ("the 1st one is circled") come from the question itself.
       const ownPicture = isOwn ? first.show.words : "-";

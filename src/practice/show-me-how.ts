@@ -84,12 +84,16 @@ async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) 
    * For a kind without a lesson: another question of the same kind, with a true "why". Is there none
    * without the child's own answer in it? Then how to work out the question itself. Never nothing.
    */
-  const fresh = (): Pick<Example, "heading" | "prompt" | "steps"> =>
-    freshExample(key, setting, (slot.level ?? 1) as Level, own, plan.language) ?? {
+  const fresh = (): Pick<Example, "heading" | "prompt" | "steps" | "another"> => {
+    const found = freshExample(key, setting, (slot.level ?? 1) as Level, own, plan.language);
+    // Not `asked`: the example's answers stay on the server.
+    if (found) return { prompt: found.prompt, steps: found.steps, another: found.another };
+    return {
       heading: setting.m.tutorUi.yourQuestion,
       prompt: setting.own.prompt,
       steps: firstMoves(key, setting, own, plan.language),
     };
+  };
   const index = plan.pending?.step === "again" ? plan.pending.index : s._count.attempts;
   /** session.ts wrote down that this child had help with this question. */
   const helped =
@@ -119,7 +123,7 @@ export async function showMeHow(
   const { lesson, grade, answer, h } = draft;
   if (!lesson) {
     const same = draft.fresh();
-    return { ...same, handsOn: handsOn(same.steps, grade, false, answer) };
+    return { ...same, handsOn: handsOn(same.steps, grade, !!same.another, answer) };
   }
   return {
     prompt: lesson.prompt,
@@ -251,7 +255,11 @@ export async function ownQuestionSteps<T extends HasTutor>(
   const { prompt, answer, workedStep } = done?.q ?? {};
   const why =
     done && prompt && answer !== undefined && workedStep
-      ? whyFor({ ...done.q, templateKey: done.key, prompt, answer, workedStep }, plan?.language)
+      ? whyFor(
+          { ...done.q, templateKey: done.key, prompt, answer, workedStep },
+          plan?.language,
+          grade,
+        )
       : null;
   const told = why ? { ...shown, workedStep: why.workedStep } : shown;
   if (!told.tutor) return told;

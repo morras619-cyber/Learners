@@ -10,7 +10,7 @@ export const beginAf: BeginMessages = {
     `Begin by ${n} en tel een aan.`,
   ],
   oneLess: (n) => [
-    "Een minder beteken die getal net voor hom wanneer jy tel.",
+    "Een minder beteken die getal net daarvoor as jy tel.",
     `Begin by ${n} en tel een terug.`,
   ],
   more: (n) => [
@@ -35,7 +35,7 @@ export const beginAf: BeginMessages = {
   ],
   goRoundSides: "Sit jou vinger op een sy. Gaan om die vorm en tel elke sy een keer.",
   goRoundCorners: "Sit jou vinger op een hoek. Gaan om die vorm en tel elke hoek een keer.",
-  groupsAgain: "Tel aan vir elke groep of ry, totdat daar niks oor is nie.",
+  groupsAgain: "Tel een groep of ry op 'n slag by. Stop as niks oor is nie.",
   nextStage: "Doen dit totdat jy by die stap is waarna die vraag vra. Tel dan alles.",
   mode: "Kyk na elke getal. Watter een sien jy meer as die ander?",
   median:
@@ -43,7 +43,7 @@ export const beginAf: BeginMessages = {
   mean: "Verdeel die totaal dan gelykop tussen al die getalle.",
   rightAngle: "'n Regte hoek is die hoek van 'n bladsy. Hoeveel grade is dit?",
   share: [
-    "Gee elke kind een. Gee dan vir elke kind nog een, en gaan so aan.",
+    "Gee elke kind 1. Gee dan elke kind nog 1. Hou so aan.",
     "Is daar te min vir nog 'n rondte? Stop. Tel wat een kind het.",
   ],
   fractionOf: (n) => [
@@ -58,14 +58,16 @@ export const beginAf: BeginMessages = {
     `Verdeel ${n} in gelyke dele. Die naam van die breuk sê hoeveel dele.`,
     "Tel wat in een deel is.",
   ],
-  smallerParts: [
-    "Teken 'n heel. Verdeel dit in gelyke dele en kleur die breuk in wat jy ken.",
+  smallerParts: (cut) => [
+    cut,
     "Sny elke deel in die kleiner dele. Tel hoeveel klein dele ingekleur is.",
   ],
-  allSmallParts: [
-    "Teken 'n heel. Verdeel dit in gelyke dele en kleur die breuk in wat jy ken.",
+  drawFraction: (n, d) => `Teken 'n hele. Verdeel dit in ${d} gelyke dele. Kleur ${n} daarvan in.`,
+  drawAny: "Teken 'n hele. Verdeel dit in gelyke dele en kleur die breuk in wat jy ken.",
+  allSmallParts: (cut) => [
+    cut,
     "Sny elke deel in gelyke kleiner dele, totdat soveel ingekleur is as wat die boonste getal sê.",
-    "Tel al die klein dele in die heel.",
+    "Tel al die klein dele in die hele.",
   ],
   percent: (p) => [
     `% beteken uit elke honderd. Hoeveel keer pas ${p} in die hele honderd?`,
@@ -86,6 +88,10 @@ export const beginAf: BeginMessages = {
   round: [
     "Soek die twee ronde getalle waartussen jou getal lê.",
     "Soek die getal halfpad tussen hulle. Voor halfpad: gaan af. Halfpad of verby: gaan op.",
+  ],
+  roundDone: [
+    "'n Afgeronde getal eindig op nulle: soveel as die getal waarna jy afrond.",
+    "Kyk na die einde van jou getal. Is daar nog iets om te verander?",
   ],
   tally: [
     "Elke bondel het vier strepies en een wat dwars lê. Tel die strepies in die bondels.",
@@ -108,14 +114,14 @@ export const beginAf: BeginMessages = {
     "Kyk na die klein strepies om 'n horlosie. Die wyser gaan in een rondte by almal verby.",
     "Tel hulle in vywe, van een groot getal na die volgende, heeltemal om.",
   ],
-  everyOne: (big) => `Vra die som na meer as een van die ${big}? Doen dit vir elkeen en tel op.`,
+  everyOne: "Is daar meer as een? Doen dit vir elkeen. Tel dan alles op.",
   kilo: (small, big) => [
     "Kilo- beteken dieselfde getal in kilometer, kilogram en kiloliter. Watter een ken jy?",
     `Sê hoeveel ${small} in een ${big} pas.`,
   ],
   milli: (small, big) => [
     `'n Klein medisynelepel hou 5 ${small}. 'n Groot karton melk hou een ${big}.`,
-    `Milli- beteken dieselfde in milliliter en millimeter. Hoeveel millimeter is in 'n meter? Net soveel ${small} is in een ${big}.`,
+    `Dink aan 'n meter. Hoeveel millimeter is daarin? In een ${big} is net soveel ${small}.`,
   ],
   ruler: (small, big) => [
     `Kyk na een ${big} op 'n liniaal of 'n maatband.`,
@@ -169,6 +175,6 @@ export const beginAf: BeginMessages = {
   },
   anyKind: [
     "Sê in jou eie woorde wat die vraag vra. Wat weet jy al?",
-    "Teken dit, of doen die eerste klein deel. Kyk dan wat nog oop is.",
+    "Teken dit, of doen die eerste klein deel. Kyk dan wat nog kort.",
   ],
 };

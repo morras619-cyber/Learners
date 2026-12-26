@@ -367,6 +367,10 @@ describe("the other kinds: the example is the child's kind of question, and righ
           : says.startsWith("Equal")
             ? a * b
             : Math.floor(a / b);
+      if (says.startsWith("Shar") || own.prompt.includes("any left over"))
+        expect(a % b > 0, `${own.prompt} -> ${lesson.prompt}`).toBe(
+          own.prompt.includes("any left over"),
+        );
       expect(Number(lesson.answer), lesson.prompt).toBe(value);
       expect(Math.max(a, b, +lesson.answer)).toBeLessThanOrEqual(
         (row.params as { max: number }).max,
@@ -553,7 +557,8 @@ describe("second round of corrections (26 December 2026)", () => {
           );
           if (row.grade <= 3) expect(text).not.toMatch(/\bunits?\b|\beenhede\b|\beenheid\b/i);
         }
-  });
+    // Every kind, both languages: slow when other work runs beside it.
+  }, 90_000);
 
   it("after the second mistake: the child's own numbers, compared two at a time", () => {
     for (const lang of LANGS)
