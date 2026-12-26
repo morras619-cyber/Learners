@@ -370,7 +370,7 @@ async function sitting(k: Kid) {
           ...{ day: today, said: app.text(), lesson },
           allRight: mine.length > 0 && mine.every((a) => a.right && !a.helped),
         });
-      return tap(checkup ? say(k, "Finish", "Klaar") : go);
+      return tap(checkup ? say(k, "Stop for now", "Stop vir eers") : go);
     }
     if (v.lessonExplanation) {
       lesson = true;

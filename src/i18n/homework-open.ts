@@ -8,7 +8,7 @@ const en = {
   work: "some questions",
   test: "a test",
   say: (what: string, topic: string) =>
-    `You still have ${what} open${topic ? `: ${topic}` : ""}. It shows what you can do by yourself, so I help again when it is done, or tomorrow.`,
+    `You still have ${what} open${topic ? `: ${topic}` : ""}. Finish it by yourself first. Then I can help again.`,
   finish: (left: number | null) =>
     left === null
       ? "Finish it now"
@@ -19,7 +19,7 @@ const af: typeof en = {
   work: "’n paar vrae",
   test: "’n toets",
   say: (what, topic) =>
-    `Jy het nog ${what} oop${topic ? `: ${topic}` : ""}. Dit wys wat jy op jou eie kan doen, so ek help weer as dit klaar is, of môre.`,
+    `Jy het nog ${what} oop${topic ? `: ${topic}` : ""}. Maak dit eers self klaar. Dan kan ek weer help.`,
   finish: (left) =>
     left === null
       ? "Maak dit nou klaar"
