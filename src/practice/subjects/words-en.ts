@@ -62,7 +62,8 @@ export const EN = {
     staysOff: "It stays off",
     close: "Close the gap",
     guessedRight: "You guessed it: it lights! The dots show the path.",
-    guessedOther: "Look, it lights! The dots show the path now.",
+    guessedOther: "You guessed off. Look: it lights! The dots show the path.",
+    noGuess: "Look: it lights! The dots show the path.",
     model: "The dots are only a model. You cannot see the electricity in a wire.",
     whatChanged: "What changed, so that the bulb can light?",
     whole: "The path now goes all the way round",
@@ -72,9 +73,7 @@ export const EN = {
     oneSideNo: "One side was joined before too. Was the bulb on then?",
     whyLights: "Yes: out of the cell, through the bulb, and back to the cell.",
     secondSwitch: "Now the switch is closed, but the bulb is off. Tap the reason.",
-    secondWire: "Both wires are joined, but the bulb is off. Tap the reason.",
     foundWire: "Yes. One gap anywhere stops everything, even far from the bulb.",
-    foundHolder: "Yes, the bulb is loose. One gap anywhere stops everything.",
     which: "Only one of these bulbs will light. Follow each path, then tap it.",
     hasGap: "Follow it slowly with your finger. There is a gap.",
     noWayBack: "Both wires come from one end of the cell. There is no way back.",
@@ -85,7 +84,7 @@ export const EN = {
     traceSteps: {
       left: "Through the wire. What comes next?",
       device: "Through the bulb. Where does it go now?",
-      right: "Through the other wire. Nearly there.",
+      right: "Through the other wire. None of it was used up.",
       cell: "Back at the cell! The path is complete, so the bulb lights.",
     },
     traceNo: "Tap the part that touches the yellow path.",
@@ -100,8 +99,9 @@ export const EN = {
     prompt: "What can close the gap?",
     put: (it: S) => `Put ${it} in the gap. What will the bulb do? Guess first.`,
     run: "Put it in",
-    result: (it: S, on: boolean, guessed: boolean) =>
-      `${guessed ? "You guessed it" : "Look"}: it ${on ? "lights" : "stays off"}! ${it} ${on ? "joins" : "does not join"} the path.`,
+    /** `guess`: what the child guessed, or null when the lesson showed it. */
+    result: (it: S, on: boolean, guess: boolean | null) =>
+      `${guess === null ? "Look" : guess === on ? "You guessed it" : `You guessed ${guess ? "on" : "off"}. Look`}: it ${on ? "lights" : "stays off"}! ${it} ${on ? "joins" : "does not join"} the path.`,
     safe: "Test only with a small cell. Never put anything in a wall socket.",
     same: "Look at all four. What is the same about the ones that light the bulb?",
     metal: "They are metal",
@@ -139,8 +139,8 @@ export const EN = {
     missingWhy: "Yes. That cell was flat. A new cell gives energy again.",
     guess: (d: S) => `Take out the bulb. Put in a ${d}. What will it give us?`,
     swap: "Swap them",
-    result: (d: S, into: S, guessed: boolean) =>
-      `${guessed ? "Yes" : "Look"}: the ${d} gives ${into}. Same cell, same wires, another device.`,
+    result: (d: S, into: S, guess: S | null) =>
+      `${guess === null ? "Look" : guess === into ? "You guessed it" : `You guessed ${guess}. Look`}: the ${d} gives ${into}. Only the device changed.`,
     wires: "The wires stayed the same. What do they do?",
     carry: "They take the energy to the device",
     make: "They make the energy",
@@ -291,6 +291,7 @@ export const EN = {
     counted: (cm: S, real: S) => `${cm} cm on the map is ${real} in real life.`,
     piece: (n: S) => `Piece ${n}`,
     nextPiece: "Take the piece that comes after the yellow part.",
+    ratio: (one: S) => `This is also written 1 cm : ${one}.`,
     note: "On this screen a piece is bigger than a real centimetre.",
     sum: "Which sum says what you have just done?",
     plusNo: (x: S, two: S) => `That makes ${x}. But 2 pieces are already ${two}.`,

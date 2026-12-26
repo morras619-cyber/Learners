@@ -137,7 +137,7 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
       case "scale":
         return (use.road ? ROADS : SCALES)
           .filter((s) => !numbers.includes(s.per) && !numbers.includes(s.fresh.per))
-          .map((s) => scaleLesson(lang, s));
+          .map((s) => scaleLesson(lang, { ...s, ...(q.id!.includes("-G7-") && { ratio: true }) }));
     }
   })();
   // A block named in the question at all ("the school is in C2") is not used as an example either.

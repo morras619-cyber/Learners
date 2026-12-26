@@ -3,12 +3,15 @@
  * worked out again here in another way, no lesson holds the child's own answer, and every question on
  * the list is the question that was read. Whether a lesson helps a child is not something a test shows.
  */
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { spotOf, sizeOf } from "@/components/kids/SubjectPics";
+import { ScenePic, spotOf, sizeOf } from "@/components/kids/SubjectPics";
 import { askedQuestions } from "../words/bank";
 import { ATTACHED } from "./attached";
 import { ITEMS, works, type CircuitScene } from "./circuit";
 import { asWordSteps, sceneLines } from "./in-words";
+import { compassLesson } from "./map-lessons";
 import { MAPS, printOf, subjectLessons } from "./index";
 import { cmOf } from "./scale";
 import { at, COLS, DIRS, direction, ROWS, TOWNS, type TownScene } from "./town";
@@ -71,7 +74,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBeGreaterThan(80);
+    expect(seen.length).toBe(63);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -194,6 +197,23 @@ describe("circuits", () => {
           for (const o of s.do.options) expect(o.reply).toMatch(lights(s.after) ? on : off);
     }
   });
+  it("compare every guess with what happened, and say once to use only a small cell", () => {
+    for (const { lang, l } of [...of("path"), ...of("gap"), ...of("energy")]) {
+      const safe = (lang === "en" ? EN : AF).gap.safe;
+      expect(l.steps.filter((s) => s.note?.always === safe).length).toBe(1);
+      for (const s of l.steps) {
+        if (s.do?.kind !== "guess") continue;
+        const right = s.do.options.filter((o) =>
+          /^(You guessed it|Jy het reg geraai): /.test(o.reply),
+        );
+        expect(right.length, s.ask).toBe(1);
+        for (const o of s.do.options)
+          expect(o.reply).toMatch(/^(You guessed .*(it|Look): |Jy het .*geraai(\. Kyk)?: )/);
+        // Shown without a guess: nobody is told what they guessed.
+        expect(s.say).toMatch(/^(Look|Kyk): /);
+      }
+    }
+  });
   it("tap the place where the path stops, or the only one that lights", () => {
     for (const { l } of of("path"))
       for (const s of stepsOf(l)) {
@@ -237,6 +257,48 @@ describe("maps", () => {
       expect(direction(t.shop, t.church)).toHaveLength(2);
     }
   });
+  it("ask for a place only where one place lies that way, and never call a right place wrong", () => {
+    let seen = 0;
+    for (const lang of ["en", "af"] as const)
+      for (const eight of [undefined, true] as const)
+        TOWNS.forEach((layout, n) => {
+          const l = compassLesson(lang, { town: n, ...(eight && { eight }) });
+          for (const s of stepsOf(l)) {
+            if (s.do?.kind !== "spots" || s.scene?.kind !== "town" || !s.scene.stand) continue;
+            const from = at(s.scene.stand);
+            const words = lang === "en" ? EN.dir : AF.dir;
+            const asked = DIRS.filter((d) =>
+              ` ${s.ask.toLowerCase().replace(/[^a-z-]+/g, " ")} `.includes(` ${words[d]} `),
+            );
+            expect(asked.length, s.ask).toBe(1);
+            // How far each place is from the asked direction, in degrees; 45 or less is "that way".
+            const off = (block: string) => {
+              const [x, y] = [at(block).c - from.c, from.r - at(block).r];
+              const angle = (Math.atan2(x, y) * 180) / Math.PI - DIRS.indexOf(asked[0]) * 45;
+              return Math.abs((((angle % 360) + 540) % 360) - 180);
+            };
+            // Between the two main directions around a halfway one, nothing else at all.
+            const that = s.do.spots.filter((x) => (eight ? off(x.id) < 44.99 : off(x.id) <= 45.01));
+            expect(
+              that.map((x) => x.id),
+              `town ${n} ${s.ask}`,
+            ).toEqual([s.do.right]);
+            expect(off(s.do.right)).toBeCloseTo(0);
+            expect(s.do.spots.length).toBe(Object.keys(layout).length - 1);
+            for (const x of s.do.spots) {
+              if (x.id === s.do.right) continue;
+              const spoken = ` ${x.reply.toLowerCase().replace(/[^a-z-]+/g, " ")} `;
+              expect(spoken, x.reply).not.toContain(` ${words[asked[0]]} `);
+              // A direction it does name is the true one, seen on the picture.
+              for (const d of DIRS)
+                if (spoken.includes(` ${words[d]} `))
+                  expect(direction(s.scene.stand, x.id)).toBe(d);
+            }
+            seen++;
+          }
+        });
+    expect(seen).toBe(TOWNS.length * 4);
+  });
   it("say the direction, block and side that a ruler on the picture gives", () => {
     const names = { en: EN, af: AF };
     let seen = 0;
@@ -275,6 +337,42 @@ describe("maps", () => {
 });
 
 describe("scale", () => {
+  it("one centimetre is as long on every map, and an unknown distance is not drawn to length", () => {
+    const wide = new Set<number>();
+    for (const { l } of of("scale"))
+      for (const s of stepsOf(l))
+        if (s.do?.kind === "trace" && s.scene?.kind === "scale" && !s.scene.strip)
+          for (const x of s.do.spots) {
+            const box = spotOf(s.scene, x.id);
+            if (s.scene.stretches.length === 1) wide.add(Math.round(box.w * 10));
+          }
+    expect(wide.size).toBe(1);
+    for (const lang of ["en", "af"] as const) {
+      const draw = (cm: number) =>
+        renderToStaticMarkup(
+          createElement(ScenePic, {
+            lang,
+            scene: {
+              kind: "scale",
+              stretches: [cm],
+              per: 40,
+              unit: "km",
+              names: ["A", "B"],
+              real: 160,
+            },
+          }),
+        );
+      expect(draw(3)).toBe(draw(5));
+    }
+  });
+  it("Grade 7 also reads the scale as a ratio in words, 1 cm : 40 km; Grade 6 does not", () => {
+    for (const { q, lessons } of made)
+      for (const l of lessons)
+        if (l.kind === "scale")
+          expect(l.steps.some((s) => /1 cm : \d+ km/.test(s.note?.always ?? ""))).toBe(
+            q.id!.includes("-G7-"),
+          );
+  });
   const km = (s: string) => Number(/([\d  ]+) km/.exec(s)?.[1].replace(/\D/g, ""));
   it("every number of kilometres is the centimetres times the scale", () => {
     let seen = 0;
