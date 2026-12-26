@@ -167,21 +167,23 @@
   line-height: 1.25;
 }
 
-/* With the mascot's own words: its greeting, its hook (.line), then what the activity is. */
-.says {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  color: #5b50c8;
-  overflow-wrap: break-word;
-}
-
+/* With the mascot's own words: its hook (.line), then what the activity is. */
 .about {
   margin: 8px 0 0;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
   overflow-wrap: break-word;
+}
+
+/* Grades 1-3: which subject, by its picture and name. */
+.subject {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: 800;
 }
 
 .choices {
@@ -353,6 +355,7 @@
 
 /* The subject list, opened from Learn & Practise: a page torn from the sketchbook. */
 .sheet {
+  margin: auto;
   width: min(560px, calc(100vw - 24px));
   max-height: calc(100dvh - 48px);
   border: 2.5px solid var(--ink);
@@ -411,7 +414,10 @@
   margin-top: 28px;
 }
 
+/* In the middle of the screen: the page's own reset takes a dialog's margins away. */
 .notice {
+  margin: auto;
+  width: 100%;
   max-width: min(360px, calc(100vw - 32px));
   border: 2.5px solid var(--ink);
   border-radius: 16px;
@@ -437,14 +443,20 @@
 }
 
 .notice button {
-  min-height: 48px;
-  min-width: 120px;
+  min-height: 52px;
+  width: 100%;
   border-radius: 14px;
   background: var(--ink);
   padding: 8px 20px;
   font-size: 18px;
   font-weight: 900;
   color: #fff;
+}
+
+.notice .quiet {
+  margin-top: 8px;
+  background: none;
+  color: var(--ink);
 }
 
 @media (min-width: 600px) {
@@ -548,7 +560,6 @@
     font-size: clamp(24px, 7.5vw, 34px);
   }
 
-  .page[data-grades="young"] .says,
   .page[data-grades="young"] .about {
     font-size: 20px;
   }

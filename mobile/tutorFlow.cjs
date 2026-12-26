@@ -401,21 +401,26 @@ function topicWork(data, topicId, lang, canPractise) {
 
 /**
  * A day that did not go well yet (review B6): "Good try!" and no celebration, exactly as the
- * website's journey page (src/app/kids/journey/[sessionId]/page.tsx).
+ * website's journey page (sittingNotYet in src/learning/went.ts). A journey that ends in any other
+ * way than "on your own" is such a day too. After a planned step the server says so (`said`).
  */
 function notYetToday(view) {
+  if (view.said) return !view.said.celebrate;
   const end = view.end;
-  return !!end && !end.finished && (end.howItWent === "another-way" || end.howItWent === "not-yet");
+  if (end?.finished) return end.finished !== "alone";
+  return !!end && (end.howItWent === "another-way" || end.howItWent === "not-yet");
 }
 
 /** The finish screen's heading: "Good try!" after a day that did not go well yet. */
 function endTitle(view, lang) {
   const w = WORDS[lang ? 1 : 0];
+  if (view.said) return view.said.title;
   return notYetToday(view) ? w.goodTry : w.greatWork;
 }
 
 /** The end-of-sitting lines, as the website's journey page shows them (never a mark). */
 function endLines(view, lang) {
+  if (view.said) return view.said.lines;
   const w = WORDS[lang ? 1 : 0];
   const end = view.end;
   const day = (d) => dayText(d, lang);
@@ -428,7 +433,9 @@ function endLines(view, lang) {
         : end?.finished === "not-yet"
           ? w.finishedNotYet
           : view.extra
-            ? w.extraDone
+            ? notYet
+              ? w.notYetDone
+              : w.extraDone
             : end?.howItWent === "alone" && end.nextOn
               ? // The engine recorded "did it without help": say so, never "mastered".
                 w.improvedAlone(day(end.nextOn))
@@ -499,6 +506,11 @@ function sessionView(data, sessionId, source) {
     extra: !!data.extra,
     answered: Number.isInteger(data.answered) ? data.answered : 0,
     end: source === "journey" ? (data.end ?? null) : null,
+    // A finished step: the website's own last words (an older server sends none).
+    said:
+      source === "step" && typeof data.end?.title === "string" && Array.isArray(data.end.lines)
+        ? data.end
+        : null,
     // Closing is the child's choice to stop for today (the server says when that applies).
     canStop: source === "journey" && data.canStop === true,
     stopped,

@@ -4,6 +4,7 @@ const {
   MAX_PICKS,
   WORDS,
   words,
+  tourStops,
   togglePick,
   welcomeReply,
   firstActivity,
@@ -68,4 +69,20 @@ test("the buddy's words: English and Afrikaans, short, kind, never a label or a 
   }
   assert.equal(WORDS[0].tour.length, WORDS[1].tour.length);
   assert.notEqual(words(1).enjoysAsk, words(0).enjoysAsk);
+});
+
+test("the look around only points at tiles the home has, by the same name", () => {
+  const { centres, studyInCalendar } = require("../model.cjs");
+  for (const inCalendar of [false, true]) {
+    studyInCalendar(inCalendar);
+    for (const lang of [0, 1]) {
+      const tiles = centres.map((c) => c[lang ? 3 : 2].toLowerCase());
+      const stops = tourStops(lang, centres).map(([id, title]) => [id, title.toLowerCase()]);
+      assert.equal(stops.some(([id]) => id === "plan"), !inCalendar);
+      // Without the switch My calendar is the bar under the tiles, not a tile.
+      for (const [id, title] of stops)
+        if (id !== "calendar" || inCalendar) assert.ok(tiles.includes(title), title);
+    }
+  }
+  studyInCalendar(false);
 });

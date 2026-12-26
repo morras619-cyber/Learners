@@ -7,7 +7,7 @@ import type { ParentLanguage } from "@/learning/engine/parent-words";
 
 const EN = {
   chart: "What we have seen",
-  steps: { before: "Practising", now: "Shown alone", later: "Still knows it" },
+  steps: { before: "Practising", now: "Shown alone", later: "Remembers it" },
   noChange: "Nothing to show here yet",
   /** Skills are followed, but none is shown alone yet: that is said, not "too early". */
   noneAlone: "No skill shown alone yet",
@@ -64,7 +64,7 @@ export type OverviewWords = typeof EN;
 
 const AF: OverviewWords = {
   chart: "Wat ons gesien het",
-  steps: { before: "Besig om te oefen", now: "Self gewys", later: "Weet dit nog" },
+  steps: { before: "Besig om te oefen", now: "Self gewys", later: "Onthou dit" },
   noChange: "Nog niks om hier te wys nie",
   noneAlone: "Nog geen vaardigheid self gewys nie",
   noneAloneNote: "'n Vaardigheid kom hier sodra dit sonder hulp gewys is, op meer as een dag.",

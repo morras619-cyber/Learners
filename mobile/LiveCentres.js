@@ -1,7 +1,8 @@
 import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
-import { Action, s } from "./LiveCheckup";
+import LiveCheckup, { Action, s } from "./LiveCheckup";
 import LivePractice from "./LivePractice";
+import LiveSession from "./LiveSession";
 import LiveTest from "./LiveTest";
 import LiveTutor from "./LiveTutor";
 import LiveHomework from "./LiveHomework";
@@ -262,6 +263,16 @@ const SIGN = { alone: "★", learning: "✎", unknown: "?" };
 function Progress({ data, w, busy, act, refused }) {
   return (
     <>
+      {!!data.did && (
+        <View style={s.card}>
+          <Heading>{data.did.title}</Heading>
+          {data.did.lines.map((line) => (
+            <Text key={line} style={s.body}>
+              {line}
+            </Text>
+          ))}
+        </View>
+      )}
       {!!data.none && <Text style={s.label}>{data.none}</Text>}
       {refused && (
         <Text accessibilityLiveRegion="polite" style={s.label}>
@@ -277,11 +288,16 @@ function Progress({ data, w, busy, act, refused }) {
               <Text style={s.body} accessibilityLabel={x.says}>
                 {SIGN[x.state]} {x.says}
               </Text>
-              <Action
-                label={`${w.exams.practise}: ${x.title}`}
-                disabled={busy}
-                onPress={() => act.practise(x.topicId, subject.code)}
-              />
+              {/* Resting: the server's line in place of the button, never why. */}
+              {x.resting ? (
+                <Text style={s.body}>{x.resting}</Text>
+              ) : (
+                <Action
+                  label={`${w.exams.practise}: ${x.title}`}
+                  disabled={busy}
+                  onPress={() => act.practise(x.topicId, subject.code)}
+                />
+              )}
             </View>
           ))}
           {!!subject.note && <Text style={s.body}>{subject.note}</Text>}
@@ -565,6 +581,17 @@ export default function LiveCentre({ page, connection, lang, intro }) {
           throw Error("invalid_response");
         setOpen({ sessionId: round.sessionId, fresh: round.resumed === false, subjectCode });
       }),
+    /** What the Homework Helper found open: exactly that one, on its own screen. */
+    carryOn: ({ kind, id, topicId, subjectCode }) =>
+      setOpen(
+        kind === "test"
+          ? { testId: id }
+          : kind === "practice"
+            ? { sessionId: id, subjectCode }
+            : kind === "checkup"
+              ? { checkupId: id, topicId }
+              : { sittingId: id, source: kind },
+      ),
     tick: (eventId, done) =>
       run(async () => {
         await api.calendarDone(token, eventId, done);
@@ -607,6 +634,35 @@ export default function LiveCentre({ page, connection, lang, intro }) {
             : undefined
         }
         onNext={(step) => setOpen({ step, isExam: open.isExam })}
+        onExpired={onExpired}
+      />
+    );
+  if (open?.checkupId)
+    return (
+      <LiveCheckup
+        key={open.checkupId}
+        api={api}
+        token={token}
+        topicId={open.topicId}
+        sessionId={open.checkupId}
+        lang={lang}
+        buddy={buddy}
+        onClose={close}
+        onPractise={setOpen}
+        onExpired={onExpired}
+      />
+    );
+  if (open?.sittingId)
+    return (
+      <LiveSession
+        key={open.sittingId}
+        api={api}
+        token={token}
+        sessionId={open.sittingId}
+        source={open.source}
+        lang={lang}
+        buddy={buddy}
+        onFinish={close}
         onExpired={onExpired}
       />
     );
@@ -664,6 +720,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
             <LiveHomework
               {...{ data, api, token, lang, busy, run, refused }}
               onPractise={act.practise}
+              onOpen={act.carryOn}
             />
           ) : page === "club" ? (
             <Progress data={data} w={w} busy={busy} act={act} refused={refused} />

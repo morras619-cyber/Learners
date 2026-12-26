@@ -8,6 +8,8 @@ const en = {
   goodStop: "This is a good place to stop.",
   ifMore: "Want to do more?",
   stop: "Stop for now",
+  /** Where no score is shown, "more" has nothing to add to. */
+  withHelp: (n: number) => `You worked out ${n} with help.`,
 };
 export type SessionEndMessages = typeof en;
 const af: SessionEndMessages = {
@@ -15,6 +17,7 @@ const af: SessionEndMessages = {
   goodStop: "Dit is ’n goeie plek om te stop.",
   ifMore: "Wil jy nog iets doen?",
   stop: "Stop vir eers",
+  withHelp: (n) => `Jy het ${n} met hulp uitgewerk.`,
 };
 export const sessionEndMessagesFor = (language: string): SessionEndMessages =>
   language.startsWith("af") ? af : en;

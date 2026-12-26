@@ -52,6 +52,17 @@ export async function logIn(page: Page, email: string) {
   await page.getByRole("button", { name: "Log in" }).click();
 }
 
+/** Every piece of text twice as large, as a person with weak eyes sets it on the phone. */
+export async function doubleText(page: Page) {
+  await page.evaluate(() => {
+    const sizes = [...document.body.querySelectorAll<HTMLElement>("*")].map(
+      (el) => [el, parseFloat(getComputedStyle(el).fontSize)] as const,
+    );
+    for (const [el, size] of sizes)
+      el.style?.setProperty("font-size", `${size * 2}px`, "important");
+  });
+}
+
 /** Log in as the made-up demo admin, including the two-step code. */
 export async function logInAsDemoAdmin(page: Page) {
   await page.goto("/login");
@@ -66,12 +77,16 @@ export async function logInAsDemoAdmin(page: Page) {
 /**
  * Stage 49a: after a wrong answer in practice the child gets help and tries again. Tests that
  * answer at random finish the help the quickest way a child can: "Show me the answer" (English
- * or Afrikaans). Waits until the answer is marked; does nothing after a right answer.
+ * or Afrikaans). Waits until the answer is marked; does nothing after a right answer. The calm
+ * screens explain a second mistake first, and give the new question after a tap.
  */
 export async function finishHelp(page: Page) {
   const result = page.locator("[data-result]").filter({ visible: true });
   const showAnswer = page.getByTestId("show-answer").filter({ visible: true });
-  await expect(result.or(showAnswer).first()).toBeVisible();
+  const tryNew = page.getByTestId("try-new").or(page.getByTestId("next-step-shown"));
+  const ready = tryNew.filter({ visible: true });
+  await expect(result.or(showAnswer).or(ready).first()).toBeVisible();
+  for (let i = 0; i < 8 && (await ready.isVisible()); i++) await ready.click();
   if (await showAnswer.isVisible()) await showAnswer.click();
   await expect(result).toBeVisible();
 }
@@ -86,4 +101,38 @@ export async function expectNotFound(page: Page) {
       name: /We can't find that page|Ons kan nie daardie bladsy kry nie/,
     }),
   ).toBeVisible();
+}
+
+/**
+ * The Sketchbook subject page shows one term's topics at a time: open the term that holds this
+ * topic, as a child would, and give back its link.
+ */
+export async function topicInItsTerm(page: Page, name: string | RegExp) {
+  const term = page
+    .locator("#topics details")
+    .filter({ has: page.getByRole("link", { name, includeHidden: true }) })
+    .filter({ visible: true })
+    .first();
+  await expect(term).toBeVisible();
+  if ((await term.getAttribute("open")) === null) await term.locator("summary").click();
+  return term.getByRole("link", { name }).first();
+}
+
+/**
+ * My Calendar shows one study plan. A day without a session has no study section: the suggested
+ * days stand in their own week (late in the week that is the next one).
+ */
+export async function seesStudyPlan(page: Page) {
+  const study = page.getByTestId("calendar-study").filter({ visible: true });
+  if ((await study.count()) > 0)
+    await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
+  else {
+    const suggested = page.getByTestId("suggested-study").filter({ visible: true }).first();
+    if ((await suggested.count()) === 0)
+      await page.getByRole("link", { name: "Next week" }).filter({ visible: true }).click();
+    await expect(suggested).toBeVisible();
+  }
+  await expect(page.getByText("The plan changes by itself.").filter({ visible: true })).toHaveCount(
+    1,
+  );
 }

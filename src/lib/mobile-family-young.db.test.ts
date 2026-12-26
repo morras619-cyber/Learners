@@ -840,7 +840,9 @@ describe("Zola, Grade 1: understands after the first explanation", () => {
       await got(examStart(post(token, { subjectCode: "LS", topicIds })), 404);
       state.learner = await getChild(db, k.parentId, k.id);
       const html = await renderPage(ExamCentrePage());
-      expect(html).toContain('href="/kids/subjects/LS?from=exams"');
+      // Only recorded tests or the way to Learn: never a list of subjects, never a test to make.
+      expect(html).not.toContain("?from=exams");
+      expect(html).toContain('href="/kids/home');
       expect(html).not.toContain('href="/kids/exams/');
     }
     expect(seen.zolaOffer).toMatchObject({ title: "Our school", check: { offered: true } });
@@ -911,7 +913,9 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
     for (const day of PARENT_READS_ON) {
       const real = truth(Mieke, topic.animals.id, day);
       expect(real.own.right).toBe(0);
-      expect(real.helped.right).toBeGreaterThanOrEqual(10);
+      // Fewer than one for each question: a second question comes only where one of the same idea
+      // exists (src/practice/fair-twin.ts); the others end with the explanation.
+      expect(real.helped.right).toBeGreaterThanOrEqual(5);
       const item = itemOf(parentRead.Mieke[day].en, topic.animals.id);
       expect(item.answers, `day ${day}`).toEqual(real);
       expect(childItem(Mieke, day, topic.animals.id).state).not.toBe("alone");
@@ -992,10 +996,10 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
       expect(after.youCan.kind).not.toBe("check_answers");
     }
     const { progress: page } = seen.testMarked.en.site;
-    expect(page).toContain("Practice test results");
+    expect(page).toContain("Latest practice test");
     const [{ marks: got, of }] = seen.testMarked.en.progress.tests;
     expect(page).toContain(`${got}/${of}`);
-    expect(page).toContain(`${metBefore.length} questions in these tests were not new`);
+    expect(page).toContain(`${metBefore.length} questions in the latest test were not new`);
   });
 
   it("a test changes nothing on My Progress, and gives no practice answers", () => {

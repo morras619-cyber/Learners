@@ -7,10 +7,13 @@ import Link from "next/link";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { displayTitle } from "@/components/kids/title";
 import type { ParentWeek } from "@/dashboard/parent-week";
+import { helpLessons } from "@/i18n/help-lessons";
 import { LanguageLinks } from "../learning/LanguageLinks";
-import { pageWords } from "../learning/page-words";
+import { Fold } from "../progress/Fold";
 import {
   Answers,
+  asksParent,
+  InThePlan,
   linkButton,
   Teaching,
   WhatImproved,
@@ -18,16 +21,17 @@ import {
   WhatYouCanDo,
   withLang,
 } from "../progress/ProgressParts";
+import { calmWords, shortDate } from "../progress/calm-words";
 import { progressWords } from "../progress/progress-words";
 import { toldElsewhere } from "@/lib/told-elsewhere";
 import { periodWords } from "./period-words";
 
 export function WeekView(d: ParentWeek) {
   const { p } = d;
+  const c = calmWords(p.language);
   const w = progressWords(p.language);
-  const pw = pageWords(p.language);
   const base = `/account/children/${p.child.id}`;
-  const date = (day: string) => pw.date(new Date(`${day}T12:00:00Z`));
+  const date = (day: string) => shortDate(new Date(`${day}T12:00:00Z`), p.language);
   const month = d.kind === "month";
   const words = month
     ? periodWords(p.language).month
@@ -36,37 +40,46 @@ export function WeekView(d: ParentWeek) {
     month ? `${base}/month?month=${day.slice(0, 7)}` : `${base}/week?week=${day}`;
   const to = (day: string) => withLang(at(day), p.language);
   const now = d.after === null;
+  const urgent = now && asksParent(p);
   const practised =
     d.sessions > 0 || d.answers.length > 0 || d.games > 0 || d.tests > 0 || d.taught > 0;
   const journeys = now ? p.journeys.filter((j) => j.open) : [];
+  const helped = helpLessons(p.language, p.child.nickname, d.helpLessons, now ? d.kind : null);
   // Teaching that the list below leaves out: a journey is told as one story on the other page.
   const unlisted = d.taught > d.lessons.length;
   return (
     <>
       {p.showsDraft && <PrototypeBanner language={p.language} />}
       <LanguageLinks language={p.language} href={at(d.from)} />
-      {pw.wordingNote && (
-        <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
-          {pw.wordingNote}
+      {c.draftAfrikaans && (
+        <p className="text-sm text-zinc-700" data-testid="wording-note">
+          {c.draftAfrikaans}
         </p>
       )}
-      <h2 className="text-2xl font-bold">{p.child.nickname}</h2>
-      <p className="text-lg" data-testid="week-of">
-        {w.week.of(date(d.from), date(d.to))}
-      </p>
-      <nav className="flex flex-wrap gap-x-6 text-base">
-        {d.before && (
-          <Link href={to(d.before)} className="flex min-h-12 items-center text-blue-700 underline">
-            {words.before}
-          </Link>
-        )}
-        {d.after && (
-          <Link href={to(d.after)} className="flex min-h-12 items-center text-blue-700 underline">
-            {words.after}
-          </Link>
-        )}
-      </nav>
+      <div>
+        <h2 className="text-2xl font-bold">{p.child.nickname}</h2>
+        <p className="text-lg" data-testid="week-of">
+          {w.week.of(date(d.from), date(d.to))}
+        </p>
+        <nav className="flex flex-wrap gap-x-6 text-base">
+          {d.before && (
+            <Link
+              href={to(d.before)}
+              className="flex min-h-12 items-center text-blue-700 underline"
+            >
+              {words.before}
+            </Link>
+          )}
+          {d.after && (
+            <Link href={to(d.after)} className="flex min-h-12 items-center text-blue-700 underline">
+              {words.after}
+            </Link>
+          )}
+        </nav>
+      </div>
 
+      {/* A real request comes first; an idea or "nothing to do" stands with what comes next. */}
+      {urgent && <WhatYouCanDo p={p} />}
       {!practised ? (
         <p className="text-base">{words.nothing(p.child.nickname)}</p>
       ) : (
@@ -74,19 +87,17 @@ export function WeekView(d: ParentWeek) {
           <WhatImproved improved={d.improved} none={words.improvedNone} p={p} />
           <Answers answers={d.answers} language={p.language} />
           {d.topics.length > 0 && (
-            <section className="flex flex-col gap-1" aria-labelledby="did">
-              <h2 id="did" className="text-xl font-bold">
-                {w.week.did}
-              </h2>
+            <Fold boxed testId="did" title={c.topics(d.topics.length)}>
               <ul className="list-disc pl-6 text-base">
                 {d.topics.map((t) => (
                   <li key={t.id}>
                     {t.subject}: {displayTitle(t.title)}
+                    <InThePlan official={t.official} language={p.language} />
                   </li>
                 ))}
               </ul>
               <p className="text-sm text-zinc-700">{w.week.context(d.sessions, d.minutes)}</p>
-            </section>
+            </Fold>
           )}
           {d.tests > 0 && (
             <p className="text-base" data-testid="tests">
@@ -104,12 +115,17 @@ export function WeekView(d: ParentWeek) {
               {periodWords(p.language).games(p.child.nickname, d.games)}
             </p>
           )}
-          <Teaching
-            lessons={d.lessons}
-            journeys={journeys}
-            none={d.taught > 0 ? null : words.taughtNone}
-            p={p}
-          />
+          {d.taught > 0 || d.lessons.length + journeys.length > 0 ? (
+            <Teaching lessons={d.lessons} journeys={journeys} none={null} p={p} />
+          ) : (
+            // "No lessons" is not true of a child who opened "Show me how" (walk of 26 December).
+            !helped && <p className="text-base">{words.taughtNone}</p>
+          )}
+          {helped && (
+            <p className="text-base" data-testid="help-lessons">
+              {helped}
+            </p>
+          )}
           {unlisted && (
             <p className="text-sm text-zinc-700" data-testid="lessons-elsewhere">
               {periodWords(p.language).taught(d.taught)}
@@ -123,12 +139,7 @@ export function WeekView(d: ParentWeek) {
           )}
         </>
       )}
-      {now && (
-        <>
-          <WhatNext p={p} />
-          <WhatYouCanDo p={p} />
-        </>
-      )}
+      {now && <WhatNext p={p} withYou={!urgent} />}
       <Link
         href={withLang(`${base}/${month ? "week" : "month"}`, p.language)}
         className={linkButton}

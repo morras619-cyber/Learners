@@ -34,6 +34,8 @@ competing reteaching systems."
 
 ## Recommendation: engine v4.4 is the one policy
 
+> **26 December 2026:** not adopted. v4.4 stays off; the default is v4.3 and the corrected line is `v4.3-b51` (#51).
+
 Keep engine v4.3 as the backbone, because it already holds the strongest, tested evidence
 standard, and add to it the best of the other two. No new engine.
 

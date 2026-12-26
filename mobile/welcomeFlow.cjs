@@ -23,7 +23,7 @@ const WORDS = [
     pickUpTo: "Pick up to 3.",
     ready: "Let's try a few questions. It's not a test. It helps me know where to start.",
     go: "Let's go",
-    gameAsk: "Great work! Now let's play for a bit.",
+    gameAsk: "Thank you for trying! Now let's play for a bit.",
     play: "Let's play",
     skip: "Skip",
     next: "Next",
@@ -57,13 +57,13 @@ const WORDS = [
     pickUpTo: "Kies tot 3.",
     ready: "Kom ons probeer ’n paar vrae. Dis nie ’n toets nie. Dit help my weet waar om te begin.",
     go: "Kom ons begin",
-    gameAsk: "Mooi gedoen! Kom ons speel nou ’n bietjie.",
+    gameAsk: "Dankie dat jy probeer het! Kom ons speel nou ’n bietjie.",
     play: "Kom ons speel",
     skip: "Slaan oor",
     next: "Volgende",
     tour: [
       ["practice", "Oefensentrum", "Oefen enige vak, een vaardigheid op ’n slag."],
-      ["homework", "Huiswerkhelper", "Hier kry jy hulp met jou huiswerk."],
+      ["homework", "Huiswerkhulp", "Hier kry jy hulp met jou huiswerk."],
       ["plan", "Studieplan", "Jou plan wys wat om elke dag te oefen."],
       ["calendar", "My kalender", "Jou kalender wys die toetse en take wat kom."],
     ],
@@ -78,6 +78,15 @@ const WORDS = [
 ];
 
 const words = (lang) => WORDS[lang ? 1 : 0];
+
+/**
+ * The stops of the look around. The study plan is a stop only while the home has a tile for it:
+ * with the intelligent home it is inside My Calendar (LE2.14).
+ */
+const tourStops = (lang, centres) =>
+  words(lang).tour.filter(
+    ([id, title]) => id !== "plan" || centres.some((c) => c[lang ? 3 : 2] === title),
+  );
 
 /** Tap a subject card: on, off, or nothing when three are already picked. */
 function togglePick(picks, code) {
@@ -121,4 +130,4 @@ function gameTopic(data) {
   return { topicId: g.topicId, subjectCode: typeof g.subjectCode === "string" ? g.subjectCode : null };
 }
 
-module.exports = { MAX_PICKS, WORDS, words, togglePick, welcomeReply, firstActivity, gameTopic };
+module.exports = { MAX_PICKS, WORDS, words, tourStops, togglePick, welcomeReply, firstActivity, gameTopic };

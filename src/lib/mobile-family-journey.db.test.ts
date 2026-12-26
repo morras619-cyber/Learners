@@ -78,7 +78,6 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { scriptedTestAnswer } from "@/exams/practice-test";
-import { homeworkMessagesFor } from "@/i18n/homework";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -761,8 +760,12 @@ describe("Anika, Grade 4, in Afrikaans: needs the second explanation", () => {
     for (const d of planned) expect(d.day < dateOf(24)).toBe(true);
     // And her home then invites her to practise for it, up to the day itself.
     const practised = Anika.offered.filter((o) => o.kind === "topic");
-    expect(practised.length).toBeGreaterThan(0);
-    expect(practised.every((o) => o.topicId === Anika.topicId && o.day <= 24)).toBe(true);
+    const before = practised.filter((o) => o.day <= 24);
+    expect(before.length).toBeGreaterThan(0);
+    for (const o of before) expect(o.topicId, `day ${o.day}`).toBe(Anika.topicId);
+    // After the test she is not sent back to a topic she has finished: her home goes on.
+    for (const o of practised.filter((x) => x.day > 24))
+      expect(o.topicId, `day ${o.day}`).not.toBe(Anika.topicId);
     expect(seen.offered).toMatchObject({ canPractise: true, day: dateOf(24) });
   });
 
@@ -780,9 +783,10 @@ describe("Anika, Grade 4, in Afrikaans: needs the second explanation", () => {
   });
 
   it("Homework Helper waits while the test is open, and helps again after it", () => {
-    expect(seen.homeworkDuring).toMatchObject({
-      ...{ ok: false, say: homeworkMessagesFor("af").checkOpen },
-    });
+    // It says what is open, and gives the way back to exactly that test.
+    expect(seen.homeworkDuring).toMatchObject({ ok: false, open: { kind: "test" } });
+    expect(seen.homeworkDuring.say).toMatch(/^Jy het nog ’n toets oop/);
+    expect(seen.homeworkDuring.open.label).toMatch(/^Maak dit nou klaar: nog \d+ vra/);
     expect(seen.homeworkAfter).toMatchObject({ ok: true, shown: "96 ÷ 4" });
   });
 });

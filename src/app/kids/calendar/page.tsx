@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { getDb } from "@/db/client";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
-import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
-import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { messagesFor } from "@/i18n";
+import { homeMessagesFor } from "@/i18n/home";
+import { childPageWordsFor } from "@/i18n/child-pages";
 import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import {
@@ -37,6 +38,7 @@ export const metadata: Metadata = { title: "My calendar - Wraggies" };
 
 async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
   const { learner, deviceId } = await requireChild();
+  const topicName = childTopicName(learner);
   const m = messagesFor(learner.language);
   const c = m.calendar;
   const db = getDb();
@@ -107,23 +109,155 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         suggested.some((d) => d.day === day) ||
         isHoliday(activeDayKind(day)),
     );
+  // What the page lists. In the Sketchbook look (night review, 26 December 2026): only what is on.
+  // An event shown under "Coming up" is not shown again in the week, and a day with nothing on is
+  // left out, except today. With the switch off: every day, as before.
+  const comingUp = soon.slice(0, 6);
+  const above = new Set(
+    sketch && monday === thisMonday ? comingUp.map((e) => `${e.id}-${e.day}`) : [],
+  );
+  const listed = weekDays
+    .map((day) => {
+      const all = days.filter((e) => e.day === day);
+      const onDay = all.filter((e) => !above.has(`${e.id}-${e.day}`));
+      return {
+        day,
+        onDay,
+        /** Everything on this day is already shown above, so it is never called an empty day. */
+        shownAbove: all.length > onDay.length,
+        planned: suggested.filter((d) => d.day === day),
+        holiday: sketch && isHoliday(activeDayKind(day)),
+      };
+    })
+    .filter(
+      (d) =>
+        !sketch ||
+        d.onDay.length > 0 ||
+        d.planned.length > 0 ||
+        // In a school holiday the line above the days has said it for every day.
+        (d.holiday && period?.kind !== "holiday") ||
+        (d.day === today && !d.shownAbove),
+    );
+  const grades = gradeGroup(learner.gradeNumber);
+  const w = childPageWordsFor(learner.language);
+  const draft = !!study?.showsDraft && toLanguage(learner.language);
+  // Nothing recorded, planned or known: say who can add something, and offer a way on.
+  const nothingAtAll =
+    sketch && monday === thisMonday && soon.length === 0 && suggested.length === 0 && emptyWeek;
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
   const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
   const quiet = sketch ? sk.other : BTN_QUIET;
   const frame = (children: ReactNode) =>
     sketch ? (
-      <SketchPage grades={gradeGroup(learner.gradeNumber)}>{children}</SketchPage>
+      <SketchPage grades={grades} draft={draft}>
+        {children}
+      </SketchPage>
     ) : (
       <KidsPage>{children}</KidsPage>
     );
+
+  // Grades 1 to 3 see what is coming; their week opens with a tap (and in any other week, where
+  // it is all there is, it is simply shown).
+  const behindTap = sketch && grades === "young" && monday === thisMonday;
+  const weekBody = (
+    <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
+      <h2 id="week" className={behindTap || nothingAtAll ? "sr-only" : h2}>
+        {heading(monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)))}
+      </h2>
+      {period && (
+        <p className={sk.free} data-testid="school-period">
+          {period.kind === "term" ? cp.term(period.term) : cp.schoolHoliday}
+          {period.kind === "holiday" &&
+            period.next &&
+            `. ${cp.back(period.next.term, formatDay(period.next.start, lang))}`}
+        </p>
+      )}
+      {emptyWeek && !nothingAtAll && (
+        <p className={sk.free} data-testid="empty-week">
+          {cp.emptyWeek}
+        </p>
+      )}
+      <ol className="flex flex-col gap-3">
+        {(emptyWeek ? [] : listed).map(({ day, onDay, planned, holiday }) => (
+          <li key={day} className="flex flex-col gap-2">
+            <h3
+              className={
+                sketch
+                  ? sk.dayHead
+                  : `text-lg font-extrabold ${day === today ? "text-brand-teal" : "text-zinc-600"}`
+              }
+              data-today={sketch && day === today ? "" : undefined}
+            >
+              {day === today ? `${c.today} · ` : ""}
+              {formatDay(day, lang)}
+            </h3>
+            {holiday && (
+              <p className={sk.free} data-testid="holiday">
+                {cp.holiday}
+              </p>
+            )}
+            {planned.map((d) => (
+              <p key={d.test.eventId} className={sk.suggested} data-testid="suggested-study">
+                <span>
+                  {cp.suggested} · {d.test.subject.name}
+                </span>
+                {d.kind === "review"
+                  ? cp.goOver
+                  : d.topics.map((x) => topicName(x.title)).join(" · ")}
+              </p>
+            ))}
+            {onDay.length === 0 && planned.length === 0 && !holiday && (
+              <p className={sketch ? sk.free : "text-base font-semibold text-zinc-500"}>{c.free}</p>
+            )}
+            {onDay.map((e) => (
+              <EventCard
+                key={e.id}
+                event={e}
+                m={m}
+                subjectName={subjectName(e.subject?.code)}
+                back={back}
+                canTest={!!offers.get(e.id)?.canTest && e.day >= today}
+                check={offers.get(e.id)?.check ?? null}
+                sketch={sketch}
+              />
+            ))}
+          </li>
+        ))}
+      </ol>
+      {/* With a session today its own card says this; else it stands below the suggested days. */}
+      {!session && listed.some((d) => d.planned.length > 0) && (
+        <p className={sk.free}>{cp.missedDay}</p>
+      )}
+      <nav className="grid w-full grid-cols-2 gap-3">
+        {monday > addDays(thisMonday, -7) ? (
+          <Link href={`/kids/calendar?week=${addDays(monday, -7)}`} className={quiet}>
+            {c.prevWeek}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {monday < addDays(thisMonday, WEEKS_AHEAD * 7) && (
+          <Link href={`/kids/calendar?week=${addDays(monday, 7)}`} className={quiet}>
+            {c.nextWeek}
+          </Link>
+        )}
+      </nav>
+    </section>
+  );
+  const weekSection = behindTap ? (
+    <details className={sk.more} data-testid="my-week">
+      <summary>{w.seeWeek}</summary>
+      {weekBody}
+    </details>
+  ) : (
+    weekBody
+  );
 
   return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {sketch ? (
         <>
-          <div className={sk.top}>
-            <SketchBack href="/kids/home" label={m.kids.back} />
-          </div>
+          <SketchTop href="/kids/home" label={m.kids.back} draft={draft} />
           <h1 className={sk.title}>{c.title}</h1>
         </>
       ) : (
@@ -134,8 +268,8 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         </TopBar>
       )}
 
-      {study?.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-      {study && sessionOffers && (session || suggested.length > 0) && (
+      {/* Only a day with a session has a study section: later study days are in the week below. */}
+      {study && sessionOffers && session && (
         <section
           id="study"
           className="flex w-full flex-col gap-3 text-left"
@@ -145,7 +279,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           <h2 id="todays-study" className={h2}>
             {heading(m.study.title)}
           </h2>
-          <StudySession data={study} offers={sessionOffers} m={m} sketch />
+          <StudySession data={study} offers={sessionOffers} m={m} sketch name={topicName} />
           <p className={sk.free}>{cp.missedDay}</p>
         </section>
       )}
@@ -156,10 +290,22 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
             {heading(c.comingUp)}
           </h2>
           {soon.length === 0 ? (
-            <p className={sketch ? sk.free : "text-xl font-semibold text-zinc-600"}>{c.nothing}</p>
+            <>
+              <p className={sketch ? sk.free : "text-xl font-semibold text-zinc-600"}>
+                {c.nothing}
+              </p>
+              {nothingAtAll && (
+                <>
+                  <p className={sk.free}>{w.grownUpAdds}</p>
+                  <Link href="/kids/home#subjects" className={sk.go}>
+                    {homeMessagesFor(learner.language).destinations.learn}
+                  </Link>
+                </>
+              )}
+            </>
           ) : (
             <ul className="flex flex-col gap-3">
-              {soon.slice(0, 6).map((e) => (
+              {comingUp.map((e) => (
                 <li key={`${e.id}-${e.day}`}>
                   <EventCard
                     event={e}
@@ -178,92 +324,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         </section>
       )}
 
-      <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="week">
-        <h2 id="week" className={h2}>
-          {heading(monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)))}
-        </h2>
-        {period && (
-          <p className={sk.free} data-testid="school-period">
-            {period.kind === "term" ? cp.term(period.term) : cp.schoolHoliday}
-            {period.kind === "holiday" &&
-              period.next &&
-              `. ${cp.back(period.next.term, formatDay(period.next.start, lang))}`}
-          </p>
-        )}
-        {emptyWeek && (
-          <p className={sk.free} data-testid="empty-week">
-            {cp.emptyWeek}
-          </p>
-        )}
-        <ol className="flex flex-col gap-3">
-          {(emptyWeek ? [] : weekDays).map((day) => {
-            const onDay = days.filter((e) => e.day === day);
-            const plannedHere = suggested.filter((d) => d.day === day);
-            return (
-              <li key={day} className="flex flex-col gap-2">
-                <h3
-                  className={
-                    sketch
-                      ? sk.dayHead
-                      : `text-lg font-extrabold ${day === today ? "text-brand-teal" : "text-zinc-600"}`
-                  }
-                  data-today={sketch && day === today ? "" : undefined}
-                >
-                  {day === today ? `${c.today} · ` : ""}
-                  {formatDay(day, lang)}
-                </h3>
-                {sketch && isHoliday(activeDayKind(day)) && (
-                  <p className={sk.free} data-testid="holiday">
-                    {cp.holiday}
-                  </p>
-                )}
-                {plannedHere.map((d) => (
-                  <p key={d.test.eventId} className={sk.suggested} data-testid="suggested-study">
-                    <span>
-                      {cp.suggested} · {d.test.subject.name}
-                    </span>
-                    {d.kind === "review"
-                      ? cp.goOver
-                      : d.topics.map((x) => displayTitle(x.title)).join(" · ")}
-                  </p>
-                ))}
-                {onDay.length === 0 && plannedHere.length > 0 ? null : onDay.length === 0 ? (
-                  <p className={sketch ? sk.free : "text-base font-semibold text-zinc-500"}>
-                    {c.free}
-                  </p>
-                ) : (
-                  onDay.map((e) => (
-                    <EventCard
-                      key={e.id}
-                      event={e}
-                      m={m}
-                      subjectName={subjectName(e.subject?.code)}
-                      back={back}
-                      canTest={!!offers.get(e.id)?.canTest && e.day >= today}
-                      check={offers.get(e.id)?.check ?? null}
-                      sketch={sketch}
-                    />
-                  ))
-                )}
-              </li>
-            );
-          })}
-        </ol>
-        <nav className="grid w-full grid-cols-2 gap-3">
-          {monday > addDays(thisMonday, -7) ? (
-            <Link href={`/kids/calendar?week=${addDays(monday, -7)}`} className={quiet}>
-              {c.prevWeek}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {monday < addDays(thisMonday, WEEKS_AHEAD * 7) && (
-            <Link href={`/kids/calendar?week=${addDays(monday, 7)}`} className={quiet}>
-              {c.nextWeek}
-            </Link>
-          )}
-        </nav>
-      </section>
+      {weekSection}
 
       {pushKey && mayNotify && !mayNotify.subscribed && (
         <section

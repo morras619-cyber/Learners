@@ -124,7 +124,7 @@ const NEXT = [
 ];
 const YOU_CAN = ["count kind", "kind title", "kind"];
 /** On the child's own page a request also says how the teaching stands. */
-const ASKED = [...YOU_CAN, "kind status title"];
+const ASKED = [...YOU_CAN, "kind status title", "kind status teacher title", "kind teacher title"];
 const EVENT = "child day done endTime id kind startTime subjectName title topics weekly";
 const COMING = "childId day eventId kind ready subjectName title topics";
 const TOPIC = "id practise readiness title";
@@ -148,12 +148,12 @@ const learntAt = (at: string) => ({
   ...tallyAt(`${at}.answers`),
 });
 const PERIOD =
-  "after alsoAsked answers before child from games improved journeys kind language lessons minutes next sessions showsDraft taught tests to toldElsewhere topics version youCan";
+  "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft taught tests to toldElsewhere topics version youCan";
 const KEYS: Record<string, string | string[]> = {
   home: "children coming reminders showsDraft today version",
   "home.children[]": "avatarKey grade id lastActive learning locked nickname",
   "home.children[].lastActive": "day time",
-  "home.children[].learning": "alsoAsked groups youCan",
+  "home.children[].learning": "activity alsoAsked groups youCan",
   "home.children[].learning.groups[]": "count group",
   "home.children[].learning.youCan": YOU_CAN,
   "home.children[].learning.alsoAsked[]": YOU_CAN,
@@ -179,7 +179,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.questions[]": "answer choices question",
   "ready.help.watchOut": "kind text",
   progress:
-    "aloneBefore alsoAsked answers child choices coming family filter improved journeys language lessons moreJourneys next practised showsDraft subjects tests today version youCan",
+    "aloneBefore alsoAsked answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft subjects tests today version youCan",
   ...learntAt("progress"),
   "progress.family[]": KID,
   "progress.filter": "period subject",
@@ -187,16 +187,16 @@ const KEYS: Record<string, string | string[]> = {
   "progress.tests[]": "day id marks metBefore of subject subjectName waiting",
   "progress.subjects[]": "code items name practised",
   "progress.subjects[].practised": "done of",
-  "progress.subjects[].items[]": "answers group id notYetLater slippedSince steps title",
+  "progress.subjects[].items[]": "answers group id notYetLater official slippedSince steps title",
   ...tallyAt("progress.subjects[].items[].answers"),
   "progress.coming[]": COMING,
   "progress.coming[].topics[]": TOPIC,
   week: PERIOD,
   ...learntAt("week"),
-  "week.topics[]": "id subject title",
+  "week.topics[]": "id official subject title",
   month: PERIOD,
   ...learntAt("month"),
-  "month.topics[]": "id subject title",
+  "month.topics[]": "id official subject title",
   lessons: "child language lessons showsDraft version",
   "lessons.child": "id nickname",
   "lessons.lessons[]":

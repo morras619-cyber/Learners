@@ -72,6 +72,11 @@ function without(pairs: Record<string, string>, left: string) {
   return next;
 }
 
+/** Calm look: a word too long for its card goes on below; ordinary words are never split. */
+const LONG_WORDS = "[overflow-wrap:anywhere]";
+/** Only in the two narrow columns of a match: a hyphen, and only in a long word. */
+const NARROW_WORDS = `${LONG_WORDS} hyphens-auto [hyphenate-limit-chars:10_4_4]`;
+
 const NOTE = "text-center text-lg font-semibold text-zinc-700";
 
 export function TapAnswer({ tap, pending, onSend, t, ruledOut, triedLabel }: Props) {
@@ -123,7 +128,11 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
   const look = useQuestionLook();
   const twoShort = tap.format === "true_false";
   const pictures = tap.options.some((o) => o.emoji);
-  const cols = twoShort ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
+  // Calm: sentences start at the left, as in a book; short words stay in the middle.
+  const sentences = look && !pictures && tap.options.some((o) => o.text.length > 28);
+  // Grades 1 to 3: two pictures in a row, big enough to tap and to see.
+  const two = twoShort || (pictures && look?.grades === "young");
+  const cols = two ? "grid-cols-2" : pictures ? "grid-cols-3" : "grid-cols-1";
   return (
     <div className={`grid w-full gap-3 ${cols}`} data-testid="choices">
       {tap.options.map((o) => {
@@ -135,7 +144,7 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
             disabled={pending || tried}
             data-tried={tried || undefined}
             onClick={() => onSend(o.key)}
-            className={`${look?.choice ?? CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${tried ? "line-through opacity-40" : ""}`}
+            className={`${look?.choice ?? CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${sentences ? "text-left" : ""} ${tried ? "line-through opacity-40" : ""}`}
           >
             <Face o={o} showWords={tap.showWords} />
             {tried && <span className="sr-only"> ({triedLabel})</span>}
@@ -147,6 +156,9 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
 }
 
 function ChooseAll({ tap, pending, onSend, t }: Props) {
+  const look = useQuestionLook();
+  const words = look ? LONG_WORDS : "";
+  const two = look?.grades === "young" && tap.options.some((o) => o.emoji);
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (k: string) =>
     setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
@@ -159,7 +171,10 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
       }}
     >
       <p className={NOTE}>{t.tapAll}</p>
-      <div className="grid w-full grid-cols-1 gap-3" data-testid="choices">
+      <div
+        className={`grid w-full gap-3 ${two ? "grid-cols-2" : "grid-cols-1"}`}
+        data-testid="choices"
+      >
         {tap.options.map((o) => {
           const on = picked.includes(o.key);
           return (
@@ -168,7 +183,7 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => toggle(o.key)}
-              className={`${TAP} flex items-center gap-3 px-4 text-left text-xl ${
+              className={`${TAP} flex items-center gap-3 ${two ? "px-2 text-lg" : "px-4 text-left text-xl"} ${words} ${
                 on ? TAP_CHOSEN : TAP_IDLE
               }`}
             >
@@ -191,6 +206,7 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
 }
 
 function PutInOrder({ tap, pending, onSend, t }: Props) {
+  const look = useQuestionLook();
   const [order, setOrder] = useState<string[]>([]);
   const text = (k: string) => tap.options.find((o) => o.key === k)?.text ?? k;
   const left = tap.options.filter((o) => !order.includes(o.key));
@@ -208,7 +224,8 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
         data-testid="your-order"
         className={`flex w-full flex-col gap-2 rounded-[22px] bg-white p-3 ring-1 ring-[#d9d4ec] ${SOFT_SHADOW}`}
       >
-        {tap.options.map((_, i) => {
+        {/* Calm: only the next empty place, not a list of empty boxes. */}
+        {(look ? tap.options.slice(0, order.length + 1) : tap.options).map((_, i) => {
           const k = order[i];
           return (
             <li key={i} className="flex items-center gap-3">
@@ -222,7 +239,7 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
                 <button
                   type="button"
                   onClick={() => setOrder((o) => o.filter((x) => x !== k))}
-                  className="min-h-12 flex-1 rounded-[16px] bg-[#d8f3ef] px-3 text-left text-xl font-bold text-[#1b2540] ring-2 ring-[#16756e]"
+                  className={`min-h-12 flex-1 rounded-[16px] bg-[#d8f3ef] px-3 text-left text-xl font-bold text-[#1b2540] ring-2 ring-[#16756e] ${look ? LONG_WORDS : ""}`}
                 >
                   {text(k)}
                 </button>
@@ -240,7 +257,7 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
               key={o.key}
               type="button"
               onClick={() => setOrder((x) => [...x, o.key])}
-              className={`${CHOICE} px-4 text-xl`}
+              className={look ? `${look.choice} text-left text-xl` : `${CHOICE} px-4 text-xl`}
             >
               {o.text}
             </button>
@@ -265,6 +282,7 @@ function Match({ tap, pending, onSend, t }: Props) {
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [chosen, setChosen] = useState<string | null>(null);
   const targets = tap.targets ?? [];
+  const words = useQuestionLook() ? NARROW_WORDS : "";
   const pairNumber = (left: string) => Object.keys(pairs).indexOf(left);
   const leftOf = (right: string) => Object.keys(pairs).find((l) => pairs[l] === right);
   const done = tap.options.every((o) => pairs[o.key]);
@@ -327,7 +345,7 @@ function Match({ tap, pending, onSend, t }: Props) {
                 type="button"
                 aria-pressed={chosen === o.key || n >= 0}
                 onClick={() => tapLeft(o.key)}
-                className={`${TAP} relative px-2 text-lg ${look(n, chosen === o.key)}`}
+                className={`${TAP} relative px-2 text-lg ${words} ${look(n, chosen === o.key)}`}
               >
                 {badge(n)}
                 {n >= 0 && <span className="sr-only">{n + 1}: </span>}
@@ -346,7 +364,7 @@ function Match({ tap, pending, onSend, t }: Props) {
                 type="button"
                 aria-pressed={n >= 0}
                 onClick={() => tapRight(o.key)}
-                className={`${TAP} relative px-2 text-lg ${look(n, false)}`}
+                className={`${TAP} relative px-2 text-lg ${words} ${look(n, false)}`}
               >
                 {badge(n)}
                 {n >= 0 && <span className="sr-only">{n + 1}: </span>}
@@ -374,6 +392,8 @@ function Match({ tap, pending, onSend, t }: Props) {
 }
 
 function Spell({ tap, pending, onSend, t }: Props) {
+  // Calm: on a very narrow phone one key less in a row, so every key is still 48px wide.
+  const look = useQuestionLook();
   const [word, setWord] = useState("");
   const keys = tap.wordLanguage === "af" ? [...LETTERS, ...AFRIKAANS_LETTERS] : LETTERS;
   return (
@@ -397,7 +417,7 @@ function Spell({ tap, pending, onSend, t }: Props) {
         role="group"
         aria-label={t.letters}
         lang={tap.wordLanguage}
-        className="grid w-full grid-cols-6 gap-2"
+        className={`grid w-full gap-2 ${look ? "grid-cols-5 min-[360px]:grid-cols-6" : "grid-cols-6"}`}
         data-testid="letters"
       >
         {keys.map((k) => (

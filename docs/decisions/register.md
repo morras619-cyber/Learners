@@ -1303,3 +1303,65 @@ they are next relied on.
   at 21:07 UTC (`2ba73a2`), and the hosted content version read back as `b8f5eab8` by the read-only
   check (run 51848518132). Switching `INTELLIGENT_HOME` on in Vercel is the founder's own step and is
   not yet confirmed.
+
+### FD-0095 · Nine dashboard decisions of 26 December, first group
+
+- Date: 26 December 2026 · Category: product, education, integration · Status: Recorded; in force for
+  development on branches. The hosted step in #80 waits (see below).
+- Source: comments of 14:32 UTC on each issue, written by ChatGPT from the repository owner's account,
+  saying that the founder authorised ChatGPT to decide these nine on their behalf. The full conditions
+  are in those comments. The founder has not repeated this delegation in the development chat.
+
+| Issue | Decision                                                                                                                                                                                                |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #80   | Preview only: content version `2d31c570…` and pull request #77, after joining the newest `integration`, with all checks, the read-only hosted check, the 107 added draft rows only, and a recovery time |
+| #81   | Repeated errors of one kind are a difficulty, not slips. Build and test, switched off; no lasting threshold; teacher and independent review before activation                                           |
+| #82   | Screens may use verified official 2026 and 2027 school term dates on the preview; hosted data still needs its own approval                                                                              |
+| #83   | The phone uses the website's sign-in through a secure hand-over; tested and reviewed for security; not activated                                                                                        |
+| #85   | The parent's language is kept with the account; a schema change still needs its own approval                                                                                                            |
+| #86   | Modified: endings fit the moment. Carry on and stop are equally easy; after a rest or stop, "Stop for now" comes first                                                                                  |
+| #90   | One future Brain line, `v4.3-b51`; v4.3 stays the live default; v4.4 and v4.5 are kept for reference                                                                                                    |
+| #91   | The three stricter evidence rules (open questions 334, 339, 341), in the new Brain only, switched off                                                                                                   |
+| #113  | Extra protection for the preview: notice, no search engines, restricted sign-up, safe demo sign-in; never claim it is protected before that is verified                                                 |
+
+- Kept back on purpose: the founder asked on 25 December for their own explicit approval of the exact
+  content version before `deploy/database-approval.json` changes or the hosted preview database is
+  updated. That step waits for the founder's own words. Everything before it goes ahead.
+
+### FD-0096 · Twenty dashboard decisions of 26 December, second group
+
+- Date: 26 December 2026 · Category: product, education, security · Status: Recorded; in force for
+  development on branches. Nothing here activates an engine, changes hosted data or spends money.
+- Source: comments of 14:47 UTC on each issue, written by ChatGPT from the repository owner's account,
+  saying that the founder agreed with all twenty. The full conditions are in those comments.
+
+| Issue | Decision                                                                                                                                         |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| #125  | Most important: existing research guides what is built. Requirement, screen, review and test are linked in the private register; no new research |
+| #107  | Modified: one bounded, hands-on teaching slice from start to finish; no mass rollout                                                             |
+| #109  | Modified: the read-aloud button and player for Grades 1 to 3 may be built; no voices, recordings or spending yet                                 |
+| #106  | Remembering is claimed only when there was no practice of that skill in between                                                                  |
+| #117  | Corrections never rewrite old answers; design and local tests only                                                                               |
+| #94   | Readiness rests on fresh work done alone; "not enough evidence" is not "not ready"; teachers confirm the amounts                                 |
+| #92   | Modified: a closed teaching path may reopen on good evidence; one right answer never lifts a rest                                                |
+| #95   | Check-ups leave out a resting or stopped skill                                                                                                   |
+| #98   | Ordinary practice leaves out a skill the child stopped for today                                                                                 |
+| #99   | Modified: daily limits hold everywhere, with a natural pause and the child's place kept                                                          |
+| #105  | Grades 1 to 3 get short, calm check-ups, not mock exams; a teacher confirms the details                                                          |
+| #115  | The most useful activity comes first; then shorten. Speed is never used to judge a child                                                         |
+| #104  | A parent chooses the child's Home Language; nothing is chosen for them                                                                           |
+| #84   | Modified: the phone's parent calendar first, then written answers                                                                                |
+| #116  | Modified: stop relying on time per answer; prepare a plan to remove it; nothing deleted yet                                                      |
+| #114  | Held questions and lessons cannot be reached by a child anywhere                                                                                 |
+| #110  | Separate, honest claims; never a school-mark promise                                                                                             |
+| #111  | Three classes of release stops as a minimum; no release is accepted by this                                                                      |
+| #129  | Limits per parent account against password guessing, without locking a parent out for good                                                       |
+| #127  | Modified: growing PIN limits with recovery by the parent; the times are a draft                                                                  |
+
+### FD-0097 · Written answers marked by the app: direction only
+
+- Date: 26 December 2026 · Category: education · Status: Direction recorded; nothing activated.
+- Source: issue #130 and comments of 15:05 UTC, written by ChatGPT from the repository owner's account.
+- Decision: Wraggies should mark written answers itself wherever that is shown to be reliable, with as
+  little work for parents as possible, inside the existing marking and evidence system. First step:
+  the read-only audit (#133). It does not replace or delay the current teaching work.

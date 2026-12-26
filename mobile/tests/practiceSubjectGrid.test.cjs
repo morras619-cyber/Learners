@@ -45,3 +45,6 @@ test("compact icons retain a wide caption and accessible touch target", () => {
     assert.equal(gridGeometry(width, 1.5).columns, 1);
   }
 });
+test("Life Skills has the official Afrikaans subject name", () => {
+  assert.equal(subjectTiles([item("LS")], 1)[0].label, "Lewensvaardigheid");
+});

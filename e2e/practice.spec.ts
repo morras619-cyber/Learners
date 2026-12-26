@@ -97,7 +97,10 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await expect(page).toHaveURL(/\/kids\/practice\//);
   const sessionUrl = page.url();
   await expect(
-    page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+    page
+      .getByText("Prototype - content not yet teacher-reviewed")
+      .filter({ visible: true })
+      .first(),
   ).toBeVisible();
 
   // First time on this topic: the teacher opens with a worked example, step by step.
@@ -109,8 +112,11 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await tutor.getByRole("button", { name: /Next/ }).click();
   await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Step 2 of \d+$/);
   await expect(tutor.getByTestId("tutor-says")).not.toHaveText(firstSay);
+  // Steps the child does themself have "Show me" until they are done (e2e/hands-on-lesson.spec.ts).
+  const onward = tutor.getByTestId("act-show-me").or(tutor.getByRole("button", { name: /Next/ }));
   while (!(await tutor.getByRole("button", { name: "I'm ready!" }).isVisible())) {
-    await tutor.getByRole("button", { name: /Next/ }).click();
+    await onward.click();
+    await expect(tutor.getByTestId("act-show-me").and(page.locator(":disabled"))).toHaveCount(0);
   }
   await tutor.getByRole("button", { name: "I'm ready!" }).click();
   await expect(tutor).toBeHidden();
@@ -320,7 +326,10 @@ test("Grade 1 and Grade 7 children can practise maths (Stage 23)", async ({ page
     await page.getByRole("button", { name: "Start practice" }).click();
     await expect(page).toHaveURL(/\/kids\/practice\//);
     await expect(
-      page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+      page
+        .getByText("Prototype - content not yet teacher-reviewed")
+        .filter({ visible: true })
+        .first(),
     ).toBeVisible();
     const tutor = page.getByRole("dialog", { name: "Let's learn!" });
     await expect(tutor).toBeVisible();

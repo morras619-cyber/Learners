@@ -4,17 +4,18 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import {
-  exampleFor,
+  doExampleFor,
   freshFor,
   lessonFor,
   markFor,
   practiceTopic,
   readSum,
-  type ExampleResult,
+  type DoExampleResult,
   type FreshResult,
   type MarkResult,
   type ReadResult,
 } from "@/homework/child";
+import { openDoor } from "@/homework/open-check";
 import { MAX_INPUT } from "@/homework/read";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
@@ -44,12 +45,12 @@ export async function readSumAction(input: string): Promise<ReadResult> {
   return sum.success ? readSum(getDb(), learner, sum.data, opts) : { ok: false, why: "not_maths" };
 }
 
-export async function exampleAction(input: string): Promise<ExampleResult> {
+export async function exampleAction(input: string): Promise<DoExampleResult> {
   const { learner } = await requireChild();
   const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success
-    ? exampleFor(getDb(), learner, sum.data, { ...opts, rng: Math.random })
+    ? doExampleFor(getDb(), learner, sum.data, { ...opts, rng: Math.random })
     : { ok: false, why: "not_maths" };
 }
 
@@ -86,4 +87,11 @@ export async function lessonAction(input: string) {
   const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success ? lessonFor(getDb(), learner, sum.data, opts) : null;
+}
+
+/** What the child still has open to do alone, and the button back to it (null: it cannot open now). */
+export async function openDoorAction() {
+  const { learner } = await requireChild();
+  const door = await openDoor(getDb(), learner, open());
+  return door && { say: door.say, label: door.label, href: door.href };
 }

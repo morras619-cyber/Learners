@@ -4,16 +4,11 @@
  * answer, and the kitchen opens once the child has answered. The game frame cannot reach the
  * network itself; only the page around it talks to the server.
  */
-import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.use({ actionTimeout: 15_000 });
 test.beforeEach(({ page }) => freshVisitor(page));
-test.beforeAll(() => {
-  // The game is built from the audited archive, as the test environment does.
-  execFileSync("python3", ["../scripts/prepare-pizza-preview.py"], { cwd: "mobile" });
-});
 
 test("a child plays an order in the Pizza Shop with the server's question and help", async ({
   page,
@@ -40,7 +35,9 @@ test("a child plays an order in the Pizza Shop with the server's question and he
 
   await page.locator('a[href="/kids/world/pizza"]').first().click();
   await expect(page).toHaveURL(/\/kids\/world\/pizza$/);
-  await expect(page.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
+  await expect(
+    page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+  ).toHaveCount(1);
   const frame = page.frameLocator('iframe[title="Pizza Shop game"]');
   const kicker = frame.locator(".mf-kicker");
   const ticket = frame.locator("#guest .pizzaBar");
@@ -54,8 +51,37 @@ test("a child plays an order in the Pizza Shop with the server's question and he
 
   if (await kicker.isVisible()) {
     await expect(kicker).toContainText("1 / 5");
+    const own = await frame.locator(".mf-choice").count();
     // While the question is open, the order ticket waits for it.
     await expect(frame.locator("#guest article")).toBeHidden();
+    // Every answer lies inside its card (night review, item 3): with four choices the first and the
+    // last were cut off. Also with four, whatever this question has, and in landscape.
+    const card = frame.locator("#modal");
+    for (const four of [false, true]) {
+      if (four)
+        await frame.locator(".mf-choices").evaluate((row) => {
+          while (row.children.length < 4) row.append(row.children[0].cloneNode(true));
+        });
+      for (const [width, height] of [
+        [320, 640],
+        [390, 664],
+        [740, 360],
+        [1366, 768],
+      ]) {
+        await page.setViewportSize({ width, height });
+        const box = (await card.boundingBox())!;
+        for (const choice of await frame.locator(".mf-choice").all()) {
+          const b = (await choice.boundingBox())!;
+          const at = `${four ? "four" : "own"} choices at ${width}`;
+          expect(b.x, at).toBeGreaterThanOrEqual(box.x);
+          expect(b.x + b.width, at).toBeLessThanOrEqual(box.x + box.width);
+          expect(b.height, at).toBeGreaterThanOrEqual(48);
+        }
+      }
+    }
+    await frame.locator(".mf-choices").evaluate((row, n) => {
+      while (row.children.length > n) row.lastElementChild!.remove();
+    }, own);
     // Help, step by step: two hints, then the worked answer with the right choice ringed.
     await frame.locator("[data-a=pz-help]").click();
     // The first reply can be slow while the server warms up.

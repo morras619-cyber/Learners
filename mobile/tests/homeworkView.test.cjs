@@ -42,3 +42,13 @@ test("the homework screen stores nothing on the phone", () => {
   const source = fs.readFileSync(path.join(__dirname, "..", "LiveHomework.js"), "utf8");
   assert.ok(!/SecureStore|AsyncStorage|deviceStorage|console\./.test(source));
 });
+
+test("the button back to what is still open: only a whole, known offer", () => {
+  const no = { version: 1, ok: false, say: "You still have a check-up open." };
+  const open = { kind: "checkup", id: "s", topicId: "t", subjectCode: "MATH", label: "Finish it now" };
+  assert.equal(h.openDoor({ ...no, open }), open);
+  assert.ok(h.openDoor({ ...no, open: { ...open, kind: "test", topicId: null } }));
+  for (const wrong of [undefined, null, {}, { ...open, kind: "x" }, { ...open, topicId: null }, { ...open, label: "" }])
+    assert.equal(h.openDoor({ ...no, open: wrong }), null);
+  assert.equal(h.openDoor({ version: 1, ok: true, open }), null);
+});

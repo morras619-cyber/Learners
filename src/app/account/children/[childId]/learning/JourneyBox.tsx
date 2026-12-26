@@ -61,6 +61,41 @@ function UpdateSection({ u }: { u: ParentUpdate }) {
   );
 }
 
+/** Does this journey ask something of a grown-up? The same rule as on "How it is going". */
+export const asksGrownUp = ({ update, view }: JourneyBoxProps) =>
+  !!(update ? update.request : view.parentAsked);
+
+/** Only the request itself: what a parent who is asked to help must see first (LE8.21). */
+export function RequestFirst({
+  j: { update, view, doTogether },
+  name,
+  language,
+}: {
+  j: JourneyBoxProps;
+  /** The skill it is about. */
+  name: string;
+  language: ParentLanguage;
+}) {
+  const w = pageWords(language).journey;
+  const ask = update?.request;
+  return (
+    <div className="rounded-lg border border-amber-600 bg-amber-50 p-3" data-testid="ask-first">
+      <p className="text-sm font-semibold">{ask ? ask.title : w.askedTitle}</p>
+      <h2 className="text-lg font-bold">{name}</h2>
+      <p>{ask ? ask.ask : view.parentAsked}</p>
+      {/* Where the teaching stands: "How it is going" only links here. */}
+      <p className="mt-1 text-sm">{view.status}</p>
+      {ask ? (
+        <p className="mt-1 text-sm">{ask.noRush}</p>
+      ) : (
+        <p className="mt-1">
+          <strong>{w.tryTogether}</strong> {doTogether}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function JourneyBox({
   mixUpText,
   noMixUp,

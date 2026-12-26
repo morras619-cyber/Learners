@@ -36,7 +36,7 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
             <SketchBack href="/kids" label={t.notYou(child.nickname)} />
           </div>
           <span className={sk.pinAvatar} aria-hidden>
-            <AnimalArt animal={child.avatarKey} px={96} />
+            <AnimalArt animal={child.avatarKey} px={58} />
           </span>
           <h1 className={sk.title}>{t.hi(child.nickname)}</h1>
           <p className="text-xl font-bold">{t.typePin}</p>
@@ -82,7 +82,7 @@ async function Framed({ params }: { params: Promise<{ childId: string }> }) {
 export default function PinPage({ params }: PageProps<"/kids/[childId]">) {
   // The frame is chosen per request, inside the streamed part (see /kids/calendar).
   return (
-    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
       <Framed params={params} />
     </Suspense>
   );

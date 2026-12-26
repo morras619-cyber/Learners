@@ -251,6 +251,17 @@ describe("The parent's own pages in the parent's language", () => {
     }
   });
 
+  it("home: what a tap does and when a child last worked are in sight; requests come first", async () => {
+    switchTo(true);
+    const home = await PAGES.home();
+    // "Set up this device" logs the parent out here: never only behind a fold.
+    const seen = home.replace(/<details[^]*?<\/details>/g, "");
+    expect(seen).toContain("You will be logged out here.");
+    expect(seen).toContain("Last active:");
+    for (const x of ["What you agreed to", "Withdraw my consent and log out", "Delete my account"])
+      expect(home).toContain(x);
+  });
+
   it("consent, privacy and deletion stay English, are read out so, and say why", async () => {
     switchTo(true, "af");
     const home = await PAGES.home();

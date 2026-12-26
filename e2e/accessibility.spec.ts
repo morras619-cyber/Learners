@@ -176,7 +176,7 @@ test("check-up screens", async ({ page }) => {
   await check(page, "check-up topic");
   await bigTargets(page, "check-up topic");
   await page.getByRole("button", { name: "Start the check-up" }).click();
-  await expect(page.getByText(/Question 1 of \d+/).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText(/^Question 1$/).filter({ visible: true })).toBeVisible();
   await check(page, "check-up question");
   await bigTargets(page, "check-up question");
   await page.getByRole("button", { name: "I'm not sure yet" }).click();

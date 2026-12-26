@@ -88,6 +88,8 @@ test("practice calls preserve server ids, answer strings and help evidence", asy
     return { ok: true, json: async () => ({ version: 1 }) };
   });
   await api.startPractice("child-token", "topic");
+  // After a check-up: the server decides again whether this topic can be practised now.
+  await api.startPractice("child-token", "topic", "checkup");
   await api.openPractice("child-token");
   await api.practice("child-token", "round");
   await api.answerPractice("child-token", "round", { index: 0, answer: "a,c", hintShown: true });
@@ -95,6 +97,7 @@ test("practice calls preserve server ids, answer strings and help evidence", asy
   await api.examplePractice("child-token", "round");
   assert.deepEqual(calls, [
     ["/practice", "POST", { topicId: "topic" }],
+    ["/practice", "POST", { topicId: "topic", after: "checkup" }],
     ["/practice/open", "GET", undefined],
     ["/practice/round", "GET", undefined],
     ["/practice/round/answer", "POST", { index: 0, answer: "a,c", hintShown: true }],

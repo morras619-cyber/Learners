@@ -7,6 +7,7 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { oneOrMore } from "@/i18n/one-or-more";
 import { ArrowLeft, Close, Lock, Logo, StarIcon, SubjectIcon } from "./icons";
 
 // ---- Buttons and cards (class names, so links, buttons and forms share them) --------------
@@ -183,9 +184,13 @@ export function ActivityHeader({
   return (
     <div className="relative -mx-4 -mt-4 mb-6 self-stretch">
       <div className="bg-brand-teal flex items-center gap-2 px-4 pt-4 pb-3">
-        <Logo light className="mr-auto" />
+        {/* The name stays whole: smaller beside a long subject, only the lion on a tiny phone. */}
+        <Logo
+          light
+          className={`mr-auto shrink-0 whitespace-nowrap ${subject ? "max-[374px]:[&>span:last-child]:hidden max-sm:[&>span:last-child]:text-xl" : ""}`}
+        />
         {subject && (
-          <span className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-3 text-base font-bold text-white ring-1 ring-white/25">
+          <span className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-full bg-white/10 px-3 text-base font-bold text-white ring-1 ring-white/25">
             {subjectCode && <SubjectIcon code={subjectCode} className="h-6 w-6" />}
             <span className="max-w-28 truncate">{subject}</span>
           </span>
@@ -443,7 +448,8 @@ function Stacked({ top, bottom }: { top: string; bottom: string }) {
 }
 
 /** Text with every fraction and mixed number stacked; a mixed number never breaks apart. */
-export function FractionText({ text }: { text: string }) {
+export function FractionText({ text: written }: { text: string }) {
+  const text = oneOrMore(written);
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(FRACTION)) {

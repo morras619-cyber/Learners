@@ -9,7 +9,14 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import type { Stored } from "./stored-answers";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  doubleText,
+  freshVisitor,
+  logIn,
+  signUpConfirmedParent,
+  topicInItsTerm,
+  uniqueEmail,
+} from "./helpers";
 
 // One worker, in order: one family for the whole file.
 test.describe.configure({ mode: "default" });
@@ -219,20 +226,9 @@ async function fitsEverySize(page: Page, name: string, main: Locator, forChild: 
   expect.soft(all, all.join("\n")).toEqual([]);
 }
 
-/** Every piece of text twice as large, as a person with weak eyes sets it on the phone. */
-async function doubleText(page: Page) {
-  await page.evaluate(() => {
-    const sizes = [...document.body.querySelectorAll<HTMLElement>("*")].map(
-      (el) => [el, parseFloat(getComputedStyle(el).fontSize)] as const,
-    );
-    for (const [el, size] of sizes)
-      el.style?.setProperty("font-size", `${size * 2}px`, "important");
-  });
-}
-
 async function startPractice(page: Page) {
   await page.goto("/kids/subjects/MATH");
-  await link(page, /multiplication/i).click();
+  await (await topicInItsTerm(page, /multiplication/i)).click();
   await expect(page).toHaveURL(/\/kids\/topics\//);
   await button(page, "Start practice").click();
   await expect(page).toHaveURL(/\/kids\/practice\//, { timeout: 60_000 });
@@ -245,9 +241,13 @@ async function startTest(page: Page) {
   await expect(page).toHaveURL(/\/kids\/test\//);
 }
 
-/** Close the example that opens with the first question on a new topic. */
+/** The example of the first question on a new topic: a real lesson opens by itself, the old steps
+    wait for "Show me how". Seen, and closed again. */
 async function closeExample(page: Page) {
   const example = page.getByRole("dialog", { name: "Let's learn!" });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1_000);
+  if (!(await example.isVisible())) await button(page, "Show me how").click();
   await expect(example).toBeVisible();
   await example.getByRole("button", { name: "Close" }).click();
   await expect(example).toBeHidden();
@@ -307,7 +307,7 @@ test("the child's main screens fit every size (LE9.26)", async ({ browser }) => 
   await go("/kids/progress");
   await look("my progress", visible(page.getByRole("main").getByRole("link")));
   await go("/kids/calendar");
-  await look("calendar", button(page, "Try a practice test"));
+  await look("calendar", button(page, /^(Quick check|Try a practice test)/));
   await go("/kids/exams");
   await look("exam centre", link(page, /Mathematics/));
   await go("/kids/exams/MATH");
@@ -359,6 +359,7 @@ test("the parent's main pages fit every size (LE9.26)", async ({ browser }) => {
   const main = page.getByRole("main");
   const PAGES: [string, string, Locator][] = [
     ["account", "/account", button(page, "Set up this device for my children")],
+    ["the child's page", kid, link(page, /is getting on/)],
     ["how it is going", `${kid}/progress`, link(page, "Topics, answers and lessons")],
     ["topics and answers", `${kid}/progress/details`, visible(main.locator("summary"))],
     ["the week", `${kid}/week`, visible(main.getByRole("link"))],

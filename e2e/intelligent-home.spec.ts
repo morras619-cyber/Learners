@@ -9,7 +9,14 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { check } from "./a11y";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  freshVisitor,
+  logIn,
+  seesStudyPlan,
+  signUpConfirmedParent,
+  topicInItsTerm,
+  uniqueEmail,
+} from "./helpers";
 
 async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = false) {
   const email = uniqueEmail(tag);
@@ -144,6 +151,37 @@ test.describe("switch on", () => {
     await expect(home.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
   });
 
+  // Night review, 26 December 2026, item 9: "0" and delete were below the edge of a small phone.
+  test("the whole PIN pad is on a small phone's screen, also after a wrong PIN", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihomepin", "2");
+    await page.context().clearCookies({ name: /child/ });
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto("/kids");
+    await page.getByRole("link", { name: /Lindi/ }).click();
+    await expect(page.getByRole("heading", { name: "Hi Lindi!" })).toBeVisible();
+    const whole = async (at: string) => {
+      for (const name of ["0", "7", "Delete"])
+        await expect(
+          page.getByRole("button", { name, exact: name !== "Delete" }),
+          at,
+        ).toBeInViewport({ ratio: 1 });
+    };
+    await whole("before");
+    for (const d of "0000") await page.getByRole("button", { name: d, exact: true }).click();
+    await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
+    await whole("after a wrong PIN");
+  });
+
+  test("Learn from another page opens the subject list at once", async ({ page }) => {
+    await childAtHome(page, "ihomelearn", "2");
+    await page.goto("/kids/exams");
+    await page.getByTestId("no-test").getByRole("link").click();
+    await expect(page.getByRole("dialog").getByRole("link", { name: /Mathematics/ })).toBeVisible();
+    await expect(page).toHaveURL(/\/kids\/home$/);
+  });
+
   test("the Exam Centre: a practice test on my own topics, with no calendar event", async ({
     page,
   }) => {
@@ -259,7 +297,9 @@ test.describe("switch on", () => {
     await expect(page.getByText("Nothing to show yet. Choose something to try.")).toBeVisible();
     await expect(page.getByRole("main")).not.toContainText("%");
     await page.getByRole("link", { name: "Choose a subject" }).click();
-    await expect(page).toHaveURL(/\/kids\/home#destinations/);
+    await expect(page).toHaveURL(/\/kids\/home$/);
+    // The subjects open at once.
+    await expect(page.getByRole("dialog").getByRole("link", { name: /Mathematics/ })).toBeVisible();
   });
 
   test("subject and topic pages use the same sticky notes, and fit a 320px phone", async ({
@@ -315,10 +355,12 @@ test.describe("switch on", () => {
     await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
     await page.getByRole("button", { name: "Start practice" }).click();
     await expect(page).toHaveURL(/\/kids\/practice\//);
-    // The first question on a new topic opens with a worked example.
+    // A new topic opens with a lesson only when there is a real one for its first question, which
+    // is picked at random here (question-calm.spec.ts checks both cases with fixed questions).
     const tutor = page.getByRole("dialog", { name: "Let's learn!" });
-    await expect(tutor).toBeVisible();
-    await tutor.getByRole("button", { name: "Close" }).click();
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1_000);
+    if (await tutor.isVisible()) await tutor.getByRole("button", { name: "Close" }).click();
     await expect(tutor).toBeHidden();
 
     const prompt = page.getByTestId("prompt").filter({ visible: true });
@@ -359,7 +401,7 @@ test.describe("switch on", () => {
 
     // Play the round to its end: the score on a taped note, then what to do next.
     await page.setViewportSize({ width: 390, height: 844 });
-    const another = page.getByRole("link", { name: "Choose another topic" });
+    const another = page.getByRole("link", { name: "Stop for now" });
     for (let step = 0; step < 80 && !(await another.isVisible()); step++) {
       const next = page.getByRole("button", { name: /^(Next|See my results)/ }).filter({
         visible: true,
@@ -367,6 +409,8 @@ test.describe("switch on", () => {
       const fresh = page.locator('[data-testid="choices"] button:not([data-tried]):visible');
       const box = page.getByLabel("Your answer").filter({ visible: true });
       const show = page.getByTestId("show-answer").filter({ visible: true });
+      // After a second mistake: how it works first, then a new question.
+      const tryNew = page.getByTestId(/^(try-new|next-step-shown)$/).filter({ visible: true });
       const tutorOpen = page.getByRole("dialog", { name: "Let's learn!" });
       if (await tutorOpen.isVisible())
         await tutorOpen.getByRole("button", { name: "Close" }).click();
@@ -384,12 +428,15 @@ test.describe("switch on", () => {
           .filter({ visible: true })
           .click({ timeout: 2_000 })
           .catch(() => undefined);
-      } else if (await show.count()) await show.click();
+      } else if (await tryNew.count()) await tryNew.click();
+      else if (await show.count()) await show.click();
       else if (await fresh.count()) await fresh.first().click();
       await page.waitForTimeout(250);
     }
     await expect(another).toBeVisible();
-    await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /^You (got \d+ out of 10|answered 10 questions today)/ }),
+    ).toBeVisible();
     // LE1.06: what was worked on, a good place to stop, and at most one step from the planner.
     await expect(page.getByTestId("worked-on").filter({ visible: true })).toContainText(
       /multiplication/i,
@@ -402,14 +449,16 @@ test.describe("switch on", () => {
     );
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(wide, "finish 390px").toBeLessThanOrEqual(390);
+    // One main action and at most one other; the cross at the top still leads to the topic.
+    const other = page
+      .getByTestId("next-step")
+      .getByRole("link")
+      .or(page.getByRole("button", { name: "Practise again" }))
+      .or(page.getByRole("link", { name: "Choose another topic" }))
+      .filter({ visible: true });
+    await expect(other).toHaveCount(1);
     // Ink buttons stay button-sized, never stretched into tall blocks.
-    for (const b of [
-      another,
-      page
-        .getByRole("button", { name: "Practise again" })
-        .or(page.getByRole("link", { name: "Practise again" }))
-        .filter({ visible: true }),
-    ]) {
+    for (const b of [another, other]) {
       const h = (await b.boundingBox())!.height;
       expect(h).toBeGreaterThanOrEqual(48);
       expect(h).toBeLessThan(100);
@@ -507,11 +556,7 @@ test.describe("switch on", () => {
       test.setTimeout(120_000);
       await childAtHome(page, af ? "sk3dxaf" : "sk3dx", "6", af);
       await openSubject(page, af ? /Wiskunde/ : /Mathematics/);
-      await page
-        .getByRole("link", { name: af ? /BREUKE/i : "COMMON FRACTIONS" })
-        .filter({ visible: true })
-        .first()
-        .click();
+      await (await topicInItsTerm(page, af ? /BREUKE/i : "COMMON FRACTIONS")).click();
       await page
         .getByRole("button", { name: af ? "Begin die toets-jouself" : "Start the check-up" })
         .click();
@@ -528,6 +573,29 @@ test.describe("switch on", () => {
         expect(wide, `check-up ${width}px`).toBeLessThanOrEqual(width);
         await expectNoClues(page);
       }
+
+      // The end promises nothing that is not there, and offers one thing to do (H1).
+      const together = page.getByTestId("look-together").filter({ visible: true });
+      const notSure = page
+        .getByRole("button", { name: af ? /nog nie seker/i : "I'm not sure yet" })
+        .filter({ visible: true });
+      for (let i = 0; i < 40; i++) {
+        await expect(notSure.or(together).first()).toBeVisible();
+        if (await together.isVisible()) break;
+        await notSure.click();
+        await page
+          .getByRole("button", { name: af ? /^(Volgende|Klaar)$/ : /^(Next|Finish)$/ })
+          .click();
+      }
+      await expect(page.getByText(/My next step|My volgende stap/)).toHaveCount(0);
+      await together.click();
+      // Over the whole screen: the tilted paper card behind it must not hold it (seen in a picture).
+      const lesson = page.getByRole("dialog");
+      await expect(lesson).toBeVisible();
+      expect(await lesson.boundingBox()).toMatchObject({ x: 0, y: 0, width: 320, height: 700 });
+      await expect(
+        lesson.getByRole("button", { name: af ? /^Volgende/ : /^Next/ }),
+      ).toBeInViewport();
     });
 
   test("a class topic becomes the one invitation, opens the activity itself, and has an equal alternative", async ({
@@ -585,12 +653,12 @@ test.describe("switch on", () => {
       await expect(page.locator("#topics a:visible").first()).toBeVisible();
       await fits("subject");
       const terms = page.locator("#topics details");
-      if (look === "young") {
-        expect(await terms.count()).toBeGreaterThan(1);
-        await expect(page.locator("#topics details[open]")).toHaveCount(1);
-        await terms.last().locator("summary").click();
-        await expect(terms.last().getByRole("link").first()).toBeVisible();
-      } else await expect(terms).toHaveCount(0);
+      // Every grade starts with one term open; only Grade 7 may have more open at once.
+      expect(await terms.count()).toBeGreaterThan(1);
+      await expect(page.locator("#topics details[open]")).toHaveCount(1);
+      await terms.last().locator("summary").click();
+      await expect(terms.last().getByRole("link").first()).toBeVisible();
+      await expect(page.locator("#topics details[open]")).toHaveCount(look === "senior" ? 2 : 1);
     });
 
   test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
@@ -607,6 +675,7 @@ test.describe("switch on", () => {
 
     await logIn(page, email);
     await page.getByRole("link", { name: /Lindi/ }).first().click();
+    await page.getByText("Settings for Lindi").click();
     await page.getByRole("button", { name: "Turn suggestions off" }).click();
     await expect(page.getByRole("button", { name: "Turn suggestions on" })).toBeVisible();
 
@@ -739,9 +808,7 @@ test.describe("switch on", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     // LE5.02 (Q7-b): the study plan is inside My Calendar, apart from the recorded dates. The old
     // study address leads there, and the home has no study card.
-    const study = page.getByTestId("calendar-study").filter({ visible: true });
-    await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
-    await expect(study.getByText("The plan changes by itself.")).toBeVisible();
+    await seesStudyPlan(page);
     await page.goto("/kids/study");
     await expect(page).toHaveURL(/\/kids\/calendar#study$/);
     await page.goto("/kids/home");
@@ -749,7 +816,9 @@ test.describe("switch on", () => {
     await expect(page.locator('a[href="/kids/study"]')).toHaveCount(0);
 
     // A practice test: calm and structured, on my own, no hints, a still and neutral buddy.
-    await page.goto("/kids/calendar");
+    // The calendar's test card has one button, the quick check; the practice test itself is under
+    // the same test in the Exam Centre.
+    await page.goto("/kids/exams");
     await page
       .getByRole("button", { name: "Try a practice test" })
       .filter({ visible: true })
@@ -888,9 +957,11 @@ test.describe("switch on", () => {
     const email = await childAtHome(page, "parent-progress");
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account/);
+    await page.getByTestId("child-card").getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "Lindi" })).toBeVisible();
     await page.locator('a[href$="/progress"]').first().click();
     await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
-    await expect(page.getByTestId("msg-next")).toBeVisible();
+    await expect(page.getByTestId("msg-next").filter({ visible: true })).toBeVisible();
     // LE8.37: no choice of subject or period while there is nothing to choose from; an address
     // with a period still opens the page, and what the parent can do is never filtered away.
     await expect(page.getByTestId("progress-filter")).toHaveCount(0);
@@ -909,7 +980,7 @@ test.describe("switch on", () => {
     await page.getByRole("link", { name: "Sien die week" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Een week" })).toBeVisible();
     await page.goto("/account");
-    await expect(page.getByRole("heading", { level: 1, name: "U rekening" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "U gesin" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "U kinders" })).toBeVisible();
     await page.goto("/account/calendar");
     await expect(page.getByRole("heading", { level: 1, name: "Kalender" })).toBeVisible();
@@ -918,7 +989,7 @@ test.describe("switch on", () => {
     // And back to English, on the page the parent is on.
     await page.goto("/account");
     await page.getByRole("button", { name: "English" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Your account" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Your family" })).toBeVisible();
   });
 
   test("My Calendar opens the child's calendar", async ({ page }) => {
@@ -1050,6 +1121,7 @@ test.describe("Homework Helper (LE6)", () => {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     await page.locator('a[href^="/account/children/"]').first().click();
+    await page.getByText("Settings for").click();
     await page.getByRole("link", { name: "How the Homework Helper works" }).click();
     await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
     // The made-up email holds clock digits, which can be 712 by chance: only that is left out.
@@ -1081,6 +1153,7 @@ test.describe("Homework Helper (LE6)", () => {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     await page.getByRole("button", { name: "Afrikaans", exact: true }).click();
+    await page.getByTestId("child-card").getByRole("link").first().click();
     await page.locator('a[href*="/progress"]').filter({ visible: true }).first().click();
     await page.getByRole("link", { name: "Sien die maand" }).click();
     await expect(page.getByRole("heading", { name: "Een maand" })).toBeVisible();

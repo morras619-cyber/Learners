@@ -7,7 +7,9 @@ import "server-only";
 import { namesForParent } from "@/curriculum/browse";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
+import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { addDays, mondayOf, saDayStart, todayInSA } from "@/lib/calendar";
+import { lessonsOpened } from "@/practice/what-i-did";
 import { practicePeriod } from "./dashboard";
 import {
   parentProgress,
@@ -15,6 +17,7 @@ import {
   type ParentProgress,
   type ParentProgressOpts,
 } from "./parent-progress";
+import { tellApart } from "./tell-apart";
 
 /** How many weeks back a parent can page. */
 export const WEEKS_BACK = 26;
@@ -57,12 +60,15 @@ export type ParentWeek = {
   after: string | null;
   sessions: number;
   minutes: number;
-  topics: { id: string; title: string; subject: string }[];
+  /** `official`: the name in the school plan, where `title` is a friendlier one. */
+  topics: { id: string; title: string; subject: string; official: string | null }[];
   /** Shop games finished (LE8.19): that they were played, never a claim about learning. */
   games: number;
   /** Practice tests finished, and sittings with teaching in them: that they happened, no more. */
   tests: number;
   taught: number;
+  /** On how many practice questions "Show me how" was opened. */
+  helpLessons: number;
   answers: Answer[];
   improved: ParentProgress["improved"];
   lessons: ParentProgress["lessons"];
@@ -120,11 +126,38 @@ async function parentPeriod(
     saDayStart(from),
     saDayStart(addDays(to, 1)),
   );
+  // getChild was asked twice above: this child is in this parent's family.
+  const helpLessons = await lessonsOpened(db, childId, {
+    gte: saDayStart(from),
+    lt: saDayStart(addDays(to, 1)),
+  });
   const names = await namesForParent(
     db,
     done.topics.map((t) => t.id),
     o,
   );
+  const plan = await db.topic.findMany({
+    where: { id: { in: done.topics.map((t) => t.id) } },
+    select: { id: true, weeks: true, term: { select: { number: true } } },
+  });
+  const reader = { gradeNumber: p.child.grade, language: o.language };
+  const topics = done.topics.map((t) => ({
+    id: t.id,
+    title: parentTopicName(reader)(names.topics.get(t.id) ?? t.title),
+    official: officialName(reader, names.topics.get(t.id) ?? t.title),
+    subject: names.subjects.get(t.subject.code) ?? t.subject.name,
+  }));
+  // The page names the subject beside each topic, so only the term and the weeks are added.
+  const apart = (subject: string) =>
+    tellApart(
+      topics.flatMap((t) => {
+        const at = plan.find((x) => x.id === t.id);
+        return t.subject === subject && at
+          ? [{ ...t, subject: null, term: at.term.number, weeks: at.weeks }]
+          : [];
+      }),
+      o.language,
+    );
   const within = (day: string) => day >= from && day <= to;
   return {
     p,
@@ -134,11 +167,8 @@ async function parentPeriod(
     games: done.games,
     tests: done.tests,
     taught: done.taught,
-    topics: done.topics.map((t) => ({
-      id: t.id,
-      title: names.topics.get(t.id) ?? t.title,
-      subject: names.subjects.get(t.subject.code) ?? t.subject.name,
-    })),
+    helpLessons,
+    topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
     improved: p.improved.filter((x) => within(x.day)),
     lessons: p.lessons.filter((x) => within(saDay(x.record.taughtAt))),

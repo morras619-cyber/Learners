@@ -76,6 +76,7 @@ import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { createLinkCode } from "@/lib/phone-link";
+import { childTopicName } from "@/lib/topic-name";
 import { seededRng } from "@/practice/numbers";
 import { scriptedAnswer, scriptedHelpAnswer } from "@/practice/session";
 
@@ -352,8 +353,10 @@ function openQuestion(k: Kid, key: string, view: Reply) {
     : view;
   expect([...keysOf(bare)].filter((x) => SECRET.test(x))).toEqual([]);
   const sent = JSON.stringify(view);
+  // An explanation in the very words of one of the choices is on the screen as that choice.
+  const choice = (x: string) => (tap?.options ?? []).some((o: Reply) => o.text === x);
   for (const secret of [w.why, w.model, ...(w.points ?? [])])
-    if (secret && !passage?.includes(secret) && !w.prompt.includes(secret))
+    if (secret && !passage?.includes(secret) && !w.prompt.includes(secret) && !choice(secret))
       expect(sent, key).not.toContain(JSON.stringify(secret).slice(1, -1));
 
   expect(view.prompt).toBe(w.prompt);
@@ -832,11 +835,13 @@ describe("which subjects, in which language", () => {
       for (const [code, lang] of Object.entries(LANGUAGE_SUBJECTS)) {
         if (!(code in k.subjects)) continue;
         const page = await got(subjectRoute(get(), at({ code })));
+        const named = childTopicName({ gradeNumber: k.grade, language: k.language });
         for (const x of page.terms.flatMap((t: Reply) => t.topics)) {
           const t = [...topics.values()].find((y) => y.id === x.id)!;
-          expect(x.title).toBe(t.title);
+          // As on the website: the same words, not in the plan's capitals (Grade 3: friendly).
+          expect(x.title).toBe(named(t.title));
           const { topic, objectives } = await got(topicRoute(get(), at({ topicId: x.id })));
-          expect(topic.title).toBe(t.title);
+          expect(topic.title).toBe(named(t.title));
           for (const o of objectives) {
             expect(o.afrikaans, `${k.name} ${t.code}`).toBe(lang === "af");
             // The official wording of the plan itself, never a translation.

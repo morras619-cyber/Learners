@@ -42,6 +42,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { startChosen } from "@/exams/centre";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
 import { formsFor } from "@/homework/forms";
+import { homeworkOpenFor } from "@/i18n/homework-open";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
@@ -495,9 +496,13 @@ describe("the Homework Helper on the phone", () => {
       const web = words(html);
       expect(web).toContain(data.words.ask);
       expect(web).toContain(data.words.read);
-      const group = html.split('role="group"')[1].split("</div>")[0];
-      const keys = [...group.matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((x) => x[1]);
-      expect(data.signs.map((s: string) => s.trim())).toEqual(keys);
+      // The website puts the seldom-used signs in a second group ("More signs"): together the same.
+      const groups = html.split('role="group"').slice(1);
+      const keys = groups.flatMap((g) =>
+        [...g.split("</div>")[0].matchAll(/<button[^>]*>([^<]*)<\/button>/g)].map((x) => x[1]),
+      );
+      expect(keys).toHaveLength(data.signs.length);
+      expect(new Set(keys)).toEqual(new Set(data.signs.map((s: string) => s.trim())));
     }
   }, 120_000);
 
@@ -527,6 +532,18 @@ describe("the Homework Helper on the phone", () => {
       { do: "answer", sum: "24+13", answer: "37", tries: 0 },
     ])
       expect(await json(ask(kid, body))).toEqual({ version: 1, ok: false, say: h.checkOpen });
+    // One with a question to answer: the button to exactly that check-up, as on the website.
+    const real = await db.practiceSession.update({
+      where: { id: s.id },
+      data: { plan: { items: [{ prompt: "?" }] } },
+    });
+    const open = homeworkOpenFor("af");
+    const refused = await json(ask(kid, { do: "read", sum: "24+13" }));
+    expect(refused.say).toMatch(/^Jy het nog ’n Toets-jouself oop/);
+    expect(refused.open).toEqual({
+      ...{ kind: "checkup", id: real.id, topicId: topic.id, subjectCode: "MATH" },
+      label: open.finish(null),
+    });
     // Another family's child is not held back by it.
     const stranger = await child();
     expect(await json(ask(stranger, { do: "read", sum: "24+13" }))).toMatchObject({ ok: true });

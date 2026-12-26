@@ -5,6 +5,7 @@ const {
   readView,
   exampleView,
   markView,
+  openDoor,
   insertSign,
   BOXES,
   answerText,
@@ -50,11 +51,12 @@ function Example({ example, w, lang, onDone }) {
  * one, see one like it with other numbers, then work out your own. The server reads, helps and
  * marks; the right answer is never sent here, and nothing is kept.
  */
-export default function LiveHomework({ data, api, token, lang, busy, run, onPractise, refused }) {
+export default function LiveHomework({ data, api, token, lang, busy, run, onPractise, onOpen, refused }) {
   const w = data.words;
   const t = (en, af) => (lang ? af : en);
   const [text, setText] = useState("");
   const [sorry, setSorry] = useState("");
+  const [door, setDoor] = useState(null);
   const [read, setRead] = useState(null);
   const [example, setExample] = useState(null);
   const [showing, setShowing] = useState(false);
@@ -72,6 +74,7 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
     setMarked(null);
     setTries(0);
     setSorry(message);
+    setDoor(null);
   };
   const ask = async (body, view) => {
     setProblem(false);
@@ -86,6 +89,7 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
     }
     if (reply.ok) return reply;
     again(reply.say);
+    setDoor(openDoor(reply));
     return null;
   };
   const look = () =>
@@ -111,6 +115,7 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
   const type = (value) => {
     setText(value);
     setSorry("");
+    setDoor(null);
   };
   const signs = data.signs.includes("/") ? [...data.signs, " "] : data.signs;
 
@@ -164,8 +169,11 @@ export default function LiveHomework({ data, api, token, lang, busy, run, onPrac
             {sorry}
           </Text>
         )}
+        {door && onOpen && (
+          <Action primary label={door.label} disabled={busy} onPress={() => onOpen(door)} />
+        )}
         {trouble}
-        <Action primary label={w.read} disabled={busy} onPress={look} />
+        <Action primary={!door} label={w.read} disabled={busy} onPress={look} />
       </View>
     );
 

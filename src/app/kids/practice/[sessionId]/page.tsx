@@ -10,6 +10,8 @@ import { SoundToggle } from "@/components/kids/SoundToggle";
 import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
 import { hasPracticeQuestions, practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
+import { firstMoveFor, hasDraftLesson, ownQuestionSteps } from "@/practice/show-me-how";
+import { wordLessonOffered } from "@/practice/words/open";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
@@ -29,14 +31,18 @@ import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
+import { gradeGroup } from "@/lib/grade-group";
+import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
+import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { topicsWorkedOn } from "@/practice/session-end";
-import { displayTitle } from "@/components/kids/title";
-import { SubjectIcon } from "@/components/kids/icons";
+import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
-import { SketchClose, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage } from "@/components/sketch/SketchPage";
+import { SketchActivityTop } from "@/components/sketch/Teaching";
+import { Visit } from "@/components/sketch/Visit";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Practice - Wraggies" };
@@ -50,10 +56,41 @@ async function somethingLeft(learner: Parameters<typeof restedOpts>[0], topicId:
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner, deviceId } = await requireChild();
+  const topicName = childTopicName(learner);
   const { sessionId } = await params;
   // Only this child's own sessions; anything else is "not found".
   const view = await practiceView(getDb(), learner.id, sessionId);
   if (!view) notFound();
+  // Opened again on the second question: the first one's steps teach how, as they did before.
+  const help =
+    view.help?.step === "twin"
+      ? {
+          ...view.help,
+          first: await ownQuestionSteps(
+            getDb(),
+            learner.id,
+            { sessionId, index: view.index },
+            view.help.first,
+            { drafts: getConfig().allowDraftContent },
+          ),
+        }
+      : view.help;
+  const lessons = { drafts: getConfig().allowDraftContent };
+  // Opened again after a first mistake: the same tip as before.
+  const firstMove =
+    getConfig().intelligentHome && view.help?.step === "again"
+      ? await firstMoveFor(getDb(), learner.id, sessionId, lessons)
+      : null;
+  // Calm: only a real lesson opens by itself on a new topic. The old steps wait for a tap.
+  const startWithTutor =
+    view.startWithTutor &&
+    (!getConfig().intelligentHome ||
+      (await hasDraftLesson(getDb(), learner.id, sessionId, lessons)));
+  const wordLesson =
+    !!view.current &&
+    (await wordLessonOffered(getDb(), learner.id, sessionId, {
+      drafts: getConfig().allowDraftContent,
+    }));
   const m = messagesFor(learner.language);
   const t = m.kids;
   const buddy = buddyOf(learner);
@@ -73,6 +110,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const subjectHref = `/kids/subjects/${view.topic.subject.code}`;
   const passed =
     activity === "mastery" && view.passMark !== null && view.correctCount >= view.passMark;
+  // Fewer than half right: "Good try!", how many were answered, and no celebration.
+  const short = underHalf(view.correctCount, view.total);
+  const j = journeyMessagesFor(learner.language);
   const finishTitle =
     activity === "mastery"
       ? passed
@@ -82,7 +122,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         ? a.memoryDone(view.correctCount)
         : activity === "puzzle"
           ? a.puzzlesDone
-          : t.greatWork;
+          : short
+            ? j.goodTry
+            : t.greatWork;
+  const score = short ? j.answered(view.total) : t.youGot(view.correctCount, view.total);
+  const celebrate = !short && (activity !== "mastery" || passed);
   const again =
     activity === "quick"
       ? { action: startQuickAction.bind(null, view.topic.subject.code), label: a.anotherQuick }
@@ -108,6 +152,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // The calm Sketchbook look (founder, 24 December 2026) with the intelligent homepage switch:
   // the same question, answers and marking, on quiet paper with nothing moving.
   const sketch = getConfig().intelligentHome;
+  const grades = gradeGroup(learner.gradeNumber);
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
   // LE1.06, LE2.13: the end says what was worked on and that stopping is fine. Going on is at most
@@ -130,7 +175,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     : null;
   const finishLines = [
     // Stage 49a: answers put right after help, apart from the first-try score.
-    ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+    ...(view.rightWithHelp > 0
+      ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
+      : []),
     // LE1.09: the new experience has no XP line at all, so no line about its limit either.
     ...(view.xpEarned > 0 || sketch ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];
@@ -172,17 +219,35 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           </Link>
         </div>
       )}
-      {again && (
-        <form action={again.action} className="w-full">
-          <button type="submit" className={inMission || done ? quiet : primary}>
-            {again.label}
-          </button>
-        </form>
+      {done ? (
+        // Calm: one main action and at most one other: the planner's step, else this round again,
+        // else the subject. The cross at the top still leads to the topic or subject.
+        !next && (
+          <div className={sk.quietLinks}>
+            {again ? (
+              <form action={again.action}>
+                <button type="submit">{again.label}</button>
+              </form>
+            ) : (
+              <Link href={subjectHref}>{mixed ? a.backToSubject : t.chooseAnotherTopic}</Link>
+            )}
+          </div>
+        )
+      ) : (
+        <>
+          {again && (
+            <form action={again.action} className="w-full">
+              <button type="submit" className={inMission ? quiet : primary}>
+                {again.label}
+              </button>
+            </form>
+          )}
+          <Link href={subjectHref} className={again ? quiet : primary}>
+            {mixed ? a.backToSubject : t.chooseAnotherTopic}
+          </Link>
+          <SoundToggle language={learner.language} />
+        </>
       )}
-      <Link href={subjectHref} className={again || done ? quiet : primary}>
-        {mixed ? a.backToSubject : t.chooseAnotherTopic}
-      </Link>
-      <SoundToggle language={learner.language} />
     </>
   );
   const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
@@ -201,56 +266,69 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       level={view.current.level}
       buddy={buddy}
       language={learner.language}
-      startWithTutor={view.startWithTutor}
+      startWithTutor={startWithTutor}
+      firstMove={firstMove}
       noHints={view.noHints}
       grade={learner.gradeNumber}
-      help={view.help}
+      help={help}
       justStarted={fresh}
+      wordLesson={wordLesson}
     />
   );
-  const activityLabel = activity !== "round" && view.current && (
-    <p
-      data-testid="activity"
-      className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
-    >
-      {activity === "game_check"
+  const activityName =
+    activity === "round"
+      ? null
+      : activity === "game_check"
         ? // The Pizza Shop's check (founder, 18 December 2026); the word lists are frozen.
           learner.language === "af"
           ? "Pizzawinkel-toets"
           : "Pizza Shop check"
-        : a[activity]}
+        : a[activity];
+  const activityLabel = activityName && view.current && (
+    <p
+      data-testid="activity"
+      className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
+    >
+      {activityName}
     </p>
   );
   if (sketch)
     return (
-      <SketchPage calm>
-        <CalmSketchLook>
+      <SketchPage calm grades={grades}>
+        <CalmSketchLook grades={grades}>
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-            <div className={sk.top}>
-              <SketchClose href={closeHref} label={t.close} />
-              {topic && (
-                <p className={sk.eyebrow}>
-                  <SubjectIcon code={view.topic.subject.code} className="h-7 w-7" />
-                  {topic.subject.name}
-                </p>
-              )}
-            </div>
+            <SketchActivityTop
+              closeHref={closeHref}
+              closeLabel={t.close}
+              subjectName={topic?.subject.name}
+              subjectCode={view.topic.subject.code}
+              progress={view.current ? t.questionOf(view.index + 1, view.total) : undefined}
+            />
             <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4">
-              {activityLabel}
-              {question ?? (
+              {/* The child chose this a tap ago: its name is the page's heading for screen readers. */}
+              {view.current && (
+                <h1 className="sr-only" data-testid="activity-heading">
+                  {[activityName, topic?.subject.name].filter(Boolean).join(", ")}
+                </h1>
+              )}
+              {question ? (
+                <Visit index={view.index}>{question}</Visit>
+              ) : (
                 // The end of the round on a taped note: the score and what next.
                 <section
                   className={`${sk.taped} flex w-full flex-col items-center gap-3 text-center`}
                 >
-                  <Buddy {...buddy} mood="happy" size="md" />
+                  <Buddy
+                    {...buddy}
+                    mood={celebrate && grades !== "senior" ? "happy" : "idle"}
+                    size={grades === "senior" ? "sm" : "md"}
+                  />
                   <p className="text-3xl font-black">{finishTitle}</p>
-                  <h1 className="text-2xl font-extrabold text-[#1b2540]">
-                    {t.youGot(view.correctCount, view.total)}
-                  </h1>
+                  <h1 className="text-2xl font-extrabold text-[#1b2540]">{score}</h1>
                   {worked.length > 0 && (
-                    <p data-testid="worked-on" className="text-xl font-semibold text-zinc-700">
-                      {end.workedOn} {worked.map((t) => displayTitle(t.title)).join("; ")}
+                    <p data-testid="worked-on" className="text-lg font-semibold text-zinc-700">
+                      {end.workedOn} {worked.map((t) => topicName(t.title)).join("; ")}
                     </p>
                   )}
                   {finishLines.map((l) => (
@@ -258,12 +336,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                       {l}
                     </p>
                   ))}
-                  <p data-testid="good-stop" className="text-xl font-semibold text-zinc-700">
+                  <p data-testid="good-stop" className="text-lg font-semibold text-zinc-700">
                     {end.goodStop}
                   </p>
                   <div className="mt-2 flex w-full flex-col gap-3">{finishActions}</div>
                 </section>
               )}
+              {done && <SoundToggle language={learner.language} />}
             </div>
           </div>
         </CalmSketchLook>
@@ -283,11 +362,12 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         {question ?? (
           <FinishCard
             title={finishTitle}
-            heading={t.youGot(view.correctCount, view.total)}
+            heading={score}
+            confetti={celebrate}
             lines={finishLines}
             earnedLabel={t.youEarned}
             xpEarned={view.xpEarned}
-            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+            buddy={<Buddy {...buddy} mood={celebrate ? "happy" : "idle"} size="md" />}
           >
             {finishActions}
           </FinishCard>

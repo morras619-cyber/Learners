@@ -14,3 +14,15 @@ export const signsFor = (grade: number, of: string): string[] => [
   "□",
   "=",
 ];
+
+/** Signs a child seldom needs: on the website they wait behind "More signs" (Grades 6 and 7). */
+const SELDOM = ["%", ",", "(", ")", "²", "³", "√", "∛"];
+
+/** The same signs in two groups: the everyday ones first, then the rest. Nothing is left out. */
+export function signGroups(grade: number, of: string) {
+  const all = signsFor(grade, of);
+  return {
+    first: all.filter((s) => !SELDOM.includes(s)),
+    more: all.filter((s) => SELDOM.includes(s)),
+  };
+}
