@@ -8,7 +8,7 @@ Made by `scripts/review/le5-review-times.ts` from the app's own code; do not edi
 
 - **Used now** says if children meet the number with the normal settings.
 - **Approved by** gives the decision number (FD) if there is one, or the plan the founder approved. "No recorded approval" means that no record was found that names this number. It does not mean that the number is wrong.
-- There are 93 lines. 42 of them have no recorded approval.
+- There are 94 lines. 42 of them have no recorded approval.
 - No teacher has approved any of these numbers yet.
 
 ## 1. Memory checks: does the child still know it later?
@@ -150,6 +150,7 @@ Made by `scripts/review/le5-review-times.ts` from the app's own code; do not edi
 | No messages to anyone. | **20:00 to 07:00** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `QUIET` | `src/notifications/notify.ts` |
 | How long the app remembers what it sent, so nothing is sent twice. | **30 days** | Yes | No recorded approval | `KEEP_SENT_DAYS` | `src/notifications/notify.ts` |
 | A message that cannot be delivered in this time is dropped. | **4 hours** | Yes | No recorded approval | `TTL_SECONDS` | `src/notifications/web-push-sender.ts` |
+| How long a browser that signed in with the right password keeps its own tries when others guess (#129). It lets nobody in. | **180 days** | Yes | FD-0096 (#129); security review before real families | `KNOWN_BROWSER_DAYS` | `src/lib/sign-in-limit.ts` |
 | When the parent is asked about the new grade, and how long "ask me later" waits. | **months 1, 2, 3; 7 days** | Yes | Founder, 24 December 2026 (question 322); no decision number | `ASK_MONTHS, LATER_DAYS` | `src/lib/grade-year.ts` |
 <!-- prettier-ignore-end -->
 

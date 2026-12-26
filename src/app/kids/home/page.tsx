@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ErrorOnPreview } from "@/components/PreviewError";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import {
   classTopicsForLearner,
   learnerOptions,
@@ -79,7 +79,7 @@ type Item = { topicId: string; title: string; subjectName: string; subjectCode: 
 
 /** The planner's board, and (#67 gap 11) the button that opens its activity directly. */
 async function invitedBoard(deviceId: string, learner: Learner, h: HomeMessages) {
-  const { board, activity } = await homeInvitation(getDb(), deviceId, learner, h, {
+  const { board, activity } = await homeInvitation(getLearnerDb(), deviceId, learner, h, {
     allowDraftContent: getConfig().allowDraftContent,
     inviter: inviterFor(learner),
   });
@@ -105,10 +105,10 @@ async function ChildHome() {
       ? invitationLibrary(learner.language).page[grades]
       : h.sketch;
   // The intelligent homepage shows no XP line (#60 roadmap), so it does not read it.
-  const xp = intelligent ? 0 : await totalXp(getDb(), learner.id);
+  const xp = intelligent ? 0 : await totalXp(getLearnerDb(), learner.id);
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
-  const { subjects, showsDraft } = await subjectsForGrade(getDb(), opts);
-  const inClass = await classTopicsForLearner(getDb(), learner.id, opts);
+  const { subjects, showsDraft } = await subjectsForGrade(getLearnerDb(), opts);
+  const inClass = await classTopicsForLearner(getLearnerDb(), learner.id, opts);
   const nextSteps = await nextStepTopics(learner);
   // I3 (founder decision after the I3 report): the child's active teaching journeys, so they
   // need not remember which topic page to open. Empty when the TEACHING_ENGINE switch is off.
@@ -137,22 +137,22 @@ async function ChildHome() {
   const moreInClass = inClass.filter((c) => c.topicId !== hero?.topicId);
   // The calendar: reminders that are due, else what is on in the next 3 days (at most 3).
   const today = todayInSA();
-  const week = await childCalendar(getDb(), learner.id, today, addDays(today, 7));
+  const week = await childCalendar(getLearnerDb(), learner.id, today, addDays(today, 7));
   const due = week.filter((e) => isReminderDue(e, today));
   // Only the old home has a study card; with the switch on, study lives in My Calendar.
   const { session: study, rounds } = intelligent
     ? { session: null, rounds: 0 }
-    : await todaysSession(getDb(), learner, {
+    : await todaysSession(getLearnerDb(), learner, {
         allowDraftContent: getConfig().allowDraftContent,
       });
   // Today's adventure (Stage 32); with missions off (null), Today's session as before. With the
   // intelligent homepage the board is the one invitation (LE2.02, LE2.12; spec decision 5), so
   // no mission is planned or stored: a parent never sees a mission the child was not offered.
   // The parent's daily-mission setting is still read, because it governs the invitation.
-  const missionsAllowed = intelligent ? await missionsOn(getDb(), learner.id) : false;
+  const missionsAllowed = intelligent ? await missionsOn(getLearnerDb(), learner.id) : false;
   const mission = intelligent
     ? null
-    : await todaysMission(getDb(), learner, {
+    : await todaysMission(getLearnerDb(), learner, {
         allowDraftContent: getConfig().allowDraftContent,
       });
   const board: Awaited<ReturnType<typeof invitedBoard>> = missionsAllowed
@@ -161,8 +161,8 @@ async function ChildHome() {
   const showMission = mission !== null && mission.steps.length > 0;
   const soon = (due.length > 0 ? due : week.filter((e) => e.day <= addDays(today, 2))).slice(0, 3);
   // Stage 47: the parent switched on the daily reminder for this phone; the child allows it.
-  const device = await findDevice(getDb(), await getDeviceToken());
-  const mayNotify = device ? await deviceMayNotify(getDb(), device.id) : null;
+  const device = await findDevice(getLearnerDb(), await getDeviceToken());
+  const mayNotify = device ? await deviceMayNotify(getLearnerDb(), device.id) : null;
   const pushKey = getConfig().push?.publicKey;
 
   return (
@@ -305,6 +305,7 @@ async function ChildHome() {
                       subjectName={subjects.find((s) => s.code === e.subject?.code)?.name}
                       when={whenWords(e.day, today, m.calendar)}
                       back="/kids/home"
+                      toCalendar={m.calendar.title}
                     />
                   </li>
                 ))}
@@ -548,7 +549,7 @@ function TopicRow({ item, accent }: { item: Item; accent?: Accent }) {
 
 /** The child's teaching journeys that are not finished, on every check-up topic (I3). */
 async function activeJourneys(learner: Learner) {
-  const db = getDb();
+  const db = getLearnerDb();
   const { allowDraftContent } = getConfig();
   const out: { card: JourneyCard; topicId: string; topicName?: string }[] = [];
   for (const id of await checkupTopicIds(db, learner, allowDraftContent)) {
@@ -567,7 +568,7 @@ async function activeJourneys(learner: Learner) {
 
 /** Check-up topics where the child has something to do next. */
 async function nextStepTopics(learner: Learner): Promise<Item[]> {
-  const db = getDb();
+  const db = getLearnerDb();
   const { allowDraftContent } = getConfig();
   const items: Item[] = [];
   for (const id of await checkupTopicIds(db, learner, allowDraftContent)) {

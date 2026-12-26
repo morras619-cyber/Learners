@@ -203,6 +203,8 @@ const KIDS = [Mieke, Palesa, Naledi, Johan];
 const FIRST_DAY = Date.parse("2027-04-12T13:00:00Z"); // a Monday, 15:00 in South Africa
 const DAY = 86_400_000;
 const LAST_DAY = 33;
+/** Decision #95: nothing is asked about a resting skill, so it is taught again later than before. */
+const RESTED_UNTIL = 50;
 let today = 0;
 /** A child needs time for every answer: no two are given in the same moment. */
 const later = (seconds: number) => vi.setSystemTime(Date.now() + seconds * 1000);
@@ -681,6 +683,20 @@ beforeAll(async () => {
       await tap(say(k, "Sign out", "Meld af"));
     }
   }
+  for (let day = LAST_DAY + 1; day <= RESTED_UNTIL; day++) {
+    if (day % 7 === 6 || day % 7 === 0) continue;
+    today = day;
+    for (const [i, k] of [Mieke, Palesa].entries()) {
+      vi.setSystemTime(FIRST_DAY + (day - 1) * DAY + i * 45 * 60_000);
+      vi.spyOn(Math, "random").mockImplementation(seededRng(1000 * (i + 1) + day));
+      sent = [];
+      await tap(k.name);
+      await app.type("PIN", k.pin);
+      await tap(names().find((n) => /^(Sign in|Meld aan)$/.test(n))!);
+      await doesWhatIsOffered(k);
+      await tap(say(k, "Sign out", "Meld af"));
+    }
+  }
 }, 900_000);
 afterAll(async () => {
   await app?.close();
@@ -794,7 +810,7 @@ function restsOnTheScreens(k: Kid) {
   const resting = (day: number) => day > asked && day < asked + 14;
   const offers = k.offered.filter((o) => resting(o.day));
   expect(offers.length).toBeGreaterThan(5);
-  // No lesson or practice on it is offered. (A check-up is: open question 446.)
+  // No lesson or practice on it is offered.
   expect(offers.filter((o) => o.skillId === k.skillId)).toEqual([]);
   expect(offers.filter((o) => o.kind === "topic" && o.topicId === k.topicId)).toEqual([]);
   expect(k.taught.filter((t) => resting(t.day))).toEqual([]);
@@ -825,7 +841,7 @@ it("Mieke's screens let the skill rest after a grown-up is asked", () => restsOn
 describe("Palesa, Grade 6: does not get there on the app's teaching", () => {
   it("her screens let the skill rest after a grown-up is asked", () => restsOnTheScreens(Palesa));
 
-  // Its page still has "Start practice" on the whole topic: open questions 378 and 446.
+  // What its own page offers then was decided on 26 December 2026 (#95, #98; FD-0099).
   it("the resting topic is not on the list for a test, and its own page offers no lesson or teaching practice on the resting skill", () => {
     const day = restLooked.get(Palesa)!;
     const choose = Palesa.pages[`choose${day}`].buttons;

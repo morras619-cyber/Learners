@@ -173,6 +173,8 @@ export default function LiveLearningCentre({
       openSession(round.sessionId, subject, round.resumed === false);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
+      // Nothing left here today (the child stopped a skill): the page says so.
+      else if (e.message === "not_available") R((n) => n + 1);
       else setStartError(true);
     } finally {
       startLock.current = false;
@@ -432,7 +434,10 @@ export default function LiveLearningCentre({
                         "Probeer ’n paar vrae op jou eie. Dit help ons kies wat jy volgende moet leer.",
                       )}
                     </Text>
-                    {currentDiagnostic.checkup.doneToday ? (
+                    {typeof currentDiagnostic.checkup.rests === "string" && (
+                      <Text style={s.body}>{currentDiagnostic.checkup.rests}</Text>
+                    )}
+                    {currentDiagnostic.checkup.doneToday ? !currentDiagnostic.checkup.rests && (
                       <Text style={s.body}>
                         {work.limit ?? words.card.waitTomorrow}
                       </Text>
@@ -474,6 +479,9 @@ export default function LiveLearningCentre({
                     </Text>
                     {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
                   </View>
+                )}
+                {!work.other && typeof data.resting === "string" && (
+                  <Text style={s.body}>{data.resting}</Text>
                 )}
                 {known && work.other && <Text style={s.body}>{work.other.text}</Text>}
                 {known && work.other?.how === "choose" && button(words.topic.chooseButton, back)}

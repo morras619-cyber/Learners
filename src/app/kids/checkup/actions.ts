@@ -2,7 +2,7 @@
 
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { awardSticker } from "@/learning/stickers";
@@ -10,9 +10,9 @@ import {
   answeredDx,
   completeLesson,
   helpedDx,
+  lessonFor,
   openLesson,
   recordCheckupReason,
-  startCheckup,
   submitDx,
   submitDxHelp,
   type DxAnswerResult,
@@ -22,18 +22,18 @@ import {
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { openTogether } from "@/practice/look-together";
-import { startPlannedStep, type StepKind } from "@/diagnosis/report";
+import { onlyRepeats, startOpenStep } from "@/diagnosis/held-steps";
+import type { StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
-import { checkupFocus } from "@/learning/tutor";
+import { openCheckupToday, startCheckupToday } from "@/diagnosis/checkup-today";
 
 /** Start (or carry on) today's check-up for a topic. */
 export async function startCheckupAction(topicId: string) {
   const { learner } = await requireChild();
-  const db = getDb();
+  const db = getLearnerDb();
   const allowDraftContent = getConfig().allowDraftContent;
-  // P0.1: today's check-up looks back at earlier skills when the tutor would (same function).
-  const focus = await checkupFocus(db, learner, String(topicId), { allowDraftContent });
-  const r = await startCheckup(db, learner, String(topicId), { allowDraftContent, focus });
+  // #95: without a skill that rests or was stopped today.
+  const r = await startCheckupToday(db, learner, String(topicId), { allowDraftContent });
   if (!r.ok) redirect(`/kids/topics/${encodeURIComponent(String(topicId))}`);
   redirect(`/kids/checkup/${r.sessionId}`);
 }
@@ -51,8 +51,8 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   if (!input.success) notFound();
   const { topicId: t, skillId: id } = input.data;
   // I3: a skill the teaching engine teaches has no separate steps (its journey card instead).
-  if ((await journeySkillIds(getDb(), learner, t)).has(id)) redirect(`/kids/topics/${t}`);
-  const r = await startPlannedStep(getDb(), learner, t, id, input.data.kind, {
+  if ((await journeySkillIds(getLearnerDb(), learner, t)).has(id)) redirect(`/kids/topics/${t}`);
+  const r = await startOpenStep(getLearnerDb(), learner, t, id, input.data.kind, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!r.ok) redirect(`/kids/topics/${t}`);
@@ -67,7 +67,7 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
 export async function openLessonAction(skillId: string, explanation: number) {
   const { learner } = await requireChild();
   if (!z.uuid().safeParse(skillId).success) return;
-  const db = getDb();
+  const db = getLearnerDb();
   // A skill a teaching journey is teaching gets its lessons from the journey, which records them
   // itself (as the phone refuses with "in_journey").
   const skill = await db.diagnosticSkill.findUnique({
@@ -85,11 +85,14 @@ export async function openLessonAction(skillId: string, explanation: number) {
 export async function finishLessonAction(skillId: string, explanation: number) {
   const { learner } = await requireChild();
   if (!z.uuid().safeParse(skillId).success) notFound();
-  const db = getDb();
-  const ok = await completeLesson(db, learner, skillId, {
-    allowDraftContent: getConfig().allowDraftContent,
-    explanation: explanation === 2 ? 2 : 1,
-  });
+  const db = getLearnerDb();
+  const { allowDraftContent } = getConfig();
+  const asked = explanation === 2 ? 2 : 1;
+  // #114: the held "another way" was never shown, so nothing was read to the end.
+  const lesson = asked === 2 && (await lessonFor(db, learner, skillId, allowDraftContent, asked));
+  if (lesson && (await onlyRepeats(db, skillId, asked, lesson)))
+    redirect(`/kids/topics/${lesson.topicId}`);
+  const ok = await completeLesson(db, learner, skillId, { allowDraftContent, explanation: asked });
   if (!ok) notFound();
   const skill = await db.diagnosticSkill.findUniqueOrThrow({
     where: { id: skillId },
@@ -115,12 +118,17 @@ export async function dxAnswerAction(input: z.infer<typeof AnswerInput>): Promis
   if (!parsed.success) return { ok: false, reason: "not_found" };
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   // submitDx checks the session belongs to THIS child. This screen can ask why (decision 271).
-  const r = await submitDx(getDb(), learner.id, parsed.data, { ...opts, offerReason: true });
+  // #95: a question about a resting skill is not marked; the page then shows what comes instead.
+  const now = await openCheckupToday(getLearnerDb(), learner, parsed.data.sessionId, opts);
+  const r: DxAnswerResult =
+    now.waits || now.ended
+      ? { ok: false, reason: "not_found" }
+      : await submitDx(now.db, learner.id, parsed.data, { ...opts, offerReason: true });
   // Stage 49b: a finished skill session may earn the "Never gave up" sticker (a cosmetic
   // reward for persistence; the end screen shows it).
-  if (r.ok && r.finished) await awardSticker(getDb(), learner, parsed.data.sessionId, opts);
+  if (r.ok && r.finished) await awardSticker(getLearnerDb(), learner, parsed.data.sessionId, opts);
   if (parsed.data.resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return answeredDx(getDb(), learner.id, parsed.data, opts);
+    return answeredDx(getLearnerDb(), learner.id, parsed.data, opts);
   return r;
 }
 
@@ -139,11 +147,15 @@ export async function dxHelpAction(input: z.infer<typeof HelpInput>): Promise<Dx
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitDxHelp checks the session belongs to THIS child and that this help step is open.
-  const r = await submitDxHelp(getDb(), learner.id, parsed.data, {
+  const now = await openCheckupToday(getLearnerDb(), learner, parsed.data.sessionId, {
+    allowDraftContent: getConfig().allowDraftContent,
+  });
+  if (now.waits || now.ended) return { ok: false, reason: "not_found" };
+  const r = await submitDxHelp(now.db, learner.id, parsed.data, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
-    return helpedDx(getDb(), learner.id, parsed.data);
+    return helpedDx(getLearnerDb(), learner.id, parsed.data);
   return r;
 }
 
@@ -160,13 +172,13 @@ export async function dxReasonAction(input: z.infer<typeof ReasonInput>): Promis
   const parsed = ReasonInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "bad_choice" };
   // recordCheckupReason checks the check-up belongs to THIS child and asked this question.
-  return recordCheckupReason(getDb(), learner.id, parsed.data);
+  return recordCheckupReason(getLearnerDb(), learner.id, parsed.data);
 }
 
 /** At the end of the child's own check-up: practice in that topic, if it may be offered now. */
 export async function practiseAfterCheckupAction(sessionId: string) {
   const { learner } = await requireChild();
-  const r = await practiseAfterCheckup(getDb(), learner, String(sessionId), {
+  const r = await practiseAfterCheckup(getLearnerDb(), learner, String(sessionId), {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!r) redirect("/kids/home");
@@ -181,5 +193,7 @@ export async function practiseAfterCheckupAction(sessionId: string) {
 export async function lookTogetherAction(sessionId: string) {
   const { learner } = await requireChild();
   if (!z.uuid().safeParse(sessionId).success) return null;
-  return openTogether(getDb(), learner, sessionId, { drafts: getConfig().allowDraftContent });
+  return openTogether(getLearnerDb(), learner, sessionId, {
+    drafts: getConfig().allowDraftContent,
+  });
 }

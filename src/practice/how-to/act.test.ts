@@ -16,15 +16,19 @@ import { seededRng } from "../numbers";
 import { explain, type Scene, type Step } from "../tutor";
 import {
   actsFor,
+  asksIn,
   blocksOf,
   handsOn,
   MAX_TAPS,
   maxActs,
   maxQuestions,
+  maxScreens,
+  screensOf,
   type Act,
   type DoStep,
 } from "./act";
-import { howToLesson } from "./index";
+import { HOW_TO_KINDS, howToLesson } from "./index";
+import { lessons as drafted } from "./test-lessons";
 import { equationIn, equationOf, fractionOptions, optionsFor } from "./wrong-ideas";
 
 type Row = { grade: number; templateKey: string; params: unknown };
@@ -75,9 +79,48 @@ function* lessons(times = 1): Generator<Case> {
         }
 }
 const plain = (t: string) => t.replace(/[ \u00a0]/g, "");
+/** The most screens of one way, per grade: a child in Grade 2 had up to 19 for 3 × 2. */
+describe("how long a lesson is", () => {
+  it("no way of any kind has more than 10 screens in Grades 1 to 3, 12 after that", () => {
+    const long = new Set<string>();
+    let cut = 0;
+    for (const { steps, grade, yours, key, lang } of lessons(2)) {
+      const acts = actsFor(steps, grade, { yours });
+      const n = screensOf(acts);
+      // Sums in columns without a draft lesson: one step for every digit, up to 17 of them, from the
+      // template itself (Grades 4 to 6). Those steps cannot be left out here.
+      const fromTemplate = !yours && grade > 3 && ["subtract", "multiply"].includes(key);
+      if (n > maxScreens(grade) && !fromTemplate) long.add(`${key} grade ${grade} ${lang}: ${n}`);
+      if (n === maxScreens(grade)) cut++;
+      // Every thing to do stays: only its long run of taps gets shorter.
+      for (const a of acts) if (a?.kind === "tap") expect(a.taps).toBeGreaterThanOrEqual(1);
+    }
+    expect([...long]).toEqual([]);
+    expect(cut).toBeGreaterThan(0);
+  }, 60_000);
+});
 const doing = (a: Act | null) => a !== null && a.kind !== "look";
 
 describe("every lesson", () => {
+  it("asks only the lesson's own questions in the second way, and never with the own answer", () => {
+    let asked = 0;
+    for (const key of HOW_TO_KINDS)
+      for (const { row, own, lesson } of drafted(key, 1)) {
+        if (!lesson.another.length) continue;
+        const x = handsOn(lesson.steps, row.grade, true, String(own.answer), lesson.another);
+        const acts = actsFor(lesson.another, row.grade, { ask: asksIn(x, true), yours: true });
+        acts.forEach((a, i) => {
+          if (a?.kind !== "pick") return;
+          asked++;
+          expect(lesson.another[i].choose, `${key}: ${own.prompt}`).toBeDefined();
+          expect(a.options.map((o) => plain(o.text))).not.toContain(plain(String(own.answer)));
+        });
+        // The answer is known: then nothing is asked in either way.
+        expect(asksIn({ ...x, ask: false }, true)).toBe(false);
+      }
+    expect(asked).toBeGreaterThan(500);
+  });
+
   it("has true, few, distinct things to do, and never the child's own answer", () => {
     const kinds = new Set<string>();
     const asks = new Set<string>();
@@ -137,6 +180,8 @@ describe("every lesson", () => {
           if (
             a.pic.kind !== "drawn" &&
             steps[i].scene.kind === "lines" &&
+            // "Yes" and "no" are answered in the words, not in the sum.
+            /\d/.test(texts[a.right]) &&
             !texts[a.right].includes("/")
           )
             expect(` ${later} `, where).toContain(` ${texts[a.right].replace(/^R/, "")} `);

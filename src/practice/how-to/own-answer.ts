@@ -74,7 +74,12 @@ const graphText = (v: Extract<Visual, { kind: "barGraph" | "pictograph" }>): str
  * said either (small numbers are also used to count jumps and sticks). A fraction or a list may
  * not appear as a whole. The last step is the child's own question again, so it is left out.
  */
-export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "another">, own: Own) {
+export function showsAnswer(
+  x: Pick<HowTo, "prompt" | "answer" | "steps" | "another">,
+  own: Own,
+  /** The answer may be passed while counting (2, 4, 6), but it is never what the example asks. */
+  passing = false,
+) {
   const answer = plain(own.answer).trim();
   const whole = /^\d[\d ]*$/.test(answer) ? numbersIn(answer)[0] : null;
   const isIt = (text: string) => {
@@ -91,6 +96,8 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
   // 1/2 = □/4: counting rows says 1, 2, 3 as well.
   const count = /\d\/\d+ = □/.test(plain(own.prompt)) && Number(whole) <= 3;
   if (whole !== null && ((whole < 10 && sum) || count)) return plain(x.answer) === answer;
+  if (passing && whole !== null)
+    return numbersIn(x.answer).includes(whole) || (isIt(x.prompt) && !isIt(own.prompt));
   if (isIt(x.prompt) || isIt(x.answer)) return true;
   const inSteps = (steps: DoStep[]) =>
     steps.some((s) => {

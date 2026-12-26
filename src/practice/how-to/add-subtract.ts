@@ -1,11 +1,13 @@
 /**
  * Add and subtract (Grades 1-6). Up to 20: jumps, through the ten where the child's sum goes past
  * one. Two digits, and all of Grade 3: break up the second number and jump; then the places apart.
- * From 100 in Grade 4: places apart first. Grades 5 and 6 from 1 000: columns first. Numbers close
+ * From 100 in Grade 4: counters that are swapped, with columns (exchange.ts). Numbers close
  * together: count up. The example has the same shape as the child's sum (shapeOf).
  */
+import { placeWords } from "@/i18n/how-to";
 import { randomInt } from "../numbers";
 import type { Step, Token } from "../tutor";
+import type { DoStep } from "./act";
 import {
   biggest,
   f,
@@ -21,9 +23,15 @@ import {
   tok,
   upTo,
 } from "./kit";
-import { placeWords } from "@/i18n/how-to";
-import { inColumns } from "./columns";
+import { withCounters } from "./exchange";
 import type { HowTo, Setting } from "./kit";
+
+/** The same line, with a ring around the start, or around the place where the jumps end. */
+const pointed = (words: string, scene: Step["scene"], on: "start" | "land"): DoStep => ({
+  ...say(words, scene),
+  draw: { ...scene, mark: { on } } as DoStep["draw"],
+});
+const landed = (words: string, stops: number[]) => pointed(words, jumps(stops), "land");
 
 type Sum = { x: number; y: number; add: boolean; answer: number };
 
@@ -101,8 +109,8 @@ function pickClose(s: Setting, max: number, [ox, oy]: number[]): Sum | null {
 function countUp(s: Setting, { x, y, answer }: Sum): Step[] {
   const h = s.h.sum;
   const start = (stops: number[]) => say(h.close(f(y), f(x)), jumps(stops, 0, true));
-  const so = (stops: number[]) => [
-    say(h.closeSo(f(answer), text(x, "−", y)), jumps(stops)),
+  const so = [
+    say(h.closeSo(f(answer), text(x, "−", y)), line(text(x, "−", y))),
     say(h.yoursClose, line(s.own.prompt)),
   ];
   const ten = Math.ceil(y / 10) * 10;
@@ -112,7 +120,7 @@ function countUp(s: Setting, { x, y, answer }: Sum): Step[] {
       start(stops),
       say(h.first(f(y), f(y + 1)), jumps(stops, 1, true)),
       ...(answer > 1 ? [say(h.closeOnes(answer, list(stops.slice(1))), jumps(stops))] : []),
-      ...so(stops),
+      ...so,
     ];
   }
   const stops = [y, ten, x];
@@ -121,8 +129,11 @@ function countUp(s: Setting, { x, y, answer }: Sum): Step[] {
     start(stops),
     say(story.jumpTo(f(ten - y), f(ten)), jumps(stops, 1, true)),
     say(story.jumpTo(f(x - ten), f(x)), jumps(stops)),
-    say(story.jumpsMake(`${f(ten - y)} + ${f(x - ten)} = ${f(answer)}`), jumps(stops)),
-    ...so(stops),
+    say(
+      story.jumpsMake(`${f(ten - y)} + ${f(x - ten)} = ${f(answer)}`),
+      line(text(ten - y, "+", x - ten)),
+    ),
+    ...so,
   ];
 }
 
@@ -133,7 +144,8 @@ const oneZero = (n: number) => String(n).slice(0, -1).split("0").length === 2;
 
 /**
  * Fresh numbers with the same shape and the same number of digits as the child's sum (three
- * digits at most, four in columns). No zeros, except where the child's own sum is about a zero.
+ * digits at most, four in columns). No zeros, except where the child's own sum is about a zero:
+ * 5 000 − 1 467 has to be opened from far, so there the example keeps every zero.
  */
 function pickLike(s: Setting, add: boolean, max: number, own: number[], most = 3): Sum | null {
   const only = onlyTens(own[1]);
@@ -149,15 +161,19 @@ function pickLike(s: Setting, add: boolean, max: number, own: number[], most = 3
   const [xs, ys] = [range(ox), range(oy)];
   if (xs[0] > xs[1] || ys[0] > ys[1]) return null;
   const zeros = (n: number) => String(n).includes("0");
+  const far = most === 4 && shape === "zero" && /00/.test(String(ox));
+  const sameZeros = () =>
+    Number([...String(ox)].map((d) => (d === "0" ? d : randomInt(s.rng, 1, 9))).join(""));
   const make = (shared: boolean) => () => {
-    const x = randomInt(s.rng, ...xs);
+    const x = far ? sameZeros() : randomInt(s.rng, ...xs);
+    if (x > xs[1]) return null;
     const y = randomInt(s.rng, ...ys);
     const answer = add ? x + y : x - y;
     if (answer < 2 || answer > Math.min(max, biggestSum)) return null;
     if (add && !only && (swapped ? x <= y : x < y)) return null;
     if (shapeOf(x, y, add) !== shape || (only ? y % 10 !== 0 : zeros(y))) return null;
     // One zero in the way is enough to show what to do; no other zeros.
-    if (shape === "zero" ? !oneZero(x) : only && ox % 10 === 0 ? x % 10 !== 0 : zeros(x))
+    if (shape === "zero" ? !far && !oneZero(x) : only && ox % 10 === 0 ? x % 10 !== 0 : zeros(x))
       return null;
     if (!only && shape !== "zero" && (x > 99 ? zeros(answer) : answer % 10 === 0)) return null;
     // In columns every place of the answer has something to write.
@@ -186,7 +202,7 @@ function smallJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
     say(swapped ? h.swap(f(x)) : add ? h.bigFirst(f(x)) : h.back(f(x)), jumps(stops, 0)),
     say(h.first(f(x), f(stops[1])), jumps(stops, 1)),
     ...(y > 1 ? [say(h.jumps(y, list(stops.slice(1))), jumps(stops))] : []),
-    say(h.so(text(x, add ? "+" : "−", y)), jumps(stops)),
+    landed(h.so(text(x, add ? "+" : "−", y)), stops),
     say(swapped ? h.yoursSwap : h.yoursJump, line(s.own.prompt)),
   ];
 }
@@ -226,7 +242,7 @@ function splitJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   if (left > 0) stops.push(before + dir * k);
   if (ones > 0) stops.push(answer);
   const swapped = isSwapped(s, add) && x > y;
-  const steps: Step[] = swapped ? [say(h.swap(f(x)), jumps(stops, 0))] : [];
+  const steps: DoStep[] = swapped ? [pointed(h.swap(f(x)), jumps(stops, 0), "start")] : [];
   if (parts.length > 1)
     steps.push(say(h.split(f(y), parts.map(f).join(" + "), add), jumps(stops, 0)));
   else if (!swapped) steps.push(say(add ? h.bigFirst(f(x)) : h.back(f(x)), jumps(stops, 0)));
@@ -250,7 +266,7 @@ function splitJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   const end =
     steps.length > 5
       ? [...steps.slice(0, -1), say(`${last.say} ${so}`, last.scene)]
-      : [...steps, say(so, jumps(stops))];
+      : [...steps, landed(so, stops)];
   return [...end, say(yoursJumps(s, add, parts.length > 1), line(s.own.prompt))];
 }
 /** Only what the child's own numbers allow: 16 + 30 and 700 − 300 have nothing to break up. */
@@ -271,7 +287,7 @@ function tensJumps(s: Setting, { x, y, add, answer }: Sum): Step[] {
   return [
     say(h.lineTens(f(x)), jumps(stops, 0)),
     say(h.runTens(f(y), t, list(stops.slice(1))), jumps(stops)),
-    say(s.h.sum.so(`${f(x)} ${add ? "+" : "−"} ${f(y)} = ${f(answer)}`), jumps(stops)),
+    landed(s.h.sum.so(`${f(x)} ${add ? "+" : "−"} ${f(y)} = ${f(answer)}`), stops),
     say(yoursJumps(s, add, false), line(s.own.prompt)),
   ];
 }
@@ -303,6 +319,13 @@ const total = (ps: number[]) => {
   return some.length > 1 ? `${some.map(f).join(" + ")} = ${all}` : all;
 };
 
+/** The same sticks as in the step before, now with a name under the tens (and the units). */
+const named = (s: Setting, scene: Step["scene"], from = 0) =>
+  ({
+    ...scene,
+    mark: { on: "called", names: placeNames(s).slice(from, 2).reverse() },
+  }) as DoStep["draw"];
+
 /** Places apart: open a ten or a hundred where there is not enough. */
 function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
   const h = s.h.sum;
@@ -328,7 +351,7 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
         : []),
     );
   };
-  const steps: Step[] = [
+  const steps: DoStep[] = [
     big
       ? say(h.apart(f(x), f(y), true), work(0))
       : say(h.make(f(x), top[1] / 10, top[2]), sticks(x)),
@@ -342,7 +365,7 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
       top[0] -= 100;
       top[1] += 100;
       steps.push(say(h.noTens, work(0)));
-    } else if (!big) steps.push(say(few, sticks(x)));
+    } else if (!big) steps.push({ ...say(few, sticks(x)), draw: named(s, sticks(x)) });
     top[1] -= 10;
     top[2] += 10;
     if (!big) steps.push(say(h.opened(top[1] / 10, top[2]), sticks(x, 10)));
@@ -357,7 +380,9 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
     steps.push(say(h.takeOnes(text(top[2], "−", yo)), big ? work(1) : sticks(x - yo)));
   } else {
     found[2] = top[2] - yo;
-    steps.push(say(h.enoughOnes(text(top[2], "−", yo)), big ? work(1) : sticks(x - yo)));
+    const ones = say(h.enoughOnes(text(top[2], "−", yo)), big ? work(1) : sticks(x - yo));
+    // 65 − 20: no stick goes away here, so the picture gets the names instead.
+    steps.push(big || yo > 0 ? ones : { ...ones, draw: named(s, ones.scene) });
   }
   if (top[1] < yt) {
     const have = top[1];
@@ -374,7 +399,8 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
     parts.length > 1 ? h.together(parts.map(f).join(" + "), f(answer)) : h.left(f(answer), whole);
   // The last part and the whole in one go.
   if (yh > 0) steps.push(say(`${h.hundreds(text(top[0], "−", yh))} ${end}`, work(3)));
-  else steps.push(say(end, big || parts.length > 1 ? line(whole) : sticks(answer)));
+  // The sticks that are left are in the picture already: now the sum.
+  else steps.push(say(end, line(whole)));
   return [...steps, say(yours(s, false, noTens), line(s.own.prompt))];
 }
 
@@ -387,11 +413,13 @@ function addApart(s: Setting, { x, y, answer }: Sum): Step[] {
   const ten = ones >= 10 ? 10 : 0;
   /** Sums to 99 keep every stick of both numbers in the picture; bigger ones show the sum. */
   const show = (sum: string, tied = true) => (big ? line(sum) : sticks(answer, tied ? 0 : ten));
-  const steps: Step[] = [
+  const addOnes = say(h.addOnes(text(xo, "+", yo)), show(text(xo, "+", yo), false));
+  const steps: DoStep[] = [
     big
       ? say(h.apart(f(x), f(y), x >= 100), lines(apart(cut(x)), apart(cut(y), "+")))
       : say(h.makeBoth(f(x), f(y)), show("", false)),
-    say(h.addOnes(text(xo, "+", yo)), show(text(xo, "+", yo), false)),
+    // The same sticks as before: now with a name under each kind.
+    big ? addOnes : { ...addOnes, draw: named(s, addOnes.scene) },
   ];
   if (ten) {
     const swap = ones > 10 ? `${ones} = 10 + ${ones - 10}` : "10";
@@ -399,7 +427,10 @@ function addApart(s: Setting, { x, y, answer }: Sum): Step[] {
   }
   const tens = xt + yt + ten;
   const tensSum = total([xt, yt, ten]);
-  if (yt + ten > 0) steps.push(say(ten ? h.addTens(tensSum) : h.takeTens(tensSum), show(tensSum)));
+  if (yt + ten > 0) {
+    const addTens = say(ten ? h.addTens(tensSum) : h.takeTens(tensSum), show(tensSum));
+    steps.push(big ? addTens : { ...addTens, draw: named(s, addTens.scene, 1) });
+  }
   const hundred = tens >= 100 ? 100 : 0;
   if (hundred) {
     const swap = tens > 100 ? `${tens} = 100 + ${tens - 100}` : "100";
@@ -412,7 +443,7 @@ function addApart(s: Setting, { x, y, answer }: Sum): Step[] {
     ...steps,
     say(
       [...last, h.together(parts.map(f).join(" + "), f(answer))].join(" "),
-      show(text(x, "+", y)),
+      line(text(x, "+", y)),
     ),
     say(yours(s, true, false), line(s.own.prompt)),
   ];
@@ -457,13 +488,13 @@ function addSubtract(s: Setting): HowTo | null {
   const max = Math.min(biggest(s.params, 20), room);
   const small = big <= 20;
   const close = !add && isClose(own[0], own[1]);
-  // CAPS and the ATP list the column method from Grade 5.
-  const columns = !close && s.grade >= 5 && Math.max(...own) >= 1000;
+  // From 100 in Grade 4: counters in a place value table, with the digits in columns under them.
+  const trades = !close && s.grade >= 4 && Math.max(big, ...own) >= 100;
   const picked = close
     ? pickClose(s, max, own)
     : small
       ? pickSmall(s, add, max, own)
-      : pickLike(s, add, max, own, columns ? 4 : 3);
+      : pickLike(s, add, max, own, trades ? 4 : 3);
   if (!picked) return null;
   const { x, y, answer } = picked;
   const passes = passesTen(x, y, add);
@@ -478,8 +509,8 @@ function addSubtract(s: Setting): HowTo | null {
       ? splitJumps(s, picked)
       : small && y < 10
         ? smallSticks(s, picked)
-        : columns
-          ? inColumns(s, picked)
+        : trades
+          ? withCounters(s, picked)
           : add
             ? addApart(s, picked)
             : takeApart(s, picked);

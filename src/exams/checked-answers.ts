@@ -7,6 +7,7 @@
  * functions read the stored report (practice-test.ts, part of the content version) and put the
  * waiting answers apart. Every page and the phone use these, never the report below them.
  */
+import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import { practiceTestReport, practiceTestsForParent, readPlan, testResult } from "./practice-test";
 import { isRealSlip, testsLanguageItself } from "./slip-note";

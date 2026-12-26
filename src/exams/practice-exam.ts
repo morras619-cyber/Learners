@@ -13,6 +13,7 @@
  *   and result page (practice-test.ts). Its answers are practice-test answers: they never reach
  *   mastery or the Brain (question 361), and its mark is never set beside another paper's (370).
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicFilter, topicTitles } from "@/curriculum/browse";

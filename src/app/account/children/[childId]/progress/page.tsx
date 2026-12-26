@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Page } from "@/components/ui";
+import { ParentPage, ParentWaiting } from "@/components/parent/ParentPage";
 import { getDb } from "@/db/client";
 import { upcomingReady } from "@/exams/ready";
 import { htmlLang } from "@/i18n/languages";
@@ -30,23 +30,15 @@ async function Progress({ params, searchParams }: Props) {
   });
   const p = { ...view.p, showsDraft: view.p.showsDraft || tests.showsDraft };
   return (
-    <Page wide title={progressWords(language).title} lang={htmlLang(language)}>
+    <ParentPage lang={htmlLang(language)}>
       <ProgressView {...view} p={p} tests={tests.cards} />
-    </Page>
+    </ParentPage>
   );
 }
 
 export default function ProgressPage(props: Props) {
   return (
-    <Suspense
-      fallback={
-        <Page wide title="Wraggies">
-          <p>
-            Loading... <span lang="af-ZA">Laai tans...</span>
-          </p>
-        </Page>
-      }
-    >
+    <Suspense fallback={<ParentWaiting />}>
       <Progress {...props} />
     </Suspense>
   );

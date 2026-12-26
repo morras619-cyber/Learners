@@ -39,8 +39,13 @@ export const RECORDED: Record<ReadLanguage, ReadonlyMap<string, RecordedClip>> =
   af: new Map(),
 };
 
-/** The parts of a question the app may read aloud. */
-export type ReadPart = "prompt" | "option" | "hint" | "why" | "passage";
+/**
+ * What a text is. The first five are parts of a question. The last three (#109, 26 December 2026)
+ * are the essential lines for Grades 1 to 3: a line of a lesson the child opened, an instruction
+ * from the mascot, and what is said when help opens.
+ */
+export type ReadPart =
+  "prompt" | "option" | "hint" | "why" | "passage" | "lesson" | "mascot" | "help";
 
 /**
  * Whether a part may ever be read aloud (founder, 24 December 2026: audio must never reveal an
@@ -48,9 +53,13 @@ export type ReadPart = "prompt" | "option" | "hint" | "why" | "passage";
  * read today. Options are never read: for spelling, punctuation, phonics and reading items the
  * way an option is spoken would give the answer away. Hints, explanations and passages wait for
  * Phase 2 and a per-item-type review, and are never read during an independent check.
+ *
+ * #109 adds lessons, the mascot's instructions and the opening line of help, for work with help
+ * only. The screens of an independent check (a test, a check-up) have no reading button at all
+ * (read-to-me.test.ts keeps the list of screens).
  */
 export function mayReadAloud(part: ReadPart): boolean {
-  return part === "prompt";
+  return part === "prompt" || part === "lesson" || part === "mascot" || part === "help";
 }
 
 /** The text exactly as it is looked up: Unicode-normalised, outer spaces removed. */

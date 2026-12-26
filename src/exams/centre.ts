@@ -6,6 +6,7 @@
  * One Brain (planner decision 1, #38): a topic the Brain holds is not offered for a test, and the
  * start checks that again on the server. The child is given no reason.
  */
+import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
 import { heldObjectives } from "@/learning/planner/held-objectives";
@@ -22,6 +23,7 @@ import {
 } from "./practice-test";
 import { examBlueprint, examChoices, startExam } from "./practice-exam";
 import { restingTopics } from "./resting";
+import { checkOfferToday } from "./where-are-we";
 
 type Learner = Parameters<typeof startPracticeTest>[1];
 type Opts = { allowDraftContent: boolean; now?: Date };
@@ -29,9 +31,21 @@ type Opts = { allowDraftContent: boolean; now?: Date };
 /** How far ahead recorded tests are listed: four weeks (the child's calendar shows eight). */
 export const COMING_DAYS = 28;
 
-/** Younger children practise the topics: a test they start themselves begins in Grade 4. */
+/**
+ * Marked practice tests begin in Grade 4, for a test they choose and for one on the calendar
+ * (#105): younger children practise the topics and get the short check without marks.
+ */
 export const canChooseTest = (learner: { gradeNumber: number }) =>
   learner.gradeNumber >= WRITTEN_MIN_GRADE;
+
+/**
+ * A recorded test in Grades 1 to 3 is never a card without a button (#105): with no short check to
+ * offer now, the way to Learn stands there.
+ */
+export const wayToLearn = (
+  learner: { gradeNumber: number },
+  offer: { canTest: boolean; check: unknown },
+) => !canChooseTest(learner) && !offer.canTest && !offer.check;
 
 /** The front page: recorded tests, tests to carry on with, every subject, finished tests. */
 export async function examCentre(db: Db, learner: Learner, opts: Opts) {
@@ -58,6 +72,11 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     mine.carryOn.flatMap((t) => t.topicIds),
     opts.now,
   );
+  /** Grades 1 to 3: the short check while it is offered, else the way to Learn. */
+  const young = async (eventId: string) => {
+    const check = canChooseTest(learner) ? null : await checkOfferToday(db, learner, eventId, opts);
+    return { check, toLearn: wayToLearn(learner, { canTest: false, check }) };
+  };
   const coming = [];
   for (const e of recorded)
     coming.push({
@@ -65,7 +84,9 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
       title: e.title,
       day: e.day,
       subjectCode: e.subject?.code ?? null,
+      ...(await young(e.id)),
       canTest:
+        canChooseTest(learner) &&
         !e.topics.some((t) => resting.has(t.id)) &&
         (await canPracticeTest(db, learner, e.id, opts.allowDraftContent, opts.now)),
     });
@@ -74,6 +95,7 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     coming,
     carryOn: mine.carryOn.filter(
       (t) =>
+        canChooseTest(learner) &&
         // A practice exam of the child's grade now, not of last year's.
         (t.examTerm === null ||
           t.blueprintId === examBlueprint(t.subjectCode, learner.gradeNumber, t.examTerm)?.id) &&
@@ -126,6 +148,7 @@ export async function startChosen(
   input: { subjectCode: string; topicIds: string[] },
   opts: Opts,
 ): Promise<StartResult> {
+  if (!canChooseTest(learner)) return { ok: false, reason: "nothing" };
   if (await testPracticeHeld(db, learner, input.topicIds, opts))
     return { ok: false, reason: "held" };
   const testId = await startChosenTest(db, learner, input, opts);
