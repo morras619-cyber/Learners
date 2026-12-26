@@ -1,5 +1,6 @@
 "use client";
 
+import { AskToRead } from "@/components/kids/AskToRead";
 import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -567,6 +568,7 @@ export function QuestionCard(props: Props) {
           <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
             {h.nowYou}
           </p>
+          <ReadToMe text={h.nowYou} language={props.language} part="help" />
         </div>
       )}
 
@@ -627,6 +629,18 @@ export function QuestionCard(props: Props) {
           label={t.readToMe}
         />
       )}
+      {answering && (
+        <AskToRead
+          grade={props.grade}
+          prompt={prompt}
+          language={props.language}
+          ownLanguage={q.tap?.language}
+          stored={!!q.tap}
+          passage={!!q.tap?.passage}
+          picture={!!visual}
+          noHints={!!props.noHints}
+        />
+      )}
 
       {q.tap?.picture && (
         <p
@@ -681,6 +695,7 @@ export function QuestionCard(props: Props) {
           ) : (
             <>
               <p className="text-2xl font-extrabold">{h.notQuite}</p>
+              <ReadToMe text={h.notQuite} language={props.language} part="help" />
               {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
             </>
           )}

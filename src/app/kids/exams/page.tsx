@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { SubjectIcon } from "@/components/kids/icons";
+import { BookIcon, SubjectIcon } from "@/components/kids/icons";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
@@ -87,7 +87,7 @@ async function Centre() {
                 {t.check && <CheckButton eventId={t.id} check={t.check} m={m} sketch />}
                 {t.toLearn && (
                   <Link href="/kids/home#subjects" className={`${sk.go} w-full`}>
-                    {e.toSubject}
+                    <BookIcon className="h-6 w-6" /> {e.toSubject}
                   </Link>
                 )}
               </div>

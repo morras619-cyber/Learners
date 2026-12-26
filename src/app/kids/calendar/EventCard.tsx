@@ -131,7 +131,7 @@ export function EventCard({
       {check && <CheckButton eventId={event.id} check={check} m={m} sketch={sketch} />}
       {toLearn && (
         <Link href="/kids/home#subjects" className={sketch ? `${sk.go} w-full` : BTN_QUIET}>
-          {toLearn}
+          <BookIcon className="h-6 w-6" /> {toLearn}
         </Link>
       )}
       {/* One thing to do at a time in the Sketchbook look: the quick check, then the practice

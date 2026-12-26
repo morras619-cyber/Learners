@@ -10,9 +10,9 @@ import { roundWordsFor } from "@/i18n/homework-round";
 import { messagesFor } from "@/i18n";
 import { HOW_TO_KINDS } from "./index";
 import { both, LANGS, lessons, plain, ROWS, type Made } from "./test-lessons";
-import { countWords } from "./words";
+import { countWords, YOUNG_BUBBLE_WORDS } from "./words";
 
-const LIMIT = 10;
+const LIMIT = YOUNG_BUBBLE_WORDS;
 const kindsIn = (from: number, to: number) =>
   HOW_TO_KINDS.filter((k) =>
     ROWS.some((r) => r.templateKey === k && r.grade >= from && r.grade <= to),

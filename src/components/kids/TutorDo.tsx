@@ -24,8 +24,9 @@ import { Buddy } from "./Buddy";
 import { askWords, describePic, replyWords } from "./lesson-words";
 import type { TutorBuddy } from "./Tutor";
 import { FitPicture } from "./FitPicture";
-import { AnswerKeys, Picture } from "./TutorPics";
+import { AnswerKeys, Hand, Picture } from "./TutorPics";
 import { OwnPicture } from "./OwnPicture";
+import { ReadToMe } from "./ReadToMe";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
@@ -297,6 +298,7 @@ export function TutorDo(props: Props) {
               )}
             </div>
           </div>
+          <ReadToMe text={say} language={language} part="lesson" />
 
           <div
             key={`${second}-${i}`}
@@ -406,8 +408,9 @@ export function TutorDo(props: Props) {
                   ref={nextRef}
                   type="button"
                   onClick={() => onClose(mine ? step.say : undefined)}
-                  className={`${BTN_DONE} ${SHORT_BUTTON} flex-1 px-2! whitespace-nowrap`}
+                  className={`${BTN_DONE} ${SHORT_BUTTON} relative flex-1 px-2! whitespace-nowrap`}
                 >
+                  {young && <Hand />}
                   {ui.done}
                 </button>
               </>
@@ -438,8 +441,10 @@ export function TutorDo(props: Props) {
                     ref={nextRef}
                     type="button"
                     onClick={() => go(i + 1)}
-                    className={`${BTN_PRIMARY} ${SHORT_BUTTON} whitespace-nowrap`}
+                    className={`${BTN_PRIMARY} ${SHORT_BUTTON} relative whitespace-nowrap`}
                   >
+                    {/* Grades 1 to 3: the hand always shows where to tap, with nothing to read. */}
+                    {young && <Hand />}
                     {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                   </button>
                 )}

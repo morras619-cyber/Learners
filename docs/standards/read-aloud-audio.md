@@ -68,6 +68,15 @@ empty id. Under the new scheme, texts with no words get no clip at all.
    manifest when the player moves into the approved renderer at G5.
 7. **No child data:** audio is teaching content only. Nothing a child says or does is recorded.
 
+8. **In the web app (#109, FD-0100):** the button is `src/components/kids/ReadToMe.tsx`, the one
+   player `read-player.ts` beside it. It is used in Grades 1 to 3 lessons, mascot lines and help, and
+   for the instruction of a practice question. Not in tests or check-ups, and never for an option, a
+   hint, an explanation or a passage. The recording is fetched on the first tap, not with the page.
+   Without an approved recording there is no button. No device voice is ever used there.
+
+The first small set to record is `docs/review/read-aloud-teaching-clips.md`, made by
+`scripts/review/read-aloud-teaching.ts` from the app's own words.
+
 ## 4. Not yet decided (founder)
 
 - Who records (voice artist, teacher, or a licensed synthetic voice), at what cost, and where the
