@@ -52,7 +52,7 @@ export async function hitRateLimit(db: Db, key: string, limit: Limit, now = new 
 
 /**
  * Gives back the one try counted by the `hitRateLimit` of the same moment, for a request that
- * turned out to be allowed work and not a guess (a correct PIN). It takes off exactly one, never
+ * turned out not to be a guess (a correct PIN, or a try at a profile that is closed). It takes off exactly one, never
  * below 0, and only in the window that try was counted in, so it can never reset a count.
  * Not awaited here: put it in the transaction of the work itself.
  */

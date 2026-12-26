@@ -301,8 +301,9 @@ export async function childLogin(
   if (!child) return { ok: false, reason: "not_found" };
   // A cap on PIN tries for the whole device, across all its children (on top of the
   // per-child lock below), so nobody can work through every profile. Every try is counted before
-  // the PIN is looked at; only a correct one gets its own try back, at the end (founder, 26
-  // December 2026: siblings who change places often were locked out). Wrong tries stay counted.
+  // the PIN is looked at; a correct one gets its own try back, at the end (founder, 26 December
+  // 2026: siblings who change places often were locked out), and so does a try at a closed profile,
+  // where no PIN is looked at (security review of #127). Wrong tries stay counted.
   if (!(await hitRateLimit(db, `pin:${device.id}`, LIMITS.pinPerDevice, now))) {
     return { ok: false, reason: "device_busy" };
   }
@@ -315,6 +316,7 @@ export async function childLogin(
   });
   const claim = await claimPinTry(db, child.id, now);
   if (!claim) {
+    await refundRateLimit(db, `pin:${device.id}`, LIMITS.pinPerDevice, now);
     const row = await db.learnerProfile.findUnique({
       where: { id: child.id },
       select: { pinLockedUntil: true },

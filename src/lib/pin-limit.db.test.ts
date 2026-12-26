@@ -263,6 +263,31 @@ describe("a brother or sister who shuts a child out", () => {
     expect(await f.right(15)).toBe("ok");
   });
 
+  it("who keeps typing at a closed profile does not close the device for the others", async () => {
+    const f = await family();
+    const onDevice = async () =>
+      (await db.rateLimit.findUniqueOrThrow({ where: { key: `app:pin:${f.tablet.device.id}` } }))
+        .count;
+    await f.wrong(0);
+    for (let i = 0; i < 25; i++) expect(await f.right(1)).toBe("closed 14");
+    // And 15 at the same moment.
+    const all = await Promise.all(Array.from({ length: 15 }, () => f.right(1)));
+    expect(new Set(all)).toEqual(new Set(["closed 14"]));
+    expect(await onDevice()).toBe(5); // the five that were checked
+    expect(said(await childLogin(db, f.tablet.token, f.neo.id, "5678", at(1)))).toBe("ok");
+    // No PIN was looked at, so nothing is written down as a wrong one.
+    expect(await db.auditLog.count({ where: { action: "learner.login_failed" } })).toBe(5);
+  });
+
+  it("control: PINs that were checked still count for the device, 20 in 15 minutes", async () => {
+    const f = await family();
+    for (let i = 0; i < 4; i++) {
+      expect(await f.wrong(0)).toEqual(FIVE(15));
+      await db.learnerProfile.updateMany({ data: { pinFailedAttempts: 0, pinLockedUntil: null } });
+    }
+    expect(said(await childLogin(db, f.tablet.token, f.neo.id, "5678", at(1)))).toBe("device_busy");
+  });
+
   it("the parent opens it at once with the same PIN, on every device", async () => {
     const f = await family();
     await f.wrong(0);

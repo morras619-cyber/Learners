@@ -1481,5 +1481,7 @@ they are next relied on.
 - The child: "Closed for now. Ask a grown-up, or try again in 15 minutes." No blame, because the
   child reading it may not be the one who typed. Before the last try: "One more try, then a break."
 - Nothing new is stored and the database does not change: the count of wrong PINs now goes on after a lock.
+- Tries at a closed profile do not count for the device, so they cannot close it for a brother or
+  sister (security review, 26 December 2026).
 - No off switch: nobody ever gets more guesses than before.
 - Still needed before activation: an independent security review (questions 560 and 562).
