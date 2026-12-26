@@ -3,23 +3,33 @@
  * AI-written, AI-checked only: not yet read by a teacher.
  */
 type S = string;
+/** "1 column", "3 columns". */
+const some = (n: S, one: S, more: S) => `${n} ${n === "1" ? one : more}`;
 export const howTo5En = {
   // ---------- Perimeter ----------
   perimeter: {
     prompt: (l: S, b: S) => `A rectangle is ${l} cm by ${b} cm. What is its perimeter in cm?`,
-    alt: (l: S, b: S) =>
-      `A rectangle with sides of ${l}, ${b}, ${l} and ${b} cm. Sides walked: {n}.`,
-    altString: (l: S, b: S) =>
-      `A rectangle of ${l} by ${b} cm, and a straight string below it. Pieces: {n}.`,
+    prompt3: (a: S, b: S, c: S) =>
+      `The sides of a triangle are ${a} cm, ${b} cm and ${c} cm. What is its perimeter in cm?`,
+    promptEqual: (n: S, side: S) =>
+      `A shape has ${n} equal sides of ${side} cm. What is its perimeter in cm?`,
+    alt: (sides: S) => `A shape with sides of ${sides} cm. Sides walked: {n}.`,
+    altString: (sides: S) =>
+      `A shape with sides of ${sides} cm, and a straight string below it. Pieces: {n}.`,
     walk: "The perimeter is the way right round the outside. So we walk along every side.",
     tapSide: "Tap to walk along each side.",
     round: "We are back at the start. We walked along each side once.",
     ask: "How far did we walk? Which sum fits?",
     halfway: "That is only halfway round. Two sides are still left.",
+    oneLeft: "One side is still left. We walked until we were back at the start.",
+    howMany: "That adds how many sides there are. We want how far we walked.",
+    onlyTimes: "We walked along the sides one after the other. So we add.",
     inside: "That counts the squares inside. We walked round the outside.",
     sum: (sum: S, total: S) => `${sum}. So it is ${total} cm all the way round.`,
     pairs: (first: S, second: S, total: S) =>
       `Put equal sides together to make it easy: ${first} and ${second}. Again ${total}.`,
+    equal: (sum: S) => `All the sides are equal. So multiplying is quicker: ${sum}.`,
+    twoFirst: (first: S, all: S) => `Add two sides first: ${first}. Then the last one: ${all}.`,
     yours: "Start at one corner. Add every side once, until you are back. Equal sides count too.",
     string: "Another way: a string lies round the shape. We pull it straight.",
     tapString: "Tap to lay down one side at a time.",
@@ -42,6 +52,19 @@ export const howTo5En = {
     tapRow: "Tap each row to count it.",
     total: (top: S, sum: S) => `The top rows: ${top}. Then the bottom row: ${sum}.`,
     yours: "Are all your rows equally long? Then multiply. If one is longer, add it on its own.",
+    altPlain: (rows: S, cols: S) => `${rows} rows of ${cols} squares. Rows counted: {n}.`,
+    altUp: (cols: S, rows: S) => `${cols} columns of ${rows} squares. Columns counted: {n}.`,
+    askRow: "How many squares are in one row?",
+    countAgain: "Put your finger on the first square. Count only that row.",
+    everyRow: (n: S) => `Every row has ${n}. So we need not count each square.`,
+    rowsOf: (rows: S, n: S, sum: S) => `${rows} rows of ${n}: ${sum}.`,
+    yoursPlain: "How many squares are in one of your rows? How many rows are there? Multiply.",
+    columns: "Another way: count from top to bottom, one column at a time.",
+    tapColumn: "Tap each column to count it.",
+    columnsOf: (cols: S, n: S, sum: S) => `${cols} columns of ${n}: ${sum}.`,
+    bothWays: (sum: S) => `They are the same squares, so the answer is the same: ${sum}.`,
+    yoursColumns:
+      "How many squares are in one of your columns? How many columns are there? Multiply.",
     fill: "Another way: fill up the missing corner. Then all the rows are equally long.",
     tapFill: "Tap to fill up the corner.",
     full: (sum: S) => `Now it is a whole rectangle: ${sum}.`,
@@ -130,7 +153,7 @@ export const howTo5En = {
       `First ${one} to 0. Then there are ${two} left. We land on ${t}.`,
     oneJump: (n: S, t: S) => `That is ${n} steps. We land on ${t}.`,
     yoursJump:
-      "Stand on your first number. Does it get more or less? Do you pass 0? Stop there first.",
+      "Stand on your first number. Do you go left or right? If you pass 0, stop there first.",
     altChips: (a: S, b: S) => `Counters for ${a} and for ${b}: yellow is plus 1, blue is minus 1.`,
     altTake: (a: S, b: S) => `Counters for ${a}. Then ${b} is taken away.`,
     chips: (a: S) => `Another way: counters. Yellow is +1 and blue is −1. This is ${a}.`,
@@ -148,12 +171,14 @@ export const howTo5En = {
       `We need ${n} ${minus ? "blue" : "yellow"} ones to take away. So add ${pairs} pairs. Each pair is 0.`,
     tapTake: (b: S) => `Tap to take ${b} away.`,
     took: (n: S, minus: boolean) => `Now the ${n} ${minus ? "blue" : "yellow"} ones can go.`,
-    yoursTake: "Can you take yours away at once? If not, add pairs that are 0. What stays?",
+    yoursTake:
+      "Are there enough of that colour to take away? If not, first add pairs of +1 and −1. What stays?",
   },
 
   // ---------- Which decimal is bigger? ----------
   decimalOrder: {
     heads: ["U", "t", "h", "th"] as S[],
+    tens: "T",
     names: ["units", "tenths", "hundredths", "thousandths"] as S[],
     one: ["unit", "tenth", "hundredth", "thousandth"] as S[],
     altTable: (a: S, b: S) => `${a} and ${b} under each other, with the commas in one line.`,
@@ -184,7 +209,7 @@ export const howTo5En = {
       `A block of 100 squares, cut into ${d} parts of ${each}. Steps done: {n}.`,
     altColoured: (h: S) => `A block of 100 squares with ${h} coloured.`,
     altColumns: (t: S, o: S) =>
-      `A block of 100 squares. ${t} columns get coloured${o === "0" ? "" : `, and ${o} more squares`}.`,
+      `A block of 100 squares. ${some(t, "column gets", "columns get")} coloured${o === "0" ? "" : `, and ${o} more squares`}.`,
     altGrow: (a: S) => `${a}, and next to it the same amount with 100 at the bottom.`,
     altShrink: (a: S) => `${a}, made simpler step by step.`,
     altCents: "One rand is 100 cents. The amount is written in cents below it.",
@@ -237,19 +262,23 @@ export const howTo5En = {
     nothingMore: (n: S, d: S, a: S) =>
       `No number bigger than 1 fits into both ${n} and ${d}. Done: ${a}.`,
     yoursDivide: "Write yours over 100. Which number fits into both? Divide until nothing fits.",
-    startDecimal: (d: S, t: S, o: S) => `${d} is ${t} tenths and ${o} hundredths of a whole block.`,
+    startDecimal: (d: S, t: S, o: S) =>
+      `${d} is ${some(t, "tenth", "tenths")} and ${some(o, "hundredth", "hundredths")} of a whole block.`,
     startTenths: (d: S, t: S) => `${d} is ${t} tenths of a whole block.`,
     tapColumns: "Tap to colour the columns, and then the squares.",
     tapOnlyColumns: "Tap to colour the columns.",
-    columns: (t: S, o: S, sum: S) => `${t} columns of 10 and ${o} squares more: ${sum}.`,
+    columns: (t: S, o: S, sum: S) =>
+      `${some(t, "column", "columns")} of 10 and ${some(o, "square", "squares")} more: ${sum}.`,
     columnsOnly: (t: S, h: S) => `${t} columns of 10 squares. That is ${h} squares.`,
     askPercent: "What percentage of the block is coloured?",
     askDecimal: "How do we write that as a decimal?",
     overWhole: "100% is the whole block. Only a part of ours is coloured.",
     onlySquares: (t: S) => `That is just ${t} squares. We have ${t} whole columns.`,
     countSquares: (h: S) => `Percent counts the squares out of 100. We have ${h} of them.`,
-    moreThanOne: (t: S) => `That is ${t} whole blocks and more. We do not even have 1 whole block.`,
-    noTenths: (t: S) => `That says 0 tenths. But ${t} whole columns are coloured.`,
+    moreThanOne: (t: S) =>
+      `That is ${some(t, "whole block", "whole blocks")} and more. We do not even have 1 whole block.`,
+    noTenths: (t: S) =>
+      `That says 0 tenths. But ${some(t, "whole column is", "whole columns are")} coloured.`,
     yoursToPercent: "How many hundredths does yours have? That is how many out of 100.",
     yoursToDecimal:
       "How many columns of 10 does yours have? They are the tenths, right after the comma.",
@@ -359,7 +388,7 @@ export const howTo5En = {
       `We begin with ${p}. When a prime no longer fits, try the next one. Stop at 1.`,
     collected: (sum: S) => `The numbers we divided by are the prime factors: ${sum}.`,
     yoursLadder:
-      "Does 2 fit into yours? Keep dividing by it. Then try 3, 5 and 7, until you get 1.",
+      "Divide by 2 as long as it fits. Then try 3, 5, 7, 11 and so on. Is what is left prime? Then stop.",
   },
 
   // ---------- Slide, flip or turn ----------

@@ -5,7 +5,7 @@
 import { formatNumber as f, pick } from "../numbers";
 import { SOLIDS, type SolidName } from "../visuals";
 import type { DoStep } from "./act";
-import { drawn, outward, upToLit, type Part, type P } from "./draw";
+import { drawn, outward, path, upToLit, type Drawn, type Part, type P } from "./draw";
 import {
   cornersOf,
   edgeMiddle,
@@ -14,6 +14,7 @@ import {
   isFlat,
   SOLID,
   SOLID_HIGH as H,
+  movePart,
   solidParts,
   type Flat,
 } from "./figures";
@@ -27,6 +28,81 @@ const solidsIn = (s: Setting): SolidName[] => {
 };
 
 // ---------- What is it called? ----------
+
+/** Standing up these slide; on their side they roll. A ball always rolls. */
+const ROLLS: SolidName[] = ["cylinder", "cone"];
+
+/**
+ * A push from the left: the object slides over the table. A cylinder and a cone are then laid down,
+ * and roll. Where it was before stays as a dashed shape.
+ */
+function pushed(solid: SolidName, alt: string): Drawn {
+  const floor = 172;
+  const at = (x: number, when: { from?: number; to?: number }, gone = false) =>
+    solidParts(solid).map((p) => ({
+      ...movePart(p, 0.55, x, floor),
+      ...when,
+      ...(gone ? { ink: "hidden" as const } : {}),
+    }));
+  const lying = (x: number, gone = false): Part[] => {
+    const ink = gone ? ("hidden" as const) : ("solid" as const);
+    const top = floor - 74;
+    const end = `a13,37 0 0 1 0,74 a13,37 0 0 1 0,-74 Z`;
+    return solid === "cylinder"
+      ? [
+          path(ink, `M${x - 36},${top} h72 a13,37 0 0 1 0,74 h-72 a13,37 0 0 1 0,-74 Z`, {
+            from: 2,
+          }),
+          path(ink, `M${x - 36},${top} ${end}`, { from: 2 }),
+        ]
+      : [
+          path(ink, `M${x + 40},${floor - 20} L${x - 36},${top} a13,37 0 0 0 0,74 Z`, { from: 2 }),
+          path(ink, `M${x - 36},${top} ${end}`, { from: 2 }),
+        ];
+  };
+  const ball = solid === "sphere";
+  const over = (when: { from?: number; to?: number }) =>
+    arrow(
+      [
+        [120, 78],
+        [146, 58],
+        [172, 52],
+        [198, 58],
+        [222, 78],
+      ],
+      when,
+    );
+  const to = ROLLS.includes(solid) ? 1 : undefined;
+  return drawn(
+    196,
+    alt,
+    [
+      open("line", [
+        [16, floor + 1],
+        [324, floor + 1],
+      ]),
+      ...at(85, { to: 0 }),
+      ...at(85, { from: 1, to }, true),
+      ...at(255, { from: 1, to }),
+      ball
+        ? over({ from: 1 })
+        : arrow(
+            [
+              [152, 120],
+              [190, 120],
+            ],
+            { from: 1, to },
+          ),
+      ...(to ? [...lying(85, true), ...lying(255), over({ from: 2 })] : []),
+    ],
+    {
+      taps: [
+        [85, 120],
+        [255, 120],
+      ],
+    },
+  );
+}
 
 export function howToNameSolid(s: Setting): HowTo | null {
   const name = s.m.mq.solidName;
@@ -45,29 +121,16 @@ export function howToNameSolid(s: Setting): HowTo | null {
     [40, 204],
     [300, 204],
   ]);
-  // A push from the left; what it does is said, because that is what the child must think out.
-  const push = drawn(
-    H,
-    alt,
-    [
-      ...object,
-      table,
-      arrow(
-        [
-          [10, 120],
-          [58, 120],
-        ],
-        { from: 1 },
-      ),
-    ],
-    { taps: [[36, 120]] },
-  );
+  const push = pushed(solid, alt);
   const steps: DoStep[] = [
     show(w.first, pic),
-    show(solid === "sphere" ? w.allCurved : flat ? w.noCurve : w.curve, pic, {
-      before: pic,
-      ...askEither(w.curvedAsk, [yes, no], flat ? 1 : 0, flat ? w.tipFlat : w.tipCurved),
-    }),
+    under(
+      show(solid === "sphere" ? w.allCurved : flat ? w.noCurve : w.curve, pic, {
+        before: pic,
+        ...askEither(w.curvedAsk, [yes, no], flat ? 1 : 0, flat ? w.tipFlat : w.tipCurved),
+      }),
+      flat ? w.isFlat : w.isCurved,
+    ),
   ];
   if (solid !== "sphere")
     steps.push(
@@ -89,7 +152,7 @@ export function howToNameSolid(s: Setting): HowTo | null {
     steps,
     another: [
       show(w.push, push),
-      show(w.move[solid], upToLit(push, 1), { tap: w.tapPush }),
+      show(w.move[solid], upToLit(push, ROLLS.includes(solid) ? 2 : 1), { tap: w.tapPush }),
       show(
         w.top[solid],
         drawn(H, alt, [

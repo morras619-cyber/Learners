@@ -585,8 +585,6 @@ export const howTo2En = {
     up: (sum: S) => `The price goes up, so add that to the old price: ${sum}.`,
     down: (sum: S) => `The price goes down, so take that off the old price: ${sum}.`,
     yoursOf: "Now your question. What is 100%? Which easy percentage can you find first?",
-    yoursPrice:
-      "Now your price. Which easy percentage can you find first? Then ask: does the price go up or down?",
     parts: (p: S, n: S, d: S) => `${p}% is ${p} out of every 100. That is ${n} out of every ${d}.`,
     cut: (d: S, sum: S) => `So cut the amount into ${d} equal parts. One part: ${sum}.`,
     take: (n: S, sum: S) => `We need ${n} of those parts: ${sum}.`,
@@ -595,6 +593,10 @@ export const howTo2En = {
     newDown: (d: S, n: S, all: number) =>
       `The old price is ${d} parts. ${n} less leaves ${count(all, "part", "parts")}.`,
     newPrice: (sum: S) => `Every part is just as big. So the new price: ${sum}.`,
+    yoursPartsPrice:
+      "Now your price. Cut it into equal parts. Which parts come or go? Add them, or take them off.",
+    yoursPrice:
+      "Now your price. Find an easy percentage first. Does the price go up? Add. Down? Take it off.",
     yoursParts: "Now your question. How many out of 100? Make that a simpler fraction.",
   },
   /** How many minutes from one 24-hour time to another. */

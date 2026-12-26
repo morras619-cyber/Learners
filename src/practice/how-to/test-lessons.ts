@@ -41,6 +41,7 @@ export function* lessons(kind: string, times: number, langs: Lang[] = LANGS): Ge
               choices: own.type === "multiple_choice" ? own.choices : undefined,
               answer: String(own.answer),
               says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
+              visual: own.visual,
             },
             params: row.params,
             grade: row.grade,

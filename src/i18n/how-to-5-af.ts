@@ -1,22 +1,33 @@
 /** Die woorde van die vyfde stel konseplesse. KI-geskryf: nog nie deur 'n onderwyser gelees nie. */
 import type { HowTo5Messages } from "./how-to-5-en";
 
+/** "1 kolom", "3 kolomme". */
+const some = (n: string, one: string, more: string) => `${n} ${n === "1" ? one : more}`;
+
 export const howTo5Af: HowTo5Messages = {
   // ---------- Omtrek ----------
   perimeter: {
     prompt: (l, b) => `'n Reghoek is ${l} cm by ${b} cm. Wat is sy omtrek in cm?`,
-    alt: (l, b) => `'n Reghoek met sye van ${l}, ${b}, ${l} en ${b} cm. Sye geloop: {n}.`,
-    altString: (l, b) =>
-      `'n Reghoek van ${l} by ${b} cm, met 'n reguit tou daaronder. Stukke: {n}.`,
+    prompt3: (a, b, c) =>
+      `Die sye van 'n driehoek is ${a} cm, ${b} cm en ${c} cm. Wat is sy omtrek in cm?`,
+    promptEqual: (n, side) => `'n Vorm het ${n} gelyke sye van ${side} cm. Wat is sy omtrek in cm?`,
+    alt: (sides) => `'n Vorm met sye van ${sides} cm. Sye geloop: {n}.`,
+    altString: (sides) =>
+      `'n Vorm met sye van ${sides} cm, met 'n reguit tou daaronder. Stukke: {n}.`,
     walk: "Die omtrek is die hele pad om die buitekant. Ons loop dus langs elke sy.",
     tapSide: "Tik om langs elke sy te loop.",
     round: "Ons is terug by die begin. Ons het een keer langs elke sy geloop.",
     ask: "Hoe ver het ons geloop? Watter som pas?",
     halfway: "Dit is net halfpad om. Twee sye is nog oor.",
+    oneLeft: "Een sy is nog oor. Ons het geloop tot ons terug was by die begin.",
+    howMany: "Dit tel by hoeveel sye daar is. Ons soek hoe ver ons geloop het.",
+    onlyTimes: "Ons het een sy ná die ander geloop. Ons tel dus bymekaar.",
     inside: "Dit tel die blokkies binne-in. Ons het om die buitekant geloop.",
     sum: (sum, total) => `${sum}. Dit is dus ${total} cm reg rondom.`,
     pairs: (first, second, total) =>
       `Sit gelyke sye saam om dit maklik te maak: ${first} en ${second}. Weer ${total}.`,
+    equal: (sum) => `Al die sye is ewe lank. Maal is dus vinniger: ${sum}.`,
+    twoFirst: (first, all) => `Tel eers twee sye bymekaar: ${first}. Dan die laaste een: ${all}.`,
     yours: "Begin by een hoek. Tel elke sy een keer by, tot jy terug is. Gelyke sye tel ook.",
     string: "'n Ander manier: 'n tou lê om die vorm. Ons trek dit reguit.",
     tapString: "Tik om een sy op 'n slag neer te lê.",
@@ -39,6 +50,19 @@ export const howTo5Af: HowTo5Messages = {
     tapRow: "Tik op elke ry om dit te tel.",
     total: (top, sum) => `Die boonste rye: ${top}. Dan die onderste ry: ${sum}.`,
     yours: "Is al jou rye ewe lank? Maal dan. As een langer is, tel dit apart by.",
+    altPlain: (rows, cols) => `${rows} rye van ${cols} blokkies. Rye getel: {n}.`,
+    altUp: (cols, rows) => `${cols} kolomme van ${rows} blokkies. Kolomme getel: {n}.`,
+    askRow: "Hoeveel blokkies is daar in een ry?",
+    countAgain: "Sit jou vinger op die eerste blokkie. Tel net daardie ry.",
+    everyRow: (n) => `Elke ry het ${n}. Ons hoef dus nie elke blokkie te tel nie.`,
+    rowsOf: (rows, n, sum) => `${rows} rye van ${n}: ${sum}.`,
+    yoursPlain: "Hoeveel blokkies is daar in een van jou rye? Hoeveel rye is daar? Maal dit.",
+    columns: "'n Ander manier: tel van bo na onder, een kolom op 'n slag.",
+    tapColumn: "Tik op elke kolom om dit te tel.",
+    columnsOf: (cols, n, sum) => `${cols} kolomme van ${n}: ${sum}.`,
+    bothWays: (sum) => `Dit is dieselfde blokkies, dus is die antwoord dieselfde: ${sum}.`,
+    yoursColumns:
+      "Hoeveel blokkies is daar in een van jou kolomme? Hoeveel kolomme is daar? Maal dit.",
     fill: "'n Ander manier: maak die leë hoek vol. Dan is al die rye ewe lank.",
     tapFill: "Tik om die hoek vol te maak.",
     full: (sum) => `Nou is dit 'n hele reghoek: ${sum}.`,
@@ -70,7 +94,7 @@ export const howTo5Af: HowTo5Messages = {
     yoursCutTen: "Sny 'n lang sy in 10 en die res. Werk albei stukke uit en tel hulle bymekaar.",
     yoursCutFive: "Sny 'n lang sy in 5 en die res. Werk albei stukke uit en tel hulle bymekaar.",
     yoursCutSmall: "Joune is klein. Watter tafel is dit? Of teken die blokkies en tel ry vir ry.",
-    half: "'n Driehoek is moeilik om vol blokkies te pak. Ons soek dus 'n reghoek.",
+    half: "Dit is moeilik om 'n driehoek vol blokkies te pak. Ons soek dus 'n reghoek.",
     tapCopy: "Tik om dieselfde driehoek onderstebo langsaan te sit.",
     copy: (l, b) => `Twee gelyke driehoeke maak 'n reghoek van ${l} cm by ${b} cm.`,
     askHalf: (sum) => `Die reghoek is ${sum} cm². Hoeveel daarvan is ons driehoek?`,
@@ -78,10 +102,10 @@ export const howTo5Af: HowTo5Messages = {
     twice: "Dit is twee keer die reghoek. Die driehoek is kleiner as die reghoek.",
     halfOf: (sum) => `Die driehoeke is gelyk. Ons s'n is dus die helfte: ${sum} cm².`,
     yoursHalf: "Maal eers die basis en die hoogte: dit is die reghoek. Wat is die helfte daarvan?",
-    fold: "'n Ander manier: sny die boonste stuk halfpad op af.",
+    fold: "'n Ander manier: sny die boonste deel af, halfpad boontoe.",
     tapTurn: "Tik om te sny. Tik dan om die boonste stuk om te draai.",
     turned: (l, h) => `Niks gaan verlore nie. Nou is dit 'n reghoek van ${l} cm by ${h} cm.`,
-    low: (sum) => `Dit is net half so hoog as die driehoek: ${sum} cm².`,
+    low: (sum) => `Dit is net half so hoog soos die driehoek: ${sum} cm².`,
     yoursTurn:
       "Halveer eers jou hoogte. Maal dit dan met die basis. (Of halveer die basis, as dit makliker is.)",
   },
@@ -124,7 +148,7 @@ export const howTo5Af: HowTo5Messages = {
       `Eers ${one} tot by 0. Dan is daar nog ${two} oor. Ons land op ${t}.`,
     oneJump: (n, t) => `Dit is ${n} treë. Ons land op ${t}.`,
     yoursJump:
-      "Staan op jou eerste getal. Word dit meer of minder? Kom jy by 0 verby? Stop eers daar.",
+      "Staan op jou eerste getal. Gaan jy na links of na regs? As jy verby 0 gaan, stop eers daar.",
     altChips: (a, b) => `Tellers vir ${a} en vir ${b}: geel is plus 1, blou is minus 1.`,
     altTake: (a, b) => `Tellers vir ${a}. Dan word ${b} weggeneem.`,
     chips: (a) => `'n Ander manier: tellers. Geel is +1 en blou is −1. Dit is ${a}.`,
@@ -142,12 +166,14 @@ export const howTo5Af: HowTo5Messages = {
       `Ons moet ${n} ${minus ? "blou" : "geel"} tellers wegneem. Sit dus ${pairs} pare by. Elke paar is 0.`,
     tapTake: (b) => `Tik om ${b} weg te neem.`,
     took: (n, minus) => `Nou kan die ${n} ${minus ? "blou" : "geel"} tellers weg.`,
-    yoursTake: "Kan jy joune dadelik wegneem? Anders sit jy pare by wat 0 is. Wat bly oor?",
+    yoursTake:
+      "Is daar genoeg van daardie kleur om weg te neem? Indien nie, sit eers pare van +1 en −1 by. Wat bly?",
   },
 
   // ---------- Watter desimale getal is groter? ----------
   decimalOrder: {
     heads: ["E", "t", "h", "d"],
+    tens: "T",
     names: ["eenhede", "tiendes", "honderdstes", "duisendstes"],
     one: ["eenheid", "tiende", "honderdste", "duisendste"],
     altTable: (a, b) => `${a} en ${b} onder mekaar, met die kommas in een lyn.`,
@@ -177,7 +203,7 @@ export const howTo5Af: HowTo5Messages = {
       `'n Blok van 100 blokkies, in ${d} dele van ${each} gesny. Stappe klaar: {n}.`,
     altColoured: (h) => `'n Blok van 100 blokkies met ${h} gekleur.`,
     altColumns: (t, o) =>
-      `'n Blok van 100 blokkies. ${t} kolomme word gekleur${o === "0" ? "" : `, en nog ${o} blokkies`}.`,
+      `'n Blok van 100 blokkies. ${some(t, "kolom", "kolomme")} word gekleur${o === "0" ? "" : `, en nog ${o} blokkies`}.`,
     altGrow: (a) => `${a}, en langsaan dieselfde hoeveelheid met 100 onder.`,
     altShrink: (a) => `${a}, stap vir stap eenvoudiger gemaak.`,
     altCents: "Een rand is 100 sent. Die hoeveelheid is daaronder in sent geskryf.",
@@ -227,19 +253,22 @@ export const howTo5Af: HowTo5Messages = {
       `Ons deel bo en onder deur ${by.length > 1 ? `dieselfde getal: deur ${by.join(", dan deur ")}` : by[0]}. Dit bly dus ewe veel.`,
     nothingMore: (n, d, a) => `Geen getal groter as 1 pas in ${n} en in ${d} nie. Klaar: ${a}.`,
     yoursDivide: "Skryf joune oor 100. Watter getal pas in albei? Deel tot niks meer pas nie.",
-    startDecimal: (d, t, o) => `${d} is ${t} tiendes en ${o} honderdstes van 'n hele blok.`,
+    startDecimal: (d, t, o) =>
+      `${d} is ${some(t, "tiende", "tiendes")} en ${some(o, "honderdste", "honderdstes")} van 'n hele blok.`,
     startTenths: (d, t) => `${d} is ${t} tiendes van 'n hele blok.`,
     tapColumns: "Tik om die kolomme in te kleur, en dan die blokkies.",
     tapOnlyColumns: "Tik om die kolomme in te kleur.",
-    columns: (t, o, sum) => `${t} kolomme van 10 en nog ${o} blokkies: ${sum}.`,
+    columns: (t, o, sum) =>
+      `${some(t, "kolom", "kolomme")} van 10 en nog ${some(o, "blokkie", "blokkies")}: ${sum}.`,
     columnsOnly: (t, h) => `${t} kolomme van 10 blokkies. Dit is ${h} blokkies.`,
     askPercent: "Watter persentasie van die blok is gekleur?",
     askDecimal: "Hoe skryf ons dit as 'n desimale getal?",
     overWhole: "100% is die hele blok. Net 'n deel van ons s'n is gekleur.",
     onlySquares: (t) => `Dit is net ${t} blokkies. Ons het ${t} vol kolomme.`,
     countSquares: (h) => `Persent tel die blokkies uit 100. Ons het ${h} daarvan.`,
-    moreThanOne: (t) => `Dit is ${t} hele blokke en meer. Ons het nie eens 1 hele blok nie.`,
-    noTenths: (t) => `Dit sê 0 tiendes. Maar ${t} vol kolomme is gekleur.`,
+    moreThanOne: (t) =>
+      `Dit is ${some(t, "hele blok", "hele blokke")} en meer. Ons het nie eens 1 hele blok nie.`,
+    noTenths: (t) => `Dit sê 0 tiendes. Maar ${some(t, "vol kolom", "vol kolomme")} is gekleur.`,
     yoursToPercent: "Hoeveel honderdstes het joune? Dit is hoeveel uit 100.",
     yoursToDecimal: "Hoeveel kolomme van 10 het joune? Dit is die tiendes, reg ná die komma.",
     money: "'n Ander manier: dink aan 1 rand. Dit is 100 sent.",
@@ -348,7 +377,8 @@ export const howTo5Af: HowTo5Messages = {
     divided: (p) =>
       `Ons begin met ${p}. As 'n priemgetal nie meer pas nie, probeer die volgende. Stop by 1.`,
     collected: (sum) => `Die getalle waardeur ons gedeel het, is die priemfaktore: ${sum}.`,
-    yoursLadder: "Pas 2 in joune? Hou aan daardeur deel. Probeer dan 3, 5 en 7, tot jy 1 kry.",
+    yoursLadder:
+      "Deel deur 2 solank dit pas. Probeer dan 3, 5, 7, 11, ensovoorts. Is wat oorbly priem? Dan is jy klaar.",
   },
 
   // ---------- Skuif, spieël of draai ----------

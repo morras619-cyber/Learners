@@ -18,6 +18,7 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
     [...a.padEnd(4, "0")].findIndex((c, i) => c !== b.padEnd(4, "0")[i]);
   const most = Math.max(2, ...tails.map((t) => t.length));
   const mine = firstOther(tails[0], tails[1]);
+  const shortest = Math.min(...tails.map((t) => t.length));
   const ownWhole = Number((own.choices![0].split(",")[0] || "0").replace(/\D/g, ""));
   // 0,5 and 0,45: the shorter one is bigger. That is where children go wrong most.
   const found = search(() => {
@@ -31,9 +32,12 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
         : tails.map((t) => t.length);
     const [a, b] = [tail(la), tail(lb)];
     const at = firstOther(a, b);
-    if (at < 0 || at !== Math.min(mine, most - 1) || at >= Math.min(la, lb)) return null;
-    if (Math.abs(Number(a[at]) - Number(b[at])) < 2) return null;
+    if (at < 0 || at !== Math.min(mine, most - 1)) return null;
+    if (Math.abs(Number(a[at] ?? 0) - Number(b[at] ?? 0)) < 2) return null;
     const bigA = Number(`0.${a}`) > Number(`0.${b}`);
+    // 2,4 and 2,43: the longer one is bigger, because the other stops before the place that counts.
+    if (at >= Math.min(la, lb)) return mine >= shortest ? { a, b, at, bigA } : null;
+    if (mine >= shortest) return null;
     // The longer one looks bigger, but is not.
     return la !== lb && la > lb === bigA ? null : { a, b, at, bigA };
   });
@@ -42,6 +46,7 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
   const whole = ownWhole > 9 ? randomInt(rng, 12, 98) : randomInt(rng, 1, 9);
   const [A, B] = [written(whole, a), written(whole, b)];
   const [big, small] = bigA ? [a, b] : [b, a];
+  const digit = (t: string) => t[at] ?? "0";
   const Big = written(whole, big);
   const places = Math.max(a.length, b.length);
 
@@ -50,7 +55,7 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
   const rowY = [66, 112];
   const heads = [w.names[0], ...w.names.slice(1, places + 1)];
   const digits = (t: string, y: number): Part[] => [
-    text([76, y], f(whole), 32),
+    ...[...String(whole)].reverse().map((c, i) => text([76 - i * 30, y], c, 32)),
     text([101, y], ",", 32),
     ...[...t.padEnd(places, "0")].map((c, i) =>
       text([cx(i), y], c, 32, i < t.length ? {} : { ink: "lit", from: 1 }),
@@ -63,7 +68,8 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
     142,
     w.altTable(A, B),
     [
-      text([whole > 9 ? 85 : 76, 20], w.heads[0], 18, { ink: "soft" }),
+      text([76, 20], w.heads[0], 18, { ink: "soft" }),
+      ...(whole > 9 ? [text([46, 20], w.tens, 18, { ink: "soft" })] : []),
       ...upTo(1, places).map((p) => text([cx(p - 1), 20], w.heads[p], 18, { ink: "soft" })),
       box("glow", cx(at) - 21, 36, 42, 102, { from: zeros + 1 }),
       ...digits(a, rowY[0]),
@@ -92,7 +98,7 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
           ),
         ]
       : []),
-    show(w.firstOther(heads[at + 1], big[at], small[at]), upToLit(table, zeros + 1), {
+    show(w.firstOther(heads[at + 1], digit(big), digit(small)), upToLit(table, zeros + 1), {
       ...ask(rng, w.ask, heads[at + 1], options),
       before: upToLit(table, zeros),
     }),
@@ -158,8 +164,8 @@ export function howToDecimalCompare(s: Setting): HowTo | null {
       show(w.zoom(from, end, w.one[at + 1]), line),
       show(
         w.steps_(
-          [Big, big[at], big.length > at + 1],
-          [written(whole, small), small[at], small.length > at + 1],
+          [Big, digit(big), big.length > at + 1],
+          [written(whole, small), digit(small), small.length > at + 1],
         ),
         upToLit(line, 2),
         { tap: w.tapLine },

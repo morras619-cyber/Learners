@@ -88,8 +88,8 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
   };
   // 1/2 + 4/8 = 1: "1 whole" and the 1 on a number line are not that answer given away.
   const sum = /\d\/\d+ [+−×]|[+−×] \d+\/\d/.test(plain(own.prompt));
-  // 1/2 = □/4 and ∛8: counting rows, or trying numbers, says 1, 2, 3 as well.
-  const count = /\d\/\d+ = □|[√∛]/.test(plain(own.prompt)) && Number(whole) <= 3;
+  // 1/2 = □/4: counting rows says 1, 2, 3 as well.
+  const count = /\d\/\d+ = □/.test(plain(own.prompt)) && Number(whole) <= 3;
   if (whole !== null && ((whole < 10 && sum) || count)) return plain(x.answer) === answer;
   if (isIt(x.prompt) || isIt(x.answer)) return true;
   const inSteps = (steps: DoStep[]) =>

@@ -1,4 +1,5 @@
 /** Draft lesson: did the shape slide, flip or turn (Grades 5 to 7)? AI-written, AI-checked only. */
+import { under } from "./under";
 import { pick } from "../numbers";
 import type { DoStep } from "./act";
 import { disc, drawn, open, poly, text, upToLit, type Part, type P } from "./draw";
@@ -86,17 +87,21 @@ export function howToMoves(s: Setting): HowTo | null {
       ],
     },
   );
+  const way = move === "translation" ? w.sameWay : w.otherWay;
   const steps: DoStep[] = [
     show(w.three, pic),
-    show(
-      move === "translation" ? w.sameWay : w.otherWay,
-      pic,
-      askEither(
-        w.askSame,
-        [w.yes, w.no],
-        move === "translation" ? 0 : 1,
-        move === "translation" ? w.lookSame : w.lookOther,
+    under(
+      show(
+        way,
+        pic,
+        askEither(
+          w.askSame,
+          [w.yes, w.no],
+          move === "translation" ? 0 : 1,
+          move === "translation" ? w.lookSame : w.lookOther,
+        ),
       ),
+      way.split(". ")[0],
     ),
     ...(move === "translation"
       ? []

@@ -186,6 +186,24 @@ export function solidParts(name: SolidName): Part[] {
     path("hidden", `M${q(35, 80)} ${oval(65, 18, 1, 130)}`),
   ];
 }
+/** The lowest place of every object in its own picture: there it touches the table. */
+const BOTTOM = 189;
+/** The same part `k` times as big, standing on `floor` with its middle at `x`. */
+export function movePart(p: Part, k: number, x: number, floor: number): Part {
+  const at = ([a, b]: P): P => [r1(x + (a - 170) * k), r1(floor + (b - BOTTOM) * k)];
+  if (p.is === "poly") return { ...p, pts: p.pts.map(at) };
+  if (p.is !== "path") return p;
+  // Only the commands that solidParts writes: M and L are places, the small letters are distances.
+  const d = p.d.replace(/([MLvha])([^MLvhaZ]*)/g, (_, c: string, rest: string) => {
+    const ns = (rest.match(/-?[\d.]+/g) ?? []).map(Number);
+    if (c === "M" || c === "L") return `${c}${at([ns[0], ns[1]]).join(",")} `;
+    if (c !== "a") return `${c}${r1(ns[0] * k)} `;
+    const [rx, ry, turn, big, sweep, dx, dy] = ns;
+    return `a${r1(rx * k)},${r1(ry * k)} ${turn} ${big} ${sweep} ${r1(dx * k)},${r1(dy * k)} `;
+  });
+  return { ...p, d: d.trim() };
+}
+const r1 = (n: number) => Math.round(n * 10) / 10;
 /** The flat ends (or the base) lit up; nothing for a ball. */
 export function endParts(name: SolidName, from = 0): Part[] {
   if (isFlat(name)) {

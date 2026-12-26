@@ -187,7 +187,7 @@ export function howToPercent(s: Setting): HowTo | null {
           ),
           onBar(w.newPrice(priceSum), 2 + n),
         ]),
-    yours(w.yoursParts),
+    yours(kind === "of" ? w.yoursParts : w.yoursPartsPrice),
   ];
   const prompt =
     kind === "of"

@@ -102,7 +102,7 @@ export function howToCount(s: Setting): HowTo | null {
         { tap: w.fill },
       ),
       ...(n > 5 ? [show(w.pastFull(f(n - 5), f(n)), onward)] : []),
-      show(own < 5 ? w.yoursShort : w.yoursFrame),
+      show(own <= 5 ? w.yoursShort : w.yoursFrame),
     ],
   };
 }
@@ -264,7 +264,7 @@ function bundles(s: Setting, own: number): HowTo | null {
         ]),
       }),
     );
-  else steps.push(show(w.noOnes, upToLit(pic, h + t + o)));
+  else steps.push(show(w.noOnes(f(n)), upToLit(pic, h + t + o)));
   steps.push(show(big ? w.yoursBig : w.yours));
 
   // The other way: a table with a place for each kind.
@@ -397,7 +397,9 @@ export function howToShapePattern(s: Setting): HowTo | null {
   const double = new Set(ownRow.slice(0, k)).size < k;
   const mixed = shuffle(rng, known);
   const unit = double ? [mixed[0], ...Array<string>(k - 1).fill(mixed[1])] : mixed.slice(0, k);
-  const shown = randomInt(rng, 2 * k, 3 * k - 1);
+  // Does the child's row stop in the middle of a part? Then this one does too.
+  const full = ownRow.length % k === 0;
+  const shown = full ? 2 * k : randomInt(rng, 2 * k + 1, 3 * k - 1);
   const row = upTo(0, shown - 1).map((i) => unit[i % k]);
   const next = unit[shown % k];
   const nameOf = (e: string) => `${e} ${mq.patternShape[kinds.find(([, x]) => x === e)![0]]}`;

@@ -15,13 +15,17 @@ export function howToPowers(s: Setting): HowTo | null {
   const given = Number(/\d+/.exec(p)?.[0]);
   const mine = root ? Math.round(cube ? Math.cbrt(given) : Math.sqrt(given)) : given;
   const n = search(() => {
-    const x = cube ? randomInt(rng, 4, 5) : randomInt(rng, 4, 8);
-    return x === mine ? null : x;
+    const x = cube ? randomInt(rng, root ? 3 : 4, root ? 6 : 5) : randomInt(rng, 4, 8);
+    // Numbers are tried one by one: never the child's own number on the way (triesFrom).
+    return x === mine || (root && x - triesFrom(mine, x) < 1) ? null : x;
   });
   if (!n) return null;
-  if (cube) return root ? cubeRoot(s, n) : cubed(s, n);
-  return root ? squareRoot(s, n) : squared(s, n);
+  if (cube) return root ? cubeRoot(s, n, triesFrom(mine, n)) : cubed(s, n);
+  return root ? squareRoot(s, n, triesFrom(mine, n)) : squared(s, n);
 }
+
+/** Where to begin when numbers are tried up to `n`: at 2, or just past the child's own answer. */
+const triesFrom = (mine: number, n: number) => (mine < n ? Math.max(2, mine + 1) : 2);
 
 /** What it is about, until the first line is there. */
 const asked = (t: string, y: number) => text([170, y], t, 38, { to: 0 });
@@ -144,12 +148,13 @@ function tries(alt: string, asks: string, from: number, n: number, k: 2 | 3) {
   );
 }
 
-function squareRoot(s: Setting, n: number): HowTo {
+function squareRoot(s: Setting, n: number, begin: number): HowTo {
   const w = words5(s).powers;
   const [N, NN] = [n, n * n].map(f);
-  const from = Math.max(2, n - 3);
+  const from = Math.max(begin, n - 3);
   const list = tries(w.altTries, `√${NN}`, from, n, 2);
-  const grow = growing(n, 1, w.altLayers(N), true);
+  const first = begin > 2 ? begin : 1;
+  const grow = growing(n, first, w.altLayers(N), true);
   return {
     prompt: `√${NN} = □`,
     answer: String(n),
@@ -171,8 +176,8 @@ function squareRoot(s: Setting, n: number): HowTo {
     ],
     another: [
       show(w.build(NN), grow),
-      show(w.built(NN), upToLit(grow, n - 1), { tap: w.tapLayer }),
-      show(w.sideIs(N, `√${NN}`), upToLit(grow, n - 1)),
+      show(w.built(NN), upToLit(grow, n - first), { tap: w.tapLayer }),
+      show(w.sideIs(N, `√${NN}`), upToLit(grow, n - first)),
       show(w.yoursBuild),
     ],
   };
@@ -270,10 +275,10 @@ function cubed(s: Setting, n: number): HowTo {
   };
 }
 
-function cubeRoot(s: Setting, n: number): HowTo {
+function cubeRoot(s: Setting, n: number, from: number): HowTo {
   const w = words5(s).powers;
   const [N, NNN] = [n, n ** 3].map(f);
-  const list = tries(w.altTries, `∛${NNN}`, 2, n, 3);
+  const list = tries(w.altTries, `∛${NNN}`, from, n, 3);
   const parts = [`${NNN} ÷ ${N} = ${f(n * n)}`, `${f(n * n)} ÷ ${N} = ${N}`, `${N} ÷ ${N} = 1`];
   const split = drawn(
     126,
@@ -291,8 +296,8 @@ function cubeRoot(s: Setting, n: number): HowTo {
         [`□ + □ + □ = ${NNN}`, w.notThird],
       ]),
     ),
-    show(w.triedCubes(N, NNN), upToLit(list, n - 1), { tap: w.tapTry }),
-    show(w.found(`∛${NNN}`, N), upToLit(list, n - 1)),
+    show(w.triedCubes(N, NNN), upToLit(list, n - from + 1), { tap: w.tapTry }),
+    show(w.found(`∛${NNN}`, N), upToLit(list, n - from + 1)),
     show(w.yoursCubeRoot),
   ];
   return {

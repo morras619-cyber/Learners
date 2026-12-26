@@ -99,6 +99,8 @@ export function howToHundredths(s: Setting): HowTo | null {
     const h = (n * 100) / d;
     if (gcd(n, d) > 1 || h === Math.round(mine) || h <= 10 || n > 12 || (from === "f" && d === 10))
       return null;
+    // 1/5 is 20 squares: then 2/5 ("every part has 20 squares") would work out the child's own.
+    if (100 / d === Math.round(mine)) return null;
     // One part of a whole is easier than a few parts.
     if (n === 1 && mine !== 50 && !/(^|\D)1\/\d/.test(`${own.prompt} ${own.answer}`)) return null;
     // One group only, or tenths only: then the same for the child.

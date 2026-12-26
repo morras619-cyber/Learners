@@ -32,6 +32,7 @@ export const howTo4Af: HowTo4Messages = {
     fillNought: (from, to) => `${from} is dieselfde as ${to}, so skryf 'n 0 by.`,
     tapColumns: "Tik op elke kolom, van regs af.",
     carry: "Tien van een soort maak 1 van die volgende soort. Daardie 1 gaan na links.",
+    noChange: "Tiendes by tiendes, eenhede by eenhede. Begin regs.",
     borrow: "Nie genoeg nie? Breek 1 van links oop. Hier is dit 10 werd.",
     fits: (answer, near) => `${answer} is naby ${near}. Die komma is dus op die regte plek.`,
     yoursColumns:
@@ -199,7 +200,7 @@ export const howTo4Af: HowTo4Messages = {
     smallNow: "Dit is die groot dele. Elke groot deel is nou twee kleintjies.",
     onlyColoured: "Dit is die hele strook. Stop waar die kleur bo ophou.",
     askCut: (d, dk) => `Die ${d} dele moet ${dk} kleintjies word. In hoeveel sny ons elke deel?`,
-    howManyMore: (d) => `Dit is hoeveel bykom. Hulle kom van al ${d} dele saam.`,
+    howManyMore: (d) => `So baie kom by in al ${d} dele saam. Hoeveel is nou in een deel?`,
     allOfThem: (d) => `Dit is almal. Verdeel hulle tussen die ${d} groot dele.`,
     cutEach: (sum, k) => `${sum}. Elke deel word dus in ${k} kleintjies gesny.`,
     tapColoured: "Tik op elke gekleurde deel. Tel die kleintjies.",

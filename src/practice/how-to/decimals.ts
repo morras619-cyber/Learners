@@ -113,7 +113,7 @@ export function howToDecimals(s: Setting): HowTo | null {
   if (!own) return round(s);
   const { a, op, b } = own;
   const power = /^10+$/.test(String(b.n)) && b.places === 0;
-  if (op === "+" || op === "−") return addOrTake(s, op, Math.max(a.places, b.places, 1));
+  if (op === "+" || op === "−") return addOrTake(s, op, a, b);
   if (power) return shift(s, op, a, String(b.n).length - 1);
   if (op === "÷") return share(s, a, b.n);
   return b.places > 0 ? timesDecimal(s, a, b) : timesWhole(s, a);
@@ -121,26 +121,35 @@ export function howToDecimals(s: Setting): HowTo | null {
 
 // ---------- + and − ----------
 
-function addOrTake(s: Setting, op: "+" | "−", places: number): HowTo | null {
+function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | null {
   const { rng } = s;
   const w = words4(s).decimals;
+  const places = Math.max(ownA.places, ownB.places, 1);
+  const uneven = ownA.places !== ownB.places;
+  // Is there something to carry or to open, over all the columns?
+  const changes = (a: number, b: number) =>
+    digitsAt(a, 9).some((d, i) => (op === "+" ? d + digitsAt(b, 9)[i] > 9 : d < digitsAt(b, 9)[i]));
+  const same = (d: Dec) => d.n * 10 ** (places - d.places);
+  const ownChange = changes(same(ownA), same(ownB));
   const max = Math.min(60, (s.params as { maxWhole?: number }).maxWhole ?? 60);
   const unit = 10 ** places;
   const got = search(() => {
     let a = randomInt(rng, 3 * unit, max * unit);
     let b = randomInt(rng, 2 * unit, max * unit);
     if (op === "−" && b > a) [a, b] = [b, a];
-    // One number may be a digit shorter: then a 0 is filled in.
-    if (places > 1 && rng() < 0.6) b -= b % 10;
-    if (a % 10 === 0) return null;
+    // One number a digit shorter, as the child has it: then a 0 is filled in.
+    if (places > 1 && uneven) b -= b % 10;
+    if (a % 10 === 0 || (b % 10 === 0) !== (places > 1 && uneven)) return null;
     const c = op === "+" ? a + b : a - b;
     const [wholeA, wholeB] = [Math.floor(a / unit), Math.floor(b / unit)];
-    // Something to change over, a real answer, and room to count on in whole numbers.
+    // Something to change over only if the child has it too, a real answer, and room to count on in
+    // whole numbers.
     const change = digitsAt(a, places).some((d, i) =>
       op === "+" ? d + digitsAt(b, places)[i] > 9 : d < digitsAt(b, places)[i],
     );
+    const fits = ownChange ? change : !changes(a, b);
     const [ra, rb] = [Math.round(a / unit), Math.round(b / unit)];
-    return change && c % 10 !== 0 && wholeA - wholeB >= 2 && (b % unit) * (a % unit) > 0 && ra > rb
+    return fits && c % 10 !== 0 && wholeA - wholeB >= 2 && (b % unit) * (a % unit) > 0 && ra > rb
       ? { a, b, c, ra, rb }
       : null;
   });
@@ -219,8 +228,10 @@ function addOrTake(s: Setting, op: "+" | "−", places: number): HowTo | null {
       `${w.under}${short ? ` ${w.fillNought(tb, decimal(b, places))}` : ` ${w.sameKind}`}`,
       sheet,
     ),
-    show(op === "+" ? w.carry : w.borrow, upToLit(sheet, cols), { tap: w.tapColumns }),
-    show(w.fits(tc, right), upToLit(sheet, cols)),
+    show(!ownChange ? w.noChange : op === "+" ? w.carry : w.borrow, upToLit(sheet, cols), {
+      tap: w.tapColumns,
+    }),
+    under(show(w.fits(tc, right), upToLit(sheet, cols)), tc),
     show(w.yoursColumns),
   ];
 

@@ -2,8 +2,8 @@
  * Draft lessons: perimeter, area by counting squares, and the area of rectangles and triangles
  * (Grades 4 to 7). See index.ts: AI-written, AI-checked only.
  *
- * The question's own picture is not known here, so an example must also help a child whose shape is
- * another one: the last step says what to do with other sides or rows.
+ * The example has the child's kind of shape: as many sides, and equal ones where theirs are equal; a
+ * plain rectangle of squares where theirs is one (`own.visual`).
  */
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import type { DoStep } from "./act";
@@ -13,6 +13,7 @@ import {
   count,
   disc,
   drawn,
+  middle,
   open,
   outward,
   path,
@@ -42,75 +43,156 @@ function fit(l: number, b: number, wide: number, high: number, top: number) {
 
 // ---------- Perimeter ----------
 
-export function howToPerimeter(s: Setting): HowTo | null {
+/** The sides of the child's own shape; a rectangle where the question has no picture. */
+function ownSides(own: Setting["own"]): number[] {
+  const labels = own.visual?.kind === "shape" ? own.visual.sideLabels : undefined;
+  const sides = (labels ?? []).map((t) => numbersIn(t)[0]);
+  return sides.length > 2 ? sides : [2, 1, 2, 1];
+}
+
+/** Another shape with the same number of sides, equal where the child's are. */
+function likeSides(s: Setting, mine: number[]): number[] | null {
   const { rng, own } = s;
-  const w = words5(s).perimeter;
   const large = numbersIn(own.answer)[0] > 60;
-  const found = search(() => {
-    const l = randomInt(rng, large ? 16 : 6, large ? 48 : 14);
-    const b = randomInt(rng, large ? 11 : 3, l - 2);
-    return l % 10 && b % 10 && l < 3 * b ? { l, b } : null;
+  const equal = mine.every((n) => n === mine[0]);
+  return search(() => {
+    const n = (lo: number, hi: number) => randomInt(rng, lo, hi);
+    if (equal) {
+      const a = large ? n(11, 29) : n(3, 9);
+      return a === mine[0] || a % 10 === 0 ? null : mine.map(() => a);
+    }
+    if (mine.length === 3) {
+      const [a, b, c] = [0, 0, 0].map(() => (large ? n(15, 45) : n(5, 14)));
+      const [low, middle, high] = [a, b, c].sort((x, y) => x - y);
+      // Three clearly different sides that make a wide enough triangle.
+      const clear = middle - low >= high / 8 && high - middle >= high / 8;
+      return clear && low + middle > high * 1.25 && [a, b, c].every((x) => x % 10)
+        ? [high, low, middle]
+        : null;
+    }
+    const l = large ? n(16, 48) : n(6, 14);
+    const b = large ? n(11, l - 2) : n(3, l - 2);
+    return l % 10 && b % 10 && l < 3 * b ? [l, b, l, b] : null;
   });
-  if (!found) return null;
-  const { l, b } = found;
-  const [L, B] = [f(l), f(b)];
-  const sides = [l, b, l, b];
-  const total = f(2 * (l + b));
-  const { corners, h } = fit(l, b, 210, 110, 34);
-  const c: P = [170, 34 + h / 2];
-  const ends = (i: number): [P, P] => [corners[i], corners[(i + 1) % 4]];
-  const labels = (size = 18): Part[] =>
-    sides.map((n, i) =>
-      text(outward(along(...ends(i), 0.5), c, i % 2 ? 32 : 18), `${f(n)} cm`, size),
-    );
+}
+
+/** The corners of a shape with these sides, clockwise, inside a box `wide` by `high`. */
+function cornersFor(sides: number[], wide: number, high: number, top: number): P[] {
+  const n = sides.length;
+  const raw: P[] =
+    n === 3
+      ? // The longest side lies at the bottom; it is walked first, from right to left.
+        (() => {
+          const [base, left, right] = sides;
+          const x = (base ** 2 + left ** 2 - right ** 2) / (2 * base);
+          return [
+            [base, 0],
+            [0, 0],
+            [x, -Math.sqrt(left ** 2 - x ** 2)],
+          ] as P[];
+        })()
+      : n === 4
+        ? [
+            [0, 0],
+            [sides[0], 0],
+            [sides[0], sides[1]],
+            [0, sides[1]],
+          ]
+        : sides.map((_, i) => {
+            const a = -Math.PI / 2 - Math.PI / n + (2 * Math.PI * i) / n;
+            return [Math.cos(a), Math.sin(a)] as P;
+          });
+  const [xs, ys] = [raw.map((q) => q[0]), raw.map((q) => q[1])];
+  const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
+  const [w, h] = [Math.max(...xs) - x0, Math.max(...ys) - y0];
+  const u = Math.min(wide / w, high / h);
+  return raw.map(([x, y]) => [
+    Math.round(170 + (x - x0 - w / 2) * u),
+    Math.round(top + (y - y0) * u),
+  ]);
+}
+
+export function howToPerimeter(s: Setting): HowTo | null {
+  const { rng } = s;
+  const w = words5(s).perimeter;
+  const sides = likeSides(s, ownSides(s.own));
+  if (!sides) return null;
+  const n = sides.length;
+  const equal = sides.every((x) => x === sides[0]);
+  const sum = sides.map(f).join(" + ");
+  const all = sides.reduce((x, y) => x + y, 0);
+  const total = f(all);
+  const [L, B] = [f(sides[0]), f(sides[1])];
+  const said = sides.map(f).join(", ");
+  const corners = cornersFor(sides, 210, 110, 34);
+  const h = Math.max(...corners.map((q) => q[1])) - 34;
+  const c = middle(corners);
+  const ends = (i: number, of = corners): [P, P] => [of[i], of[(i + 1) % n]];
+  /** The name of a side stands just outside it, further away where it stands next to the shape. */
+  const beside = (i: number, of: P[], from: P, by: number): P => {
+    const at = along(...ends(i, of), 0.5);
+    const away = Math.abs(at[0] - from[0]) / (Math.hypot(at[0] - from[0], at[1] - from[1]) || 1);
+    return outward(at, from, 16 + by * away);
+  };
   const walk = drawn(
     h + 68,
-    w.alt(L, B),
+    w.alt(said),
     [
-      box("pale", corners[0][0], 34, corners[1][0] - corners[0][0], h),
-      ...labels(),
-      ...upTo(0, 3).map((i) => open("lit", ends(i), { from: i + 1 })),
+      poly("pale", corners),
+      ...sides.map((x, i) => text(beside(i, corners, c, 18), `${f(x)} cm`, 18)),
+      ...upTo(0, n - 1).map((i) => open("lit", ends(i), { from: i + 1 })),
       disc("spot", corners[0], 9, { to: 0 }),
-      ...upTo(1, 4).map((k) => disc("spot", corners[k % 4], 9, { from: k, to: k })),
+      ...upTo(1, n).map((k) => disc("spot", corners[k % n], 9, { from: k, to: k })),
     ],
-    { taps: upTo(0, 3).map((i) => along(...ends(i), 0.5)) },
+    { taps: upTo(0, n - 1).map((i) => along(...ends(i), 0.5)) },
   );
-  const sum = sides.map(f).join(" + ");
+  const missing: [string, string][] =
+    n === 4
+      ? [
+          [`${L} + ${B}`, w.halfway],
+          [`${L} × ${B}`, w.inside],
+        ]
+      : [
+          [sides.slice(0, -1).map(f).join(" + "), w.oneLeft],
+          [
+            equal ? `${f(n)} + ${L}` : `${f(sides[1])} × ${f(sides[2])}`,
+            equal ? w.howMany : w.onlyTimes,
+          ],
+        ];
+  const easier = equal
+    ? w.equal(`${f(n)} × ${L} = ${total}`)
+    : n === 3
+      ? w.twoFirst(
+          `${B} + ${f(sides[2])} = ${f(sides[1] + sides[2])}`,
+          `${f(sides[1] + sides[2])} + ${L} = ${total}`,
+        )
+      : w.pairs(`${L} + ${L} = ${f(2 * sides[0])}`, `${B} + ${B} = ${f(2 * sides[1])}`, total);
   const steps: DoStep[] = [
     show(w.walk, walk),
-    show(w.round, upToLit(walk, 4), { tap: w.tapSide }),
-    show(
-      w.sum(`${sum} = ${total}`, total),
-      upToLit(walk, 4),
-      ask(rng, w.ask, sum, [
-        [`${L} + ${B}`, w.halfway],
-        [`${L} × ${B}`, w.inside],
-      ]),
-    ),
-    show(
-      w.pairs(`${L} + ${L} = ${f(2 * l)}`, `${B} + ${B} = ${f(2 * b)}`, total),
-      upToLit(walk, 4),
-    ),
+    show(w.round, upToLit(walk, n), { tap: w.tapSide }),
+    show(w.sum(`${sum} = ${total}`, total), upToLit(walk, n), ask(rng, w.ask, sum, missing)),
+    show(easier, upToLit(walk, n)),
     show(w.yours),
   ];
 
-  // The four sides one after the other, with how long the string is so far.
-  const small = fit(l, b, 150, 66, 24);
-  const y = 24 + small.h + 62;
-  const px = (n: number) => 20 + (300 * n) / (2 * (l + b));
-  const stops = sides.map((_, i) => sides.slice(0, i + 1).reduce((x, n) => x + n, 0));
+  // The sides one after the other, with how long the string is so far.
+  const small = cornersFor(sides, 150, 66, 24);
+  const deep = Math.max(...small.map((q) => q[1])) - 24;
+  const y = 24 + deep + 62;
+  const px = (x: number) => 20 + (300 * x) / all;
+  const stops = sides.map((_, i) => sides.slice(0, i + 1).reduce((x, side) => x + side, 0));
   const inks = ["line", "lit"] as const;
-  const mid: P = [170, 24 + small.h / 2];
+  const mid = middle(small);
   const line = drawn(
     y + 40,
-    w.altString(L, B),
+    w.altString(said),
     [
-      ...upTo(0, 3).flatMap((i): Part[] => {
-        const [p, q] = [small.corners[i], small.corners[(i + 1) % 4]];
+      ...upTo(0, n - 1).flatMap((i): Part[] => {
+        const [p, q] = ends(i, small);
         return [
           open("thin", [p, q], { from: i + 1 }),
           open(inks[i % 2], [p, q], { to: i }),
-          text(outward(along(p, q, 0.5), mid, i % 2 ? 30 : 15), f(sides[i]), 17),
+          text(beside(i, small, mid, 10), f(sides[i]), 17),
           open(
             inks[i % 2],
             [
@@ -132,16 +214,20 @@ export function howToPerimeter(s: Setting): HowTo | null {
         ];
       }),
     ],
-    { taps: upTo(0, 3).map((i): P => [px(stops[i] - sides[i] / 2), y]) },
+    { taps: upTo(0, n - 1).map((i): P => [px(stops[i] - sides[i] / 2), y]) },
   );
   return {
-    prompt: w.prompt(L, B),
-    answer: String(2 * (l + b)),
+    prompt: equal
+      ? w.promptEqual(f(n), L)
+      : n === 3
+        ? w.prompt3(L, B, f(sides[2]))
+        : w.prompt(L, B),
+    answer: String(all),
     steps,
     another: [
       show(w.string, line),
-      show(w.laid(stops.map(f).join(", ")), upToLit(line, 4), { tap: w.tapString }),
-      show(w.long(total), upToLit(line, 4)),
+      show(w.laid(stops.map(f).join(", ")), upToLit(line, n), { tap: w.tapString }),
+      show(w.long(total), upToLit(line, n)),
       show(w.yoursString),
     ],
   };
@@ -154,6 +240,8 @@ export function howToAreaCount(s: Setting): HowTo | null {
   const { rng } = s;
   const w = words5(s).areaCount;
   const max = Math.min((s.params as { maxSide?: number } | null)?.maxSide ?? 6, 7);
+  const grid = s.own.visual?.kind === "grid" ? s.own.visual : null;
+  if (grid && grid.cells.length === grid.width * grid.height) return plainRows(s, max);
   const found = search(() => {
     const long = randomInt(rng, 4, max);
     const rows = randomInt(rng, 3, Math.min(6, max));
@@ -245,6 +333,75 @@ export function howToAreaCount(s: Setting): HowTo | null {
       show(w.full(`${R} × ${L} = ${f(rows * long)}`), upToLit(full, 1), { tap: w.tapFill }),
       show(w.away(T, `${f(rows * long)} − ${T} = ${f(total)}`), upToLit(crossed, 1)),
       show(w.yoursFill),
+    ],
+  };
+}
+
+/** A plain rectangle: row by row, and then column by column. */
+function plainRows(s: Setting, max: number): HowTo | null {
+  const { rng } = s;
+  const w = words5(s).areaCount;
+  const mine = s.own.visual?.kind === "grid" ? s.own.visual : null;
+  const top = Math.max(5, max);
+  const found = search(() => {
+    const [cols, rows] = [randomInt(rng, 3, top), randomInt(rng, 3, Math.min(6, top))];
+    const same = mine && [cols, rows].sort().join() === [mine.width, mine.height].sort().join();
+    return cols === rows || same ? null : { cols, rows };
+  });
+  if (!found) return null;
+  const { cols, rows } = found;
+  const [C, R, all] = [cols, rows, cols * rows].map(f);
+  const u = Math.min(30, 160 / rows);
+  const x = 150 - (cols * u) / 2;
+  const y = (r: number) => 8 + r * u;
+  const cells = (ink: "a" | "b", from: (r: number, c: number) => number) =>
+    upTo(0, rows - 1).flatMap((r) =>
+      upTo(0, cols - 1).map((c) => box(ink, x + c * u, y(r), u, u, { from: from(r, c) })),
+    );
+  const pic = drawn(
+    rows * u + 16,
+    w.altPlain(R, C),
+    [
+      ...cells("a", () => 0),
+      ...cells("b", (r) => r + 1),
+      ...upTo(1, rows).map((r) => count([x + cols * u + 26, y(r - 0.5)], r * cols, { from: r })),
+    ],
+    { taps: upTo(1, rows).map((r): P => [150, y(r - 0.5)]) },
+  );
+  const up = drawn(
+    rows * u + 44,
+    w.altUp(C, R),
+    [
+      ...cells("a", () => 0),
+      ...cells("b", (_, c) => c + 1),
+      ...upTo(1, cols).map((c) =>
+        text([x + (c - 0.5) * u, rows * u + 26], f(c * rows), 18, { ink: "lit", from: c }),
+      ),
+    ],
+    { taps: upTo(1, cols).map((c): P => [x + (c - 0.5) * u, y(rows / 2)]) },
+  );
+  const [across, down] = [`${R} × ${C} = ${all}`, `${C} × ${R} = ${all}`];
+  return {
+    prompt: w.prompt,
+    answer: String(cols * rows),
+    steps: [
+      show(w.rows, pic),
+      show(
+        w.everyRow(C),
+        pic,
+        ask(rng, w.askRow, C, [
+          [R, w.howManyRows],
+          [f(cols + 1), w.countAgain],
+        ]),
+      ),
+      show(w.rowsOf(R, C, across), upToLit(pic, rows), { tap: w.tapRow }),
+      show(w.yoursPlain),
+    ],
+    another: [
+      show(w.columns, up),
+      show(w.columnsOf(C, R, down), upToLit(up, cols), { tap: w.tapColumn }),
+      show(w.bothWays(across), upToLit(up, cols)),
+      show(w.yoursColumns),
     ],
   };
 }

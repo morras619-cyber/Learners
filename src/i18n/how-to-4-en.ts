@@ -35,6 +35,7 @@ export const howTo4En = {
     fillNought: (from: S, to: S) => `${from} is the same as ${to}, so fill in a 0.`,
     tapColumns: "Tap each column, from the right.",
     carry: "Ten of one kind make 1 of the next kind. That 1 goes to the left.",
+    noChange: "Tenths with tenths, units with units. Start at the right.",
     borrow: "Not enough? Open 1 from the left. It is worth 10 here.",
     fits: (answer: S, near: S) =>
       `${answer} is close to ${near}. So the comma is in the right place.`,
@@ -214,7 +215,8 @@ export const howTo4En = {
     onlyColoured: "That is the whole strip. Stop where the colour stops above.",
     askCut: (d: S, dk: S) =>
       `The ${d} parts must become ${dk} small ones. Into how many do we cut each part?`,
-    howManyMore: (d: S) => `That is how many come by. They come from all ${d} parts together.`,
+    howManyMore: (d: S) =>
+      `So many are added in all ${d} parts together. How many are in one part now?`,
     allOfThem: (d: S) => `That is all of them. Share them between the ${d} big parts.`,
     cutEach: (sum: S, k: S) => `${sum}. So every part is cut into ${k} small ones.`,
     tapColoured: "Tap each coloured part. Count the small ones.",

@@ -1,4 +1,5 @@
 /** Draft lesson: a number as a product of primes (Grades 6 and 7). AI-written, AI-checked only. */
+import { under } from "./under";
 import { formatNumber as f, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { disc, drawn, open, text, upToLit, type Part, type P } from "./draw";
@@ -82,18 +83,23 @@ export function howToPrimeFactors(s: Setting): HowTo | null {
   const tree = drawn(44 + depth * drop, w.altTree(N), parts, { taps });
   const [, a, b] = splits[0];
   const open_ = [a, b].filter((x) => primesOf(x).length > 1);
+  const now = open_.length ? w.notDone(open_.map(f)) : w.isDone(f(a), f(b));
   const steps: DoStep[] = [
     show(w.split(N), tree),
     show(w.first(`${N} = ${f(a)} × ${f(b)}`), upToLit(tree, 1), { tap: w.tapSplit }),
-    show(
-      open_.length ? w.notDone(open_.map(f)) : w.isDone(f(a), f(b)),
-      upToLit(tree, 1),
-      askEither(
-        w.askDone,
-        [w.yes, w.no],
-        open_.length ? 1 : 0,
-        open_.length ? w.canSplit(f(open_[0])) : w.cannot,
+    // The fact is written under the tree: "9 is not prime".
+    under(
+      show(
+        now,
+        upToLit(tree, 1),
+        askEither(
+          w.askDone,
+          [w.yes, w.no],
+          open_.length ? 1 : 0,
+          open_.length ? w.canSplit(f(open_[0])) : w.cannot,
+        ),
       ),
+      now.split(". ")[0],
     ),
     ...(splits.length > 1
       ? [show(w.allPrime(primes.map(f)), upToLit(tree, lit), { tap: w.tapSplit })]
