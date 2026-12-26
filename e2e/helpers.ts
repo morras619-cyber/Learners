@@ -117,3 +117,22 @@ export async function topicInItsTerm(page: Page, name: string | RegExp) {
   if ((await term.getAttribute("open")) === null) await term.locator("summary").click();
   return term.getByRole("link", { name }).first();
 }
+
+/**
+ * My Calendar shows one study plan. A day without a session has no study section: the suggested
+ * days stand in their own week (late in the week that is the next one).
+ */
+export async function seesStudyPlan(page: Page) {
+  const study = page.getByTestId("calendar-study").filter({ visible: true });
+  if ((await study.count()) > 0)
+    await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
+  else {
+    const suggested = page.getByTestId("suggested-study").filter({ visible: true }).first();
+    if ((await suggested.count()) === 0)
+      await page.getByRole("link", { name: "Next week" }).filter({ visible: true }).click();
+    await expect(suggested).toBeVisible();
+  }
+  await expect(page.getByText("The plan changes by itself.").filter({ visible: true })).toHaveCount(
+    1,
+  );
+}

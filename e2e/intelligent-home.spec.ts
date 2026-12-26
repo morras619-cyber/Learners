@@ -9,7 +9,14 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { check } from "./a11y";
-import { freshVisitor, logIn, signUpConfirmedParent, topicInItsTerm, uniqueEmail } from "./helpers";
+import {
+  freshVisitor,
+  logIn,
+  seesStudyPlan,
+  signUpConfirmedParent,
+  topicInItsTerm,
+  uniqueEmail,
+} from "./helpers";
 
 async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = false) {
   const email = uniqueEmail(tag);
@@ -773,20 +780,7 @@ test.describe("switch on", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     // LE5.02 (Q7-b): the study plan is inside My Calendar, apart from the recorded dates. The old
     // study address leads there, and the home has no study card.
-    const study = page.getByTestId("calendar-study").filter({ visible: true });
-    // A day without a session has no study section: the suggested days stand in their own week
-    // (late in the week that is the next one).
-    if ((await study.count()) > 0)
-      await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
-    else {
-      const suggested = page.getByTestId("suggested-study").filter({ visible: true }).first();
-      if ((await suggested.count()) === 0)
-        await page.getByRole("link", { name: "Next week" }).filter({ visible: true }).click();
-      await expect(suggested).toBeVisible();
-    }
-    await expect(
-      page.getByText("The plan changes by itself.").filter({ visible: true }),
-    ).toHaveCount(1);
+    await seesStudyPlan(page);
     await page.goto("/kids/study");
     await expect(page).toHaveURL(/\/kids\/calendar#study$/);
     await page.goto("/kids/home");

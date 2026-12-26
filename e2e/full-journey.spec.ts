@@ -12,7 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, logIn, seesStudyPlan, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 const URL_ = process.env.FULL_JOURNEY_URL;
 const SHOTS = process.env.FULL_JOURNEY_SHOTS;
@@ -196,10 +196,7 @@ test("one connected day: Bongi's teaching, calendar, plan and Exam Centre", asyn
   // My Calendar: the test the parent recorded, and one study plan that prepares for it.
   await page.goto("/kids/calendar");
   await expect(page.getByText("Fractions test").filter({ visible: true }).first()).toBeVisible();
-  // The study section on a day with a session, otherwise the suggested days in the week.
-  await expect(page.getByText("The plan changes by itself.").filter({ visible: true })).toHaveCount(
-    1,
-  );
+  await seesStudyPlan(page);
   await shot(page, "day-4-my-calendar");
 
   // Exam Centre: a practice test on his own topics, calm, no hints, no result until the end.
