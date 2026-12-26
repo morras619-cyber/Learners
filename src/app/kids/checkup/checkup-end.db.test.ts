@@ -376,7 +376,7 @@ describe("the lesson to look at together", () => {
           expect(steps.length).toBeGreaterThan(1);
           const said = steps.map((s) => s.say).join(" ");
           expect(said).not.toMatch(
-            /Now you try|Now your question|Yours has|Probeer nou self|Nou jou|Joune/,
+            /Now you\b|Your story|Nou jy|Jou storie|Now you try|Now your question|Yours has|Probeer nou self|Nou jou|Joune/,
           );
         }
       }

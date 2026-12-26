@@ -338,13 +338,13 @@ describe("phone practice: the website's engine, no answers before answering", ()
     // As before, for an app that only shows words: no words that point at a picture.
     expect(example.steps.length).toBeGreaterThan(0);
     const said = example.steps.map((s: { say: string }) => s.say).join(" ");
-    expect(said).not.toContain(howToEn.order.shorter("|", "|").split("|")[0]);
-    expect(said).not.toContain("Now you try");
+    expect(said).not.toContain(howToEn.order.shorter("|").split("|")[0]);
+    expect(said).not.toMatch(/Now you\b/);
     // The lesson: pictures, something to do, a second way, back to the child's own question.
     const { lesson } = example;
     expect(lesson).toMatchObject({ band: "middle", yours: true, heading: "An example" });
     expect(lesson.ways).toHaveLength(2);
-    expect(lesson.ways[0][0].say).toContain(howToEn.order.shorter("|", "|").split("|")[0]);
+    expect(lesson.ways[0][0].say).toContain(howToEn.order.shorter("|").split("|")[0]);
     for (const way of lesson.ways) {
       expect(way.some((s: { show: unknown }) => s.show)).toBe(true);
     }

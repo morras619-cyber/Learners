@@ -67,13 +67,16 @@ export function PizzaFrame({
       win.postMessage(JSON.stringify({ type: "pizza-reply", id: m.id, ...reply }), "*");
     }
     window.addEventListener("message", onMessage);
+    // The game opens only once this page listens. Written into the page by the server, it could ask
+    // for its first order too early on a slow phone: nobody answered, and the shop stayed empty.
+    const el = frame.current;
+    if (el && el.srcdoc !== html) el.srcdoc = html;
     return () => window.removeEventListener("message", onMessage);
-  }, [router, topicId]);
+  }, [router, topicId, html]);
   return (
     <iframe
       ref={frame}
       title={title}
-      srcDoc={html}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       className="h-[calc(100dvh-9rem)] min-h-[560px] w-full rounded-2xl border-0 bg-[#FFF7E6]"
