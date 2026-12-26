@@ -85,6 +85,58 @@ Built behind `INTELLIGENT_HOME`, for the home, the subject page, the end of a se
   next topic is added.
 - What FD-0064 leaves open is question 462.
 
+## Help on a hard topic, and looking back (FD-0098, #146; 26 December 2026)
+
+The planner now reads the evidence that the app already has (`src/learning/planner/difficulty.ts`) and
+answers with a change in the teaching, in that topic, before an unrelated one. It is the same planner
+on every surface, only behind `INTELLIGENT_HOME`, and nothing about marking, evidence, thresholds or
+the Brain's switches changed.
+
+**What counts as hard** (existing constants only)
+
+| Kind       | Rule                                                                                                                                                                         | Where the numbers live                                    |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Persistent | the stored "needs practice" flag of an objective, or the same rule on the topic's own answers together: 6 answers, 2 sessions, under half of the last 10 right               | `WEAK`, `RECENT_WINDOW` (`practice/mastery.ts`)           |
+|            | Grade 6 fractions: the Brain's own flag instead                                                                                                                              | `needsTeaching` (`practice/brain-states.ts`)              |
+| Once hard  | the topic's last round in the past 7 days had fewer than half right, or one mix-up came back twice in two sessions. It says nothing about the child and tells adults nothing | `underHalf`, `RULES.memory.daysAgo`, `MIX_UP_MIN`, `WEAK` |
+
+**What is offered in the topic**
+
+1. The Brain's own step there, if it has one that is not a first look (teaching, hints, a memory check).
+2. Else a short "Show me first" round (5 questions, on the parts that were hard) that opens the lesson.
+3. The next time the same, but beginning with the lesson's second way.
+4. The topic's own check-up where it has one, which leads to the guided teaching; else a smaller step
+   (the easiest level), for a child who works above it.
+5. Nothing left: adults are told on the parent's page, and the child reads, on the topic's page and at
+   the end of that round, "Let's do this one with a grown-up next." After 14 days without help
+   (`RULES.rounds.pauseDays`) the ways begin again.
+
+A way is passed over once it did not help: a sitting with at least 2 answers and under half right
+(`EARLY_HELP`). While a topic is hard, an ordinary round on it is never the invitation, also when it is
+the class topic or a test topic. "Start practice" on the topic's own page stays as it was.
+
+**The order**
+
+0. Rests, stops and other holds always win. A hold on any skill of a topic also stops this help there.
+1. Open work, also today's unfinished help round.
+2. A recorded test today or tomorrow (`REHEARSAL_DAYS_BEFORE`, the study plan's own last days).
+3. A persistent difficulty, unless there was a help or teaching sitting today.
+4. The class topic.
+5. A memory check the Brain says is due, then a topic that was hard once.
+6. The Brain's own order, first check-ups included.
+7. The next topic after a finished one, and looking back at older work.
+
+After one help or teaching sitting the planner moves on for the day, also from other hard topics, and
+the topic helped comes last. Several hard topics take turns: the one helped longest ago comes first.
+
+**Looking back** is the existing memory challenge (`RULES.memory`: 3 objectives not practised for 7
+days). It is offered once a day, when nothing above waits, or in place of a second round on the class
+topic or a second check-up on one day. It is ordinary practice: its purpose is "explore", never
+"retention_check", and it says nothing about remembering. A subject with a teaching journey still open
+is left out, because practice in between would spoil that journey's own memory checks (#106).
+
+`src/learning/planner/week.db.test.ts` plays ten days with and without all this.
+
 ## Review fixes (24 December 2026)
 
 Both reviews were read-only, and `git status` was clean after each. The assessment-specialist gave
