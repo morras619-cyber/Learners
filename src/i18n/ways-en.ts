@@ -107,7 +107,8 @@ export const waysEn = {
     /** Told apart by the question. */
     "ratio-parts": "Check: add everyone's share. Do you get all the money?",
     mode: "Check: count how often each number comes up. Does yours come up most?",
-    median: "Check: put them in order. Are there as many numbers before yours as after it?",
+    median:
+      "Check: put them in order. Cross off one from each end, again and again. Is yours the one left?",
     mean: "Check: multiply yours by how many numbers there are. Do you get their total?",
     range: "Check: add it to the smallest number. Do you get the biggest?",
     lcm: "Check: divide yours by both numbers. Is nothing left over?",
