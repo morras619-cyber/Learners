@@ -210,11 +210,14 @@ describe("How it is going", () => {
     ]);
     const page = both({ p });
     expect(words(page)).not.toMatch(FORBIDDEN);
-    // Beside many answers that were not right, "nothing to do" is not said (walk of 26 December).
+    // Beside many answers that were not right "nothing to do" is not said, nor "show me an example"
+    // of what was mostly not right (walk and review of 26 December): only a chat.
     const nothing = "You do not need to do anything now.";
     if (group === "needs") {
-      expect(page).toContain("If you like, ask Neo to show you an example");
+      expect(page).toContain("If you like, ask Neo what they learnt.");
+      expect(page).not.toContain("to show you an example");
       expect(page).not.toContain(nothing);
+      expect(page).toContain("Nothing shown alone yet; 1 topic needs more teaching.");
     } else expect(page).toContain(nothing);
   });
 
@@ -230,7 +233,7 @@ describe("How it is going", () => {
     });
     const page = await html(f.childId, f.parentId);
     expect(words(page)).toContain(`Alone: ${2 * parts} of ${5 * parts} right`);
-    expect(words(page)).toContain(`With help: ${5 * parts} of ${5 * parts} right`);
+    expect(words(page)).toContain(`Help before answering: ${5 * parts} of ${5 * parts} right`);
   });
 
   it("only work with help: we don't know yet, never 'can do alone'", async () => {
@@ -385,7 +388,9 @@ describe("How it is going", () => {
     expect(all).toEqual({ own: { right: 1, of: 1 }, helped: { right: 2, of: 3 }, after: 1 });
     const item = p.subjects.flatMap((x) => x.items).find((x) => tally(x.answers).helped.of > 0);
     if (item) expect(tally(item.answers)).toEqual(all);
-    expect(await html(f.childId, f.parentId)).not.toContain("With help:</strong> no answers");
+    expect(await html(f.childId, f.parentId)).not.toContain(
+      "Help before answering:</strong> no answers",
+    );
     // The week: a child who only did teaching sittings did practise.
     const w = await parentWeek(db, f.parentId, f.childId, opts());
     expect(tally(w.answers)).toEqual(all);
@@ -995,10 +1000,15 @@ describe("The dashboard is short (LE8.03, LE8.41, LE8.43; founder, 25 December 2
     before(asking, 'data-testid="msg-you"', 'data-testid="status-now"');
     expect(asking).toContain("We need your help");
     expect(asking).toContain("Please have a short chat with Neo&#x27;s teacher about: Fractions.");
-    // An idea is no request: first that nothing is needed, then the idea.
-    const idea = dash({ p: { ...p, youCan: { kind: "try_together", title: "Fractions" } } });
+    // An idea is no request, and "nothing to do" is not said beside it. It says why it is named.
+    const idea = dash({
+      p: { ...p, youCan: { kind: "try_together", title: "Fractions", needs: true } },
+    });
     before(idea, 'data-testid="msg-you"', 'data-testid="status-now"');
-    before(idea, "You do not need to do anything now.", "If you like, ask Neo");
+    expect(idea).toContain(
+      "If you like, ask Neo to show you an example: Fractions (still needs more teaching).",
+    );
+    expect(idea).not.toContain("You do not need to do anything now.");
     expect(idea).not.toContain("We need your help");
     expect(answer(idea)).toContain('data-testid="msg-next"');
     // OQ327: beside open teaching "nothing to do" is never said.
@@ -1283,7 +1293,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
     expect(tally(p.subjects[0].answers)).toEqual(counted);
     const page = words(await html(f.childId, f.parentId));
     expect(page).toContain(`Alone: ${2 * parts} of ${5 * parts} right`);
-    expect(page).toContain(`With help: ${5 * parts} of ${5 * parts} right`);
+    expect(page).toContain(`Help before answering: ${5 * parts} of ${5 * parts} right`);
   });
 
   it("only this child's own answers, never another child's or another family's", async () => {
@@ -1346,10 +1356,10 @@ describe("The bars and what went well (parent-story.ts)", () => {
     const two = await home();
     expect(two.match(/data-testid="child-card"/g)).toHaveLength(2);
     // The answer, the week, where things stand, and whether to do anything; the rest is one tap away.
-    // While nothing is known yet, the facts stand where a row of question marks would.
-    for (const x of ["answer", "fact-worked", "fact-stuck", "glance-week", "msg-you"])
+    // While nothing is known yet, one fact stands where a row of question marks would.
+    for (const x of ["answer", "fact-stuck", "glance-week", "msg-you"])
       expect(two).toContain(`data-testid="${x}"`);
-    for (const x of ["highlights", "msg-next", "group-picture"])
+    for (const x of ["fact-worked", "highlights", "msg-next", "group-picture"])
       expect(two).not.toContain(`data-testid="${x}"`);
   });
 
@@ -1363,7 +1373,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
       kind: "offer",
       purpose: "diagnose",
       title: "Halves",
-      before: { title, chosenBy: "class_topic" },
+      before: { title, why: "needs", chosenBy: "class_topic" },
     };
     const page = words(
       renderToStaticMarkup(
@@ -1378,7 +1388,9 @@ describe("The bars and what went well (parent-story.ts)", () => {
     // Its status once; and once in each fact: what was worked on, and where it got stuck.
     const times = (s: string) => s.toLowerCase().split(title.toLowerCase()).length - 1;
     expect(
-      [/questions on [^.]*\./, /got stuck most in: [^.]*\./].map((x) => times(page.match(x)![0])),
+      [/questions on [^.]*\./, /most not right at first: [^.]*\./].map((x) =>
+        times(page.match(x)![0]),
+      ),
     ).toEqual([1, 1]);
     expect(times(page)).toBe(3);
   });
@@ -1390,21 +1402,21 @@ describe("The bars and what went well (parent-story.ts)", () => {
     const p = await parentProgress(db, f.parentId, f.childId, opts());
     const id = p.subjects[0].items[0].id;
     expect(p.facts?.stuck).toMatchObject([{ topicId: id, notRight: 4 * parts, of: 5 * parts }]);
-    expect(p.youCan).toMatchObject({ kind: "try_together", facts: true });
+    expect(p.youCan).toEqual({ kind: "chat" });
     {
       const today = "2027-03-03";
       const page = words(renderToStaticMarkup(createElement(ProgressView, { p, today })));
       // The honest answer stays, beside the facts.
       expect(page).toContain("We don't know yet");
-      expect(page).toContain(`${4 * parts} of ${5 * parts} questions not right at first`);
-      expect(page).toContain("If you like, ask Neo to show you an example");
+      expect(page).toContain(`${4 * parts} of ${5 * parts} questions)`);
+      expect(page).toContain("If you like, ask Neo what they learnt.");
       expect(page).not.toContain("You do not need to do anything now");
       expect(page).not.toMatch(FORBIDDEN);
     }
     // The phone app gets the same facts and the same idea.
     const phone = await parentChildProgress(db, f.parentId, f.childId, opts());
     expect(phone!.answer.facts.join(" ")).toContain(`${4 * parts} of ${5 * parts} questions`);
-    expect(phone!.youCan).toEqual({ kind: "try_together", title: expect.any(String) });
+    expect(phone!.youCan).toEqual({ kind: "chat" });
     // A lesson that was opened, without one answer yet: told as opened, never as "No lessons".
     const skill = await db.diagnosticSkill.findFirstOrThrow();
     await db.practiceSession.create({
@@ -1429,7 +1441,69 @@ describe("The bars and what went well (parent-story.ts)", () => {
     const q = await parentProgress(db, other.parentId, other.childId, opts());
     expect(sure.parts).toBe(parts);
     expect(q.facts?.stuck).toEqual([]);
+    expect(q.facts?.right).toMatchObject([{ topicId: id, of: 5 * parts }]); // the good news stays
     expect(q.facts?.lessons).toEqual([]); // never the other family's
     expect(q.youCan).toEqual({ kind: "nothing" });
+  });
+
+  it("a practice test counts as practised, and one hard topic is connected with what comes next", async () => {
+    const f = await family();
+    const maths = await db.subject.findFirstOrThrow({ where: { code: "MATH" } });
+    const { topic, parts } = await practise(f.childId, [1], { right: 5 });
+    const tested = await db.topic.findFirstOrThrow({
+      where: {
+        subjectId: maths.id,
+        grade: { number: 6 },
+        id: { not: topic.id },
+        kind: "topic",
+        objectives: { some: { questions: { some: { source: "template" } } } },
+      },
+    });
+    const before = await parentProgress(db, f.parentId, f.childId, opts());
+    const question = await db.question.findFirstOrThrow({
+      where: { objective: { topicId: tested.id } },
+    });
+    const item = { topicId: tested.id, questionId: question.id, prompt: "1 + 1", type: "number" };
+    await db.practiceTest.create({
+      data: {
+        learnerProfileId: f.childId,
+        subjectId: maths.id,
+        kind: "full",
+        plan: { items: [item, item], missingTopicIds: [], onPaper: [] },
+        questionCount: 2,
+        marksTotal: 2,
+        marksAwarded: 0,
+        minutes: 30,
+        startedAt: NOW,
+        completedAt: NOW,
+        answers: {
+          create: [0, 1].map((questionIndex) => ({
+            questionIndex,
+            topicId: tested.id,
+            questionId: question.id,
+            shown: {},
+            answerGiven: "3",
+            isCorrect: false,
+            marks: 1,
+            marksAwarded: 0,
+            markedBy: "app" as const,
+            answeredAt: NOW,
+          })),
+        },
+      },
+    });
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    expect(p.subjects[0].practised.done).toBe(before.subjects[0].practised.done + 1);
+    expect(p.facts?.stuck).toMatchObject([{ topicId: tested.id, notRight: 2, of: 2 }]);
+    expect(p.facts?.right).toMatchObject([{ topicId: topic.id, of: 5 * parts }]);
+    // Two of two not right: a chat, not "show me"; and what was hard has a place beside "Next".
+    expect(p.youCan).toEqual({ kind: "chat" });
+    if (p.next.kind === "offer" && p.next.title !== p.facts!.stuck[0].title)
+      expect(p.next.before).toMatchObject({ why: "notRight", title: p.facts!.stuck[0].title });
+    const page = words(
+      renderToStaticMarkup(createElement(ProgressView, { p, today: "2027-03-03" })),
+    );
+    expect(page).toContain("2 of 2 questions");
+    expect(page).toContain("right at first");
   });
 });

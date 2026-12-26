@@ -8,6 +8,7 @@
 import { saDay } from "@/diagnosis/evidence";
 import { addDays, mondayOf } from "@/lib/calendar";
 import type { DayWork } from "./day-work";
+import { mostlyNotRight } from "./parent-facts";
 import type { ParentProgress } from "./parent-progress";
 
 /** One bar: a day of a week, or a week of a month. */
@@ -156,7 +157,8 @@ export function highlights(
       const own = did.filter((a) => a.own);
       return { title: x.title, right: own.filter((a) => a.correct).length, of: own.length };
     })
-    .filter((n) => n.right > 0 && (!now || fine(n.title)))
+    // "2 of 10 right" is no good news; it is told where the questions are counted.
+    .filter((n) => n.right > 0 && !mostlyNotRight(n.right, n.of) && (!now || fine(n.title)))
     .sort((a, b) => b.right - a.right);
   const helped = worked
     .map(({ x, did }) => ({ title: x.title, count: did.filter((a) => !a.own).length }))
@@ -215,7 +217,13 @@ export function besideRequest(
   // The facts (parent-facts.ts) already say where it got stuck. What was right stays named.
   const counted = (p.facts?.stuck ?? []).map((x) => x.title);
   return {
-    well: h.well,
+    // A topic that was all right at first is told by the facts too.
+    well: {
+      ...h.well,
+      items: h.well.items.filter(
+        (x) => h.well.judged || !(p.facts?.right ?? []).some((r) => r.title === x.title),
+      ),
+    },
     help: {
       ...h.help,
       items: h.help.items.filter(
@@ -240,7 +248,7 @@ export function dashboardStory(p: ParentProgress, today: string, kind: WorkBars[
   };
 }
 
-/** What a page already says needs more teaching: named with that status, or in the request. */
+/** What a page already says is hard: named with that status, or in the request. */
 export const saidToNeed = (
   h: Highlights | null,
   p: Pick<ParentProgress, "youCan" | "alsoAsked">,
@@ -254,5 +262,17 @@ export const judgedTitles = (h: Highlights) =>
 /** The same for a glance (Glance.tsx), which names one of each. */
 export function saidAtAGlance(p: ParentProgress, today: string) {
   const h = besideRequest(currentStory(p, today).h, p);
-  return saidToNeed({ ...h, help: { ...h.help, items: h.help.items.slice(0, 1) } }, p);
+  return [
+    ...saidToNeed({ ...h, help: { ...h.help, items: h.help.items.slice(0, 1) } }, p),
+    ...(p.facts?.stuck ?? []).map((x) => x.title),
+  ];
+}
+/** The same for "How it is going": beside the bars, or under "Where things stand now". */
+export function saidOnDashboard(p: ParentProgress, h: Highlights, all: ParentProgress) {
+  const needs = p.subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
+  return [
+    ...saidToNeed(h, all),
+    ...needs.slice(0, 2).map((x) => x.title),
+    ...(all.facts?.stuck ?? []).map((x) => x.title),
+  ];
 }

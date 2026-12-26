@@ -531,9 +531,23 @@ test("the family home: short cards between children, the whole story for an only
     for (const n of named) assert.ok(!text.includes(n.heading), text);
 });
 
-test("facts while nothing is known yet: two on a card between children, all of them on the child's page", () => {
+test("a coming test names the first topic that is not ready, never a count of ready ones", () => {
+  const w = WORDS[0];
+  const t = (title, readiness) => ({ title, readiness });
+  assert.equal(v.readyLine({ topics: [t("Mass", "needs_work"), t("Time", "ready")] }, w), "Mass: Needs more work");
+  assert.equal(v.readyLine({ topics: [t("Time", "ready")] }, w), null);
+  assert.equal(v.readyLine({ topics: [] }, w), w.parent.ready.noTopics);
+});
+
+test("nothing is announced as next on a skill the teacher is asked about", () => {
+  assert.equal(v.showsNext({ next: { kind: "offer", title: "Halves", withTeacher: true } }), false);
+  assert.equal(v.showsNext({ next: { kind: "offer", title: "Halves" } }), true);
+  assert.equal(v.showsNext({ next: null }), false);
+});
+
+test("facts while nothing is known yet: one on a card between children, all of them on the child's page", () => {
   const a = { main: "We don't know yet.", facts: ["Today: 9.", "Stuck: 2.", "Lessons: 1."], more: ["More."] };
-  assert.deepEqual(v.shortAnswer(a), ["We don't know yet.", "Today: 9.", "Stuck: 2."]);
+  assert.deepEqual(v.shortAnswer(a), ["We don't know yet.", "Today: 9."]);
   assert.deepEqual(v.answerLines(a), [a.main, ...a.facts, "More."]);
   // Without an answer and without facts, the line about what was done; an older server sends no facts.
   assert.deepEqual(v.shortAnswer({ main: null, more: ["So far: 9 questions."] }), ["So far: 9 questions."]);

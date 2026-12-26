@@ -2,7 +2,8 @@
  * What a child did, topic by topic, for a parent who otherwise reads only "We don't know yet"
  * (third walk of 26 December 2026: a child with 11 of 16 answers not right read the same as every
  * other child). Facts from stored rows, each with its count: what was worked on, in which topics
- * most questions were not right at first, and which lessons were opened. Nothing is concluded: no
+ * most questions were not right at first, in which all were, and which lessons were opened. "Show
+ * me how" is counted apart (what-i-did.ts), as on the week's page. Nothing is concluded: no
  * level, no cause, no threshold ("most" is only the highest count). A written test answer that
  * still waits for the parent is left out of what was right or not (exams/checked-answers.ts).
  *
@@ -25,9 +26,17 @@ export type Facts = {
   };
   /** The topics with most questions not right at first; `helped`: of those, then right with help. */
   stuck: { topicId: string; notRight: number; of: number; helped: number }[];
-  /** Lessons and "Show me how" pages opened, so far. Opened, never "learnt". */
+  /** Every checked question right at first: good news, however little is known yet. */
+  right: { topicId: string; of: number }[];
+  /** Lessons opened, so far. Opened, never "learnt". */
   lessons: { topicId: string; times: number }[];
 };
+
+/**
+ * More not right than right. Only for the choice of what is shown: such a count is never named as
+ * something that went well, and a parent is never asked to have the child show it (question 477).
+ */
+export const mostlyNotRight = (right: number, of: number) => of - right > right;
 
 type Row = {
   topicId: string;
@@ -62,7 +71,12 @@ export function factsOf(rows: readonly Row[], opened: readonly string[], now: Da
       checkup: xs.every((x) => x.checkup),
     }))
     .sort((a, b) => b.questions - a.questions);
-  const stuck = group(rows.filter((r) => r.right !== null))
+  const checked = group(rows.filter((r) => r.right !== null));
+  const right = checked
+    .filter(({ xs }) => xs.every((x) => x.right))
+    .map(({ topicId, xs }) => ({ topicId, of: xs.length }))
+    .sort((a, b) => b.of - a.of);
+  const stuck = checked
     .map(({ topicId, xs }) => ({
       topicId,
       notRight: xs.filter((x) => !x.right).length,
@@ -82,6 +96,7 @@ export function factsOf(rows: readonly Row[], opened: readonly string[], now: Da
       more: Math.max(0, worked.length - NAMES),
     },
     stuck: stuck.slice(0, NAMES),
+    right: right.slice(0, NAMES),
     lessons: lessons.slice(0, NAMES),
   };
 }
@@ -99,10 +114,9 @@ export async function factsFor(
       select: {
         answeredAt: true,
         isCorrect: true,
-        exampleShown: true,
         objective: { select: { topicId: true } },
         practiceSession: { select: { kind: true, topicId: true } },
-        helpTries: { select: { isCorrect: true, gaveUp: true, help: true } },
+        helpTries: { select: { isCorrect: true, gaveUp: true } },
       },
     }),
     db.practiceSession.findMany({
@@ -138,15 +152,9 @@ export async function factsFor(
     })),
     ...tests.flat(),
   ];
-  // "Show me how" on a practice question, as what-i-did.ts counts it.
-  const shown = attempts.filter(
-    (a) =>
-      a.practiceSession.kind === "practice" &&
-      (a.exampleShown || a.helpTries.some((t) => t.help === "example")),
-  );
   return factsOf(
     rows,
-    [...sessions.map((s) => s.topicId), ...shown.map((a) => a.objective.topicId)],
+    sessions.map((s) => s.topicId),
     o.now,
   );
 }

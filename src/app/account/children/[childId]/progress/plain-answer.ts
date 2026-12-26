@@ -4,17 +4,21 @@
  */
 import { displayTitle } from "@/components/kids/title";
 import type { ParentProgress } from "@/dashboard/parent-progress";
+import { helpLessons } from "@/i18n/help-lessons";
 import { calmWords, shortDate } from "./calm-words";
 import { overviewWords } from "./overview-words";
 import { progressWords } from "./progress-words";
 
-/** `short`: on a card between other children, one sentence and at most two facts. */
+/** `short`: on a card between other children, one sentence and one fact. */
 export function plainAnswer(p: ParentProgress, short = false) {
   const c = calmWords(p.language);
   const w = progressWords(p.language);
   const items = p.subjects.flatMap((s) => s.items);
   const alone = items.filter((x) => x.group === "alone").length;
   const early = items.every((x) => x.group === "unknown");
+  // None shown alone, and not all of it unknown: what needs more teaching, else what is under way.
+  const most = items.some((x) => x.group === "needs") ? "needs" : "learning";
+  const stands = items.filter((x) => x.group === most);
   const main =
     items.length === 0
       ? p.subjects.length + p.tests.length > 0 || p.activity
@@ -26,7 +30,11 @@ export function plainAnswer(p: ParentProgress, short = false) {
           ? `${w.group.unknown}. ${overviewWords(p.language).few}`
           : alone > 0
             ? c.alone(p.child.nickname, alone)
-            : null;
+            : c.noneAlone(
+                most,
+                stands.length,
+                stands.every((x) => x.steps),
+              );
   // What was done is a true fact on the first day too, when nothing can be said yet; and today's
   // work is told of every child, also one whose topics already stand somewhere.
   const done = early ? p.checkups[0] : undefined;
@@ -36,23 +44,29 @@ export function plainAnswer(p: ParentProgress, short = false) {
     p.activity && !f && (early || alone === 0 || p.activity.today) ? c.activity(p.activity) : null;
   const say = <T extends { title: string }>(xs: T[]) =>
     xs.map((x) => ({ ...x, title: displayTitle(x.title) }));
-  // Between other children: the first topic of each line, and what then went right with help is
-  // told on the child's own page.
-  const { topics, more } = f?.worked ?? { topics: [], more: 0 };
-  const worked = short
-    ? { topics: topics.slice(0, 1), more: more + Math.max(0, topics.length - 1) }
-    : { topics, more };
-  const all = f?.stuck ?? [];
-  const stuck = short ? all.slice(0, 1).map((x) => ({ ...x, helped: 0 })) : all;
-  /** What was done, where nothing can be said yet: each line one fact with its count. */
-  const facts = f
+  // Lessons and "Show me how" are counted apart, as on the week's page.
+  const opened = [
+    f && f.lessons.length > 0 ? c.opened(say(f.lessons)) : null,
+    helpLessons(p.language, p.child.nickname, p.helpLessons, "soFar"),
+  ].filter((x) => x !== null);
+  /** What was done, where little can be said yet: each line one fact with its count. */
+  const all = f
     ? [
-        { id: "worked", text: c.worked({ ...f.worked, ...worked, topics: say(worked.topics) }) },
-        ...(stuck.length > 0 ? [{ id: "stuck", text: c.stuck(say(stuck)) }] : []),
-        ...(f.lessons.length > 0 ? [{ id: "opened", text: c.opened(say(f.lessons)) }] : []),
+        { id: "worked", text: c.worked({ ...f.worked, topics: say(f.worked.topics) }) },
+        ...(f.stuck.length > 0 ? [{ id: "stuck", text: c.stuck(say(f.stuck)) }] : []),
+        ...(f.right.length > 0 ? [{ id: "right", text: c.rightFirst(say(f.right)) }] : []),
+        ...(opened.length > 0 ? [{ id: "opened", text: opened.join(" ") }] : []),
       ]
     : [];
-  if (short) facts.splice(2);
+  // Between other children one line: what was hard, else what went right, else what was done.
+  const one = !f
+    ? []
+    : f.stuck.length > 0
+      ? [{ id: "stuck", text: c.stuck(say(f.stuck.slice(0, 1).map((x) => ({ ...x, helped: 0 })))) }]
+      : f.right.length > 0
+        ? [{ id: "right", text: c.rightFirst(say(f.right.slice(0, 1))) }]
+        : all.slice(0, 1);
+  const facts = short ? one : all;
   const told = f?.worked.topics.some((t) => t.checkup && t.topicId === done?.topicId);
   const checkup =
     done && !told

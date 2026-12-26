@@ -35,6 +35,7 @@ import type { ChosenBy, Purpose, Situation } from "@/learning/planner/types";
 import { teachingRecord, type TeachingRecord } from "@/learning/teaching-record";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
+import { planFor } from "@/lib/study";
 import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
@@ -48,7 +49,7 @@ import {
   type Activity,
   type CheckupsDone,
 } from "./parent-activity";
-import { factsFor, type Facts } from "./parent-facts";
+import { factsFor, mostlyNotRight, type Facts } from "./parent-facts";
 import { workOf, type DayWork } from "./day-work";
 import { tellApart } from "./tell-apart";
 
@@ -148,6 +149,18 @@ export type TestResult = {
   metBefore: number;
 };
 
+/**
+ * What was hard and is not what comes next: a topic that needs more teaching, else the one with
+ * most questions not right at first. `chosenBy`: the planner's rule that put the other one first.
+ * `where`: the child can choose it, or a test's study plan has it; else it is not planned yet.
+ */
+export type Before = {
+  title: string;
+  why: "needs" | "notRight";
+  chosenBy: ChosenBy | null;
+  where?: "choice" | "plan";
+};
+
 /** What the one planner would offer next, with the name of what it is about. */
 export type Next =
   | {
@@ -156,10 +169,11 @@ export type Next =
       title: string;
       testDay?: string;
       allAlone?: true;
-      /** Another skill or topic still needs more teaching, and which rule put this one first. */
-      before?: { title: string; chosenBy: ChosenBy | null };
+      before?: Before;
+      /** The teacher is asked about this same skill: "a short lesson next" would contradict it. */
+      withTeacher?: true;
     }
-  | { kind: "none"; situation: Situation }
+  | { kind: "none"; situation: Situation; before?: Before }
   | { kind: "off" }
   | { kind: "unavailable" };
 
@@ -169,8 +183,8 @@ export type YouCan =
   /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
   | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
-  /** `facts`: beside the counts of what was not right so far (parent-facts.ts). */
-  | { kind: "try_together"; title: string; facts?: true }
+  /** `needs`: named because it still needs more teaching. */
+  | { kind: "try_together"; title: string; needs?: true }
   | { kind: "chat" }
   | { kind: "nothing" };
 
@@ -382,6 +396,7 @@ export type NamedFacts = {
     topics: WithTitle<Facts["worked"]["topics"][number]>[];
   };
   stuck: WithTitle<Facts["stuck"][number]>[];
+  right: WithTitle<Facts["right"][number]>[];
   lessons: WithTitle<Facts["lessons"][number]>[];
 };
 export type ParentProgress = {
@@ -488,7 +503,7 @@ export async function parentProgress(
       ...progress.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
       ...(nextTopic ? [nextTopic] : []),
       ...checkups.map((c) => c.topicId),
-      ...(facts ? [facts.worked.topics, facts.stuck, facts.lessons].flat() : []).map(
+      ...(facts ? [facts.worked.topics, facts.stuck, facts.right, facts.lessons].flat() : []).map(
         (x) => x.topicId,
       ),
     ]),
@@ -571,10 +586,10 @@ export async function parentProgress(
     ];
     if (items.length === 0 && answers.length === 0) return [];
     const n = subjectNames.find((x) => x.code === s.code);
-    // LE8.06: how much of the plan was practised at all. A count, never a judgement.
+    // LE8.06: how much of the plan was practised at all, practice tests too. Never a judgement.
     const done = new Set([
       ...s.items.map((x) => x.topicId),
-      ...[...practice, ...sittings].flatMap((a) =>
+      ...[...practice, ...sittings, ...inTests].flatMap((a) =>
         s.topicIds.includes(a.topicId) ? [a.topicId] : [],
       ),
     ]).size;
@@ -605,8 +620,32 @@ export async function parentProgress(
     (planned.skillId && x.id !== x.topicId
       ? x.id === planned.skillId
       : x.topicId === planned.topicId);
-  const other = planned.kind === "offer" && !needing.some(isNext) ? needing[0] : undefined;
-  const before = other && subjects.flatMap((s) => s.items).find((x) => x.id === other.id);
+  const other = !needing.some(isNext) ? needing[0] : undefined;
+  const hard = facts?.stuck[0];
+  const notNext = other
+    ? {
+        topicId: other.topicId,
+        skillId: other.id === other.topicId ? undefined : other.id,
+        title: subjects.flatMap((s) => s.items).find((x) => x.id === other.id)?.title ?? "",
+        why: "needs" as const,
+      }
+    : hard && !(planned.kind === "offer" && planned.topicId === hard.topicId)
+      ? {
+          topicId: hard.topicId,
+          skillId: undefined,
+          title: topicName(hard.topicId),
+          why: "notRight" as const,
+        }
+      : null;
+  const before: Before | undefined =
+    notNext && notNext.title !== "" && (planned.kind === "offer" || planned.kind === "none")
+      ? {
+          title: notNext.title,
+          why: notNext.why,
+          chosenBy: planned.kind === "offer" ? planned.chosenBy : null,
+          ...(await whereElse(db, child, notNext, planned.others, { ...drafts, now })),
+        }
+      : undefined;
 
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
@@ -693,6 +732,8 @@ export async function parentProgress(
   const named = <T extends { topicId: string }>(xs: T[]) =>
     xs.map((x) => ({ ...x, title: topicName(x.topicId) })).filter((x) => x.title !== "");
   const notAlone = boxes.filter((b) => !aloneNow.has(b.code));
+  const asked = requests(notAlone, toCheck);
+  const nextTitle = nextSkill ? skillName(nextSkill) : nextTopic ? topicName(nextTopic) : "";
 
   return {
     language: o.language,
@@ -761,12 +802,15 @@ export async function parentProgress(
         ? {
             kind: "offer",
             purpose: planned.purpose,
-            title: nextSkill ? skillName(nextSkill) : topicName(planned.topicId),
+            title: nextTitle,
             ...(planned.testDay && { testDay: planned.testDay }),
             ...(nextAllAlone && { allAlone: true as const }),
-            ...(before && { before: { title: before.title, chosenBy: planned.chosenBy } }),
+            ...(before && { before }),
+            ...(teacherAskedAbout(asked, nextTitle) && { withTeacher: true as const }),
           }
-        : planned,
+        : planned.kind === "none"
+          ? { kind: "none", situation: planned.situation, ...(before && { before }) }
+          : planned,
     activity,
     work: workOf([
       ...subjects.flatMap((x) => x.answers.map((a) => ({ ...a, subject: x.code }))),
@@ -781,23 +825,21 @@ export async function parentProgress(
     facts: facts && {
       worked: { ...facts.worked, topics: named(facts.worked.topics) },
       stuck: named(facts.stuck),
+      right: named(facts.right),
       lessons: named(facts.lessons),
     },
     // An old request is not repeated once the child can do that skill alone.
     youCan: withFacts(youCan(notAlone, toCheck, subjects), named(facts?.stuck ?? [])),
-    alsoAsked: requests(notAlone, toCheck).slice(1),
+    alsoAsked: asked.slice(1),
   };
 }
 
 /** "You do not need to do anything" is not said beside questions that did not go right yet. */
-const withFacts = (you: YouCan, stuck: { title: string }[]): YouCan =>
-  stuck.length === 0
-    ? you
-    : you.kind === "nothing"
-      ? { kind: "try_together", title: stuck[0].title, facts: true }
-      : you.kind === "try_together"
-        ? { ...you, facts: true }
-        : you;
+const withFacts = (you: YouCan, stuck: NamedFacts["stuck"]): YouCan => {
+  if (you.kind !== "nothing" || stuck.length === 0) return you;
+  const [{ title, notRight, of }] = stuck;
+  return mostlyNotRight(of - notRight, of) ? { kind: "chat" } : { kind: "try_together", title };
+};
 
 type Planned =
   | {
@@ -807,8 +849,30 @@ type Planned =
       skillId?: string;
       testDay?: string;
       chosenBy: ChosenBy | null;
+      others: About[];
     }
-  | Exclude<Next, { kind: "offer" }>;
+  | { kind: "none"; situation: Situation; others: About[] }
+  | Exclude<Next, { kind: "offer" | "none" }>;
+type About = { topicId: string; skillId?: string };
+
+/**
+ * Where the child can meet this topic all the same: among the planner's other choices, or in the
+ * study plan for a test. Without this "not planned yet" could be untrue. Call after getChild.
+ */
+async function whereElse(
+  db: Db,
+  child: Awaited<ReturnType<typeof getChild>>,
+  x: About,
+  others: About[],
+  o: { allowDraftContent: boolean; now: Date },
+): Promise<Pick<Before, "where">> {
+  if (others.some((a) => a.topicId === x.topicId && (!x.skillId || a.skillId === x.skillId)))
+    return { where: "choice" };
+  const study = await planFor(db, child, { ...o, forParent: true });
+  return study.plan.some((d) => d.day >= study.today && d.topics.some((t) => t.id === x.topicId))
+    ? { where: "plan" }
+    : {};
+}
 
 /** The one planner's answer for the home screen, exactly what the child would be invited to. */
 async function whatNext(
@@ -821,9 +885,10 @@ async function whatNext(
     const p = plan(await plannerFacts(db, parentId, childId, o), "home");
     // The parent's own switch: the home then offers no topic (planner/home.ts).
     if (!(await missionsOn(db, childId))) return { kind: "off" };
-    if (!p.primary) return { kind: "none", situation: p.situation };
+    const others = p.alternatives.map(({ topicId, skillId }) => ({ topicId, skillId }));
+    if (!p.primary) return { kind: "none", situation: p.situation, others };
     const { purpose, topicId, skillId, testDay } = p.primary;
-    return { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy };
+    return { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy, others };
   } catch (error) {
     logServerError(error, { event: "parent_progress_next" });
     return { kind: "unavailable" };
@@ -853,12 +918,22 @@ export function requests(boxes: Boxes, toCheck: number): YouCan[] {
   ];
 }
 
+/** "Wraggies has done what it can here", so no lesson on this same skill is announced beside it. */
+export const teacherAskedAbout = (asked: readonly YouCan[], title: string) =>
+  asked.some((x) => x.kind === "asked" && !!x.teacher && x.title === title);
+
 /** Only a real request asks something of the parent; everything else is optional. */
 export function youCan(boxes: Boxes, toCheck: number, subjects: readonly ParentSubject[]): YouCan {
   const [first] = requests(boxes, toCheck);
   if (first) return first;
-  const needs = subjects.flatMap((s) => s.items).find((x) => x.group === "needs");
-  if (needs) return { kind: "try_together", title: needs.title };
+  const needs = subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
+  // Never "ask your child to show you" what was mostly not right: then only a chat.
+  const together = needs.find((x) => {
+    const { right, of } = count(x.answers.filter((a) => !a.again));
+    return !mostlyNotRight(right, of);
+  });
+  if (together) return { kind: "try_together", title: together.title, needs: true };
+  if (needs.length > 0) return { kind: "chat" };
   // OQ327: where a journey may not say "nothing to do", neither may this page.
   if (boxes.some(({ box }) => !showsNothingToDo(box))) return { kind: "chat" };
   return { kind: "nothing" };

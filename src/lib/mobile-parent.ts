@@ -13,7 +13,7 @@
 import "server-only";
 import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
 import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/JourneyBox";
-import { calmWords } from "@/app/account/children/[childId]/progress/calm-words";
+import { calmWords, whyNext } from "@/app/account/children/[childId]/progress/calm-words";
 import { plainAnswer } from "@/app/account/children/[childId]/progress/plain-answer";
 import { displayTitle } from "@/components/kids/title";
 import { familyOverview } from "@/dashboard/dashboard";
@@ -22,7 +22,6 @@ import {
   parentProgress,
   tally,
   type Tally,
-  type YouCan,
   type Improved,
   type ParentProgress,
   type Taught,
@@ -32,6 +31,8 @@ import {
   currentStory,
   dashboardStory,
   highlights,
+  saidOnDashboard,
+  saidToNeed,
   totalOf,
   type Highlights,
   type WorkBars,
@@ -84,10 +85,14 @@ const timeOf = (d: Date) =>
 
 const named = <T extends object>(x: T): T =>
   "title" in x && typeof x.title === "string" ? { ...x, title: displayTitle(x.title) } : x;
-/** The phone's words for this idea never say "nothing to do", so it needs no mark. */
-const youOf = (y: YouCan) => {
-  if (y.kind !== "try_together") return named(y);
-  return named({ kind: y.kind, title: y.title });
+/** `why`: what was hard and does not come next, in the website's own words. */
+const nextOf = (p: ParentProgress, said: readonly string[]) => {
+  if (p.next.kind === "none")
+    return { kind: p.next.kind, situation: p.next.situation, why: whyNext(p, said) };
+  if (p.next.kind !== "offer") return p.next;
+  const next = { ...p.next };
+  delete next.before; // told in `why`
+  return { ...named(next), why: whyNext(p, said) };
 };
 const childOf = (p: ParentProgress) => ({
   id: p.child.id,
@@ -266,7 +271,7 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
                   title: p.youCan.title,
                   ...(p.youCan.teacher && { teacher: true as const }),
                 })
-              : youOf(p.youCan),
+              : named(p.youCan),
           /** Every other request, the same short way. */
           alsoAsked: p.alsoAsked.map((y) =>
             named(
@@ -310,6 +315,7 @@ export const parentChildProgress = (
     const p = filterProgress(all, filter, today);
     const month = filter.period === "month";
     const t = storyWords(language);
+    const dashboard = dashboardStory(p, today, month ? "month" : "week");
     return {
       version: VERSION,
       language,
@@ -346,13 +352,13 @@ export const parentChildProgress = (
       story:
         all.work.length === 0
           ? null
-          : storyOf(dashboardStory(p, today, month ? "month" : "week"), {
+          : storyOf(dashboard, {
               language,
               title: month ? t.thisMonth : t.thisWeek,
               none: month ? t.noneMonth : t.noneWeek,
             }),
-      next: named(p.next),
-      youCan: youOf(p.youCan),
+      next: nextOf(p, saidOnDashboard(p, dashboard.h, all)),
+      youCan: named(p.youCan),
       alsoAsked: p.alsoAsked.map(named),
       coming: tests.cards.map(readyOf),
       helpLessons: helpLessons(language, all.child.nickname, all.helpLessons, "soFar"),
@@ -407,8 +413,13 @@ const periodOf = (d: ParentWeek) => {
       all: d.p.journeys,
     }),
     // About now, so an earlier week or month leaves them out.
-    next: now ? named(d.p.next) : null,
-    youCan: now ? youOf(d.p.youCan) : null,
+    next: now
+      ? nextOf(
+          d.p,
+          saidToNeed(totalOf(d.work).questions > 0 ? besideRequest(picked, d.p) : null, d.p),
+        )
+      : null,
+    youCan: now ? named(d.p.youCan) : null,
     alsoAsked: now ? d.p.alsoAsked.map(named) : [],
   };
 };

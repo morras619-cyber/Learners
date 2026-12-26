@@ -25,7 +25,7 @@ import { storyWords } from "@/i18n/parent/story";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { Fold } from "./Fold";
-import { calmWords, shortDate, shortNext, shortYou } from "./calm-words";
+import { calmWords, shortDate, shortNext, shortYou, whyNext } from "./calm-words";
 import { plainAnswer } from "./plain-answer";
 import { nextText, progressWords, youText } from "./progress-words";
 
@@ -232,7 +232,7 @@ export function AnswerBars({
   /** `unmarked`: written test answers a parent still has to mark: neither right nor wrong. */
   t: Tally & { unmarked?: number };
   language: ParentLanguage;
-  /** On the overview: no lines about help when there was none, or only after a first try. */
+  /** On the overview: no bar for help when there was none. */
   short?: boolean;
 }) {
   const w = progressWords(language);
@@ -267,7 +267,7 @@ export function AnswerBars({
           )}
         </div>
       ))}
-      {t.after > 0 && !short && <p className="text-base">{story.rightAfter(t.after)}</p>}
+      {t.after > 0 && <p className="text-base">{story.rightAfter(t.after)}</p>}
       {!!t.unmarked && <p className="text-sm text-zinc-700">{story.unmarked(t.unmarked)}</p>}
     </div>
   );
@@ -427,6 +427,7 @@ export function WhatNext({
   /** Said when one subject is chosen: this box is never filtered. */
   allSubjects?: string;
 }) {
+  if (heldForTeacher(p)) return null;
   const H = level === 2 ? "h2" : "h3";
   const w = progressWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
@@ -441,12 +442,15 @@ export function WhatNext({
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
           <H className="text-base font-bold">{w.youTitle}</H>
-          <YouSay p={p} idea />
+          <YouSay p={p} />
         </div>
       )}
     </Message>
   );
 }
+
+/** The teacher is asked about this very skill, so nothing is announced on it. */
+const heldForTeacher = (p: ParentProgress) => p.next.kind === "offer" && !!p.next.withTeacher;
 
 const youWords = (as: YouCan, p: ParentProgress) => {
   const you = "title" in as ? { ...as, title: displayTitle(as.title) } : as;
@@ -459,14 +463,13 @@ const youWords = (as: YouCan, p: ParentProgress) => {
 /** What comes next in one line, inside another card. */
 export function NextLine({
   p,
-  why = true,
   said,
 }: {
   p: ParentProgress;
-  why?: boolean;
   /** What the page already says needs more teaching: not said again. */
   said?: readonly string[];
 }) {
+  if (heldForTeacher(p)) return null;
   const c = calmWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   const day = (d: string) => shortDay(d, p.language);
@@ -483,55 +486,44 @@ export function NextLine({
         {shortNext(next, p.child.nickname, c, day) ??
           nextText(next, p.child.nickname, progressWords(p.language), day)}
       </p>
-      {why && <WhyFirst p={p} said={said} />}
+      <WhyFirst p={p} said={said} />
     </div>
   );
 }
 
-/** Another skill needs more teaching, yet this comes next: one line says why (M5). */
-function WhyFirst({ p, said = [] }: { p: ParentProgress; said?: readonly string[] }) {
-  if (p.next.kind !== "offer" || !p.next.before) return null;
-  const c = calmWords(p.language);
-  const { title, chosenBy } = p.next.before;
-  const x = displayTitle(title);
-  const reason = chosenBy && c.whyFirst[chosenBy];
-  const named = said.some((s) => displayTitle(s) === x);
-  if (named && !reason) return null;
+/** What was hard, yet something else comes next: one line connects the two (M5). */
+function WhyFirst({ p, said }: { p: ParentProgress; said?: readonly string[] }) {
+  const why = whyNext(p, said);
   return (
-    <p className="text-sm text-zinc-700" data-testid="why-first">
-      {reason} {!named && c.alsoNeeds(x.charAt(0).toUpperCase() + x.slice(1))}
-    </p>
+    why && (
+      <p className="text-sm text-zinc-700" data-testid="why-first">
+        {why}
+      </p>
+    )
   );
 }
 
 /**
- * "Must I do anything?", where nothing is asked: that is said first, and an idea never looks like
- * homework for the parent. Beside teaching that is still open "nothing to do" may not be said
- * (OQ327), so there only the line about a chat stands.
+ * "Must I do anything?", where nothing is asked. "You do not need to do anything" stands alone: not
+ * beside an idea, a topic that needs more teaching, or teaching that is still open (OQ327).
  */
-function YouSay({ p, idea = false }: { p: ParentProgress; idea?: boolean }) {
-  if (p.youCan.kind === "chat" || (p.youCan.kind === "try_together" && p.youCan.facts))
-    return <p className="text-base">{youWords(p.youCan, p)}</p>;
+function YouSay({ p }: { p: ParentProgress }) {
+  if (p.youCan.kind !== "nothing") return <p className="text-base">{youWords(p.youCan, p)}</p>;
   return (
-    <>
-      <p className="text-base">
-        <span
-          aria-hidden="true"
-          className="text-brand-teal-dark mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#d9ebe8] text-sm font-bold"
-        >
-          ✓
-        </span>
-        {progressWords(p.language).you.nothing}
-      </p>
-      {idea && p.youCan.kind === "try_together" && (
-        <p className="text-sm text-zinc-700">{youWords(p.youCan, p)}</p>
-      )}
-    </>
+    <p className="text-base">
+      <span
+        aria-hidden="true"
+        className="text-brand-teal-dark mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#d9ebe8] text-sm font-bold"
+      >
+        ✓
+      </span>
+      {progressWords(p.language).you.nothing}
+    </p>
   );
 }
-export const YouLine = ({ p, idea }: { p: ParentProgress; idea?: boolean }) => (
+export const YouLine = ({ p }: { p: ParentProgress }) => (
   <div data-testid="msg-you">
-    <YouSay p={p} idea={idea} />
+    <YouSay p={p} />
   </div>
 );
 

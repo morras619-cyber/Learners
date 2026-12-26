@@ -115,15 +115,17 @@ const FORBIDDEN =
  * What leaves the server, name by name: a new field in one of the website's functions must never
  * travel to the phone unnoticed. A list of names: the object comes in more than one kind.
  */
+/** `why`: the line that connects what was hard with what comes next, already in words. */
 const NEXT = [
-  "kind purpose title",
-  "kind purpose testDay title",
-  "allAlone kind purpose title",
-  "allAlone kind purpose testDay title",
-  "kind situation",
+  ...["", "allAlone "].flatMap((alone) =>
+    ["", "testDay "].flatMap((day) =>
+      ["", " withTeacher"].map((held) => `${alone}kind purpose ${day}title why${held}`),
+    ),
+  ),
+  "kind situation why",
   "kind",
 ];
-const YOU_CAN = ["count kind", "kind title", "kind"];
+const YOU_CAN = ["count kind", "kind title", "kind needs title", "kind"];
 /** On the child's own page a request also says how the teaching stands. */
 const ASKED = [...YOU_CAN, "kind status title", "kind status teacher title", "kind teacher title"];
 const EVENT = "child day done endTime id kind startTime subjectName title topics weekly";

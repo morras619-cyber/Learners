@@ -15,6 +15,7 @@ import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
 import { parentProgress, type ParentProgress } from "@/dashboard/parent-progress";
+import { saidAtAGlance } from "@/dashboard/parent-story";
 import { formatDate, formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
 import { upcomingReady } from "@/exams/ready";
@@ -516,8 +517,7 @@ function Learning({ p, today, full }: { p: ParentProgress; today: string; full: 
       ) : (
         <YouLine p={p} />
       )}
-      {/* Why it comes first is on the child's own page. */}
-      {full && <NextLine p={p} why={false} />}
+      {full && <NextLine p={p} said={saidAtAGlance(p, today)} />}
     </div>
   );
 }

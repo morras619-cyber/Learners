@@ -110,6 +110,7 @@ export async function testAnswers(db: Db, childId: string) {
     select: {
       practiceTestId: true,
       questionIndex: true,
+      topicId: true,
       answeredAt: true,
       isCorrect: true,
       marksAwarded: true,
@@ -119,6 +120,7 @@ export async function testAnswers(db: Db, childId: string) {
   return rows.map((r) => ({
     testId: r.practiceTestId,
     index: r.questionIndex,
+    topicId: r.topicId,
     subject: r.practiceTest.subject.code,
     at: r.answeredAt,
     correct: r.marksAwarded === null ? null : r.isCorrect,

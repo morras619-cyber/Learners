@@ -334,8 +334,8 @@ function sampleParent() {
   };
   const nextFor = (c, w) =>
     isNeo(c)
-      ? { kind: "offer", purpose: "teach", title: w(["Decimal fractions", "Desimale breuke"]) }
-      : { kind: "none", situation: isLwazi(c) ? "nothing_due" : "first_login" };
+      ? { kind: "offer", purpose: "teach", title: w(["Decimal fractions", "Desimale breuke"]), why: null }
+      : { kind: "none", situation: isLwazi(c) ? "nothing_due" : "first_login", why: null };
   const readyCard = (w) => ({
     eventId: "ev2",
     childId: "sample-neo",
