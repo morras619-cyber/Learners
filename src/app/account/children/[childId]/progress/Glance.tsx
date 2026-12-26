@@ -14,11 +14,14 @@ export function Glance({
   p,
   today,
   level = 3,
+  full = true,
 }: {
   p: ParentProgress;
   /** "YYYY-MM-DD" in South Africa. */
   today: string;
   level?: 3 | 4;
+  /** False on a card between other children: only the pictures with their counts. */
+  full?: boolean;
 }) {
   const t = storyWords(p.language);
   const items = p.subjects.flatMap((s) => s.items);
@@ -32,7 +35,7 @@ export function Glance({
           <H className="text-sm font-bold">{t.thisWeek}</H>
           {any ? (
             <>
-              <p className="pb-1 text-sm">{t.questions(totalOf(work).questions)}</p>
+              {full && <p className="pb-1 text-sm">{t.questions(totalOf(work).questions)}</p>}
               <WorkChart work={work} language={p.language} small />
               <div className="pt-1.5">
                 <WorkKey work={work} language={p.language} />
@@ -56,7 +59,7 @@ export function Glance({
           </div>
         )}
       </div>
-      <NamedLines h={besideRequest(h, p)} language={p.language} soFar={!any} />
+      {full && <NamedLines h={besideRequest(h, p)} language={p.language} soFar={!any} />}
     </div>
   );
 }

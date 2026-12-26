@@ -8,7 +8,7 @@ import { WorkCard } from "@/components/parent/ParentCharts";
 import { ParentBody, ParentHead } from "@/components/parent/ParentPage";
 import { displayTitle } from "@/components/kids/title";
 import type { ParentWeek } from "@/dashboard/parent-week";
-import { highlights, totalOf } from "@/dashboard/parent-story";
+import { besideRequest, highlights, saidToNeed, totalOf } from "@/dashboard/parent-story";
 import { storyWords } from "@/i18n/parent/story";
 import { avatarFor } from "@/lib/avatars";
 import { helpLessons } from "@/i18n/help-lessons";
@@ -55,7 +55,9 @@ export function WeekView(d: ParentWeek) {
   const unlisted = d.taught > d.lessons.length;
   const story = storyWords(p.language);
   const questions = totalOf(d.work).questions;
-  const h = highlights(p, { from: d.from, to: d.to, now });
+  const picked = highlights(p, { from: d.from, to: d.to, now });
+  // What the request above asks about is not named again.
+  const h = now ? besideRequest(picked, p) : picked;
   // A skill newly shown alone is named in the box above; the others stand in a list below.
   const named = new Set(h.well.items.map((x) => x.title));
   const more = d.improved.filter((x) => !named.has(x.title));
@@ -99,14 +101,20 @@ export function WeekView(d: ParentWeek) {
             </Link>
           )}
         </nav>
-        {now && <WhatNext p={p} withYou={!urgent} level={2} />}
+        {now && (
+          <WhatNext
+            p={p}
+            said={saidToNeed(questions > 0 ? h : null, p)}
+            withYou={!urgent}
+            level={2}
+          />
+        )}
         {practised && (
           <>
             {more.length > 0 && <WhatImproved improved={more} none={words.improvedNone} p={p} />}
-            {d.answers.length > 0 && (
+            {questions > 0 && (
               <Fold boxed title={story.answersFold} testId="answers-fold">
-                <Answers answers={d.answers} language={p.language} />
-                <p className="text-sm">{story.tries}</p>
+                <Answers counted={d.counted} language={p.language} />
               </Fold>
             )}
             {d.topics.length > 0 && (

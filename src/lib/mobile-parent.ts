@@ -21,6 +21,7 @@ import {
   GROUPS,
   parentProgress,
   tally,
+  type Tally,
   type Improved,
   type ParentProgress,
   type Taught,
@@ -28,13 +29,14 @@ import {
 import {
   besideRequest,
   currentStory,
+  dashboardStory,
   highlights,
   totalOf,
   type Highlights,
   type WorkBars,
 } from "@/dashboard/parent-story";
 import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-week";
-import { filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
+import { countedIn, filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceTestReport, practiceTestsForParent } from "@/exams/practice-test";
@@ -177,24 +179,30 @@ function storyOf(
       })),
   };
 }
-const besideStory = (p: ParentProgress, s: ReturnType<typeof currentStory>) => ({
-  ...s,
-  h: besideRequest(s.h, p),
+/** The questions of the bars, right and not; `after` and `note` are lines of words (story.ts). */
+const countedFor = (
+  { own, helped, after, unmarked = 0 }: Tally & { unmarked?: number },
+  language: ParentLanguage,
+) => ({
+  own,
+  helped,
+  after: after > 0 ? storyWords(language).rightAfter(after) : null,
+  note: unmarked > 0 ? storyWords(language).unmarked(unmarked) : null,
 });
 /** This week, for one child of the family; null before the first work. */
 const weekStory = (p: ParentProgress, today: string) => {
   const t = storyWords(p.language);
-  return p.work.length === 0
-    ? null
-    : storyOf(besideStory(p, currentStory(p, today)), {
-        language: p.language,
-        title: t.thisWeek,
-        none: t.noneWeek,
-      });
+  if (p.work.length === 0) return null;
+  const s = currentStory(p, today);
+  return storyOf(
+    { ...s, h: besideRequest(s.h, p) },
+    { language: p.language, title: t.thisWeek, none: t.noneWeek },
+  );
 };
-const answerOf = (p: ParentProgress) => {
+/** `growth`: also how much is still remembered, where the steps themselves are not drawn. */
+const answerOf = (p: ParentProgress, growth = false) => {
   const { main, activity, checkup, remembered } = plainAnswer(p);
-  return { main, more: [activity, checkup, remembered].filter((x) => x !== null) };
+  return { main, more: [activity, checkup, growth ? remembered : null].filter((x) => x !== null) };
 };
 
 // ─── The screens ───
@@ -237,7 +245,7 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
             group,
             count: items.filter((x) => x.group === group).length,
           })),
-          answer: answerOf(p),
+          answer: answerOf(p, true),
           story: weekStory(p, calendar.today),
           // One short line for each child: how the teaching stands is told on the child's page.
           youCan:
@@ -318,31 +326,20 @@ export const parentChildProgress = (
           steps: x.steps === true,
           slippedSince: x.slippedSince ?? null,
           notYetLater: x.notYetLater ?? null,
-          answers: tally(x.answers),
+          answers: countedFor(tally(x.answers), language),
         })),
       })),
-      answers: tally(p.subjects.flatMap((s) => s.answers)),
+      answers: countedFor(countedIn(p, filter.period, today), language),
       /** About everything, whatever is chosen (as on the website). */
       answer: answerOf(all),
       story:
         all.work.length === 0
           ? null
-          : storyOf(
-              besideStory(
-                p,
-                currentStory(
-                  p,
-                  today,
-                  month ? "month" : "week",
-                  p.improved.slice(0, 2).map((x) => x.title),
-                ),
-              ),
-              {
-                language,
-                title: month ? t.thisMonth : t.thisWeek,
-                none: month ? t.noneMonth : t.noneWeek,
-              },
-            ),
+          : storyOf(dashboardStory(p, today, month ? "month" : "week"), {
+              language,
+              title: month ? t.thisMonth : t.thisWeek,
+              none: month ? t.noneMonth : t.noneWeek,
+            }),
       next: named(p.next),
       youCan: named(p.youCan),
       alsoAsked: p.alsoAsked.map(named),
@@ -357,6 +354,7 @@ export const parentChildProgress = (
 
 const periodOf = (d: ParentWeek) => {
   const now = d.after === null;
+  const picked = highlights(d.p, { from: d.from, to: d.to, now });
   return {
     version: VERSION,
     language: d.p.language,
@@ -378,13 +376,13 @@ const periodOf = (d: ParentWeek) => {
       official: t.official && inThePlan(d.p.language, t.official),
     })),
     helpLessons: helpLessons(d.p.language, d.p.child.nickname, d.helpLessons, now ? d.kind : null),
-    answers: tally(d.answers),
+    answers: countedFor(d.counted, d.p.language),
     /** Null when no question was answered. */
     story:
       totalOf(d.work).questions === 0
         ? null
         : storyOf(
-            { work: d.work, h: highlights(d.p, { from: d.from, to: d.to, now }) },
+            { work: d.work, h: now ? besideRequest(picked, d.p) : picked },
             { language: d.p.language, title: "", none: "" },
           ),
     improved: improvedOf(d.improved),

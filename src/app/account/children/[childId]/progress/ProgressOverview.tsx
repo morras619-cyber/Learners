@@ -18,8 +18,8 @@ import {
   type Improved,
   type ParentItem,
   type ParentProgress,
-  tally,
 } from "@/dashboard/parent-progress";
+import type { Counted } from "@/dashboard/day-work";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { storyWords } from "@/i18n/parent/story";
 import { calmWords, shortDate } from "./calm-words";
@@ -149,11 +149,14 @@ export function SeenChart({
   p,
   none,
   all,
+  counted,
   before = p,
   period = false,
 }: {
   p: ParentProgress;
   none: string;
+  /** The questions of the bars, right and not. */
+  counted: Counted;
   /** Before the filter: a period leaves out skills shown alone earlier. */
   before?: ParentProgress;
   /** Only a period is shown, not everything so far. */
@@ -166,7 +169,7 @@ export function SeenChart({
   const shown = p.improved.slice(0, GAINS);
   const more = p.improved.length - shown.length;
   const items = p.subjects.flatMap((s) => s.items);
-  const answers = p.subjects.flatMap((s) => s.answers);
+  const answered = counted.own.of + counted.helped.of + counted.unmarked > 0;
   const steps = items.some((x) => x.steps);
   // A child who can do a skill alone never reads "no skill shown alone yet", whatever the period.
   const [nothing, note] = !steps
@@ -185,7 +188,7 @@ export function SeenChart({
       <h2 id="msg-improved" className="text-xl font-bold">
         {shown.length > 0
           ? o.skills
-          : !steps && answers.length > 0
+          : !steps && answered
             ? period
               ? c.periodAnswers
               : c.allAnswers
@@ -232,11 +235,11 @@ export function SeenChart({
           </ul>
         </div>
       )}
-      {!steps && answers.length > 0 && (
+      {!steps && answered && (
         <>
           {/* Every answer, not the reason for a status: that looks at recent work, part by part. */}
           <p className="-mt-3 text-sm text-zinc-700">{c.notMark}</p>
-          <AnswerBars t={tally(answers)} language={p.language} short />
+          <AnswerBars t={counted} language={p.language} short />
           <BarKey language={p.language} />
           {/* What a fair "better" would need: said once, never drawn from other questions. */}
           <p className="text-sm text-zinc-700" data-testid="growth-needs">
@@ -244,7 +247,7 @@ export function SeenChart({
           </p>
         </>
       )}
-      {shown.length + again.length === 0 && (steps || answers.length === 0) && (
+      {shown.length + again.length === 0 && (steps || !answered) && (
         <div
           data-testid="no-change"
           className="flex flex-col items-center justify-center gap-1 rounded-lg bg-zinc-50 p-3 text-center"
@@ -265,6 +268,7 @@ const split = (items: ParentItem[]) =>
 export function StatusNow({
   p,
   nothing,
+  named = [],
   note,
   soFar = false,
   all,
@@ -272,6 +276,8 @@ export function StatusNow({
   p: ParentProgress;
   /** Said when nothing was practised. */
   nothing: string;
+  /** Titles the page already names with their status: their group is then only counted here. */
+  named?: readonly string[];
   /** One more line under the picture, for a chosen period. */
   note?: string;
   /** All the work so far: then say how much of the year's plan was practised at all (LE8.06). */
@@ -283,6 +289,14 @@ export function StatusNow({
   const o = overviewWords(p.language);
   const subjects = p.subjects.filter((s) => s.items.length > 0);
   const items = subjects.flatMap((s) => s.items);
+  /** Under a group: its names, unless the page has said them already. */
+  const under = (g: Group, xs: ParentItem[]) => {
+    // "We don't know yet, we need more answers" is the plain answer when it is true of everything.
+    if (g === "unknown") return xs.length === items.length ? null : o.few;
+    if (xs.some((x) => named.includes(x.title))) return null;
+    const names = xs.slice(0, NAMED).map((x) => displayTitle(x.title));
+    return `${names.join(" · ")}${xs.length > NAMED ? ` ${o.more(xs.length - NAMED)}` : ""}`;
+  };
   return (
     <section aria-labelledby="status" data-testid="status-now" className={card}>
       <h2 id="status" className="text-xl font-bold">
@@ -328,15 +342,9 @@ export function StatusNow({
                   <Sign group={g as Group} />
                   <span className="min-w-0 flex-1">
                     {w.group[g]}: <strong>{xs.length}</strong>
-                    <span className="block text-sm text-zinc-700">
-                      {g === "unknown"
-                        ? o.few
-                        : xs
-                            .slice(0, NAMED)
-                            .map((x) => displayTitle(x.title))
-                            .join(" · ")}
-                      {g !== "unknown" && xs.length > NAMED && ` ${o.more(xs.length - NAMED)}`}
-                    </span>
+                    {under(g, xs) && (
+                      <span className="block text-sm text-zinc-700">{under(g, xs)}</span>
+                    )}
                   </span>
                   <span aria-hidden="true">›</span>
                 </Link>

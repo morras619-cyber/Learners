@@ -11,7 +11,6 @@ import { inThePlan } from "@/i18n/topic-names-for-parents";
 import {
   GROUPS,
   tally,
-  type Answer,
   type Group,
   type Improved,
   type Journey,
@@ -21,6 +20,8 @@ import {
   type Tally,
   type YouCan,
 } from "@/dashboard/parent-progress";
+import type { Counted } from "@/dashboard/day-work";
+import { storyWords } from "@/i18n/parent/story";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { Fold } from "./Fold";
@@ -98,11 +99,14 @@ export const Rows = ({ children }: { children: ReactNode }) => (
  */
 export function PlainAnswer({
   p,
+  short = false,
   growth = false,
   oneLine = false,
   counts: withCounts = true,
 }: {
   p: ParentProgress;
+  /** One sentence only (a card between other children). */
+  short?: boolean;
   growth?: boolean;
   /** Where the groups follow below with their signs and names: only the numbers, in one line. */
   oneLine?: boolean;
@@ -119,12 +123,12 @@ export function PlainAnswer({
   return (
     <div data-testid="answer">
       {main && <p className="text-xl leading-snug font-semibold">{main}</p>}
-      {activity && (
+      {activity && !(short && main) && (
         <p className="text-base" data-testid="activity">
           {activity}
         </p>
       )}
-      {checkup && (
+      {checkup && !short && (
         <p className="text-base" data-testid="checkup-done">
           {checkup}
         </p>
@@ -220,12 +224,14 @@ export function AnswerBars({
   language,
   short = false,
 }: {
-  t: Tally;
+  /** `unmarked`: written test answers a parent still has to mark: neither right nor wrong. */
+  t: Tally & { unmarked?: number };
   language: ParentLanguage;
-  /** On the overview: no line for help when there was none. The details page always says it. */
+  /** On the overview: no lines about help when there was none, or only after a first try. */
   short?: boolean;
 }) {
   const w = progressWords(language);
+  const story = storyWords(language);
   const most = Math.max(t.own.of, t.helped.of, 1);
   const rows = [
     { id: "own", name: w.alone, c: t.own },
@@ -256,6 +262,8 @@ export function AnswerBars({
           )}
         </div>
       ))}
+      {t.after > 0 && !short && <p className="text-base">{story.rightAfter(t.after)}</p>}
+      {!!t.unmarked && <p className="text-sm text-zinc-700">{story.unmarked(t.unmarked)}</p>}
     </div>
   );
 }
@@ -401,11 +409,14 @@ export function WhatImproved({
 /** What comes next; with nothing asked of the parent, also what they can do, in the same box. */
 export function WhatNext({
   p,
+  said,
   withYou = false,
   level,
   allSubjects,
 }: {
   p: ParentProgress;
+  /** What the page already says needs more teaching: not said again. */
+  said?: readonly string[];
   withYou?: boolean;
   level?: 2 | 3;
   /** Said when one subject is chosen: this box is never filtered. */
@@ -421,7 +432,7 @@ export function WhatNext({
         {shortNext(next, p.child.nickname, calmWords(p.language), (d) => shortDay(d, p.language)) ??
           nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
       </p>
-      <WhyFirst p={p} />
+      <WhyFirst p={p} said={said} />
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
           <H className="text-base font-bold">{w.youTitle}</H>
@@ -441,7 +452,16 @@ const youWords = (as: YouCan, p: ParentProgress) => {
 };
 
 /** What comes next in one line, inside another card. */
-export function NextLine({ p, why = true }: { p: ParentProgress; why?: boolean }) {
+export function NextLine({
+  p,
+  why = true,
+  said,
+}: {
+  p: ParentProgress;
+  why?: boolean;
+  /** What the page already says needs more teaching: not said again. */
+  said?: readonly string[];
+}) {
   const c = calmWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   const day = (d: string) => shortDay(d, p.language);
@@ -458,20 +478,23 @@ export function NextLine({ p, why = true }: { p: ParentProgress; why?: boolean }
         {shortNext(next, p.child.nickname, c, day) ??
           nextText(next, p.child.nickname, progressWords(p.language), day)}
       </p>
-      {why && <WhyFirst p={p} />}
+      {why && <WhyFirst p={p} said={said} />}
     </div>
   );
 }
 
 /** Another skill needs more teaching, yet this comes next: one line says why (M5). */
-function WhyFirst({ p }: { p: ParentProgress }) {
+function WhyFirst({ p, said = [] }: { p: ParentProgress; said?: readonly string[] }) {
   if (p.next.kind !== "offer" || !p.next.before) return null;
   const c = calmWords(p.language);
   const { title, chosenBy } = p.next.before;
   const x = displayTitle(title);
+  const reason = chosenBy && c.whyFirst[chosenBy];
+  const named = said.some((s) => displayTitle(s) === x);
+  if (named && !reason) return null;
   return (
     <p className="text-sm text-zinc-700" data-testid="why-first">
-      {chosenBy && c.whyFirst[chosenBy]} {c.alsoNeeds(x.charAt(0).toUpperCase() + x.slice(1))}
+      {reason} {!named && c.alsoNeeds(x.charAt(0).toUpperCase() + x.slice(1))}
     </p>
   );
 }
@@ -535,10 +558,13 @@ export function WhatYouCanDo({
   idPrefix,
   level,
   allSubjects,
+  short = false,
 }: {
   p: ParentProgress;
   idPrefix?: string;
   level?: 2 | 3;
+  /** Between other children: where the teaching stands is on the page the link leads to. */
+  short?: boolean;
   /** Said when one subject is chosen: a request is never filtered away. */
   allSubjects?: string;
 }) {
@@ -567,8 +593,10 @@ export function WhatYouCanDo({
         return (
           <div key={i} data-request={you.kind} className={i > 0 ? "mt-2" : undefined}>
             <p className="text-base">{youWords(you, p)}</p>
-            {/* Why we ask is never left out: where the teaching stands, in the journey's words. */}
-            {you.kind === "asked" && you.status && <p className="text-sm">{you.status}</p>}
+            {/* Why we ask: where the teaching stands, in the journey's words. */}
+            {!short && you.kind === "asked" && you.status && (
+              <p className="text-sm">{you.status}</p>
+            )}
             {link && !more && (
               <Link
                 href={link.href}
@@ -640,14 +668,14 @@ export function Teaching({
 }
 
 /** The answers of a period: the picture, the same in words, and what it does and does not say. */
-export function Answers({ answers, language }: { answers: Answer[]; language: ParentLanguage }) {
+export function Answers({ counted, language }: { counted: Counted; language: ParentLanguage }) {
   const w = progressWords(language);
   return (
     <section className="flex flex-col gap-2" aria-labelledby="answers" data-testid="answers">
       <h2 id="answers" className="text-xl font-bold">
         {w.answers}
       </h2>
-      <AnswerBars t={tally(answers)} language={language} />
+      <AnswerBars t={counted} language={language} />
       <BarKey language={language} />
       <Fold title={w.how}>
         <p className="text-sm">{w.answersNote}</p>

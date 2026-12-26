@@ -11,7 +11,19 @@ const work = (...days: [number, number][]): WorkBars => ({
   bars: [0, 1, 2, 3, 4, 5, 6].map((n) => {
     const [alone, helped] = days[n] ?? [0, 0];
     const day = `2027-03-0${n + 1}`;
-    return { from: day, to: day, alone, helped, right: 0, unmarked: 0, ahead: n > 3, now: n === 3 };
+    return {
+      from: day,
+      to: day,
+      alone,
+      helped,
+      right: 0,
+      unmarked: 0,
+      helpedRight: 0,
+      helpedUnmarked: 0,
+      after: 0,
+      ahead: n > 3,
+      now: n === 3,
+    };
   }),
 });
 const card = (w: WorkBars, language: "en" | "af" = "en", h = none) =>

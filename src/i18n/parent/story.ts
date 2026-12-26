@@ -53,8 +53,11 @@ const EN = {
   changeTitle: "Check-up answers, before and after practice",
   changeNone: (n: number) =>
     `We show before and after once there are at least ${n} answers on each side of the practice.`,
-  /** Under the check-up answers of a week: why the numbers can differ from the bars. */
-  tries: "Another try after help is counted here too, so there can be more answers than questions.",
+  /** Under questions counted right and not: another try at one of them, not one more question. */
+  rightAfter: (n: number) =>
+    n === 1 ? "Then right after help: once." : `Then right after help: ${n} times.`,
+  unmarked: (n: number) =>
+    n === 1 ? "1 written answer is not marked yet." : `${n} written answers are not marked yet.`,
   answersFold: "Right and not right yet",
 };
 export type StoryWords = typeof EN;
@@ -98,7 +101,11 @@ const AF: StoryWords = {
   changeTitle: "Toets-jouself-antwoorde, voor en ná oefening",
   changeNone: (n) =>
     `Ons wys voor en ná sodra daar ten minste ${n} antwoorde aan elke kant van die oefening is.`,
-  tries: "Nog 'n probeerslag ná hulp word ook hier getel, so daar kan meer antwoorde as vrae wees.",
+  rightAfter: (n) => (n === 1 ? "Daarna reg ná hulp: een keer." : `Daarna reg ná hulp: ${n} keer.`),
+  unmarked: (n) =>
+    n === 1
+      ? "1 geskrewe antwoord is nog nie nagesien nie."
+      : `${n} geskrewe antwoorde is nog nie nagesien nie.`,
   answersFold: "Reg en nog nie reg nie",
 };
 export const storyWords = (language: Language): StoryWords => (language === "af" ? AF : EN);

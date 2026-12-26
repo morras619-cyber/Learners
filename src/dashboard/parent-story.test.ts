@@ -22,8 +22,28 @@ describe("the questions of a day", () => {
       a("2027-03-02", true, null),
     ]);
     expect(work).toEqual([
-      { day: "2027-03-01", subject: "MATH", alone: 2, right: 1, unmarked: 0, helped: 1 },
-      { day: "2027-03-02", subject: "MATH", alone: 1, right: 0, unmarked: 1, helped: 0 },
+      {
+        day: "2027-03-01",
+        subject: "MATH",
+        alone: 2,
+        right: 1,
+        unmarked: 0,
+        helped: 1,
+        helpedRight: 1,
+        helpedUnmarked: 0,
+        after: 1,
+      },
+      {
+        day: "2027-03-02",
+        subject: "MATH",
+        alone: 1,
+        right: 0,
+        unmarked: 1,
+        helped: 0,
+        helpedRight: 0,
+        helpedUnmarked: 0,
+        after: 0,
+      },
     ]);
   });
   it("counts by the South African day", () => {

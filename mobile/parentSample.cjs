@@ -168,8 +168,9 @@ function sampleParent() {
       (t, [, r, n, hr, hn]) => ({
         own: { right: t.own.right + r, of: t.own.of + n },
         helped: { right: t.helped.right + hr, of: t.helped.of + hn },
+        ...{ after: null, note: null },
       }),
-      { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
+      { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 }, after: null, note: null },
     );
   const isNeo = (c) => c.id === "sample-neo";
   const isLwazi = (c) => c.id === "sample-lwazi";

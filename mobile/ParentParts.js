@@ -423,7 +423,7 @@ export function StatusBar({ bar, soFar }) {
   );
 }
 /** Answers alone and answers with help, one bar each on the same scale. */
-export function AnswerBars({ answers }) {
+export function AnswerBars({ answers, short = false }) {
   const { w } = useParent();
   const p = w.progress;
   return (
@@ -447,6 +447,8 @@ export function AnswerBars({ answers }) {
           )}
         </View>
       ))}
+      {answers.after && !short ? <T>{answers.after}</T> : null}
+      {answers.note ? <T kind="small">{answers.note}</T> : null}
     </View>
   );
 }

@@ -72,7 +72,8 @@ import { GET as testResult } from "@/app/api/mobile/v1/tests/[testId]/result/rou
 import { GET as testsRoute, POST as testStart } from "@/app/api/mobile/v1/tests/route";
 import LearningPage from "@/app/account/children/[childId]/learning/page";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
-import { parentProgress, tally } from "@/dashboard/parent-progress";
+import { countedOf, type Counted } from "@/dashboard/day-work";
+import { parentProgress } from "@/dashboard/parent-progress";
 import { parentMonth, parentWeek } from "@/dashboard/parent-week";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -458,7 +459,12 @@ async function parentReads(k: Kid) {
     const o = { language, allowDraftContent: true, teachingEngine: true };
     const web = await parentProgress(db, state.parentId, k.id, o);
     const { progress, week, month } = page;
-    expect(progress.answers).toEqual(tally(web.subjects.flatMap((s) => s.answers)));
+    const asSent = ({ unmarked, after, ...x }: Counted) => ({
+      ...x,
+      after: after ? expect.any(String) : null,
+      note: unmarked ? expect.any(String) : null,
+    });
+    expect(progress.answers).toEqual(asSent(countedOf(web.work)));
     const groups = (xs: Reply[]) => xs.flatMap((s) => s.items.map((x: Reply) => [x.id, x.group]));
     expect(groups(progress.subjects)).toEqual(groups(web.subjects));
     const states = (xs: Reply[]) => xs.map((j) => [j.label, j.status]);
@@ -469,7 +475,7 @@ async function parentReads(k: Kid) {
       [month, await parentMonth(db, state.parentId, k.id, o)],
     ] as const) {
       expect([phone.from, phone.to, phone.sessions]).toEqual([site.from, site.to, site.sessions]);
-      expect(phone.answers).toEqual(tally(site.answers));
+      expect(phone.answers).toEqual(asSent(site.counted));
     }
     // …and, sentence by sentence, the words of its real "What Wraggies knows" page.
     const props = { ...child(), searchParams: Promise.resolve({ lang: language }) };
@@ -483,7 +489,8 @@ async function parentReads(k: Kid) {
     const alone = k.answered.filter((a) => !a.helped);
     expect(own.of).toBeLessThanOrEqual(alone.length);
     expect(own.right).toBeLessThanOrEqual(alone.filter((a) => a.right).length);
-    expect(helped.right).toBeGreaterThanOrEqual(
+    // Right with help: a question met with help first, or another try after help (told apart).
+    expect(helped.right + countedOf(web.work).after).toBeGreaterThanOrEqual(
       k.answered.filter((a) => a.where === "help" && a.right).length,
     );
     found[language] = page;

@@ -11,13 +11,9 @@ import type { DayWork } from "./day-work";
 import type { ParentProgress } from "./parent-progress";
 
 /** One bar: a day of a week, or a week of a month. */
-export type WorkBar = {
+export type WorkBar = Omit<DayWork, "day" | "subject"> & {
   from: string;
   to: string;
-  alone: number;
-  right: number;
-  unmarked: number;
-  helped: number;
   /** Still to come: no bar, and no "0 questions". */
   ahead: boolean;
   /** Today is in it. */
@@ -27,7 +23,7 @@ export type WorkBars = { kind: "week" | "month"; bars: WorkBar[] };
 
 const barOf = (work: readonly DayWork[], from: string, to: string, today: string): WorkBar => {
   const mine = work.filter((w) => w.day >= from && w.day <= to);
-  const sum = (k: "alone" | "right" | "unmarked" | "helped") => mine.reduce((n, w) => n + w[k], 0);
+  const sum = (k: keyof Omit<DayWork, "day" | "subject">) => mine.reduce((n, w) => n + w[k], 0);
   return {
     from,
     to,
@@ -35,6 +31,9 @@ const barOf = (work: readonly DayWork[], from: string, to: string, today: string
     right: sum("right"),
     unmarked: sum("unmarked"),
     helped: sum("helped"),
+    helpedRight: sum("helpedRight"),
+    helpedUnmarked: sum("helpedUnmarked"),
+    after: sum("after"),
     ahead: from > today,
     now: from <= today && today <= to,
   };
@@ -75,14 +74,9 @@ export function monthEnd(first: string) {
 
 /** All bars together. */
 export const totalOf = ({ bars }: WorkBars) => {
-  const sum = (k: "alone" | "right" | "unmarked" | "helped") => bars.reduce((n, b) => n + b[k], 0);
-  const [alone, right, unmarked, helped] = [
-    sum("alone"),
-    sum("right"),
-    sum("unmarked"),
-    sum("helped"),
-  ];
-  return { questions: alone + helped, alone, right, unmarked, helped };
+  const alone = bars.reduce((n, b) => n + b.alone, 0);
+  const helped = bars.reduce((n, b) => n + b.helped, 0);
+  return { questions: alone + helped, alone, helped };
 };
 
 export type Say =
@@ -219,4 +213,36 @@ export function besideRequest(h: Highlights, p: Pick<ParentProgress, "youCan" | 
     ...h,
     help: { ...h.help, items: h.help.items.filter((x) => !asked.includes(x.title)) },
   };
+}
+
+/**
+ * The story on "How it is going": the skills drawn on their steps there, and what went back or was
+ * not all right at a later check, have their own place on that page, so they are not named twice.
+ */
+export function dashboardStory(p: ParentProgress, today: string, kind: WorkBars["kind"]) {
+  const shown = p.improved.slice(0, 2).map((x) => x.title);
+  const story = currentStory(p, today, kind, shown);
+  const h = besideRequest(story.h, p);
+  const elsewhere = (x: Named) => x.say.kind === "slipped" || x.say.kind === "later";
+  return {
+    ...story,
+    h: { ...h, help: { ...h.help, items: h.help.items.filter((x) => !elsewhere(x)) } },
+  };
+}
+
+/** What a page already says needs more teaching: named with that status, or in the request. */
+export const saidToNeed = (
+  h: Highlights | null,
+  p: Pick<ParentProgress, "youCan" | "alsoAsked">,
+) => [
+  ...(h?.help.judged ? h.help.items.map((x) => x.title) : []),
+  ...[p.youCan, ...p.alsoAsked].flatMap((x) => (x.kind === "asked" ? [x.title] : [])),
+];
+/** Named with a status of its own ("can do this alone", "needs more teaching"). */
+export const judgedTitles = (h: Highlights) =>
+  [h.well, h.help].flatMap((x) => (x.judged ? x.items.map((n) => n.title) : []));
+/** The same for a glance (Glance.tsx), which names one of each. */
+export function saidAtAGlance(p: ParentProgress, today: string) {
+  const h = besideRequest(currentStory(p, today).h, p);
+  return saidToNeed({ ...h, help: { ...h.help, items: h.help.items.slice(0, 1) } }, p);
 }

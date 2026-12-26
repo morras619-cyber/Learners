@@ -6,6 +6,7 @@
  */
 import { saDay } from "@/diagnosis/evidence";
 import { mondayOf } from "@/lib/calendar";
+import { countedOf } from "./day-work";
 import type { ParentProgress } from "./parent-progress";
 
 /** Plain calendar periods. School terms wait for the approved school calendar (OQ375). */
@@ -31,13 +32,21 @@ export function readFilter(
   };
 }
 
+const startOf = (period: Period, today: string) =>
+  period === "week" ? mondayOf(today) : period === "month" ? `${today.slice(0, 8)}01` : null;
+
+/** The questions of the chosen period, right and not: the same count as the bars. */
+export const countedIn = (p: ParentProgress, period: Period, today: string) => {
+  const from = startOf(period, today);
+  return countedOf(p.work.filter((w) => from === null || w.day >= from));
+};
+
 export function filterProgress(
   p: ParentProgress,
   { subject, period }: ProgressFilter,
   today: string,
 ): ParentProgress {
-  const from =
-    period === "week" ? mondayOf(today) : period === "month" ? `${today.slice(0, 8)}01` : null;
+  const from = startOf(period, today);
   const inSubject = (x: { subject: string }) => subject === null || x.subject === subject;
   const since = (day: string) => from === null || day >= from;
   const recent = <T extends { at: Date }>(xs: T[]) => xs.filter((x) => since(saDay(x.at)));

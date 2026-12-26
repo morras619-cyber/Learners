@@ -60,15 +60,18 @@ export type Group = (typeof GROUPS)[number];
  */
 export type Answer = { at: Date; correct: boolean; own: boolean; again?: true };
 export type Count = { right: number; of: number };
-export type Tally = { own: Count; helped: Count };
+/** `after`: right on another try after help, at a question already counted in `own` or `helped`. */
+export type Tally = { own: Count; helped: Count; after: number };
 
 const count = (xs: readonly Answer[]): Count => ({
   right: xs.filter((x) => x.correct).length,
   of: xs.length,
 });
+/** Questions, as in the bars: another try after help is not one more question (day-work.ts). */
 export const tally = (xs: readonly Answer[]): Tally => ({
-  own: count(xs.filter((x) => x.own)),
-  helped: count(xs.filter((x) => !x.own)),
+  own: count(xs.filter((x) => x.own && !x.again)),
+  helped: count(xs.filter((x) => !x.own && !x.again)),
+  after: xs.filter((x) => x.again && x.correct).length,
 });
 
 export type ParentItem = {

@@ -26,9 +26,14 @@ export function plainAnswer(p: ParentProgress) {
           : null;
   // What was done is a true fact on the first day too, when nothing can be said yet; and today's
   // work is told of every child, also one whose topics already stand somewhere.
-  const activity =
-    p.activity && (early || alone === 0 || p.activity.today) ? c.activity(p.activity) : null;
   const done = early ? p.checkups[0] : undefined;
+  const activity =
+    p.activity &&
+    // The line about the check-up below already tells of these same questions.
+    done?.questions !== p.activity.questions &&
+    (early || alone === 0 || p.activity.today)
+      ? c.activity(p.activity)
+      : null;
   const checkup = done
     ? c.checkUpOn(displayTitle(done.title), shortDate(done.last, p.language), done.questions)
     : null;

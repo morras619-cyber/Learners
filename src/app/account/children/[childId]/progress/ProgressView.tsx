@@ -7,8 +7,8 @@ import Link from "next/link";
 import { WorkCard } from "@/components/parent/ParentCharts";
 import { ParentBody } from "@/components/parent/ParentPage";
 import type { ParentProgress } from "@/dashboard/parent-progress";
-import { besideRequest, currentStory } from "@/dashboard/parent-story";
-import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
+import { dashboardStory, judgedTitles, saidToNeed } from "@/dashboard/parent-story";
+import { countedIn, filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
 import type { ReadyCard } from "@/exams/ready";
 import type { Readiness } from "@/exams/readiness";
 import { parentWords } from "@/i18n/parent";
@@ -125,15 +125,13 @@ export function ProgressView({
       : []),
   ];
   const month = filter.period === "month";
-  // The skills drawn on their steps below are not named twice.
-  const { work, h, last } = currentStory(
-    p,
-    today || todayInSA(),
-    month ? "month" : "week",
-    p.improved.slice(0, 2).map((x) => x.title),
-  );
+  const now = today || todayInSA();
+  const { work, h, last } = dashboardStory(p, now, month ? "month" : "week");
+  // Said once on the page: beside the bars, or else under "Where things stand now".
+  const needs = p.subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
+  const said = [...saidToNeed(h, all), ...needs.slice(0, 2).map((x) => x.title)];
   // Before the first work there is no week to show.
-  const started = all.subjects.length + all.tests.length + all.work.length > 0;
+  const started = [all.subjects, all.tests, all.work, all.improved].some((x) => x.length > 0);
   const story = storyWords(p.language);
   return (
     <>
@@ -149,10 +147,10 @@ export function ProgressView({
         {/* The plain answer first: how is my child, must I do anything, what comes next. It is about
           everything, so no choice of subject or period below ever changes it. */}
         <section className={card} data-testid="plain-answer">
-          <PlainAnswer p={all} growth counts={false} />
+          <PlainAnswer p={all} counts={false} />
           {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
           {urgent ? <WhatYouCanDo p={p} level={2} /> : <YouLine p={p} idea />}
-          <NextLine p={p} />
+          <NextLine p={p} said={said} />
         </section>
         <ProgressChoice p={all} filter={filter} page="progress" />
         <div className="grid items-start gap-4 md:grid-cols-2">
@@ -161,7 +159,7 @@ export function ProgressView({
               <WorkCard
                 title={month ? story.thisMonth : story.thisWeek}
                 work={work}
-                h={besideRequest(h, p)}
+                h={h}
                 none={month ? story.noneMonth : story.noneWeek}
                 last={last}
                 language={p.language}
@@ -170,18 +168,29 @@ export function ProgressView({
           )}
           <StatusNow
             p={p}
-            nothing={all.subjects.length > 0 ? fw.nothing(p.child.nickname) : w.noItems}
+            named={judgedTitles(h)}
+            nothing={
+              all.subjects.length > 0
+                ? fw.nothing(p.child.nickname)
+                : started
+                  ? w.noItems
+                  : w.improvedNone
+            }
             note={filter.period === "all" ? undefined : fw.now}
             soFar={filter.period === "all"}
             all={details}
           />
-          <SeenChart
-            p={p}
-            before={all}
-            period={filter.period !== "all"}
-            none={filtered ? fw.improvedNone : w.improvedNone}
-            all={details}
-          />
+          {/* Before the first work one line says so, above. */}
+          {started && (
+            <SeenChart
+              p={p}
+              counted={countedIn(p, filter.period, now)}
+              before={all}
+              period={filter.period !== "all"}
+              none={filtered ? fw.improvedNone : w.improvedNone}
+              all={details}
+            />
+          )}
           {boxes.map(({ key, box }) => (
             <div key={key} className="grid min-w-0">
               {box}

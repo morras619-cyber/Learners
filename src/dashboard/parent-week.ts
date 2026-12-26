@@ -3,6 +3,7 @@
  * practice, time, topics and games are practicePeriod's (dashboard.ts); everything about learning
  * is parentProgress's, limited to the period. Read-only; another family's child throws ChildNotFoundError.
  */
+import { countedOf, type Counted } from "./day-work";
 import "server-only";
 import { namesForParent } from "@/curriculum/browse";
 import type { Db } from "@/db/client";
@@ -71,6 +72,8 @@ export type ParentWeek = {
   /** On how many practice questions "Show me how" was opened. */
   helpLessons: number;
   answers: Answer[];
+  /** The same questions as the bars, right and not. */
+  counted: Counted;
   /** The questions of each day (or each week of the month). */
   work: WorkBars;
   improved: ParentProgress["improved"];
@@ -162,6 +165,10 @@ async function parentPeriod(
       o.language,
     );
   const within = (day: string) => day >= from && day <= to;
+  const work =
+    period.kind === "month"
+      ? monthBars(p.work, from, to, todayInSA(o.now))
+      : weekBars(p.work, from, todayInSA(o.now));
   return {
     p,
     ...period,
@@ -173,10 +180,8 @@ async function parentPeriod(
     helpLessons,
     topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
-    work:
-      period.kind === "month"
-        ? monthBars(p.work, from, to, todayInSA(o.now))
-        : weekBars(p.work, from, todayInSA(o.now)),
+    work,
+    counted: countedOf(work.bars),
     improved: p.improved.filter((x) => within(x.day)),
     lessons: p.lessons.filter((x) => within(saDay(x.record.taughtAt))),
   };

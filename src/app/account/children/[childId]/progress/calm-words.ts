@@ -43,8 +43,8 @@ const EN = {
       ? "1 skill shown alone and still remembered later."
       : `${k} skills shown alone and still remembered later.`,
   squares: "Each square is one topic or skill practised so far.",
-  allAnswers: "All answers so far",
-  periodAnswers: "Answers in this period",
+  allAnswers: "All questions so far",
+  periodAnswers: "Questions in this period",
   notMark: "Not a school mark.",
   latestTest: "Latest practice test",
   met: (k: number) =>
@@ -124,8 +124,8 @@ const AF: CalmWords = {
       ? "1 vaardigheid alleen gewys en later nog onthou."
       : `${k} vaardighede alleen gewys en later nog onthou.`,
   squares: "Elke blokkie is een onderwerp of vaardigheid wat tot dusver geoefen is.",
-  allAnswers: "Alle antwoorde tot nou",
-  periodAnswers: "Antwoorde in hierdie tydperk",
+  allAnswers: "Alle vrae tot nou",
+  periodAnswers: "Vrae in hierdie tydperk",
   notMark: "Nie 'n skoolpunt nie.",
   latestTest: "Jongste oefentoets",
   met: (k) =>

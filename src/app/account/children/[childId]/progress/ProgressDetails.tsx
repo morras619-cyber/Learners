@@ -5,8 +5,9 @@
 import Link from "next/link";
 import { ParentBody } from "@/components/parent/ParentPage";
 import { GROUPS, type ParentProgress } from "@/dashboard/parent-progress";
-import { filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
+import { countedIn, filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
 import { helpLessons } from "@/i18n/help-lessons";
+import { todayInSA } from "@/lib/calendar";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
 import {
@@ -122,7 +123,10 @@ export function ProgressDetails({
         </section>
 
         {p.subjects.length > 0 && (
-          <Answers answers={p.subjects.flatMap((s) => s.answers)} language={p.language} />
+          <Answers
+            counted={countedIn(p, filter.period, today || todayInSA())}
+            language={p.language}
+          />
         )}
         {p.improved.length > 0 && <WhatImproved improved={p.improved} none="" p={p} />}
         <Teaching

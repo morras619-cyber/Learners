@@ -164,6 +164,8 @@ type Practised = {
   objectiveId: string;
   /** First try, no hint, a question the child never met. */
   own: boolean;
+  /** Another try at the same question after help: right or not, never one more question. */
+  again?: true;
   /** First try without a hint, new or not. */
   unaided: boolean;
   right: boolean;
@@ -441,7 +443,8 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
       const r = await got(practiceHelp(post(token, answer), s()));
       if (r.outcome !== "twin") explained(asked, r.explained);
       // A try after help is told as help, and "Show me the answer" is no answer at all.
-      if (how !== "show") k.practised.push({ ...last!, own: false, unaided: false, right });
+      if (how !== "show")
+        k.practised.push({ ...last!, own: false, again: true, unaided: false, right });
       continue;
     }
     if (v.completed) return sessionId;
@@ -497,6 +500,8 @@ type Asked = {
   did: "right" | "wrong" | "model";
   closed: boolean;
   marks: number;
+  /** Never met before this test: the child's own new work. */
+  fresh: boolean;
 };
 /** A practice test to its end: the first question of each kind wrong, everything else right. */
 async function takeTest(k: Kid, testId: string) {
@@ -527,7 +532,8 @@ async function takeTest(k: Kid, testId: string) {
     const r = await got(testAnswer(post(token, { index, answer }), t()));
     // Thanks, and nothing about right or wrong.
     expect(Object.keys(r).sort()).toEqual(["finished", "replayed", "version"]);
-    asked.push({ key, format: q.format, did, closed: !!q.closed, marks: q.marks ?? 1 });
+    const fresh = !k.met.has(questionId);
+    asked.push({ key, format: q.format, did, closed: !!q.closed, marks: q.marks ?? 1, fresh });
     k.met.add(questionId);
   }
   const result = await got(testResult(get(), t()));
@@ -551,13 +557,25 @@ const words = (html: string) =>
     .replaceAll("&amp;", "&")
     .replace(/\s+/g, " ");
 
+/** The line about tries that were right after help, in either language, with the number. */
+const rightAfter = (xs: Practised[]) => {
+  const n = xs.filter((x) => x.again && x.right).length;
+  if (n === 0) return null;
+  return expect.stringMatching(
+    n === 1
+      ? /^(Then right after help: once|Daarna reg ná hulp: een keer)\.$/
+      : new RegExp(`^(Then right after help: ${n} times|Daarna reg ná hulp: ${n} keer)\\.$`),
+  );
+};
 const count = (xs: { right: boolean }[]) => ({
   right: xs.filter((x) => x.right).length,
   of: xs.length,
 });
 const tallyOf = (xs: Practised[]) => ({
   own: count(xs.filter((a) => a.own)),
-  helped: count(xs.filter((a) => !a.own)),
+  helped: count(xs.filter((a) => !a.own && !a.again)),
+  after: rightAfter(xs),
+  note: null,
 });
 const truth = (k: Kid, topicId: string, until = today) =>
   tallyOf(k.practised.filter((a) => a.topicId === topicId && a.day <= until));
@@ -670,7 +688,11 @@ const CHOSEN: [Kid, string, string[]][] = [
 
 const childRead: Record<string, Record<number, Reply>> = {};
 const parentRead: Record<string, Record<number, Reply>> = {};
-type Taken = Awaited<ReturnType<typeof takeTest>> & { kid: Kid; subject: string };
+type Taken = Awaited<ReturnType<typeof takeTest>> & {
+  kid: Kid;
+  subject: string;
+  day: number;
+};
 const taken: Taken[] = [];
 const seen: Record<string, Reply> = {};
 
@@ -703,7 +725,7 @@ async function emsTest() {
   const { tests } = await got(testsRoute(get()));
   seen.offer = tests.find((t: Reply) => t.eventId === eventId);
   const s = await got(testStart(post(token, { eventId })), 201);
-  taken.push({ ...(await takeTest(Sipho, s.testId)), kid: Sipho, subject: "EMS" });
+  taken.push({ ...(await takeTest(Sipho, s.testId)), kid: Sipho, subject: "EMS", day: today });
 }
 
 beforeAll(async () => {
@@ -759,7 +781,7 @@ beforeAll(async () => {
       for (const [, subject, codes] of tests) {
         const topicIds = codes.map((c) => T(c).id);
         const s = await got(examStart(post(token, { subjectCode: subject, topicIds })), 201);
-        taken.push({ ...(await takeTest(k, s.testId)), kid: k, subject });
+        taken.push({ ...(await takeTest(k, s.testId)), kid: k, subject, day });
       }
     }
     if (day === 1) {
@@ -922,7 +944,10 @@ describe("what is said of a topic", () => {
     ] as const) {
       const real = truth(k, T(code).id);
       expect(real.own.of).toBeGreaterThanOrEqual(8);
-      expect(real).toEqual({ own: { right: real.own.of, of: real.own.of }, helped: count([]) });
+      expect(real).toMatchObject({
+        ...{ own: { right: real.own.of, of: real.own.of }, helped: count([]) },
+        after: null,
+      });
       const af = k.language === "af";
       const subject = childRead[k.name][LAST_DAY].subjects.find(
         (s: Reply) => s.code === T(code).subject,
@@ -945,7 +970,7 @@ describe("what is said of a topic", () => {
   it("right only with the hint never counts as alone, however often", () => {
     const reading = T("ENGFAL-G5-T1-02");
     const real = truth(Ruan, reading.id);
-    expect(real).toEqual({ own: count([]), helped: { right: 30, of: 30 } });
+    expect(real).toMatchObject({ own: count([]), helped: { right: 30, of: 30 } });
     for (const day of READ_ON) {
       const said = childRead.Ruan[day].subjects.flatMap((x: Reply) => x.items);
       expect(said.map((x: Reply) => x.id)).not.toContain(reading.id);
@@ -975,8 +1000,30 @@ describe("what is said of a topic", () => {
       for (const day of READ_ON) {
         const all = tallyOf(k.practised.filter((a) => a.day <= day));
         expect(all.own.of + all.helped.of).toBeGreaterThan(0);
-        for (const language of ["en", "af"] as const)
-          expect(parentRead[k.name][day][language].progress.answers, k.name).toEqual(all);
+        // And, as in the bars, of the practice tests: a question met before is not the child's own
+        // new work, and an answer not marked yet is neither right nor wrong.
+        const inTests = taken
+          .filter((t) => t.kid === k && t.day <= day)
+          .flatMap((t) =>
+            t.asked.map((a, i) => ({
+              own: a.fresh,
+              waits: t.result.answers[i].markedBy === "waiting",
+              right: a.did === "model" ? t.result.answers[i].correct === true : a.did === "right",
+            })),
+          );
+        const plus = (x: { right: number; of: number }, own: boolean) => {
+          const t = count(inTests.filter((a) => a.own === own && !a.waits));
+          return { right: x.right + t.right, of: x.of + t.of };
+        };
+        const waiting = inTests.filter((a) => a.waits).length;
+        for (const language of ["en", "af"] as const) {
+          const { note, ...said } = parentRead[k.name][day][language].progress.answers;
+          expect(said, `${k.name} day ${day}`).toEqual({
+            ...{ own: plus(all.own, true), helped: plus(all.helped, false), after: all.after },
+          });
+          if (waiting > 0) expect(note).toContain(`${waiting} `);
+          else expect(note).toBeNull();
+        }
       }
   });
 
