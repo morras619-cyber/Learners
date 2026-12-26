@@ -5,6 +5,9 @@
  * question, the right answer, the order and the marking stay the same.
  *
  * Answers already given are never touched: what was marked then stays as it was recorded.
+ *
+ * Every door that opens a round comes here, so this is also where no-repeats.ts makes sure that no
+ * question comes twice.
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
@@ -12,6 +15,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import type { Messages } from "@/i18n/en";
 import { toLanguage } from "@/i18n/languages";
+import { freshRound } from "./no-repeats";
 import { digitOfPrompt, widerNames } from "./one-true";
 import { shortDecimal } from "./maths/kit";
 import type { Visual } from "./visuals";
@@ -52,6 +56,11 @@ type Plan = { items?: Slot[]; language?: string; pending?: { index: number; twin
 
 /** Mend what this child still has to answer in this round. Any other child's round is left alone. */
 export async function mendRound(db: Db, learnerId: string, sessionId: string): Promise<boolean> {
+  const mended = await oneTrueChoice(db, learnerId, sessionId);
+  return (await freshRound(db, learnerId, sessionId)) || mended;
+}
+
+async function oneTrueChoice(db: Db, learnerId: string, sessionId: string): Promise<boolean> {
   if (!z.uuid().safeParse(sessionId).success) return false;
   const s = await db.practiceSession.findFirst({
     where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },

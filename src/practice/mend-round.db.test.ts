@@ -58,12 +58,12 @@ it("leaves one true choice, in the same place, and marks as before", async () =>
   const { child, id } = await oldRound("Sipho");
   expect(await mendRound(db, child.id, id)).toBe(true);
   const plan = await planOf(id);
-  for (const slot of plan.items.slice(0, 2)) {
-    for (const v of slot.variants!) {
-      expect(v.choices).toEqual(["0,004", "0,04", "0,4", "40"]);
-      expect(v.answer).toBe("0,4");
-    }
+  for (const v of plan.items[0].variants!) {
+    expect(v.choices).toEqual(["0,004", "0,04", "0,4", "40"]);
+    expect(v.answer).toBe("0,4");
   }
+  // The second one was the same question: it is another one now (no-repeats.ts).
+  for (const v of plan.items[1].variants!) expect(v.prompt).not.toBe(old.prompt);
   expect((await practiceView(db, child.id, id))!.current).toMatchObject({ prompt: old.prompt });
   // Opened again: nothing more to change.
   expect(await mendRound(db, child.id, id)).toBe(false);
