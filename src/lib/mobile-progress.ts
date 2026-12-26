@@ -10,6 +10,7 @@ import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { childProgress } from "@/practice/child-progress";
+import { restingInProgress } from "@/practice/progress-rests";
 
 export async function mobileProgress(request: Request) {
   const auth = await mobileLearner(request);
@@ -18,7 +19,9 @@ export async function mobileProgress(request: Request) {
   if (!intelligentHome) return mobileJson({ error: "not_available" }, 404);
   const learner = auth.session.learner;
   const w = childProgressMessagesFor(learner.language);
-  const { subjects, showsDraft } = await childProgress(getDb(), learner, { allowDraftContent });
+  const db = getDb();
+  const { subjects, showsDraft } = await childProgress(db, learner, { allowDraftContent });
+  const resting = await restingInProgress(db, learner, subjects, { allowDraftContent });
   return mobileJson({
     version: 1,
     none: subjects.length === 0 ? w.none : null,
@@ -31,6 +34,8 @@ export async function mobileProgress(request: Request) {
         title: displayTitle(x.title),
         state: x.state,
         says: w[x.state],
+        // Said in place of the "Practise" button, as on the website; only while the topic rests.
+        ...(resting.has(x.topicId) && { resting: w.resting }),
       })),
       note: s.items.some((x) => x.state === "unknown") ? `${w.unknown}: ${w.unknownWhy}` : null,
     })),

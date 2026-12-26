@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import type { Stored } from "./stored-answers";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { doubleText, freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 // One worker, in order: one family for the whole file.
 test.describe.configure({ mode: "default" });
@@ -217,17 +217,6 @@ async function fitsEverySize(page: Page, name: string, main: Locator, forChild: 
   if (process.env.DEVICE_SHOTS)
     await page.screenshot({ path: `${process.env.DEVICE_SHOTS}/${name.replace(/\W+/g, "-")}.png` });
   expect.soft(all, all.join("\n")).toEqual([]);
-}
-
-/** Every piece of text twice as large, as a person with weak eyes sets it on the phone. */
-async function doubleText(page: Page) {
-  await page.evaluate(() => {
-    const sizes = [...document.body.querySelectorAll<HTMLElement>("*")].map(
-      (el) => [el, parseFloat(getComputedStyle(el).fontSize)] as const,
-    );
-    for (const [el, size] of sizes)
-      el.style?.setProperty("font-size", `${size * 2}px`, "important");
-  });
 }
 
 async function startPractice(page: Page) {

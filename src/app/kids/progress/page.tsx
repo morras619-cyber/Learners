@@ -16,6 +16,7 @@ import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { childProgress, type ProgressState } from "@/practice/child-progress";
 import { topicsWithWork } from "@/practice/topics-with-work";
+import { restingInProgress } from "@/practice/progress-rests";
 
 export const metadata: Metadata = { title: "My Progress - Wraggies" };
 
@@ -40,6 +41,7 @@ async function Progress() {
     data.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
     allowDraftContent,
   );
+  const resting = await restingInProgress(getDb(), learner, data.subjects, { allowDraftContent });
   return (
     <SketchPage grades={grades} draft={draft}>
       <div lang={htmlLang(learner.language)} className="contents">
@@ -66,8 +68,16 @@ async function Progress() {
           );
           if (items.length === 0) return null;
           const names = distinctTitles(items);
+          // A resting topic says so in place of an invitation; why is never said.
+          const rests = (x: { topicId: string }) =>
+            resting.has(x.topicId) && <small data-testid="resting">{p.resting}</small>;
+          const name = (x: { id: string; topicId: string }) => (
+            <span>
+              {names.get(x.id)} {rests(x)}
+            </span>
+          );
           return (
-            <section key={state} aria-labelledby={`progress-${state}`} data-state={state}>
+            <section key={state} aria-labelledby={`progress-${state}`}>
               <h2 id={`progress-${state}`} className={sk.heading}>
                 <span aria-hidden="true">{SIGN[state]}</span>
                 <mark>{p[state]}</mark>
@@ -75,15 +85,15 @@ async function Progress() {
               {grades === "senior" ? (
                 <ul className={sk.rows}>
                   {items.map((x) => (
-                    <li key={x.id}>
+                    <li key={x.id} data-state={x.state}>
                       {work.has(x.topicId) ? (
                         <Link href={`/kids/topics/${x.topicId}`}>
-                          <span>{names.get(x.id)}</span>
+                          {name(x)}
                           <small>{x.subject.name}</small>
                         </Link>
                       ) : (
                         <p className={sk.row}>
-                          <span>{names.get(x.id)}</span>
+                          {name(x)}
                           <small>{x.subject.name}</small>
                         </p>
                       )}
@@ -99,10 +109,11 @@ async function Progress() {
                           <SubjectIcon code={x.subject.code} />
                         </span>
                         <strong>{names.get(x.id)}</strong>
+                        {rests(x)}
                       </>
                     );
                     return (
-                      <li key={x.id}>
+                      <li key={x.id} data-state={x.state}>
                         {work.has(x.topicId) ? (
                           <StickyNote index={i} href={`/kids/topics/${x.topicId}`}>
                             {says}

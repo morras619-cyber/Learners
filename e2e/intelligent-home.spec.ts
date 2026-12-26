@@ -398,6 +398,8 @@ test.describe("switch on", () => {
       const fresh = page.locator('[data-testid="choices"] button:not([data-tried]):visible');
       const box = page.getByLabel("Your answer").filter({ visible: true });
       const show = page.getByTestId("show-answer").filter({ visible: true });
+      // After a second mistake: how it works first, then a new question.
+      const tryNew = page.getByTestId(/^(try-new|next-step-shown)$/).filter({ visible: true });
       const tutorOpen = page.getByRole("dialog", { name: "Let's learn!" });
       if (await tutorOpen.isVisible())
         await tutorOpen.getByRole("button", { name: "Close" }).click();
@@ -415,12 +417,15 @@ test.describe("switch on", () => {
           .filter({ visible: true })
           .click({ timeout: 2_000 })
           .catch(() => undefined);
-      } else if (await show.count()) await show.click();
+      } else if (await tryNew.count()) await tryNew.click();
+      else if (await show.count()) await show.click();
       else if (await fresh.count()) await fresh.first().click();
       await page.waitForTimeout(250);
     }
     await expect(another).toBeVisible();
-    await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /^You (got \d+ out of 10|answered 10 questions today)/ }),
+    ).toBeVisible();
     // LE1.06: what was worked on, a good place to stop, and at most one step from the planner.
     await expect(page.getByTestId("worked-on").filter({ visible: true })).toContainText(
       /multiplication/i,

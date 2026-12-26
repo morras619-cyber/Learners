@@ -132,10 +132,19 @@ for (const name of NAMES) {
     // A skill resting after a request is not offered again, on the home or as "I can do this".
     const progress = await page.goto("/kids/progress").then(() => words(page));
     await shot(page, `${name}-child-progress`);
-    const sum = progress.split("Adding and taking away fractions")[1] ?? "";
-    if (name === "Zinzi") expect(sum.trim()).toMatch(/^★ I can do this on my own/);
-    if (["Bongi", "Marike", "Hanna"].includes(name))
-      expect(sum.trim()).toMatch(/^✎ I'm still learning this/);
+    // The state is the heading above the topics it is true for: the last one before this topic.
+    const [above, found] = progress.split("Adding and taking away fractions");
+    const state = above
+      .match(/★ I can do this on my own|✎ I'm still learning this|\? We don't know yet/g)
+      ?.at(-1);
+    if (name === "Zinzi") {
+      expect(found).toBeDefined();
+      expect(state).toBe("★ I can do this on my own");
+    }
+    if (["Bongi", "Marike", "Hanna"].includes(name)) {
+      expect(found).toBeDefined();
+      expect(state).toBe("✎ I'm still learning this");
+    }
     expect(progress).not.toMatch(/\d+ ?%|\d+ of \d+/);
   });
 }

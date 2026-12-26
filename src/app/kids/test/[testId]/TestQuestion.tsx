@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { ChoiceText } from "@/components/kids/ChoiceText";
-import { choiceColumns } from "@/components/kids/choice-columns";
+import { useNewQuestion } from "@/components/kids/into-view";
+import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
 import { Check } from "@/components/kids/icons";
 import { BTN_CHECK, CHOICE, FractionText, HelperBubble, StatusRow } from "@/components/kids/ui";
 import { Visual } from "@/components/kids/Visual";
@@ -44,6 +45,8 @@ export function TestQuestion(props: Props) {
   // The calm Sketchbook look with the intelligent homepage switch: only looks change; the
   // buddy stays still and neutral, and nothing hints at an answer (FD-0077, LE4.19).
   const look = useQuestionLook();
+  const start = useNewQuestion(0, !!look && index > 0);
+  const story = props.tap?.passage ?? props.written?.passage;
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const { pending, lost, send: sending, moveOn } = useSend();
@@ -78,30 +81,39 @@ export function TestQuestion(props: Props) {
     setTyped((x) => (key === "delete" ? x.slice(0, -1) : x.length < 7 ? x + key : x));
   }
   const last = index === total - 1;
+  const notes = look && calmChoices(choices);
 
   return (
     <div
       className="flex w-full flex-col items-center gap-3"
       data-format={props.tap?.format ?? props.written?.format}
     >
-      <StatusRow
-        grade={t.grade(props.grade)}
-        done={index}
-        total={total}
-        text={t.questionOf(index + 1, total)}
-        label={t.progress}
-      />
+      {/* Calm: the page says "Question 2 of 5" at the top, and nothing else counts. */}
+      {!look && (
+        <StatusRow
+          grade={t.grade(props.grade)}
+          done={index}
+          total={total}
+          text={t.questionOf(index + 1, total)}
+          label={t.progress}
+        />
+      )}
 
-      {(props.tap?.passage ?? props.written?.passage) && (
+      {story && (
         <article
           data-testid="passage"
           aria-labelledby="passage-title"
           className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
         >
-          <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
-            {(props.tap?.passage ?? props.written?.passage)!.title}
+          <h2
+            id="passage-title"
+            ref={story ? start : undefined}
+            tabIndex={-1}
+            className="mb-2 text-2xl font-extrabold"
+          >
+            {story.title}
           </h2>
-          {(props.tap?.passage ?? props.written?.passage)!.text.split(/\n\s*\n/).map((para, i) => (
+          {story.text.split(/\n\s*\n/).map((para, i) => (
             <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
               {para}
             </p>
@@ -111,7 +123,12 @@ export function TestQuestion(props: Props) {
 
       {look ? (
         <div className={look.question}>
-          <p className={look.questionText} data-testid="prompt">
+          <p
+            ref={story ? undefined : start}
+            tabIndex={-1}
+            className={look.questionText}
+            data-testid="prompt"
+          >
             {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
           </p>
           {look.teacher && <div className="shrink-0">{look.teacher}</div>}
@@ -179,14 +196,17 @@ export function TestQuestion(props: Props) {
       )}
 
       {type === "multiple_choice" && (
-        <div className={`grid w-full gap-3 ${choiceColumns(choices)}`} data-testid="choices">
+        <div
+          className={`grid w-full gap-3 ${notes?.columns ?? choiceColumns(choices)}`}
+          data-testid="choices"
+        >
           {choices?.map((c, i) => (
             <button
               key={c}
               type="button"
               disabled={pending}
               onClick={() => send(String(i))}
-              className={`${look?.choice ?? CHOICE} text-3xl`}
+              className={`${look?.choice ?? CHOICE} ${notes?.words ?? "text-3xl"}`}
             >
               <ChoiceText text={c} />
             </button>
