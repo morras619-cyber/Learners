@@ -1,5 +1,6 @@
 "use server";
 
+import "@/practice/fair-draw";
 import { notFound, redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { checkTestAnswer, deletePracticeTest } from "@/exams/practice-test";

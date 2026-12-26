@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
+import { ChosenNow } from "@/components/parent/ChosenNow";
 import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
 import { Page } from "@/components/ui";
 import { namesForParent } from "@/curriculum/browse";
@@ -371,9 +372,7 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
   );
 }
 
-export default function CheckupReportPage({
-  params,
-}: PageProps<"/account/children/[childId]/checkup">) {
+function CheckupReport({ params }: PageProps<"/account/children/[childId]/checkup">) {
   if (getConfig().intelligentHome)
     return (
       <ParentPage>
@@ -389,4 +388,8 @@ export default function CheckupReportPage({
       </Suspense>
     </Page>
   );
+}
+
+export default function CheckupReportPage(props: Parameters<typeof CheckupReport>[0]) {
+  return <ChosenNow page={() => CheckupReport(props)} />;
 }

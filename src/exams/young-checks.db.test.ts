@@ -166,7 +166,8 @@ describe.each([1, 2, 3])("Grade %i (#105)", (grade) => {
     expect(await onExamsPhone(c)).toMatchObject(none);
     for (const html of [await examsPage(), await calendarPage()]) {
       expect(html).not.toContain(CHECK);
-      expect(html).toMatch(/href="\/kids\/home#subjects"[^>]*>Learn and practise</);
+      const link = /<a[^>]*href="\/kids\/home#subjects"[^>]*>([\s\S]*?)<\/a>/.exec(html)?.[1];
+      expect(link?.replace(/<[^>]*>/g, "").trim()).toBe("Learn and practise");
     }
   });
 

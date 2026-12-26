@@ -4,6 +4,7 @@
  * First way: two rows of blocks that end together, or two ribbons cut into equal pieces: what the
  * words mean. Second way: prime factors in columns. AI-written, AI-checked only.
  */
+import { asksHcf } from "@/i18n/kabv-terms";
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import { box, drawn, open, ringBox, text, upToLit, type Drawn, type Part } from "./draw";
 import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
@@ -11,6 +12,20 @@ import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words8 } from "./kit-8";
 import { primesOf } from "./prime-tree";
+
+/** Two numbers that do not fit into each other, and two of which the first fits into the second. */
+const APART = [
+  [2, 3],
+  [3, 4],
+  [3, 5],
+  [2, 5],
+];
+const INSIDE = [
+  [1, 2],
+  [1, 3],
+  [1, 4],
+];
+const isInside = (ns: number[]) => Math.max(...ns) % Math.min(...ns) === 0;
 
 const times = (ps: number[]) => ps.map(f).join(" × ");
 const list = (ns: number[]) => ns.map(f).join(", ");
@@ -91,14 +106,12 @@ function cards(a: number, b: number, alt: string, ringAll: boolean) {
 
 function lowest(s: Setting): HowTo | null {
   const w = words8(s).common;
+  const mine = numbersIn(s.own.prompt);
+  // 6 and 18: the bigger number is a multiple of the smaller one, as in the child's own question.
+  const inside = isInside(mine);
   const picked = search(() => {
-    const g = randomInt(s.rng, 2, 6);
-    const [x, y] = pick(s.rng, [
-      [2, 3],
-      [3, 4],
-      [3, 5],
-      [2, 5],
-    ]);
+    const g = randomInt(s.rng, inside ? 4 : 2, inside ? 12 : 6);
+    const [x, y] = pick(s.rng, inside ? INSIDE : APART);
     return g * x * y <= 72 ? { a: g * x, b: g * y, low: g * x * y } : null;
   });
   if (!picked) return null;
@@ -106,42 +119,51 @@ function lowest(s: Setting): HowTo | null {
   const [A, B, L] = [f(a), f(b), f(low)];
   const { d, last, rows } = blocks(a, b, low, w.altBlocks(A, B));
   const on = stepOn(d);
-  // A number where only the row of the bigger blocks ends.
-  const lone = rows[1].find((n) => n % a !== 0)!;
+  // A number where only one row ends.
+  const lone = inside ? a : rows[1].find((n) => n % a !== 0)!;
   const c = cards(a, b, w.altPrimes(A, B), true);
   const at = stepOn(c.d);
   // 99 and 69 have to be counted 23 times: then the primes come first.
-  const mine = numbersIn(s.own.prompt);
   const long = Number(s.own.answer.replace(/\D/g, "")) / Math.max(...mine) > 6;
   const byBlocks = [
     on(w.start(A, B), 0),
     on(w.laid(A, list(rows[0]), B, list(rows[1])), last, { tap: w.tapLay }),
-    on(w.meet(L), last + 1, {
-      before: upToLit(d, last),
-      ...ask(s.rng, w.askMeet, L, [
-        [f(2 * low), w.tooLate(f(2 * low), L)],
-        [f(lone), w.onlyOne(f(lone), A)],
-      ]),
-    }),
-    on(w.lowest(L, f(2 * low)), last + 1),
+    on(
+      w.meet(L),
+      last + 1,
+      long
+        ? {}
+        : {
+            before: upToLit(d, last),
+            ...ask(s.rng, w.askMeet, L, [
+              [f(2 * low), w.tooLate(f(2 * low), L)],
+              [f(lone), w.onlyOne(f(lone), inside ? B : A)],
+            ]),
+          },
+    ),
+    on(
+      inside ? w.lowestSelf(B, A, L) : w.lowest(L, f(2 * low)),
+      last + 1,
+      // As the second way the lowest one is known: then what 'lowest' and 'common' mean.
+      long
+        ? ask(s.rng, w.askAlso, f(2 * low), [
+            [f(lone), w.onlyOne(f(lone), A)],
+            [L, w.lowestItself(L)],
+          ])
+        : {},
+    ),
     show(long ? w.yoursLong : w.yoursLcm),
   ];
   const byPrimes = [
     at(w.apart(`${A} = ${times(c.pa)}`, `${B} = ${times(c.pb)}`), 0),
     at(w.matched(times(c.both)), 1, { tap: w.tapMatch }),
-    at(
-      w.lcmIs(`${times(c.all)} = ${L}`),
-      2,
-      long
-        ? {
-            before: upToLit(c.d, 1),
-            ...ask(s.rng, w.askLcm, times(c.all), [
-              [times([...c.all, ...c.both].sort((p, q) => p - q)), w.sharedTwice],
-              [times(c.both), w.onlyShared],
-            ]),
-          }
-        : { tap: w.tapAll },
-    ),
+    at(w.lcmIs(`${times(c.all)} = ${L}`), 2, {
+      before: upToLit(c.d, 1),
+      ...ask(s.rng, w.askLcm, times(c.all), [
+        [times([...c.all, ...c.both].sort((p, q) => p - q)), w.sharedTwice],
+        [times(c.both), w.onlyShared],
+      ]),
+    }),
     show(w.yoursPrimesLcm),
   ];
   return {
@@ -179,14 +201,10 @@ function ribbons(a: number, b: number, small: number, big: number, alt: string):
 
 function highest(s: Setting): HowTo | null {
   const w = words8(s).common;
+  const inside = isInside(numbersIn(s.own.prompt));
   const picked = search(() => {
     const h = pick(s.rng, [4, 6, 8, 9, 10, 12]);
-    const [x, y] = pick(s.rng, [
-      [2, 3],
-      [3, 4],
-      [3, 5],
-      [2, 5],
-    ]);
+    const [x, y] = pick(s.rng, inside ? INSIDE : APART);
     return h * y <= 60 ? { h, a: h * x, b: h * y } : null;
   });
   if (!picked) return null;
@@ -196,7 +214,7 @@ function highest(s: Setting): HowTo | null {
   // Longer, but it fits into one of the two only.
   const wrong = pick(
     s.rng,
-    upTo(h + 1, a).filter((q) => (a % q === 0) !== (b % q === 0)),
+    upTo(h + 1, inside ? b : a).filter((q) => (a % q === 0) !== (b % q === 0)),
   );
   const [one, other] = a % wrong === 0 ? [a, b] : [b, a];
   const fits = (n: number, p: number) => `${f(n)} ÷ ${f(p)} = ${f(n / p)}`;
@@ -212,16 +230,27 @@ function highest(s: Setting): HowTo | null {
       on(w.longest(H, fits(a, h), fits(b, h)), 3, {
         ...ask(s.rng, w.askLongest, `${H} cm`, [
           [`${P} cm`, w.longerFits(P)],
-          [`${f(wrong)} cm`, w.fitsOne(f(wrong), f(one), f(other), f(other % wrong))],
+          [
+            `${f(wrong)} cm`,
+            wrong > a
+              ? w.tooLong(`${f(wrong)} cm`, `${A} cm`)
+              : w.fitsOne(f(wrong), f(one), f(other), f(other % wrong)),
+          ],
         ]),
       }),
-      on(w.highest(H), 3),
+      on(inside ? w.highestSelf(A, B, H) : w.highest(H), 3),
       show(w.yoursHcf),
     ],
     another: [
       at(w.apart(`${A} = ${times(c.pa)}`, `${B} = ${times(c.pb)}`), 0),
       at(w.matched(times(c.both)), 1, { tap: w.tapMatch }),
-      at(w.hcfIs(`${times(c.both)} = ${H}`), 2, { tap: w.tapShared }),
+      at(w.hcfIs(`${times(c.both)} = ${H}`), 2, {
+        before: upToLit(c.d, 1),
+        ...ask(s.rng, w.askHcf, times(c.both), [
+          [times(c.all), w.tooMany],
+          ...(c.both.length > 1 ? [[f(c.both[0]), w.shareMore] as [string, string]] : []),
+        ]),
+      }),
       show(w.yoursPrimesHcf),
     ],
   };
@@ -230,5 +259,5 @@ function highest(s: Setting): HowTo | null {
 export function howToCommon(s: Setting): HowTo | null {
   const [a, b] = numbersIn(s.own.prompt);
   if (!a || !b) return null;
-  return s.own.prompt === s.m.mq.hcfOf(f(a), f(b)) ? highest(s) : lowest(s);
+  return asksHcf(s.own.prompt) ? highest(s) : lowest(s);
 }

@@ -25,22 +25,14 @@ import {
   ROWS,
   STEP,
   type Dir,
-  type PlaceKey,
   type RoseScene,
   type TownScene,
 } from "@/practice/subjects/town";
 import type { Lang, Scene } from "@/practice/subjects/types";
 import { AF } from "@/practice/subjects/words-af";
 import { EN } from "@/practice/subjects/words-en";
-
-const INK = "#1b2540";
-const TEAL = "#105b56";
-const WIRE = "#4a5573";
-const SUN = "#ffc83d";
-const LOOK = "#c2410c";
-const TEXT = { fontWeight: 800, fill: INK, textAnchor: "middle" as const };
-
-type Box = { x: number; y: number; w: number; h: number };
+import { HistoryPic, historySize, historySpot } from "./HistoryPics";
+import { INK, LOOK, PlacePic, SUN, TEAL, TEXT, WIRE, type Box } from "./PlacePic";
 
 /* ---- Circuits ---- */
 
@@ -543,85 +535,6 @@ const EDGE = 56;
 const TOWN_W = EDGE + COLS * CELL;
 const originOf = (s: TownScene) => (s.refs ? { x: EDGE, y: EDGE } : { x: 0, y: 0 });
 
-function PlacePic({ place }: { place: PlaceKey }) {
-  const line = { stroke: INK, strokeWidth: 1.8, strokeLinejoin: "round" as const };
-  switch (place) {
-    case "school":
-      return (
-        <g {...line}>
-          <rect x={-16} y={-4} width={32} height={17} fill="#f7d9a8" />
-          <path d="M-19 -4 L0 -15 L19 -4 Z" fill="#c2553d" />
-          <rect x={-4} y={3} width={8} height={10} fill="#7a4a2b" />
-          <path d="M-11 1 H-8 M8 1 H11" strokeWidth={4} />
-          <path d="M0 -15 V-22 L9 -19 L0 -17" fill="#2ea043" />
-        </g>
-      );
-    case "clinic":
-      return (
-        <g {...line}>
-          <rect x={-17} y={-15} width={34} height={28} rx={2} fill="#fff" />
-          <path d="M0 -11 V3 M-7 -4 H7" stroke="#2ea043" strokeWidth={5.5} />
-          <path d="M-11 13 V7 H-5 V13" fill="#9ad0e8" />
-        </g>
-      );
-    case "shop":
-      return (
-        <g {...line}>
-          <rect x={-16} y={-6} width={32} height={19} fill="#fff" />
-          <path d="M-19 -5 L-15 -16 H15 L19 -5 Z" fill="#e98270" />
-          <path d="M-7 -16 L-8 -5 M7 -16 L8 -5" stroke="#fff" strokeWidth={3} />
-          <rect x={4} y={0} width={8} height={13} fill="#7a4a2b" />
-          <rect x={-12} y={0} width={11} height={7} fill="#9ad0e8" />
-        </g>
-      );
-    case "dam":
-      return (
-        <g>
-          <path
-            d="M-20 2 C-22 -12 -6 -17 4 -13 C16 -16 24 -4 18 6 C10 16 -14 14 -20 2 Z"
-            fill="#5aa9dc"
-            {...line}
-          />
-          <path
-            d="M-12 -2 C-8 -6 -5 2 -1 -2 M2 5 C6 1 9 9 13 5"
-            fill="none"
-            stroke="#fff"
-            strokeWidth={2.4}
-            strokeLinecap="round"
-          />
-        </g>
-      );
-    case "church":
-      return (
-        <g {...line}>
-          <rect x={-15} y={-3} width={30} height={16} fill="#efe9dc" />
-          <path d="M-18 -3 L0 -14 L18 -3 Z" fill="#8a6bbd" />
-          <path d="M0 -14 V-24 M-4 -20 H4" strokeWidth={2.6} />
-          <path d="M-4 13 V6 A4 4 0 0 1 4 6 V13 Z" fill="#7a4a2b" />
-        </g>
-      );
-    case "farm":
-      return (
-        <g {...line}>
-          <path d="M-18 13 V-3 L-8 -13 L2 -3 V13 Z" fill="#c2553d" />
-          <path d="M-12 13 V3 H-4 V13 M-12 3 L-4 13" fill="#fff" />
-          <path
-            d="M8 13 V0 M14 13 V-3 M20 13 V0"
-            stroke="#7a9b2e"
-            strokeWidth={3.4}
-            strokeLinecap="round"
-          />
-          <path
-            d="M8 -2 V-6 M14 -5 V-9 M20 -2 V-6"
-            stroke="#e5a823"
-            strokeWidth={4.4}
-            strokeLinecap="round"
-          />
-        </g>
-      );
-  }
-}
-
 function Town({ scene }: { scene: TownScene }) {
   const o = originOf(scene);
   const mid = (b: string) => {
@@ -852,17 +765,19 @@ function Rose({ scene }: { scene: RoseScene }) {
 }
 
 const SCALE_W = 344;
+const CM = 292 / 5;
 /**
- * The points of the line and of every whole centimetre on it. A road bends less when it would leave
- * the map; its pieces keep their length.
+ * The points of the line and of every whole centimetre on it. A centimetre is as long on every map, so
+ * that 4 cm looks longer than 3 cm: five of them fill the picture. A road bends less when it would
+ * leave the map; its pieces keep their length.
  */
 function lineOf(s: ScaleScene) {
-  const px = 292 / (s.bar ?? Math.max(cmOf(s), 3));
+  const px = CM;
   const road = s.stretches.length > 1;
   const draw = (bend: number) => {
     const points = [{ x: 26, y: 0 }];
     s.stretches.forEach((n, i) => {
-      const a = road ? ([-28, 30, -24, 26][i % 4] * bend * Math.PI) / 180 : 0;
+      const a = road ? ([-16, 16, -15, 16][i % 4] * bend * Math.PI) / 180 : 0;
       for (let k = 0; k < n; k++) {
         const p = points[points.length - 1];
         points.push({ x: p.x + Math.cos(a) * px, y: p.y + Math.sin(a) * px });
@@ -880,12 +795,20 @@ function lineOf(s: ScaleScene) {
 const heightOf = (s: ScaleScene) => (s.bar !== undefined ? 214 : 150);
 
 function ScalePic({ scene, lang }: { scene: ScaleScene; lang: Lang }) {
-  const { points, px } = lineOf(scene);
+  // The number of centimetres is what the child must find, so the picture may not show it.
+  const hidden = scene.real !== undefined && scene.counted === undefined;
+  const drawn = lineOf(scene);
+  const { px } = drawn;
+  const points = hidden
+    ? [
+        { x: 26, y: 74 },
+        { x: SCALE_W - 26, y: 74 },
+      ]
+    : drawn.points;
   const last = points[points.length - 1];
   const road = scene.stretches.length > 1;
   const counted = scene.counted ?? 0;
   const path = (list: typeof points) => list.map((p) => `${p.x},${p.y}`).join(" ");
-  const hidden = scene.real !== undefined && scene.counted === undefined;
   const strip = scene.strip;
   const barY = 172;
   return (
@@ -906,6 +829,7 @@ function ScalePic({ scene, lang }: { scene: ScaleScene; lang: Lang }) {
         fill="none"
         stroke={road ? "#8a6b4f" : WIRE}
         strokeWidth={road ? 10 : 6}
+        strokeDasharray={hidden ? "2 13" : undefined}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -954,6 +878,9 @@ function ScalePic({ scene, lang }: { scene: ScaleScene; lang: Lang }) {
           </text>
           <text x={172} y={62} fontSize={18} {...TEXT} fill={LOOK}>
             ? cm
+          </text>
+          <text x={172} y={126} fontSize={14} {...TEXT} fontWeight={600}>
+            {lang === "af" ? "nie op skaal geteken nie" : "not drawn to scale"}
           </text>
         </g>
       )}
@@ -1054,6 +981,8 @@ export function sizeOf(scene: Scene): { w: number; h: number } {
       return ROSE;
     case "scale":
       return { w: SCALE_W, h: heightOf(scene) };
+    default:
+      return historySize(scene);
   }
 }
 
@@ -1104,6 +1033,11 @@ export function spotOf(scene: Scene, id: string): Box & { quiet?: true } {
       const [a, b] = [points[Number(id) - 1], points[Number(id)]];
       return { x: a.x, y: (a.y + b.y) / 2 - tall / 2, w: b.x - a.x, h: tall, quiet: true };
     }
+    case "time":
+    case "street":
+    case "drawing":
+    case "pot":
+      return historySpot(scene, id);
     default:
       return { x: 0, y: 0, w: 0, h: 0 };
   }
@@ -1195,5 +1129,7 @@ export function ScenePic({ scene, lang }: { scene: Scene; lang: Lang }): ReactNo
       return <Rose scene={scene} />;
     case "scale":
       return <ScalePic scene={scene} lang={lang} />;
+    default:
+      return <HistoryPic scene={scene} />;
   }
 }

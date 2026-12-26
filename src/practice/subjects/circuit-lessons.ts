@@ -16,8 +16,6 @@ const wordsFor = (lang: Lang) => (lang === "af" ? AF : EN);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export type PathOptions = {
-  /** What is broken in the example: never the thing the child's question is about. */
-  broken: "switch" | "wire";
   /** Without the circuit whose two wires come from one end of the cell. */
   noSameEnd?: true;
 };
@@ -29,12 +27,10 @@ export function pathLesson(lang: Lang, o: PathOptions): SubjectLesson {
     kind: "circuit",
     cell: "good",
     device: "bulb",
-    ...(o.broken === "switch" && { switch: "closed" as const }),
+    switch: "closed",
   };
-  const first: CircuitScene =
-    o.broken === "switch" ? { ...good, switch: "open" } : { ...good, broken: "left" };
-  const other: CircuitScene =
-    o.broken === "switch" ? { ...good, broken: "right" } : { ...good, broken: "device" };
+  const first: CircuitScene = { ...good, switch: "open" };
+  const other: CircuitScene = { ...good, broken: "right" };
   /** The parts of a circuit to tap, with what to look at when the path does not stop there. */
   const parts = (c: CircuitScene): Spot[] =>
     (["left", "device", "right", "cell"] as const).map((id) => {
@@ -75,9 +71,9 @@ export function pathLesson(lang: Lang, o: PathOptions): SubjectLesson {
             { text: t.staysOff, reply: t.guessedOther },
           ],
         },
-        say: t.guessedOther,
+        say: t.noGuess,
         after: good,
-        note: { after: t.model },
+        note: { always: w.gap.safe, after: t.model },
       },
       {
         ask: t.whatChanged,
@@ -95,10 +91,10 @@ export function pathLesson(lang: Lang, o: PathOptions): SubjectLesson {
         after: good,
       },
       {
-        ask: o.broken === "switch" ? t.secondSwitch : t.secondWire,
+        ask: t.secondSwitch,
         scene: other,
-        do: { kind: "spots", spots: parts(other), right: other.broken! },
-        say: o.broken === "switch" ? t.foundWire : t.foundHolder,
+        do: { kind: "spots", spots: parts(other), right: "right" },
+        say: t.foundWire,
         after: { ...other, point: true },
       },
       {
@@ -179,7 +175,7 @@ export function gapLesson(lang: Lang, x: GapThings): SubjectLesson {
   const put = (item: ItemKey): SubjectStep => {
     const after: CircuitScene = { ...empty, test: item };
     const on = works(after);
-    const say = (guess: boolean) => t.result(cap(the(item)), on, guess === on);
+    const say = (guess: boolean | null) => t.result(cap(the(item)), on, guess);
     return {
       ask: t.put(the(item)),
       scene: { ...empty, ready: item },
@@ -191,9 +187,9 @@ export function gapLesson(lang: Lang, x: GapThings): SubjectLesson {
           { text: w.path.staysOff, reply: say(false) },
         ],
       },
-      say: say(!on),
+      say: say(null),
       after,
-      note: { always: t.safe },
+      ...(item === x.first && { note: { always: t.safe } }),
     };
   };
   const all = [x.first, x.second, ...x.more];
@@ -350,10 +346,11 @@ export function energyLesson(lang: Lang, o: EnergyOptions): SubjectLesson {
           run: t.swap,
           options: into.map((x) => ({
             text: cap(x),
-            reply: t.result(d.name, d.into, x === d.into),
+            reply: t.result(d.name, d.into, x),
           })),
         },
-        say: t.result(d.name, d.into, false),
+        say: t.result(d.name, d.into, null),
+        note: { always: w.gap.safe },
         after: swapped,
       },
       {

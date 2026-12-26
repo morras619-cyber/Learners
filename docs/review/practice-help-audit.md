@@ -341,10 +341,16 @@ which the child does something and decides something. Each has a second way with
 | Grams to kilograms and other units with a comma (Grade 6) | Whole boxes are filled, then tenths of the last box. 2 060 g is 2,06 kg, not 2,6 kg | Digits move in a place value table                            |
 | Function tables (Grades 4 to 7)                           | The child makes the jumps and chooses what comes out                                | The rule, or one far jump                                     |
 
-When the multiples would take more than six counts (99 and 69), the primes come first. Two limits: the second way
-only acts things out, it asks nothing, because its answer is known by then; and in the function tables the size of
-the first jump is still printed before the child has thought about it. Pages used: CAPS Intermediate Phase
+When the multiples would take more than six counts (99 and 69), the primes come first. When one number fits into
+the other (6 and 18, as on Senior Phase p. 46), the example has such a pair too. Pages used: CAPS Intermediate Phase
 Mathematics p. 20 and 31, Senior Phase p. 17 and 43 to 46 (pages of the PDF files, looked up by the writer).
+
+**After the maths review of these lessons (26 December 2026).** Each second way of these kinds now asks one "why" or
+"which", never the result again: which cards do we multiply, which rule fits 1 and also 2, do we need more or fewer of
+the bigger unit, why the total stays the same, which jump leaves you where you are, what was forgotten. In the
+function tables the child says how far one jump is, or makes the jump, before a step tells it. "9 cm is 9 hundredths
+of 1 m" is now said. The other kinds listed in this audit still have second ways with taps only, or with nothing to
+do: they are next, most used first (story sums, times tables, missing numbers, adding and subtracting).
 
 **How long a lesson is.** Counted per way: each step, each tap and each question is one screen, over every kind
 with a draft lesson. A times-table example is now about as big as the child's own sum: 3 × 2 gets 2 × 5 (9 screens),

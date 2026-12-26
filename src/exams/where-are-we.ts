@@ -3,8 +3,10 @@
  * today (learning/planner/resting-skills.ts), on the website and the phone. When it is offered and
  * how it is built stay as approved (practice-test.ts, Stage 47). Children's own events only.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { takeOutHeld } from "@/curriculum/held-content";
 import { leaveOut } from "@/db/leave-out";
 import { restingObjectives } from "@/learning/planner/resting-skills";
@@ -94,13 +96,47 @@ export async function answerTestToday(
   opts: Opts,
 ): ReturnType<typeof submitTypedAnswer> {
   const { screen = 0, ...answer } = input;
-  if (
-    (await openTestToday(db, learner, input.testId, opts)) === "ended" ||
-    (await testScreen(db, learner.id, input.testId)) !== screen
-  )
+  if ((await openTestToday(db, learner, input.testId, opts)) === "ended")
     return { ok: false, reason: "not_found" };
-  return submitTypedAnswer(db, learner.id, answer);
+  const now = await db.practiceTest.findFirst({
+    where: { id: input.testId, learnerProfileId: learner.id },
+    select: { plan: true },
+  });
+  if (!now || screenOf(now.plan) !== screen) return { ok: false, reason: "not_found" };
+  try {
+    return await submitTypedAnswer(onlyAsRead(db, input.testId, now.plan), learner.id, answer);
+  } catch (e) {
+    if (e instanceof OtherScreen) return { ok: false, reason: "not_found" };
+    throw e;
+  }
 }
+
+class OtherScreen extends Error {}
+const lengthOf = (plan: unknown) => (plan as { items?: unknown[] } | null)?.items?.length ?? 0;
+/**
+ * The database for storing one answer: the transaction that stores it (submitTestAnswer, part of
+ * the content version and so not edited) first locks the test and looks at it once more. A question
+ * taken out just before is then noticed, also a later one: how many there are decides whether this
+ * answer is the last. One taken out just after waits for the answer.
+ */
+const onlyAsRead = (db: Db, testId: string, read: unknown): Db =>
+  new Proxy(db, {
+    get(target, key) {
+      if (key !== "$transaction") return Reflect.get(target, key);
+      return (store: (tx: Prisma.TransactionClient) => Promise<unknown>) =>
+        target.$transaction(async (tx) => {
+          const [row] = await tx.$queryRaw<{ plan: unknown }[]>`
+            SELECT "plan" FROM "app"."practice_tests" WHERE "id" = ${testId}::uuid FOR UPDATE`;
+          if (
+            !row ||
+            screenOf(row.plan) !== screenOf(read) ||
+            lengthOf(row.plan) !== lengthOf(read)
+          )
+            throw new OtherScreen();
+          return store(tx);
+        });
+    },
+  });
 
 /** Does something in this child's own check rest today? Then its end says it was left out. */
 export async function checkSkips(db: Db, learner: Learner, testId: string, opts: Opts) {

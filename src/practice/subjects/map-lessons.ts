@@ -396,6 +396,8 @@ export type ScaleOptions = {
   back: number;
   /** The child's own turn: another line on another map. */
   fresh: { cm: number; per: number };
+  /** Grade 7: the scale is also written as "1 cm : 40 km", as in the stored questions. */
+  ratio?: true;
 };
 
 export function scaleLesson(lang: Lang, o: ScaleOptions): SubjectLesson {
@@ -475,6 +477,7 @@ export function scaleLesson(lang: Lang, o: ScaleOptions): SubjectLesson {
         },
         say: t.sumYes(String(cm), one),
         after: { ...base, counted: cm },
+        ...(o.ratio && { note: { always: t.ratio(one) } }),
       },
       {
         ask: t.back(real(far)),

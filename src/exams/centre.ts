@@ -6,6 +6,7 @@
  * One Brain (planner decision 1, #38): a topic the Brain holds is not offered for a test, and the
  * start checks that again on the server. The child is given no reason.
  */
+import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
 import { heldObjectives } from "@/learning/planner/held-objectives";

@@ -6,11 +6,36 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ db: undefined as unknown, learner: undefined as unknown }));
+const state = vi.hoisted(() => ({
+  db: undefined as unknown,
+  learner: undefined as unknown,
+  /** Another window, just after the question of a test was read. */
+  afterQuestion: undefined as undefined | (() => Promise<unknown>),
+}));
+vi.mock("@/exams/practice-test", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/exams/practice-test")>();
+  return {
+    ...real,
+    testView: async (...a: Parameters<typeof real.testView>) => {
+      const view = await real.testView(...a);
+      const then = state.afterQuestion;
+      state.afterQuestion = undefined;
+      await then?.();
+      return view;
+    },
+  };
+});
 vi.mock("server-only", () => ({}));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
+});
+// The test page's answer screen, as what it is told: which screen this is.
+vi.mock("@/app/kids/test/[testId]/TestQuestion", async () => {
+  const { createElement } = await import("react");
+  return {
+    TestQuestion: (p: { screen: number }) => createElement("i", { "data-screen": p.screen }),
+  };
 });
 vi.mock("@/lib/child-session", () => ({
   requireChild: async () => ({ learner: state.learner, deviceId: "d" }),
@@ -36,6 +61,7 @@ import { GET as stepsRoute } from "@/app/api/mobile/v1/topics/[topicId]/steps/ro
 import { renderWholePage } from "@/app/kids/__fixtures__/render-page";
 import { dxAnswerAction, startCheckupAction } from "@/app/kids/checkup/actions";
 import CheckupPage from "@/app/kids/checkup/[sessionId]/page";
+import TestPage from "@/app/kids/test/[testId]/page";
 import { startCheckAction, testAnswerAction } from "@/app/kids/test/actions";
 import TopicPage from "@/app/kids/topics/[topicId]/page";
 import { seedCurriculum } from "@/db/seed";
@@ -45,6 +71,7 @@ import { restingMessagesFor } from "@/i18n/resting";
 import { DAY, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { childOnSkill, phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
+import { takeOut } from "@/practice/open-work";
 import { restingSkills } from "@/learning/planner/resting-skills";
 import { createEvent } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
@@ -345,7 +372,8 @@ describe('the "Where are we?" check (#95)', () => {
         ok: true,
       });
       await k.stop();
-      return { k, id, eventId, rest, phone: await phoneOf(db, k.parentId, k.learner.id) };
+      const full = [rest[0], ...mine, ...rest.slice(1)];
+      return { k, id, eventId, rest, full, phone: await phoneOf(db, k.parentId, k.learner.id) };
     }
   }
   const answers = (id: string) => db.practiceTestAnswer.count({ where: { practiceTestId: id } });
@@ -385,6 +413,80 @@ describe('the "Where are we?" check (#95)', () => {
     const sent = { index: 1, answer: "0", screen: 1 };
     const ok = await answerTestRoute(mine(`tests/${c.id}/answer`, sent), at("testId", c.id));
     expect(ok.status).toBe(200);
+  });
+
+  it("taken out while the page is made: the old question's answer is refused (web and phone)", async () => {
+    const c = await onScreen("while@example.test");
+    // The check is as it was before the stop, and the stop is seen only by the other window.
+    const own = (i: { objectiveId?: string }) => c.k.held.has(i.objectiveId!);
+    const remove = () => takeOut(db, c.k.learner.id, "test", c.id, own);
+    const back = async () => {
+      const row = await db.practiceTest.findUniqueOrThrow({ where: { id: c.id } });
+      await db.practiceTest.update({
+        where: { id: c.id },
+        data: { plan: { ...(row.plan as object), screens: 0, items: c.full } as never },
+      });
+    };
+    await db.skillJourney.deleteMany({ where: { learnerProfileId: c.k.learner.id } });
+
+    await back();
+    state.afterQuestion = remove;
+    const seen = await (await testRoute(c.phone(`tests/${c.id}`), at("testId", c.id))).json();
+    expect(await planOf(c.id)).toEqual(c.rest); // it did go in between
+    expect(seen.screen).toBe(0); // the number of the question that was read
+    const old = { index: 1, answer: "0", screen: seen.screen };
+    const r = await answerTestRoute(c.phone(`tests/${c.id}/answer`, old), at("testId", c.id));
+    expect(r.status).toBe(404);
+
+    await back();
+    state.afterQuestion = remove;
+    const html = await renderWholePage(
+      TestPage({ params: Promise.resolve({ testId: c.id }) } as never),
+    );
+    expect(html).toContain('data-screen="0"');
+    expect(await testAnswerAction({ testId: c.id, ...old })).toMatchObject({ reason: "not_found" });
+    expect(await answers(c.id)).toBe(1);
+  });
+
+  it("taken out while an answer is being marked: refused in the same transaction", async () => {
+    const c = await onScreen("marking@example.test");
+    await db.skillJourney.deleteMany({ where: { learnerProfileId: c.k.learner.id } });
+    // submitTypedAnswer reads the question, then the other window takes it out, then it is stored.
+    state.afterQuestion = () =>
+      takeOut(db, c.k.learner.id, "test", c.id, (i) => c.k.held.has(i.objectiveId!));
+    expect(await testAnswerAction({ testId: c.id, index: 1, answer: "0" })).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+    expect(state.afterQuestion).toBeUndefined();
+    expect(await planOf(c.id)).toEqual(c.rest);
+    expect(await answers(c.id)).toBe(1);
+    expect(
+      await testAnswerAction({ testId: c.id, index: 1, answer: "0", screen: 1 }),
+    ).toMatchObject({ ok: true });
+  });
+
+  it("a later question taken out while an answer is being marked: sent again, and the check can end", async () => {
+    const c = await onScreen("later@example.test");
+    await db.skillJourney.deleteMany({ where: { learnerProfileId: c.k.learner.id } });
+    const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: c.id } });
+    // Two questions are left, the first of them on the screen; the last one goes meanwhile.
+    const items = (plan as { items: { objectiveId?: string }[] }).items.slice(0, 3);
+    await db.practiceTest.update({
+      where: { id: c.id },
+      data: { plan: { ...(plan as object), screens: 0, items } as never },
+    });
+    state.afterQuestion = async () =>
+      db.practiceTest.update({
+        where: { id: c.id },
+        data: { plan: { ...(plan as object), screens: 0, items: items.slice(0, 2) } as never },
+      });
+    const one = { testId: c.id, index: 1, answer: "0", screen: 0 };
+    expect(await testAnswerAction(one)).toEqual({ ok: false, reason: "not_found" });
+    expect(await answers(c.id)).toBe(1);
+    expect(await testAnswerAction(one)).toMatchObject({ ok: true });
+    const end = await db.practiceTest.findUniqueOrThrow({ where: { id: c.id } });
+    expect(end.completedAt).not.toBeNull();
   });
 
   it("another family cannot open it, and takes nothing out of it", async () => {

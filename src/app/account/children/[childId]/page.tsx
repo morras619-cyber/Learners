@@ -11,6 +11,7 @@ import {
   ParentText,
   parentTitle,
 } from "@/components/ParentLanguage";
+import { ChosenNow } from "@/components/parent/ChosenNow";
 import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
 import { saidAtAGlance } from "@/dashboard/parent-story";
 import { Glance } from "./progress/Glance";
@@ -546,7 +547,7 @@ async function Progress({ params, searchParams }: Props) {
   );
 }
 
-export default function ChildProgressPage({ params, searchParams }: Props) {
+function ChildPage({ params, searchParams }: Props) {
   // The page's title is the name of the parent's own child, in its header (known once read).
   if (getConfig().intelligentHome)
     return (
@@ -566,4 +567,8 @@ export default function ChildProgressPage({ params, searchParams }: Props) {
       </Link>
     </Page>
   );
+}
+
+export default function ChildProgressPage(props: Parameters<typeof ChildPage>[0]) {
+  return <ChosenNow page={() => ChildPage(props)} />;
 }

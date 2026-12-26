@@ -281,7 +281,7 @@ describe("held questions (#114)", () => {
 
 describe("held lessons (#114)", () => {
   it.each(HELD_LESSONS.map((l) => l.skill))(
-    "%s: the first lesson is shown, never the held one",
+    "%s: the held lesson is never shown, nor the first one again in its place",
     async (code) => {
       const f = await makeFamily(db, "lesson@example.test");
       state.learner = f.learner;
@@ -291,8 +291,16 @@ describe("held lessons (#114)", () => {
       const seen = await lessonFor(getLearnerDb(), f.learner, skill.id, true, 2);
       expect(seen).toMatchObject({ explanation: 1, hasOtherWay: false });
       const phone = await phoneOf(db, f.parentId, f.childId);
-      const r = await lessonRoute(phone(`lessons/${skill.id}?way=2`), at("skillId", skill.id));
-      expect((await r.json()).explanation).toBe(1);
+      const get = async (way: number) => {
+        const r = await lessonRoute(
+          phone(`lessons/${skill.id}?way=${way}`),
+          at("skillId", skill.id),
+        );
+        return { status: r.status, body: await r.json() };
+      };
+      expect(await get(1)).toMatchObject({ status: 200, body: { explanation: 1 } });
+      // Asked for "another way": the phone refuses, the website goes to the topic (held-steps.ts).
+      expect(await get(2)).toEqual({ status: 404, body: { error: "not_available" } });
       const page = (way: string) =>
         renderWholePage(
           LessonPage({
@@ -300,7 +308,8 @@ describe("held lessons (#114)", () => {
             searchParams: Promise.resolve({ way }),
           } as never),
         );
-      expect(await page("2")).toBe(await page("1"));
+      expect(await page("1")).toContain("<");
+      await expect(page("2")).rejects.toThrow(`to:/kids/topics/${seen!.topicId}`);
     },
   );
 

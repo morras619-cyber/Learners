@@ -3,6 +3,8 @@
  * questions are drawn twice: first as the templates are, then with fair-draw.ts loaded.
  */
 import { expect, it } from "vitest";
+// The Afrikaans words that fair-draw.ts also loads, before the first draw: only the choices may differ.
+import "@/i18n/kabv-terms";
 import { choiceDraws } from "./true-draws";
 
 const seed = Number(process.env.LIKE_SEED ?? Math.floor(Math.random() * 1e9));
