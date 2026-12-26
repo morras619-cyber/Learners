@@ -172,6 +172,7 @@ export const STAND: Record<Building, [number, number]> = {
   clinic: [54, 122],
   shop: [54, 122],
   dam: [54, 122],
+  well: [54, 122],
 };
 function StreetPic({ scene }: { scene: StreetScene }) {
   return (
@@ -218,7 +219,17 @@ function StreetPic({ scene }: { scene: StreetScene }) {
 }
 
 /** Somebody, 60 high, feet at 0,0. */
-const Person = ({ coat, flip }: { coat: string; flip?: boolean }) => (
+const Person = ({
+  coat,
+  flip,
+  skin = "#8a5a3c",
+  hair = INK,
+}: {
+  coat: string;
+  flip?: boolean;
+  skin?: string;
+  hair?: string;
+}) => (
   <g
     transform={flip ? "scale(-1 1)" : undefined}
     stroke={INK}
@@ -228,8 +239,8 @@ const Person = ({ coat, flip }: { coat: string; flip?: boolean }) => (
     <path d="M-5 -20 V-2 H-9 M5 -20 V-2 H1" fill="none" strokeWidth={5} strokeLinecap="round" />
     <path d="M-10 -18 L-7 -40 H7 L10 -18 Z" fill={coat} />
     <path d="M6 -37 L17 -26" fill="none" strokeWidth={5} strokeLinecap="round" />
-    <circle cy={-49} r={9} fill="#8a5a3c" />
-    <path d="M-9 -50 A9 9 0 0 1 9 -50 Z" fill={INK} />
+    <circle cy={-49} r={9} fill={skin} />
+    <path d="M-9 -50 A9 9 0 0 1 9 -50 Z" fill={hair} />
   </g>
 );
 
@@ -237,7 +248,7 @@ const DRAW = { w: W, h: 226 };
 const DRAW_SPOTS: Record<string, Box> = {
   shop: { x: 6, y: 34, w: 104, h: 116 },
   cart: { x: 116, y: 66, w: 122, h: 84 },
-  pump: { x: 244, y: 50, w: 92, h: 100 },
+  pump: { x: 244, y: 50, w: 98, h: 102 },
   date: { x: 92, y: 164, w: 160, h: 58 },
 };
 function Drawing({ scene }: { scene: DrawingScene }) {
@@ -287,16 +298,23 @@ function Drawing({ scene }: { scene: DrawingScene }) {
           strokeWidth={3.4}
         />
       </g>
-      {/* Somebody at the pump */}
+      {/* The pump, with two people at work: one lifts the handle, one holds the bucket. */}
       <g {...line}>
         <path d="M300 144 V82 H312 V144 Z" fill="#8d97a8" />
-        <path d="M306 82 V74 L332 88" fill="none" strokeWidth={4} strokeLinecap="round" />
+        <path d="M306 82 V74 L314 106" fill="none" strokeWidth={4} strokeLinecap="round" />
         <path d="M300 96 H288 V104" fill="none" strokeWidth={5} />
         <path d="M288 108 V122" stroke="#5aa9dc" strokeWidth={4} strokeLinecap="round" />
         <path d="M279 124 H297 L294 144 H282 Z" fill="#b9c3d3" />
       </g>
       <g transform="translate(262 146)">
-        <Person coat="#c98a5a" />
+        <Person coat="#c98a5a" skin="#6b4329" />
+      </g>
+      <g transform="translate(327 147)">
+        <Person coat="#8aa07a" skin="#efc9a4" hair="#9a6a3a" flip />
+      </g>
+      {/* The shopkeeper at the door */}
+      <g transform="translate(77 143) scale(0.8)">
+        <Person coat="#b7793f" skin="#b98058" />
       </g>
       <text x={172} y={201} fontSize={26} {...TEXT} fill="#4b3a28" fontStyle="italic">
         {scene.year}

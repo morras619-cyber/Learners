@@ -13,7 +13,8 @@ export type Attached = { read: { en: string; af: string } } & (
   | ({ kind: "grid" | "compass" } & Omit<TownOptions, "town">)
   | { kind: "scale"; road?: true }
   | { kind: "timeline"; undated?: true }
-  | { kind: "source" | "compare" }
+  | { kind: "source"; object?: true }
+  | { kind: "compare" }
 );
 
 export const ATTACHED: Record<string, Attached> = {
@@ -184,11 +185,9 @@ export const ATTACHED: Record<string, Attached> = {
   "SSH-G4-T1-01-02-Q4": { kind: "source", read: { en: "2e51e1f7", af: "81302d07" } },
   "SSH-G4-T1-01-02-Q6": { kind: "source", read: { en: "6a015845", af: "a5d9f5fe" } },
   "SSH-G4-T1-01-03-Q6": { kind: "source", read: { en: "4f252197", af: "8d313012" } },
-  "SSH-G4-T1-01-05-Q8": { kind: "source", read: { en: "26735ce1", af: "38ecf292" } },
-  "SSH-G7-T1-01-05-Q4": { kind: "source", read: { en: "ab72353c", af: "3ae0acf0" } },
+  "SSH-G4-T1-01-05-Q8": { kind: "source", object: true, read: { en: "26735ce1", af: "38ecf292" } },
 
   // History: who wrote it, and whose side is missing.
   "SSH-G4-T1-01-03-Q8": { kind: "compare", read: { en: "09c00f97", af: "e48bb6b6" } },
-  "SSH-G5-T1-01-03-Q6": { kind: "compare", read: { en: "47368f26", af: "315eb449" } },
   "SSH-G6-T2-01-08-Q5": { kind: "compare", read: { en: "ba6288da", af: "6b850b35" } },
 };

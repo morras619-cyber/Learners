@@ -11,7 +11,7 @@ export const TEXT = { fontWeight: 800, fill: INK, textAnchor: "middle" as const 
 export type Box = { x: number; y: number; w: number; h: number };
 
 /** A building or place, about 40 wide, with its middle at 0,0. */
-export function PlacePic({ place }: { place: PlaceKey }) {
+export function PlacePic({ place }: { place: PlaceKey | "well" }) {
   const line = { stroke: INK, strokeWidth: 1.8, strokeLinejoin: "round" as const };
   switch (place) {
     case "school":
@@ -66,6 +66,17 @@ export function PlacePic({ place }: { place: PlaceKey }) {
           <path d="M-18 -3 L0 -14 L18 -3 Z" fill="#8a6bbd" />
           <path d="M0 -14 V-24 M-4 -20 H4" strokeWidth={2.6} />
           <path d="M-4 13 V6 A4 4 0 0 1 4 6 V13 Z" fill="#7a4a2b" />
+        </g>
+      );
+    case "well":
+      return (
+        <g {...line}>
+          <path d="M-13 2 V-14 M13 2 V-14" strokeWidth={3} />
+          <path d="M-18 -11 L0 -21 L18 -11 Z" fill="#a9743f" />
+          <path d="M0 -12 V-3" fill="none" />
+          <path d="M-5 -3 H5 L4 4 H-4 Z" fill="#b9c3d3" />
+          <path d="M-16 1 H16 V13 H-16 Z" fill="#c9cfda" />
+          <path d="M-16 7 H16 M-6 1 V7 M6 1 V7 M0 7 V13" fill="none" strokeWidth={1.4} />
         </g>
       );
     case "farm":

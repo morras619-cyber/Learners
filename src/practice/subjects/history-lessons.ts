@@ -226,7 +226,8 @@ export function timelineLesson(lang: Lang, o: TimeOptions): SubjectLesson {
   };
 }
 
-export function sourceLesson(lang: Lang): SubjectLesson {
+/** `object`: the question is about a thing without writing, so the pot comes first. */
+export function sourceLesson(lang: Lang, object = false): SubjectLesson {
   const t = wordsFor(lang).source;
   const year = 1926;
   const drawing = (lit?: DrawingPart): DrawingScene => ({
@@ -236,91 +237,92 @@ export function sourceLesson(lang: Lang): SubjectLesson {
   });
   const parts = Object.keys(PARTS) as DrawingPart[];
   const page = { kind: "pages" as const, pages: [t.diary] };
+  const street: SubjectStep[] = [
+    {
+      ask: t.when,
+      scene: drawing(),
+      do: {
+        kind: "spots",
+        right: parts.find((p) => PARTS[p] === "when")!,
+        spots: parts.map((id) => ({ id, label: t.part[id], reply: t.whenNo[id] })),
+      },
+      say: t.whenYes(String(year)),
+      after: drawing("date"),
+      note: { always: t.madeUp },
+    },
+    {
+      ask: t.water,
+      scene: drawing(),
+      do: {
+        kind: "spots",
+        right: parts.find((p) => PARTS[p] === "water")!,
+        spots: parts.map((id) => ({ id, label: t.part[id], reply: t.waterNo[id] })),
+      },
+      say: t.waterYes,
+      after: drawing("pump"),
+    },
+    {
+      ask: t.nobody,
+      scene: drawing(),
+      do: pick(t.oneStreet, [{ text: t.proof, reply: t.proofNo }], 1),
+      say: t.nobodyYes,
+      after: drawing(),
+    },
+  ];
+  const alone: SubjectStep = {
+    ask: t.read,
+    scene: page,
+    do: pick(
+      t.lamp,
+      [
+        { text: t.everyStreet, reply: t.everyStreetNo },
+        { text: t.afraid, reply: t.afraidNo },
+      ],
+      1,
+    ),
+    say: t.lampYes,
+    after: page,
+    alone: true,
+  };
+  const pot: SubjectStep[] = [
+    {
+      ask: t.pot,
+      scene: { kind: "pot" },
+      do: {
+        kind: "spots",
+        right: (["bottom", "handle", "rim"] as const).find((p) => POT[p] === "soot")!,
+        spots: (["bottom", "handle", "rim"] as const).map((id) => ({
+          id,
+          label: t.potPart[id],
+          reply: t.potNo[id],
+        })),
+      },
+      say: t.potYes,
+      after: { kind: "pot", lit: "bottom" },
+      note: { always: t.potMadeUp },
+    },
+    {
+      ask: t.guess,
+      scene: { kind: "pot" },
+      do: pick(
+        t.tired,
+        [
+          { text: t.fire, reply: t.fireNo },
+          { text: t.chipped, reply: t.chippedNo },
+        ],
+        2,
+      ),
+      say: t.tiredYes,
+      after: { kind: "pot" },
+    },
+  ];
+  const [first, second] = object ? [pot, street] : [street, pot];
   return {
     kind: "source",
     prompt: t.prompt,
     answers: [],
-    steps: [
-      {
-        ask: t.when,
-        scene: drawing(),
-        do: {
-          kind: "spots",
-          right: parts.find((p) => PARTS[p] === "when")!,
-          spots: parts.map((id) => ({ id, label: t.part[id], reply: t.whenNo[id] })),
-        },
-        say: t.whenYes(String(year)),
-        after: drawing("date"),
-        note: { always: t.madeUp },
-      },
-      {
-        ask: t.water,
-        scene: drawing(),
-        do: {
-          kind: "spots",
-          right: parts.find((p) => PARTS[p] === "water")!,
-          spots: parts.map((id) => ({ id, label: t.part[id], reply: t.waterNo[id] })),
-        },
-        say: t.waterYes,
-        after: drawing("pump"),
-      },
-      {
-        ask: t.nobody,
-        scene: drawing(),
-        do: pick(t.oneStreet, [{ text: t.proof, reply: t.proofNo }], 1),
-        say: t.nobodyYes,
-        after: drawing(),
-      },
-      {
-        ask: t.read,
-        scene: page,
-        do: pick(
-          t.lamp,
-          [
-            { text: t.everyStreet, reply: t.everyStreetNo },
-            { text: t.afraid, reply: t.afraidNo },
-          ],
-          1,
-        ),
-        say: t.lampYes,
-        after: page,
-        alone: true,
-      },
-      { ask: t.yours },
-    ],
-    another: [
-      {
-        ask: t.pot,
-        scene: { kind: "pot" },
-        do: {
-          kind: "spots",
-          right: (["bottom", "handle", "rim"] as const).find((p) => POT[p] === "soot")!,
-          spots: (["bottom", "handle", "rim"] as const).map((id) => ({
-            id,
-            label: t.potPart[id],
-            reply: t.potNo[id],
-          })),
-        },
-        say: t.potYes,
-        after: { kind: "pot", lit: "bottom" },
-        note: { always: t.potMadeUp },
-      },
-      {
-        ask: t.guess,
-        scene: { kind: "pot" },
-        do: pick(
-          t.tired,
-          [
-            { text: t.fire, reply: t.fireNo },
-            { text: t.chipped, reply: t.chippedNo },
-          ],
-          2,
-        ),
-        say: t.tiredYes,
-        after: { kind: "pot" },
-      },
-      { ask: t.yours },
-    ],
+    steps: [...first, alone, { ask: t.yours }],
+    another: [...second, { ask: t.yours }],
   };
 }
 

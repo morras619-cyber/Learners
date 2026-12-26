@@ -53,7 +53,7 @@ export const SAY_EN = {
   noYear: (x: S) => `A card without a year: "${x}".`,
   street: (l: S, list: S) => `Picture ${l}: ${list}.`,
   drawing: (y: S) =>
-    `A drawing of a street. A horse pulls a cart past a shop, and somebody fills a bucket at a pump. At the bottom is written: ${y}.`,
+    `A drawing of a street. A horse pulls a cart past a shop where somebody stands, and two people fill a bucket at a pump. At the bottom is written: ${y}.`,
   pot: "A clay pot with a handle. The bottom is black. A piece is broken off the rim.",
   sign: (a: S, b: S) =>
     `A sign with two sides. ${a} stands on the side with a sun, ${b} on the side with a moon.`,
@@ -102,7 +102,7 @@ export const SAY_AF: typeof SAY_EN = {
   noYear: (x: S) => `'n Kaartjie sonder 'n jaar: "${x}".`,
   street: (l: S, list: S) => `Prent ${l}: ${list}.`,
   drawing: (y: S) =>
-    `'n Tekening van 'n straat. 'n Perd trek 'n kar verby 'n winkel, en iemand maak 'n emmer by 'n pomp vol. Onderaan staan: ${y}.`,
+    `'n Tekening van 'n straat. 'n Perd trek 'n kar verby 'n winkel waar iemand staan, en twee mense maak 'n emmer by 'n pomp vol. Onderaan staan: ${y}.`,
   pot: "'n Kleipot met 'n oor. Die boom is swart. 'n Stukkie van die rand is afgebreek.",
   sign: (a: S, b: S) =>
     `'n Bord met twee kante. ${a} staan aan die kant met 'n son, ${b} aan die kant met 'n maan.`,

@@ -76,7 +76,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(79);
+    expect(seen.length).toBe(77);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -538,7 +538,7 @@ describe("history", () => {
     expect(Object.values(POT).filter((x) => x === "soot").length).toBe(1);
     for (const { l } of of("source")) {
       const spots = stepsOf(l).flatMap((s) => (s.do?.kind === "spots" ? [s.do] : []));
-      expect(spots.map((d) => d.right)).toEqual(["date", "pump", "bottom"]);
+      expect(spots.map((d) => d.right).sort()).toEqual(["bottom", "date", "pump"]);
       for (const d of spots) expect(d.spots.find((s) => s.id === d.right)!.reply).toBe("");
     }
   });
@@ -568,7 +568,7 @@ describe("history", () => {
       expect(a.text + b.text).not.toMatch(OUT[lang]);
       const page = (lang === "en" ? EN : AF).source.diary.text;
       expect(page).toMatch(lang === "en" ? /new lamp in our street/ : /nuwe lamp in ons straat/);
-      expect(page).not.toMatch(lang === "en" ? /every|afraid|fear|dark/i : /elke|bang|donker/i);
+      expect(page).not.toMatch(lang === "en" ? /every|\bI\b/i : /elke|\bek\b/i);
     }
   });
   it("no year of a child's question is a year of its example", () => {

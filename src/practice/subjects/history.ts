@@ -10,7 +10,7 @@
  */
 import type { PlaceKey } from "./town";
 
-export type Building = Exclude<PlaceKey, "farm">;
+export type Building = Exclude<PlaceKey, "farm"> | "well";
 export type Dated = { key: Building; year: number };
 
 /** A line of time: long ago on the left. Five equal pieces, so many years each. */

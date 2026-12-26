@@ -151,16 +151,16 @@ const TIMES: TimeOptions[] = [
     first: { key: "school", year: 1866 },
     others: [
       { key: "dam", year: 1894 },
-      { key: "church", year: 1768 },
+      { key: "well", year: 1768 },
       { key: "clinic", year: 1958 },
     ],
     town: [
-      { key: "church", year: 1803 },
+      { key: "well", year: 1803 },
       { key: "dam", year: 1856 },
       { key: "clinic", year: 1912 },
     ],
     own: { key: "school", year: 1888 },
-    built: ["church", "school", "shop"],
+    built: ["school", "church", "shop"],
     hang: [1, 0, 2],
   },
   {
@@ -169,16 +169,16 @@ const TIMES: TimeOptions[] = [
     first: { key: "school", year: 1788 },
     others: [
       { key: "clinic", year: 1916 },
-      { key: "church", year: 1761 },
+      { key: "well", year: 1761 },
       { key: "dam", year: 1871 },
     ],
     town: [
-      { key: "church", year: 1809 },
+      { key: "well", year: 1809 },
       { key: "school", year: 1861 },
       { key: "dam", year: 1929 },
     ],
     own: { key: "clinic", year: 1983 },
-    built: ["church", "clinic", "school"],
+    built: ["school", "clinic", "church"],
     hang: [2, 1, 0],
   },
 ];
@@ -225,7 +225,7 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
           )
           .map((x) => timelineLesson(lang, { ...x, ...(use.undated && { undated: true }) }));
       case "source":
-        return [sourceLesson(lang)];
+        return [sourceLesson(lang, use.object)];
       case "compare":
         return [compareLesson(lang)];
     }
