@@ -118,6 +118,27 @@ describe("the teaching changes, and never the same round again", () => {
     );
   });
 
+  it("a check-up that did not help either never leads twice: a choice, and adults are told", () => {
+    const failed = ["lesson", "second_way"] as const;
+    const over = { failed, shown: failed, ways: failed, checked: true };
+    const brain = [firstLook(DIV), firstLook(ADD)];
+    expect(brief({ brain, difficulties: [hard(DIV, over)] })).toBe("addition diagnose brain_order");
+    const p = home({ brain, difficulties: [hard(DIV, over)] });
+    expect(p.alternatives.map((c) => c.topicId)).toContain(DIV);
+    expect(p.forAdults).toMatchObject([{ topicId: DIV, reason: WAYS_TRIED }]);
+    const unseen = home({ brain, difficulties: [hard(DIV, { ...over, shown: [] })] });
+    expect(unseen.forAdults).toMatchObject([{ topicId: DIV, reason: NO_WAY_LEFT }]);
+    // Also as the class topic, and looking back goes before it.
+    const inClassToo = { brain, difficulties: [hard(DIV, over)], classTopics: { MATH: DIV } };
+    expect(brief(inClassToo)).toBe("addition diagnose brain_order");
+    expect(brief({ ...inClassToo, brain: [firstLook(DIV)], lookBack: [look] })).toBe(
+      "old explore look_back",
+    );
+    // A smaller step that is left comes first; a new round of help begins with the lesson again.
+    const smaller = hard(DIV, { ...over, ways: ["lesson", "second_way", "smaller"] });
+    expect(brief({ brain, difficulties: [smaller] })).toBe("division smaller difficulty");
+  });
+
   it("the Brain's own teaching in the topic is the offer where it has one", () => {
     const p = home({ brain: [firstLook(ADD), teach(DIV)], difficulties: [hard(DIV)] });
     expect(p.primary).toMatchObject({ topicId: DIV, kind: "journey", purpose: "teach" });

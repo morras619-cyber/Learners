@@ -12,6 +12,7 @@ import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { parentProgress } from "@/dashboard/parent-progress";
+import { scriptedDxAnswer, startCheckup, submitDx } from "@/diagnosis/checkup";
 import { homeMessagesFor } from "@/i18n/home";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -243,6 +244,34 @@ describe("nothing right in division on two days (the real case)", () => {
       kind: "checkup",
       purpose: "diagnose",
     });
+    // Nothing right there either: no check-ups day after day, and a grown-up is told.
+    const checkup = await startCheckup(db, f.child, division.id, { ...drafts, now: day(5) });
+    if (!checkup.ok) throw new Error(checkup.reason);
+    for (let i = 0; i < 40; i++) {
+      const s = await db.practiceSession.findUniqueOrThrow({ where: { id: checkup.sessionId } });
+      if (s.completedAt || i >= (s.plan as { items: unknown[] }).items.length) break;
+      await submitDx(
+        db,
+        f.child.id,
+        {
+          sessionId: s.id,
+          index: i,
+          answer: await scriptedDxAnswer(db, s.id, i, "wrong"),
+        },
+        { ...drafts, now: day(5, i), rng: seededRng(i) },
+      );
+      await db.$executeRaw`UPDATE app.practice_sessions SET plan = plan - 'pending' WHERE id = ${s.id}::uuid`;
+    }
+    for (const n of [6, 7, 8]) {
+      const later = plan(
+        await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(n) }),
+        "home",
+      );
+      expect(later.primary?.kind === "checkup" && later.primary.topicId === division.id).toBe(
+        false,
+      );
+      expect(later.forAdults).toMatchObject([{ topicId: division.id }]);
+    }
   });
 
   it("after help that went well: an ordinary round, and right alone there ends the help", async () => {

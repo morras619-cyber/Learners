@@ -77,6 +77,8 @@ export type Difficulty = {
   alone?: boolean;
   /** A help round begun today and not finished. */
   open?: boolean;
+  /** Since that help a check-up here did not go well either: another one never leads as help. */
+  checked?: boolean;
 };
 
 export type HelpFacts = {
@@ -370,7 +372,7 @@ export function nextHelp(d: Difficulty, hasCheckup: boolean): HelpWay | "alone" 
   const left = (w: HelpWay) => d.ways.includes(w) && !d.failed.includes(w);
   if (left("lesson")) return "lesson";
   if (left("second_way")) return "second_way";
-  if (hasCheckup) return "checkup";
+  if (hasCheckup && !d.checked) return "checkup";
   return left("smaller") ? "smaller" : null;
 }
 
@@ -390,6 +392,8 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
   let eligible = input;
   const persistent: Candidate[] = [];
   const gentle: Candidate[] = [];
+  // Check-ups that already did not help: still there to choose, behind everything else.
+  const again: Candidate[] = [];
   const excluded: Excluded[] = [];
   const forAdults: ForAdults[] = [];
   const drop = (topicId: string, why: Exclusion) => {
@@ -408,6 +412,7 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     const step = mine.find((c) => c.purpose !== "diagnose");
     const checkup = mine.find((c) => c.purpose === "diagnose");
     const way = step ? null : nextHelp(d, !!checkup);
+    if (d.checked && checkup && !checkup.inProgress) again.push(checkup);
     // Said also on the day of the last way itself, so the end of that round can say it.
     if (sure && !step && !way && !d.open)
       forAdults.push({
@@ -443,7 +448,7 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
       (sure ? persistent : gentle).push(offer);
     } else if (sure) drop(d.topicId, "unavailable");
   }
-  return { eligible, persistent, gentle, excluded, forAdults };
+  return { eligible, persistent, gentle, again, excluded, forAdults };
 }
 
 /**
@@ -459,19 +464,22 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
  * After a round on a class topic today: the class topic of another subject, then step 5, then
  * looking back, and only then a second round on it. Looking back also goes before a second
  * check-up on one day.
- * What the child was helped with today comes after all of this. Comparable priorities of a later
+ * What the child was helped with today comes after all of this, and so does another check-up in a hard
+ * topic where one already did not go well since the last help (open question 568). Comparable priorities of a later
  * Brain are never reordered. Undecided orders are recorded, not invented.
  */
 function choose(
   input: Candidate[],
   facts: Facts,
-  help: { persistent: Candidate[]; gentle: Candidate[] },
+  help: { persistent: Candidate[]; gentle: Candidate[]; again: Candidate[] },
 ) {
   const pending: Pending[] = [];
   const { ordered, byPriority, notComparable } = brainOrder(input);
   if (notComparable) pending.push("brain_priority_not_comparable");
   const helped = new Set(facts.helpedToday ?? []);
-  const tired = (c: Candidate) => helped.has(c.topicId) && !c.inProgress;
+  // Comparable priorities of a later Brain are left as they are.
+  const checkedAgain = (c: Candidate) => !byPriority && help.again.includes(c);
+  const tired = (c: Candidate) => (helped.has(c.topicId) && !c.inProgress) || checkedAgain(c);
   const lead = helped.size > 0 ? [] : help.persistent;
   // Other hard topics wait for another day, behind everything else.
   const waits = (c: Candidate) =>
@@ -709,6 +717,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   const chosen = choose(all, facts, {
     persistent: kept(help.persistent),
     gentle: kept(help.gentle),
+    again: kept(help.again),
   });
   pending.push(...chosen.pending);
   const primary = holiday ? null : chosen.primary;

@@ -16,6 +16,8 @@
  *    ordinary round without the lesson first, and only that decides whether it is over (DRAFT, a
  *    teacher still reviews this: open question 533); if it goes badly, another way comes next. After every way was used the topic waits RULES.rounds.pauseDays, the pause that already follows asking a
  *    grown-up, and then the ways begin again.
+ *  - A check-up in a hard topic leads as help once: when it goes badly since the last help, another
+ *    one stays a choice and adults are told (open question 568: how many is a teacher's call).
  *  - Older work: the memory challenge's own rule (activities.ts, RULES.memory).
  */
 import type { Db } from "@/db/client";
@@ -236,6 +238,25 @@ export function pastHelp(rounds: Awaited<ReturnType<typeof topicRounds>>, now: D
   };
 }
 
+/** Hard topics' check-ups that went badly, newest first: only since the pause that ends a series. */
+async function badCheckups(db: Db, learnerId: string, topicIds: string[], now: Date) {
+  const since = new Date(now.getTime() - EVIDENCE.rounds.pauseDays * 86_400_000);
+  const rows = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      topicId: { in: topicIds },
+      kind: "checkup",
+      completedAt: { gte: since },
+    },
+    orderBy: { startedAt: "desc" },
+    select: { topicId: true, startedAt: true, attempts: { select: { isCorrect: true } } },
+  });
+  return rows.filter(({ attempts: all }) => {
+    const right = all.filter((a) => a.isCorrect).length;
+    return all.length >= EARLY_HELP.meaningfulAnswers && underHalf(right, all.length);
+  });
+}
+
 /** What the start of a help round needs, asked again at the tap: the objectives it is about. */
 export async function hardObjectives(db: Db, child: Child, topicId: string, opts: Opts) {
   return (await hardTopics(db, child, opts)).get(topicId)?.objectives ?? new Set<string>();
@@ -344,6 +365,13 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       )
     : new Set<string>();
 
+  const checkups = await badCheckups(
+    db,
+    child.id,
+    topics.map((t) => t.id),
+    now,
+  );
+
   const found: (Difficulty & { helpedLast: number; last: number; aloneToday: boolean })[] = [];
   for (const t of topics) {
     const h = hard.get(t.id)!;
@@ -367,6 +395,9 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       ...(past.alone && { alone: true }),
       aloneToday: past.aloneToday,
       ...(past.open && { open: true }),
+      ...(checkups.some((c) => c.topicId === t.id && c.startedAt.getTime() > past.last) && {
+        checked: true,
+      }),
       helpedLast: past.last,
       last: h.last,
     });
@@ -392,7 +423,18 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
   );
   return {
     difficulties: found.map(
-      ({ topicId, subjectCode, approved, persistent, ways, failed, shown, alone, open }) => ({
+      ({
+        topicId,
+        subjectCode,
+        approved,
+        persistent,
+        ways,
+        failed,
+        shown,
+        alone,
+        open,
+        checked,
+      }) => ({
         topicId,
         subjectCode,
         approved,
@@ -402,6 +444,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
         shown,
         ...(alone && { alone }),
         ...(open && { open }),
+        ...(checked && { checked }),
       }),
     ),
     helpedToday: [...new Set([...teaching.map((s) => s.topicId), ...alone])],
