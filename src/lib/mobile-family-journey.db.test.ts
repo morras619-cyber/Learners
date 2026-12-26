@@ -468,7 +468,7 @@ async function parentReads(k: Kid) {
     const { progress, week, month } = page;
     const asSent = ({ unmarked, after, kinds, ...x }: Counted) => ({
       ...x,
-      kinds: evidenceLines({ unmarked, after, kinds, ...x }, language),
+      kinds: evidenceLines({ unmarked, kinds, ...x }, language),
       after: after ? expect.any(String) : null,
       note: unmarked ? expect.any(String) : null,
     });

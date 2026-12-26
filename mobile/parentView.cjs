@@ -24,11 +24,12 @@ const day = (v) => typeof v === "string" && DAY.test(v);
 const must = (ok) => (ok ? undefined : bad());
 const each = (v, ok) => must(Array.isArray(v) && v.every(ok));
 const count = (c) => whole(c?.right) && whole(c.of) && c.right <= c.of;
-/** `kinds`: lines about what the answers can show; an older server sends none. */
+/** `kinds`: lines about what the answers can show, some behind a fold; an older server sends none. */
+const kindsOk = (k) => [k?.shown, k?.folded].every((x) => Array.isArray(x) && x.every(text));
 const tally = (t) =>
   count(t?.own) &&
   count(t.helped) &&
-  (t.kinds === undefined || (Array.isArray(t.kinds) && t.kinds.every(text)));
+  (t.kinds === undefined || kindsOk(t.kinds));
 const you = (y) =>
   YOU.includes(y?.kind) &&
   (!["asked", "try_together"].includes(y.kind) || text(y.title)) &&
@@ -66,8 +67,11 @@ const lesson = (l) =>
   text(l?.title) && day(l.day) && count(l.before) && count(l.after) && text(l.verdict) && typeof l.mixed === "boolean";
 const journey = (j) => text(j?.title) && text(j.label) && typeof j.status === "string";
 
+/** Why some numbers are lower than before; none from an older server. */
+const changedOk = (x) => x === undefined || x === null || (text(x.title) && text(x.text));
+
 function homeView(d) {
-  must(d?.version === 1 && day(d.today));
+  must(d?.version === 1 && day(d.today) && changedOk(d.changed));
   each(
     d.children,
     (c) =>
@@ -124,6 +128,7 @@ function progressView(d) {
   each(d.journeys, journey);
   must(tally(d.answers) && next(d.next) && you(d.youCan));
   must(storyOk(d.story) && answerOk(d.answer));
+  must(changedOk(d.changed));
   must(typeof d.practised === "boolean" && typeof d.aloneBefore === "boolean");
   each(d.alsoAsked, alsoOk);
   return d;

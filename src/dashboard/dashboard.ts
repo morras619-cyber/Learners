@@ -12,7 +12,14 @@ import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
 import { namesForParent } from "@/curriculum/browse";
 import { getChild } from "@/lib/learners";
-import { progressFromOwnWork } from "@/evidence/child";
+import {
+  countedDifferently,
+  evidenceOf,
+  progressFromOwnWork,
+  type EvidenceReader,
+} from "@/evidence/child";
+import { isOwn } from "@/evidence/classes";
+import { tally } from "./day-work";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
 import { closedByApp, type SittingPlan } from "@/learning/engine/own-work";
 import { journeyTaught } from "@/learning/fractions-brain";
@@ -123,7 +130,9 @@ export async function childProgress(
   parentId: string,
   childId: string,
   /** Names in the parent's language: used for "recent activity" (LE8.25). */
-  opts: { language?: "en" | "af"; allowDraftContent: boolean } = { allowDraftContent: false },
+  opts: { language?: "en" | "af"; allowDraftContent: boolean; evidence?: EvidenceReader } = {
+    allowDraftContent: false,
+  },
 ) {
   const child = await getChild(db, parentId, childId);
 
@@ -179,13 +188,21 @@ export async function childProgress(
 
   // A label is never higher than the child's own work gives (src/evidence): right answers straight
   // after a lesson, or on a question met before, do not make a topic "Strong".
+  const practised = [...new Set(mastery.map((m) => m.objective.topic.id))];
+  const evidence = await (opts.evidence?.(child.id) ?? evidenceOf(db, child.id, practised));
   const own = new Map(
-    (
-      await progressFromOwnWork(db, child.id, [
-        ...new Set(mastery.map((m) => m.objective.topic.id)),
-      ])
-    ).map((r) => [r.objectiveId, r.level]),
+    (await progressFromOwnWork(db, child.id, practised, evidence)).map((r) => [
+      r.objectiveId,
+      r.level,
+    ]),
   );
+  // Beside the label: a child who answered well after an explanation never reads only as "started".
+  const answersOn = (topicId: string) =>
+    tally(
+      evidence
+        .filter((a) => a.kind === "practice" && a.topicId === topicId)
+        .map((a) => ({ at: a.at, correct: a.correct === true, own: isOwn(a.how), how: a.how })),
+    );
 
   // Group objectives into topics, topics into subject + term.
   type TopicRow = {
@@ -225,7 +242,13 @@ export async function childProgress(
   const stars = await masteryStars(db, child.id, [...byTopic.keys()]);
   const topics = [...byTopic.values()].map(({ row, levels }) => {
     const level = topicLevel(levels);
-    return { ...row, level, label: LEVEL_LABELS[level], masteryStar: stars.has(row.id) };
+    return {
+      ...row,
+      level,
+      label: LEVEL_LABELS[level],
+      masteryStar: stars.has(row.id),
+      answers: answersOn(row.id),
+    };
   });
   topics.sort(
     (a, b) => a.subject.localeCompare(b.subject) || a.term - b.term || a.sortOrder - b.sortOrder,
@@ -277,7 +300,14 @@ export async function childProgress(
       (m) => m.objective.status !== "approved" || m.objective.topic.status !== "approved",
     ) || sessions.some((s) => s.topic.status !== "approved");
 
-  return { child, subjects, suggestions, recent, showsDraft };
+  return {
+    child,
+    subjects,
+    suggestions,
+    recent,
+    showsDraft,
+    recounted: countedDifferently(evidence),
+  };
 }
 
 /**

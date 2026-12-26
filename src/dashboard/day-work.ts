@@ -4,9 +4,25 @@
  * answer (src/evidence/classes.ts): nothing is judged here. A question counts once, on its
  * first try; tries after help are left out, so an answer given with help is never counted as alone.
  */
-import type { Count, Tally } from "./parent-progress";
+import type { Answer, Count, Tally } from "./parent-progress";
 import { saDay } from "@/diagnosis/evidence";
 import type { EvidenceClass } from "@/evidence/classes";
+
+export const count = (xs: readonly Answer[]): Count => ({
+  right: xs.filter((x) => x.correct).length,
+  of: xs.length,
+});
+/** Questions, as in the bars: another try after help is not one more question (day-work.ts). */
+export const tally = (xs: readonly Answer[]): Tally => ({
+  own: count(xs.filter((x) => x.own && !x.again)),
+  helped: count(xs.filter((x) => !x.own && !x.again)),
+  after: xs.filter((x) => x.again && x.correct).length,
+  kinds: {
+    taught: count(xs.filter((x) => !x.again && x.how === "after_teaching")),
+    later: count(xs.filter((x) => !x.again && x.own && x.how === "after_break")),
+    unsure: xs.filter((x) => !x.again && x.how === "not_known").length,
+  },
+});
 
 export type DayWork = {
   day: string;
@@ -88,8 +104,6 @@ export function workOf(answers: readonly Answered[]): DayWork[] {
 
 export type Counted = Tally & {
   unmarked: number;
-  /** What some of the same questions can show; never questions on top of them. */
-  kinds: { taught: Count; later: Count; unsure: number };
 };
 /**
  * The same questions as the bars, counted right and not: one number means one thing everywhere.

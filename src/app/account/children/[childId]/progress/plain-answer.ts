@@ -3,7 +3,10 @@
  * phone (src/lib/mobile-parent.ts) both say this.
  */
 import { displayTitle } from "@/components/kids/title";
+import { tally } from "@/dashboard/day-work";
+import { mostlyNotRight } from "@/dashboard/parent-facts";
 import type { ParentProgress } from "@/dashboard/parent-progress";
+import { taughtLine } from "@/i18n/parent/evidence";
 import { helpLessons } from "@/i18n/help-lessons";
 import { calmWords, shortDate } from "./calm-words";
 import { overviewWords } from "./overview-words";
@@ -28,6 +31,12 @@ export function plainAnswer(p: ParentProgress, short = false) {
   const needs = items.filter((x) => x.group === "needs");
   const named = short && !needs.some((x) => asked.includes(x.title)) ? needs[0] : undefined;
   const name = named && capital(displayTitle(named.title));
+  // A child who does well straight after an explanation is told so first, before "not sure yet".
+  const { taught } = tally(stands.flatMap((x) => x.answers)).kinds;
+  const well =
+    most === "learning" && taught.of > 0 && !mostlyNotRight(taught.right, taught.of)
+      ? `${taughtLine(taught, p.language)} `
+      : "";
   const main =
     items.length === 0
       ? p.subjects.length + p.tests.length > 0 || p.activity
@@ -45,11 +54,11 @@ export function plainAnswer(p: ParentProgress, short = false) {
                   needs.length - 1,
                   stands.every((x) => x.steps),
                 )
-              : c.noneAlone(
+              : `${well}${c.noneAlone(
                   most,
                   stands.length,
                   stands.every((x) => x.steps),
-                );
+                )}`;
   // What was done is a true fact on the first day too, when nothing can be said yet; and today's
   // work is told of every child, also one whose topics already stand somewhere.
   const done = early ? p.checkups[0] : undefined;

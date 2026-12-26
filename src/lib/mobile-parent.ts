@@ -41,11 +41,12 @@ import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-wee
 import { countedIn, filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
 import type { Counted } from "@/dashboard/day-work";
 import type { Db } from "@/db/client";
+import { evidenceReader } from "@/evidence/child";
 import { saDay } from "@/diagnosis/evidence";
 import { checkedTestReport, checkedTestsForParent } from "@/exams/checked-answers";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
 import { helpLessons, lessonLines } from "@/i18n/help-lessons";
-import { evidenceLines } from "@/i18n/parent/evidence";
+import { countedChange, evidenceLines } from "@/i18n/parent/evidence";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { waitingWords } from "@/i18n/waiting-answers";
@@ -203,9 +204,7 @@ const countedFor = (
   after: after > 0 ? storyWords(language).rightAfter(after) : null,
   note: unmarked > 0 ? storyWords(language).unmarked(unmarked) : null,
   /** What the answers can and cannot show, in words (older apps leave it out). */
-  ...(kinds && {
-    kinds: evidenceLines({ own, helped, after, unmarked, kinds }, language),
-  }),
+  kinds: evidenceLines({ own, helped, unmarked, kinds }, language),
 });
 /** This week, for one child of the family; null before the first work. */
 const weekStory = (p: ParentProgress, today: string) => {
@@ -232,15 +231,16 @@ const answerOf = (p: ParentProgress, growth = false, short = false) => {
 /** The family home (as src/app/account/page.tsx): each child with one line, and what is coming. */
 export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) {
   const { language, allowDraftContent, now } = o;
+  const evidence = evidenceReader(db);
   const [children, ready, calendar] = await Promise.all([
     familyOverview(db, parentId, now),
-    upcomingReady(db, parentId, { allowDraftContent, language, now }),
+    upcomingReady(db, parentId, { allowDraftContent, language, now, evidence }),
     familyCalendar(db, parentId, { days: 8, language, now }),
   ]);
   const learning = await Promise.all(
     children.map((c) =>
       // As on the website: one child's account that cannot be made never closes the page.
-      parentProgress(db, parentId, c.id, o).catch((error) => {
+      parentProgress(db, parentId, c.id, { ...o, evidence }).catch((error) => {
         logServerError(error, { event: "phone_parent_home" });
         return null;
       }),
@@ -293,6 +293,8 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
         },
       };
     }),
+    /** Why some numbers are lower than before (as on the website); null where none is. */
+    changed: learning.some((p) => p?.recounted) ? countedChange(language) : null,
     coming: ready.cards.map(readyOf),
     reminders: calendar.reminders.map(eventOf),
   };
@@ -307,11 +309,18 @@ export const parentChildProgress = (
 ) =>
   ownOrNull(async () => {
     const { language, allowDraftContent, now } = o;
-    const all = await parentProgress(db, parentId, childId, o);
+    const evidence = evidenceReader(db);
+    const all = await parentProgress(db, parentId, childId, { ...o, evidence });
     const [family, tests] = await Promise.all([
       listChildren(db, parentId),
       // Without the coming tests the page still opens, as on the website.
-      upcomingReady(db, parentId, { allowDraftContent, language, now, childId }).catch((error) => {
+      upcomingReady(db, parentId, {
+        allowDraftContent,
+        language,
+        now,
+        childId,
+        evidence,
+      }).catch((error) => {
         logServerError(error, { event: "phone_parent_progress" });
         return { cards: [], showsDraft: false };
       }),
@@ -334,6 +343,7 @@ export const parentChildProgress = (
       choices: subjectsWorked(all),
       /** Before the filter: was anything practised, and is any skill followed in steps shown alone? */
       practised: all.subjects.length > 0,
+      changed: all.recounted ? countedChange(language) : null,
       aloneBefore: all.subjects.some((s) => s.items.some((x) => x.steps && x.group === "alone")),
       tests: p.tests.map(({ at, ...t }) => ({ ...t, day: saDay(at) })),
       improved: improvedOf(p.improved),

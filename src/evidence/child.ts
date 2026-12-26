@@ -83,11 +83,20 @@ async function roundsOf(db: Db, learnerId: string) {
   };
 }
 
-export async function evidenceOf(db: Db, learnerId: string): Promise<EvidenceAnswer[]> {
+/**
+ * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
+ * "seen before" and the teaching of the same work are still read whole).
+ */
+export async function evidenceOf(
+  db: Db,
+  learnerId: string,
+  only?: readonly string[],
+): Promise<EvidenceAnswer[]> {
   const mine = { learnerProfileId: learnerId };
+  const inTopics = only && { topicId: { in: [...only] } };
   const [attempts, tests, rounds, sessions] = await Promise.all([
     db.attempt.findMany({
-      where: mine,
+      where: { ...mine, ...(only && { OR: [{ objective: inTopics }, { skill: inTopics }] }) },
       orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
       select: {
         id: true,
@@ -119,7 +128,7 @@ export async function evidenceOf(db: Db, learnerId: string): Promise<EvidenceAns
       },
     }),
     db.practiceTestAnswer.findMany({
-      where: { practiceTest: mine },
+      where: { practiceTest: mine, ...inTopics },
       select: {
         practiceTestId: true,
         questionIndex: true,
@@ -133,7 +142,15 @@ export async function evidenceOf(db: Db, learnerId: string): Promise<EvidenceAns
     }),
     roundsOf(db, learnerId),
     db.practiceSession.findMany({
-      where: { ...mine, kind: { in: ["lesson", "guided", "journey"] } },
+      where: {
+        ...mine,
+        kind: { in: ["lesson", "guided", "journey"] },
+        ...(only && {
+          skill: {
+            OR: [inTopics!, { objectives: { some: { objective: inTopics } } }],
+          },
+        }),
+      },
       select: {
         id: true,
         kind: true,
@@ -171,14 +188,21 @@ export async function evidenceOf(db: Db, learnerId: string): Promise<EvidenceAns
     x.questionId ? [{ at: x.answeredAt, questionKey: sameQuestionKey(x.questionId, x.shown) }] : [],
   );
   const metBefore = (xs: { id: string; questionId: string | null; shown: unknown; at: Date }[]) => {
-    const flags = familiarFlags(
-      xs.map((x) => ({
-        at: x.at,
-        questionKey: x.questionId ? sameQuestionKey(x.questionId, x.shown) : `unknown:${x.id}`,
-      })),
-      seen,
+    // The Brain's own rule, asked question by question: over everything at once it is slow.
+    const shownAt = Map.groupBy(seen, (x) => x.questionKey);
+    const asked = Map.groupBy(
+      xs.filter((x) => x.questionId),
+      (x) => sameQuestionKey(x.questionId!, x.shown),
     );
-    return new Set(xs.flatMap((x, i) => (flags[i] ? [x.id] : [])));
+    return new Set(
+      [...asked].flatMap(([questionKey, same]) => {
+        const flags = familiarFlags(
+          same.map((x) => ({ at: x.at, questionKey })),
+          shownAt.get(questionKey) ?? [],
+        );
+        return same.flatMap((x, i) => (flags[i] ? [x.id] : []));
+      }),
+    );
   };
   const familiar = metBefore([
     ...attempts
@@ -338,6 +362,48 @@ export async function evidenceOf(db: Db, learnerId: string): Promise<EvidenceAns
   return facts.map((f) => ({ ...f, how: how.get(f.id)! }));
 }
 
+/** One child's evidence, read once however many parts of a page ask for it. Make one per request. */
+export type EvidenceReader = (learnerId: string) => Promise<EvidenceAnswer[]>;
+export function evidenceReader(db: Db): EvidenceReader {
+  const read = new Map<string, Promise<EvidenceAnswer[]>>();
+  return (id) => {
+    const known = read.get(id) ?? evidenceOf(db, id);
+    read.set(id, known);
+    return known;
+  };
+}
+
+/** Per answer: what it can show. */
+export const howsOf = (evidence: readonly EvidenceAnswer[]) =>
+  new Map(evidence.map((a) => [a.id, a.how]));
+
+/**
+ * For any other part of the app that must know which answers are the child's own (the planner): the
+ * ids of the attempts that may count towards "can do it alone". An attempt that is not in the set
+ * was helped, came straight after teaching, was met before, or is not known: never read it as a
+ * weakness. Call it with the topics you need: then only their answers are read.
+ */
+export async function ownAnswerIds(
+  db: Db,
+  learnerId: string,
+  topicIds?: readonly string[],
+): Promise<ReadonlySet<string>> {
+  const all = await evidenceOf(db, learnerId, topicIds);
+  return new Set(all.flatMap((a) => (a.kind !== "test" && isOwn(a.how) ? [a.id] : [])));
+}
+
+/** The day the words "alone" on the parent's pages began to leave out answers after teaching. */
+export const COUNTED_SINCE = "2026-12-27";
+/** Does this child have answers from before that day that were told as "alone" until then? */
+export const countedDifferently = (evidence: readonly EvidenceAnswer[]) =>
+  evidence.some(
+    (a) =>
+      saDay(a.at) < COUNTED_SINCE &&
+      !isOwn(a.how) &&
+      (a.base === "own" ||
+        (a.base === "not_known" && (a.kind === "practice" || a.kind === "test"))),
+  );
+
 const LEVELS: OwnProgress["level"][] = [
   "not_started",
   "getting_started",
@@ -367,7 +433,7 @@ export async function progressFromOwnWork(
         objective: { select: { topicId: true } },
       },
     }),
-    evidence ?? evidenceOf(db, learnerId),
+    evidence ?? evidenceOf(db, learnerId, topicIds),
   ]);
   return rows.map((r) => {
     const mine = all.filter((a) => a.kind === "practice" && a.objectiveId === r.objectiveId);

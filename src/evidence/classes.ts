@@ -75,8 +75,9 @@ export type Teaching = {
 /** Is `a` still "right after" `t`: the same South African day, or within the hours after it? */
 const rightAfter = (t: Date, a: Date) =>
   t <= a &&
-  ((BRAIN_RULES.afterTeaching.sameDay && saDay(t) === saDay(a)) ||
-    a.getTime() - t.getTime() < BRAIN_RULES.afterTeaching.withinHours * 3_600_000);
+  (+a - +t < BRAIN_RULES.afterTeaching.withinHours * 3_600_000 ||
+    // The first part only saves work: the same day is never 24 hours apart.
+    (BRAIN_RULES.afterTeaching.sameDay && +a - +t < 86_400_000 && saDay(t) === saDay(a)));
 
 /** Two answers on the same work: the same skill where both have one, else the same objective. */
 const sameWork = (a: AnswerFact, b: AnswerFact) =>
@@ -116,27 +117,35 @@ function lastWork(a: AnswerFact, others: readonly AnswerFact[], teaching: readon
   );
 }
 
+/** Under each of these ids, everything that has it. */
+function grouped<T>(xs: readonly T[], idsOf: (x: T) => readonly (string | null)[]) {
+  const groups = new Map<string, T[]>();
+  for (const x of xs)
+    for (const id of new Set(idsOf(x))) {
+      if (id === null) continue;
+      const group = groups.get(id);
+      if (group) group.push(x);
+      else groups.set(id, [x]);
+    }
+  return (...ids: (string | null)[]): T[] => [
+    ...new Set(ids.flatMap((id) => (id === null ? [] : (groups.get(id) ?? [])))),
+  ];
+}
+
 /** Every answer of ONE child, with everything taught to that child. */
 export function classifyEvidence(
   answers: readonly AnswerFact[],
   teaching: readonly Teaching[],
 ): Map<string, EvidenceClass> {
   const out = new Map<string, EvidenceClass>();
-  // Only answers on the same objective or skill matter to each other: read them in groups.
-  const groups = new Map<string, AnswerFact[]>();
-  const put = (key: string, a: AnswerFact) => {
-    const group = groups.get(key);
-    if (group) group.push(a);
-    else groups.set(key, [a]);
-  };
-  for (const a of answers) {
-    if (a.objectiveId) put(a.objectiveId, a);
-    if (a.skillId) put(a.skillId, a);
-  }
-  const near = (a: AnswerFact) => [
-    ...(groups.get(a.objectiveId ?? "") ?? []),
-    ...(groups.get(a.skillId ?? "") ?? []),
-  ];
+  // Only answers and teaching on the same objective or skill, or in the same sitting, matter to an
+  // answer: read them in groups, so a child with years of answers is read as fast as a new one.
+  const groups = grouped(answers, (a) => [a.objectiveId, a.skillId]);
+  const lessons = grouped(teaching, (t) => [
+    ...t.objectiveIds,
+    t.skillId,
+    t.wholeSession ? t.session : null,
+  ]);
 
   const sorted = [...answers].sort((x, y) => +x.at - +y.at || x.index - y.index);
   for (const a of sorted) {
@@ -144,12 +153,13 @@ export function classifyEvidence(
       out.set(a.id, "supported");
       continue;
     }
-    const after = teaching.map((t) => taught(t, a));
+    const near = lessons(a.objectiveId, a.skillId, a.session);
+    const after = near.map((t) => taught(t, a));
     if (a.base === "after_teaching" || after.includes("after")) out.set(a.id, "after_teaching");
     else if (a.base === "not_known" || after.includes("unsure")) out.set(a.id, "not_known");
     else {
-      const others = near(a);
-      const last = lastWork(a, others, teaching);
+      const others = groups(a.objectiveId, a.skillId);
+      const last = lastWork(a, others, near);
       // Only what was once shown alone can be remembered.
       const shown = others.some(
         (b) => +b.at <= last && b.correct && sameWork(a, b) && isOwn(out.get(b.id) ?? "not_known"),

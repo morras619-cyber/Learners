@@ -7,22 +7,33 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 vi.mock("server-only", () => ({}));
 
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
+import { ProgressDetails } from "@/app/account/children/[childId]/progress/ProgressDetails";
+import { ProgressView } from "@/app/account/children/[childId]/progress/ProgressView";
 import type { Prisma } from "@/generated/prisma/client";
 import { childProgress as familyPage } from "@/dashboard/dashboard";
 import { parentProgress } from "@/dashboard/parent-progress";
-import { countedOf } from "@/dashboard/day-work";
+import { countedOf, tally } from "@/dashboard/day-work";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { readyForTest } from "@/exams/ready";
 import { evidenceLines } from "@/i18n/parent/evidence";
-import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
-import { parentChildProgress } from "@/lib/mobile-parent";
-import { learningProgress } from "@/practice/child-progress";
+import { parentChildProgress, parentHome } from "@/lib/mobile-parent";
+import { childProgress as childOwnPage, learningProgress } from "@/practice/child-progress";
 import { scriptedAnswer, startPractice, submitAnswer, tutorExample } from "@/practice/session";
-import { evidenceOf, progressFromOwnWork } from "./child";
+import {
+  COUNTED_SINCE,
+  evidenceOf,
+  evidenceReader,
+  ownAnswerIds,
+  progressFromOwnWork,
+} from "./child";
 
 const db = testDb();
 const NOW = new Date("2027-03-17T10:00:00Z");
@@ -240,14 +251,15 @@ describe("what is said", () => {
       expect(counted.own.of).toBe(0);
       expect(counted.helped).toEqual({ right: 7 * n, of: 7 * n });
       expect(counted.kinds.taught).toEqual({ right: 6 * n, of: 6 * n });
-      const lines = evidenceLines(counted, language);
+      const both = evidenceLines(counted, language);
+      const lines = [...both.shown, ...both.folded];
       expect(lines.join(" ")).toContain(language === "af" ? "Net ná 'n les" : "Straight after");
       expect(lines.join(" ")).not.toMatch(
         /%|master|proven|diagnos|struggl|sukkel|because of|danksy/i,
       );
       const phone = await parentChildProgress(db, f.parentId, f.childId, o(language));
       expect(phone!.answers).toMatchObject({ own: counted.own, helped: counted.helped });
-      expect(phone!.answers.kinds).toEqual(lines);
+      expect(phone!.answers.kinds).toEqual(both);
     }
   });
 
@@ -301,6 +313,201 @@ describe("what is said", () => {
     });
     for (const r of await progressFromOwnWork(db, f.childId, [topic.id]))
       expect([r.needsPractice, r.level]).toEqual([true, "getting_started"]);
+  });
+});
+
+describe("fractions, skill by skill: the Brain cannot see a lesson in everyday practice", () => {
+  /** Skill practice all right on three days; `lesson`: "Show me how" on it, an hour before. */
+  async function fractions(lesson: boolean) {
+    const f = await family();
+    const item = await db.diagnosticItem.findFirstOrThrow({
+      where: {
+        skill: { kind: "target", topic: { code: "G6-T2-05" } },
+        objective: { questions: { some: {} } },
+      },
+      select: {
+        skill: { select: { id: true, code: true, topicId: true } },
+        objective: { select: { id: true, questions: { take: 1, select: { id: true } } } },
+      },
+    });
+    const { skill, objective } = item;
+    await checkupAnswers(db, f.childId, skill.code, NOW, { answers: 12, right: 12, days: 3 });
+    await db.attempt.updateMany({
+      where: { learnerProfileId: f.childId },
+      data: { objectiveId: objective.id },
+    });
+    if (lesson)
+      for (const day of [3, 2, 1]) {
+        const at = ago(day, -60);
+        const s = await db.practiceSession.create({
+          data: {
+            learnerProfileId: f.childId,
+            topicId: skill.topicId,
+            startedAt: at,
+            completedAt: at,
+            plan: { allowDraft: true },
+          },
+        });
+        await db.attempt.create({
+          data: {
+            practiceSessionId: s.id,
+            learnerProfileId: f.childId,
+            objectiveId: objective.id,
+            questionId: objective.questions[0].id,
+            questionIndex: 0,
+            shown: { prompt: `Question ${++prompt}` },
+            answerGiven: "1",
+            isCorrect: true,
+            exampleShown: true,
+            answeredAt: at,
+          },
+        });
+      }
+    return { ...f, skillId: skill.id };
+  }
+  /** Every place that says something of this skill. */
+  async function said(f: Awaited<ReturnType<typeof fractions>>, language: "en" | "af") {
+    const child = await getChild(db, f.parentId, f.childId);
+    const mine = await childOwnPage(db, child, { allowDraftContent: true });
+    const p = await parentProgress(db, f.parentId, f.childId, o(language));
+    const page = await learningPageData(db, f.parentId, f.childId, {
+      ...o(language),
+      today: todayInSA(NOW),
+    });
+    const phone = await parentChildProgress(db, f.parentId, f.childId, o(language));
+    const item = p.subjects.flatMap((s) => s.items).find((x) => x.id === f.skillId)!;
+    const skill = page.topics.flatMap((t) => t.skills).find((s) => s.skillId === f.skillId)!;
+    return {
+      child: mine.subjects.flatMap((s) => s.items).find((x) => x.id === f.skillId)?.state,
+      parent: item.group,
+      bars: tally(item.answers),
+      shownAlone: p.improved.length,
+      knows: skill.understanding.level,
+      knowsAlone: skill.evidence.independent.answers,
+      phone: phone!.subjects.flatMap((s) => s.items).find((x) => x.id === f.skillId)?.group,
+      phoneShownAlone: phone!.improved.length,
+    };
+  }
+
+  it.each(["en", "af"] as const)("after a lesson no page says alone (%s)", async (language) => {
+    expect(await said(await fractions(true), language)).toMatchObject({
+      child: "learning",
+      parent: "learning",
+      bars: { own: { of: 0 }, kinds: { taught: { right: 12, of: 12 } } },
+      shownAlone: 0,
+      knows: "getting_it",
+      knowsAlone: 0,
+      phone: "learning",
+      phoneShownAlone: 0,
+    });
+    expect(await said(await fractions(false), language)).toMatchObject({
+      child: "alone",
+      parent: "alone",
+      bars: { own: { right: 12, of: 12 } },
+      knows: "can_do_alone",
+      knowsAlone: 12,
+      phone: "alone",
+    });
+  });
+});
+
+describe("an honest child whose first answer was wrong", () => {
+  /** On four days: one wrong, which is explained, then nine right in the same round. */
+  async function honest() {
+    const f = await family();
+    for (const day of [8, 6, 4, 2])
+      await round(f.childId, ago(day), [
+        { right: false },
+        ...Array.from({ length: 9 }, () => ({})),
+      ]);
+    await db.mastery.create({
+      data: {
+        learnerProfileId: f.childId,
+        objectiveId: practisable[0].id,
+        level: "strong",
+        attemptsCount: 40,
+        correctCount: 36,
+        sessionsCount: 4,
+      },
+    });
+    return f;
+  }
+  it.each([
+    ["en", "Alone: 0 of 4 right", "Straight after a lesson or an explanation: 36 of 36 right."],
+    ["af", "Alleen: 0 van 4 reg", "Net ná 'n les of 'n verduideliking: 36 van 36 reg."],
+  ] as const)("never only “0 of 4 right” (%s)", async (language, bare, fair) => {
+    const f = await honest();
+    const p = await parentProgress(db, f.parentId, f.childId, o(language));
+    const text = (x: ReturnType<typeof createElement>) =>
+      renderToStaticMarkup(x)
+        .replaceAll("&#x27;", "'")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/ :/g, ":");
+    // The overview, the topic and the answers behind it: wherever the bars are, the line is too.
+    for (const page of [
+      text(createElement(ProgressView, { p, today: todayInSA(NOW) })),
+      text(createElement(ProgressDetails, { p, today: todayInSA(NOW) })),
+    ]) {
+      expect(page).toContain(bare);
+      expect(page.split(bare).length).toBe(page.split(fair).length);
+    }
+    const phone = await parentChildProgress(db, f.parentId, f.childId, o(language));
+    for (const x of [phone!.answers, phone!.subjects[0].items[0].answers])
+      expect(x.kinds.shown).toContain(fair);
+    // Beside "Getting started" on the page without the new homepage as well.
+    const { subjects } = await familyPage(db, f.parentId, f.childId);
+    const label = subjects[0].terms[0].topics[0];
+    expect(evidenceLines(label.answers, language).shown).toEqual([fair]);
+  });
+});
+
+describe("the dated line about the change", () => {
+  it("only for a child whose earlier answers were told as alone before it", async () => {
+    const before = new Date(`${COUNTED_SINCE}T10:00:00Z`);
+    before.setUTCDate(before.getUTCDate() - 3);
+    const recounted = async (at: Date, qs: Q[]) => {
+      const f = await family();
+      await round(f.childId, at, qs);
+      const shown = [
+        (await parentProgress(db, f.parentId, f.childId, o())).recounted,
+        (await familyPage(db, f.parentId, f.childId)).recounted,
+        (await parentChildProgress(db, f.parentId, f.childId, o("af")))!.changed !== null,
+        (await parentHome(db, f.parentId, o())).changed !== null,
+      ];
+      expect(new Set(shown).size).toBe(1);
+      return shown[0];
+    };
+    expect(await recounted(before, [{ example: true }, {}])).toBe(true);
+    // Nothing was counted another way, or it never stood there as "alone".
+    expect(await recounted(before, [{ hint: true }, {}])).toBe(false);
+    expect(await recounted(ago(2), [{ example: true }, {}])).toBe(false);
+  });
+});
+
+describe("read once, and only what is needed", () => {
+  it("one topic's evidence is the same as that topic in all of it", async () => {
+    const f = await family();
+    await round(f.childId, ago(9), [{ example: true }, {}, { objective: 1 }]);
+    await round(f.childId, ago(1), [{}, { right: false }, {}]);
+    await checkupAnswers(db, f.childId, "FR6-EQUIV", NOW, { answers: 6, right: 4, days: 2 });
+    const all = await evidenceOf(db, f.childId);
+    const how = (xs: typeof all) => xs.map((a) => [a.id, a.how]).sort();
+    for (const id of new Set(all.map((a) => a.topicId)))
+      expect(how(await evidenceOf(db, f.childId, [id]))).toEqual(
+        how(all.filter((a) => a.topicId === id)),
+      );
+    expect(new Set(all.map((a) => a.topicId)).size).toBe(2);
+    const read = evidenceReader(db);
+    expect(await read(f.childId)).toBe(await read(f.childId));
+  });
+
+  it("for the planner: the ids of the child's own answers, and only this child's", async () => {
+    const [f, other] = [await family(), await family()];
+    const id = await round(f.childId, ago(2), [{ example: true }, {}, { objective: 1 }]);
+    await round(other.childId, ago(2), [{}]);
+    const own = await db.attempt.findMany({ where: { practiceSessionId: id, questionIndex: 2 } });
+    expect([...(await ownAnswerIds(db, f.childId, [topic.id]))]).toEqual(own.map((a) => a.id));
   });
 });
 

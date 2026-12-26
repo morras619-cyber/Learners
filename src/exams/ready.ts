@@ -14,7 +14,12 @@ import type { Language } from "@/i18n/languages";
 import { planFor } from "@/lib/study";
 import type { PlanTopic } from "@/lib/study-plan";
 import { helpTonight, helpTopic } from "./help-tonight";
-import { evidenceOf, notOwnInTests, progressFromOwnWork } from "@/evidence/child";
+import {
+  evidenceOf,
+  notOwnInTests,
+  progressFromOwnWork,
+  type EvidenceReader,
+} from "@/evidence/child";
 import { getConfig } from "@/lib/config";
 import { notCountedInTests, progressForReady } from "./ready-evidence";
 import {
@@ -56,7 +61,7 @@ export class ReadyNotFoundError extends Error {
  * straight after teaching (src/evidence, FD-0096 #94); without it what Stage 47 always read
  * (question 361).
  */
-async function readFor(db: Db, learnerId: string) {
+async function readFor(db: Db, learnerId: string, reader?: EvidenceReader) {
   if (!getConfig().intelligentHome)
     return {
       progress: (topicIds: string[]) => progressForReady(db, learnerId, topicIds),
@@ -68,7 +73,7 @@ async function readFor(db: Db, learnerId: string) {
           ]),
         ),
     };
-  const evidence = await evidenceOf(db, learnerId);
+  const evidence = await (reader?.(learnerId) ?? evidenceOf(db, learnerId));
   return {
     progress: (topicIds: string[]) => progressFromOwnWork(db, learnerId, topicIds, evidence),
     notCounted: (testIds: string[]) => notOwnInTests(db, learnerId, testIds, evidence),
@@ -219,10 +224,11 @@ async function cardsFromPlan(
   data: PlanData,
   eventIds: string[],
   language?: Language,
+  reader?: EvidenceReader,
 ) {
   const tests = data.tests.filter((t) => eventIds.includes(t.eventId));
   const topicIds = [...new Set(tests.flatMap((t) => t.topics.map((x) => x.id)))];
-  const read = await readFor(db, child.id);
+  const read = await readFor(db, child.id, reader);
   const [mastery, worked, practice] = await Promise.all([
     masteryByTopic(read, topicIds),
     workedOn(db, child.id, topicIds),
@@ -341,7 +347,14 @@ export async function readyForTest(
 export async function upcomingReady(
   db: Db,
   parentId: string,
-  opts: { allowDraftContent: boolean; now?: Date; language?: Language; childId?: string },
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    language?: Language;
+    childId?: string;
+    /** Where the same page also reads "How it is going": read once. */
+    evidence?: EvidenceReader;
+  },
 ) {
   const children = await listChildren(db, parentId);
   const cards: ReadyCard[] = [];
@@ -353,7 +366,7 @@ export async function upcomingReady(
     const ids = data.tests.filter((t) => t.day <= until).map((t) => t.eventId);
     if (ids.length === 0) continue;
     showsDraft ||= data.showsDraft;
-    cards.push(...(await cardsFromPlan(db, child, data, ids, opts.language)));
+    cards.push(...(await cardsFromPlan(db, child, data, ids, opts.language, opts.evidence)));
   }
   cards.sort((a, b) => a.day.localeCompare(b.day) || a.title.localeCompare(b.title));
   return { cards, showsDraft };

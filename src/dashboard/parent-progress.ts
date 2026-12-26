@@ -20,7 +20,16 @@ import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { saDay } from "@/diagnosis/evidence";
-import { evidenceOf, testAnswerId, workedBeforeCheck, type EvidenceAnswer } from "@/evidence/child";
+import { rowOf } from "@/evidence/as-worded";
+import {
+  countedDifferently,
+  evidenceOf,
+  howsOf,
+  testAnswerId,
+  workedBeforeCheck,
+  type EvidenceAnswer,
+  type EvidenceReader,
+} from "@/evidence/child";
 import { isOwn, type EvidenceClass } from "@/evidence/classes";
 import { checkedTestsForParent } from "@/exams/checked-answers";
 import { answersToCheck } from "@/exams/practice-test";
@@ -48,8 +57,11 @@ import {
   type CheckupsDone,
 } from "./parent-activity";
 import { factsFor, mostlyNotRight, type Facts } from "./parent-facts";
-import { workOf, type DayWork } from "./day-work";
+import { count, tally, workOf, type DayWork } from "./day-work";
+
 import { tellApart } from "./tell-apart";
+
+export { tally };
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
 export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
@@ -69,18 +81,16 @@ export type Answer = {
 };
 export type Count = { right: number; of: number };
 /** `after`: right on another try after help, at a question already counted in `own` or `helped`. */
-export type Tally = { own: Count; helped: Count; after: number };
-
-const count = (xs: readonly Answer[]): Count => ({
-  right: xs.filter((x) => x.correct).length,
-  of: xs.length,
-});
-/** Questions, as in the bars: another try after help is not one more question (day-work.ts). */
-export const tally = (xs: readonly Answer[]): Tally => ({
-  own: count(xs.filter((x) => x.own && !x.again)),
-  helped: count(xs.filter((x) => !x.own && !x.again)),
-  after: xs.filter((x) => x.again && x.correct).length,
-});
+export type Tally = { own: Count; helped: Count; after: number; kinds: Kinds };
+/** What some of the same questions can show (src/evidence/classes.ts); never more questions. */
+export type Kinds = {
+  /** Straight after teaching: counted in `helped`. */
+  taught: Count;
+  /** Alone, after a break with no practice of it in between: counted in `own`. */
+  later: Count;
+  /** Counted in `helped` because the records cannot tell. */
+  unsure: number;
+};
 
 export type ParentItem = {
   id: string;
@@ -260,8 +270,7 @@ export const aloneSince = (u: FractionsSkillBrain["understanding"]): string | nu
 const answersOf = (s: FractionsSkillBrain, hows: ReadonlyMap<string, EvidenceClass>): Answer[] => [
   ...classifyAnswers(s.input.history, s.input.familiar).map((use, i) => {
     const a = s.input.history.answers[i];
-    // The Brain's history carries each answer's row id (fractions-brain.ts LoadedAnswer).
-    const how = hows.get((a as { attemptId?: string }).attemptId ?? "") ?? "not_known";
+    const how = hows.get(rowOf(a)) ?? "not_known";
     return {
       at: a.at,
       correct: a.correct,
@@ -355,6 +364,8 @@ export type ParentProgress = {
   checkups: CheckupsDone[];
   /** Every other real request, after the one in `youCan`: none may be hidden behind the first. */
   alsoAsked: YouCan[];
+  /** Answers told as "alone" before 27 December 2026 are not any more: the page says why. */
+  recounted: boolean;
   /** What was done, topic by topic, while each is "we don't know yet" or "needs more teaching"; else null. */
   facts: NamedFacts | null;
 };
@@ -364,6 +375,8 @@ export type ParentProgressOpts = {
   allowDraftContent: boolean;
   teachingEngine: boolean;
   now?: Date;
+  /** Where another part of the same page reads the evidence too: read once (src/evidence). */
+  evidence?: EvidenceReader;
 };
 
 export async function parentProgress(
@@ -376,8 +389,8 @@ export async function parentProgress(
   const now = o.now ?? new Date();
   const af = o.language === "af";
   const drafts = { allowDraftContent: o.allowDraftContent };
-  const evidence = await evidenceOf(db, child.id);
-  const hows = new Map(evidence.map((a) => [a.id, a.how]));
+  const evidence = await (o.evidence?.(child.id) ?? evidenceOf(db, child.id));
+  const hows = howsOf(evidence);
   const [progress, learning, toCheck, planned, tested, activity, checkups, helpLessons] =
     await Promise.all([
       learningProgress(db, child, { ...drafts, evidence }),
@@ -776,6 +789,7 @@ export async function parentProgress(
       }),
     ]),
     helpLessons,
+    recounted: countedDifferently(evidence),
     checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),
     facts: facts && {
       worked: { ...facts.worked, topics: named(facts.worked.topics) },

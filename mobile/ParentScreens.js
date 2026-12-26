@@ -14,6 +14,7 @@ import {
   Bullets,
   Card,
   Columns,
+  CountedChange,
   Fold,
   ForAll,
   Go,
@@ -203,6 +204,7 @@ export function Home({ d }) {
           </Pressable>
         );
       })}
+      <CountedChange of={d.changed} />
       <Columns>
         {d.coming.length > 0 && <Coming key="coming" cards={d.coming} title={h.comingTests} />}
         <Card key="calendar" title={h.calendar}>
@@ -412,6 +414,7 @@ export function Dashboard({ d }) {
       <Answer d={d} />
       <Columns>{[d.story && <Story key="story" story={d.story} />, status].filter(Boolean)}</Columns>
       <Columns>{[seen, ...rest].filter(Boolean)}</Columns>
+      <CountedChange of={d.changed} />
       <Go label={w.overview.detail} onPress={onAll} />
       <Go label={w.progress.week.link} onPress={() => open("week", { childId })} />
       <Go label={w.period.month.link} onPress={() => open("month", { childId })} />
@@ -501,6 +504,7 @@ export function Details({ d }) {
       ))}
       {d.subjects.length > 0 && <T kind="small">{p.practisedOnly}</T>}
       {d.subjects.length > 0 && <Answers answers={d.answers} />}
+      <CountedChange of={d.changed} />
       {d.improved.length > 0 && <ShownAlone d={d} />}
       <Teaching
         lessons={d.lessons}

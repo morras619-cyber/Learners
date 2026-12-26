@@ -140,7 +140,12 @@ const tallyAt = (at: string) => ({
   [`${at}.helped`]: "of right",
 });
 /** The same with one line about written answers that are not marked yet. */
-const countedAt = (at: string) => ({ ...tallyAt(at), [at]: "after helped note own" });
+const countedAt = (at: string) => ({
+  ...tallyAt(at),
+  [at]: "after helped kinds note own",
+  // What the answers can and cannot show, in words.
+  [`${at}.kinds`]: "folded shown",
+});
 /** The bars and what went well or needed help: counts, and the website's own words. */
 const storyAt = (at: string) => ({
   [`${at}.story`]: "bars key named none questions soFar title",
@@ -160,14 +165,14 @@ const learntAt = (at: string) => ({
   [`${at}.youCan`]: ASKED,
   [`${at}.alsoAsked[]`]: ASKED,
   ...countedAt(`${at}.answers`),
-  // What the answers of the whole period can and cannot show, in words.
-  [`${at}.answers`]: "after helped kinds note own",
   ...storyAt(at),
 });
 const PERIOD =
   "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft story taught tests to toldElsewhere topics version youCan";
 const KEYS: Record<string, string | string[]> = {
-  home: "children coming reminders showsDraft today version",
+  home: "changed children coming reminders showsDraft today version",
+  "home.changed": "text title",
+  "progress.changed": "text title",
   "home.children[]": "avatarKey grade id lastActive learning locked nickname",
   "home.children[].lastActive": "day time",
   "home.children[].learning": "activity alsoAsked answer groups story youCan",
@@ -198,7 +203,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.questions[]": "answer choices question",
   "ready.help.watchOut": "kind text",
   progress:
-    "aloneBefore alsoAsked answer answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
+    "aloneBefore alsoAsked answer answers changed child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
   "progress.answer": "facts main more",
   ...learntAt("progress"),
   "progress.family[]": KID,
@@ -563,7 +568,7 @@ describe("what the parent reads", () => {
     const phone = await parentChildProgress(db, f.parentId, f.childId, { ...opts(), now });
     const asSent = ({ unmarked, after, kinds, ...x }: Counted) => ({
       ...x,
-      kinds: evidenceLines({ unmarked, after, kinds, ...x }, "en"),
+      kinds: evidenceLines({ unmarked, kinds, ...x }, "en"),
       after: after ? expect.any(String) : null,
       note: unmarked ? expect.any(String) : null,
     });

@@ -238,10 +238,11 @@ describe("How it is going", () => {
     const p = await parentProgress(db, f.parentId, f.childId, opts());
     // Of 5 answers the third is the first mistake. It is explained, so the last two (also wrong) came
     // straight after that explanation: with help, where this said "alone" before (gap 7).
-    expect(tally(p.subjects[0].answers)).toEqual({
+    expect(tally(p.subjects[0].answers)).toMatchObject({
       own: { right: 2 * parts, of: 3 * parts },
       helped: { right: 5 * parts, of: 7 * parts },
       after: 0,
+      kinds: { taught: { right: 0, of: 2 * parts } },
     });
     const page = await html(f.childId, f.parentId);
     expect(words(page)).toContain(`Alone: ${2 * parts} of ${3 * parts} right`);
@@ -1335,7 +1336,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
       helped: { right: 5 * parts, of: 7 * parts },
       after: 3 * parts,
     };
-    expect(tally(p.subjects[0].answers)).toEqual(counted);
+    expect(tally(p.subjects[0].answers)).toMatchObject(counted);
     const page = words(await html(f.childId, f.parentId));
     expect(page).toContain(`Alone: ${2 * parts} of ${3 * parts} right`);
     expect(page).toContain(`With help or seen before: ${5 * parts} of ${7 * parts} right`);

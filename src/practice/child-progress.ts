@@ -3,7 +3,8 @@
  * are still learning, and what we do not know yet. Never a score, a percentage or a weakness.
  *
  * It concludes nothing new. It reads two existing, cautious sources and says it in child words:
- * - Grade 6 fractions, skill by skill: the Learning Brain's own level (src/learning/brain.ts);
+ * - Grade 6 fractions, skill by skill: the Learning Brain's own level (src/learning/brain.ts), held
+ *   back where its answers came straight after teaching it cannot see (src/evidence/as-worded.ts);
  * - every other topic: the approved progress rules (mastery), from the child's own answers to
  *   questions new to them, not straight after teaching (src/evidence/child.ts);
  * - a skill outside those fractions that Wraggies teaches step by step: the teaching journey's own
@@ -14,7 +15,8 @@
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
-import { progressFromOwnWork, type EvidenceAnswer } from "@/evidence/child";
+import { asWorded } from "@/evidence/as-worded";
+import { evidenceOf, howsOf, progressFromOwnWork, type EvidenceAnswer } from "@/evidence/child";
 import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { finishedWord } from "@/learning/engine/sitting";
@@ -98,8 +100,10 @@ export async function learningProgress(
     await Promise.all(subjects.map((s) => topicsForSubject(db, s.code, options)))
   ).filter((x) => x !== null);
   const ids = lists.flatMap((l) => l.terms.flatMap((t) => t.topics.map((x) => x.id)));
+  const evidence = opts.evidence ?? (await evidenceOf(db, child.id, ids));
+  const hows = howsOf(evidence);
   const [rows, questions, brains, taught] = await Promise.all([
-    progressFromOwnWork(db, child.id, ids, opts.evidence),
+    progressFromOwnWork(db, child.id, ids, evidence),
     db.question.findMany({
       where: practiceQuestionWhere(child, ids, opts.allowDraftContent),
       select: { objectiveId: true, objective: { select: { topicId: true } } },
@@ -118,7 +122,8 @@ export async function learningProgress(
     const items: LearningItem[] = [];
     const topicIds = l.terms.flatMap((t) => t.topics.map((x) => x.id));
     for (const topic of l.terms.flatMap((t) => t.topics)) {
-      const skills = (brains.get(topic.id)?.skills ?? []).flatMap((s) => {
+      const skills = (brains.get(topic.id)?.skills ?? []).flatMap((brain) => {
+        const s = asWorded(brain, hows);
         const state = skillState(s);
         return state
           ? [{ name: child.language === "af" ? s.childNameAf : s.childName, s, state }]
