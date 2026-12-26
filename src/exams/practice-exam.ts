@@ -22,6 +22,7 @@ import { toLanguage } from "@/i18n/languages";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { getConfig } from "@/lib/config";
 import { seededRng } from "@/practice/numbers";
+import { freshItems } from "@/practice/no-repeats";
 import { questionsForTopics } from "@/practice/session";
 import { blueprintsFor, type Blueprint } from "./blueprints";
 import { examFormat } from "./exam-format";
@@ -158,16 +159,18 @@ async function buildPaper(
   if (paper.picked.length === 0) return null;
   const language = toLanguage(learner.language);
   const seen = new Set<string>();
-  const items = paper.picked.map(({ question: q, section }): Item => {
+  const drawn = paper.picked.map(({ question: q, section }): Item => {
     if (isWritten(q)) return { ...writtenTestItem(q, q.topicId, language), section };
-    // The same kind of sum may come twice, but never the very same sum.
+    // The same kind of sum may come twice, but never the very same question.
     let item = tapItem(q, q.topicId, language, rng);
     for (let i = 0; q.source === "template" && seen.has(item.variant!.prompt) && i < 20; i++)
       item = tapItem(q, q.topicId, language, rng);
     seen.add(item.variant!.prompt);
     return { ...item, section };
   });
-  const asked = new Set(paper.picked.map((p) => p.section));
+  // Here already, so that the start page promises the true number of questions, marks and minutes.
+  const items = freshItems(drawn, new Map(questions.map((q) => [q.id, q])), { language, rng });
+  const asked = new Set(items.map((i) => i.section));
   // Why a part is empty: its work is not in these terms, we have no questions, or it rests (then
   // only "some work is left out" is said).
   const topicsOf = (s: Blueprint["sections"][number]) =>

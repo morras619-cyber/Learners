@@ -31,6 +31,7 @@ vi.mock("@/lib/session", () => ({
 
 import TestReportPage from "@/app/account/children/[childId]/tests/[testId]/page";
 import TestsPage from "@/app/account/children/[childId]/tests/page";
+import { freshTest } from "@/practice/no-repeats";
 import { anotherChosenTestAction, startExamAction } from "@/app/kids/exams/actions";
 import ExamCentrePage from "@/app/kids/exams/page";
 import ExamSubjectPage from "@/app/kids/exams/[code]/page";
@@ -189,6 +190,8 @@ describe("every subject's own pattern", () => {
             // The same question is never asked twice in one paper.
             const shown = plan.items.map((i) => `${i.questionId} ${i.variant?.prompt ?? ""}`);
             expect(new Set(shown).size, name).toBe(shown.length);
+            // So opening it changes nothing: the number the start page gave stays true.
+            expect(await freshTest(db, learner.id, id), name).toBe(false);
             const row = await db.practiceTest.findUniqueOrThrow({ where: { id } });
             expect(row, name).toMatchObject({
               calendarEventId: null,

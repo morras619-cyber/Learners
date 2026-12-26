@@ -71,3 +71,64 @@ it("opens with no question twice, on the website and on the phone", async () => 
     await db.practiceTest.delete({ where: { id } });
   }
 });
+
+it("a test under way keeps its number of questions; a new one is as short as it says", async () => {
+  const k = await childOnSkill(db, "length@example.test");
+  state.learner = k.learner;
+  const phone = await phoneOf(db, k.parentId, k.learner.id);
+  const topicId = k.topicId;
+  // One hand-written question three times: there is nothing else to ask in its place.
+  const make = async () => {
+    const choice = { subjectCode: "MATH", topicIds: [topicId] };
+    const id = (await startChosenTest(db, k.learner, choice, { allowDraftContent: true }))!;
+    const plan = await planOf(id);
+    const say = (prompt: string) => ({
+      ...plan.items[0],
+      questionId: "00000000-0000-4000-8000-000000000001",
+      templateKey: undefined,
+      written: undefined,
+      variant: { type: "numeric", prompt, answer: "1", workedStep: "1" } as Asked,
+    });
+    const items = ["One?", "Two?", "One?", "Two?", "One?", "Three?"].map(say);
+    await db.practiceTest.update({
+      where: { id },
+      data: { plan: JSON.parse(JSON.stringify({ ...plan, items })), minutes: 40 },
+    });
+    return id;
+  };
+  const open = async (door: string, id: string) => {
+    const params = Promise.resolve({ testId: id });
+    if (door === "phone")
+      return JSON.stringify(await (await phoneTest(phone(`tests/${id}`), { params })).json());
+    return renderWholePage(TestPage({ params, searchParams: Promise.resolve({}) }));
+  };
+  for (const door of ["website", "phone"]) {
+    const fresh = await make();
+    const seen = await open(door, fresh);
+    expect((await planOf(fresh)).items).toHaveLength(3);
+    // Its time goes with it.
+    const { minutes } = await db.practiceTest.findUniqueOrThrow({ where: { id: fresh } });
+    expect(minutes).toBeLessThan(40);
+    if (door === "website") expect(seen).toContain("This test has 3 questions.");
+    else expect(JSON.parse(seen)).toMatchObject({ total: 3, length: "This test has 3 questions." });
+
+    const begun = await make();
+    const question = await db.question.findFirstOrThrow({ where: { objective: { topicId } } });
+    await db.practiceTestAnswer.create({
+      data: {
+        practiceTestId: begun,
+        questionIndex: 0,
+        topicId,
+        questionId: question.id,
+        shown: {},
+        answerGiven: "1",
+        isCorrect: true,
+        marksAwarded: 1,
+      },
+    });
+    await open(door, begun);
+    const left = await db.practiceTest.findUniqueOrThrow({ where: { id: begun } });
+    expect((await planOf(begun)).items, door).toHaveLength(6);
+    expect(left.minutes).toBe(40);
+  }
+});
