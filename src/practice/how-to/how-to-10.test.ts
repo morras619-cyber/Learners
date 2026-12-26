@@ -204,7 +204,7 @@ describe("data-summary", () => {
         if (/is the mode|is die modus|longest group|langste groep/.test(q)) return v === answer;
         if (/Which two|Watter twee/.test(q)) return nums(t).join() === `${low},${high}`;
         if (/How far|Hoe ver/.test(q)) return v === high - low;
-        if (/start to jump|begin ons/.test(q)) return v === low;
+        if (/Where do we start|Waar begin ons/.test(q)) return v === low;
         throw new Error(q);
       };
       for (const c of [...one, ...two]) {
