@@ -68,9 +68,6 @@ export function fromText(file: string, pattern: RegExp): number {
 }
 
 const E = ENGINE_RULES;
-const PRACTICE_EXAM = "src/exams/practice-exam.ts";
-const carryOnDays = fromText(PRACTICE_EXAM, /const CARRY_ON_MS = (\d+) \* 86_400_000;/);
-const reuseHours = fromText(PRACTICE_EXAM, /const REUSE_MS = (\d+) \* 3_600_000;/);
 const testListDays = fromText(
   "src/exams/practice-test.ts",
   /const twoWeeksAgo = now\.getTime\(\) - (\d+) \* 86_400_000;/,
@@ -708,7 +705,7 @@ export const GROUPS: { title: string; intro: string; rows: Row[] }[] = [
       ),
       row(
         "CHECK_LENGTH",
-        "src/exams/limits.ts",
+        "src/exams/practice-test.ts",
         `${CHECK_LENGTH.foundation} / ${CHECK_LENGTH.other} questions`,
         "How long that check is, Grades 1-3 / 4-7.",
         DEF,
@@ -716,27 +713,19 @@ export const GROUPS: { title: string; intro: string; rows: Row[] }[] = [
       ),
       row(
         "TEST_LENGTH",
-        "src/exams/limits.ts",
+        "src/exams/practice-test.ts",
         `${TEST_LENGTH} questions`,
-        "The most in one practice test or practice exam.",
+        "The most in one practice test.",
         DEF,
         `${NONE} found; the code calls it approved; question 410 asks if a practice exam may be longer`,
       ),
       row(
         "MAX_PARENT_CHECKS",
-        "src/exams/limits.ts",
+        "src/exams/practice-test.ts",
         `${MAX_PARENT_CHECKS} answers`,
         "The most answers in one test that wait for a parent to mark.",
         DEF,
         `${NONE} found; the code calls it approved`,
-      ),
-      row(
-        "CARRY_ON_MS",
-        PRACTICE_EXAM,
-        days(carryOnDays),
-        "A practice exam the child began can be carried on this long.",
-        HOME,
-        NONE,
       ),
       row(
         "twoWeeksAgo",
@@ -744,14 +733,6 @@ export const GROUPS: { title: string; intro: string; rows: Row[] }[] = [
         days(testListDays),
         "An unfinished practice test is offered to carry on this long. Written again, without a name of its own.",
         DEF,
-        NONE,
-      ),
-      row(
-        "REUSE_MS",
-        PRACTICE_EXAM,
-        `${reuseHours} hours`,
-        "An opened practice exam with no answer yet opens again, not a new one.",
-        HOME,
         NONE,
       ),
       row(
@@ -985,18 +966,16 @@ Findings only. Nothing was changed.
 
 **Different times to carry on**
 
-6. An unfinished practice round on the phone can be carried on for ${OPEN_DAYS} days, a practice test or exam for ${carryOnDays} days.
+6. An unfinished practice round on the phone can be carried on for ${OPEN_DAYS} days, a practice test for ${testListDays} days.
 
 **The same number written twice (they agree today, but one could change alone)**
 
 7. The re-check has ${RETEST_LENGTH} questions: \`RETEST_LENGTH\` and \`RULES.recheck.questions\`.
 8. ${WEEKS_AHEAD} weeks ahead: \`WEEKS_AHEAD\` and \`TESTS_AHEAD_DAYS\` (${TESTS_AHEAD_DAYS} days).
-9. ${carryOnDays} days to carry on a test: \`CARRY_ON_MS\` in \`${PRACTICE_EXAM}\` and a bare number in \`src/exams/practice-test.ts\`.
-10. The most questions (${TEST_LENGTH}), and answers for a parent to mark (${MAX_PARENT_CHECKS}), in a test: \`src/exams/limits.ts\` and \`src/exams/exam-format.draft.json\`.
 
 **One old number that can confuse**
 
-11. The rules for guided lessons hold two values for the second memory check: ${E.laterCheck.secondAfterDays} days (old, simulation only) and ${E.retention.secondAfterDays} days (used).
+9. The rules for guided lessons hold two values for the second memory check: ${E.laterCheck.secondAfterDays} days (old, simulation only) and ${E.retention.secondAfterDays} days (used).
 
 **Already shared, so no problem:** the ${SKILL.rounds.pauseDays}-day rest is one number that lessons, practice and practice tests all read.
 
