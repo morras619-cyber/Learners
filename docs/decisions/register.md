@@ -1376,7 +1376,7 @@ they are next relied on.
   little work for parents as possible, inside the existing marking and evidence system. First step:
   the read-only audit (#133). It does not replace or delay the current teaching work.
 
-### FD-0098 · Seven bounded product decisions (issues #98, #95, #114, #104, #105, #86, #82)
+### FD-0099 · Seven bounded product decisions (issues #98, #95, #114, #104, #105, #86, #82)
 
 - Status: decided by the founder, 26 December 2026 (FD-0095, FD-0096), built for reversible development on a branch only.
 - Not authorised: merging, database or content changes, activation, spending, new thresholds, or
