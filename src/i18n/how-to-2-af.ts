@@ -63,6 +63,7 @@ export const howTo2Af: HowTo2Messages = {
     jump: (k, to) => `Spring ${k}. Jy is by ${to}.`,
     toTen: (k, to) => `Gaan eers tot by die volgende vol tien. Spring ${k}. Jy is by ${to}.`,
     together: (sum) => `Sit die spronge bymekaar: ${sum}.`,
+    more: (hops) => hops.map((x) => `${x.k} verder is ${x.to}.`).join(" "),
     oneJump: (k) => `Die sprong is ${k}. Dus kom ${k} in die blokkie.`,
     yoursJump: "Probeer nou self. Begin by die deel wat jy ken. Hoe ver is dit tot by die geheel?",
     partWhole: (c, a) => `${c} is die geheel. ${a} is een deel. Die ? is die ander deel.`,
@@ -306,8 +307,7 @@ export const howTo2Af: HowTo2Messages = {
     total: (rounds, half, length) =>
       `Elke volle draai is een uur. Ons het ${count(rounds, "volle draai", "volle draaie")}${half ? " en 'n halwe draai" : ""} gemaak: ${length}.`,
     yoursRounds: "Nou jou partytjie. Begin die horlosie by jou tyd. Tel die volle draaie.",
-    line: "Teken 'n lyn. Sit die ure daarop, almal ewe ver van mekaar af.",
-    mark: "Merk waar die partytjie begin en waar dit eindig.",
+    line: "Teken 'n lyn met die ure ewe ver van mekaar af. Merk die begin en die einde.",
     startMark: "begin",
     endMark: "einde",
     toHour: (h) => `Van die begin tot by ${h} is 'n halwe spasie.`,
@@ -543,6 +543,14 @@ export const howTo2Af: HowTo2Messages = {
   },
 
   percent: {
+    askHalf: (n) => `50% is die helfte. Wat is die helfte van ${n}?`,
+    askTen: (n) => `10% is een van 10 gelyke dele. Wat is ${n} ÷ 10?`,
+    twice: "Dit is twee keer soveel. Die helfte is minder as die geheel.",
+    minusHalf: "Dit is 50 minder. 50% is die helfte daarvan.",
+    minusTen: "Dit is 10 minder. Ons verdeel dit in 10 gelyke dele.",
+    tenth: "Dit is 'n honderdste: 1%. Ons verdeel dit net in 10 gelyke dele.",
+    each: (one) => `Elke deel is ${one}.`,
+    tapPrice: (n, up) => `Tik om ${count(n, "deel", "dele")} ${up ? "by te sit" : "weg te neem"}.`,
     whole: (p, amount) => `100% is alles: ${amount}. Ons soek ${p}% daarvan.`,
     half: (sum) => `50% is die helfte van 100%: ${sum}.`,
     halfAgain: (p, from, sum) => `${p}% is die helfte van ${from}%: ${sum}.`,
@@ -553,8 +561,6 @@ export const howTo2Af: HowTo2Messages = {
     up: (sum) => `Die prys styg. Tel dit dus by die ou prys: ${sum}.`,
     down: (sum) => `Die prys daal. Trek dit dus van die ou prys af: ${sum}.`,
     yoursOf: "Nou jou vraag. Wat is 100%? Watter maklike persentasie kan jy eerste uitwerk?",
-    yoursPrice:
-      "Nou jou prys. Watter maklike persentasie kan jy eerste uitwerk? Vra dan: styg of daal die prys?",
     parts: (p, n, d) => `${p}% is ${p} uit elke 100. Dit is ${n} uit elke ${d}.`,
     cut: (d, sum) => `Verdeel die bedrag dus in ${d} gelyke dele. Een deel: ${sum}.`,
     take: (n, sum) => `Ons soek ${n} van daardie dele: ${sum}.`,
@@ -563,6 +569,10 @@ export const howTo2Af: HowTo2Messages = {
     newDown: (d, n, all) =>
       `Die ou prys is ${d} dele. ${n} minder laat ${count(all, "deel", "dele")} oor.`,
     newPrice: (sum) => `Elke deel is ewe groot. Die nuwe prys is dus: ${sum}.`,
+    yoursPartsPrice:
+      "Nou jou prys. Verdeel dit in gelyke dele. Watter dele kom by of gaan weg? Tel by, of trek af.",
+    yoursPrice:
+      "Nou jou prys. Werk eers 'n maklike persentasie uit. Styg die prys? Tel by. Daal dit? Trek af.",
     yoursParts: "Nou jou vraag. Hoeveel uit 100? Maak dit 'n eenvoudiger breuk.",
   },
   minutes: {

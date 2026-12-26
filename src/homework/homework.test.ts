@@ -11,6 +11,7 @@ import {
   freshSum,
   markOwn,
   onlyDifferentPlace,
+  saysAnswer,
   showSum,
   solve,
   startHint,
@@ -344,5 +345,36 @@ describe("a way on when the app cannot help (LE6.08)", () => {
       expect(wayOn("not_maths", m)).toBeNull();
       expect(wayOn("answer_typed", m)).toBeNull();
     }
+  });
+});
+
+describe("the child's own answer is in no example (found by chance in CI)", () => {
+  // 712 − 395 = 317, and an example said "Thandi has 317 marbles".
+  it.each([
+    ["#story-take:712:395:left", 5, "317"],
+    ["#story-join:140:177:altogether", 4, "317"],
+    ["712 − 395", 4, "317"],
+    ["12 × 12", 5, "144"],
+    ["96 ÷ 4", 4, "24"],
+    ["3,6 × 4", 7, "14,4"],
+  ])("%s (Grade %i)", (text, grade, answer) => {
+    const read = readHomework(text, grade);
+    if (!read.ok) throw new Error(read.problem);
+    const s = support(read.sum, grade);
+    if (!s.ok) throw new Error(s.why);
+    for (const lang of ["en", "af"])
+      for (let seed = 1; seed <= 400; seed++) {
+        const x = workedExample(read.sum, s.family, grade, seededRng(seed), messagesFor(lang));
+        const said = JSON.stringify([x.prompt, x.steps]).replace(/[\s\u00a0]/g, "");
+        if (answer.length === 3) expect(said, x.prompt).not.toContain(answer);
+        expect(saysAnswer(x.prompt, read.sum), x.prompt).toBe(false);
+      }
+  });
+  it("finds it as a number of its own, also with a space for thousands", () => {
+    const r = readHomework("712 − 395", 4);
+    if (!r.ok) throw new Error(r.problem);
+    expect(saysAnswer("Thandi has 317 marbles.", r.sum)).toBe(true);
+    expect(saysAnswer("Thandi has 1\u00a0317 marbles.", r.sum)).toBe(true);
+    expect(saysAnswer("Thandi has 37 marbles.", r.sum)).toBe(false);
   });
 });

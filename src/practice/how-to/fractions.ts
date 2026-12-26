@@ -93,10 +93,9 @@ export function howToFractions(s: Setting): HowTo | null {
   const swap = crosses
     ? [
         say(
-          s.h.wholes.makeWhole(pieces({ n: d, d }), pieces(answer), pieces(over)),
+          `${s.h.wholes.makeWhole(pieces({ n: d, d }), pieces(answer), pieces(over))} ${s.h.wholes.answer(final)}`,
           strips({ n: d, d }, over),
         ),
-        say(s.h.wholes.answer(final), line(`${sum} = ${final}`)),
       ]
     : [];
   const base = { prompt: `${sum} = ?`, answer: final };
@@ -158,8 +157,10 @@ export function howToFractions(s: Setting): HowTo | null {
     if (from.d === d) return;
     now[i] = to;
     cuts.push(
-      say(h.cut(one(from.d), f(d / from.d), many(d)), strips(...now)),
-      say(h.sameAmount(pieces(from), pieces(to)), strips(from, to)),
+      say(
+        `${h.cut(one(from.d), f(d / from.d), many(d))} ${h.sameAmount(pieces(from), pieces(to))}`,
+        strips(...now),
+      ),
     );
   });
   const listOf = (q: number) => Array.from({ length: d / q }, (_, i) => f(q * (i + 1))).join(", ");

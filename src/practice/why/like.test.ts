@@ -83,6 +83,7 @@ describe("an example for the child's own question", () => {
       if (wrong.some((w) => w !== "easier")) bad.push(line);
       else if (wrong.length) easier.push(line);
       const lines = brokenLines(x.example.steps);
+      if (x.example.steps.length > 8) bad.push(`too long ${x.at}`);
       if (lines.length) bad.push(`half a line ${x.at}: ${lines.join(" | ")}`);
     }
     expect(bad).toEqual([]);
@@ -105,6 +106,8 @@ describe("an example for the child's own question", () => {
     for (const x of helped(12, (r) => kinds.has(r.templateKey))) {
       if (!x.example) continue;
       if (Number(/\/(\d+)/.exec(x.example.prompt)?.[1] ?? 0) > 24) continue;
+      // More than six groups stay a sum: the dots would not fit.
+      if (x.example.prompt.split(" + ").length > 6) continue;
       const acts = actsFor(x.example.steps, x.grade, { yours: true });
       expect(
         acts.some((a) => a?.kind === "tap"),
@@ -130,20 +133,21 @@ describe("an example for the child's own question", () => {
   }, 60_000);
 
   it("the tasks that went wrong: HCF for HCF, × 100 for × 100, the digit in the same column", () => {
-    const say = (x: { example: { prompt: string } | null }) => plain(x.example?.prompt ?? "");
+    type Made = { example: { prompt: string } | null; lesson: { prompt: string } | null };
+    const say = (x: Made) => plain((x.lesson ?? x.example)?.prompt ?? "");
     let factors = 0;
     let powers = 0;
     let digits = 0;
     const kinds = new Set(["lcm-hcf", "decimal-calc", "place-value"]);
     for (const x of helped(30, (r) => kinds.has(r.templateKey))) {
-      if (!x.example) continue;
+      if (!x.lesson && !x.example) continue;
       const own = plain(x.q.prompt);
       if (x.key === "lcm-hcf") {
         factors++;
         expect(/HCF|GGF/.test(say(x)), x.at).toBe(/HCF|GGF/.test(own));
       } else if (x.key === "place-value") {
         digits++;
-        expect(x.example.asked[0].answer!.length, x.at).toBe(x.q.answer.length);
+        expect(x.example!.asked[0].answer!.length, x.at).toBe(x.q.answer.length);
       } else if (/[×÷] 10{0,2} = |[×÷] 1 000 = /.test(own)) {
         powers++;
         expect(say(x), x.at).toMatch(/[×÷] (10{0,2}|1 000) = /);

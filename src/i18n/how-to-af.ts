@@ -16,9 +16,9 @@ export const howToAf: HowToMessages = {
   order: {
     count: "Tel die syfers in elke getal. Meer syfers beteken 'n groter getal.",
     shorter: (n, place) =>
-      `${n} het geen ${place} nie. Die ander twee het wel. Dus is ${n} die kleinste.`,
-    left: (digits) =>
-      `Die ander twee het albei ${digits} syfers. Begin links. Daardie syfer is die meeste werd.`,
+      `Tel die syfers. ${n} het geen ${place} nie. Die ander twee het wel. Dus is ${n} die kleinste.`,
+    left: (place, d) =>
+      `Nou die ander twee. Die syfer links is die meeste werd. ${place}: ${d} en ${d}. Dieselfde.`,
     tie: (place, d) => `${place}: ${d} en ${d}. Dieselfde. Skuif een plek na regs.`,
     ask: (place, x, y, smaller) =>
       `${place}: ${x} en ${y}. Watter syfer is ${smaller ? "kleiner" : "groter"}?`,
@@ -148,11 +148,10 @@ export const howToAf: HowToMessages = {
       `Maak ${n} met stokkies: ${count(t, "tien", "tiene")} en ${count(o, "een", "ene")}.`,
     notEnough: (need, have) =>
       `Ons moet ${need} ${need === "1" ? "een" : "ene"} wegneem. Daar is ${have === "0" ? "geen ene nie" : `net ${have}`}.`,
-    open: "Maak een tien los. Dit gee 10 ene.",
     opened: (t, o, n) =>
-      `Nou is daar ${count(t, "tien", "tiene")} en ${o} ene. Dit is steeds ${n}.`,
+      `Maak een tien los. Dit gee 10 ene. Nou is daar ${count(t, "tien", "tiene")} en ${o} ene. Dit is steeds ${n}.`,
     enoughOnes: (s) => `Begin by die ene. Daar is genoeg: ${s}.`,
-    noTens: "Daar is geen tiene om los te maak nie. Maak dus een honderd los. Dit gee 10 tiene.",
+    noTens: "Daar is ook geen tiene nie. Maak dus een honderd los. Dit gee 10 tiene.",
     openHundred: (need, have, now) =>
       `Ons moet ${need} wegneem. Daar is net ${have}. Maak een honderd los. Nou is die tiene saam ${now}.`,
     yoursEnough: "Probeer nou self. Begin by die ene. Dan die tiene. Sit dan die dele bymekaar.",
@@ -167,6 +166,8 @@ export const howToAf: HowToMessages = {
     yoursOpen: "Probeer nou self. Begin by die ene. Nie genoeg nie? Maak een tien los.",
     apart: (x, y, hundreds) =>
       `Breek ${x} en ${y} op. Skryf die ${hundreds ? "honderde, " : ""}tiene en ene apart.`,
+    fewOpen: (need, have, newTens, newOnes) =>
+      `Ons soek ${need} ${need === "1" ? "een" : "ene"}. Daar is ${have === "0" ? "geen" : `net ${have}`}. Vat 10 van die tiene: ${newTens} bly oor. Nou is daar ${newOnes} ene.`,
     openLine: (newTens, newOnes) =>
       `Vat 10 van die tiene. Dan bly ${newTens} oor. Gee die 10 vir die ene. Nou is daar ${newOnes} ene.`,
     hundreds: (s) => `Doen laaste die honderde: ${s}.`,
@@ -181,9 +182,8 @@ export const howToAf: HowToMessages = {
 
   columns: {
     one: ["eenheid", "tien", "honderd", "duisend", "tienduisend"],
-    split: (x, y) => `Breek ${x} en ${y} op. Elke syfer is een deel van die getal.`,
-    write:
-      "Skryf die dele in kolomme: eenhede onder eenhede, tiene onder tiene. Begin by die eenhede.",
+    splitWrite: (x, y) =>
+      `Breek ${x} en ${y} op. Skryf die dele in kolomme: eenhede onder eenhede. Begin by die eenhede.`,
     place: (place, sum) => `${place}: ${sum}.`,
     so: (s) => `Dus is ${s}.`,
     put: (digit, places) => `Skryf ${digit} onder die ${places}.`,
@@ -191,6 +191,8 @@ export const howToAf: HowToMessages = {
       `10 ${places} maak 1 ${next}. Skryf ${digit} hier en 1 bo die ${nexts}.`,
     open: (place, need, have, next, places, now) =>
       `${place}: ${have} is minder as ${need}. Maak 1 ${next} los. Dit gee 10 ${places}. Nou is daar ${now}.`,
+    openMore: (place, need, have, next, now, none) =>
+      `${place}: ${have} is minder as ${need}. ${none ? `Geen ${none} nie, maak dus 1 ${next} los` : `Maak ook 1 ${next} los`}. Nou ${now}.`,
     openZero: (place, need, have, zeros, far, next, places, now) =>
       `${place}: ${have} is minder as ${need}. Daar is geen ${zeros} nie. Maak 1 ${far} los: 10 ${zeros}. Maak 1 ${next} los: 10 ${places}. Nou is daar ${now}.`,
     yours:
@@ -213,9 +215,8 @@ export const howToAf: HowToMessages = {
     yoursWhole: "Joune het ook heelgetalle. Doen eers die stukke. Doen dan die heelgetalle.",
     different: (x, y, add) =>
       `${x} en ${y} is nie ewe groot nie. Ons kan nog nie ${add ? "bymekaartel" : "aftrek"} nie.`,
-    cut: (piece, k, names) =>
-      `Sny elke ${piece} in ${k} gelyke stukke. Nou is die stukke ${names}.`,
-    sameAmount: (x, y) => `Dus is ${x} net soveel soos ${y}. Dit is net kleiner gesny.`,
+    cut: (piece, k, names) => `Sny elke ${piece} in ${k} gelyke stukke: ${names}.`,
+    sameAmount: (x, y) => `Dus is ${x} net so veel soos ${y}, net kleiner gesny.`,
     addPieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} en ${y} maak ${t}.`,
     takePieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} min ${y} is ${t}.`,
     yoursCut: "Probeer nou self. Is die stukke ewe groot? Indien nie, sny tot hulle ewe groot is.",
@@ -287,7 +288,7 @@ export const howToAf: HowToMessages = {
     subKnow: (whole, part) => `Ons weet twee dinge: ${whole} aan die begin, en ${part} is weg.`,
     subPicture: (whole, part) =>
       `Die lang staaf is al ${whole}. Die blou deel is die ${part} wat weg is.`,
-    subWhy: (s) => `Die ? is wat oorbly. Neem die blou deel van die geheel weg: ${s}.`,
+    subWhy: (s) => `Die ander deel is wat oorbly. Neem die blou deel van die geheel weg: ${s}.`,
     subCheck: (s) => `Kontroleer: sit dit terug. ${s}. Dit pas by die storie.`,
     addKnow: (a, b) => `Ons weet twee dele: ${a} aan die begin, en nog ${b}.`,
     addPicture: (a, b) =>
@@ -310,10 +311,12 @@ export const howToAf: HowToMessages = {
       `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
     yoursShare: "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes kan jy maak?",
-    yoursLeft: "Nie genoeg vir nog 'n rondte nie? Stop. Dit is wat oorbly.",
+    yoursLeft:
+      "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes? Te min vir nog een? Stop: dit is wat oorbly.",
     upFrom: (part, whole) => `Begin by die ${part} wat weg is. Hoe ver is dit tot by ${whole}?`,
     onFrom: (a, b) => `Begin by ${a}. Ons moet ${b} verder gaan.`,
     jumpTo: (k, to) => `Spring ${k}. Jy land op ${to}.`,
+    jumpOn: (k, stops) => `Spring elke keer nog ${k}: ${stops}.`,
     jumpsMake: (s) => `Sit die spronge bymekaar: ${s}.`,
     otherJump: (all, first, rest, to) =>
       `${all} is ${first} en ${rest}. Spring die ander ${rest}. Jy land op ${to}.`,
@@ -330,7 +333,8 @@ export const howToAf: HowToMessages = {
     landed: (n) => `Jy het op ${n} geland. Dit is die geheel.`,
     yoursTen: "Nou jou storie. Teken 'n lyn. Spring eers tot by die volgende tien.",
     yoursFar: "Nou jou storie. Teken 'n lyn. Waar begin jy? Hoe ver moet jy gaan?",
-    yoursPast: "Gaan die volgende sprong verby jou getal? Stop. Wat oorbly, is die res.",
+    yoursPast:
+      "Nou jou storie. Hoe groot is een sprong? Gaan die volgende verby jou getal? Stop: wat oorbly, is die res.",
     groupJumps: (b, a) => `Elke groep is een sprong van ${b}. Maak ${a} spronge.`,
     shareJumpsLeft: (k, n) =>
       `Een rondte is 'n sprong van ${k}. Spring totdat die volgende sprong verby ${n} sou gaan.`,

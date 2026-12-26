@@ -246,6 +246,14 @@ export function freshExample(
       const short = whyFor({ ...words, facts: { kind: "steps", steps: [] } }, language, s.grade);
       if (short?.steps && short.steps.length < steps.length) steps = stepsOf(short.steps, s);
     }
+    // "10 groups: 10 × 12 = 120." and "33 is still left." belong together.
+    if (/^divide/.test(key) && steps.length > MOST)
+      steps = steps.reduce<Step[]>((all, x, i) => {
+        const last = all.at(-1);
+        if (i < 2 || !last || isSum(x) || !isSum(last) || i === steps.length - 1)
+          return [...all, x];
+        return [...all.slice(0, -1), { ...last, say: `${last.say} ${x.say}` }];
+      }, []);
     return withSquare(withPicture(toDo(key, q, steps), q.visual), q.prompt);
   };
   const tries = 1200;

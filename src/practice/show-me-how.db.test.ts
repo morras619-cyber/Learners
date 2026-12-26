@@ -79,7 +79,7 @@ describe("showMeHow", () => {
     async (lang, words) => {
       const { child, id, own } = await orderRound(6, lang);
       const ex = (await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) }))!;
-      expect(ex.steps[0].say).toBe(words.order.count);
+      expect(ex.steps[0].say).toContain(words.order.shorter("|", "|").split("|")[0]);
       expect(ex.another![0].say).toContain(words.order.lineBetween("|", "|").split("|")[0]);
       expect(JSON.stringify(ex)).not.toContain(own.answer);
     },
@@ -245,22 +245,24 @@ describe("why the answer is right (src/practice/why)", () => {
       lawOf({ templateKey: "number-properties", prompt, answer }, messagesFor("en").mq)?.law;
     const own = law(h.own.prompt, h.own.answer);
     expect(own).toBeDefined();
-    // The last step of the example ends in its own answer: "a + b = b + a."
-    const shown = ex.steps.at(-1)!.say.split(" = ").at(-1)!.replace(/\.$/, "");
+    // The last step goes back to the child's question; the one before it ends in the example's own
+    // answer: "a + b = b + a."
+    expect(ex.steps.at(-1)!.say).toMatch(/^Now your/);
+    const shown = ex.steps.at(-2)!.say.split(" = ").at(-1)!.replace(/\.$/, "");
     expect(law(ex.prompt, shown)).toBe(own);
     expect((await planOf(h.id)).exampleBefore).toEqual([0]);
   });
 
   it("no safe example: the first steps of the child's own question, never its answer, and still help", async () => {
-    const h = await roundWith("count-sides", 2);
-    // Every example would count "1, 2, 3": so a triangle gets no example.
+    const h = await roundWith("ordinal", 1);
+    // Every example would count from the 1st: so the first in the row gets no example.
     const plan = await planOf(h.id);
     const item = plan.items[0];
     const own = item.variants![(item.level ?? 1) - 1];
     Object.assign(own, {
-      prompt: messagesFor("en").mq.howManySides,
-      answer: "3",
-      visual: { kind: "shape", shape: "triangle" },
+      prompt: "Which place is the circled one in the row?",
+      answer: "1st",
+      visual: { kind: "row", things: Array(7).fill("flower"), marked: 1 },
     });
     await db.practiceSession.update({
       where: { id: h.id },
@@ -269,7 +271,7 @@ describe("why the answer is right (src/practice/why)", () => {
     const ex = (await showMeHow(db, h.child.id, h.id, { drafts: true, rng: seededRng(5) }))!;
     expect(ex.heading).toBe(messagesFor("en").tutorUi.yourQuestion);
     expect(ex.steps.length).toBeGreaterThan(0);
-    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b3\b/);
+    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b1(st)?\b/);
     expect((await planOf(h.id)).exampleBefore).toEqual([0]);
   });
 });

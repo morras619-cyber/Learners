@@ -338,13 +338,13 @@ describe("phone practice: the website's engine, no answers before answering", ()
     // As before, for an app that only shows words: no words that point at a picture.
     expect(example.steps.length).toBeGreaterThan(0);
     const said = example.steps.map((s: { say: string }) => s.say).join(" ");
-    expect(said).not.toContain(howToEn.order.count);
+    expect(said).not.toContain(howToEn.order.shorter("|", "|").split("|")[0]);
     expect(said).not.toContain("Now you try");
     // The lesson: pictures, something to do, a second way, back to the child's own question.
     const { lesson } = example;
     expect(lesson).toMatchObject({ band: "middle", yours: true, heading: "An example" });
     expect(lesson.ways).toHaveLength(2);
-    expect(lesson.ways[0][0].say).toBe(howToEn.order.count);
+    expect(lesson.ways[0][0].say).toContain(howToEn.order.shorter("|", "|").split("|")[0]);
     for (const way of lesson.ways) {
       expect(way.some((s: { show: unknown }) => s.show)).toBe(true);
     }
@@ -355,10 +355,11 @@ describe("phone practice: the website's engine, no answers before answering", ()
   });
 
   it("sends pictures with the example, and never an empty lesson or the child's own answer", async () => {
-    // A triangle: every example would count 1, 2, 3. A shape to name: the words need its picture.
+    // The first in a row: every example would count from the 1st. A shape to name: the words need its picture.
     const pic = (shape: string) => ({ kind: "shape", shape });
+    const row = { kind: "row", things: Array(7).fill("flower"), marked: 1 };
     const cases = [
-      { grade: 2, key: "count-sides", answer: "3", visual: pic("triangle"), own: true },
+      { grade: 1, key: "ordinal", answer: "1st", visual: row, own: true },
       { grade: 4, key: "name-shape", answer: "square", visual: pic("square"), own: false },
     ];
     for (const { grade, key, answer: right, visual, own: isOwn } of cases) {
@@ -368,18 +369,27 @@ describe("phone practice: the website's engine, no answers before answering", ()
       const stored = plan as unknown as { items: { variants?: object[]; level?: number }[] };
       const item = stored.items[0];
       const slot = item.variants ? item.variants[(item.level ?? 1) - 1] : item;
-      const prompt = key === "count-sides" ? "How many straight sides does this shape have?" : null;
+      const prompt = key === "ordinal" ? "Which place is the circled one in the row?" : null;
       Object.assign(slot, { answer: right, visual, ...(prompt && { prompt }) });
       await db.practiceSession.update({ where: { id }, data: { plan: stored as object } });
       const res = await exampleRoute(post(token, {}), params(id));
       expect(res.status, key).toBe(200);
       const example = await res.json();
       const first = example.lesson.ways[0][0];
-      expect(first.show.picture, key).toMatchObject({ kind: "visual", visual: { kind: "shape" } });
+      expect(first.show.picture, key).toMatchObject({
+        kind: "visual",
+        visual: { kind: visual.kind },
+      });
       expect(example.lesson.heading).toBe(isOwn ? "Your question" : "An example");
       expect(example.steps.length).toBe(example.lesson.ways[0].length);
+      // An example ends with the child's own question: that step has nothing of the example in it.
+      expect(example.lesson.yours, key).toBe(!isOwn);
       const said = JSON.stringify([example.prompt, example.steps, example.lesson.ways]);
-      expect(said, key).not.toMatch(isOwn ? /\b3\b/ : /"[^"]*\bsquare\b[^"]*"(?!:)/);
+      // The words of the child's own picture ("the 1st one is circled") come from the question itself.
+      const ownPicture = isOwn ? first.show.words : "-";
+      expect(said.replaceAll(ownPicture, ""), key).not.toMatch(
+        isOwn ? /\b1st\b/ : /"[^"]*\bsquare\b[^"]*"(?!:)/,
+      );
     }
   });
 

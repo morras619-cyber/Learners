@@ -13,6 +13,7 @@ import {
   bothKnown,
   forward,
   gaps,
+  hopsOf,
   openJumps,
   passesTen,
   plus,
@@ -131,7 +132,7 @@ export function howToMoney(s: Setting): HowTo | null {
       say(w.count(f(t), f(paid)), openJumps(up, 0)),
       ...(hops.length > 1
         ? [
-            ...hops.map((h, i) => say(box.jump(f(h), f(up[i + 1])), openJumps(up, i + 1))),
+            say(box.more(hopsOf(up)), openJumps(up)),
             point(say(w.changeIs(`${plus(hops)} = ${f(c)}`, f(c)), openJumps(up)), {
               on: "span",
               text: f(c),

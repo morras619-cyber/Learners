@@ -369,7 +369,8 @@ export function unlike(
   return [...found];
 }
 
-/** Is a drafted lesson (src/practice/how-to) as hard as the question it teaches for? */
+/** Drafted lessons (src/practice/how-to) whose own numbers do not yet see to this rule. */
 export const LESSONS = new Set(["word-problem", "measure-story", "money", "add-subtract-within"]);
+/** Is a drafted lesson as hard as the question it teaches for? */
 export const asHard = (key: string, own: Shown, lesson: { prompt: string; answer: string }) =>
   !LESSONS.has(key) || JSON.stringify(hardOf(key, own)) === JSON.stringify(hardOf(key, lesson));

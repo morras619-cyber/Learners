@@ -185,6 +185,48 @@ function findPair(
 /** `sum`: the example's own numbers, for the kinds in kinds.ts (never the child's). */
 export type Example = { prompt: string; steps: Step[]; sum?: Sum };
 
+/** The right answer as it could stand in an example: "317", "14,4", "3/4". */
+function answerTexts(x: Exact): string[] {
+  switch (x.kind) {
+    case "whole":
+    case "integer":
+      return [String(Math.abs(x.n))];
+    case "decimal":
+      return [shortDecimal(x.d.units, x.d.places)];
+    case "fraction":
+    case "simplest": {
+      const { n, d } = simplest(x.f);
+      return [...new Set([`${n}/${d}`, formatFraction(toMixed(n, d)), formatFraction(x.f)])];
+    }
+    case "remainder":
+      return [String(x.q)];
+    case "compare":
+      return [];
+    case "story":
+      return answerTexts(x.inner);
+  }
+}
+
+const digitsIn = (t: string) => t.replace(/[\s\u00a0\u202f]/g, "");
+/** Is the child's own answer one of the numbers in this text? */
+export function saysAnswer(text: string, sum: Sum): boolean {
+  // "1 317" is one number, "3 and 17" is not.
+  const t = text.replace(/(\d)[\u00a0\u202f ](?=\d{3}(?!\d))/g, "$1").replace(/\u00a0/g, " ");
+  return answerTexts(solve(sum)).some((a) => {
+    const at = a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\u00a0/g, " ");
+    return (
+      new RegExp(`(?<![\\d,/])${at}(?![\\d/])(?!,\\d)`).test(t) ||
+      // A long answer is not hidden inside a longer number either: 317 in 1 317.
+      (/^\d{3,}$/.test(a) && digitsIn(text).includes(a))
+    );
+  });
+}
+
+/**
+ * An example whose numbers are never the child's own answer: "Thandi has 317 marbles" gives 317
+ * away. Drawn again until it fits; an answer like 3 is always somewhere in the counting, so then
+ * at least the question of the example must be without it.
+ */
 export function workedExample(
   sum: Sum,
   family: Family,
@@ -192,6 +234,18 @@ export function workedExample(
   rng: Rng,
   m: Messages,
 ): Example {
+  let spare: Example | null = null;
+  let x!: Example;
+  for (let i = 0; i < 40; i++) {
+    x = drawExample(sum, family, grade, rng, m);
+    if (saysAnswer(x.prompt, sum)) continue;
+    if (!saysAnswer(JSON.stringify(x.steps), sum)) return x;
+    spare ??= x;
+  }
+  return spare ?? x;
+}
+
+function drawExample(sum: Sum, family: Family, grade: number, rng: Rng, m: Messages): Example {
   if (isMore(sum)) return exampleMore(sum, family, grade, rng, m);
   const limit = YOUNG_LIMIT[grade] ?? Number.MAX_SAFE_INTEGER;
   /** Grades 2 and 3: a table, and a number up to 10, or past 10 (12 × 4, 48 ÷ 4) when the child's is. */

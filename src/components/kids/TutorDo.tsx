@@ -13,7 +13,7 @@
  */
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { toLanguage } from "@/i18n/languages";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
@@ -35,6 +35,13 @@ const SHORT_BUTTON = "[@media(max-height:600px)]:min-h-12! [@media(max-height:60
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
 
+/** Short answers to choose from, that the question itself does not name. */
+const needed = (own: string, choices: string[] = []) =>
+  choices.length > 1 &&
+  choices.length <= 4 &&
+  choices.every((c) => c.length <= 9) &&
+  !/\d|□/.test(own);
+
 type Props = {
   heading: string;
   prompt: string;
@@ -49,6 +56,8 @@ type Props = {
   own?: string;
   /** The picture of that question (a clock, a graph, a table): shown again too. */
   ownVisual?: VisualData | null;
+  /** The answers the child can choose from: some questions make no sense without them. */
+  ownChoices?: string[];
   /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
   example?: boolean;
   /** `last`: the closing line, when the child went through the whole lesson. */
@@ -66,6 +75,7 @@ export function TutorDo(props: Props) {
     handsOn,
     own,
     ownVisual,
+    ownChoices,
     onClose,
   } = props;
   const m = messagesFor(language);
@@ -99,9 +109,10 @@ export function TutorDo(props: Props) {
     step.scene.lines.length === 1 &&
     step.scene.lines[0][0]?.text === own;
   const mine = yours && (last || isOwn);
-  const empty = step.scene.kind === "lines" && step.scene.lines.length === 0;
+  const shown = pictureOf(step);
+  const empty = shown.kind === "lines" && shown.lines.length === 0;
   const final: Pic = !act
-    ? pictureOf(step)
+    ? shown
     : act.kind === "look"
       ? act.pic
       : act.kind === "tap"
@@ -290,6 +301,7 @@ export function TutorDo(props: Props) {
           <div
             key={`${second}-${i}`}
             data-testid="tutor-scene"
+            style={{ "--room": keys ? "27dvh" : "34dvh" } as CSSProperties}
             className={`relative min-h-28 w-full flex-1 bg-white ring-1 ring-black/5 ${
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
@@ -309,11 +321,26 @@ export function TutorDo(props: Props) {
                 </div>
               ) : empty ? (
                 mine && own ? (
-                  <p
-                    className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-2xl" : "text-4xl"}`}
-                  >
-                    <FractionText text={own} />
-                  </p>
+                  <div className="flex flex-col items-center gap-4 px-3 text-center font-extrabold text-[#1b2540]">
+                    <p
+                      className={`whitespace-pre-line ${own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
+                    >
+                      <FractionText text={own} />
+                    </p>
+                    {/* "Which fraction is bigger?" says nothing without the fractions. */}
+                    {needed(own, ownChoices) && (
+                      <p
+                        data-testid="own-choices"
+                        className="flex flex-wrap justify-center gap-x-10 gap-y-2 text-3xl"
+                      >
+                        {ownChoices?.map((c) => (
+                          <span key={c}>
+                            <FractionText text={c} />
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                  </div>
                 ) : (
                   <p
                     aria-hidden
