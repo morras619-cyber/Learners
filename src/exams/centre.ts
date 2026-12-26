@@ -26,7 +26,7 @@ import { restingTopics } from "./resting";
 type Learner = Parameters<typeof startPracticeTest>[1];
 type Opts = { allowDraftContent: boolean; now?: Date };
 
-/** How far ahead recorded tests are listed (as far as the child's calendar shows). */
+/** How far ahead recorded tests are listed: four weeks (the child's calendar shows eight). */
 export const COMING_DAYS = 28;
 
 /** Younger children practise the topics: a test they start themselves begins in Grade 4. */
