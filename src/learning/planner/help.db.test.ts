@@ -5,9 +5,13 @@
  * and the parent's switch still win. Also looking back at older work.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { parentProgress } from "@/dashboard/parent-progress";
 import { homeMessagesFor } from "@/i18n/home";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -296,6 +300,12 @@ describe("when the ways run out", () => {
     const p = plan(await plannerFacts(db, f.parentId, f.child.id, at), "home");
     expect(p.forAdults).toMatchObject([{ topicId: topic.id, kind: "qualified_support" }]);
     expect(p.primary?.topicId).not.toBe(topic.id);
+    // The parent's page names the topic, so a grown-up knows; no other family can read it.
+    const page = { language: "af" as const, ...at, teachingEngine: true };
+    const { youCan } = await parentProgress(db, f.parentId, f.child.id, page);
+    expect(youCan).toMatchObject({ kind: "try_together", tried: true });
+    const other = await family();
+    await expect(parentProgress(db, other.parentId, f.child.id, page)).rejects.toThrow();
     // The free choice stays: an ordinary round on the topic starts as always.
     expect(await startPractice(db, f.child, topic.id, at)).not.toBeNull();
     const later = { ...drafts, now: day(4 + 14) };
@@ -303,6 +313,29 @@ describe("when the ways run out", () => {
       way: "lesson",
       words: { title: "Kom ek wys jou", action: "Wys my" },
     });
+  });
+});
+
+describe("Grade 2", () => {
+  it.each([
+    ["en", "Let me show you"],
+    ["af", "Kom ek wys jou"],
+  ] as const)("very few words (%s)", async (language, title) => {
+    const f = await family(2, language);
+    const topic = await db.topic.findFirstOrThrow({
+      where: {
+        subject: { code: "MATH" },
+        grade: { number: 2 },
+        objectives: { some: { questions: { some: { source: "template" } } } },
+      },
+      orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+    });
+    await round(f, topic.id, 0, day(1));
+    await round(f, topic.id, 0, day(2));
+    const { activity, board } = await home(f, day(3));
+    expect(activity).toMatchObject({ topicId: topic.id, source: "difficulty" });
+    expect(board.title).toBe(title);
+    expect(`${board.title} ${board.mission}`.split(/\s+/).length).toBeLessThan(12);
   });
 });
 

@@ -304,9 +304,13 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
 
   const helping = new Set(rounds.map((r) => r.id));
   const done = today.filter((s) => s.completedAt);
+  // A check-up in a topic that stays hard is that day's step there: its teaching comes another day.
+  const stuck = new Set(found.filter((d) => d.persistent).map((d) => d.topicId));
   const teaching = today.filter(
     (s) =>
-      (helping.has(s.id) || !["practice", "checkup"].includes(s.kind)) &&
+      (helping.has(s.id) ||
+        !["practice", "checkup"].includes(s.kind) ||
+        (s.kind === "checkup" && stuck.has(s.topicId))) &&
       (s.completedAt || s._count.attempts >= EARLY_HELP.meaningfulAnswers),
   );
   return {

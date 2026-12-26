@@ -45,8 +45,9 @@ const EASIEST = LEVELS[0];
 /** The lesson for this question, if there is one: no lesson, one way, or two ways. */
 function waysToTeach(q: PracticeQuestion, subject: string, learner: Learner, drafts: boolean) {
   if (!drafts) return 0;
-  // A maths lesson always comes with its second way (how-to/kit.ts).
-  if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey) ? 2 : 0;
+  // A maths lesson always comes with its second way (how-to/kit.ts); a kind without a written
+  // lesson has an example with its steps ("Show me how"), and no honest second way.
+  if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey) ? 2 : 1;
   const shown = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
   const lessons = wordLessonsFor(shown, subject, learner.gradeNumber);
   return lessons.length === 0 ? 0 : lessons.some((l) => l.another?.length) ? 2 : 1;
@@ -134,11 +135,17 @@ export async function startHelpRound(
   if (!m) return null;
   const may = new Set((way === "smaller" ? m.easier : m.questions).map((q) => q.objectiveId));
   const leftOut = m.all.map((q) => q.objectiveId).filter((id) => !may.has(id));
+  // A lesson with two ways goes before a plain example; the second way needs one.
+  const best =
+    way === "second_way"
+      ? 2
+      : Math.max(1, ...(way === "smaller" ? m.easier : m.questions).map(m.teach));
   const id = await startWithLesson(db, learner, topicId, {
     ...opts,
     heldObjectives: new Set([...(opts.heldObjectives ?? []), ...leftOut]),
     size: SHORT_SESSION_LENGTH,
-    suits: (q) => m.teach(q) >= (way === "second_way" ? 2 : 1),
+    examples: true,
+    suits: (q) => m.teach(q) >= best,
     ...(way === "smaller" && { fixedLevel: EASIEST }),
   });
   if (!id) return null;

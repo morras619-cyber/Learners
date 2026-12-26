@@ -33,6 +33,7 @@ import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { createFamilyDevice } from "@/lib/family-device";
 import { getChild } from "@/lib/learners";
+import { startPractice } from "@/practice/session";
 import { openInvitationAction } from "./actions";
 import HomePage from "./page";
 
@@ -131,6 +132,81 @@ describe("the invitation opens the activity itself", () => {
     expect(await f.invited()).toMatchObject({ topicId, inProgress: true });
     expect(await tap(topicId)).toBe(url);
     expect(await sessions(f.childId)).toHaveLength(1);
+  });
+
+  /** A round of the child's own choice some days ago, all right or all wrong. */
+  async function earlier(childId: string, topicId: string, daysAgo: number, isCorrect: boolean) {
+    const at = new Date(Date.now() - daysAgo * 86_400_000);
+    const learner = state.learner as Awaited<ReturnType<typeof getChild>>;
+    const id = (await startPractice(db, learner, topicId, { allowDraftContent: true, now: at }))!;
+    const { items } = (await db.practiceSession.findUniqueOrThrow({ where: { id } }))
+      .plan as unknown as { items: { objectiveId: string; questionId: string }[] };
+    await db.attempt.createMany({
+      data: items.map((x, questionIndex) => ({
+        practiceSessionId: id,
+        learnerProfileId: childId,
+        objectiveId: x.objectiveId,
+        questionId: x.questionId,
+        questionIndex,
+        shown: { prompt: `${id}-${questionIndex}` },
+        answerGiven: "1",
+        isCorrect,
+        answeredAt: at,
+      })),
+    });
+    const n = items.length;
+    await db.practiceSession.update({
+      where: { id },
+      data: { completedAt: at, questionCount: n, correctCount: isCorrect ? n : 0 },
+    });
+    await db.mastery.createMany({
+      data: [...new Set(items.map((x) => x.objectiveId))].map((objectiveId) => ({
+        learnerProfileId: childId,
+        objectiveId,
+        level: "getting_started" as const,
+        attemptsCount: 1,
+        sessionsCount: 1,
+        lastPractisedAt: at,
+      })),
+      skipDuplicates: true,
+    });
+  }
+
+  it("a topic that stays hard: the round that opens with its lesson, before the class topic", async () => {
+    const f = await child();
+    const hard = await plainTopic();
+    await f.inClass((await skillRow(db, "FR6-EQUIV")).topicId);
+    await earlier(f.childId, hard.id, 2, false);
+    await earlier(f.childId, hard.id, 1, false);
+    expect(await f.invited()).toMatchObject({ topicId: hard.id, source: "difficulty" });
+    const url = await tap(hard.id);
+    const s = (await sessions(f.childId)).find((x) => !x.completedAt)!;
+    expect(url).toBe(`/kids/practice/${s.id}`);
+    expect(s.plan).toMatchObject({ lessonFirst: true, helpWay: "lesson" });
+  });
+
+  it("looking back: the memory challenge itself, after the class work of today", async () => {
+    const f = await child();
+    const topics = await db.topic.findMany({
+      where: {
+        subject: { code: "MATH" },
+        grade: { number: 6 },
+        kind: "topic",
+        diagnosticSkills: { none: {} },
+        objectives: { some: { questions: { some: { source: "template" } } } },
+      },
+      orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+      take: 3,
+    });
+    for (const t of topics) await earlier(f.childId, t.id, 9, true);
+    await f.inClass(topics[0].id);
+    expect(await f.invited()).toMatchObject({ topicId: topics[0].id, source: "class_topic" });
+    await earlier(f.childId, topics[0].id, 0, true);
+    const a = (await f.invited())!;
+    expect(a).toMatchObject({ source: "look_back", purpose: "explore" });
+    await tap(a.topicId);
+    const s = (await sessions(f.childId)).find((x) => !x.completedAt)!;
+    expect(s).toMatchObject({ kind: "practice", activity: "memory" });
   });
 
   it("a difficulty the Brain teaches: the journey sitting itself", async () => {

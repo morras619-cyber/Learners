@@ -29,6 +29,8 @@ type Opts = {
   rng?: Rng;
   /** The planner's help round (help-round.ts): only questions that suit its way may come first. */
   suits?: (q: PracticeQuestion) => boolean;
+  /** Also a kind of sum with no written lesson yet: "Show me how" then does an example of it. */
+  examples?: boolean;
 };
 
 /** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
@@ -65,7 +67,9 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
     ...questions.filter((q) => !needs.has(q.objectiveId)),
   ];
   const first = inTurn.find(
-    (q) => teaches(q, topic.subject.code, learner, rng) && (opts.suits?.(q) ?? true),
+    (q) =>
+      ((opts.examples && !!q.templateKey) || teaches(q, topic.subject.code, learner, rng)) &&
+      (opts.suits?.(q) ?? true),
   );
   return first ? { questions, first } : null;
 }

@@ -104,6 +104,7 @@ the Brain's switches changed.
 
 1. The Brain's own step there, if it has one that is not a first look (teaching, hints, a memory check).
 2. Else a short "Show me first" round (5 questions, on the parts that were hard) that opens the lesson.
+   A kind of sum with no written lesson yet opens with an example and its steps instead.
 3. The next time the same, but beginning with the lesson's second way.
 4. The topic's own check-up where it has one, which leads to the guided teaching; else a smaller step
    (the easiest level), for a child who works above it.
@@ -126,7 +127,7 @@ the class topic or a test topic. "Start practice" on the topic's own page stays 
 6. The Brain's own order, first check-ups included.
 7. The next topic after a finished one, and looking back at older work.
 
-After one help or teaching sitting the planner moves on for the day, also from other hard topics, and
+After one help or teaching sitting (a check-up in a persistently hard topic counts too) the planner moves on for the day, also from other hard topics, and
 the topic helped comes last. Several hard topics take turns: the one helped longest ago comes first.
 
 **Looking back** is the existing memory challenge (`RULES.memory`: 3 objectives not practised for 7

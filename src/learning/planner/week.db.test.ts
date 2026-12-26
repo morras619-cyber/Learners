@@ -292,6 +292,8 @@ describe("ten days of invitations", () => {
         // An ordinary round that went badly is never followed by the same ordinary round.
         const last = after.slice(0, i).findLast((y) => y.topicId === x.topicId);
         if (last && last.right < 0.5) expect(x.ordinary).toBe(false);
+        // A topic that just went badly is not offered again on the same day, in any form.
+        if (last && last.right < 0.5) expect(last.day).toBeLessThan(x.day);
         // Never two help rounds on one day.
         const today = after.filter((y) => y.day === x.day && y.what.includes("help ("));
         expect(today.length).toBeLessThanOrEqual(1);
