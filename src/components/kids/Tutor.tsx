@@ -110,33 +110,46 @@ function Ruler({ scene }: { scene: Extract<Scene, { kind: "ruler" }> }) {
   return (
     <div className="w-full px-8 pt-16 pb-10">
       <div className="relative h-2 rounded bg-zinc-500">
-        {scene.marks.map((m) => (
-          <span
-            key={`${m.at}-${m.tone}`}
-            className="tutor-pop absolute -translate-x-1/2 text-center text-lg font-bold whitespace-nowrap"
-            style={{
-              left: `${pos(m.at)}%`,
-              top: m.tone === "muted" ? "0.9rem" : undefined,
-              bottom: m.tone === "muted" ? undefined : "0.9rem",
-            }}
-          >
-            {m.tone === "muted" ? (
-              <>
-                <span className="block leading-none text-zinc-500">▲</span>
-                <span className={TONE_TEXT.muted}>
-                  <FractionText text={m.label} />
-                </span>
-              </>
-            ) : (
-              <>
-                <span className={TONE_TEXT[m.tone]}>
-                  <FractionText text={m.label} />
-                </span>
-                <span className="block leading-none text-zinc-600">▼</span>
-              </>
-            )}
-          </span>
-        ))}
+        {/* A mark without a label is a small tick: one piece of a fraction line. */}
+        {scene.marks
+          .filter((m) => m.label === "")
+          .map((m) => (
+            <span
+              key={`tick-${m.at}`}
+              data-tick
+              className="absolute top-1/2 h-5 w-1 -translate-x-1/2 -translate-y-1/2 rounded bg-zinc-500"
+              style={{ left: `${pos(m.at)}%` }}
+            />
+          ))}
+        {scene.marks
+          .filter((m) => m.label !== "")
+          .map((m) => (
+            <span
+              key={`${m.at}-${m.tone}`}
+              className="tutor-pop absolute -translate-x-1/2 text-center text-lg font-bold whitespace-nowrap"
+              style={{
+                left: `${pos(m.at)}%`,
+                top: m.tone === "muted" ? "0.9rem" : undefined,
+                bottom: m.tone === "muted" ? undefined : "0.9rem",
+              }}
+            >
+              {m.tone === "muted" ? (
+                <>
+                  <span className="block leading-none text-zinc-500">▲</span>
+                  <span className={TONE_TEXT.muted}>
+                    <FractionText text={m.label} />
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className={TONE_TEXT[m.tone]}>
+                    <FractionText text={m.label} />
+                  </span>
+                  <span className="block leading-none text-zinc-600">▼</span>
+                </>
+              )}
+            </span>
+          ))}
       </div>
     </div>
   );

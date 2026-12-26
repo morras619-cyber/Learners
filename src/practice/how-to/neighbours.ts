@@ -4,7 +4,7 @@
  */
 import { randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { biggest, f, jumps, list, say, search, sticks, track, upTo } from "./kit";
+import { biggest, f, jumps, line, list, say, search, sticks, track, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
 
 type Ask = "after" | "before" | "between" | "more" | "less";
@@ -62,8 +62,21 @@ export function howToNeighbours(s: Setting): HowTo | null {
   const q = s.m.mq;
   const { ask, k } = own;
   // Stay near the child's own size of number; never more than the objective allows.
-  const top = Math.min(max, Math.max(10, own.n + 10));
-  const picked = search(() => {
+  // Sticks stop at 99: nobody makes 360 out of 36 bundles.
+  const ownAnswer = Number(s.own.answer);
+  const tensOnly = k % 10 === 0;
+  /** 96 + 10 and 903 − 10: the tens run past a hundred. */
+  const pastHundred = tensOnly && Math.floor(own.n / 100) !== Math.floor(ownAnswer / 100);
+  const usesSticks = (ask === "more" || ask === "less") && !pastHundred;
+  const top = Math.min(max, usesSticks ? 99 : max, Math.max(10, own.n + 10));
+  // Past a ten (or a hundred) exactly when the child's own question goes past one.
+  const unit = tensOnly ? 100 : 10;
+  /** 0: stays inside the ten, 1: reaches it (9 to 10), 2: goes past it (9 to 11). */
+  const passes = (from: number, to: number) => {
+    if (Math.floor(from / unit) === Math.floor(to / unit)) return 0;
+    return Math.max(from, to) % unit === 0 ? 1 : 2;
+  };
+  const find = (like: boolean) => () => {
     const n = randomInt(s.rng, ask === "less" ? Math.min(k, max) : 1, top);
     const a = ask === "between" ? n : ask === "after" || ask === "more" ? n + k : n - k;
     const ok =
@@ -72,9 +85,21 @@ export function howToNeighbours(s: Setting): HowTo | null {
       a <= max &&
       (ask !== "between" || n + 1 <= max) &&
       a !== Number(s.own.answer) &&
-      n !== Number(s.own.answer);
+      n !== Number(s.own.answer) &&
+      // The jumps on the way may not land on the child's answer either.
+      !(
+        ownAnswer > Math.min(n, a) &&
+        ownAnswer < Math.max(n, a) &&
+        (!tensOnly || Math.abs(ownAnswer - n) % 10 === 0)
+      ) &&
+      (!usesSticks || a <= 99) &&
+      // 96 + 10 needs ones in the example too.
+      (!pastHundred || own.n % 10 === 0 || n % 10 > 0) &&
+      (!like || passes(ask === "between" ? n - 1 : n, a) === ownPasses);
     return ok ? { n, a } : null;
-  });
+  };
+  const ownPasses = passes(ask === "between" ? own.n - 1 : own.n, ownAnswer);
+  const picked = search(find(true)) ?? (pastHundred ? null : search(find(false)));
   if (!picked) return null;
   const { n, a } = picked;
   const mine = Number(s.own.answer);
@@ -97,7 +122,7 @@ export function howToNeighbours(s: Setting): HowTo | null {
       tone: x === a ? ("answer" as const) : ("muted" as const),
     })),
   });
-  const yoursSticks = say(n < 10 ? h.yoursFingers : h.yoursSticks);
+  const yoursSticks = say(own.n > 99 ? h.yoursParts : n < 10 ? h.yoursFingers : h.yoursSticks);
 
   if (ask === "between") {
     const run = [n - 1, n, n + 1];
@@ -154,6 +179,25 @@ export function howToNeighbours(s: Setting): HowTo | null {
   if (k % 10 === 0) {
     const t = k / 10;
     const stops = Array.from({ length: t + 1 }, (_, i) => n + dir * 10 * i);
+    if (pastHundred) {
+      const tens = (x: number) => h.tensOnes(Math.floor(x / 10), x % 10);
+      return {
+        prompt: more ? q.more(f(k), f(n)) : q.less(f(k), f(n)),
+        answer: f(a),
+        steps: [
+          say(h.lineTens(f(n)), jumps(stops, 0)),
+          say(h.runTens(f(k), t, list(stops.slice(1))), jumps(stops)),
+          say(is, jumps(stops)),
+          say(h.yoursJump),
+        ],
+        another: [
+          say(h.tensIn(f(n), tens(n)), { kind: "chart", numbers: [n], highlight: 1 }),
+          say(h.tensChange(more, t, tens(a)), line(tens(a))),
+          say(h.tensAre(f(a)), { kind: "chart", numbers: [n, a], highlight: 1 }),
+          say(h.yoursAllTens),
+        ],
+      };
+    }
     return {
       prompt: more ? q.more(f(k), f(n)) : q.less(f(k), f(n)),
       answer: f(a),

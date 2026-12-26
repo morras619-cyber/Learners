@@ -15,7 +15,12 @@ export function describeScene(scene: Scene, language: string, sayOnes = false): 
   switch (scene.kind) {
     case "lines": {
       const said = scene.lines
-        .map((l) => l.map((t) => t.text).join(" "))
+        .map((l) =>
+          l
+            .map((t) => t.text.replace(/^[\u2009\u00a0]+/, "")) // spaces that only line numbers up
+            .filter((t) => t !== "")
+            .join(" "),
+        )
         .filter((t) => t.trim() !== "")
         .join(". ");
       // A row of numbers with some of them lit up: say which.
@@ -35,7 +40,7 @@ export function describeScene(scene: Scene, language: string, sayOnes = false): 
         (at) => scene.marks.find((x) => x.at === at)?.label ?? f(at),
       );
       const marks = scene.marks
-        .filter((x) => x.at !== scene.from && x.at !== scene.to)
+        .filter((x) => x.label !== "" && x.at !== scene.from && x.at !== scene.to)
         .sort((a, b) => a.at - b.at)
         .map((x) => gap(x.label));
       return p.ruler(gap(ends[0]), gap(ends[1]), marks.join(", "));

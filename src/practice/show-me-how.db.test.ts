@@ -66,7 +66,7 @@ describe("showMeHow", () => {
       const { child, id, own } = await orderRound(6, lang);
       const ex = (await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) }))!;
       expect(ex.steps[0].say).toBe(words.order.count);
-      expect(ex.another![0].say).toBe(words.order.line);
+      expect(ex.another![0].say).toContain(words.order.lineBetween("|", "|").split("|")[0]);
       expect(JSON.stringify(ex)).not.toContain(own.answer);
     },
   );

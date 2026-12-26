@@ -5,7 +5,7 @@
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { f, line, say, search } from "./kit";
+import { f, line, say, search, ticks, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
 
 /** Whole number and pieces of one size: 2 3/5 is { w: 2, n: 3 } in fifths. */
@@ -13,6 +13,82 @@ export type Mixed = { w: number; n: number; d: number };
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 export const mix = ({ w, n, d }: Mixed) =>
   [w > 0 ? f(w) : "", n > 0 ? `${n}/${d}` : ""].filter(Boolean).join("\u00a0");
+
+/** A line in wholes with a tick for every piece, and the numbers we stop at. */
+function wholesRuler(from: number, to: number, d: number, stops: Mixed[]): Scene {
+  return {
+    kind: "ruler",
+    from: from * d,
+    to: to * d,
+    marks: [
+      ...ticks(from * d, to * d, d),
+      ...upTo(from, to).map((w) => ({ at: w * d, label: f(w), tone: "muted" as const })),
+      ...stops.map((x, i) => ({
+        at: x.w * d + x.n,
+        label: mix(x),
+        tone: i === stops.length - 1 ? ("answer" as const) : ("units" as const),
+      })),
+    ],
+  };
+}
+
+/** Mixed numbers where nothing is opened or swapped: 4 2/5 − 1 1/5. Wholes and pieces apart. */
+export function mixedLesson(s: Setting, own: [Mixed, Mixed], add: boolean): HowTo | null {
+  const { fraction: h, wholes: w } = s.h;
+  const { fractionPlural: many, fractionPartName: one } = s.m.mq;
+  const picked = search(() => {
+    const d = pick(s.rng, [3, 4, 5, 6, 8]);
+    const [n1, n2] = [randomInt(s.rng, 1, d - 1), randomInt(s.rng, 1, d - 1)];
+    const w2 = own[1].w > 0 ? randomInt(s.rng, 1, 2) : 0;
+    const w1 = own[0].w > 0 ? randomInt(s.rng, 1, 2) + (add ? 0 : w2) : 0;
+    const n = add ? n1 + n2 : n1 - n2;
+    if (n < 1 || n >= d || gcd(n, d) !== 1) return null;
+    const answer = { w: add ? w1 + w2 : w1 - w2, n, d };
+    const shown = mix(answer);
+    if ([s.own.answer, ...(s.own.choices ?? [])].some((c) => c.replace(/ /g, "\u00a0") === shown))
+      return null;
+    return { a: { w: w1, n: n1, d }, b: { w: w2, n: n2, d }, answer };
+  }, 1500);
+  if (!picked) return null;
+  const { a, b, answer } = picked;
+  const d = a.d;
+  const pieces = (n: number) => `${f(n)} ${n === 1 ? one(d) : many(d)}`;
+  const op = add ? "+" : "−";
+  const sum = `${mix(a)} ${op} ${mix(b)}`;
+  const wholeSum = `${f(a.w)} ${op} ${f(b.w)} = ${f(answer.w)}`;
+  const on: Mixed = { ...a, w: answer.w };
+  const [from, to] = [0, Math.max(a.w, answer.w) + 1];
+  const ruler = (...stops: Mixed[]) => wholesRuler(from, to, d, stops);
+  const yours = (text: string) => say(text, line(s.own.prompt));
+  return {
+    prompt: `${sum} = ?`,
+    answer: mix(answer),
+    steps: [
+      ...(a.w > 0 && b.w > 0 ? [say(w.addWholes(wholeSum), line(sum))] : []),
+      say(h.colour(pieces(a.n)), { kind: "bar", d, a: a.n, b: 0 }),
+      add
+        ? say(h.moreSame(pieces(b.n)), { kind: "bar", d, a: a.n, b: b.n })
+        : say(h.takeSame(pieces(b.n)), { kind: "bar", d, a: answer.n, b: 0 }),
+      say(h.countPieces(pieces(answer.n)), {
+        kind: "bar",
+        d,
+        a: add ? a.n : answer.n,
+        b: add ? b.n : 0,
+      }),
+      say(w.answer(mix(answer)), line(`${sum} = ${mix(answer)}`)),
+      yours(w.yoursApart),
+    ],
+    another: [
+      say(w.line(f(from), f(to), f(d)), ruler()),
+      say(w.start(mix(a)), ruler(a)),
+      ...(b.w > 0
+        ? [say((add ? w.onWholes : w.backWholes)(f(b.w), b.w === 1, mix(on)), ruler(a, on))]
+        : []),
+      say((add ? w.onPieces : w.backPieces)(pieces(b.n), mix(answer)), ruler(on, answer)),
+      yours(w.yoursWalk),
+    ],
+  };
+}
 
 export function wholesLesson(s: Setting, own: [Mixed, Mixed], add: boolean): HowTo | null {
   const h = s.h.wholes;
@@ -43,25 +119,7 @@ export function wholesLesson(s: Setting, own: [Mixed, Mixed], add: boolean): How
   const op = add ? "+" : "−";
   const sum = `${mix(a)} ${op} ${mix(b)}`;
   const [from, to] = add ? [a.w, answer.w + 1] : [b.w, a.w + 1];
-  const at = (x: Mixed) => x.w * d + x.n;
-  /** A line in wholes, with the numbers we stop at. */
-  const ruler = (...stops: Mixed[]): Scene => ({
-    kind: "ruler",
-    from: from * d,
-    to: to * d,
-    marks: [
-      ...Array.from({ length: to - from + 1 }, (_, i) => ({
-        at: (from + i) * d,
-        label: f(from + i),
-        tone: "muted" as const,
-      })),
-      ...stops.map((x, i) => ({
-        at: at(x),
-        label: mix(x),
-        tone: i === stops.length - 1 ? ("answer" as const) : ("units" as const),
-      })),
-    ],
-  });
+  const ruler = (...stops: Mixed[]) => wholesRuler(from, to, d, stops);
   const drawn = say(h.line(f(from), f(to), f(d)), ruler());
   const base = { prompt: `${sum} = ?`, answer: mix(answer) };
   const yours = (text: string) => say(text, line(s.own.prompt));

@@ -21,6 +21,11 @@ export type Words = Pick<Setting, "grade" | "m" | "h">;
 /** A fresh, smaller example worked in two different ways. `answer` is the example's own answer. */
 export type HowTo = { prompt: string; answer: string; steps: Step[]; another: Step[] };
 
+/**
+ * An empty place as wide as one digit: three thin spaces (3 x 200) are exactly one digit (600) in
+ * Nunito Sans, in every weight. The font has no figure space, so that one came out too wide.
+ */
+export const EMPTY_DIGIT = "\u2009\u2009\u2009";
 export const tok = (text: string | number, tone: Tone = "plain"): Token => ({
   text: typeof text === "number" ? f(text) : text,
   tone,
@@ -39,13 +44,16 @@ export const say = (text: string, scene: Scene = none): Step => ({
   mood: "thinking",
 });
 
-/** Jumps from `stops`, the first `shown` drawn. Going down shows a real minus sign. */
-export function jumps(stops: number[], shown = stops.length - 1): Scene {
+/**
+ * Jumps from `stops`, the first `shown` drawn. Going down shows a real minus sign. The last stop is
+ * a "?" until it is reached; not where the child knows it already and looks for the jump (`goal`).
+ */
+export function jumps(stops: number[], shown = stops.length - 1, goal = false): Scene {
   const labels = stops.slice(1).map((s, i) => {
     const by = s - stops[i];
     return by < 0 ? `−${f(-by)}` : `+${f(by)}`;
   });
-  return { kind: "jumps", stops, labels, shown, hideLast: shown < stops.length - 1 };
+  return { kind: "jumps", stops, labels, shown, hideLast: !goal && shown < stops.length - 1 };
 }
 export const sticks = (n: number, looseExtra = 0): Scene => ({
   kind: "visual",
@@ -55,6 +63,11 @@ export const sticks = (n: number, looseExtra = 0): Scene => ({
     ones: ((n - looseExtra) % 10) + looseExtra,
   },
 });
+/** Small ticks (marks without a label) for every piece between the whole numbers of a ruler. */
+export const ticks = (from: number, to: number, every: number) =>
+  upTo(from, to)
+    .filter((at) => (at - from) % every !== 0)
+    .map((at) => ({ at, label: "", tone: "muted" as const }));
 /** Numbers counted one by one; the marked ones light up. */
 export const track = (nums: number[], marked: number[] = []): Scene =>
   lines(nums.map((n) => tok(n, marked.includes(n) ? "answer" : "muted")));

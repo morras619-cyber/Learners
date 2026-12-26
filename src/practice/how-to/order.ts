@@ -5,7 +5,20 @@
  */
 import { randomInt, shuffle } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { biggest, cap, f, line, list, lines, placeNames, say, search, tok, upTo } from "./kit";
+import {
+  EMPTY_DIGIT,
+  biggest,
+  cap,
+  f,
+  line,
+  list,
+  lines,
+  placeNames,
+  say,
+  search,
+  tok,
+  upTo,
+} from "./kit";
 import type { HowTo, Setting, Words } from "./kit";
 
 /** The child's own numbers, in an order that is neither up nor down. */
@@ -23,9 +36,11 @@ function ownScene(nums: number[], names: number): Scene {
   const longest = Math.max(...nums.map((n) => String(n).length));
   return longest <= Math.min(6, names)
     ? { kind: "chart", numbers: nums }
-    : lines(...nums.map((n) => [tok(lined(n, f(Math.max(...nums)).length))]));
+    : lines(...nums.map((n) => [tok(lined(n, f(Math.max(...nums))))]));
 }
-const lined = (n: number, width: number) => f(n).padStart(width, "\u2007");
+/** Units under units: every missing digit gets its own empty place. */
+const lined = (n: number, widest: string) =>
+  widest.slice(0, widest.length - f(n).length).replace(/\d/g, EMPTY_DIGIT) + f(n);
 
 /**
  * `low` and `high` have the same number of digits. `at` = how many digits from the left are the
@@ -89,13 +104,15 @@ function byDigits(s: Setting, up: boolean, own: number[]): HowTo | null {
       chart(pair, place),
     ),
     say(o.write(up), lines(...sorted.map((n) => [tok(n, "answer")]))),
-    say(o.yours, ownScene(own, names.length)),
+    say(o.yoursFind(up), ownScene(own, names.length)),
   ];
 
   // The number line: from the shared beginning to the next round number.
   const span = 10 ** (place + 1);
   const from = Math.floor(low / span) * span;
   const roundOf = (n: number) => Math.floor(n / 10 ** place) * 10 ** place;
+  /** A label close to an end of the line would touch the label there. */
+  const clear = (n: number) => (n - from) / span >= 0.25 && (from + span - n) / span >= 0.25;
   const ruler = (at: number[], round?: number): Scene => ({
     kind: "ruler",
     from,
@@ -103,7 +120,9 @@ function byDigits(s: Setting, up: boolean, own: number[]): HowTo | null {
     marks: [
       { at: from, label: f(from), tone: "muted" },
       { at: from + span, label: f(from + span), tone: "muted" },
-      ...(round === undefined ? [] : [{ at: round, label: f(round), tone: "muted" as const }]),
+      ...(round === undefined || !clear(round)
+        ? []
+        : [{ at: round, label: f(round), tone: "muted" as const }]),
       ...at.map((n, i) => ({
         at: n,
         label: f(n),
@@ -116,7 +135,7 @@ function byDigits(s: Setting, up: boolean, own: number[]): HowTo | null {
       ? o.walkOnes(f(from), digit(n), f(n))
       : o.walk(f(from), digit(n), names[place], f(n));
   const another: Step[] = [
-    say(o.line, ruler([])),
+    say(o.lineBetween(f(from), f(from + span)), ruler([])),
     say(walk(low), ruler([low], place > 0 ? roundOf(low) : undefined)),
     say(walk(high), ruler([low, high], place > 0 ? roundOf(high) : undefined)),
     say(o.further(f(high)), ruler([low, high])),
