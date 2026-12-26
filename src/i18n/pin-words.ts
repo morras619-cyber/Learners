@@ -11,7 +11,7 @@ const EN = {
     minutes >= 60 ? "1 hour" : minutes === 1 ? "1 minute" : `${minutes} minutes`,
   child: {
     /** The next wrong PIN closes the profile for a while. */
-    lastTry: "Not quite. One more try, then a short break.",
+    lastTry: "Not quite. One more try, then a break.",
     closed: (time: string) => `Closed for now. Ask a grown-up, or try again in ${time}.`,
   },
   parent: {
@@ -31,7 +31,7 @@ export type PinWords = typeof EN;
 const AF: PinWords = {
   time: (minutes) => (minutes >= 60 ? "1 uur" : minutes === 1 ? "1 minuut" : `${minutes} minute`),
   child: {
-    lastTry: "Nie heeltemal nie. Nog een probeerslag, dan 'n kort ruskans.",
+    lastTry: "Nie heeltemal nie. Nog een probeerslag, dan 'n ruskans.",
     closed: (time) => `Nou eers toe. Vra 'n grootmens, of probeer weer oor ${time}.`,
   },
   parent: {

@@ -1479,7 +1479,7 @@ they are next relied on.
   15 minutes of "lots of tries" on the family's own devices. From the second lock in 7 days the parent reads
   how often it happened and what to do.
 - The child: "Closed for now. Ask a grown-up, or try again in 15 minutes." No blame, because the
-  child reading it may not be the one who typed. Before the last try: "One more try, then a short break."
+  child reading it may not be the one who typed. Before the last try: "One more try, then a break."
 - Nothing new is stored and the database does not change: the count of wrong PINs now goes on after a lock.
 - No off switch: nobody ever gets more guesses than before.
 - Still needed before activation: an independent security review (questions 560 and 562).

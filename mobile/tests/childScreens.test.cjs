@@ -381,7 +381,7 @@ test("wrong PINs on the phone: calm words, the server's minutes, and the phone's
   await app.tap("Neo");
   for (const says of [
     "Not quite. Try again.",
-    "Not quite. One more try, then a short break.",
+    "Not quite. One more try, then a break.",
     "Closed for now. Ask a grown-up, or try again in 1 hour.",
     "Lots of tries on this phone. Please wait 15 minutes, or ask a grown-up.",
   ]) {
