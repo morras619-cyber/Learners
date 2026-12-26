@@ -123,7 +123,8 @@ export const whyAf: WhyMessages = {
   daysOn: (day, k, list) => `Begin ná ${day} en tel ${k} dae: ${list}.`,
   findThen: (x, left, ans) =>
     `Sit jou vinger op ${x}. Gaan een prentjie na ${left ? "links" : "regs"}: ${ans}.`,
-  countTo: (list) => `Tel van links af tot by die omkringde een: ${list}.`,
+  countTo: (list) => `Begin links. Raak aan elkeen: ${list}.`,
+  stopAt: (ans) => `Stop by die sirkel. Dit is ${ans}.`,
 
   round: "Dit het een ronde rand. Dit het geen reguit sye en geen hoeke nie.",
   square: "Dit het 4 reguit sye wat almal ewe lank is, en 4 regte hoeke.",
@@ -228,7 +229,7 @@ export const whyAf: WhyMessages = {
   fillsBig: (per, small, big) => `${per} ${small} maak 1 ${big}.`,
   howOften: (per, n, sum) => `Kyk dus hoeveel keer ${per} in ${n} pas: ${sum}.`,
   dayParts: "'n Nuwe dag begin om 00:00. Middag is 12:00.",
-  afterNoon: (h, sum) => `${h} nm. is ${h} uur ná die middag: ${sum}`,
+  afterNoon: (h, sum) => `${sum}. Dit is dus ${h} uur ná die middag.`,
   morning: (t) => `Dit is voor die middag. Die ure bly dus dieselfde: ${t}.`,
   midnight: (t) => `12 vm. is die begin van die dag. Ons skryf 0 ure: ${t}.`,
   midnightBack: (t) => `00 uur is die begin van die dag. Ons sê 12 vm.: ${t}.`,
@@ -445,6 +446,11 @@ export const whyAf: WhyMessages = {
       : `${d} maak ${k} ${k === 1 ? "paar" : "pare"}, en ${left ? "1 bly oor" : "niks bly oor nie"}.`,
   useRule: (x, sum) => `Vir ${x}: ${sum}.`,
 
+  bigInSmall: (big, per, small, n, all) =>
+    n === "1"
+      ? `1 ${big} is ${per} ${small}.`
+      : `1 ${big} is ${per} ${small}. Dus is ${n} ${big} gelyk aan ${all} ${small}.`,
+  addSmall: (sum) => `Tel die res by: ${sum}.`,
   wins: (x, asked) =>
     /swaarder/.test(asked)
       ? `Dus is ${x} swaarder.`
@@ -485,18 +491,14 @@ export const whyAf: WhyMessages = {
   both: {
     this: (n, text) => `${n}: ${text}`,
     prime: (n, tried, stop) =>
-      `Is ${n} 'n priemgetal? ${tried ? `${tried} deel nie presies in ${n} nie. ` : ""}${stop} is reeds meer as ${n}. Dus is ${n} 'n priemgetal.`,
+      `Is ${n} 'n priemgetal? ${tried ? `${n} kan nie presies deur ${tried.replace(" en ", " of ")} gedeel word nie. ` : ""}${stop} is reeds meer as ${n}. Dus is ${n} 'n priemgetal.`,
     composite: (n, sum) =>
       `Is ${n} 'n priemgetal? ${sum}. Dit het dus meer faktore as 1 en homself: dit is saamgestel.`,
     primeMeans:
       "Priemgetal: presies twee faktore, 1 en homself. Saamgestelde getal: meer as twee faktore.",
   },
   yours: {
-    young: "Nou jou vraag. Doen dit net so.",
-    any: "Nou jou vraag. Doen dieselfde stappe daarmee.",
-    picture: "Nou jou prent. Kyk op dieselfde manier daarna.",
     both: "Nou joune. Watter een van die twee is dit? Sê hoekom.",
-    numbers: "Nou jou getalle. Doen dieselfde stappe. Vra dan: kan my antwoord reg wees?",
     "+": "Nou jou som. Doen dieselfde stappe. Kontroleer: trek een getal af. Bly die ander een oor?",
     "−": "Nou jou som. Doen dieselfde stappe. Kontroleer: tel terug by. Kry jy die eerste getal?",
     "×": "Nou jou som. Doen dieselfde stappe. Kontroleer: rond die getalle af. Is jou antwoord naby?",

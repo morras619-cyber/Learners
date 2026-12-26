@@ -100,6 +100,13 @@ export function taskOf(key: string, q: Shown, m: Messages): string {
   for (const name of names) prompt = prompt.replaceAll(name, "@");
   const choices = (q.choices ?? []).map(plain);
   switch (key) {
+    case "compare-measures": {
+      // 1 cm is 10 mm, 1 m is 100 cm, 1 kg is 1 000 g: how far the digits move.
+      const both = choices.join(" ");
+      return /\d mm\b/.test(both) ? "10" : /\d cm\b/.test(both) ? "100" : "1000";
+    }
+    case "convert-units":
+      return `${askedFor(prompt)}${/\d\/\d/.test(prompt) ? " parts" : ""}`;
     case "word-problem":
     case "measure-story":
     case "money":
@@ -257,7 +264,14 @@ export function hardOf(key: string, q: Shown): Hard {
     }
     case "missing-addend": {
       const [a, total] = numbers(prompt.split("\n").at(-1) ?? "");
-      return total === undefined ? {} : { ...hardSum(total, "−", a), far: total - a > 10 };
+      return total === undefined
+        ? {}
+        : {
+            ...hardSum(total, "−", a),
+            far: total - a > 10,
+            one: total - a === 1,
+            teen: total > 20,
+          };
     }
     case "flow-diagram": {
       if (v?.kind !== "flow" || !v.input) return {};
@@ -301,6 +315,9 @@ export function hardOf(key: string, q: Shown): Hard {
       return v?.kind === "bundles"
         ? { hundreds: !!v.hundreds }
         : { many: v?.kind === "objects" && v.count >= 5 };
+    // The first one circled: nothing is counted.
+    case "ordinal":
+      return { first: v?.kind === "row" && v.marked === 1 };
     case "odd-even":
       return { tens: (numbers(prompt)[0] ?? 0) > 9 };
     case "pie-chart": {

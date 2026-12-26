@@ -197,7 +197,7 @@ export function exampleFaults(ex: Seen, own: { templateKey: string }): ("picture
 const TERM = String.raw`[(]?[−√∛]?R?\d+(?: \d{3})*(?:,\d+)?(?: \d+\/\d+|\/\d+)?[⁰¹²³⁴⁵⁶⁷⁸⁹]*%?[)]?(?: (?:mm|cm|m|km|g|kg|mℓ|ℓ|kℓ)[²³]?(?!\p{L})(?: \d+ (?:mm|cm|m|g|mℓ|ℓ)(?!\p{L}))?)?`;
 const SHAPE = String.raw`(?:${TERM}|[□?]|x²?|\d*x²?|\p{Extended_Pictographic}|[●▲■★◆])`;
 const WHOLE_LINE = new RegExp(
-  String.raw`^${SHAPE}(?: [+−×÷] ${SHAPE})*(?: = ${SHAPE}(?: [+−×÷] ${SHAPE})*)+(?: ✓)?$`,
+  String.raw`^${SHAPE}(?: [+−×÷] ${SHAPE})*(?: = ${SHAPE}(?: [+−×÷] ${SHAPE})*)+(?: (?:r|res) \d+)?(?: ✓)?$`,
   "u",
 );
 /**

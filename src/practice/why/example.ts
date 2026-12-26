@@ -14,6 +14,7 @@ import type { Visual } from "../visuals";
 import { beginFor, beginSteps, goOn } from "./begin";
 import { givesAway, readableIn } from "./gives-away";
 import { whyFor, whySays, type Why } from "./index";
+import { checkOf, wayOf, waysFor } from "./ways";
 import { LETTERS, twoNames, unlike, type Shown } from "./like";
 
 type Messages = Setting["m"];
@@ -87,6 +88,31 @@ const oneOnly = (say: string) =>
 /** More steps than this and a child loses the thread. */
 const MOST = 6;
 
+/** Grades 1 to 3 read ten words at a time: a longer bubble is cut where a sentence ends. */
+const YOUNG_WORDS = 10;
+const count = (t: string) =>
+  // A row of numbers to count aloud is not reading.
+  t
+    .replace(/(?:[^\s,]+, )+\S+/g, "#")
+    .split(/\s+/)
+    .filter((x) => /[#\p{L}\d]/u.test(x)).length;
+export function inShortBubbles<T extends { say: string }>(
+  steps: T[],
+  grade: number | undefined,
+): T[] {
+  if (!grade || grade > 3) return steps;
+  return steps.flatMap((step) => {
+    const parts: string[] = [];
+    for (const one of step.say.split(/(?<=[.?!]) (?=[\p{Lu}\d'▲●■★])/u)) {
+      const last = parts.at(-1);
+      if (last !== undefined && count(`${last} ${one}`) <= YOUNG_WORDS)
+        parts[parts.length - 1] = `${last} ${one}`;
+      else parts.push(one);
+    }
+    return parts.map((say) => ({ ...step, say }));
+  });
+}
+
 /** Nothing to work out, so nothing to learn from: 1 week, × 1, a square with sides of 1. */
 function empty(key: string, q: GeneratedQuestion, answer: string, strict: boolean): boolean {
   const nums = numbersIn(q.prompt);
@@ -102,6 +128,8 @@ function empty(key: string, q: GeneratedQuestion, answer: string, strict: boolea
     /(^|[ √∛])1([²³ ]|$)/.test(q.prompt.split(" = ")[0])
   )
     return true;
+  // The first one circled: nothing is counted.
+  if (key === "ordinal" && /^1(\D|$)/.test(answer)) return true;
   if (!strict) return false;
   // More parts than can be drawn.
   if (key === "simplify-fraction") return Number(/\/(\d+)/.exec(q.prompt)?.[1]) > 24;
@@ -113,7 +141,7 @@ function empty(key: string, q: GeneratedQuestion, answer: string, strict: boolea
   if (key === "perimeter" && q.visual?.kind === "shape")
     if (q.visual.sideLabels?.some((x) => /^1(\D|$)/.test(x))) return true;
   // "Count: 1." shows no counting; a better one is looked for first.
-  return (key === "count-objects" || key === "ordinal") && /^1(\D|$)/.test(answer);
+  return key === "count-objects" && answer === "1";
 }
 
 export type FreshExample = {
@@ -179,7 +207,7 @@ function wordsAndPictures(why: Why | null, q: GeneratedQuestion, s: Setting): St
 }
 
 /** The last step: "Now your sum. Do the same steps. Check: add back." Never the answer. */
-function handBack(key: string, own: Shown, s: Setting, steps: number, both: boolean): Step {
+function handBack(key: string, own: Shown, s: Setting, both: boolean): Step {
   const w = (isAf(s.m) ? whyAf : whyEn).yours;
   const [, op] = /^[\d \u00a0]+ ([+−×÷]) [\d \u00a0]+ = /.exec(s.own.prompt) ?? [];
   const [a, b] = numbersIn(s.own.prompt);
@@ -192,17 +220,14 @@ function handBack(key: string, own: Shown, s: Setting, steps: number, both: bool
         : op && a && b
           ? w[op as "+" | "−" | "×" | "÷"]
           : null;
+  const last = checkOf(key, s.own, s.grade, s.m);
   const text = both
-    ? w.both
+    ? s.grade <= 3
+      ? waysFor(s.m).young2
+      : w.both
     : s.grade <= 3
-      ? w.young
-      : op
-        ? (check ?? w.any)
-        : needsPicture(own.visual) && !/\d/.test(s.own.answer)
-          ? w.picture
-          : /\d/.test(s.own.answer) && steps > 1 && own.choices?.length !== 2
-            ? w.numbers
-            : w.any;
+      ? last
+      : (check ?? `${waysFor(s.m).now} ${last}`);
   return { say: text, scene: { kind: "lines", lines: [] }, mood: "happy" };
 }
 
@@ -219,6 +244,8 @@ export function freshExample(
   own: Shown,
   language: string | undefined,
 ): FreshExample | null {
+  // Every example would say that 1 is a factor, or point at another number: first steps instead.
+  if (key === "factor-of" && s.own.answer === "1") return null;
   const mine: Shown = {
     ...own,
     prompt: s.own.prompt,
@@ -247,15 +274,24 @@ export function freshExample(
       const short = whyFor({ ...words, facts: { kind: "steps", steps: [] } }, language, s.grade);
       if (short?.steps && short.steps.length < steps.length) steps = stepsOf(short.steps, s);
     }
+    const own = { templateKey: key, answer: mine.answer ?? "" };
+    const way = wayOf(key, { ...q, answer: shown.answer! }, s.m, (say) => !givesAway([say], own));
     // "10 groups: 10 × 12 = 120." and "33 is still left." belong together.
-    if (/^divide/.test(key) && steps.length > MOST)
+    if (/^divide/.test(key) && steps.length + way.after.length > MOST)
       steps = steps.reduce<Step[]>((all, x, i) => {
         const last = all.at(-1);
         if (i < 2 || !last || isSum(x) || !isSum(last) || i === steps.length - 1)
           return [...all, x];
         return [...all.slice(0, -1), { ...last, say: `${last.say} ${x.say}` }];
       }, []);
-    return withSquare(withPicture(toDo(key, q, steps), q.visual), q.prompt);
+    // "All the groups together: 5 + 1 = 6." and what is left over: one bubble, if it gets long.
+    if (/^divide/.test(key) && steps.length + way.after.length > MOST)
+      steps = [
+        ...steps.slice(0, -2),
+        { ...steps.at(-2)!, say: `${steps.at(-2)!.say} ${steps.at(-1)!.say}` },
+      ];
+    const all = [...stepsOf(way.before, s), ...toDo(key, q, steps), ...stepsOf(way.after, s)];
+    return inShortBubbles(withSquare(withPicture(all, q.visual), q.prompt), s.grade);
   };
   const tries = 1200;
   const cases = new Map<string, { shown: Shown; q: GeneratedQuestion }>();
@@ -284,7 +320,7 @@ export function freshExample(
     if (unlike(key, mine, [shown], readableIn(example), s.m).includes("answer")) continue;
     return {
       prompt: example.prompt,
-      steps: [...steps, handBack(key, mine, s, steps.length, false)],
+      steps: [...steps, handBack(key, mine, s, false)],
       another: [],
       asked: [shown],
     };
@@ -315,7 +351,8 @@ function bothCases(
     mood: "thinking",
   });
   const prime = key === "prime-composite";
-  const intro = prime ? [both.primeMeans] : told[0].slice(0, same);
+  const look = wayOf(key, { ...two[0].q, answer: "" }, s.m).before.map((x) => x.say);
+  const intro = prime ? [both.primeMeans] : [...look, ...told[0].slice(0, same)];
   const cases = two.map(({ shown, q }, i) => {
     const n = numbersIn(q.prompt)[0];
     if (prime) return { ...step(primeCase(n, both, and)), scene: board(primeSum(n)) };
@@ -328,7 +365,10 @@ function bothCases(
   const prompts = [...new Set(two.map(({ q }) => q.prompt))];
   return {
     prompt: prompts.join("\n"),
-    steps: [...intro.map((x) => step(x)), ...cases, handBack(key, own, s, 9, true)],
+    steps: inShortBubbles(
+      [...intro.map((x) => step(x)), ...cases, handBack(key, own, s, true)],
+      s.grade,
+    ),
     another: [],
     asked: two.map((x) => x.shown),
   };
@@ -381,7 +421,7 @@ export function firstMoves(
       prompt,
     );
   const way = beginSteps(key, { prompt, visual: own.visual, m: s.m, safe });
-  if (way?.every(safe)) return stepsFor(way);
+  if (way?.every(safe)) return inShortBubbles(stepsFor(way), s.grade);
   // Else the explanation of this question itself, up to the place where it says the answer.
   const why = whyFor(
     { ...own, templateKey: key, prompt, answer, workedStep: own.workedStep ?? "" },
@@ -406,7 +446,7 @@ export function firstMoves(
     moves.splice(0, 1, moves[0].replace(/(?<=\.) (With|Met) \d+ [^.]*\.$/, ""), next);
   const steps = stepsFor(/^\p{L}/u.test(moves[0] ?? "") ? moves : beginFor(s.m).anyKind);
   // Rows to put down and count: nothing in the picture says how many there are.
-  return toDo(key, { prompt, answer: "" }, steps);
+  return inShortBubbles(toDo(key, { prompt, answer: "" }, steps), s.grade);
 }
 
 /** "We add." is not enough to begin with: where to start, and what to count. */

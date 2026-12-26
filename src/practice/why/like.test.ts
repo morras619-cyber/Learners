@@ -7,6 +7,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
+import { beginAf } from "@/i18n/begin-af";
+import { beginEn } from "@/i18n/begin-en";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { howToLesson } from "../how-to";
 import { actsFor } from "../how-to/act";
@@ -49,7 +51,7 @@ function* helped(times: number, only?: (row: Row) => boolean) {
             prompt: q.prompt,
             answer: q.answer,
             choices: q.choices,
-            says: [],
+            says: g.facts.kind === "steps" ? g.facts.steps.map((s) => s.say) : [],
             visual: q.visual,
           },
           params: row.params,
@@ -157,6 +159,90 @@ describe("an example for the child's own question", () => {
   }, 120_000);
 });
 
+describe("the way to look and the last check (round 4)", () => {
+  const words = (t: string) => t.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+  const texts = (steps: { say: string }[]) => steps.map((s) => plain(s.say));
+
+  it("no kind ends in the words for a kind nobody expected", () => {
+    const empty = [beginEn, beginAf].flatMap((b) => b.anyKind);
+    const bad = new Set<string>();
+    const at12 = new Set(["place-value", "time-24h", "simple-interest", "factor-of", "ordinal"]);
+    const look = (x: ReturnType<typeof helped> extends Generator<infer T> ? T : never) => {
+      if (x.lesson || x.example) return;
+      if (texts(firstMoves(x.key, x.setting, x.q, x.lang)).some((t) => empty.includes(t)))
+        bad.add(x.at);
+    };
+    for (const x of helped(2)) look(x);
+    // The kinds where it happened, more often.
+    for (const x of helped(40, (r) => at12.has(r.templateKey))) look(x);
+    expect([...bad]).toEqual([]);
+  }, 240_000);
+
+  it("every kind ends with a check that can be done; Grades 1 to 3 in ten words", () => {
+    const vague = /can my answer be right|kan my antwoord reg wees|the same steps with it/;
+    const bad = new Set<string>();
+    for (const x of helped(3)) {
+      if (!x.example) continue;
+      const last = texts(x.example.steps).at(-1)!;
+      if (vague.test(last)) bad.add(`${x.key} grade ${x.grade}: ${last}`);
+      if (x.grade <= 3 && words(last) > 10) bad.add(`${words(last)} words, ${x.key}: ${last}`);
+    }
+    expect([...bad]).toEqual([]);
+  }, 120_000);
+
+  it("Grades 1 to 3 read ten words at a time in an example", () => {
+    const long: string[] = [];
+    for (const x of helped(4, (r) => r.grade <= 3)) {
+      if (x.lesson) continue;
+      const steps = x.example?.steps ?? firstMoves(x.key, x.setting, x.q, x.lang);
+      expect(steps.length, x.at).toBeLessThanOrEqual(7);
+      for (const t of texts(steps))
+        // One sentence of its own may be a little longer; a row of numbers is counting.
+        if (words(t.replace(/(?:[^\s,]+, )+\S+/g, "#")) > 14) long.push(`${x.key}: ${t}`);
+    }
+    expect(long).toEqual([]);
+  }, 60_000);
+
+  it("the faults of round 4 stay away", () => {
+    const seen: Record<string, number> = {};
+    const kinds = ["ordinal", "factor-of", "divide-remainder", "angle-type", "compare-measures"];
+    for (const x of helped(12, (r) => kinds.includes(r.templateKey))) {
+      if (!x.example) continue;
+      seen[x.key] = (seen[x.key] ?? 0) + 1;
+      const all = texts(x.example.steps).join(" ");
+      const [{ answer = "", prompt = "" }] = x.example.asked;
+      // Something is counted.
+      if (x.key === "ordinal") expect(answer, x.at).not.toMatch(/^1\D/);
+      if (x.key === "factor-of") {
+        expect(x.q.answer).not.toBe("1");
+        expect(all, x.at).toMatch(/Try each choice|Toets elke keuse/);
+      }
+      // As the child has to choose it: "211 r 8".
+      if (x.key === "divide-remainder")
+        expect(all, x.at).toContain(plain(`${prompt.split(" = ")[0]} = ${answer}`));
+      if (x.key === "angle-type") expect(all, x.at).toMatch(/square corner|regte hoek/);
+      if (x.key === "compare-measures") expect(all, x.at).not.toMatch(/ [mg] \d+ \S+ = /);
+    }
+    expect(Object.keys(seen).sort()).toEqual([...kinds].sort());
+  }, 120_000);
+
+  it("a story with big numbers says what to do with them", () => {
+    let seen = 0;
+    for (const x of helped(12, (r) => r.templateKey === "word-problem" && r.grade > 2)) {
+      const [a = 0, b = 0] = (
+        plain(x.q.prompt)
+          .replace(/ (?=\d{3})/g, "")
+          .match(/\d+/g) ?? []
+      ).map(Number);
+      const joined = [a + b, a - b].includes(Number(x.q.answer));
+      if (!x.lesson || Math.max(a, b) <= 20 || !joined) continue;
+      seen++;
+      expect(texts(x.lesson.steps).at(-1), x.at).toMatch(/place by place|plek vir plek/);
+    }
+    expect(seen).toBeGreaterThan(5);
+  }, 60_000);
+});
+
 describe("the rule sees the faults the reviews of 26 December 2026 found", () => {
   const m = messagesFor("en");
   const rule = (key: string, own: Shown, other: Shown, text = "x") =>
@@ -194,6 +280,14 @@ describe("the rule sees the faults the reviews of 26 December 2026 found", () =>
     ],
     ["easier", "add", sum("27 + 38 = □", "65"), sum("21 + 42 = □", "63")],
     ["easier", "subtract", sum("52 − 17 = □", "35"), sum("58 − 17 = □", "41")],
+    ["easier", "missing-addend", sum("45 + □ = 55", "10"), sum("1 + □ = 2", "1")],
+    ["task", "convert-units", sum("1/2 ℓ = □ mℓ", "500"), sum("3 ℓ = □ mℓ", "3000")],
+    [
+      "task",
+      "compare-measures",
+      sum("Which is longer?", "81 mm", ["7 cm 6 mm", "81 mm"]),
+      sum("Which is longer?", "2 km 5 m", ["2 km 5 m", "1 900 m"]),
+    ],
     ["easier", "divide", sum("29 ÷ 4 = ?", "7 r 1"), sum("28 ÷ 4 = □", "7")],
   ])("%s in %s", (fault, key, own, other) => {
     expect(rule(key, own, other)).toContain(fault);

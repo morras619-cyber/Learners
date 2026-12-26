@@ -8,6 +8,7 @@ import { beginEn, type BeginMessages } from "@/i18n/begin-en";
 import { f, numbersIn } from "../how-to/kit";
 import type { Visual } from "../visuals";
 import { inside, NUM } from "./kinds";
+import { waysFor } from "./ways";
 
 type Q = {
   prompt: string;
@@ -53,8 +54,12 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
     return row.length > 1 ? b.countOn(row.map(f).join(", "), f(row.at(-1)!)) : null;
   },
   "count-objects": ({ visual, b }) => (visual?.kind === "bundles" ? b.countSticks : b.countAll),
-  "word-problem": ({ prompt, b }) =>
-    /shared equally|gelykop/.test(prompt) && !/groups|groepe/.test(prompt) ? b.share : null,
+  "word-problem": ({ prompt, b, m, safe }) =>
+    /shared equally|gelykop/.test(prompt) && !/groups|groepe/.test(prompt)
+      ? b.share.every(safe)
+        ? b.share
+        : waysFor(m).share
+      : null,
   "fraction-of": ({ prompt, b }) => {
     const n = numbersIn(prompt).at(-1);
     if (n === undefined) return null;
@@ -118,7 +123,17 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
   ],
   "name-shape": ({ b }) => b.square,
   volume: ({ b }) => b.volume,
-  "factor-of": ({ b }) => b.factor,
+  "factor-of": ({ b, m }) => [b.factor[0], ...waysFor(m).smallestToo],
+  ordinal: ({ m }) => waysFor(m).ordinal,
+  // A digit 1: every other line says 1, 10 or 100, and that is the answer.
+  "place-value": ({ m }) => waysFor(m).digitOne,
+  "time-24h": ({ m, prompt }) =>
+    /\b12:\d\d [av]\.?m/.test(prompt)
+      ? waysFor(m).midnight
+      : /\b12:\d\d [pn]\.?m/.test(prompt)
+        ? waysFor(m).noon
+        : null,
+  "simple-interest": ({ m }) => waysFor(m).onePercent,
   "area-formula": ({ prompt, b }) => (/triangle|driehoek/i.test(prompt) ? b.triangleArea : null),
   "solid-properties": ({ prompt, visual, m: { mq }, b }) => {
     if (visual?.kind !== "solid") return null;

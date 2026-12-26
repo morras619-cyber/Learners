@@ -91,7 +91,7 @@ export const whyEn = {
   // Numbers
   countRows: (rows: S) => `Count each row: ${rows}.`,
   isMost: (n: S, most: boolean, two: boolean, name: S) =>
-    `${n} is ${two ? (most ? "more" : "fewer") : most ? "the most" : "the fewest"}. That is the row of ${name}.`,
+    `${n} is ${two ? (most ? "more" : "fewer") : most ? "the most" : "the fewest"}. That is ${name}'s row.`,
   sameRows: (n: S) => `Two rows have ${n}. Those two have just as many.`,
   rowsInOrder: (nums: S[], down: boolean) =>
     `Start with the ${down ? "most" : "fewest"}: ${nums.join(", then ")}. Read the names at those rows.`,
@@ -143,7 +143,8 @@ export const whyEn = {
   daysOn: (day: S, k: S, list: S) => `Start after ${day} and count ${k} days: ${list}.`,
   findThen: (x: S, left: boolean, ans: S) =>
     `Put your finger on ${x}. Go one picture to the ${left ? "left" : "right"}: ${ans}.`,
-  countTo: (list: S) => `Count from the left up to the circled one: ${list}.`,
+  countTo: (list: S) => `Start at the left. Touch each one: ${list}.`,
+  stopAt: (ans: S) => `Stop at the circle. It is ${ans}.`,
 
   // Shapes
   round: "It has one round edge. It has no straight sides and no corners.",
@@ -259,8 +260,7 @@ export const whyEn = {
   fillsBig: (per: S, small: S, big: S) => `It takes ${per} ${small} to make 1 ${big}.`,
   howOften: (per: S, n: S, sum: S) => `So see how many times ${per} fits into ${n}: ${sum}.`,
   dayParts: "A new day starts at 00:00. Noon is 12:00.",
-  afterNoon: (h: S, sum: S) =>
-    `${h} p.m. is ${h} ${h === "1" ? "hour" : "hours"} after noon: ${sum}`,
+  afterNoon: (h: S, sum: S) => `${sum}. So it is ${h} ${h === "1" ? "hour" : "hours"} after noon.`,
   morning: (t: S) => `It is before noon, so the hours stay the same: ${t}.`,
   midnight: (t: S) => `12 a.m. is the start of the day. We write 0 hours: ${t}.`,
   midnightBack: (t: S) => `00 hours is the start of the day. We say 12 a.m.: ${t}.`,
@@ -491,6 +491,12 @@ export const whyEn = {
       : `${d} makes ${k} ${k === 1 ? "pair" : "pairs"}, and ${left ? "1" : "nothing"} is left over.`,
   useRule: (x: S, sum: S) => `For ${x}: ${sum}.`,
 
+  /** "3 ℓ 71 mℓ": children write 371 where the small unit runs to a thousand. */
+  bigInSmall: (big: S, per: S, small: S, n: S, all: S) =>
+    n === "1"
+      ? `1 ${big} is ${per} ${small}.`
+      : `1 ${big} is ${per} ${small}. So ${n} ${big} is ${all} ${small}.`,
+  addSmall: (sum: S) => `Add the rest: ${sum}.`,
   /** By the question: is it about mass, length or how much something holds? */
   wins: (x: S, asked: S) =>
     /heavier/.test(asked)
@@ -543,11 +549,7 @@ export const whyEn = {
   },
   /** The last step of an example: back to the child's own question. Never its answer. */
   yours: {
-    young: "Now your question. Do it in the same way.",
-    any: "Now your question. Do the same steps with it.",
-    picture: "Now your picture. Look at it in the same way.",
     both: "Now yours. Which of the two is it? Say why.",
-    numbers: "Now your numbers. Do the same steps. Then ask: can my answer be right?",
     "+": "Now your sum. Do the same steps. Check: take one number away. Is the other one left?",
     "−": "Now your sum. Do the same steps. Check: add back. Do you get the first number?",
     "×": "Now your sum. Do the same steps. Check: round the numbers. Is your answer near that?",
