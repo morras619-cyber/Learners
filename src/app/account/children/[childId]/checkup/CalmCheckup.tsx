@@ -276,12 +276,15 @@ export function CalmCheckup({
     <>
       {topics.length === 0 && <p className="text-base">{t.none(p.child.grade)}</p>}
       {topics.length > 0 && begun.length === 0 && (
-        <p className="text-lg font-semibold">{c.noCheckUp(n)}</p>
+        <section className={card}>
+          <p className="text-lg font-semibold">{c.noCheckUp(n)}</p>
+          <NextLine p={p} />
+        </section>
       )}
       {begun.map((d) => (
         <Topic key={d.topic.id} d={d} p={p} t={t} inJourney={inJourney} />
       ))}
-      <NextLine p={p} />
+      {(topics.length === 0 || begun.length > 0) && <NextLine p={p} />}
       {others.length > 0 && (
         <p className="text-sm text-zinc-700" data-testid="no-checkup-yet">
           {c.canCheck} {others.map((d) => parentTopicName(reader)(d.topic.title)).join(" · ")}

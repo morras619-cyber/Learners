@@ -18,7 +18,7 @@ import { needsTeaching, skillState } from "@/practice/brain-states";
 import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
 import { overviewWords } from "../progress/overview-words";
-import { Sign } from "../progress/ProgressParts";
+import { linkButton, Sign } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
 import { LanguageLinks } from "./LanguageLinks";
 import { asksGrownUp, JourneyBox, type JourneyBoxProps, RequestFirst } from "./JourneyBox";
@@ -213,7 +213,7 @@ function Skill({
   if (oneNextStep)
     return (
       <li data-testid="brain-skill" className="flex flex-col gap-2">
-        <details className="rounded-lg border border-zinc-300 px-3 text-base">
+        <details className="rounded-lg border border-zinc-300 bg-white px-3 text-base">
           <summary className="flex min-h-14 cursor-pointer items-center gap-3 py-2">
             <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
               <h3 className="text-lg font-bold">{name}</h3>
@@ -338,7 +338,17 @@ export function LearningView({
               <RequestFirst key={i} j={j} name={name} language={language} />
             ))}
         {topics.length === 0
-          ? others.length === 0 && <p className="text-base">{w.onlyFractions}</p>
+          ? others.length === 0 && (
+              <>
+                <p className="text-base">{w.onlyFractions}</p>
+                {/* Most children: what is known of them is on "How it is going". */}
+                {oneNextStep && (
+                  <Link href={`/account/children/${child.id}/progress`} className={linkButton}>
+                    {progressWords(language).open(child.nickname)}
+                  </Link>
+                )}
+              </>
+            )
           : topics.map((t) => (
               <section key={t.id} className="flex flex-col gap-3" aria-labelledby={`b-${t.id}`}>
                 <h2 id={`b-${t.id}`} className="text-xl font-bold">

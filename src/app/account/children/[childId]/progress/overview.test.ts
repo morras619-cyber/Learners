@@ -212,6 +212,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
           aloneOn: null,
         },
       ],
+      work: [],
       lessons: [],
       tests: [],
       journeys: [],
