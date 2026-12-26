@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ParentPage, ParentWaiting } from "@/components/parent/ParentPage";
 import { Page } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { htmlLang } from "@/i18n/languages";
@@ -40,22 +41,34 @@ async function Learning({ params, searchParams }: Props) {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
-  return (
+  const view = (
+    <LearningView
+      {...data}
+      oneNextStep={config.intelligentHome}
+      pretendDay={
+        previewDayShiftOn() && hasJourneys
+          ? parentPretendDayPassedAction.bind(null, data.child.id, language)
+          : null
+      }
+    />
+  );
+  // The new frame brings its own header with the title (LearningView).
+  return config.intelligentHome ? (
+    <ParentPage lang={htmlLang(language)}>{view}</ParentPage>
+  ) : (
     <Page title={pageWords(language).title} lang={htmlLang(language)}>
-      <LearningView
-        {...data}
-        oneNextStep={config.intelligentHome}
-        pretendDay={
-          previewDayShiftOn() && hasJourneys
-            ? parentPretendDayPassedAction.bind(null, data.child.id, language)
-            : null
-        }
-      />
+      {view}
     </Page>
   );
 }
 
 export default function LearningPage(props: Props) {
+  if (getConfig().intelligentHome)
+    return (
+      <Suspense fallback={<ParentWaiting />}>
+        <Learning {...props} />
+      </Suspense>
+    );
   return (
     // The language is only known once the request is read, so the waiting screen has both.
     <Suspense

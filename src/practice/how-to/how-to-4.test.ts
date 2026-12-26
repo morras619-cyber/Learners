@@ -33,7 +33,10 @@ const sums = (steps: DoStep[]) =>
     .flatMap((t) => [...plain(t).matchAll(/([\d ,]+(?: [+−×÷] [\d ,]+)+) = ([\d ,]*\d)/g)]);
 
 describe("decimal-calc", () => {
-  const all = [...lessons("decimal-calc", 25)];
+  // 54 ÷ 9 and 7 × 10 have no comma: the lessons for whole numbers (how-to-6.test.ts).
+  const all = [...lessons("decimal-calc", 25)].filter(
+    ({ own, lesson }) => /,|[+−]/.test(own.prompt) || !/[×÷]/.test(lesson.prompt),
+  );
 
   it("the example is the same kind of sum, and its answer is right", () => {
     for (const { own, lesson } of all) {

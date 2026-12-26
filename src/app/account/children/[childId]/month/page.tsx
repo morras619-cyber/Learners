@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Page } from "@/components/ui";
+import { ParentPage, ParentWaiting } from "@/components/parent/ParentPage";
 import { parentMonth } from "@/dashboard/parent-week";
 import { getDb } from "@/db/client";
 import { htmlLang } from "@/i18n/languages";
@@ -39,23 +39,15 @@ async function Month({ params, searchParams }: Props) {
     throw e;
   });
   return (
-    <Page title={periodWords(language).month.title} lang={htmlLang(language)}>
+    <ParentPage lang={htmlLang(language)}>
       <WeekView {...data} />
-    </Page>
+    </ParentPage>
   );
 }
 
 export default function MonthPage(props: Props) {
   return (
-    <Suspense
-      fallback={
-        <Page title="Wraggies">
-          <p>
-            Loading... <span lang="af-ZA">Laai tans...</span>
-          </p>
-        </Page>
-      }
-    >
+    <Suspense fallback={<ParentWaiting />}>
       <Month {...props} />
     </Suspense>
   );

@@ -18,7 +18,14 @@ import { messagesFor } from "@/i18n";
 import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { placeShortOf } from "@/practice/place-names";
-import { actsFor, pictureOf, type DoStep, type HandsOn, type Pic } from "@/practice/how-to/act";
+import {
+  actsFor,
+  asksIn,
+  pictureOf,
+  type DoStep,
+  type HandsOn,
+  type Pic,
+} from "@/practice/how-to/act";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
 import { askWords, describePic, replyWords } from "./lesson-words";
@@ -91,9 +98,10 @@ export function TutorDo(props: Props) {
   const steps = second && another ? another : props.steps;
   const yours = another !== undefined && !props.example;
   const acts = useMemo(
-    // The second way works out the same example: its answers are known, so it only acts out.
-    () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
-    [steps, grade, handsOn.ask, second, yours],
+    // The second way works out the same example: its result is known, so only the choices on the
+    // way are asked there (asksIn).
+    () => actsFor(steps, grade, { ask: asksIn(handsOn, second), yours }),
+    [steps, grade, handsOn, second, yours],
   );
   const [i, setI] = useState(0);
   const [done, setDone] = useState<number[]>([]);

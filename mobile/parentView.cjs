@@ -30,6 +30,25 @@ const you = (y) =>
   (!["asked", "try_together"].includes(y.kind) || text(y.title)) &&
   (y.kind !== "check_answers" || whole(y.count)) &&
   (y.status === undefined || typeof y.status === "string");
+/** The bars and names of a week or month, in the website's words; an older server sends none. */
+const storyOk = (x) =>
+  x === undefined ||
+  x === null ||
+  (Array.isArray(x.bars) &&
+    x.bars.every((b) => text(b?.label) && text(b.says) && whole(b.alone) && whole(b.helped)) &&
+    text(x.key?.alone) &&
+    text(x.key.helped) &&
+    Array.isArray(x.named) &&
+    x.named.every(
+      (n) =>
+        ["well", "help"].includes(n?.id) &&
+        text(n.heading) &&
+        Array.isArray(n.items) &&
+        n.items.every((i) => text(i?.title) && text(i.say)),
+    ));
+const answerOk = (a) =>
+  a === undefined ||
+  ((a.main === null || text(a.main)) && Array.isArray(a.more) && a.more.every(text));
 /** More requests after the first one: only real ones. */
 const alsoOk = (y) => you(y) && asksParent(y);
 const dayOrNone = (v) => v === null || day(v);
@@ -56,7 +75,9 @@ function homeView(d) {
           Array.isArray(c.learning.groups) &&
           c.learning.groups.every((g) => GROUPS.includes(g?.group) && whole(g.count)) &&
           Array.isArray(c.learning.alsoAsked) &&
-          c.learning.alsoAsked.every(alsoOk))),
+          c.learning.alsoAsked.every(alsoOk) &&
+          storyOk(c.learning.story) &&
+          answerOk(c.learning.answer))),
   );
   each(d.coming, card);
   each(d.reminders, event);
@@ -98,6 +119,7 @@ function progressView(d) {
   each(d.lessons, lesson);
   each(d.journeys, journey);
   must(tally(d.answers) && next(d.next) && you(d.youCan));
+  must(storyOk(d.story) && answerOk(d.answer));
   must(typeof d.practised === "boolean" && typeof d.aloneBefore === "boolean");
   each(d.alsoAsked, alsoOk);
   return d;
@@ -110,6 +132,7 @@ function periodView(d) {
   each(d.improved, gain);
   each(d.lessons, lesson);
   each(d.journeys, journey);
+  must(storyOk(d.story));
   must((d.next === null || next(d.next)) && (d.youCan === null || you(d.youCan)));
   each(d.alsoAsked, alsoOk);
   return d;
@@ -194,7 +217,7 @@ function youText(y, nickname, w) {
   const p = w.progress.you;
   if (y.kind === "asked") return (y.teacher ? p.askedTeacher : p.asked)(nickname, y.title);
   if (y.kind === "check_answers") return p.check(nickname, y.count);
-  if (y.kind === "try_together") return p.together(nickname, y.title);
+  if (y.kind === "try_together") return p.together(nickname, y.title, y.needs);
   return y.kind === "chat" ? p.chat(nickname) : p.nothing;
 }
 /** Only these two ask something of the parent; everything else is optional. */
@@ -212,8 +235,8 @@ function youLink(y, childId, w) {
 const childLines = (c, w) =>
   c.learning
     ? [
-        // What was done today; an older server does not send it.
-        ...(text(c.learning.activity) ? [c.learning.activity] : []),
+        // What was done today, where the plain answer above does not say it already.
+        ...(text(c.learning.activity) && !c.learning.answer ? [c.learning.activity] : []),
         ...[c.learning.youCan, ...c.learning.alsoAsked].map((y) => youText(y, c.nickname, w)),
       ]
     : [w.progress.unavailable];
@@ -230,7 +253,37 @@ function childBar(c, w) {
       };
 }
 
+/** The plain answer in lines; an older server sends none. */
+const answerLines = (a) => (a ? [a.main, ...(a.facts ?? []), ...a.more].filter(Boolean) : []);
+/** On a card between other children: the answer, and one fact while little is known yet. */
+const shortAnswer = (a) =>
+  a ? [...answerLines({ ...a, facts: [], more: a.main ? [] : a.more }).slice(0, 1), ...(a.facts ?? []).slice(0, 1)] : [];
+/** On a child's card: one thing that went well and one that needed help. */
+const namedLines = (story) =>
+  (story?.named ?? []).map((n) => ({
+    id: n.id,
+    judged: n.judged,
+    heading: n.heading,
+    text: n.judged ? n.items[0].title : `${n.items[0].title} (${n.items[0].say})`,
+  }));
+/** What it names with a status of its own ("can do this alone", "needs more teaching"). */
+const judgedTitles = (story) =>
+  (story?.named ?? []).filter((n) => n.judged).flatMap((n) => n.items.map((i) => i.title));
+/** A whole story in words, for a screen reader. */
+const storyText = (x) => [
+  ...(x.questions ? [`${x.title ? `${x.title}: ` : ""}${x.questions}`] : [x.none]),
+  ...x.bars.filter((b) => b.alone + b.helped > 0).map((b) => b.says),
+];
+
 // ─── The pictures (as ProgressOverview.tsx) ───
+
+/** A few questions never fill the picture: the tallest bar stands for at least this many. */
+const LEAST = 10;
+/** Each bar's two parts, as shares of the tallest: alone below, with help on top. */
+const storyBars = (x) => {
+  const most = Math.max(LEAST, ...x.bars.map((b) => b.alone + b.helped));
+  return x.bars.map((b) => ({ ...b, all: b.alone + b.helped, a: b.alone / most, h: b.helped / most }));
+};
 
 const TESTS = 5;
 const NAMED = 3;
@@ -292,7 +345,7 @@ function seen(d, w, lang) {
   const o = w.overview;
   const items = d.subjects.flatMap((s) => s.items);
   const steps = items.some((x) => x.steps);
-  const answered = d.answers.own.of + d.answers.helped.of > 0;
+  const answered = d.answers.own.of + d.answers.helped.of > 0 || !!d.answers.note;
   // A child taught step by step in another skill never reads that only fractions are (LE9.19).
   const taught = d.journeys.length > 0 || d.moreJourneys;
   const shown = d.improved.slice(0, NAMED);
@@ -336,8 +389,11 @@ const split = (items) =>
   GROUPS.map((group) => ({ group, items: items.filter((x) => x.group === group) })).filter(
     (g) => g.items.length > 0,
   );
-/** Each practised topic counted once: a bar per subject, then each group with a few names. */
-function statusNow(subjects) {
+/**
+ * Each practised topic counted once: a bar per subject, then each group with a few names. `named`:
+ * titles the screen names already with their status; their group is then only counted.
+ */
+function statusNow(subjects, named = []) {
   const withItems = subjects.filter((s) => s.items.length > 0);
   const items = withItems.flatMap((s) => s.items);
   return {
@@ -349,12 +405,18 @@ function statusNow(subjects) {
       practised: s.practised,
       parts: split(s.items).map((g) => ({ group: g.group, count: g.items.length })),
     })),
-    groups: split(items).map((g) => ({
-      group: g.group,
-      count: g.items.length,
-      names: g.group === "unknown" ? [] : g.items.slice(0, NAMED).map((x) => x.title),
-      more: g.group === "unknown" ? 0 : Math.max(0, g.items.length - NAMED),
-    })),
+    groups: split(items).map((g) => {
+      const unknown = g.group === "unknown";
+      const said = g.items.filter((x) => named.includes(x.title)).length;
+      const names = unknown || said ? [] : g.items.slice(0, NAMED).map((x) => x.title);
+      return {
+        group: g.group,
+        count: g.items.length,
+        names,
+        // One tap away: what is named neither here nor above.
+        more: unknown ? 0 : g.items.length - Math.max(said, names.length),
+      };
+    }),
   };
 }
 
@@ -374,12 +436,14 @@ function answerBars(t) {
   }));
 }
 
-/** How ready, in one short piece: one topic says its own word, more topics are counted. */
+/** The first topic of a coming test that is not ready, with its own word (as still-to-do.ts). */
 function readyLine(c, w) {
-  if (c.topics.length === 0) return w.overview.noTopics;
-  if (c.topics.length === 1) return w.parent.ready.words[c.topics[0].readiness];
-  return w.overview.ready(c.ready, c.topics.length);
+  if (c.topics.length === 0) return w.parent.ready.noTopics;
+  const first = c.topics.find((t) => t.readiness !== "ready");
+  return first ? `${first.title}: ${w.parent.ready.words[first.readiness]}` : null;
 }
+/** The teacher is asked about this very skill, so nothing is announced on it. */
+const showsNext = (d) => !!d.next && !d.next.withTeacher;
 
 /** The second line of a calendar entry (as EventLine.tsx). */
 function eventLine(e, w) {
@@ -429,6 +493,12 @@ module.exports = {
   asksParent,
   youLink,
   childLines,
+  answerLines,
+  shortAnswer,
+  namedLines,
+  judgedTitles,
+  storyText,
+  storyBars,
   childBar,
   testResults,
   testNotes,
@@ -441,6 +511,7 @@ module.exports = {
   statusNow,
   answerBars,
   readyLine,
+  showsNext,
   eventLine,
   byDay,
   didSomething,

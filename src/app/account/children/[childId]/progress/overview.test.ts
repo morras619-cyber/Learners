@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { countedOf, workOf } from "@/dashboard/day-work";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress } from "@/dashboard/progress-filter";
 import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverview";
@@ -30,13 +31,23 @@ const page = (over: object, language: "en" | "af" = "en") => {
       },
     ],
     improved: [],
+    work: [],
     lessons: [],
     tests: [],
     journeys: [],
     ...over,
   } as unknown as ParentProgress;
   return (
-    renderToStaticMarkup(createElement(SeenChart, { p, none: "Too early to say.", all: "/all" })) +
+    renderToStaticMarkup(
+      createElement(SeenChart, {
+        p,
+        counted: countedOf(
+          workOf(p.subjects.flatMap((x) => x.answers.map((a) => ({ ...a, subject: x.code })))),
+        ),
+        none: "Too early to say.",
+        all: "/all",
+      }),
+    ) +
     renderToStaticMarkup(createElement(TestResults, { p })) +
     renderToStaticMarkup(
       createElement(StatusNow, { p, nothing: "Nothing yet.", soFar: true, all: "/all" }),
@@ -168,7 +179,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     expect(html).toContain('data-testid="answer-bars"');
     expect(html).toContain("1 of 1 right");
     // Answers and a status stand near each other: never cause and effect, never a school mark.
-    expect(html).toContain("All answers so far");
+    expect(html).toContain("All questions so far");
     expect(html).toContain("Not a school mark.");
     expect(html).toContain("0 of 1 right");
     const alone = page({ subjects: [{ ...maths, answers: answers.slice(0, 1) }] });
@@ -212,6 +223,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
           aloneOn: null,
         },
       ],
+      work: [],
       lessons: [],
       tests: [],
       journeys: [],
@@ -219,7 +231,14 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     const p = filterProgress(before, { subject: null, period: "week" }, "2026-12-25");
     expect(p.subjects[0].items.map((x) => x.title)).toEqual(["Mixed"]);
     const html = renderToStaticMarkup(
-      createElement(SeenChart, { p, before, period: true, none: "Too early.", all: "/all" }),
+      createElement(SeenChart, {
+        p,
+        counted: countedOf([]),
+        before,
+        period: true,
+        none: "Too early.",
+        all: "/all",
+      }),
     );
     expect(html).toContain("No skill newly shown alone");
     expect(html).toContain("Choose “All so far” to see what was shown alone before.");

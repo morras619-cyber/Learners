@@ -149,6 +149,15 @@ export function Ruler({ pic, last, hit, spots, room, high }) {
   const named = pic.marks.filter((m) => m.label !== "");
   // "563 300" at both ends must stay on the board.
   const size = Math.max(0, ...named.map((m) => m.label.length)) > 6 ? 19 : 24;
+  // Two numbers close together, 3 228 and 3 251: the second one stands higher, on a stem.
+  const wide = (label) => label.replace(/\/.*/, "").length * size * 0.55 + 12;
+  const above = named.filter((m) => m.tone !== "muted" && !end(m.at));
+  const lifted = new Set();
+  above.forEach((m, i) => {
+    const near = (o) => !lifted.has(o) && Math.abs(x(o.at) - x(m.at)) < (wide(o.label) + wide(m.label)) / 2;
+    if (above.slice(0, i).some(near)) lifted.add(m);
+  });
+  const LIFT = 34;
   return (
     <View style={{ width: LINE * k, height: HIGH * k }}>
       <Svg width={LINE * k} height={HIGH * k} viewBox={`0 0 ${LINE} ${HIGH}`}>
@@ -158,6 +167,9 @@ export function Ruler({ pic, last, hit, spots, room, high }) {
         ))}
         {pic.mark?.on === "spans" &&
           pic.mark.spans.map((s) => <Bracket key={s.from} from={x(s.from)} to={x(s.to)} y={Y + 64} text={s.text} />)}
+        {[...lifted].map((m) => (
+          <Line key={`stem-${m.at}`} x1={x(m.at)} x2={x(m.at)} y1={Y - 8} y2={Y - 14 - LIFT} stroke={GREY} strokeWidth={2} />
+        ))}
         {/* A mark without a label is only a small line. */}
         {small.map((m) => (
           <Line key={m.at} x1={x(m.at)} x2={x(m.at)} y1={Y - 7} y2={Y + 7} stroke="#71717a" strokeWidth={2} />
@@ -177,7 +189,7 @@ export function Ruler({ pic, last, hit, spots, room, high }) {
               pointerEvents="box-none"
               style={{
                 position: "absolute", width: end(m.at) ? 84 : 160, left: x(m.at) * k - (end(m.at) ? 42 : 80), alignItems: "center",
-                ...(below ? { top: (Y + 8) * k } : { bottom: (HIGH - Y + 8) * k }),
+                ...(below ? { top: (Y + 8) * k } : { bottom: (HIGH - Y + 8 + (lifted.has(m) ? LIFT : 0)) * k }),
               }}
             >
               {below && !end(m.at) && <T size={16} color="#71717a">▲</T>}
